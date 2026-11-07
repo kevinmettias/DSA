@@ -1,7 +1,8 @@
 namespace DSAExperimentation.Tests.Architecture;
 
 // ARCHITECTURE.md section 17.5's one source per fact: every arm, the baseline among them, reads a
-// value the library or the LeetCode tier's root states rather than declaring its own copy.
+// value the library or the LeetCode tier's root states rather than declaring its own copy, and so
+// does the benchmark harness that measures it.
 // LibraryValueCopies says what counts as a copy, and LibraryValueCopiesTests pins that down.
 public sealed partial class SharedValueCopyTests
 {
@@ -68,13 +69,46 @@ public sealed partial class SharedValueCopyTests
             "(-1)^k for even k, a residue in LC 2851's closed form, not a permutation's sign.",
         ["DSAExperimentation.LeetCode.Solutions.LinkedListCycleII.LinkedListCycleIISolution.NoCycle"] =
             "LC 142's answer for a list with no cycle, not a permutation's sign.",
+        ["DSAExperimentation.Benchmarks.Fixtures.MinimumWeightedSubgraphWorkloads.SecondSourceId"] =
+            "The node LC 2203's workload takes as its second source, not the second player of a turn order.",
+        ["DSAExperimentation.Benchmarks.ProblemSolutions.CatAndMouseIIBenchmarks.Empty"] =
+            "A floor cell in LC 1728's grid, not Sudoku's empty cell.",
+        ["DSAExperimentation.Benchmarks.ProblemSolutions.DecodeWaysBenchmarks.PairingDigit"] =
+            "The decimal digit 1, which opens LC 91's two-digit codes, not a binary one nor Sudoku's first digit.",
+        ["DSAExperimentation.Benchmarks.ProblemSolutions.DigitOperationsToMakeTwoIntegersEqualBenchmarks.TwoDigitLowest"] =
+            "The least two-digit number, the low end of the range LC 3377's workload spans, not how many decimal digits there are.",
+        ["DSAExperimentation.Benchmarks.ProblemSolutions.HappyNumberBenchmarks.UnhappyCycleMember"] =
+            "A number on the cycle every unhappy number falls into, 4 -> 16 -> ... -> 4, not a leap-year cycle.",
+        ["DSAExperimentation.Benchmarks.ProblemSolutions.HouseRobberBenchmarks.MaxValue"] =
+            "LC 198's largest house value, not the Gregorian calendar's 400-year cycle.",
+        ["DSAExperimentation.Benchmarks.ProblemSolutions.LexicographicallySmallestGeneratedStringBenchmarks.PatternLength"] =
+            "The length of LC 3474's str2 in this workload, not the Gregorian calendar's 400-year cycle.",
+        ["DSAExperimentation.Benchmarks.ProblemSolutions.MaximumPartitionFactorBenchmarks.GridWidth"] =
+            "How many points a row of LC 3710's workload grid holds, not the bits in an integer.",
+        ["DSAExperimentation.Benchmarks.ProblemSolutions.MinimumOperationsToEqualizeSubarraysBenchmarks.MaxMultiplesPerElement"] =
+            "How many multiples of k LC 3762's workload draws an element from, not the parts a whole holds per mille.",
+        ["DSAExperimentation.Benchmarks.ProblemSolutions.SmallestKLengthSubsequenceWithOccurrencesOfALetterBenchmarks.Letter"] =
+            "The letter LC 2030's workload must repeat, chosen as 'a', not the alphabet's first letter.",
+        ["DSAExperimentation.Benchmarks.ProblemSolutions.WordSearchIIBenchmarks.BoardSize"] =
+            "The side of LC 212's letter board in this workload, not a chessboard's.",
     };
 
+    // The solutions' constants, and those of the benchmark harness that measures them.
     private static readonly Lazy<IReadOnlyList<LibraryValueCopies.Copy>> Copies =
-        new(() => LibraryValueCopies.In(RepositoryCompilation.Framework, RepositoryCompilation.Conventions, RepositoryCompilation.Solutions));
+        new(() =>
+        [
+            .. LibraryValueCopies.In(
+                RepositoryCompilation.Framework,
+                RepositoryCompilation.Conventions,
+                RepositoryCompilation.Solutions),
+            .. LibraryValueCopies.InHarness(
+                RepositoryCompilation.Framework,
+                RepositoryCompilation.Conventions,
+                RepositoryCompilation.Benchmarks),
+        ]);
 
     [Fact]
-    public void SolutionConstants_CopyNoSharedValue()
+    public void ProblemConstants_CopyNoSharedValue()
     {
         var offences = Copies.Value
             .Where(copy => !AllowedCopies.ContainsKey(copy.Name))

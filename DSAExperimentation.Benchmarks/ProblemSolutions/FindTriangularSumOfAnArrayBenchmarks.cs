@@ -1,4 +1,5 @@
 using DSAExperimentation.Benchmarks.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Numerals;
 using DSAExperimentation.LeetCode.Solutions.FindTriangularSumOfAnArray;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
@@ -13,9 +14,8 @@ namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 public class FindTriangularSumOfAnArrayBenchmarks
 {
     private const int RandomSeed = 2221; // LC problem number
-    private const int DigitBound = 10; private int[] _nums = [];
 
-    // LC 2221's inputs are single decimal digits
+    private int[] _nums = [];
 
     [Params(200, 1_000)]
     public int Length { get; set; }
@@ -24,7 +24,8 @@ public class FindTriangularSumOfAnArrayBenchmarks
     public void Setup()
     {
         var random = new Random(RandomSeed);
-        _nums = SeededDraws.Values(Length, 0, DigitBound, random);
+        // LC 2221's inputs are single decimal digits.
+        _nums = SeededDraws.Values(Length, 0, DecimalDigits.Size, random);
     }
 
     [Benchmark(Baseline = true)]

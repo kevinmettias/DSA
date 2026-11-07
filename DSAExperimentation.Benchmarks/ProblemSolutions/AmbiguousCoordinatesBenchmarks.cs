@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Mathematics.Numerals;
 using DSAExperimentation.LeetCode.Solutions.AmbiguousCoordinates;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
@@ -15,9 +16,6 @@ public class AmbiguousCoordinatesBenchmarks
     // The leading digit is drawn from 1-9 (never a leading zero).
     private const int NonZeroDigitRange = 9;
 
-    // Every other digit is drawn from 0-9.
-    private const int DigitRange = 10;
-
     private string _coordinates = "";
 
     // LC 816's string is at most 12 characters including its two parentheses, so the digit run
@@ -34,7 +32,7 @@ public class AmbiguousCoordinatesBenchmarks
 
         for (var i = 1; i < Length; i++)
         {
-            chars[i] = (char)('0' + random.Next(DigitRange));
+            chars[i] = (char)('0' + random.Next(DecimalDigits.Size));
         }
 
         _coordinates = $"({new string(chars)})";

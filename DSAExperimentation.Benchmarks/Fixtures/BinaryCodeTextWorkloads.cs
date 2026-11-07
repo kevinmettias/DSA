@@ -1,4 +1,5 @@
 using System.Text;
+using DSAExperimentation.Domain.Mathematics.Numerals;
 
 namespace DSAExperimentation.Benchmarks.Fixtures;
 
@@ -7,8 +8,6 @@ namespace DSAExperimentation.Benchmarks.Fixtures;
 // sized and shaped.
 internal static class BinaryCodeTextWorkloads
 {
-    private const char Zero = '0';
-
     // Every code of the given length concatenated once, in order - not random data -
     // so the text deterministically contains ALL 2^codeLength codes. That denies the
     // per-code substring search any early "missing code" exit and forces its full
@@ -30,7 +29,7 @@ internal static class BinaryCodeTextWorkloads
     {
         for (var bit = codeLength - 1; bit >= 0; bit--)
         {
-            builder.Append((char)(Zero + ((code >> bit) & 1)));
+            builder.Append((char)(BinaryDigits.Zero + ((code >> bit) & 1)));
         }
     }
 }

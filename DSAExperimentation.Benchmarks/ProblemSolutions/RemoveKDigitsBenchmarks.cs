@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Mathematics.Numerals;
 using DSAExperimentation.LeetCode.Solutions.RemoveKDigits;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
@@ -8,7 +9,6 @@ namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 // string-digit removal instead of histogram area.
 public class RemoveKDigitsBenchmarks
 {
-    private const int DigitCount = 10;
     private const int RemovalFraction = 3;
 
     private string _num = "";
@@ -25,7 +25,7 @@ public class RemoveKDigitsBenchmarks
 
         for (var i = 0; i < Length; i++)
         {
-            digits[i] = (char)('0' + random.Next(0, DigitCount));
+            digits[i] = (char)('0' + random.Next(0, DecimalDigits.Size));
         }
 
         _num = new string(digits);

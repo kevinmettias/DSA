@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Mathematics.Numerals;
 using DSAExperimentation.LeetCode.Solutions.LongestBinarySubsequenceLessThanOrEqualToK;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
@@ -16,7 +17,6 @@ namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 public class LongestBinarySubsequenceLessThanOrEqualToKBenchmarks
 {
     private const int RandomSeed = 2311; // LC problem number
-    private const int BinaryDigits = 2; // '0' or '1', the only characters the input holds
     private const int K = 100;
 
     private Dictionary<int, string> _bitsByLength = [];
@@ -37,8 +37,8 @@ public class LongestBinarySubsequenceLessThanOrEqualToKBenchmarks
         return new string(Enumerable.Range(0, length).Select(_ => IsZeroBit(random) ? '0' : '1').ToArray());
     }
 
-    // The character is the draw itself: a zero out of BinaryDigits is the '0' bit.
-    private static bool IsZeroBit(Random random) => random.Next(BinaryDigits) == 0;
+    // The character is the draw itself: a zero out of BinaryDigits.Size is the '0' bit.
+    private static bool IsZeroBit(Random random) => random.Next(BinaryDigits.Size) == 0;
 
     [Benchmark(Baseline = true)]
     [ArgumentsSource(nameof(SubsetEnumerationSizes))]

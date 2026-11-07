@@ -20,8 +20,7 @@ namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 // but the king's, the most LeetCode poses.
 public class QueensThatCanAttackTheKingBenchmarks
 {
-    private const int BoardSize = ChessRules.BoardSize;
-    private const int BoardCenter = BoardSize / 2;
+    private const int BoardCenter = ChessRules.BoardSize / 2;
     private const int RandomSeed = 1222;
 
     private int[][] _queens = [];
@@ -34,7 +33,7 @@ public class QueensThatCanAttackTheKingBenchmarks
     public void Setup()
     {
         var random = new Random(RandomSeed);
-        _board = new KingBoard(BoardCenter, BoardCenter, BoardSize);
+        _board = new KingBoard(BoardCenter, BoardCenter, ChessRules.BoardSize);
 
         // The queens are listed in the order they were drawn, which the linear scan walks. A
         // HashSet's order follows the tuples' hashes, which .NET seeds afresh in every process, so
@@ -43,7 +42,7 @@ public class QueensThatCanAttackTheKingBenchmarks
 
         while (coordinates.Count < QueensCount)
         {
-            var candidate = (random.Next(BoardSize), random.Next(BoardSize));
+            var candidate = (random.Next(ChessRules.BoardSize), random.Next(ChessRules.BoardSize));
             var isNewQueen = candidate != (_board.KingRow, _board.KingCol) && !coordinates.Contains(candidate);
 
             if (isNewQueen)

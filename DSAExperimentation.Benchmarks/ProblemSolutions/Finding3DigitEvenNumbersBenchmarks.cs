@@ -1,4 +1,5 @@
 using DSAExperimentation.Benchmarks.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Numerals;
 using DSAExperimentation.LeetCode.Solutions.Finding3DigitEvenNumbers;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
@@ -14,7 +15,6 @@ namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 public class Finding3DigitEvenNumbersBenchmarks
 {
     private const int RandomSeed = 2094; // LC problem number
-    private const int DigitRangeExclusive = 10;
 
     private int[] _digits = [];
 
@@ -25,7 +25,7 @@ public class Finding3DigitEvenNumbersBenchmarks
     public void Setup()
     {
         var random = new Random(RandomSeed);
-        _digits = SeededDraws.Values(Length, 0, DigitRangeExclusive, random);
+        _digits = SeededDraws.Values(Length, 0, DecimalDigits.Size, random);
     }
 
     [Benchmark(Baseline = true)]

@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Mathematics.Numerals;
 using DSAExperimentation.LeetCode.Solutions.FindTheKthLargestIntegerInTheArray;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
@@ -13,9 +14,8 @@ public class FindTheKthLargestIntegerInTheArrayBenchmarks
     private const int RandomSeed = 1985; // LC problem number
     private const int MaxDigitCountExclusive = 12;
     private const int NonZeroDigitChoices = 9; // leading digit is drawn from 1-9
-    private const int DecimalDigitRadix = 10; private string[] _values = [];
 
-    // remaining digits are drawn from 0-9
+    private string[] _values = [];
 
     [Params(500, 10_000)]
     public int Length { get; set; }
@@ -35,7 +35,8 @@ public class FindTheKthLargestIntegerInTheArrayBenchmarks
 
         for (var i = 1; i < digitCount; i++)
         {
-            digits[i] = (char)('0' + random.Next(DecimalDigitRadix));
+            // The remaining digits are drawn from all ten.
+            digits[i] = (char)('0' + random.Next(DecimalDigits.Size));
         }
 
         return new string(digits);

@@ -2135,14 +2135,18 @@ private copy of every fact it needed. That rule needed two carve-outs (the owner
 hand-written layer from naming the contract it stood in for. Its 96 private copies in the solutions now read the
 facts they copied, and `checks.json` no longer sets them aside from `check-duplicate-constant`.
 `SharedValueCopyTests` holds every arm to one source per fact: it reports a constant declared in a
-problem's folder that repeats a public constant of the library or of the LeetCode tier's root, unless
-`AllowedCopies` says why it means something else. `LibraryValueCopies` decides what counts as a copy:
+problem's folder, or in the benchmark harness that measures it (`ProblemSolutions` and `Fixtures`),
+that repeats a public constant of the library or of the LeetCode tier's root, unless `AllowedCopies`
+says why it means something else. `LibraryValueCopies` decides what counts as a copy:
 - A small integer or a single character means many things, so it counts only when its name shares
   a subject word with the shared constant's name or its type's. Role words such as Size, Count and
   Factor don't count as subjects.
 - An enum member's number is its encoding, not a value, so enums are skipped on both sides.
 - Role words such as No, Smallest and Largest don't count as subjects either: a -1 that marks a
   missing greater element is not a parent array's root.
+- In the harness a power of ten counts only with a shared word too. There it is most often a
+  workload's size or the bound its values are drawn under: read on its value alone, some 270 of
+  the harness's constants were copies of a per cent, a per mille or a century.
 
 `BaselineIsolationTests` holds every `Baseline = true` arm of a `ProblemSolutions` benchmark to this.
 `BaselineTrace` follows each arm through the compiled code (`RepositoryCompilation`, §18.5), so a
@@ -4092,8 +4096,9 @@ unbound name answers with an error symbol and hides the reference a rule asked a
   enum. It also fails if fewer than 1,000 arms are
   found, or if any arm reaches no solution member. `BaselineTraceTests` compiles small probes
   against the real library and pins each thing the trace follows and each input it excuses.
-- **§17.5's one source per fact** — `SharedValueCopyTests`. A constant in a problem's folder that
-  repeats a public constant of the library or of the LeetCode tier's root fails the test unless
+- **§17.5's one source per fact** — `SharedValueCopyTests`. A constant in a problem's folder, or in
+  the benchmark harness that measures it, that repeats a public constant of the library or of the
+  LeetCode tier's root fails the test unless
   `AllowedCopies` says why it means something else. `LibraryValueCopiesTests`
   compiles small probes and pins what a copy is.
 - **§17.6a's "solutions see only the library's public types"** — `InternalsVisibilityTests`:

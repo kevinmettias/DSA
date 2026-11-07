@@ -1,4 +1,5 @@
 using DSAExperimentation.Benchmarks.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Numerals;
 using DSAExperimentation.LeetCode.Solutions.CreateMaximumNumber;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
@@ -8,8 +9,6 @@ namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 public class CreateMaximumNumberBenchmarks
 {
     private const int RandomSeed = 321; // LeetCode problem number
-
-    private const int DigitUpperBoundExclusive = 10;
 
     private int[] _nums1 = [];
 
@@ -22,8 +21,8 @@ public class CreateMaximumNumberBenchmarks
     public void Setup()
     {
         var random = new Random(RandomSeed);
-        _nums1 = SeededDraws.Values(Length, 0, DigitUpperBoundExclusive, random);
-        _nums2 = SeededDraws.Values(Length, 0, DigitUpperBoundExclusive, random);
+        _nums1 = SeededDraws.Values(Length, 0, DecimalDigits.Size, random);
+        _nums2 = SeededDraws.Values(Length, 0, DecimalDigits.Size, random);
         _digitCount = Length;
     }
 

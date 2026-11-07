@@ -1,3 +1,4 @@
+using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
 using DSAExperimentation.LeetCode.Solutions.KthAncestorOfATreeNode;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
@@ -22,7 +23,6 @@ public class KthAncestorOfATreeNodeBenchmarks
 {
     private const int RandomSeed = 1483; // LC problem number
     private const int QueryCount = 50_000;
-    private const int RootParent = -1;
 
     private int[] _parent = [];
 
@@ -42,7 +42,7 @@ public class KthAncestorOfATreeNodeBenchmarks
     {
         var random = new Random(RandomSeed);
         _parent = new int[NodeCount];
-        _parent[0] = RootParent;
+        _parent[0] = ParentArrayTree.NoParent;
 
         for (var i = 1; i < NodeCount; i++)
         {

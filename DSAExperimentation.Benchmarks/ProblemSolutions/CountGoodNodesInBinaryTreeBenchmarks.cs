@@ -1,3 +1,4 @@
+using DSAExperimentation.DataStructures;
 using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
 using DSAExperimentation.LeetCode.Solutions.CountGoodNodesInBinaryTree;
 
@@ -11,7 +12,6 @@ namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 public class CountGoodNodesInBinaryTreeBenchmarks
 {
     private const int RandomSeed = 1448; // LC problem number
-    private const int CompleteTreeBranchingFactor = 2;
     private const int RightChildIndexOffset = 2;
 
     private BinaryTreeNode<int> _root = null!;
@@ -49,8 +49,8 @@ public class CountGoodNodesInBinaryTreeBenchmarks
     {
         for (var i = 0; i < nodeCount; i++)
         {
-            var left = (CompleteTreeBranchingFactor * i) + 1;
-            var right = (CompleteTreeBranchingFactor * i) + RightChildIndexOffset;
+            var left = (AlgorithmConstants.BranchingFactor * i) + 1;
+            var right = (AlgorithmConstants.BranchingFactor * i) + RightChildIndexOffset;
 
             if (left < nodeCount)
             {

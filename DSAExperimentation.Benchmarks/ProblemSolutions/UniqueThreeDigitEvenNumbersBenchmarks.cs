@@ -1,4 +1,5 @@
 using DSAExperimentation.Benchmarks.Fixtures;
+using DSAExperimentation.Domain.Mathematics.Numerals;
 using DSAExperimentation.LeetCode.Solutions.UniqueThreeDigitEvenNumbers;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
@@ -10,7 +11,6 @@ namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 public class UniqueThreeDigitEvenNumbersBenchmarks
 {
     private const int Seed = 3483;
-    private const int DigitUpperBound = 10;
 
     private int[] _digits = [];
 
@@ -21,7 +21,7 @@ public class UniqueThreeDigitEvenNumbersBenchmarks
     public void Setup()
     {
         var random = new Random(Seed);
-        _digits = SeededDraws.Values(DigitCount, 0, DigitUpperBound, random);
+        _digits = SeededDraws.Values(DigitCount, 0, DecimalDigits.Size, random);
     }
 
     [Benchmark(Baseline = true)]
