@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Globalization;
 using System.Reflection;
 
@@ -13,13 +14,18 @@ using DSAExperimentation.LeetCode.Harness;
 namespace DSAExperimentation.Benchmarks;
 
 // What builds a benchmark's workload, stated as a fact the report carries rather than one a reader
-// infers from a name (ARCHITECTURE 21.5). A generated catalog class's workload is its question's
-// catalog snapshot - the slug and how many cases the snapshot holds, read from the solution type's
-// LeetCodeQuestion attribute and the catalog, never from a run. A hand-written class's is its
-// [Params] values and every constant it declares, in declaration order and with their declared
-// values; which constant seeds a draw is not a fact a name settles, so every constant is part of
-// the specification. It reads the benchmark type and the case's parameters only: it runs no setup
-// and no arm, and adds nothing inside a timed method.
+// infers from a name (ARCHITECTURE 21.5). The specification comes first: a generated catalog class's
+// workload is its question's catalog snapshot - the slug and how many cases the snapshot holds, read
+// from the solution type's LeetCodeQuestion attribute and the catalog, never from a run - and a
+// hand-written class's is its [Params] values and every constant it declares, in declaration order
+// and with their declared values. Which constant seeds a draw is not a fact a name settles, so every
+// constant is part of the specification.
+//
+// The realized fingerprint follows it: a hash of the input the timed code actually receives after
+// [GlobalSetup], because equal specifications can build different workloads (a draw ordered by a
+// per-process hash, for example). The column builds it by running the class's own setup in the
+// report process, so it never enters a timed method; a case's fingerprint is cached, since BenchmarkDotNet
+// asks a column for its value once per export of the same case.
 internal sealed class WorkloadColumn : IColumn
 {
     private const string CatalogMarker = "catalog";
@@ -27,7 +33,10 @@ internal sealed class WorkloadColumn : IColumn
     private const string NoWorkload = "none";
     private const string DeclaredSeparator = "; ";
     private const string ItemSeparator = ", ";
+    private const string FingerprintMarker = "fingerprint";
     private const string Marker = "Workload";
+
+    private readonly ConcurrentDictionary<string, string> _fingerprints = new(StringComparer.Ordinal);
 
     public static WorkloadColumn Instance { get; } = new();
 
@@ -59,17 +68,23 @@ internal sealed class WorkloadColumn : IColumn
 
     public bool IsDefault(Summary summary, BenchmarkCase benchmarkCase) => false;
 
-    // The workload an arm is measured on, from the benchmark type and the case's parameters alone:
-    // it runs no setup and no arm, which is why a test can state a row without running one. It stays
-    // here, internal, because the IColumn entry points above cannot be called without a Summary.
+    // The workload an arm is measured on, from the benchmark type and the case's parameters: the
+    // specification reads them directly, and the fingerprint runs the class's setup (never an arm).
+    // It stays here, internal, because the IColumn entry points above cannot be called without a Summary.
     internal string WorkloadOf(BenchmarkCase benchmarkCase)
     {
         var benchmarkType = benchmarkCase.Descriptor.Type;
-
-        return typeof(ICatalogBenchmarks).IsAssignableFrom(benchmarkType)
+        var specification = typeof(ICatalogBenchmarks).IsAssignableFrom(benchmarkType)
             ? CatalogWorkload(benchmarkType)
             : DeclaredWorkload(benchmarkType, benchmarkCase.Parameters.Items);
+
+        return $"{specification}{DeclaredSeparator}{FingerprintMarker} {FingerprintOf(benchmarkCase)}";
     }
+
+    private string FingerprintOf(BenchmarkCase benchmarkCase) =>
+        _fingerprints.GetOrAdd(
+            $"{benchmarkCase.Descriptor.Type.FullName}|{benchmarkCase.Descriptor.WorkloadMethod.Name}|{DeclaredWorkload(benchmarkCase.Descriptor.Type, benchmarkCase.Parameters.Items)}",
+            _ => WorkloadFingerprint.Of(benchmarkCase));
 
     private static string CatalogWorkload(Type benchmarkType)
     {

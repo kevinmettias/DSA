@@ -286,6 +286,50 @@ commit beside it, as the rest of this file does.
   make a cycle, while `BinaryTreeTopology` implements `ITreeTopology`, whose guarantee is acyclicity
   and unique ancestry. Phase 2's explicit invariant assurance decides how the guarantee is kept: a
   construction that ensures it, or a contract test over what each caller builds.
+- **D15-D30, benchmark workloads built over hash tables.** P0.6-W3's two-process fingerprint found
+  sixteen hand-written benchmark classes whose prepared state differs between processes. They share
+  one cause: the setup holds a hash table - this repository's `Set` or `HashMap`, or a `HammingGraph`,
+  `StateGraph` or design system built over one - and a hash table's internal bucket layout, and the
+  order `HashMapStorage.SnapshotEntries` walks it in, follow hash codes that .NET seeds afresh in
+  every process. String and `ValueTuple` keys both hash with that seed. For a table read only by key
+  the timed code never sees the layout, so the difference is inert; for a graph built by iterating
+  `HashMap.Values` (HammingGraph, StateGraph, the lock, race-car and sliding-puzzle graphs) the
+  vertex and neighbour order is the workload itself, and two runs of the same arm then traverse
+  different orders. Each class is listed in `WorkloadFingerprintTests.KnownProcessDependent` and is
+  removed from it by a fix. The fix direction is per class: order the build (a sorted or
+  insertion-ordered walk) so the workload is process-independent, or decide that an inert table's
+  layout is outside the workload's identity and stop walking it. The parameter sets measured to
+  differ:
+  - **D15.** Concatenated Words (`ConcatenatedWordsBenchmarks`), `Length` 6 and 30, from its
+    `Set<string>`.
+  - **D16.** Design Movie Rental System (`DesignMovieRentalSystemBenchmarks`), `ShopsForTargetMovie`
+    50 and 500, from the `HashMap`s in its binary-search-tree system.
+  - **D17.** Encode and Decode Tiny URL (`EncodeAndDecodeTinyURLBenchmarks`), `Length` 200 and 5,000,
+    from `CodecByHashMap`.
+  - **D18.** Escape a Large Maze (`EscapeALargeMazeBenchmarks`), `BlockedCount` 50 and 200, from its
+    `HashSet<(int Row, int Col)>`.
+  - **D19.** Maximum Area Rectangle With Point Constraints I
+    (`MaximumAreaRectangleWithPointConstraintsIBenchmarks`), `GridSide` 2 and 3, from its
+    `Set<(int X, int Y)>`.
+  - **D20.** Minimum Genetic Mutation (`MinimumGeneticMutationBenchmarks`), `GeneCount` 3 and 10,
+    from its `HammingGraph`.
+  - **D21.** Open the Lock (`OpenTheLockBenchmarks`), `DeadendCount` 50 and 500, from its
+    `StateGraph` lock graph.
+  - **D22.** Prefix and Suffix Search (`PrefixAndSuffixSearchBenchmarks`), `WordCount` 200 and 2,000,
+    from its `HashMap<string, int>` index.
+  - **D23.** Race Car (`RaceCarBenchmarks`), `Target` 6 and 25, from its `StateGraph` command graph.
+  - **D24.** Selling Pieces of Wood (`SellingPiecesOfWoodBenchmarks`), `size` 4, 6, 20 and 80, from
+    its `Dictionary<int, HashMap<(int Height, int Width), int>>`.
+  - **D25.** Sliding Puzzle (`SlidingPuzzleBenchmarks`), both start states, from its `StateGraph`.
+  - **D26.** Time Based Key-Value Store (`TimeBasedKeyValueStoreBenchmarks`), `Length` 200 and 5,000,
+    from the `HashMap<string, History>` system.
+  - **D27.** Tweet Counts Per Frequency (`TweetCountsPerFrequencyBenchmarks`), `TweetCount` 2,000 and
+    9,999, from the `HashMap`-grouped system.
+  - **D28.** Walking Robot Simulation (`WalkingRobotSimulationBenchmarks`), `ObstacleCount` 50 and
+    2,000, from its `HammingGraph`.
+  - **D29.** Word Ladder (`WordLadderBenchmarks`), `WordCount` 200 and 2,000, from its `HammingGraph`.
+  - **D30.** Word Ladder II (`WordLadderIIBenchmarks`), `WordCount` 50 and 300, from its
+    `HammingGraph`.
 
 ### Waiting on the owner
 
@@ -983,7 +1027,7 @@ Rules for every item:
   - Proof: two probe classes identical but for one constant's value must show different `Workload`
     texts, with their arms and the build unchanged.
 
-- **P0.6-W3 The Workload column: the realized fingerprint.**
+- **P0.6-W3 The Workload column: the realized fingerprint — DONE (2026-12-03).**
   - Change: a hash of the logical input the timed code actually receives, carried in the `Workload`
     column beside the specification. For a generated class it is the kept cases' input texts in
     column order: the column instantiates the class, runs its own `[GlobalSetup]` in the report
@@ -1014,6 +1058,38 @@ Rules for every item:
     - skip a class the hash cannot walk silently: it is listed with its reason.
   - Proof: a probe class that orders its draw by a `HashSet<(int, int)>` must show two fingerprints,
     and the test must refuse it until it is listed.
+  - Outcome: `WorkloadColumn` appends `; fingerprint <16 hex>` after the specification it already
+    stated. The hash is FNV-1a over a canonical token stream (`WorkloadHash`), written out because
+    `HashCode` is seeded per process. A generated catalog class's fingerprint hashes its kept cases'
+    input texts in column order, read after the column runs that class's own `[GlobalSetup]` and
+    `ICatalogBenchmarks.CasesOf`, so the generator was not touched. A hand-written class's is
+    `FingerprintWalk` over the prepared instance - arrays by rank, dimensions and elements in
+    row-major order, other collections element by element in enumeration order, other objects field
+    by field, every object once and later mentions by the identity its first visit was given,
+    delegates by their method - with each type's reflected field plan cached. The walk is iterative,
+    so a chain deeper than the call stack terminates; a setup that throws or fields the walk cannot
+    read state `error:<type>` or `unwalkable:<type>` rather than taking the report down, and a
+    fingerprint is cached per type, arm and parameter set because a column is asked for a case once
+    per export.
+    - `WorkloadFingerprintsCommand` (`workload-fingerprints <file>`, a verb beside `baseline` and
+      `inlining`) writes one line per distinct preparation - the class, its parameters, the
+      `[GlobalSetup]` methods those parameters run, and the fingerprint - flushed as it is written
+      so a hang names the class it hung on. Two arms prepared by the same setups share a line, which
+      is this item's "class and `[Params]` combination" and keeps a pass inside its five-minute
+      bound.
+    - `WorkloadFingerprintTests` runs the verb in two separate processes at once and compares them.
+      It found sixteen classes that build different workloads in each process (D15-D30, every one a
+      hash table whose bucket layout, or whose bucket-chain walk, follows per-process hash codes; for
+      a graph built by iterating `HashMap.Values` the neighbour order is the workload itself), each
+      now on the test's known list; no class was unwalkable and none failed to build. Two full
+      passes took 2.0 minutes in the passing run (2.8 minutes with the other changed classes beside
+      it).
+    - Proof: a probe class ordering its draw by `HashSet<(int, int)>` tuples produced two
+      fingerprints and was refused until listed; listing it made the test pass; it was then removed.
+      Build, the 25 changed tests and lint are green; no `check-test-coverage` waiver was needed
+      because the whole-corpus testing sweep attributes every new member to its named test (four
+      `check-literals` waivers cover the tests' fixture values, which say only themselves). No timed
+      code changed, so nothing joins the phase's measurement list.
 
 ### L12 phase 1: work items (written 2026-12-02; authorized once the loop's audit of phase 0 is recorded)
 
@@ -2025,6 +2101,26 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-03 — this pass specifies P2.3 and P2.4 and no further: P2.5 depends on P2.4's read/write
   contracts to resolve D15, and P2.6 and P2.7 on the witnesses it adds, so each is specified before
   it starts, as the phase's own text provides.
+- 2026-12-03 — P0.6-W3 states the fingerprint after the specification as `; fingerprint <16 hex>`,
+  keeping `none` as the specification of a class that declares nothing; the column reads
+  `error:<type>` or `unwalkable:<type>` rather than throwing, because a report column that takes a
+  run down is worse than a stated absence.
+- 2026-12-03 — P0.6-W3's hash is FNV-1a written out rather than `HashCode`, whose seed is per
+  process: the fingerprint exists to agree across processes, so its hasher must not vary with one.
+- 2026-12-03 — P0.6-W3's test writes one line per distinct preparation (class, `[Params]` and the
+  `[GlobalSetup]` methods they run) rather than per arm. Two arms prepared by the same setups receive
+  the same instance, and the item asks for each class and `[Params]` combination; per-arm lines
+  doubled the pass, and this keeps two full passes inside the item's five-minute bound.
+- 2026-12-03 — P0.6-W3's child entry is a `workload-fingerprints` verb in the Benchmarks executable
+  beside `baseline` and `inlining`: the test project is not itself executable, and the Benchmarks
+  runtimeconfig, deps and dll are already copied beside the test assembly.
+- 2026-12-03 — P0.6-W3's sixteen process-dependent classes are D15-D30 and are listed by class in
+  `WorkloadFingerprintTests`; the known list is the item's prescribed remedy, and removing an entry
+  is how a fix is proved.
+- 2026-12-03 — P0.6-W3 adds four `check-literals` path waivers for its test files' fixture values
+  (they say only themselves) and no `check-test-coverage` waiver: the whole-corpus testing sweep
+  attributes every new member to its named test, and the per-project sweep cannot see the sibling
+  test project, which the WorkloadColumn entry already records.
 
 ### L12 recorded objectives (not yet specified or authorized)
 

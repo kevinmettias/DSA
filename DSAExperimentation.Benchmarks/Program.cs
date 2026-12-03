@@ -26,6 +26,13 @@ if (InliningCommand.IsAskedFor(args))
     return await InliningCommand.RunAsync(args, Console.Out, Console.Error);
 }
 
+// `workload-fingerprints` writes what each hand-written class's [GlobalSetup] builds, for the
+// fingerprint test to compare across two processes (ARCHITECTURE 21.5).
+if (WorkloadFingerprintsCommand.Handles(args))
+{
+    return WorkloadFingerprintsCommand.Run(args, Console.Out, Console.Error);
+}
+
 BenchmarkSwitcher
     .FromAssembly(Assembly.GetExecutingAssembly())
     .Run(args, BenchmarkConfig.For(args));

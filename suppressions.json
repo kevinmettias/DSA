@@ -1559,6 +1559,34 @@
       "expires": "2027-05-01"
     },
     {
+      "check": "check-literals",
+      "path": "DSAExperimentation.Benchmarks.Tests/WorkloadFingerprintTests.cs",
+      "reason": "Every literal here is the value itself, the same reading the sibling WorkloadColumnTests entry records. `BalancedTreeFold` is a benchmark class's own identifier as `BenchmarkClass.Named` takes it, so a constant would restate the name one level up. `first.tsv` and `second.tsv` are the two child processes' scratch file names and `first` and `second` are the labels that name them in a failure message. `DOTNET_HOST_PATH`, `dotnet` and `dotnet.exe` are the SDK's own names for the host the children run under, and `..` is the parent-directory step that derives that host from the runtime directory. `, ` is the separator of a failure message's list, `nothing` is the message for a child that wrote no line, and `The fingerprint process could not be started.` is an exception message stating what happened. The numbers 2 and 3 are the parameter and fingerprint columns `Read` splits a line into. Naming any of these would restate the value in longer form without telling a reader what it did not already say, which is the substitution the rule's own rationale warns against. The rule's inline `literal: allow` marker is not honoured under this repository's default safety-only policy, so the ledger is the sanctioned route.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-literals",
+      "path": "DSAExperimentation.Benchmarks.Tests/FingerprintWalkTests.cs",
+      "reason": "Three numeric literals, all fixture data rather than sizing. `2` is the value that tells one sample's `Value` apart from another's, and `3` and `2` are the elements of the reordered array whose order the walk's fact proves it hashes differently. Each literal is the case the assertion states, so lifting it into a constant would make the test compare a constant with itself - the shape the sibling DSAExperimentation.Tests/** entry names as actively harmful. The rule's inline `literal: allow` marker is not honoured under this repository's default safety-only policy, so the ledger is the sanctioned route.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-literals",
+      "path": "DSAExperimentation.Benchmarks.Tests/WorkloadHashTests.cs",
+      "reason": "The literals are the token streams the hash is driven with: `ab` as one token against `a` and `b` as two, and `ab`, `1` and the character `c` as the same tokens in two orders. Their whole content is the boundary the test proves the length prefix preserves, so a named constant would restate the case rather than explain it; the offset-basis value the empty hash is pinned to is already a constant. The rule's inline `literal: allow` marker is not honoured under this repository's default safety-only policy, so the ledger is the sanctioned route.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-literals",
+      "path": "DSAExperimentation.Benchmarks.Tests/WorkloadFingerprintLinesTests.cs",
+      "reason": "One literal, `OperationCount=`, is the prefix of the parameter column that BufferCapacity's [Params] member produces; the assertion reads the column the verb wrote and checks the member's own name and the `=` the column format states. A constant would restate the format the test exists to pin, the same reading the sibling WorkloadColumnTests entry records for the exact Workload text it asserts. The rule's inline `literal: allow` marker is not honoured under this repository's default safety-only policy, so the ledger is the sanctioned route.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
       "check": "check-test-coverage",
       "path": "DSAExperimentation.Benchmarks/WorkloadColumn.cs",
       "reason": "Every member this covers but one is BenchmarkDotNet's `IColumn` contract, which names and shapes them: `Id`, `ColumnName`, `Category`, `PriorityInCategory`, `IsNumeric`, `UnitType`, `AlwaysShow`, `Legend`, `IsAvailable`, both `GetValue` overloads and `IsDefault` exist because the interface declares them, and a contract implementation is what the check's own doc exempts (\"the contract that named the method is what tests it\"). The C# front end records that it cannot tell an implicit interface implementation from an ordinary public method, which is why the contract's members still appear. The one member this file owns is `WorkloadOf`, and `WorkloadColumnTests` names it in all three value tests (`WorkloadOf_GeneratedClass_StatesItsCatalogSnapshot`, `WorkloadOf_HandWrittenClass_StatesItsParametersAndEveryConstant`, `WorkloadOf_ClassDeclaringNoConstant_StatesOnlyItsParameters`), in a companion class whose subject is `WorkloadColumn`. It is reported here only because this item's sweeps judge a changed file by itself, and the test lives in the sibling test project; the check's own remedy text records that a test outside the target's universe is invisible to it, and the repository corpus the check is built for holds the test.",
