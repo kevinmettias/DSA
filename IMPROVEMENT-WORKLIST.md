@@ -1302,8 +1302,9 @@ then (§21.6).
 
 ### L12 phase 1: work items (written 2026-12-02; authorized once the loop's audit of phase 0 is recorded)
 
-Eight items, a commit each, in this order: P1.1 to P1.6, then P1.8, then P1.7, under phase 0's rules (gate, lint, commit, measure,
-scratch, stop and report). **They start only after phase 0's audit is recorded and its findings
+Nine items, a commit each, in this order: P1.1 to P1.3, P1.4-W1, P1.4-W2, P1.5, P1.6, then P1.8, then P1.7, under phase 0's rules (gate, lint, commit, measure,
+scratch, stop and report). P1.4 is split on 2026-12-03 into W1, whose record model needs only P1.1
+and may run beside P1.2 and P1.3, and W2, which follows P1.3 and W1. **They start only after phase 0's audit is recorded and its findings
 are reconciled with them**. Since the owner's ruling of 2026-12-03 (see "L12 continuous
 operation"), the loop's own audit pass does this rather than a separate design session; phase 0
 finishing alone does not authorize them. They build the
@@ -1434,31 +1435,100 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     - state a Proposed relationship as `uses` or `implements`.
   - Proof: a `reduces to` naming another concept's variation must fail the test.
 
-- **P1.4 Specialization records, for the two slices.**
-  - Change: a `SpecializationRecord` in the model, giving from, to, and the implementations on each
-    side (with `typeof`), and the evidence (a contract test class or benchmark class, with
-    `typeof`). Its prose sits in the `to` concept's `.md`, under a heading per record such as
-    "Specialization: DAG fold to tree fold": the guarantee added, the state and operations removed,
-    the proof obligation, what fails when the guarantee is false, the complexity changed, the kind
-    of specialization, how each property is realized, and the abstractions eliminated (§21.4). A test pairs every record with its heading, both ways. Applicable problems are not
-    written down: they are derived, as the problems whose strategies use the `to` side. Records for
-    the folds cover graph fold to DAG fold (acyclicity: removes cycle detection and the visiting
-    state), DAG fold to tree fold (unique ancestry: removes the memo), and tree fold to binary-tree
-    fold where an implementation exists. Records for monotone boundary search cover first-true over
-    a monotone predicate to a lower bound over a sorted array, and to an answer search over an
-    integer range with a feasibility test, whose proof obligation is that feasibility is monotone.
-    `FoldTierBenchmarks` and `SkewedFoldTierBenchmarks` are the fold records' evidence.
+- **P1.4 Specialization records, for the two slices — DONE (split 2026-12-03 into P1.4-W1 and
+  P1.4-W2).** The item holds two things that land in different places and are proved apart: the
+  model's record of a specialization with the rule pairing it to its heading, and the two slices'
+  records with their prose. The first needs only P1.1's concepts; the second needs the slice
+  concepts P1.3 creates, which do not exist until P1.3 lands. Its scope is carried unchanged by the
+  two parts below, a commit each; W1 runs as soon as P1.1 is DONE, W2 after P1.3 and W1.
+
+- **P1.4-W1 The specialization record and its heading pairing.**
+  - Why: a record that says why one implementation differs from another needs a typed shape - its
+    two concept ends, the implementations on each side and its evidence - and a rule binding it to
+    the prose that argues it. P1.4's records cannot be written until P1.3 defines the slice
+    concepts; the shape and the rule can, and P1.1's convention of proving the model's rules over a
+    probe concept is how they are proved before the slices exist.
+  - Change:
+    - `SpecializationRecord`, a sealed record in `Learning/Model/`: `From` and `To`, each a concept
+      end built with `RelationshipEnd.Concept(typeof ...)` and refused unless its kind is Concept;
+      `FromImplementations` and `ToImplementations`, the implementations on each side, each a
+      `RelationshipEnd` (a library type, or a strategy named by `typeof` and the `nameof` of its
+      method); and `Evidence`, a `Type` naming the contract test class or benchmark class the record
+      rests on, refused unless it is a class. No prose field: the eight aspects of ARCHITECTURE.md
+      §21.4's record (the guarantee added, the state and operations removed, the proof obligation,
+      what fails when the guarantee is false, the complexity changed, the kind of specialization,
+      how each property is realized, and the abstractions eliminated) live in Markdown.
+    - The heading rule in `ConceptDocuments`, one source for the check and for P1.5's writer: a
+      record from concept F to concept T carries the heading `Specialization: <F.Title> to <T.Title>`
+      in T's document, and the eight aspects are its subsections.
+    - Discovery in `ConceptSet`, as for variations: a record is a static property of type
+      `SpecializationRecord` declared on a concept type and found by reflection, never a hand list.
+    - A pairing check that, over a concept set and a documents directory, reports both directions:
+      every discovered record whose `To` is a concept in the set and has no heading in its document,
+      and every specialization heading in a document that no record claims.
+    - Tests over probe concepts (P1.1's `ProbeConcept`, or a second probe, with a document in the
+      tests' own directory): a declared record pairs with its heading; a deleted heading and an
+      orphan heading each fail; a non-concept end, an implementation that is neither a library type
+      nor a strategy, and evidence that is not a class are refused at construction.
   - Territory: `DSAExperimentation.Learning/**`, `DSAExperimentation.Learning.Tests/**`, this item.
   - Done when:
-    - the records above exist, each with its heading;
-    - the pairing test passes;
+    - `SpecializationRecord` carries its two concept ends, its implementations and its evidence, and
+      refuses a non-concept end, an implementation outside the two kinds, and evidence that is not
+      a class;
+    - `ConceptSet` discovers a probe concept's declared records with no hand list;
+    - the probe record pairs with its heading, and both an orphan heading and a deleted heading
+      fail the pairing check;
+    - gate PASS; lint clean.
+  - Must not:
+    - write the eight aspects as C# strings or attributes;
+    - keep a hand-written list of records, concepts or headings;
+    - let the check and a future writer read different heading formats.
+  - Proof: deleting the probe record's heading must fail the pairing test, and restoring it must
+    return the test to green.
+
+- **P1.4-W2 The two slices' specialization records.**
+  - Why: the records and the prose that argues each are what the concept pages show; they can be
+    written only once P1.3 has created the slice concepts whose ends they name.
+  - Change:
+    - Records for the folds, each with its heading in the `to` concept's document: graph fold to DAG
+      fold (acyclicity: removes cycle detection and the visiting state), and DAG fold to tree fold
+      (unique ancestry: removes the memo). The implementations are `CheckedFold` on the graph end,
+      `DagFold` on the DAG end and `TreeFold` on the tree end, named by `typeof`. A tree-fold to
+      binary-tree-fold record is written only if a dedicated binary-tree fold implementation exists;
+      none does today, so it is not written and this item records why.
+    - Records for monotone boundary search, each with its heading in the `to` concept's document:
+      first-true over a monotone predicate to a lower bound over a sorted array, and first-true over
+      a monotone predicate to an answer search over an integer range with a feasibility test, whose
+      proof obligation is that feasibility is monotone. The implementations are the library types
+      that realize each end (`MonotonePredicateSearch`, `BinarySearch` and the computed-feasibility
+      search beside it), named by `typeof` from the code.
+    - Every end is a concept of the slice. Where the slice has modelled an end as a variation rather
+      than a concept, W2 adds its concept in `Learning/Concepts/` - a sealed `Concept` in the
+      variation's family with a Markdown document beside it and no variations of its own - and
+      records the choice in "L12 loop decisions". The problems stay grouped under P1.3's variations;
+      the record links the general concept to the specialization concept.
+    - Each record's document carries the eight aspects of §21.4 as subsections: the guarantee added,
+      the state and operations removed, the proof obligation, what fails when the guarantee is false,
+      the complexity changed, the kind of specialization, how each property is realized, and the
+      abstractions eliminated.
+    - `FoldTierBenchmarks` and `SkewedFoldTierBenchmarks` are the fold records' evidence; each
+      monotone record's evidence is the existing benchmark class that compares its implementations,
+      named by `typeof` after it is found in the Benchmarks project.
+    - Applicable problems are not written down: they are derived from the problems whose strategies
+      use the `to` side.
+  - Territory: `DSAExperimentation.Learning/**`, `DSAExperimentation.Learning.Tests/**`, this item.
+  - Done when:
+    - the records above exist, each with its heading in its `to` concept's document;
+    - the pairing test over the learning project's real concepts passes, both ways;
     - each piece of evidence names an existing class;
     - gate PASS; lint clean.
   - Must not:
     - write a record for an implementation the repository lacks (that is a Proposed relationship);
     - claim a complexity change that the implementations do not show;
-    - link evidence that does not exist.
-  - Proof: deleting a record's heading must fail the pairing test.
+    - link evidence that does not exist;
+    - write the applicable problems down by hand.
+  - Proof: deleting a real record's heading must fail the pairing test, and restoring it must return
+    the test to green.
 
 - **P1.5 Generated concept pages.**
   - Change: `dotnet run --project DSAExperimentation.Learning -- pages` writes
@@ -2721,6 +2791,17 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-03 — P1.1 leaves `README.md`'s layout table alone: it is outside the item's territory, and
   the two Learning rows are due with the first command the project gains. The phase-1 audit corrects
   records in place and adds them there.
+- 2026-12-03 — P1.4 is split into P1.4-W1 (the `SpecializationRecord` model, the heading rule in
+  `ConceptDocuments`, discovery in `ConceptSet` and a pairing check proved over probe concepts) and
+  P1.4-W2 (the two slices' records with their prose): W1 needs only P1.1's concepts, while W2 needs
+  the slice concepts P1.3 creates, which do not exist until P1.3 lands, so the split keeps the model
+  off P1.3's critical path and gives each half its own mutation proof. (w3; P1.2 and P1.3 were
+  claimed by other workers.)
+- 2026-12-03 — P1.4-W2's record ends are concepts, as P1.4's "the `to` concept's `.md`" requires:
+  where a slice models a specialization as a `Variation`, W2 adds the specialization's concept (a
+  sealed `Concept` with a document and no variations) rather than making a variation a record end,
+  because a variation is a named axis on one concept while a record's two ends are concepts and its
+  prose sits in the `to` concept's document.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
