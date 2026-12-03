@@ -590,12 +590,21 @@ Rules for every item:
       - Fresh Donuts case 56 (batch size 5, ten groups of 10^9, valid) is a correctness defect. The
         all-permutations strategy's `CountHappy` sums into an `int`, which wraps after three groups,
         so it answers 3 where 10 is right and recorded.
-    - **P0.1-W4a, Ugly Number III's result guarantee (authorized).** Extend `UglyNumberIIIPromise`
+    - **P0.1-W4a, Ugly Number III's result guarantee — DONE**. Extend `UglyNumberIIIPromise`
       with the guarantee, checked from the inputs: the count of ugly numbers up to 2·10^9 must reach
       n. Compute it without overflow. The promise's test pins cases 12 and 124 beside the eight
       W1 found. The recorded outputs are not corrected: the true answers lie outside the guarantee
       and outside LeetCode's `int` return. Stop and report if the guarantee drops other catalog
       cases.
+      - Outcome: `IsKeptBy` checks the statement's "It is guaranteed that the result will be in range
+        [1, 2 * 10^9]" after the product bound, by counting the ugly numbers at or below 2 * 10^9
+        with the problem's own inclusion-exclusion rule (`MultiplesOfThreeFactors`) in `long`, and
+        keeping the input when that count reaches n. The rule's pairwise and three-way LCMs stay
+        inside `long` under the product bound, and its three terms of up to 2 * 10^9 sum past `int`.
+        The test pins cases 12 and 124 beside W1's eight; the guarantee drops no other catalog case
+        (its test reads all 131), and no recorded output, strategy or reach changes. The true
+        answers 2,207,652,973 and 4,125,000,000 stay recorded as the clamp 2,000,000,000, since both
+        lie outside the guarantee and outside LeetCode's `int` return.
     - **P0.1-W4b, Fresh Donuts' accumulator (authorized).** Make `CountHappy` exact for every valid
       input, by summing in `long` or keeping the sum modulo the batch size, and check the question's
       other strategies for the same wrap. Case 56 becomes a regression test. Its timed loop
