@@ -296,7 +296,9 @@ Rules for every item:
     250 ms in the Debug build the tests run, overflows the stack or throws; otherwise it gets none.
     Measure with a probe that runs one question per process (a stack overflow ends a process), each
     excluded case on a thread of 1 MB stack with a 2 s abandon deadline, judging every answer with
-    `CatalogJudge`. A strategy that answers an excluded case wrongly keeps the reach, and the commit
+    `CatalogJudge`. The harness is internal to its test projects, so the probe is a temporary test in
+    `DSAExperimentation.LeetCode.Solutions.Tests`, run with a filter and an environment variable naming
+    the question, one `dotnet test` per question; never widen the harness's visibility for it. A strategy that answers an excluded case wrongly keeps the reach, and the commit
     and this ledger name the case: that is a finding, never a reason to tighten a bound. When no
     strategy of a question needs its reach any more, the slowest one keeps it, so the generated
     comparison's workload does not change in this item, and the commit lists the question with its
@@ -335,6 +337,7 @@ Rules for every item:
     failure names the strategy, the case and the input.
   - Migration, measured: for the 36 questions, run each strategy on every case and compare each input
     before and after; a strategy that changed one carries the attribute, one that never did does not.
+    The probe is a temporary test in `DSAExperimentation.LeetCode.Solutions.Tests`, as P0.1's is.
   - Territory: `DSAExperimentation.LeetCode/LeetCodeQuestionAttribute.cs` and a new attribute file
     beside it; `DSAExperimentation.Benchmarks.Generators/CatalogBenchmarkGenerator.cs`,
     `CatalogBenchmarkWriter.cs`, `CatalogScriptWriter.cs`, `StrategyShape.cs`, `ScriptShape.cs`;
