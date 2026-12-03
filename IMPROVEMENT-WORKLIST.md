@@ -1463,8 +1463,8 @@ the graph, DAG and tree folds, and grow family by family afterwards.
 Seven items, a commit each, in this order, the graph contracts redesigned additively (§21.6 phase 2
 and the Graphs row of "L12 recorded objectives"): value vertices and context-bearing topologies,
 separate capabilities, explicit invariant assurance, the array-and-index witnesses and consumers
-moved one at a time, beside the contracts of today. P2.1 and P2.2 are specified here in phase 0's
-format; P2.3 to P2.7 are named with their scope and are specified by a later pass before each one
+moved one at a time, beside the contracts of today. P2.1 to P2.4 are specified here in phase 0's
+format; P2.5 to P2.7 are named with their scope and are specified by a later pass before each one
 starts. They start only after phase 1's audit is recorded and its findings reconciled with them;
 phase 1 finishing does not start phase 2.
 
@@ -1626,28 +1626,235 @@ against the commit before the phase, before its audit (§21.5, §21.6).
     compiling, showing the compile-time tier gate still selects the guard; and an existing arm run
     through the adapter must return what it returned before.
 
-- **P2.3 The vertex universe and dense identity.** (Not yet specified; runs after P2.2.) Today a
-  whole-graph algorithm takes an `IEnumerable<TNode>` the caller must get right —
-  `TopologicalSort`'s vertices, `BellmanFord`'s, `AllPairsShortestPaths`' and
-  `MinimumSpanningTree`'s — while `IGameGraph` already states the capability in Domain
-  (`PositionCount`, `PositionAt`, `IndexOf`) and `IStateSpace` in Data Structures (`StateCount`,
-  `StateAt`). The item adds enumeration as a capability of its own beside successors and the dense
-  bijection as the stronger guarantee than an associative map: a topology that numbers every vertex
-  `0..Count-1` answers `VertexAt` and `IndexOf`, so a visited set or a distance table can be an
-  array instead of a `HashSet`/`Dictionary` (`DenseDistanceMatrix` builds `Dictionary<TNode,int>`
-  today), while a topology only able to enumerate stays usable where no index is assumed. The visit
-  guard becomes selectable, `Grid` implements it for `GridCell`, and the four algorithms above take
-  the universe instead of a caller-supplied list.
-- **P2.4 The optional capabilities.** (Not yet specified; runs after P2.3.) Incoming edges, weighted
-  successors, binary child slots and the read-only/mutable split, each its own contract and never
-  implied by successors: predecessors where a topology can answer them (`RetrogradeAnalysis`,
-  `CountVisitedNodesInADirectedGraph`, `MinimumWeightedSubgraphWithTheRequiredPaths` all rebuild
-  them by hand today), a weighted-successor restatement of `IEdgeTopology` over the instance shape
-  with its projection to plain successors, `IChildSlots` (or its decided name) as the shared
-  binary-child representation §21.9 permits across binary trees, binary tries and heap arrays, and
-  mutation as a separate capability so a consumer that only reads never depends on a structure's
-  mutability (`IStateSpace`'s write-into-a-caller-buffer form is the existing precedent). The
-  shortest-path, spanning-tree and connectivity algorithms gain their instance overloads here.
+- **P2.3 The vertex universe and dense identity — SPECIFIED (2026-12-03; runs after P2.2).**
+  - Why: a whole-graph algorithm takes an `IEnumerable<TNode>` the caller must get right — every
+    vertex, not only the sources — and nothing checks it: `TopologicalSort.TrySort`,
+    `BellmanFord.TryComputeDistances`, `AllPairsShortestPaths.TryComputeDistances` and
+    `MinimumSpanningTree.Kruskal` each say so in their own parameter docs. The capability is stated
+    twice already, but neither statement is a graph capability: `IGameGraph`'s
+    `PositionCount`/`PositionAt`/`IndexOf` belong to a game in Domain, and `IStateSpace`'s
+    `StateCount`/`StateAt` beside `Graph/States/` belong to a state space that also writes
+    successors into a caller's buffer. P2.2 gave a topology a value and a successor capability;
+    nothing yet names every vertex the topology has, so a walk still discovers its vertex set by
+    walking, pays a `HashSet<TNode>` and one hash per node, and `AllPairsShortestPaths` builds
+    `DenseDistanceMatrix`'s `Dictionary<TNode,int>` to number a list it was handed. Two guarantees
+    are worth separating. Enumeration is what a whole-graph algorithm needs and cannot get wrong:
+    the topology names all its vertices. A dense bijection is stronger: an index is the vertex's own
+    identity, so a visited set or a distance table is an array and no vertex needs a map entry —
+    while a topology that can only enumerate stays usable by every algorithm that assumes no index.
+  - Change:
+    - `IVertices<TVertex>` and `IDenseVertices<TVertex> : IVertices<TVertex>` in
+      `DSAExperimentation/DataStructures/Graph/Contracts/Topologies/` (`IVertices.cs`,
+      `IDenseVertices.cs`), instance-shaped like P2.2's `ISuccessors` because a universe's count and
+      order are its witness's own context (a board's dimensions): `int Count { get; }` and
+      `TVertex VertexAt(int index)`, with `where TVertex : notnull`; `IDenseVertices` adds
+      `int IndexOf(TVertex vertex)`. The laws are on the contract: every index in `[0, Count)` names
+      one vertex; the enumeration reaches every vertex the topology has exactly once; `IndexOf` is
+      the inverse of `VertexAt` in both directions — `VertexAt(IndexOf(v))` is `v` and
+      `IndexOf(VertexAt(i)) == i`. `IndexOf` of a vertex outside the universe is the caller's
+      precondition, as `IGameGraph.IndexOf` already is.
+    - `DenseVisitGuard<TVertex, TVertices>` in `Algorithms/Walking/`, an internal `readonly struct`
+      implementing `IVisitGuard<TVertex>` over a `bool[]` sized `TVertices.Count`,
+      `where TVertices : struct, IDenseVertices<TVertex>`: `ShouldVisit` reads and sets the vertex's
+      own slot. Its constructor stays internal, as `TrackedVisitGuard`'s is. P2.2 has already
+      relaxed the engine internals — `IVisitGuard` among them — from `class` to `notnull` so the
+      value-vertex path compiles; if any internal this item needs still constrains `class`, relaxing
+      that internal's constraint is part of the item, since it changes no public signature. The
+      guard stays chosen by the compiler and never named by a caller: the existing overloads keep
+      `TrackedVisitGuard`, the new universe overloads choose `DenseVisitGuard`, so an unguarded
+      graph reduce stays unrepresentable (the invariant `Reduce`'s own comment states).
+    - `Reduce.Graph` and `Reduce.GraphFromAll` gain the full form and the natural-order convenience
+      with one type parameter and one value more than P2.2 adds — the universe: `(TSuccessors
+      successors, TVertices vertices, TVertex root)` and `(TSuccessors successors, TVertices vertices,
+      IEnumerable<TVertex> roots)`, `where TVertices : struct, IDenseVertices<TVertex>`, and no null
+      root. The cost is the phase measurement pass's to judge.
+    - `GridVertices` in `Graph/Grids/`, a `readonly struct` holding a `Grid` and implementing
+      `IDenseVertices<GridCell>`, beside P2.2's `GridSuccessors`: the universe is the board's open
+      cells in row-major order, `Count` their number, and `VertexAt`/`IndexOf` read two tables
+      `Grid` builds on first use and caches the way it caches its `GridNode`s (each cell's rank,
+      `-1` when blocked, and the cell at each rank), so neither call scans. A blocked cell is not a
+      vertex of the board's graph — `GridChildren` and `GridSuccessors` give it no edge and
+      `PassableNodes` never yields it — so a whole-board algorithm sees the open subgraph's vertex
+      set, not the rectangle's.
+    - The four algorithms gain a universe overload each beside their `IEnumerable` one, which stays
+      unchanged: `TopologicalSort.TrySort`, `BellmanFord.TryComputeDistances` and
+      `MinimumSpanningTree.Kruskal` take any `IVertices` and enumerate it into the same body, since
+      none assumes an index; `AllPairsShortestPaths.TryComputeDistances` takes `IDenseVertices` and
+      sizes and keys its matrix by `IndexOf` and `VertexAt`, so its dense path builds no vertex
+      dictionary — `DenseDistanceMatrix` grows a universe form of its seeding and its reading beside
+      the dictionary one, and `Refine` is shared. Only the full form and the natural-order or
+      default convenience are added for each entry point, P2.2's rule for entry points. Each keeps
+      its existing static topology parameters; P2.4 moves the bodies onto the instance shape, and
+      these overloads and the `IEnumerable` ones then delegate through P2.2's `Static…Successors`
+      adapters, so no algorithm keeps two bodies.
+  - Territory: `Graph/Contracts/Topologies/` for the two contract files,
+    `Algorithms/Walking/` for `DenseVisitGuard.cs` and, if P2.2 left one at `class`, the constraint
+    of the internal it implements, `Algorithms/Reducing/Reduce.cs` for the new overloads,
+    `Graph/Grids/Grid.cs` and `Graph/Grids/GridVertices.cs`, the four algorithm files
+    (`TopologicalSort/`, `ShortestPaths/BellmanFord.cs`, `ShortestPaths/AllPairsShortestPaths.cs`,
+    `ShortestPaths/DenseDistanceMatrix.cs`, `MinimumSpanningTrees/`),
+    `DSAExperimentation.Tests/DataStructures/Graph/**` and `DSAExperimentation.Tests/Algorithms/**`
+    for the new tests and fixtures, §3.2's contract list, §13.3's rows for
+    `Graph/Contracts/Topologies/`, `Graph/Grids/`, `Walking/`, `Reducing/`, `TopologicalSort/`,
+    `ShortestPaths/` and `MinimumSpanningTrees/`, §13.7's paragraph on the index identity, §21.6 if
+    a detail changes, this item.
+  - Done when:
+    - the two contracts, `DenseVisitGuard`, `GridVertices` and the four universe overloads exist,
+      and every existing overload keeps its signature and its behavior;
+    - a contract test holds `GridVertices` to its laws on a fixture board with blocked cells: each
+      index names one open cell, each open cell is reached exactly once, `IndexOf` inverts
+      `VertexAt` both ways, and no blocked cell appears;
+    - a walk of the board's open cells through `Reduce.Graph`'s universe overload visits the same
+      cells in the same order, to the same state, as the same walk through P2.2's list form; a
+      test-only vertex whose `GetHashCode` throws walks it without throwing, so no hash set is
+      involved, and a counting universe shows one `IndexOf` per `ShouldVisit` and none elsewhere in
+      the guard;
+    - each universe overload answers exactly what its `IEnumerable` overload answers on the same
+      fixtures, `TopologicalSort`'s `false` on a cycle and `BellmanFord`'s `false` on a reachable
+      negative cycle included;
+    - `AllPairsShortestPaths`' dense overload answers the same distances as its list overload and
+      builds no vertex-to-index map;
+    - gate PASS; lint clean.
+  - Must not:
+    - remove, rename or re-constrain an existing public type, contract, witness or overload, or
+      change an existing call site: every solution and all 1,105 generated catalog classes compile
+      unchanged;
+    - put an index requirement on `IVertices`, or a law on `IDenseVertices` beyond the bijection: a
+      topology only able to enumerate stays usable where no index is assumed;
+    - expose a visit guard or add a public parameter that selects one: the compiler keeps choosing
+      between two graph-safe guards and never an unguarded one;
+    - restate `Domain`'s `IGameGraph` or `Graph/States/`' `IStateSpace` on the new shape, or touch
+      either: that belongs to the consumer item that needs one (P2.7);
+    - move a consumer (`BreadthFirstDistances`, a grid search, a state graph) onto the universe, or
+      change a solution, a benchmark, the catalog or the harness;
+    - branch on `typeof(TVertex)` or on which universe a type argument is, or box a vertex, a
+      universe or a children view;
+    - claim a cost no benchmark measured: the guard's and the universe's time is the phase
+      measurement pass's to judge.
+  - Proof: give a blocked cell a rank in `GridVertices` and the law test must fail; remove
+    `IDenseVertices` from `GridVertices` and the dense-guard overload must stop compiling, showing
+    the compile-time gate selects the array store; a vertex whose `GetHashCode` throws walks the
+    dense overload without throwing; an existing arm run through a universe overload returns what
+    its list overload returned.
+
+- **P2.4 The optional capabilities — SPECIFIED (2026-12-03; runs after P2.3).**
+  - Why: P2.2's successor capability is the one every walk, fold and reduce needs, and P2.3 gave the
+    vertex set. Four further capabilities are each a promise a topology may or may not keep, and
+    each is asked for today by code that has no contract to call:
+    - **incoming edges.** `RetrogradeAnalysis` lays out every game's predecessor runs in two flat
+      arrays before it can work back; LC 2203's `RequiredPathsGraph` builds its whole graph twice,
+      once inverted; LC 2876's `FunctionalGraph` keeps the raw edge array beside its nodes because
+      its reverse walk reads it. `Graph/Contracts` states nothing about the edges into a vertex, so
+      each consumer rebuilds them.
+    - **weighted successors.** `IEdgeTopology` is static-only, so an algorithm needing an edge's
+      weight and a topology that carries context cannot meet through the instance shape
+      `ISuccessors` now has.
+    - **binary child slots.** `BinaryTreeChildren` compacts a missing `Left` away, which §13.9's
+      in-order discussion says loses the slot identity an in-order walk needs; the binary trie's
+      `BinarySlots` keeps the same two slots by digit; and a heap array's two children are the same
+      relation at `2i+1` and `2i+2`. §21.9 permits one shared representation where the laws are
+      shared, and none exists.
+    - **the read/mutate split.** `BinaryTreeNode`'s public `Left`/`Right` setters and
+      `RootedTreeNode.Children` offer mutation on the surface a reader uses, so a consumer that only
+      reads cannot say it does not depend on a structure's mutability. A write-shaped member can sit
+      in a contract without the structure being mutable — `IStateSpace`'s write-into-a-caller-buffer
+      form is the existing precedent — but no contract yet separates reading a child from setting
+      one.
+  - Change:
+    - `IPredecessors<TVertex, TParents>` in `Contracts/Topologies/`: `TParents
+      Predecessors(TVertex vertex)`, `where TVertex : notnull` and `where TParents : struct,
+      IChildren<TVertex>`, instance-shaped like `ISuccessors`. It promises that the view holds
+      exactly the vertices whose successors include `vertex` — a law tested against the forward
+      relation, not a second list kept in step. `ReversedSuccessors<TVertex, TSuccessors,
+      TChildren, TVertices>` in the same folder is its witness: built once from a forward
+      `ISuccessors` value and a dense `IDenseVertices`, with each vertex's predecessors laid out off
+      `IndexOf` and returned as a `ListChildren`.
+    - `IWeightedSuccessors<TVertex, TEdges, TEdgeData>` in `Contracts/Topologies/`: one instance
+      member, `TEdges Successors(TVertex vertex)`, with `where TEdges : struct, IEdges<TVertex,
+      TEdgeData>` — the instance restatement of `IEdgeTopology` beside it.
+      `WeightedSuccessorsAsSuccessors<TVertex, TWeighted, TEdges, TEdgeData>`, in the same folder,
+      is its projection to plain successors, an `ISuccessors<TVertex, EdgeTargets<TVertex,
+      TEdgeData, TEdges>>` that keeps each target and drops its data through the existing
+      `EdgeTargets`. `StaticWeightedSuccessors<TTopology, TVertex, TEdges, TEdgeData>` is the
+      adapter by which every existing weighted witness reaches the instance shape, as P2.2's
+      `Static…Successors` adapters do for `IGraphTopology`. No tier refinement of the weighted
+      capability is added until an algorithm requires one.
+    - `IChildSlots<TVertex>` in `Contracts/Topologies/`: `TVertex? ChildIn(int slot)`, with
+      `where TVertex : notnull`; slot 0 and slot 1 are the two positions and a missing child is
+      null, so positional identity survives where `BinaryTreeChildren`'s compaction loses it.
+      `IMutableChildSlots<TVertex> : IChildSlots<TVertex>` adds `void SetChildIn(int slot, TVertex?
+      child)` — mutation is its own promise, so a reader constrained on `IChildSlots` never depends
+      on a structure being writable. `BinaryTreeSlots<TValue>`, in `Graph/Dags/Trees/` after P2.1,
+      is a readonly view over `BinaryTreeNode<TValue>` implementing both, reading and writing
+      `Left`/`Right`. `BinaryTrieSlots<TNode>`, in `Graph/Dags/Trees/Tries/`, is a readonly view
+      over an `ITrieNode<TNode, BinarySlots<TNode>>` implementing only the read contract, since a
+      trie's child is made through the store's `GetOrAddChildFor`, not set in a slot.
+      `ChildSlotsChildren<TVertex, TSlots>` is the compacting `IChildren<TVertex>` view over slots —
+      slot 0 before slot 1, absent slots skipped — so the n-ary engines consume a slots witness
+      through the one bridge. The heap array's slots are P2.6's, where `HeapArray` becomes a tree
+      witness and carries the mutable view's second implementation; the two class witnesses here are
+      `IChildSlots`' two implementations, and `IMutableChildSlots` names the writer's capability a
+      builder requires, which §21.9 permits before its second implementation.
+    - The shortest-path, spanning-tree and connectivity algorithms gain their instance overloads:
+      `ShortestPath.Dijkstra` and `AStar`, `BellmanFord.TryComputeDistances`,
+      `AllPairsShortestPaths.TryComputeDistances` and `MinimumSpanningTree.Kruskal` take the
+      weighted-successor value (and, where the list was their vertex set, the universe);
+      `ConnectedComponents.Count` and `ReduceEach`, `StronglyConnectedComponents.Tarjan` and
+      `BridgesAndArticulationPoints.Find` take the successor value and the universe. Each body moves
+      onto the instance shape in the same commit, and the existing overloads — P2.3's universe ones
+      included — delegate through P2.2's `Static…Successors` adapters and the new
+      `StaticWeightedSuccessors`, so no algorithm keeps two bodies. Only the full form and the
+      natural-order or default convenience are added per entry point.
+  - Territory: `Graph/Contracts/Topologies/**` for the new contracts, the projection and the
+    reversed and static adapters; `Graph/Dags/Trees/BinaryTreeSlots.cs` and
+    `Graph/Dags/Trees/Tries/BinaryTrieSlots.cs`; `Algorithms/ShortestPaths/**`,
+    `Algorithms/MinimumSpanningTrees/` and `Algorithms/Connectivity/**` for the instance overloads;
+    `DSAExperimentation.Tests/DataStructures/Graph/**` and `DSAExperimentation.Tests/Algorithms/**`
+    for the new tests and fixtures; §3.2's contract list and tiers diagram, §13.3's rows for
+    `Graph/Contracts/Topologies/`, `Graph/Dags/Trees/`, `Graph/Dags/Trees/Tries/`, `ShortestPaths/`,
+    `MinimumSpanningTrees/` and `Connectivity/`, §13.9's paragraph on the slots, §13.7 if the
+    mutability paragraph needs it, §21.6 if a detail changes, this item.
+  - Done when:
+    - the contracts, the projection, the two adapters, the two views and the compacting view exist,
+      and the instance overloads exist for every algorithm listed;
+    - `ReversedSuccessors` answers its law on a fixture: every vertex's predecessor view holds
+      exactly the vertices whose forward successors include it, and reversing the reverse restores
+      the forward relation as a set;
+    - the projection over a weighted fixture gives the same targets in the same order as the
+      weighted edges, and the static adapter over an existing weighted witness (such as
+      `WeightedAdjacencyTopology`) gives the same edges as the witness;
+    - the tree and trie slot views answer the same slot identity: a right-only node's child is at
+      slot 1 and its compacted view puts it at position 0, matching `BinaryTreeChildren`'s order on
+      the tree fixture; a write through `IMutableChildSlots` reads back through `IChildSlots`, and a
+      reader constrained on `IChildSlots` takes the trie's read-only view;
+    - each instance overload answers exactly what its existing overload answers on the fixtures:
+      Dijkstra's distances, BellmanFord's distances and its `false` on a reachable negative cycle,
+      AllPairs' pairs and its negative-cycle `false`, Kruskal's forest, the connected components'
+      count and partition, Tarjan's partition, and the bridges and articulation points;
+    - no algorithm keeps two bodies: the existing and P2.3 overloads delegate through the static
+      adapters;
+    - gate PASS; lint clean.
+  - Must not:
+    - remove, rename or re-constrain an existing public type, contract, witness or overload, or
+      change an existing call site; do not remove `BinaryTreeNode`'s setters or
+      `RootedTreeNode.Children`, or change any existing type's mutability — D15 and every removal
+      belong to P2.5 and, when a public member would go, to the owner queue;
+    - make one capability imply another: no member of `ISuccessors` may be a predecessor, a weight
+      or a slot;
+    - move a solution's consumer onto the new contracts (`RetrogradeAnalysis`, LC 2203, LC 2876 stay
+      as the recorded evidence of need), or move `HeapArray`: the first is P2.7's and the second
+      P2.6's;
+    - add a tier refinement of a weighted or slots capability no algorithm requires;
+    - duplicate an algorithm body, branch on `typeof(TVertex)` or `IsValueType`, or box a vertex, a
+      successor view, a slots view or a children view;
+    - claim a cost no benchmark measured: every A/B row is the phase measurement pass's to judge.
+  - Proof: make `ReversedSuccessors` keep each vertex among its own predecessors and the law test
+    must fail; make the projection read the inverted relation and the projection test must fail;
+    make `ChildSlotsChildren` list slot 1 before slot 0 and the compaction test must fail; remove
+    `IMutableChildSlots` from `BinaryTreeSlots` and a writer constrained on it must stop compiling,
+    and declare `BinaryTrieSlots` as `IMutableChildSlots` and it must fail to compile for want of
+    the member, showing the read and write surfaces are separate; an existing arm run through an
+    instance overload returns what its old overload returned.
 - **P2.5 Explicit invariant assurance.** (Not yet specified; runs after P2.4.) How
   `IDagSuccessors`/`ITreeSuccessors` keep the promise they declare: a construction that cannot
   break it, or a contract suite over what each caller builds, decided per witness and recorded
@@ -1879,6 +2086,52 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the owner queue: invariant assurance may need `BinaryTreeNode`'s public setters or
   `RootedTreeNode.Children` to stop being freely mutable, and retiring a public member is the
   owner's to decide.
+- 2026-12-03 — P2.3 splits enumeration from the dense bijection into `IVertices` and
+  `IDenseVertices`, because the item states two guarantees: three of the four algorithms need only
+  every vertex, and only `AllPairsShortestPaths` and the dense visit guard need a vertex's own
+  index, so neither contract is wider than its consumers.
+- 2026-12-03 — the universe contract is instance-shaped like P2.2's `ISuccessors`, not a static
+  abstract member: a universe's count and order are its witness's context (a board's dimensions),
+  and a struct type argument keeps `Count`/`VertexAt`/`IndexOf` direct.
+- 2026-12-03 — `GridVertices` is a readonly struct witness holding its `Grid`, not `Grid`
+  implementing `IDenseVertices` itself: every capability witness is a struct (§2's static
+  dispatch), and a class type argument would make each algorithm's instantiation shared generic
+  code the JIT cannot inline.
+- 2026-12-03 — the grid's universe is its open cells in row-major order, ranked by two tables
+  `Grid` caches as it caches its nodes, not every cell of the rectangle: a blocked cell is not a
+  vertex of the board's graph, so a whole-board algorithm must see the open subgraph's vertex set.
+- 2026-12-03 — the dense visit guard is chosen by the compiler from the universe capability and is
+  never a caller-visible parameter: `Reduce`'s existing overloads keep `TrackedVisitGuard` and the
+  new universe overloads choose `DenseVisitGuard`, so an unguarded graph reduce stays
+  unrepresentable.
+- 2026-12-03 — `TopologicalSort`, `BellmanFord` and `MinimumSpanningTree` keep their bodies and
+  their `IEnumerable` overloads unchanged, the universe overload enumerating into them;
+  `AllPairsShortestPaths` gains a universe form of `DenseDistanceMatrix`'s seeding and reading so its
+  dense path builds no vertex-to-index map, the old path's dictionary and behavior staying as they
+  are.
+- 2026-12-03 — P2.3's contracts each have one real witness, `GridVertices`, which §21.9 permits
+  because an algorithm requires the capability; the four algorithms are the consumers and P2.6's
+  array-and-index witnesses are the second implementations.
+- 2026-12-03 — P2.4 keeps the name `IChildSlots` the item allowed to be decided, with
+  `IMutableChildSlots` as its write refinement: the read contract is what every walk and fold
+  constrains on, so a reader never depends on a structure being writable, and D15's removal
+  question stays P2.5's.
+- 2026-12-03 — `BinaryTrieSlots` implements only the read contract, because a trie's child is made
+  through its store's `GetOrAddChildFor` rather than set in a slot; the heap array's mutable view,
+  where `HeapArray` has `Set`, is P2.6's second implementation of `IMutableChildSlots`.
+- 2026-12-03 — P2.4's predecessor contract is witnessed by `ReversedSuccessors`, built once from a
+  successor value and a dense universe, and its law is stated against the forward relation; the
+  three consumers that rebuild predecessors today stay as the recorded evidence, since moving a
+  consumer is P2.7's.
+- 2026-12-03 — `IWeightedSuccessors` gets no tier refinement (`IDagWeightedSuccessors`,
+  `ITreeWeightedSuccessors`) and `StaticWeightedSuccessors` carries every existing weighted witness
+  onto the instance shape, since no algorithm listed requires a weighted tier promise (§21.9).
+- 2026-12-03 — P2.4 moves each listed algorithm's body onto the instance shape and lets the
+  existing and P2.3 overloads delegate through P2.2's `Static…Successors` adapters and the new
+  `StaticWeightedSuccessors`, so no algorithm keeps two bodies.
+- 2026-12-03 — this pass specifies P2.3 and P2.4 and no further: P2.5 depends on P2.4's read/write
+  contracts to resolve D15, and P2.6 and P2.7 on the witnesses it adds, so each is specified before
+  it starts, as the phase's own text provides.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
