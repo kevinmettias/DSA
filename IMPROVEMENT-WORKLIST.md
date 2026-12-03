@@ -320,6 +320,10 @@ Rules for every item:
 - **Gate**: `dotnet-gate -repo F:/repos/DSA -paths <file> [-replacements <json>] -logs F:/build/<item>/gate`
   (`~/.claude/tools/dotnet-gate`): HEAD plus exactly the change, every test project, PASS. In place
   when the tree holds only the change, else a temporary git worktree; re-gate after any edit.
+  **Since 2026-12-03 (owner):** an item builds and runs the tests its change touches, and runs the
+  full gate itself only when the change is broad enough (the harness, the generator, many files)
+  that moving on without it would be uncomfortable. The loop's lander gates the whole repository
+  after every landing, and reverts a landing that fails.
 - **Lint**: every C# phase of code-standards over the folders the item changed, kept to changed lines:
   `nomos-check-sweep -exe <cs>/check.exe -cwd <cs> -phase <cs>/gates/phases/csharp/<phase>.json
   -target F:/repos/DSA/<folder> -flag --include-tests -flag --advisory -list-findings` for each phase
@@ -333,7 +337,12 @@ Rules for every item:
 - **Measure** by §21.5 whenever an item changes timed code: `bdn-ab` over git worktrees under
   `F:/build`, always with `-lock F:/build/bdn-ab.lock` (its default lock sits beside the before
   worktree, so sessions would not see each other's runs), two passes and an A/A; a difference inside
-  the A/A's variability is inconclusive. Remove the worktrees afterwards.
+  the A/A's variability is inconclusive. Remove the worktrees afterwards. **Since 2026-12-03
+  (owner):** no measurement while an area is still being refactored. An item that changes timed code
+  adds its benchmark classes to its phase's "measurement pending" list in this ledger. One
+  measurement pass at the phase's end, before its audit, measures them together, two passes and an
+  A/A, against the commit before the phase. A performance claim still needs that evidence (§21.5);
+  only its timing moves.
 - **Scratch** goes under `F:/build/<item>/` and is deleted when the item lands. A probe written to
   measure something is never committed. The harness is internal to its test projects, so a probe
   is a temporary test in `DSAExperimentation.LeetCode.Solutions.Tests`, run with `dotnet test
@@ -1074,6 +1083,12 @@ phase 0's format. Each pass commits and leaves the tree clean.
 - Phases proceed in §21.6's order, each opened by the loop's audit of the one before.
 - The owner reviews periodically and stops the loop with its STOP file.
 - Pushing stays the owner's: the loop's processes run with the push URL disabled.
+- Testing and measurement, owner 2026-12-03: tests run for correctness as items go, scoped to what
+  a change touches, and every landing is gated in full. Benchmarks come at each phase's end, in one
+  measurement pass, never as intermediate measurements while refactoring.
+
+Measurement pending (phase 0): none recorded yet. Classes changed earlier in the phase were measured
+when they landed.
 
 ### L12 owner queue
 
