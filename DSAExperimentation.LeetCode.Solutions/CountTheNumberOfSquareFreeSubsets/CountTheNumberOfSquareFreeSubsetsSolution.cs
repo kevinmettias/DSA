@@ -19,102 +19,38 @@ namespace DSAExperimentation.LeetCode.Solutions.CountTheNumberOfSquareFreeSubset
 internal static class CountTheNumberOfSquareFreeSubsetsSolution
 {
     private const int MaxValue = 30;
+
+    // The most element positions an unsigned 64-bit mask can address: 1UL << 63 is the
+    // last positive bound, and the subset space past it cannot be represented at all.
+    private const int LargestMaskableElementCount = 63;
+
     private static readonly int[] Primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29];
     private static readonly int[] PrimeMask = BuildPrimeMasks();
 
     // Textbook baseline: enumerates every one of the 2^n subsets directly, tracking the
     // running prime mask and bailing out the moment two chosen values share a prime -
-    // the O(2^n * n) arm the bitmask DP has to beat.
+    // the O(2^n * n) arm the bitmask DP has to beat. Its enumeration is an unsigned
+    // 64-bit mask, so it covers every length up to 63 and refuses past that; the
+    // question allows 1,000 elements. Within that domain the prime mask stays under
+    // 2^10 and the running count under 2^63, which fit an int and a long.
     public static long CountByBruteForce(int[] nums)
     {
-        var n = nums.Length;
+        var bound = SubsetMaskBound(nums.Length);
+
+        // The masks are threaded in rather than read as hidden state by the predicate;
+        // rebuilding the 30-value table costs nothing beside the 2^n subsets it serves.
+        var primeMasks = BuildPrimeMasks();
         var count = 0L;
 
-        for (var subset = 1; subset < (1 << n); subset++)
+        for (var subset = 1UL; subset < bound; subset++)
         {
-            if (IsSquareFreeSubset(nums, subset))
+            if (IsSquareFreeSubset(nums, subset, primeMasks))
             {
                 count++;
             }
         }
 
         return count % LeetCodeModulus.Value;
-    }
-
-    private static bool IsSquareFreeSubset(int[] nums, int subset)
-    {
-        var mask = 0;
-
-        for (var i = 0; i < nums.Length; i++)
-        {
-            if ((subset & (1 << i)) == 0)
-            {
-                continue;
-            }
-
-            var primeMask = PrimeMask[nums[i]];
-
-            if (primeMask < 0 || (mask & primeMask) != 0)
-            {
-                return false;
-            }
-
-            mask |= primeMask;
-        }
-
-        return true;
-    }
-
-    // Groups nums by value first (order inside a subset never matters for the
-    // product), then Memoizer walks the distinct square-free values 2..30 once,
-    // deciding include/exclude per value and threading the accumulated prime mask
-    // through as memoized state - a value already excluded whenever it collides with
-    // the mask so far. Every occurrence of 1 is folded in afterward as a free
-    // multiplier (2^ones), since 1 never changes squarefree-ness either way.
-    public static long CountByBitmaskMemo(int[] nums)
-    {
-        var frequency = TallyFrequencies(nums);
-        var squareFreeValues = SquareFreeValuesIn(frequency);
-
-        var totalWithEmpty = Memoizer.Memoize<(int Index, int Mask), long>(
-            (0, 0),
-            new SubsetsFromRemainingValues(squareFreeValues, frequency));
-
-        var multiplier = ModularPower.Of(2, frequency[1], LeetCodeModulus.Value);
-        var withOnes = totalWithEmpty * multiplier % LeetCodeModulus.Value;
-
-        return (withOnes - 1 + LeetCodeModulus.Value) % LeetCodeModulus.Value;
-    }
-
-    // How many times each value in [0, MaxValue] occurs. Order inside a subset never
-    // matters for the product, so the occurrences collapse to a multiplicity here.
-    private static int[] TallyFrequencies(int[] nums)
-    {
-        var frequency = new int[MaxValue + 1];
-
-        foreach (var num in nums)
-        {
-            frequency[num]++;
-        }
-
-        return frequency;
-    }
-
-    // The distinct values above 1 that could join a square-free subset at all: present
-    // at least once, and not already carrying a squared prime factor of their own.
-    private static List<int> SquareFreeValuesIn(int[] frequency)
-    {
-        var values = new List<int>();
-
-        for (var value = 2; value <= MaxValue; value++)
-        {
-            if (frequency[value] > 0 && PrimeMask[value] >= 0)
-            {
-                values.Add(value);
-            }
-        }
-
-        return values;
     }
 
     private static int[] BuildPrimeMasks()
@@ -185,6 +121,99 @@ internal static class CountTheNumberOfSquareFreeSubsetsSolution
         }
 
         return (reduced, exponent);
+    }
+
+    private static bool IsSquareFreeSubset(int[] nums, ulong subset, int[] primeMasks)
+    {
+        var mask = 0;
+
+        for (var i = 0; i < nums.Length; i++)
+        {
+            if ((subset & (1UL << i)) == 0)
+            {
+                continue;
+            }
+
+            var primeMask = primeMasks[nums[i]];
+
+            if (primeMask < 0 || (mask & primeMask) != 0)
+            {
+                return false;
+            }
+
+            mask |= primeMask;
+        }
+
+        return true;
+    }
+
+    // The subset space's bound, and the strategy's declared domain: an unsigned 64-bit
+    // mask reaches element positions 0..62, so 1UL << 63 is the last bound that counts
+    // every subset rather than wrapping back to 1 (1L << 63 is negative and not a bound).
+    // Past 63 elements the subsets cannot be represented, and the strategy refuses.
+    internal static ulong SubsetMaskBound(int elementCount)
+    {
+        if (elementCount > LargestMaskableElementCount)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(elementCount),
+                elementCount,
+                "The subset enumeration's 64-bit mask reaches 63 elements at most.");
+        }
+
+        return 1UL << elementCount;
+    }
+
+    // Groups nums by value first (order inside a subset never matters for the
+    // product), then Memoizer walks the distinct square-free values 2..30 once,
+    // deciding include/exclude per value and threading the accumulated prime mask
+    // through as memoized state - a value already excluded whenever it collides with
+    // the mask so far. Every occurrence of 1 is folded in afterward as a free
+    // multiplier (2^ones), since 1 never changes squarefree-ness either way.
+    public static long CountByBitmaskMemo(int[] nums)
+    {
+        var frequency = TallyFrequencies(nums);
+        var squareFreeValues = SquareFreeValuesIn(frequency);
+
+        var totalWithEmpty = Memoizer.Memoize<(int Index, int Mask), long>(
+            (0, 0),
+            new SubsetsFromRemainingValues(squareFreeValues, frequency));
+
+        var multiplier = ModularPower.Of(2, frequency[1], LeetCodeModulus.Value);
+        var withOnes = totalWithEmpty * multiplier % LeetCodeModulus.Value;
+
+        return (withOnes - 1 + LeetCodeModulus.Value) % LeetCodeModulus.Value;
+    }
+
+    // How many times each value in [0, MaxValue] occurs. Order inside a subset never
+    // matters for the product, so the occurrences collapse to a multiplicity here.
+    private static int[] TallyFrequencies(int[] nums)
+    {
+        var frequency = new int[MaxValue + 1];
+
+        foreach (var num in nums)
+        {
+            frequency[num]++;
+        }
+
+        return frequency;
+    }
+
+    // The distinct values above 1 that could join a square-free subset at all: present
+    // at least once, and not already carrying a squared prime factor of their own.
+    private static List<int> SquareFreeValuesIn(int[] frequency)
+    {
+        var values = new List<int>();
+
+        for (var value = 2; value <= MaxValue; value++)
+        {
+            if (frequency[value] > 0 && PrimeMask[value] >= 0)
+            {
+                values.Add(value);
+            }
+        }
+
+        return values;
     }
 
     // The recurrence, as a named type: values are walked in one fixed order, and each

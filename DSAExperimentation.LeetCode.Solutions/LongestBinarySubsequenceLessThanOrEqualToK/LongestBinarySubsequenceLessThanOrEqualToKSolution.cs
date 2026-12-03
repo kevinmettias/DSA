@@ -19,21 +19,28 @@ internal static class LongestBinarySubsequenceLessThanOrEqualToKSolution
     // discipline IntegerReplacement's int-vs-long choice already documents.
     private const int MaxAffordablePower = 30;
 
+    // The most element positions an unsigned 64-bit mask can address: 1UL << 63 is the
+    // last positive bound, and the subset space past it cannot be represented at all.
+    private const int LargestMaskableElementCount = 63;
+
     // The textbook answer: every one of the 2^n subsequences, each read as a binary
     // number and checked against the bound. Deliberately written with nothing from
     // this repo - it is the arm the greedy scan below has to justify itself against.
     //
-    // Unchecked precondition: bits is short enough for its subset space to be walked
-    // at all (the mask is an int, so fewer than 31 characters). That is a property of
-    // the baseline's exhaustive character, not of the problem - the greedy strategy
-    // below carries no such bound.
+    // Its declared domain is the subset space a mask can walk at all: an unsigned
+    // 64-bit mask reaches 63 characters, and past that the strategy refuses. The
+    // question allows 1,000. Within the domain a selection's value stays under 2^63
+    // and so fits a long, and LeetCode's k stays within an int - a property of the
+    // baseline's exhaustive character, not of the problem; the greedy strategy below
+    // carries no such bound.
     public static int LongestSubsequenceBySubsetEnumeration(string bits, int maxValue)
     {
+        var bound = SubsetMaskBound(bits.Length);
         var best = 0;
 
         // The empty subsequence is worth 0 characters, which best already holds, so
         // enumeration can start at the first non-empty mask.
-        for (var mask = 1; mask < 1 << bits.Length; mask++)
+        for (var mask = 1UL; mask < bound; mask++)
         {
             var (value, length) = ValueAndLength(bits, mask);
 
@@ -50,14 +57,14 @@ internal static class LongestBinarySubsequenceLessThanOrEqualToKSolution
     // number. The value is a long because a 30-character selection already outruns
     // an int, and the comparison against the bound has to see the real magnitude
     // rather than a wrapped one.
-    private static (long Value, int Length) ValueAndLength(string bits, int mask)
+    private static (long Value, int Length) ValueAndLength(string bits, ulong mask)
     {
         long value = 0;
         var length = 0;
 
         for (var i = 0; i < bits.Length; i++)
         {
-            if ((mask & (1 << i)) == 0)
+            if ((mask & (1UL << i)) == 0)
             {
                 continue;
             }
@@ -67,6 +74,23 @@ internal static class LongestBinarySubsequenceLessThanOrEqualToKSolution
         }
 
         return (value, length);
+    }
+
+    // The subset space's bound, and the strategy's declared domain: an unsigned 64-bit
+    // mask reaches element positions 0..62, so 1UL << 63 is the last bound that counts
+    // every subset rather than wrapping back to 1 (1L << 63 is negative and not a bound).
+    // Past 63 elements the subsets cannot be represented, and the strategy refuses.
+    internal static ulong SubsetMaskBound(int elementCount)
+    {
+        if (elementCount > LargestMaskableElementCount)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(elementCount),
+                elementCount,
+                "The subset enumeration's 64-bit mask reaches 63 elements at most.");
+        }
+
+        return 1UL << elementCount;
     }
 
     // The O(n) answer, scanning right to left so each character's weight is known by

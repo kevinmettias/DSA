@@ -528,7 +528,9 @@ Rules for every item:
       - Done when: each promise's test drops exactly its measured cases and keeps one valid case;
         no recorded output and no strategy changes; gate PASS; lint clean.
       - Proof: weakening any promise's condition must fail its own test.
-    - **P0.1-W2, the subset-mask defect.** The subset brute forces of Closest Subsequence Sum
+    - **P0.1-W2, the subset-mask defect — DONE** (the commit that gives the five subset brute
+      forces unsigned 64-bit masks and enforces their 63-element domain; its hash is in the
+      implementation report). The subset brute forces of Closest Subsequence Sum
       (P0.1-F3), Count the Number of Square-Free Subsets, Find Polygon with the Largest Perimeter,
       Longest Binary Subsequence Less Than or Equal to K and Chalkboard XOR Game enumerate with
       `int` masks (`1 << n` and `1 << i`), which wrap at 32 elements.

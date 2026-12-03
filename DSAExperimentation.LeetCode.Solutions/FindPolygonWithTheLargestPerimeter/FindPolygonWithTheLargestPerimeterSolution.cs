@@ -14,17 +14,25 @@ namespace DSAExperimentation.LeetCode.Solutions.FindPolygonWithTheLargestPerimet
 [LeetCodeQuestion("find-polygon-with-the-largest-perimeter", LeetCodeAnswerOrder.AsWritten, Reach = typeof(FindPolygonWithTheLargestPerimeterReach))]
 internal static class FindPolygonWithTheLargestPerimeterSolution
 {
+    // The most element positions an unsigned 64-bit mask can address: 1UL << 63 is the
+    // last positive bound, and the subset space past it cannot be represented at all.
+    private const int LargestMaskableElementCount = 63;
+
     // Textbook baseline: try every subset of size >= 3 directly against the
     // problem's own definition (longest side < sum of the rest), tracking
     // the largest valid perimeter seen. Correct without any sorting insight
     // at all - O(2^n * n) - the same shape as
     // CountTheNumberOfGoodPartitionsSolution's brute-force arm, and the one
-    // the composed strategy below has to justify itself against.
+    // the composed strategy below has to justify itself against. Its enumeration is an
+    // unsigned 64-bit mask, so it covers every length up to 63 and refuses past that;
+    // the question allows 10^5 sides. Within that domain 63 sides of at most 10^9 keep
+    // every perimeter under 6.3*10^10, which fits a long.
     public static long LargestPerimeterByBruteForceSubsets(int[] nums)
     {
+        var bound = SubsetMaskBound(nums.Length);
         long best = LeetCodeAnswer.None;
 
-        for (var mask = 1; mask < (1 << nums.Length); mask++)
+        for (var mask = 1UL; mask < bound; mask++)
         {
             if (TryPerimeter(nums, mask, out var perimeter) && perimeter > best)
             {
@@ -35,7 +43,7 @@ internal static class FindPolygonWithTheLargestPerimeterSolution
         return best;
     }
 
-    private static bool TryPerimeter(int[] nums, int mask, out long perimeter)
+    private static bool TryPerimeter(int[] nums, ulong mask, out long perimeter)
     {
         perimeter = 0;
         var count = 0;
@@ -43,7 +51,7 @@ internal static class FindPolygonWithTheLargestPerimeterSolution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            if ((mask & (1 << i)) == 0)
+            if ((mask & (1UL << i)) == 0)
             {
                 continue;
             }
@@ -55,6 +63,23 @@ internal static class FindPolygonWithTheLargestPerimeterSolution
 
         return count >= EuclideanPolygons.FewestSides
             && EuclideanPolygons.CanClose(longest, perimeter - longest);
+    }
+
+    // The subset space's bound, and the strategy's declared domain: an unsigned 64-bit
+    // mask reaches element positions 0..62, so 1UL << 63 is the last bound that counts
+    // every subset rather than wrapping back to 1 (1L << 63 is negative and not a bound).
+    // Past 63 elements the subsets cannot be represented, and the strategy refuses.
+    internal static ulong SubsetMaskBound(int elementCount)
+    {
+        if (elementCount > LargestMaskableElementCount)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(elementCount),
+                elementCount,
+                "The subset enumeration's 64-bit mask reaches 63 elements at most.");
+        }
+
+        return 1UL << elementCount;
     }
 
     // Sort with this repo's own MergeSort over an ArrayIndexedSequence<int> -

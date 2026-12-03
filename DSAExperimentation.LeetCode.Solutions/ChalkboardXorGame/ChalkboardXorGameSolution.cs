@@ -12,10 +12,20 @@ namespace DSAExperimentation.LeetCode.Solutions.ChalkboardXorGame;
 // recursion keyed on the remaining-elements bitmask through this repo's own
 // Memoizer, and the O(n) closed form the recursion provably reduces to - the same
 // "recursion reduces to a closed form" pairing NimGameSolution already makes.
+//
+// The two recursions are subset enumerations, so their remaining-elements mask is an
+// unsigned 64-bit one: it covers up to 63 elements and they refuse past that, while
+// the question allows 1,000. Within that domain a board's xor stays under 2^16 (each
+// nums[i] is) and the mask under 2^63, which fit an int and a ulong. The closed form
+// enumerates nothing and carries no such bound.
 [LeetCodeQuestion("chalkboard-xor-game", LeetCodeAnswerOrder.AsWritten, Reach = typeof(ChalkboardXorGameReach))]
 internal static class ChalkboardXorGameSolution
 {
     private const int EvenCountModulus = 2;
+
+    // The most element positions an unsigned 64-bit mask can address: 1UL << 63 is the
+    // last positive bound, and the subset space past it cannot be represented at all.
+    private const int LargestMaskableElementCount = 63;
 
     // The textbook baseline: the same minimax recursion with no cache, so every
     // erase ORDER that reaches a given remaining subset re-explores it (O(n!) worst
@@ -26,10 +36,10 @@ internal static class ChalkboardXorGameSolution
 
     // The same recursion routed through this repo's own Memoizer, keyed on the
     // remaining-elements bitmask, so each of the O(2^n) subsets is evaluated once no
-    // matter how many erase orders reach it - the same int-bitmask memo state
+    // matter how many erase orders reach it - the same bitmask memo state
     // CanIWinSolution uses for its own used-numbers mask.
     public static bool CanAliceWinByMemoizedRecursion(int[] nums) =>
-        Memoizer.Memoize<int, bool>(FullMask(nums), new CurrentPlayerWinsFromSubset(nums));
+        Memoizer.Memoize<ulong, bool>(FullMask(nums), new CurrentPlayerWinsFromSubset(nums));
 
     // The closed form the recursion reduces to: the player to move wins iff the
     // board's xor is already 0, or an even number of elements is on it.
@@ -44,7 +54,24 @@ internal static class ChalkboardXorGameSolution
         return xor == 0 || nums.Length % EvenCountModulus == 0;
     }
 
-    private static bool CanCurrentPlayerWinUnmemoized(int mask, int[] nums)
+    // The subset space's bound, and the strategy's declared domain: an unsigned 64-bit
+    // mask reaches element positions 0..62, so 1UL << 63 is the last bound that counts
+    // every subset rather than wrapping back to 1 (1L << 63 is negative and not a bound).
+    // Past 63 elements the subsets cannot be represented, and the strategy refuses.
+    internal static ulong SubsetMaskBound(int elementCount)
+    {
+        if (elementCount > LargestMaskableElementCount)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(elementCount),
+                elementCount,
+                "The subset enumeration's 64-bit mask reaches 63 elements at most.");
+        }
+
+        return 1UL << elementCount;
+    }
+
+    private static bool CanCurrentPlayerWinUnmemoized(ulong mask, int[] nums)
     {
         if (XorOf(mask, nums) == 0)
         {
@@ -53,7 +80,7 @@ internal static class ChalkboardXorGameSolution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            var bit = 1 << i;
+            var bit = 1UL << i;
             if ((mask & bit) == 0)
             {
                 continue;
@@ -69,14 +96,14 @@ internal static class ChalkboardXorGameSolution
         return false;
     }
 
-    private static int FullMask(int[] nums) => (1 << nums.Length) - 1;
+    private static ulong FullMask(int[] nums) => SubsetMaskBound(nums.Length) - 1;
 
-    private static int XorOf(int mask, int[] nums)
+    private static int XorOf(ulong mask, int[] nums)
     {
         var result = 0;
         for (var i = 0; i < nums.Length; i++)
         {
-            if ((mask & (1 << i)) != 0)
+            if ((mask & (1UL << i)) != 0)
             {
                 result ^= nums[i];
             }
@@ -89,9 +116,9 @@ internal static class ChalkboardXorGameSolution
     // at a xor of 0 and otherwise wins as soon as some erase leaves the opponent a
     // position this same rule reports as lost. The board's numbers are the whole of
     // what the rule needs from its caller, so they are the constructor's only input.
-    private sealed class CurrentPlayerWinsFromSubset(int[] nums) : IRecurrence<int, bool>
+    private sealed class CurrentPlayerWinsFromSubset(int[] nums) : IRecurrence<ulong, bool>
     {
-        public bool Replay(int mask, IRecurrence<int, bool> rest)
+        public bool Replay(ulong mask, IRecurrence<ulong, bool> rest)
         {
             if (XorOf(mask, nums) == 0)
             {
@@ -100,7 +127,7 @@ internal static class ChalkboardXorGameSolution
 
             for (var i = 0; i < nums.Length; i++)
             {
-                var bit = 1 << i;
+                var bit = 1UL << i;
                 if ((mask & bit) == 0)
                 {
                     continue;

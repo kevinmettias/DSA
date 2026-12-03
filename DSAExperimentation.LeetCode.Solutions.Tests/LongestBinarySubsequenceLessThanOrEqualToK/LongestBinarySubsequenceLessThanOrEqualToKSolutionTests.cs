@@ -9,6 +9,17 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.LongestBinarySubsequenceLe
 // baseline's 2^n walk stays trivial.
 public sealed partial class LongestBinarySubsequenceLessThanOrEqualToKSolutionTests
 {
+    // The widths at and past an int mask's wrap, and the last width an unsigned 64-bit
+    // mask counts, each with the subset count it must give (P0.1-W2's regression).
+    public static TheoryData<int, ulong> BoundCases =>
+        new()
+        {
+            { 31, 2_147_483_648UL },
+            { 32, 4_294_967_296UL },
+            { 33, 8_589_934_592UL },
+            { 63, 9_223_372_036_854_775_808UL },
+        };
+
     public static TheoryData<string, int, int> Cases =>
         new()
         {
@@ -52,4 +63,23 @@ public sealed partial class LongestBinarySubsequenceLessThanOrEqualToKSolutionTe
 
         Assert.Equal(expected, actual);
     }
+
+    // Regression for the int mask's wrap at 31 and 32 characters: the unsigned 64-bit
+    // bound is a real subset count through 63 characters.
+    [Theory]
+    [MemberData(nameof(BoundCases))]
+    public void SubsetMaskBound_WidthsAtAndPastAnIntMask_CountsEverySubset(int elementCount, ulong expected) =>
+        Assert.Equal(expected, LongestBinarySubsequenceLessThanOrEqualToKSolution.SubsetMaskBound(elementCount));
+
+    [Fact]
+    public void LongestSubsequenceBySubsetEnumeration_SixtyFourCharacters_Refuses() =>
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => LongestBinarySubsequenceLessThanOrEqualToKSolution.LongestSubsequenceBySubsetEnumeration(
+                new string('0', 64), maxValue: 0));
+
+    // The closed form enumerates no subset, so the 63-element domain does not limit it.
+    [Fact]
+    public void LongestSubsequenceByGreedyScan_SixtyFourCharacters_StillAnswers() =>
+        Assert.Equal(64, LongestBinarySubsequenceLessThanOrEqualToKSolution.LongestSubsequenceByGreedyScan(
+            new string('0', 64), maxValue: 0));
 }

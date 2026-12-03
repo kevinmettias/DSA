@@ -16,6 +16,17 @@ public sealed partial class CountTheNumberOfSquareFreeSubsetsSolutionTests
             { [4, 8, 16], 0 }, // every value already has a squared factor of 2 on its own
         };
 
+    // The widths at and past an int mask's wrap, and the last width an unsigned 64-bit
+    // mask counts, each with the subset count it must give (P0.1-W2's regression).
+    public static TheoryData<int, ulong> BoundCases =>
+        new()
+        {
+            { 31, 2_147_483_648UL },
+            { 32, 4_294_967_296UL },
+            { 33, 8_589_934_592UL },
+            { 63, 9_223_372_036_854_775_808UL },
+        };
+
     [Theory]
     [MemberData(nameof(Cases))]
     public void CountByBruteForce_Cases_ReturnsSquareFreeSubsetCount(int[] nums, long expected)
@@ -31,4 +42,16 @@ public sealed partial class CountTheNumberOfSquareFreeSubsetsSolutionTests
         var actual = CountTheNumberOfSquareFreeSubsetsSolution.CountByBitmaskMemo(nums);
         Assert.Equal(expected, actual);
     }
+
+    // Regression for the int mask's wrap at 31 and 32 elements: the unsigned 64-bit
+    // bound is a real subset count through 63 elements.
+    [Theory]
+    [MemberData(nameof(BoundCases))]
+    public void SubsetMaskBound_WidthsAtAndPastAnIntMask_CountsEverySubset(int elementCount, ulong expected) =>
+        Assert.Equal(expected, CountTheNumberOfSquareFreeSubsetsSolution.SubsetMaskBound(elementCount));
+
+    [Fact]
+    public void CountByBruteForce_SixtyFourElements_Refuses() =>
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => CountTheNumberOfSquareFreeSubsetsSolution.CountByBruteForce(new int[64]));
 }

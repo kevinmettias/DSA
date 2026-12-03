@@ -13,7 +13,10 @@ namespace DSAExperimentation.LeetCode.Solutions.ClosestSubsequenceSum;
 // - MinAbsoluteDifferenceByBruteForceSubsets walks all 2^n subset masks of the whole
 //   array. This is the "what you would write without this repo" arm, deliberately
 //   plain BCL bit twiddling - it was previously only the benchmark's unasserted
-//   baseline, and its 1 << n mask range is what limits it to small n.
+//   baseline. Its enumeration is an unsigned 64-bit mask, so it covers every length up
+//   to 63 elements and refuses past that; at LC 1755's own bound of 40 the sums stay
+//   within 40 * 10^7 = 4*10^8 and their distance from goal within 1.4*10^9, both of
+//   which fit an int.
 // - MinAbsoluteDifferenceByMeetInTheMiddle splits the array in half and enumerates each
 //   half's 2^(n/2) subset sums with Backtrack.Search (the Subsets precedent), sorts
 //   one half with MergeSort over an ArrayIndexedSequence, and pairs each sum from the
@@ -27,11 +30,16 @@ internal static class ClosestSubsequenceSumSolution
 {
     private const int Taken = 1;
 
+    // The most element positions an unsigned 64-bit mask can address: 1UL << 63 is the
+    // last positive bound, and the subset space past it cannot be represented at all.
+    private const int LargestMaskableElementCount = 63;
+
     public static int MinAbsoluteDifferenceByBruteForceSubsets(int[] nums, int goal)
     {
+        var bound = SubsetMaskBound(nums.Length);
         var best = int.MaxValue;
 
-        for (var mask = 0; mask < (1 << nums.Length); mask++)
+        for (var mask = 0UL; mask < bound; mask++)
         {
             best = Math.Min(best, Math.Abs(SumOfMask(nums, mask) - goal));
         }
@@ -39,19 +47,36 @@ internal static class ClosestSubsequenceSumSolution
         return best;
     }
 
-    private static int SumOfMask(int[] nums, int mask)
+    private static int SumOfMask(int[] nums, ulong mask)
     {
         var sum = 0;
 
         for (var i = 0; i < nums.Length; i++)
         {
-            if ((mask & (1 << i)) != 0)
+            if ((mask & (1UL << i)) != 0)
             {
                 sum += nums[i];
             }
         }
 
         return sum;
+    }
+
+    // The subset space's bound, and the strategy's declared domain: an unsigned 64-bit
+    // mask reaches element positions 0..62, so 1UL << 63 is the last bound that counts
+    // every subset rather than wrapping back to 1 (1L << 63 is negative and not a bound).
+    // Past 63 elements the subsets cannot be represented, and the strategy refuses.
+    internal static ulong SubsetMaskBound(int elementCount)
+    {
+        if (elementCount > LargestMaskableElementCount)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(elementCount),
+                elementCount,
+                "The subset enumeration's 64-bit mask reaches 63 elements at most.");
+        }
+
+        return 1UL << elementCount;
     }
 
     public static int MinAbsoluteDifferenceByMeetInTheMiddle(int[] nums, int goal)
