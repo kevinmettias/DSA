@@ -162,6 +162,25 @@ commit beside it, as the rest of this file does.
 - **L11. Catalog enrollment — DONE** (another session's area) 2026-11-06: every one of the 1,105
   solutions is enrolled, 95 of them design questions run through call scripts and 125 with a reach (a
   case limit); ARCHITECTURE 17.13 records how each one that took more than its attribute got in.
+- **L12. Generality, specialization and experiments.** Approved by the owner on 2026-12-02, after
+  an external review of the repository's design for learning DSA in generality and this session's
+  answer to it. The decisions are §21; this item tracks the work in §21.6's order, each phase
+  starting from a working example. The prerequisites are done: L8 closed in the ledger
+  (`45071027`), and a gate that builds and tests HEAD plus exactly a change without copying the
+  repository (`~/.claude/tools/dotnet-gate`, in place or in a temporary git worktree).
+  - Phase 0, correctness and measurement integrity, a commit each, with its acceptance test:
+    - per-strategy reach: adding a slower strategy cannot reduce another strategy's coverage;
+    - per-strategy input rewriting: every call gets the input state it needs, with no needless copy;
+    - verification reporting: each case independently judged, differentially checked,
+      execution-only, skipped (with its reason) or failed;
+    - baselines per comparison: stable, and independent of declaration order;
+    - benchmark scopes: each report says which preparation, validation, execution and output costs
+      it includes.
+  - Phase 1, the initial concept index; phase 2, the additive graph contract redesign; phase 3,
+    binary-tree specialization experiments; phase 4, LC 104 on them; phase 5, library experiment
+    declarations and their generation (their format left open until phase 3); phase 6, alternative
+    reductions and stateful problems; phase 7, the other families. Also: an interview export that
+    inlines shared facts, and is itself tested (§21.3).
 
 ### Deferred loose ends
 
@@ -193,6 +212,11 @@ commit beside it, as the rest of this file does.
   each gained an exact-cover strategy (LC 37's runs in 20 us against the specialized recursion's
   216). Left for the owner: reusing the links across solves (LC 37's 57 KB a call), Knuth's
   organ-pipe column order for n-queens, and polyomino tilings (L3).
+- **D9.** Linked List Random Node's benchmark at 200 nodes is bimodal per process: three A/B passes
+  on 2026-11-07 read each build near 3.8 us in some processes and 8 us in others (-52%, +108%,
+  -53%), the build before the change included, though its workload is seeded. Until its cause is
+  found, that row is unmeasurable; the seeded Random's virtual implementation under dynamic PGO is
+  the guess. It is the kind of workload-identity question L12's phase 0 is for.
 
 ### Waiting on the owner
 

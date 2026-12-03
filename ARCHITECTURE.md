@@ -18,7 +18,8 @@ with a dotted number of its own.
 
 §2 defines the three axes everything else applies. §5 is the checklist for adding anything, §8 the
 rule for binding an algorithm to what it needs, §13 the physical layout, §17 the tiers above the
-library and §18 the testing policy. §3, §4, §9–§12, §14–§16, §19 and §20 are worked examples: each
+library, §18 the testing policy and §21 how generality, specialization and experiments are kept
+apart, with the order of the work that follows from it. §3, §4, §9–§12, §14–§16, §19 and §20 are worked examples: each
 records a classification call and the reason for it, so that the next similar call can be made the
 same way.
 
@@ -4553,3 +4554,125 @@ Many arms ran faster in both passes: LC 641's bounded deque at capacity 512 by 2
 21–23% at 2,000, and LC 239's by 12–18% at 2,000. LC 2073's report reads the other way only because
 its queue simulation is the baseline arm: that arm got 8–15% faster, so the closed form's ratio to
 it rose.
+
+## 21. Generality, specialization and experiments: the decisions of 2026-12-02
+
+An external review of the repository's design for learning DSA in generality, and the owner's
+approval of its revised form on 2026-12-02, settled how the repository grows from here: maximize
+the conceptual generality and the meaningful implementation diversity, minimize the infrastructure
+needed to express them, select experiments deliberately, and make every relationship discoverable.
+These decisions refine §2's axes, §13's layout, §17's tiers and §17.13's harness; they replace none
+of them. The ledger tracks the work as L12 (IMPROVEMENT-WORKLIST.md).
+
+### 21.1 The layout keeps each family together
+
+Folders stay organized by family (§13.3). **A concept belongs to the narrowest domain that
+accurately expresses its generality**: the monoid in `Domain/Mathematics/Algebra`, geometric growth
+beside the storage it grows (`DataStructures/Buffers`, `ArrayGrowth`), the heap ordering in `Heap/`,
+segment-tree propagation in `SegmentTree/` until a second family needs it. There is no generic
+`Shared/` folder. Representation, property, capability and strategy are a conceptual classification,
+expressed by contracts, composition and the concept index (§21.4), not by top-level folders:
+scattering a segment tree's aggregation, propagation, decomposition and storage across five folders
+would make the whole structure harder to study.
+
+### 21.2 Implementation families, configurations, strategies and experiments
+
+Four things are kept apart: a **generic implementation family** (a generic type or method and its
+constraints), a **closed configuration** (one choice for each of its type arguments), a **problem
+strategy** (§17.3), and an **experiment** (a selection of strategies or configurations compared on
+chosen workloads within a stated scope).
+
+- A solution's closed strategy method is its composition declaration. `MaxDepthByTreeMetrics` names
+  one closed composition of the tree fold; nothing else repeats it. Discovery stays
+  declaration-driven, and any registry of strategies is a view generated from the code, never a
+  second list kept by hand.
+- Generalized and specialized implementations both stay. A specialization satisfies exactly the
+  contract of the layer it replaces (§17.5) and is never made to consume the abstractions it
+  eliminates, such as a balance or augmentation policy it has no use for.
+- Broad combinations of representations, policies and engines are explored in library-level
+  contract suites and strategy-swap experiments (`Benchmarks/StrategySwaps`). A LeetCode problem
+  keeps a few representative strategies and the alternatives worth comparing: the problems are the
+  inspiration and the library is the subject. Compatible configurations may be discovered and
+  instantiated without writing each by hand, but they are not run by default.
+- The exact format of a library experiment declaration is deliberately left open. The binary-tree
+  experiments (§21.6) establish what it needs before it is fixed.
+
+### 21.3 Roles are labels, not a kind
+
+A strategy may carry any of these roles at once: **reference** (simple enough to serve as an
+oracle), **composed** (built from library primitives), **specialized** (exploits stronger
+constraints), **interview** (what one would reconstruct in an interview), **optimized** (tuned for a
+stated workload), **experimental** (tests a design hypothesis) and **restricted** (correct only on a
+declared subdomain of the problem's inputs). A restricted strategy never counts as a complete
+solution. "Fastest" is not a role: it is a measured result for one workload, runtime, machine and
+scope. LeetCode's fastest submission (L9) is a provenance, and need not be the interview solution.
+
+An interview-oriented strategy may read shared facts (§17.5). Its standalone form is an export that
+inlines those facts and adapts LeetCode's signatures, and the export is tested in turn, since
+inlining and adapting can introduce defects.
+
+### 21.4 The concept index
+
+The concept index is a central deliverable. It answers "show every problem a structure or technique
+serves" and "show the structures under this problem", which the original goal asks: study one
+structure and see every problem that uses it. Its relationships are **refines**, **composes**,
+**implements**, **represents**, **reduces to**, **requires**, **eliminates**, **alternative to**,
+**uses** and **benchmarked against**, and every relationship carries the class of its evidence:
+
+| Class | Evidence |
+| --- | --- |
+| Declared | type constraints, interfaces, attributes |
+| Derived | Roslyn, IL and composition analysis (`LibraryCategoryDiscoverer`, `BaselineTrace`) |
+| Verified | contract tests or explicit validation |
+| Measured | benchmark results |
+| Proposed | unimplemented reductions and potential applicability |
+
+A type implementing `ITreeTopology` declares a tree guarantee; it does not prove the implementation
+keeps acyclicity and unique ancestry, which only a contract test verifies. Potential applicability,
+such as Number of Islands being solvable by union-find where no strategy uses it, is a proposed
+relationship and is never presented as an implemented solution. Curated relationships name their
+ends with `typeof` or `nameof`, so a rename breaks the build; that guards against reference drift,
+not against a relationship that has become wrong, and a generated page's freshness is checked
+separately from its correctness.
+
+### 21.5 Correctness and measurement integrity
+
+- **Coverage is per strategy.** A strategy's reach (its case limit) and whether it rewrites its
+  inputs are its own. Adding a slower strategy cannot reduce another strategy's correctness
+  coverage; a comparison runs the cases every compared strategy reaches.
+- **Verification is reported.** Each case a strategy runs is independently judged (against a
+  recorded output or an answer check), differentially checked (held only to another strategy),
+  execution-only, skipped (with its reason) or failed.
+- **A baseline belongs to a comparison.** The same implementation may be the baseline of one
+  comparison and a candidate in another, and a baseline's identity does not depend on the order
+  strategies are declared in.
+- **Every benchmark states its scope**: which preparation, validation, execution and output costs
+  it includes.
+- **A performance claim needs two passes and an A/A comparison**, and a difference inside the A/A's
+  observed variability is recorded as inconclusive. A record names the workload's identity (its
+  seed and enumeration order), the scope, the configuration, the runtime and machine, time and
+  allocation, and the variability observed, and says whether a gain is algorithmic,
+  representational or the compiler's.
+- Library code keeps static dispatch (§2). A runtime-polymorphic implementation exists only as an
+  experiment's arm, to measure what dispatch costs.
+
+### 21.6 The order of work
+
+Each phase starts from a working example rather than from infrastructure, and the code-standards
+gates stay in force throughout: a rule that genuinely conflicts is revised deliberately, never
+bypassed.
+
+0. Correctness and measurement integrity (§21.5): per-strategy reach and input rewriting,
+   verification reporting, baselines per comparison and benchmark scopes, each a commit of its own.
+1. An initial concept index: the derived relationships first, then curated ones family by family.
+2. The graph contracts, redesigned additively: value-type vertices, topologies that carry context
+   (a grid's dimensions), separate capabilities and explicit invariant assurance, beside the
+   current contracts, with consumers moved one at a time under correctness tests and A/B
+   measurement.
+3. Binary-tree specialization experiments: graph-derived, DAG-derived, tree-derived and dedicated
+   binary trees compared under the graph, DAG, tree and binary-tree algorithms wherever compatible.
+4. LC 104 on those: reusable composition, the direct solution, shared tests and generated bindings.
+5. Library experiment declarations and their generation, drawn from what phases 3 and 4 needed.
+6. Alternative reductions and stateful problems: LRU Cache, Number of Islands, Koko Eating Bananas,
+   an in-place problem and a randomized one.
+7. The other families, incrementally, with no wholesale move of folders or projects.
