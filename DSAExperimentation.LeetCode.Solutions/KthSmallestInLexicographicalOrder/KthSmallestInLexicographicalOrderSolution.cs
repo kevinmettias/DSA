@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.KthSmallestInLexicographicalOrde
 // successor-function DepthFirstSearch.Traverse - the rank-th smallest is simply the
 // (rank-1)-th element of that same order, one root-seeded Traverse call per digit 1-9
 // since each root's subtree is a disjoint range.
-[LeetCodeQuestion("k-th-smallest-in-lexicographical-order", LeetCodeAnswerOrder.AsWritten, Reach = typeof(KthSmallestInLexicographicalOrderReach))]
+[LeetCodeQuestion("k-th-smallest-in-lexicographical-order", LeetCodeAnswerOrder.AsWritten)]
 internal static class KthSmallestInLexicographicalOrderSolution
 {
     private const int MaxDigit = 9;
@@ -19,6 +19,7 @@ internal static class KthSmallestInLexicographicalOrderSolution
     // implicit 10-ary tree walks. Deliberately written without this repo's own
     // primitives - it is the arm the composed solution below has to justify itself
     // against.
+    [LeetCodeReach(typeof(KthSmallestInLexicographicalOrderReach))]
     public static int FindKthNumberByGenerateAndSort(int upperBound, int rank)
     {
         var values = new string[upperBound];
@@ -35,6 +36,7 @@ internal static class KthSmallestInLexicographicalOrderSolution
     // This repo's own DFS: DepthFirstSearch.Traverse walks the implicit 10-ary
     // "next digit" tree directly in lexicographical order, one root-seeded call per
     // digit 1-9 since each root's subtree is a disjoint range - no sort needed.
+    [LeetCodeReach(typeof(KthSmallestInLexicographicalOrderReach))]
     public static int FindKthNumberByDepthFirstTraversal(int upperBound, int rank)
     {
         var order = new List<int>();

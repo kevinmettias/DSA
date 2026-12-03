@@ -25,7 +25,7 @@ namespace DSAExperimentation.LeetCode.Solutions.ClosestSubsequenceSum;
 //
 // Neither strategy short-circuits on an exact match, so both always scan to
 // completion regardless of goal.
-[LeetCodeQuestion("closest-subsequence-sum", LeetCodeAnswerOrder.AsWritten, Reach = typeof(ClosestSubsequenceSumReach))]
+[LeetCodeQuestion("closest-subsequence-sum", LeetCodeAnswerOrder.AsWritten)]
 internal static class ClosestSubsequenceSumSolution
 {
     private const int Taken = 1;
@@ -34,6 +34,7 @@ internal static class ClosestSubsequenceSumSolution
     // last positive bound, and the subset space past it cannot be represented at all.
     private const int LargestMaskableElementCount = 63;
 
+    [LeetCodeReach(typeof(ClosestSubsequenceSumReach))]
     public static int MinAbsoluteDifferenceByBruteForceSubsets(int[] nums, int goal)
     {
         var bound = SubsetMaskBound(nums.Length);
@@ -79,6 +80,7 @@ internal static class ClosestSubsequenceSumSolution
         return 1UL << elementCount;
     }
 
+    [LeetCodeReach(typeof(ClosestSubsequenceSumReach))]
     public static int MinAbsoluteDifferenceByMeetInTheMiddle(int[] nums, int goal)
     {
         var mid = nums.Length / AlgorithmConstants.HalvingFactor;

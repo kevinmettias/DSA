@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.SoupServings;
 // order that reaches it (exponential), the memoized strategy computes each pair once
 // via this repo's own Memoizer<TState,TResult> - the same (state)->probability shape
 // PredictTheWinnerSolution uses over an interval's (left, right) bounds.
-[LeetCodeQuestion("soup-servings", LeetCodeAnswerOrder.AsWritten, Reach = typeof(SoupServingsReach), Tolerance = 1e-5)]
+[LeetCodeQuestion("soup-servings", LeetCodeAnswerOrder.AsWritten, Tolerance = 1e-5)]
 internal static class SoupServingsSolution
 {
     private const int ServingSizeMl = 25;
@@ -36,6 +36,7 @@ internal static class SoupServingsSolution
     // serving orders is recomputed once per order. Deliberately written without this
     // repo's primitives - it is the arm the memoized strategy has to justify itself
     // against.
+    [LeetCodeReach(typeof(SoupServingsReach))]
     public static double ProbabilityByUnmemoizedRecursion(int milliliters)
     {
         if (milliliters >= LargeNThreshold)

@@ -29,12 +29,55 @@ public sealed partial class CatalogColumnsTests
     }
 
     // Climbing Stairs' catalog climbs to 45 stairs, so a reach of ten leaves some cases out and keeps others.
+    // For is the comparison, so it keeps exactly the cases every strategy of the probe reaches.
     [Fact]
-    public void For_SolutionWithAReach_KeepsExactlyTheCasesWithinIt()
+    public void For_Comparison_KeepsExactlyTheCasesWithinEveryStrategysReach()
     {
         var within = LeetCodeCatalog.Cases(ClimbingStairsSlug).Where(IsWithinTheProbesReach).Select(InputTextOf);
 
         Assert.Equal(within, CatalogColumns.For(typeof(ReachProbeSolution), typeof(int)).Cases.Select(InputTextOf));
+    }
+
+    // The benchmark tier's comparison reach applies after the strategies' own: five stairs here, narrower
+    // than the strategies' ten.
+    [Fact]
+    public void ForComparison_ComparisonReach_KeepsExactlyItsOwnCases()
+    {
+        var within = LeetCodeCatalog.Cases(ClimbingStairsSlug).Where(IsWithinTheComparisonsReach).Select(InputTextOf);
+
+        Assert.Equal(
+            within,
+            CatalogColumns.ForComparison(typeof(ReachProbeSolution), typeof(ComparisonProbeReach), typeof(int)).Cases.Select(InputTextOf));
+    }
+
+    // ForStrategy is one strategy's own run: only the reach it carries, never another strategy's and never
+    // the benchmark tier's comparison reach.
+    [Fact]
+    public void ForStrategy_StrategyCarryingAReach_KeepsExactlyItsOwnReach()
+    {
+        var within = LeetCodeCatalog.Cases(ClimbingStairsSlug).Where(IsWithinTheProbesReach).Select(InputTextOf);
+
+        Assert.Equal(
+            within,
+            CatalogColumns.ForStrategy(typeof(ReachProbeSolution), typeof(ReachProbeReach), typeof(int)).Cases.Select(InputTextOf));
+    }
+
+    // Without a reach of its own, a strategy keeps every case the promise keeps, even one beyond another
+    // strategy's reach.
+    [Fact]
+    public void ForStrategy_StrategyWithNoReach_KeepsACaseBeyondAnotherStrategysReach() =>
+        Assert.Contains(
+            CatalogColumns.ForStrategy(typeof(ReachProbeSolution), null, typeof(int)).Column<int>(0),
+            stairs => !ReachProbeReach.IsWithin(stairs));
+
+    [Fact]
+    public void IsWithin_ReachTypeAndCase_IsTheReachsVerdictOnItsInputs()
+    {
+        var first = LeetCodeCatalog.Cases(ClimbingStairsSlug)[0];
+        var expected = ReachProbeReach.IsWithin(first.Input<int>(0));
+        var actual = CatalogColumns.IsWithin(typeof(ReachProbeReach), [typeof(int)], first);
+
+        Assert.Equal(expected, actual);
     }
 
     [Fact]
@@ -96,4 +139,6 @@ public sealed partial class CatalogColumnsTests
     private static string InputTextOf(LeetCodeCase testCase) => string.Join(LeetCodeNotation.InputSeparator, testCase.Inputs);
 
     private static bool IsWithinTheProbesReach(LeetCodeCase testCase) => ReachProbeReach.IsWithin(testCase.Input<int>(0));
+
+    private static bool IsWithinTheComparisonsReach(LeetCodeCase testCase) => ComparisonProbeReach.IsWithin(testCase.Input<int>(0));
 }

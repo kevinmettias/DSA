@@ -15,7 +15,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CountTheNumberOfSquareFreeSubset
 // contributes, minus 1 for the empty subset. Both strategies answer the same question
 // with the same signature (TwoSumSolution precedent) so the test harness can assert
 // agreement and the benchmark harness can time them against each other.
-[LeetCodeQuestion("count-the-number-of-square-free-subsets", LeetCodeAnswerOrder.AsWritten, Reach = typeof(CountTheNumberOfSquareFreeSubsetsReach))]
+[LeetCodeQuestion("count-the-number-of-square-free-subsets", LeetCodeAnswerOrder.AsWritten)]
 internal static class CountTheNumberOfSquareFreeSubsetsSolution
 {
     private const int MaxValue = 30;
@@ -33,6 +33,7 @@ internal static class CountTheNumberOfSquareFreeSubsetsSolution
     // 64-bit mask, so it covers every length up to 63 and refuses past that; the
     // question allows 1,000 elements. Within that domain the prime mask stays under
     // 2^10 and the running count under 2^63, which fit an int and a long.
+    [LeetCodeReach(typeof(CountTheNumberOfSquareFreeSubsetsReach))]
     public static long CountByBruteForce(int[] nums)
     {
         var bound = SubsetMaskBound(nums.Length);

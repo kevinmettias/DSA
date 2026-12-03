@@ -17,7 +17,7 @@ namespace DSAExperimentation.LeetCode.Solutions.NumberOfDistinctRollSequences;
 //
 // The die's faces are Domain/Games/Dice's, and both arms roll a SixSidedDie (ARCHITECTURE §17.5).
 // Which roll may follow which is this problem's game and stays here.
-[LeetCodeQuestion("number-of-distinct-roll-sequences", LeetCodeAnswerOrder.AsWritten, Reach = typeof(NumberOfDistinctRollSequencesReach))]
+[LeetCodeQuestion("number-of-distinct-roll-sequences", LeetCodeAnswerOrder.AsWritten)]
 internal static class NumberOfDistinctRollSequencesSolution
 {
     private const int FirstDay = 1;
@@ -30,12 +30,14 @@ internal static class NumberOfDistinctRollSequencesSolution
     // The textbook answer: plain recursion, no cache. Deliberately written without
     // this repo's primitives - it is the arm the composed solution has to justify
     // itself against.
+    [LeetCodeReach(typeof(NumberOfDistinctRollSequencesReach))]
     public static long DistinctSequencesByBruteForceRecursion(int sequenceLength) =>
         CountSequences(sequenceLength, FirstDay, NoRoll, NoRoll);
 
     // This repo's own answer: the identical recurrence handed to Memoizer, keyed on
     // the 3-tuple state - the same composition NumberOfMusicPlaylists and
     // SuperEggDrop use for a multi-field DP state.
+    [LeetCodeReach(typeof(NumberOfDistinctRollSequencesReach))]
     public static long DistinctSequencesByMemoizedRecursion(int sequenceLength) =>
         Memoizer.Memoize<(int Day, int SecondLastRoll, int LastRoll), long>(
             (FirstDay, NoRoll, NoRoll),

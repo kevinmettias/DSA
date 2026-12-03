@@ -12,13 +12,14 @@ namespace DSAExperimentation.LeetCode.Solutions.FrequenciesOfShortestSupersequen
 // full, not just one instance of it), and report one frequency vector per subset.
 // Both strategies share that same subset search; they differ only in how "does
 // doubling this subset leave an acyclic graph?" is answered.
-[LeetCodeQuestion("frequencies-of-shortest-supersequences", LeetCodeAnswerOrder.AnyOrder, Reach = typeof(FrequenciesOfShortestSupersequencesReach))]
+[LeetCodeQuestion("frequencies-of-shortest-supersequences", LeetCodeAnswerOrder.AnyOrder)]
 internal static class FrequenciesOfShortestSupersequencesSolution
 {
     // The textbook arm: a three-color DFS over plain adjacency lists, skipping any
     // node (and any edge touching it) that is in the candidate doubled subset -
     // deliberately no repo primitive here, so it is what the composed arm below has
     // to justify itself against.
+    [LeetCodeReach(typeof(FrequenciesOfShortestSupersequencesReach))]
     public static int[][] SupersequenceFrequenciesByDfsSkipSet(IEnumerable<string> words) =>
         SupersequenceFrequenciesByDfsSkipSet(LetterGraph.Build(words));
 
@@ -104,6 +105,7 @@ internal static class FrequenciesOfShortestSupersequencesSolution
     // building the induced subgraph over the non-doubled letters and asking
     // TrySort, the same "puzzle reduces to one call into a repo primitive" move
     // OpenTheLockSolution's MinTurnsByReduceGraph makes.
+    [LeetCodeReach(typeof(FrequenciesOfShortestSupersequencesReach))]
     public static int[][] SupersequenceFrequenciesByTopologicalSort(IEnumerable<string> words) =>
         SupersequenceFrequenciesByTopologicalSort(LetterGraph.Build(words));
 

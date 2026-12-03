@@ -14,11 +14,12 @@ namespace DSAExperimentation.LeetCode.Solutions.NumberOfDigitOne;
 // across 1..n in O(log n) without ever materializing another number - the
 // contribution of each digit position depends only on the digits already
 // seen (higherDigits), the digit itself, and the remainder still to come.
-[LeetCodeQuestion("number-of-digit-one", LeetCodeAnswerOrder.AsWritten, Reach = typeof(NumberOfDigitOneReach))]
+[LeetCodeQuestion("number-of-digit-one", LeetCodeAnswerOrder.AsWritten)]
 internal static class NumberOfDigitOneSolution
 {
     // The textbook baseline this composition has to justify itself against:
     // a plain nested loop, nothing from this repo.
+    [LeetCodeReach(typeof(NumberOfDigitOneReach))]
     public static long CountDigitOneByBruteForceScan(int upperBound)
     {
         long count = 0;

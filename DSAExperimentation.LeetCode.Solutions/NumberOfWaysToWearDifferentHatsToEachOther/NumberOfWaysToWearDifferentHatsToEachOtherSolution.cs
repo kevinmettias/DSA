@@ -17,7 +17,7 @@ namespace DSAExperimentation.LeetCode.Solutions.NumberOfWaysToWearDifferentHatsT
 // The two arms differ only in whether that recurrence remembers anything: many
 // different hat orderings reach the identical (hat, mask) state, so the unmemoized
 // arm re-explores each one from scratch.
-[LeetCodeQuestion("number-of-ways-to-wear-different-hats-to-each-other", LeetCodeAnswerOrder.AsWritten, Reach = typeof(NumberOfWaysToWearDifferentHatsToEachOtherReach))]
+[LeetCodeQuestion("number-of-ways-to-wear-different-hats-to-each-other", LeetCodeAnswerOrder.AsWritten)]
 internal static class NumberOfWaysToWearDifferentHatsToEachOtherSolution
 {
     // The textbook answer: the same recurrence as plain recursion with no cache
@@ -26,6 +26,7 @@ internal static class NumberOfWaysToWearDifferentHatsToEachOtherSolution
     // uses no library implementation (ARCHITECTURE 17.5). It is the arm the memoized
     // strategy beneath has to justify itself against, and putting it here is what
     // finally gets it asserted.
+    [LeetCodeReach(typeof(NumberOfWaysToWearDifferentHatsToEachOtherReach))]
     public static int NumberWaysByBruteForceRecursion(int[][] hats) =>
         NumberWaysByBruteForceRecursion(HatPreferences.Build(hats));
 
@@ -80,6 +81,7 @@ internal static class NumberOfWaysToWearDifferentHatsToEachOtherSolution
     // Memoizer's own doc comment names as its intended use case, and the same
     // "closed set of states, revisited from many different paths" idiom CanIWin
     // already uses with a bare int bitmask.
+    [LeetCodeReach(typeof(NumberOfWaysToWearDifferentHatsToEachOtherReach))]
     public static int NumberWaysByMemoizedBitmask(int[][] hats) =>
         NumberWaysByMemoizedBitmask(HatPreferences.Build(hats));
 

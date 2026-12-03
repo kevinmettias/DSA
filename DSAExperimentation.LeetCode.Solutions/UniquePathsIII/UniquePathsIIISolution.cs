@@ -13,7 +13,7 @@ namespace DSAExperimentation.LeetCode.Solutions.UniquePathsIII;
 // a hand-rolled recursion that marks visited squares by overwriting the grid in place
 // and restores them on the way out, or this repo's generic Backtrack.Search engine
 // closed over a State object that does the same through Choose/Unchoose.
-[LeetCodeQuestion("unique-paths-iii", LeetCodeAnswerOrder.AsWritten, Reach = typeof(UniquePathsIIIReach))]
+[LeetCodeQuestion("unique-paths-iii", LeetCodeAnswerOrder.AsWritten)]
 internal static class UniquePathsIIISolution
 {
     private const int StartCellMarker = 1;
@@ -26,6 +26,7 @@ internal static class UniquePathsIIISolution
     // this repo's Backtracking primitive - it is the arm
     // CountUniquePathsByBacktrackEngine has to justify itself against. The grid is
     // mutated during the walk and left exactly as it was found.
+    [LeetCodeReach(typeof(UniquePathsIIIReach))]
     public static int CountUniquePathsBySpecializedRecursion(int[][] grid)
     {
         var total = CountNonObstacleCells(grid);
@@ -58,6 +59,7 @@ internal static class UniquePathsIIISolution
     // exactly. Candidates stops offering moves the instant the walk stands on the end
     // square, which is what makes "must end there" rather than "must pass through"
     // fall out of the engine rather than out of a special case.
+    [LeetCodeReach(typeof(UniquePathsIIIReach))]
     public static int CountUniquePathsByBacktrackEngine(int[][] grid)
     {
         var (startRow, startCol) = FindValue(grid, StartCellMarker);

@@ -1,3 +1,4 @@
+using DSAExperimentation.LeetCode.Catalog;
 using DSAExperimentation.LeetCode.Harness.Tests.Probes;
 using DSAExperimentation.LeetCode.Solutions.TwoSum;
 
@@ -83,6 +84,67 @@ public sealed partial class CatalogStrategyTests
     [Fact]
     public void Columns_EnrolledStrategy_ReadsTheCatalogsCasesIntoItsInputs() =>
         Assert.NotEmpty(CatalogStrategy.Of(typeof(TwoSumSolution))[0].Columns().Column<int[]>(0));
+
+    // A strategy's own run applies only its own reach: the one carrying the probe's keeps the shorter
+    // flights, and the one carrying none keeps every case, including those beyond the other's.
+    [Fact]
+    public void Columns_StrategyCarryingAReach_KeepsExactlyItsOwnReach()
+    {
+        var within = LeetCodeCatalog.Cases("climbing-stairs")
+            .Where(testCase => ReachProbeReach.IsWithin(testCase.Input<int>(0)))
+            .Select(testCase => testCase.Inputs[0]);
+
+        Assert.Equal(
+            within,
+            CatalogStrategy.Of(typeof(ReachProbeSolution)).Single(strategy => strategy.Name == nameof(ReachProbeSolution.WaysByCounting)).Columns().Cases.Select(testCase => testCase.Inputs[0]));
+    }
+
+    [Fact]
+    public void Columns_StrategyWithNoReach_KeepsACaseBeyondAnotherStrategysReach() =>
+        Assert.Contains(
+            CatalogStrategy.Of(typeof(ReachProbeSolution)).Single(strategy => strategy.Name == nameof(ReachProbeSolution.WaysByAdding)).Columns().Column<int>(0),
+            stairs => !ReachProbeReach.IsWithin(stairs));
+
+    // Adding a second, reach-limited strategy to the solution leaves the first strategy's own case list
+    // identical: a slower strategy can never reduce another's correctness coverage.
+    [Fact]
+    public void Columns_FirstStrategyAlone_KeepsTheSameCasesAsWithASecondReachLimitedStrategy()
+    {
+        var alone = CatalogStrategy.Of(typeof(ReachOnlyProbeSolution)).Single();
+        var withSecond = CatalogStrategy.Of(typeof(ReachProbeSolution)).Single(strategy => strategy.Name == nameof(ReachProbeSolution.WaysByCounting));
+
+        Assert.Equal(alone.Columns().Cases.Select(testCase => testCase.Inputs[0]), withSecond.Columns().Cases.Select(testCase => testCase.Inputs[0]));
+    }
+
+    [Fact]
+    public void Of_StrategyCarryingTwoReaches_ThrowsNamingIt()
+    {
+        var thrown = Assert.Throws<InvalidOperationException>(() => CatalogStrategy.Of(typeof(DoubleReachProbeSolution)));
+
+        Assert.Contains(nameof(DoubleReachProbeSolution.DoubleByCounting), thrown.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Reach_StrategyCarryingOne_IsTheReachTypeItsAttributeNames()
+    {
+        var strategy = CatalogStrategy.Of(typeof(ReachProbeSolution)).Single(candidate => candidate.Name == nameof(ReachProbeSolution.WaysByCounting));
+
+        Assert.Equal(typeof(ReachProbeReach), strategy.Reach);
+    }
+
+    // The reach a strategy carries is the one its own run applies, so every case that run keeps is within it.
+    [Fact]
+    public void IsWithinReach_EachCaseOfTheStrategysOwnRun_Holds()
+    {
+        var strategy = CatalogStrategy.Of(typeof(ReachProbeSolution)).Single(candidate => candidate.Name == nameof(ReachProbeSolution.WaysByCounting));
+        var columns = strategy.Columns();
+
+        Assert.All(columns.Cases, testCase =>
+        {
+            var within = strategy.IsWithinReach(testCase);
+            Assert.True(within);
+        });
+    }
 
     // LC 1's first example: nums [2,7,11,15], target 9, answered by indices 0 and 1.
     [Fact]

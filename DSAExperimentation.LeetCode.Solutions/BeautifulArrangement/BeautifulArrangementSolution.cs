@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.BeautifulArrangement;
 // every full permutation and reject it afterward, or fold the rule directly into
 // this repo's own Backtrack.Search Candidates step so an illegal value is never
 // placed in the first place.
-[LeetCodeQuestion("beautiful-arrangement", LeetCodeAnswerOrder.AsWritten, Reach = typeof(BeautifulArrangementReach))]
+[LeetCodeQuestion("beautiful-arrangement", LeetCodeAnswerOrder.AsWritten)]
 internal static class BeautifulArrangementSolution
 {
     // The textbook answer: generate every full permutation of [1..n] and check it
@@ -17,6 +17,7 @@ internal static class BeautifulArrangementSolution
     // regardless of how early it violates the rule. Deliberately written without
     // this repo's primitives; the arm the pruned backtracking strategy below has
     // to justify itself against.
+    [LeetCodeReach(typeof(BeautifulArrangementReach))]
     public static int CountByGenerateThenFilter(int size)
     {
         var arrangement = new ArrangementState(size, new bool[size], new int[size]);

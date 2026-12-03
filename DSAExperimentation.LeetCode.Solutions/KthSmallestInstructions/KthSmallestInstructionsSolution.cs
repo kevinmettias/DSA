@@ -18,7 +18,7 @@ namespace DSAExperimentation.LeetCode.Solutions.KthSmallestInstructions;
 // The rank is taken as a long rather than LeetCode's int so the count of routes can
 // be compared against it without a widening cast at every step; every int caller
 // converts implicitly.
-[LeetCodeQuestion("kth-smallest-instructions", LeetCodeAnswerOrder.AsWritten, Promise = typeof(KthSmallestInstructionsPromise), Reach = typeof(KthSmallestInstructionsReach))]
+[LeetCodeQuestion("kth-smallest-instructions", LeetCodeAnswerOrder.AsWritten, Promise = typeof(KthSmallestInstructionsPromise))]
 internal static class KthSmallestInstructionsSolution
 {
     private const char Horizontal = 'H';
@@ -34,6 +34,7 @@ internal static class KthSmallestInstructionsSolution
     // concatenation, a List<string> and its ordinal sort - because it is the arm
     // the greedy walk below has to justify itself against, and building
     // C(v+h, v) strings IS its cost.
+    [LeetCodeReach(typeof(KthSmallestInstructionsReach))]
     public static string KthSmallestPathByEnumerateAndSort(int[] destination, long rank)
     {
         var paths = new List<string>();

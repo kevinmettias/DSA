@@ -20,7 +20,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CatAndMouseII;
 // just with a 2D position pair instead of a bitmask or an interval. The third
 // strategy drops the turn from the state and values every position backwards from
 // the ends by retrograde analysis, over CatAndMouseGame.
-[LeetCodeQuestion("cat-and-mouse-ii", LeetCodeAnswerOrder.AsWritten, Promise = typeof(CatAndMouseIIPromise), Reach = typeof(CatAndMouseIIReach))]
+[LeetCodeQuestion("cat-and-mouse-ii", LeetCodeAnswerOrder.AsWritten, Promise = typeof(CatAndMouseIIPromise))]
 internal static class CatAndMouseIISolution
 {
     private const char WallMark = '#';
@@ -44,6 +44,7 @@ internal static class CatAndMouseIISolution
     // repo's Memoizer - it is the arm the composed strategy below has to justify
     // itself against - and over a plain passability array rather than this repo's
     // Grid: a baseline uses no library implementation (ARCHITECTURE 17.5).
+    [LeetCodeReach(typeof(CatAndMouseIIReach))]
     public static bool CanMouseWinByExhaustiveRecursion(string[] grid, int catJump, int mouseJump)
     {
         var (context, start) = ParsePlainGrid(grid, catJump, mouseJump);
@@ -53,6 +54,7 @@ internal static class CatAndMouseIISolution
 
     // This repo's own answer: the identical recurrence handed to Memoizer, keyed on
     // the board state, so each distinct (mouse, cat, turn) triple is evaluated once.
+    [LeetCodeReach(typeof(CatAndMouseIIReach))]
     public static bool CanMouseWinByMemoizedRecursion(string[] grid, int catJump, int mouseJump)
     {
         var (context, start) = ParseGrid(grid, catJump, mouseJump);
@@ -67,6 +69,7 @@ internal static class CatAndMouseIISolution
     // and a draw is the cat's, since the mouse never reaches the food. The statement's 1,000 turns
     // need no turn count in the position: the mouse wins within them exactly when its win lasts
     // no more moves than that, which the solved game reports.
+    [LeetCodeReach(typeof(CatAndMouseIIReach))]
     public static bool CanMouseWinByRetrogradeAnalysis(string[] grid, int catJump, int mouseJump)
     {
         var (game, start) = ReadGame(grid, catJump, mouseJump);

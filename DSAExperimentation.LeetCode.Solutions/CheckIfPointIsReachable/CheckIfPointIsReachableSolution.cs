@@ -17,7 +17,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CheckIfPointIsReachable;
 // primitive to compose over, which is the reasoning FindGreatestCommonDivisorOf-
 // ArraySolution and XOfAKindInADeckOfCardsSolution already record for their own
 // inline Euclidean helpers.
-[LeetCodeQuestion("check-if-point-is-reachable", LeetCodeAnswerOrder.AsWritten, Reach = typeof(CheckIfPointIsReachableReach))]
+[LeetCodeQuestion("check-if-point-is-reachable", LeetCodeAnswerOrder.AsWritten)]
 internal static class CheckIfPointIsReachableSolution
 {
     // Both coordinates of the start point (1, 1).
@@ -30,6 +30,7 @@ internal static class CheckIfPointIsReachableSolution
     // Queue/HashSet: it is the arm the closed form below has to justify itself
     // against, and its cost - one visited state per lattice point in that box -
     // is the whole point of the comparison.
+    [LeetCodeReach(typeof(CheckIfPointIsReachableReach))]
     public static bool IsReachableByBruteForceBfs(int targetX, int targetY)
     {
         var start = (X: Origin, Y: Origin);

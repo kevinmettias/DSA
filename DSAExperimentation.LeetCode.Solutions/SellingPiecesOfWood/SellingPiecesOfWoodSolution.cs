@@ -20,7 +20,7 @@ namespace DSAExperimentation.LeetCode.Solutions.SellingPiecesOfWood;
 // not int: up to 2*10^4 listed prices at up to 10^6 each can sum past Int32.MaxValue,
 // the same overflow-law-first reasoning IntegerReplacement's int-vs-long choice
 // already documents.
-[LeetCodeQuestion("selling-pieces-of-wood", LeetCodeAnswerOrder.AsWritten, Reach = typeof(SellingPiecesOfWoodReach))]
+[LeetCodeQuestion("selling-pieces-of-wood", LeetCodeAnswerOrder.AsWritten)]
 internal static class SellingPiecesOfWoodSolution
 {
     // The textbook answer: plain recursion with no cache at all, which is exponential
@@ -30,6 +30,7 @@ internal static class SellingPiecesOfWoodSolution
     // no library implementation (ARCHITECTURE 17.5); the price index it reads is the prepared
     // input its own signature is handed. It is the arm the memoized strategy below
     // has to justify itself against.
+    [LeetCodeReach(typeof(SellingPiecesOfWoodReach))]
     public static long SellingWoodByUnmemoizedRecursion(
         int boardHeight, int boardWidth, (int Height, int Width, int Price)[] prices) =>
         SellingWoodByUnmemoizedRecursion(boardHeight, boardWidth, PriceIndex(prices));
@@ -75,6 +76,7 @@ internal static class SellingPiecesOfWoodSolution
     // The same recurrence through Memoizer, which caches on the (height, width) pair
     // and so evaluates each distinct sub-piece exactly once - boardHeight * boardWidth
     // states, each doing O(boardHeight + boardWidth) work.
+    [LeetCodeReach(typeof(SellingPiecesOfWoodReach))]
     public static long SellingWoodByMemoizedRecursion(
         int boardHeight, int boardWidth, (int Height, int Width, int Price)[] prices) =>
         SellingWoodByMemoizedRecursion(boardHeight, boardWidth, PriceIndex(prices));

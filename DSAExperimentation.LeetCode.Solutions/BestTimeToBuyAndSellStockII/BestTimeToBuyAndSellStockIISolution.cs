@@ -5,12 +5,13 @@ namespace DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockII;
 // LC 121's single trade, every local upswing can be captured on its own, so the
 // two strategies differ in whether that fact is exploited directly or discovered
 // by exhaustively trying every buy/sell decision.
-[LeetCodeQuestion("best-time-to-buy-and-sell-stock-ii", LeetCodeAnswerOrder.AsWritten, Reach = typeof(BestTimeToBuyAndSellStockIIReach))]
+[LeetCodeQuestion("best-time-to-buy-and-sell-stock-ii", LeetCodeAnswerOrder.AsWritten)]
 internal static class BestTimeToBuyAndSellStockIISolution
 {
     // Textbook baseline: an unmemoized two-way choice (buy-or-skip when flat,
     // sell-or-skip when holding) at every day, O(2^n). The arm
     // MaxProfitByGreedyAscent has to justify itself against.
+    [LeetCodeReach(typeof(BestTimeToBuyAndSellStockIIReach))]
     public static int MaxProfitByBruteForce(int[] prices) => ProfitFrom(0, PositionState.Flat, prices);
 
     // Every consecutive-day price increase can be captured as its own

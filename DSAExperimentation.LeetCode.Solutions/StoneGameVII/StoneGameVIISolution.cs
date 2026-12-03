@@ -19,7 +19,7 @@ namespace DSAExperimentation.LeetCode.Solutions.StoneGameVII;
 // the sum of what is left behind, so both branches read a prefix-sum table instead of
 // a single stones[left]/stones[right] lookup. The two strategies differ only in
 // whether the (Left, Right) states are cached.
-[LeetCodeQuestion("stone-game-vii", LeetCodeAnswerOrder.AsWritten, Reach = typeof(StoneGameVIIReach))]
+[LeetCodeQuestion("stone-game-vii", LeetCodeAnswerOrder.AsWritten)]
 internal static class StoneGameVIISolution
 {
     // The textbook baseline: plain interval recursion with no caching. Every removal
@@ -27,6 +27,7 @@ internal static class StoneGameVIISolution
     // the call count is exponential in the pile count rather than the O(n^2) distinct
     // ranges. Deliberately written with BCL arrays only - it is the arm the memoized
     // strategy has to justify itself against.
+    [LeetCodeReach(typeof(StoneGameVIIReach))]
     public static int MaxScoreDifferenceByUnmemoizedRecursion(int[] stones)
     {
         var prefix = BuildPrefixSums(stones);

@@ -18,7 +18,7 @@ namespace DSAExperimentation.LeetCode.Solutions.ChalkboardXorGame;
 // the question allows 1,000. Within that domain a board's xor stays under 2^16 (each
 // nums[i] is) and the mask under 2^63, which fit an int and a ulong. The closed form
 // enumerates nothing and carries no such bound.
-[LeetCodeQuestion("chalkboard-xor-game", LeetCodeAnswerOrder.AsWritten, Reach = typeof(ChalkboardXorGameReach))]
+[LeetCodeQuestion("chalkboard-xor-game", LeetCodeAnswerOrder.AsWritten)]
 internal static class ChalkboardXorGameSolution
 {
     private const int EvenCountModulus = 2;
@@ -31,6 +31,7 @@ internal static class ChalkboardXorGameSolution
     // erase ORDER that reaches a given remaining subset re-explores it (O(n!) worst
     // case). Deliberately written without this repo's primitives - it is the arm the
     // other two strategies have to justify themselves against.
+    [LeetCodeReach(typeof(ChalkboardXorGameReach))]
     public static bool CanAliceWinByBruteForceRecursion(int[] nums) =>
         CanCurrentPlayerWinUnmemoized(FullMask(nums), nums);
 
@@ -38,6 +39,7 @@ internal static class ChalkboardXorGameSolution
     // remaining-elements bitmask, so each of the O(2^n) subsets is evaluated once no
     // matter how many erase orders reach it - the same bitmask memo state
     // CanIWinSolution uses for its own used-numbers mask.
+    [LeetCodeReach(typeof(ChalkboardXorGameReach))]
     public static bool CanAliceWinByMemoizedRecursion(int[] nums) =>
         Memoizer.Memoize<ulong, bool>(FullMask(nums), new CurrentPlayerWinsFromSubset(nums));
 

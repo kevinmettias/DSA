@@ -8,13 +8,14 @@ namespace DSAExperimentation.LeetCode.Solutions.LongestIncreasingPathInAMatrix;
 // strictly-increasing value relation can never revisit a cell already on the path, so
 // the induced relation is a DAG - safe to memoize, and the two strategies differ only
 // in whether they do.
-[LeetCodeQuestion("longest-increasing-path-in-a-matrix", LeetCodeAnswerOrder.AsWritten, Reach = typeof(LongestIncreasingPathInAMatrixReach))]
+[LeetCodeQuestion("longest-increasing-path-in-a-matrix", LeetCodeAnswerOrder.AsWritten)]
 internal static class LongestIncreasingPathInAMatrixSolution
 {
     // The textbook answer: plain recursion, re-exploring every shared sub-path from
     // scratch per candidate start cell. Deliberately written without this repo's
     // primitives - it is the arm the memoized strategy below has to justify itself
     // against.
+    [LeetCodeReach(typeof(LongestIncreasingPathInAMatrixReach))]
     public static int LongestPathByNaiveRecursion(int[,] matrix)
     {
         var rows = matrix.GetLength(0);

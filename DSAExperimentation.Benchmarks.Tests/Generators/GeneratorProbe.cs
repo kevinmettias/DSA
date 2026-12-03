@@ -127,6 +127,20 @@ internal static class GeneratorProbe
         return CSharpGeneratorDriver.Create(new CatalogBenchmarkGenerator()).RunGenerators(benchmarks).GetRunResult();
     }
 
+    // The same layout with a benchmarks source of its own, where the benchmark tier's assembly-level
+    // decisions (CatalogComparisons.cs) live.
+    public static GeneratorDriverRunResult GenerateFromEmittedReferencesWithBenchmarks(string solutionSource, string benchmarksSource)
+    {
+        var conventions = ImageOf(CSharpCompilation.Create(
+            ConventionsAssembly, [CSharpSyntaxTree.ParseText(Conventions), CSharpSyntaxTree.ParseText(ConventionsGrants)], PlatformAlone.Value, Library));
+        var solutions = ImageOf(CSharpCompilation.Create(
+            SolutionsAssembly, [CSharpSyntaxTree.ParseText(solutionSource), CSharpSyntaxTree.ParseText(SolutionsGrants)], [.. PlatformAlone.Value, conventions], Library));
+        var benchmarks = CSharpCompilation.Create(
+            BenchmarksAssembly, [CSharpSyntaxTree.ParseText(benchmarksSource)], [.. PlatformAlone.Value, conventions, solutions], Library);
+
+        return CSharpGeneratorDriver.Create(new CatalogBenchmarkGenerator()).RunGenerators(benchmarks).GetRunResult();
+    }
+
     // The compilation emitted, and referenced as the assembly it makes.
     private static MetadataReference ImageOf(CSharpCompilation compilation)
     {

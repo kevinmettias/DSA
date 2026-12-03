@@ -16,7 +16,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MaximumAndSumOfArray;
 // (slot, usedMask) state reached by several different placement orders is
 // recomputed each time or once - the same split MaximumStudentsTakingExamSolution
 // makes over its own (row, prevMask) bitmask state.
-[LeetCodeQuestion("maximum-and-sum-of-array", LeetCodeAnswerOrder.AsWritten, Promise = typeof(MaximumAndSumOfArrayPromise), Reach = typeof(MaximumAndSumOfArrayReach))]
+[LeetCodeQuestion("maximum-and-sum-of-array", LeetCodeAnswerOrder.AsWritten, Promise = typeof(MaximumAndSumOfArrayPromise))]
 internal static class MaximumAndSumOfArraySolution
 {
     // Slots are numbered from 1, and it is the slot NUMBER that is ANDed with the
@@ -28,12 +28,14 @@ internal static class MaximumAndSumOfArraySolution
     // earlier slots happened to consume elements in. Deliberately plain recursion
     // over a BCL array - the arm the memoized strategy below has to justify itself
     // against.
+    [LeetCodeReach(typeof(MaximumAndSumOfArrayReach))]
     public static int MaximumAndSumByBruteForceRecursion(int[] nums, int numSlots) =>
         BestFromBruteForce(new SlotContext(nums, numSlots), FirstSlot, usedMask: 0);
 
     // This repo's own Memoizer, keyed on the (Slot, UsedMask) tuple - the same
     // 2D memo state MaximumStudentsTakingExamSolution's (Row, PrevMask) uses, with
     // "row" renamed to "slot". Every reachable state is computed exactly once.
+    [LeetCodeReach(typeof(MaximumAndSumOfArrayReach))]
     public static int MaximumAndSumByMemoizedBitmask(int[] nums, int numSlots)
     {
         var context = new SlotContext(nums, numSlots);

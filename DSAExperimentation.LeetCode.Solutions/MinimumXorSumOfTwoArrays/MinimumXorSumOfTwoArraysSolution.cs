@@ -19,12 +19,13 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumXorSumOfTwoArrays;
 // (index, connected-mask) assignment recurrence, here XOR-ing instead of adding an
 // edge cost and with no unmatched-element fallback to make up, since the matching is
 // total.
-[LeetCodeQuestion("minimum-xor-sum-of-two-arrays", LeetCodeAnswerOrder.AsWritten, Reach = typeof(MinimumXorSumOfTwoArraysReach))]
+[LeetCodeQuestion("minimum-xor-sum-of-two-arrays", LeetCodeAnswerOrder.AsWritten)]
 internal static class MinimumXorSumOfTwoArraysSolution
 {
     // The textbook answer: plain exponential recursion, no cache, nothing from this
     // repo in its internals. It is the arm the memoized strategy below has to justify
     // itself against, and putting it here is what finally gets it asserted.
+    [LeetCodeReach(typeof(MinimumXorSumOfTwoArraysReach))]
     public static int MinimumXorSumByBruteForceRecursion(int[] nums1, int[] nums2) =>
         CheapestFromScratch(nums1, nums2, 0, 0);
 

@@ -17,13 +17,14 @@ namespace DSAExperimentation.LeetCode.Solutions.PalindromePartitioningIII;
 // - MinChangesByMemoizedRecurrence drives the identical recurrence through this
 //   repo's Memoizer (the PalindromePartitioningII precedent), so each state is
 //   solved exactly once.
-[LeetCodeQuestion("palindrome-partitioning-iii", LeetCodeAnswerOrder.AsWritten, Reach = typeof(PalindromePartitioningIIIReach))]
+[LeetCodeQuestion("palindrome-partitioning-iii", LeetCodeAnswerOrder.AsWritten)]
 internal static class PalindromePartitioningIIISolution
 {
     // Half of int.MaxValue: "no valid partition from here", chosen so it can absorb a
     // ChangesToPalindrome addition without overflowing before Math.Min discards it.
     private const int Unreachable = int.MaxValue / 2;
 
+    [LeetCodeReach(typeof(PalindromePartitioningIIIReach))]
     public static int MinChangesByNaiveRecursion(string text, int partitionCount) =>
         MinChangesFrom(text, 0, partitionCount);
 

@@ -16,12 +16,13 @@ namespace DSAExperimentation.LeetCode.Solutions.FindTheNumberOfPossibleWaysForAn
 // composed arm recognizes the per-j counts as a textbook DP recurrence and hands it
 // to this repo's own Memoizer instead of hand-writing the table and its iteration
 // order.
-[LeetCodeQuestion("find-the-number-of-possible-ways-for-an-event", LeetCodeAnswerOrder.AsWritten, Reach = typeof(FindTheNumberOfPossibleWaysForAnEventReach))]
+[LeetCodeQuestion("find-the-number-of-possible-ways-for-an-event", LeetCodeAnswerOrder.AsWritten)]
 internal static class FindTheNumberOfPossibleWaysForAnEventSolution
 {
     // Every one of the stageCount^n stage assignments, tallied by how many distinct
     // stages it used and scored with a plain repeated-multiplication power - the
     // definition read literally, and the arm the memoized DP has to beat.
+    [LeetCodeReach(typeof(FindTheNumberOfPossibleWaysForAnEventReach))]
     public static int NumberOfWaysByBruteForceEnumeration(int performerCount, int stageCount, int maxScore)
     {
         var stages = new int[performerCount];

@@ -18,7 +18,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CyclicallyRotatingAGrid;
 // position at a time rotationSteps times is O(k) per ring however few cells it
 // holds - the natural first-draft mistake - while reducing rotationSteps modulo the
 // ring length first is O(ring).
-[LeetCodeQuestion("cyclically-rotating-a-grid", LeetCodeAnswerOrder.AsWritten, Reach = typeof(CyclicallyRotatingAGridReach))]
+[LeetCodeQuestion("cyclically-rotating-a-grid", LeetCodeAnswerOrder.AsWritten)]
 internal static class CyclicallyRotatingAGridSolution
 {
     // A ring layer consumes one row/column off each opposing side of the shorter
@@ -31,6 +31,7 @@ internal static class CyclicallyRotatingAGridSolution
     // strategy below has to justify itself against, and Queue<int> is a circular
     // buffer just like Deque<T>'s, so the gap the comparison shows is the missing
     // reduction rather than a change of container.
+    [LeetCodeReach(typeof(CyclicallyRotatingAGridReach))]
     public static int[][] RotateGridByStepwiseQueue(int[][] grid, int rotationSteps)
     {
         var rotated = CopyOf(grid);

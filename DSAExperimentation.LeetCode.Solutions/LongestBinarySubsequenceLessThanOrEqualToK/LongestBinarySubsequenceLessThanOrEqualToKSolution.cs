@@ -8,7 +8,7 @@ namespace DSAExperimentation.LeetCode.Solutions.LongestBinarySubsequenceLessThan
 // category already established for GasStation/JumpGame/MaximumProductSubarray. The
 // two strategies here are that scan and the exhaustive subset enumeration it has to
 // justify itself against.
-[LeetCodeQuestion("longest-binary-subsequence-less-than-or-equal-to-k", LeetCodeAnswerOrder.AsWritten, Reach = typeof(LongestBinarySubsequenceLessThanOrEqualToKReach))]
+[LeetCodeQuestion("longest-binary-subsequence-less-than-or-equal-to-k", LeetCodeAnswerOrder.AsWritten)]
 internal static class LongestBinarySubsequenceLessThanOrEqualToKSolution
 {
     // 2^30 already exceeds 1e9, the largest value LeetCode's k can take, so no '1'
@@ -33,6 +33,7 @@ internal static class LongestBinarySubsequenceLessThanOrEqualToKSolution
     // and so fits a long, and LeetCode's k stays within an int - a property of the
     // baseline's exhaustive character, not of the problem; the greedy strategy below
     // carries no such bound.
+    [LeetCodeReach(typeof(LongestBinarySubsequenceLessThanOrEqualToKReach))]
     public static int LongestSubsequenceBySubsetEnumeration(string bits, int maxValue)
     {
         var bound = SubsetMaskBound(bits.Length);

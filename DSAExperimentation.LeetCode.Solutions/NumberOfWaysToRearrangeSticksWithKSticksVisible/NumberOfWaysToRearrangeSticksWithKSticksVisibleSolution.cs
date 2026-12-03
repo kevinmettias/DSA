@@ -17,13 +17,14 @@ namespace DSAExperimentation.LeetCode.Solutions.NumberOfWaysToRearrangeSticksWit
 // Memoizer<TState,TResult>, keyed on the (sticks, visible) pair, solves each state
 // once - the same top-down shape UniqueBinarySearchTrees uses for a different
 // counting recurrence.
-[LeetCodeQuestion("number-of-ways-to-rearrange-sticks-with-k-sticks-visible", LeetCodeAnswerOrder.AsWritten, Reach = typeof(NumberOfWaysToRearrangeSticksWithKSticksVisibleReach))]
+[LeetCodeQuestion("number-of-ways-to-rearrange-sticks-with-k-sticks-visible", LeetCodeAnswerOrder.AsWritten)]
 internal static class NumberOfWaysToRearrangeSticksWithKSticksVisibleSolution
 {
     // The textbook answer: enumerate every permutation of [1..stickCount] by
     // swapping in place and count the ones whose left-to-right maxima number exactly
     // visibleCount. Deliberately BCL-only - it is the O(n!) arm the recurrence below
     // has to justify itself against.
+    [LeetCodeReach(typeof(NumberOfWaysToRearrangeSticksWithKSticksVisibleReach))]
     public static int RearrangeSticksByPermutationEnumeration(int stickCount, int visibleCount)
     {
         var sticks = new int[stickCount];

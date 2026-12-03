@@ -134,6 +134,13 @@
       "expires": "2027-05-01"
     },
     {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.LeetCode.Harness/CatalogColumns.cs",
+      "reason": "CatalogColumns is one subject: a catalog's cases read into one run's parameter types and laid out by column. Its four builders are views of those same columns - For (a comparison, the cases within every compared strategy's own reach), ForComparison (the same comparison under the benchmark tier's own workload limit), ForStrategy (one strategy's own correctness run, its own reach alone) and ForScripts (a design question's call scripts) - and they share the column layout, the promise rule and the same ArgumentsOf and IsTrueOf reading, so extracting them would put that reading in two places and give the copies the drift one source per fact exists to prevent. The For prefix is the type's own vocabulary, making columns for a run, and P0.1 (ARCHITECTURE 17.13) names the three function-question builders as this layer's contract: CatalogStrategy.Columns calls ForStrategy, and every generated arm calls For or ForComparison. The prefix became three declarations only with that item, which is why the finding is new.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
       "check": "check-mutable-struct",
       "path": "DSAExperimentation/Algorithms/ExactCover/CoverCount.cs",
       "reason": "ICoverVisitor is an instance contract that AlgorithmX takes as a type argument constrained to struct and by ref, so each visitor compiles into the search with no interface call (ARCHITECTURE section 5, the owner's static-dispatch ruling of 2026-10-03), and the count travels in the caller's own copy with no allocation. Its setter is private and only ShouldStopAfter changes it, so the `items[0].Count = x` hazard this rule names cannot be written outside the type, and the search passes the visitor by ref, never by in or through a readonly field, so no defensive copy drops a count.",

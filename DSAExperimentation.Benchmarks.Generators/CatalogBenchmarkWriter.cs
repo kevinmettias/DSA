@@ -14,8 +14,10 @@ namespace DSAExperimentation.Benchmarks.Generators;
 // in place. Before every iteration, untimed, an [IterationSetup] per copying arm reads CopiesPerIteration
 // fresh copies of the cases, and the iteration's fixed invocation count spends one copy per call. A call
 // past the last copy indexes past them and fails, rather than timing a consumed input. A class with any
-// copying arm fixes its calls at that count for every arm, since BenchmarkDotNet sets it per class.
-internal sealed class CatalogBenchmarkWriter(string solution, string className, IReadOnlyList<StrategyShape> arms, bool answersInPlace, string? baselineArm)
+// copying arm fixes its calls at that count for every arm, since BenchmarkDotNet sets it per class. A class
+// whose solution states a comparison reach calls CatalogColumns.ForComparison, which applies that reach
+// after the strategies' own.
+internal sealed class CatalogBenchmarkWriter(string solution, string className, IReadOnlyList<StrategyShape> arms, bool answersInPlace, string? baselineArm, string? comparisonReach = null)
 {
     // Calls per iteration for a class that copies its inputs: enough that the timer's resolution is small
     // beside an iteration, few enough that the copies stay a small multiple of the cases.
@@ -27,6 +29,11 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
     private const int CopiedColumnDepth = 2;
 
     private const string Columns = "global::DSAExperimentation.LeetCode.Harness.CatalogColumns";
+
+    // The CatalogColumns method a function question's arm calls: the comparison's strategies' own reaches
+    // alone, or after the benchmark tier's own comparison reach.
+    private const string PlainComparisonMethod = "For";
+    private const string ComparisonReachMethod = "ForComparison";
     private const string Contract = "global::DSAExperimentation.Benchmarks.Catalog.ICatalogBenchmarks";
     private const string CaseList = "global::System.Collections.Generic.IReadOnlyList<global::DSAExperimentation.LeetCode.Catalog.LeetCodeCase>";
     private const string BaselineMark = "(Baseline = true)";
@@ -291,7 +298,13 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
     }
 
     private string ColumnsFor(StrategyShape arm) =>
-        $"{Columns}.For(typeof({solution}){string.Concat(arm.Inputs.Select(input => $", typeof({input})"))})";
+        $"{Columns}.{ColumnsMethodOf()}(typeof({solution}){ComparisonReachOf()}{string.Concat(arm.Inputs.Select(input => $", typeof({input})"))})";
+
+    // A comparison the benchmark tier names a reach for goes through ForComparison, which applies it after
+    // the strategies' own reaches; every other solution's comparison takes the strategies' reaches alone.
+    private string ColumnsMethodOf() => comparisonReach is null ? PlainComparisonMethod : ComparisonReachMethod;
+
+    private string ComparisonReachOf() => comparisonReach is null ? string.Empty : $", typeof({comparisonReach})";
 
     private static string Joined(IEnumerable<string> blocks) => string.Join(GeneratorText.NewLine, blocks);
 

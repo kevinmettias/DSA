@@ -19,7 +19,7 @@ namespace DSAExperimentation.LeetCode.Solutions.VowelsGameInAString;
 //
 // The vowels are English's (Domain/Language/English): the closed form's set is built from
 // EnglishVowels.Letters, and the game-tree baseline asks EnglishVowels (ARCHITECTURE §17.5).
-[LeetCodeQuestion("vowels-game-in-a-string", LeetCodeAnswerOrder.AsWritten, Reach = typeof(VowelsGameInAStringReach))]
+[LeetCodeQuestion("vowels-game-in-a-string", LeetCodeAnswerOrder.AsWritten)]
 internal static class VowelsGameInAStringSolution
 {
     private static readonly Set<char> VowelSet = new(EnglishVowels.Letters);
@@ -32,6 +32,7 @@ internal static class VowelsGameInAStringSolution
     // land on the same string. Deliberately written without this repo's
     // primitives beyond a plain Dictionary, the arm the closed form below has
     // to agree with.
+    [LeetCodeReach(typeof(VowelsGameInAStringReach))]
     public static bool CanAliceWinByGameSearch(string text)
     {
         var aliceMemo = new Dictionary<string, bool>();

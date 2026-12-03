@@ -11,7 +11,7 @@ namespace DSAExperimentation.LeetCode.Solutions.ShortestPathVisitingAllNodes;
 // so far) states, where an input edge moves you to the neighbor with that
 // neighbor's bit set - and both look for the first state whose mask is full. They
 // differ only in how that search is run.
-[LeetCodeQuestion("shortest-path-visiting-all-nodes", LeetCodeAnswerOrder.AsWritten, Reach = typeof(ShortestPathVisitingAllNodesReach))]
+[LeetCodeQuestion("shortest-path-visiting-all-nodes", LeetCodeAnswerOrder.AsWritten)]
 internal static class ShortestPathVisitingAllNodesSolution
 {
     // The textbook answer: true multi-source BFS over a BCL Queue, with every
@@ -20,6 +20,7 @@ internal static class ShortestPathVisitingAllNodesSolution
     // primitives - it is the arm the composed strategy below has to justify
     // itself against, and it shares one frontier across all n starts, which is
     // exactly the advantage the composed arm gives up.
+    [LeetCodeReach(typeof(ShortestPathVisitingAllNodesReach))]
     public static int ShortestPathLengthByMutationQueue(int[][] graph)
     {
         var fullMask = (1 << graph.Length) - 1;
@@ -92,6 +93,7 @@ internal static class ShortestPathVisitingAllNodesSolution
     // same reasoning DistanceMapReduceAlgebra's own doc comment relies on - so this
     // arm computes the same number while doing strictly more total work, which
     // is the honest cost the benchmark measures.
+    [LeetCodeReach(typeof(ShortestPathVisitingAllNodesReach))]
     public static int ShortestPathLengthByReduceGraph(int[][] graph) =>
         ShortestPathLengthByReduceGraph(VisitStateGraph.Build(graph));
 

@@ -20,7 +20,7 @@ namespace DSAExperimentation.LeetCode.Solutions.SumGame;
 // The two recursive arms share one CanMoverForceAliceWin body and one named recurrence:
 // they differ only in whether the driver between recursive calls is this repo's Memoizer
 // cache or the call stack itself, which is the whole difference the benchmark measures.
-[LeetCodeQuestion("sum-game", LeetCodeAnswerOrder.AsWritten, Reach = typeof(SumGameReach))]
+[LeetCodeQuestion("sum-game", LeetCodeAnswerOrder.AsWritten)]
 internal static class SumGameSolution
 {
     private const int MinDigit = 0;
@@ -38,6 +38,7 @@ internal static class SumGameSolution
     // below - nothing here caches - so the two differ in exactly the cache. The closed
     // form, which composes nothing, is the arm both are measured against (ARCHITECTURE
     // 17.5).
+    [LeetCodeReach(typeof(SumGameReach))]
     public static bool CanAliceWinByBruteForceRecursion(string num) =>
         CanAliceWinByBruteForceRecursion(SumGameState.Of(num));
 

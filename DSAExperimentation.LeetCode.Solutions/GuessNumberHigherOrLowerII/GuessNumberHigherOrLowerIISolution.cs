@@ -9,13 +9,14 @@ namespace DSAExperimentation.LeetCode.Solutions.GuessNumberHigherOrLowerII;
 //
 // Both strategies walk the same recurrence over (low, high) bounds; they differ only
 // in whether repeated sub-ranges are cached.
-[LeetCodeQuestion("guess-number-higher-or-lower-ii", LeetCodeAnswerOrder.AsWritten, Reach = typeof(GuessNumberHigherOrLowerIIReach))]
+[LeetCodeQuestion("guess-number-higher-or-lower-ii", LeetCodeAnswerOrder.AsWritten)]
 internal static class GuessNumberHigherOrLowerIISolution
 {
     // The textbook answer: plain exponential recursion over (low, high) bounds, no
     // caching - the same (low, high) sub-range recurs across many different choices
     // of guess outside it. Deliberately written without this repo's primitives; it is
     // the arm the memoized strategy below has to justify itself against.
+    [LeetCodeReach(typeof(GuessNumberHigherOrLowerIIReach))]
     public static int GetMoneyAmountByUnmemoizedRecursion(int highestNumber) =>
         WorstCaseCostUnmemoized(1, highestNumber);
 

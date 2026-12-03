@@ -11,7 +11,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindPolygonWithTheLargestPerimet
 // When sides close into a polygon is the flat plane's (Domain/Mathematics/Geometry): both arms ask
 // EuclideanPolygons, the running-sum arm of each side from the top and the subset baseline of each
 // subset's longest side (ARCHITECTURE §17.5).
-[LeetCodeQuestion("find-polygon-with-the-largest-perimeter", LeetCodeAnswerOrder.AsWritten, Reach = typeof(FindPolygonWithTheLargestPerimeterReach))]
+[LeetCodeQuestion("find-polygon-with-the-largest-perimeter", LeetCodeAnswerOrder.AsWritten)]
 internal static class FindPolygonWithTheLargestPerimeterSolution
 {
     // The most element positions an unsigned 64-bit mask can address: 1UL << 63 is the
@@ -27,6 +27,7 @@ internal static class FindPolygonWithTheLargestPerimeterSolution
     // unsigned 64-bit mask, so it covers every length up to 63 and refuses past that;
     // the question allows 10^5 sides. Within that domain 63 sides of at most 10^9 keep
     // every perimeter under 6.3*10^10, which fits a long.
+    [LeetCodeReach(typeof(FindPolygonWithTheLargestPerimeterReach))]
     public static long LargestPerimeterByBruteForceSubsets(int[] nums)
     {
         var bound = SubsetMaskBound(nums.Length);

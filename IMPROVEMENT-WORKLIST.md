@@ -400,9 +400,9 @@ Rules for every item:
   is a temporary test in `DSAExperimentation.LeetCode.Solutions.Tests`, run with `dotnet test
   --no-build`, a filter and environment variables; never widen the harness's visibility for it.
 
-- **P0.1 Per-strategy reach.** `LeetCodeQuestionAttribute.Reach` limits every strategy of a question
-  to the cases its slowest strategy finishes, so one slow strategy cuts every other strategy's
-  correctness coverage (125 questions carry one). §21.5 keeps three facts apart: applicability
+- **P0.1 Per-strategy reach — DONE.** `LeetCodeQuestionAttribute.Reach` limited every strategy of a question
+  to the cases its slowest strategy finished, so one slow strategy cut every other strategy's
+  correctness coverage (125 questions carried one). §21.5 keeps three facts apart: applicability
   (whether a strategy's assumptions hold, §21.3's restricted role, not this item), correctness
   (whether its answer is right) and budget (whether running it is practical). A reach states budget
   only.
@@ -736,7 +736,7 @@ Rules for every item:
           (Count Almost Equal Pairs II, Count Increasing Quadruplets, Permutation Sequence) keep
           every case within their reach after the promises, so they have no eligible excluded case
           and no row; they belong among the 14 comparison reaches.
-      - **P0.1-W6b, the landing — OPEN.** Apply the saved draft
+      - **P0.1-W6b, the landing — DONE.** Apply the saved draft
         (`F:/build/P0.1/evidence/stopped-P0.1.patch` beside its `untracked/` files) adapted to this
         HEAD: `LeetCodeReachAttribute` on the bound overload of each strategy the evidence marks,
         `Reach` off `LeetCodeQuestionAttribute`, `For`, `ForComparison` and `ForStrategy` in
@@ -747,6 +747,36 @@ Rules for every item:
         have only fine rows keeps its cases as a comparison reach instead. Then the set-equality
         probe over the 125 questions, the Solutions.Tests times, gate, lint, and the per-question
         over-budget and freed list in the commit.
+        - Outcome: the saved draft's harness changes applied to this HEAD (P0.4 had since added the
+          baseline table, so the generator reads the comparison reach from `CatalogComparisons.cs`
+          beside it, with `DSACAT002` refusing a duplicate entry and an entry naming no comparison).
+          `LeetCodeReachAttribute` sits on the catalog-bound overload of exactly the 135 strategies
+          whose evidence rows are `budget` or `applicability`, and no other: `[LeetCodeReach]`
+          occurrences in solutions 135, question-level `Reach =` occurrences 0. The other 121 of the
+          256 strategies with an eligible excluded case carry none and run every promised case in
+          their own correctness run. Fourteen questions need no strategy reach: the eleven whose every
+          eligible excluded row is `fine` (Count Sorted Vowel Strings, Count Subtrees With Max Distance
+          Between Cities, Digit Operations to Make Two Integers Equal, Find the Count of Good
+          Integers, Matchsticks to Square, Minimum Height Trees, Minimum Number of Days to Eat N
+          Oranges, Number of Sets of K Non-Overlapping Line Segments, Open the Lock, Smallest Integer
+          Divisible by K, The Number of Beautiful Subsets) and the three with no eligible excluded
+          case (Count Almost Equal Pairs II, Count Increasing Quadruplets, Permutation Sequence); each
+          keeps its cases as a `CatalogComparisonReach` in `CatalogComparisons.cs` (14 entries), so
+          every generated comparison times exactly the case set its question-level reach timed.
+        - The probe (a temporary test in Solutions.Tests, deleted before the commit) found all 125
+          reach-typed questions by the reach type's name, checked all 262 strategies' `Reach` against
+          the evidence file, and compared all 125 comparisons' case sets with the old question-level
+          reach's set: 135 needing strategies, 262 checked, 125 sets equal, no mismatch.
+        - The full Solutions.Tests project, Debug: 12,125 passed, 0 failed, in 1 m 21 s
+          standalone, and 43 s inside the full gate. The same base's peer gate log
+          (`F:/build/loop/scratch/w4/gate/test-DSAExperimentation.LeetCode.Solutions.Tests.log`,
+          12,125 passed, 0 failed) took 1 m. All three readings pass the same 12,125 tests; the
+          suite's wall-clock on this shared machine varies by more than the freed strategies' extra
+          cases cost, so no timing difference is claimed beyond the counts. The count is unchanged
+          because a strategy's tests are one row either way.
+        - No timed loop changed: the benchmark comparisons' case sets are identical (probe), and the
+          reach types' bounds and `IsWithin` are unchanged, so nothing is added to the phase's
+          measurement list.
 
 - **P0.2 Per-strategy input rewriting — DONE.** `RewritesInput` makes the generated benchmark copy every
   arm's inputs before each iteration when perhaps one strategy of the question rewrites them
@@ -2414,6 +2444,20 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   measurement pass between them: a normal implementation pass may not run BenchmarkDotNet, and the
   phase's measurement is one pass over the pending items and P2.7's arms, so the arm that ships is
   the arm that was measured. A consumer kept by an A/A-inconclusive row is a recorded result.
+- 2026-12-03 — P0.1-W6b reads the migration from `strategy-reach.tsv`: a strategy carries its
+  question's reach exactly when one of its rows is `budget` or `applicability`, and a question with
+  neither keeps its cases as a comparison reach. That yields 135 reaches, 121 freed strategies and
+  14 comparison reaches, including the three questions whose reach excludes no promised case
+  (W6a's recorded 14), where the comparison reach is a no-op but keeps the recorded association.
+- 2026-12-03 — W6b puts the comparison reach in P0.4's table rather than a file of its own: the
+  saved draft predates P0.4, so `CatalogComparisonReach` entries sit at the end of
+  `CatalogComparisons.cs` beside the baselines, and the generator reports a duplicate entry or an
+  entry naming no generated comparison under `DSACAT002`, as it does for baselines.
+- 2026-12-03 — W6b's `For` keeps its signature and means the comparison: it builds the solution's
+  strategies once per arm in `[GlobalSetup]` and drops a case beyond any strategy's own reach, each
+  reach read over its own strategy's inputs, so no case set a benchmark times changes. A design
+  question keeps `ForScripts`, which applies neither promise nor reach, as before: none of the 125
+  reach-typed questions is a design question.
 
 ### L12 recorded objectives (not yet specified or authorized)
 

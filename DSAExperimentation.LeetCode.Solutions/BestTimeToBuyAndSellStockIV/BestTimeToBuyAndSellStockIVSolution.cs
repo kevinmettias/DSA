@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockIV;
 // transactionBudget - no further buy is ever explored past that point. Same state
 // machine as LC 123 (Best Time to Buy and Sell Stock III), generalized from a
 // fixed cap of 2 to an arbitrary transactionBudget.
-[LeetCodeQuestion("best-time-to-buy-and-sell-stock-iv", LeetCodeAnswerOrder.AsWritten, Reach = typeof(BestTimeToBuyAndSellStockIVReach))]
+[LeetCodeQuestion("best-time-to-buy-and-sell-stock-iv", LeetCodeAnswerOrder.AsWritten)]
 internal static class BestTimeToBuyAndSellStockIVSolution
 {
     // Unmemoized recursion over the exact same state machine the composed
@@ -19,6 +19,7 @@ internal static class BestTimeToBuyAndSellStockIVSolution
         ProfitFrom((0, 0, 0), prices, transactionBudget);
 
     // LeetCode's shape, which lists the transaction budget k before the prices (ARCHITECTURE 17.4).
+    [LeetCodeReach(typeof(BestTimeToBuyAndSellStockIVReach))]
     public static int MaxProfitByBruteForce(int transactionBudget, int[] prices) => MaxProfitByBruteForce(prices, transactionBudget);
 
     // Same recurrence, run through Algorithms.DynamicProgramming.Memoizer so

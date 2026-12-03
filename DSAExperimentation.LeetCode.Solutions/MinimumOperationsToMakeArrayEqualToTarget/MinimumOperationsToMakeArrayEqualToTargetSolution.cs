@@ -10,7 +10,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumOperationsToMakeArrayEqua
 // forcing one in (a monotonic Stack<T>, a RangeFenwickTree) would either misrepresent
 // the algorithm or actively compute the wrong answer, not just look unnecessary. See
 // MinOperationsByDifferenceScan's own comment for why.
-[LeetCodeQuestion("minimum-operations-to-make-array-equal-to-target", LeetCodeAnswerOrder.AsWritten, Reach = typeof(MinimumOperationsToMakeArrayEqualToTargetReach))]
+[LeetCodeQuestion("minimum-operations-to-make-array-equal-to-target", LeetCodeAnswerOrder.AsWritten)]
 internal static class MinimumOperationsToMakeArrayEqualToTargetSolution
 {
     // The literal textbook approach: repeatedly find the leftmost position that still
@@ -20,6 +20,7 @@ internal static class MinimumOperationsToMakeArrayEqualToTargetSolution
     // (each step commits to the largest possible run), but O(operations * n) because it
     // rescans from index 0 and re-walks the run on every single unit of every operation,
     // where the scan-based strategy below does the same job in one O(n) pass.
+    [LeetCodeReach(typeof(MinimumOperationsToMakeArrayEqualToTargetReach))]
     public static long MinOperationsByBruteForceSimulation(int[] nums, int[] target)
     {
         var current = (int[])nums.Clone();

@@ -11,7 +11,7 @@ namespace DSAExperimentation.LeetCode.Solutions.RectangleArea;
 // grid and count them. Its internals stay a plain bool[] rather than this repo's
 // DynamicArray<bool> - a baseline represents "what you would write without this
 // repo", and there is no input container here for a repo type to occupy.
-[LeetCodeQuestion("rectangle-area", LeetCodeAnswerOrder.AsWritten, Reach = typeof(RectangleAreaReach))]
+[LeetCodeQuestion("rectangle-area", LeetCodeAnswerOrder.AsWritten)]
 internal static class RectangleAreaSolution
 {
     public static long TotalAreaByClosedFormOverlap(Rectangle firstRectangle, Rectangle secondRectangle)
@@ -24,6 +24,7 @@ internal static class RectangleAreaSolution
         return firstRectangle.Area + secondRectangle.Area - (long)overlapWidth * overlapHeight;
     }
 
+    [LeetCodeReach(typeof(RectangleAreaReach))]
     public static long TotalAreaByUnitGridCoverageCount(Rectangle firstRectangle, Rectangle secondRectangle)
     {
         var bounds = BoundingRectangle(firstRectangle, secondRectangle);

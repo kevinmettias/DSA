@@ -14,7 +14,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumOneBitOperationsToMakeInt
 // the path a hop at a time and therefore does work proportional to the answer
 // itself; the closed form recognizes the answer as the inverse Gray code of the
 // target and only ever touches its own ~log2(n) bits.
-[LeetCodeQuestion("minimum-one-bit-operations-to-make-integers-zero", LeetCodeAnswerOrder.AsWritten, Reach = typeof(MinimumOneBitOperationsToMakeIntegersZeroReach))]
+[LeetCodeQuestion("minimum-one-bit-operations-to-make-integers-zero", LeetCodeAnswerOrder.AsWritten)]
 internal static class MinimumOneBitOperationsToMakeIntegersZeroSolution
 {
     // The state every operation count is measured to, and therefore the search root.
@@ -33,6 +33,7 @@ internal static class MinimumOneBitOperationsToMakeIntegersZeroSolution
     // arm it is measured against (ARCHITECTURE 17.5) - while this one, being a plain
     // shortest-path walk, is the one that demonstrates the answer rather than
     // asserting it.
+    [LeetCodeReach(typeof(MinimumOneBitOperationsToMakeIntegersZeroReach))]
     public static int MinimumOneBitOperationsByBreadthFirstSearch(int target)
     {
         if (target == ZeroState)

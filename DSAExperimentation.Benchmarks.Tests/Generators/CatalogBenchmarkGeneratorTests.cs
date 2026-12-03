@@ -1,4 +1,5 @@
 using DSAExperimentation.Benchmarks.Generators;
+using Microsoft.CodeAnalysis;
 
 namespace DSAExperimentation.Benchmarks.Tests.Generators;
 
@@ -219,6 +220,57 @@ public sealed partial class CatalogBenchmarkGeneratorTests
         }
         """;
 
+    // Two enrolled solutions, one of which the benchmark tier's CatalogComparisons.cs names a comparison
+    // reach for.
+    private const string ComparisonReachSolutions = """
+        using DSAExperimentation.LeetCode;
+
+        namespace DSAExperimentation.LeetCode.Solutions.Probe
+        {
+            [LeetCodeQuestion("probe", LeetCodeAnswerOrder.AsWritten)]
+            internal static class NamedSolution
+            {
+                public static int CountByLoop(int[] values) => values.Length;
+            }
+
+            [LeetCodeQuestion("probe", LeetCodeAnswerOrder.AsWritten)]
+            internal static class PlainSolution
+            {
+                public static int CountByLoop(int[] values) => values.Length;
+            }
+
+            internal static class NamedReach
+            {
+                public static bool IsWithin(int[] values) => values.Length < 10;
+            }
+        }
+        """;
+
+    // The benchmarks assembly's own per-comparison decisions, with the attribute's declaration the probe's
+    // conventions do not carry.
+    private const string ComparisonReachBenchmarks = """
+        using DSAExperimentation.Benchmarks.Catalog;
+
+        [assembly: CatalogComparisonReach(
+            typeof(DSAExperimentation.LeetCode.Solutions.Probe.NamedSolution),
+            typeof(DSAExperimentation.LeetCode.Solutions.Probe.NamedReach))]
+
+        namespace DSAExperimentation.Benchmarks.Catalog
+        {
+            [System.AttributeUsage(System.AttributeTargets.Assembly, AllowMultiple = true)]
+            internal sealed class CatalogComparisonReachAttribute : System.Attribute
+            {
+                public CatalogComparisonReachAttribute(System.Type solution, System.Type reach) { }
+            }
+        }
+        """;
+
+    private const string ForComparisonCall = "global::DSAExperimentation.LeetCode.Harness.CatalogColumns.ForComparison(typeof(global::DSAExperimentation.LeetCode.Solutions.Probe.NamedSolution), typeof(global::DSAExperimentation.LeetCode.Solutions.Probe.NamedReach), typeof(int[]))";
+    private const string PlainForCall = "global::DSAExperimentation.LeetCode.Harness.CatalogColumns.For(typeof(global::DSAExperimentation.LeetCode.Solutions.Probe.PlainSolution), typeof(int[]))";
+    private const string NamedClassFile = "NamedCatalogBenchmarks.g.cs";
+    private const string PlainClassFile = "PlainCatalogBenchmarks.g.cs";
+    private const string ComparisonReachMethod = "ForComparison";
+
     // A strategy that calls a static local function, which its assembly's metadata holds as an internal method
     // named for the strategy around it - one no arm could store an answer from, since it takes a ref.
     private const string LocalFunctionProbe = """
@@ -380,7 +432,24 @@ public sealed partial class CatalogBenchmarkGeneratorTests
     public void Initialize_NoSolutionNamesAQuestion_WritesNothing() =>
         Assert.Empty(GeneratorProbe.Generate("internal static class ProbeSolution { public static int CountByLoop(int[] values) => 0; }").GeneratedTrees);
 
+    // A solution the benchmark tier names a comparison reach for goes through ForComparison, which applies
+    // it after the strategies' own reaches; every other solution's comparison takes For.
+    [Fact]
+    public void Initialize_SolutionNamedByAComparisonReach_TimesTheComparisonReach()
+    {
+        var result = GeneratorProbe.GenerateFromEmittedReferencesWithBenchmarks(ComparisonReachSolutions, ComparisonReachBenchmarks);
+        var named = SourceOfTree(result, NamedClassFile);
+        var plain = SourceOfTree(result, PlainClassFile);
+
+        Assert.Contains(ForComparisonCall, named, StringComparison.Ordinal);
+        Assert.Contains(PlainForCall, plain, StringComparison.Ordinal);
+        Assert.DoesNotContain(ComparisonReachMethod, plain, StringComparison.Ordinal);
+    }
+
     private static string SourceOf(string probe) => GeneratorProbe.Generate(probe).GeneratedTrees.Single().ToString();
+
+    private static string SourceOfTree(GeneratorDriverRunResult result, string fileName) =>
+        result.GeneratedTrees.Single(tree => Path.GetFileName(tree.FilePath) == fileName).ToString();
 
     private static string DesignSourceOf(string probe) =>
         GeneratorProbe.GenerateWithQuestion(probe, ProbeSlug, DesignQuestion).GeneratedTrees.Single().ToString();

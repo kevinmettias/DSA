@@ -29,6 +29,10 @@ internal sealed class CatalogStrategy
     private readonly bool _rewritesInput;
     private readonly Type[] _inputTypes;
 
+    // The reach this strategy carries, from LeetCodeReachAttribute on the bound overload; null when it
+    // finishes every case the catalog holds.
+    private readonly Type? _reach;
+
     // For a design question, the methods answering its calls on the object this strategy makes; null for a
     // function question.
     private readonly CatalogCalls? _calls;
@@ -44,6 +48,9 @@ internal sealed class CatalogStrategy
 
     public string Name => _method.Name;
 
+    // The reach this strategy carries, as LeetCodeReachAttribute names it; null when it states none.
+    public Type? Reach => _reach;
+
     // The solutions project: every solution class, enrolled or not.
     public static Assembly SolutionsAssembly { get; } = Assembly.Load(SolutionsAssemblyName);
 
@@ -58,6 +65,7 @@ internal sealed class CatalogStrategy
         _answersInPlace = question?.AnswersInPlace ?? false;
         _rewritesInput = method.GetCustomAttribute<RewritesInputAttribute>() is not null;
         _inputTypes = [.. method.GetParameters().Where(parameter => !parameter.IsOut).Select(parameter => parameter.ParameterType)];
+        _reach = ReachOf(solution, method);
         _calls = calls;
     }
 
@@ -112,6 +120,25 @@ internal sealed class CatalogStrategy
 
         return new CatalogStrategy(solution, factory, question, calls);
     }
+
+    // The reach LeetCodeReachAttribute names on the bound overload; null when it states none. A second on
+    // the same strategy is refused by name, since a strategy has one budget.
+    private static Type? ReachOf(Type solution, MethodInfo method)
+    {
+        var reaches = method.GetCustomAttributes<LeetCodeReachAttribute>().ToList();
+
+        if (reaches.Count > 1)
+        {
+            throw new InvalidOperationException(
+                $"{solution.Name}.{method.Name} carries {reaches.Count} reaches, and a strategy has at most one.");
+        }
+
+        return reaches.Count == 1 ? reaches[0].Reach : null;
+    }
+
+    // Whether the catalog's case is within this strategy's own reach, the reach evaluated over this
+    // strategy's inputs; true when it states none.
+    public bool IsWithinReach(LeetCodeCase testCase) => _reach is null || CatalogColumns.IsWithin(_reach, _inputTypes, testCase);
 
     // The one overload a case can feed; of several, the one LeetCode's signature shapes (LeetCodeShape).
     private static MethodInfo TheBoundOverload(Type solution, List<MethodInfo> overloads, LeetCodeQuestionAttribute? question)
@@ -187,7 +214,8 @@ internal sealed class CatalogStrategy
     }
 
     // The catalog's cases read into this strategy's parameter types, fresh on every call, so a strategy
-    // that rewrites its input rewrites only its own copy; a design question's, as its call scripts.
+    // that rewrites its input rewrites only its own copy; a design question's, as its call scripts. A
+    // strategy's own run applies only the reach it carries, never another strategy's.
     public CatalogColumns Columns()
     {
         if (_calls is not null)
@@ -195,7 +223,7 @@ internal sealed class CatalogStrategy
             return CatalogColumns.ForScripts(Solution);
         }
 
-        return CatalogColumns.For(Solution, _inputTypes);
+        return CatalogColumns.ForStrategy(Solution, _reach, _inputTypes);
     }
 
     // The answer to the case at caseIndex of columns: the return value, or for a Try strategy the outputs

@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumScoreTriangulationOfPolyg
 // vertex array is used as LeetCode hands it over and there is nothing to pad. Both
 // strategies walk the same recurrence over the same values; they differ only in
 // whether repeated (left, right) sub-polygons are cached.
-[LeetCodeQuestion("minimum-score-triangulation-of-polygon", LeetCodeAnswerOrder.AsWritten, Reach = typeof(MinimumScoreTriangulationOfPolygonReach))]
+[LeetCodeQuestion("minimum-score-triangulation-of-polygon", LeetCodeAnswerOrder.AsWritten)]
 internal static class MinimumScoreTriangulationOfPolygonSolution
 {
     private const int MinSpanForTriangle = 2;
@@ -21,6 +21,7 @@ internal static class MinimumScoreTriangulationOfPolygonSolution
     // caching - the same sub-polygon recurs across many different choices of apex
     // outside it. Deliberately written without this repo's primitives; it is the arm
     // the composed solution below has to justify itself against.
+    [LeetCodeReach(typeof(MinimumScoreTriangulationOfPolygonReach))]
     public static int MinScoreTriangulationByUnmemoizedRecursion(int[] values) =>
         ScoreBetweenUnmemoized(0, values.Length - 1, values);
 

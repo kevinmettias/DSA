@@ -9,9 +9,11 @@ namespace DSAExperimentation.LeetCode.Harness;
 // then indexes plain arrays and calls its strategy directly, and every conversion out of LeetCode's
 // notation is paid here, in [GlobalSetup], never in the timed loop. A case the question's promise rules
 // out is dropped (LeetCodeQuestionAttribute.Promise), so each case left has the one answer the catalog
-// records for it, or none recorded at all; so is a case beyond the reach of one of the solution's
-// strategies (LeetCodeQuestionAttribute.Reach), so every strategy answers the same cases. The columns
-// are indexed by parameter, then by case.
+// records for it, or none recorded at all. A case beyond a strategy's own reach is dropped from that
+// strategy's own run (ForStrategy), and from a comparison every strategy takes part in (For), so every
+// compared arm still answers the same cases; a comparison may additionally keep a workload limit of its
+// own, which lives in the benchmark tier (ForComparison, ARCHITECTURE 17.7). The columns are indexed by
+// parameter, then by case.
 internal sealed class CatalogColumns(IReadOnlyList<LeetCodeCase> cases, object?[][] columns)
 {
     // The method a promise type states its promise with, as TwoSumPromise.IsKeptBy does.
@@ -25,12 +27,30 @@ internal sealed class CatalogColumns(IReadOnlyList<LeetCodeCase> cases, object?[
 
     public int Count => Cases.Count;
 
-    public static CatalogColumns For(Type solution, params Type[] parameterTypes)
+    // The comparison a generated arm runs: the cases within the reach of every strategy of the solution,
+    // each reach evaluated over its own strategy's inputs, so every compared arm still answers the same
+    // cases. A strategy with no reach keeps every case the promise keeps.
+    public static CatalogColumns For(Type solution, params Type[] parameterTypes) =>
+        ForWithin(solution, comparisonReach: null, CatalogStrategy.Of(solution), parameterTypes);
+
+    // The same comparison with the benchmark tier's own workload limit (CatalogComparisonReachAttribute),
+    // applied after the strategies' own reaches: a measurement decision, so it stays in that tier.
+    public static CatalogColumns ForComparison(Type solution, Type comparisonReach, params Type[] parameterTypes) =>
+        ForWithin(solution, comparisonReach, CatalogStrategy.Of(solution), parameterTypes);
+
+    // One strategy's own correctness run: the promise, and that strategy's own reach alone, which is why
+    // no other strategy is passed. Adding a slower, reach-limited strategy to the solution never changes
+    // this list.
+    public static CatalogColumns ForStrategy(Type solution, Type? reach, params Type[] parameterTypes) =>
+        ForWithin(solution, reach, [], parameterTypes);
+
+    private static CatalogColumns ForWithin(Type solution, Type? comparisonReach, IReadOnlyList<CatalogStrategy> strategies, Type[] parameterTypes)
     {
         var question = QuestionOf(solution);
         var kept = LeetCodeCatalog.Cases(question.TitleSlug)
             .Select(testCase => (Case: testCase, Arguments: ArgumentsOf(testCase, parameterTypes)))
-            .Where(row => IsKept(question, parameterTypes, row.Arguments))
+            .Where(row => IsKept(question, parameterTypes, row.Arguments, comparisonReach))
+            .Where(row => strategies.All(strategy => strategy.IsWithinReach(row.Case)))
             .ToList();
         var byParameter = parameterTypes
             .Select((_, parameter) => kept.Select(row => row.Arguments[parameter]).ToArray())
@@ -85,9 +105,18 @@ internal sealed class CatalogColumns(IReadOnlyList<LeetCodeCase> cases, object?[
         return NotationReader.ReadSpread(texts, type);
     }
 
-    private static bool IsKept(LeetCodeQuestionAttribute question, Type[] parameterTypes, object?[] arguments) =>
+    private static bool IsKept(LeetCodeQuestionAttribute question, Type[] parameterTypes, object?[] arguments, Type? reach) =>
         IsTrueOf(question.Promise, PromiseMethod, parameterTypes, arguments)
-            && IsTrueOf(question.Reach, ReachMethod, parameterTypes, arguments);
+            && IsTrueOf(reach, ReachMethod, parameterTypes, arguments);
+
+    // Whether a reach type's IsWithin holds for one case's inputs, read into a strategy's parameter types,
+    // as CatalogStrategy asks for the reach its strategy carries.
+    public static bool IsWithin(Type reach, Type[] parameterTypes, LeetCodeCase testCase)
+    {
+        var arguments = ArgumentsOf(testCase, parameterTypes);
+
+        return IsTrueOf(reach, ReachMethod, parameterTypes, arguments);
+    }
 
     // Whether a statement type's predicate over the strategy's inputs holds for one case: a promise's
     // IsKeptBy or a reach's IsWithin. True when the question states none.

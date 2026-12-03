@@ -16,12 +16,13 @@ namespace DSAExperimentation.LeetCode.Solutions.KthSymbolInGrammar;
 // No repo container or algorithm primitive applies here - there is nothing to compose
 // over one running (row, index) pair, the same "lighter repo-primitive fit" case
 // Pow(x, n)'s exponentiation by squaring already is.
-[LeetCodeQuestion("k-th-symbol-in-grammar", LeetCodeAnswerOrder.AsWritten, Promise = typeof(KthSymbolInGrammarPromise), Reach = typeof(KthSymbolInGrammarReach))]
+[LeetCodeQuestion("k-th-symbol-in-grammar", LeetCodeAnswerOrder.AsWritten, Promise = typeof(KthSymbolInGrammarPromise))]
 internal static class KthSymbolInGrammarSolution
 {
     // Baseline: build every row in full, then index the requested position. O(2^n)
     // time and space - what you would write without thinking about the recurrence.
     // Written by hand, the simple form (§17.5).
+    [LeetCodeReach(typeof(KthSymbolInGrammarReach))]
     public static int KthGrammarByRowExpansion(int rowNumber, int symbolIndex)
     {
         var row = new List<char> { '0' };

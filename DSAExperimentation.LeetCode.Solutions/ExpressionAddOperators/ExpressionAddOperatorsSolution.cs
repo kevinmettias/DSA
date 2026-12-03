@@ -10,7 +10,7 @@ namespace DSAExperimentation.LeetCode.Solutions.ExpressionAddOperators;
 // ExprState carries the expression built so far, so no two distinct operand/operator
 // choices can ever produce an equal node - the difference is only whether the walk is
 // a hand-rolled recursive backtrack or DepthFirstSearch.Traverse's engine.
-[LeetCodeQuestion("expression-add-operators", LeetCodeAnswerOrder.AnyOrder, Reach = typeof(ExpressionAddOperatorsReach))]
+[LeetCodeQuestion("expression-add-operators", LeetCodeAnswerOrder.AnyOrder)]
 internal static class ExpressionAddOperatorsSolution
 {
     // The textbook recursive backtrack: BCL recursion and string concatenation, the
@@ -27,6 +27,7 @@ internal static class ExpressionAddOperatorsSolution
     // ARCHITECTURE.md's own "chess position, generated on demand" illustration for
     // this primitive - so the whole enumeration is one call; this strategy only
     // supplies the successor function and filters the results down to target matches.
+    [LeetCodeReach(typeof(ExpressionAddOperatorsReach))]
     public static List<string> AddOperatorsByDepthFirstSearchTraverse(string num, int target)
     {
         var start = new ExprState(0, 0, 0, string.Empty);

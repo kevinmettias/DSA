@@ -21,7 +21,7 @@ namespace DSAExperimentation.LeetCode.Solutions.RectangleOverlap;
 // IndexOutOfRangeException and OverflowException). Past the domain it refuses. That
 // is an applicability limit, kept apart from the budget: RectangleOverlapReach's
 // 9,000,000-cell bound is the separate limit on the cases its timed runs finish.
-[LeetCodeQuestion("rectangle-overlap", LeetCodeAnswerOrder.AsWritten, Promise = typeof(RectangleOverlapPromise), Reach = typeof(RectangleOverlapReach))]
+[LeetCodeQuestion("rectangle-overlap", LeetCodeAnswerOrder.AsWritten, Promise = typeof(RectangleOverlapPromise))]
 internal static class RectangleOverlapSolution
 {
     private const int X1 = 0;
@@ -45,6 +45,7 @@ internal static class RectangleOverlapSolution
     // rather than O(1), and it answers the same question - a shared cell exists
     // exactly when the two rectangles share positive area. Its declared domain is
     // enforced by CellCount below; inside it the grid's int indices stay in bounds.
+    [LeetCodeReach(typeof(RectangleOverlapReach))]
     public static bool IsOverlappingByUnitGridIntersectionScan(int[] rec1, int[] rec2)
     {
         var minX = Math.Min(rec1[X1], rec2[X1]);

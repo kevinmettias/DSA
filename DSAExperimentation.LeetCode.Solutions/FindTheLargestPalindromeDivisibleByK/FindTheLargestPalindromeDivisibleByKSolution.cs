@@ -24,9 +24,10 @@ namespace DSAExperimentation.LeetCode.Solutions.FindTheLargestPalindromeDivisibl
 // already proves out, and records the largest digit that keeps each visited state
 // feasible in a side dictionary so the greedy walk that follows looks the answer up
 // in O(1) per position instead of re-deriving it.
-[LeetCodeQuestion("find-the-largest-palindrome-divisible-by-k", LeetCodeAnswerOrder.AsWritten, Reach = typeof(FindTheLargestPalindromeDivisibleByKReach))]
+[LeetCodeQuestion("find-the-largest-palindrome-divisible-by-k", LeetCodeAnswerOrder.AsWritten)]
 internal static class FindTheLargestPalindromeDivisibleByKSolution
 {
+    [LeetCodeReach(typeof(FindTheLargestPalindromeDivisibleByKReach))]
     public static string LargestPalindromeByBruteForce(int digitCount, int divisor)
     {
         var half = new char[HalfLength(digitCount)];

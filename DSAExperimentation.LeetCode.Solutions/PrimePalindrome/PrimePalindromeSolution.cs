@@ -18,7 +18,7 @@ namespace DSAExperimentation.LeetCode.Solutions.PrimePalindrome;
 //   first half: digits are collected front-to-back in this repo's own
 //   DynamicArray<int>, then mirrored back onto the same array. Only palindromes are
 //   ever trial-divided, so the long palindrome-sparse stretches cost nothing.
-[LeetCodeQuestion("prime-palindrome", LeetCodeAnswerOrder.AsWritten, Reach = typeof(PrimePalindromeReach))]
+[LeetCodeQuestion("prime-palindrome", LeetCodeAnswerOrder.AsWritten)]
 internal static class PrimePalindromeSolution
 {
     private const int OddDivisorStep = 2;
@@ -30,6 +30,7 @@ internal static class PrimePalindromeSolution
     private static readonly long[] SmallPrimePalindromes = [2, 3, 5, 7, 11];
 
     // Baseline: test every integer from the lower bound upwards for both properties.
+    [LeetCodeReach(typeof(PrimePalindromeReach))]
     public static long SmallestPrimePalindromeBySequentialScan(int lowerBound)
     {
         var candidate = (long)lowerBound;

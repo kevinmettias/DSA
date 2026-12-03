@@ -13,7 +13,7 @@ namespace DSAExperimentation.LeetCode.Solutions.SpecialPermutations;
 // them" - through this repo's own Memoizer, so a suffix is counted once for
 // every distinct (set, predecessor) it can follow rather than once per prefix
 // that reaches it.
-[LeetCodeQuestion("special-permutations", LeetCodeAnswerOrder.AsWritten, Reach = typeof(SpecialPermutationsReach))]
+[LeetCodeQuestion("special-permutations", LeetCodeAnswerOrder.AsWritten)]
 internal static class SpecialPermutationsSolution
 {
     // Seeds the recurrence's start state: nothing has been placed yet, so the
@@ -25,6 +25,7 @@ internal static class SpecialPermutationsSolution
     // after a complete ordering has been built. O(n! * n), the arm the bitmask DP has
     // to beat. The count is reported unreduced: this arm is only viable at
     // lengths where n! cannot come close to the modulus.
+    [LeetCodeReach(typeof(SpecialPermutationsReach))]
     public static int CountByBruteForceBacktracking(int[] nums)
     {
         var state = new PermutationState(nums.Length);

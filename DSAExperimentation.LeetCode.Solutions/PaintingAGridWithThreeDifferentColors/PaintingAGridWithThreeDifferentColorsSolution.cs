@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.PaintingAGridWithThreeDifferentC
 // Both strategies answer the same question - the count, reduced mod 1e9+7 - and
 // differ only in what they enumerate: every cell of the whole grid, or every valid
 // column pattern once and then the columns.
-[LeetCodeQuestion("painting-a-grid-with-three-different-colors", LeetCodeAnswerOrder.AsWritten, Reach = typeof(PaintingAGridWithThreeDifferentColorsReach))]
+[LeetCodeQuestion("painting-a-grid-with-three-different-colors", LeetCodeAnswerOrder.AsWritten)]
 internal static class PaintingAGridWithThreeDifferentColorsSolution
 {
     private const int NumberOfColors = 3;
@@ -27,6 +27,7 @@ internal static class PaintingAGridWithThreeDifferentColorsSolution
     // recursion - because this is the arm the composed solution below has to
     // justify itself against. Exponential in rows*columns; only the column DP
     // reaches LeetCode's real n <= 1000.
+    [LeetCodeReach(typeof(PaintingAGridWithThreeDifferentColorsReach))]
     public static int ColorTheGridByBruteForce(int rows, int columns)
     {
         var total = CountFromCell(new int[rows * columns], 0, columns);

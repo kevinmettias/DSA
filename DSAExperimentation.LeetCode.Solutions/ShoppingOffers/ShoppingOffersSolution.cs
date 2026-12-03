@@ -15,12 +15,13 @@ namespace DSAExperimentation.LeetCode.Solutions.ShoppingOffers;
 // vectors - reachable via different offer application orders - reuse the same
 // cached answer instead of re-solving it; a raw int[] key would use reference
 // equality and never hit.
-[LeetCodeQuestion("shopping-offers", LeetCodeAnswerOrder.AsWritten, Reach = typeof(ShoppingOffersReach))]
+[LeetCodeQuestion("shopping-offers", LeetCodeAnswerOrder.AsWritten)]
 internal static class ShoppingOffersSolution
 {
     // The textbook baseline this composition has to justify itself against: plain
     // recursion over the remaining-needs vector with no cache, so every offer
     // order that lands on the same remaining vector re-solves it from scratch.
+    [LeetCodeReach(typeof(ShoppingOffersReach))]
     public static int MinCostByBruteForce(int[] price, int[][] special, int[] needs)
     {
         var best = DirectCost(price, needs);
@@ -76,6 +77,7 @@ internal static class ShoppingOffersSolution
         return next;
     }
 
+    [LeetCodeReach(typeof(ShoppingOffersReach))]
     public static int MinCostByMemoizedDfs(int[] price, int[][] special, int[] needs) =>
         Memoizer.Memoize<string, int>(Encode(needs), new OfferApplicationOrder(price, special));
 

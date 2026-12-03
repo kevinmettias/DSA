@@ -10,7 +10,7 @@ namespace DSAExperimentation.LeetCode.Solutions.BeautifulArray;
 // required to return the same array: the backtracking arm returns the
 // lexicographically smallest one, the divide-and-conquer arm returns the one its
 // recursion builds, and they first diverge at n = 8.
-[LeetCodeQuestion("beautiful-array", LeetCodeAnswerOrder.AsWritten, Reach = typeof(BeautifulArrayReach), AnswerCheck = typeof(BeautifulArrayAnswerCheck))]
+[LeetCodeQuestion("beautiful-array", LeetCodeAnswerOrder.AsWritten, AnswerCheck = typeof(BeautifulArrayAnswerCheck))]
 internal static class BeautifulArraySolution
 {
     // 2 * a[k] == a[i] + a[j] is the averaging rule the whole problem is about.
@@ -29,6 +29,7 @@ internal static class BeautifulArraySolution
     // when a position runs out of candidates. Exponential - n = 16 already costs
     // ~13M search nodes - and written with BCL arrays only, because this is what
     // you reach for before noticing the parity argument below.
+    [LeetCodeReach(typeof(BeautifulArrayReach))]
     public static int[] ConstructByPrunedBacktracking(int length)
     {
         var search = new PrefixSearch(length, new bool[length + 1], new int[length]);

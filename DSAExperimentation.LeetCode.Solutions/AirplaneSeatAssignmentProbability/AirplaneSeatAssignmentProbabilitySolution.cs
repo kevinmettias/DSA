@@ -15,7 +15,7 @@ namespace DSAExperimentation.LeetCode.Solutions.AirplaneSeatAssignmentProbabilit
 // to ("1 if n == 1 else 0.5"), which is the arm the recursion is measured against;
 // keeping both here is what finally puts them under the same assertions instead of one
 // living in a test and the other only in a benchmark.
-[LeetCodeQuestion("airplane-seat-assignment-probability", LeetCodeAnswerOrder.AsWritten, Reach = typeof(AirplaneSeatAssignmentProbabilityReach))]
+[LeetCodeQuestion("airplane-seat-assignment-probability", LeetCodeAnswerOrder.AsWritten)]
 internal static class AirplaneSeatAssignmentProbabilitySolution
 {
     // First seat index after the base case (seat 1) that the recursion sums over.
@@ -26,6 +26,7 @@ internal static class AirplaneSeatAssignmentProbabilitySolution
     private const double NonFirstSeatProbability = 0.5;
 
     // The definition: O(n^2) memoized recursion summing every shorter seat count.
+    [LeetCodeReach(typeof(AirplaneSeatAssignmentProbabilityReach))]
     public static double NthPersonGetsNthSeatByMemoizedRecursion(int planeSize) =>
         Memoizer.Memoize<int, double>(planeSize, new DisplacedSeatChain());
 

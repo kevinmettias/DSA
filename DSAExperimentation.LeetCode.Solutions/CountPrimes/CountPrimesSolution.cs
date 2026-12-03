@@ -7,7 +7,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CountPrimes;
 // The two strategies are the classic O(n * sqrt(n)) trial division every
 // candidate is checked against, and the O(n log log n) Sieve of Eratosthenes
 // that marks composites instead of testing each candidate independently.
-[LeetCodeQuestion("count-primes", LeetCodeAnswerOrder.AsWritten, Reach = typeof(CountPrimesReach))]
+[LeetCodeQuestion("count-primes", LeetCodeAnswerOrder.AsWritten)]
 internal static class CountPrimesSolution
 {
     private const int SmallestCandidate = 2;
@@ -15,6 +15,7 @@ internal static class CountPrimesSolution
     // The textbook answer: test each candidate for a divisor up to its own
     // square root. Deliberately written without this repo's primitives - it
     // is the arm the sieve below has to justify itself against.
+    [LeetCodeReach(typeof(CountPrimesReach))]
     public static int CountPrimesByTrialDivision(int limit)
     {
         var count = 0;
@@ -44,6 +45,7 @@ internal static class CountPrimesSolution
     // Sieve of Eratosthenes over this repo's own DynamicArray<bool> as the
     // composite-tracking array, marking multiples of each newly found prime
     // starting at its square.
+    [LeetCodeReach(typeof(CountPrimesReach))]
     public static int CountPrimesBySieveOfEratosthenes(int limit)
     {
         if (limit < SmallestCandidate)

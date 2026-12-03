@@ -21,7 +21,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumCostToReachDestinationInT
 // MinCostByNaiveDfs is the textbook alternative that expansion has to justify
 // itself against: every walk the budget can pay for, unmemoized, so the same
 // (city, elapsedTime) position is re-derived once per route that reaches it.
-[LeetCodeQuestion("minimum-cost-to-reach-destination-in-time", LeetCodeAnswerOrder.AsWritten, Reach = typeof(MinimumCostToReachDestinationInTimeReach))]
+[LeetCodeQuestion("minimum-cost-to-reach-destination-in-time", LeetCodeAnswerOrder.AsWritten)]
 internal static class MinimumCostToReachDestinationInTimeSolution
 {
     // Both strategies use int.MaxValue as their running "nothing found yet" cost,
@@ -36,6 +36,7 @@ internal static class MinimumCostToReachDestinationInTimeSolution
     // 17.5). It terminates on the budget alone: every road costs at least one
     // minute (LeetCode's own constraint), so the recursion depth is bounded by
     // maxTime even though roads are two-way and the walk may revisit a city.
+    [LeetCodeReach(typeof(MinimumCostToReachDestinationInTimeReach))]
     public static int MinCostByNaiveDfs(int maxTime, int[][] edges, int[] passingFees)
     {
         var roads = RoadNetwork.Build(edges, passingFees);

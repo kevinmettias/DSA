@@ -20,9 +20,10 @@ namespace DSAExperimentation.LeetCode.Solutions.FindTheNumberOfSubsequencesWithE
 // under LeetCodeModulus, LeetCode's shared 1e9+7 convention
 // (CountTheNumberOfSquareFreeSubsets's own CountByBitmaskMemo precedent for this
 // exact Memoizer-plus-LeetCodeModulus composition).
-[LeetCodeQuestion("find-the-number-of-subsequences-with-equal-gcd", LeetCodeAnswerOrder.AsWritten, Reach = typeof(FindTheNumberOfSubsequencesWithEqualGcdReach))]
+[LeetCodeQuestion("find-the-number-of-subsequences-with-equal-gcd", LeetCodeAnswerOrder.AsWritten)]
 internal static class FindTheNumberOfSubsequencesWithEqualGcdSolution
 {
+    [LeetCodeReach(typeof(FindTheNumberOfSubsequencesWithEqualGcdReach))]
     public static int CountPairsByBruteForce(int[] nums)
     {
         var count = CountFrom(0, 0, 0, nums);

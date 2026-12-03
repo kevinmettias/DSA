@@ -25,15 +25,18 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
 {
     private const string QuestionAttribute = "DSAExperimentation.LeetCode.LeetCodeQuestionAttribute";
     private const string BaselineAttribute = "DSAExperimentation.Benchmarks.Catalog.CatalogBaselineAttribute";
+    private const string ComparisonReachAttribute = "DSAExperimentation.Benchmarks.Catalog.CatalogComparisonReachAttribute";
     private const string SolutionSuffix = "Solution";
 
-    // A CatalogBaseline entry's constructor takes a solution and a strategy's name.
+    // The constructor arity of the benchmark tier's two table attributes.
     private const int BaselineArguments = 2;
+    private const int ComparisonReachArguments = 2;
 
     // A comparison of two or more arms needs a baseline stated; one arm is its own.
     private const int ArmsNeedingABaseline = 2;
 
     private const string EntryNamesNoSolution = "A CatalogBaseline entry names no solution and strategy.";
+    private const string EntryNamesNoComparisonReach = "A CatalogComparisonReach entry names no solution and reach.";
     private const string ClassSuffix = "CatalogBenchmarks";
     private const string StrategyInfix = "By";
     private const string NoOverloadBinds = "no overload takes a case's inputs";
@@ -59,7 +62,7 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
 
     private static readonly DiagnosticDescriptor BaselineUnsettled = new(
         id: "DSACAT002",
-        title: "A generated catalog comparison's baseline is not settled",
+        title: "A generated catalog comparison's table entry is not settled",
         messageFormat: "{0}",
         category: "CatalogHarness",
         defaultSeverity: DiagnosticSeverity.Error,
@@ -98,6 +101,7 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
         var snapshotBySlug = signatures.ToDictionary(signature => signature.Slug, StringComparer.Ordinal);
         var generation = new Generation(attribute);
         AddBaselines(compilation, generation);
+        AddComparisonReaches(compilation, generation);
 
         foreach (var solution in solutions)
         {
@@ -105,7 +109,7 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
             AddClassFor(solution, snapshot, generation);
         }
 
-        ReportUnusedBaselines(generation);
+        ReportUnusedTableEntries(generation);
 
         return generation.Classes;
     }
@@ -143,7 +147,7 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
 
             if (applied.ConstructorArguments.Length != BaselineArguments)
             {
-                generation.Classes.BaselineErrors.Add((location, EntryNamesNoSolution));
+                generation.Classes.TableErrors.Add((location, EntryNamesNoSolution));
                 continue;
             }
 
@@ -152,18 +156,59 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
 
             if (solution is null || strategy is null)
             {
-                generation.Classes.BaselineErrors.Add((location, EntryNamesNoSolution));
+                generation.Classes.TableErrors.Add((location, EntryNamesNoSolution));
                 continue;
             }
 
             if (generation.Baselines.ContainsKey(solution))
             {
-                generation.Classes.BaselineErrors.Add((location,
+                generation.Classes.TableErrors.Add((location,
                     $"{solution.Name} states more than one baseline, so its comparison's baseline is not settled."));
                 continue;
             }
 
             generation.Baselines.Add(solution, (strategy, location));
+        }
+    }
+
+    // The comparison reach each solution's generated class names at assembly level in CatalogComparisons.cs,
+    // the benchmark tier's own workload limit, applied after the strategies' own reaches (17.7). A second
+    // entry for one solution leaves its comparison's workload unsettled.
+    private static void AddComparisonReaches(Compilation compilation, Generation generation)
+    {
+        if (compilation.GetTypeByMetadataName(ComparisonReachAttribute) is not { } attribute)
+        {
+            return;
+        }
+
+        foreach (var applied in compilation.Assembly.GetAttributes()
+            .Where(candidate => SymbolEqualityComparer.Default.Equals(candidate.AttributeClass, attribute)))
+        {
+            var location = LocationInCompilation(applied, compilation);
+
+            if (applied.ConstructorArguments.Length != ComparisonReachArguments)
+            {
+                generation.Classes.TableErrors.Add((location, EntryNamesNoComparisonReach));
+                continue;
+            }
+
+            var solution = applied.ConstructorArguments[0].Value as INamedTypeSymbol;
+            var reach = applied.ConstructorArguments[1].Value as INamedTypeSymbol;
+
+            if (solution is null || reach is null)
+            {
+                generation.Classes.TableErrors.Add((location, EntryNamesNoComparisonReach));
+                continue;
+            }
+
+            if (generation.ComparisonReaches.ContainsKey(solution))
+            {
+                generation.Classes.TableErrors.Add((location,
+                    $"{solution.Name} states more than one comparison reach, so its comparison's workload is not settled."));
+                continue;
+            }
+
+            generation.ComparisonReaches.Add(solution, (reach, location));
         }
     }
 
@@ -192,6 +237,7 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
     private static void AddClassFor(INamedTypeSymbol solution, QuestionSnapshot? snapshot, Generation generation)
     {
         generation.Visited.Add(solution);
+        var comparisonReach = ComparisonReachOf(solution, generation);
 
         if (snapshot?.Design is { } design)
         {
@@ -199,9 +245,13 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
         }
         else
         {
-            AddFunctionClassFor(solution, snapshot?.Declared, generation);
+            AddFunctionClassFor(solution, snapshot?.Declared, comparisonReach?.Reach, generation);
         }
     }
+
+    // The reach type the table names for the solution's comparison; null when it names none.
+    private static (INamedTypeSymbol Reach, Location? Location)? ComparisonReachOf(INamedTypeSymbol solution, Generation generation) =>
+        generation.ComparisonReaches.TryGetValue(solution, out var entry) ? entry : null;
 
     private static void AddDesignClassFor(INamedTypeSymbol solution, DesignShape design, Generation generation)
     {
@@ -248,7 +298,7 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
         return bound[0].Reason ?? NoOverloadBinds;
     }
 
-    private static void AddFunctionClassFor(INamedTypeSymbol solution, IReadOnlyList<string>? declared, Generation generation)
+    private static void AddFunctionClassFor(INamedTypeSymbol solution, IReadOnlyList<string>? declared, INamedTypeSymbol? comparisonReach, Generation generation)
     {
         var source = IsSet(solution, generation.Attribute, AnswersInPlaceArgument) ? AnswerSource.FirstInput : AnswerSource.ReturnValue;
         var arms = ArmsOf(solution, source, declared, generation.Classes);
@@ -256,7 +306,8 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
         // A strategy that answers in place rewrites its input, so each call needs a copy of its own too.
         var name = NameFor(solution);
         var baseline = BaselineOf(solution, [.. arms.Select(arm => arm.Name)], generation);
-        var writer = new CatalogBenchmarkWriter(NotationTypes.Render(solution), name, arms, answersInPlace: source == AnswerSource.FirstInput, baseline);
+        var renderedReach = comparisonReach is null ? null : NotationTypes.Render(comparisonReach);
+        var writer = new CatalogBenchmarkWriter(NotationTypes.Render(solution), name, arms, answersInPlace: source == AnswerSource.FirstInput, baseline, renderedReach);
         generation.Classes.Sources.Add((name, writer.Write()));
     }
 
@@ -315,12 +366,18 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
 
     // An entry whose solution generates no comparison names no arm either, so it is refused rather than
     // left in the table unread.
-    private static void ReportUnusedBaselines(Generation generation)
+    private static void ReportUnusedTableEntries(Generation generation)
     {
         foreach (var pair in generation.Baselines.Where(pair => !generation.Visited.Contains(pair.Key)))
         {
-            generation.Classes.BaselineErrors.Add((pair.Value.Location,
+            generation.Classes.TableErrors.Add((pair.Value.Location,
                 $"{pair.Key.Name}'s baseline {pair.Value.Strategy} names no generated comparison."));
+        }
+
+        foreach (var pair in generation.ComparisonReaches.Where(pair => !generation.Visited.Contains(pair.Key)))
+        {
+            generation.Classes.TableErrors.Add((pair.Value.Location,
+                $"{pair.Key.Name}'s comparison reach names no generated comparison."));
         }
     }
 
@@ -337,7 +394,7 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
             output.ReportDiagnostic(refusal);
         }
 
-        foreach (var (location, message) in generated.BaselineErrors)
+        foreach (var (location, message) in generated.TableErrors)
         {
             var unsettled = Diagnostic.Create(BaselineUnsettled, location ?? Location.None, message);
             output.ReportDiagnostic(unsettled);
@@ -386,7 +443,7 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
         {
             if (!armNames.Contains(entry.Strategy, StringComparer.Ordinal))
             {
-                generation.Classes.BaselineErrors.Add((entry.Location,
+                generation.Classes.TableErrors.Add((entry.Location,
                     $"{solution.Name}'s baseline {entry.Strategy} names no arm of its comparison."));
                 return null;
             }
@@ -396,7 +453,7 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
 
         if (armNames.Count >= ArmsNeedingABaseline)
         {
-            generation.Classes.BaselineErrors.Add((null,
+            generation.Classes.TableErrors.Add((null,
                 $"{solution.Name}'s comparison of {armNames.Count} arms states no baseline in CatalogComparisons.cs."));
             return null;
         }
@@ -412,6 +469,8 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
 
         public Dictionary<INamedTypeSymbol, (string Strategy, Location? Location)> Baselines { get; } = new(SymbolEqualityComparer.Default);
 
+        public Dictionary<INamedTypeSymbol, (INamedTypeSymbol Reach, Location? Location)> ComparisonReaches { get; } = new(SymbolEqualityComparer.Default);
+
         public HashSet<INamedTypeSymbol> Visited { get; } = new(SymbolEqualityComparer.Default);
 
         public GeneratedClasses Classes { get; } = new();
@@ -420,14 +479,14 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
     }
 
     // What one compilation yields: a source per enrolled solution, every strategy no arm can call, and every
-    // comparison whose baseline the table leaves unsettled.
+    // comparison whose table entry is unsettled.
     private sealed record GeneratedClasses
     {
         public List<(string Name, string Source)> Sources { get; } = [];
 
         public List<(string Solution, string Strategy, string Reason)> Refusals { get; } = [];
 
-        public List<(Location? Location, string Message)> BaselineErrors { get; } = [];
+        public List<(Location? Location, string Message)> TableErrors { get; } = [];
     }
 
     private static string NameFor(INamedTypeSymbol solution)

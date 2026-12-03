@@ -17,7 +17,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MaximumNumberOfGroupsGettingFres
 // (running residue, remaining remainder counts) state have the same future, and
 // drives that recurrence through this repo's own Memoizer - the same top-down
 // memoized search CountAllPossibleRoutes uses, over a different state shape.
-[LeetCodeQuestion("maximum-number-of-groups-getting-fresh-donuts", LeetCodeAnswerOrder.AsWritten, Reach = typeof(MaximumNumberOfGroupsGettingFreshDonutsReach))]
+[LeetCodeQuestion("maximum-number-of-groups-getting-fresh-donuts", LeetCodeAnswerOrder.AsWritten)]
 internal static class MaximumNumberOfGroupsGettingFreshDonutsSolution
 {
     // State is encoded as "residue|c1,c2,..." because a bare int[] has no structural
@@ -28,6 +28,7 @@ internal static class MaximumNumberOfGroupsGettingFreshDonutsSolution
     // The textbook answer: try every permutation of the groups and score each one.
     // O(n! * n), BCL only - the arm the memoized strategy below has to justify
     // itself against.
+    [LeetCodeReach(typeof(MaximumNumberOfGroupsGettingFreshDonutsReach))]
     public static int MaxHappyGroupsByAllPermutations(int batchSize, int[] groups)
     {
         // Permute swaps in place, so it walks a private copy rather than the
@@ -43,6 +44,7 @@ internal static class MaximumNumberOfGroupsGettingFreshDonutsSolution
     // The same maximum, reached by collapsing every ordering that leaves the search
     // in the same (residue, remaining remainder counts) state onto one memoized
     // subproblem.
+    [LeetCodeReach(typeof(MaximumNumberOfGroupsGettingFreshDonutsReach))]
     public static int MaxHappyGroupsByMemoizedRecurrence(int batchSize, int[] groups)
     {
         var counts = new int[batchSize];

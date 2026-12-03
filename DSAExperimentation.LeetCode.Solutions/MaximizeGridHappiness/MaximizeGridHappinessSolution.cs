@@ -15,7 +15,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MaximizeGridHappiness;
 //
 // Both strategies run that identical recursion; they differ only in whether a state
 // reached by several different placement sequences is recomputed each time or once.
-[LeetCodeQuestion("maximize-grid-happiness", LeetCodeAnswerOrder.AsWritten, Reach = typeof(MaximizeGridHappinessReach))]
+[LeetCodeQuestion("maximize-grid-happiness", LeetCodeAnswerOrder.AsWritten)]
 internal static class MaximizeGridHappinessSolution
 {
     // The occupancy digit each cell contributes to the profile window.
@@ -38,6 +38,7 @@ internal static class MaximizeGridHappinessSolution
     // identical state is re-explored once per earlier placement sequence that
     // happens to land on it. Deliberately plain recursion over ints - the arm the
     // memoized strategy below has to justify itself against.
+    [LeetCodeReach(typeof(MaximizeGridHappinessReach))]
     public static int GetMaxGridHappinessByBruteForceRecursion(
         int rowCount, int columnCount, int introvertsCount, int extrovertsCount)
     {

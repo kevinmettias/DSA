@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.NimGame;
 // the second strategy computes directly. The third names the game as Domain's impartial
 // game and asks Algorithms/GameSearch for its Grundy number, which is not zero exactly
 // when the player to move wins.
-[LeetCodeQuestion("nim-game", LeetCodeAnswerOrder.AsWritten, Reach = typeof(NimGameReach))]
+[LeetCodeQuestion("nim-game", LeetCodeAnswerOrder.AsWritten)]
 internal static class NimGameSolution
 {
     // LC 292 lets a turn remove 1, 2, or 3 stones; the losing positions are exactly
@@ -21,11 +21,13 @@ internal static class NimGameSolution
     private const int ThreeStoneRemoval = 3;
     private const int LosingPositionModulus = 4;
 
+    [LeetCodeReach(typeof(NimGameReach))]
     public static bool CanWinByMemoizedRecursion(int stoneCount) =>
         Memoizer.Memoize<int, bool>(stoneCount, new WinFromStoneRemoval());
 
     public static bool CanWinByModuloFormula(int stoneCount) => stoneCount % LosingPositionModulus != 0;
 
+    [LeetCodeReach(typeof(NimGameReach))]
     public static bool CanWinBySpragueGrundy(int stoneCount) =>
         SpragueGrundy.Number(new StoneRemovalGame(), stoneCount) != 0;
 

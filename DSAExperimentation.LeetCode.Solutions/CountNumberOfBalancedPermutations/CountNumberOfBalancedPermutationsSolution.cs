@@ -8,7 +8,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CountNumberOfBalancedPermutation
 // the digits at odd indices. Both strategies answer the same question with the
 // same signature (TwoSumSolution precedent) so the harnesses can hold them to
 // one contract.
-[LeetCodeQuestion("count-number-of-balanced-permutations", LeetCodeAnswerOrder.AsWritten, Reach = typeof(CountNumberOfBalancedPermutationsReach))]
+[LeetCodeQuestion("count-number-of-balanced-permutations", LeetCodeAnswerOrder.AsWritten)]
 internal static class CountNumberOfBalancedPermutationsSolution
 {
     // Textbook baseline: every distinct permutation of num's characters, deduped
@@ -16,6 +16,7 @@ internal static class CountNumberOfBalancedPermutationsSolution
     // otherwise recount the same string), each checked directly against the
     // even/odd sum rule. Correct, but factorial-time in num.Length - the arm the
     // digit-count DP below has to beat.
+    [LeetCodeReach(typeof(CountNumberOfBalancedPermutationsReach))]
     public static long CountBalancedPermutationsByBruteForce(string num)
     {
         var distinct = new HashSet<string>();

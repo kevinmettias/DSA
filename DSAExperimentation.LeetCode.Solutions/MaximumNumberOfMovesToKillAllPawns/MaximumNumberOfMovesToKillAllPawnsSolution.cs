@@ -24,7 +24,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MaximumNumberOfMovesToKillAllPaw
 // recursion, or this repo's own BreadthFirstDistances (over a knight-move
 // IGraphTopology local to this problem, since GridChildren's 4-orthogonal offsets
 // don't fit a knight) plus Memoizer.
-[LeetCodeQuestion("maximum-number-of-moves-to-kill-all-pawns", LeetCodeAnswerOrder.AsWritten, Reach = typeof(MaximumNumberOfMovesToKillAllPawnsReach))]
+[LeetCodeQuestion("maximum-number-of-moves-to-kill-all-pawns", LeetCodeAnswerOrder.AsWritten)]
 internal static class MaximumNumberOfMovesToKillAllPawnsSolution
 {
     private const int BoardSize = 50;
@@ -167,6 +167,7 @@ internal static class MaximumNumberOfMovesToKillAllPawnsSolution
     // This repo's own composition: knight-move distances via BreadthFirstDistances
     // over the KnightTopology witness (this folder), the minimax recursion via
     // Memoizer.
+    [LeetCodeReach(typeof(MaximumNumberOfMovesToKillAllPawnsReach))]
     public static int MaxMovesByReduceGraphMinimax(int kx, int ky, int[][] positions)
     {
         var knightDistances = BuildKnightDistances(kx, ky, positions);

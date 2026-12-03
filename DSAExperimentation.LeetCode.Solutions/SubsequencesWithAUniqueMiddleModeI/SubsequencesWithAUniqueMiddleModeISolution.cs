@@ -19,12 +19,13 @@ namespace DSAExperimentation.LeetCode.Solutions.SubsequencesWithAUniqueMiddleMod
 //     This case contributes nothing, however the other 4 are distributed.
 // LeetCodeModulus, LeetCode's own 1e9+7, supplies the modulus every counting
 // problem here reports against.
-[LeetCodeQuestion("subsequences-with-a-unique-middle-mode-i", LeetCodeAnswerOrder.AsWritten, Reach = typeof(SubsequencesWithAUniqueMiddleModeIReach))]
+[LeetCodeQuestion("subsequences-with-a-unique-middle-mode-i", LeetCodeAnswerOrder.AsWritten)]
 internal static class SubsequencesWithAUniqueMiddleModeISolution
 {
     // Textbook baseline: every combination of 5 indices, mode computed directly
     // from a per-combination frequency count. O(n^5) - the arm the O(n^2)
     // combinatorial strategy has to beat.
+    [LeetCodeReach(typeof(SubsequencesWithAUniqueMiddleModeIReach))]
     public static long CountMiddleModeSubsequencesByBruteForce(int[] nums)
     {
         var n = nums.Length;

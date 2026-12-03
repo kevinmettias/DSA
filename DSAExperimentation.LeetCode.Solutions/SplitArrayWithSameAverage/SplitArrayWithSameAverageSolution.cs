@@ -13,7 +13,7 @@ namespace DSAExperimentation.LeetCode.Solutions.SplitArrayWithSameAverage;
 // sumNeeded) through this repo's own Memoizer - the PartitionEqualSubsetSum
 // precedent with one extra dimension (a required subset SIZE, not just a
 // required subset SUM).
-[LeetCodeQuestion("split-array-with-same-average", LeetCodeAnswerOrder.AsWritten, Reach = typeof(SplitArrayWithSameAverageReach))]
+[LeetCodeQuestion("split-array-with-same-average", LeetCodeAnswerOrder.AsWritten)]
 internal static class SplitArrayWithSameAverageSolution
 {
     // A subset and its complement give the same split, so only sizes up to half
@@ -24,6 +24,7 @@ internal static class SplitArrayWithSameAverageSolution
     // with the division-free test sum * n == total * count. BCL arithmetic only -
     // it is the arm the memoized DP has to justify itself against, and at n = 30
     // it is the 2^n wall LeetCode's constraints exist to force.
+    [LeetCodeReach(typeof(SplitArrayWithSameAverageReach))]
     public static bool CanSplitBySubsetMasks(int[] nums)
     {
         var n = nums.Length;

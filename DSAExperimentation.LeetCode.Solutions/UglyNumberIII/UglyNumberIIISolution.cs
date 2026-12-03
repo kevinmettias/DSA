@@ -12,12 +12,13 @@ namespace DSAExperimentation.LeetCode.Solutions.UglyNumberIII;
 // time; the composed strategy states the same monotone predicate as
 // UglyCountReachesRank and hands it to MonotonePredicateSearch.FirstTrue - the same
 // shape NthMagicalNumber already uses for two factors, extended to three.
-[LeetCodeQuestion("ugly-number-iii", LeetCodeAnswerOrder.AsWritten, Promise = typeof(UglyNumberIIIPromise), Reach = typeof(UglyNumberIIIReach))]
+[LeetCodeQuestion("ugly-number-iii", LeetCodeAnswerOrder.AsWritten, Promise = typeof(UglyNumberIIIPromise))]
 internal static class UglyNumberIIISolution
 {
     // Deliberately written without this repo's primitives - a plain counting walk
     // from 1 upward, O(answer), and the arm the binary search below has to justify
     // itself against.
+    [LeetCodeReach(typeof(UglyNumberIIIReach))]
     public static int NthUglyNumberByCountScan(
         int rank, int firstFactor, int secondFactor, int thirdFactor)
     {

@@ -18,7 +18,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumIncompatibility;
 // state from scratch every time it is reached, while the composed strategy caches
 // it once through this repo's own Memoizer<TState,TResult> - the same memoize-or-
 // not pairing StoneGameVSolution runs, keyed on a subset mask instead of a range.
-[LeetCodeQuestion("minimum-incompatibility", LeetCodeAnswerOrder.AsWritten, Reach = typeof(MinimumIncompatibilityReach))]
+[LeetCodeQuestion("minimum-incompatibility", LeetCodeAnswerOrder.AsWritten)]
 internal static class MinimumIncompatibilitySolution
 {
     // Halves int.MaxValue for a "no valid grouping from here" sentinel that still
@@ -30,6 +30,7 @@ internal static class MinimumIncompatibilitySolution
     // remaining-mask reachable through several grouping orders is recomputed once
     // per path that reaches it. Deliberately written without this repo's primitives
     // - it is the arm the memoized strategy has to justify itself against.
+    [LeetCodeReach(typeof(MinimumIncompatibilityReach))]
     public static int MinimumIncompatibilityByUnmemoizedRecursion(
         int[] nums, int groupCount)
     {
@@ -44,6 +45,7 @@ internal static class MinimumIncompatibilitySolution
     // Composed: this repo's own Memoizer<TState,TResult> supplies the cache, keyed
     // on the exact remaining-mask the recurrence branches on, so each of the 2^n
     // reachable states is evaluated once however many grouping orders reach it.
+    [LeetCodeReach(typeof(MinimumIncompatibilityReach))]
     public static int MinimumIncompatibilityByMemoizedRecursion(
         int[] nums, int groupCount)
     {

@@ -10,7 +10,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindTheKthCharacterInStringGameI
 // never actually be built - only its length is tracked round by round, and the
 // target position is traced backward through the operations to the single seed
 // character it descends from.
-[LeetCodeQuestion("find-the-k-th-character-in-string-game-ii", LeetCodeAnswerOrder.AsWritten, Reach = typeof(FindTheKthCharacterInStringGameIIReach))]
+[LeetCodeQuestion("find-the-k-th-character-in-string-game-ii", LeetCodeAnswerOrder.AsWritten)]
 internal static class FindTheKthCharacterInStringGameIISolution
 {
     // The textbook answer: build the actual string exactly as the operations
@@ -18,6 +18,7 @@ internal static class FindTheKthCharacterInStringGameIISolution
     // doubles on every operations[i] == 0, so this only stays usable while
     // the operation count is small - the arm the backward trace below has to
     // agree with wherever both remain tractable.
+    [LeetCodeReach(typeof(FindTheKthCharacterInStringGameIIReach))]
     public static char KthCharacterByBruteForceSimulation(long targetPosition, int[] operations)
     {
         var word = new List<char> { 'a' };

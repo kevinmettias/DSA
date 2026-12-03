@@ -7,7 +7,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinCostClimbingStairs;
 // virtual start state (-1) represents "before the first step," folding the free
 // choice of starting at index 0 or 1 into Math.Min(minCost(0), minCost(1)) inside
 // one shared cache, instead of two separate top-level calls.
-[LeetCodeQuestion("min-cost-climbing-stairs", LeetCodeAnswerOrder.AsWritten, Reach = typeof(MinCostClimbingStairsReach))]
+[LeetCodeQuestion("min-cost-climbing-stairs", LeetCodeAnswerOrder.AsWritten)]
 internal static class MinCostClimbingStairsSolution
 {
     // LC 746 allows climbing 1 or 2 steps at a time.
@@ -17,6 +17,7 @@ internal static class MinCostClimbingStairsSolution
     // no cache - O(2^n), deliberately written without this repo's Memoizer. It is
     // the arm the memoized and iterative strategies below have to justify
     // themselves against.
+    [LeetCodeReach(typeof(MinCostClimbingStairsReach))]
     public static int MinCostByNaiveRecursive(int[] cost)
     {
         var fromFirstStep = CostFrom(0, cost);

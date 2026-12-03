@@ -5,7 +5,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindAllGoodStrings;
 
 // LeetCode 1397. Find All Good Strings: how many length-n strings lie in
 // [s1, s2] lexicographically and do not contain evil as a substring, modulo 1e9+7.
-[LeetCodeQuestion("find-all-good-strings", LeetCodeAnswerOrder.AsWritten, Promise = typeof(FindAllGoodStringsPromise), Reach = typeof(FindAllGoodStringsReach))]
+[LeetCodeQuestion("find-all-good-strings", LeetCodeAnswerOrder.AsWritten, Promise = typeof(FindAllGoodStringsPromise))]
 internal static class FindAllGoodStringsSolution
 {
     // The textbook answer: walk every candidate from s1 to s2 in lexicographic
@@ -13,6 +13,7 @@ internal static class FindAllGoodStringsSolution
     // this repo's primitives - it is the arm the composed solution below has to
     // justify itself against, and it pays the full 26^n cost when the bounds span
     // the alphabet.
+    [LeetCodeReach(typeof(FindAllGoodStringsReach))]
     public static int CountGoodStringsByEnumeration(
         int stringLength, LowerBound s1, UpperBound s2, ForbiddenSubstring evil)
     {

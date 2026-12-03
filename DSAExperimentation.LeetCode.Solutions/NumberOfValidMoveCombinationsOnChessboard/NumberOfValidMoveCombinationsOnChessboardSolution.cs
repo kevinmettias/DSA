@@ -29,7 +29,7 @@ namespace DSAExperimentation.LeetCode.Solutions.NumberOfValidMoveCombinationsOnC
 // piece's lines and one test of the 1-based board. The answer is a count, so the order a
 // piece's lines are listed in does not change it. The piece names and the 1-based squares
 // are LeetCode's.
-[LeetCodeQuestion("number-of-valid-move-combinations-on-chessboard", LeetCodeAnswerOrder.AsWritten, Reach = typeof(NumberOfValidMoveCombinationsOnChessboardReach))]
+[LeetCodeQuestion("number-of-valid-move-combinations-on-chessboard", LeetCodeAnswerOrder.AsWritten)]
 internal static class NumberOfValidMoveCombinationsOnChessboardSolution
 {
     // LeetCode's names for the pieces.
@@ -43,6 +43,7 @@ internal static class NumberOfValidMoveCombinationsOnChessboardSolution
     // combination afterwards. Deliberately written with BCL arrays and lists and no
     // search primitive - it is the arm the composed solution below has to justify
     // itself against.
+    [LeetCodeReach(typeof(NumberOfValidMoveCombinationsOnChessboardReach))]
     public static int CountCombinationsByCartesianProduct(string[] pieces, int[][] positions)
     {
         var perPiece = new List<Move>[pieces.Length];
@@ -74,6 +75,7 @@ internal static class NumberOfValidMoveCombinationsOnChessboardSolution
     // (direction, distance) moves whose full simultaneous-movement trajectory never
     // collides, at any time step, with a piece already chosen earlier in the
     // combination - so an invalid combination is never assembled to begin with.
+    [LeetCodeReach(typeof(NumberOfValidMoveCombinationsOnChessboardReach))]
     public static int CountCombinationsByPrunedBacktracking(string[] pieces, int[][] positions)
     {
         var count = 0;

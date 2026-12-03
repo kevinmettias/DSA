@@ -2,13 +2,17 @@
 // comparison; splitting the file would scatter one source of truth for the benchmark tier's decisions.
 //
 // The per-comparison measurement decisions of the catalog benchmarks (ARCHITECTURE 17.7, 17.13): every
-// generated class's baseline, the strategy its other arms are reported against. A baseline belongs to a
-// comparison, not to a strategy, and its identity does not depend on the order the strategies are declared
-// in (21.5), so the table names it here by typeof and nameof rather than leaving it to declaration order;
-// a rename breaks the build. The generator reads this table: a comparison of two or more arms with no
-// entry, an entry naming no arm, or two entries for one solution is a build error beside DSACAT001. The
-// entries below were seeded from each solution's first-declared strategy as it stood on 2026-12-03
-// (P0.4), so no comparison's baseline changed when the table was introduced.
+// generated class's baseline, the strategy its other arms are reported against, and the workload limit a
+// comparison keeps where its strategies' own reaches are not enough (CatalogComparisonReach, applied after
+// them). A baseline belongs to a comparison, not to a strategy, and its identity does not depend on the
+// order the strategies are declared in (21.5), so the table names it here by typeof and nameof rather than
+// leaving it to declaration order; a rename breaks the build. The generator reads this table: a comparison
+// of two or more arms with no entry, an entry naming no arm, or two entries for one solution is a build
+// error beside DSACAT001, as is a comparison reach naming no generated comparison or one solution twice.
+// The entries below were seeded from each solution's first-declared strategy as it stood on 2026-12-03
+// (P0.4), so no comparison's baseline changed when the table was introduced; the comparison reaches were
+// added the same day (P0.1-W6b) for the questions no strategy needs a reach for, so each comparison still
+// times the cases its question's old question-level reach kept.
 
 using DSAExperimentation.Benchmarks.Catalog;
 [assembly: CatalogBaseline(typeof(DSAExperimentation.LeetCode.Solutions.AccountsMerge.AccountsMergeSolution), nameof(DSAExperimentation.LeetCode.Solutions.AccountsMerge.AccountsMergeSolution.MergeByPairwiseEmailScan))]
@@ -1099,3 +1103,18 @@ using DSAExperimentation.Benchmarks.Catalog;
 [assembly: CatalogBaseline(typeof(DSAExperimentation.LeetCode.Solutions.ZeroOneMatrix.ZeroOneMatrixSolution), nameof(DSAExperimentation.LeetCode.Solutions.ZeroOneMatrix.ZeroOneMatrixSolution.UpdateMatrixByPerCellBfs))]
 [assembly: CatalogBaseline(typeof(DSAExperimentation.LeetCode.Solutions.ZigzagGridTraversalWithSkip.ZigzagGridTraversalWithSkipSolution), nameof(DSAExperimentation.LeetCode.Solutions.ZigzagGridTraversalWithSkip.ZigzagGridTraversalWithSkipSolution.TraverseByIndexFormula))]
 [assembly: CatalogBaseline(typeof(DSAExperimentation.LeetCode.Solutions.ZumaGame.ZumaGameSolution), nameof(DSAExperimentation.LeetCode.Solutions.ZumaGame.ZumaGameSolution.FindMinStepByBruteForceDfs))]
+[assembly: CatalogComparisonReach(typeof(DSAExperimentation.LeetCode.Solutions.CountAlmostEqualPairsII.CountAlmostEqualPairsIISolution), typeof(DSAExperimentation.LeetCode.Solutions.CountAlmostEqualPairsII.CountAlmostEqualPairsIIReach))]
+[assembly: CatalogComparisonReach(typeof(DSAExperimentation.LeetCode.Solutions.CountIncreasingQuadruplets.CountIncreasingQuadrupletsSolution), typeof(DSAExperimentation.LeetCode.Solutions.CountIncreasingQuadruplets.CountIncreasingQuadrupletsReach))]
+[assembly: CatalogComparisonReach(typeof(DSAExperimentation.LeetCode.Solutions.CountSortedVowelStrings.CountSortedVowelStringsSolution), typeof(DSAExperimentation.LeetCode.Solutions.CountSortedVowelStrings.CountSortedVowelStringsReach))]
+[assembly: CatalogComparisonReach(typeof(DSAExperimentation.LeetCode.Solutions.CountSubtreesWithMaxDistanceBetweenCities.CountSubtreesWithMaxDistanceBetweenCitiesSolution), typeof(DSAExperimentation.LeetCode.Solutions.CountSubtreesWithMaxDistanceBetweenCities.CountSubtreesWithMaxDistanceBetweenCitiesReach))]
+[assembly: CatalogComparisonReach(typeof(DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual.DigitOperationsToMakeTwoIntegersEqualSolution), typeof(DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual.DigitOperationsToMakeTwoIntegersEqualReach))]
+[assembly: CatalogComparisonReach(typeof(DSAExperimentation.LeetCode.Solutions.FindTheCountOfGoodIntegers.FindTheCountOfGoodIntegersSolution), typeof(DSAExperimentation.LeetCode.Solutions.FindTheCountOfGoodIntegers.FindTheCountOfGoodIntegersReach))]
+[assembly: CatalogComparisonReach(typeof(DSAExperimentation.LeetCode.Solutions.MatchsticksToSquare.MatchsticksToSquareSolution), typeof(DSAExperimentation.LeetCode.Solutions.MatchsticksToSquare.MatchsticksToSquareReach))]
+[assembly: CatalogComparisonReach(typeof(DSAExperimentation.LeetCode.Solutions.MinimumHeightTrees.MinimumHeightTreesSolution), typeof(DSAExperimentation.LeetCode.Solutions.MinimumHeightTrees.MinimumHeightTreesReach))]
+[assembly: CatalogComparisonReach(typeof(DSAExperimentation.LeetCode.Solutions.MinimumNumberOfDaysToEatNOranges.MinimumNumberOfDaysToEatNOrangesSolution), typeof(DSAExperimentation.LeetCode.Solutions.MinimumNumberOfDaysToEatNOranges.MinimumNumberOfDaysToEatNOrangesReach))]
+[assembly: CatalogComparisonReach(typeof(DSAExperimentation.LeetCode.Solutions.NumberOfSetsOfKNonOverlappingLineSegments.NumberOfSetsOfKNonOverlappingLineSegmentsSolution), typeof(DSAExperimentation.LeetCode.Solutions.NumberOfSetsOfKNonOverlappingLineSegments.NumberOfSetsOfKNonOverlappingLineSegmentsReach))]
+[assembly: CatalogComparisonReach(typeof(DSAExperimentation.LeetCode.Solutions.OpenTheLock.OpenTheLockSolution), typeof(DSAExperimentation.LeetCode.Solutions.OpenTheLock.OpenTheLockReach))]
+[assembly: CatalogComparisonReach(typeof(DSAExperimentation.LeetCode.Solutions.PermutationSequence.PermutationSequenceSolution), typeof(DSAExperimentation.LeetCode.Solutions.PermutationSequence.PermutationSequenceReach))]
+[assembly: CatalogComparisonReach(typeof(DSAExperimentation.LeetCode.Solutions.SmallestIntegerDivisibleByK.SmallestIntegerDivisibleByKSolution), typeof(DSAExperimentation.LeetCode.Solutions.SmallestIntegerDivisibleByK.SmallestIntegerDivisibleByKReach))]
+[assembly: CatalogComparisonReach(typeof(DSAExperimentation.LeetCode.Solutions.TheNumberOfBeautifulSubsets.TheNumberOfBeautifulSubsetsSolution), typeof(DSAExperimentation.LeetCode.Solutions.TheNumberOfBeautifulSubsets.TheNumberOfBeautifulSubsetsReach))]
+

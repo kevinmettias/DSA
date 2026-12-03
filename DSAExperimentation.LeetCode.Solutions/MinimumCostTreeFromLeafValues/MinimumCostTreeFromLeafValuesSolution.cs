@@ -22,7 +22,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumCostTreeFromLeafValues;
 // the next one is >= it and charge mid * min(newTop, current). A sentinel of
 // int.MaxValue at the bottom of the stack stands in for "no neighbour on this side
 // yet", so it never wins a Math.Min and never gets popped. O(n).
-[LeetCodeQuestion("minimum-cost-tree-from-leaf-values", LeetCodeAnswerOrder.AsWritten, Reach = typeof(MinimumCostTreeFromLeafValuesReach))]
+[LeetCodeQuestion("minimum-cost-tree-from-leaf-values", LeetCodeAnswerOrder.AsWritten)]
 internal static class MinimumCostTreeFromLeafValuesSolution
 {
     // The sentinel plus one real leaf: below this nothing is left to merge.
@@ -30,6 +30,7 @@ internal static class MinimumCostTreeFromLeafValuesSolution
 
     // The textbook answer: every split of every leaf range, with no memoization
     // and no repo primitives - deliberately what you would write first.
+    [LeetCodeReach(typeof(MinimumCostTreeFromLeafValuesReach))]
     public static int MinimumCostTreeFromLeafValuesByUnmemoizedRecursion(int[] arr)
         => (int)MinCost(arr, 0, arr.Length - 1);
 

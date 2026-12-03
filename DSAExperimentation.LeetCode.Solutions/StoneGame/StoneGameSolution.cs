@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.StoneGame;
 // total can never split evenly) guarantee Alice can force a strictly positive
 // difference; both strategies still run the real recurrence rather than returning
 // a constant, so a regression in the difference itself is still caught.
-[LeetCodeQuestion("stone-game", LeetCodeAnswerOrder.AsWritten, Reach = typeof(StoneGameReach))]
+[LeetCodeQuestion("stone-game", LeetCodeAnswerOrder.AsWritten)]
 internal static class StoneGameSolution
 {
     // The textbook baseline: plain recursion over (left, right) bounds with no
@@ -20,6 +20,7 @@ internal static class StoneGameSolution
     // the cost is exponential. Deliberately written without this repo's
     // primitives - it is the arm the memoized strategy has to justify itself
     // against.
+    [LeetCodeReach(typeof(StoneGameReach))]
     public static bool CanAliceWinByUnmemoizedRecursion(int[] piles) =>
         ScoreDiff(piles, 0, piles.Length - 1) > 0;
 

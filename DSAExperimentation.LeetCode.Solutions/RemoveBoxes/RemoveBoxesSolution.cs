@@ -10,7 +10,7 @@ namespace DSAExperimentation.LeetCode.Solutions.RemoveBoxes;
 //
 // Both strategies walk the same recurrence over the same boxes array; they differ
 // only in whether repeated (left, right, extra) triples are cached.
-[LeetCodeQuestion("remove-boxes", LeetCodeAnswerOrder.AsWritten, Reach = typeof(RemoveBoxesReach))]
+[LeetCodeQuestion("remove-boxes", LeetCodeAnswerOrder.AsWritten)]
 internal static class RemoveBoxesSolution
 {
     // The textbook answer: plain exponential recursion over (left, right, extra)
@@ -18,6 +18,7 @@ internal static class RemoveBoxesSolution
     // which inner sub-range gets cleared first. Deliberately written without this
     // repo's primitives; it is the arm the composed solution below has to justify
     // itself against.
+    [LeetCodeReach(typeof(RemoveBoxesReach))]
     public static int MaxPointsByUnmemoizedRecursion(int[] boxes) => PointsUnmemoized(0, boxes.Length - 1, 0, boxes);
 
     // This repo's own Memoizer<TState,TResult> supplies the cache, keyed by the

@@ -14,12 +14,13 @@ namespace DSAExperimentation.LeetCode.Solutions.NthMagicalNumber;
 // it to MonotonePredicateSearch.FirstTrue - the "binary search on the answer" shape
 // FirstBadVersion uses, just with a two-term counting predicate per candidate
 // instead of a single comparison.
-[LeetCodeQuestion("nth-magical-number", LeetCodeAnswerOrder.AsWritten, Reach = typeof(NthMagicalNumberReach))]
+[LeetCodeQuestion("nth-magical-number", LeetCodeAnswerOrder.AsWritten)]
 internal static class NthMagicalNumberSolution
 {
     // Deliberately written without this repo's primitives - a plain counting walk
     // from 1 upward, O(answer), and the arm the binary search below has to justify
     // itself against.
+    [LeetCodeReach(typeof(NthMagicalNumberReach))]
     public static int NthMagicalNumberByCountScan(int rank, int firstFactor, int secondFactor)
     {
         var count = 0;

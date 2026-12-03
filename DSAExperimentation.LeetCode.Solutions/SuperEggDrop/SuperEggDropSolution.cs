@@ -14,7 +14,7 @@ namespace DSAExperimentation.LeetCode.Solutions.SuperEggDrop;
 // where the two branches cross, since WorstCaseOverTrials(trial) is monotonic in trial
 // (raising the trial floor can only help the "breaks" branch and hurt the
 // "survives" one) - O(eggs * floors * log(floors)).
-[LeetCodeQuestion("super-egg-drop", LeetCodeAnswerOrder.AsWritten, Reach = typeof(SuperEggDropReach))]
+[LeetCodeQuestion("super-egg-drop", LeetCodeAnswerOrder.AsWritten)]
 internal static class SuperEggDropSolution
 {
 
@@ -22,6 +22,7 @@ internal static class SuperEggDropSolution
     // scanned, cached in a plain BCL dictionary. Deliberately written without this
     // repo's primitives - it is the arm the binary-searching strategy below has to
     // justify itself against.
+    [LeetCodeReach(typeof(SuperEggDropReach))]
     public static int MinMovesByLinearScan(int eggs, int floors) =>
         LinearScanMoves(eggs, floors, new Dictionary<(int Eggs, int Floors), int>());
 

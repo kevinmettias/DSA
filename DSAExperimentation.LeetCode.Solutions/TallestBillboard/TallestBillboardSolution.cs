@@ -16,7 +16,7 @@ namespace DSAExperimentation.LeetCode.Solutions.TallestBillboard;
 //   MemoizedDiff threads the identical recurrence through this repo's own
 //   Memoizer<TState,TResult>, keying on the exact (index, diff) pair, so each state is
 //   solved once - the same (index, runningState) shape TargetSum already uses.
-[LeetCodeQuestion("tallest-billboard", LeetCodeAnswerOrder.AsWritten, Reach = typeof(TallestBillboardReach))]
+[LeetCodeQuestion("tallest-billboard", LeetCodeAnswerOrder.AsWritten)]
 internal static class TallestBillboardSolution
 {
     // Sentinel for "this branch cannot end with the piles level". Halved so that adding
@@ -24,6 +24,7 @@ internal static class TallestBillboardSolution
     private const int Unreachable = int.MinValue / 2;
 
     // The naive arm: the same skip/taller/shorter recurrence with no cache at all.
+    [LeetCodeReach(typeof(TallestBillboardReach))]
     public static int MaxHeightByUnmemoizedRecursion(int[] rods) => Solve(rods, 0, 0);
 
     // The same recurrence, memoized on (index, diff) through Memoizer.

@@ -14,7 +14,7 @@ namespace DSAExperimentation.LeetCode.Solutions.New21Game;
 // computes each total once via this repo's own Memoizer<TState,TResult> - the same
 // (state)->probability shape SoupServingsSolution uses over its pair of remaining
 // soup amounts, here over a single running total.
-[LeetCodeQuestion("new-21-game", LeetCodeAnswerOrder.AsWritten, Reach = typeof(New21GameReach), Tolerance = 1e-5)]
+[LeetCodeQuestion("new-21-game", LeetCodeAnswerOrder.AsWritten, Tolerance = 1e-5)]
 internal static class New21GameSolution
 {
     private const int Start = 0;
@@ -23,6 +23,7 @@ internal static class New21GameSolution
     // so a total reachable by many draw orders is recomputed once per order.
     // Deliberately written without this repo's primitives - it is the arm the
     // memoized strategy has to justify itself against.
+    [LeetCodeReach(typeof(New21GameReach))]
     public static double ProbabilityByUnmemoizedRecursion(
         int limit, int stopAt, int maxPts) =>
         Probability(Start, limit, stopAt, maxPts);

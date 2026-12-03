@@ -13,7 +13,7 @@ namespace DSAExperimentation.LeetCode.Solutions.StoneGameII;
 // Both strategies precompute the same suffix-sum array - plain array arithmetic, not
 // a repo primitive - so the only thing that differs between them is whether the
 // (Index, M) states are cached.
-[LeetCodeQuestion("stone-game-ii", LeetCodeAnswerOrder.AsWritten, Reach = typeof(StoneGameIIReach))]
+[LeetCodeQuestion("stone-game-ii", LeetCodeAnswerOrder.AsWritten)]
 internal static class StoneGameIISolution
 {
     // LC1140's rule: a turn may take between 1 and 2*M piles.
@@ -31,6 +31,7 @@ internal static class StoneGameIISolution
     // and the cost is exponential. Deliberately written without this repo's
     // primitives - it is the arm the memoized strategy has to justify itself
     // against.
+    [LeetCodeReach(typeof(StoneGameIIReach))]
     public static int MaxStonesByUnmemoizedRecursion(int[] piles)
     {
         var suffixSum = SuffixSums(piles);

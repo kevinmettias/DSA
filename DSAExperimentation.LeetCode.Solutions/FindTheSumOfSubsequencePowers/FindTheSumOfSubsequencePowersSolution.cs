@@ -15,13 +15,14 @@ namespace DSAExperimentation.LeetCode.Solutions.FindTheSumOfSubsequencePowers;
 // inner count is only a step function of v, changing at the handful of actual
 // pairwise gaps present in nums - so it is enough to evaluate it once per distinct
 // gap and weight by how wide a run of v it covers.
-[LeetCodeQuestion("find-the-sum-of-subsequence-powers", LeetCodeAnswerOrder.AsWritten, Reach = typeof(FindTheSumOfSubsequencePowersReach))]
+[LeetCodeQuestion("find-the-sum-of-subsequence-powers", LeetCodeAnswerOrder.AsWritten)]
 internal static class FindTheSumOfSubsequencePowersSolution
 {
     // The textbook answer: enumerate every subsequenceLength-element subsequence
     // directly (2^n branch/skip choices), tracking the running minimum gap as it is
     // built. Deliberately plain recursion, no memoization and no repo primitives -
     // the arm the threshold-counting strategy below has to justify itself against.
+    [LeetCodeReach(typeof(FindTheSumOfSubsequencePowersReach))]
     public static int SumOfPowersByBruteForce(int[] nums, int subsequenceLength)
     {
         var sorted = (int[])nums.Clone();

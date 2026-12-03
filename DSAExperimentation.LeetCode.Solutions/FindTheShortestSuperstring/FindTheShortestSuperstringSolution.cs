@@ -21,7 +21,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindTheShortestSuperstring;
 //   overlap instead of minimizing hop count. The memoized result carries the
 //   predecessor that achieved the optimum as well as the optimum itself, because the
 //   answer is a word order to rebuild, not just the metric.
-[LeetCodeQuestion("find-the-shortest-superstring", LeetCodeAnswerOrder.AsWritten, AnswerCheck = typeof(FindTheShortestSuperstringAnswerCheck), Reach = typeof(FindTheShortestSuperstringReach))]
+[LeetCodeQuestion("find-the-shortest-superstring", LeetCodeAnswerOrder.AsWritten, AnswerCheck = typeof(FindTheShortestSuperstringAnswerCheck))]
 internal static class FindTheShortestSuperstringSolution
 {
     // No candidate order has been seen yet; any real total overlap (>= 0) beats it.
@@ -30,6 +30,7 @@ internal static class FindTheShortestSuperstringSolution
     // No predecessor: the word is first in the order.
     private const int NoPredecessor = -1;
 
+    [LeetCodeReach(typeof(FindTheShortestSuperstringReach))]
     public static string ShortestSuperstringByPermutations(string[] words) =>
         ShortestSuperstringByPermutations(WordOverlaps.Build(words));
 

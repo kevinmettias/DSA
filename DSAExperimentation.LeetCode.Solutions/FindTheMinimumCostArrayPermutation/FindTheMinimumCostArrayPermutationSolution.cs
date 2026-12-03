@@ -21,7 +21,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindTheMinimumCostArrayPermutati
 // path DP uses over Memoizer (there maximizing overlap; here minimizing absolute
 // difference), so the composed strategy below reuses this repo's own Memoizer
 // rather than hand-rolling a second memoized recursion.
-[LeetCodeQuestion("find-the-minimum-cost-array-permutation", LeetCodeAnswerOrder.AsWritten, Reach = typeof(FindTheMinimumCostArrayPermutationReach))]
+[LeetCodeQuestion("find-the-minimum-cost-array-permutation", LeetCodeAnswerOrder.AsWritten)]
 internal static class FindTheMinimumCostArrayPermutationSolution
 {
     // Textbook baseline: generates every one of the n! permutations via BCL
@@ -30,6 +30,7 @@ internal static class FindTheMinimumCostArrayPermutationSolution
     // lexicographically smaller - deliberately without the "start at 0" insight or
     // this repo's Memoizer. The arm the bitmask strategy below has to justify
     // itself against.
+    [LeetCodeReach(typeof(FindTheMinimumCostArrayPermutationReach))]
     public static int[] FindPermutationByBruteForceSearch(int[] nums)
     {
         var n = nums.Length;
@@ -49,6 +50,7 @@ internal static class FindTheMinimumCostArrayPermutationSolution
 
     // This repo's own Memoizer over bitmask-TSP state (Mask, Last): g(mask, last)
     // is the minimum cost to complete the tour from `last`.
+    [LeetCodeReach(typeof(FindTheMinimumCostArrayPermutationReach))]
     public static int[] FindPermutationByBitmaskMemoization(int[] nums)
     {
         var n = nums.Length;

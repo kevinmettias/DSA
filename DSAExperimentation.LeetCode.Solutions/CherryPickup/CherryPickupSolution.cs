@@ -14,7 +14,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CherryPickup;
 // whether repeated (Row1, Col1, Col2) sub-states are cached. The induced state graph
 // is well-founded for Memoizer's own precondition: Row1+Col1 strictly increases on
 // every recursive call, so no state can ever recur on its own path.
-[LeetCodeQuestion("cherry-pickup", LeetCodeAnswerOrder.AsWritten, Reach = typeof(CherryPickupReach))]
+[LeetCodeQuestion("cherry-pickup", LeetCodeAnswerOrder.AsWritten)]
 internal static class CherryPickupSolution
 {
     private const int Blocked = int.MinValue;
@@ -24,6 +24,7 @@ internal static class CherryPickupSolution
     // across many different move orderings. Deliberately written without this
     // repo's primitives; it is the arm the composed solution below has to justify
     // itself against.
+    [LeetCodeReach(typeof(CherryPickupReach))]
     public static int MaxCherriesByUnmemoizedRecursion(int[,] grid)
     {
         var cherries = CherriesFromUnmemoized(0, 0, 0, grid);

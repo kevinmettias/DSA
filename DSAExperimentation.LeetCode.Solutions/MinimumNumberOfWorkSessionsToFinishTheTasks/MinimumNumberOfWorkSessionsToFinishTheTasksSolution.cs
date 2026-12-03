@@ -20,13 +20,14 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumNumberOfWorkSessionsToFin
 // memoized arm routes the same recurrence through this repo's own Memoizer keyed on
 // the remaining-task mask, so each state is solved exactly once and every later
 // split that reaches it is a cache hit.
-[LeetCodeQuestion("minimum-number-of-work-sessions-to-finish-the-tasks", LeetCodeAnswerOrder.AsWritten, Reach = typeof(MinimumNumberOfWorkSessionsToFinishTheTasksReach))]
+[LeetCodeQuestion("minimum-number-of-work-sessions-to-finish-the-tasks", LeetCodeAnswerOrder.AsWritten)]
 internal static class MinimumNumberOfWorkSessionsToFinishTheTasksSolution
 {
     // The textbook answer: the same recurrence with no cache at all, deliberately
     // BCL-only inside (§17.5) - it is the arm the memoized strategy below has to
     // justify itself against, and until this migration it lived only in the
     // benchmark, where nothing ever asserted it.
+    [LeetCodeReach(typeof(MinimumNumberOfWorkSessionsToFinishTheTasksReach))]
     public static int MinSessionsByUnmemoizedRecursion(int[] tasks, int sessionTime)
     {
         var sessions = FeasibleSessionMasks.Build(tasks, sessionTime);

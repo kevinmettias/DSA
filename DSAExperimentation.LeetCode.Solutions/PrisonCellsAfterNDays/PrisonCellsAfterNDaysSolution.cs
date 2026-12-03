@@ -14,7 +14,7 @@ namespace DSAExperimentation.LeetCode.Solutions.PrisonCellsAfterNDays;
 // key before" role TwoSumSolution uses HashMap for, keyed on a packed state
 // instead of a value), so the walk can skip to dayCount modulo the cycle length
 // rather than stepping through all of dayCount, which LeetCode allows to reach 10^9.
-[LeetCodeQuestion("prison-cells-after-n-days", LeetCodeAnswerOrder.AsWritten, Reach = typeof(PrisonCellsAfterNDaysReach))]
+[LeetCodeQuestion("prison-cells-after-n-days", LeetCodeAnswerOrder.AsWritten)]
 internal static class PrisonCellsAfterNDaysSolution
 {
     private const int CellCount = 8;
@@ -27,6 +27,7 @@ internal static class PrisonCellsAfterNDaysSolution
     // The textbook answer: step one day at a time, all N of them. Deliberately
     // written without this repo's primitives - it is the arm the composed
     // solution below has to justify itself against.
+    [LeetCodeReach(typeof(PrisonCellsAfterNDaysReach))]
     public static int[] CellsAfterNDaysByDailySimulation(int[] cells, int dayCount)
     {
         var state = Encode(cells);

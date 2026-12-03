@@ -3357,19 +3357,25 @@ internal static class TwoSumSolution
   method of the call's name (`Calls`), as `LRUCacheCalls.Get` turns `ICache`'s `TryGetValue` into
   LeetCode's -1 for a missing key. Each of its methods is named for its call and takes the instance,
   then the call's arguments (below).
-- The type that states how far the strategies reach (`Reach`), when one of them cannot finish every
+- The type that states how far one strategy reaches (`LeetCodeReach`), when it cannot finish every
   case the catalog holds: a brute force that runs for seconds on the larger inputs, a recursion that
-  overflows the stack. Its `IsWithin` takes the strategy's inputs, as a promise's `IsKeptBy` does, and
-  `CatalogColumns` leaves out every case beyond it for every arm, so all of them answer the same cases
-  and the ratio to the Baseline keeps its meaning. It bounds the question's own measure - a length, a
-  value - and chooses no input of its own.
+  overflows the stack. It sits on one overload of the strategy's name, the one the catalog binds, and
+  at most one per strategy, a second refused by name. Its `IsWithin` takes that strategy's inputs, as
+  a promise's `IsKeptBy` does. `CatalogColumns` leaves the case out of that strategy's own run
+  (`CatalogStrategy.Columns`, so `CatalogCaseTests`), while a strategy that finishes it keeps it, so
+  one slow strategy never cuts another strategy's correctness coverage; a comparison then answers the
+  cases within every compared strategy's reach, each reach evaluated over its own strategy's inputs,
+  so all of them still answer the same cases and the ratio to the baseline keeps its meaning. It
+  bounds the strategy's own measure - a length, a value - and chooses no input of its own.
 
-The first seven are facts about the problem; the reach is one about its strategies. The attribute
-names no workload: the catalog's cases are the inputs LeetCode poses, and choosing sizes stays a
-tier-5 decision (§17.7). A reach is the one size it names, by the owner's ruling of 2026-11-05: it
-says which of LeetCode's own cases the strategies can finish, where a workload would choose inputs. Being data,
-the attribute keeps tier 4 off the machine (§17.6c). Nothing in the solutions project reads the
-catalog.
+The first seven are facts about the problem; a reach is a budget fact about one strategy, and a
+comparison's own workload limit is a measurement decision that lives in the benchmark tier
+(`CatalogComparisonReach` in `CatalogComparisons.cs`, applied after the strategies' own reaches, §17.7).
+Neither attribute names a workload: the catalog's cases are the inputs LeetCode poses, and choosing
+sizes stays a tier-5 decision (§17.7). A reach is the one size named, by the owner's ruling of
+2026-11-05: it says which of LeetCode's own cases a strategy can finish, where a workload would choose
+inputs. Being data, both keep tier 4 off the machine (§17.6c). Nothing in the solutions project reads
+the catalog.
 
 A strategy's own rewrite of its inputs is not a fact about the question, so it is stated on the
 strategy: `[RewritesInput]`, an attribute in the same tier, on the one overload the catalog binds.
@@ -3759,6 +3765,12 @@ in under 250 ms each, and 509 more:
   and the benchmarks' from a minute and a half to three, most of it brute-force arms whose kept cases
   `BenchmarkArmsTests` runs again for its repeat-call checks. A smaller budget than 250 ms would trade
   cases for that time.
+
+  L12's P0.1 replaced that question-level reach with one per strategy (2026-12-02, IMPROVEMENT-WORKLIST.md):
+  the question's reach type moved onto each strategy the probe measured over budget in the Debug tests,
+  while a strategy that finishes the excluded cases lost it, and a question no strategy needed it for
+  keeps the same cases as a comparison reach in `CatalogComparisons.cs`. The sets above still name the
+  comparison each question times.
 - 9 from the same second probe whose answers parted from the catalog's for a reason their statement
   gives (2026-11-05). Different Ways to Add Parentheses and Frequencies of Shortest Supersequences say
   any order stands, the second with a reach of up to 15 words. Course Schedule II, Sort Items by Groups

@@ -14,7 +14,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MostFrequentPrime;
 // and only differ in how they test primality - the two strategies exist to
 // contrast that one choice, the same way AddBinarySolution's two strategies
 // share DigitWalk and only differ in how they undo the digit reversal.
-[LeetCodeQuestion("most-frequent-prime", LeetCodeAnswerOrder.AsWritten, Reach = typeof(MostFrequentPrimeReach))]
+[LeetCodeQuestion("most-frequent-prime", LeetCodeAnswerOrder.AsWritten)]
 internal static class MostFrequentPrimeSolution
 {
     // A generated number only qualifies once it exceeds this LeetCode-defined
@@ -57,6 +57,7 @@ internal static class MostFrequentPrimeSolution
     // O(1) array lookup instead of a fresh trial-division walk. The bound is
     // this problem's own; the construction is not, so only the bound is written
     // here.
+    [LeetCodeReach(typeof(MostFrequentPrimeReach))]
     public static int MostFrequentPrimeBySieve(int[][] mat)
     {
         var isComposite = PrimeSieve.BuildCompositeTracker(MaxPossibleValue(mat));

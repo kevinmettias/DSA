@@ -24,7 +24,7 @@ namespace DSAExperimentation.LeetCode.Solutions.PartitionArrayIntoTwoArraysToMin
 //   (the Subsets precedent) enumerates each n-element half's 2^n subset sums,
 //   MergeSort orders each size-group over an ArrayIndexedSequence, and
 //   BinarySearch.LowerBound locates the closest size-complementary partner sum.
-[LeetCodeQuestion("partition-array-into-two-arrays-to-minimize-sum-difference", LeetCodeAnswerOrder.AsWritten, Reach = typeof(PartitionArrayIntoTwoArraysToMinimizeSumDifferenceReach))]
+[LeetCodeQuestion("partition-array-into-two-arrays-to-minimize-sum-difference", LeetCodeAnswerOrder.AsWritten)]
 internal static class PartitionArrayIntoTwoArraysToMinimizeSumDifferenceSolution
 {
     // The input holds 2n elements and each output array takes n of them.
@@ -37,6 +37,7 @@ internal static class PartitionArrayIntoTwoArraysToMinimizeSumDifferenceSolution
     // The take/skip decision Backtrack.Search branches on at each position.
     private const int Taken = 1;
 
+    [LeetCodeReach(typeof(PartitionArrayIntoTwoArraysToMinimizeSumDifferenceReach))]
     public static int MinimumDifferenceByBruteForceEqualSplits(int[] nums)
     {
         var half = nums.Length / PartitionRatio;

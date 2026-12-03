@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.BurstBalloons;
 //
 // Both strategies walk the same recurrence over the same PaddedBalloons array; they
 // differ only in whether repeated (left, right) sub-ranges are cached.
-[LeetCodeQuestion("burst-balloons", LeetCodeAnswerOrder.AsWritten, Reach = typeof(BurstBalloonsReach))]
+[LeetCodeQuestion("burst-balloons", LeetCodeAnswerOrder.AsWritten)]
 internal static class BurstBalloonsSolution
 {
     // The textbook answer: plain exponential recursion over (left, right) pairs, no
@@ -17,6 +17,7 @@ internal static class BurstBalloonsSolution
     // of which balloon bursts last outside it. Deliberately written without this
     // repo's primitives; it is the arm the composed solution below has to justify
     // itself against.
+    [LeetCodeReach(typeof(BurstBalloonsReach))]
     public static int MaxCoinsByUnmemoizedRecursion(int[] nums) =>
         MaxCoinsByUnmemoizedRecursion(PaddedBalloons.FromNums(nums));
 

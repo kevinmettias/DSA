@@ -13,7 +13,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MaximumGeneticDifferenceQuery;
 //
 // Both strategies answer exactly that; they differ in how much of the ancestor set
 // they re-walk per query.
-[LeetCodeQuestion("maximum-genetic-difference-query", LeetCodeAnswerOrder.AsWritten, Promise = typeof(MaximumGeneticDifferenceQueryPromise), Reach = typeof(MaximumGeneticDifferenceQueryReach))]
+[LeetCodeQuestion("maximum-genetic-difference-query", LeetCodeAnswerOrder.AsWritten, Promise = typeof(MaximumGeneticDifferenceQueryPromise))]
 internal static class MaximumGeneticDifferenceQuerySolution
 {
 
@@ -22,6 +22,7 @@ internal static class MaximumGeneticDifferenceQuerySolution
     // written without this repo's primitives - plain arrays and Math.Max - because it
     // is the arm the composed solution below has to justify itself against. O(depth)
     // per query, which a chain-shaped tree turns into O(n) per query.
+    [LeetCodeReach(typeof(MaximumGeneticDifferenceQueryReach))]
     public static int[] MaxGeneticDifferenceByAncestorWalk(int[] parents, int[][] queries)
     {
         var answers = new int[queries.Length];
@@ -52,6 +53,7 @@ internal static class MaximumGeneticDifferenceQuerySolution
     // holds exactly its ancestor set - every query parked on that node is then
     // answered by one O(32) greedy max-XOR walk over the live values instead of an
     // O(depth) climb.
+    [LeetCodeReach(typeof(MaximumGeneticDifferenceQueryReach))]
     public static int[] MaxGeneticDifferenceByBitTrieDfs(int[] parents, int[][] queries)
     {
         var nodes = ParentArrayTree.Build(parents);

@@ -15,7 +15,7 @@ namespace DSAExperimentation.LeetCode.Solutions.RaceCar;
 // both strategies search inside RaceCarStateSpace's target-scaled box: the textbook
 // arm generates states on the fly and just refuses to leave it, the composed arm
 // pre-materializes it as a graph and hands the whole thing to BreadthFirstDistances.
-[LeetCodeQuestion("race-car", LeetCodeAnswerOrder.AsWritten, Reach = typeof(RaceCarReach))]
+[LeetCodeQuestion("race-car", LeetCodeAnswerOrder.AsWritten)]
 internal static class RaceCarSolution
 {
     // The textbook answer: BCL Queue + HashSet over mutated (position, speed)
@@ -79,6 +79,7 @@ internal static class RaceCarSolution
     // This repo's own BFS: BreadthFirstDistances is already "distance from a root to
     // every node", so the puzzle reduces to the cheapest of the states that share the
     // target position - the car may arrive at any speed.
+    [LeetCodeReach(typeof(RaceCarReach))]
     public static int MinCommandsByReduceGraph(int target) =>
         MinCommandsByReduceGraph(BuildCommandGraph(target), target);
 

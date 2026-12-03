@@ -13,7 +13,7 @@ namespace DSAExperimentation.LeetCode.Solutions.GraphConnectivityWithThreshold;
 //
 // Both strategies run that identical sieve; what differs is the union-find backing
 // it, which is the whole point of the comparison.
-[LeetCodeQuestion("graph-connectivity-with-threshold", LeetCodeAnswerOrder.AsWritten, Reach = typeof(GraphConnectivityWithThresholdReach))]
+[LeetCodeQuestion("graph-connectivity-with-threshold", LeetCodeAnswerOrder.AsWritten)]
 internal static class GraphConnectivityWithThresholdSolution
 {
     // A divisor's first multiple that is not the divisor itself.
@@ -24,6 +24,7 @@ internal static class GraphConnectivityWithThresholdSolution
     // this repo's primitives - it is the arm the composed solution below has to
     // justify itself against, and a dense sieve is exactly the pattern that lets an
     // uncompressed parent chain degrade toward O(n) per Find.
+    [LeetCodeReach(typeof(GraphConnectivityWithThresholdReach))]
     public static bool[] AreConnectedByNaiveUnionFind(int cityCount, int threshold, int[][] queries)
     {
         var parent = BuildNaiveComponents(cityCount, threshold);

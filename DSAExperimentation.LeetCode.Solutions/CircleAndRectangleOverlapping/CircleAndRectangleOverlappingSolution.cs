@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CircleAndRectangleOverlapping;
 // in it. No repo container or algorithm primitive applies to a handful of coordinate
 // comparisons - the same "lighter repo-primitive fit" case RectangleOverlap (LC 836)
 // and RectangleArea (LC 223) already document.
-[LeetCodeQuestion("circle-and-rectangle-overlapping", LeetCodeAnswerOrder.AsWritten, Reach = typeof(CircleAndRectangleOverlappingReach))]
+[LeetCodeQuestion("circle-and-rectangle-overlapping", LeetCodeAnswerOrder.AsWritten)]
 internal static class CircleAndRectangleOverlappingSolution
 {
     // The textbook answer: an O(width * height) sweep that tests every integer lattice
@@ -21,6 +21,7 @@ internal static class CircleAndRectangleOverlappingSolution
     // Note this only samples the rectangle at integer coordinates, so it answers the
     // continuous question only where the two agree; it is a measurement baseline, and
     // the examples it is asserted against are ones where they do.
+    [LeetCodeReach(typeof(CircleAndRectangleOverlappingReach))]
     public static bool HasOverlapByLatticePointScan(Circle circle, Rectangle rectangle)
     {
         var withinCircle = new List<bool>();

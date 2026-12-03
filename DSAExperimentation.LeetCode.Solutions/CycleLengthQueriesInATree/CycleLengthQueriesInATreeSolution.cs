@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CycleLengthQueriesInATree;
 // treeLevels only bounds the id range the queries may use - the walk reads each id's depth
 // out of the id itself - so neither strategy consults it; it stays on the signature
 // because that is LeetCode's own shape.
-[LeetCodeQuestion("cycle-length-queries-in-a-tree", LeetCodeAnswerOrder.AsWritten, Reach = typeof(CycleLengthQueriesInATreeReach))]
+[LeetCodeQuestion("cycle-length-queries-in-a-tree", LeetCodeAnswerOrder.AsWritten)]
 internal static class CycleLengthQueriesInATreeSolution
 {
     // Ids are 1-based, so id 1 is the root and id - 1 is the same node's 0-indexed
@@ -32,6 +32,7 @@ internal static class CycleLengthQueriesInATreeSolution
     // freshly allocated Dictionary keyed by node id, then walk secondNodeId up until
     // it lands on one of them. Deliberately BCL-only - a Dictionary per query is what you write without
     // this repo, and it is the arm the walk below has to justify itself against.
+    [LeetCodeReach(typeof(CycleLengthQueriesInATreeReach))]
     public static int[] CycleLengthQueriesByAncestorDictionary(int treeLevels, int[][] queries)
     {
         var lengths = new int[queries.Length];
@@ -75,6 +76,7 @@ internal static class CycleLengthQueriesInATreeSolution
     // original), so the whole query is the two-pointer LCA walk - lift the deeper
     // endpoint to the shallower one's depth, then lift both together - touching two
     // ints and allocating nothing per query.
+    [LeetCodeReach(typeof(CycleLengthQueriesInATreeReach))]
     public static int[] CycleLengthQueriesByParentIndexWalk(int treeLevels, int[][] queries)
     {
         var lengths = new int[queries.Length];

@@ -11,12 +11,13 @@ namespace DSAExperimentation.LeetCode.Solutions.CanIWin;
 // either reaches desiredTotal outright or leaves the opponent facing a state where
 // CanWin is false - bitmask game-theory recursion over "which numbers have already
 // been picked" (one bit per choosable integer).
-[LeetCodeQuestion("can-i-win", LeetCodeAnswerOrder.AsWritten, Reach = typeof(CanIWinReach))]
+[LeetCodeQuestion("can-i-win", LeetCodeAnswerOrder.AsWritten)]
 internal static class CanIWinSolution
 {
     // The textbook baseline: the same recursion with no memoization at all,
     // re-exploring every permutation of picks - O(MaxChoosableInteger!) worst case.
     // This is the arm the memoized strategy below has to justify itself against.
+    [LeetCodeReach(typeof(CanIWinReach))]
     public static bool CanWinByBruteForceRecursion(int maxChoosableInteger, int desiredTotal)
     {
         if (desiredTotal <= 0)
@@ -38,6 +39,7 @@ internal static class CanIWinSolution
     // of a bare integer as the memo state. O(2^MaxChoosableInteger * MaxChoosableInteger)
     // states, each one computed once no matter how many times it's reached by a
     // different pick order.
+    [LeetCodeReach(typeof(CanIWinReach))]
     public static bool CanWinByMemoizedRecursion(int maxChoosableInteger, int desiredTotal)
     {
         if (desiredTotal <= 0)
@@ -57,6 +59,7 @@ internal static class CanIWinSolution
     // The rule named as Domain's impartial game. Once the pool can reach the total, whoever
     // reaches it makes the last move, so the game is under normal play and the first player wins
     // when the start's Grundy number, from Algorithms/GameSearch, is not zero.
+    [LeetCodeReach(typeof(CanIWinReach))]
     public static bool CanWinBySpragueGrundy(int maxChoosableInteger, int desiredTotal)
     {
         if (desiredTotal <= 0)

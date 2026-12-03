@@ -13,13 +13,14 @@ namespace DSAExperimentation.LeetCode.Solutions.StoneGameIV;
 // recursion at all, so LC 1510's n up to 10^5 costs it nothing in stack depth - the
 // memoized recursion it replaces went one call deeper per stone and overflowed the
 // stack at n = 10,000.
-[LeetCodeQuestion("stone-game-iv", LeetCodeAnswerOrder.AsWritten, Reach = typeof(StoneGameIVReach))]
+[LeetCodeQuestion("stone-game-iv", LeetCodeAnswerOrder.AsWritten)]
 internal static class StoneGameIVSolution
 {
     // The textbook answer: plain recursion over the remaining count, no cache.
     // Exponential, because the same remaining count recurs through many different
     // square-removal sequences that reach it. Deliberately written with nothing but
     // the call stack - it is the arm the table has to justify itself against.
+    [LeetCodeReach(typeof(StoneGameIVReach))]
     public static bool CanAliceWinByUnmemoizedRecursion(int stoneCount)
     {
         for (var square = 1; square * square <= stoneCount; square++)

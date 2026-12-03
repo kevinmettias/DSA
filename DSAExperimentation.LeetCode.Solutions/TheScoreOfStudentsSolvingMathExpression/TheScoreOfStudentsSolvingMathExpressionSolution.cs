@@ -27,7 +27,7 @@ namespace DSAExperimentation.LeetCode.Solutions.TheScoreOfStudentsSolvingMathExp
 // constraint (0 <= answers[i] <= 1000) makes that pruning safe and it is what a
 // contest submission would do, but it changes the search this pair exists to
 // compare, so both strategies enumerate the full achievable set.
-[LeetCodeQuestion("the-score-of-students-solving-math-expression", LeetCodeAnswerOrder.AsWritten, Reach = typeof(TheScoreOfStudentsSolvingMathExpressionReach))]
+[LeetCodeQuestion("the-score-of-students-solving-math-expression", LeetCodeAnswerOrder.AsWritten)]
 internal static class TheScoreOfStudentsSolvingMathExpressionSolution
 {
     // LeetCode's own grading scale for this problem.
@@ -43,6 +43,7 @@ internal static class TheScoreOfStudentsSolvingMathExpressionSolution
     // more than one split path reaches. Deliberately written with nothing but BCL
     // containers and the call stack - it is the arm the memoized strategy below has
     // to justify itself against.
+    [LeetCodeReach(typeof(TheScoreOfStudentsSolvingMathExpressionReach))]
     public static int ScoreOfStudentsByUnmemoizedRecursion(string expression, int[] answers)
     {
         var (numbers, ops) = Parse(expression);

@@ -19,7 +19,7 @@ namespace DSAExperimentation.LeetCode.Solutions.StoneGameVIII;
 // one-dimensional, so the unmemoized arm's blowup is the pure 2^n of re-walking
 // best(i + 1) twice at every boundary - the same shape StoneGameVIISolution's
 // baseline has over its (left, right) interval, here over a single index.
-[LeetCodeQuestion("stone-game-viii", LeetCodeAnswerOrder.AsWritten, Reach = typeof(StoneGameVIIIReach))]
+[LeetCodeQuestion("stone-game-viii", LeetCodeAnswerOrder.AsWritten)]
 internal static class StoneGameVIIISolution
 {
     // LeetCode guarantees stones.Length >= 2, and the first move must remove x > 1
@@ -36,6 +36,7 @@ internal static class StoneGameVIIISolution
     // bare recursive walk over the prefix table with nothing from this repo in its
     // internals - it is the arm the memoized strategy has to justify itself against,
     // and stating it here is what finally gets it asserted.
+    [LeetCodeReach(typeof(StoneGameVIIIReach))]
     public static long MaxScoreDifferenceByUnmemoizedRecursion(int[] stones) =>
         MaxScoreDifferenceByUnmemoizedRecursion(BuildPrefixSums(stones));
 

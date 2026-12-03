@@ -7,13 +7,14 @@ namespace DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockWithTra
 // Sell Stock with Cooldown) already establishes, just with the "next buy skipped"
 // cooldown rule swapped out for "subtract fee once per completed sale" - the sell
 // transition pays fee instead of advancing an extra day.
-[LeetCodeQuestion("best-time-to-buy-and-sell-stock-with-transaction-fee", LeetCodeAnswerOrder.AsWritten, Reach = typeof(BestTimeToBuyAndSellStockWithTransactionFeeReach))]
+[LeetCodeQuestion("best-time-to-buy-and-sell-stock-with-transaction-fee", LeetCodeAnswerOrder.AsWritten)]
 internal static class BestTimeToBuyAndSellStockWithTransactionFeeSolution
 {
     // Plain un-memoized recursion over (day, holding) - exponential, since the
     // same state recurs along many different buy/sell/rest paths. Deliberately
     // written without this repo's primitives - it is the arm the composed
     // solution below has to justify itself against.
+    [LeetCodeReach(typeof(BestTimeToBuyAndSellStockWithTransactionFeeReach))]
     public static int MaxProfitByUnmemoizedRecursion(int[] prices, int fee) =>
         ProfitFrom(prices, fee, 0, PositionState.Flat);
 

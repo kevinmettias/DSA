@@ -10,7 +10,7 @@ namespace DSAExperimentation.LeetCode.Solutions.NthTribonacciNumber;
 // expresses the same recurrence directly through this repo's Memoizer as O(n)
 // top-down DP - the FibonacciNumberSolution shape with three prior terms summed
 // instead of two.
-[LeetCodeQuestion("n-th-tribonacci-number", LeetCodeAnswerOrder.AsWritten, Reach = typeof(NthTribonacciNumberReach))]
+[LeetCodeQuestion("n-th-tribonacci-number", LeetCodeAnswerOrder.AsWritten)]
 internal static class NthTribonacciNumberSolution
 {
     private const int SecondPriorTermOffset = 2;
@@ -19,6 +19,7 @@ internal static class NthTribonacciNumberSolution
 
     // Deliberately written without this repo's primitives: every call re-derives
     // all three predecessors, so the call tree branches three ways at every level.
+    [LeetCodeReach(typeof(NthTribonacciNumberReach))]
     public static int TribonacciByNaiveRecursion(int termIndex)
         => termIndex switch
         {

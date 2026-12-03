@@ -11,13 +11,14 @@ namespace DSAExperimentation.LeetCode.Solutions.PartitionToKEqualSumSubsets;
 // sum. Candidates only offers buckets that don't overshoot, which by construction
 // (every bucket <= target, and the total is a multiple of bucketCount) forces every
 // bucket to land on exactly the target once all numbers are placed.
-[LeetCodeQuestion("partition-to-k-equal-sum-subsets", LeetCodeAnswerOrder.AsWritten, Reach = typeof(PartitionToKEqualSumSubsetsReach))]
+[LeetCodeQuestion("partition-to-k-equal-sum-subsets", LeetCodeAnswerOrder.AsWritten)]
 internal static class PartitionToKEqualSumSubsetsSolution
 {
     // The textbook recursion: a hand-written DFS over bucketCount running bucket sums,
     // undoing a placement on backtrack. Deliberately written without this repo's
     // Backtrack primitive - it is the arm the composed solution below has to
     // justify itself against.
+    [LeetCodeReach(typeof(PartitionToKEqualSumSubsetsReach))]
     public static bool CanPartitionKSubsetsByNaiveBacktracking(int[] nums, int bucketCount)
     {
         if (!TryComputeTarget(nums, bucketCount, out var target))
@@ -34,6 +35,7 @@ internal static class PartitionToKEqualSumSubsetsSolution
     // This repo's own Backtrack.TrySearch (the NQueens/SudokuSolver/
     // MatchsticksToSquare precedent), closed over the same choose/explore/
     // unchoose steps TrySearchByNaiveBacktracking writes out by hand.
+    [LeetCodeReach(typeof(PartitionToKEqualSumSubsetsReach))]
     public static bool CanPartitionKSubsetsByGenericBacktrack(int[] nums, int bucketCount)
     {
         if (!TryComputeTarget(nums, bucketCount, out var target))

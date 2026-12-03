@@ -14,13 +14,14 @@ namespace DSAExperimentation.LeetCode.Solutions.ManhattanDistancesOfAllArrangeme
 // cells). Rows and columns are independent, so the total pairwise-distance sum
 // over every cell pair splits into a row term and a column term, each a closed
 // form over 0..rowCount-1 / 0..columnCount-1.
-[LeetCodeQuestion("manhattan-distances-of-all-arrangements-of-pieces", LeetCodeAnswerOrder.AsWritten, Reach = typeof(ManhattanDistancesOfAllArrangementsOfPiecesReach))]
+[LeetCodeQuestion("manhattan-distances-of-all-arrangements-of-pieces", LeetCodeAnswerOrder.AsWritten)]
 internal static class ManhattanDistancesOfAllArrangementsOfPiecesSolution
 {
     // The textbook answer: actually generate every pieceCount-cell arrangement
     // and, for each one, every pair inside it, and add up their Manhattan
     // distances. Combinatorially explosive - only tractable for small grids -
     // which is exactly the case the closed form below exists to avoid.
+    [LeetCodeReach(typeof(ManhattanDistancesOfAllArrangementsOfPiecesReach))]
     public static long SumByBruteForceArrangements(int rowCount, int columnCount, int pieceCount)
     {
         var cellCount = rowCount * columnCount;

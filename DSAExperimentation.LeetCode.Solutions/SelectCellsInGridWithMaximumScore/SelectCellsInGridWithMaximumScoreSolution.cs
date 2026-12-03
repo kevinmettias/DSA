@@ -15,7 +15,7 @@ namespace DSAExperimentation.LeetCode.Solutions.SelectCellsInGridWithMaximumScor
 // choice by DISTINCT VALUE instead of by row, which shrinks the "already
 // committed" half of the state from an unbounded value-set down to a <= 10-bit
 // row mask - exactly the shape this repo's own Memoizer can cache.
-[LeetCodeQuestion("select-cells-in-grid-with-maximum-score", LeetCodeAnswerOrder.AsWritten, Reach = typeof(SelectCellsInGridWithMaximumScoreReach))]
+[LeetCodeQuestion("select-cells-in-grid-with-maximum-score", LeetCodeAnswerOrder.AsWritten)]
 internal static class SelectCellsInGridWithMaximumScoreSolution
 {
     // Textbook baseline: walk the grid row by row, either skipping the row or
@@ -23,6 +23,7 @@ internal static class SelectCellsInGridWithMaximumScoreSolution
     // plain BCL HashSet<int>. No memoization is possible over this state shape
     // (see the class comment), so this genuinely revisits the same row/remaining-
     // rows situation once per distinct used-value set that reaches it.
+    [LeetCodeReach(typeof(SelectCellsInGridWithMaximumScoreReach))]
     public static int MaxScoreByBruteForceRecursion(int[][] grid) => SearchRow(grid, row: 0, usedValues: []);
 
     private static int SearchRow(int[][] grid, int row, HashSet<int> usedValues)

@@ -8,7 +8,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CountKReducibleNumbersLessThanN;
 // in binary (length L, no leading zeros); x is k-reducible when repeatedly replacing it
 // with its own popcount reaches 1 within k applications. Both strategies answer
 // the same question with the same signature (TwoSumSolution precedent).
-[LeetCodeQuestion("count-k-reducible-numbers-less-than-n", LeetCodeAnswerOrder.AsWritten, Reach = typeof(CountKReducibleNumbersLessThanNReach))]
+[LeetCodeQuestion("count-k-reducible-numbers-less-than-n", LeetCodeAnswerOrder.AsWritten)]
 internal static class CountKReducibleNumbersLessThanNSolution
 {
     // The brute force's declared domain: a string of at most 63 digits, since a
@@ -24,6 +24,7 @@ internal static class CountKReducibleNumbersLessThanNSolution
     // domain is narrower still: a binary string of at most 63 digits, the largest
     // non-negative value a long holds (ParseBinaryDigits enforces it). Past the
     // domain it refuses rather than count a wrapped or negative n.
+    [LeetCodeReach(typeof(CountKReducibleNumbersLessThanNReach))]
     public static int CountKReducibleNumbersByBruteForce(string binaryDigits, int maxSteps)
     {
         var n = ParseBinaryDigits(binaryDigits);
