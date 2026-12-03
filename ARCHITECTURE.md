@@ -4594,6 +4594,12 @@ chosen workloads within a stated scope).
   keeps a few representative strategies and the alternatives worth comparing: the problems are the
   inspiration and the library is the subject. Compatible configurations may be discovered and
   instantiated without writing each by hand, but they are not run by default.
+- The question an experiment asks is the **specialization frontier**: how much generality an
+  implementation keeps before it costs something measurable. Its rungs run from runtime-polymorphic
+  (dispatch measured, never library code) through statically composed generics, a closed
+  configuration and a partly hand-written one, to fully hand-written and problem-minimal code. Either
+  answer is a result: a generic form that compiles to the dedicated code's instructions, or one that
+  adds allocations, dispatch, shared generic code or inlining cost.
 - The exact format of a library experiment declaration is deliberately left open. The binary-tree
   experiments (§21.6) establish what it needs before it is fixed.
 
@@ -4655,6 +4661,10 @@ separately from its correctness.
   representational or the compiler's.
 - Library code keeps static dispatch (§2). A runtime-polymorphic implementation exists only as an
   experiment's arm, to measure what dispatch costs.
+- **Agreement is not correctness.** Contract suites state their laws (a monoid's associativity and
+  identity, a heap's order, a tree's acyclicity and unique ancestry) and metamorphic properties
+  (mirroring a binary tree keeps its height), so implementations that agree with each other can
+  still be caught being wrong together.
 
 ### 21.6 The order of work
 
@@ -4663,7 +4673,9 @@ gates stay in force throughout: a rule that genuinely conflicts is revised delib
 bypassed.
 
 0. Correctness and measurement integrity (§21.5): per-strategy reach and input rewriting,
-   verification reporting, baselines per comparison and benchmark scopes, each a commit of its own.
+   verification reporting (which also decides when the catalog's run excuses a strategy from a named
+   test), baselines per comparison, benchmark scopes, and what a measurement records, each a commit
+   of its own; IMPROVEMENT-WORKLIST.md specifies them as P0.1 to P0.6.
 1. An initial concept index: the derived relationships first, then curated ones family by family.
 2. The graph contracts, redesigned additively: value-type vertices, topologies that carry context
    (a grid's dimensions), separate capabilities and explicit invariant assurance, beside the
@@ -4674,5 +4686,7 @@ bypassed.
 4. LC 104 on those: reusable composition, the direct solution, shared tests and generated bindings.
 5. Library experiment declarations and their generation, drawn from what phases 3 and 4 needed.
 6. Alternative reductions and stateful problems: LRU Cache, Number of Islands, Koko Eating Bananas,
-   an in-place problem and a randomized one.
+   an in-place problem and a randomized one. A design question's hand-written replays move onto the
+   catalog's call scripts (§17.13), the one model of its operations, executed by direct calls rather
+   than delegates over an interface.
 7. The other families, incrementally, with no wholesale move of folders or projects.

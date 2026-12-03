@@ -168,19 +168,25 @@ commit beside it, as the rest of this file does.
   starting from a working example. The prerequisites are done: L8 closed in the ledger
   (`45071027`), and a gate that builds and tests HEAD plus exactly a change without copying the
   repository (`~/.claude/tools/dotnet-gate`, in place or in a temporary git worktree).
-  - Phase 0, correctness and measurement integrity, a commit each, with its acceptance test:
-    - per-strategy reach: adding a slower strategy cannot reduce another strategy's coverage;
-    - per-strategy input rewriting: every call gets the input state it needs, with no needless copy;
-    - verification reporting: each case independently judged, differentially checked,
-      execution-only, skipped (with its reason) or failed;
-    - baselines per comparison: stable, and independent of declaration order;
-    - benchmark scopes: each report says which preparation, validation, execution and output costs
-      it includes.
+  - Phase 0, correctness and measurement integrity: six items, a commit each, specified for the
+    implementation phase under "L12 phase 0: work items" below.
+    - P0.1 per-strategy reach: adding a slower strategy cannot reduce another strategy's coverage;
+    - P0.2 per-strategy input rewriting: every call gets the input state it needs, with no needless
+      copy;
+    - P0.3 verification reporting: each case judged, differential, execution-only, skipped (with its
+      reason) or failed, and a strategy excused from a named test only when the catalog judged it;
+    - P0.4 baselines per comparison: stable, and independent of declaration order;
+    - P0.5 benchmark scopes: each report says which preparation, validation, execution and output
+      costs it includes;
+    - P0.6 what a measurement records: workload identity, runtime and machine, and a difference inside
+      the A/A's variability reported as inconclusive.
   - Phase 1, the initial concept index; phase 2, the additive graph contract redesign; phase 3,
-    binary-tree specialization experiments; phase 4, LC 104 on them; phase 5, library experiment
-    declarations and their generation (their format left open until phase 3); phase 6, alternative
-    reductions and stateful problems; phase 7, the other families. Also: an interview export that
-    inlines shared facts, and is itself tested (§21.3).
+    binary-tree specialization experiments, whose contract suites state their laws and metamorphic
+    properties (§21.5); phase 4, LC 104 on them; phase 5, library experiment declarations and their
+    generation (their format left open until phase 3); phase 6, alternative reductions and stateful
+    problems, with the design questions' hand-written replays moved onto the catalog's call scripts;
+    phase 7, the other families. Also: an interview export that inlines shared facts, and is itself
+    tested (§21.3). Phases 1 to 7 are specified like phase 0 before each starts.
 
 ### Deferred loose ends
 
@@ -243,6 +249,197 @@ commit beside it, as the rest of this file does.
 - **O12. — DONE** 2026-11-05. The catalog corrects an output it imports from a hand-kept file per
   question (`Snapshot/Corrections`, ARCHITECTURE 17.13), each correction saying why and what was run
   to know it; Maximum Product of the Length of Two Palindromic Substrings is enrolled on it.
+
+### L12 phase 0: work items (written 2026-12-02 for the implementation phase)
+
+Six items, in this order, a commit each (§21.5, §21.6). Each states why, what changes, the territory
+it may touch, when it is done, the commands that prove it, what it must not be read as, and the
+mutation proof it owes. **Stop and report** instead of improvising when an item is ambiguous,
+contradicts §21 or a ruling recorded here, needs a file outside its territory, or a measurement
+says something the item did not expect.
+
+Rules for every item:
+
+- **Gate**: `dotnet-gate -repo F:/repos/DSA -paths <file> [-replacements <json>] -logs F:/build/<item>/gate`
+  (`~/.claude/tools/dotnet-gate`): HEAD plus exactly the change, every test project, PASS. In place
+  when the tree holds only the change, else a temporary git worktree; re-gate after any edit.
+- **Lint**: every C# phase of code-standards over the folders the item changed, kept to changed lines:
+  `nomos-check-sweep -exe <cs>/check.exe -cwd <cs> -phase <cs>/gates/phases/csharp/<phase>.json
+  -target F:/repos/DSA/<folder> -flag --include-tests -flag --advisory -list-findings` for each phase
+  that applies to this repository, the outputs concatenated and read by `diff-scoped-findings -repo
+  F:/repos/DSA`; then read the full lists for the files the item touched, since a class-level finding
+  sits on a line the item may not have changed. No new finding on a changed line, none new on a
+  touched class.
+- **Commit** with `private-index-commit` (explicit paths; shared documents as replacements on the
+  HEAD blob), the message saying what changed and how it was checked. No attribution of any kind,
+  no amending, no push. ARCHITECTURE.md and this ledger change in the item's own commit.
+- **Measure** by §21.5 whenever an item changes timed code: `bdn-ab` over git worktrees under
+  `F:/build`, always with `-lock F:/build/bdn-ab.lock` (its default lock sits beside the before
+  worktree, so sessions would not see each other's runs), two passes and an A/A; a difference inside
+  the A/A's variability is inconclusive. Remove the worktrees afterwards.
+- **Scratch** goes under `F:/build/<item>/` and is deleted when the item lands. A probe written to
+  measure something is never committed.
+
+- **P0.1 Per-strategy reach.** `LeetCodeQuestionAttribute.Reach` limits every strategy of a question
+  to the cases its slowest strategy finishes, so one slow strategy cuts every other strategy's
+  correctness coverage (125 questions carry one).
+  - Change: a `LeetCodeReachAttribute(Type reach)` in `DSAExperimentation.LeetCode`, on one overload
+    of a strategy's name (the one the catalog binds), naming a reach type whose `IsWithin` takes that
+    overload's inputs; at most one per strategy, a second refused by name. `Reach` leaves
+    `LeetCodeQuestionAttribute`. A strategy's own correctness run (`CatalogStrategy.Columns`, so
+    `CatalogCaseTests`) applies only its own reach. `CatalogColumns.For(solution, types)`, which every
+    generated arm calls, keeps its signature and means the comparison: the cases within the reach of
+    every strategy of the solution, each reach evaluated over its own strategy's inputs, so every
+    compared arm still answers the same cases.
+  - Migration, measured: each of the 125 reaches moves onto exactly the strategies that need it. A
+    strategy needs its question's reach when, on any case the reach excludes, it runs longer than
+    250 ms in the Debug build the tests run, overflows the stack or throws; otherwise it gets none.
+    Measure with a probe that runs one question per process (a stack overflow ends a process), each
+    excluded case on a thread of 1 MB stack with a 2 s abandon deadline, judging every answer with
+    `CatalogJudge`. A strategy that answers an excluded case wrongly keeps the reach, and the commit
+    and this ledger name the case: that is a finding, never a reason to tighten a bound. When no
+    strategy of a question needs its reach any more, the slowest one keeps it, so the generated
+    comparison's workload does not change in this item, and the commit lists the question with its
+    measured times; widening such a comparison is a separate decision.
+  - Territory: `DSAExperimentation.LeetCode/LeetCodeQuestionAttribute.cs` and a new
+    `LeetCodeReachAttribute.cs` beside it; `DSAExperimentation.LeetCode.Harness/CatalogColumns.cs`
+    and `CatalogStrategy.cs`; `DSAExperimentation.LeetCode.Harness.Tests/**`; in the 125 solution
+    files, the attribute line and the new reach lines only; comments in the reach types that say they
+    limit every strategy; §17.13's paragraph on reaches; this item.
+  - Done when: no solution sets `Reach =`; each `[LeetCodeReach(...)]` sits on a strategy the probe
+    measured slow, and the commit lists every question with its slow and freed strategies; harness
+    tests show (1) a strategy with no reach answers cases beyond another strategy's reach, (2) the
+    comparison drops a case beyond any strategy's reach, (3) a strategy's own run drops cases beyond
+    its own reach, (4) adding a second, reach-limited strategy leaves the first strategy's own case
+    list identical, (5) two reaches on one strategy are refused; for every one of the 125 questions
+    the comparison's case set equals the old question reach's set, checked by a probe and stated in
+    the commit; the Solutions.Tests run time before and after is in the commit message; gate PASS;
+    lint clean.
+  - Must not: keep a question-level reach for compatibility or as a default for all strategies;
+    change any reach type's bound or `IsWithin`; measure in Release or loosen the 250 ms rule;
+    add a reach to hide a wrong answer; touch the generated benchmark writers for this item; commit
+    the probe.
+  - Proof: with (4) in place, putting the reach back on the fast strategy of one migrated question
+    must fail a test or the commit's comparison check, then be restored byte for byte.
+
+- **P0.2 Per-strategy input rewriting.** `RewritesInput` makes the generated benchmark copy every
+  arm's inputs before each iteration when perhaps one strategy of the question rewrites them
+  (36 questions set it).
+  - Change: a `RewritesInputAttribute` on one overload of the strategies that rewrite their inputs,
+    replacing the question flag. The generator copies an arm's inputs (its `[IterationSetup(Target =
+    ...)]`) only for an arm whose strategy carries it, or for every arm of a question answered in place
+    (`AnswersInPlace` stays on the question: it is the problem's shape). The class keeps
+    `[InvocationCount(CopiesPerIteration, 1)]` when any arm copies, since BenchmarkDotNet sets it per
+    class. A new permanent check in `CatalogCaseTests`: a strategy that neither carries the attribute
+    nor answers in place leaves every input as it was read (compared by `AnswerNotation`), and a
+    failure names the strategy, the case and the input.
+  - Migration, measured: for the 36 questions, run each strategy on every case and compare each input
+    before and after; a strategy that changed one carries the attribute, one that never did does not.
+  - Territory: `DSAExperimentation.LeetCode/LeetCodeQuestionAttribute.cs` and a new attribute file
+    beside it; `DSAExperimentation.Benchmarks.Generators/CatalogBenchmarkGenerator.cs`,
+    `CatalogBenchmarkWriter.cs`, `CatalogScriptWriter.cs`, `StrategyShape.cs`, `ScriptShape.cs`;
+    `DSAExperimentation.Benchmarks.Tests/Generators/**`; `DSAExperimentation.LeetCode.Harness/**`;
+    `DSAExperimentation.LeetCode.Solutions.Tests/CatalogCaseTests.cs`; the 36 solution files' attribute
+    lines and new attribute lines only; §17.13's paragraph on copying; this item.
+  - Done when: no solution sets `RewritesInput =`; the attribute sits on exactly the strategies
+    measured to rewrite; a generator test shows a class with one rewriting and one plain arm emits an
+    `[IterationSetup]` for the rewriting arm alone; the input check passes for every strategy; the
+    Solutions.Tests time before and after is in the commit (if the check adds more than 20 s, it
+    compares the first 20 cases of each strategy and says so); the timed loop of every arm is
+    unchanged; gate PASS; lint clean.
+  - Must not: mark every strategy of a question to be safe; copy inside the timed loop; stop copying
+    for in-place questions; change `CopiesPerIteration`.
+  - Proof: removing the attribute from one strategy measured to rewrite must fail the input check.
+
+- **P0.3 Verification reporting.** `CatalogJudge` skips a case with no recorded output, and nothing
+  says how much of a strategy's run was judged; `LeetCodeStrategyCoverageTests` exempts a strategy
+  from a named test because the catalog runs it, whatever the run proved.
+  - Change: a verdict per strategy per case, computed in the harness: **judged** (a recorded output or
+    an answer check accepted it), **differential** (no oracle, and it agrees with every other strategy
+    of the solution by the order rule; computed only for cases with no recorded output, so other
+    strategies run only there), **execution-only** (no oracle and no second strategy), **skipped**
+    with its reason (the promise, or the strategy's reach after P0.1) and **failed** (refused,
+    disagreed or threw). `CatalogCaseTests` fails on any failed case and writes each strategy's counts
+    to its test output. A catalog strategy is exempt from a named test in
+    `LeetCodeStrategyCoverageTests` only when at least one of its cases is judged.
+  - Territory: `DSAExperimentation.LeetCode.Harness/**` (a new verdict type beside `CatalogJudge`),
+    `DSAExperimentation.LeetCode.Harness.Tests/**`,
+    `DSAExperimentation.LeetCode.Solutions.Tests/CatalogCaseTests.cs` and
+    `LeetCodeStrategyCoverageTests.cs`, §17.13 and §18's paragraphs on what the catalog checks, this
+    item.
+  - Done when: every case of every enrolled strategy lands in exactly one class, and a test holds the
+    counts to the case total; harness tests cover each class with a probe solution; the commit gives
+    the corpus's totals per class; any strategy the new coverage rule leaves needing a named test is
+    listed in the commit and given one, or the item stops and reports when there are more than ten;
+    gate PASS; lint clean.
+  - Must not: count agreement as judged; count a case no strategy could judge as passed; drop the
+    per-strategy rows; change any recorded output or answer check.
+  - Proof: a strategy made to answer one unjudged case differently must turn that case from
+    differential to failed.
+
+- **P0.4 Baselines per comparison.** A generated class makes the solution's first-declared strategy
+  its baseline, so reordering two methods changes every ratio its benchmark reports.
+  - Change: a `CatalogBaselineAttribute(Type solution, string strategy)` the Benchmarks project
+    applies at assembly level, one per generated comparison of two or more arms, in one file
+    (`DSAExperimentation.Benchmarks/Catalog/CatalogBaselines.cs`): the baseline is a measurement
+    decision and stays in the benchmark tier (§17.7). The table is seeded with each solution's current
+    first-declared strategy, so no baseline changes. The generator reads it; a comparison of two or
+    more arms with no entry, or an entry naming no arm, is a generator error beside DSACAT001.
+    Hand-written benchmark classes keep their own `Baseline = true` marks.
+  - Territory: `DSAExperimentation.Benchmarks/Catalog/**`, `DSAExperimentation.Benchmarks.Generators/**`,
+    `DSAExperimentation.Benchmarks.Tests/Generators/**`, §17.13's paragraph on the baseline, this item.
+  - Done when: every generated class's baseline equals its first-declared strategy at the commit
+    before (a test or probe states it); a generator test shows swapping two strategies' declaration
+    order leaves the baseline in place; the missing-entry and wrong-entry errors each have a test;
+    gate PASS; lint clean.
+  - Must not: derive the baseline from declaration order, a role or a name pattern; put it on
+    `LeetCodeQuestionAttribute` or on a strategy; change any current baseline.
+  - Proof: deleting one table entry must fail the build with the new error.
+
+- **P0.5 Benchmark scopes.** Nothing states which costs a benchmark times. The difference decided the
+  Online Stock Span regression of 2026-11-07, whose baseline silently began timing the streaming
+  object (`b3a180f7`).
+  - Change: a scope vocabulary in the Benchmarks project, flags over **preparation** (building the
+    strategy's own structures from its inputs), **validation**, **execution** and **output** (writing
+    the answer in its returned form), with notation parsing and workload generation always outside;
+    a `Scope` column in every report. Generated classes state theirs (preparation, execution and
+    output: the strategy is called with LeetCode's inputs, read in `[GlobalSetup]`). The 19
+    `StrategySwaps` classes are labeled by hand. The 1,105 hand-written problem classes are classified
+    at build time from what each arm calls (a strategy's LeetCode-shaped overload: preparation,
+    execution, output; an overload or nested algorithm taking structures built in `[GlobalSetup]`:
+    execution and output; a factory with calls replayed on its object: preparation, execution and
+    output over the object's lifetime), and an arm the classifier cannot place carries an explicit
+    attribute. A test lists any arm with no scope.
+  - Territory: `DSAExperimentation.Benchmarks/**` (columns, the attribute and any explicit labels),
+    `DSAExperimentation.Benchmarks.Generators/**`, `DSAExperimentation.Benchmarks.Tests/**`, §17.7 and
+    §17.13's paragraphs on what a benchmark times, this item.
+  - Done when: every benchmark arm in the project reports a scope; the classifier's counts per scope
+    and the explicitly labeled arms are in the commit; one hand-written arm of each kind is tested;
+    gate PASS; lint clean. If more than 100 arms need explicit labels, stop and report before
+    labeling them.
+  - Must not: change what any arm times; guess a scope the classifier cannot establish; drop the
+    column from a report.
+  - Proof: re-pointing one classified arm at a prepared overload must change its reported scope.
+
+- **P0.6 What a measurement records.** §21.5 asks every performance claim for workload identity,
+  runtime and machine, variability and an A/A judgment, and `bdn-ab` judges a change only against
+  the run's own error.
+  - Change: `bdn-ab report` (`~/.claude/tools/bdn-ab`, Go) takes an A/A run (`-aa <dir>`) and marks a
+    row **inconclusive** when its change lies within the A/A's change for the same class, parameters
+    and arm (or that class's widest A/A change when the arm is missing there). It prints the runtime,
+    SDK, OS and CPU from BenchmarkDotNet's log header once per report, and the `Scope` column when
+    present. A `Workload` column in the Benchmarks project names a generated class's catalog snapshot
+    (question, case count and a hash of the cases' inputs) and a hand-written class's parameters and
+    seed constants.
+  - Territory: `~/.claude/tools/bdn-ab/**` (its README included), `DSAExperimentation.Benchmarks/**`
+    (the column), `DSAExperimentation.Benchmarks.Tests/**`, §21.5 if a detail changes, this item.
+  - Done when: `bdn-ab` tests cover inconclusive, conclusive and arm-missing rows and the environment
+    block; an A/A run of three classes reports every row inconclusive; the `Workload` column shows on a
+    generated and a hand-written class; gate PASS; lint clean (the Go tool: `go vet`, `go test`).
+  - Must not: call a row a regression or an improvement when it is inconclusive; hide the run's own
+    error column; change any benchmark's workload.
+  - Proof: an A/A directory whose recorded change is shrunk below a row's change must flip that row
+    from inconclusive to conclusive.
 
 ---
 
