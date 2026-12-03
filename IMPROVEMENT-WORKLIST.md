@@ -286,7 +286,7 @@ commit beside it, as the rest of this file does.
   make a cycle, while `BinaryTreeTopology` implements `ITreeTopology`, whose guarantee is acyclicity
   and unique ancestry. Phase 2's explicit invariant assurance decides how the guarantee is kept: a
   construction that ensures it, or a contract test over what each caller builds.
-- **D15-D30, benchmark workloads built over hash tables.** P0.6-W3's two-process fingerprint found
+- **D16-D31, benchmark workloads built over hash tables.** P0.6-W3's two-process fingerprint found
   sixteen hand-written benchmark classes whose prepared state differs between processes. They share
   one cause: the setup holds a hash table - this repository's `Set` or `HashMap`, or a `HammingGraph`,
   `StateGraph` or design system built over one - and a hash table's internal bucket layout, and the
@@ -300,35 +300,35 @@ commit beside it, as the rest of this file does.
   insertion-ordered walk) so the workload is process-independent, or decide that an inert table's
   layout is outside the workload's identity and stop walking it. The parameter sets measured to
   differ:
-  - **D15.** Concatenated Words (`ConcatenatedWordsBenchmarks`), `Length` 6 and 30, from its
+  - **D16.** Concatenated Words (`ConcatenatedWordsBenchmarks`), `Length` 6 and 30, from its
     `Set<string>`.
-  - **D16.** Design Movie Rental System (`DesignMovieRentalSystemBenchmarks`), `ShopsForTargetMovie`
+  - **D17.** Design Movie Rental System (`DesignMovieRentalSystemBenchmarks`), `ShopsForTargetMovie`
     50 and 500, from the `HashMap`s in its binary-search-tree system.
-  - **D17.** Encode and Decode Tiny URL (`EncodeAndDecodeTinyURLBenchmarks`), `Length` 200 and 5,000,
+  - **D18.** Encode and Decode Tiny URL (`EncodeAndDecodeTinyURLBenchmarks`), `Length` 200 and 5,000,
     from `CodecByHashMap`.
-  - **D18.** Escape a Large Maze (`EscapeALargeMazeBenchmarks`), `BlockedCount` 50 and 200, from its
+  - **D19.** Escape a Large Maze (`EscapeALargeMazeBenchmarks`), `BlockedCount` 50 and 200, from its
     `HashSet<(int Row, int Col)>`.
-  - **D19.** Maximum Area Rectangle With Point Constraints I
+  - **D20.** Maximum Area Rectangle With Point Constraints I
     (`MaximumAreaRectangleWithPointConstraintsIBenchmarks`), `GridSide` 2 and 3, from its
     `Set<(int X, int Y)>`.
-  - **D20.** Minimum Genetic Mutation (`MinimumGeneticMutationBenchmarks`), `GeneCount` 3 and 10,
+  - **D21.** Minimum Genetic Mutation (`MinimumGeneticMutationBenchmarks`), `GeneCount` 3 and 10,
     from its `HammingGraph`.
-  - **D21.** Open the Lock (`OpenTheLockBenchmarks`), `DeadendCount` 50 and 500, from its
+  - **D22.** Open the Lock (`OpenTheLockBenchmarks`), `DeadendCount` 50 and 500, from its
     `StateGraph` lock graph.
-  - **D22.** Prefix and Suffix Search (`PrefixAndSuffixSearchBenchmarks`), `WordCount` 200 and 2,000,
+  - **D23.** Prefix and Suffix Search (`PrefixAndSuffixSearchBenchmarks`), `WordCount` 200 and 2,000,
     from its `HashMap<string, int>` index.
-  - **D23.** Race Car (`RaceCarBenchmarks`), `Target` 6 and 25, from its `StateGraph` command graph.
-  - **D24.** Selling Pieces of Wood (`SellingPiecesOfWoodBenchmarks`), `size` 4, 6, 20 and 80, from
+  - **D24.** Race Car (`RaceCarBenchmarks`), `Target` 6 and 25, from its `StateGraph` command graph.
+  - **D25.** Selling Pieces of Wood (`SellingPiecesOfWoodBenchmarks`), `size` 4, 6, 20 and 80, from
     its `Dictionary<int, HashMap<(int Height, int Width), int>>`.
-  - **D25.** Sliding Puzzle (`SlidingPuzzleBenchmarks`), both start states, from its `StateGraph`.
-  - **D26.** Time Based Key-Value Store (`TimeBasedKeyValueStoreBenchmarks`), `Length` 200 and 5,000,
+  - **D26.** Sliding Puzzle (`SlidingPuzzleBenchmarks`), both start states, from its `StateGraph`.
+  - **D27.** Time Based Key-Value Store (`TimeBasedKeyValueStoreBenchmarks`), `Length` 200 and 5,000,
     from the `HashMap<string, History>` system.
-  - **D27.** Tweet Counts Per Frequency (`TweetCountsPerFrequencyBenchmarks`), `TweetCount` 2,000 and
+  - **D28.** Tweet Counts Per Frequency (`TweetCountsPerFrequencyBenchmarks`), `TweetCount` 2,000 and
     9,999, from the `HashMap`-grouped system.
-  - **D28.** Walking Robot Simulation (`WalkingRobotSimulationBenchmarks`), `ObstacleCount` 50 and
+  - **D29.** Walking Robot Simulation (`WalkingRobotSimulationBenchmarks`), `ObstacleCount` 50 and
     2,000, from its `HammingGraph`.
-  - **D29.** Word Ladder (`WordLadderBenchmarks`), `WordCount` 200 and 2,000, from its `HammingGraph`.
-  - **D30.** Word Ladder II (`WordLadderIIBenchmarks`), `WordCount` 50 and 300, from its
+  - **D30.** Word Ladder (`WordLadderBenchmarks`), `WordCount` 200 and 2,000, from its `HammingGraph`.
+  - **D31.** Word Ladder II (`WordLadderIIBenchmarks`), `WordCount` 50 and 300, from its
     `HammingGraph`.
 
 ### Waiting on the owner
@@ -455,7 +455,7 @@ Rules for every item:
     strategy; §17.13's paragraph on reaches; this item.
   - Done when:
     - no solution sets `Reach =`, and each `[LeetCodeReach(...)]` sits on a strategy the probe
-      measured over budget;
+      measured over budget or refusing outside a declared domain (W5);
     - the commit lists every question with its over-budget and freed strategies, and the questions
       whose reach moved to `CatalogComparisons.cs`;
     - harness tests show that:
@@ -724,8 +724,10 @@ Rules for every item:
         - Outcome: 8,872 rows: 6,218 fine, 2,596 over budget and 58 refused by a declared domain,
           with no wrong answer and no unexpected exception. 135 strategies need a reach (134 over
           budget, and Rectangle Overlap's unit-grid scan by its declared domain alone, its six
-          excluded cases now refusing in under 2 ms instead of overflowing); the other 127 are freed
-          on every eligible excluded case, and 14 questions need no strategy reach. The nine
+          excluded cases now refusing in under 2 ms instead of overflowing); the other 121 of the 256
+          strategies with an eligible excluded case are freed on every one, the six strategies of the
+          three questions below with no eligible excluded case carry none, and 14 questions need no
+          strategy reach. The nine
           remeasured strategies, each over its eligible excluded cases at `af02e730`: Chalkboard XOR
           Game's brute force 17 over and 1 domain refusal of 56, its memoized recursion 5 over and 1
           of 56; Closest Subsequence Sum's brute force 24 over of 55; Count K-Reducible's brute force
@@ -819,8 +821,9 @@ Rules for every item:
     `[InvocationCount(CopiesPerIteration, 1)]` when any arm copies, since BenchmarkDotNet sets it per
     class. A new permanent check in `CatalogCaseTests` holds a strategy that neither carries the
     attribute nor answers in place to leaving every input as it was read. Each input is compared by
-    its `AnswerNotation` text. A node-shaped input (list, tree or graph nodes) is also compared by a
-    walk that records every reachable node's identity and links, stopping at a node already seen,
+    its `AnswerNotation` text, or by its fields where it has no notation of its own. A node-shaped
+    input (list, tree or graph nodes) is also compared by a walk that records every reachable
+    node's identity and links, stopping at a node already seen,
     so a strategy that relinks nodes and restores their values is still caught. A failure names the
     strategy, the case and the input.
   - Migration, measured and read. For the 36 questions, a probe runs each strategy on every case
@@ -886,7 +889,7 @@ Rules for every item:
     - **differential**: no recorded output, the question has no answer check, and the answer agrees
       with every other eligible strategy that finished the case without throwing, by
       `CatalogJudge.AgreementTextOf` (the order rule and the tolerance). It is computed only for
-      cases with no recorded output, so other strategies run only there.
+      cases with no recorded output; other strategies' answers are read only there.
     - **execution-only**: no recorded output and nothing meaningful to compare with, either because
       no other eligible strategy finished the case or because the question has an answer check. A
       question with an answer check lets several answers stand (randomized questions all do), so
@@ -980,7 +983,8 @@ Rules for every item:
     `DSACAT002` for a comparison of two or more arms with no entry, an entry naming no arm, or two
     entries for one solution; both writers take the baseline's name instead of `arms[0]`. A source test
     holds every entry to `nameof`, and the baseline's own tests sit in
-    `CatalogBenchmarkGeneratorBaselineTests.cs`; the 1,101-line table is one document, so
+    `CatalogBenchmarkGeneratorBaselineTests.cs`; the 1,120-line table (its 1,088 baselines and 14
+    comparison reaches) is one document, so
     `suppressions.json` waives `check-file-size` for it rather than splitting one source of truth.
     §17.13 records the rule. Proof: deleting one entry failed the build with `DSACAT002`, then was
     restored byte for byte. Gate PASS; lint clean on changed lines.
@@ -1084,8 +1088,9 @@ Rules for every item:
     declaration order and with their declared values; which constant is a "seed" is not a fact a
     name can settle, so every constant the class declares is part of its specification. The column
     is a provider in a file of its own under `DSAExperimentation.Benchmarks/`, added by one line in
-    `BenchmarkConfig`, so P0.5's `Scope` column lands beside it without a merge fight. It reads the
-    benchmark type and its parameters only; it runs no setup and no arm, and adds nothing inside a
+    `BenchmarkConfig`, so P0.5's `Scope` column lands beside it without a merge fight. The
+    specification it writes reads the benchmark type and its parameters only; the fingerprint
+    P0.6-W3 adds beside it runs the class's own setup, never an arm. Neither adds anything inside a
     timed method.
   - Territory: `DSAExperimentation.Benchmarks/**`, `DSAExperimentation.Benchmarks.Tests/**`, §21.5 if
     a detail changes, this item.
@@ -1153,7 +1158,7 @@ Rules for every item:
       is this item's "class and `[Params]` combination" and keeps a pass inside its five-minute
       bound.
     - `WorkloadFingerprintTests` runs the verb in two separate processes at once and compares them.
-      It found sixteen classes that build different workloads in each process (D15-D30, every one a
+      It found sixteen classes that build different workloads in each process (D16-D31, every one a
       hash table whose bucket layout, or whose bucket-chain walk, follows per-process hash codes; for
       a graph built by iterating `HashMap.Values` the neighbour order is the workload itself), each
       now on the test's known list; no class was unwalkable and none failed to build. Two full
@@ -1195,6 +1200,92 @@ then judged the run against its own logs.
   minutes on this shared machine; the scratch logs were removed, and this record is the evidence.
 - No performance claim is made: phase 0 changed no timed loop that was not already measured when it
   landed (`P0.1-W4b` at `af02e730`), and `P0.1-W6b` added none, so nothing is judged against a change.
+### L12 phase 0 audit (2026-12-03)
+
+Run by the loop's audit pass at `8b323ed3`, with the phase's measurement pass still to run (claim
+`measure-phase-0`). Each item is checked against its "Done when" lines in the code, tests and
+records at HEAD. The audit reran, in Debug: the harness tests over `CatalogColumnsTests`,
+`CatalogStrategyTests` and `CatalogVerificationTests` (46 pass), `BenchmarkScopeTests`,
+`WorkloadColumnTests` and `WorkloadFingerprintsCommandTests` (15 pass), the two-process
+`WorkloadFingerprintTests` (3 pass, 1 m 52 s) and `CatalogBenchmarkGeneratorBaselineTests` (7 pass).
+It did not rerun the full gate: the driver gates every landing in full, so HEAD is the tip of
+landings that each passed it. `bdn-ab`'s Go tests were not rerun either (the sandbox refuses
+executing Go outside the repository); P0.6-W1's commit records gofmt, vet and test clean.
+
+- P0.1 and W1-W6b — HELD. 135 `[LeetCodeReach(` on 111 solution files, no question-level
+  `Reach =`; `strategy-reach.tsv` holds 8,872 rows over 122 questions (6,218 fine, 2,596 over
+  budget, 58 declared-domain; 135 distinct question-strategy pairs marked budget or applicability,
+  134 with a budget row and Rectangle Overlap's unit-grid scan applicability-only);
+  `CatalogComparisons.cs` holds 14 comparison reaches and 1,088 baselines; `For`, `ForComparison`
+  and `ForStrategy` exist, and the eight named harness tests pass.
+- P0.1-W1 and W4a — HELD: each of the seven promises, and UglyNumberIII's guarantee, has a test
+  pinning its dropped cases (43 in W1, plus cases 12 and 124).
+- P0.1-W2 — HELD: the five brute forces use an unsigned 64-bit counter, bound and bit test, and
+  their tests cover 31, 32, 33, 63 and 64 elements.
+- P0.1-W3 — HELD: the one-of-each promise, its eight pinned cases and §17.10's explanation.
+- P0.1-W4b — HELD: the residue accumulator; catalog case 56 is a regression test, though hand-copied
+  rather than read from the catalog by index.
+- P0.1-W5 — HELD: both domains refuse explicitly, and both strategies and their separate budget
+  reaches exist.
+- P0.2 — HELD except one done-when. No solution sets `RewritesInput =`; 53 `[RewritesInput]` sit on
+  37 solutions; the per-arm `[IterationSetup]` and class-level `[InvocationCount]` are generated; the
+  input check (notation text, fields where a value has none, node identity) and the
+  relink-and-restore test exist. The done-when "the Solutions.Tests time before and after is in the
+  commit" does not hold of the landed commit, which reports one run (59 s); the 52 s to 68 s pair
+  lives in the outcome above, from the item's first run.
+- P0.3 — HELD. Every eligible run gets one verdict; the seven verdict tests pass; the coverage rule
+  needs a judged case; DesignSQL's and DesignHashSet's named tests exist; the corpus totals are
+  recorded. A design question's strategies being always eligible is the recorded decision of
+  2026-12-03.
+- P0.4 — HELD. 1,088 `nameof` baselines and 14 comparison reaches; DSACAT002 refuses a missing or
+  wrong entry (the duplicate-entry refusal has no test); the declaration-order swap test passes. The
+  corpus probe's equality statement is in the commit.
+- P0.5 — HELD. 2,274 hand-written arms (2,237 problem and 37 strategy-swap) and 60 self-stated arms
+  are read from source; the classifier's 2,214 and the generated 2,237 are build-time facts whose
+  arithmetic closes (2,237 + 2,214 + 60 = 4,511); the six scope tests pass; the five waivers exist.
+- P0.6-W1 — HELD except its measurement-pass A/A, which the phase's measurement pass runs. The four
+  judgments, the environment block, the Scope passthrough and the flip test are in `report_test.go`;
+  `bdn-ab.exe` sits beside the source, newer than it; the tool is not a git repository, so the
+  commit records it.
+- P0.6-W2 — HELD. The Workload column, its own provider file, its registration and its tests.
+- P0.6-W3 — HELD. The fingerprint appends after the specification; FNV-1a over a canonical token
+  stream; the fingerprint walk's rules; the `workload-fingerprints` verb; the two-process test with
+  its sixteen known classes (now D16-D31) passes in 1 m 52 s here.
+
+What the audit found and fixed, in this commit:
+
+- The deferred list used `D15` twice: the BinaryTreeNode mutability item and the first of P0.6-W3's
+  sixteen workload classes. The sixteen are renumbered `D16`-`D31`, and the two references to
+  `D15-D30` beside them are updated; the node item keeps `D15`, which P2.5's specifications and the
+  owner queue cite.
+- P0.1's done-when said each reach sits on a strategy measured "over budget"; W5 gave Rectangle
+  Overlap's unit-grid scan a reach for its declared domain alone. The sentence now says "over budget
+  or refusing outside a declared domain".
+- P0.1-W6a's outcome said "the other 127 are freed on every eligible excluded case"; 127 is
+  262 - 135, and six of those strategies belong to the three questions with no eligible excluded
+  case, so 121 are freed. Corrected.
+- P0.2's comparison sentence named only `AnswerNotation`; the check also reads fields where a value
+  has no notation. Corrected.
+- P0.3's "other strategies run only there" restricted the run, not the comparison; every strategy
+  runs and only its answers are read for the differential verdict. Corrected.
+- P0.4's outcome called `CatalogComparisons.cs` "the 1,101-line table"; P0.1-W6b's 14 reaches took it
+  to 1,120 lines. Corrected.
+- P0.6-W2's outcome said the column "runs no setup and no arm"; W3's fingerprint runs the class's
+  own setup, never an arm. Corrected.
+- §21.5 carried a union merge's orphaned insertion (a fragment starting "a draw ordered by a
+  per-process hash." and two duplicated sentences); it is one bullet again.
+- `suppressions.json`'s `check-test-coverage` reason for `WorkloadColumn.cs` cited three test names
+  W3 renamed; it names the current ones.
+
+Not rerun, and why: the full gate (the driver's landing gate covers HEAD); P0.1-W6b's 125-question
+set-equality probe (temporary and never committed, as the rules require, and the saved draft still
+references the removed `question.Reach`); the Solutions.Tests run; the Go tests. Two guards are
+recorded without a test: the generator's DSACAT002 for a duplicate or unmatched comparison reach,
+and P0.2's row count. No new item is opened: each gap is a record corrected in place or a guard the
+item did not ask to be tested.
+
+Phase 0 closes when the phase's measurement pass records P0.6-W1's three-class A/A; phase 1 opens
+then (§21.6).
 
 ### L12 phase 1: work items (written 2026-12-02; authorized once the loop's audit of phase 0 is recorded)
 
@@ -2482,7 +2573,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-03 — P0.6-W3's child entry is a `workload-fingerprints` verb in the Benchmarks executable
   beside `baseline` and `inlining`: the test project is not itself executable, and the Benchmarks
   runtimeconfig, deps and dll are already copied beside the test assembly.
-- 2026-12-03 — P0.6-W3's sixteen process-dependent classes are D15-D30 and are listed by class in
+- 2026-12-03 — P0.6-W3's sixteen process-dependent classes are D16-D31 and are listed by class in
   `WorkloadFingerprintTests`; the known list is the item's prescribed remedy, and removing an entry
   is how a fix is proved.
 - 2026-12-03 — P0.6-W3 adds four `check-literals` path waivers for its test files' fixture values
@@ -2554,6 +2645,9 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   logs, and these three cover both `Workload` shapes and both one- and two-parameter-set arms, so
   row pairing, the `Scope` and `Workload` columns and the environment block are exercised, while
   judging an A/A against itself states each row's own measured variability as its judgment.
+- 2026-12-03 — The phase-0 audit renumbers P0.6-W3's sixteen process-dependent workload classes
+  D16-D31: the deferred list already used D15 for the BinaryTreeNode mutability item, which P2.5's
+  specifications and the owner queue cite, so the later block moves rather than that item.
 
 ### L12 recorded objectives (not yet specified or authorized)
 

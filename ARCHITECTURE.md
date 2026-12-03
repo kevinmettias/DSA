@@ -4863,15 +4863,13 @@ look instructive.
   algorithmic, representational or the compiler's.
 - **A record may carry more than time and allocation** where the question needs it: peak auxiliary
   memory, instructions, code size and JIT time, and the quality metrics §21.8 names.
-  a draw ordered by a per-process hash. The Workload column carries both: for a generated catalog
-  class the fingerprint hashes its kept cases' input texts, read through its own
-  `ICatalogBenchmarks` implementation, and for a hand-written class it is a structural hash of the
-  prepared harness's fields. The hash is written out rather than taken from `HashCode`, whose seed
-  is per process, so the same workload hashes the same everywhere; a hand-written class whose
-  fingerprints differ between two separate processes builds a different workload in each, and is
-  listed as a known case with its reason rather than silently excused. A record also names the
-  scope, the configuration, the runtime and machine, time and allocation, and the variability
-  observed, and says whether a gain is algorithmic, representational or the compiler's.
+- **The Workload column carries both parts of the identity.** For a generated catalog class the
+  fingerprint hashes its kept cases' input texts, read through its own `ICatalogBenchmarks`
+  implementation; for a hand-written class it is a structural hash of the prepared harness's
+  fields. The hash is written out rather than taken from `HashCode`, whose seed is per process, so
+  the same workload hashes the same everywhere. A hand-written class whose fingerprints differ
+  between two separate processes builds a different workload in each, and is listed as a known
+  case with its reason rather than silently excused.
 - Library code keeps static dispatch (§2). A runtime-polymorphic implementation exists only as an
   experiment's arm, to measure what dispatch costs.
 - **Agreement is not correctness.** Contract suites state their laws (a monoid's associativity and
