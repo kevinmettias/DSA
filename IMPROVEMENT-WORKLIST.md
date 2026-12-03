@@ -807,6 +807,19 @@ Rules for every item:
           `ForComparison_ComparisonReach_KeepsExactlyItsOwnCases`.
         No benchmark class joined the phase's measurement list, so the phase 0 measurement pass has
         only `P0.6-W1`'s A/A of three classes to run.
+      - **Conflict resolution (w1 2026-12-03).** A later pass's re-landing, `8d47df1e` (based on
+        `56ee2183`, which predates P0.2, P0.3 and P0.6-W3), conflicted because W6b had already
+        landed at `3214e811` with `39c75fc2`, and both are ancestors of HEAD. HEAD carries the item
+        in full: `[LeetCodeReach(` appears 135 times across 111 solution files, no solution sets the
+        question-level `Reach =`, `CatalogComparisons.cs` holds the 14 `CatalogComparisonReach`
+        entries, the generator's and probes' tests are byte-identical to the re-landing's, and all
+        eight named harness tests are present. The only differences `8d47df1e` would bring are an
+        alternative arm-answer alignment (reading `ICatalogBenchmarks.CasesOf` through the harness,
+        where `39c75fc2` rebuilds the same comparison columns in `CatalogArmAnswers`), a cosmetic
+        inline of the generator's `ComparisonReachOf` helper (HEAD's 501-line file is within the
+        gate's limit, the branch tip having landed and gated), older comments, and the stale base's
+        removal of P0.3's `CatalogVerification`, which must not be applied. No code change: redoing
+        would revert a landed, audited fix.
 
 - **P0.2 Per-strategy input rewriting — DONE.** `RewritesInput` makes the generated benchmark copy every
   arm's inputs before each iteration when perhaps one strategy of the question rewrites them
@@ -2648,6 +2661,11 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-03 — The phase-0 audit renumbers P0.6-W3's sixteen process-dependent workload classes
   D16-D31: the deferred list already used D15 for the BinaryTreeNode mutability item, which P2.5's
   specifications and the owner queue cite, so the later block moves rather than that item.
+- 2026-12-03 — When a pass's base predates an item's landed commit and its re-implementation
+  conflicts, the redo verifies the item is already at HEAD and records the duplicate instead of
+  reapplying it: landed, audited fixes are not reverted to match a stale-base copy, and the
+  stale copy's removals of later commits (here P0.3's `CatalogVerification`) must never land.
+  (w1, `8d47df1e` against P0.1-W6b at `3214e811` + `39c75fc2`.)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
