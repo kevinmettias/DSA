@@ -3358,7 +3358,11 @@ benchmarks project runs as an analyzer. It writes one `<Problem>CatalogBenchmark
 enrolled solution. They are filed in `ProblemSolutions` beside the hand-written problem benchmarks, so a
 run of that category times both, and `--filter '*CatalogBenchmarks*'` selects the generated ones alone.
 
-- Every strategy (§17.3) becomes an arm, and the first declared is the baseline.
+- Every strategy (§17.3) becomes an arm. The baseline is the strategy the benchmark tier's table
+  names in `CatalogComparisons.cs`, by `nameof`, so it belongs to the comparison rather than to
+  declaration order, and swapping two strategies leaves every ratio in place (§17.5, §21.5). A
+  comparison of two or more arms with no entry, an entry naming no arm, or two entries for one
+  solution fails the build with `DSACAT002` beside `DSACAT001`.
 - `[GlobalSetup]` reads the cases into typed column arrays through the harness library's
   `CatalogColumns`. That conversion out of LeetCode's notation is paid once, never inside the timed
   loop. `NotationReader` holds the rules: scalars (a `uint` too, from a non-negative integer, as

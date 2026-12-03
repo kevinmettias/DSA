@@ -19,6 +19,10 @@ public sealed partial class CatalogBenchmarkGeneratorTests
     private const string EnrolledProbe = """
         using DSAExperimentation.LeetCode;
 
+        [assembly: DSAExperimentation.Benchmarks.Catalog.CatalogBaseline(
+            typeof(DSAExperimentation.LeetCode.Solutions.Probe.ProbeSolution),
+            nameof(DSAExperimentation.LeetCode.Solutions.Probe.ProbeSolution.CountByLoop))]
+
         namespace DSAExperimentation.LeetCode.Solutions.Probe
         {
             [LeetCodeQuestion("probe", LeetCodeAnswerOrder.AsWritten)]
@@ -112,6 +116,10 @@ public sealed partial class CatalogBenchmarkGeneratorTests
     // whose get the question's Calls type states, since the cache answers only TryGet.
     private const string DesignProbe = """
         using DSAExperimentation.LeetCode;
+
+        [assembly: DSAExperimentation.Benchmarks.Catalog.CatalogBaseline(
+            typeof(ProbeSolution),
+            nameof(ProbeSolution.CreateByMap))]
 
         [LeetCodeQuestion("probe", LeetCodeAnswerOrder.AsWritten, Calls = typeof(ProbeCalls))]
         internal static class ProbeSolution
@@ -226,13 +234,6 @@ public sealed partial class CatalogBenchmarkGeneratorTests
         Assert.Equal(
             [ProbeClassFile],
             GeneratorProbe.GenerateFromReferences(EnrolledProbe).GeneratedTrees.Select(tree => Path.GetFileName(tree.FilePath)));
-
-    [Fact]
-    public void Initialize_EnrolledSolution_MakesTheFirstStrategyTheBaseline() =>
-        Assert.Contains(
-            "[global::BenchmarkDotNet.Attributes.Benchmark(Baseline = true)]\n    public int[] CountByLoop()",
-            SourceOf(EnrolledProbe),
-            StringComparison.Ordinal);
 
     [Fact]
     public void Initialize_EnrolledSolution_WritesAnArmForEveryLaterStrategy() =>

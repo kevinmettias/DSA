@@ -13,7 +13,7 @@ namespace DSAExperimentation.Benchmarks.Generators;
 // each call inputs of its own, as CatalogBenchmarkWriter does for a function question: an iteration is
 // fixed at CopiesPerIteration calls, and an [IterationSetup] per arm lays the scripts out that many times,
 // untimed, so each call spends the next copy of the constructor's and the calls' arguments.
-internal sealed class CatalogScriptWriter(string solution, string className, IReadOnlyList<ScriptShape> arms, bool rewritesInput)
+internal sealed class CatalogScriptWriter(string solution, string className, IReadOnlyList<ScriptShape> arms, bool rewritesInput, string? baselineArm)
 {
     // Calls per iteration for a class that copies its inputs, as CatalogBenchmarkWriter fixes them.
     private const int CopiesPerIteration = 16;
@@ -243,10 +243,11 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
             }
         """;
 
-    // The first strategy the solution declares is the baseline, as a hand-written class marked it.
+    // The strategy the benchmark tier's table names is the baseline, as a hand-written class marked it; the
+    // declaration order does not decide it, so swapping two strategies leaves every ratio in place (21.5).
     private string BaselineMarkOf(ScriptShape arm)
     {
-        if (arm != arms[0])
+        if (arm.Name != baselineArm)
         {
             return string.Empty;
         }

@@ -756,7 +756,7 @@ Rules for every item:
   - Proof: a strategy made to answer one unjudged case differently must turn that case from
     differential to failed.
 
-- **P0.4 Baselines per comparison.** A generated class makes the solution's first-declared strategy
+- **P0.4 Baselines per comparison — DONE.** A generated class makes the solution's first-declared strategy
   its baseline, so reordering two methods changes every ratio its benchmark reports.
   - Change: a `CatalogBaselineAttribute(Type solution, string strategy)` the Benchmarks project
     applies at assembly level, one per generated comparison of two or more arms, in
@@ -782,6 +782,19 @@ Rules for every item:
     - put it on `LeetCodeQuestionAttribute` or on a strategy;
     - change any current baseline.
   - Proof: deleting one table entry must fail the build with the new error.
+  - Outcome: `CatalogBaselineAttribute` in `DSAExperimentation.Benchmarks/Catalog/CatalogBaselineAttribute.cs`,
+    with its 1,088 assembly-level entries in `CatalogComparisons.cs`, one per generated comparison of
+    two or more arms, seeded from the arm each generated class marked `Baseline = true` at `af02e730`,
+    so no baseline changed. A probe over all 1,105 generated classes at that commit found the baseline
+    equal to the first-declared strategy in every one; the 17 one-arm classes need no entry, and their
+    sole arm stays the baseline. The generator reads the table, marks the named arm, and reports
+    `DSACAT002` for a comparison of two or more arms with no entry, an entry naming no arm, or two
+    entries for one solution; both writers take the baseline's name instead of `arms[0]`. A source test
+    holds every entry to `nameof`, and the baseline's own tests sit in
+    `CatalogBenchmarkGeneratorBaselineTests.cs`; the 1,101-line table is one document, so
+    `suppressions.json` waives `check-file-size` for it rather than splitting one source of truth.
+    §17.13 records the rule. Proof: deleting one entry failed the build with `DSACAT002`, then was
+    restored byte for byte. Gate PASS; lint clean on changed lines.
 
 - **P0.5 Benchmark scopes.** Nothing states which costs a benchmark times. The difference decided the
   Online Stock Span regression of 2026-11-07, whose baseline silently began timing the streaming
@@ -1097,8 +1110,20 @@ recommendation. The loop works on other items meanwhile. None yet.
 
 ### L12 loop decisions
 
-Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason. None
-yet.
+Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-03 — P0.4's table holds one entry per generated comparison of two or more arms (1,088 of
+  the 1,105 generated classes); a one-arm comparison has no ratio to fix, so its sole arm is its
+  own baseline and needs no entry.
+- 2026-12-03 — P0.4 also refuses, with `DSACAT002`, a duplicate entry and an entry whose solution
+  generates no comparison: the item's two error cases do not cover them, and silence would leave a
+  baseline unsettled or a table row unread.
+- 2026-12-03 — P0.4 puts the attribute type in `CatalogBaselineAttribute.cs` beside the table,
+  following the repository's one-type-per-file style; the item's `CatalogComparisons.cs` is where
+  the entries live.
+- 2026-12-03 — P0.4 keeps the 1,088-entry table in the one `CatalogComparisons.cs` and records a
+  `check-file-size` waiver in `suppressions.json`, rather than splitting one source of truth across
+  files or marking hand-written data as generated.
 
 ### L12 recorded objectives (not yet specified or authorized)
 

@@ -13,7 +13,7 @@ namespace DSAExperimentation.Benchmarks.Generators;
 // its own. Before every iteration, untimed, an [IterationSetup] per arm reads CopiesPerIteration fresh
 // copies of the cases, and the iteration's fixed invocation count spends one copy per call. A call past
 // the last copy indexes past them and fails, rather than timing a consumed input.
-internal sealed class CatalogBenchmarkWriter(string solution, string className, IReadOnlyList<StrategyShape> arms, bool rewritesInput)
+internal sealed class CatalogBenchmarkWriter(string solution, string className, IReadOnlyList<StrategyShape> arms, bool rewritesInput, string? baselineArm)
 {
     // Calls per iteration for a class that copies its inputs: enough that the timer's resolution is small
     // beside an iteration, few enough that the copies stay a small multiple of the cases.
@@ -135,10 +135,11 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
             }
         """;
 
-    // The first strategy the solution declares is the baseline, as a hand-written class marked it.
+    // The strategy the benchmark tier's table names is the baseline, as a hand-written class marked it; the
+    // declaration order does not decide it, so swapping two strategies leaves every ratio in place (21.5).
     private string BaselineMarkOf(StrategyShape arm)
     {
-        if (arm != arms[0])
+        if (arm.Name != baselineArm)
         {
             return string.Empty;
         }

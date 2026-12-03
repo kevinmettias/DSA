@@ -34,6 +34,15 @@ internal static class GeneratorProbe
         {
             public sealed class BinaryTreeNode<T> { }
         }
+
+        namespace DSAExperimentation.Benchmarks.Catalog
+        {
+            [System.AttributeUsage(System.AttributeTargets.Assembly, AllowMultiple = true)]
+            internal sealed class CatalogBaselineAttribute : System.Attribute
+            {
+                public CatalogBaselineAttribute(System.Type solution, string strategy) { }
+            }
+        }
         """;
 
     // The three-assembly layout's names, and what the conventions grant the two above them.
