@@ -68,11 +68,36 @@ internal static class CatalogArmAnswers
         return string.Join(CaseSeparator, lines);
     }
 
-    // The cases an arm's buffer lines up with, which are its strategy's. Where the statement lets several
-    // answers stand, arms may give different ones, so they are held to one another by the answer check's
-    // verdict on each of these.
-    private static IReadOnlyList<LeetCodeCase> CasesOf(Type solution, MethodInfo arm) =>
-        CatalogStrategy.Of(solution).Single(strategy => strategy.Name == arm.Name).Columns().Cases;
+    // The cases an arm's buffer lines up with: the comparison's, which is what the generated class builds
+    // its columns from (For, or ForComparison where the benchmark tier states a limit). A strategy's own
+    // columns are not the same list: a strategy freed of its reach runs more cases in its own correctness
+    // run than the comparison it takes part in times. Where the statement lets several answers stand, arms
+    // may give different ones, so they are held to one another by the answer check's verdict on these.
+    // A design question's arms answer call scripts, whose columns are built by ForScripts.
+    private static IReadOnlyList<LeetCodeCase> CasesOf(Type solution, MethodInfo arm)
+    {
+        var strategy = CatalogStrategy.Of(solution).Single(candidate => candidate.Name == arm.Name);
+
+        if (strategy.IsDesign)
+        {
+            return strategy.Columns().Cases;
+        }
+
+        var inputTypes = strategy.InputTypes.ToArray();
+        var comparisonReach = ComparisonReachOf(solution);
+
+        return comparisonReach is null
+            ? CatalogColumns.For(solution, inputTypes).Cases
+            : CatalogColumns.ForComparison(solution, comparisonReach, inputTypes).Cases;
+    }
+
+    // The benchmark tier's own limit for this solution's comparison, when CatalogComparisons.cs states one.
+    private static Type? ComparisonReachOf(Type solution) =>
+        typeof(ICatalogBenchmarks).Assembly
+            .GetCustomAttributes<CatalogComparisonReachAttribute>()
+            .Where(attribute => attribute.Solution == solution)
+            .Select(attribute => attribute.Reach)
+            .SingleOrDefault();
 
     private static Array BufferOf(MethodInfo arm, object? answers) =>
         answers as Array ?? throw new InvalidOperationException($"{arm.Name} returned no buffer of answers.");
