@@ -847,9 +847,9 @@ Rules for every item:
     and the file was restored byte for byte. Solutions.Tests: 52 s before, 68 s after (12,125 tests
     each), 16 s under the item's 20 s threshold, so every case is still compared.
 
-- **P0.3 Verification reporting.** `CatalogJudge` skips a case with no recorded output, and nothing
-  says how much of a strategy's run was judged; `LeetCodeStrategyCoverageTests` exempts a strategy
-  from a named test because the catalog runs it, whatever the run proved.
+- **P0.3 Verification reporting — DONE.** `CatalogJudge` skips a case with no recorded output, and
+  nothing says how much of a strategy's run was judged; `LeetCodeStrategyCoverageTests` exempted a
+  strategy from a named test because the catalog runs it, whatever the run proved.
   - Change: a verdict per strategy per case, computed in the harness. A strategy is **eligible** for
     a case when the case is within its own reach (P0.1) and keeps the question's promise. Each
     eligible run gets exactly one verdict:
@@ -900,6 +900,22 @@ Rules for every item:
     - change any recorded output or answer check.
   - Proof: a strategy made to answer one unjudged case differently must turn that case from
     differential to failed.
+  - Outcome: `CatalogVerdict` and `CatalogVerification` in the harness. A solution is run once per
+    process; each eligible strategy-case run is judged, differential, execution-only or failed, and
+    each ineligible case is skipped with its reason (the promise or the strategy's own reach). Only
+    eligible strategies are compared, and only where a case records no output and the question has
+    no answer check. `CatalogCaseTests` asserts no failed verdict, that every strategy's counts sum
+    to its case total, and the input-rewrite rule, and writes each strategy's counts to its output;
+    a corpus fact sums them: **Judged 146,266; Differential 1,407; ExecutionOnly 275; Skipped
+    10,755; Failed 0**, 158,703 strategy-cases. `LeetCodeStrategyCoverageTests` excuses a strategy
+    only when at least one case was judged. Two solutions needed named tests under the rule (the
+    item stops at ten): DesignSQL's two factories and DesignHashSet's two factories, each added
+    against the published examples. No case that passed today became failed. Harness tests 163 pass,
+    including seven verdict tests on Move Zeroes (dataset cases record no output) and Wiggle Sort II
+    (an answer check with unrecorded cases); Solutions.Tests 12,134 pass, 0 failed. Proof:
+    `MoveZeroesDisagreeingProbeSolution.MoveByWrongOnOne` answers `[2]` on the unrecorded `[1]`
+    case, and the test finds that case failed for both groups. §17.13 and §18.5 state the verdicts
+    and the judged-evidence rule.
 
 - **P0.4 Baselines per comparison — DONE.** A generated class makes the solution's first-declared strategy
   its baseline, so reordering two methods changes every ratio its benchmark reports.
@@ -2458,6 +2474,18 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   reach read over its own strategy's inputs, so no case set a benchmark times changes. A design
   question keeps `ForScripts`, which applies neither promise nor reach, as before: none of the 125
   reach-typed questions is a design question.
+- 2026-12-03 — P0.3 computes a solution's verdicts once per process and caches them, rather than once
+  per strategy test row: the differential verdict needs every strategy's answer to an unrecorded
+  case, and the per-row theory would otherwise rerun them for each row.
+- 2026-12-03 — P0.3 marks a successful eligible run execution-only until the classification pass
+  replaces it: the enum's default is judged, and a run must never be counted judged because it was
+  not classified.
+- 2026-12-03 — P0.3 treats a design question's strategies as always eligible: the catalog's script
+  columns apply neither promise nor reach, and no design question states either. Its case is a call
+  script, not the factory's inputs, so the promise is never read for it.
+- 2026-12-03 — P0.3 compares agreement texts, not answers, for differential: the question's order
+  rule and tolerance are what make two answers the same answer, and an answer check never makes two
+  equal texts agreement.
 
 ### L12 recorded objectives (not yet specified or authorized)
 

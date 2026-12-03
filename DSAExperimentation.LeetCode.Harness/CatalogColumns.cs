@@ -109,6 +109,11 @@ internal sealed class CatalogColumns(IReadOnlyList<LeetCodeCase> cases, object?[
         IsTrueOf(question.Promise, PromiseMethod, parameterTypes, arguments)
             && IsTrueOf(reach, ReachMethod, parameterTypes, arguments);
 
+    // Whether the question's promise keeps one case, read over one strategy's parameter types: the half of
+    // eligibility a verdict reports on its own (CatalogVerification).
+    internal static bool KeepsPromise(LeetCodeQuestionAttribute question, Type[] parameterTypes, LeetCodeCase testCase) =>
+        IsTrueOf(question.Promise, PromiseMethod, parameterTypes, ArgumentsOf(testCase, parameterTypes));
+
     // Whether a reach type's IsWithin holds for one case's inputs, read into a strategy's parameter types,
     // as CatalogStrategy asks for the reach its strategy carries.
     public static bool IsWithin(Type reach, Type[] parameterTypes, LeetCodeCase testCase)

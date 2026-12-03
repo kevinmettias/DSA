@@ -1,0 +1,269 @@
+using System.Collections.Concurrent;
+using System.Text.Json.Nodes;
+using DSAExperimentation.LeetCode.Catalog;
+
+namespace DSAExperimentation.LeetCode.Harness;
+
+// The verification status of every strategy of one enrolled solution over the catalog's cases
+// (ARCHITECTURE 17.13, 21.5): each eligible strategy-case run is judged, differential, execution-only or
+// failed, and every ineligible case is skipped with its reason. A strategy is eligible for a case when
+// the question's promise keeps it and the case is within the strategy's own reach; only eligible
+// strategies are ever compared with one another. The whole solution is run once per process, so the
+// per-strategy theories read from one computation and other strategies are run only where a case records
+// no answer and the question has no answer check.
+internal sealed class CatalogVerification
+{
+    // One verification per solution, computed once however many tests ask for it.
+    private static readonly ConcurrentDictionary<Type, Lazy<CatalogVerification>> BySolution = new();
+
+    private readonly IReadOnlyDictionary<string, StrategyRun> _runs;
+
+    private CatalogVerification(IReadOnlyDictionary<string, StrategyRun> runs) => _runs = runs;
+
+    // The verification of one enrolled solution.
+    public static CatalogVerification For(Type solution) =>
+        BySolution.GetOrAdd(
+            solution,
+            type => new Lazy<CatalogVerification>(() => Compute(type), LazyThreadSafetyMode.ExecutionAndPublication)).Value;
+
+    // One strategy's verdicts, one per case of the question's catalog, in catalog order.
+    public IReadOnlyList<CatalogVerdict> VerdictsOf(string strategyName) => RunOf(strategyName).Verdicts;
+
+    // The question's catalog cases, in the order the verdicts follow.
+    public IReadOnlyList<LeetCodeCase> CasesOf(string strategyName) => RunOf(strategyName).Cases;
+
+    // How many of a strategy's cases landed in each class.
+    public IReadOnlyDictionary<CatalogVerdictKind, int> CountsOf(string strategyName)
+    {
+        var counts = new Dictionary<CatalogVerdictKind, int>();
+
+        foreach (var verdict in RunOf(strategyName).Verdicts)
+        {
+            counts[verdict.Kind] = counts.GetValueOrDefault(verdict.Kind) + 1;
+        }
+
+        return counts;
+    }
+
+    // Whether at least one case was judged against a recorded output or the question's answer check: the
+    // only evidence that excuses a strategy from a named test (P0.3's coverage rule).
+    public bool HasJudged(string strategyName) =>
+        RunOf(strategyName).Verdicts.Any(verdict => verdict.Kind == CatalogVerdictKind.Judged);
+
+    // The inputs a strategy left changed, each one line naming the strategy, the change and the case;
+    // empty when it changed none.
+    public IReadOnlyList<string> InputChangesOf(string strategyName) => RunOf(strategyName).InputChanges;
+
+    private StrategyRun RunOf(string strategyName) =>
+        _runs.TryGetValue(strategyName, out var run)
+            ? run
+            : throw new InvalidOperationException($"{strategyName} is not a strategy of this solution.");
+
+    private static CatalogVerification Compute(Type solution)
+    {
+        var question = CatalogColumns.QuestionOf(solution);
+        var strategies = CatalogStrategy.Of(solution);
+        var cases = LeetCodeCatalog.Cases(question.TitleSlug);
+
+        var runs = strategies.ToDictionary(
+            strategy => strategy.Name,
+            strategy => Run(strategy, question, cases),
+            StringComparer.Ordinal);
+
+        Classify(question, cases, strategies, runs);
+
+        return new CatalogVerification(runs);
+    }
+
+    // Every case a strategy runs once, recording its answer or its exception and whether the call changed
+    // its inputs. The columns hold exactly the eligible cases, in catalog order, so the kept index is the
+    // position of the next eligible case. A successful run stays Pending until Classify has an answer for
+    // every strategy on the case.
+    private static StrategyRun Run(CatalogStrategy strategy, LeetCodeQuestionAttribute question, IReadOnlyList<LeetCodeCase> cases)
+    {
+        var verdicts = new CatalogVerdict[cases.Count];
+        var answers = new Dictionary<int, JsonNode?>();
+        var threw = new HashSet<int>();
+        var inputChanges = new List<string>();
+        var columns = strategy.Columns();
+        var kept = 0;
+
+        for (var index = 0; index < cases.Count; index++)
+        {
+            var testCase = cases[index];
+
+            if (!strategy.IsDesign)
+            {
+                if (!strategy.KeepsPromise(testCase))
+                {
+                    verdicts[index] = CatalogVerdict.Skipped("the question's promise");
+                    continue;
+                }
+
+                if (!strategy.IsWithinReach(testCase))
+                {
+                    verdicts[index] = CatalogVerdict.Skipped("the strategy's reach");
+                    continue;
+                }
+            }
+
+            try
+            {
+                var (answer, changes) = strategy.AnswerToAndInputChanges(columns, kept);
+                answers[index] = answer;
+
+                // Every eligible run starts execution-only and is resolved by Classify; a run that has no
+                // oracle and no other finisher stays there.
+                verdicts[index] = CatalogVerdict.ExecutionOnly();
+
+                foreach (var change in changes)
+                {
+                    inputChanges.Add($"{strategy.Name} changed {change} on {string.Join(" | ", testCase.Inputs)}, and neither it nor its question says it may rewrite its inputs.");
+                }
+            }
+            catch (Exception exception)
+            {
+                threw.Add(index);
+                verdicts[index] = CatalogVerdict.Failed($"{strategy.Name} threw {exception.GetType().Name}: {exception.Message}");
+            }
+            finally
+            {
+                kept++;
+            }
+        }
+
+        if (kept != columns.Count)
+        {
+            throw new InvalidOperationException(
+                $"{strategy.Name} ran {kept} cases, and its columns hold {columns.Count}.");
+        }
+
+        return new StrategyRun(cases, question, verdicts, answers, threw, inputChanges);
+    }
+
+    // Resolves every pending run: a case with a recorded output is judged or failed; with no recorded
+    // output and an answer check it is execution-only; with no oracle at all it is differential when every
+    // eligible strategy that finished it agrees, execution-only when no other did, and failed for every
+    // strategy when the answers disagree, since nothing says which group is right.
+    private static void Classify(
+        LeetCodeQuestionAttribute question,
+        IReadOnlyList<LeetCodeCase> cases,
+        IReadOnlyList<CatalogStrategy> strategies,
+        IReadOnlyDictionary<string, StrategyRun> runs)
+    {
+        for (var index = 0; index < cases.Count; index++)
+        {
+            var testCase = cases[index];
+            var recorded = CatalogJudge.RecordedOutputOf(testCase) is not null;
+
+            foreach (var strategy in strategies)
+            {
+                var run = runs[strategy.Name];
+
+                if (run.Verdicts[index].Kind != CatalogVerdictKind.ExecutionOnly)
+                {
+                    continue;
+                }
+
+                run.Verdicts[index] = recorded
+                    ? JudgeOrFail(strategy.Name, question, testCase, run, index)
+                    : question.AnswerCheck is not null
+                        ? CatalogVerdict.ExecutionOnly()
+                        : Differential(strategy, index, strategies, runs);
+            }
+        }
+    }
+
+    // A case with a recorded output: judged when the output or the question's answer check accepts it,
+    // failed otherwise.
+    private static CatalogVerdict JudgeOrFail(
+        string strategyName,
+        LeetCodeQuestionAttribute question,
+        LeetCodeCase testCase,
+        StrategyRun run,
+        int index)
+    {
+        var answer = run.Answers[index]!;
+        var wrong = CatalogJudge.WrongAnswer(strategyName, question, testCase, answer);
+
+        return wrong is null ? CatalogVerdict.Judged() : CatalogVerdict.Failed(wrong);
+    }
+
+    // A case with no oracle: differential when every eligible strategy that finished it agrees, execution
+    // only when no other did, and failed with the groups when they disagree.
+    private static CatalogVerdict Differential(
+        CatalogStrategy strategy,
+        int index,
+        IReadOnlyList<CatalogStrategy> strategies,
+        IReadOnlyDictionary<string, StrategyRun> runs)
+    {
+        var subject = runs[strategy.Name];
+        var question = subject.Question;
+        var groups = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+
+        AddToGroup(groups, CatalogJudge.AgreementTextOf(subject.Answers[index]!, question.AnswerOrder, question.Tolerance), strategy.Name);
+
+        foreach (var other in strategies)
+        {
+            if (ReferenceEquals(other, strategy) || !other.IsEligibleFor(subject.Cases[index]))
+            {
+                continue;
+            }
+
+            var otherRun = runs[other.Name];
+
+            if (otherRun.Threw.Contains(index))
+            {
+                continue;
+            }
+
+            AddToGroup(groups, CatalogJudge.AgreementTextOf(otherRun.Answers[index]!, question.AnswerOrder, question.Tolerance), other.Name);
+        }
+
+        var finished = groups.Values.Sum(names => names.Count);
+
+        if (groups.Count == 1)
+        {
+            return finished > 1 ? CatalogVerdict.Differential() : CatalogVerdict.ExecutionOnly();
+        }
+
+        var detail = string.Join("; ", groups.Values.Select(names => $"[{string.Join(", ", names)}]"));
+
+        return CatalogVerdict.Failed(
+            $"{strategy.Name} disagreed with the other eligible strategies on {string.Join(" | ", subject.Cases[index].Inputs)}: {detail}");
+    }
+
+    private static void AddToGroup(Dictionary<string, List<string>> groups, string text, string strategyName)
+    {
+        if (!groups.TryGetValue(text, out var names))
+        {
+            names = [];
+            groups[text] = names;
+        }
+
+        names.Add(strategyName);
+    }
+
+    // One strategy's run: its verdict per case, the answers it gave, the cases it threw on, and the inputs
+    // it changed.
+    private sealed class StrategyRun(
+        IReadOnlyList<LeetCodeCase> cases,
+        LeetCodeQuestionAttribute question,
+        CatalogVerdict[] verdicts,
+        Dictionary<int, JsonNode?> answers,
+        HashSet<int> threw,
+        List<string> inputChanges)
+    {
+        public IReadOnlyList<LeetCodeCase> Cases { get; } = cases;
+
+        public LeetCodeQuestionAttribute Question { get; } = question;
+
+        public CatalogVerdict[] Verdicts { get; } = verdicts;
+
+        public Dictionary<int, JsonNode?> Answers { get; } = answers;
+
+        public HashSet<int> Threw { get; } = threw;
+
+        public List<string> InputChanges { get; } = inputChanges;
+    }
+}

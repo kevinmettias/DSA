@@ -29,6 +29,10 @@ internal sealed class CatalogStrategy
     private readonly bool _rewritesInput;
     private readonly Type[] _inputTypes;
 
+    // The question this strategy answers, for its promise and answer check; null when the solution names
+    // none, which the catalog harness never runs.
+    private readonly LeetCodeQuestionAttribute? _question;
+
     // The reach this strategy carries, from LeetCodeReachAttribute on the bound overload; null when it
     // finishes every case the catalog holds.
     private readonly Type? _reach;
@@ -51,6 +55,27 @@ internal sealed class CatalogStrategy
     // The reach this strategy carries, as LeetCodeReachAttribute names it; null when it states none.
     public Type? Reach => _reach;
 
+    // The question the solution answers, or null when it names none.
+    internal LeetCodeQuestionAttribute? Question => _question;
+
+    // Whether this is a design question's strategy: it makes an object and a case replays its calls. The
+    // question's Calls names only the calls the object does not answer itself, so the bound calls, not
+    // that member, tell a design strategy from a function one.
+    internal bool IsDesign => _calls is not null;
+
+    // The parameters the catalog binds this strategy's inputs to, in order.
+    internal IReadOnlyList<Type> InputTypes => _inputTypes;
+
+    // Whether the question's promise keeps this case for this strategy, read over the strategy's inputs.
+    // A design question's case is a call script, not the constructor's inputs, so its promise is never
+    // read here; none of the catalog's design questions states one.
+    public bool KeepsPromise(LeetCodeCase testCase) =>
+        _calls is not null || _question is null || CatalogColumns.KeepsPromise(_question, _inputTypes, testCase);
+
+    // Whether this strategy runs the case at all: the promise keeps it and the case is within the
+    // strategy's own reach (ARCHITECTURE 21.5). An ineligible case is skipped, and never compared.
+    public bool IsEligibleFor(LeetCodeCase testCase) => KeepsPromise(testCase) && IsWithinReach(testCase);
+
     // The solutions project: every solution class, enrolled or not.
     public static Assembly SolutionsAssembly { get; } = Assembly.Load(SolutionsAssemblyName);
 
@@ -62,6 +87,7 @@ internal sealed class CatalogStrategy
     {
         Solution = solution;
         _method = method;
+        _question = question;
         _answersInPlace = question?.AnswersInPlace ?? false;
         _rewritesInput = method.GetCustomAttribute<RewritesInputAttribute>() is not null;
         _inputTypes = [.. method.GetParameters().Where(parameter => !parameter.IsOut).Select(parameter => parameter.ParameterType)];

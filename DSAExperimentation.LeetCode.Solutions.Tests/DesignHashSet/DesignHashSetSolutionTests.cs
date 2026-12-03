@@ -54,6 +54,20 @@ public sealed partial class DesignHashSetSolutionTests
         HashSetOp[] operations, bool?[] expected) =>
         Assert.Equal(expected, RunScript(new DesignHashSetSolution.MyHashSetBySetBacked(), operations));
 
+    // The catalog binds the factories, and its cases carry no recorded output to judge them by, so each
+    // factory needs a test named for it (P0.3's coverage rule).
+    [Theory]
+    [MemberData(nameof(Examples))]
+    public void CreateByListScan_LeetCodeExamples_TracksMembershipCorrectly(
+        HashSetOp[] operations, bool?[] expected) =>
+        Assert.Equal(expected, RunScript(DesignHashSetSolution.CreateByListScan(), operations));
+
+    [Theory]
+    [MemberData(nameof(Examples))]
+    public void CreateBySetBacked_LeetCodeExamples_TracksMembershipCorrectly(
+        HashSetOp[] operations, bool?[] expected) =>
+        Assert.Equal(expected, RunScript(DesignHashSetSolution.CreateBySetBacked(), operations));
+
     private static bool?[] RunScript(DesignHashSetSolution.IMyHashSet set, HashSetOp[] operations) =>
         [.. operations.Select(operation => operation.Apply(set))];
 }

@@ -179,6 +179,20 @@ public sealed partial class DesignSQLSolutionTests
         string[] names, int[] columns, SqlOp[] operations, object?[] expected) =>
         Assert.Equal(expected, RunScript(new DesignSQLSolution.SqlByHashMapTables(names, columns), operations));
 
+    // The catalog binds the factories, and its cases carry no recorded output to judge them by, so each
+    // factory needs a test named for it (P0.3's coverage rule).
+    [Theory]
+    [MemberData(nameof(Examples))]
+    public void CreateByListScan_LeetCodeExamples_RepliesAsPublished(
+        string[] names, int[] columns, SqlOp[] operations, object?[] expected) =>
+        Assert.Equal(expected, RunScript(DesignSQLSolution.CreateByListScan(names, columns), operations));
+
+    [Theory]
+    [MemberData(nameof(Examples))]
+    public void CreateByHashMapTables_LeetCodeExamples_RepliesAsPublished(
+        string[] names, int[] columns, SqlOp[] operations, object?[] expected) =>
+        Assert.Equal(expected, RunScript(DesignSQLSolution.CreateByHashMapTables(names, columns), operations));
+
     private static object?[] RunScript(DesignSQLSolution.ISqlStrategy strategy, SqlOp[] operations) =>
         [.. operations.Select(operation => operation.Apply(strategy))];
 }

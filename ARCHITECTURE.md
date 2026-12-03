@@ -3485,10 +3485,13 @@ of tier 4. It holds:
 The tests split by whose correctness each one is about:
 
 - `CatalogCaseTests`, in the solutions' tests, runs every strategy of every enrolled solution over
-  every catalog case. It is the one test those strategies need for LeetCode's cases.
-  `LeetCodeStrategyCoverageTests` counts a strategy it runs as named (§17.7), taking the set of
-  strategies from the harness itself, so a strategy the harness would not run still needs a test of its
-  own.
+  every catalog case and states each run's verdict (§21.5): judged against the recorded output or the
+  question's answer check, differential where no oracle exists and every eligible strategy that
+  finished agrees, execution-only where there is nothing to compare, skipped for the promise or the
+  strategy's own reach, or failed. It is the one test those strategies need for LeetCode's cases.
+  `LeetCodeStrategyCoverageTests` counts a strategy it runs as named (§17.7) only when at least one
+  of its cases was judged, taking the set of strategies from the harness itself, so a strategy whose
+  whole run was differential, execution-only or skipped still needs a test of its own.
 - A solution's own `<Problem>SolutionTests` keeps only what the catalog cannot state. Two Sum's keeps
   a target no pair reaches, which LC 1's promise rules out. Climbing Stairs and Merge Intervals had
   nothing else, and theirs are gone. Of the 607 enrolled after the pilot, the trim below removed what
@@ -4144,8 +4147,11 @@ unbound name answers with an error symbol and hides the reference a rule asked a
   `<Problem>Solution` needs a test method in the problem's test namespace whose first
   underscore-separated word is the member's name, and so does every other non-private static
   method - the input-preparation helpers §17.4 makes public so a benchmark can hoist them, each
-  asserted on what it builds. This is the check the `check-test-coverage` waiver over
-  `DSAExperimentation.LeetCode.Solutions/**` rests on.
+  asserted on what it builds. A strategy the catalog harness runs is excused only when at least one
+  of its cases was judged against a recorded output or the question's answer check (§17.13); a
+  strategy whose whole run was differential, execution-only or skipped is not excused, because
+  agreement with another strategy and a run nothing checked are not evidence. This is the check the
+  `check-test-coverage` waiver over `DSAExperimentation.LeetCode.Solutions/**` rests on.
 - **§12.4's "per-call state belongs to the call"** — `AmbientStateTests`. No file in
   `DSAExperimentation` or `DSAExperimentation.LeetCode.Solutions` may declare
   an `AsyncLocal`, `ThreadLocal` or `[ThreadStatic]` slot; a hook or algebra that needs a runtime

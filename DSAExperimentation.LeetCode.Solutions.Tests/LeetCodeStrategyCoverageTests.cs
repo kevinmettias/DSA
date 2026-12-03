@@ -103,7 +103,11 @@ public sealed partial class LeetCodeStrategyCoverageTests
             return [];
         }
 
-        return CatalogStrategy.Of(solution).Select(strategy => strategy.Name);
+        var verification = CatalogVerification.For(solution);
+
+        return CatalogStrategy.Of(solution)
+            .Select(strategy => strategy.Name)
+            .Where(verification.HasJudged);
     }
 
     private static List<string> UnnamedAmong(List<string> members, Type solution)
