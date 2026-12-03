@@ -841,11 +841,13 @@ Rules for every item:
     from inconclusive to conclusive; and a probe class that orders its draw by a `HashSet<(int,
     int)>` must show two fingerprints.
 
-### L12 phase 1: work items (written 2026-12-02; not authorized until phase 0 is audited)
+### L12 phase 1: work items (written 2026-12-02; authorized once the loop's audit of phase 0 is recorded)
 
 Seven items, in this order, a commit each, under phase 0's rules (gate, lint, commit, measure,
-scratch, stop and report). **They start only after a design session has audited phase 0 and
-reconciled its findings with them**; phase 0 finishing does not authorize them. They build the
+scratch, stop and report). **They start only after phase 0's audit is recorded and its findings
+are reconciled with them**. Since the owner's ruling of 2026-12-03 (see "L12 continuous
+operation"), the loop's own audit pass does this rather than a separate design session; phase 0
+finishing alone does not authorize them. They build the
 concept index (§21.4) and the study views (§21.7) in a new project, `DSAExperimentation.Learning`
 (a console program), with its tests in `DSAExperimentation.Learning.Tests`. It references the
 library, `DSAExperimentation.LeetCode`, the solutions, the catalog and the benchmarks, and nothing
@@ -1039,6 +1041,36 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     - gate PASS; lint clean.
   - Must not: curate beyond the slices to make the walk richer.
   - Proof: removing one slice problem's `reduces to` must fail the walk test.
+
+### L12 continuous operation (owner, 2026-12-03)
+
+The owner asked for development to run continuously for days at a time, like the mod manager's
+loop, implementing §21 and L12 without waiting on the owner between items. A driver starts
+headless DeepSeek passes back to back. Each pass does one unit of work: the next authorized item; an
+audit pass at a phase's end; or, where the next work is not yet specified, its specification in
+phase 0's format. Each pass commits and leaves the tree clean.
+
+- Passes decide what §21 and the existing rulings settle or leave to judgment, and record each
+  non-obvious decision in "L12 loop decisions".
+- What only the owner may decide goes in "L12 owner queue", and the loop continues with other work:
+  - changing a problem's semantics or a recorded output;
+  - removing or retiring a strategy, a public type or a test;
+  - reversing a recorded ruling;
+  - changing the owner's tools other than bdn-ab, or another repository;
+  - more than an hour of BenchmarkDotNet time on one item.
+- Phases proceed in §21.6's order, each opened by the loop's audit of the one before.
+- The owner reviews periodically and stops the loop with its STOP file.
+- Pushing stays the owner's: the loop's processes run with the push URL disabled.
+
+### L12 owner queue
+
+Questions only the owner may decide, each with what, why, the options and the loop's
+recommendation. The loop works on other items meanwhile. None yet.
+
+### L12 loop decisions
+
+Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason. None
+yet.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
