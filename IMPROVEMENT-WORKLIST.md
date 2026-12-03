@@ -1302,9 +1302,13 @@ then (§21.6).
 
 ### L12 phase 1: work items (written 2026-12-02; authorized once the loop's audit of phase 0 is recorded)
 
-Nine items, a commit each, in this order: P1.1 to P1.3, P1.4-W1, P1.4-W2, P1.5, P1.6, then P1.8, then P1.7, under phase 0's rules (gate, lint, commit, measure,
-scratch, stop and report). P1.4 is split on 2026-12-03 into W1, whose record model needs only P1.1
-and may run beside P1.2 and P1.3, and W2, which follows P1.3 and W1. **They start only after phase 0's audit is recorded and its findings
+Ten items, a commit each, in this order: P1.1 to P1.3, P1.4-W1, P1.4-W2, P1.5-W1, P1.5-W2, P1.6,
+then P1.8, then P1.7, under phase 0's rules (gate, lint, commit, measure, scratch, stop and report).
+P1.4 is split on 2026-12-03 into W1, whose record model needs only P1.1 and may run beside P1.2 and
+P1.3, and W2, which follows P1.3 and W1. P1.5 is split on 2026-12-03 (see "L12 loop decisions") into
+W1, the corpus-wide page generator and the families page, and W2, the authored prose of the five
+slice concepts: each is a pass of its own, and the prose changes the pages the generator's freshness
+test holds, so W1 runs before W2. **They start only after phase 0's audit is recorded and its findings
 are reconciled with them**. Since the owner's ruling of 2026-12-03 (see "L12 continuous
 operation"), the loop's own audit pass does this rather than a separate design session; phase 0
 finishing alone does not authorize them. They build the
@@ -1530,30 +1534,104 @@ the graph, DAG and tree folds, and grow family by family afterwards.
   - Proof: deleting a real record's heading must fail the pairing test, and restoring it must return
     the test to green.
 
-- **P1.5 Generated concept pages.**
+- **P1.5-W1 The page generator — SPECIFIED (2026-12-03; runs after P1.4-W2).**
+  - Why: P1.1's model, P1.2's derived index, P1.3's curated relationships and strategy roles and
+    P1.4's specialization records are facts with no page to read them on, and §21.4 makes the
+    generated concept page, its authored sections first and its generated ones after, the index's
+    unit of reading. P1.5 is split (see "L12 loop decisions"): this part is the generator and the
+    families page; P1.5-W2 writes the slice concepts' authored prose.
   - Change: `dotnet run --project DSAExperimentation.Learning -- pages` writes
-    `DSAExperimentation.Learning/Generated/Concepts/<Name>.md` for every concept. Each page has
-    §21.4's authored sections from the concept's `.md`, then the generated ones: related concepts by
-    relationship and evidence class, specialization records, implementations, experiments (with
-    their Measured rows), and problem applications grouped by variation. Each application lists
-    its strategies with their roles and their verdict counts (P0.3), the problem's constraints and
-    its complexity under them, and each strategy's further required concepts (P1.3). It also writes
-    `Generated/README.md`: the eleven families, each listing its concepts (a concept may appear
-    under several). An authored section not yet written shows as "not written yet" rather than
-    failing. The authored sections for the slice concepts are written in this item. Each claim must
-    be checkable against the code or a standard source, and the design session's audit reviews them
-    for mathematical correctness before phase 1 closes. Freshness is tested as in P1.2.
-  - Territory: `DSAExperimentation.Learning/**`, `DSAExperimentation.Learning.Tests/**`, this item.
+    `DSAExperimentation.Learning/Generated/Concepts/<Name>.md` for every concept of the learning
+    project's `ConceptSet`, discovered by type and never listed by hand, and `Generated/README.md`.
+    - Each page carries §21.4's twelve authored sections in its order - definition, mathematical
+      foundations, computational model (objective, state, transitions, evaluation policy,
+      termination), preconditions, invariants, derivation, general implementation, specialization
+      axes, failure conditions, deviations, complexity, interview derivation - read from the
+      concept's authored `.md` beside it (P1.1's `ConceptDocuments`) and rendered under its
+      heading. A section the `.md` does not carry is written as "not written yet" rather than
+      failing. The twelve titles and the marker are declared once, in one place.
+    - Then the generated sections, in §21.4's order: related concepts by relationship kind and
+      evidence class, where a Proposed relationship is named Proposed and never shown as an
+      implemented one; specialization records (P1.4), each under its heading; implementations (the
+      types the derived index names for the concept); experiments, each `benchmarked against` row
+      with the Measured row and date the derived index holds for it, and a statement that it has
+      none where it does not; and the problems that apply the concept, grouped by the
+      variation each takes of it. Each problem names its constraints and its complexity under
+      them, its strategies with their roles (P1.3) and their per-verdict counts (P0.3), and each
+      strategy's further required concepts (P1.3).
+    - `Generated/README.md` lists the eleven families (§21.4, P1.1's `ConceptFamily`), each with
+      its concepts; a concept appears under every family it declares.
+    - Freshness is tested as in P1.2: a test regenerates the pages and fails when a committed file
+      differs, naming the command that refreshes it, so freshness is checked apart from
+      correctness. The renderer is tested over a fixture concept in `Learning.Tests` whose `.md`
+      omits some sections, so the "not written yet" rule is proved without a slice concept lacking
+      prose.
+  - Territory: `DSAExperimentation.Learning/**` (the `pages` command, the renderer, `Generated/`),
+    `DSAExperimentation.Learning.Tests/**`, this item.
   - Done when:
-    - the slice concepts' pages and the families page are generated and fresh;
-    - every authored section of the slice concepts is written;
+    - `pages` writes a page for every concept and `Generated/README.md`, committed, and the
+      freshness test passes;
+    - a page's authored sections appear in §21.4's order and an absent one renders "not written
+      yet" (the fixture test);
+    - a relationship of each evidence class renders under its class, and a Proposed one is not
+      rendered as implemented;
+    - a specialization record renders with its heading, and an experiment without a Measured row
+      says so rather than stating a measurement;
+    - every problem application on a page names at least one strategy with its role and its
+      verdict counts, and each strategy's required concepts where it has any;
     - gate PASS; lint clean.
   - Must not:
-    - hand-edit a generated page;
-    - present a Proposed relationship as implemented;
-    - write a generated section with no source.
-  - Proof: changing a strategy's role must change its page and fail freshness until the page is
-    regenerated.
+    - hand-edit `Generated/`;
+    - write a generated section with no source, or render a Proposed relationship as implemented;
+    - render an authored section from C# instead of the concept's `.md`, or keep the twelve titles
+      in more than one place;
+    - fail a page because an authored section is missing;
+    - keep a hand-written list of concepts, families or strategies.
+  - Proof: changing one slice strategy's roles must change its concept's page and fail the
+    freshness test until `pages` is run; restore the roles byte for byte and run `pages` to
+    restore the page.
+
+- **P1.5-W2 The authored sections of the slice concepts — SPECIFIED (2026-12-03; runs after P1.5-W1).**
+  - Why: §21.4 puts a page's authored sections first, and P1.5-W1 renders them as "not written
+    yet" until they exist. The two vertical slices are phase 1's proof, so their concepts' prose
+    is the phase's content deliverable, and every claim must be checkable against the code or a
+    standard source; the phase-1 audit reviews them for mathematical correctness before the phase
+    closes.
+  - Change: write the twelve sections of §21.4 in each of the five slice concepts' `.md` beside its
+    class (P1.3: monotone boundary search, the graph fold, the DAG fold, the tree fold and the
+    binary-tree fold), each stating a fact rather than restating a generated section; the less
+    obvious sections read as follows:
+    - the mathematical foundations name what the method rests on - a monotone predicate's first
+      true index is the lower bound the statement asks for, and a fold is governed by its monoid's
+      associativity and identity;
+    - the computational model names the objective (find, count, optimize or enumerate), the state,
+      the transitions, the evaluation policy and termination;
+    - the invariants are §21.7's - a fold's node value is a function of its descendants' values,
+      and a binary search's range always retains the first true while the predicate flips once;
+    - the deviations say where an application departs from the general structure and whether the
+      limit is mathematical or the library's, such as LC 124's maximum path sum carrying a
+      running best beside the folded value;
+    - the complexity states the general cost and each application's cost under the problem's
+      constraints, and the interview derivation gives the path from a problem statement to the
+      concept.
+    Then regenerate `Generated/` with `pages`.
+  - Territory: the five slice concepts' `.md` under `DSAExperimentation.Learning/Concepts/`,
+    `DSAExperimentation.Learning/Generated/**` (regenerated), `DSAExperimentation.Learning.Tests/**`,
+    this item.
+  - Done when:
+    - each of the five slice concepts' `.md` carries all twelve sections, non-empty, under §21.4's
+      headings, and a test holds every slice concept to it;
+    - every claim is checkable: each complexity statement names the operation and the constraints
+      it holds under, and each mathematical statement names the theorem or definition it rests on;
+    - the pages are regenerated and the freshness test passes;
+    - gate PASS; lint clean.
+  - Must not:
+    - duplicate a generated section's content in prose;
+    - make a claim the code or a standard source does not support;
+    - edit a generated page by hand;
+    - write prose in C#.
+  - Proof: removing one section from one slice concept's `.md` must fail the all-sections test;
+    restore it byte for byte and rerun `pages`.
 
 - **P1.6 Study views.**
   - Change: generated pages in `DSAExperimentation.Learning/Generated/Study/`:
@@ -2802,6 +2880,13 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   sealed `Concept` with a document and no variations) rather than making a variation a record end,
   because a variation is a named axis on one concept while a record's two ends are concepts and its
   prose sits in the `to` concept's document.
+- 2026-12-03 — P1.5 is split into P1.5-W1 (the page generator and the families page) and P1.5-W2
+  (the authored sections of the five slice concepts), and phase 1's intro now names ten items: the
+  item fuses a five-section generator over the whole corpus with twelve authored sections for each
+  of the five slice concepts, which is two passes of the size this phase has used (P0.1-W6b 1,263
+  insertions; P1.1 1,022), and the prose changes the pages the generator's freshness test holds, so
+  W1 runs before W2. No other open phase-1 item is ready: P1.2, P1.3 and P1.4-W1 are claimed, and
+  every remaining item's prerequisite is one of them.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
