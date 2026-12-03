@@ -1166,6 +1166,36 @@ Rules for every item:
       `check-literals` waivers cover the tests' fixture values, which say only themselves). No timed
       code changed, so nothing joins the phase's measurement list.
 
+### L12 phase 0 measurement (2026-12-03)
+
+Phase 0's measurement pass ran `P0.6-W1`'s one pending check: an A/A run of three benchmark classes,
+judged against itself, reports every row inconclusive. `bdn-ab run -aa` ran this HEAD (`5c922f0b`),
+built Release, on the same worktree on both sides: one generated class, `TwoSumCatalogBenchmarks`
+(the `two-sum` catalog's 61 cases, two arms), and two hand-written ones, `TwoSumBenchmarks`
+(`Length` 200 and 5,000, two arms) and `GameOfLifeBenchmarks` (`Size` 5 and 25, two arms), with
+`-filter '*.{class}Benchmarks.*'` and `-lock F:/build/bdn-ab.lock`. `bdn-ab report -aa <run> <run>`
+then judged the run against its own logs.
+- Environment (the report's block, read from `GameOfLife-before.log`): runtime .NET 10.0.13
+  (10.0.1326.50504), X64 RyuJIT AVX2; SDK .NET SDK 10.0.402; OS Windows 11 (10.0.26300.10075);
+  CPU `Unknown processor`, the log's header naming no model on this machine.
+- Result: all five rows the report prints — one per non-baseline arm and parameter set, each class's
+  baseline arm being the reference with no change of its own — carry `inconclusive`. Identical code
+  read apart by -4%, +117%, +70%, +18% and +16% across them (two rows `noisy?`, three `within
+  error`): that is the variability an A/A exists to record, and every row's change is exactly its
+  own A/A change. Row matching held on real logs for both workload kinds — each row paired by
+  class, parameters and arm, none fell back to `class-wide A/A` and none was `unjudged`.
+- The same report carries the phase's other columns on real logs: every row has a `Scope`
+  (`Preparation+Execution+Output`, P0.5) and a `Workload` in both of `P0.6-W2`/`P0.6-W3`'s shapes —
+  the hand-written `Size=5; const RandomSeed=289, LiveCellExclusiveBound=2; fingerprint
+  2c9221816ea437ee` and `Length=200; const Seed=1; fingerprint 5ebebf4ff978d8c3`, and the generated
+  `catalog two-sum (61 cases); fingerprint 7d6ff63e937f79c2`.
+- Reproduce: `bdn-ab run -before <this HEAD> -aa -out <dir> -project
+  DSAExperimentation.Benchmarks -filter '*.{class}Benchmarks.*' -lock F:/build/bdn-ab.lock -build
+  TwoSumCatalog TwoSum GameOfLife`, then `bdn-ab report -aa <dir> <dir>`. The run took about twelve
+  minutes on this shared machine; the scratch logs were removed, and this record is the evidence.
+- No performance claim is made: phase 0 changed no timed loop that was not already measured when it
+  landed (`P0.1-W4b` at `af02e730`), and `P0.1-W6b` added none, so nothing is judged against a change.
+
 ### L12 phase 1: work items (written 2026-12-02; authorized once the loop's audit of phase 0 is recorded)
 
 Eight items, a commit each, in this order: P1.1 to P1.6, then P1.8, then P1.7, under phase 0's rules (gate, lint, commit, measure,
@@ -2196,10 +2226,10 @@ phase 0's format. Each pass commits and leaves the tree clean.
   a change touches, and every landing is gated in full. Benchmarks come at each phase's end, in one
   measurement pass, never as intermediate measurements while refactoring.
 
-Measurement pending (phase 0): `P0.6-W1`'s A/A of three benchmark classes (the report must mark every
-row inconclusive), the one phase-0 check the owner's 2026-12-03 ruling kept out of an item pass.
-Classes changed earlier in the phase were measured when they landed (P0.1-W4b at `af02e730`), and
-P0.1-W6b changed no timed loop, so adds none.
+Measurement pending (phase 0): none — the pass ran on 2026-12-03 and every row of `P0.6-W1`'s
+three-class A/A is inconclusive (see "L12 phase 0 measurement"). Classes changed earlier in the
+phase were measured when they landed (P0.1-W4b at `af02e730`), and P0.1-W6b changed no timed loop,
+so adds none.
 
 ### L12 owner queue
 
@@ -2517,6 +2547,13 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-03 — P0.3 compares agreement texts, not answers, for differential: the question's order
   rule and tolerance are what make two answers the same answer, and an answer check never makes two
   equal texts agreement.
+- 2026-12-03 — the phase 0 measurement pass runs its A/A on `TwoSumCatalogBenchmarks` (generated,
+  the `two-sum` catalog), `TwoSumBenchmarks` (hand-written, two `Length` values and one constant)
+  and `GameOfLifeBenchmarks` (hand-written, two `Size` values and two constants), judged against its
+  own run directory (`report -aa <dir> <dir>`): the check is the report's judgment path on real
+  logs, and these three cover both `Workload` shapes and both one- and two-parameter-set arms, so
+  row pairing, the `Scope` and `Workload` columns and the environment block are exercised, while
+  judging an A/A against itself states each row's own measured variability as its judgment.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
