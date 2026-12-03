@@ -217,7 +217,8 @@ algorithm, a new structure, or both, run this in order:
    consumer, not the first; an interface with one implementation is speculative cost (virtual
    dispatch, boxing) with no present benefit. `IRandomAccessSequence` (§9) is the exception that
    proves the rule — it launched with two witnesses (`ArraySequence`, `DynamicArraySequence`) from
-   day one, so it earned the interface immediately instead of waiting.
+   day one, so it earned the interface immediately instead of waiting. (§21.9 revises this rule:
+   a contract may also be earned by a law, a capability or a strategy surface it names.)
 4. **Operations** is the mutable instance type (or a static engine, for algorithms that walk an
    externally-owned structure) that composes Representation and Topology via generic constraints —
    never the reverse; a representation should never be built *around* one algorithm.
@@ -227,7 +228,7 @@ algorithm, a new structure, or both, run this in order:
    surface instead of a useful one. Composing another domain's already-public concrete
    *representation* (as `DynamicArraySequence` does with `DataStructures/DynamicArray`, §9.4) is a
    different thing and is fine — what's prohibited is forcing that domain's type to implement
-   *your* interface.
+   *your* interface. (§21.9 revises this rule: a contract is shared where the laws are shared.)
 6. **Place the file by axis first, then by the right second-class label for that axis** (§13). On
    the `DataStructures/` side that second label is the data structure's own name — a data
    structure's identity *is* its representation/topology, so `DataStructures/<Structure>/` is
@@ -1035,7 +1036,8 @@ TChildren>` with `TNode : class`, and a segment tree's node is an index into its
 §13.9's first test. Walking it would mean an object per node or a struct-node engine, a redesign
 of its own. The plan's other two fail at the same place:
 the Fenwick array's two implicit trees and the heap's children 2i+1 and 2i+2 (§13.13).
-`FenwickIndex` and `HeapArrayIndex` name their steps instead.
+`FenwickIndex` and `HeapArrayIndex` name their steps instead. §21.9 revises this answer once
+phase 2's value vertices and context-bearing topologies exist.
 `SinglyLinkedList`/`DoublyLinkedList` stay out for the
 same reason: no `IChildren`, no `ITreeTopology`, and their O(1) pointer-splice operations
 (`AddFront`/`Remove`/`PopBack`, Floyd's cycle detection) don't route through Graph's generic
@@ -4626,7 +4628,11 @@ rules, the problem usually in `Domain/Mathematics` and its solvers in `Algorithm
 problem keeps its own formulation, configuration and reduction in its folder, and an invented world
 stays there too (§17.6), though a general model beneath it may be extracted when it has an
 independent definition, laws and behaviour testable without the problem. A model is extracted
-because it is meaningful on its own, never to shorten a solution.
+because it is meaningful on its own, never to shorten a solution. A generalization must expose
+variation that means something without the problem: one that renames a problem, or adds a parameter
+only that problem sets (a `TMaximum` standing for one constraint), is a disguised solution, as a
+`BananaEatingOptimizer` or an `IslandCounter` would be. A general concept is named by its
+mathematical structure, not by the problem that suggested it.
 
 ### 21.2 Implementation families, configurations, strategies and experiments
 
@@ -4661,6 +4667,19 @@ chosen workloads within a stated scope).
   configuration and a partly hand-written one, to fully hand-written and problem-minimal code. Either
   answer is a result: a generic form that compiles to the dedicated code's instructions, or one that
   adds allocations, dispatch, shared generic code or inlining cost.
+- **A catalog case is read once into a neutral logical form**, and each strategy's physical
+  representation (an array, a graph-derived tree, an arena tree) is built from it by an adapter
+  outside the timed code. The parser never chooses a strategy's representation. Phase 4 needs this,
+  since several tree representations run one catalog case.
+- **Adding an implementation of an existing contract means registering it and selecting it.** No
+  problem's tests or benchmarks change to admit it; phases 4 and 5 take this as a done-when.
+- **An experiment chooses its mode**: reference, smoke, contract, problem, controlled substitution,
+  pairwise, full factorial or scalability. Benchmarks favour controlled substitution, one choice
+  varied at a time. Correctness gains from broad combinations, since components that are correct on
+  their own can still compose wrongly. A scalability workload may run only the strategies capable of
+  it, beyond the cases every compared strategy reaches, and says so.
+- **An adapter is an arm of its own.** Where an adapted form is measured beside a hand-written path,
+  the adapter never wraps the hot path the direct arm times.
 - The exact format of a library experiment declaration is deliberately left open. The binary-tree
   experiments (§21.6) establish what it needs before it is fixed.
 
@@ -4673,6 +4692,9 @@ stated workload), **experimental** (tests a design hypothesis) and **restricted*
 declared subdomain of the problem's inputs). A restricted strategy never counts as a complete
 solution. "Fastest" is not a role: it is a measured result for one workload, runtime, machine and
 scope. LeetCode's fastest submission (L9) is a provenance, and need not be the interview solution.
+**Provenance** is recorded apart from roles: LeetCode's fastest submission, a prototype an AI wrote,
+a hand translation, an independent derivation, an AI port, a hand optimization. A study comparing a
+derivation with a port needs to know which is which.
 
 An interview-oriented strategy may read shared facts (§17.5). Its standalone form is an export that
 inlines those facts and adapts LeetCode's signatures, and the export is tested in turn, since
@@ -4684,7 +4706,10 @@ The concept index is a central deliverable. It answers "show every problem a str
 serves" and "show the structures under this problem", which the original goal asks: study one
 structure and see every problem that uses it. Its relationships are **refines**, **composes**,
 **implements**, **represents**, **reduces to**, **requires**, **eliminates**, **alternative to**,
-**uses** and **benchmarked against**, and every relationship carries the class of its evidence:
+**uses**, **benchmarked against**, **equivalent to** (two formulations of one computation, such as a
+lower bound over a sorted array and the first true of a monotone predicate) and **dual of** (a
+min-heap and a max-heap, minimum and maximum spanning trees), and every relationship carries the
+class of its evidence:
 
 | Class | Evidence |
 | --- | --- |
@@ -4707,14 +4732,18 @@ every other project and which nothing reads), with its prose in a Markdown file 
 carries what a compiler can check: identities, typed relationships, variations and the ends of a
 specialization record. Derivations, invariants and explanations are prose, never attributes. A
 concept page puts its authored sections first, in this order: definition, mathematical foundations,
-preconditions, invariants (§21.7), derivation, general implementation, specialization axes, failure
-conditions, complexity and interview derivation. The generated sections follow: related concepts by
+computational model (its objective - find, count, optimize or enumerate - its state, transitions,
+evaluation policy and termination), preconditions, invariants (§21.7), derivation, general
+implementation, specialization axes, failure conditions, deviations (where an application departs
+from the general structure, and whether the limit is mathematical or the library's), complexity and
+interview derivation. The generated sections follow: related concepts by
 relationship and evidence class, specialization records, implementations, experiments, and the
 problems that apply the concept, grouped by the variation each takes of it. Monotone boundary search,
 for instance, runs over an explicit sorted sequence (LC 35, LC 34), an implicit numeric range (LC 69,
 LC 278), a computed feasibility test (LC 875, LC 1011) or a feasibility test that is itself an
-algorithm (LC 410). Each problem lists its strategies with their roles (§21.3) and how far each was
-verified (§21.5).
+algorithm (LC 410). Each problem lists its constraints and its complexity under them, its
+strategies with their roles (§21.3) and how far each was verified (§21.5), and the concepts each
+strategy requires beyond the one it applies, which a study order and readiness need.
 
 Concepts are grouped by computational behaviour rather than by how the input looks, and the groups
 overlap: Dijkstra belongs to frontier exploration and to state-space optimization, a segment tree to
@@ -4732,6 +4761,11 @@ are related. It gives:
 - what fails when the guarantee is false;
 - the complexity it changes;
 - the implementations on each side;
+- the kind of specialization: a parameter fixed, a capability added, a representation chosen, an
+  algorithm replaced, or code written by hand;
+- how each property is realized: at run time, by a static policy, hard-coded, or encoded in the
+  representation;
+- the abstractions it eliminates;
 - the evidence, a contract test or a benchmark, where one exists.
 
 DAG fold to tree fold, for example, adds unique ancestry and removes the memo of shared
@@ -4789,6 +4823,8 @@ look instructive.
   a draw ordered by a per-process hash. A record also names the scope, the configuration, the
   runtime and machine, time and allocation, and the variability observed, and says whether a gain is
   algorithmic, representational or the compiler's.
+- **A record may carry more than time and allocation** where the question needs it: peak auxiliary
+  memory, instructions, code size and JIT time, and the quality metrics §21.8 names.
 - Library code keeps static dispatch (§2). A runtime-polymorphic implementation exists only as an
   experiment's arm, to measure what dispatch costs.
 - **Agreement is not correctness.** Contract suites state their laws (a monoid's associativity and
@@ -4818,13 +4854,19 @@ reconciled with the next phase's specification. Phase 0 finishing does not autho
    specialization records, generated concept pages and the study views. IMPROVEMENT-WORKLIST.md
    specifies them as P1.1 to P1.7; curation beyond the slices then grows family by family.
 2. The graph contracts, redesigned additively: value-type vertices, topologies that carry context
-   (a grid's dimensions), separate capabilities and explicit invariant assurance, beside the
+   (a grid's dimensions), separate capabilities (binary child slots, enumeration of every vertex,
+   incoming edges, edge weights, a dense-index identity as a guarantee stronger than an integer id)
+   and explicit invariant assurance, beside the
    current contracts, with consumers moved one at a time under correctness tests and A/B
    measurement.
 3. Binary-tree specialization experiments: graph-derived, DAG-derived, tree-derived and dedicated
    binary trees compared under the graph, DAG, tree and binary-tree algorithms wherever compatible.
-4. LC 104 on those: reusable composition, the direct solution, shared tests and generated bindings.
-5. Library experiment declarations and their generation, drawn from what phases 3 and 4 needed.
+4. LC 104 on those: reusable composition, the direct solution, shared tests and generated bindings,
+   every representation built from one catalog case (§21.2), and a new representation admitted by
+   registering it alone.
+5. Library experiment declarations and their generation, drawn from what phases 3 and 4 needed,
+   including one discovery model that generates both the correctness and the benchmark entry points
+   (today `CatalogStrategy` and the benchmark generator infer them separately).
 6. Alternative reductions and stateful problems: LRU Cache, Number of Islands, Koko Eating Bananas,
    an in-place problem and a randomized one. A design question's hand-written replays move onto the
    catalog's call scripts (§17.13), the one model of its operations, executed by direct calls rather
@@ -4862,7 +4904,15 @@ through five questions:
 - Do unfamiliar problems fall to concepts already studied?
 
 A practice log kept by the owner records these answers, and the study views summarize it. Nothing
-generates or edits the log.
+generates or edits the log. The log and its progress view are interim (owner, 2026-12-03): phase 1
+builds them here, and they move to Study Lab with the study order once the index's export exists
+(§21.8).
+
+The workflow they serve, for each family: study the concept and its library implementation; survey
+its problems by variation; reconstruct the minimal solution by hand, in C# and in Rust; validate it
+against the shared cases; derive a second, meaningfully different strategy by hand; then compare
+both with the library's and with an AI port, explaining each deviation. Some applications of each
+family stay unseen until a delayed transfer assessment.
 
 A concept page names two kinds of invariant. **Structural invariants** are what a structure
 guarantees about its relationships at rest: acyclicity, unique ancestry, the heap order. §2's
@@ -4875,3 +4925,137 @@ it is prose on the concept page, checked where possible by a contract suite's la
 What the study views teach stays independent of the C# generics that express it here. A page
 explains a concept in terms a Rust or C reconstruction can follow, and its interview derivation says
 which generalized machinery a minimal solution drops.
+
+### 21.8 Purpose beyond LeetCode: languages and replacement
+
+The repository has three purposes, and the third was implicit until the review of 2026-12-02 made it
+explicit. It is a place to learn a general computational model together with the problems that apply
+it; an experimental environment that discovers which generalizations and specialization frontiers
+are worth keeping; and the C# prototype of the foundation libraries that will replace XVPE's
+algorithm and collection crates. XVPE — the owner's Rust execution and experimentation platform — is
+a demanding consumer and a source of production requirements, not the authority over the design: its
+crate divisions are conventional rather than conclusions of this kind of experiment, so none is
+preserved by default.
+
+**Order (owner, 2026-12-03).** The C# library is the reference implementation, and the DSA design
+reasoning happens there. It is developed fully before any port: every family, its contracts and
+laws, its specialization records, and the properties below that are not about language
+(determinism, ordering and ties, memory and workspace, failure, identity, and numeric and error
+semantics stated in language-neutral terms). Then the owner ports it to Rust by hand, XVPE-based, as
+the system-level specification. Only the work that needs the Rust side or XVPE follows that port:
+cross-language cases, records and comparisons, language realizations in the index, per-language
+frontiers, workloads derived from XVPE's consumers, and XVPE baselines. The development loop
+neither specifies nor implements that work, and the owner opens it once the port exists.
+
+The computational model is language-neutral — laws, invariants, capabilities, strategy contracts,
+specialization relationships and reductions — and C# is its first realization, Rust the first
+systems realization, with C and C++ as later ones. Language is an experimental axis, not a porting
+step to be optimized away. An ownership-sensitive structure may want a borrowed form in Rust, a
+template form in C++ or a witness-parameterized form here, and which pattern suits which language is
+part of what the experiment reports. Strategy injection is what makes the comparison possible: one
+concept can carry a C# and a Rust strategy, and equivalent workloads show where the languages'
+capabilities, rather than the algorithms, decide the result. A concept page therefore states the
+concept once and its realizations separately (§21.4), and the study views can ask not only how to
+translate an implementation but whether it should be redesigned for the target language (§21.7).
+
+A cross-language comparison states which of three questions it asks: a **matched implementation**
+(same algorithm, layout and computational work, so the language is the only variable), an
+**idiomatic implementation** (how each language naturally expresses the contract, representation
+differences included), or a **language-specific optimization** (what one language's distinctive
+capabilities achieve). Only the first attributes a difference to the language; the others do not,
+and say so. The authoritative specification is therefore language-neutral: operations, laws and
+the choices left unspecified, with the numeric and error semantics that affect equivalence stated
+rather than inherited from whichever implementation was written first — signed overflow, unsigned
+wraparound, floating-point rounding, empty-container access, capacity exhaustion. Each language
+keeps its native test framework, but the cases, operation traces and a common result record are
+shared: concept, strategy and configuration, language, compiler and runtime, workload fingerprint,
+measurement scope, timing and variability, allocation and peak memory, and output verification.
+Managed and native allocation totals are read for what each measurement captures, and §21.5's A/A
+discipline is not weakened by the comparison.
+
+Memory is modelled the way topology is: ownership, allocation, capacity, layout, lifetime, identity
+stability, temporary state, initialization, failure and concurrency are axes where they apply, never
+mandatory parameters. An algorithm has up to three surfaces — one that owns its workspace, one that
+accepts a reusable workspace, and one bounded by caller-supplied storage — so a consumer that runs
+thousands of queries does not rebuild its frontier each time. The C# prototype cannot prove
+bare-metal compatibility, but it establishes the discipline an eventual Rust realization needs: the
+portability levels (no dynamic allocation, allocation-enabled, atomics, injected execution, hosted
+runtime) are declared rather than inferred from `no_std`.
+
+Determinism is a strategy property with four independent kinds — the result (a distance), the
+solution (which optimal path), the observable order of events, and the representation (the
+normalized internal layout) — and a scope: repeated runs, other implementations, other languages,
+bitwise. A strategy declares what it reproduces; equal-optimum implementations may legitimately
+differ in solution or trace, and a consumer that needs one states a tie-breaking rule. A declaration
+is a claim that tests and implementation constraints support, never a marker interface. Measurement
+reproducibility is a different question and stays where §21.5 puts it: the workload's specification
+and its realized fingerprint.
+
+An experiment states its strategy surface's comparison axis, the contract its arms share, the
+assumptions each makes and the dimensions it holds constant, and it reports each configuration's
+status — possible, compatible, implemented, admitted, verified, measured or excluded with its
+reason — rather than leaving excluded or unavailable configurations silently unmeasured. Where the hypothesis is not about time, it states the quality and
+resource metrics it reads — approximation error beside an exact answer, hit rate under one workload,
+state growth, solution quality — beside time and allocation. An approximate implementation is a
+library strategy under an approximation contract and is never a complete solution where the question
+requires an exact answer.
+
+Whether a component replaces its XVPE counterpart is decided under XVPE's own plan, not this
+one: its acceptance gates (semantic compatibility, resource compatibility, performance measured
+against the existing Rust implementation with the same toolchain, workload, scope and machine, and
+compatibility with real consumers, lifecycle costs included), its Rust crate organization and
+portability tiers, and the map from C# realizations to Rust ones. XVPE's existing implementations
+are the baselines of the Rust experiments. A C# timing is evidence about a design and never decides
+a Rust replacement, since the two languages can rank two designs differently.
+
+LeetCode alone cannot validate the architecture, because its problems rarely exercise ownership,
+reusable workspaces, allocation patterns or long-lived consumers. Once the port exists, the
+replacement aim adds domain-neutral workload families drawn from XVPE's real consumers: sparse sets, generational handles
+and dense iteration for an entity store; topologically scheduled evaluation with dirty propagation;
+resource-lifetime intervals for a render graph; bounded queues and work stealing for a thread pool;
+ring buffers and streaming aggregation; caches, hashing, handles and expiration for assets; spatial
+indexes for physics; and reusable search workspaces for pathfinding. They reproduce the structural
+and resource requirements without importing the engine. Concurrency becomes a family of its own —
+linearizability, memory ordering, reclamation and progress guarantees — only when it is taken up;
+until then §17.6c's machine boundary holds.
+
+The learning policy is not built here. Scheduling, mastery, assessment, exercise generation and
+visualization belong to Study Lab, the owner's study application; this repository publishes the
+concept index, reductions, specialization records, strategy roles, verification evidence and
+benchmark evidence, versioned with the repository. Its only learner state is phase 1's interim
+practice log and progress view (P1.6), which the owner chose to build here first; they move to
+Study Lab, with the study order, once the export exists. The index will also
+carry the facts those policies read: strategy-specific prerequisites with their strengths, and the
+competency evidence levels a learner record would hold. None of this opens a phase or changes
+§21.6's order. It is recorded as objectives in IMPROVEMENT-WORKLIST.md and attaches to existing
+phases — the comparison axis and assumptions to phase 5 and phase 1's roles, storage and identity to
+phases 2 and 3, determinism to every contract suite, the additional families to phase 7, and the
+language axis to the study views rather than to any phase's library code.
+
+### 21.9 Standing rules revised for the redesign
+
+The review asked for three of the older rules to be revised, because phase 2's graph contracts and
+phase 7's families cannot be built under them as written. The owner approved the revisions on
+2026-12-03. Each replaces the older wording where they disagree. The older sections keep their
+history, and each points here.
+
+- **An interface may come before its second implementation (§5 step 3).** A contract is introduced
+  when it names something the design needs to state: a refinement with laws of its own, a capability
+  an algorithm requires (§5 steps 1 and 2), or the exact layer a strategy replaces (§17.5, L6). The
+  concept index and the experiments need such contracts in order to say what relates to what. A
+  second implementation is still the usual evidence. A contract with one implementation and no law,
+  capability or strategy surface to name stays speculative cost and is still refused.
+- **Representation contracts may be shared where the laws are shared (§4, §5 step 5).** Two domains
+  share a contract when their structures satisfy the same laws at the call sites that rely on them,
+  checked against those call sites (§8). Binary child slots shared by binary trees, binary tries and
+  heap arrays are an example. What stays forbidden is the leaky common surface §5 step 5 warns
+  about: one domain's type made to implement an interface whose laws it does not keep, or an
+  interface widened until it serves no law.
+- **An index can be a node identity (§13.7, §13.9).** Once phase 2 has value-type vertices and
+  topologies that carry context, an index under a topology that carries its storage is a node
+  identity distinct from that storage. §13.9's first test then passes for the array-and-index trees:
+  the segment tree, the Fenwick tree's two implicit trees, the heap array and a parent array.
+  Re-deriving their recursions on the general engines becomes an objective (L12's Graphs and Range
+  indexes rows). The hand-written recursion stays beside it as a specialization with its own
+  record, and the A/B decides nothing about which one exists. Until phase 2 lands, §13.7's current
+  answer stands.

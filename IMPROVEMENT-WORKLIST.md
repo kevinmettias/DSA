@@ -108,7 +108,7 @@ commit beside it, as the rest of this file does.
     compiles out is DONE (`dcdfa62d`, §13.10); the range Fenwick tree is the point tree over a
     product group, its two implicit trees named as step functions (`99374aaf`, §13.13). No segment
     tree, Fenwick tree or heap gets a topology witness: their nodes are indexes (§13.9's first
-    test). Open for the owner: LC 2528, 3515 and 3943 read single points only, so a range-add,
+    test); §21.9 revises this once phase 2's value vertices exist. Open for the owner: LC 2528, 3515 and 3943 read single points only, so a range-add,
     point-query configuration would cut their queries to a quarter (a strategy change);
   - the substring indexes — DONE (`39d2a3d2`): contracts split by capability over the three
     structures, LCP queries beside the suffix array, the tree-to-array conversion, and AhoCorasick
@@ -199,7 +199,11 @@ commit beside it, as the rest of this file does.
     families. Each is specified like phase 0 before it starts.
   - Recorded, not yet specified or authorized: the families' open questions, the algebra and
     computation extensions, the testing objectives and the learning work beyond phase 1, under "L12
-    recorded objectives" below.
+    recorded objectives" below; and, recorded 2026-12-03, the repository's purpose as the C#
+    prototype for XVPE's replacement libraries, the cross-language axis, determinism and
+    reproducibility, the memory, workspace and portability axes, the comparison metadata an
+    experiment states, and the four replacement-acceptance gates (§21.8). None opens a phase or
+    changes phase 0's territory.
 
 ### Deferred loose ends
 
@@ -278,6 +282,10 @@ commit beside it, as the rest of this file does.
   LeetCode guarantees a free seat at every `reserve`, so the strategy is correct for the question.
   The gap is a missing capability, a bounded resource universe (L12's recorded objectives,
   Mechanisms), not a solution bug to patch locally.
+- **D15.** `BinaryTreeNode`'s `Left` and `Right` are public setters, so a caller can share a node or
+  make a cycle, while `BinaryTreeTopology` implements `ITreeTopology`, whose guarantee is acyclicity
+  and unique ancestry. Phase 2's explicit invariant assurance decides how the guarantee is kept: a
+  construction that ensures it, or a contract test over what each caller builds.
 
 ### Waiting on the owner
 
@@ -446,9 +454,10 @@ Rules for every item:
     - **The kinds stay separate, and no reach conceals a failure.** An invalid catalog input gets a
       promise stating the problem's constraint. A correctness defect gets a fix item of its own,
       outside P0.1's territory, with a regression test. A restricted implementation domain is
-      declared and enforced. Only a budget limit is a reach. Phase 1 makes applicability,
-      correctness, complexity, budget and verification status separate facts about a strategy
-      (§21.3, §21.5); phase 0 adds no interim framework for them.
+      declared and enforced. Only a budget limit is a reach. P1.8 gives a strategy a declared
+      domain apart from its reach, so applicability, correctness, budget and verification status
+      become separate facts about a strategy (§21.3, §21.5); phase 0 adds no interim framework for
+      them.
     - **The evidence stays in the repository.** The ledger records decisions; the measurements
       behind them go in a machine-readable file that the implementation commit adds,
       `DSAExperimentation.Benchmarks/strategy-reach.tsv` beside `baseline.tsv` (added to P0.1's
@@ -983,7 +992,7 @@ Rules for every item:
 
 ### L12 phase 1: work items (written 2026-12-02; authorized once the loop's audit of phase 0 is recorded)
 
-Seven items, in this order, a commit each, under phase 0's rules (gate, lint, commit, measure,
+Eight items, a commit each, in this order: P1.1 to P1.6, then P1.8, then P1.7, under phase 0's rules (gate, lint, commit, measure,
 scratch, stop and report). **They start only after phase 0's audit is recorded and its findings
 are reconciled with them**. Since the owner's ruling of 2026-12-03 (see "L12 continuous
 operation"), the loop's own audit pass does this rather than a separate design session; phase 0
@@ -1006,9 +1015,11 @@ the graph, DAG and tree folds, and grow family by family afterwards.
       its families (one or more of §21.4's eleven) and its variations: named static members such as
       `MonotoneBoundarySearch.ComputedFeasibility`, each a title and one line saying what changes
       from the general structure.
-    - `Relationship`: from, kind (§21.4's ten), to, evidence class (§21.4's five) and source (the
-      file, analysis or measurement it came from). An end is a concept type, a library type, or a
-      strategy (its solution type and `nameof` its method).
+    - `Relationship`: from, kind (§21.4's twelve), to, evidence class (§21.4's five) and source (the
+      file, analysis or measurement it came from). An end is a concept type, a library type, a
+      strategy (its solution type and `nameof` its method), a question (its solution type) or a
+      Domain model, so that problem-to-problem relationships and Domain reductions (§21.4) have
+      ends.
     - Potential applicability is a Proposed relationship and is never stored as `uses` or
       `implements`.
   - Territory: the two new projects; `DSA.slnx`; one `InternalsVisibleTo` line in each of the
@@ -1050,6 +1061,8 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     - spot checks hold, as tests: Koko Eating Bananas' strategies use `MonotonePredicateSearch`, and
       LC 104's composed strategy uses `TreeFold`;
     - the freshness test passes;
+    - every row names its ends by stable identities (a type's full name; a strategy as its type and
+      method), which the later versioned export keys on;
     - gate PASS; lint clean.
   - Must not:
     - edit `Generated/` by hand;
@@ -1063,8 +1076,9 @@ the graph, DAG and tree folds, and grow family by family afterwards.
   - Change:
     - Curated relationships in `DSAExperimentation.Learning/Relationships/<Family>.cs`, every end
       named with `typeof` or `nameof`: refines, composes, represents, reduces to (a strategy to a
-      concept, with the variation it takes), requires, eliminates, alternative to, and Proposed
-      potential applicability.
+      concept, with the variation it takes), requires (also from a strategy, naming the concepts it
+      needs beyond the one it reduces to), eliminates, alternative to, equivalent to, dual of, and
+      Proposed potential applicability.
     - Strategy roles (§21.3) as a flags attribute in `DSAExperimentation.LeetCode`
       (`[StrategyRoles(StrategyRole.Reference | StrategyRole.Interview)]`) on the strategies of the
       slice problems.
@@ -1085,8 +1099,7 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     - gate PASS; lint clean.
   - Must not:
     - curate outside the slices;
-    - assign `Restricted`, which changes what the harness runs and waits on the owner's rulings on
-      P0.1's defects;
+    - assign `Restricted`, which P1.8 does once strategies have declared domains;
     - derive a role from a name;
     - state a Proposed relationship as `uses` or `implements`.
   - Proof: a `reduces to` naming another concept's variation must fail the test.
@@ -1096,8 +1109,8 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     side (with `typeof`), and the evidence (a contract test class or benchmark class, with
     `typeof`). Its prose sits in the `to` concept's `.md`, under a heading per record such as
     "Specialization: DAG fold to tree fold": the guarantee added, the state and operations removed,
-    the proof obligation, what fails when the guarantee is false, and the complexity changed
-    (§21.4). A test pairs every record with its heading, both ways. Applicable problems are not
+    the proof obligation, what fails when the guarantee is false, the complexity changed, the kind
+    of specialization, how each property is realized, and the abstractions eliminated (§21.4). A test pairs every record with its heading, both ways. Applicable problems are not
     written down: they are derived, as the problems whose strategies use the `to` side. Records for
     the folds cover graph fold to DAG fold (acyclicity: removes cycle detection and the visiting
     state), DAG fold to tree fold (unique ancestry: removes the memo), and tree fold to binary-tree
@@ -1123,7 +1136,8 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     §21.4's authored sections from the concept's `.md`, then the generated ones: related concepts by
     relationship and evidence class, specialization records, implementations, experiments (with
     their Measured rows), and problem applications grouped by variation. Each application lists
-    its strategies with their roles and their verdict counts (P0.3). It also writes
+    its strategies with their roles and their verdict counts (P0.3), the problem's constraints and
+    its complexity under them, and each strategy's further required concepts (P1.3). It also writes
     `Generated/README.md`: the eleven families, each listing its concepts (a concept may appear
     under several). An authored section not yet written shows as "not written yet" rather than
     failing. The authored sections for the slice concepts are written in this item. Each claim must
@@ -1153,6 +1167,9 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     The log itself is kept by hand by the owner, one row per attempt: date, problem, minutes to name
     the model, the model named, whether it was right, whether the problem was solved unaided,
     minutes to solve, and the invariant stated. The item adds the log with its header row only.
+    The log and the progress page are interim (owner, 2026-12-03): they move to Study Lab, with the
+    study order, once the concept index's export exists (§21.8), so nothing else in DSA reads the
+    log.
   - Territory: `DSAExperimentation.Learning/**`, `DSAExperimentation.Learning.Tests/**`, this item.
   - Done when:
     - the views exist for the two slices;
@@ -1164,6 +1181,33 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     - generate or edit the owner's log;
     - rank or measure progress by problem count.
   - Proof: putting a concept's name on one blind entry must fail the test.
+
+- **P1.8 Strategy domains (specified by the loop before it starts; it runs after P1.6 and before
+  P1.7).**
+  - Why: phase 0 kept each restricted implementation's refusals under a reach, because no
+    applicability verdict existed (loop decision of 2026-12-03 on W2's and W5's bounds). §21.5 makes
+    applicability a fact apart from budget. The ruling the owner approved on 2026-12-03 needs an item
+    that carries it: a restricted strategy's domain lies inside the problem's (D_strategy ⊆
+    D_problem), and the strategy is never silently presented as a full solution.
+  - What its specification must require:
+    - a strategy declares its domain as a checked predicate over a case, beside the question's
+      promise, which states the problem's own constraint;
+    - the catalog run reports a case outside a strategy's domain as not applicable, with the declared
+      reason, which is a verdict of its own beside P0.3's and is neither a reach's skip nor a failure;
+    - differential checks and comparisons treat such a case as ineligible for that strategy;
+    - the strategy carries the `Restricted` role, which P1.3's ban allows for exactly these
+      strategies;
+    - the reaches P0.1-W6 kept for W2's 63-element mask bound and W5's digit and cell bounds become
+      domains, and those reaches are removed;
+    - the concept pages show each restricted strategy's domain.
+  - Must not:
+    - change a problem's semantics or a recorded output;
+    - declare a domain to hide a defect (a wrong answer inside the problem's constraints stays a
+      defect, §21.5);
+    - state a domain wider than the strategy's code guarantees.
+  - Territory, done when and proof: written by the specifying pass in phase 0's format. The proof
+    must show that removing a declared domain makes the strategy's own run fail on the cases it
+    refused.
 
 - **P1.7 Vertical-slice verification.**
   - Change: no new mechanism. A test walks both slices in both directions:
@@ -1201,6 +1245,9 @@ phase 0's format. Each pass commits and leaves the tree clean.
 - Phases proceed in §21.6's order, each opened by the loop's audit of the one before.
 - The owner reviews periodically and stops the loop with its STOP file.
 - Pushing stays the owner's: the loop's processes run with the push URL disabled.
+- The port-dependent objectives (§21.8's order: cross-language work, language realizations,
+  XVPE-derived workloads and baselines) wait for the owner's hand port to Rust. The loop neither
+  specifies nor implements them; the C# reference objectives are ordinary work.
 - Testing and measurement, owner 2026-12-03: tests run for correctness as items go, scoped to what
   a change touches, and every landing is gated in full. Benchmarks come at each phase's end, in one
   measurement pass, never as intermediate measurements while refactoring.
@@ -1293,24 +1340,100 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 
 Recorded so that none is lost under phase 7's "the families". Each is specified like phase 0, with
 the owner's go-ahead, before it starts. They come from the reviews of 2026-12-02 and the design
-discussion behind §21.
+discussion behind §21, and from the review's final clarification of the repository's purpose,
+recorded here on 2026-12-03 (§21.8).
 
 | Family | Open questions |
 | --- | --- |
-| Graphs | Orthogonal topology guarantees, context-bearing witnesses, value vertices, identity, and explicit invariant assurance (phase 2); taking `Engines` out of `Graph/Engines/Dags/Trees`, a small rename the review accepted |
+| Graphs | Orthogonal topology guarantees, context-bearing witnesses, value vertices, and explicit invariant assurance (phase 2); identity kept apart from representation, since an integer vertex id does not imply a dense vertex universe and an algorithm indexing arrays by id needs a stronger guarantee than one using an associative map; read-only and mutable capabilities separated, incoming-edge access optional, vertex enumeration (a universe) a capability of its own rather than implied by successor access, and indexed identity a stronger guarantee than an associative map; a minimal successor capability beside the richer topology, so a consumer needing only successors does not inherit edges and weights; taking `Engines` out of `Graph/Engines/Dags/Trees`, a small rename the review accepted |
 | Sequences | Read and write refinement, cursor access, endpoint capabilities |
 | Linked structures | Forward, reverse, cyclic and augmented relation views |
-| Heaps | d-ary topology, storage alternatives, ordering and sifting |
+| Heaps | A priority queue as the abstract type, the heap as one of its implementations: d-ary topology, storage alternatives, ordering and sifting, priority direction stated before two implementations count as equivalent, handles and indexed access, mergeable configurations, and the hierarchical capability contracts it refines; handle-based decrease-key and duplicate insertion with stale-entry rejection are separate algorithm strategies (Dijkstra) |
 | Search trees | Rotations, AVL, red-black, treaps, augmentation and balance |
-| Tries | Child enumeration apart from sorted enumeration, compressed edges (with L5's open items), payloads |
+| Tries | Child enumeration apart from sorted enumeration, compressed edges (with L5's open items), payloads; an allocation-free `HashMap` enumeration (a snapshot of its entries), which a hashed trie needs before it can expose a tree topology |
 | Automata | Labeled transitions, failure links, suffix relations, as a refinement of graphs sharing transition stores with tries |
-| Range indexes | Algebraic requirements, interval decompositions (hierarchical, low-bit-aligned), update strategies |
+| Range indexes | Algebraic requirements, interval decompositions (hierarchical, low-bit-aligned), update strategies, and the implementation mechanisms compared independently: runtime function-pointer aggregation, statically composed monoid aggregation, dedicated sum/minimum/maximum forms and lazy-propagation configurations; available operations are not laws (a default is not necessarily the identity, subtraction does not prove the inverse or commutativity) |
+| Shortest paths | The computation as independent axes: successor relation, cost algebra, relaxation, admission and finalization, frontier (a basic priority queue with stale-entry rejection, indexed update, handle-based decrease-key, a bucket queue for bounded integer priorities, a deque for zero and one weights), distance and predecessor storage, termination and tie-breaking; predecessor edges and predecessor vertices are different semantics and never silently equivalent |
 | Disjoint sets | Parent forests, rank, size, path compression and potential augmentation |
-| Storage | Buffers, arenas, slot reuse and physical layout |
-| Computation | Folds, reductions, scans, unfolds, recurrences and fusion; product algebras without per-node allocation (D10); traversal events a strategy can promise, so an algebra needing `Exit` cannot meet breadth-first evaluation (D11); one dependency-evaluation model under folds, memoization and tabulation, keeping separate engines where evaluation differs; frontier exploration (BFS, DFS, Dijkstra, A*) and boundary search (binary search, two pointers, sliding windows) studied as families |
+| Storage | Ownership (owned, borrowed, intrusive), allocation (heap, arena, pool, caller-supplied, boundary-tag), capacity, layout, lifetime, identity stability (movable, stable index, generational), temporary state (internal allocation, reusable workspace, caller scratch), initialization and failure, beside buffers, arenas, slot reuse, slot maps and physical layout; identity strategies kept apart from representations (object reference, dense index, stable index, generational handle, external key, intrusive node); the arena refinements whose guarantees accumulate cost: plain indexed array, stable-slot arena, free-list arena, generational arena and dense generational arena |
+| Computation | Folds, reductions, scans, unfolds, recurrences and fusion; product algebras without per-node allocation (D10); traversal events a strategy can promise, so an algebra needing `Exit` cannot meet breadth-first evaluation (D11); one dependency-evaluation model under folds, memoization and tabulation, keeping separate engines where evaluation differs; bulk computation kept apart from the execution that drives it (reduction, scan, segmented scan, filter and partition consuming a join strategy; scalar, unrolled, SIMD, recursive-parallel, chunked-parallel and deterministically partitioned evaluation as alternatives); frontier exploration (BFS, DFS, Dijkstra, A*) and boundary search (binary search, two pointers, sliding windows) studied as families |
 | Domain | Semantic configurations kept apart from implementations of the same rules (§21.2); the specialization frontier for domain computation, such as winning sets evaluated from arbitrary hypergraphs through lattice lines and bitboards to a dedicated board (with L3); state-transition, constraint and symmetry capabilities at the weakest meaningful contract (successors, legal actions, terminal values; all-different, cardinality, exact cover; equivalence, canonical forms, orbits, invariants, parity) beside `IStateSpace`, `IGameGraph`, `IAlternatingGame` and the permutation groups; reductions to general problem models recorded in the index (§21.1, §21.4) |
 | Mechanisms | The most general cache, expiration and allocation (L7), policies kept apart from implementations (§21.2). Caches by eviction, capacity, admission, expiration and access tracking, the specialized linked LRU and bucketed LFU kept beside any policy-composed form and never reduced to comparators over one priority queue. A deadline-management family (arbitrary deadlines on a heap; a fixed lifetime with monotonic time on a FIFO queue, as `ExpiringSet` does; buckets for a bounded horizon) under expiring sets and maps, TTL caches, sliding-window counters, leases and rate limiters. Resource allocation by universe (bounded or growable), identity, selection, availability representation and allocation unit, contiguous allocation a stronger contract (D12-D14). Time, randomness and events stay injected (§17.6c) |
 | Algebra | Semigroups, commutative monoids, semirings (one path recurrence for shortest, longest, counting, reachability and bottleneck paths), monoid actions (lazy propagation), semilattices and partial orders |
+| Ordering | Shared ordering primitives (partial, total and strict orders; reverse, lexicographic and composite orders) used by `IHeapOrder`, the window orders and the search trees' comparers, each family keeping its own laws |
+| Cross-family techniques | Augmentation (search-tree sizes, trie counts, prefix aggregates, union-find potentials), arity (d-ary trees, heaps and tries) and balance transformations (split, merge, rebuild), each studied once across the families that use it; study views by property and by strategy as well as by concept |
+| Computation patterns | Partition, merge, relaxation and fixed-point iteration; hylomorphisms for divide and conquer, and when paramorphisms earn a place; a functional core over imperative execution, with backtracking's Unchoose(Choose(s, c), c) = s as a contract law; online algorithms (competitive ratio) as the theory under Mechanisms |
+| Algorithms | The computational families the corpus does not yet use: network flow (Edmonds–Karp, Dinic, push–relabel, minimum-cost), matching (stable, Hungarian, online), optimization (knapsack, vertex cover, set cover, bin packing), scheduling, sequence alignment (Needleman–Wunsch, Hirschberg, matrix-chain order), online algorithms (paging, list update, ski rental, k-server), streaming, selection and the sorting family, transitive closure and reduction, bidirectional search, Dial's, Johnson's, Yen's and Borůvka. Each is stated in the library's own formulation; XVPE's implementations are a reference and a baseline, not a template (§21.8) |
+| Other collections | Sparse sets, skip lists and ordered maps, CSR and dense graph representations, sparse tables, interval trees and maps, bitsets and packed arrays, persistent collections, radix and wavelet trees, spatial trees, probabilistic structures and boundary-tag allocation; concurrent collections stay deferred behind §17.6c's machine boundary and are a family of their own when taken up (linearizability, memory ordering, reclamation, progress), never another sequential representation |
+| Maps | A map as the abstract data type, with ordering, persistence, iteration guarantees and complexity as independent refinements: hash-based (chaining, open addressing, Robin Hood), ordered (balanced search tree, skip list), direct-address and persistent (HAMT). The shared contract excludes what only some implementations provide, and an experiment tests the common contract first and measures each distinguishing capability separately |
+| Portability | The levels an eventual Rust realization declares rather than infers: core-only (no dynamic allocation; fixed or caller-supplied storage), allocation-enabled, atomic, injected execution and hosted runtime, composable rather than hierarchical (§21.8) |
+
+**Purpose and the cross-language axis** (recorded 2026-12-03; §21.8). The repository is the C#
+prototype of the foundation libraries that replace XVPE's algorithm and collection crates. XVPE is
+a consumer and a source of production requirements, and its crate boundaries are not preserved by
+default. The computational model is language-neutral, C# its first realization, Rust the first
+systems one, C and C++ later, and language is an experiment's axis: one concept may be realized
+differently per language, and equivalent workloads show which patterns suit which language. A
+comparison states which question it asks — matched (the language is the only variable), idiomatic
+(representation differences included) or language-specific optimization — and only the first
+attributes a difference to the language. The concept index states each concept once and its
+realizations separately.
+
+**Cross-language experiments.** The authoritative specification is language-neutral: operations,
+laws and the choices left unspecified, with the numeric and error semantics stated rather than
+inherited from the first implementation (signed overflow, unsigned wraparound, floating-point
+rounding, empty-container access, capacity exhaustion). Each language keeps its native test
+framework; cases, operation traces and a common result record are shared: concept, strategy and
+configuration, language, compiler and runtime, workload fingerprint, measurement scope, timing and
+variability, allocation and peak memory, output verification. Managed and native allocation totals
+are read for what each measurement captures, and §21.5's A/A discipline still applies.
+
+**Determinism and reproducibility.** A strategy declares four kinds of determinism (result,
+solution, observable event order and representation) and the scope it claims: repeated runs, other
+implementations, other languages, bitwise. Equal-optimum implementations may differ in solution or
+trace; a consumer that needs one states a tie-breaking rule. A declaration is supported by tests and
+implementation constraints and is never a marker interface. This is separate from measurement
+reproducibility, which stays with the workload's specification and realized fingerprint (§21.5).
+
+**Algorithm surfaces and experiment declarations.** A strategy surface states its comparison axis,
+the contract its arms share, the assumptions it makes and the dimensions its experiments hold
+constant. An experiment reports each configuration's status — possible, compatible, implemented,
+admitted, verified, measured, or excluded with its reason — rather than leaving excluded or
+unavailable configurations silently unmeasured (phase 5). Where its
+hypothesis is not about time, it states the quality and resource metrics it reads, beside time and
+allocation (phase 5; phase 1's strategy roles carry only what the index needs).
+
+**Replacement acceptance is XVPE's plan** (§21.8): the four gates, the Rust crate organization,
+the portability tiers and the C#-to-Rust map. DSA records only that XVPE's implementations are the
+Rust baselines and that a C# timing never decides a replacement.
+
+C# reference objectives (§21.9). The C# library is the reference where the design reasoning happens,
+developed fully before the owner's Rust port (owner, 2026-12-03). These belong to the C# track and
+are specified like any other objective:
+
+- declared nonfunctional properties per strategy: determinism (which of §21.9's kinds), ordering and
+  ties, allocation and workspace, failure, mutation, and identity stability. Each is declared in
+  phase 5's model and checked by a test;
+- the contracts' numeric and error semantics stated in language-neutral terms (overflow, empty input,
+  exhaustion), building on D12 and D13, so the port has a specification rather than C# behaviour to
+  imitate;
+- concept pages and contracts written so a port can follow them without the C# generics (§21.7);
+- the physical and resource model in the Storage row, and identity apart from location, which matter
+  most for a systems port.
+
+Port-dependent objectives (§21.9). These wait for the owner's manual, XVPE-based Rust port of the C#
+reference. The loop neither specifies nor implements them, and the owner opens them once the port
+exists:
+
+- language realizations in the concept index: each concept's implementations per language, with
+  their provenance (§21.3);
+- correctness cases and operation traces shared across languages, and measurement records naming
+  their language and compiler, with steady state told apart from startup and JIT time;
+- matched, idiomatic and language-specific comparisons, and a specialization frontier per language;
+- synthetic workloads derived from XVPE's engine workloads, including a dependency-evaluation slice
+  with dirty and incremental evaluation;
+- XVPE's existing implementations as the baselines of the Rust experiments. The replacement gates,
+  crate organization, portability tiers and the C#-to-Rust realization map are XVPE's own plan.
 
 Testing objectives:
 
@@ -1321,10 +1444,49 @@ Testing objectives:
   complete trees only.
 - Law and metamorphic tests in every contract suite (§21.5), and statistical tests for randomized
   strategies.
+- Domain correctness in its own forms: a rule system tested on legal and illegal transitions, a
+  reduction tested for preserving valid solutions, and equivalent domain representations held to
+  agree.
+- Layered testing: an algorithm's contract suite runs across every representation it supports, and a
+  component passes its own contract suite before it takes part in composed algorithms.
+- Curated, generated and adversarial cases run through the existing catalog runner, as identifiable
+  strategy and case rows, rather than through a new system.
 - Mechanisms tested against models: an independently written reference model (a list-backed LRU,
   say) replays the same generated operation sequence as each implementation and is compared after
   every operation. Their benchmarks measure hit rate, latency distribution, maintenance cost and
   state growth beside time and bytes, since a faster cache can implement a worse policy.
+- Quality and resource metrics where the hypothesis needs them: approximation error beside an exact
+  answer, cache hit rate under one workload, state growth, solution quality. An approximate
+  implementation is a library strategy under an approximation contract and never a complete solution
+  where the question requires an exact answer (§21.8).
+- After the owner's port (§21.8's order), engine-oriented workload families from XVPE's consumers, reproduced domain-neutrally without
+  importing the engine: sparse sets, generational handles and dense iteration (an entity store);
+  topologically scheduled evaluation with dirty propagation; resource-lifetime intervals (a render
+  graph); bounded queues and work stealing (a thread pool); ring buffers and streaming aggregation;
+  caches, hashing, handles and expiration (assets); spatial indexes (physics); reusable search
+  workspaces (pathfinding). They expose ownership, workspace and allocation requirements that the
+  LeetCode corpus does not.
+
+Phase notes, for the passes that specify phases 2 to 5:
+
+- phase 2 names the graph capabilities in the Graphs row, binary child slots first, since phase 3's
+  binary-tree experiments depend on them;
+- phase 4 builds each representation from one catalog case through an adapter outside the timed code
+  (§21.2), and its done-when includes admitting a new representation by registering it, with no
+  other test or benchmark edited;
+- phase 5 unifies strategy discovery: `CatalogStrategy` (reflection) and the benchmark generator
+  (Roslyn) infer the same strategies twice today, and one model should generate both the correctness
+  and the benchmark entry points. Its done-when repeats phase 4's registration test.
+
+Recorded exclusions. The review's rounds of 2026-12-02 proposed these, and the owner dropped them.
+They are not proposed again without a new reason:
+
+- the five-part mechanism model M = (S, E, T, P, O);
+- about a dozen further mechanism families beyond cache, expiration and allocation;
+- the table of Domain dimensions;
+- the four levels of extraction.
+
+The top-level layer folders and the wholesale reorganization stay rejected by §21.1 and §21.6.
 
 Investigation candidates, recorded and not approved. Each is extracted only if it proves meaningful
 on its own (§21.1), never to shorten a solution, and each problem keeps its formulation:
@@ -1354,7 +1516,29 @@ Learning work beyond phase 1:
 - execution traces that show an algorithmic invariant holding step by step;
 - P0.1's findings as study material, kept rather than lost once fixed: representation limits (the
   32-bit mask, the `long` parse), correctness (Cat and Mouse II's recursions on a cyclic game graph
-  against retrograde analysis), applicability and feasibility, which are four separate dimensions.
+  against retrograde analysis), applicability and feasibility, which are four separate dimensions,
+  each kept as a diagnostic scenario with its source snapshot, failing input and resolution;
+- provenance (§21.3) across the corpus;
+- strategy metadata for study: primary and supporting concepts, educational roles (canonical,
+  breadth, outlier, composite), interview relevance, novelty, and a variation signature in several
+  parts (reduction, algorithm, composition, implementation, language);
+- the evidence files (`baseline.tsv`, `strategy-reach.tsv`, the generated relationships) as artifacts
+  a consumer can import, with their format stated;
+- a primitive vocabulary discovered from the work, as the families are curated.
+- the readiness facts the index carries: strategy-specific prerequisites with their strengths
+  (conceptual, implementation, composition, optimization, enrichment) and the competency evidence
+  levels (understood, implemented, validated, composed, specialized, mastered). The index states
+  them; Study Lab owns the policy over them and stores the learner record;
+- the research corpus kept larger than the curriculum: every covered problem and alternative stays
+  in the index as evidence of the architecture's breadth, while the curriculum is a selected set of
+  strategies by marginal learning value, with unseen problems reserved for transfer exercises;
+- what the index publishes to Study Lab (the owner's study application) and other consumers,
+  versioned with the repository: concept
+  identities, relationships, reductions, specialization records, strategy roles, verification and
+  benchmark evidence, and language realizations. Study Lab owns competency identities,
+  prerequisite policy, activities, assessment and adaptation; executable visualization,
+  constraint-perturbation exercises and debugging scenarios built from the repository's real defects
+  consume the index and live outside this repository.
 
 ---
 
