@@ -837,7 +837,7 @@ Rules for every item:
   a measurement, which the owner's ruling of 2026-12-03 places in the phase's measurement pass. Its
   scope is carried unchanged by the three parts below, in this order, a commit each.
 
-- **P0.6-W1 The report's A/A judgment and environment block.**
+- **P0.6-W1 The report's A/A judgment and environment block — DONE (2026-12-03).**
   - Change: `bdn-ab report` (`~/.claude/tools/bdn-ab`, Go) takes an A/A run (`-aa <dir>`) and marks
     a row **inconclusive** when its change lies within the A/A's change for the same class,
     parameters and arm. An arm the A/A did not measure is judged against that class's widest A/A
@@ -1182,6 +1182,17 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `[GlobalSetup]` rather than stating the kept-case rule a second time beside the generator's.
 - 2026-12-03 — P0.6's parts are named `-W1` to `-W3` after P0.1's work items' convention, so the
   loop's brief lists each part as a row with its own claim.
+- 2026-12-03 — P0.6-W1's judgment compares magnitudes and counts equality as inconclusive
+  (`|row| <= |A/A|`): the A/A measures how far identical code reads apart in either direction, so a
+  row inside that width has not cleared the noise whatever its sign. An `-aa` path with no logs is a
+  usage error rather than an A/A that measured nothing, so no row is silently unjudged. A `Scope`
+  column is kept out of the parameter-set key wherever the log places it, since it is the arm's
+  scope rather than a parameter, and BenchmarkDotNet's `within error` marker stays beside the
+  judgment.
+- 2026-12-03 — P0.6-W1's "committed beside its source" is met in `~/.claude/tools/bdn-ab`, where
+  the source, tests, README and rebuilt `bdn-ab.exe` sit: the personal tool library is not a git
+  repository, so this ledger's commit records the item rather than vendoring the owner's tool into
+  DSA, which would duplicate the library and strand it in a project folder.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
