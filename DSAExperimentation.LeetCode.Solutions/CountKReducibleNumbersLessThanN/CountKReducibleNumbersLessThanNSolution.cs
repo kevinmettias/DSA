@@ -11,14 +11,22 @@ namespace DSAExperimentation.LeetCode.Solutions.CountKReducibleNumbersLessThanN;
 [LeetCodeQuestion("count-k-reducible-numbers-less-than-n", LeetCodeAnswerOrder.AsWritten, Reach = typeof(CountKReducibleNumbersLessThanNReach))]
 internal static class CountKReducibleNumbersLessThanNSolution
 {
+    // The brute force's declared domain: a string of at most 63 digits, since a
+    // 64-digit one has no leading zero and so is at least 2^63, past a long's
+    // non-negative magnitude.
+    private const int LargestRepresentableBinaryLength = 63;
+
     // Textbook baseline: parse n and simulate the popcount chain for every x in
     // [1, n), counting how many settle to 1 within maxSteps steps. Correct, but
     // the range [1, n) is itself exponential in binaryDigits.Length (n can be an
     // 800-bit number), so this only ever runs on small binaryDigits - the arm the
-    // combinatorial strategy below has to beat.
+    // combinatorial strategy below has to beat. That is its budget; its declared
+    // domain is narrower still: a binary string of at most 63 digits, the largest
+    // non-negative value a long holds (ParseBinaryDigits enforces it). Past the
+    // domain it refuses rather than count a wrapped or negative n.
     public static int CountKReducibleNumbersByBruteForce(string binaryDigits, int maxSteps)
     {
-        var n = Convert.ToInt64(binaryDigits, 2);
+        var n = ParseBinaryDigits(binaryDigits);
         var count = 0L;
 
         for (var x = 1L; x < n; x++)
@@ -43,6 +51,23 @@ internal static class CountKReducibleNumbersLessThanNSolution
         }
 
         return steps;
+    }
+
+    // The brute force's declared domain, enforced: the statement writes n without
+    // leading zeros, so a 64-character string is at least 2^63 and Convert.ToInt64
+    // reads it as a negative number, while a longer one overflows it. 63 digits stay
+    // within long.MaxValue, and past them the strategy refuses.
+    internal static long ParseBinaryDigits(string binaryDigits)
+    {
+        if (binaryDigits.Length > LargestRepresentableBinaryLength)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(binaryDigits),
+                binaryDigits.Length,
+                "The brute force's 64-bit value reaches 63 binary digits at most.");
+        }
+
+        return Convert.ToInt64(binaryDigits, 2);
     }
 
     // Every x < n with the same popcount c takes the same number of operations

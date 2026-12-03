@@ -50,6 +50,37 @@ public sealed partial class RectangleOverlapSolutionTests
         Assert.Equal(example.Expected, actual);
     }
 
+    // P0.1-W5's declared domain: the scan refuses a box whose cell count does not
+    // fit an int rather than index a wrapped grid. The boundary is tested on the
+    // count itself, because a box of int.MaxValue cells cannot be allocated.
+    public static TheoryData<long, long> RefusedBoxes =>
+        new()
+        {
+            { (long)int.MaxValue + 1, 1 },
+            { 2_000_000_000, 2_000_000_000 },
+            { 0, 1 },
+            { -1, 1 },
+        };
+
+    [Fact]
+    public void CellCount_BoxAtTheDomain_ReturnsEveryCell() =>
+        Assert.Equal(int.MaxValue, RectangleOverlapSolution.CellCount(int.MaxValue, 1));
+
+    [Theory]
+    [MemberData(nameof(RefusedBoxes))]
+    public void CellCount_BoxPastTheDomain_Refuses(long boxWidth, long boxHeight) =>
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => RectangleOverlapSolution.CellCount(boxWidth, boxHeight));
+
+    // The probe's case 35: a box of 2 * 10^9 by 2 * 10^9 cells, whose count wrapped
+    // an int and threw OverflowException before the domain was enforced.
+    [Fact]
+    public void IsOverlappingByUnitGridIntersectionScan_BoxPastTheDomain_Refuses() =>
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => RectangleOverlapSolution.IsOverlappingByUnitGridIntersectionScan(
+                [-1_000_000_000, -1_000_000_000, 1_000_000_000, 1_000_000_000],
+                [0, 0, 1, 1]));
+
     // One LeetCode example: the two rectangles and whether they overlap with a
     // positive area. The expected value is named at every construction site, so a row
     // reads as the case it is rather than as a bare `true` whose meaning is its

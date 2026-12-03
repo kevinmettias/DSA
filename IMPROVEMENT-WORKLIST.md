@@ -586,15 +586,26 @@ Rules for every item:
       and 124, and Fresh Donuts' `MaxHappyGroupsByAllPermutations` on case 56. Each may be a defect,
       an invalid input or an inconsistent recorded answer. Establish which with independent
       evidence, and report before any fix.
-    - **P0.1-W5, restricted implementation domains.** Rectangle Overlap's unit-grid scan overflows
-      on valid coordinates up to 10^9. Count K-Reducible Numbers' brute force throws on 19 strings
-      past 63 bits and silently reads 7 as negative numbers.
+    - **P0.1-W5, restricted implementation domains — DONE** (the commit that declares both
+      strategies' supported domains and refuses outside them; its hash is in the implementation
+      report). Rectangle Overlap's unit-grid scan overflows on valid coordinates up to 10^9. Count
+      K-Reducible Numbers' brute force throws on 19 strings past 63 bits and silently reads 7 as
+      negative numbers.
       - Each declares its supported domain and enforces it with an explicit refusal, never a wrong
         answer.
       - Each keeps a budget reach of its own, recorded separately, since its 63-bit or large
         coordinate cases also run past budget.
       - Both strategies stay, as restricted-domain experiments with educational value. The unit-grid
         scan, interval intersection and direct coordinate comparison show a progression.
+      - Outcome: RectangleOverlapSolution's unit-grid scan declares a bounding box with positive
+        sides and at most int.MaxValue unit cells, the largest grid an int index and a bool[] can
+        address; `CellCount` refuses the rest with ArgumentOutOfRangeException, so case 35's
+        2 * 10^9-by-2 * 10^9 box, which threw OverflowException, now refuses by name rather than
+        indexing a wrapped grid. CountKReducibleNumbersLessThanNSolution's brute force declares at
+        most 63 binary digits, the largest non-negative value a long holds; `ParseBinaryDigits`
+        refuses longer strings, so the 7 64-digit cases that read as negative n and returned 0 and
+        the 19 longer ones that threw OverflowException all refuse now. The 9,000,000-cell and
+        length-8 bounds stay as the separate budget reaches. Both strategies stay.
     - **P0.1-W6, P0.1 itself.** Once W1 to W5 are resolved, remeasure the affected strategies, then
       apply the saved draft, the migration, the evidence file and the comparison limits for the 14
       questions.

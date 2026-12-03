@@ -3757,8 +3757,9 @@ in under 250 ms each, and 509 more:
   and reading inputs spread over records, timed them (2026-11-05): no case is beyond them, only their
   sum. Rectangle Area reaches boxes of 4,000,000 cells (70 of 76 cases; the next three add 522 ms),
   Circle and Rectangle Overlapping rectangles of 36,000,000 (111 of 114), and Rectangle Overlap boxes of
-  9,000,000 (93 of 99; past them, sides of up to 2 * 10^9 make a grid too large to allocate or to index
-  with an int). Rectangle Overlap also promises rectangles of non-zero area, which one generated case
+  9,000,000 (93 of 99; that bound is the budget, and the scan's separate declared domain is a box of at
+  most int.MaxValue unit cells, past which it refuses rather than index a wrapped grid, P0.1-W5).
+  Rectangle Overlap also promises rectangles of non-zero area, which one generated case
   breaks with a rectangle of no width, where its grid arm finds no overlap and the closed form one.
 - Check If There Is a Valid Parentheses String Path, once it took LeetCode's `char[][]` beside its own
   `char[,]` (§17.4) and promised a rectangle of parentheses: 15 generated grids have rows of different
