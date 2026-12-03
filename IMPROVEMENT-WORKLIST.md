@@ -2374,6 +2374,17 @@ recommendation. The loop works on other items meanwhile.
   checked builder plus an unsafe-by-omission read-only root type. Recommendation: (a) now — phase 2
   proceeds on it — and (b) when phase 7's search-tree family redesigns the node, where the rewriters
   are already being reworked.
+- **P1.1's relationship vocabulary: ratify the §21.4 amendment, or revert it?** What: P1.1 added
+  `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a definition of each, and
+  its model also carries question and Domain-model ends beyond the item's three. Why: §21.4 was an
+  owner-approved list, so widening it is not an implementation decision; the commit records the
+  amendment and the model, but no loop decision says why the vocabulary grew, and the item named the
+  ten kinds and three ends. Options: (a) ratify the amendment — twelve kinds and five ends, with
+  P1.2-P1.4 free to use them; (b) revert §21.4 and the model to the ten and three, adding a kind or
+  an end only when an item's relationships need it. Recommendation: (a) now — the two kinds are the
+  review's equivalence and duality, defined and tested, so ratifying keeps the section and the model
+  consistent; the five ends are the part to watch, since P1.2 or P1.3 should use a question or
+  Domain end only where its item records the relationship that needs it.
 
 ### L12 loop decisions
 
