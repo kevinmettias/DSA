@@ -2496,6 +2496,24 @@ counts, drawn value ranges, and guarantees such as "the answer fits in a 32-bit 
 that one, both arms overflow to the same wrong number and still agree. A fast arm that cannot
 show its growth inside the bound stops there anyway; its class comment says so.
 
+**What a benchmark times.** Every arm states its scope (§21.5), and the Scope column prints it
+beside the time: which of preparation (building the strategy's own structures from its inputs),
+validation (which a benchmark never times), execution, and output (writing the answer in the form
+the arm returns) its timed region includes. `BenchmarkScope` is the vocabulary, and
+`[BenchmarkScope]` states it on an arm. Every generated catalog arm states preparation, execution
+and output: it calls the strategy with LeetCode's inputs read in `[GlobalSetup]`, and the strategy
+builds its structures inside the call. The strategy-swap suites state theirs by hand, because their
+arms reach the library through fixtures and generic strategy helpers that a reader of the arm cannot
+follow. Every other arm is placed at build time by `BenchmarkScopeGenerator` from what its body
+calls - its syntax, never a name: a call to a solution-tier strategy whose parameters are
+LeetCode's own inputs includes preparation; a call or replay over structures `[GlobalSetup]` built
+does not; a repository structure constructed in the timed region adds preparation, as the factory
+of a design problem's replay does. A helper of the class is read with the arguments the arm passes
+it. An arm whose calls do not settle its scope is not placed and states its own scope instead, and
+`BenchmarkScopeTests` fails on any arm neither stated nor placed. An arm measured at several
+parameter values states the union of their scopes, so a construction timed at one value is
+reported. Notation parsing, input conversion and workload generation stay outside every scope.
+
 ### 17.8 Every arm returns the whole answer
 
 An arm returns LeetCode's whole answer, never a proxy for it. A proxy — `nums[0]` after an in-place
@@ -3368,7 +3386,9 @@ run of that category times both, and `--filter '*CatalogBenchmarks*'` selects th
   names in `CatalogComparisons.cs`, by `nameof`, so it belongs to the comparison rather than to
   declaration order, and swapping two strategies leaves every ratio in place (§17.5, §21.5). A
   comparison of two or more arms with no entry, an entry naming no arm, or two entries for one
-  solution fails the build with `DSACAT002` beside `DSACAT001`.
+  solution fails the build with `DSACAT002` beside `DSACAT001`. Each arm states its own scope -
+  preparation, execution and output - because no generator sees another's output, and the build-time
+  classifier over hand-written arms never sees the class (§17.7).
 - `[GlobalSetup]` reads the cases into typed column arrays through the harness library's
   `CatalogColumns`. That conversion out of LeetCode's notation is paid once, never inside the timed
   loop. `NotationReader` holds the rules: scalars (a `uint` too, from a non-negative integer, as

@@ -53,6 +53,7 @@ public class SubstringIndexBenchmarks
         _suffixAutomaton = new SuffixAutomatonStructure(_text);
     }
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public long SortedSuffixArray() => Query switch
     {
@@ -64,6 +65,7 @@ public class SubstringIndexBenchmarks
         _ => Unsupported(),
     };
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public long CompressedSuffixTree() => Query switch
     {
@@ -74,6 +76,7 @@ public class SubstringIndexBenchmarks
         _ => Unsupported(),
     };
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public long MinimalSuffixAutomaton() => Query switch
     {

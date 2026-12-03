@@ -23,9 +23,11 @@ public class BalancedTreeFoldBenchmarks
     [GlobalSetup]
     public void Setup() => _root = BinaryTrees.Balanced(NodeCount);
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public int Recursive() => TreeFoldBenchmarkFixtures.Fold<RecursiveFoldEvaluation<BinaryTreeNode<int>>>(_root);
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int Iterative() => TreeFoldBenchmarkFixtures.Fold<IterativeFoldEvaluation<BinaryTreeNode<int>>>(_root);
 }

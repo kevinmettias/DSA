@@ -31,7 +31,6 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
     private const string CaseList = "global::System.Collections.Generic.IReadOnlyList<global::DSAExperimentation.LeetCode.Catalog.LeetCodeCase>";
     private const string BaselineMark = "(Baseline = true)";
     private const string ArgumentSeparator = ", ";
-    private const string NewLine = "\n";
     private const string ArrayClose = "]";
     private const char ArrayOpen = '[';
     private const string WindowsNewLine = "\r\n";
@@ -44,7 +43,7 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
 
     // A template's lines end as this file's do, which a Windows checkout makes \r\n; the class is written
     // with \n throughout either way.
-    public string Write() => ClassSource().Replace(WindowsNewLine, NewLine);
+    public string Write() => ClassSource().Replace(WindowsNewLine, GeneratorText.NewLine);
 
     private string ClassSource() =>
         $$"""
@@ -83,7 +82,7 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
             return string.Empty;
         }
 
-        return $"[global::BenchmarkDotNet.Attributes.InvocationCount({className}.CopiesPerIteration, 1)]{NewLine}";
+        return $"[global::BenchmarkDotNet.Attributes.InvocationCount({className}.CopiesPerIteration, 1)]{GeneratorText.NewLine}";
     }
 
     private string CopyCountField()
@@ -93,7 +92,7 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
             return string.Empty;
         }
 
-        return $"    internal const int CopiesPerIteration = {CopiesPerIteration};{NewLine}{NewLine}";
+        return $"    internal const int CopiesPerIteration = {CopiesPerIteration};{GeneratorText.NewLine}{GeneratorText.NewLine}";
     }
 
     // Each copying arm's [IterationSetup]; nothing for a class that copies no inputs.
@@ -128,6 +127,7 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
     private string ArmOf(StrategyShape arm) =>
         $$"""
 
+            {{GeneratorText.ScopeMark}}
             [global::BenchmarkDotNet.Attributes.Benchmark{{BaselineMarkOf(arm)}}]
             public {{arm.AnswerType}}[] {{arm.Name}}()
             {
@@ -176,7 +176,7 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
 
         if (arm.Source == AnswerSource.FirstInput)
         {
-            return $"            {call};{NewLine}            answers[index] = input0[index];";
+            return $"            {call};{GeneratorText.NewLine}            answers[index] = input0[index];";
         }
 
         if (arm.OutputCount == 0)
@@ -239,7 +239,7 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
             return string.Empty;
         }
 
-        return $"    private int {FieldOf(arm)}Copy;{NewLine}";
+        return $"    private int {FieldOf(arm)}Copy;{GeneratorText.NewLine}";
     }
 
     private string SetupOf(StrategyShape arm) =>
@@ -256,7 +256,7 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
             return string.Empty;
         }
 
-        return Joined(arm.Inputs.Select((input, index) => $"        {FieldOf(arm)}Input{index} = {FieldOf(arm)}Columns.Column<{input}>({index});")) + NewLine;
+        return Joined(arm.Inputs.Select((input, index) => $"        {FieldOf(arm)}Input{index} = {FieldOf(arm)}Columns.Column<{input}>({index});")) + GeneratorText.NewLine;
     }
 
     // new T[n] for an answer type that may itself be an array: C# writes the count before the answer's own
@@ -293,7 +293,7 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
     private string ColumnsFor(StrategyShape arm) =>
         $"{Columns}.For(typeof({solution}){string.Concat(arm.Inputs.Select(input => $", typeof({input})"))})";
 
-    private static string Joined(IEnumerable<string> blocks) => string.Join(NewLine, blocks);
+    private static string Joined(IEnumerable<string> blocks) => string.Join(GeneratorText.NewLine, blocks);
 
     private static string FieldOf(StrategyShape arm) => $"_{char.ToLowerInvariant(arm.Name[0])}{arm.Name.Substring(1)}";
 }

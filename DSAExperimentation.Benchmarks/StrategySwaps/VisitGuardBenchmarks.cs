@@ -19,6 +19,7 @@ public class VisitGuardBenchmarks
     [GlobalSetup]
     public void Setup() => _root = BinaryTrees.Balanced(NodeCount);
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public int Unguarded()
         => Reduce.Tree<
@@ -26,6 +27,7 @@ public class VisitGuardBenchmarks
             DepthFirstReduceOrder<BinaryTreeNode<int>>, DistanceMapReduceAlgebra<BinaryTreeNode<int>>,
             Dictionary<BinaryTreeNode<int>, int>>(_root).Count;
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int Tracked()
         => Reduce.Graph<

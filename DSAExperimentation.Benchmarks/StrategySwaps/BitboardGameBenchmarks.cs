@@ -43,12 +43,14 @@ public class BitboardGameBenchmarks
         _shiftedPosition = _shifts.Replay(Openings[Opening]);
     }
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public int SetMasks() =>
         AlphaBeta.Value<
             BitboardGame<FreePlacement>, OpenLinesEvaluation, MoveNumberOrder<BitboardPosition>,
             BitboardPosition, int>(_setMasks, _setEvaluation, default, _setPosition, Depth);
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int Shifts() =>
         AlphaBeta.Value<

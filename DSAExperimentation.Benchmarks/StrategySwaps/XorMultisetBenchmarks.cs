@@ -32,9 +32,11 @@ public class XorMultisetBenchmarks
     public void Setup() =>
         _values = SeededDraws.Values(ValueCount, 0, ValueBound, new Random(RandomSeed));
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public long PooledArrays() => Slide<PooledCountedBitTrieMultiset>();
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public long LinkedNodes() => Slide<CountedBitTrieMultiset>();
 

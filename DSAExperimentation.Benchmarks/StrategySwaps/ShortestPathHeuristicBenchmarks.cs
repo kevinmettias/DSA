@@ -28,11 +28,13 @@ public class ShortestPathHeuristicBenchmarks
         _target = farCorner;
     }
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public int Dijkstra()
         => ShortestPath.Dijkstra<
             WeightedGridNode, WeightedGridTopology, ListEdges<WeightedGridNode, int>, int>(_source)[_target];
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int AStar()
         => ShortestPath.AStar<

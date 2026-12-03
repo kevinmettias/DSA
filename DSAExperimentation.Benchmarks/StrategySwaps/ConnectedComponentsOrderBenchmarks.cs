@@ -25,34 +25,7 @@ public class ConnectedComponentsOrderBenchmarks
     [GlobalSetup]
     public void Setup() => _land = IslandCells(Side);
 
-    [Benchmark(Baseline = true)]
-    public int DepthFirst()
-        => ConnectedComponents.Count<
-            GridNode, GridTopology<NodePerCell>, GridChildren<NodePerCell>,
-            DepthFirstReduceOrder<GridNode>>(_land);
-
-    [Benchmark]
-    public int BreadthFirst()
-        => ConnectedComponents.Count<
-            GridNode, GridTopology<NodePerCell>, GridChildren<NodePerCell>,
-            BreadthFirstReduceOrder<GridNode>>(_land);
-
     private static List<GridNode> IslandCells(int side) => LandCells(new Grid(IslandMap(side)));
-
-    private static bool[,] IslandMap(int side)
-    {
-        var passable = new bool[side, side];
-
-        for (var row = 0; row < side; row++)
-        {
-            for (var col = 0; col < side; col++)
-            {
-                passable[row, col] = IsLand(row) && IsLand(col);
-            }
-        }
-
-        return passable;
-    }
 
     private static List<GridNode> LandCells(Grid grid)
     {
@@ -72,5 +45,34 @@ public class ConnectedComponentsOrderBenchmarks
         return land;
     }
 
+    private static bool[,] IslandMap(int side)
+    {
+        var passable = new bool[side, side];
+
+        for (var row = 0; row < side; row++)
+        {
+            for (var col = 0; col < side; col++)
+            {
+                passable[row, col] = IsLand(row) && IsLand(col);
+            }
+        }
+
+        return passable;
+    }
+
     private static bool IsLand(int coordinate) => coordinate % LanePeriod != WaterOffset;
+
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark(Baseline = true)]
+    public int DepthFirst()
+        => ConnectedComponents.Count<
+            GridNode, GridTopology<NodePerCell>, GridChildren<NodePerCell>,
+            DepthFirstReduceOrder<GridNode>>(_land);
+
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public int BreadthFirst()
+        => ConnectedComponents.Count<
+            GridNode, GridTopology<NodePerCell>, GridChildren<NodePerCell>,
+            BreadthFirstReduceOrder<GridNode>>(_land);
 }

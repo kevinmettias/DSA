@@ -33,9 +33,11 @@ public class MaxXorSetQueryBenchmarks
         _indexedSlots = Filled<BitTrieSet>(values);
     }
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public long TwoFields() => SumOfMaxXors(_twoFields);
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public long IndexedSlots() => SumOfMaxXors(_indexedSlots);
 

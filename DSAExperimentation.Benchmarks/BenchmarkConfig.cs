@@ -43,6 +43,7 @@ internal static class BenchmarkConfig
         var config = ManualConfig.Create(DefaultConfig.Instance)
             .AddDiagnoser(MemoryDiagnoser.Default)
             .AddExporter(JsonExporter.Full)
+            .AddColumn(ScopeColumn.Instance)
             .AddColumnProvider(WorkloadColumnProvider.Instance)
             .WithCategoryDiscoverer(LibraryCategoryDiscoverer.Instance);
 

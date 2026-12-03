@@ -867,7 +867,7 @@ Rules for every item:
     §17.13 records the rule. Proof: deleting one entry failed the build with `DSACAT002`, then was
     restored byte for byte. Gate PASS; lint clean on changed lines.
 
-- **P0.5 Benchmark scopes.** Nothing states which costs a benchmark times. The difference decided the
+- **P0.5 Benchmark scopes — DONE.** Nothing states which costs a benchmark times. The difference decided the
   Online Stock Span regression of 2026-11-07, whose baseline silently began timing the streaming
   object (`b3a180f7`).
   - Change: a scope vocabulary in the Benchmarks project, flags over **preparation** (building the
@@ -899,6 +899,31 @@ Rules for every item:
     - guess a scope the classifier cannot establish, or infer one from a name;
     - drop the column from a report.
   - Proof: re-pointing one classified arm at a prepared overload must change its reported scope.
+  - Outcome: `BenchmarkScope` (the flags), `[BenchmarkScope]` and `ScopeColumn` in
+    `DSAExperimentation.Benchmarks`, the column registered in `BenchmarkConfig`. `BenchmarkScopeGenerator`
+    writes `BenchmarkScopes.g.cs` at build time from `BenchmarkScopeClassifier`, which reads each arm's
+    syntax only - its own invocations, a method of its own class followed with the arguments the arm
+    passes it, and the provenance of every argument whose type LeetCode's notation cannot fill - never a
+    name. All 4,511 arms report a scope. The 2,237 arms of the 1,105 generated catalog classes state
+    preparation, execution and output themselves (`GeneratorText.ScopeMark`), because no generator sees
+    another's output. The classifier places 2,214 hand-written arms: 1,982 preparation, execution and
+    output, 232 execution and output. 60 arms state their own: the 16 strategy-swap classes' 37 arms by
+    hand as the item requires (28 execution and output, 9 preparation, execution and output), and the 23
+    problem arms the classifier could not settle (22 preparation, execution and output;
+    `MaximumGoodSubtreeScoreBenchmarks.BitmaskTreeFold` execution and output). An arm measured at several
+    parameter values reports the union of their scopes, so SubstringIndex's `Build` construction is not
+    unreported. `BenchmarkScopeTests` fails on any arm neither stated nor placed, holds one arm of each of
+    the classifier's placeable kinds to its scope, and holds the vocabulary's order. Proof: re-pointing
+    `OpenTheLockBenchmarks.MutationQueueBfs` from its prepared `Set<string>` overload to the
+    LeetCode-shaped `IEnumerable<string>` one (its `string[]` built in `[GlobalSetup]`) changed its table
+    entry from 12 (execution and output) to 13 (preparation, execution and output), then was restored byte
+    for byte. §17.7 and §17.13 record the rule; `suppressions.json` waives five lint findings:
+    `check-records-for-data` on the attribute (C# records may not inherit `Attribute`),
+    `check-primary-constructor` on the classifier (a primary constructor re-opens
+    `check-vertical-organization`'s ordering for the same types), `check-class-size` on the generator (one
+    static class whose clusters share no field only because it has none), `check-function-size` on `Classify`
+    (its four early returns are one rule), and `check-test-data` on the placement theory (a closed
+    enumeration read by one assertion). Gate PASS; lint clean on changed lines.
 
 - **P0.6 What a measurement records — DONE (split 2026-12-03 into P0.6-W1, P0.6-W2 and
   P0.6-W3).** §21.5 asks every performance claim for workload identity, runtime and machine,
@@ -1335,6 +1360,28 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   outside P0.2's 36 questions, leaving their input tree changed (both factories recover values by
   writing the nodes). They carry the attribute too, since the item's done-when makes the check
   pass for every strategy; the same measurement found no other question outside the 36.
+- 2026-12-03 — P0.5 places an arm only from types and assemblies, never a name: a call to a
+  solution-tier strategy whose parameters are LeetCode-shaped includes preparation (the strategy builds
+  inside the call); a call or replay over a structure held from a field or parameter excludes it; a
+  repository structure constructed in the timed region includes it. A method of the arm's own class is
+  followed with the arguments the arm passes it.
+- 2026-12-03 — P0.5 classifies at build time with a second generator rather than reading IL at run time,
+  because the item says "at build time"; `ScopeColumn` and `BenchmarkScopeTests` read the generated
+  table, and an arm's own `[BenchmarkScope]` wins over it.
+- 2026-12-03 — P0.5 states an arm's scope as the union over its parameter values: an attribute is per
+  method, and a construction timed at one `[Params]` value (SubstringIndex's `Build` query) would
+  otherwise go unreported.
+- 2026-12-03 — P0.5 keeps the generated source's line ending and scope mark in one `GeneratorText`
+  type, the shared-constant remedy the duplicate-constant check names for the two writers that held
+  copies.
+- 2026-12-03 — P0.5's three lint waivers are the checks' own remedies meeting language limits: an
+  attribute cannot be a record, a primary constructor re-opens vertical ordering for these two types,
+  and a completely static generator has no field for its two clusters to share.
+- 2026-12-03 — P0.5 adds `BenchmarkScope.cs` to the architecture suite's measured benchmark
+  compilation (`RepositoryCompilation`), the only file outside the item's territory this pass
+  touched: that compilation is the ProblemSolutions-and-Fixtures slice the semantic baseline tests
+  read, and the 23 arms it now states a scope on cannot compile without the vocabulary. The file is
+  named individually; the runner-side files stay out of the slice as before.
 
 ### L12 recorded objectives (not yet specified or authorized)
 

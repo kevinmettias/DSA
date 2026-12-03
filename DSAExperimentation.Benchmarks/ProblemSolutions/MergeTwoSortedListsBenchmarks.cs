@@ -31,9 +31,11 @@ public class MergeTwoSortedListsBenchmarks
         _second = SeededDraws.Values(Length, MinNodeValue, MaxNodeValue + 1, random).Order().ToArray();
     }
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public int[] RecursiveSelection() => MergeWith(MergeTwoSortedListsSolution.MergeByRecursiveSelection);
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int[] DummyHeadSplice() => MergeWith(MergeTwoSortedListsSolution.MergeByDummyHeadSplice);
 

@@ -29,9 +29,11 @@ public class ConvertBSTToGreaterTreeBenchmarks
     [GlobalSetup]
     public void Setup() => _root = CompleteSearchTrees.InOrderRanked(NodeCount);
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public BinaryTreeNode<int>? ManualReverseInOrder() => ConvertBSTToGreaterTreeSolution.ConvertByReverseInOrder(BinaryTrees.Clone(_root));
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public BinaryTreeNode<int>? InOrderTraversalHooks() => ConvertBSTToGreaterTreeSolution.ConvertByInOrderHooks(BinaryTrees.Clone(_root));
 }

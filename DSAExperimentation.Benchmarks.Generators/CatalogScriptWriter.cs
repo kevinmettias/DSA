@@ -32,7 +32,6 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
     private const string ArgumentSeparator = ", ";
     private const string NoBuffer = "null";
     private const string CopyIndex = "[copy]";
-    private const string NewLine = "\n";
     private const string WindowsNewLine = "\r\n";
 
     // Whether any arm's calls spend inputs of their own.
@@ -40,7 +39,7 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
 
     // A template's lines end as this file's do, which a Windows checkout makes \r\n; the class is written
     // with \n throughout either way.
-    public string Write() => ClassSource().Replace(WindowsNewLine, NewLine);
+    public string Write() => ClassSource().Replace(WindowsNewLine, GeneratorText.NewLine);
 
     private string ClassSource() =>
         $$"""
@@ -79,7 +78,7 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
             return string.Empty;
         }
 
-        return $"[global::BenchmarkDotNet.Attributes.InvocationCount({className}.CopiesPerIteration, 1)]{NewLine}";
+        return $"[global::BenchmarkDotNet.Attributes.InvocationCount({className}.CopiesPerIteration, 1)]{GeneratorText.NewLine}";
     }
 
     private string CopyCountField()
@@ -89,7 +88,7 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
             return string.Empty;
         }
 
-        return $"    internal const int CopiesPerIteration = {CopiesPerIteration};{NewLine}{NewLine}";
+        return $"    internal const int CopiesPerIteration = {CopiesPerIteration};{GeneratorText.NewLine}{GeneratorText.NewLine}";
     }
 
     private string FieldsOf(ScriptShape arm) =>
@@ -125,7 +124,7 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
             return string.Empty;
         }
 
-        return $"    private int {FieldOf(arm)}Copy;{NewLine}";
+        return $"    private int {FieldOf(arm)}Copy;{GeneratorText.NewLine}";
     }
 
     private string SetupOf(ScriptShape arm) =>
@@ -214,6 +213,7 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
     private string ArmOf(ScriptShape arm) =>
         $$"""
 
+            {{GeneratorText.ScopeMark}}
             [global::BenchmarkDotNet.Attributes.Benchmark{{BaselineMarkOf(arm)}}]
             public {{Answers}} {{arm.Name}}()
             {
@@ -288,7 +288,7 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
             statement = $"call{method}Answers[index][call] = {invocation};";
         }
 
-        return $"                    case {method}:{NewLine}                        {statement}{NewLine}                        break;";
+        return $"                    case {method}:{GeneratorText.NewLine}                        {statement}{GeneratorText.NewLine}                        break;";
     }
 
     private static string CaseOf(ScriptShape arm) => $"        \"{arm.Name}\" => {FieldOf(arm)}Columns.Cases,";
@@ -343,7 +343,7 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
         return CopyIndex;
     }
 
-    private static string Joined(IEnumerable<string> blocks) => string.Join(NewLine, blocks.Where(block => block.Length > 0));
+    private static string Joined(IEnumerable<string> blocks) => string.Join(GeneratorText.NewLine, blocks.Where(block => block.Length > 0));
 
     private static string FieldOf(ScriptShape arm) => $"_{LocalOf(arm)}";
 

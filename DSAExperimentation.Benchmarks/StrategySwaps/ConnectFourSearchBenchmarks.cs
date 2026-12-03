@@ -44,12 +44,14 @@ public class ConnectFourSearchBenchmarks
         _position = _game.Replay(Openings[Opening]);
     }
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public int PlainNegamax() =>
         Negamax.ValueToDepth<
             BitboardGame<Gravity<ConnectFourBoard>>, OpenLinesEvaluation, BitboardPosition, int>(
             _game, _evaluation, _position, Depth);
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int AlphaBetaLeftToRight() =>
         AlphaBeta.Value<
@@ -57,6 +59,7 @@ public class ConnectFourSearchBenchmarks
             MoveNumberOrder<BitboardPosition>, BitboardPosition, int>(
             _game, _evaluation, default, _position, Depth);
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int AlphaBetaCentreFirst() =>
         AlphaBeta.Value<
@@ -64,6 +67,7 @@ public class ConnectFourSearchBenchmarks
             CentreFirstColumns<ConnectFourBoard>, BitboardPosition, int>(
             _game, _evaluation, new(_game), _position, Depth);
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int DeepeningWithTable() =>
         AlphaBeta.BestMoveByDeepening<

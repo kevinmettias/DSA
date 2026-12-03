@@ -43,6 +43,7 @@ public class MaximumGoodSubtreeScoreBenchmarks
         return MaximumGoodSubtreeScoreSolution.GoodSubtreeScoreSumByBruteForce(vals, par);
     }
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     [ArgumentsSource(nameof(BitmaskTreeFoldSizes))]
     public int BitmaskTreeFold(int nodeCount)

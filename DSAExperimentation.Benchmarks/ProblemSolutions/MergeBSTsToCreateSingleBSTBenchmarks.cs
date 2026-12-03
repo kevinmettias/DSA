@@ -27,11 +27,13 @@ public class MergeBSTsToCreateSingleBSTBenchmarks
     [GlobalSetup]
     public void Setup() => _template = MergeBinarySearchTreeWorkloads.BuildChain(TreeCount);
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public BinaryTreeNode<int>? CanMergeByLinearScan() =>
         MergeBSTsToCreateSingleBSTSolution.CanMergeByLinearScan(
             MergeBinarySearchTreeWorkloads.Clone(_template));
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public BinaryTreeNode<int>? CanMergeByHashMapIndex() =>
         MergeBSTsToCreateSingleBSTSolution.CanMergeByHashMapIndex(

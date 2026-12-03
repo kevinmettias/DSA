@@ -31,10 +31,12 @@ public class DeleteNodeInABSTBenchmarks
         _target = NodeCount / AlgorithmConstants.HalvingFactor;
     }
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public BinarySearchTree<int> CollectFilterRebuild() =>
         DeleteNodeInABSTSolution.DeleteByCollectFilterRebuild(BuildTree(_insertionOrder), _target);
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public BinarySearchTree<int> BinarySearchTreeTryDelete() =>
         DeleteNodeInABSTSolution.DeleteByBinarySearchTreeDelete(BuildTree(_insertionOrder), _target);

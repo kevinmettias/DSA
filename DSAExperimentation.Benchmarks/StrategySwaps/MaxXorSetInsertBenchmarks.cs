@@ -22,9 +22,11 @@ public class MaxXorSetInsertBenchmarks
     [GlobalSetup]
     public void Setup() => _values = SeededDraws.DistinctValues(ValueCount, 0, int.MaxValue, new Random(RandomSeed));
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public int TwoFields() => Fill<TwoFieldBitTrie>();
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int IndexedSlots() => Fill<BitTrieSet>();
 

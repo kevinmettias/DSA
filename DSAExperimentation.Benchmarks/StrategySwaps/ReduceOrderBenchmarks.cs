@@ -21,9 +21,11 @@ public class ReduceOrderBenchmarks
     [GlobalSetup]
     public void Setup() => _root = BinaryTrees.Balanced(NodeCount);
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public int BreadthFirst() => RunReduce<BreadthFirstReduceOrder<BinaryTreeNode<int>>>();
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int DepthFirst() => RunReduce<DepthFirstReduceOrder<BinaryTreeNode<int>>>();
 

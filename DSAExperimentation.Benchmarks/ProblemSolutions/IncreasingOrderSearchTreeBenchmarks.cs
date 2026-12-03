@@ -38,10 +38,12 @@ public class IncreasingOrderSearchTreeBenchmarks
         _root = tree.Root!;
     }
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public BinaryTreeNode<int>? RecursiveRelink() =>
         IncreasingOrderSearchTreeSolution.IncreasingBstByRecursiveRelink(BinaryTrees.Clone(_root));
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public BinaryTreeNode<int>? InOrderTraversalHooks() =>
         IncreasingOrderSearchTreeSolution.IncreasingBstByInOrderHooks(BinaryTrees.Clone(_root));

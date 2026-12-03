@@ -17,12 +17,15 @@ public class SkewedFoldTierBenchmarks
     [GlobalSetup]
     public void Setup() => _root = BinaryTrees.Skewed(NodeCount);
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public int TreeTier() => FoldTierBenchmarkFixtures.TreeTier(_root);
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int DagTier() => FoldTierBenchmarkFixtures.DagTier(_root);
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int GraphTier() => FoldTierBenchmarkFixtures.GraphTier(_root);
 }

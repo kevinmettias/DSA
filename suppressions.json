@@ -3345,6 +3345,41 @@
       "reason": "One table, not a module: the file holds the benchmark tier's per-comparison decisions as assembly-level CatalogBaseline attributes, one line per generated comparison (1,088 of them), which the generator reads as one set and CatalogBenchmarkGeneratorTests' source test holds to nameof. Splitting it would scatter one source of truth across files the generator cannot name together, and P0.1 adds its comparison reaches to the same table. The line count is the corpus's, not a responsibility the file carries.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-records-for-data",
+      "path": "DSAExperimentation.Benchmarks/BenchmarkScope.cs",
+      "reason": "BenchmarkScopeAttribute must derive from System.Attribute, and C# forbids a record from inheriting a non-record base class (CS8864), so the check's remedy does not compile for an attribute. Its constructor and get-only property are the language's required attribute shape, not data the file failed to mark.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-primary-constructor",
+      "path": "DSAExperimentation.Benchmarks.Generators/BenchmarkScopeClassifier.cs",
+      "reason": "Walk and its nested Frame type keep an explicit constructor so their get-only properties can appear before it, as check-vertical-organization requires; a primary constructor puts the constructor at the declaration line, ahead of those properties, and re-opens that finding. The two checks conflict for a context type whose values are read-only properties, and vertical order is the one kept.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-class-size",
+      "path": "DSAExperimentation.Benchmarks.Generators/BenchmarkScopeGenerator.cs",
+      "reason": "One generator with no instance state: Emit walks the compilation's arms and Write renders the source Emit hands it, so the checker sees two clusters only because every member is static and none shares a field. Splitting Emit from Write would separate the table's text from the arms it was built from, which is one record (the generated table) kept whole.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-function-size",
+      "path": "DSAExperimentation.Benchmarks.Generators/BenchmarkScopeClassifier.cs",
+      "reason": "Classify's 30 lines are four early returns that are its whole logic - an own-type call, a call out of the repository, a benchmark-tier call, and an instance-versus-static call. The 7-statement instance branch the check points at is the one place 'is building the receiver timed?' is answered, read as a single unit with its two comments and two exits; extracting it would split that one classification rule from the early returns around it into a helper whose name would say no more than the comments already do.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-test-data",
+      "path": "DSAExperimentation.Benchmarks.Tests/BenchmarkScopeTests.cs",
+      "reason": "The four [InlineData] cases are the complete enumeration of the classifier's placeable kinds - one arm for each rule it can settle (a solution-tier call on LeetCode's inputs, a replay on an object [GlobalSetup] built, a structure built inside the timed call, and a factory-and-replay), each a hand-named benchmark and its exact scope, held by the one theory that classifies them. The set is closed by the classifier's rules rather than a growing data set, so the signature welding the check warns of costs nothing, and a [MemberData] source would move four one-line cases away from the assertion that reads them without buying any reuse.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
   ]
 }

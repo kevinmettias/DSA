@@ -9,8 +9,9 @@ namespace DSAExperimentation.Tests.Architecture;
 // is spelled. Each compilation is handed what MSBuild hands the compiler: the shared framework, the
 // SDK's implicit usings and the project's own <Using> items, its InternalsVisibleTo grants, and
 // nullable on. The benchmark project is compiled only where problems are measured, ProblemSolutions
-// and Fixtures: the rest drives BenchmarkDotNet's runner, which no benchmark arm enters, and binds to
-// more of BenchmarkDotNet than its attributes. It binds to the built LeetCode catalog rather than its
+// and Fixtures, plus the one root file that states an arm's scope: the rest drives BenchmarkDotNet's
+// runner, which no benchmark arm enters, and binds to more of BenchmarkDotNet than its attributes. It
+// binds to the built LeetCode catalog rather than its
 // source, as it does to BenchmarkDotNet: the suite benchmarks read their cases from it only in
 // [GlobalSetup], and no rule here judges the catalog. Compiled once per test run.
 internal static class RepositoryCompilation
@@ -26,6 +27,10 @@ internal static class RepositoryCompilation
         ["System", "System.Collections.Generic", "System.IO", "System.Linq", "System.Net.Http", "System.Threading", "System.Threading.Tasks"];
 
     private static readonly string[] MeasuredBenchmarkFolders = ["ProblemSolutions", "Fixtures"];
+
+    // The project's root files the measured folders reach: the scope an arm states for itself, which is
+    // the benchmark tier's vocabulary rather than a workload or a problem's harness (ARCHITECTURE 17.7).
+    private static readonly string[] MeasuredBenchmarkFiles = ["BenchmarkScope.cs"];
 
     private static readonly CSharpParseOptions ParseOptions = new(LanguageVersion.CSharp14);
 
@@ -58,7 +63,8 @@ internal static class RepositoryCompilation
                 solutions.ToMetadataReference(),
                 MetadataReference.CreateFromFile(typeof(BenchmarkDotNet.Attributes.BenchmarkAttribute).Assembly.Location),
                 MetadataReference.CreateFromFile(typeof(DSAExperimentation.LeetCode.Catalog.LeetCodeCatalog).Assembly.Location),
-            ]);
+            ],
+            [.. MeasuredBenchmarkFiles.Select(file => Path.Combine(root, BenchmarkProject, file))]);
 
         return new CompiledProjects(framework, conventions, solutions, benchmarks);
     }
@@ -81,12 +87,14 @@ internal static class RepositoryCompilation
     }
 
     private static CSharpCompilation CompileProject(
-        string root, string project, string[] sourceFolders, IEnumerable<MetadataReference> references)
+        string root, string project, string[] sourceFolders, IEnumerable<MetadataReference> references, string[]? sourceFiles = null)
     {
         var projectFile = XDocument.Load(Path.Combine(root, project, $"{project}.csproj"));
         var sources = sourceFolders
             .SelectMany(folder => RepositoryFiles.SourceFilesIn(Path.Combine(root, folder)))
-            .Select(file => CSharpSyntaxTree.ParseText(File.ReadAllText(file), ParseOptions, file.Path));
+            .Select(file => (string)file)
+            .Concat(sourceFiles ?? [])
+            .Select(file => CSharpSyntaxTree.ParseText(File.ReadAllText(file), ParseOptions, file));
         var generated = CSharpSyntaxTree.ParseText(GeneratedSourceOf(projectFile), ParseOptions, $"{project}.Generated.cs");
         var options = new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable);
 

@@ -48,6 +48,7 @@ public class GomokuSearchBenchmarks
         InARowLines<GomokuBoard, KOrMore>.MaskOf(
             [.. cells.Select(cell => MnkGame<GomokuBoard>.CellAt(cell.Row, cell.Column))]);
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public bool IsWonByAlphaBeta() =>
         AlphaBeta.Value<
@@ -56,6 +57,7 @@ public class GomokuSearchBenchmarks
             _game, new(_game), new(_game), _position, WinDepths[Position])
         > InARowGame<GomokuBoard, KOrMore>.WinValue / 2;
 
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public bool IsWonByContinuousFours() =>
         ContinuousFours.TryFindWin(_game, _position, out _);

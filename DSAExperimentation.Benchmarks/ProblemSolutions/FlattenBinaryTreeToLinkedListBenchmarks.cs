@@ -39,6 +39,7 @@ public class FlattenBinaryTreeToLinkedListBenchmarks
 
     private static int ValueAt(int index) => LowestValue + (index % ValueCount);
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public BinaryTreeNode<int> RecursiveSplice()
     {
@@ -48,6 +49,7 @@ public class FlattenBinaryTreeToLinkedListBenchmarks
         return root;
     }
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public BinaryTreeNode<int> TopDownPreorderRelink()
     {

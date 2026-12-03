@@ -59,6 +59,7 @@ public class RangeFrequencyQueriesBenchmarks
         return _frequencies;
     }
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int[] HashMapWithBinarySearch()
     {

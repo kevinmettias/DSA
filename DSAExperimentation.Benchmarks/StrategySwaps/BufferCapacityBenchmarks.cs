@@ -16,9 +16,11 @@ public class BufferCapacityBenchmarks
     [Params(1_000, 100_000)]
     public int OperationCount { get; set; }
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public long Unbounded() => Churn(new CircularBuffer<int, UnboundedCapacity>(default));
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public long Bounded() =>
         Churn(new CircularBuffer<int, BoundedCapacity>(new BoundedCapacity(OperationCount + Headroom)));

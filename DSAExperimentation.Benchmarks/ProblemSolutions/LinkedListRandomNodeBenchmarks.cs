@@ -35,6 +35,7 @@ public class LinkedListRandomNodeBenchmarks
         _draws = new int[CallCount];
     }
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public int[] ReservoirSampling()
     {
@@ -48,6 +49,7 @@ public class LinkedListRandomNodeBenchmarks
         return _draws;
     }
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int[] DynamicArrayCache()
     {

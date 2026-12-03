@@ -31,10 +31,12 @@ public class CompleteBinaryTreeInserterBenchmarks
         _parents = new int[InsertCount];
     }
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public int[] NaiveRescanPerInsert() =>
         Replay(CompleteBinaryTreeInserterSolution.CreateByBfsRescan(BinaryTrees.Balanced(NodeCount)));
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int[] QueueTrackedInserter() =>
         Replay(CompleteBinaryTreeInserterSolution.CreateByIncompleteQueue(BinaryTrees.Balanced(NodeCount)));

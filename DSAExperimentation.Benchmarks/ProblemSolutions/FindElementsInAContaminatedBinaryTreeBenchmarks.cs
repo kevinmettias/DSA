@@ -49,6 +49,7 @@ public class FindElementsInAContaminatedBinaryTreeBenchmarks
         _found = new bool[_targets.Length];
     }
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public bool[] ListRecoverThenLinearScan()
     {
@@ -58,6 +59,7 @@ public class FindElementsInAContaminatedBinaryTreeBenchmarks
         return FindAll(elements);
     }
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public bool[] TopDownRecoverThenSetLookup()
     {

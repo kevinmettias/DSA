@@ -15,10 +15,12 @@ public class FlattenAMultilevelDoublyLinkedListBenchmarks
     [Params(200, 500)]
     public int Length { get; set; }
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public object? BruteForceRescanFromHead() =>
         FlattenAMultilevelDoublyLinkedListSolution.FlattenByBruteForceRescan(BuildList(Length));
 
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public object? StackBasedOnePass() =>
         FlattenAMultilevelDoublyLinkedListSolution.FlattenByStack(BuildList(Length));
