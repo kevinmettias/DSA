@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MergeInBetweenLinkedLists;
 // two cut nodes directly on the existing chain and rewires two Next pointers,
 // touching nothing outside the removed range. The same "traverse-then-rewire-.Next"
 // shape RotateList uses for LC 61, just two cut points instead of one.
-[LeetCodeQuestion("merge-in-between-linked-lists", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("merge-in-between-linked-lists", LeetCodeAnswerOrder.AsWritten)]
 internal static class MergeInBetweenLinkedListsSolution
 {
     // The node just after `before` is index fromIndex, so the walk to `before` is
@@ -65,6 +65,7 @@ internal static class MergeInBetweenLinkedListsSolution
     // just after index toIndex, hang list2 off the first, and hang the tail of the
     // list back off list2's last node. Two pointer rewrites, no extra storage, and
     // the cost is the walk to the window rather than the size of the list.
+    [RewritesInput]
     public static SinglyLinkedListNode<int> MergeInBetweenByPointerSplice(
         SinglyLinkedListNode<int> list1, int fromIndex, int toIndex, SinglyLinkedListNode<int> list2)
     {

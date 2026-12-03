@@ -11,7 +11,7 @@ namespace DSAExperimentation.LeetCode.Solutions.RotateList;
 // materializes the list into an array, rotates that array by slicing, and rebuilds
 // a fresh list from the result; the pointer walk finds the same cut point directly
 // on the existing nodes and rewires three pointers, with no extra storage.
-[LeetCodeQuestion("rotate-list", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("rotate-list", LeetCodeAnswerOrder.AsWritten)]
 internal static class RotateListSolution
 {
     // Textbook baseline: copy the list's values into an array, rotate the array by
@@ -44,6 +44,7 @@ internal static class RotateListSolution
     // The standard walk: find the length and current tail in one pass, then cut
     // the list at the new tail and reattach the old tail to the old head - three
     // pointer rewrites, no extra storage.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? RotateRightByPointerRewire(
         SinglyLinkedListNode<int>? head, int rotationCount)
     {

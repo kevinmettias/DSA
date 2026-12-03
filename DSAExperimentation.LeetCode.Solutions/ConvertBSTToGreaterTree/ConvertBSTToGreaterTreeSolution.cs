@@ -20,12 +20,13 @@ namespace DSAExperimentation.LeetCode.Solutions.ConvertBSTToGreaterTree;
 // the composed version (both are O(n) time) but it needs no second array and no
 // second full walk, which is the real cost InOrderTraversal's missing reverse
 // direction imposes on the composed strategy.
-[LeetCodeQuestion("convert-bst-to-greater-tree", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("convert-bst-to-greater-tree", LeetCodeAnswerOrder.AsWritten)]
 internal static class ConvertBSTToGreaterTreeSolution
 {
     // The textbook baseline: a hand-rolled recursive reverse in-order walk
     // accumulating a running sum. Deliberately written without this repo's
     // traversal primitives - only the tree it is handed is a repo type.
+    [RewritesInput]
     public static BinaryTreeNode<int>? ConvertByReverseInOrder(BinaryTreeNode<int>? root)
     {
         var runningSum = 0;
@@ -48,6 +49,7 @@ internal static class ConvertBSTToGreaterTreeSolution
 
     // This repo's own ascending-only InOrderTraversal, composed into the answer via
     // two passes since InOrderTraversal cannot walk in reverse.
+    [RewritesInput]
     public static BinaryTreeNode<int>? ConvertByInOrderHooks(BinaryTreeNode<int>? root)
     {
         var ascending = CollectAscendingValues(root);

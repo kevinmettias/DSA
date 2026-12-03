@@ -8,6 +8,10 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests;
 // <Problem>SolutionTests keeps only what the catalog cannot state, such as an input outside the question's
 // promise, and LeetCodeStrategyCoverageTests counts each strategy run here as named. A failure lists the
 // strategy, the input, the recorded output and the answer.
+//
+// The same run holds a strategy to leaving its inputs as it read them: one that neither carries
+// RewritesInputAttribute nor answers in place may not change an input, by value or by relinking a node,
+// and a failure names the strategy, the case and the input.
 public sealed partial class CatalogCaseTests
 {
     // How many wrong answers a failure lists before it stops.
@@ -44,8 +48,25 @@ public sealed partial class CatalogCaseTests
         var strategy = CatalogStrategy.Of(solution).Single(candidate => candidate.Name == strategyName);
         var columns = strategy.Columns();
         var question = CatalogColumns.QuestionOf(solution);
-        var wrong = CatalogJudge.WrongAnswers(strategy.Name, question, columns.Cases, index => strategy.AnswerTo(columns, index));
+        var wrong = new List<string>();
+        var rewritten = new List<string>();
+
+        for (var index = 0; index < columns.Count; index++)
+        {
+            var (answer, changes) = strategy.AnswerToAndInputChanges(columns, index);
+
+            if (CatalogJudge.WrongAnswer(strategy.Name, question, columns.Cases[index], answer) is { } failure)
+            {
+                wrong.Add(failure);
+            }
+
+            foreach (var change in changes)
+            {
+                rewritten.Add($"{strategy.Name} changed {change} on {string.Join(" | ", columns.Cases[index].Inputs)}, and neither it nor its question says it may rewrite its inputs.");
+            }
+        }
 
         Assert.True(wrong.Count == 0, string.Join(Environment.NewLine, wrong.Take(MostListed)));
+        Assert.True(rewritten.Count == 0, string.Join(Environment.NewLine, rewritten.Take(MostListed)));
     }
 }

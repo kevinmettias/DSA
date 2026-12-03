@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.ReverseLinkedListII;
 // result; the head-insertion walk finds the same sub-range on the existing nodes
 // and rewires them in place, with no extra storage. Mirrors RotateListSolution's
 // array-rebuild-vs-pointer-walk shape exactly.
-[LeetCodeQuestion("reverse-linked-list-ii", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("reverse-linked-list-ii", LeetCodeAnswerOrder.AsWritten)]
 internal static class ReverseLinkedListIISolution
 {
     // Textbook baseline: copy the list's values into an array, reverse the
@@ -33,6 +33,7 @@ internal static class ReverseLinkedListIISolution
     // before the sub-range, each subsequent node is unlinked and reinserted
     // immediately after that fixed point - "head insertion" - so the sub-range
     // ends up reversed after right - left splices, with no extra storage.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? ReverseBetweenByHeadInsertion(
         SinglyLinkedListNode<int>? head, int left, int right)
     {

@@ -11,9 +11,10 @@ namespace DSAExperimentation.LeetCode.Solutions.ReverseLinkedList;
 // yet; the benchmark this problem previously carried was a compile-smoke
 // placeholder that measured nothing (see the manifest note this migration
 // replaces), not a second algorithm.
-[LeetCodeQuestion("reverse-linked-list", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("reverse-linked-list", LeetCodeAnswerOrder.AsWritten)]
 internal static class ReverseLinkedListSolution
 {
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? ReverseListByIterativeRewire(SinglyLinkedListNode<int>? head)
     {
         SinglyLinkedListNode<int>? previous = null;

@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.LinkedListCycleII;
 // Same shape as LC 141 (LinkedListCycle) one tier down - a BCL HashSet baseline
 // against this repo's own Floyd detector - except both strategies here must also
 // report *which* node starts the cycle, not just whether one exists.
-[LeetCodeQuestion("linked-list-cycle-ii", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("linked-list-cycle-ii", LeetCodeAnswerOrder.AsWritten)]
 internal static class LinkedListCycleIISolution
 {
     // What LeetCode's judge prints, "no cycle", read here as an index no node has.
@@ -18,6 +18,7 @@ internal static class LinkedListCycleIISolution
     // LeetCode's shape (ARCHITECTURE 17.4): its judge reads the list and pos, links the tail back to the node at
     // index pos (LeetCodeWireFormat.WithCycleAt), and prints the node returned by its index - "tail connects to
     // node index 1" - or "no cycle". Linking rewrites the list, so a harness hands each call a list of its own.
+    [RewritesInput]
     public static int DetectCycleByVisitedSet(SinglyLinkedListNode<int>? head, int pos)
     {
         var linked = LeetCodeWireFormat.WithCycleAt(head, pos);
@@ -64,6 +65,7 @@ internal static class LinkedListCycleIISolution
     }
 
     // LeetCode's shape, as for the visited-set strategy above.
+    [RewritesInput]
     public static int DetectCycleByFloydCycleDetection(SinglyLinkedListNode<int>? head, int pos)
     {
         var linked = LeetCodeWireFormat.WithCycleAt(head, pos);

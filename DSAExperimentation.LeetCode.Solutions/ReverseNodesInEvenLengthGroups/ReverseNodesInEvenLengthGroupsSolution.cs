@@ -10,7 +10,7 @@ namespace DSAExperimentation.LeetCode.Solutions.ReverseNodesInEvenLengthGroups;
 // to honour: the group size grows by one after every group instead of staying
 // fixed, and it is the truncated final group's real length - not the size it was
 // reaching for - that decides whether it reverses.
-[LeetCodeQuestion("reverse-nodes-in-even-length-groups", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("reverse-nodes-in-even-length-groups", LeetCodeAnswerOrder.AsWritten)]
 internal static class ReverseNodesInEvenLengthGroupsSolution
 {
     // The first group is a single node. Length 1 is odd, so the head never moves,
@@ -24,6 +24,7 @@ internal static class ReverseNodesInEvenLengthGroupsSolution
     // array materialization at all. groupPrevious walks forward one group at a time
     // exactly as ReverseNodesInKGroup's does; MeasureGroup reports both where the
     // group ends and how long it actually turned out to be.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? ReverseEvenLengthGroupsByPointerReversal(
         SinglyLinkedListNode<int>? head)
     {

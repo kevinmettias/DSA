@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MergeKSortedLists;
 // The two strategies differ in how they find "the next smallest node": a min-heap
 // kept over each list's current head, or flatten every value into a BCL array,
 // let Array.Sort do the ordering, and rebuild a fresh list from the result.
-[LeetCodeQuestion("merge-k-sorted-lists", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("merge-k-sorted-lists", LeetCodeAnswerOrder.AsWritten)]
 internal static class MergeKSortedListsSolution
 {
     // The composed solution: a k-way merge over a min-heap of each list's current
@@ -17,6 +17,7 @@ internal static class MergeKSortedListsSolution
     // size <= k throughout, splicing the popped nodes themselves onto the output
     // rather than allocating new ones - O(n log k) for n total nodes across k
     // lists.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? MergeListsByHeap(SinglyLinkedListNode<int>?[] lists)
     {
         var heap = new Heap<SinglyLinkedListNode<int>, NodeOrder>();

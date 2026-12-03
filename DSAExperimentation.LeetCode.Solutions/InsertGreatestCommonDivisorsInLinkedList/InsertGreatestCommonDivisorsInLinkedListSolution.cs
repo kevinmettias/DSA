@@ -13,7 +13,7 @@ namespace DSAExperimentation.LeetCode.Solutions.InsertGreatestCommonDivisorsInLi
 // What differs is where the answer is assembled: a separate value buffer that the
 // whole sequence is rebuilt from, or the original nodes with one fresh node
 // spliced between each pair, so nothing but the inserted nodes is allocated.
-[LeetCodeQuestion("insert-greatest-common-divisors-in-linked-list", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("insert-greatest-common-divisors-in-linked-list", LeetCodeAnswerOrder.AsWritten)]
 internal static class InsertGreatestCommonDivisorsInLinkedListSolution
 {
     // The textbook answer: copy the values out into a List<int>, interleave the
@@ -73,6 +73,7 @@ internal static class InsertGreatestCommonDivisorsInLinkedListSolution
     // has (SwapNodesInPairs' precedent): allocate one node per gap, stitch it
     // between the pair, and resume from the node that used to be Next - so the
     // walk is a single pass and the only allocations are the inserted gcd nodes.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? InsertGreatestCommonDivisorsByNodeSplice(
         SinglyLinkedListNode<int>? head)
     {

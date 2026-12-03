@@ -22,11 +22,14 @@ internal static class GeneratorProbe
             {
                 public LeetCodeQuestionAttribute(string titleSlug, LeetCodeAnswerOrder answerOrder) { }
 
-                public bool RewritesInput { get; set; }
-
                 public bool AnswersInPlace { get; set; }
 
                 public System.Type Calls { get; set; }
+            }
+
+            [System.AttributeUsage(System.AttributeTargets.Method)]
+            internal sealed class RewritesInputAttribute : System.Attribute
+            {
             }
         }
 

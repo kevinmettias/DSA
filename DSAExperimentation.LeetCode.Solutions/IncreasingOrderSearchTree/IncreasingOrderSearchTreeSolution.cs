@@ -24,13 +24,14 @@ namespace DSAExperimentation.LeetCode.Solutions.IncreasingOrderSearchTree;
 // KthSmallestElementInABSTBenchmarks already makes for LC 230. Before this
 // migration the baseline lived only inside IncreasingOrderSearchTreeBenchmarks, so
 // nothing asserted it.
-[LeetCodeQuestion("increasing-order-search-tree", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("increasing-order-search-tree", LeetCodeAnswerOrder.AsWritten)]
 internal static class IncreasingOrderSearchTreeSolution
 {
     // A throwaway head node the first relinked node is chained onto, so the walk
     // needs no "is this the first visit" branch. Its own value is never read.
     private const int DummyHeadValue = 0;
 
+    [RewritesInput]
     public static BinaryTreeNode<int>? IncreasingBstByRecursiveRelink(BinaryTreeNode<int>? root)
     {
         var dummy = new BinaryTreeNode<int>(DummyHeadValue);
@@ -57,6 +58,7 @@ internal static class IncreasingOrderSearchTreeSolution
         }
     }
 
+    [RewritesInput]
     public static BinaryTreeNode<int>? IncreasingBstByInOrderHooks(BinaryTreeNode<int>? root)
     {
         var dummy = new BinaryTreeNode<int>(DummyHeadValue);

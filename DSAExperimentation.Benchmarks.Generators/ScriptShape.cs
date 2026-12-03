@@ -8,7 +8,7 @@ namespace DSAExperimentation.Benchmarks.Generators;
 // first, or else the instance's own - with the inputs it reads and the answer it gives. The harness's
 // CatalogCalls binds the same methods at run time. A strategy that cannot be called this way is refused with
 // the reason, which the generator reports.
-internal sealed class ScriptShape(IMethodSymbol factory, IReadOnlyList<ScriptCall> calls)
+internal sealed class ScriptShape(IMethodSymbol factory, IReadOnlyList<ScriptCall> calls, InputRewrite rewrite)
 {
     private const string Generic = "it is generic, so no one instantiation is the strategy";
     private const string NothingMade = "it makes no instance a script can call";
@@ -24,8 +24,11 @@ internal sealed class ScriptShape(IMethodSymbol factory, IReadOnlyList<ScriptCal
     // The method answering each of LeetCode's methods, in the order the question's signature lists them.
     public IReadOnlyList<ScriptCall> Calls { get; } = calls;
 
+    // Whether the strategy states that it may leave the script's inputs changed (RewritesInputAttribute).
+    public bool RewritesInput { get; } = rewrite == InputRewrite.Allowed;
+
     // The arm a factory makes, or why it makes none.
-    public static (ScriptShape? Shape, string? Reason) Of(IMethodSymbol factory, INamedTypeSymbol? stated, DesignShape design)
+    public static (ScriptShape? Shape, string? Reason) Of(IMethodSymbol factory, INamedTypeSymbol? stated, DesignShape design, InputRewrite rewrite = InputRewrite.Kept)
     {
         var made = factory.ReturnType;
         var reason = ReasonUnbound(factory, design) ?? design.Methods.Select(method => ReasonCallUnbound(made, stated, method)).FirstOrDefault(refusal => refusal is not null);
@@ -37,7 +40,7 @@ internal sealed class ScriptShape(IMethodSymbol factory, IReadOnlyList<ScriptCal
 
         var bound = design.Methods.Select(method => CallOf(made, stated, method)).OfType<ScriptCall>().ToList();
 
-        return (new ScriptShape(factory, bound), null);
+        return (new ScriptShape(factory, bound, rewrite), null);
     }
 
     private static string? ReasonUnbound(IMethodSymbol factory, DesignShape design)

@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedArrayI
 // The two strategies differ only in what walks the compaction - LINQ's own
 // GroupBy capped per group, or a read/write cursor pair over this repo's
 // ArrayIndexedSequence.
-[LeetCodeQuestion("remove-duplicates-from-sorted-array-ii", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("remove-duplicates-from-sorted-array-ii", LeetCodeAnswerOrder.AsWritten)]
 internal static class RemoveDuplicatesFromSortedArrayIISolution
 {
     private const int MaxAllowedDuplicates = 2;
@@ -22,6 +22,7 @@ internal static class RemoveDuplicatesFromSortedArrayIISolution
     // taking at most 2 from each group and writing them back over nums is exactly
     // LC 80's "at most twice" rule. Deliberately written without this repo's
     // sequence primitive.
+    [RewritesInput]
     public static int RemoveDuplicatesByLinqGroupCapTwo(int[] nums)
     {
         var kept = nums.GroupBy(x => x).SelectMany(g => g.Take(MaxAllowedDuplicates)).ToArray();
@@ -34,6 +35,7 @@ internal static class RemoveDuplicatesFromSortedArrayIISolution
     // advancing the write cursor (and copying the value back) when the read
     // cursor finds a value that would not push its own run past 2 occurrences
     // among what the write cursor has already placed.
+    [RewritesInput]
     public static int RemoveDuplicatesByArrayIndexedSequenceCompact(int[] nums)
     {
         var sequence = new ArrayIndexedSequence<int>(nums);

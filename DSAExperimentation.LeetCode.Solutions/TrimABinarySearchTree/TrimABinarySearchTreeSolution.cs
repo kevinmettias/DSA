@@ -21,9 +21,10 @@ namespace DSAExperimentation.LeetCode.Solutions.TrimABinarySearchTree;
 // tree used to sit here as the baseline. It kept the right values but not the
 // structure LC 669 requires - reinserting sorted values builds a chain - and its
 // tests compared only in-order values, which every BST with those values shares.
-[LeetCodeQuestion("trim-a-binary-search-tree", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("trim-a-binary-search-tree", LeetCodeAnswerOrder.AsWritten)]
 internal static class TrimABinarySearchTreeSolution
 {
+    [RewritesInput]
     public static BinaryTreeNode<int>? TrimByInPlaceMutation(BinaryTreeNode<int>? node, int low, int high)
     {
         if (node is null)
@@ -46,6 +47,7 @@ internal static class TrimABinarySearchTreeSolution
         return node;
     }
 
+    [RewritesInput]
     public static BinaryTreeNode<int>? TrimByIterativeBoundaryWalk(BinaryTreeNode<int>? root, int low, int high)
     {
         while (root is not null && (root.Value < low || root.Value > high))

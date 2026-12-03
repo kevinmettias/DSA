@@ -10,10 +10,11 @@ namespace DSAExperimentation.Benchmarks.Generators;
 //
 // A question whose instance rewrites an input it is handed - Complete Binary Tree Inserter grows the tree its
 // constructor takes - would start every call after the first from what the last one left. Its class hands
-// each call inputs of its own, as CatalogBenchmarkWriter does for a function question: an iteration is
-// fixed at CopiesPerIteration calls, and an [IterationSetup] per arm lays the scripts out that many times,
-// untimed, so each call spends the next copy of the constructor's and the calls' arguments.
-internal sealed class CatalogScriptWriter(string solution, string className, IReadOnlyList<ScriptShape> arms, bool rewritesInput, string? baselineArm)
+// each call inputs of its own, as CatalogBenchmarkWriter does for a function question: an arm copies only
+// when its strategy states RewritesInputAttribute. An iteration is fixed at CopiesPerIteration calls, and an
+// [IterationSetup] per copying arm lays the scripts out that many times, untimed, so each call spends the
+// next copy of the constructor's and the calls' arguments.
+internal sealed class CatalogScriptWriter(string solution, string className, IReadOnlyList<ScriptShape> arms, string? baselineArm)
 {
     // Calls per iteration for a class that copies its inputs, as CatalogBenchmarkWriter fixes them.
     private const int CopiesPerIteration = 16;
@@ -34,7 +35,8 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
     private const string NewLine = "\n";
     private const string WindowsNewLine = "\r\n";
 
-    private readonly bool _rewritesInput = rewritesInput;
+    // Whether any arm's calls spend inputs of their own.
+    private bool CopiesAnyInputs => arms.Any(IsCopyingArm);
 
     // A template's lines end as this file's do, which a Windows checkout makes \r\n; the class is written
     // with \n throughout either way.
@@ -58,7 +60,7 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
             {
         {{Joined(arms.Select(SetupOf))}}
             }
-        {{Joined(arms.Select(CopySetupOf))}}{{Joined(arms.Select(ArmOf))}}
+        {{Joined(arms.Where(IsCopyingArm).Select(CopySetupOf))}}{{Joined(arms.Select(ArmOf))}}
 
             {{CaseList}} {{Contract}}.CasesOf(string arm) => arm switch
             {
@@ -69,10 +71,10 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
 
         """;
 
-    // The class-level mark that fixes an iteration's calls to its copies, for a class that copies its inputs.
+    // The class-level mark that fixes an iteration's calls to its copies, for a class with any copying arm.
     private string InvocationCountMark()
     {
-        if (!_rewritesInput)
+        if (!CopiesAnyInputs)
         {
             return string.Empty;
         }
@@ -82,7 +84,7 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
 
     private string CopyCountField()
     {
-        if (!_rewritesInput)
+        if (!CopiesAnyInputs)
         {
             return string.Empty;
         }
@@ -100,12 +102,12 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
 
         """;
 
-    private string InputFieldDeclarationOf(ScriptShape arm, string input, int index) =>
-        $"    private {InputFieldTypeOf(input, ConstructorInputRanks)} {InputFieldOf(arm, index)};";
+    private static string InputFieldDeclarationOf(ScriptShape arm, string input, int index) =>
+        $"    private {InputFieldTypeOf(arm, input, ConstructorInputRanks)} {InputFieldOf(arm, index)};";
 
-    private string CallFieldsOf(ScriptShape arm, ScriptCall call, int method)
+    private static string CallFieldsOf(ScriptShape arm, ScriptCall call, int method)
     {
-        var inputs = call.Inputs.Select((input, index) => $"    private {InputFieldTypeOf(input, CallInputRanks)} {CallInputFieldOf(arm, method, index)};");
+        var inputs = call.Inputs.Select((input, index) => $"    private {InputFieldTypeOf(arm, input, CallInputRanks)} {CallInputFieldOf(arm, method, index)};");
 
         if (call.AnswerType is null)
         {
@@ -116,9 +118,9 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
     }
 
     // Which copy the arm's next call spends.
-    private string CopyIndexFieldOf(ScriptShape arm)
+    private static string CopyIndexFieldOf(ScriptShape arm)
     {
-        if (!_rewritesInput)
+        if (!IsCopyingArm(arm))
         {
             return string.Empty;
         }
@@ -136,11 +138,10 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
                 {{FieldOf(arm)}}Answers = {{LocalOf(arm)}}Scripts.AnswersFrom([{{string.Join(ArgumentSeparator, arm.Calls.Select((call, method) => BufferOf(arm, call, method)))}}]);
         """;
 
-    // The constructor's inputs [GlobalSetup] reads once; a class that copies its inputs reads them before every
-    // iteration instead.
-    private string InputSetupOf(ScriptShape arm)
+    // The constructor's inputs [GlobalSetup] reads once; a copying arm reads them before every iteration instead.
+    private static string InputSetupOf(ScriptShape arm)
     {
-        if (_rewritesInput)
+        if (IsCopyingArm(arm))
         {
             return string.Empty;
         }
@@ -148,9 +149,9 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
         return Joined(arm.Inputs.Select((input, index) => $"        {FieldOf(arm)}Input{index} = {LocalOf(arm)}Scripts.ConstructorColumn<{input}>({index});"));
     }
 
-    // A call's argument columns [GlobalSetup] reads once, unless the class copies its inputs, and the buffer for
+    // A call's argument columns [GlobalSetup] reads once, unless the arm copies its inputs, and the buffer for
     // its answers.
-    private string CallSetupOf(ScriptShape arm, ScriptCall call, int method)
+    private static string CallSetupOf(ScriptShape arm, ScriptCall call, int method)
     {
         var inputs = ArgumentSetupOf(arm, call, method);
 
@@ -162,9 +163,9 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
         return Joined(inputs.Append($"        {CallFieldOf(arm, method)}Answers = {LocalOf(arm)}Scripts.AnswerBuffer<{call.AnswerType}>();"));
     }
 
-    private IEnumerable<string> ArgumentSetupOf(ScriptShape arm, ScriptCall call, int method)
+    private static IEnumerable<string> ArgumentSetupOf(ScriptShape arm, ScriptCall call, int method)
     {
-        if (_rewritesInput)
+        if (IsCopyingArm(arm))
         {
             return [];
         }
@@ -183,15 +184,10 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
         return $"{CallFieldOf(arm, method)}Answers";
     }
 
-    // Each arm's [IterationSetup], for a class that copies its inputs: the scripts laid out CopiesPerIteration
-    // times, so each call of the iteration reads arguments no earlier call has rewritten.
-    private string CopySetupOf(ScriptShape arm)
+    // Each copying arm's [IterationSetup]: the scripts laid out CopiesPerIteration times, so each call of
+    // the iteration reads arguments no earlier call has rewritten.
+    private static string CopySetupOf(ScriptShape arm)
     {
-        if (!_rewritesInput)
-        {
-            return string.Empty;
-        }
-
         var inputs = arm.Inputs.Select((input, index) =>
             $"        {InputFieldOf(arm, index)} = global::System.Array.ConvertAll(copies, scripts => scripts.ConstructorColumn<{input}>({index}));");
         var arguments = arm.Calls.SelectMany((call, method) => call.Inputs.Select((input, index) =>
@@ -255,12 +251,12 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
         return BaselineMark;
     }
 
-    // The arm's inputs as locals: its columns, or the next copy of them for a class that copies its inputs.
-    private string InputLocalsOf(ScriptShape arm)
+    // The arm's inputs as locals: its columns, or the next copy of them for an arm that copies its inputs.
+    private static string InputLocalsOf(ScriptShape arm)
     {
-        var locals = arm.Inputs.Select((_, index) => $"        var input{index} = {InputFieldOf(arm, index)}{CopyIndexOf()};");
+        var locals = arm.Inputs.Select((_, index) => $"        var input{index} = {InputFieldOf(arm, index)}{CopyIndexOf(arm)};");
 
-        if (!_rewritesInput)
+        if (!IsCopyingArm(arm))
         {
             return Joined(locals);
         }
@@ -268,9 +264,9 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
         return Joined(locals.Prepend($"        var copy = {FieldOf(arm)}Copy++;"));
     }
 
-    private string CallLocalsOf(ScriptShape arm, ScriptCall call, int method)
+    private static string CallLocalsOf(ScriptShape arm, ScriptCall call, int method)
     {
-        var inputs = call.Inputs.Select((_, index) => $"        var call{method}Input{index} = {CallInputFieldOf(arm, method, index)}{CopyIndexOf()};");
+        var inputs = call.Inputs.Select((_, index) => $"        var call{method}Input{index} = {CallInputFieldOf(arm, method, index)}{CopyIndexOf(arm)};");
 
         if (call.AnswerType is null)
         {
@@ -297,13 +293,16 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
 
     private static string CaseOf(ScriptShape arm) => $"        \"{arm.Name}\" => {FieldOf(arm)}Columns.Cases,";
 
-    // An input's column - by case, and by call for a call's argument - with one more rank for the copies of a
-    // class that copies its inputs.
-    private string InputFieldTypeOf(string input, int ranks)
+    // Whether the arm's calls spend inputs of their own: its strategy states it may rewrite them.
+    private static bool IsCopyingArm(ScriptShape arm) => arm.RewritesInput;
+
+    // An input's column - by case, and by call for a call's argument - with one more rank for the copies of
+    // an arm that copies its inputs.
+    private static string InputFieldTypeOf(ScriptShape arm, string input, int ranks)
     {
         var copyRanks = 0;
 
-        if (_rewritesInput)
+        if (IsCopyingArm(arm))
         {
             copyRanks = 1;
         }
@@ -311,9 +310,9 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
         return NotationTypes.ArrayOf(input, ranks + copyRanks);
     }
 
-    private string InputFieldOf(ScriptShape arm, int index)
+    private static string InputFieldOf(ScriptShape arm, int index)
     {
-        if (!_rewritesInput)
+        if (!IsCopyingArm(arm))
         {
             return $"{FieldOf(arm)}Input{index}";
         }
@@ -321,9 +320,9 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
         return $"{FieldOf(arm)}Input{index}Copies";
     }
 
-    private string CallInputFieldOf(ScriptShape arm, int method, int index)
+    private static string CallInputFieldOf(ScriptShape arm, int method, int index)
     {
-        if (!_rewritesInput)
+        if (!IsCopyingArm(arm))
         {
             return $"{CallFieldOf(arm, method)}Input{index}";
         }
@@ -333,10 +332,10 @@ internal sealed class CatalogScriptWriter(string solution, string className, IRe
 
     private static string MethodsOf(ScriptShape arm) => $"[{string.Join(ArgumentSeparator, arm.Calls.Select(call => $"\"{call.Name}\""))}]";
 
-    // The index of the copy a call spends, for a class that copies its inputs.
-    private string CopyIndexOf()
+    // The index of the copy a call spends, for an arm that copies its inputs.
+    private static string CopyIndexOf(ScriptShape arm)
     {
-        if (!_rewritesInput)
+        if (!IsCopyingArm(arm))
         {
             return string.Empty;
         }

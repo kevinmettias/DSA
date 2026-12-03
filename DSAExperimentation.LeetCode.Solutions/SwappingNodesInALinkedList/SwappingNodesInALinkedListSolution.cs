@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.SwappingNodesInALinkedList;
 // O(n) extra space; a fast/slow pair of node references finds it with no extra space
 // at all, because a runner started kthPosition - 1 nodes ahead runs out exactly when
 // the trailing reference is standing on it.
-[LeetCodeQuestion("swapping-nodes-in-a-linked-list", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("swapping-nodes-in-a-linked-list", LeetCodeAnswerOrder.AsWritten)]
 internal static class SwappingNodesInALinkedListSolution
 {
     // The textbook answer: copy every value out to a BCL list, where the kth node
@@ -49,6 +49,7 @@ internal static class SwappingNodesInALinkedListSolution
     // nodes' Values are then exchanged in place - the same "rewrite Value, not the
     // pointers" shape SinglyLinkedListNode's own doc comment describes, and the same
     // one SwapNodesInPairs' pointer arm deliberately does not use.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? SwapNodesByTwoPointerWalk(SinglyLinkedListNode<int>? head, int kthPosition)
     {
         var front = head;

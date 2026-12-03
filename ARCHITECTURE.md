@@ -3316,11 +3316,9 @@ internal static class TwoSumSolution
   depth: `AnyOrder` frees the rows, `EachInAnyOrder` each row's own elements (LC 1489's two edge
   lists), and `AnyOrderThroughout` both (LC 49's anagram groups).
 - The type that states a prose promise a generated case can break (§17.12), when there is one.
-- Whether the strategies may rewrite the inputs they are handed (`RewritesInput`), as relinking a
-  list does, so the generated benchmark hands each call inputs of its own (below).
 - Whether the question is answered in place (`AnswersInPlace`), as Move Zeroes moves the zeros
   within `nums`: each strategy returns nothing, and its answer is its first input as the call leaves
-  it. Its inputs are copied for every call, as for `RewritesInput`.
+  it. Its inputs are copied for every call, as for a strategy that states `RewritesInputAttribute`.
 - How far a real-valued answer may stand from LeetCode's (`Tolerance`), when the statement says so:
   "Answers within 10^-5 of the actual answer will be accepted". `CatalogJudge` then accepts each
   number that close, and holds arms to one another with each number written as the nearest multiple
@@ -3346,12 +3344,18 @@ internal static class TwoSumSolution
   and the ratio to the Baseline keeps its meaning. It bounds the question's own measure - a length, a
   value - and chooses no input of its own.
 
-The first eight are facts about the problem; the reach is one about its strategies. The attribute
+The first seven are facts about the problem; the reach is one about its strategies. The attribute
 names no workload: the catalog's cases are the inputs LeetCode poses, and choosing sizes stays a
 tier-5 decision (§17.7). A reach is the one size it names, by the owner's ruling of 2026-11-05: it
 says which of LeetCode's own cases the strategies can finish, where a workload would choose inputs. Being data,
 the attribute keeps tier 4 off the machine (§17.6c). Nothing in the solutions project reads the
 catalog.
+
+A strategy's own rewrite of its inputs is not a fact about the question, so it is stated on the
+strategy: `[RewritesInput]`, an attribute in the same tier, on the one overload the catalog binds.
+A question may hold one strategy that relinks its list and another that rebuilds a fresh one from
+the values, and only the first may leave the inputs changed; a flag on the question would copy for
+both.
 
 **What is generated.** `DSAExperimentation.Benchmarks.Generators` is a source generator the
 benchmarks project runs as an analyzer. It writes one `<Problem>CatalogBenchmarks` class per
@@ -3376,12 +3380,24 @@ run of that category times both, and `--filter '*CatalogBenchmarks*'` selects th
   the same rules over compile-time types.
 - Each arm copies its columns into locals and calls the strategy directly in a `for` loop, writing
   each answer into a buffer (§17.8).
-- A solution whose strategies may rewrite their inputs, as relinking a list does, says so with
-  `RewritesInput = true`. Its class fixes every iteration at 16 calls with `[InvocationCount]`.
-  Before each iteration, untimed, an `[IterationSetup]` per arm reads 16 fresh copies of the cases,
-  and each call spends the next copy. A 17th call would index past them and fail rather than time an
-  input an earlier call consumed. The benchmarks' tests call such an arm twice within one iteration,
-  as BenchmarkDotNet does, so an arm that reused its copy would answer differently the second time.
+- A strategy that may rewrite the inputs it is handed, as relinking a list does, says so with
+  `[RewritesInput]` on the overload the catalog binds; an arm of a question answered in place copies
+  too, since its rewritten first input is the answer. A class with any such arm fixes every iteration
+  at 16 calls with `[InvocationCount]`, which BenchmarkDotNet sets per class. Before each iteration,
+  untimed, an `[IterationSetup]` for each copying arm alone reads 16 fresh copies of the cases, and
+  each of that arm's calls spends the next copy; an arm whose strategy states nothing and whose
+  question does not answer in place reads its columns once, in `[GlobalSetup]`, and is timed on them.
+  A 17th call would index past the copies and fail rather than time an input an earlier call
+  consumed. The benchmarks' tests call such an arm twice within one iteration, as BenchmarkDotNet
+  does, so an arm that reused its copy would answer differently the second time.
+- Every catalog strategy is also held to leaving its inputs as it read them: one that neither
+  states `RewritesInput` nor answers in place must change none, and `CatalogCaseTests` fails,
+  naming the strategy, the case and the input, when one does. Each input is compared by its
+  `AnswerNotation` text, or for a value with no notation of its own by its fields; a node-shaped
+  input is walked instead, recording every reachable node's value and the node each link reaches,
+  numbered by the order the walk first met them, so a cycle ends, together with the nodes
+  themselves, so a link replaced by a different node holding the same value and shape is caught
+  too.
 - A `Try` strategy's answer is its return value gathered with its out parameters, as Two Sum's
   `(found, first, second)`. One output is written as itself, as Find Substring With Given Hash Value's
   substring is, and several as LeetCode's array of them.
@@ -3537,7 +3553,7 @@ the generator copied inputs for them (above). A generated arm read its columns o
 `[GlobalSetup]`, and BenchmarkDotNet called it again and again on them, so from the second call on it
 would have timed a different workload. Merge k Sorted Lists' second call merged lists its first had
 already spliced together, and never returned. The probe renders every input before and after each
-call to find these, and each of the 27 now says `RewritesInput = true`.
+call to find these, and each of the 27 now carries `[RewritesInput]`.
 
 A solution that passes every case still stays out when its question has no recorded output to judge,
 since a check over none would pass whatever the strategy did, until a correction records one.
@@ -3571,7 +3587,7 @@ in under 250 ms each, and 509 more:
   leading zeros (Add Two Numbers). Every promise keeps judged cases, at least 14 of them. Basic
   Calculator's two strategies had parted on expressions with a parenthesis left open, where the
   catalog records one strategy's answer. Flipping an Image flips in place, as LeetCode lets it, so
-  it also says `RewritesInput = true`.
+  it also carries `[RewritesInput]`.
 - 35 more on the same footing, among them a self-loop (Longest Cycle in a Graph, Maximum Employees to
   Be Invited to a Meeting), repeated points (Max Points on a Line, Minimum Area Rectangle), piles not
   in threes, an unreachable end (Jump Game II), unsorted arrays (Median of Two Sorted Arrays) and
@@ -3584,12 +3600,12 @@ in under 250 ms each, and 509 more:
   `else if`, so with k = 1, where the two are one occurrence, only the first happened. The catalog's
   16 cases with k = 1 found it, where the published examples have none.
 - Split Linked List in Parts, once a missing part was written `[]` as LeetCode writes it. It rewires
-  its list in place, so it says `RewritesInput = true`.
+  its list in place, so it carries `[RewritesInput]`.
 - 30 more promises, among them search trees of unique values (Range Sum of BST, Search in a Binary
   Search Tree), square grids, balanced parentheses, a special binary string, unique answers (Top K
   Frequent Elements, in any order; Two Sum II, counting pairs in one pass), and answers that fit 32
   bits, checked with exact arithmetic (Product of Array Except Self, Unique Paths). Remove
-  Duplicates from Sorted List II relinks its list, so it also says `RewritesInput = true`.
+  Duplicates from Sorted List II relinks its list, so it also carries `[RewritesInput]`.
 - 5 whose statements accept an answer within 10^-5, once the judge honoured that: Angles of a
   Triangle, Calculate Amount Paid in Taxes, Minimum Area Rectangle II, Statistics from a Large Sample
   and Car Fleet II. Car Fleet II's promise also drops a case listing its cars backwards.
@@ -3622,7 +3638,7 @@ in under 250 ms each, and 509 more:
   the compiled function for a strategy. It is an internal method of the class named for the strategy
   around it (`<CountByLoop>g__Step|0_0`), so it carries that strategy's `By`; read from the solutions
   assembly's metadata, as the generator reads it, no code can name it. Combination Sum (in any
-  order), Convert BST to Greater Tree (which rewrites its tree, so `RewritesInput = true`) and
+  order), Convert BST to Greater Tree (which rewrites its tree, so `[RewritesInput]`) and
   Maximum Sum BST in Binary Tree.
 - 24 whose strategies take a role type for one LeetCode input, such as Find the Index of the First
   Occurrence in a String's `Haystack` and `Needle`, once the notation reader and the generator read
@@ -3646,7 +3662,7 @@ in under 250 ms each, and 509 more:
   a tree of one node per coin; Words Within Two Edits of Dictionary, once the trie work beside it
   landed, with a promise that every word has one length; Power Grid Maintenance, once its grouping
   helper stopped being named like a strategy (`ConnectedGridsOf`, as Car Fleet's was renamed); and
-  Increasing Order Search Tree, which relinks its tree, so `RewritesInput = true`.
+  Increasing Order Search Tree, which relinks its tree, so `[RewritesInput]`.
 - 7 whose strategies take several of LeetCode's inputs as one tuple or record, once consecutive inputs
   could be read into one: Cheapest Flights Within K Stops, Minimum Time to Reach Target with Limited
   Power, Minimum Moves to Capture the Queen, Minimum Weighted Subgraph With the Required Paths, Maximum
@@ -3669,7 +3685,7 @@ in under 250 ms each, and 509 more:
   all the same. 37 of the 72 first gained factories, their strategies having been nested classes
   only.
 - Complete Binary Tree Inserter, whose constructor takes the tree its insert calls grow, once a design
-  class could copy its inputs (`RewritesInput = true`, as for a function question). The tests replay
+  class could copy its inputs (`[RewritesInput]`, as for a function question). The tests replay
   each script from inputs read fresh, but a benchmark that read its columns once would start every
   iteration after the first from the tree the last one grew. Its class fixes an iteration at 16 calls,
   and an `[IterationSetup]` per arm lays the scripts out 16 times, untimed, so each call spends a copy
@@ -3785,7 +3801,7 @@ in under 250 ms each, and 509 more:
 - 3 whose signature lists an input only LeetCode's judge reads, once each strategy took LeetCode's shape
   beside its own (§17.4), the judge's part done by `LeetCodeWireFormat`: Linked List Cycle, whose judge
   links the tail back to node `pos` (`WithCycleAt`; the cycle is built into the list read for the case,
-  so `RewritesInput = true` hands each call a list of its own); Lowest Common Ancestor of a Binary Search
+  so `[RewritesInput]` hands each call a list of its own); Lowest Common Ancestor of a Binary Search
   Tree, whose judge names p and q by value (`NodeWithValue`) and prints the ancestor's value; and Delete
   Node in a Linked List, whose judge names the node by value and reads the whole list back from its head
   (`AnswersInPlace = true`). Each is judged on LeetCode's examples, the dataset holding none.

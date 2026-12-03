@@ -8,7 +8,7 @@ namespace DSAExperimentation.LeetCode.Solutions.OddEvenLinkedList;
 //
 // The two strategies differ only in how they get there: materialize each half's
 // values into a fresh chain, or rewire the existing nodes' Next pointers in place.
-[LeetCodeQuestion("odd-even-linked-list", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("odd-even-linked-list", LeetCodeAnswerOrder.AsWritten)]
 internal static class OddEvenLinkedListSolution
 {
     private const int ParityDivisor = 2;
@@ -62,6 +62,7 @@ internal static class OddEvenLinkedListSolution
     // Two running cursors splice the list into its odd-indexed nodes followed by
     // its even-indexed nodes in place, preserving each half's relative order, in
     // O(n) time and O(1) extra space.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? GroupOddEvenByInPlaceRewire(SinglyLinkedListNode<int>? head)
     {
         if (head?.Next is null)

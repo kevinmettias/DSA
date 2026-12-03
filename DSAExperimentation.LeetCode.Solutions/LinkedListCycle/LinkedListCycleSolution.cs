@@ -10,12 +10,13 @@ namespace DSAExperimentation.LeetCode.Solutions.LinkedListCycle;
 // baseline remembers every node reference it has already walked past, while the
 // composed strategy delegates to this repo's own Floyd tortoise-and-hare
 // detector, which needs none.
-[LeetCodeQuestion("linked-list-cycle", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("linked-list-cycle", LeetCodeAnswerOrder.AsWritten)]
 internal static class LinkedListCycleSolution
 {
     // LeetCode's shape (ARCHITECTURE 17.4): its signature lists pos, the node its judge links the tail back
     // to, which the function itself is never handed. The cycle is built into the list read for the case, and
     // then the strategy is asked, so a harness hands each call a list of its own.
+    [RewritesInput]
     public static bool HasCycleByVisitedSet(SinglyLinkedListNode<int>? head, int pos)
     {
         var linked = LeetCodeWireFormat.WithCycleAt(head, pos);
@@ -23,6 +24,7 @@ internal static class LinkedListCycleSolution
         return HasCycleByVisitedSet(linked);
     }
 
+    [RewritesInput]
     public static bool HasCycleByFloydCycleDetection(SinglyLinkedListNode<int>? head, int pos)
     {
         var linked = LeetCodeWireFormat.WithCycleAt(head, pos);

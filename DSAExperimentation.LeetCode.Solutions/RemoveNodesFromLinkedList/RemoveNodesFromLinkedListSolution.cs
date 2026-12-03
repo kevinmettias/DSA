@@ -15,7 +15,7 @@ namespace DSAExperimentation.LeetCode.Solutions.RemoveNodesFromLinkedList;
 // Both splice .Next in place, reusing the original nodes rather than allocating a
 // second list, which is what LeetCode's own signature invites; a caller that needs
 // the input list afterwards has to build it per call.
-[LeetCodeQuestion("remove-nodes-from-linked-list", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("remove-nodes-from-linked-list", LeetCodeAnswerOrder.AsWritten)]
 internal static class RemoveNodesFromLinkedListSolution
 {
     // The textbook answer: for every node, walk the rest of the list looking for a
@@ -26,6 +26,7 @@ internal static class RemoveNodesFromLinkedListSolution
     // Relinking as it goes is safe for the rescan: the only pointer this ever
     // rewrites is the last kept node's, which is always behind the node currently
     // being scanned, so the tail each scan walks is still the original one.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? RemoveNodesByBruteForceScan(SinglyLinkedListNode<int>? head)
     {
         var dummy = new SinglyLinkedListNode<int>(0);
@@ -65,6 +66,7 @@ internal static class RemoveNodesFromLinkedListSolution
     // the incoming node is pushed. What remains, bottom to top, is exactly the
     // answer in order: popped into an array back-to-front, then relinked in one
     // more pass.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? RemoveNodesByMonotonicStack(SinglyLinkedListNode<int>? head)
     {
         var keep = new RepoNodeStack();

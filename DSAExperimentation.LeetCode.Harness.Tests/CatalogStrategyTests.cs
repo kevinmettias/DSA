@@ -94,4 +94,47 @@ public sealed partial class CatalogStrategyTests
 
         Assert.Equal("[0,1]", strategy.AnswerTo(columns, first).ToJsonString());
     }
+
+    // The strategy reverses the list it reads and writes the values back, so the values say nothing changed
+    // while the links did: the node walk catches the relink.
+    [Fact]
+    public void InputChangesOf_StrategyRelinkingAndRestoringValues_NamesTheList()
+    {
+        var strategy = StrategyOf(nameof(RelinkingProbeSolution.CountByRelinkAndRestore));
+        var changes = strategy.InputChangesOf(strategy.Columns(), 0);
+
+        Assert.False(strategy.MayRewriteInputs);
+        Assert.Contains("head", changes);
+    }
+
+    [Fact]
+    public void AnswerToAndInputChanges_StrategyRelinkingAndRestoringValues_ReportsTheList()
+    {
+        var strategy = StrategyOf(nameof(RelinkingProbeSolution.CountByRelinkAndRestore));
+        var columns = strategy.Columns();
+
+        Assert.Contains("head", strategy.AnswerToAndInputChanges(columns, 0).ChangedInputs);
+    }
+
+    [Fact]
+    public void AnswerToAndInputChanges_StrategyThatStatesItsRewrite_ReportsNoChange()
+    {
+        var strategy = StrategyOf(nameof(RelinkingProbeSolution.CountByDeclaredRelinkAndRestore));
+        var columns = strategy.Columns();
+
+        Assert.True(strategy.MayRewriteInputs);
+        Assert.Empty(strategy.AnswerToAndInputChanges(columns, 0).ChangedInputs);
+    }
+
+    [Fact]
+    public void InputChangesOf_StrategyLeavingItsInput_ReportsNone()
+    {
+        var strategy = CatalogStrategy.Of(typeof(KeepingProbeSolution)).Single();
+        var changes = strategy.InputChangesOf(strategy.Columns(), 0);
+
+        Assert.Empty(changes);
+    }
+
+    private static CatalogStrategy StrategyOf(string name) =>
+        CatalogStrategy.Of(typeof(RelinkingProbeSolution)).Single(strategy => strategy.Name == name);
 }

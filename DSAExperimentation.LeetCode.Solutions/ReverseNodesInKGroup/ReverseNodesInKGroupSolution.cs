@@ -8,13 +8,14 @@ namespace DSAExperimentation.LeetCode.Solutions.ReverseNodesInKGroup;
 // The two strategies differ in where the reversal happens - in place on the
 // linked list's own pointers, or by copying every value out to a plain array,
 // reversing each complete group there, and writing the values back.
-[LeetCodeQuestion("reverse-nodes-in-k-group", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("reverse-nodes-in-k-group", LeetCodeAnswerOrder.AsWritten)]
 internal static class ReverseNodesInKGroupSolution
 {
     // The composed solution: a dummy head lets the very first group be spliced
     // back the same way as every other one. TryGetKth finds the boundary of the
     // next complete group; ReverseOneGroup rewires just that group's pointers and
     // returns the node the previous group should now point at.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? ReverseKGroupByPointerReversal(
         SinglyLinkedListNode<int>? head, int groupSize)
     {

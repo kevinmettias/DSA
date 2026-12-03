@@ -17,7 +17,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MaximizeCountOfDistinctPrimesAft
 // for every candidate k, while the composed arm precomputes one prefix pass and
 // folds a single suffix pass into it, each side counted through this repo's own
 // Set<int>.
-[LeetCodeQuestion("maximize-count-of-distinct-primes-after-split", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("maximize-count-of-distinct-primes-after-split", LeetCodeAnswerOrder.AsWritten)]
 internal static class MaximizeCountOfDistinctPrimesAfterSplitSolution
 {
     // nums[i] and queries[i][1] are both bounded by this LeetCode constraint.
@@ -26,6 +26,7 @@ internal static class MaximizeCountOfDistinctPrimesAfterSplitSolution
     // O(n) work per candidate split, O(n) candidate splits, O(q) queries - the
     // literal reading of the problem, and the arm the prefix/suffix scan below
     // has to beat.
+    [RewritesInput]
     public static int[] MaxDistinctPrimeCountsByBruteForce(int[] nums, int[][] queries)
     {
         var isComposite = BuildBclCompositeTracker(MaxValue);
@@ -104,6 +105,7 @@ internal static class MaximizeCountOfDistinctPrimesAfterSplitSolution
     // left-to-right pass records the running distinct-prime count at every
     // prefix length, and a single right-to-left pass folds the matching
     // suffix count in as it goes - O(n) per query instead of O(n^2).
+    [RewritesInput]
     public static int[] MaxDistinctPrimeCountsByPrefixSuffixScan(int[] nums, int[][] queries)
     {
         var isComposite = PrimeSieve.BuildCompositeTracker(MaxValue);

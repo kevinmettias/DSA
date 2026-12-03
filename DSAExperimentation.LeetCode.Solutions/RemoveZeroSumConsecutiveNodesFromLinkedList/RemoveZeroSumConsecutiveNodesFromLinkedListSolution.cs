@@ -14,7 +14,7 @@ namespace DSAExperimentation.LeetCode.Solutions.RemoveZeroSumConsecutiveNodesFro
 // running sum bracket a run that cancels, so one pass to record the LAST node at
 // each running sum and one pass to jump each node past everything that cancels
 // after it does the whole job in O(n).
-[LeetCodeQuestion("remove-zero-sum-consecutive-nodes-from-linked-list", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("remove-zero-sum-consecutive-nodes-from-linked-list", LeetCodeAnswerOrder.AsWritten)]
 internal static class RemoveZeroSumConsecutiveNodesFromLinkedListSolution
 {
     // Textbook baseline: for every start node, walk forward re-summing, and every
@@ -25,6 +25,7 @@ internal static class RemoveZeroSumConsecutiveNodesFromLinkedListSolution
     // The inner walk begins at start.Next, not at start: the sum being tested is
     // the sum of the nodes strictly after start, which are exactly the nodes
     // start.Next can be made to skip.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? RemoveZeroSumSublistsByNestedRescan(
         SinglyLinkedListNode<int>? head)
     {
@@ -53,6 +54,7 @@ internal static class RemoveZeroSumConsecutiveNodesFromLinkedListSolution
     // the LAST node seen at each sum and then pointing every node at that node's
     // Next removes every zero-sum run - including overlapping and nested ones - in
     // one second pass, O(n) in total.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? RemoveZeroSumSublistsByPrefixSumMap(
         SinglyLinkedListNode<int>? head)
     {

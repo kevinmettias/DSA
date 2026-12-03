@@ -11,7 +11,7 @@ namespace DSAExperimentation.LeetCode.Solutions.RemoveLinkedListElements;
 // each match out in place as it is visited - the sentinel node in front of head
 // is what lets the walk remove the head itself with the same code path as any
 // other match.
-[LeetCodeQuestion("remove-linked-list-elements", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("remove-linked-list-elements", LeetCodeAnswerOrder.AsWritten)]
 internal static class RemoveLinkedListElementsSolution
 {
     // Textbook baseline: copy the list's values into an array, filter out val with
@@ -26,6 +26,7 @@ internal static class RemoveLinkedListElementsSolution
     // LeetCode's own idiomatic answer: a dummy node in front of head lets the walk
     // splice out a match - head included - by rewiring the previous node's Next,
     // never special-casing "is this the head". No extra storage.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? RemoveElementsByDummyHeadSplice(
         SinglyLinkedListNode<int>? head, int val)
     {

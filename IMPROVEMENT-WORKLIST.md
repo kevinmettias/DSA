@@ -695,7 +695,7 @@ Rules for every item:
         probe over the 125 questions, the Solutions.Tests times, gate, lint, and the per-question
         over-budget and freed list in the commit.
 
-- **P0.2 Per-strategy input rewriting.** `RewritesInput` makes the generated benchmark copy every
+- **P0.2 Per-strategy input rewriting — DONE.** `RewritesInput` makes the generated benchmark copy every
   arm's inputs before each iteration when perhaps one strategy of the question rewrites them
   (36 questions set it).
   - Change: a `RewritesInputAttribute` on one overload of the strategies that rewrite their inputs,
@@ -743,6 +743,26 @@ Rules for every item:
     - stop copying for in-place questions;
     - change `CopiesPerIteration`.
   - Proof: removing the attribute from one strategy measured to rewrite must fail the input check.
+  - Outcome (2026-12-03): the question attribute no longer carries the flag; `[RewritesInput]` sits
+    on the one overload the catalog binds, and the generator copies per arm. Of the 68 strategies
+    in the 36 questions that set the old flag, 51 leave an input changed and 17 do not; the 17
+    array-rebuild arms - each a linked-list question's rebuild-from-values arm - read their columns
+    once in `[GlobalSetup]` now. The probe ran every strategy of every enrolled solution on every
+    catalog case, 2,238 strategy rows: besides those 51 it found both factories of Find Elements in
+    a Contaminated Binary Tree (which recover values by writing the input tree). Intersection of Two
+    Linked Lists' join, among the 51, replaces listB's tail with listA's equal-valued nodes, a
+    change the value text alone cannot see. All 53 are declared, and each was measured; none is
+    declared from the code alone, though the code reading confirms each one. Every one of the 36
+    questions keeps at least one copying arm, so its class still fixes an iteration at 16 calls;
+    Find Elements in a Contaminated Binary Tree's class begins copying for its two factories, and
+    its answers are unchanged, since its recovery is idempotent. A mixed class emits an
+    `[IterationSetup(Target = ...)]` for its rewriting arm alone and still sets `[InvocationCount]`
+    for the class (BenchmarkDotNet sets it per class); an arm with no copy reads its cases once.
+    The input check catches a relink that restores the values, and every one of the 2,238 catalog
+    rows passes it. Its proof was run: removing the attribute from RotateList's
+    RotateRightByPointerRewire failed that question's row (the rebuild arm beside it still passed),
+    and the file was restored byte for byte. Solutions.Tests: 52 s before, 68 s after (12,125 tests
+    each), 16 s under the item's 20 s threshold, so every case is still compared.
 
 - **P0.3 Verification reporting.** `CatalogJudge` skips a case with no recorded output, and nothing
   says how much of a strategy's run was judged; `LeetCodeStrategyCoverageTests` exempts a strategy
@@ -1257,6 +1277,17 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   investigation and the owner's ruling, and both outcomes landed as W4a (`5f003e39`) and W4b
   (`af02e730`), so nothing of the item remains; an item whose work is complete must not stay open
   in the order.
+- 2026-12-03 — P0.2's input check compares a node-shaped input by its value-and-shape text plus
+  the identity of every node the walk reaches, and not by the text alone: two distinct but
+  equal-shaped lists render identically, and Intersection of Two Linked Lists' join replaces
+  listB's tail with equal-valued nodes of listA, which only the identities catch.
+- 2026-12-03 — An input with no `AnswerNotation` reading of its own (a positional record such as
+  `SubjectText`, a library struct) is compared by its fields through `AnswerGraphText`; the
+  notation writes answers, and those inputs have none.
+- 2026-12-03 — The probe measured two strategies of Find Elements in a Contaminated Binary Tree,
+  outside P0.2's 36 questions, leaving their input tree changed (both factories recover values by
+  writing the nodes). They carry the attribute too, since the item's done-when makes the check
+  pass for every strategy; the same measurement found no other question outside the 36.
 
 ### L12 recorded objectives (not yet specified or authorized)
 

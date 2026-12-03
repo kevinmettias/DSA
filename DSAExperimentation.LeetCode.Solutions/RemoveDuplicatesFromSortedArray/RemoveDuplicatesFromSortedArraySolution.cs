@@ -7,13 +7,14 @@ namespace DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedArray;
 //
 // The two strategies differ only in what walks the compaction - LINQ's own
 // Distinct, or a read/write cursor pair over this repo's ArrayIndexedSequence.
-[LeetCodeQuestion("remove-duplicates-from-sorted-array", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("remove-duplicates-from-sorted-array", LeetCodeAnswerOrder.AsWritten)]
 internal static class RemoveDuplicatesFromSortedArraySolution
 {
     // The textbook answer: LINQ's Distinct() keeps first-seen order, which on an
     // already-sorted array is exactly "the unique values, in order" - write that
     // sequence back over nums and report its length. Deliberately written without
     // this repo's sequence primitive.
+    [RewritesInput]
     public static int RemoveDuplicatesByLinqDistinct(int[] nums)
     {
         var distinct = nums.Distinct().ToArray();
@@ -25,6 +26,7 @@ internal static class RemoveDuplicatesFromSortedArraySolution
     // The composed solution: advance a read cursor over every element, only
     // advancing the write cursor (and copying the value back) when the read
     // cursor finds something the write cursor hasn't already placed.
+    [RewritesInput]
     public static int RemoveDuplicatesByArrayIndexedSequenceCompact(int[] nums)
     {
         if (nums.Length == 0)

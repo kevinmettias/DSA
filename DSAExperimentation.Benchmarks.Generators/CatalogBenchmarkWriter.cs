@@ -9,11 +9,13 @@ namespace DSAExperimentation.Benchmarks.Generators;
 // folder's category times a problem's catalog cases with its sized workloads.
 //
 // A solution whose strategies rewrite the inputs they are handed - relinking a list, compacting an array -
-// would time a different workload on every call after the first, so its class hands each call inputs of
-// its own. Before every iteration, untimed, an [IterationSetup] per arm reads CopiesPerIteration fresh
-// copies of the cases, and the iteration's fixed invocation count spends one copy per call. A call past
-// the last copy indexes past them and fails, rather than timing a consumed input.
-internal sealed class CatalogBenchmarkWriter(string solution, string className, IReadOnlyList<StrategyShape> arms, bool rewritesInput, string? baselineArm)
+// would time a different workload on every call after the first, so its class hands each such call inputs of
+// its own: an arm copies only when its strategy states RewritesInputAttribute, or when the question answers
+// in place. Before every iteration, untimed, an [IterationSetup] per copying arm reads CopiesPerIteration
+// fresh copies of the cases, and the iteration's fixed invocation count spends one copy per call. A call
+// past the last copy indexes past them and fails, rather than timing a consumed input. A class with any
+// copying arm fixes its calls at that count for every arm, since BenchmarkDotNet sets it per class.
+internal sealed class CatalogBenchmarkWriter(string solution, string className, IReadOnlyList<StrategyShape> arms, bool answersInPlace, string? baselineArm)
 {
     // Calls per iteration for a class that copies its inputs: enough that the timer's resolution is small
     // beside an iteration, few enough that the copies stay a small multiple of the cases.
@@ -33,6 +35,12 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
     private const string ArrayClose = "]";
     private const char ArrayOpen = '[';
     private const string WindowsNewLine = "\r\n";
+
+    // Whether the question answers in place, so every arm's rewritten first input is its answer.
+    private readonly bool _answersInPlace = answersInPlace;
+
+    // Whether any arm's calls spend inputs of their own.
+    private bool CopiesAnyInputs => arms.Any(IsCopyingArm);
 
     // A template's lines end as this file's do, which a Windows checkout makes \r\n; the class is written
     // with \n throughout either way.
@@ -67,10 +75,10 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
 
         """;
 
-    // The class-level mark that fixes an iteration's calls to its copies, for a class that copies its inputs.
+    // The class-level mark that fixes an iteration's calls to its copies, for a class with any copying arm.
     private string InvocationCountMark()
     {
-        if (!rewritesInput)
+        if (!CopiesAnyInputs)
         {
             return string.Empty;
         }
@@ -80,7 +88,7 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
 
     private string CopyCountField()
     {
-        if (!rewritesInput)
+        if (!CopiesAnyInputs)
         {
             return string.Empty;
         }
@@ -88,15 +96,15 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
         return $"    internal const int CopiesPerIteration = {CopiesPerIteration};{NewLine}{NewLine}";
     }
 
-    // Each arm's [IterationSetup], for a class that copies its inputs; nothing for any other class.
+    // Each copying arm's [IterationSetup]; nothing for a class that copies no inputs.
     private string CopySetups()
     {
-        if (!rewritesInput)
+        if (!CopiesAnyInputs)
         {
             return string.Empty;
         }
 
-        return Joined(arms.Select(CopySetupOf));
+        return Joined(arms.Where(IsCopyingArm).Select(CopySetupOf));
     }
 
     private string CopySetupOf(StrategyShape arm) =>
@@ -147,10 +155,10 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
         return BaselineMark;
     }
 
-    // The arm's inputs as locals: its columns, or the next copy of them for a class that copies its inputs.
+    // The arm's inputs as locals: its columns, or the next copy of them for an arm that copies its inputs.
     private string InputLocalsOf(StrategyShape arm)
     {
-        if (!rewritesInput)
+        if (!IsCopyingArm(arm))
         {
             return Joined(arm.Inputs.Select((_, index) => $"        var input{index} = {FieldOf(arm)}Input{index};"));
         }
@@ -207,15 +215,15 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
     private string FieldsOf(StrategyShape arm) =>
         $$"""
             private {{Columns}} {{FieldOf(arm)}}Columns;
-        {{Joined(arm.Inputs.Select((input, index) => $"    private {InputFieldTypeOf(input)} {InputFieldOf(arm, index)};"))}}
+        {{Joined(arm.Inputs.Select((input, index) => $"    private {InputFieldTypeOf(arm, input)} {InputFieldOf(arm, index)};"))}}
         {{CopyIndexFieldOf(arm)}}    private {{arm.AnswerType}}[] {{FieldOf(arm)}}Answers;
 
         """;
 
-    // One column of inputs, or, for a class that copies its inputs, one column per copy.
-    private string InputFieldTypeOf(string input)
+    // One column of inputs, or, for an arm that copies its inputs, one column per copy.
+    private string InputFieldTypeOf(StrategyShape arm, string input)
     {
-        if (!rewritesInput)
+        if (!IsCopyingArm(arm))
         {
             return NotationTypes.ArrayOf(input, ColumnDepth);
         }
@@ -226,7 +234,7 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
     // Which copy the arm's next call spends.
     private string CopyIndexFieldOf(StrategyShape arm)
     {
-        if (!rewritesInput)
+        if (!IsCopyingArm(arm))
         {
             return string.Empty;
         }
@@ -240,10 +248,10 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
         {{InputSetupOf(arm)}}        {{FieldOf(arm)}}Answers = new {{AnswerArrayOf(arm)}};
         """;
 
-    // The inputs [GlobalSetup] reads once. A class that copies its inputs reads them before every iteration.
+    // The inputs [GlobalSetup] reads once. An arm that copies its inputs reads them before every iteration.
     private string InputSetupOf(StrategyShape arm)
     {
-        if (rewritesInput)
+        if (IsCopyingArm(arm))
         {
             return string.Empty;
         }
@@ -268,9 +276,13 @@ internal sealed class CatalogBenchmarkWriter(string solution, string className, 
 
     private static string CaseOf(StrategyShape arm) => $"        \"{arm.Name}\" => {FieldOf(arm)}Columns.Cases,";
 
+    // Whether the arm's calls spend inputs of their own: its strategy states it may rewrite them, or the
+    // question answers in place, where the rewritten first input is the answer.
+    private bool IsCopyingArm(StrategyShape arm) => _answersInPlace || arm.RewritesInput;
+
     private string InputFieldOf(StrategyShape arm, int index)
     {
-        if (!rewritesInput)
+        if (!IsCopyingArm(arm))
         {
             return $"{FieldOf(arm)}Input{index}";
         }

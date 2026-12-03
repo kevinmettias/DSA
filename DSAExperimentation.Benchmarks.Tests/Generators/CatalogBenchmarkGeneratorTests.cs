@@ -16,6 +16,13 @@ public sealed partial class CatalogBenchmarkGeneratorTests
     private const string TryInPlaceCall = "global::ProbeSolution.TrySortByInsertion(input0[index]);\n            answers[index] = input0[index];";
     private const string CopySetup = "IterationSetup";
 
+    // What a class with one rewriting arm and one plain arm writes: the rewriting arm's copying setup, the
+    // plain arm's column read once, the mark that fixes the class's calls, and the plain arm's setup name.
+    private const string CountingArmCopySetup = "[global::BenchmarkDotNet.Attributes.IterationSetup(Target = nameof(CountByLoop))]\n    public void CopyCountByLoopInputs()";
+    private const string OtherArmCopySetup = "IterationSetup(Target = nameof(CountByRecursion))";
+    private const string PlainArmColumnRead = "_countByRecursionInput0 = _countByRecursionColumns.Column<int[]>(0);";
+    private const string CopiesPerIterationMark = "[global::BenchmarkDotNet.Attributes.InvocationCount(ProbeCatalogBenchmarks.CopiesPerIteration, 1)]";
+
     private const string EnrolledProbe = """
         using DSAExperimentation.LeetCode;
 
@@ -42,10 +49,28 @@ public sealed partial class CatalogBenchmarkGeneratorTests
 
         namespace DSAExperimentation.LeetCode.Solutions.Probe
         {
-            [LeetCodeQuestion("probe", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+            [LeetCodeQuestion("probe", LeetCodeAnswerOrder.AsWritten)]
             internal static class ProbeSolution
             {
+                [RewritesInput]
                 public static int CountByLoop(int[] values) => values.Length;
+            }
+        }
+        """;
+
+    // One arm states it may rewrite its inputs, and the other does not: only the first copies.
+    private const string MixedProbe = """
+        using DSAExperimentation.LeetCode;
+
+        namespace DSAExperimentation.LeetCode.Solutions.Probe
+        {
+            [LeetCodeQuestion("probe", LeetCodeAnswerOrder.AsWritten)]
+            internal static class ProbeSolution
+            {
+                [RewritesInput]
+                public static int CountByLoop(int[] values) => values.Length;
+
+                public static int CountByRecursion(int[] values) => values.Length;
             }
         }
         """;
@@ -108,9 +133,10 @@ public sealed partial class CatalogBenchmarkGeneratorTests
     private const string DesignCopySetup = "[global::BenchmarkDotNet.Attributes.IterationSetup(Target = nameof(CreateByMap))]";
     private const string DesignCopySpent = "var input0 = _createByMapInput0Copies[copy];";
 
-    // DesignProbe whose instances may rewrite the inputs they are handed.
+    // DesignProbe whose instance may rewrite the inputs it is handed: its first factory carries the
+    // statement, so only that arm's calls copy.
     private static readonly string RewritingDesignProbe =
-        DesignProbe.Replace("Calls = typeof(ProbeCalls))]", "Calls = typeof(ProbeCalls), RewritesInput = true)]", StringComparison.Ordinal);
+        DesignProbe.Replace("    public static ProbeMap CreateByMap", "    [RewritesInput]\n    public static ProbeMap CreateByMap", StringComparison.Ordinal);
 
     // A design question's probe: one factory makes a map that answers put and get itself, the other a cache
     // whose get the question's Calls type states, since the cache answers only TryGet.
@@ -272,6 +298,23 @@ public sealed partial class CatalogBenchmarkGeneratorTests
     [Fact]
     public void Initialize_SolutionThatKeepsItsInput_ReadsItsCasesOnce() =>
         Assert.DoesNotContain("IterationSetup", SourceOf(EnrolledProbe), StringComparison.Ordinal);
+
+    // A class with one rewriting arm and one plain arm: only the rewriting arm spends copies.
+    [Fact]
+    public void Initialize_ClassWithOneRewritingArm_CopiesOnlyThatArmsInputs() =>
+        Assert.Contains(CountingArmCopySetup, SourceOf(MixedProbe), StringComparison.Ordinal);
+
+    [Fact]
+    public void Initialize_ClassWithOneRewritingArm_LeavesTheOtherArmsInputsUncopied() =>
+        Assert.DoesNotContain(OtherArmCopySetup, SourceOf(MixedProbe), StringComparison.Ordinal);
+
+    [Fact]
+    public void Initialize_ClassWithOneRewritingArm_ReadsThePlainArmsCasesOnce() =>
+        Assert.Contains(PlainArmColumnRead, SourceOf(MixedProbe), StringComparison.Ordinal);
+
+    [Fact]
+    public void Initialize_ClassWithOneRewritingArm_StillFixesEveryArmsCallsToItsCopies() =>
+        Assert.Contains(CopiesPerIterationMark, SourceOf(MixedProbe), StringComparison.Ordinal);
 
     [Fact]
     public void Initialize_StrategyAnsweringInPlace_ReportsItRatherThanLeavingItOut() =>

@@ -30,7 +30,10 @@ internal sealed class StrategyShape
     // Where the arm takes each case's answer from.
     public AnswerSource Source { get; }
 
-    private StrategyShape(IMethodSymbol method, AnswerSource source)
+    // Whether the strategy states that it may leave the inputs it is handed changed (RewritesInputAttribute).
+    public bool RewritesInput { get; }
+
+    private StrategyShape(IMethodSymbol method, AnswerSource source, InputRewrite rewrite)
     {
         Name = method.Name;
         Parameters = [.. method.Parameters.Select(parameter => (Render: NotationTypes.Render(parameter.Type), parameter.RefKind == RefKind.Out))];
@@ -40,9 +43,10 @@ internal sealed class StrategyShape
         OutputCount = outputs.Count;
         AnswerType = AnswerTypeOf(returned, outputs);
         Source = source;
+        RewritesInput = rewrite == InputRewrite.Allowed;
     }
 
-    public static StrategyShape Of(IMethodSymbol method, AnswerSource source) => new(method, source);
+    public static StrategyShape Of(IMethodSymbol method, AnswerSource source, InputRewrite rewrite = InputRewrite.Kept) => new(method, source, rewrite);
 
     // The type of what the arm stores for a case: the return type, or the first input's for an in-place answer.
     private static string ReturnedTypeOf(IMethodSymbol method, AnswerSource source)

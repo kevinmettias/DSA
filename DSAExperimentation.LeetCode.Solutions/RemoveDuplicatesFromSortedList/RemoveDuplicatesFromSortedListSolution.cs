@@ -8,7 +8,7 @@ namespace DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedList;
 // Both strategies land on the same distinct-value sequence; they differ in
 // whether the collapse is BCL LINQ's Distinct() over the list's values, or a
 // single pass that splices repeated nodes out of the existing list in place.
-[LeetCodeQuestion("remove-duplicates-from-sorted-list", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("remove-duplicates-from-sorted-list", LeetCodeAnswerOrder.AsWritten)]
 internal static class RemoveDuplicatesFromSortedListSolution
 {
     // The textbook baseline: copy the list's values into an array and let BCL
@@ -21,6 +21,7 @@ internal static class RemoveDuplicatesFromSortedListSolution
     // One pass, one pointer: skip forward past every node whose value repeats the
     // current one, splicing it out of the list in place. LeetCode's own idiomatic
     // answer.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? DeleteDuplicatesByInPlaceScan(SinglyLinkedListNode<int>? head)
     {
         for (var node = head; node is not null; node = node.Next)

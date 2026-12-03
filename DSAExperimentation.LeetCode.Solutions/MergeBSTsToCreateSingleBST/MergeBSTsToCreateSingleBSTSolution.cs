@@ -20,13 +20,14 @@ namespace DSAExperimentation.LeetCode.Solutions.MergeBSTsToCreateSingleBST;
 // cannot guarantee global ordering - two individually valid subtrees can still
 // interleave badly - the merged tree is only accepted when its in-order walk is
 // strictly ascending.
-[LeetCodeQuestion("merge-bsts-to-create-single-bst", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("merge-bsts-to-create-single-bst", LeetCodeAnswerOrder.AsWritten)]
 internal static class MergeBSTsToCreateSingleBSTSolution
 {
     // The textbook answer: rescan the tree list for every leaf. Deliberately plain
     // BCL - a HashSet of leaf values, a List of not-yet-consumed trees, a recursive
     // in-order check - because this is the arm the indexed strategy has to justify
     // itself against. O(trees^2) lookups where the indexed strategy is O(trees).
+    [RewritesInput]
     public static BinaryTreeNode<int>? CanMergeByLinearScan(IReadOnlyList<BinaryTreeNode<int>> trees)
     {
         ILeafValues leafValues = new LeafValuesInHashSet();
@@ -89,6 +90,7 @@ internal static class MergeBSTsToCreateSingleBSTSolution
     // found against, and the ordering check is InOrderTraversal + IInOrderHooks -
     // the same walk AllElementsInTwoBinarySearchTrees already uses rather than a
     // second hand-rolled in-order recursion.
+    [RewritesInput]
     public static BinaryTreeNode<int>? CanMergeByHashMapIndex(IReadOnlyList<BinaryTreeNode<int>> trees)
     {
         if (FindOverallRootByLeafSet(trees) is not { } overallRoot)

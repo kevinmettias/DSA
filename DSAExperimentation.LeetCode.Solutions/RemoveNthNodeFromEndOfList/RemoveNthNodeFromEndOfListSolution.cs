@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.RemoveNthNodeFromEndOfList;
 // same spot in a single pass with no extra storage, by running a fast pointer
 // `positionsFromEnd` nodes ahead of a slow one so the slow pointer stops just before
 // the target the instant the fast pointer runs off the end.
-[LeetCodeQuestion("remove-nth-node-from-end-of-list", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("remove-nth-node-from-end-of-list", LeetCodeAnswerOrder.AsWritten)]
 internal static class RemoveNthNodeFromEndOfListSolution
 {
     // Textbook baseline: copy the list's values into an array, drop the target
@@ -32,6 +32,7 @@ internal static class RemoveNthNodeFromEndOfListSolution
     // The standard two-runner walk: advance fast `positionsFromEnd` nodes ahead of slow,
     // then step both together until fast falls off the end - slow now sits just before
     // the node to remove. Dummy-headed so removing the true head needs no special case.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? RemoveByTwoRunner(SinglyLinkedListNode<int>? head, int positionsFromEnd)
     {
         var dummy = new SinglyLinkedListNode<int>(0) { Next = head };

@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.DeleteTheMiddleNodeOfALinkedList
 // Both strategies answer the same question; they differ only in how many passes
 // it takes to reach that index, and whether the answer is spliced out of the
 // list handed in or copied into a fresh one.
-[LeetCodeQuestion("delete-the-middle-node-of-a-linked-list", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("delete-the-middle-node-of-a-linked-list", LeetCodeAnswerOrder.AsWritten)]
 internal static class DeleteTheMiddleNodeOfALinkedListSolution
 {
     // LeetCode's middle for an even-length list is the second of the two centre
@@ -61,6 +61,7 @@ internal static class DeleteTheMiddleNodeOfALinkedListSolution
     // the middle exactly when fast runs off the end, and the trailing prev
     // pointer makes the unlink an O(1) splice once it gets there. One traversal,
     // no new nodes at all.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? DeleteMiddleBySlowFastPointers(SinglyLinkedListNode<int>? head)
     {
         if (head?.Next is null)

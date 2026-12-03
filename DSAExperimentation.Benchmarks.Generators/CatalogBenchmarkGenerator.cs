@@ -37,9 +37,11 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
     private const string ClassSuffix = "CatalogBenchmarks";
     private const string StrategyInfix = "By";
     private const string NoOverloadBinds = "no overload takes a case's inputs";
-    private const string RewritesInputArgument = "RewritesInput";
     private const string AnswersInPlaceArgument = "AnswersInPlace";
     private const string CallsArgument = "Calls";
+
+    // The attribute a strategy carries when it may leave the inputs it is handed changed.
+    private const string RewritesInputAttribute = "DSAExperimentation.LeetCode.RewritesInputAttribute";
 
     // Where the catalog keeps one file per question, whose signature names the question's declared inputs.
     private const string QuestionFolder = "/Snapshot/Questions/";
@@ -208,7 +210,7 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
 
         foreach (var overloads in solution.GetMembers().OfType<IMethodSymbol>().Where(IsStrategy).GroupBy(method => method.Name))
         {
-            var bound = overloads.Select(factory => ScriptShape.Of(factory, stated, design)).ToList();
+            var bound = overloads.Select(factory => ScriptShape.Of(factory, stated, design, RewritesInputOf(factory))).ToList();
             var shapes = bound.Select(candidate => candidate.Shape).OfType<ScriptShape>().ToList();
 
             if (shapes.Count == 1)
@@ -222,9 +224,8 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
         }
 
         var name = NameFor(solution);
-        var copiesInputs = IsSet(solution, generation.Attribute, RewritesInputArgument);
         var baseline = BaselineOf(solution, [.. arms.Select(arm => arm.Name)], generation);
-        var writer = new CatalogScriptWriter(NotationTypes.Render(solution), name, arms, copiesInputs, baseline);
+        var writer = new CatalogScriptWriter(NotationTypes.Render(solution), name, arms, baseline);
         generation.Classes.Sources.Add((name, writer.Write()));
     }
 
@@ -254,11 +255,17 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
 
         // A strategy that answers in place rewrites its input, so each call needs a copy of its own too.
         var name = NameFor(solution);
-        var copiesInputs = source == AnswerSource.FirstInput || IsSet(solution, generation.Attribute, RewritesInputArgument);
         var baseline = BaselineOf(solution, [.. arms.Select(arm => arm.Name)], generation);
-        var writer = new CatalogBenchmarkWriter(NotationTypes.Render(solution), name, arms, copiesInputs, baseline);
+        var writer = new CatalogBenchmarkWriter(NotationTypes.Render(solution), name, arms, answersInPlace: source == AnswerSource.FirstInput, baseline);
         generation.Classes.Sources.Add((name, writer.Write()));
     }
+
+    // Whether the solution's attribute sets a flag, such as AnswersInPlace: its strategies answer in place.
+    private static bool IsSet(INamedTypeSymbol solution, INamedTypeSymbol attribute, string flag) =>
+        solution.GetAttributes()
+            .Where(applied => SymbolEqualityComparer.Default.Equals(applied.AttributeClass, attribute))
+            .SelectMany(applied => applied.NamedArguments)
+            .Any(argument => argument.Key == flag && argument.Value.Value is true);
 
     // One arm per strategy whose overloads settle on one a case can feed; a refusal for each other strategy.
     private static List<StrategyShape> ArmsOf(INamedTypeSymbol solution, AnswerSource source, IReadOnlyList<string>? declared, GeneratedClasses generated)
@@ -271,7 +278,7 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
 
             if (bound.Count == 1)
             {
-                var arm = StrategyShape.Of(bound[0], source);
+                var arm = StrategyShape.Of(bound[0], source, RewritesInputOf(bound[0]));
                 arms.Add(arm);
             }
             else
@@ -362,13 +369,13 @@ public sealed class CatalogBenchmarkGenerator : IIncrementalGenerator
         return false;
     }
 
-    // Whether the solution's attribute sets a flag, such as RewritesInput: its strategies may rewrite the
-    // inputs they are handed.
-    private static bool IsSet(INamedTypeSymbol solution, INamedTypeSymbol attribute, string flag) =>
-        solution.GetAttributes()
-            .Where(applied => SymbolEqualityComparer.Default.Equals(applied.AttributeClass, attribute))
-            .SelectMany(applied => applied.NamedArguments)
-            .Any(argument => argument.Key == flag && argument.Value.Value is true);
+    // Whether the strategy's method carries RewritesInputAttribute, so its calls need inputs of their own.
+    private static InputRewrite RewritesInputOf(IMethodSymbol method)
+    {
+        var stated = method.GetAttributes().Any(applied => applied.AttributeClass?.ToDisplayString() == RewritesInputAttribute);
+
+        return stated ? InputRewrite.Allowed : InputRewrite.Kept;
+    }
 
     // The arm the comparison reports its other arms against: the table's entry, which must name one of the
     // arms, or, for a one-arm comparison, that arm. A comparison of two or more arms with no entry is not

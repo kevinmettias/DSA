@@ -26,11 +26,19 @@ internal sealed class CatalogStrategy
 
     private readonly MethodInfo _method;
     private readonly bool _answersInPlace;
+    private readonly bool _rewritesInput;
     private readonly Type[] _inputTypes;
 
     // For a design question, the methods answering its calls on the object this strategy makes; null for a
     // function question.
     private readonly CatalogCalls? _calls;
+
+    // Whether a run snapshots each input as the call is handed it, to compare it with a later reading.
+    private enum InputWatchMode
+    {
+        Ignore,
+        Watch,
+    }
 
     public Type Solution { get; }
 
@@ -39,11 +47,16 @@ internal sealed class CatalogStrategy
     // The solutions project: every solution class, enrolled or not.
     public static Assembly SolutionsAssembly { get; } = Assembly.Load(SolutionsAssemblyName);
 
+    // Whether the strategy may leave the inputs it is handed changed: its method states RewritesInputAttribute,
+    // or its question answers in place, where the rewritten first input is the answer.
+    public bool MayRewriteInputs => _rewritesInput || _answersInPlace;
+
     private CatalogStrategy(Type solution, MethodInfo method, LeetCodeQuestionAttribute? question, CatalogCalls? calls)
     {
         Solution = solution;
         _method = method;
         _answersInPlace = question?.AnswersInPlace ?? false;
+        _rewritesInput = method.GetCustomAttribute<RewritesInputAttribute>() is not null;
         _inputTypes = [.. method.GetParameters().Where(parameter => !parameter.IsOut).Select(parameter => parameter.ParameterType)];
         _calls = calls;
     }
@@ -187,36 +200,123 @@ internal sealed class CatalogStrategy
 
     // The answer to the case at caseIndex of columns: the return value, or for a Try strategy the outputs
     // it found, LeetCode's [] when it found none; for a design question, the script's answer.
-    public JsonNode AnswerTo(CatalogColumns columns, int caseIndex)
+    public JsonNode AnswerTo(CatalogColumns columns, int caseIndex) =>
+        Run(columns, caseIndex, InputWatchMode.Ignore).Answer;
+
+    // The answer, and every input the call was handed that the strategy left changed, by name. A strategy
+    // its question or its own statement allows to rewrite is not watched, since it is allowed the change.
+    public (JsonNode Answer, IReadOnlyList<string> ChangedInputs) AnswerToAndInputChanges(CatalogColumns columns, int caseIndex)
     {
-        if (_calls is { } calls)
+        if (MayRewriteInputs)
         {
-            return ScriptAnswerTo(calls, columns, caseIndex);
+            return (Run(columns, caseIndex, InputWatchMode.Ignore).Answer, []);
         }
 
+        return Run(columns, caseIndex, InputWatchMode.Watch);
+    }
+
+    // Every input the call leaves changed, whatever the question or the strategy says; empty when none is.
+    // The migration's probe reads this to measure which strategies rewrite, before any of them is declared.
+    public IReadOnlyList<string> InputChangesOf(CatalogColumns columns, int caseIndex) =>
+        Run(columns, caseIndex, InputWatchMode.Watch).ChangedInputs;
+
+    // A static local function compiles to an internal method of the class, named for the method around it
+    // (<CountByLoop>g__Step|0_0), so it carries that method's By. The generator meets the same method in the
+    // solutions assembly's metadata and leaves it out too.
+    private static bool IsStrategy(MethodInfo method) =>
+        (method.IsPublic || method.IsAssembly)
+            && !method.IsSpecialName
+            && !method.IsDefined(typeof(CompilerGeneratedAttribute))
+            && IsStrategyNamed(method.Name);
+
+    // A `By` after the first character, starting a new word.
+    private static bool IsStrategyNamed(string name)
+    {
+        for (var index = name.IndexOf(StrategyInfix, StringComparison.Ordinal);
+            index > 0;
+            index = name.IndexOf(StrategyInfix, index + 1, StringComparison.Ordinal))
+        {
+            var start = index + StrategyInfix.Length;
+
+            if (start < name.Length && char.IsUpper(name[start]))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private (JsonNode Answer, IReadOnlyList<string> ChangedInputs) Run(CatalogColumns columns, int caseIndex, InputWatchMode watch) =>
+        _calls is { } calls ? ScriptRun(calls, columns, caseIndex, watch) : FunctionRun(columns, caseIndex, watch);
+
+    // A function strategy's case: every input parameter is read before the call, and read again after it.
+    private (JsonNode Answer, IReadOnlyList<string> ChangedInputs) FunctionRun(CatalogColumns columns, int caseIndex, InputWatchMode watch)
+    {
         var parameters = _method.GetParameters();
         var arguments = ArgumentsFor(parameters, columns, caseIndex);
+        var inputs = InputsOf(parameters, arguments);
+        CatalogInputSnapshot[] before = [];
+
+        if (watch == InputWatchMode.Watch)
+        {
+            before = InputSnapshotsOf(inputs);
+        }
+
         var returned = _method.Invoke(null, BindingFlags.DoNotWrapExceptions, binder: null, arguments, culture: null);
+        var changes = ChangesOf(inputs, before);
         var outputs = parameters.Where(parameter => parameter.IsOut).Select(parameter => arguments[parameter.Position]).ToList();
 
         if (_answersInPlace)
         {
-            return AnswerNotation.Of(arguments[0]);
+            return (AnswerNotation.Of(arguments[0]), changes);
         }
 
-        return NotationOf(returned, outputs);
+        return (NotationOf(returned, outputs), changes);
     }
 
-    // A design question's case replayed: its columns hold the script's calls and their arguments
-    // (CatalogColumns.ForScripts).
-    private static JsonNode ScriptAnswerTo(CatalogCalls calls, CatalogColumns columns, int caseIndex)
+    // A design strategy's case: its script is replayed, and each argument is read before the call that takes
+    // it and then once more after the whole script, so a later call that rewrites an earlier argument shows.
+    private static (JsonNode Answer, IReadOnlyList<string> ChangedInputs) ScriptRun(CatalogCalls calls, CatalogColumns columns, int caseIndex, InputWatchMode watch)
     {
         if (columns.ValueAt(0, caseIndex) is not string[] script || columns.ValueAt(1, caseIndex) is not JsonArray arguments)
         {
             throw new InvalidOperationException($"Case {caseIndex} holds no call script.");
         }
 
-        return calls.AnswerTo(script, arguments);
+        if (watch == InputWatchMode.Ignore)
+        {
+            return (calls.AnswerTo(script, arguments), []);
+        }
+
+        var (answers, inputs) = calls.AnswerToWithInputs(script, arguments);
+
+        return (answers, ChangedInputsOf(inputs));
+    }
+
+    // The inputs whose reading differs from the snapshot taken when the call was handed them.
+    private static IReadOnlyList<string> ChangedInputsOf(IReadOnlyList<(string Name, object? Value, CatalogInputSnapshot Before)> inputs) =>
+        [.. inputs.Where(input => CatalogInputSnapshot.IsDifferentFrom(input.Before, input.Value)).Select(input => input.Name)];
+
+    // Each input parameter, by name, with the value the case read into it.
+    private static List<(string Name, object? Value)> InputsOf(ParameterInfo[] parameters, object?[] arguments) =>
+        [.. parameters.Where(parameter => !parameter.IsOut).Select(parameter => (parameter.Name ?? $"argument {parameter.Position}", arguments[parameter.Position]))];
+
+    private static CatalogInputSnapshot[] InputSnapshotsOf(IReadOnlyList<(string Name, object? Value)> inputs) =>
+        [.. inputs.Select(input => CatalogInputSnapshot.Of(input.Value))];
+
+    // The inputs whose reading differs from what it was before the call. A watched run snapshots every
+    // input, so a change is one whose second reading differs; with no input watched, none is reported.
+    private static IReadOnlyList<string> ChangesOf(IReadOnlyList<(string Name, object? Value)> inputs, IReadOnlyList<CatalogInputSnapshot> before)
+    {
+        if (before.Count == 0)
+        {
+            return [];
+        }
+
+        return [.. inputs.Select((input, index) => (input.Name, Changed: CatalogInputSnapshot.IsDifferentFrom(before[index], input.Value)))
+            .Where(row => row.Changed)
+            .Select(row => row.Name)];
     }
 
     // A case's inputs at the positions of the parameters they fill; each out parameter's slot stays empty
@@ -247,33 +347,6 @@ internal sealed class CatalogStrategy
         }
 
         return AnswerNotation.OfFound(outputs);
-    }
-
-    // A static local function compiles to an internal method of the class, named for the method around it
-    // (<CountByLoop>g__Step|0_0), so it carries that method's By. The generator meets the same method in the
-    // solutions assembly's metadata and leaves it out too.
-    private static bool IsStrategy(MethodInfo method) =>
-        (method.IsPublic || method.IsAssembly)
-            && !method.IsSpecialName
-            && !method.IsDefined(typeof(CompilerGeneratedAttribute))
-            && IsStrategyNamed(method.Name);
-
-    // A `By` after the first character, starting a new word.
-    private static bool IsStrategyNamed(string name)
-    {
-        for (var index = name.IndexOf(StrategyInfix, StringComparison.Ordinal);
-            index > 0;
-            index = name.IndexOf(StrategyInfix, index + 1, StringComparison.Ordinal))
-        {
-            var start = index + StrategyInfix.Length;
-
-            if (start < name.Length && char.IsUpper(name[start]))
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     // A void method answers by mutating its input, and a ref return or a ref struct cannot sit in an array.

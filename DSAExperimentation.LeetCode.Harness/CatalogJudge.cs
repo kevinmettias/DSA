@@ -40,20 +40,32 @@ internal static class CatalogJudge
 
         for (var index = 0; index < cases.Count; index++)
         {
-            if (RecordedOutputOf(cases[index]) is not { } expected)
+            if (RecordedOutputOf(cases[index]) is null)
             {
                 continue;
             }
 
-            var actual = answerTo(index);
-
-            if (!IsAcceptedFor(question, cases[index], actual, expected))
+            if (WrongAnswer(arm, question, cases[index], answerTo(index)) is { } failure)
             {
-                wrong.Add($"{arm} on {string.Join(InputSeparator, cases[index].Inputs)}: the catalog records {expected.ToJsonString()}, and it answered {actual.ToJsonString()}.");
+                wrong.Add(failure);
             }
         }
 
         return wrong;
+    }
+
+    // The one line for an answer the catalog refuses, or null when the case records no output or the answer
+    // is accepted.
+    public static string? WrongAnswer(string arm, LeetCodeQuestionAttribute question, LeetCodeCase testCase, JsonNode actual)
+    {
+        if (RecordedOutputOf(testCase) is not { } expected)
+        {
+            return null;
+        }
+
+        return IsAcceptedFor(question, testCase, actual, expected)
+            ? null
+            : $"{arm} on {string.Join(InputSeparator, testCase.Inputs)}: the catalog records {expected.ToJsonString()}, and it answered {actual.ToJsonString()}.";
     }
 
     // By the question's answer check where it has one, which may accept an answer other than the recorded

@@ -15,13 +15,14 @@ namespace DSAExperimentation.LeetCode.Solutions.CompleteBinaryTreeInserter;
 // ICompleteBinaryTreeInserter is bespoke to this problem alone - no other LeetCode
 // entry shares an "attach into the next open slot, return the parent" contract - so
 // it stays here rather than in DataStructures/.
-[LeetCodeQuestion("complete-binary-tree-inserter", LeetCodeAnswerOrder.AsWritten, Calls = typeof(CompleteBinaryTreeInserterCalls), RewritesInput = true)]
+[LeetCodeQuestion("complete-binary-tree-inserter", LeetCodeAnswerOrder.AsWritten, Calls = typeof(CompleteBinaryTreeInserterCalls))]
 internal static class CompleteBinaryTreeInserterSolution
 {
     // The textbook baseline this composition has to justify itself against: keep no
     // incremental state at all and re-walk the whole tree from the root on every
     // single Insert (a hand-rolled BCL Queue BFS, O(current size) per call).
     // Deliberately written without this repo's primitives.
+    [RewritesInput]
     public static ICompleteBinaryTreeInserter CreateByBfsRescan(BinaryTreeNode<int> root) =>
         new BfsRescanInserter(root);
 
@@ -33,6 +34,7 @@ internal static class CompleteBinaryTreeInserterSolution
     // held in this repo's own Queue<T> (aliased per ARCHITECTURE.md §10.3, since a
     // bare "Queue" reference resolves to the enclosing namespace segment before any
     // using directive).
+    [RewritesInput]
     public static ICompleteBinaryTreeInserter CreateByIncompleteQueue(BinaryTreeNode<int> root) =>
         new IncompleteQueueInserter(root);
 

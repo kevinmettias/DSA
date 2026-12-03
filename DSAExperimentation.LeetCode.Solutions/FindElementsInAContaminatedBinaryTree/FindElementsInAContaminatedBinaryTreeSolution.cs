@@ -30,12 +30,14 @@ internal static class FindElementsInAContaminatedBinaryTreeSolution
     // with a plain recursive DFS into a BCL List<int> and answer each Find with a
     // linear Contains scan, O(recovered count) per query. Deliberately written
     // without this repo's primitives.
+    [RewritesInput]
     public static IFindElements CreateByListScan(BinaryTreeNode<int> root) => new ListScanElements(root);
 
     // The composed answer: recover with this repo's own TopDownTraversal, whose
     // ITopDownHooks contract is exactly the "value inherited from the parent,
     // computed fresh per child" shape this problem's 2*parent+1 / 2*parent+2 rule
     // needs, collecting into this repo's own Set<int> so every Find is O(1).
+    [RewritesInput]
     public static IFindElements CreateByTopDownSet(BinaryTreeNode<int> root) => new TopDownSetElements(root);
 
     private sealed class ListScanElements : IFindElements

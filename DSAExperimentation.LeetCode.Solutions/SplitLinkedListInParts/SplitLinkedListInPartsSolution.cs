@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.SplitLinkedListInParts;
 // The two strategies differ only in whether they reuse the input list's own
 // nodes or rebuild each part from scratch; both derive per-part sizes from the
 // same PartSizing shape.
-[LeetCodeQuestion("split-linked-list-in-parts", LeetCodeAnswerOrder.AsWritten, RewritesInput = true)]
+[LeetCodeQuestion("split-linked-list-in-parts", LeetCodeAnswerOrder.AsWritten)]
 internal static class SplitLinkedListInPartsSolution
 {
     // Baseline: walk the list once to materialize every value into a BCL
@@ -65,6 +65,7 @@ internal static class SplitLinkedListInPartsSolution
     // existing Next pointers to carve out each part, reusing every original
     // node - only the k-length result array is new allocation. Mutates the
     // chain reachable from head.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>?[] SplitListToPartsByInPlaceRewire(
         SinglyLinkedListNode<int>? head, int partCount)
     {

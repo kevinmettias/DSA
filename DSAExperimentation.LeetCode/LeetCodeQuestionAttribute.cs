@@ -4,10 +4,11 @@ namespace DSAExperimentation.LeetCode;
 // (ARCHITECTURE 17.13): a benchmark class is generated for it at build time that times every strategy
 // over every case the LeetCode catalog holds for the question, and its answers are judged against the
 // catalog's. What it carries are the problem's own facts - which question, whether its answer's order
-// is free, the type stating a promise a generated case can break, and whether its strategies may
-// rewrite their inputs - and one fact about its strategies, the largest cases they all finish (Reach).
-// It names no workload, which is a measurement decision and stays in the benchmarks (17.7). It is data:
-// nothing in this tier reads the catalog.
+// is free, the type stating a promise a generated case can break, and whether the question is answered
+// in place - and one fact about its strategies, the largest cases they all finish (Reach). A strategy's
+// own rewrite of its inputs is stated on the strategy, by RewritesInputAttribute. It names no workload,
+// which is a measurement decision and stays in the benchmarks (17.7). It is data: nothing in this tier
+// reads the catalog.
 [AttributeUsage(AttributeTargets.Class, Inherited = false)]
 internal sealed class LeetCodeQuestionAttribute(string titleSlug, LeetCodeAnswerOrder answerOrder) : Attribute
 {
@@ -21,14 +22,10 @@ internal sealed class LeetCodeQuestionAttribute(string titleSlug, LeetCodeAnswer
     // generated case can break.
     public Type? Promise { get; set; }
 
-    // Whether the strategies may rewrite the inputs they are handed, as relinking a list or compacting
-    // an array in place does. A harness then hands every call inputs of its own, which the generated
-    // benchmark does by copying them before each iteration.
-    public bool RewritesInput { get; set; }
-
     // Whether the strategies answer by rewriting their first input, as an in-place question asks (Move
     // Zeroes moves the zeros within nums): each returns nothing, and its answer is that input as it leaves
-    // it. A harness hands every call inputs of its own, as for RewritesInput.
+    // it. A harness hands every call inputs of its own, as it does for a strategy that states
+    // RewritesInputAttribute.
     public bool AnswersInPlace { get; set; }
 
     // How far a real-valued answer may stand from LeetCode's and still be accepted, as the statement says

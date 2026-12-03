@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedListII
 // Both strategies land on the same surviving values; they differ in whether the
 // duplicate check is a BCL LINQ grouping over the list's values, or a single pass
 // with a dummy head that splices duplicate runs out of the existing nodes.
-[LeetCodeQuestion("remove-duplicates-from-sorted-list-ii", LeetCodeAnswerOrder.AsWritten, Promise = typeof(RemoveDuplicatesFromSortedListIIPromise), RewritesInput = true)]
+[LeetCodeQuestion("remove-duplicates-from-sorted-list-ii", LeetCodeAnswerOrder.AsWritten, Promise = typeof(RemoveDuplicatesFromSortedListIIPromise))]
 internal static class RemoveDuplicatesFromSortedListIISolution
 {
     // The textbook baseline: copy the list's values into an array and let BCL
@@ -30,6 +30,7 @@ internal static class RemoveDuplicatesFromSortedListIISolution
     // One pass with a dummy head and a previous/current pair: walk past every run
     // of two or more equal values and splice the whole run out, in place.
     // LeetCode's own idiomatic answer.
+    [RewritesInput]
     public static SinglyLinkedListNode<int>? DeleteDuplicatesByTwoPointerScan(SinglyLinkedListNode<int>? head)
     {
         var dummy = new SinglyLinkedListNode<int>(0) { Next = head };
