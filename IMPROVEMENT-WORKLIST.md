@@ -490,6 +490,85 @@ Rules for every item:
       reach stays for now, recorded here as an implementation-domain restriction, not a budget
       limit. The domain is to be declared and enforced, as a declaration separate from reach once
       phase 1 gives strategies one.
+  - **The complete measurement (2026-12-02/03).** Every one of the 262 strategies of the 125
+    questions, 8,982 strategy-case runs, is in `F:/build/P0.1/findings.tsv` and `budget.tsv` until
+    P0.1's evidence file holds them. 123 of the 256 strategies with excluded cases passed every one,
+    so the question-wide reach restricted about 48% of them for nothing. 14 questions have a reach
+    no strategy needs. The other 133 strategies are not yet all budget limits: their classification
+    is settled only after the fixes below and a remeasurement.
+    - Invalid catalog inputs: 43 cases of 7 questions.
+    - Wrong answers on 61 cases of 8 questions: the five subset brute forces below, Cat and Mouse
+      II's two recursions, Ugly Number III's binary search and Fresh Donuts' all-permutations
+      strategy.
+    - One exception on valid input: Rectangle Overlap.
+    - One unsupported domain: Count K-Reducible Numbers, 26 cases.
+    - Over budget: 2,344 cases of 111 questions.
+    Each finding keeps its own treatment, which phase 1's strategy index inherits:
+    - an invalid catalog input gets a problem-level promise;
+    - an incorrect computation is a correctness defect;
+    - a numeric representation limit is the strategy's applicability;
+    - excessive time is the strategy's budget reach;
+    - preserving a historical workload is a comparison-level limit.
+  - **Before P0.1 lands**, in this order, each a commit of its own under phase 0's rules. A strategy
+    freed of its reach runs every case in its own correctness run, so a finding left open would fail
+    the moment P0.1 lands.
+    - **P0.1-W1, seven catalog promises (authorized).** A promise for each of Cat and Mouse II,
+      Find All Good Strings, Maximum AND Sum of Array, Maximum Genetic Difference Query, Minimum
+      Height Trees, Open the Lock and Ugly Number III, excluding exactly the 43 cases measured
+      invalid. None has a promise today.
+      - Each `<Problem>Promise.IsKeptBy` states the constraint as the statement words it, quoted
+        from the question's `Snapshot/Questions/<slug>.json`, and follows the 144 existing promises.
+      - Verify every excluded case against that constraint before excluding it. A constraint that is
+        only implied, never stated, stops the item for the owner.
+      - Cases are never deleted: the catalog keeps them, and each promise's test pins which catalog
+        cases it drops and why, by index.
+      - Territory: the seven problems' folders (the new promise and the attribute line) and their
+        test folders, and this item.
+      - Done when: each promise's test drops exactly its measured cases and keeps one valid case;
+        no recorded output and no strategy changes; gate PASS; lint clean.
+      - Proof: weakening any promise's condition must fail its own test.
+    - **P0.1-W2, the subset-mask defect.** The subset brute forces of Closest Subsequence Sum
+      (P0.1-F3), Count the Number of Square-Free Subsets, Find Polygon with the Largest Perimeter,
+      Longest Binary Subsequence Less Than or Equal to K and Chalkboard XOR Game enumerate with
+      `int` masks (`1 << n` and `1 << i`), which wrap at 32 elements.
+      - Make all of the enumeration arithmetic correct: an unsigned 64-bit loop counter, bound and
+        bit test (`1UL << n`, valid to 63 elements; `1L << 63` is negative and not a bound), and
+        every intermediate checked against the question's numeric bounds.
+      - Past 63 elements, which several questions allow, the strategy refuses explicitly. That is
+        its declared domain, enforced; its budget reach, stricter, keeps such inputs out of its runs.
+      - Reuse a library subset primitive only where the strategy's role allows (§17.5; a
+        hand-written baseline stays hand-written). None exists today.
+      - Regression tests at 31, 32 and 33 elements and at 63 and 64.
+      - The timed loops change, so the benchmark arms are measured by §21.5.
+      - Wider subset enumeration (an arbitrary-width bitset, recursive include and exclude,
+        iterative backtracking) is an investigation in L12's recorded objectives, not this item.
+    - **P0.1-W3, Cat and Mouse II's recursions, a correctness investigation.** Both
+      `CanMouseWinByMemoizedRecursion` and `CanMouseWinByExhaustiveRecursion` answer true on case
+      31, where the recorded answer and retrograde analysis say false. That suggests a shared wrong
+      assumption.
+      - Establish why: the state representation, cycle handling, termination and turn rules, or
+        memoization semantics.
+      - Gather independent evidence of the right answer beyond agreement with retrograde analysis,
+        such as a derivation of case 31's game.
+      - Then implement the fix the cause justifies, with case 31 as a regression test, and record
+        the explanation as study material on cyclic game graphs.
+      - Stop and report if the fix would change the game's semantics or cannot be made sound.
+    - **P0.1-W4, two investigations.** Ugly Number III's `NthUglyNumberByBinarySearch` on cases 12
+      and 124, and Fresh Donuts' `MaxHappyGroupsByAllPermutations` on case 56. Each may be a defect,
+      an invalid input or an inconsistent recorded answer. Establish which with independent
+      evidence, and report before any fix.
+    - **P0.1-W5, restricted implementation domains.** Rectangle Overlap's unit-grid scan overflows
+      on valid coordinates up to 10^9. Count K-Reducible Numbers' brute force throws on 19 strings
+      past 63 bits and silently reads 7 as negative numbers.
+      - Each declares its supported domain and enforces it with an explicit refusal, never a wrong
+        answer.
+      - Each keeps a budget reach of its own, recorded separately, since its 63-bit or large
+        coordinate cases also run past budget.
+      - Both strategies stay, as restricted-domain experiments with educational value. The unit-grid
+        scan, interval intersection and direct coordinate comparison show a progression.
+    - **P0.1-W6, P0.1 itself.** Once W1 to W5 are resolved, remeasure the affected strategies, then
+      apply the saved draft, the migration, the evidence file and the comparison limits for the 14
+      questions.
 
 - **P0.2 Per-strategy input rewriting.** `RewritesInput` makes the generated benchmark copy every
   arm's inputs before each iteration when perhaps one strategy of the question rewrites them
@@ -952,14 +1031,20 @@ on its own (§21.1), never to shorten a solution, and each problem keeps its for
 - rendering policies for English number words (capitalization, hyphenation, conjunctions, scale),
   LeetCode's style one configuration of them;
 - maximum-weight independent set on paths, cycles and trees under the House Robber family, recording
-  that it is hard on general graphs.
+  that it is hard on general graphs;
+- subset enumeration beyond a fixed-width mask, the primitive behind P0.1-W2's five defects: 32- and
+  64-bit masks, an arbitrary-width bitset, recursive include and exclude, and iterative
+  backtracking, each with the limit of its representation, and all exponential.
 
 Learning work beyond phase 1:
 
 - curation, specialization records and authored pages for every family;
 - strategy roles across the corpus, including `Restricted` domains;
 - the interview export, which inlines shared facts and is itself tested (§21.3);
-- execution traces that show an algorithmic invariant holding step by step.
+- execution traces that show an algorithmic invariant holding step by step;
+- P0.1's findings as study material, kept rather than lost once fixed: representation limits (the
+  32-bit mask, the `long` parse), correctness (Cat and Mouse II's recursions on a cyclic game graph
+  against retrograde analysis), applicability and feasibility, which are four separate dimensions.
 
 ---
 
