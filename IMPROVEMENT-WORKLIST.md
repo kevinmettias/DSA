@@ -1429,17 +1429,19 @@ the graph, DAG and tree folds, and grow family by family afterwards.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
-Seven items, a commit each, in this order, the graph contracts redesigned additively (§21.6 phase 2
+Seven items, one or two passes each, in this order, the graph contracts redesigned additively (§21.6 phase 2
 and the Graphs row of "L12 recorded objectives"): value vertices and context-bearing topologies,
 separate capabilities, explicit invariant assurance, the array-and-index witnesses and consumers
-moved one at a time, beside the contracts of today. P2.1 to P2.4 are specified here in phase 0's
-format; P2.5 to P2.7 are named with their scope and are specified by a later pass before each one
-starts. They start only after phase 1's audit is recorded and its findings reconciled with them;
-phase 1 finishing does not start phase 2.
+moved one at a time, beside the contracts of today. P2.1 to P2.7 are specified here in phase 0's
+format (P2.5 to P2.7 on 2026-12-03). P2.7's move is decided by measurement, so it is two passes, W1
+building the arms and W2 selecting after the phase's measurement pass; between them that pass
+measures the pending items and P2.7's arms. They start only after phase 1's audit is recorded and
+its findings reconciled with them; phase 1 finishing does not start phase 2.
 
 An item that changes timed code adds its benchmark classes to "Measurement pending (phase 2)" at the
 end of this section; the phase's measurement pass measures them together, two passes and an A/A,
-against the commit before the phase, before its audit (§21.5, §21.6).
+against the commit before the phase, before its audit (§21.5, §21.6). P2.7's W2 follows that pass and
+precedes the audit, so the arm it ships is the arm the pass measured.
 
 - **P2.1 Take `Engines` out of the graph tree path — SPECIFIED (2026-12-03; runs first in phase 2).**
   - Why: `DataStructures/Graph/Engines/Dags/Trees/` holds the tree structures and their topology
@@ -1824,30 +1826,274 @@ against the commit before the phase, before its audit (§21.5, §21.6).
     and declare `BinaryTrieSlots` as `IMutableChildSlots` and it must fail to compile for want of
     the member, showing the read and write surfaces are separate; an existing arm run through an
     instance overload returns what its old overload returned.
-- **P2.5 Explicit invariant assurance.** (Not yet specified; runs after P2.4.) How
-  `IDagSuccessors`/`ITreeSuccessors` keep the promise they declare: a construction that cannot
-  break it, or a contract suite over what each caller builds, decided per witness and recorded
-  (§21.5's laws and metamorphic properties, not agreement between implementations). This item
-  resolves D15 — `BinaryTreeNode`'s public `Left`/`Right` setters and `RootedTreeNode.Children`
-  under `ITreeTopology`'s unique-ancestry promise — and the two solution `IDagTopology` witnesses
-  that filter by each node's mutable `Dist`. A decision that removes or changes a public member
-  goes to "L12 owner queue" rather than being taken here.
-- **P2.6 Array-and-index tree witnesses.** (Not yet specified; runs after P2.5.) `SegmentTree`,
-  `FenwickTree` and `RangeFenwickTree` over the two implicit trees `FenwickIndex` steps through,
-  `HeapArray` and a parent array witness the tree tier under P2.2 and P2.3, proving the §21.9
-  revision: an index
-  under a topology that carries its storage is a node identity distinct from that storage. One
-  hand-written recursion is re-derived on the general engines first — the heap array's sift is the
-  cheapest — and the hand-written form stays beside it with its specialization record; the A/B row
-  is measured in the phase's measurement pass, and the A/B decides nothing about which exists.
-- **P2.7 Consumers moved one at a time.** (Not yet specified; runs last.) The grid searches and
-  node-per-cell graphs, Hamming, the state graphs and the shortest-path and connectivity algorithms
-  move onto the new contracts only where an experiment shows a strict gain, each behind the
-  correctness tests it already has and an A/B row; the reference-node witness and its consumer stay
-  where they are. The commit lists which consumer moved, which did not and why, so a consumer kept
-  on the old contract is a recorded result rather than an oversight.
+- **P2.5 Explicit invariant assurance — SPECIFIED (2026-12-03; runs after P2.4).**
+  - Why: P2.2's `ITreeSuccessors` restates `ITreeTopology`'s promise (unique ancestry: no node is
+    reachable along two different paths) and `IDagSuccessors` restates `IDagTopology`'s
+    (acyclicity), but nothing keeps either promise where a node's links are mutable. `BinaryTreeNode`
+    has public `Left`/`Right` setters, so a caller can share a node or close a cycle while
+    `BinaryTreeTopology` declares `ITreeTopology`. `RootedTreeNode.Children` is a mutable `List`, and
+    `ParentArrayTree.Build` accepts a cyclic or multi-root parent array without checking.
+    `RestrictedPathChildTopology` and `WaysChildTopology` decide every edge by reading a node's
+    mutable `Dist` at call time, so the acyclicity a fold relies on is a property of a field the walk
+    does not own. D15 records the first two; §21.5 requires a law to be checked rather than assumed
+    from agreement, and §21.9's tree tier is worth nothing if the promise is merely declared.
+  - Change:
+    - Two contract suites in `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/`:
+      `TreeSuccessorsContractTests` and `DagSuccessorsContractTests`, each generic over the topology,
+      vertex and children types and handed a built fixture and its roots. They state laws, not
+      agreement (§21.5). DAG: a depth-first walk that tracks the current path never re-enters a
+      vertex on it. Tree: the DAG law, plus every vertex has at most one incoming edge among the
+      fixture's and every non-root exactly one, plus a walk from the roots reaches every reachable
+      vertex exactly once. Negative fixtures — a two-node cycle and a diamond that shares one node
+      between two parents — must fail, so the suite is proved against the defects it exists to catch.
+      Vertex identity is `EqualityComparer<TVertex>.Default`, the identity P2.2 states on the
+      contract.
+    - One row per witness of `IDagSuccessors`/`ITreeSuccessors` and the mechanism keeping its
+      promise, in a new paragraph of ARCHITECTURE §13.7. `StaticTreeSuccessors` and
+      `StaticDagSuccessors` inherit the wrapped witness's row. `TrieTopology` and
+      `TrieNodeTopology` are kept by construction: a node is made only by its store's
+      `GetOrAddChildFor` (the library's trie nodes' constructors are internal) and is attached under exactly the
+      node the store walked from, which a test inserting keys confirms by counting each node's
+      incoming edge as one. `RootedTreeTopology` is kept by construction once `ParentArrayTree.Build`
+      validates its array — exactly one negative entry, every other entry a valid id, every node
+      reaching the root — and throws `ArgumentException` on a cycle, a second root or an unreachable
+      node; the residual that `RootedTreeNode.Children` stays freely mutable is named in the row.
+      `BinaryTreeTopology` has no construction path at all: `BinaryTreeNode` is public and settable,
+      so its promise is a documented caller precondition, the suite holds the library's own builder
+      (`BinarySearchTree`) and the tree fixtures to it, and the row says the guarantee for a
+      caller-built tree is the caller's. Retiring the setters is an owner-queue question, not this
+      item's.
+    - The two solution witnesses become construction-guaranteed. Each is rebuilt as a readonly struct
+      implementing `IDagSuccessors` over P2.2's instance shape — `RestrictedPathSuccessors` and
+      `WaysSuccessors` — constructed once inside `RestrictedPathGraph.Build`/`WaysGraph.Build` after
+      the shared Dijkstra run, holding each node's filtered successor view by the node's id.
+      `Successors(node)` reads the stored view; it does not filter a mutable `Dist` per call, so the
+      relation is frozen when the graph is. Acyclicity follows from the strictly decreasing distance
+      every accepted edge records, and a test asserts that strict decrease over the stored edges and
+      that a topological order exists. The solution's `DagFold.Fold` call passes the value through
+      P2.2's instance overload. The counting algorithms, their bodies and their answers do not
+      change.
+  - Territory: `DSAExperimentation/DataStructures/Graph/Dags/Trees/ParentArrayTree.cs`;
+    `DataStructures/Graph/Contracts/Topologies/` for doc comments only (no member change);
+    `DSAExperimentation.LeetCode.Solutions/NumberOfRestrictedPathsFromFirstToLastNode/`
+    (`RestrictedPathChildTopology.cs`, `RestrictedPathGraph.cs`, the solution's fold call) and
+    `…/NumberOfWaysToArriveAtDestination/` (`WaysChildTopology.cs`, `WaysGraph.cs`, its fold call);
+    `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/`,
+    `…/DataStructures/Graph/Dags/Trees/` and `…/LeetCode.Solutions.Tests` for the new fixtures and
+    tests; `ARCHITECTURE.md` §13.7 (the new paragraph), §13.9 if the identity paragraph needs it,
+    §21.9 if a detail changes; this item.
+  - Done when:
+    - the two contract suites exist, every witness of the two tier contracts is configured in the
+      suite, and both negative fixtures make it fail;
+    - the per-witness row is in ARCHITECTURE §13.7 and every row's mechanism is exercised by a test
+      rather than only stated;
+    - `ParentArrayTree.Build` rejects a cyclic array, a second root and an unreachable node, and
+      accepts every valid fixture the library and the catalog use;
+    - each solution witness stores its relation once, passes the DAG suite, and its solution's tests
+      pass with unchanged answers; the stored relation's edges all strictly decrease `Dist`;
+    - every existing topology witness compiles and its tests pass unchanged;
+    - gate PASS; lint clean.
+  - Must not:
+    - remove, rename or re-constrain a public member — not `BinaryTreeNode`'s `Left`/`Right`, not
+      `RootedTreeNode.Children`, and `ParentArrayTree.Build`'s signature stays (it gains validation
+      only); a removal or a narrowed setter is the owner's, recorded in "L12 owner queue";
+    - add a runtime invariant check to a topology, walk or fold: the tree tier's zero-cost promise
+      stays, so assurance is a suite and a construction rule, never a per-call check;
+    - change a solution's answer, a catalog case or a recorded output, or remove a strategy;
+    - move any other consumer onto the new contracts (that is P2.7), or touch the P2.4 contracts'
+      members;
+    - claim a cost no benchmark measured: the solution witnesses' cost is the phase measurement's.
+  - Proof: share one node between two parents and the tree suite must fail; make
+    `ParentArrayTree.Build` skip the reachability check and its cyclic-array test must fail; add an
+    edge to an equal-`Dist` target in a solution witness and its strict-decrease test must fail;
+    remove `IDagSuccessors` from a reworked solution witness and the instance fold call must not
+    compile.
 
-Measurement pending (phase 2): none yet.
+- **P2.6 Array-and-index tree witnesses — SPECIFIED (2026-12-03; runs after P2.5).**
+  - Why: §13.7 answers that `SegmentTree`, `FenwickTree`, `RangeFenwickTree` and `Heap` are array +
+    index-arithmetic representations whose node is an index into their own storage, so none can
+    carry a `TChildren` witness while the engines require `TNode : class`. P2.2 gave a topology a
+    value that carries its context and P2.3 made an index a dense identity, which is exactly the
+    revision §21.9 records: an index under a topology that carries its storage is a node identity
+    distinct from that storage, so §13.9's first test now passes for these structures. The two
+    implicit trees `FenwickIndex` steps through, the heap array's complete tree, the segment tree's
+    arena and a parent array are the five witnesses. Re-deriving one hand-written recursion on the
+    general engines proves the identity is not merely declarable, and the cheapest is the heap
+    array's sift.
+  - Change:
+    - `OffsetChildren` in `DataStructures/Graph/Contracts/Ordering/`: a readonly
+      `IChildren<int>` over a flat `int[]` at an offset and a count, no allocation per call; the one
+      children view every array-and-index witness returns, built once at construction.
+    - `DataStructures/Graph/Dags/Trees/Arrays/` (new folder), each a readonly struct carrying the
+      storage or layout its indices are identities under (P2.4's sentence that "`HeapArray` becomes
+      a tree witness" is read as a struct witness over `HeapArray`, since P2.3's decision that every
+      capability witness is a struct governs the class):
+      - `HeapArraySuccessors<Element>` — internal `ITreeSuccessors<int, OffsetChildren>` over
+        `HeapArray<Element>` (the storage is internal, so the witness is too; the tests see it
+        through IVT): children `2i + 1` then `2i + 2` below `Count`. `HeapArrayVertices` is its
+        `IDenseVertices<int>` (`Count` vertices, `VertexAt`/`IndexOf` the identity). `HeapArraySlots`
+        implements P2.4's `IMutableChildSlots<int>` over the same array — the second implementation
+        P2.4's decision names: `ChildIn` reads each slot below `Count` and `SetChildIn` writes it.
+      - `ParentArraySuccessors` — public `ITreeSuccessors<int, OffsetChildren>` over a parent array
+        (`IReadOnlyList<int>`), validated at construction exactly as P2.5's row requires (one root,
+        in-range entries, every id reaching the root), carrying the children table built once by
+        scanning; `ParentArrayVertices` is its dense universe over `0..n-1`.
+      - `SegmentTreeSuccessors` — public `ITreeSuccessors<int, OffsetChildren>` constructed from a
+        leaf count, carrying the arena layout computed once (which node indices are live and each
+        live node's two child indices where its range splits); its `SegmentTreeVertices` is the
+        `IDenseVertices<int>` that ranks the live arena indices, built the way `GridVertices` ranks
+        open cells, so `VertexAt`/`IndexOf` never scan.
+      - `FenwickUpdateTreeSuccessors` and `FenwickQueryTreeSuccessors` — public
+        `ITreeSuccessors<int, OffsetChildren>` constructed from a size `n`, carrying each position's
+        children built once. Vertices are the Fenwick positions `1..n`; a position whose step lands
+        outside (past `n` for the update tree, at `0` for the query tree) is a root, so each tree is
+        a forest and unique ancestry holds within each component. `FenwickVertices` is their dense
+        universe (`Count = n`, `VertexAt(k) = k + 1`, `IndexOf(p) = p - 1`).
+        `RangeFenwickTree` needs no witness of its own: it is `FenwickTree` over a product group, so
+        these two instantiate for its element type.
+    - `HeapByTopology<Element, TOrder>` in `DataStructures/Heap/`: a public sealed class with
+      `Heap`'s public surface (`Count`, `Push`, `TryPeek`, `TryPop`) whose sift is the general
+      engine's. `Push` appends and sifts up as a `TopDownWalk` from the new index over a path
+      topology whose successor is the parent while the node outranks it; `TryPop` swaps the root with
+      the last element, removes it, and sifts down as a `TopDownWalk` over a path topology whose
+      successor is the highest-priority child while it outranks the node. Each step's `Descend` hook
+      swaps the two positions, and the child is chosen before the walk enters it, so the path is
+      exactly `SiftUp`/`SiftDown`'s. `Heap` keeps its hand-written `SiftUp`/`SiftDown` unchanged and
+      beside it; its specialization record, in ARCHITECTURE §13.7, says the general top-down rule is
+      specialized to the array's arithmetic, and the A/B decides nothing about which exists.
+    - The tree tier's per-witness row (P2.5's §13.7 paragraph) gains these five witnesses and their
+      mechanism; §13.7's array-tree answer, §13.9's first-test paragraph, §13.10's and §13.13's
+      witness notes, §13.3's rows and §21.9 if a detail changes are updated with it.
+  - Territory: `DataStructures/Graph/Contracts/Ordering/OffsetChildren.cs`;
+    `DataStructures/Graph/Dags/Trees/Arrays/**`; `DataStructures/Heap/HeapByTopology.cs` (and no
+    change to `Heap.cs`, `HeapArray.cs` or `HeapArrayIndex.cs` beyond a doc comment naming the new
+    witness); `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/Arrays/**`,
+    `…/DataStructures/Heap/**` and the tree-tier contract tests; `DSAExperimentation.Benchmarks/
+    StrategySwaps/` for the two benchmark classes; `ARCHITECTURE.md` §13.3, §13.7, §13.9, §13.10,
+    §13.13, §21.9 if a detail changes; this item.
+  - Done when:
+    - the children view and all five witnesses exist, each passing P2.5's tree suite and, where it
+      has one, P2.3's universe laws through a fixture;
+    - a walk or fold over each witness enumerates exactly the node set, and in the same order, the
+      structure's own recursion visits on a fixture: the segment tree's arena for `TreeFold` with its
+      monoid algebra matches `SegmentTreeBuild`'s output, the two Fenwick walks visit the nodes their
+      loops visit, and the parent-array witness agrees with `ParentArrayTree.Build` plus
+      `RootedTreeTopology`;
+    - `ParentArraySuccessors` rejects a cyclic, second-root or unreachable array at construction;
+    - `HeapArraySlots` passes P2.4's slot law, and `HeapByTopology` and `Heap` agree after every
+      operation of a randomized `Push`/`TryPop` sequence and on the final array; both remain;
+    - the specialization record is in ARCHITECTURE §13.7 and the two benchmark classes are added to
+      "Measurement pending (phase 2)";
+    - every existing test passes unchanged; gate PASS; lint clean.
+  - Must not:
+    - move `SegmentTree`, `FenwickTree`, `RangeFenwickTree` or `Heap` out of their folders, make
+      `HeapArray` public, or change any of their public members or behavior;
+    - give the structures themselves the topology contracts: the witness is a struct that carries
+      the storage, as P2.3's decision requires, never the class;
+    - remove the hand-written sift, or let the A/B decide which form exists;
+    - box a vertex, a children view or a universe, or allocate per `GetChildren` call;
+    - change a solution, a benchmark's problem arms, the catalog or the harness; make a timing claim
+      before the phase measurement.
+  - Proof: swap `SegmentTreeSuccessors`' two child slots and its agreement test must fail; give an
+    unused arena slot a rank in `SegmentTreeVertices`, or mis-map `FenwickVertices.IndexOf`, and the
+    bijection test must fail; remove `ITreeSuccessors` from `HeapArraySuccessors` and the derived
+    heap must stop compiling; `HeapByTopology` and `Heap` agree on the randomized fixture, and the
+    A/B row is the phase measurement's.
+
+- **P2.7-W1 The consumer arms — SPECIFIED (2026-12-03; first of P2.7's two passes, runs after P2.6).**
+  - Why: P2.4 gave the instance, weighted, universe and predecessor capabilities and P2.3 the dense
+    identity, but no consumer has moved, because §21.5's rule is that a move follows evidence: a
+    consumer moves only where an experiment shows a strict gain, behind the correctness tests it
+    already has. No measurement happens while an area is still being refactored, and a normal
+    implementation pass may not run BenchmarkDotNet, so the arms are built here as additive code,
+    the phase's measurement pass times them with the pending items, and P2.7-W2 selects. The
+    reference-node witness is the control: it stays, and keeping it is a recorded result rather
+    than a gap.
+  - Change:
+    - For each candidate below, add the new-contract arm beside the existing consumer, unchanged:
+      a strategy or an alternate benchmark arm that shares the consumer's current correctness tests,
+      so the two are held to the same answers. The candidate list:
+      - the grid search: `GridShortestPath` and `BreadthFirstDistances`' grid path over P2.2's
+        `GridCell`/`GridSuccessors` and P2.3's `GridVertices`, against `GridNode`/`GridTopology`;
+      - Hamming: `HammingGraph`, `HammingSearch` and `HammingDistances` over a value vertex carrying
+        the graph (the string or its index), against `HammingNode`;
+      - the state graphs: `StateGraph`, `StateTopology` and their consumers over the state value and
+        an `IStateSpace`-derived successor and dense universe, against `StateNode` and its
+        `HashMap`;
+      - the three consumers P2.4 records as the evidence of need — `RetrogradeAnalysis`'s
+        predecessor runs, LC 2203's `RequiredPathsGraph` and LC 2876's `FunctionalGraph` — over
+        `ReversedSuccessors`;
+      - the node-per-cell graphs: each solution that builds a node per cell or per state
+        (`JumpGridNode`, `PositionNode`, `AlternatingGridNode`, `WeightedGridNode` and the rest of
+        the node-per-cell references P2.2 counted) is its own candidate, over `GridSuccessors` and
+        `GridVertices` where its board is a `Grid`.
+    - The reference-node witness `GridNode`/`GridTopology` and its consumer are not candidates and
+      do not move in either pass.
+    - Every benchmark class an arm adds or extends is named in "Measurement pending (phase 2)" by
+      this pass, which changes no shipped consumer's default path.
+  - Territory: `Algorithms/ShortestPaths/**` (`Grids/`, `Hamming/`, the shortest-path algorithms),
+    `Algorithms/Connectivity/**`, `Algorithms/MinimumSpanningTrees/**`,
+    `DataStructures/Graph/Grids/**`, `DataStructures/Graph/Hamming/**`,
+    `DataStructures/Graph/States/**`, `Domain`'s state-space models only where a state-graph arm
+    needs their call shape, the solution folders whose node-per-cell arm is added, the tests of
+    every candidate, `DSAExperimentation.Benchmarks/StrategySwaps/` and the generated problem
+    benchmark classes the arms extend, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row
+    changes, this item.
+  - Done when:
+    - every candidate has its arm, and each arm shares the consumer's current tests and the same
+      answers;
+    - the pending list names every class the arms add or extend;
+    - no shipped consumer's default path changed, and the catalog still holds its 1,105 classes;
+    - gate PASS; lint clean.
+  - Must not:
+    - change a shipped consumer's default path (that is W2), a problem's semantics, a recorded
+      output, a strategy, a public type or a test;
+    - remove the reference-node witness or move its consumer;
+    - run BenchmarkDotNet or claim a cost: the phase's measurement pass alone measures.
+  - Proof: each arm returns what its consumer returned on that consumer's tests before the arm
+    existed; a candidate whose arm cannot share its consumer's test is dropped from the list with
+    the reason recorded in this item.
+
+- **P2.7-W2 The consumer selection — SPECIFIED (2026-12-03; second of P2.7's two passes, runs after the phase's measurement pass).**
+  - Why: §21.5 requires evidence before a performance claim and the phase requires one measurement
+    pass; the rows that pass produced are the only authority for which consumer moves. A consumer
+    kept is a recorded result, not an oversight, and the reference-node path is kept by design.
+  - Change:
+    - After the phase's measurement pass, move each candidate whose arm shows a strict gain — a
+      difference outside the A/A's observed variability in time or allocation, judged under
+      §21.5 — by making the measured arm the consumer's shipped path. Leave every other candidate
+      on its old contract and list it with the row that decided it.
+    - The measured code is what ships: W2 rewires call sites and removes the losing arm, not the
+      winning arm's body. A move that would remove a public overload, a strategy or a test is put in
+      "L12 owner queue" and the consumer stays until the owner decides.
+    - The commit lists every candidate as moved or kept with the row that decided it, so a consumer
+      kept on the old contract is a recorded result rather than an oversight.
+  - Territory: the shipped call sites of every moved consumer, the losing arms' removal, the tests
+    of every moved or kept consumer, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row
+    changes, this item.
+  - Done when:
+    - every candidate has a moved or kept record citing its row;
+    - each moved consumer's existing tests pass with unchanged answers, and the shipped call site
+      names the measured arm;
+    - the reference-node witness and its consumer are untouched, the catalog is still 1,105, and
+      every generated benchmark class still builds;
+    - gate PASS; lint clean.
+  - Must not:
+    - move a consumer whose row lies inside the A/A's variability, or on a design preference with no
+      row;
+    - change a problem's semantics or a recorded output, remove a strategy, a public type or a test
+      (all owner-queue), or touch the P2.4/P2.5 contracts' members;
+    - move the reference-node witness or its consumer, or move `BreadthFirstDistances` off the old
+      contract wholesale: each candidate is its own move;
+    - measure anything outside the phase's measurement pass, or claim a cost a row did not measure.
+  - Proof: the commit quotes, for every kept consumer, the row that kept it, and for every moved
+    one, the row that moved it; revert a moved call site to the old arm and the shipped code is no
+    longer the measured arm, which the commit's table must catch.
+
+Measurement pending (phase 2): `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
+`NumberOfWaysToArriveAtDestinationBenchmarks` (P2.5); `HeapSiftBenchmarks` and
+`ArrayTreeWalkBenchmarks`, added under `StrategySwaps` (P2.6); every class P2.7-W1 adds or extends,
+named here by P2.7-W1 when it builds the arms.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
@@ -1881,7 +2127,22 @@ when they landed.
 ### L12 owner queue
 
 Questions only the owner may decide, each with what, why, the options and the loop's
-recommendation. The loop works on other items meanwhile. None yet.
+recommendation. The loop works on other items meanwhile.
+
+- **D15 — retire free mutation from the binary and rooted tree nodes?** What:
+  `BinaryTreeNode<TValue>.Left`/`Right` are public settable and `RootedTreeNode.Children` is a
+  mutable `List`, so a caller can share a node or close a cycle while `BinaryTreeTopology` and
+  `RootedTreeTopology` declare `ITreeTopology`'s unique-ancestry promise. Why: P2.5 keeps the
+  promise by construction for the library's builders (`BinarySearchTree`, `ParentArrayTree`) and
+  for the trie witnesses, and by a documented caller precondition plus a contract suite elsewhere;
+  only a public-API change makes it hold for every caller-built tree. Options: (a) keep the setters
+  and the precondition, with P2.5's suite (recommended: in-place rewriters
+  such as Invert Binary Tree and Flatten legitimately rewire the same nodes, so removing mutation
+  would rewrite those solutions and their strategies); (b) make `Left`/`Right` `init`-only and
+  `Children` a read-only view built through an internal add, rewriting every rewriter; (c) a public
+  checked builder plus an unsafe-by-omission read-only root type. Recommendation: (a) now — phase 2
+  proceeds on it — and (b) when phase 7's search-tree family redesigns the node, where the rewriters
+  are already being reworked.
 
 ### L12 loop decisions
 
@@ -2121,6 +2382,38 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   (they say only themselves) and no `check-test-coverage` waiver: the whole-corpus testing sweep
   attributes every new member to its named test, and the per-project sweep cannot see the sibling
   test project, which the WorkloadColumn entry already records.
+- 2026-12-03 — P2.5 resolves D15 without changing a public member: `BinaryTreeTopology`'s promise
+  stays a caller precondition (its node is public and settable), the contract suite holds the
+  library's builders and fixtures to the laws, and the setter question goes to the owner queue;
+  `ParentArrayTree.Build` gains validation because it is the library's only path that makes a
+  `RootedTreeNode`, so that construction can be made safe without an API change.
+- 2026-12-03 — P2.5 makes the two solution witnesses construction-guaranteed by freezing their
+  relation at graph build (an instance-shaped successor value holding each node's filtered view)
+  rather than leaving a per-call read of a mutable `Dist`: acyclicity then follows from the distance
+  snapshot instead of from an assumption about when `Dist` stops changing, and the fold's call shape
+  moves with it. The counting bodies and answers are untouched; their benchmark classes are pending
+  for the phase measurement.
+- 2026-12-03 — P2.6 puts the array-and-index witnesses in `Graph/Dags/Trees/Arrays/` as value
+  structs carrying the storage or layout their indices are identities under, with `int` vertices:
+  they are children of the tree tier P2.1 creates, and a class type argument would make each
+  algorithm's instantiation shared generic code (§2, P2.3's own decision). `HeapArraySuccessors`,
+  `HeapArrayVertices` and `HeapArraySlots` stay internal because `HeapArray` is internal; the rest
+  are public because their storage's shape is public. P2.4's "`HeapArray` becomes a tree witness" is
+  taken as a witness over it, not the class implementing a contract, for the same reason.
+- 2026-12-03 — the two Fenwick witnesses use vertices `1..n` and treat a position whose step leaves
+  the array as a root, so each implicit tree is a forest: unique ancestry holds within every
+  component, a walk from several roots with no visited tracking cannot double-visit (the components
+  are disjoint), and the empty position `0` stays outside the universe rather than becoming a vertex
+  no element names.
+- 2026-12-03 — the heap's re-derived sift uses `TopDownWalk` with a one-successor path topology per
+  direction, not a fold: the walk chooses the child before it enters it, so after the `Descend`
+  swap the next node's child is computed on the swapped array and the path is exactly the loop's.
+  `Heap`'s hand-written sift stays as the specialization and the derived arm is the public
+  `HeapByTopology`; both exist whatever the A/B says.
+- 2026-12-03 — P2.7 is two passes, W1 (arms and pending names) and W2 (selection), with the phase's
+  measurement pass between them: a normal implementation pass may not run BenchmarkDotNet, and the
+  phase's measurement is one pass over the pending items and P2.7's arms, so the arm that ships is
+  the arm that was measured. A consumer kept by an A/A-inconclusive row is a recorded result.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
