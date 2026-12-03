@@ -418,6 +418,55 @@ Rules for every item:
     - commit the probe or its driver.
   - Proof: with (4) in place, putting the reach back on the fast strategy of one migrated question
     must fail a test or the commit's comparison check, then be restored byte for byte.
+  - **Amended 2026-12-02 after the first run.** A headless run that day measured 48 of the 262
+    strategies (about 23 of the 125 questions), then stopped on nine failures in three questions and
+    committed nothing. Its draft of the change is saved outside the repository
+    (`F:/build/P0.1/evidence/stopped-P0.1.patch` and its untracked files). The owner ruled:
+    - **Measure everything first.** The next run is measurement only and commits nothing. It
+      measures every strategy on every case its question's reach excludes, under the isolation
+      above, before stopping for decisions. Each failure is recorded on its own, as one of five
+      kinds:
+      - a wrong answer;
+      - an exception;
+      - a timeout (over budget);
+      - an invalid catalog input: a case that breaks a constraint the statement states, quoted;
+      - an unsupported input domain: an input the implementation cannot represent.
+      It reports the affected questions, the distinct cases and the strategy-case failures. The owner
+      resolves them all before the implementation run, which then applies the saved draft and the
+      migration.
+    - **The kinds stay separate, and no reach conceals a failure.** An invalid catalog input gets a
+      promise stating the problem's constraint. A correctness defect gets a fix item of its own,
+      outside P0.1's territory, with a regression test. A restricted implementation domain is
+      declared and enforced. Only a budget limit is a reach. Phase 1 makes applicability,
+      correctness, complexity, budget and verification status separate facts about a strategy
+      (§21.3, §21.5); phase 0 adds no interim framework for them.
+  - Findings of the first run, each an item of its own:
+    - **P0.1-F1, invalid catalog inputs.** Cat and Mouse II (LC 1728) cases 12 and 46 are
+      non-rectangular grids (rows of 5, 5 and 6 cells, and of 7, 7, 7, 8 and 8), which LeetCode's
+      rows-by-cols grid excludes. Both strategies throw `IndexOutOfRangeException` on them. Fix: a
+      promise that the grid is rectangular.
+    - **P0.1-F2, correctness defect.** Cat and Mouse II's `CanMouseWinByMemoizedRecursion` answers
+      true on case 31, a valid 5 × 6 grid (`["######","#M...#","#.#F#.","#.....","######"]`,
+      catJump 2, mouseJump 3) whose recorded answer is false. Fix item: find and correct the cause,
+      and keep case 31 as a regression test. Retrograde analysis answers false and serves as a
+      reference, but agreement with it is not proof.
+    - **P0.1-F3, correctness defect.** Closest Subsequence Sum (LC 1755)'s
+      `MinAbsoluteDifferenceByBruteForceSubsets` enumerates subsets with an `int` mask. Both the
+      bound `1 << nums.Length` and the bit test `1 << i` in `SumOfMask` wrap once the length reaches
+      32, because C# masks the shift count to five bits, so on 32 to 40 numbers it checks a few
+      subsets and quickly returns a wrong answer (cases 5, 16, 17 and 23). Fix item: make the whole
+      enumeration correct within LeetCode's bounds (n at most 40, each number within 10^7, goal
+      within 10^9), with a 64-bit mask, bound and bit test. The sums (within 4·10^8) and their
+      distance from goal (within 1.4·10^9) fit an `int`, which the fix states. The strategy is then
+      right on every valid input and over budget on the large ones, so its reach becomes a budget
+      limit.
+    - **P0.1-F4, restricted implementation domain.** Count K-Reducible Numbers Less Than N
+      (LC 3352)'s `CountKReducibleNumbersByBruteForce` reads its binary string with
+      `Convert.ToInt64`, which throws `OverflowException` past 63 bits (case 6). The brute-force
+      algorithm applies to any integer; this `long` implementation does not. For compatibility its
+      reach stays for now, recorded here as an implementation-domain restriction, not a budget
+      limit. The domain is to be declared and enforced, as a declaration separate from reach once
+      phase 1 gives strategies one.
 
 - **P0.2 Per-strategy input rewriting.** `RewritesInput` makes the generated benchmark copy every
   arm's inputs before each iteration when perhaps one strategy of the question rewrites them
