@@ -523,8 +523,7 @@ Rules for every item:
   - **Before P0.1 lands**, in this order, each a commit of its own under phase 0's rules. A strategy
     freed of its reach runs every case in its own correctness run, so a finding left open would fail
     the moment P0.1 lands.
-    - **P0.1-W1, seven catalog promises — DONE** (the commit that adds the seven promises and their
-      tests; its hash is in the implementation report). A promise for each of Cat and Mouse II,
+    - **P0.1-W1, seven catalog promises — DONE** (`8a19b675`). A promise for each of Cat and Mouse II,
       Find All Good Strings, Maximum AND Sum of Array, Maximum Genetic Difference Query, Minimum
       Height Trees, Open the Lock and Ugly Number III, excluding exactly the 43 cases measured
       invalid. None has a promise today.
@@ -539,9 +538,7 @@ Rules for every item:
       - Done when: each promise's test drops exactly its measured cases and keeps one valid case;
         no recorded output and no strategy changes; gate PASS; lint clean.
       - Proof: weakening any promise's condition must fail its own test.
-    - **P0.1-W2, the subset-mask defect — DONE** (the commit that gives the five subset brute
-      forces unsigned 64-bit masks and enforces their 63-element domain; its hash is in the
-      implementation report). The subset brute forces of Closest Subsequence Sum
+    - **P0.1-W2, the subset-mask defect — DONE** (`a252d999`). The subset brute forces of Closest Subsequence Sum
       (P0.1-F3), Count the Number of Square-Free Subsets, Find Polygon with the Largest Perimeter,
       Longest Binary Subsequence Less Than or Equal to K and Chalkboard XOR Game enumerate with
       `int` masks (`1 << n` and `1 << i`), which wrap at 32 elements.
@@ -556,9 +553,7 @@ Rules for every item:
       - The timed loops change, so the benchmark arms are measured by §21.5.
       - Wider subset enumeration (an arbitrary-width bitset, recursive include and exclude,
         iterative backtracking) is an investigation in L12's recorded objectives, not this item.
-    - **P0.1-W3, Cat and Mouse II's recursions, a correctness investigation — DONE** (the commit
-      that adds the one-of-each constraint to Cat and Mouse II's promise; its hash is in the
-      implementation report). Both `CanMouseWinByMemoizedRecursion` and
+    - **P0.1-W3, Cat and Mouse II's recursions, a correctness investigation — DONE** (`b6e4a49a`). Both `CanMouseWinByMemoizedRecursion` and
       `CanMouseWinByExhaustiveRecursion` answer true on case 31, where the recorded answer and
       retrograde analysis say false. That suggests a shared wrong assumption.
       - Establish why: the state representation, cycle handling, termination and turn rules, or
@@ -605,9 +600,7 @@ Rules for every item:
       input, by summing in `long` or keeping the sum modulo the batch size, and check the question's
       other strategies for the same wrap. Case 56 becomes a regression test. Its timed loop
       changes, so it is measured by §21.5.
-    - **P0.1-W5, restricted implementation domains — DONE** (the commit that declares both
-      strategies' supported domains and refuses outside them; its hash is in the implementation
-      report). Rectangle Overlap's unit-grid scan overflows on valid coordinates up to 10^9. Count
+    - **P0.1-W5, restricted implementation domains — DONE** (`160cd8cc`). Rectangle Overlap's unit-grid scan overflows on valid coordinates up to 10^9. Count
       K-Reducible Numbers' brute force throws on 19 strings past 63 bits and silently reads 7 as
       negative numbers.
       - Each declares its supported domain and enforces it with an explicit refusal, never a wrong
