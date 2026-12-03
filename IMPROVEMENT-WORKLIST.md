@@ -512,7 +512,8 @@ Rules for every item:
   - **Before P0.1 lands**, in this order, each a commit of its own under phase 0's rules. A strategy
     freed of its reach runs every case in its own correctness run, so a finding left open would fail
     the moment P0.1 lands.
-    - **P0.1-W1, seven catalog promises (authorized).** A promise for each of Cat and Mouse II,
+    - **P0.1-W1, seven catalog promises — DONE** (the commit that adds the seven promises and their
+      tests; its hash is in the implementation report). A promise for each of Cat and Mouse II,
       Find All Good Strings, Maximum AND Sum of Array, Maximum Genetic Difference Query, Minimum
       Height Trees, Open the Lock and Ugly Number III, excluding exactly the 43 cases measured
       invalid. None has a promise today.

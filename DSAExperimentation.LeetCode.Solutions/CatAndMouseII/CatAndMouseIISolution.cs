@@ -20,7 +20,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CatAndMouseII;
 // just with a 2D position pair instead of a bitmask or an interval. The third
 // strategy drops the turn from the state and values every position backwards from
 // the ends by retrograde analysis, over CatAndMouseGame.
-[LeetCodeQuestion("cat-and-mouse-ii", LeetCodeAnswerOrder.AsWritten, Reach = typeof(CatAndMouseIIReach))]
+[LeetCodeQuestion("cat-and-mouse-ii", LeetCodeAnswerOrder.AsWritten, Promise = typeof(CatAndMouseIIPromise), Reach = typeof(CatAndMouseIIReach))]
 internal static class CatAndMouseIISolution
 {
     private const char WallMark = '#';
