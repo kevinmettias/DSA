@@ -3,10 +3,10 @@ using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfGroupsGettingFreshDon
 namespace DSAExperimentation.LeetCode.Solutions.Tests.MaximumNumberOfGroupsGettingFreshDonuts;
 
 // Harness only. Both strategies are MaximumNumberOfGroupsGettingFreshDonutsSolution's
-// - this file pins them to the hand-verified case the original coverage carried and
-// two edges the original left untested: a batchSize of 1 (every group is happy, and
-// the remainder table is empty) and groups that are all whole batches (the memoized
-// search never runs at all). LeetCode's published examples run in CatalogCaseTests.
+// - this file pins them to the hand-verified case the original coverage carried, two
+// edges the original left untested (a batchSize of 1, and groups that are all whole
+// batches), and catalog case 56, the accumulator-overflow regression P0.1-W4b fixed.
+// LeetCode's published examples run in CatalogCaseTests.
 public sealed partial class MaximumNumberOfGroupsGettingFreshDonutsSolutionTests
 {
     public static TheoryData<int, int[], int> Cases =>
@@ -22,6 +22,11 @@ public sealed partial class MaximumNumberOfGroupsGettingFreshDonutsSolutionTests
             // Every group is already a whole batch, so the running residue never
             // leaves zero.
             { 3, [3, 6, 9], 3 },
+            // LC 1815's catalog case 56, at the statement's largest length and size:
+            // ten groups of 10^9 with batchSize 5, so every running total (0, 10^9,
+            // 2 * 10^9, ...) is a multiple of 5 and all ten groups are happy. The
+            // total reaches 10^10, past int, which wrapped the old accumulator.
+            { 5, [1_000_000_000, 1_000_000_000, 1_000_000_000, 1_000_000_000, 1_000_000_000, 1_000_000_000, 1_000_000_000, 1_000_000_000, 1_000_000_000, 1_000_000_000], 10 },
         };
 
     [Theory]

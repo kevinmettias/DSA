@@ -133,17 +133,22 @@ internal static class MaximumNumberOfGroupsGettingFreshDonutsSolution
 
     private static int CountHappy(int[] order, int batchSize)
     {
-        var running = 0;
+        // Only the running total modulo batchSize decides the next group's happiness,
+        // and the total reaches 3 * 10^10 (30 groups of 10^9), past int. The residue
+        // stays below batchSize, so residue + size fits an int (at most 10^9 + 8 for
+        // the statement's batchSize of at most 9), and the arithmetic is exact for
+        // every input the statement allows.
+        var residue = 0;
         var happy = 0;
 
         foreach (var size in order)
         {
-            if (running % batchSize == 0)
+            if (residue == 0)
             {
                 happy++;
             }
 
-            running += size;
+            residue = (residue + size) % batchSize;
         }
 
         return happy;

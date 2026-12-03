@@ -590,7 +590,7 @@ Rules for every item:
       - Fresh Donuts case 56 (batch size 5, ten groups of 10^9, valid) is a correctness defect. The
         all-permutations strategy's `CountHappy` sums into an `int`, which wraps after three groups,
         so it answers 3 where 10 is right and recorded.
-    - **P0.1-W4a, Ugly Number III's result guarantee — DONE**. Extend `UglyNumberIIIPromise`
+    - **P0.1-W4a, Ugly Number III's result guarantee — DONE** (`5f003e39`). Extend `UglyNumberIIIPromise`
       with the guarantee, checked from the inputs: the count of ugly numbers up to 2·10^9 must reach
       n. Compute it without overflow. The promise's test pins cases 12 and 124 beside the eight
       W1 found. The recorded outputs are not corrected: the true answers lie outside the guarantee
@@ -605,10 +605,23 @@ Rules for every item:
         (its test reads all 131), and no recorded output, strategy or reach changes. The true
         answers 2,207,652,973 and 4,125,000,000 stay recorded as the clamp 2,000,000,000, since both
         lie outside the guarantee and outside LeetCode's `int` return.
-    - **P0.1-W4b, Fresh Donuts' accumulator (authorized).** Make `CountHappy` exact for every valid
+    - **P0.1-W4b, Fresh Donuts' accumulator — DONE**. Make `CountHappy` exact for every valid
       input, by summing in `long` or keeping the sum modulo the batch size, and check the question's
       other strategies for the same wrap. Case 56 becomes a regression test. Its timed loop
       changes, so it is measured by §21.5.
+      - Outcome: `CountHappy` tracks the running total modulo `batchSize`, which alone decides
+        whether the next group is happy. The residue stays below `batchSize`, so `residue + size`
+        fits an `int` under the statement's `batchSize <= 9` (at most 10^9 + 8), and the count is
+        exact for every input the statement permits. The memoized recurrence needed no change: it
+        counts each size's remainder in an `int[batchSize]`, and its result and memo values are
+        happy-group counts of at most 30, far inside `int`. Catalog case 56 (batch size 5, ten
+        groups of 10^9) is a regression test for both strategies, and the class's whole run is 8
+        tests. Measured by §21.5 with bdn-ab over the question's benchmark class: the serial
+        residue costs the all-permutations arm about 40% (at 6 groups 5.25-5.43 us became
+        7.14-7.63 us; at 9 groups 3.83-4.66 ms became 5.45-5.56 ms), against an A/A whose
+        identical-code spread was 0-1%. The other exact forms measured were worse: a `long` total
+        read +57-64%, a sum of the sizes' remainders +88%, and a reduce-before-overflow hybrid
+        +126-166%, so the residue is the cheapest exact accumulator.
     - **P0.1-W5, restricted implementation domains — DONE** (`160cd8cc`). Rectangle Overlap's unit-grid scan overflows on valid coordinates up to 10^9. Count
       K-Reducible Numbers' brute force throws on 19 strings past 63 bits and silently reads 7 as
       negative numbers.
