@@ -1207,32 +1207,134 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     - rank or measure progress by problem count.
   - Proof: putting a concept's name on one blind entry must fail the test.
 
-- **P1.8 Strategy domains (specified by the loop before it starts; it runs after P1.6 and before
-  P1.7).**
+- **P1.8 Strategy domains.** (Specified by the loop 2026-12-03 in phase 0's format; it runs after
+  P1.6 and before P1.7.) A restricted strategy's implemented domain is a declared, checked fact
+  about the strategy, apart from its reach and from the question's promise.
   - Why: phase 0 kept each restricted implementation's refusals under a reach, because no
     applicability verdict existed (loop decision of 2026-12-03 on W2's and W5's bounds). §21.5 makes
     applicability a fact apart from budget. The ruling the owner approved on 2026-12-03 needs an item
     that carries it: a restricted strategy's domain lies inside the problem's (D_strategy ⊆
-    D_problem), and the strategy is never silently presented as a full solution.
-  - What its specification must require:
-    - a strategy declares its domain as a checked predicate over a case, beside the question's
-      promise, which states the problem's own constraint;
-    - the catalog run reports a case outside a strategy's domain as not applicable, with the declared
-      reason, which is a verdict of its own beside P0.3's and is neither a reach's skip nor a failure;
-    - differential checks and comparisons treat such a case as ineligible for that strategy;
-    - the strategy carries the `Restricted` role, which P1.3's ban allows for exactly these
-      strategies;
-    - the reaches P0.1-W6 kept for W2's 63-element mask bound and W5's digit and cell bounds become
-      domains, and those reaches are removed;
-    - the concept pages show each restricted strategy's domain.
+    D_problem), and the strategy is never silently presented as a full solution. P0.1-W6a's evidence
+    marks 58 strategy-case rows refused by a declared domain: 52 belong to strategies whose budget
+    reach is stricter still (the subset-mask strategies and Count K-Reducible's brute force), and 6
+    are Rectangle Overlap's unit-grid scan, the evidence's one strategy whose only ground for a reach
+    was a domain refusal.
+  - Change:
+    - A `LeetCodeDomainAttribute(Type domain)` in
+      `DSAExperimentation.LeetCode/LeetCodeDomainAttribute.cs`, beside `RewritesInputAttribute` and
+      P0.1's `LeetCodeReachAttribute`, on one overload of a strategy's name - the one the catalog
+      binds - and naming a static class whose `IsInDomain` takes that overload's inputs, as a
+      promise's `IsKeptBy` and a reach's `IsWithin` do. At most one per strategy; `AllowMultiple =
+      false` refuses a second by name. It names no prose: the bound is stated once in the code the
+      predicate and the strategy's refusal both read, and explained in the problem's comment and on
+      the concept page.
+    - One source for the bound. Each restricted strategy refuses past a bound its code declares;
+      the domain's `IsInDomain` and the refusal must read that same declaration - a bound constant
+      and, where the check is more than one comparison, one `internal static` predicate in the
+      solution class that both call - never two copies. A test holds each domain predicate and its
+      strategy's own refusal to agreeing over a spread of inputs around the bound.
+    - The harness reads the domain in three places, by the mechanism P0.1 gave reaches:
+      - `CatalogStrategy` exposes the domain predicate over a case, with the case read into the
+        strategy's own parameter types, as it does the reach.
+      - `CatalogColumns.ForStrategy` (a strategy's own run) leaves out a case its own domain
+        refuses; `CatalogColumns.For` and `ForComparison` (the comparison every generated arm
+        calls) leave out a case any compared strategy's domain refuses, as they leave out one
+        beyond any strategy's reach, so every compared arm still answers the same cases. No
+        generated arm and no generator changes; a comparison's case set must not change in this
+        item (below).
+      - P0.3's verdict run gives a case that the strategy's domain refuses its own class: **not
+        applicable**, naming the domain type, in the shape P0.3 gives a skipped case's reason and
+        counted in the strategy's per-verdict totals. It is neither a skip (the promise and the
+        reach are not its ground) nor a failure, and it is never judged, executed or compared; a
+        differential verdict never holds another strategy to one not applicable for the case. The
+        eligibility order is promise, then domain, then reach: a case the problem's promise drops is
+        skipped for its promise; a case the domain refuses is not applicable even where the budget
+        reach would also exclude it, so the 58 rows the evidence marks applicability are reported as
+        such; a case inside the domain and beyond the reach is skipped for its budget, because the
+        run would not have executed it. §21.5's list of verdicts gains not applicable.
+    - `StrategyRole.Restricted` (P1.3's flags attribute) is set on every strategy that carries a
+      domain and on no other; P1.3's ban on assigning it ends with this item.
+    - The reaches P0.1-W6 gave a strategy only because its eligible cases included a domain refusal
+      are removed, and the domain takes over keeping those cases out of the strategy's own run.
+      That is the evidence's one applicability-only reach, Rectangle Overlap's unit-grid scan (6
+      refusals, no over-budget row). Its reach type and the unit test that tests that type alone
+      leave with it: no strategy names it any more, the test covers only the deleted predicate, and
+      the evidence's 6 excluded rows are all refusals, so every case the removed reach kept out is
+      one the domain refuses. A strategy whose eligible cases include an over-budget case keeps its
+      budget reach unchanged, with the domain declared beside it: the other 134 reaches of W6a stay,
+      and for the mask strategies and Count K-Reducible's brute force the reach is the stricter
+      limit. The seven strategies carrying a domain are the two mask recursions of Chalkboard XOR
+      Game and the subset brute forces of Count the Number of Square-Free Subsets, Find Polygon with
+      the Largest Perimeter and Longest Binary Subsequence Less Than or Equal to K (P0.1-W2), Count
+      K-Reducible Numbers Less Than N's brute force and Rectangle Overlap's unit-grid scan
+      (P0.1-W5). Closest Subsequence Sum's mask brute force declares none: its 63-element bound
+      exceeds LC 1755's own bound of 40, so it refuses no problem input and is not restricted
+      within the problem's domain.
+    - The learning model reads the domain beside the roles it already reads (P1.1's `Concept` and
+      P1.3's roles), and a restricted strategy's entry on a concept page names its domain type and
+      the cases the catalog reports not applicable for it; the prose that explains the limit stays
+      in the concept's `.md`.
+  - Territory: `DSAExperimentation.LeetCode/LeetCodeDomainAttribute.cs` and one
+    `InternalsVisibleTo` line for the learning project in
+    `DSAExperimentation.LeetCode/DSAExperimentation.LeetCode.csproj`; the seven strategies' solution
+    folders (their domain type's file, the attribute and `StrategyRoles` lines, the bound and
+    refusal, the comments, and the reach file where a reach is removed, deleted when no strategy
+    names it) and their `DSAExperimentation.LeetCode.Solutions.Tests` folders where a test reads
+    the refusal, and
+    `DSAExperimentation.LeetCode.Solutions.Tests/RectangleOverlap/RectangleOverlapReachTests.cs`
+    with its reach type; `DSAExperimentation.LeetCode.Harness/CatalogStrategy.cs`,
+    `CatalogColumns.cs` and P0.3's verdict type and its reporting;
+    `DSAExperimentation.LeetCode.Harness.Tests/**`;
+    `DSAExperimentation.LeetCode.Solutions.Tests/CatalogCaseTests.cs` and
+    `LeetCodeStrategyCoverageTests.cs`; `DSAExperimentation.Learning/**` and
+    `DSAExperimentation.Learning.Tests/**` for the model's domain entry, the page text and their
+    tests; §17.13's paragraphs on reaches and on statements made on a strategy, §21.4's list of what
+    a problem's page entry shows, §21.5's verdict list and applicability bullet, §21.3 if a detail
+    changes; this item. `DSAExperimentation.Benchmarks/Catalog/CatalogComparisons.cs` and the
+    generator are outside it: no comparison reach and no generated arm changes.
+  - Done when:
+    - each of the seven strategies carries one `[LeetCodeDomain]` and `StrategyRole.Restricted`,
+      and its `IsInDomain` reads the same declaration as its refusal;
+    - no strategy carries a reach whose only ground was a domain refusal (only Rectangle Overlap's
+      unit-grid scan loses one); every remaining reach's excluded cases include an over-budget row;
+    - `RectangleOverlapReach` and its test are gone, and the scan's own run is the catalog's cases
+      less the six its domain refuses, with the count in the commit;
+    - harness tests show that:
+      1. a case outside a probe strategy's domain is not applicable, counted, and not failed;
+      2. a case inside the domain and beyond the reach is skipped for its reach, and a case the
+         domain refuses is not applicable even where the reach would also exclude it;
+      3. a case outside one strategy's domain is ineligible for the comparison and for every
+         differential check, while the other strategies' own runs still include it;
+      4. every comparison's case set is unchanged, question by question;
+      5. a second domain on one strategy is refused by name;
+      6. a strategy all of whose cases are not applicable is not exempt from a named test by
+         P0.3's rule, which needs a judged case;
+    - a learning test shows a restricted strategy's domain on its page, and the freshness test
+      passes;
+    - the commit lists, per strategy, its domain's bound, the cases the catalog reports not
+      applicable, the reach removed, and the comparison sets checked; and the Solutions.Tests run
+      time before and after if it changes;
+    - gate PASS; lint clean.
   - Must not:
     - change a problem's semantics or a recorded output;
     - declare a domain to hide a defect (a wrong answer inside the problem's constraints stays a
       defect, §21.5);
-    - state a domain wider than the strategy's code guarantees.
-  - Territory, done when and proof: written by the specifying pass in phase 0's format. The proof
-    must show that removing a declared domain makes the strategy's own run fail on the cases it
-    refused.
+    - state a domain wider than the strategy's code guarantees or narrower than its refusal;
+    - give a strategy a domain the problem's own constraints cannot reach (Closest Subsequence
+      Sum's 63-element mask bound), which would label a complete solution restricted;
+    - put a domain on the question or make it a default for every strategy;
+    - remove a budget reach, change a reach's bound or `IsWithin`, or give a strategy a reach it
+      was not measured to need;
+    - keep a case in a comparison that one compared arm cannot answer;
+    - count a not-applicable case as judged, executed, skipped for budget or passed;
+    - write the domain's explanation as a C# string or attribute, or hand-edit a generated page.
+  - Proof: with the tests in place, remove Rectangle Overlap unit-grid scan's `[LeetCodeDomain]`
+    while its code still refuses case 35 by name; its own run must report that case as failed (the
+    refusal surfacing) and the comparison's case set must change, then restore the declaration and
+    the reach's absence byte for byte and show the not-applicable count and the comparison set
+    return. A second, cheap proof shifts one mask strategy's domain predicate by one around its
+    bound (accepting 64 elements while the refusal still reads 63): the agreement test must fail,
+    then the predicate is restored byte for byte.
 
 - **P1.7 Vertical-slice verification.**
   - Change: no new mechanism. A test walks both slices in both directions:
@@ -1382,6 +1484,30 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   touched: that compilation is the ProblemSolutions-and-Fixtures slice the semantic baseline tests
   read, and the 23 arms it now states a scope on cannot compile without the vocabulary. The file is
   named individually; the runner-side files stay out of the slice as before.
+- 2026-12-03 — P1.8 is specified this pass in phase 0's format and stays open, to be implemented
+  after P1.6 as the phase's order says; the specification is the pass's unit of work because its
+  territory, done-when and proof were left to a specifying pass, and every other open item is
+  claimed or waits on phase 0's audit.
+- 2026-12-03 — P1.8 checks eligibility in the order promise, domain, reach. The evidence marks the
+  58 refused rows applicability, and a budget-first order would report the 52 rows whose strategy's
+  reach is stricter as budget skips, leaving only Rectangle Overlap's domain with an observable
+  verdict.
+- 2026-12-03 — P1.8 removes a reach only where a domain refusal was its sole ground (Rectangle
+  Overlap's unit-grid scan); a strategy with an over-budget row keeps its budget reach beside the
+  domain, since §21.5 keeps budget a separate fact and the item must not change a reach's bound.
+- 2026-12-03 — P1.8's not-applicable verdict names the domain type rather than carrying a reason
+  string: §21.4 keeps explanations in prose and comments, and the type's name is the declaration
+  the reader follows.
+- 2026-12-03 — P1.8 declares a domain only where the strategy's refusal falls inside the problem's
+  stated input space, and gives `Restricted` only to those strategies. LC 1755's own bound of 40 is
+  narrower than its mask strategy's 63, so every problem input lies inside that strategy's domain
+  and it refuses none; it declares no domain, while the seven strategies the item lists do.
+- 2026-12-03 — P1.8 deletes `RectangleOverlapReach` and its unit test with the reach: the
+  owner-approved ruling removes that reach, the test covers only the predicate being deleted, and
+  no behavior that stays loses coverage.
+- 2026-12-03 — P1.8's specification required one `InternalsVisibleTo` line the earlier item texts
+  did not name: the learning project reads the domain attribute, which lives in
+  `DSAExperimentation.LeetCode` and is internal like the rest of that tier.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
