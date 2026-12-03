@@ -2087,8 +2087,10 @@ labelled distance.
 ### 17.5 What a baseline arm may use
 
 A baseline is the problem's specialized strategy: the simple form, written by hand and no more general
-than the problem's constraints, the answer an interview asks for. It stays the benchmark's
-`Baseline = true` arm, so the ratio column reads what the library's generality costs on that problem.
+than the problem's constraints, the answer an interview asks for. It is the `Baseline = true` arm of
+the problem's hand-written benchmark, so that comparison's ratio column reads what the library's
+generality costs on that problem; a baseline belongs to a comparison, not to an implementation
+(§21.5), and another comparison may measure against something else.
 The owner set the rule this replaces aside on 2026-11-02, with the principle it now serves:
 
 > we dont want duplicate implementations or data structure, the while point of doing the trie as part
@@ -2228,7 +2230,8 @@ rejoins Representation when it is hardwired to one" precedent (§13.5) that keep
 **What Domain is for.** It isolates a domain's concepts and logic from any one LeetCode problem:
 what a problem says about its world is named, tested once and shared by every problem about the
 same thing, the treatment algorithms already get. It is not an orthogonality rule, so a Domain type
-may compose data structures, algorithms and mechanisms freely. Inside a problem, Domain holds the
+may compose data structures and algorithms freely; it holds no mechanism, which is machinery that
+may consume Domain's facts (§17.6b). Inside a problem, Domain holds the
 *what* and the solution's strategies the *how*: a witness that serves one problem's strategies stays
 in its folder (§17.3). LeetCode's own notation and answer conventions — its array encodings of
 trees and lists, `LeetCodeAnswer`'s `-1` — stay at the LeetCode tier's root, because they are facts
@@ -2684,8 +2687,9 @@ of seven subjects, chosen to be unlike each other, has settled where the line fa
 The pilot's test for the rest: take away every strategy and LeetCode's encoding, and see what
 stays. A rule of the problem's world, in that world's terms, is `Domain/`. A shape other problems
 share is tier 1. A rule the structure applies on its own is a mechanism. If nothing stays, there
-is nothing to move. The rest goes subject by subject, with composed arms using `Domain/` and
-baselines keeping their copies.
+is nothing to move. The rest goes subject by subject, every arm reading `Domain/`, baselines
+included (§17.5). When the pilot ran, baselines still kept their own copies; §17.5's rethink of
+2026-11-02 ended that, and L8's sweeps moved the copies left onto their facts.
 
 Two rules govern each move:
 
@@ -4238,10 +4242,11 @@ Graph/Hamming's `Alphabet` record, the letters a mutation substitutes from, was 
 runtime-chosen set (§5 step 5), but only two fixed values ever built it: the English lowercase letters
 and DNA's bases. It folded into the contract: `HammingGraph.OneCharacterMutations<TAlphabet>` and
 `HammingSearch.MutationDistance<TAlphabet>` take the alphabet as a type argument, which still cannot
-be transposed with the value mutated, and `StandardAlphabets` went. A solution adopts an alphabet only
-when no baseline reads its constant. The
-owner ruled that a baseline may not read even a compile-time constant from a core type, so a
-constant shared with a baseline stays local.
+be transposed with the value mutated, and `StandardAlphabets` went. When this was written, a solution
+adopted an alphabet only when no baseline read its constant, because the owner had ruled on
+2026-10-04 that a baseline may not read even a compile-time constant from a core type. §17.5's
+rethink of 2026-11-02 retired that ruling: a baseline reads facts and contracts, and L8's sweeps
+moved the copies that rule had left onto their facts (the harness's 26s among them).
 
 ### 19.7 `NearestBoundary` dispatches statically
 
@@ -4575,6 +4580,17 @@ expressed by contracts, composition and the concept index (§21.4), not by top-l
 scattering a segment tree's aggregation, propagation, decomposition and storage across five folders
 would make the whole structure harder to study.
 
+**General mathematical problem models are library concepts in their own right**, as
+`IExactCoverProblem` is: exact cover, maximum-weight independent set, interval scheduling,
+constraint satisfaction, discrete state-transition systems, combinatorial removal games, deadline
+management. A model states what a solution must satisfy, and the algorithms that solve it sit beside
+it (Algorithm X beside exact cover). They are not a tier: each is placed by §17.6's and §17.10's
+rules, the problem usually in `Domain/Mathematics` and its solvers in `Algorithms/`. A LeetCode
+problem keeps its own formulation, configuration and reduction in its folder, and an invented world
+stays there too (§17.6), though a general model beneath it may be extracted when it has an
+independent definition, laws and behaviour testable without the problem. A model is extracted
+because it is meaningful on its own, never to shorten a solution.
+
 ### 21.2 Implementation families, configurations, strategies and experiments
 
 Four things are kept apart: a **generic implementation family** (a generic type or method and its
@@ -4589,6 +4605,14 @@ chosen workloads within a stated scope).
 - Generalized and specialized implementations both stay. A specialization satisfies exactly the
   contract of the layer it replaces (§17.5) and is never made to consume the abstractions it
   eliminates, such as a balance or augmentation policy it has no use for.
+- **Semantic variation is not implementation variation.** Implementations of the same behaviour (a
+  linked LRU and an arena LRU, dense and sparse Conway evaluation, two samplers of one
+  distribution) satisfy one shared contract suite and are compared for cost. Different semantic
+  policies (LRU and LFU, Conway and HighLife, the Gregorian and Julian calendars, two dice
+  distributions) are each validated against their own definition, never held to each other, and
+  compared only by what an experiment sets out to measure, such as hit rate under one workload. A
+  configuration that changes the rules, such as gravity in Connect Four, is semantic; one that
+  changes how the same rules are computed, such as array scans or bit shifts, is implementation.
 - Broad combinations of representations, policies and engines are explored in library-level
   contract suites and strategy-swap experiments (`Benchmarks/StrategySwaps`). A LeetCode problem
   keeps a few representative strategies and the alternatives worth comparing: the problems are the
@@ -4679,6 +4703,15 @@ parent; when one has two, a shared descendant is evaluated once per path to it. 
 may be reached by several derivation paths, such as a binary tree derived from a general graph, a
 DAG or an n-ary tree, each removing different machinery, and each path is a record of its own.
 
+The index covers every library category and what joins them: data structures, algorithms,
+Domain's facts and models, mechanisms, and the general mathematical problem models (§21.1); the
+reductions between them (Sudoku and polyomino tilings to exact cover, a sliding puzzle's
+solvability to a permutation's parity); and the problem-to-problem relationships §17.3 permits, a
+problem delegating to one it restricts and one using another as a subroutine. A composed solution
+may be a thin configuration when its problem corresponds directly to a library concept. Its
+reduction then lives in the index and the concept's records, not in code kept in the solution to
+look instructive.
+
 ### 21.5 Correctness and measurement integrity
 
 - **Coverage is per strategy.** A strategy's reach (its case limit) and whether it rewrites its
@@ -4724,6 +4757,11 @@ DAG or an n-ary tree, each removing different machinery, and each path is a reco
   identity, a heap's order, a tree's acyclicity and unique ancestry) and metamorphic properties
   (mirroring a binary tree keeps its height), so implementations that agree with each other can
   still be caught being wrong together.
+- **A shared Domain computation is stated.** A baseline may read Domain's rules (§17.5), and some
+  rules compute, such as Sudoku's `CanPlace`. A comparison whose arms share such a computation says
+  so in its scope, so the difference it reports is the search, storage or other part that varies.
+  When the experiment compares implementations of the rule itself, the rule's computation is part
+  of each arm. Domain is never a place to hide the work a comparison claims to measure.
 
 ### 21.6 The order of work
 

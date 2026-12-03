@@ -125,7 +125,8 @@ commit beside it, as the rest of this file does.
 - **L7. The most general form, beyond what is done.** 2026-11-02: "do the most general form for a
   die, and do the same for other things too." Done: dice, keypads, path notations, locks, Life and
   Sudoku's names. Left: a compass rose of N points (4 and 8 as presets), Java-package path notation,
-  the most general form of the Mechanisms (Cache, ExpiringSet, SmallestFreeAllocator), Life on any
+  the most general form of the Mechanisms (Cache, ExpiringSet, SmallestFreeAllocator; its axes and
+  the limits found on 2026-12-02 are in L12's recorded objectives and D12-D14), Life on any
   neighbourhood and boundary (with B9), and LC 497 adopting PrefixSumSampler.
 - **L8. One source per fact, the follow-up sweeps — DONE** (approved 2026-11-03). Batch 1, a
   commit per subject: the keypad (LC 17, `48cfc621`), folder paths (LC 1233, `3e410476`, whose
@@ -253,6 +254,30 @@ commit beside it, as the rest of this file does.
   traversal and reduction redesign, for example by separating the event capabilities so that a
   breadth-first strategy accepts only algebras that need no `Exit`, and is to be specified with
   the computation family.
+- **D12.** `ExpiringSet` (`DSAExperimentation/Mechanisms/ExpiringSet/ExpiringSet.cs`), found by a
+  review on 2026-12-02. Two limits of the library contract, neither a defect under LeetCode's
+  guarantees:
+  - Overflow, a correctness limit outside LeetCode's bounds. `StartLife` computes
+    `now + _timeToLive` in unchecked `int`. Once `now > int.MaxValue - timeToLive` the expiry wraps
+    negative, so a key just set or renewed counts as already expired, and the queue's expiry order
+    breaks. LC 1797 bounds both times at 10^8, so the sum stays under 2·10^8. The general contract
+    must state and enforce its time domain, or widen the arithmetic.
+  - Retained records, a space-management concern. Every `Set` and successful `TryRenew` enqueues a
+    record, and only `CountAlive` dequeues. Renewals with no count between them therefore grow the
+    queue by one record each, however few keys are alive. LC 1797's limit of 2,000 calls caps it
+    there.
+- **D13.** `SmallestFreeAllocator`
+  (`DSAExperimentation/Mechanisms/SmallestFreeAllocator/SmallestFreeAllocator.cs`) has no
+  exhaustion rule. `Allocate` returns `_nextFresh++`, unchecked. After `int.MaxValue - first + 1`
+  allocations with no release, the counter wraps, and the next allocation returns `int.MinValue`, a
+  number `IsIssued` then disowns, so `TryRelease` refuses it. That cannot happen under LeetCode
+  (LC 1845: n at most 10^5; LC 2336: at most 1,000 calls). The general contract needs a rule: refuse
+  past a bound, or widen the identifier.
+- **D14.** Seat Reservation Manager (LC 1845): `CreateBySmallestFreeAllocator(seatCount)` never uses
+  `seatCount`. With every seat reserved, `Reserve` would return `seatCount + 1` rather than refusing.
+  LeetCode guarantees a free seat at every `reserve`, so the strategy is correct for the question.
+  The gap is a missing capability, a bounded resource universe (L12's recorded objectives,
+  Mechanisms), not a solution bug to patch locally.
 
 ### Waiting on the owner
 
@@ -822,6 +847,8 @@ discussion behind §21.
 | Disjoint sets | Parent forests, rank, size, path compression and potential augmentation |
 | Storage | Buffers, arenas, slot reuse and physical layout |
 | Computation | Folds, reductions, scans, unfolds, recurrences and fusion; product algebras without per-node allocation (D10); traversal events a strategy can promise, so an algebra needing `Exit` cannot meet breadth-first evaluation (D11); one dependency-evaluation model under folds, memoization and tabulation, keeping separate engines where evaluation differs; frontier exploration (BFS, DFS, Dijkstra, A*) and boundary search (binary search, two pointers, sliding windows) studied as families |
+| Domain | Semantic configurations kept apart from implementations of the same rules (§21.2); the specialization frontier for domain computation, such as winning sets evaluated from arbitrary hypergraphs through lattice lines and bitboards to a dedicated board (with L3); state-transition, constraint and symmetry capabilities at the weakest meaningful contract (successors, legal actions, terminal values; all-different, cardinality, exact cover; equivalence, canonical forms, orbits, invariants, parity) beside `IStateSpace`, `IGameGraph`, `IAlternatingGame` and the permutation groups; reductions to general problem models recorded in the index (§21.1, §21.4) |
+| Mechanisms | The most general cache, expiration and allocation (L7), policies kept apart from implementations (§21.2). Caches by eviction, capacity, admission, expiration and access tracking, the specialized linked LRU and bucketed LFU kept beside any policy-composed form and never reduced to comparators over one priority queue. A deadline-management family (arbitrary deadlines on a heap; a fixed lifetime with monotonic time on a FIFO queue, as `ExpiringSet` does; buckets for a bounded horizon) under expiring sets and maps, TTL caches, sliding-window counters, leases and rate limiters. Resource allocation by universe (bounded or growable), identity, selection, availability representation and allocation unit, contiguous allocation a stronger contract (D12-D14). Time, randomness and events stay injected (§17.6c) |
 | Algebra | Semigroups, commutative monoids, semirings (one path recurrence for shortest, longest, counting, reachability and bottleneck paths), monoid actions (lazy propagation), semilattices and partial orders |
 
 Testing objectives:
@@ -833,6 +860,27 @@ Testing objectives:
   complete trees only.
 - Law and metamorphic tests in every contract suite (§21.5), and statistical tests for randomized
   strategies.
+- Mechanisms tested against models: an independently written reference model (a list-backed LRU,
+  say) replays the same generated operation sequence as each implementation and is compared after
+  every operation. Their benchmarks measure hit rate, latency distribution, maintenance cost and
+  state growth beside time and bytes, since a faster cache can implement a worse policy.
+
+Investigation candidates, recorded and not approved. Each is extracted only if it proves meaningful
+on its own (§21.1), never to shorten a solution, and each problem keeps its formulation:
+
+- a discrete-workload feasibility model under Koko Eating Bananas (LC 875): independent workloads at
+  a uniform rate over discrete periods, the problem choosing the serial, discrete, uniform-rate
+  configuration; and, on its own, a correctly specified ceiling division;
+- a bounded-prefix removal game under Stone Game III (LC 1406), its rules a domain model while
+  negamax and memoization stay algorithms;
+- a general synchronous cellular-automaton step under Game of Life (LC 289), varying neighbourhood,
+  boundary, representation and update strategy, keeping each generation computed from the previous
+  one (with L7's Life on any neighbourhood);
+- an exclusion-set state filter beside `IStateFilter`, which LC 752's dead ends would configure;
+- rendering policies for English number words (capitalization, hyphenation, conjunctions, scale),
+  LeetCode's style one configuration of them;
+- maximum-weight independent set on paths, cycles and trees under the House Robber family, recording
+  that it is hard on general graphs.
 
 Learning work beyond phase 1:
 
