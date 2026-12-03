@@ -4641,24 +4641,83 @@ ends with `typeof` or `nameof`, so a rename breaks the build; that guards agains
 not against a relationship that has become wrong, and a generated page's freshness is checked
 separately from its correctness.
 
+A concept is a type of its own in a learning project (`DSAExperimentation.Learning`, which reads
+every other project and which nothing reads), with its prose in a Markdown file beside it. C#
+carries what a compiler can check: identities, typed relationships, variations and the ends of a
+specialization record. Derivations, invariants and explanations are prose, never attributes. A
+concept page puts its authored sections first, in this order: definition, mathematical foundations,
+preconditions, invariants (§21.7), derivation, general implementation, specialization axes, failure
+conditions, complexity and interview derivation. The generated sections follow: related concepts by
+relationship and evidence class, specialization records, implementations, experiments, and the
+problems that apply the concept, grouped by the variation each takes of it. Monotone boundary search,
+for instance, runs over an explicit sorted sequence (LC 35, LC 34), an implicit numeric range (LC 69,
+LC 278), a computed feasibility test (LC 875, LC 1011) or a feasibility test that is itself an
+algorithm (LC 410). Each problem lists its strategies with their roles (§21.3) and how far each was
+verified (§21.5).
+
+Concepts are grouped by computational behaviour rather than by how the input looks, and the groups
+overlap: Dijkstra belongs to frontier exploration and to state-space optimization, a segment tree to
+incremental aggregation and to recursive decomposition. The initial families are frontier
+exploration, dependency evaluation, boundary maintenance, incremental aggregation, candidate
+dominance, equivalence relations, constraint satisfaction, prefix and suffix indexing, recursive
+decomposition, state-space optimization and adversarial search.
+
+A **specialization record** says why one implementation differs from another, not only that they
+are related. It gives:
+
+- the guarantee the specialization adds;
+- the state and the operations it removes;
+- the proof obligation the guarantee brings;
+- what fails when the guarantee is false;
+- the complexity it changes;
+- the implementations on each side;
+- the evidence, a contract test or a benchmark, where one exists.
+
+DAG fold to tree fold, for example, adds unique ancestry and removes the memo of shared
+descendants and its lookups. In return, every reachable node but the root must have exactly one
+parent; when one has two, a shared descendant is evaluated once per path to it. An implementation
+may be reached by several derivation paths, such as a binary tree derived from a general graph, a
+DAG or an n-ary tree, each removing different machinery, and each path is a record of its own.
+
 ### 21.5 Correctness and measurement integrity
 
 - **Coverage is per strategy.** A strategy's reach (its case limit) and whether it rewrites its
   inputs are its own. Adding a slower strategy cannot reduce another strategy's correctness
   coverage; a comparison runs the cases every compared strategy reaches.
+- **Applicability, correctness and budget are separate facts.** Whether a strategy's assumptions
+  hold for a case is its applicability (§21.3's restricted role). Whether its answer is right is its
+  correctness. Whether running it is practical is its budget, which a reach states. A wrong answer is
+  a defect to fix or a domain to declare, never a reason for a reach. A comparison may limit its own
+  workload apart from every strategy's reach; that limit is a measurement decision and stays in the
+  benchmark tier.
+- **Input rewriting is declared from the code.** A declaration says a strategy may leave its inputs
+  changed. A probe over the catalog's cases supports it but cannot prove the opposite, so a permanent
+  check catches a strategy that rewrites an input it does not declare. The check compares the
+  identity and links of input nodes as well as their values.
 - **Verification is reported.** Each case a strategy runs is independently judged (against a
   recorded output or an answer check), differentially checked (held only to another strategy),
   execution-only, skipped (with its reason) or failed.
+- **Differential verification respects the question's answer semantics.** Strategies are held to
+  one another only where the statement makes the answer unique up to its order rule and tolerance,
+  and only among the strategies eligible for the case (within their own reach) that finished it.
+  Where the statement lets several answers stand, as randomized and "return any" questions do, a
+  case with no recorded output is execution-only: two right answers can differ, and two equal
+  refusals prove nothing.
 - **A baseline belongs to a comparison.** The same implementation may be the baseline of one
   comparison and a candidate in another, and a baseline's identity does not depend on the order
   strategies are declared in.
 - **Every benchmark states its scope**: which preparation, validation, execution and output costs
-  it includes.
+  it includes. A scope is placed only from what the benchmark's code calls, never guessed from a
+  name.
 - **A performance claim needs two passes and an A/A comparison**, and a difference inside the A/A's
-  observed variability is recorded as inconclusive. A record names the workload's identity (its
-  seed and enumeration order), the scope, the configuration, the runtime and machine, time and
-  allocation, and the variability observed, and says whether a gain is algorithmic,
-  representational or the compiler's.
+  observed variability is recorded as inconclusive. An arm the A/A did not measure is judged
+  against its class's widest A/A difference and says so; a class the A/A did not measure is
+  unjudged. A record names the workload's identity in two parts. The first is its specification:
+  the generator, its parameters and its seed. The second is a fingerprint of the input the timed
+  code actually receives, since equal specifications can produce different workloads, for example
+  a draw ordered by a per-process hash. A record also names the scope, the configuration, the
+  runtime and machine, time and allocation, and the variability observed, and says whether a gain is
+  algorithmic, representational or the compiler's.
 - Library code keeps static dispatch (§2). A runtime-polymorphic implementation exists only as an
   experiment's arm, to measure what dispatch costs.
 - **Agreement is not correctness.** Contract suites state their laws (a monoid's associativity and
@@ -4670,13 +4729,18 @@ separately from its correctness.
 
 Each phase starts from a working example rather than from infrastructure, and the code-standards
 gates stay in force throughout: a rule that genuinely conflicts is revised deliberately, never
-bypassed.
+bypassed. A phase starts only after the one before it has been audited and its findings
+reconciled with the next phase's specification. Phase 0 finishing does not authorize phase 1.
 
 0. Correctness and measurement integrity (§21.5): per-strategy reach and input rewriting,
    verification reporting (which also decides when the catalog's run excuses a strategy from a named
    test), baselines per comparison, benchmark scopes, and what a measurement records, each a commit
    of its own; IMPROVEMENT-WORKLIST.md specifies them as P0.1 to P0.6.
-1. An initial concept index: the derived relationships first, then curated ones family by family.
+1. The concept index and the study views (§21.4, §21.7), proved end to end on two vertical slices:
+   monotone boundary search, and the graph, DAG and tree folds. It covers the relationship model,
+   the derived index over the whole corpus, curated relationships with strategy roles,
+   specialization records, generated concept pages and the study views. IMPROVEMENT-WORKLIST.md
+   specifies them as P1.1 to P1.7; curation beyond the slices then grows family by family.
 2. The graph contracts, redesigned additively: value-type vertices, topologies that carry context
    (a grid's dimensions), separate capabilities and explicit invariant assurance, beside the
    current contracts, with consumers moved one at a time under correctness tests and A/B
@@ -4689,4 +4753,49 @@ bypassed.
    an in-place problem and a randomized one. A design question's hand-written replays move onto the
    catalog's call scripts (§17.13), the one model of its operations, executed by direct calls rather
    than delegates over an interface.
-7. The other families, incrementally, with no wholesale move of folders or projects.
+7. The other families, incrementally, with no wholesale move of folders or projects. L12 records
+   each family's open questions, the algebra and computation extensions and the testing objectives,
+   so none is lost under this heading, and each is specified before it starts.
+
+### 21.7 Studying with the repository
+
+The repository exists so that one structure can be studied together with every problem that uses
+it, and a problem met later is then recognized from the top down rather than solved from scratch.
+The concept index (§21.4) serves that only if the study it supports builds recognition and
+derivation rather than familiarity with the repository. The study views therefore support eight
+modes:
+
+| Mode | What it develops |
+| --- | --- |
+| Concept study | The general computation: its object, laws, invariants and cost |
+| Specialization study | What each added constraint removes, through the specialization records |
+| Comparative study | Why the alternative implementations and reductions of one problem differ |
+| Guided derivation | Applying a known concept to a problem whose concept is given |
+| Blind problem solving | Recognizing the concept in a problem whose labels are hidden |
+| Standalone reconstruction | Writing the minimal solution without the library, in C#, Rust or C |
+| Generalization exercise | Saying what changes when an assumption weakens |
+| Transfer assessment | Solving applications not studied before |
+
+The last four matter most. Progress is measured by them rather than by a count of problems solved,
+through five questions:
+
+- How long does it take to name a problem's computational model?
+- Are the invariants it needs named?
+- Is a solution derived without help?
+- Are its complexity and its alternatives explained?
+- Do unfamiliar problems fall to concepts already studied?
+
+A practice log kept by the owner records these answers, and the study views summarize it. Nothing
+generates or edits the log.
+
+A concept page names two kinds of invariant. **Structural invariants** are what a structure
+guarantees about its relationships at rest: acyclicity, unique ancestry, the heap order. §2's
+topology carries them. **Algorithmic invariants** are what a computation keeps true while it runs:
+a binary search's remaining interval still holds the boundary, a sliding window stays feasible, a
+sort keeps a sorted prefix, a DP table holds solved subproblems, and Dijkstra settles vertices in
+non-decreasing distance. Deriving an algorithm needs the second kind, and no type expresses it, so
+it is prose on the concept page, checked where possible by a contract suite's laws (§21.5).
+
+What the study views teach stays independent of the C# generics that express it here. A page
+explains a concept in terms a Rust or C reconstruction can follow, and its interview derivation says
+which generalized machinery a minimal solution drops.
