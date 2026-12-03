@@ -3041,6 +3041,22 @@ values unless that measures slower than making and unmaking moves. The foundatio
   well-formed cases best play ends within 11 moves from the start and 16 from any position.
   LC 913 (Cat and Mouse) is not covered in the repository, so it gained nothing.
 
+  One catalog case taught the representation lesson from the other side. Cat and Mouse II's case 31
+  answered true through both recursions and false through retrograde analysis and the recorded output,
+  which read as a disagreement about a cyclic game until the input itself was checked: the grid
+  `["######","#M...#","#.#F#.","#.....","######"]` has no `C` at all, though the statement says
+  "There is only one of each character 'C', 'M', and 'F' in grid". Checking that constraint against
+  the catalog found six cases breaking it - 5 and 29 have no food, 31 and 45 no cat, 14 only a cat,
+  and 51 only the food - so six dataset inputs posed a game the statement does not define. Each arm
+  had mapped a missing mark differently. `Locate` returns the origin cell (0, 0), where the
+  recursions leave Cat for the whole game in case 31 while Mouse walks to the food in two jumps and
+  wins. The retrograde game numbers the floor cells in row order and leaves a wall at zero, and
+  (1, 1), the first floor cell, is Mouse's own, so that game starts with Cat on Mouse and is lost.
+  Neither answer is a verdict on the problem's game, and the recorded false matches the retrograde
+  collision rather than the rules. A game graph is only as sound as the promise that vetted the input
+  it was built from: Cat and Mouse II's promise now states the one-of-each constraint beside
+  rectangularity, and the harness drops the eight cases that break either (L12 P0.1-W3).
+
   Alpha-beta came next, for games too large to value every position of, with Connect Four's
   strong play as its first configuration (the owner's answer of 2026-11-05: each game gets
   search or evaluation of its own where the generic solvers are weak, benchmarked against the

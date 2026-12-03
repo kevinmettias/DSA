@@ -472,7 +472,14 @@ Rules for every item:
       true on case 31, a valid 5 × 6 grid (`["######","#M...#","#.#F#.","#.....","######"]`,
       catJump 2, mouseJump 3) whose recorded answer is false. Fix item: find and correct the cause,
       and keep case 31 as a regression test. Retrograde analysis answers false and serves as a
-      reference, but agreement with it is not proof.
+      reference, but agreement with it is not proof. **Corrected by P0.1-W3: this is not a
+      correctness defect.** The grid is not valid: it has no `C`, which the statement's "There is
+      only one of each character 'C', 'M', and 'F' in grid" excludes, and the same constraint
+      found five more such cases (5, 14, 29, 45 and 51), so case 31 is one of six invalid catalog
+      inputs of this question that the promise now drops. The recursions' true is the right answer
+      for the literal board they built (Cat on `Locate`'s default origin cell, unable to move), and
+      retrograde's false comes from the absent mark's numbering colliding with Mouse's cell; the
+      recorded false is not a rule's verdict either.
     - **P0.1-F3, correctness defect.** Closest Subsequence Sum (LC 1755)'s
       `MinAbsoluteDifferenceByBruteForceSubsets` enumerates subsets with an `int` mask. Both the
       bound `1 << nums.Length` and the bit test `1 << i` in `SumOfMask` wrap once the length reaches
@@ -496,10 +503,14 @@ Rules for every item:
     so the question-wide reach restricted about 48% of them for nothing. 14 questions have a reach
     no strategy needs. The other 133 strategies are not yet all budget limits: their classification
     is settled only after the fixes below and a remeasurement.
-    - Invalid catalog inputs: 43 cases of 7 questions.
+    - Invalid catalog inputs: 43 cases of 7 questions, as the probe's exception and constraint checks
+      found them. P0.1-W3's check of Cat and Mouse II's one-of-each constraint found five more
+      (5, 14, 29, 45, 51) that it had classified fine or over budget, since a missing mark does not
+      throw.
     - Wrong answers on 61 cases of 8 questions: the five subset brute forces below, Cat and Mouse
-      II's two recursions, Ugly Number III's binary search and Fresh Donuts' all-permutations
-      strategy.
+      II's two recursions (their two failures are one case, 31, which P0.1-W3 has since shown to be
+      an invalid input rather than a wrong answer), Ugly Number III's binary search and Fresh
+      Donuts' all-permutations strategy.
     - One exception on valid input: Rectangle Overlap.
     - One unsupported domain: Count K-Reducible Numbers, 26 cases.
     - Over budget: 2,344 cases of 111 questions.
@@ -545,10 +556,11 @@ Rules for every item:
       - The timed loops change, so the benchmark arms are measured by §21.5.
       - Wider subset enumeration (an arbitrary-width bitset, recursive include and exclude,
         iterative backtracking) is an investigation in L12's recorded objectives, not this item.
-    - **P0.1-W3, Cat and Mouse II's recursions, a correctness investigation.** Both
-      `CanMouseWinByMemoizedRecursion` and `CanMouseWinByExhaustiveRecursion` answer true on case
-      31, where the recorded answer and retrograde analysis say false. That suggests a shared wrong
-      assumption.
+    - **P0.1-W3, Cat and Mouse II's recursions, a correctness investigation — DONE** (the commit
+      that adds the one-of-each constraint to Cat and Mouse II's promise; its hash is in the
+      implementation report). Both `CanMouseWinByMemoizedRecursion` and
+      `CanMouseWinByExhaustiveRecursion` answer true on case 31, where the recorded answer and
+      retrograde analysis say false. That suggests a shared wrong assumption.
       - Establish why: the state representation, cycle handling, termination and turn rules, or
         memoization semantics.
       - Gather independent evidence of the right answer beyond agreement with retrograde analysis,
@@ -556,6 +568,20 @@ Rules for every item:
       - Then implement the fix the cause justifies, with case 31 as a regression test, and record
         the explanation as study material on cyclic game graphs.
       - Stop and report if the fix would change the game's semantics or cannot be made sound.
+      - Outcome: case 31 is an invalid catalog input, not a correctness defect. Its grid has no
+        `C`, and the statement states "There is only one of each character 'C', 'M', and 'F' in
+        grid", so the case stands outside the problem's domain and neither answer is a verdict on
+        its game. Checking that constraint against the catalog found six cases breaking it - 5 and
+        29 have no food, 31 and 45 no cat, 14 only a cat, and 51 only the food - where the five
+        besides 31 had been classified fine or over budget, since a missing mark does not throw.
+        Both recursions read a missing mark as `Locate`'s default, the origin cell (0, 0), so in
+        case 31 Cat cannot move and Mouse reaches the food in two jumps, and their true is right
+        for the board they built. Retrograde analysis numbers floor cells in row order and leaves a
+        wall at zero, and (1, 1), the first floor cell, is Mouse's own, so its false comes from
+        starting with Cat on Mouse. `CatAndMouseIIPromise` now states the one-of-each constraint
+        beside rectangularity, its test pins cases 5, 12, 14, 29, 31, 45, 46 and 51 as dropped, and
+        the explanation is in ARCHITECTURE §17.10. P0.1-F2, whose premise was that the grid is
+        valid, is corrected below.
     - **P0.1-W4, two investigations.** Ugly Number III's `NthUglyNumberByBinarySearch` on cases 12
       and 124, and Fresh Donuts' `MaxHappyGroupsByAllPermutations` on case 56. Each may be a defect,
       an invalid input or an inconsistent recorded answer. Establish which with independent
