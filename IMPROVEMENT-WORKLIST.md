@@ -829,52 +829,95 @@ Rules for every item:
     - drop the column from a report.
   - Proof: re-pointing one classified arm at a prepared overload must change its reported scope.
 
-- **P0.6 What a measurement records.** §21.5 asks every performance claim for workload identity,
-  runtime and machine, variability and an A/A judgment, and `bdn-ab` judges a change only against
-  the run's own error.
-  - Change, in the report: `bdn-ab report` (`~/.claude/tools/bdn-ab`, Go) takes an A/A run
-    (`-aa <dir>`) and marks a row **inconclusive** when its change lies within the A/A's change for
-    the same class, parameters and arm. An arm the A/A did not measure is judged against that class's
-    widest A/A change, and its row says `class-wide A/A`, never silently. A class the A/A did not
-    measure at all is **unjudged**. The report prints the runtime, SDK, OS and CPU from
-    BenchmarkDotNet's log header once, and the `Scope` column when present.
-  - Change, in workload identity, which has two parts:
-    - **Specification**: what builds the workload. A generated class's is its catalog snapshot
-      (question and case count). A hand-written class's is its `[Params]` and seed constants. It
-      goes in a `Workload` column in the Benchmarks project.
-    - **Realized fingerprint**: a hash of the logical input the timed code actually receives. For a
-      generated class it is the kept cases' input texts in column order, which are deterministic,
-      so the column carries it too. For a hand-written class it is a structural hash of the
-      benchmark instance's fields after `[GlobalSetup]`: arrays and collections element by element
-      in enumeration order, other objects field by field, each object once (identity-memoized),
-      and delegates by their method. BenchmarkDotNet runs `[GlobalSetup]` in a child process that a
-      report column cannot see into. So a new `WorkloadFingerprintTests` in
-      `DSAExperimentation.Benchmarks.Tests` computes the hand-written fingerprints in two separate
-      child processes (each over every class and `[Params]` combination, written to a file) and
-      compares them. A class whose fingerprints differ between the processes builds a different
-      workload in each, as D9 and LC 3001's tuple `HashSet` order did. The test fails for such a
-      class unless it is on the test's list of known cases, and the list starts with the classes
-      found, each recorded in this ledger as a D item. A class whose fields the hash cannot walk is
-      listed with its reason.
-  - Territory: `~/.claude/tools/bdn-ab/**` (its README included), `DSAExperimentation.Benchmarks/**`
-    (the column), `DSAExperimentation.Benchmarks.Tests/**`, §21.5 if a detail changes, this item
-    and the D items it adds.
+- **P0.6 What a measurement records — DONE (split 2026-12-03 into P0.6-W1, P0.6-W2 and
+  P0.6-W3).** §21.5 asks every performance claim for workload identity, runtime and machine,
+  variability and an A/A judgment, and `bdn-ab` judges a change only against the run's own error.
+  The item held three mechanisms that land in different places — a Go tool, a report column and a
+  cross-process test — each with a proof of its own, and its "an A/A run of three classes" check is
+  a measurement, which the owner's ruling of 2026-12-03 places in the phase's measurement pass. Its
+  scope is carried unchanged by the three parts below, in this order, a commit each.
+
+- **P0.6-W1 The report's A/A judgment and environment block.**
+  - Change: `bdn-ab report` (`~/.claude/tools/bdn-ab`, Go) takes an A/A run (`-aa <dir>`) and marks
+    a row **inconclusive** when its change lies within the A/A's change for the same class,
+    parameters and arm. An arm the A/A did not measure is judged against that class's widest A/A
+    change, and its row says `class-wide A/A`, never silently. A class the A/A did not measure at
+    all is **unjudged**. The report prints the runtime, SDK, OS and CPU from BenchmarkDotNet's log
+    header once, and passes through a `Scope` column when a log carries one (P0.5 is what puts it
+    there; this item only prints it).
+  - Territory: `~/.claude/tools/bdn-ab/**` (its README included), this item.
   - Done when:
     - `bdn-ab` tests cover inconclusive, conclusive, class-wide and unjudged rows and the
       environment block;
-    - an A/A run of three classes reports every row inconclusive;
-    - the `Workload` column shows on a generated and a hand-written class;
-    - `WorkloadFingerprintTests` passes, with its known list stated in the commit; if it runs
-      longer than five minutes, stop and report;
-    - gate PASS; lint clean (the Go tool: `go vet`, `go test`).
+    - a probe A/A directory whose recorded change is shrunk below a row's change flips that row from
+      inconclusive to conclusive;
+    - in phase 0's measurement pass, an A/A run of three classes reports every row inconclusive;
+    - `go vet` and `go test` clean, and the rebuilt `bdn-ab.exe` is committed beside its source as
+      the tool's README requires.
   - Must not:
     - call a row a regression or an improvement when it is inconclusive or unjudged;
     - hide the run's own error column;
-    - change any benchmark's workload;
-    - treat equal specifications as equal workloads.
+    - change any benchmark's workload.
   - Proof: an A/A directory whose recorded change is shrunk below a row's change must flip that row
-    from inconclusive to conclusive; and a probe class that orders its draw by a `HashSet<(int,
-    int)>` must show two fingerprints.
+    from inconclusive to conclusive.
+
+- **P0.6-W2 The Workload column: the specification.**
+  - Change: what builds the workload, in a `Workload` column in the Benchmarks project. A generated
+    class's is its catalog snapshot — the question's slug and its snapshot case count, read from the
+    solution type's `LeetCodeQuestionAttribute` and `LeetCodeCatalog.Cases`, never from a run. A
+    hand-written class's is its `[Params]` values and the `const` fields declared on the class, in
+    declaration order and with their declared values; which constant is a "seed" is not a fact a
+    name can settle, so every constant the class declares is part of its specification. The column
+    is a provider in a file of its own under `DSAExperimentation.Benchmarks/`, added by one line in
+    `BenchmarkConfig`, so P0.5's `Scope` column lands beside it without a merge fight. It reads the
+    benchmark type and its parameters only; it runs no setup and no arm, and adds nothing inside a
+    timed method.
+  - Territory: `DSAExperimentation.Benchmarks/**`, `DSAExperimentation.Benchmarks.Tests/**`, §21.5 if
+    a detail changes, this item.
+  - Done when:
+    - the `Workload` column shows on a generated and a hand-written class;
+    - a test pins one generated class's text (slug and snapshot case count) and one hand-written
+      class's (its `[Params]` and constants), and a class that declares no constant shows only its
+      parameters;
+    - gate PASS; lint clean.
+  - Must not:
+    - change any benchmark's workload or what an arm times;
+    - require a change to `DSAExperimentation.Benchmarks.Generators`;
+    - take a workload's identity from a class or method name.
+  - Proof: two probe classes identical but for one constant's value must show different `Workload`
+    texts, with their arms and the build unchanged.
+
+- **P0.6-W3 The Workload column: the realized fingerprint.**
+  - Change: a hash of the logical input the timed code actually receives, carried in the `Workload`
+    column beside the specification. For a generated class it is the kept cases' input texts in
+    column order: the column instantiates the class, runs its own `[GlobalSetup]` in the report
+    process and hashes what `ICatalogBenchmarks.CasesOf` returns, which is deterministic from the
+    committed catalog and so needs no generator change. For a hand-written class it is a structural
+    hash of the benchmark instance's fields after `[GlobalSetup]`: arrays and collections element by
+    element in enumeration order, other objects field by field, each object once (identity-memoized),
+    and delegates by their method. BenchmarkDotNet runs `[GlobalSetup]` in a child process that a
+    report column cannot see into, so a new `WorkloadFingerprintTests` in
+    `DSAExperimentation.Benchmarks.Tests` computes the hand-written fingerprints in two separate
+    child processes, each over every hand-written class and `[Params]` combination and written to a
+    file, and compares them. A class whose fingerprints differ between the processes builds a
+    different workload in each, as D9 and LC 3001's tuple `HashSet` order did. The test fails for
+    such a class unless it is on the test's list of known cases, and the list starts with the classes
+    found, each recorded in this ledger as a D item. A class whose fields the hash cannot walk is
+    listed with its reason.
+  - Territory: `DSAExperimentation.Benchmarks/**` (the column and whatever entry the child processes
+    use), `DSAExperimentation.Benchmarks.Tests/**`, §21.5 if a detail changes, this item and the D
+    items it adds.
+  - Done when:
+    - the `Workload` column shows a fingerprint on a generated and a hand-written class;
+    - `WorkloadFingerprintTests` passes, with its known list stated in the commit; if it runs longer
+      than five minutes, stop and report;
+    - gate PASS; lint clean.
+  - Must not:
+    - treat equal specifications as equal workloads;
+    - change any benchmark's workload;
+    - skip a class the hash cannot walk silently: it is listed with its reason.
+  - Proof: a probe class that orders its draw by a `HashSet<(int, int)>` must show two fingerprints,
+    and the test must refuse it until it is listed.
 
 ### L12 phase 1: work items (written 2026-12-02; authorized once the loop's audit of phase 0 is recorded)
 
@@ -1124,6 +1167,21 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-03 — P0.4 keeps the 1,088-entry table in the one `CatalogComparisons.cs` and records a
   `check-file-size` waiver in `suppressions.json`, rather than splitting one source of truth across
   files or marking hand-written data as generated.
+- 2026-12-03 — P0.6 is split into P0.6-W1 (the report's judgment and environment block), P0.6-W2
+  (the Workload column's specification) and P0.6-W3 (the realized fingerprint), each proved on its
+  own: the item holds three mechanisms in three places, and its three-class A/A check cannot run in
+  an ordinary pass.
+- 2026-12-03 — P0.6-W1's "an A/A run of three classes reports every row inconclusive" runs in phase
+  0's measurement pass, beside the classes already pending there, because the owner's 2026-12-03
+  ruling keeps BenchmarkDotNet runs out of the item passes.
+- 2026-12-03 — P0.6-W2 treats every `const` a hand-written class declares as part of its workload
+  specification, not only constants named as seeds: which constant seeds a draw cannot be told from
+  its name without guessing, and §21.5 asks workload identity to be a fact, not a name's reading.
+- 2026-12-03 — P0.6-W3 keeps the generator out of its territory: a generated class already exposes
+  its solution and kept cases through `ICatalogBenchmarks`, so the column runs that class's own
+  `[GlobalSetup]` rather than stating the kept-case rule a second time beside the generator's.
+- 2026-12-03 — P0.6's parts are named `-W1` to `-W3` after P0.1's work items' convention, so the
+  loop's brief lists each part as a row with its own claim.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
