@@ -707,9 +707,9 @@ Rules for every item:
         refuses longer strings, so the 7 64-digit cases that read as negative n and returned 0 and
         the 19 longer ones that threw OverflowException all refuse now. The 9,000,000-cell and
         length-8 bounds stay as the separate budget reaches. Both strategies stay.
-    - **P0.1-W6, P0.1 itself.** Once W1 to W5 are resolved, remeasure the affected strategies, then
-      apply the saved draft, the migration, the evidence file and the comparison limits for the 14
-      questions.
+    - **P0.1-W6, P0.1 itself — DONE.** Once W1 to W5 are resolved, remeasure the affected strategies,
+      then apply the saved draft, the migration, the evidence file and the comparison limits for the
+      14 questions.
       - Split 2026-12-03 (recorded in "L12 loop decisions"): the evidence has to be measured while
         the question-level reach is still in the code, and the landing rewrites about 135 files and
         owes a full gate, so the item lands in two commits, the evidence first.
@@ -777,6 +777,34 @@ Rules for every item:
         - No timed loop changed: the benchmark comparisons' case sets are identical (probe), and the
           reach types' bounds and `IsWithin` are unchanged, so nothing is added to the phase's
           measurement list.
+        - The landing gate then found two generated arm-agreement tests, FindTheShortestSuperstringCatalog
+          and BeautifulArrayCatalog, reading an arm's answers against its strategy's own columns rather
+          than the cases its comparison timed; `39c75fc2` builds those cases from the comparison's
+          columns and the two pass, so the item's landing is the fix-forward rather than the W6b commit
+          alone.
+      - **Outcome (closure, w5 2026-12-03).** W6a landed `065e2bb4` and W6b `3214e811` with the fix
+        `39c75fc2`; W6's work is the two halves and both are done. Re-checked against the code at
+        `39c75fc2`: `strategy-reach.tsv` holds 8,872 data rows over 122 questions, 6,218 fine, 2,596
+        over-budget and 58 unsupported-input-domain, matching W6a's outcome; 134 distinct strategies
+        carry a budget row and Rectangle Overlap's unit-grid scan is the only applicability-only one,
+        so 135 need a reach; `[LeetCodeReach(` appears 135 times in 111 solution files and no solution
+        sets `Reach =`; `CatalogComparisons.cs` holds 14 `CatalogComparisonReach` entries beside the
+        1,088 baselines. Each of the six harness behaviors has a named test:
+        - a strategy with no reach answers cases beyond another strategy's reach:
+          `ForStrategy_StrategyWithNoReach_KeepsACaseBeyondAnotherStrategysReach` and
+          `Columns_StrategyWithNoReach_KeepsACaseBeyondAnotherStrategysReach`;
+        - the comparison drops a case beyond any strategy's reach:
+          `For_Comparison_KeepsExactlyTheCasesWithinEveryStrategysReach`;
+        - a strategy's own run drops cases beyond its own reach:
+          `ForStrategy_StrategyCarryingAReach_KeepsExactlyItsOwnReach` and
+          `Columns_StrategyCarryingAReach_KeepsExactlyItsOwnReach`;
+        - a second, reach-limited strategy leaves the first's own case list identical:
+          `Columns_FirstStrategyAlone_KeepsTheSameCasesAsWithASecondReachLimitedStrategy`;
+        - two reaches on one strategy are refused: `Of_StrategyCarryingTwoReaches_ThrowsNamingIt`;
+        - a comparison reach limits the generated comparison and no strategy's own run:
+          `ForComparison_ComparisonReach_KeepsExactlyItsOwnCases`.
+        No benchmark class joined the phase's measurement list, so the phase 0 measurement pass has
+        only `P0.6-W1`'s A/A of three classes to run.
 
 - **P0.2 Per-strategy input rewriting — DONE.** `RewritesInput` makes the generated benchmark copy every
   arm's inputs before each iteration when perhaps one strategy of the question rewrites them
@@ -2167,8 +2195,10 @@ phase 0's format. Each pass commits and leaves the tree clean.
   a change touches, and every landing is gated in full. Benchmarks come at each phase's end, in one
   measurement pass, never as intermediate measurements while refactoring.
 
-Measurement pending (phase 0): none recorded yet. Classes changed earlier in the phase were measured
-when they landed.
+Measurement pending (phase 0): `P0.6-W1`'s A/A of three benchmark classes (the report must mark every
+row inconclusive), the one phase-0 check the owner's 2026-12-03 ruling kept out of an item pass.
+Classes changed earlier in the phase were measured when they landed (P0.1-W4b at `af02e730`), and
+P0.1-W6b changed no timed loop, so adds none.
 
 ### L12 owner queue
 
