@@ -127,16 +127,25 @@ commit beside it, as the rest of this file does.
   Sudoku's names. Left: a compass rose of N points (4 and 8 as presets), Java-package path notation,
   the most general form of the Mechanisms (Cache, ExpiringSet, SmallestFreeAllocator), Life on any
   neighbourhood and boundary (with B9), and LC 497 adopting PrefixSumSampler.
-- **L8. One source per fact, the follow-up sweeps** (approved 2026-11-03). Batch 1 DONE, a commit
-  per subject: the keypad (LC 17, `48cfc621`), folder paths (LC 1233, `3e410476`, whose
+- **L8. One source per fact, the follow-up sweeps — DONE** (approved 2026-11-03). Batch 1, a
+  commit per subject: the keypad (LC 17, `48cfc621`), folder paths (LC 1233, `3e410476`, whose
   pairwise baseline no longer builds a string per pair), Zuma (LC 488, `183a831b`), dice (LC
   2318, `b4b6ef07`), gcd's identity (`cf41ab8b`, now Domain/Mathematics/NumberTheory/CommonDivisors)
   and the two players (LC 1275, 1728 and 3847, `c5fa7e2b`). Of the inspect list,
   MaximumNumberOfTasks, StampingTheSequence, SubsequencesWithAUniqueMiddleModeI, DecodeWays and
-  DeleteDuplicateFolders hold no copy of a fact. Left, in batch 2: geometry (LC 976, 2971, 3024,
-  3899, 1610), Sudoku (LC 36, 37), FindSubstringWithGivenHashValue's letter number,
-  MultiplyStrings' "0", SlidingPuzzle's target, and widening SharedValueCopyTests to the
-  benchmarks' 52 `AlphabetSize = 26`.
+  DeleteDuplicateFolders hold no copy of a fact. Batch 2, landed 2026-11-07, a commit per subject:
+  geometry (`c8a294b5`: LC 2971 and 3899 ask EuclideanPolygons, LC 1610 reads
+  AngleUnits.DegreesPerRadian; LC 976's and LC 3024's baselines keep their triangle inequalities,
+  which grew their hot code, and tests hold them to EuclideanPolygons), Sudoku (`42b7ba5b`: LC 36's
+  and LC 37's baselines read CanPlace, SudokuDigits' ends and the empty cell), LC 2156's letter
+  number (`48712e22`, EnglishLetters.NumberOf), LC 43's zero (`520b4c41`, DecimalDigits.Zero), LC
+  773's slides (`b1d9571a`, `SlidingPuzzle<TwoByThreeBoard>`), the harness's 26s (`94332bde`, 52
+  files read EnglishLetters.Size) and SharedValueCopyTests widened to the benchmark harness
+  (`c38cf0d3`, where a power of ten counts as a copy only with a word in common). Their A/B is
+  partial: F: filled during the first pass, so geometry has two passes and the rest one, each
+  recorded in its commit. Not done: the digit idiom `c - '0'` and `'0' + d` in some thirty
+  solutions, a sweep of its own; applying the harness's power-of-ten rule to the solutions too,
+  which would retire about a dozen AllowedCopies entries (for the owner).
 - **L9. The fastest C# on LeetCode, and alternative strategies.** 2026-11-03: "we want not just
   the expected answer but the optimal answer, that would get the 100% tile mark ... if there are
   multiple different implementations that maybe use different algorithms or data structures that
