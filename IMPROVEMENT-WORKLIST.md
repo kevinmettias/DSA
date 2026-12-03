@@ -507,11 +507,14 @@ Rules for every item:
       limit. The domain is to be declared and enforced, as a declaration separate from reach once
       phase 1 gives strategies one.
   - **The complete measurement (2026-12-02/03).** Every one of the 262 strategies of the 125
-    questions, 8,982 strategy-case runs, is in `F:/build/P0.1/findings.tsv` and `budget.tsv` until
-    P0.1's evidence file holds them. 123 of the 256 strategies with excluded cases passed every one,
-    so the question-wide reach restricted about 48% of them for nothing. 14 questions have a reach
-    no strategy needs. The other 133 strategies are not yet all budget limits: their classification
-    is settled only after the fixes below and a remeasurement.
+    questions, 8,982 strategy-case runs, is recorded in
+    `DSAExperimentation.Benchmarks/strategy-reach.tsv` (P0.1-W6a): 8,872 rows, one per strategy and
+    catalog case its question's reach excludes and the promise keeps, 6,218 fine, 2,596 over budget
+    and 58 refused by a declared domain. After the fixes below and W6a's remeasurement, 121 of the
+    256 strategies with an eligible excluded case pass every one and 135 need a limit (134 by
+    budget, and Rectangle Overlap's unit-grid scan for its declared domain); 14 questions need no
+    strategy reach. The first count taken from the concurrent run (123 freed, 133 over budget)
+    predates the fixes and is superseded by that file.
     - Invalid catalog inputs: 43 cases of 7 questions, as the probe's exception and constraint checks
       found them. P0.1-W3's check of Cat and Mouse II's one-of-each constraint found five more
       (5, 14, 29, 45, 51) that it had classified fine or over budget, since a missing mark does not
@@ -652,6 +655,43 @@ Rules for every item:
     - **P0.1-W6, P0.1 itself.** Once W1 to W5 are resolved, remeasure the affected strategies, then
       apply the saved draft, the migration, the evidence file and the comparison limits for the 14
       questions.
+      - Split 2026-12-03 (recorded in "L12 loop decisions"): the evidence has to be measured while
+        the question-level reach is still in the code, and the landing rewrites about 135 files and
+        owes a full gate, so the item lands in two commits, the evidence first.
+      - **P0.1-W6a, the reach evidence — DONE.** The nine strategies whose code P0.1-W2, W4b and W5
+        changed are remeasured, over every catalog case their question's reach excludes and the
+        promise keeps, and `DSAExperimentation.Benchmarks/strategy-reach.tsv` records every row: for
+        the 256 strategies of the 122 of the 125 questions that have an eligible excluded case, the
+        question's slug and the case index, the strategy, each input's length or magnitude, the
+        outcome, the elapsed time (or `>2000 ms` for a case the driver killed at two seconds), the
+        verification status and the restriction the row supports. The header names the two commits
+        measured, the runtime, OS, CPU and date.
+        - Outcome: 8,872 rows: 6,218 fine, 2,596 over budget and 58 refused by a declared domain,
+          with no wrong answer and no unexpected exception. 135 strategies need a reach (134 over
+          budget, and Rectangle Overlap's unit-grid scan by its declared domain alone, its six
+          excluded cases now refusing in under 2 ms instead of overflowing); the other 127 are freed
+          on every eligible excluded case, and 14 questions need no strategy reach. The nine
+          remeasured strategies, each over its eligible excluded cases at `af02e730`: Chalkboard XOR
+          Game's brute force 17 over and 1 domain refusal of 56, its memoized recursion 5 over and 1
+          of 56; Closest Subsequence Sum's brute force 24 over of 55; Count K-Reducible's brute force
+          2 over and 26 refusals of 28; Square-Free Subsets' brute force 23 over and 2 refusals of
+          25; Find Polygon's brute force 9 over of 68; Longest Binary Subsequence's subset
+          enumeration 38 over and 22 refusals of 60; Fresh Donuts' all-permutations 13 fine and 79
+          over of 92; Rectangle Overlap's unit-grid scan 6 refusals of 6. Three questions
+          (Count Almost Equal Pairs II, Count Increasing Quadruplets, Permutation Sequence) keep
+          every case within their reach after the promises, so they have no eligible excluded case
+          and no row; they belong among the 14 comparison reaches.
+      - **P0.1-W6b, the landing — OPEN.** Apply the saved draft
+        (`F:/build/P0.1/evidence/stopped-P0.1.patch` beside its `untracked/` files) adapted to this
+        HEAD: `LeetCodeReachAttribute` on the bound overload of each strategy the evidence marks,
+        `Reach` off `LeetCodeQuestionAttribute`, `For`, `ForComparison` and `ForStrategy` in
+        `CatalogColumns`, the generator's comparison reach, and the harness and generator tests; add
+        the `CatalogComparisonReach` entries for the questions no strategy needs a reach for; rewrite
+        the reach types' comments and §17.13. A strategy needs the reach when any eligible excluded
+        row is over budget or an enforced domain refusal (applicability); a question whose strategies
+        have only fine rows keeps its cases as a comparison reach instead. Then the set-equality
+        probe over the 125 questions, the Solutions.Tests times, gate, lint, and the per-question
+        over-budget and freed list in the commit.
 
 - **P0.2 Per-strategy input rewriting.** `RewritesInput` makes the generated benchmark copy every
   arm's inputs before each iteration when perhaps one strategy of the question rewrites them
@@ -1193,6 +1233,16 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the source, tests, README and rebuilt `bdn-ab.exe` sit: the personal tool library is not a git
   repository, so this ledger's commit records the item rather than vendoring the owner's tool into
   DSA, which would duplicate the library and strand it in a project folder.
+- 2026-12-03 — P0.1-W6 lands as W6a (the evidence) then W6b (the landing). The evidence has to be
+  measured while the question-level reach is still in the code, and the landing rewrites about 135
+  files and owes a full gate; one pass cannot do both without risking a half-landed migration.
+- 2026-12-03 — Only the nine strategies whose code P0.1-W2, W4b and W5 changed are remeasured. The
+  promise-only fixes (W1, W3, W4a) remove cases from a strategy's eligible run and change no code,
+  so the measured outcome of every remaining case stands.
+- 2026-12-03 — A strategy keeps its reach for an enforced domain refusal (W2's 63-element mask bound,
+  W5's binary-digit and grid-cell bounds) even where the refused case finishes in under a
+  millisecond. Phase 0 has no applicability verdict, so the reach is what keeps a named refusal out
+  of the strategy's own run; the evidence marks those rows applicability, not budget.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
