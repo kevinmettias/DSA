@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The learning project (ARCHITECTURE 21.4): the concept index's model, and the commands that
+       generate its pages. It reads every other project and nothing reads it, so the library carries
+       no learning metadata at all. Its model is internal; its tests reach it through the grant below. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DSAExperimentation.Learning.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DSAExperimentation\DSAExperimentation.csproj" />
+    <ProjectReference Include="..\DSAExperimentation.LeetCode\DSAExperimentation.LeetCode.csproj" />
+    <ProjectReference Include="..\DSAExperimentation.LeetCode.Solutions\DSAExperimentation.LeetCode.Solutions.csproj" />
+    <ProjectReference Include="..\DSAExperimentation.LeetCode.Catalog\DSAExperimentation.LeetCode.Catalog.csproj" />
+    <ProjectReference Include="..\DSAExperimentation.Benchmarks\DSAExperimentation.Benchmarks.csproj" />
+  </ItemGroup>
+
+</Project>

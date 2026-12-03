@@ -3415,6 +3415,13 @@
       "reason": "The four [InlineData] cases are the complete enumeration of the classifier's placeable kinds - one arm for each rule it can settle (a solution-tier call on LeetCode's inputs, a replay on an object [GlobalSetup] built, a structure built inside the timed call, and a factory-and-replay), each a hand-named benchmark and its exact scope, held by the one theory that classifies them. The set is closed by the classifier's rules rather than a growing data set, so the signature welding the check warns of costs nothing, and a [MemberData] source would move four one-line cases away from the assertion that reads them without buying any reuse.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-literals",
+      "path": "DSAExperimentation.Learning.Tests/**",
+      "reason": "Measured rather than assumed: 43 findings in the learning model's own test tree, in 6 files, every one classified by the line it sits on. 28 are enum member names read as the expected values of the three pinning tests that state ARCHITECTURE 21.4's closed sets - 11 concept families, 12 relationship kinds and 5 evidence classes - where the literal IS the claim the test makes (`Enum.GetNames<ConceptFamily>()` must equal these eleven), and lifting them into constants would compare a constant with itself and destroy the only thing the test proves. 9 are the folder, project and marker names the tests locate sources and prose by: the six in ConceptDocumentsTests (the test project's folder, the Concepts folder and the expected `<TypeName>.md` and absent-folder paths), the two in ConceptTests naming the learning project and its Concepts folder, and the ARCHITECTURE.md root marker in TestRepository. 3 are the probe's own data read as expected values: its title and its two variation titles. 2 are negative-case inputs: a method name the solution type does not declare, and a blank source. 1 is the sentence the root finder throws when it finds no ARCHITECTURE.md. None is an arbitrary business constant: each literal is the datum a single test asserts about, and the check's remedy would either restate a datum as an identifier or, for the enum pinning tests, make the test compare a constant with itself. The production projects report none.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
   ]
 }

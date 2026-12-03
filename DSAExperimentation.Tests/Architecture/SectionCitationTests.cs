@@ -32,6 +32,8 @@ public sealed partial class SectionCitationTests
         "DSAExperimentation.LeetCode.Solutions.Tests",
         "DSAExperimentation.Benchmarks",
         "DSAExperimentation.Benchmarks.Tests",
+        "DSAExperimentation.Learning",
+        "DSAExperimentation.Learning.Tests",
     ];
 
     // Read one level deep: the root's documents and waiver ledger, and the agent runbooks and

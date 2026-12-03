@@ -1315,7 +1315,7 @@ strategy roles (P1.3). Derived relationships cover the whole corpus. Curated rel
 specialization records and authored pages cover two vertical slices, monotone boundary search and
 the graph, DAG and tree folds, and grow family by family afterwards.
 
-- **P1.1 The relationship model.** Nothing in the repository says what relates to what, beyond the
+- **P1.1 The relationship model — DONE (2026-12-03).** Nothing in the repository says what relates to what, beyond the
   benchmark categories `LibraryCategoryDiscoverer` reads from the IL.
   - Change: the new projects, added to `DSA.slnx`. The solutions and benchmarks projects grant the
     learning project `InternalsVisibleTo`. Its model:
@@ -1345,6 +1345,26 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     - write explanations in C# strings or attributes (prose lives in the `.md`);
     - keep a hand-written list of strategies, which are discovered (§21.2).
   - Proof: deleting a probe concept's `.md` must fail the test.
+  - Outcome: `DSAExperimentation.Learning` (a console program whose only verb, until P1.2, is to
+    refuse an unknown command) and `DSAExperimentation.Learning.Tests`, both in `DSA.slnx`; the
+    solutions and benchmarks projects grant the learning project their internals. The model sits in
+    `Learning/Model/`: `Concept` (an abstract record carrying an abstract title and families),
+    `ConceptFamily` (the eleven), `Variation`, `ConceptSet` (a concept is a sealed `Concept`, a
+    variation a static `Variation` property declared on it), `ConceptDocuments` (the `<Name>.md`
+    beside the class), `Relationship` (a statement, its evidence class and its source),
+    `RelationshipStatement` (from, kind, to), `RelationshipEnd` (the five kinds, each factory
+    refusing a type outside its tier), `RelationshipKind` (the twelve), `EvidenceClass` (the five)
+    and `RelationshipEndKind`. Concepts are sealed records so the repository's records-for-data
+    check is met with identity still the type; the probe concept in `Learning.Tests/Concepts/` is
+    what the rules are proved over until P1.3 adds the slices. 39 tests pass. The proof held:
+    moving `ProbeConcept.md` aside failed `EveryConceptUnderTest_HasAuthoredMarkdownBesideIt` and
+    `WithoutDocument_AConceptWithItsMarkdown_IsNotReported`, and restoring it by the same move
+    returned both to green. Lint: every C# phase over both new folders reports no live finding;
+    `check-test-coverage` needs a tree holding source and tests, and over one it reports zero for
+    both projects (the two solution files its C# front end cannot read - `MultilevelListNotation.cs`
+    and `ParseLispExpressionPromise.cs` - were set aside for that measurement and restored
+    byte-identically). `suppressions.json` gains one `check-literals` glob for the tests, classified
+    by line. Gate PASS.
 
 - **P1.2 The derived index.** The facts the code already states, gathered for the whole corpus.
   - Change: `dotnet run --project DSAExperimentation.Learning -- index` writes
@@ -2666,6 +2686,30 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   reapplying it: landed, audited fixes are not reverted to match a stale-base copy, and the
   stale copy's removals of later commits (here P0.3's `CatalogVerification`) must never land.
   (w1, `8d47df1e` against P0.1-W6b at `3214e811` + `39c75fc2`.)
+- 2026-12-03 — P1.1 puts the model in `DSAExperimentation.Learning/Model/`, concept classes and
+  their `.md` in `Concepts/`, and curated relationships in `Relationships/` (P1.3): the folders
+  name the three subjects the item distinguishes, and the `.md` sits beside the class it belongs to.
+- 2026-12-03 — P1.1 makes `Concept` an abstract record and every concept a sealed record: a concept
+  is data (a title and its families) with no behaviour, and the repository's records-for-data check
+  requires a data-only type to be a record. Its identity stays the type, which is what a
+  relationship names.
+- 2026-12-03 — P1.1's `Variation` carries its concept's type, a title and one line naming what
+  changes, with the explanation left to the concept's `.md`: the item asks for the title and the
+  line as part of the variation, and §21.4 keeps prose in Markdown.
+- 2026-12-03 — P1.1 groups from, kind and to into `RelationshipStatement` so `Relationship`'s
+  constructor takes three parameters, inside the four-parameter limit: the three travel together in
+  every row P1.2 writes.
+- 2026-12-03 — P1.1 refuses a Proposed relationship with `Uses` or `Implements` at construction, so
+  potential applicability is recorded as a Proposed `ReducesTo`, an unimplemented reduction
+  (§21.4's Proposed row): a Proposed use would present a potential applicability as an implemented
+  fact.
+- 2026-12-03 — P1.1's tests name a real solution type and method by reflection rather than
+  `typeof`/`nameof`: the item grants the solutions' internals to the learning project alone, not to
+  its tests, and one IVT line per project is its territory. P1.2's derived index, which runs in the
+  learning project, will use `typeof`/`nameof` directly.
+- 2026-12-03 — P1.1 leaves `README.md`'s layout table alone: it is outside the item's territory, and
+  the two Learning rows are due with the first command the project gains. The phase-1 audit corrects
+  records in place and adds them there.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
