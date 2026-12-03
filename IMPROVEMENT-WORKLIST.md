@@ -992,8 +992,9 @@ Rules for every item:
     strategy's own structures from its inputs), **validation**, **execution** and **output** (writing
     the answer in its returned form), with notation parsing and workload generation always outside;
     a `Scope` column in every report. Generated classes state theirs (preparation, execution and
-    output: the strategy is called with LeetCode's inputs, read in `[GlobalSetup]`). The 19
-    `StrategySwaps` classes are labeled by hand. The 1,105 hand-written problem classes are
+    output: the strategy is called with LeetCode's inputs, read in `[GlobalSetup]`). The 16
+    `StrategySwaps` classes (19 files, three of them helpers) are labeled by hand. The 1,105
+    hand-written problem classes are
     classified at build time from what each arm calls, as follows:
     - an arm calling a strategy's LeetCode-shaped overload: preparation, execution, output;
     - an arm calling an overload or a nested algorithm that takes structures built in
