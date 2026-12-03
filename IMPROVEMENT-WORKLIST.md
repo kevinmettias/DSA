@@ -901,7 +901,7 @@ Rules for every item:
   - Proof: an A/A directory whose recorded change is shrunk below a row's change must flip that row
     from inconclusive to conclusive.
 
-- **P0.6-W2 The Workload column: the specification.**
+- **P0.6-W2 The Workload column: the specification — DONE (2026-12-03).**
   - Change: what builds the workload, in a `Workload` column in the Benchmarks project. A generated
     class's is its catalog snapshot — the question's slug and its snapshot case count, read from the
     solution type's `LeetCodeQuestionAttribute` and `LeetCodeCatalog.Cases`, never from a run. A
@@ -1217,6 +1217,14 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-03 — P0.6-W2 treats every `const` a hand-written class declares as part of its workload
   specification, not only constants named as seeds: which constant seeds a draw cannot be told from
   its name without guessing, and §21.5 asks workload identity to be a fact, not a name's reading.
+- 2026-12-03 — P0.6-W2 writes the column's text as `catalog <slug> (<n> cases)` for a generated
+  class and, for a hand-written one, its parameters then its constants as `Name=value` joined by
+  `, ` with the constants prefixed `const `, the two groups joined by `; `: the specification reads
+  the same way in a report whatever its parts are, and a reader can tell a catalog snapshot from a
+  declared workload without being told the class's kind. Constants include private ones, in
+  metadata (declaration) order; a generated class is recognised by its `ICatalogBenchmarks`
+  implementation, whose explicit `Solution` is read from the implicit constructor the generator
+  gives it, so no setup and no arm runs.
 - 2026-12-03 — P0.6-W3 keeps the generator out of its territory: a generated class already exposes
   its solution and kept cases through `ICatalogBenchmarks`, so the column runs that class's own
   `[GlobalSetup]` rather than stating the kept-case rule a second time beside the generator's.

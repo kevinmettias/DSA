@@ -4767,7 +4767,8 @@ look instructive.
   observed variability is recorded as inconclusive. An arm the A/A did not measure is judged
   against its class's widest A/A difference and says so; a class the A/A did not measure is
   unjudged. A record names the workload's identity in two parts. The first is its specification:
-  the generator, its parameters and its seed. The second is a fingerprint of the input the timed
+  the generator, its parameters and every constant it declares - not a seed singled out by name,
+  which no name can settle. The second is a fingerprint of the input the timed
   code actually receives, since equal specifications can produce different workloads, for example
   a draw ordered by a per-process hash. A record also names the scope, the configuration, the
   runtime and machine, time and allocation, and the variability observed, and says whether a gain is
