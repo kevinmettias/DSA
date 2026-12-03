@@ -1633,32 +1633,88 @@ the graph, DAG and tree folds, and grow family by family afterwards.
   - Proof: removing one section from one slice concept's `.md` must fail the all-sections test;
     restore it byte for byte and rerun `pages`.
 
-- **P1.6 Study views.**
-  - Change: generated pages in `DSAExperimentation.Learning/Generated/Study/`:
-    - **Concept-first paths**: for each family, its concepts in a study order the family's curated
-      definition gives, each with its variations and problems.
-    - **Blind practice lists**: for each family, and one across every curated family, problems by
-      title and LeetCode link only, in a fixed-seed shuffle, showing no concept, variation, strategy
-      or family. The key sits on a separate page (`<list>-key.md`).
-    - **Progress**: `Generated/Study/progress.md` summarizes `DSAExperimentation.Learning/Practice/log.tsv`
-      per concept and family, by §21.7's measures.
-    The log itself is kept by hand by the owner, one row per attempt: date, problem, minutes to name
-    the model, the model named, whether it was right, whether the problem was solved unaided,
-    minutes to solve, and the invariant stated. The item adds the log with its header row only.
-    The log and the progress page are interim (owner, 2026-12-03): they move to Study Lab, with the
-    study order, once the concept index's export exists (§21.8), so nothing else in DSA reads the
-    log.
-  - Territory: `DSAExperimentation.Learning/**`, `DSAExperimentation.Learning.Tests/**`, this item.
+- **P1.6 Study views — SPECIFIED (2026-12-03; runs after P1.5-W2).**
+  - Why: the concept index answers "what serves this problem" only for a reader who already knows
+    which concept to look up. §21.7's study views turn the index outward: a concept-first path
+    orders a family's concepts for study, a blind list withholds every label so recognition is
+    practised rather than recalled, and the owner's practice log is summarized by §21.7's measures
+    rather than by a count of problems solved. P1.5-W1's pages are the unit of reading; this item
+    is the unit of practice over them.
+  - Change: `dotnet run --project DSAExperimentation.Learning -- study` writes the pages below and
+    nothing else; `Generated/` stays generated, and no page is hand-edited.
+    - **A family's curated definition.** A family with concepts needs the definition its study
+      order comes from. `Learning/Model/` gains an abstract `FamilyDefinition` record carrying an
+      abstract `ConceptFamily`, title and `StudyOrder`; `Learning/Families/<Name>.cs` declares a
+      sealed record deriving from it, its `StudyOrder` an explicit `IReadOnlyList<Type>` of concept
+      types, and `<Name>.md` beside it authors the family's definition in prose. Discovery is by
+      reflection, as `ConceptSet` discovers concepts and variations; there is no hand list. A
+      definition is required for every family at least one concept declares, and must name exactly
+      that family's concepts, each once: a missing definition, a concept missing from its family's
+      order, a concept of another family in it, and a duplicate each fail a test. The family's file
+      name element is its `ConceptFamily` name in kebab-case, produced by one helper used for every
+      family page.
+    - **Concept-first paths**, `Generated/Study/path-<family>.md` for every family with a
+      definition: its concepts in `StudyOrder`, each with its variations (`ConceptSet`) and its
+      problems grouped by variation, read from the same problem-application model P1.5-W1 renders
+      the concept pages from, not derived a second time.
+    - **Blind practice lists**, `Generated/Study/blind-<family>.md` for every family with a
+      definition and `Generated/Study/blind-all.md` across all of them: the problems of those
+      concepts, deduplicated by title slug, each entry one line carrying only LeetCode's title and
+      its URL - no difficulty, concept, variation, strategy or family. The order is a fixed-seed
+      shuffle: ascending FNV-1a 64-bit over the UTF-8 bytes of `<seed>:<titleSlug>`, ties by slug
+      ordinal, with one seed constant in one place, so the order is a fact across processes and
+      runs (`HashCode` and `string.GetHashCode` are seeded per process and are not used). The file
+      name is the navigator's label, not page content: the page body names nothing. The key sits
+      apart, `blind-<family>-key.md` and `blind-all-key.md`, listing the same problems in the same
+      order with the concept, the variation and the family each takes.
+    - **Progress**, `Generated/Study/progress.md`, summarizing `Learning/Practice/log.tsv` per
+      concept and family. The item adds the log with its header row only, tab-separated: `date`,
+      `problem`, `minutes_to_name`, `model`, `model_correct`, `solved_unaided`, `minutes_to_solve`,
+      `invariant`. One row is one attempt: the date as `yyyy-MM-dd`; the problem's title slug;
+      whole non-negative minutes to name the model, empty when none was named; `model`, the simple
+      name of the concept the attempt named; `model_correct` and `solved_unaided`, `yes` or `no`;
+      whole non-negative minutes to solve, empty when not solved unaided; and `invariant`, the
+      invariant the attempt stated, empty when none. A row's concept is the one its `model` names
+      and its family that concept's, so an attempt counts under every family its concept declares;
+      a `model` naming no concept is reported on the page as an unrecognized count with its line
+      number, never silently grouped or dropped, and does not fail the command. For each concept
+      and family the page states the number of attempts and, each over the non-empty values it is
+      drawn from, the median minutes to name, the share whose model was right, the share solved
+      unaided, the median minutes to solve and the share that stated an invariant. It states in
+      one line that §21.7's complexity-and-alternatives and transfer measures have no column in
+      this log and are not shown, rather than inventing them. It never ranks or measures progress
+      by problem count.
+  - Territory: `DSAExperimentation.Learning/**` (the `study` command and renderer, `Families/`,
+    the family-definition model, `Practice/log.tsv` with its header only, `Generated/Study/**`),
+    `DSAExperimentation.Learning.Tests/**`, this item. P1.5-W1's `Generated/README.md` and concept
+    pages are unchanged: the README is an index and the study path is the curriculum, so neither
+    is made to agree with the other's order.
   - Done when:
-    - the views exist for the two slices;
-    - a test checks that no concept, variation, strategy or family name appears on a blind page;
-    - the progress page is tested over a sample log in the tests;
+    - `study` writes the `path-*`, `blind-*`, `blind-*-key` and `progress` pages, committed; a
+      freshness test regenerates every study page except `progress.md` and fails on any difference,
+      naming `study` as the command that refreshes them;
+    - the family-definition tests hold every family with concepts to a definition naming exactly
+      its concepts once, with an authored `.md` beside it;
+    - a blind page carries each problem's title and URL and no concept, variation, strategy or
+      family name: the test checks each entry is exactly one `- [<title>](<url>)` line whose
+      title and URL are the catalog's for that slug, so any added label fails it;
+    - a test checks each list's problem set equals its key's, entry for entry in the same order;
+    - the progress summarizer is tested over a sample log in the tests: medians and shares over the
+      non-empty values, an unrecognized model reported, and no measure drawn from a column the log
+      lacks; the committed `progress.md` is the empty-log summary and is not freshness-tested,
+      since the owner's log changes without running a command;
     - gate PASS; lint clean.
   - Must not:
-    - label a blind page;
-    - generate or edit the owner's log;
-    - rank or measure progress by problem count.
-  - Proof: putting a concept's name on one blind entry must fail the test.
+    - label a blind page in its body;
+    - generate or edit the owner's log, or hand-edit `Generated/`;
+    - rank or measure progress by problem count;
+    - derive a family's study order from a name, a count or the relationship graph rather than the
+      family's definition;
+    - let anything but the progress renderer read `Practice/log.tsv` (§21.8's interim note);
+    - keep a hand-written list of families, concepts, problems or strategies.
+  - Proof: putting a concept's name on one blind entry must fail the blind-page test; remove it and
+    rerun `study` to restore the page. Removing one concept from a family definition's
+    `StudyOrder` must fail the definition test; restore it byte for byte.
 
 - **P1.8 Strategy domains — SPECIFIED (2026-12-03; runs after P1.6 and before P1.7).**
   - Why: phase 0 kept each restricted implementation's refusals under a reach, because no
@@ -1787,22 +1843,44 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     bound (accepting 64 elements while the refusal still reads 63): the agreement test must fail,
     then the predicate is restored byte for byte.
 
-- **P1.7 Vertical-slice verification.**
-  - Change: no new mechanism. A test walks both slices in both directions:
-    - from LC 875 to monotone boundary search and its computed-feasibility variation, and from the
-      concept to every slice problem grouped by variation;
-    - from LC 104 to the tree fold and its records, and from the fold concepts to their problems
-      and to `FoldTierBenchmarks`;
-    - each blind list agrees with its key.
+- **P1.7 Vertical-slice verification — SPECIFIED (2026-12-03; runs after P1.8).**
+  - Why: phase 1's two slices are its proof, and pages that each look right can still disagree
+    with one another: a strategy's derived use, its curated reduction, the variation it takes, the
+    concept page that lists it, the specialization record that names its implementation and the
+    blind list that hides it are six statements about one fact, and P1.2 to P1.6 each proves only
+    its own. This item walks both slices end to end in both directions over the committed model
+    and pages, so a break anywhere in that chain fails one test. Nothing else in the phase checks
+    that the slices compose.
+  - Change: no new mechanism; one walk test in `DSAExperimentation.Learning.Tests`, reading the
+    model `index`, `pages` and `study` build and the pages they write.
+    - Monotone boundary search: from LC 875 Koko Eating Bananas' computed-feasibility strategy -
+      its derived `uses` row naming `MonotonePredicateSearch` and its curated `reduces to` naming
+      `MonotoneBoundarySearch` with the `ComputedFeasibility` variation - to the concept, and back
+      from the concept to every slice problem (LC 35, 34, 69, 278, 875, 1011 and 410), each under
+      the variation it takes.
+    - The folds: from LC 104 Maximum Depth of Binary Tree's composed strategy, whose reach runs
+      through `TreeMetrics.Height` into `TreeFold`, to the tree-fold concept and its specialization
+      records - the DAG-fold-to-tree-fold and graph-fold-to-DAG-fold records - and to their
+      evidence, `FoldTierBenchmarks` (and `SkewedFoldTierBenchmarks` where a record names it); and
+      back from the fold concepts to LC 104, 110, 111, 124 and 543 under their variations.
+    - Every blind list and its key: the list's problems are exactly the key's, in the same order,
+      and the list carries only title and URL.
   - Territory: `DSAExperimentation.Learning.Tests/**`, this item.
   - Done when:
-    - the walk test passes;
-    - the commit lists what the slices could not express, as input to phases 3 and 5 and to the
-      reconciliation;
-    - this ledger records phase 1 as done;
+    - the walk test passes over the real concepts, relationships, records and pages;
+    - the commit lists what the two slices could not express, as input to phases 3 and 5 and the
+      reconciliation - at least every fact the index has no kind, end or evidence class for, and
+      every page entry a slice needed but the model could not state;
+    - this ledger's phase 1 line records its items done; the phase-1 audit remains the loop's
+      separate pass, which reviews the phase before it closes, and this item does not stand in
+      for it;
     - gate PASS; lint clean.
-  - Must not: curate beyond the slices to make the walk richer.
-  - Proof: removing one slice problem's `reduces to` must fail the walk test.
+  - Must not:
+    - curate beyond the slices to make the walk richer;
+    - read a fact twice where the learning project's model already holds it, or parse a page the
+      generator writes for a fact the model states.
+  - Proof: removing one slice problem's `reduces to` (LC 875's, from the curated relationships)
+    must fail the walk test, and restoring it must return the test to green.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
@@ -2887,6 +2965,39 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   insertions; P1.1 1,022), and the prose changes the pages the generator's freshness test holds, so
   W1 runs before W2. No other open phase-1 item is ready: P1.2, P1.3 and P1.4-W1 are claimed, and
   every remaining item's prerequisite is one of them.
+- 2026-12-03 — This specification pass writes the last two unspecified phase-1 items, P1.6 and P1.7,
+  in phase 0's format; P1.6 runs after P1.5-W2 and P1.7 after P1.8, as phase 1's intro orders them.
+  Every phase-2 item is already specified and phase 2 is not yet authorized, so neither was touched.
+- 2026-12-03 — P1.6's study order is typed in C#: a `FamilyDefinition` record carries the family's
+  ordered concept types and the family's `.md` authors its definition, following P1.1's rule that
+  C# holds what a compiler can check and prose holds the rest, and rejecting an order parsed from
+  Markdown.
+- 2026-12-03 — P1.6's blind order is FNV-1a 64 over `<seed>:<slug>` rather than `Random` or
+  `HashCode`: the shuffle must repeat in every process and run, and P0.6-W3 already found the
+  BCL's process-seeded hashers unusable for a fact meant to agree across runs.
+- 2026-12-03 — P1.6 fixes the owner's log header and value vocabulary (title slugs, whole minutes,
+  `yes`/`no`, a concept's simple name in `model`) because the progress renderer must parse it:
+  the item adds the file, so its shape is this item's to settle, and the log's rows stay the
+  owner's alone.
+- 2026-12-03 — P1.6 groups an attempt by the concept its `model` cell names, not by the problem's
+  curated concept: the log records what the learner named, the correctness flag says whether that
+  was right, and an unrecognized name is reported rather than silently regrouped.
+- 2026-12-03 — P1.6 freshness-tests every study page except `progress.md`, and tests the progress
+  summarizer over a sample log instead: the owner's log changes without running a command, so a
+  freshness test over `progress.md` would fail on every committed log row, while the lists and
+  paths must still be proved generated.
+- 2026-12-03 — P1.6's blind page file names carry the family for navigation while the page body
+  names nothing; the item's done-when judges the page, and a learner must be able to choose a
+  family's list without opening an unlabeled file.
+- 2026-12-03 — P1.6 leaves P1.5-W1's families page and concept pages unchanged: the README is an
+  index and the study path is a curriculum, and changing the earlier item's generated output is
+  outside what P1.6 needs.
+- 2026-12-03 — P1.7's "this ledger records phase 1 as done" is read as its items' completion: under
+  the loop's rule a phase closes only through its own audit pass, which P1.7 must not pre-empt,
+  so P1.7 records the items done and the audit follows.
+- 2026-12-03 — P1.7 walks the learning project's model for each fact and reads the committed blind
+  pages only for list-to-key agreement, the one fact the model does not carry as a pair: the walk
+  must prove the slices compose, not re-parse pages the generator writes.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
