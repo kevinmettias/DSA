@@ -589,10 +589,12 @@ Rules for every item:
         beside rectangularity, its test pins cases 5, 12, 14, 29, 31, 45, 46 and 51 as dropped, and
         the explanation is in ARCHITECTURE §17.10. P0.1-F2, whose premise was that the grid is
         valid, is corrected below.
-    - **P0.1-W4, two investigations.** Ugly Number III's `NthUglyNumberByBinarySearch` on cases 12
-      and 124, and Fresh Donuts' `MaxHappyGroupsByAllPermutations` on case 56. Each may be a defect,
-      an invalid input or an inconsistent recorded answer. Establish which with independent
-      evidence, and report before any fix. **Reported 2026-12-03, and the owner ruled:**
+    - **P0.1-W4, two investigations — DONE** (`5f003e39`, `af02e730`). Ugly Number III's
+      `NthUglyNumberByBinarySearch` on cases 12 and 124, and Fresh Donuts'
+      `MaxHappyGroupsByAllPermutations` on case 56. Each may be a defect, an invalid input or an
+      inconsistent recorded answer. Establish which with independent evidence, and report before
+      any fix. **Reported 2026-12-03, and the owner ruled: both outcomes then landed as W4a and
+      W4b, below.**
       - Ugly Number III cases 12 and 124 are invalid inputs with inconsistent recorded answers.
         Their true answers, 2,207,652,973 and 4,125,000,000, were confirmed by an arbitrary-precision
         inclusion-exclusion and by the counting rule against direct enumeration. Both break the
@@ -617,7 +619,7 @@ Rules for every item:
         (its test reads all 131), and no recorded output, strategy or reach changes. The true
         answers 2,207,652,973 and 4,125,000,000 stay recorded as the clamp 2,000,000,000, since both
         lie outside the guarantee and outside LeetCode's `int` return.
-    - **P0.1-W4b, Fresh Donuts' accumulator — DONE**. Make `CountHappy` exact for every valid
+    - **P0.1-W4b, Fresh Donuts' accumulator — DONE** (`af02e730`). Make `CountHappy` exact for every valid
       input, by summing in `long` or keeping the sum modulo the batch size, and check the question's
       other strategies for the same wrap. Case 56 becomes a regression test. Its timed loop
       changes, so it is measured by §21.5.
@@ -1251,6 +1253,10 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   W5's binary-digit and grid-cell bounds) even where the refused case finishes in under a
   millisecond. Phase 0 has no applicability verdict, so the reach is what keeps a named refusal out
   of the strategy's own run; the evidence marks those rows applicability, not budget.
+- 2026-12-03 — P0.1-W4 is marked DONE rather than left `reported`: its deliverable was the
+  investigation and the owner's ruling, and both outcomes landed as W4a (`5f003e39`) and W4b
+  (`af02e730`), so nothing of the item remains; an item whose work is complete must not stay open
+  in the order.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
