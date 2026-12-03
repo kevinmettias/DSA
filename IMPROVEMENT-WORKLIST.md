@@ -1446,7 +1446,7 @@ the graph, DAG and tree folds, and grow family by family afterwards.
   concepts P1.3 creates, which do not exist until P1.3 lands. Its scope is carried unchanged by the
   two parts below, a commit each; W1 runs as soon as P1.1 is DONE, W2 after P1.3 and W1.
 
-- **P1.4-W1 The specialization record and its heading pairing.**
+- **P1.4-W1 The specialization record and its heading pairing — DONE (2026-12-03).**
   - Why: a record that says why one implementation differs from another needs a typed shape - its
     two concept ends, the implementations on each side and its evidence - and a rule binding it to
     the prose that argues it. P1.4's records cannot be written until P1.3 defines the slice
@@ -1489,6 +1489,24 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     - let the check and a future writer read different heading formats.
   - Proof: deleting the probe record's heading must fail the pairing test, and restoring it must
     return the test to green.
+  - Outcome: `Learning/Model/SpecializationRecord` (a sealed record carrying the two concept ends,
+    the implementations on each side and the evidence class; each refused unless it is of the kind
+    the record claims) and `Learning/Model/SpecializationImplementations` (the two implementation
+    lists as one constructor argument, so the record keeps four parameters). `ConceptDocuments`
+    gains the one heading format - `Specialization: <From.Title> to <To.Title>` - that both the
+    check and P1.5's writer read, and `SpecializationFindings`, the pairing check in both
+    directions over a concept set and a documents directory. `ConceptSet.SpecializationRecordsOf`
+    discovers the static `SpecializationRecord` properties a concept declares, as `VariationsOf`
+    does. A second probe, `SpecializedProbeConcept`, carries the heading `ProbeConcept`'s probe
+    record pairs with; the eight aspects are its subsections in Markdown, and no C# field repeats
+    them. 54 tests pass (15 new). The proof held: deleting the `## Specialization:` line of
+    `SpecializedProbeConcept.md` failed
+    `SpecializationFindings_TheProbeRecordsHeadingPairsWithItsDocument`, and writing the file back
+    returned all 54 to green, byte-identical (`cmp`). Lint: the C# phases' checks, swept over the
+    whole worktree, report no live finding on a changed line (`diff-scoped-findings`: 0 of 1207);
+    `check-test-coverage` is configuration-blind over one folder, which is why the sweep targets
+    the worktree that holds both learning projects. No timed code changed, so nothing joins phase
+    1's measurement list.
 
 - **P1.4-W2 The two slices' specialization records.**
   - Why: the records and the prose that argues each are what the concept pages show; they can be
@@ -2998,6 +3016,21 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-03 — P1.7 walks the learning project's model for each fact and reads the committed blind
   pages only for list-to-key agreement, the one fact the model does not carry as a pair: the walk
   must prove the slices compose, not re-parse pages the generator writes.
+- 2026-12-03 — P1.4-W1 makes a record's `Evidence` required, where §21.4 says evidence is named
+  "where one exists": every record the two slices write rests on a contract test or a benchmark, and
+  a record the model can state without evidence is a claim nothing checks; a later record with none
+  is the line to revisit rather than a null the pairing check cannot reason about. (w3)
+- 2026-12-03 — P1.4-W1 puts the pairing check in `ConceptDocuments` beside the heading format it
+  reads, and discovers the records through `ConceptSet`: the item asks for one source for the check
+  and P1.5's writer, and a second class holding the heading text would let the two drift. (w3)
+- 2026-12-03 — P1.4-W1 groups the two implementation lists in `SpecializationImplementations` so
+  `SpecializationRecord`'s constructor takes four parameters, inside the parameter-count check's
+  limit: the lists are one fact (the implementations on each side) and a fifth constructor argument
+  would split a construction the record always states whole. (w3)
+- 2026-12-03 — P1.4-W1's probe tests live in the existing `ConceptDocumentsTests` and
+  `ConceptSetTests`, not in a new `SpecializationPairingTests`: `check-test-coverage` attributes a
+  member only to a test class named for its declaring type, so the heading and discovery tests are
+  in their subjects' companion classes. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

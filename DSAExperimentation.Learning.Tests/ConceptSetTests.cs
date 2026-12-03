@@ -59,4 +59,12 @@ public sealed partial class ConceptSetTests
         Assert.Equal(
             ["First variation", "Second variation"],
             ConceptSet.VariationsOf(typeof(ProbeConcept)).Select(variation => variation.Title));
+
+    [Fact]
+    public void SpecializationRecordsOf_FindsTheRecordDeclaredOnTheProbeConcept() =>
+        Assert.Single(ConceptSet.SpecializationRecordsOf(typeof(ProbeConcept)));
+
+    [Fact]
+    public void SpecializationRecordsOf_AConceptThatDeclaresNone_IsEmpty() =>
+        Assert.Empty(ConceptSet.SpecializationRecordsOf(typeof(SpecializedProbeConcept)));
 }

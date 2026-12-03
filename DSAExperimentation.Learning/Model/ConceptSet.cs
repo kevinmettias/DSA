@@ -2,9 +2,10 @@ using System.Reflection;
 
 namespace DSAExperimentation.Learning.Model;
 
-// Discovery of the concepts and their variations from the code (ARCHITECTURE 21.2: any registry is a
-// view generated from the code, never a second list kept by hand). A concept is a sealed class
-// deriving from Concept; a variation is a static Variation property declared on it.
+// Discovery of the concepts, their variations and their specialization records from the code
+// (ARCHITECTURE 21.2: any registry is a view generated from the code, never a second list kept by
+// hand). A concept is a sealed class deriving from Concept; a variation is a static Variation
+// property declared on it, and a specialization record a static SpecializationRecord property.
 internal static class ConceptSet
 {
     internal static IReadOnlyList<Type> TypesIn(Assembly assembly) =>
@@ -37,5 +38,15 @@ internal static class ConceptSet
             .OrderBy(property => property.Name, StringComparer.Ordinal)
             .Select(property => property.GetValue(null) as Variation
                 ?? throw new InvalidOperationException($"{conceptType.FullName}.{property.Name} is not a Variation."))
+            .ToList();
+
+    internal static IReadOnlyList<SpecializationRecord> SpecializationRecordsOf(Type conceptType) =>
+        conceptType
+            .GetProperties(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.DeclaredOnly)
+            .Where(property => property.PropertyType == typeof(SpecializationRecord))
+            .OrderBy(property => property.Name, StringComparer.Ordinal)
+            .Select(property => property.GetValue(null) as SpecializationRecord
+                ?? throw new InvalidOperationException(
+                    $"{conceptType.FullName}.{property.Name} is not a SpecializationRecord."))
             .ToList();
 }

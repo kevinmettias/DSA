@@ -44,4 +44,103 @@ public sealed partial class ConceptDocumentsTests
 
         Assert.True(missing.Count == 0, report);
     }
+
+    [Fact]
+    public void SpecializationHeading_IsThePrefixTheFromAndToTitles()
+    {
+        var heading = ConceptDocuments.SpecializationHeading(
+            ConceptSet.InstanceOf(typeof(ProbeConcept)),
+            ConceptSet.InstanceOf(typeof(SpecializedProbeConcept)));
+
+        Assert.Equal("Specialization: Probe concept to Specialized probe concept", heading);
+    }
+
+    [Fact]
+    public void SpecializationHeadingsIn_ReadsOnlyHeadingsThatSpecialize() =>
+        Assert.Equal(
+            ["Specialization: one to another"],
+            ConceptDocuments.SpecializationHeadingsIn(
+                "# Title\n\n## Specialization: one to another\n\n### The guarantee added\n\nSpecialization: prose is not a heading\n"));
+
+    [Fact]
+    public void SpecializationFindings_TheProbeRecordsHeadingPairsWithItsDocument()
+    {
+        var findings = ConceptDocuments.SpecializationFindings(ProbeConcepts, ProbeConceptsFolder());
+
+        Assert.Empty(findings);
+    }
+
+    [Fact]
+    public void SpecializationFindings_AHeadingDeletedFromTheToConceptsDocument_IsReported()
+    {
+        var folder = Directory.CreateTempSubdirectory("dsa-specialization-").FullName;
+
+        try
+        {
+            CopyProbeDocuments(folder);
+            RemoveProbeHeading(folder);
+            var findings = ConceptDocuments.SpecializationFindings(ProbeConcepts, folder);
+
+            Assert.Contains(findings, finding => finding.Contains(nameof(SpecializedProbeConcept), StringComparison.Ordinal));
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void SpecializationFindings_AnOrphanHeadingInADocument_IsReported()
+    {
+        var folder = Directory.CreateTempSubdirectory("dsa-specialization-").FullName;
+
+        try
+        {
+            CopyProbeDocuments(folder);
+            AppendLine(folder, typeof(SpecializedProbeConcept), "## Specialization: Probe concept to an unrecorded concept");
+            var findings = ConceptDocuments.SpecializationFindings(ProbeConcepts, folder);
+
+            Assert.Contains(findings, finding => finding.Contains("an unrecorded concept", StringComparison.Ordinal));
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    private static Type[] ProbeConcepts => [typeof(ProbeConcept), typeof(SpecializedProbeConcept)];
+
+    private static string ProbeHeading() =>
+        ConceptDocuments.SpecializationHeading(
+            ConceptSet.InstanceOf(typeof(ProbeConcept)),
+            ConceptSet.InstanceOf(typeof(SpecializedProbeConcept)));
+
+    private static void CopyProbeDocuments(string folder)
+    {
+        Directory.CreateDirectory(folder);
+
+        foreach (var conceptType in ProbeConcepts)
+        {
+            var source = ConceptDocuments.PathOf(conceptType, ProbeConceptsFolder());
+            var destination = ConceptDocuments.PathOf(conceptType, folder);
+
+            File.Copy(source, destination, overwrite: true);
+        }
+    }
+
+    private static void RemoveProbeHeading(string folder)
+    {
+        var path = ConceptDocuments.PathOf(typeof(SpecializedProbeConcept), folder);
+        var heading = ProbeHeading();
+        var kept = File.ReadAllLines(path).Where(line => !line.Contains(heading, StringComparison.Ordinal));
+
+        File.WriteAllLines(path, kept);
+    }
+
+    private static void AppendLine(string folder, Type conceptType, string line)
+    {
+        var path = ConceptDocuments.PathOf(conceptType, folder);
+
+        File.AppendAllText(path, $"{Environment.NewLine}{line}{Environment.NewLine}");
+    }
 }
