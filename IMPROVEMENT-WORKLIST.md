@@ -440,6 +440,29 @@ Rules for every item:
       declared and enforced. Only a budget limit is a reach. Phase 1 makes applicability,
       correctness, complexity, budget and verification status separate facts about a strategy
       (§21.3, §21.5); phase 0 adds no interim framework for them.
+    - **The evidence stays in the repository.** The ledger records decisions; the measurements
+      behind them go in a machine-readable file that the implementation commit adds,
+      `DSAExperimentation.Benchmarks/strategy-reach.tsv` beside `baseline.tsv` (added to P0.1's
+      territory). It has one row per strategy and excluded case:
+      - the question's slug and the case index;
+      - the strategy;
+      - the input's characteristics, each input's length or magnitude;
+      - the outcome, one of the five kinds above or fine;
+      - the elapsed time, or for a timeout the threshold it passed (`>2000 ms`), never the threshold
+        recorded as a time;
+      - the verification status: judged against a recorded output or answer check, differential, or
+        unjudged;
+      - the restriction the row supports: budget, applicability, invalid input, defect or none.
+      A header names the runtime, OS, CPU, the commit measured and the date. Where the measurement
+      run's records lack a case's time or input characteristics, the implementation run measures
+      that case again. A timing establishes budget eligibility on the measured machine, not a limit
+      of the strategy, so a later optimization can revisit a restriction against it. The file feeds
+      phase 1's index (P1.2) rather than a metadata system of its own.
+    - **Agreement can question a recorded answer, never overrule it.** When every eligible strategy
+      agrees against a recorded output, the case is investigated on its own as an inconsistent
+      recorded answer. Agreement alone changes nothing, since strategies can share a wrong
+      assumption. A correction goes through `Snapshot/Corrections`, saying what was run to know it
+      (§17.13).
   - Findings of the first run, each an item of its own:
     - **P0.1-F1, invalid catalog inputs.** Cat and Mouse II (LC 1728) cases 12 and 46 are
       non-rectangular grids (rows of 5, 5 and 6 cells, and of 7, 7, 7, 8 and 8), which LeetCode's
