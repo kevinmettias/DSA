@@ -585,7 +585,26 @@ Rules for every item:
     - **P0.1-W4, two investigations.** Ugly Number III's `NthUglyNumberByBinarySearch` on cases 12
       and 124, and Fresh Donuts' `MaxHappyGroupsByAllPermutations` on case 56. Each may be a defect,
       an invalid input or an inconsistent recorded answer. Establish which with independent
-      evidence, and report before any fix.
+      evidence, and report before any fix. **Reported 2026-12-03, and the owner ruled:**
+      - Ugly Number III cases 12 and 124 are invalid inputs with inconsistent recorded answers.
+        Their true answers, 2,207,652,973 and 4,125,000,000, were confirmed by an arbitrary-precision
+        inclusion-exclusion and by the counting rule against direct enumeration. Both break the
+        statement's "It is guaranteed that the result will be in range [1, 2 * 10^9]", and the
+        recorded 2,000,000,000 is a clamp. The binary search is right inside the guarantee: its
+        `long` result matches both values, and only the `int` cast wraps.
+      - Fresh Donuts case 56 (batch size 5, ten groups of 10^9, valid) is a correctness defect. The
+        all-permutations strategy's `CountHappy` sums into an `int`, which wraps after three groups,
+        so it answers 3 where 10 is right and recorded.
+    - **P0.1-W4a, Ugly Number III's result guarantee (authorized).** Extend `UglyNumberIIIPromise`
+      with the guarantee, checked from the inputs: the count of ugly numbers up to 2·10^9 must reach
+      n. Compute it without overflow. The promise's test pins cases 12 and 124 beside the eight
+      W1 found. The recorded outputs are not corrected: the true answers lie outside the guarantee
+      and outside LeetCode's `int` return. Stop and report if the guarantee drops other catalog
+      cases.
+    - **P0.1-W4b, Fresh Donuts' accumulator (authorized).** Make `CountHappy` exact for every valid
+      input, by summing in `long` or keeping the sum modulo the batch size, and check the question's
+      other strategies for the same wrap. Case 56 becomes a regression test. Its timed loop
+      changes, so it is measured by §21.5.
     - **P0.1-W5, restricted implementation domains — DONE** (the commit that declares both
       strategies' supported domains and refuses outside them; its hash is in the implementation
       report). Rectangle Overlap's unit-grid scan overflows on valid coordinates up to 10^9. Count
