@@ -3475,23 +3475,7 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   run after W1g and may run concurrently with each other; W1b and W1d to W1f are placed after W1g
   to W1i, with whose arms they share the benchmark project and the pending list; W1b, W1d and W1f
   began before that order's later passes landed, each with its run order and the reason recorded
-  in its heading and in "L12 loop decisions". Its why is unchanged:
-  P2.7-W1h and P2.7-W1i; ran after P2.6).** The item held seven passes of the size this phase has
-  used: the library-level consumers in three — the grid search (W1g, DONE as `77730dd7`), Hamming
-  (W1h, DONE as `49ecf346`) and the state graphs (W1i, DONE as `003349a2`) against their
-  reference-node witnesses; the three consumers P2.4 recorded as the evidence of need, over
-  `ReversedSuccessors` (W1b, DONE as `3a2eab03`); and the solutions that build a node per cell
-  or per state, each its own candidate, in three passes — the unit-weight grid solutions (W1d, DONE
-  as `da391dc5`), the cost-bearing grid solutions (W1e, DONE as `637bd130`), and the candidates
-  that stay on the reference node with their reasons (W1f, DONE as `52453c17`). W1g, W1h and W1i
-  ran after P2.6-W2; W1g owns the value-vertex `BreadthFirstDistances` overloads all three arms
-  search through (measured 2026-12-04: only W1g's territory names that file, and the early-stopping
-  `To` algebra is private to it), so W1h and W1i ran after W1g and concurrently with each other; W1b
-  and W1d to W1f ran after W1g to W1i, with whose arms they share the benchmark project and the
-  pending list. P2.7-W2 follows the phase's measurement pass, so no arm's consumer has moved yet:
-  this item closes with the arms built, not with a selection. Its why is unchanged:
-  ran after W1g and could run concurrently with each other; W1b and W1d to W1f ran after W1g to W1i,
-  with whose arms they share the benchmark project and the pending list.
+  in its heading and in "L12 loop decisions".
   **All seven passes landed:** W1g as `77730dd7`, W1h as `49ecf346` (the stale-base copy
   `1b6576be` was not reapplied; `219b8cc2` records why), W1i as `003349a2`, W1b as `3a2eab03`
   with its arm form repaired against the code by `d9de4ad9`, W1d as `da391dc5`, W1e as
@@ -3507,6 +3491,8 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   its run order and the reason recorded in its heading and in "L12 loop decisions". P2.7-W2 follows
   the phase's measurement pass, so no arm's consumer has moved yet: this item closes with the arms
   built, not with a selection. Its why is unchanged:
+  holds its 1,105 classes. P2.7-W2 awaits the phase's measurement pass, so no arm's consumer has
+  moved yet and the item closes with the arms built, not with a selection. Its why is unchanged:
   - Why: P2.4 gave the instance, weighted, universe and predecessor capabilities and P2.3 the dense
     identity, but no consumer has moved, because §21.5's rule is that a move follows evidence: a
     consumer moves only where an experiment shows a strict gain, behind the correctness tests it
@@ -6372,6 +6358,24 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   P2.5-W3 and P2.6-W1b wait on the owner, and phase 3 waits on the phase-2 audit. Checked: the seven
   arm hashes resolve in history and the ledger is the only changed file, so no build, test or lint
   scope applies. (w1)
+- 2026-12-04 — Repair the union-merge corruption in P2.7-W1's own record. The parent's opening had
+  become three overlapping versions when two passes closed it (`6b425cda`, whose diff splices a
+  second copy into the item, and `4b3e54a1`): the seven-pass paragraph appeared twice, a fragment
+  of the heading ("P2.7-W1h and P2.7-W1i; ran after P2.6).**") stood inside the body, two "Its why
+  is unchanged:" lines preceded the Why bullets, and a dangling sentence followed the first. It
+  reads once again: the split heading, one seven-pass paragraph, the "All seven passes landed"
+  paragraph naming each pass's commit and the checks at `e1ffa151`, then the Why bullets. The
+  paragraph kept is the item's own ("W1b, W1d and W1f are placed after W1g to W1i" and "began
+  before that order's later passes landed"); the deleted duplicate said they "ran after W1g to
+  W1i", which the run orders recorded in their headings and in this section contradict (W1b before
+  W1h and W1i landed, W1d with W1i in flight, W1f before all five). The one sentence the duplicate
+  carried alone — that no arm's consumer has moved yet and the item closes with the arms built, not
+  with a selection — now ends the landing paragraph. No item boundary, status, commit, finding,
+  class name or pending entry changes. This is the pass's unit because every implementable item is
+  claimed or waits: P2.7-W2 on the phase measurement, which w4 holds; P2.5-W3 and P2.6-W1b on the
+  owner; phase 3 on the phase-2 audit. Checked: every hash the repaired passage cites resolves in
+  the tree (`git cat-file -t`), the removed false sentence has no other reference in the ledger,
+  and no distinct fact is dropped; docs-only, so the ledger is the only changed file. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
