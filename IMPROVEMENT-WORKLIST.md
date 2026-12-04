@@ -7297,7 +7297,8 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `:33` is the baseline); `FindASafeWalkThroughAGrid`'s `IsSafeByValueGridBellmanFord` against
   `IsSafeByWeightedGridDijkstra` (`…Solution.cs:121-124`; `IsSafeByBruteForceArrayDijkstra` at
   `:32` is the baseline); `FindTheSafestPathInAGrid`'s `MaximumSafenessFactorByValueGridBfs`
-  against `MaximumSafenessFactorByBclBfs`, whose safeness grid and binary search it keeps
+  against `MaximumSafenessFactorByBclBfs`, whose safeness-threshold search it runs, over the
+  composed strategy's safeness grid so the two differ only in how a threshold's walk is represented
   (`…Solution.cs:30`, arm at `:247-253`; `MaximumSafenessFactorByHeap` at `:174` is the class's
   third arm); and `MaximumNumberOfPointsFromGridQueries`' `MaxPointsByValueGridFloodFill` against
   `MaxPointsByFloodFillPerQuery`, whose per-query thresholded flood fill it runs
