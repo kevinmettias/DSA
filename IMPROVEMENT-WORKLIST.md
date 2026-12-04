@@ -5519,6 +5519,21 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `c2096e30`'s diff; docs-only, so no build, test or lint scope. This is the pass's unit because no
   ready item is unclaimed: P2.6-W1a is claimed by w4, P2.7-W1c by w3, P2.6-W1b waits on D16,
   P2.5-W3 on the owner, P2.6-W2 on W1a, P2.7's arms on W1a, and phase 3 on the phase-2 audit. (w1)
+- 2026-12-04 — P2.7-W1e's Must not is repaired where two earlier passes broke it: `ed80be5b`, the
+  pass that committed P2.7-W1c, appended a dangling continuation and a duplicate "touch W1a's
+  library arms or W1b's predecessor arms" bullet between W1e's items, and `c2096e30`, the W1a
+  split, appended the correctly named "W1g to W1i" bullet without removing them, so W1e carried
+  three overlapping must-nots. The fragment and the two superseded bullets are removed and the
+  complete split-named bullet is kept; no other line of W1e changes. `9fd24b3a`'s message says
+  W1e's Must not was restored byte for byte from `ed80be5b^`, but its diff is 38 insertions with
+  no deletion and no W1e hunk, and the broken text survived it, so this pass makes the restoration
+  that message claimed. P2.7-W1d's restored Must not still reads "touch W1a's library arms", the
+  pre-split name of W1g to W1i, because `9fd24b3a` restored its block verbatim; W1d is not this
+  pass's item and is left untouched for its implementing pass to phrase in the split's names.
+  Checked: the ledger is the only changed file; docs-only, so no build, test or lint scope. No
+  ready unclaimed item remained: P2.6-W1a is claimed by w4 and P2.7-W1c by w3, P2.6-W1b waits on
+  D16 and P2.5-W3 on the owner, P2.6-W2 and P2.7's other arms on W1a, and phase 3 on the phase-2
+  audit, so this repair is the pass's unit of work. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
