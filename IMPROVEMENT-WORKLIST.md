@@ -4006,21 +4006,14 @@ times — `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBen
 form was committed on 2026-12-04), `HammingValueDistanceBenchmarks` with
 `HammingMutationSearchBenchmarks` (P2.7-W1h, named when its arms were built on 2026-12-04) and
 `StateSpaceWalkBenchmarks` (P2.7-W1i, named when its arm landed on 2026-12-04), added under
-`StrategySwaps`; every class P2.7-W1h to W1i, P2.7-W1b and P2.7-W1d to P2.7-W1f add or extend, named
-here by each pass when it builds the arms.
-`ArrayTreeWalkBenchmarks` (P2.6-W1a) and `GridShortestPathBenchmarks` (P2.7-W1g, named when its arm
-form was committed on 2026-12-04), added under `StrategySwaps`; `RetrogradeAnalysisBenchmarks`
+`StrategySwaps`; `RetrogradeAnalysisBenchmarks`
 (P2.7-W1b, added under `StrategySwaps`, timing `Solve` and `SolveByPredecessors` on a take-away
 game), and with P2.7-W1b's predecessor-view arms the extended
 `CountVisitedNodesInADirectedGraphBenchmarks` and
 `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` beside their generated
 `CountVisitedNodesInADirectedGraphCatalogBenchmarks` and
 `MinimumWeightedSubgraphWithTheRequiredPathsCatalogBenchmarks` classes, which enrol the two new
-strategies; every class P2.7-W1h to W1i and P2.7-W1d to P2.7-W1f add or extend, named here by each
-pass when it builds the arms.
-form was committed on 2026-12-04) and `HammingValueDistanceBenchmarks` with
-`HammingMutationSearchBenchmarks` (P2.7-W1h, named when its arms were built on 2026-12-04), added
-under `StrategySwaps`; every class P2.7-W1i, P2.7-W1b and P2.7-W1e to P2.7-W1f add or extend, named
+strategies; every class P2.7-W1h to W1i, P2.7-W1b and P2.7-W1e to P2.7-W1f add or extend, named
 here by each pass when it builds the arms. P2.7-W1d adds no benchmark class of its own: its six
 strategies enrol in the generated `ProblemSolutions` classes `NumberOfIslandsCatalogBenchmarks`,
 `SurroundedRegionsCatalogBenchmarks`, `CountIslandsWithTotalValueDivisibleByKCatalogBenchmarks`,
@@ -6025,6 +6018,14 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   same byte-identical code on `219b8cc2` and ran `dotnet run --project DSAExperimentation.Learning --
   pages`, moving `AnswerSearch.md` and `MonotoneBoundarySearch.md` 32 to 33 (LastDayWhereYouCanStill
   Cross's arm calls `MonotonePredicateSearch`). No other generated output moved. (w1)
+- 2026-12-04 — The merged "Measurement pending (phase 2)" paragraph is rewritten as one list: the
+  lander's union merge of P2.7-W1h's, W1i's, W1b's and W1d's pending-list sentences left two
+  overlapping versions, one beginning with the fragment "form was committed on 2026-12-04)" and
+  the `ArrayTreeWalkBenchmarks`/`GridShortestPathBenchmarks` sentence twice. Every class the two
+  versions named is kept once and none is added or dropped; the arms clause now reads P2.7-W1h to
+  W1i, W1b and W1e to W1f (W1d adds none, and its six generated classes keep their own sentence).
+  The correction is the unit because every ready item is claimed (P2.7-W1e by w4) or waits on it
+  (the phase measurement and then P2.7-W2), and the phase measurement reads this list. (w3)
 
 - 2026-12-04 — `WorkloadFingerprintTests`' registry labels name the ledger's D items again. The
   sixteen P0.6-W3 entries were written D15-D30 before the phase-0 audit renumbered that block
