@@ -1,8 +1,122 @@
 # DAG fold
 
-The graph fold with acyclicity taken as trusted: the topology's `IDagTopology` promise makes cycle
-detection and the visiting set unnecessary, while the memo that evaluates a shared descendant once
-stays. The library implementation is `DagFold`.
+## Definition
+
+The graph fold once the topology's acyclicity is taken as a guarantee rather than checked. A node
+may still be reached along several paths, so a shared descendant is folded once and its result
+reused, but no node is reachable from itself, so nothing has to detect a cycle. The library
+implementation is `DagFold`, constrained on `IDagTopology`.
+
+## Mathematical foundations
+
+Acyclicity is the statement that the child relation is a strict partial order with no cycle: there is
+no sequence of edges from a node back to itself. On a finite set that is equivalent to the existence
+of a topological order, in which every node comes after all of its descendants, so a bottom-up
+evaluation is defined for every node - this is the well-foundedness the graph tier must discover and
+this tier is told. Sharing is a separate fact: two paths from the root may reach one node, and
+because a node's value is a pure function of its descendants alone, the value computed along either
+path is the same, which is what makes computing it once sound. The memo is not part of the
+mathematics; it is the representation of the observation that the subgraph below a shared node is one
+value.
+
+## Computational model
+
+The objective is to compute an aggregate whose recurrence is bottom-up, as in the graph fold. The
+state is the current node, the result stack, and the completed-result memo; there is no in-progress
+ledger and no abort flag that can become true. The transitions are: recall a completed node and
+return its result; open the node, which always succeeds; fold each child in order; combine; close by
+storing the result. The evaluation policy is post-order recursion in the topology's child order.
+Termination follows from acyclicity and finiteness: a descending chain cannot revisit a node, so the
+recursion depth is bounded by the longest path.
+
+## Preconditions
+
+The caller supplies an `IDagTopology` witness, which states acyclicity as a type-level promise; the
+fold never checks it at run time. The algebra is pure and total, and node identity is reference
+identity as in the graph tier. Because a shared node's value is reused, an algebra must not depend on
+which path reached a node - it cannot, since `Combine` sees only the node and its children's results.
+A stateful algebra keeps its state behind a reference, since the algebra is copied down the recursion.
+
+## Invariants
+
+The structural invariant is acyclicity, promised by `IDagTopology` and verified, if at all, by a
+contract suite rather than by this fold; unique ancestry is not promised, so sharing is expected.
+The algorithmic invariants are the memo's: it holds exactly the nodes fully folded, each with the
+result of its whole subgraph, a node in it is never reopened, and every stored result was computed
+from children that were already stored. There is no in-progress state to keep consistent, because the
+guarantee makes meeting an open node impossible. The fold's value at a node remains a function of its
+descendants' values, and a shared descendant contributes its one computed value to every parent.
+
+## Derivation
+
+Begin from the graph fold's two defences and remove what the guarantee makes unnecessary. Acyclicity
+means an in-progress node can never be met again, so the path set, the membership test on open and
+close, and the cycle-abort branch all leave. With no abort possible, the result channel collapses
+from `TryFold`'s boolean-and-out to a plain `Fold` that returns the value. Sharing is untouched by the
+guarantee, so the completed memo and its lookup stay: dropping them would recompute every shared
+descendant once per path. What remains is the graph fold's shared recursion handed a memo policy that
+only remembers completed results.
+
+## General implementation
+
+`DagFold.Fold` returns `algebra.Empty` for a null root; otherwise it hands `FoldRecursion.Visit` a
+`MemoizedFold` - a readonly struct over one completed dictionary - and the default `FoldStack`.
+`MemoizedFold` reports `Aborted` as the constant false, recalls with a dictionary lookup, accepts
+every open, and stores each result on close, so the abort check after each child folds away in the
+instantiation. The recursion, the result stack and the static dispatch are the graph tier's, shared
+unchanged; the only difference between the two entry points is the policy the recursion receives.
+Because the tier is recursive only, its memory beyond the memo is the call stack.
+
+## Specialization axes
+
+One axis distinguishes this tier from the graph fold: the acyclicity guarantee, which is fixed by the
+type argument and removes the cycle defence. A second is the algebra, which decides what value the
+fold computes and is shared with every tier. A third is the topology's child representation, which
+decides what a node's children are but not what the fold must remember. The specialization records on
+the page state the guarantee added, the state removed and the proof obligation; this section names
+only the axes.
+
+## Failure conditions
+
+If the acyclicity promise is false, a node on a cycle re-enters itself with no in-progress set to stop
+it, so the recursion either never terminates or overflows the stack. This is the documented cost of
+trusting the guarantee, and the graph tier is the fallback for a caller who cannot vouch for it. A
+`Combine` that is not pure makes the fold's value depend on how it was computed, though this tier has
+only one evaluation strategy, so the dependence is invisible until an iterative variant is added. The
+memo grows with the number of distinct reachable nodes, and the call stack grows with the longest
+path, so a deep DAG can overflow it just as a deep tree can.
+
+## Deviations
+
+The DAG fold cannot be made iterative the way the tree fold can: reverse breadth-first discovery order
+is a valid combine order only for a tree, because a DAG edge may skip a level, so a stack-safe DAG
+fold would need a real topological sort that this tier does not build - a library limit rather than a
+mathematical one. The tier is also reachable only through an `IDagTopology` witness: a caller with a
+structure it believes acyclic but cannot express at the type level must use the graph tier and pay
+for the check, or introduce a witness type. No slice problem reduces to this tier directly; its
+sharing-and-trust shape is exercised by the tier comparison rather than by a problem.
+
+## Complexity
+
+For a finite DAG the fold costs O(V + E) time and O(V) auxiliary memory: each distinct node is opened
+and closed once, each child link is read once, and the memo holds at most one entry per distinct node;
+the call stack adds O(longest path). Per node the work is a memo lookup and a memo insert, both
+dictionary operations, plus the inlined `Combine`; there is no path-set insert or cycle test, which is
+the constant-factor saving over the graph tier. Compared with the tree tier, the difference is the
+memo's O(V) memory, which pays for the sharing the tree tier forbids. No problem in the slices
+reduces to this tier directly, so no problem-specific bound is stated here; the page's problems
+section is empty for that reason.
+
+## Interview derivation
+
+The question is "is the graph guaranteed acyclic, and can it share a node between two paths?" If the
+caller can honestly answer yes to acyclicity - because the data model enforces it, not because the
+input happens to look that way - the solution needs only a memo of finished nodes and a post-order
+recursion, with no cycle detection and no success flag. If acyclicity cannot be guaranteed, the honest
+solution adds the in-progress set and a boolean result, which is the graph tier. Recognizing the
+difference is the point: a memo handles sharing, a path set handles cycles, and a guarantee supplied
+by the caller lets a solution drop the machinery it does not need. A minimal interview answer names
+which guarantee it assumes and why the input supplies it.
 
 ## Specialization: Graph fold to DAG fold
 

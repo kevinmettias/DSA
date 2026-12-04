@@ -1723,7 +1723,7 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     `check-literals` globs (the page writer's Markdown and the section split's separators) and two
     `check-tree-legibility` entries (a singular record against its plural set and writer). Gate PASS.
 
-- **P1.5-W2 The authored sections of the slice concepts — SPECIFIED (2026-12-03; runs after P1.5-W1).**
+- **P1.5-W2 The authored sections of the slice concepts — DONE (2026-12-03).**
   - Why: §21.4 puts a page's authored sections first, and P1.5-W1 renders them as "not written
     yet" until they exist. The two vertical slices are phase 1's proof, so their concepts' prose
     is the phase's content deliverable, and every claim must be checkable against the code or a
@@ -1764,6 +1764,40 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     - write prose in C#.
   - Proof: removing one section from one slice concept's `.md` must fail the all-sections test;
     restore it byte for byte and rerun `pages`.
+  - Outcome: the five slice concepts' `.md` - `MonotoneBoundarySearch`, `GraphFold`, `DagFold`,
+    `TreeFold` and `BinaryTreeFold` - carry all twelve of §21.4's authored sections under the titles
+    `ConceptSections` declares, each with content rather than a placeholder; the two specialization
+    records' headings and eight subsections in `DagFold.md` and `TreeFold.md` are preserved. The prose
+    states facts that the generated sections do not: definitions and the theorems each rest on
+    (monotonicity and transitivity of the order for the boundary, well-foundedness and structural
+    induction plus the monoid laws for the folds), the objective/state/transition/termination model,
+    the preconditions and §21.7's structural and algorithmic invariants (the boundary stays in the
+    remaining interval; a fold's node value is a function of its descendants'), the derivation from a
+    linear scan and from the memoized graph tier, the library method each tier runs, the axes without
+    restating the records, the failure modes (a non-monotone predicate, a false acyclicity or unique
+    ancestry, a non-pure algebra, the compacted binary child view, marker collisions), the deviations
+    with their limit named (Newton's iteration, LC 34's two boundaries, LC 111's early-stopping
+    reduce, LC 124's running best beside the folded gain, the reference strategies), each
+    application's cost under its catalog constraints, and an interview derivation. `Generated/` is
+    regenerated: the five pages no longer render "not written yet", and `AnswerSearch.md` and
+    `LowerBoundSearch.md` keep their placeholders because the item names the five slice concepts and
+    P1.4-W2's two specialization concepts are not among them.
+    `SliceConceptSectionsTests` derives the slice concepts from the curated relationships (the
+    reduction targets, then the refinement closure around them) rather than a hand list, pins the
+    five, and holds every one to all twelve non-empty sections; 140 learning tests pass. The proof
+    held: deleting BinaryTreeFold's `## Interview derivation` section failed
+    `EverySliceConcept_CarriesAllTwelveAuthoredSections`, and restoring the file byte for byte
+    (sha256 `d660bd55...30f15d`) and rerunning `pages` returned all 140 to green. Lint: every C#
+    phase over `DSAExperimentation.Learning` and `DSAExperimentation.Learning.Tests` reports no live
+    finding (the one new finding, a `check-class-size` cluster split on the new test class, was fixed
+    by making the helper call explicit); `check-test-coverage` needs source and tests in one tree, so
+    the testing phase ran over the whole tree with the two files its C# front end cannot read
+    (`MultilevelListNotation.cs`, `ParseLispExpressionPromise.cs`) set aside and restored
+    byte-identically (their sha256 unchanged), and reports no finding in `Learning.Tests`;
+    `check-duplicate-constant` over the whole tree reports only pre-existing findings outside the
+    changed files. The change is docs plus one test file, so this pass ran the touched project's
+    build and tests rather than the full gate; the loop's lander gates the whole repository on
+    every landing.
 
 - **P1.6 Study views — SPECIFIED (2026-12-03; runs after P1.5-W2).**
   - Why: the concept index answers "what serves this problem" only for a reader who already knows
@@ -3263,6 +3297,15 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   writer that gathers them, and the pair is the relationship the names are meant to state. Two
   `check-literals` globs cover the page writer's Markdown and the section split's line separators, each
   of which means only itself. (w1)
+- 2026-12-03 — P1.5-W2's all-sections test derives the five slice concepts instead of listing them:
+  the set is the concepts a curated strategy reduction targets, closed under the curated refinements,
+  so §21.2's rule against a hand-kept registry holds and a slice grown later is held to the same rule;
+  the test pins the five by title as well, so a derivation that silently stopped finding them fails
+  rather than passing vacuously. (w1)
+- 2026-12-03 — P1.5-W2 writes prose only for the five concepts the item names, so `AnswerSearch` and
+  `LowerBoundSearch` (P1.4-W2's specialization concepts) keep "not written yet" on their pages;
+  authoring them is not authorized by this item, and the specifier of a later authoring item decides
+  whether a specialization concept gets the twelve sections or a shorter page. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
