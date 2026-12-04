@@ -5823,19 +5823,15 @@ recommendation. The loop works on other items meanwhile.
   18 m), and the item as planned is about 8 h, so which unit the owner's one-hour rule counts decides
   whether a part may run to completion or needs the owner's word first. What has run so far is
   M1a-1's one class (about 14 m, recorded), M2a-1's `HeapSiftBenchmarks` and
-  `ArrayTreeWalkBenchmarks`, and M2a-2's `GridShortestPathBenchmarks` and
-  `HammingValueDistanceBenchmarks` (each a recorded two-pass sub-pass), so two of M2a's six
+  `ArrayTreeWalkBenchmarks`, M2a-2's `GridShortestPathBenchmarks` and
+  `HammingValueDistanceBenchmarks`, and M2a-3's `HammingMutationSearchBenchmarks` and
+  `StateSpaceWalkBenchmarks` (each a recorded two-pass sub-pass), so three of M2a's six
   sub-passes are done and the stale lock no longer blocks a pass; by the item's own per-sub-pass
-  figures those runs come to about 50 m. Options: (a) the one-hour rule counts one pass's work —
-  the unit the owner's
-  continuous operation actually spends, and the one the harness already thresholds at three hours —
-  P2.7-M's records: M1a-1 (one class, about 14 m), and M2a-1's and M2a-2's two classes each, from
-  two `-aa` passes apiece; the attempts the stale lock stopped produced no row and are recorded
-  above. None of those readings changes the question below. Options: (a) the one-hour rule counts
-  one pass's work — the unit the owner's continuous operation actually spends, and the one the
-  harness already thresholds at three hours —
-  so every sub-pass is well inside it and the parts run as planned (recommended: the 2026-12-03
-  ruling that benchmarks come at each phase's end already authorizes the measurement, and a part's
+  figures those runs come to about 68 m. The attempts the stale lock stopped produced no row and
+  are recorded above. Options: (a) the one-hour rule counts one pass's work — the unit the
+  owner's continuous operation actually spends, and the one the harness already thresholds at
+  three hours — so every sub-pass is well inside it and the parts run as planned (recommended:
+  the 2026-12-03 ruling that benchmarks come at each phase's end already authorizes the measurement, and a part's
   total is bookkeeping over sub-passes); (b) it counts a part, so M1a, M1b, M2a and M2b each need the
   owner's sign-off — the split already keeps every single sub-pass under an hour, so the loop can
   keep recording rows and pause before a part's total crosses it; (c) it counts P2.7-M as one item,
@@ -5847,6 +5843,26 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-04 — The owner queue's measurement-time entry now states three M2a sub-passes and reads as
+  one sentence set again. Its tally said "two of M2a's six sub-passes are done ... about 50 m", true
+  when `b4e2c40c` wrote it but stale once `02ef9a8e` recorded M2a-3 (`HammingMutationSearchBenchmarks`
+  and `StateSpaceWalkBenchmarks`, two `-aa` passes at `4c762ed9`, logs
+  `F:/build/loop/scratch/w4/M2a-3/`), and `72b3aba2` had spliced its replacement into the middle of
+  the "Options: (a)" sentence, leaving that sentence, its figures and "None of those readings changes
+  the question below" each twice. The entry now lists M1a-1 and M2a-1 to M2a-3, reads three of M2a's
+  six sub-passes, and puts the runs at about 68 m by the item's own per-sub-pass figures (M1a's
+  13 m 36 s plus three added-arm sub-passes at about 18 m); the options, the recommendation and the
+  question are unchanged. No item, status, requirement, part, candidate or pending entry changes.
+  This is the pass's unit because every implementable item is claimed or waits: the phase
+  measurement is claimed (`measure-phase-2`, w4), P2.7-W2a to W2d wait on its parts, P2.8c is
+  claimed by w1, P2.9 by w3, P2.8a and P2.8b wait on the owner queue, and phase 3 waits on the
+  phase-2 audit. It claims `records-phase2-measurement-entry`. Checked: `git show 72b3aba2` (the
+  spliced insertion), `git log -S "two of M2a's six"` (`b4e2c40c` only), `git log -S
+  "Record — M2a-3"` / `git show 02ef9a8e`, P2.7-M's M1a-1, M2a-1, M2a-2 and M2a-3 records and its
+  six-sub-pass M2a list, the claims directory's owners, and `git diff` showing only this ledger's
+  entry and this one; docs-only, so the ledger is the only changed file and no build, test or lint
+  scope applies. (w5)
 
 - 2026-12-04 — P2.5-W3's landing (`7eb6e2e1`) is propagated to the records that still called it
   blocked or unsettled. Five present-tense statements said `ParentArrayTree.Build`'s validation was
