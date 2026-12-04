@@ -3597,6 +3597,13 @@
       "reason": "BreadthFirstDistances is a facade over one engine call, Reduce.Graph in breadth-first order with DistanceMapReduceAlgebra (ARCHITECTURE 19.4), not a type with two subjects: its six public members are one operation in three shapes - the whole map, one target, and every node from several roots - each answered twice, once over a static topology and once over a dense vertex universe, so the two forms sit side by side as the phase's A/B arms. The two declarations past the six that the count finds are DistanceToTarget's Enter and IsDone, public because IReduceAlgebra's static abstracts are implemented implicitly and are unreachable outside the walk. Splitting the universe forms into a second file would put two answers to one question in two places and lose the pairing that says they answer the same question.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-duplicate-constant",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/HammingMutationSearchBenchmarks.cs",
+      "reason": "The two Hamming witness benchmarks each declare WordLength and RandomSeed because P0.6-W2 makes every const a hand-written class declares part of its workload specification: moving them to one shared type would remove the word length and the seed from both classes' Workload columns and leave two rows whose workload the report cannot state. They are two separate comparisons - the graph walk against its value representation, and the mutation queue against its generated successors - so each class is a strategy swap with its own declared workload, not two copies of one class. The values agree because the phase's measurement then reads both arms' answers on one chain, which the arm form requires rather than forbids.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
   ]
 }

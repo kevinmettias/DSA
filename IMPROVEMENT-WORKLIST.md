@@ -330,6 +330,12 @@ commit beside it, as the rest of this file does.
   - **D30.** Word Ladder (`WordLadderBenchmarks`), `WordCount` 200 and 2,000, from its `HammingGraph`.
   - **D31.** Word Ladder II (`WordLadderIIBenchmarks`), `WordCount` 50 and 300, from its
     `HammingGraph`.
+  - **D32.** Hamming value distance (`HammingValueDistanceBenchmarks`), the phase-2 Hamming arm's
+    graph walk, `WordCount` 200 and 2,000, from its `HammingGraph` and the `HammingValueGraph` built
+    over its neighbour lists.
+  - **D33.** Hamming mutation search (`HammingMutationSearchBenchmarks`), the phase-2 Hamming arm's
+    generated-mutation search, `WordCount` 200 and 2,000, from its `Set<string>` of allowed words and
+    the `HammingValues` universe built over them.
 
 ### Waiting on the owner
 
@@ -3546,7 +3552,7 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     shared answer test must fail; rank two cells the same in the arm's universe and the grid
     agreement test must fail, since the dense guard would skip one of them.
 
-- **P2.7-W1h The Hamming arm — SPECIFIED (2026-12-04; second of P2.7-W1's seven passes; split
+- **P2.7-W1h The Hamming arm — DONE (2026-12-04; second of P2.7-W1's seven passes; split
   out of P2.7-W1a on 2026-12-04; runs after P2.6-W2 and P2.7-W1g, whose value-vertex distance
   overloads its `To` and generated-mutation arms consume, committed 2026-12-04).**
   - Why: `HammingGraph`, `HammingSearch` and `HammingDistances` are where a value vertex carrying
@@ -3940,9 +3946,11 @@ times — `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBen
 `ConnectedComponentsOrderBenchmarks` (P2.2-W1);
 `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
 `NumberOfWaysToArriveAtDestinationBenchmarks` (P2.5); `HeapSiftBenchmarks` (P2.6-W2),
-`ArrayTreeWalkBenchmarks` (P2.6-W1a) and `GridShortestPathBenchmarks` (P2.7-W1g, named when its arm
-form was committed on 2026-12-04), added under `StrategySwaps`; every class P2.7-W1h to W1i,
-P2.7-W1b and P2.7-W1d to P2.7-W1f add or extend, named here by each pass when it builds the arms.
+`ArrayTreeWalkBenchmarks` (P2.6-W1a), `GridShortestPathBenchmarks` (P2.7-W1g, named when its arm
+form was committed on 2026-12-04) and `HammingValueDistanceBenchmarks` with
+`HammingMutationSearchBenchmarks` (P2.7-W1h, named when its arms were built on 2026-12-04), added
+under `StrategySwaps`; every class P2.7-W1i, P2.7-W1b and P2.7-W1d to P2.7-W1f add or extend, named
+here by each pass when it builds the arms.
 P2.4-W2's retarget of the weighted algorithms onto the instance shape is timed by the two
 library-level classes that already call them:
 `ShortestPathHeuristicBenchmarks` (Dijkstra and A*) and `ShortestPathAlgorithmBenchmarks`
@@ -5798,6 +5806,45 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   two senses of "local per-cell node type" are corrected in place and P2.7-W1d's wall mutation
   gains the reverse form its two all-open boards need, since neither has a wall to open. Docs-only:
   the ledger is the only changed file, so no build, test or lint scope applies. (w4)
+- 2026-12-04 — P2.7-W1h's value representation is two types, not one: `HammingValues` is the dense
+  universe over a string set (the graph's values plus its root, or the allowed values plus the
+  start), and `HammingValueGraph` is that universe with the reference graph's neighbour lists laid
+  out by rank. Separating them lets the generated-mutation arm reuse the universe without a graph,
+  while `HammingSuccessors`/`HammingVertices` hold the two classes and never an array, so a copied
+  witness shares a read-only answer the way `GridSuccessors` shares a `Grid` and no
+  `check-value-sharing` waiver is needed. `HammingValues.Build(IEnumerable<string>)` is the plain
+  set and `Build(HammingGraph, IEnumerable<string>)` appends the graph's root, because `Build` seeds
+  a root the caller's values may omit. (w1)
+- 2026-12-04 — The generated-mutation arm takes its universe from the caller rather than filtering
+  one out of the allowed `Set<string>`: `Set` exposes no enumeration, and `HammingMutationSuccessors`
+  must filter by the set exactly as `HammingSearch` does. `HammingValueDistances.MutationDistance`
+  therefore documents that the `HammingVertices` it is handed ranks the allowed values plus the
+  start, which is also what keeps the start - allowed or not - inside `DenseVisitGuard`'s rank
+  range. A value outside a representation is not a vertex: `HammingVertices.IndexOf` answers -1 as
+  `GridVertices` does, while `HammingSuccessors.Successors` throws, since a string outside the graph
+  has no node whose edges could be answered. (w1)
+- 2026-12-04 — The two Hamming benchmark classes keep their own `WordLength` and `RandomSeed`
+  constants and `check-duplicate-constant` is waived in `suppressions.json`: P0.6-W2 makes every
+  const a hand-written class declares part of its workload specification, so a shared constants type
+  would remove the word length and the seed from both Workload columns. The classes are two separate
+  comparisons - the graph walk against its value representation, and the mutation queue against its
+  generated successors - rather than two copies of one harness. (w1)
+- 2026-12-04 — P2.7-W1h's new public types and internal members each get a companion test class
+  beside the type's own file (`HammingValuesTests`, `HammingValueGraphTests`, `HammingVerticesTests`,
+  `HammingSuccessorsTests`, `HammingMutationSuccessorsTests`, `HammingValueDistancesTests`), since
+  `check-test-coverage` attributes a member to a test in the same-named file and the four consumer
+  test classes could not cover them. The arm's agreement cases stay where the item names them, in
+  `HammingGraphTests`, `HammingTopologyTests`, `HammingDistancesTests` and `HammingSearchTests`;
+  their two `class-size` advisories are carried unwaived for the reason W1g recorded - they are
+  cluster advisories on test classes the arm extends, and no row is on a line the pass changed. (w1)
+- 2026-12-04 — P2.7-W1h's two benchmark classes are registered as process-dependent workloads D32
+  and D33 in `WorkloadFingerprintTests` and the ledger's D16-D31 block: their setups build the
+  reference `HammingGraph` (a HashMap-backed graph) and a `Set<string>`, exactly the cause the block
+  records for the existing Hamming problem benchmarks (D20/D29/D30 in the test's pre-audit
+  numbering), so the two-process fingerprint necessarily differs and the test's own registry is
+  where that is stated. The registry is the item's sanctioned place for a class that cannot be made
+  stable by the test, and removing an entry stays the proof of a fix; the ledger gains the matching
+  D32/D33 entries with their parameter sets, after the audit's renumbering left them free. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

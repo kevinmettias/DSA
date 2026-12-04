@@ -122,6 +122,56 @@ public sealed partial class HammingGraphTests
         });
     }
 
+    // The value representation answers the graph's own wiring on the same fixtures: the universe ranks
+    // exactly the graph's nodes, with the root appended when the values omit it, and a value's
+    // successors are its node's neighbours' values.
+    [Fact]
+    public void ValueRepresentation_RanksEveryGraphValueAndTheRoot()
+    {
+        var graph = HammingGraph.Build("hit", ["hot", "dot", "dog"]);
+        var vertices = new HammingVertices(HammingValues.Build(graph, ["hot", "dot", "dog"]));
+
+        var ranked = Enumerable.Range(0, vertices.Count)
+            .Select(vertices.VertexAt)
+            .OrderBy(value => value, StringComparer.Ordinal);
+
+        Assert.Equal(["dog", "dot", "hit", "hot"], ranked);
+    }
+
+    [Fact]
+    public void ValueRepresentation_KeepsARepeatedValueOneVertex()
+    {
+        var graph = HammingGraph.Build("aa", ["ab", "ab", "aa"]);
+
+        var vertices = new HammingVertices(HammingValues.Build(graph, ["ab", "ab", "aa"]));
+
+        Assert.Equal(2, vertices.Count);
+    }
+
+    [Fact]
+    public void ValueSuccessors_AreTheNodesOwnNeighbours()
+    {
+        var graph = HammingGraph.Build("hit", ["hot", "dot", "dog"]);
+        var found = graph.TryGetNode("hot", out var hot);
+        Assert.True(found);
+
+        var successors = SuccessorsOf(graph, ["hot", "dot", "dog"]);
+        var children = successors.Successors("hot");
+        var byValue = Enumerable.Range(0, children.Count)
+            .Select(children.Get)
+            .OrderBy(value => value, StringComparer.Ordinal);
+
+        Assert.Equal(hot.Neighbors.Count, children.Count);
+        Assert.Equal(["dot", "hit"], byValue);
+    }
+
+    private static HammingSuccessors SuccessorsOf(HammingGraph graph, string[] values)
+    {
+        var representation = HammingValues.Build(graph, values);
+
+        return new HammingSuccessors(HammingValueGraph.Build(graph, representation));
+    }
+
     private static void AssertBothValuesBecameNodes(HammingGraph graph)
     {
         var foundFirst = graph.TryGetNode("aa", out _);
