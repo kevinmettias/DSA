@@ -2276,7 +2276,7 @@ commits' ledger diff (verified: `git diff 58c4d792 -- IMPROVEMENT-WORKLIST.md` i
 test byte for byte (12,547 bytes, the blob's size), because the driver resets a worktree only at pass
 start. Each item is checked against its "Done when" lines in the code, tests and records at that tip.
 The audit reran, in Debug: `DSAExperimentation.Learning.Tests` (204 pass, the walk included, 14 s),
-the seven domain test classes in `Solutions.Tests` (12 pass), the `index` command (the regenerated
+the six domain test classes in `Solutions.Tests` (12 pass), the `index` command (the regenerated
 `relationships.tsv` is byte-identical to the committed file: 3,132,113 bytes, no line differs), and
 P1.7's mutation proof (below). It did not rerun
 the full gate, `Solutions.Tests` in full or the harness suite: the driver gates every landing in full,
