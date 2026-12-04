@@ -4149,16 +4149,15 @@ times — `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBen
 `SkewedTreeFoldBenchmarks`, `ReduceOrderBenchmarks`, `VisitGuardBenchmarks` and
 `ConnectedComponentsOrderBenchmarks` (P2.2-W1);
 `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
-`NumberOfWaysToArriveAtDestinationBenchmarks` (P2.5); `HeapSiftBenchmarks` (P2.6-W2);
-`HammingValueDistanceBenchmarks` with
+`NumberOfWaysToArriveAtDestinationBenchmarks` (P2.5); `HeapSiftBenchmarks` (P2.6-W2),
+`ArrayTreeWalkBenchmarks` (P2.6-W1a), `GridShortestPathBenchmarks` (P2.7-W1g, named when its arm
+form was committed on 2026-12-04), `HammingValueDistanceBenchmarks` with
 `HammingMutationSearchBenchmarks` (P2.7-W1h, named when its arms were built on 2026-12-04) and
 `StateSpaceWalkBenchmarks` (P2.7-W1i, named when its arm landed on 2026-12-04) and
 `RetrogradeAnalysisBenchmarks` (P2.7-W1b, timing `Solve` and `SolveByPredecessors` on a take-away
 game), added under `StrategySwaps`; every class P2.7-W1h to W1i, P2.7-W1b and P2.7-W1e to P2.7-W1f
 add or extend, named
 here by each pass when it builds the arms. P2.7-W1e's four arms extend the generated catalog classes
-`StateSpaceWalkBenchmarks` (P2.7-W1i, named when its arm landed on 2026-12-04), added under
-`StrategySwaps`. P2.7-W1e's four arms extend the generated catalog classes
 `MinimumObstacleRemovalToReachCornerCatalogBenchmarks`, `FindASafeWalkThroughAGridCatalogBenchmarks`,
 `FindTheSafestPathInAGridCatalogBenchmarks` and
 `MaximumNumberOfPointsFromGridQueriesCatalogBenchmarks`
@@ -6544,6 +6543,22 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   enumeration after `HeapSiftBenchmarks`, with their pass attributions, and delete the inserted
   `StateSpaceWalkBenchmarks` fragment so the W1e sentence stands once. No item boundary, part,
   verdict, hash or other class changes; docs-only, so no build, test or lint scope applies. (w1)
+- 2026-12-04 — Repair the phase-2 pending list's splice and the two classes it dropped. P2.7-M's
+  specification (`79554da1`) rewrote "Measurement pending (phase 2)" as one list, but its diff
+  deleted `ArrayTreeWalkBenchmarks` (P2.6-W1a) and `GridShortestPathBenchmarks` (P2.7-W1g) while its
+  own message and the decision above say no class was dropped, and it appended a duplicated
+  "P2.7-W1e's four arms extend the generated catalog classes `StateSpaceWalkBenchmarks` ..." sentence
+  to the paragraph. The two names are restored with the attributions the pre-rewrite paragraph
+  carried, and the spliced sentence is removed; `StateSpaceWalkBenchmarks` is still named once, in
+  the Hamming/state-space/retrograde sentence. The list names 37 classes again, as P2.7-M's
+  preamble says, and they partition exactly as its four parts state: M1a 9, M1b 7, M2a 11, M2b 10.
+  This is the pass's unit because every implementable item is claimed (the phase measurement by w4)
+  or waits on one (P2.7-W2 on that measurement; P2.5-W3 and P2.6-W1b on the owner; phase 3 on the
+  phase-2 audit), and the phase-2 measurement reads this list. Checked: both benchmark classes exist
+  under `DSAExperimentation.Benchmarks/StrategySwaps/`, P2.6-W1a and P2.7-W1g each require the
+  pending list to name their class, and every class the list names belongs to exactly one of the
+  four parts; docs-only, so the ledger is the only changed file and no build, test or lint scope
+  applies. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
