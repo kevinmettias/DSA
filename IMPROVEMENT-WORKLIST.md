@@ -2514,9 +2514,10 @@ on 2026-12-04 (the library-level consumers, then the predecessor consumers, then
 solutions), its W1c into W1d to W1f on 2026-12-04 (the unit-weight grid solutions, the
 cost-bearing ones, then the candidates that stay on the reference node with their reasons) and its
 W1a into W1g to W1i on 2026-12-04 (the grid search, then Hamming, then the state graphs), and
-P2.7's move is decided by measurement, so its arms are built in those seven arm passes
-and W2 selects after the phase's measurement pass; between them that pass measures the pending
-items and P2.7's arms. They start only after phase 1's audit is recorded and its findings reconciled
+its selection into W2a to W2d on 2026-12-04 (one per P2.7-M part); P2.7's move is decided by
+measurement, so its arms are built in those seven arm passes
+and W2's four parts select after their measurement parts; between them that pass measures the
+pending items and P2.7's arms. They start only after phase 1's audit is recorded and its findings reconciled
 with them;
 phase 1 finishing does not start phase 2.
 
@@ -2524,8 +2525,8 @@ An item that changes timed code adds its benchmark classes to "Measurement pendi
 end of this section; the phase's measurement pass measures them together, two passes and an A/A,
 before its audit (§21.5, §21.6): P2.7-M measures a class the phase retargeted against the commit
 before the phase, where its old body is, and a class whose arm the phase added at HEAD, where the
-arm's ratio to its class's baseline is the change. P2.7's W2 follows that pass and precedes the
-audit, so the arm it ships is the arm the pass measured.
+arm's ratio to its class's baseline is the change. P2.7's W2 parts follow their measurement parts
+and together precede the audit, so the arm each ships is the arm its part measured.
 
 - **P2.1 Take `Engines` out of the graph tree path — DONE (2026-12-03).**
   - Why: `DataStructures/Graph/Engines/Dags/Trees/` holds the tree structures and their topology
@@ -4116,43 +4117,186 @@ audit, so the arm it ships is the arm the pass measured.
     the same HEAD reproduces its own change for every judged row; every class in "Measurement
     pending (phase 2)" is named by exactly one sub-pass.
 
-- **P2.7-W2 The consumer selection — SPECIFIED (2026-12-03; P2.7's selection pass, after its seven
-  arm passes; runs after the phase's measurement, P2.7-M, which follows P2.7-W1g to P2.7-W1i,
-  P2.7-W1b and P2.7-W1d to P2.7-W1f).**
+- **P2.7-W2 The consumer selection — SPECIFIED (2026-12-03; split 2026-12-04 into P2.7-W2a to
+  P2.7-W2d, one per P2.7-M part; P2.7's selection, after its seven arm passes).** The item held
+  one selection over every candidate the phase's measurement times. P2.7-M was split on 2026-12-04
+  into four parts — M1a and M1b reading the phase base `514c86d5`, M2a and M2b measuring at HEAD —
+  so the selection runs as four passes, each after its own part: the parent closes when all four
+  are recorded, and the phase-2 audit follows. Splitting it also keeps the 21 candidates that need
+  no before side from waiting on the owner queue's before-checkout question, which holds only M1a
+  and M1b. Its why is unchanged:
   - Why: §21.5 requires evidence before a performance claim and the phase requires one measurement
     pass; the rows that pass produced are the only authority for which consumer moves. A consumer
     kept is a recorded result, not an oversight, and the reference-node path is kept by design.
+
+- **P2.7-W2a The engine retarget selection — SPECIFIED (2026-12-04; first of P2.7-W2's four
+  passes; runs after P2.7-M1a).** The nine classes P2.7-M1a times are the engine-level retargets
+  P2.2-W1 and P2.5 moved, read against the phase base `514c86d5`.
+  - Why: those nine rows are the only evidence for whether an engine's retargeted body beats the
+    body it replaced, and no selection may precede its own row.
   - Change:
-    - After the phase's measurement pass, move each candidate whose arm shows a strict gain — a
-      difference outside the A/A's observed variability in time or allocation, judged under
-      §21.5 — by making the measured arm the consumer's shipped path. Leave every other candidate
-      on its old contract and list it with the row that decided it.
-    - The measured code is what ships: W2 rewires call sites and removes the losing arm, not the
-      winning arm's body. A move that would remove a public overload, a strategy or a test is put in
-      "L12 owner queue" and the consumer stays until the owner decides.
-    - The commit lists every candidate as moved or kept with the row that decided it, so a consumer
-      kept on the old contract is a recorded result rather than an oversight.
-  - Territory: the shipped call sites of every moved consumer, the losing arms' removal, the tests
-    of every moved or kept consumer, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row
-    changes, this item.
+    - For each candidate P2.2-W1's and P2.5's items name in those nine classes, move the consumer
+      to the measured retargeted body where the row shows a strict gain — a difference outside
+      the A/A's observed variability in time or allocation, judged under §21.5 — and leave every
+      other candidate on its old contract, listing it with the row that kept it.
+    - The measured code is what ships: rewire the shipped call site and remove the losing arm,
+      never rewrite the winning arm's body.
+    - The commit lists every candidate in these nine classes as moved or kept with the row that
+      decided it, so a consumer kept on the old contract is a recorded result, not an oversight.
+  - Territory: the shipped call sites and losing arms of the consumers the nine classes time, the
+    tests of every moved or kept consumer, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a
+    row changes, this item.
   - Done when:
-    - every candidate has a moved or kept record citing its row;
-    - each moved consumer's existing tests pass with unchanged answers, and the shipped call site
+    - every candidate in `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`,
+      `BalancedTreeFoldBenchmarks`, `SkewedTreeFoldBenchmarks`, `ReduceOrderBenchmarks`,
+      `VisitGuardBenchmarks`, `ConnectedComponentsOrderBenchmarks`,
+      `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
+      `NumberOfWaysToArriveAtDestinationBenchmarks` has a moved or kept record citing its row;
+    - each moved consumer's existing tests pass with unchanged answers, and its shipped call site
       names the measured arm;
     - the reference-node witness and its consumer are untouched, the catalog is still 1,105, and
       every generated benchmark class still builds;
     - gate PASS; lint clean.
   - Must not:
-    - move a consumer whose row lies inside the A/A's variability, or on a design preference with no
-      row;
-    - change a problem's semantics or a recorded output, remove a strategy, a public type or a test
-      (all owner-queue), or touch the P2.4/P2.5 contracts' members;
-    - move the reference-node witness or its consumer, or move `BreadthFirstDistances` off the old
-      contract wholesale: each candidate is its own move;
-    - measure anything outside the phase's measurement pass, or claim a cost a row did not measure.
-  - Proof: the commit quotes, for every kept consumer, the row that kept it, and for every moved
+    - move a consumer whose row lies inside the A/A's variability, or on a design preference with
+      no row, or move `BreadthFirstDistances` off the old contract wholesale — each candidate is
+      its own move;
+    - put a move that would remove a public overload, a strategy or a test anywhere but "L12 owner
+      queue", and keep the consumer until the owner decides;
+    - change a problem's semantics or a recorded output, or touch the P2.4/P2.5 contracts' members;
+    - measure anything outside P2.7-M, or claim a cost a row did not measure.
+  - Proof: the commit quotes, for every kept consumer, the row that kept it and, for every moved
     one, the row that moved it; revert a moved call site to the old arm and the shipped code is no
     longer the measured arm, which the commit's table must catch.
+
+- **P2.7-W2b The algorithm retarget selection — SPECIFIED (2026-12-04; second of P2.7-W2's four
+  passes; runs after P2.7-M1b).** The seven classes P2.7-M1b times are the algorithm retargets
+  P2.4-W2 and P2.4-W3 moved, read against the phase base `514c86d5`.
+  - Why: as W2a's, for the algorithm bodies rather than the engines: their old bodies exist only
+    at the phase base, so only M1b's rows can decide whether a consumer moves.
+  - Change:
+    - For each candidate P2.4-W2's and P2.4-W3's items name in those seven classes, move the
+      consumer to the measured retargeted body where the row shows a strict gain under §21.5's
+      judgment, and leave every other candidate on its old contract, listing it with the row that
+      kept it.
+    - The measured code is what ships: rewire the shipped call site and remove the losing arm,
+      never rewrite the winning arm's body.
+    - The commit lists every candidate in these seven classes as moved or kept with the row that
+      decided it.
+  - Territory: the shipped call sites and losing arms of the consumers the seven classes time, the
+    tests of every moved or kept consumer, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a
+    row changes, this item.
+  - Done when:
+    - every candidate in `ShortestPathHeuristicBenchmarks`, `ShortestPathAlgorithmBenchmarks`,
+      `MinCostToConnectAllPointsBenchmarks`, `MinimizeMaximumComponentCostBenchmarks`,
+      `LongestCycleInAGraphBenchmarks`, `MaximumEmployeesToBeInvitedToAMeetingBenchmarks` and
+      `CriticalConnectionsInANetworkBenchmarks` has a moved or kept record citing its row;
+    - each moved consumer's existing tests pass with unchanged answers, and its shipped call site
+      names the measured arm;
+    - the reference-node witness and its consumer are untouched, the catalog is still 1,105, and
+      every generated benchmark class still builds;
+    - gate PASS; lint clean.
+  - Must not:
+    - move a consumer whose row lies inside the A/A's variability, or on a design preference with
+      no row;
+    - put a move that would remove a public overload, a strategy or a test anywhere but "L12 owner
+      queue", and keep the consumer until the owner decides;
+    - change a problem's semantics or a recorded output, or touch the P2.4/P2.5 contracts' members;
+    - measure anything outside P2.7-M, or claim a cost a row did not measure.
+  - Proof: the commit quotes, for every kept consumer, the row that kept it and, for every moved
+    one, the row that moved it; revert a moved call site to the old arm and the shipped code is no
+    longer the measured arm, which the commit's table must catch.
+
+- **P2.7-W2c The library-arm selection — SPECIFIED (2026-12-04; third of P2.7-W2's four passes;
+  runs after P2.7-M2a).** The eleven classes P2.7-M2a times carry the added library arms P2.6-W1a,
+  P2.6-W2, P2.7-W1g, P2.7-W1h, P2.7-W1i and P2.7-W1b added; the class's baseline arm is the
+  reference path.
+  - Why: an added arm's gain is a ratio inside one class run, which M2a measures without a phase
+    base; the selection must read that ratio rather than wait for a part that cannot see the arm.
+  - Change:
+    - For each added arm in those eleven classes, move the consumer to it where its ratio to the
+      class's baseline shows a strict gain under §21.5's judgment, with allocated bytes not
+      growing, and leave every other candidate on its old contract, listing it with the ratio
+      that kept it.
+    - The measured code is what ships: rewire the shipped call site and remove the losing arm,
+      never rewrite the winning arm's body.
+    - The commit lists every candidate in these eleven classes as moved or kept with the row that
+      decided it.
+  - Territory: the shipped call sites and losing arms of the consumers the eleven classes time, the
+    tests of every moved or kept consumer, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a
+    row changes, this item.
+  - Done when:
+    - every candidate in `HeapSiftBenchmarks`, `ArrayTreeWalkBenchmarks`,
+      `GridShortestPathBenchmarks`, `HammingValueDistanceBenchmarks`,
+      `HammingMutationSearchBenchmarks`, `StateSpaceWalkBenchmarks`,
+      `RetrogradeAnalysisBenchmarks`, `CountVisitedNodesInADirectedGraphBenchmarks`,
+      `CountVisitedNodesInADirectedGraphCatalogBenchmarks`,
+      `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` and
+      `MinimumWeightedSubgraphWithTheRequiredPathsCatalogBenchmarks` has a moved or kept record
+      citing its row;
+    - each moved consumer's existing tests pass with unchanged answers, and its shipped call site
+      names the measured arm;
+    - the reference-node witness and its consumer are untouched, the catalog is still 1,105, and
+      every generated benchmark class still builds;
+    - gate PASS; lint clean.
+  - Must not:
+    - move a consumer whose row lies inside the A/A's variability, or on a design preference with
+      no row;
+    - put a move that would remove a public overload, a strategy or a test anywhere but "L12 owner
+      queue", and keep the consumer until the owner decides;
+    - move the reference-node witness or its consumer — P2.7-W1f records the candidates that stay
+      on it — or change a problem's semantics or a recorded output;
+    - measure anything outside P2.7-M, or claim a cost a row did not measure.
+  - Proof: the commit quotes, for every kept consumer, the ratio that kept it and, for every moved
+    one, the ratio that moved it; revert a moved call site to the old arm and the shipped code is
+    no longer the measured arm, which the commit's table must catch.
+
+- **P2.7-W2d The solution-arm selection — SPECIFIED (2026-12-04; fourth of P2.7-W2's four passes;
+  runs after P2.7-M2b).** The ten generated classes P2.7-M2b times enrol the solution strategies
+  P2.7-W1d and P2.7-W1e added; the generated class's baseline arm is the reference path.
+  - Why: the solution arms' gain is likewise a ratio inside one class run; and P2.7-W1f's eight
+    dropped candidates have no row at all, so this pass is where they are recorded as kept with
+    that reason rather than left silently unselected.
+  - Change:
+    - For each added strategy in those ten classes, move the solution's shipped path to it where
+      its ratio to the class's baseline shows a strict gain under §21.5's judgment, with allocated
+      bytes not growing, and leave every other strategy on the old path, listing the candidate with
+      the ratio that kept it.
+    - List P2.7-W1f's eight candidates as kept, not measured, quoting W1f's recorded reason for
+      each, so no consumer the phase considered is silently skipped.
+    - The measured code is what ships: rewire the shipped call site and remove the losing arm,
+      never rewrite the winning arm's body.
+    - The commit lists every candidate in these ten classes and the eight W1f drops as moved or
+      kept with what decided it.
+  - Territory: the shipped paths and losing arms of the ten classes' solutions, the tests of every
+    moved or kept solution, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row changes, this
+    item.
+  - Done when:
+    - every candidate in `NumberOfIslandsCatalogBenchmarks`, `SurroundedRegionsCatalogBenchmarks`,
+      `CountIslandsWithTotalValueDivisibleByKCatalogBenchmarks`,
+      `MatrixCellsInDistanceOrderCatalogBenchmarks`,
+      `LastDayWhereYouCanStillCrossCatalogBenchmarks`,
+      `MaximumNumberOfMovesToKillAllPawnsCatalogBenchmarks`,
+      `MinimumObstacleRemovalToReachCornerCatalogBenchmarks`,
+      `FindASafeWalkThroughAGridCatalogBenchmarks`, `FindTheSafestPathInAGridCatalogBenchmarks` and
+      `MaximumNumberOfPointsFromGridQueriesCatalogBenchmarks` has a moved or kept record citing its
+      row, and the eight W1f candidates have a kept record quoting W1f's reason;
+    - each moved solution's existing tests pass with unchanged answers, and its shipped path names
+      the measured strategy;
+    - the reference-node witness and its consumer are untouched, the catalog is still 1,105, and
+      every generated benchmark class still builds;
+    - gate PASS; lint clean.
+  - Must not:
+    - move a consumer whose row lies inside the A/A's variability, or on a design preference with
+      no row;
+    - put a move that would remove a public overload, a strategy or a test anywhere but "L12 owner
+      queue", and keep the consumer until the owner decides;
+    - change a problem's semantics or a recorded output;
+    - measure anything outside P2.7-M, or claim a cost a row did not measure.
+  - Proof: the commit quotes, for every kept consumer, the ratio that kept it and, for every moved
+    one, the ratio that moved it; each of the eight W1f drops carries W1f's reason; revert a moved
+    call site to the old arm and the shipped code is no longer the measured arm, which the commit's
+    table must catch.
 
 Measurement pending (phase 2): the seven engine-level `StrategySwaps` classes P2.2-W1's retarget
 times — `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBenchmarks`,
@@ -4640,10 +4784,10 @@ recommendation. The loop works on other items meanwhile.
   session's permission layer refused both `git worktree add --detach` and `git archive` (tried on
   2026-12-04 by w4), so no measurement part can materialize the before side. Why: the retargets'
   old bodies exist only at that commit, so without the before checkout their rows — the evidence
-  P2.7-W2 moves or keeps those sixteen classes' consumers on, and a prerequisite of the phase-2
-  audit — cannot be measured, and M2a/M2b alone leave them unjudged. Options: (a) grant worker
-  sessions `git worktree add --detach` under `F:/build/loop/scratch` (recommended: it adds only
-  metadata to the shared `.git` and a checkout the pass removes, and keeps no copy of the
+  P2.7-W2a and P2.7-W2b move or keep those sixteen classes' consumers on, and a prerequisite of the
+  phase-2 audit — cannot be measured, and M2a/M2b alone leave them unjudged. Options: (a) grant
+  worker sessions `git worktree add --detach` under `F:/build/loop/scratch` (recommended: it adds
+  only metadata to the shared `.git` and a checkout the pass removes, and keeps no copy of the
   repository); (b) have the driver create and keep one before worktree at `514c86d5` under
   `F:/build/loop/before/phase-2`, built or buildable, for the two parts to read; (c) run M1a and
   M1b in the main checkout, with the owner creating the before worktree there. Recommendation:
@@ -6735,6 +6879,26 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   line anchors in `FindWinnerOnATicTacToeGameSolution.cs`, the file's only `Grid`/`GridNode`
   mention, and the identifier counts by project; docs-only, so the ledger is the only changed file
   and no build, test or lint scope applies. (w2)
+- 2026-12-04 — P2.7-W2 is split into P2.7-W2a to P2.7-W2d, one per P2.7-M part: W2a after M1a
+  (the nine engine-retarget classes), W2b after M1b (the seven algorithm-retarget classes), W2c
+  after M2a (the eleven added library-arm classes) and W2d after M2b (the ten added solution-arm
+  classes, where P2.7-W1f's eight drops are also recorded as kept with W1f's reason). The item's
+  single selection over 37 candidates no longer matches the measurement it follows: P2.7-M is four
+  parts, two of which (M1a and M1b) wait on the owner queue's before-checkout question while M2a
+  and M2b measure at HEAD, so as written no selection could run before the owner decides, even for
+  the 21 candidates whose rows need no before side; and one pass holding four parts' selection —
+  37 verdicts, the shipped call sites and losing arms of every moved consumer, their tests and
+  §13.7's rows — is larger than this phase's passes. Each sub-pass keeps the parent's why, change
+  rule, territory, must-nots and proof for its own classes, and the parent closes when all four are
+  recorded; no requirement is added or dropped, the reference-node witness stays untouched, and
+  the candidate-to-class partition is the measurement's own 9/7/11/10. The phase-2 preamble's two
+  W2 sentences and the owner queue's before-checkout reference now name the sub-passes. This is the
+  pass's unit because every implementable item is claimed or blocked — the measurement by w4,
+  P2.5-W3 and P2.6-W1b on the owner, phase 3 on the phase-2 audit — and W2's own sequencing cannot
+  be implemented as written. Checked: every one of the 37 pending classes appears in exactly one
+  sub-pass's done-when, the 9/7/11/10 partition is unchanged, and `grep -n "P2.7-W2"` names the
+  parent, the four sub-passes and only historical or phase-wide references; docs-only, so the
+  ledger is the only changed file and no build, test or lint scope applies. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
