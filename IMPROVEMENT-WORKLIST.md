@@ -1807,7 +1807,8 @@ the graph, DAG and tree folds, and grow family by family afterwards.
   blind practice lists with their keys, and the progress summary; three families carry a
   `FamilyDefinition` with its authored prose; `Practice/log.tsv` is added with its header row only.
   The family-definition, blind-entry, key-order and progress-summarizer tests hold the rules, and the
-  freshness test covers every study page but `progress.md`.
+  freshness test covers every study page but `progress.md`. Re-verified at HEAD on 2026-12-03:
+  `DSAExperimentation.Learning.Tests` builds and passes 198 of 198.
   - Why: the concept index answers "what serves this problem" only for a reader who already knows
     which concept to look up. §21.7's study views turn the index outward: a concept-first path
     orders a family's concepts for study, a blind list withholds every label so recognition is
