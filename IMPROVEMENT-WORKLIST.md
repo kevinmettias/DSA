@@ -3313,12 +3313,12 @@ and together precede the audit, so the arm each ships is the arm its part measur
 - **P2.6 Array-and-index tree witnesses — DONE (2026-12-04; split 2026-12-04 into P2.6-W1 and
   P2.6-W2, and its W1 into P2.6-W1a and P2.6-W1b; ran after P2.5-W2).** The item held three
   passes of the size this phase has used: the children view and the five array-and-index witnesses
-  with their universes and evidence (W1a, DONE as `202b5090`), the heap array's slot view in D35's
-  settled shape (W1b, SPECIFIED 2026-12-04), and the heap derived on the general walk, with its
+  with their universes and evidence (W1a, DONE as `202b5090`), the heap array's slot view in the
+  shape D35 settles (W1b, DONE as `69d3473b`), and the heap derived on the general walk, with its
   randomized agreement, its specialization record and its A/B arm (W2, DONE as `b8c5a3e6`). W1a ran
-  after P2.5-W2; W2 ran after W1a, whose heap successor witness it walks over; W1b builds in D35's
-  settled shape and gates nothing, so it is the item's only open part: the parent closes with W1b
-  named, and W1b stays in the order as its own item. Its why is unchanged:
+  after P2.5-W2; W2 ran after W1a, whose heap successor witness it walks over; W1b waited on D35 and
+  gated nothing, so it stayed in the order as its own item and its three passes are now complete. Its
+  why is unchanged:
   - Why: §13.7 answers that `SegmentTree`, `FenwickTree`, `RangeFenwickTree` and `Heap` are array +
     index-arithmetic representations whose node is an index into their own storage, so none can
     carry a `TChildren` witness while the engines require `TNode : class`. P2.2 gave a topology a
@@ -3404,11 +3404,25 @@ and together precede the audit, so the arm each ships is the arm its part measur
     bijection test must fail; make `FenwickQueryTreeSuccessors` treat a step landing at `0` as a
     child and the walk-agreement test must fail, since the walk then leaves the `1..n` vertex set.
 
-- **P2.6-W1b The heap array's slot view in D35's shape — DONE (2026-12-04; second of
-  P2.6's three passes; D35 settled as presence beside the read).** `HeapArraySlots` implements
-  `IChildSlots<int>` over `HeapArray<Element>` with `HasChildIn` answering presence; read contract
-  only, as D35 permits. The mutation proof held: reporting a child for every slot failed the leaf
-  and bridge tests.
+- **P2.6-W1b The heap array's slot view in D35's shape — DONE (2026-12-04; second of P2.6's
+  three passes; ran after P2.6-W1a and, as D35 settled, after P2.6-W2 had landed; it gated
+  nothing, so P2.7's arm passes ran without it and the phase's measurement runs without it).**
+  `HeapArraySlots<Element>` in
+  `DataStructures/Graph/Dags/Trees/Arrays/` is the read-only `IChildSlots<int>` over
+  `HeapArray<Element>`: constructed from the storage and the node's position, slot 0 the
+  `2i + 1` position and slot 1 the `2i + 2` position, present while that position is below
+  `Count`, with presence stated by `HasChildIn` beside the value; an absent slot answers its
+  arithmetic position, which is past `Count` and so is never read. It implements the read contract
+  alone, as D35's option (a) records — an implicit array tree's slots are arithmetic and cannot be
+  emptied, so `IMutableChildSlots`' second implementation waits for a structure whose slots can be
+  cleared. `HeapArraySlotsTests` holds the slot law: the root's two children in slot order, a
+  left-only node's child at slot 0, a leaf reporting no child and no phantom child through
+  `ChildSlotsChildren`, a branch compacting slot 0 before slot 1, and a slot outside the two
+  throwing; ARCHITECTURE §13.7 names the mechanism beside the five successor witnesses. The proof
+  reproduced: answering the boundary position as present (`<= Count`) failed
+  `HasChildIn_ALeaf_ReportsNoChild` and `ChildIn_ALeftOnlyNode_KeepsItsChildInSlotZero`, and the
+  file was restored byte-identically. No benchmark class is added: the view reads only `Count`, so
+  it is not timed code, and its walk is `ArrayTreeWalkBenchmarks`', already pending.
   - Why: P2.4's decision names a second implementation of its child-slot contract, the heap array's
     slots, and P2.6-W1a's evidence is incomplete without it. D35 records that
     `IChildSlots<TVertex>` promises a missing child as null while `TVertex?` for a dense `int`
@@ -7488,6 +7502,17 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `git log -1 b8c5a3e6`, `HeapByTopology.cs`, `HeapArray.cs`, `HeapArraySuccessors.cs`,
   `HeapArrayVertices.cs`, `ParentArraySuccessors.cs`, `BinaryTreeNode.cs` and `RootedTreeNode.cs`;
   docs-only, so the ledger is the only changed file and no build, test or lint scope applies. (w5)
+- 2026-12-04 — `HeapArraySlots<Element>` carries the node's position beside the storage, as
+  `BinaryTreeSlots` carries the node it views, because P2.4's contract states one binary node's two
+  slots rather than a whole relation. An absent slot answers its arithmetic child position — past
+  `Count`, so no vertex of that storage — rather than a sentinel such as `-1`: the position needs
+  no literal, and a caller that reads it past `HasChildIn` fails loudly at the storage instead of
+  silently landing on slot 0, which is always a vertex. (w5)
+- 2026-12-04 — Adding a witness such as `HeapArraySlots<Element>` regenerates
+  `DSAExperimentation.Learning/Generated/relationships.tsv` with the Learning program's `index`
+  command (P2.2-W1's precedent): the type adds one `implements` row for `IChildSlots<int>`, and
+  the freshness test `GeneratedIndexTests.GeneratedIndex_MatchesTheCode` fails without it. The
+  committed derived file is part of any item that adds such a row, and it is never hand-edited. (w5)
 - 2026-12-04 — P2.7-W1f's drop record's log check is corrected. The entry recording its three
   re-read citations (`27ad2f68`) says `git log 50310264..HEAD` "touches only
   `IMPROVEMENT-WORKLIST.md`, so no cited solution line has moved since the drop pass", and

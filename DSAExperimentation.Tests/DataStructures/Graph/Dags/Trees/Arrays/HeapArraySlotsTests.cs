@@ -1,77 +1,92 @@
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.DataStructures.Graph.Dags.Trees.Arrays;
 using DSAExperimentation.DataStructures.Heap;
 
 namespace DSAExperimentation.Tests.DataStructures.Graph.Dags.Trees.Arrays;
 
-// The heap array's slot view in D35's shape: presence beside the read, children 2i+1 then 2i+2 below
-// Count, a leaf reporting none - including through the compacting bridge over a dense value vertex,
-// which is the case the old null-only contract could not state.
+// The heap array's slot view held to P2.4's slot law in D35's shape: slot 0 is the 2i + 1 position
+// and slot 1 the 2i + 2 position, presence is HasChildIn beside an int that has no null, and the
+// compacting bridge reports a leaf with no phantom children.
 public sealed partial class HeapArraySlotsTests
 {
+    private const int SlotCount = 7;
+
     [Fact]
-    public void HasChildIn_AnInteriorSlot_HasBothChildren()
+    public void ChildIn_SlotZero_IsTheLeftArrayChild()
     {
-        var slots = SlotsOf(7, 0);
+        var slots = new HeapArraySlots<int>(Storage(SlotCount), 0);
 
         Assert.True(slots.HasChildIn(0));
-        Assert.True(slots.HasChildIn(1));
+        Assert.Equal(1, slots.ChildIn(0));
     }
 
     [Fact]
-    public void HasChildIn_TheLastSlot_HasNoChildren()
+    public void ChildIn_SlotOne_IsTheRightArrayChild()
     {
-        var slots = SlotsOf(7, 6);
+        var slots = new HeapArraySlots<int>(Storage(SlotCount), 0);
+
+        Assert.True(slots.HasChildIn(1));
+        Assert.Equal(2, slots.ChildIn(1));
+    }
+
+    [Fact]
+    public void ChildIn_ALeftOnlyNode_KeepsItsChildInSlotZero()
+    {
+        var slots = new HeapArraySlots<int>(Storage(SlotCount - 1), 2);
+
+        Assert.True(slots.HasChildIn(0));
+        Assert.Equal(5, slots.ChildIn(0));
+        Assert.False(slots.HasChildIn(1));
+    }
+
+    [Fact]
+    public void HasChildIn_ALeaf_ReportsNoChild()
+    {
+        var slots = new HeapArraySlots<int>(Storage(SlotCount), 3);
 
         Assert.False(slots.HasChildIn(0));
         Assert.False(slots.HasChildIn(1));
     }
 
     [Fact]
-    public void HasChildIn_ASlotWithOnlyALeftChild_HasSlotZeroOnly()
+    public void ChildSlotsChildren_ALeaf_HasNoChildren()
     {
-        var slots = SlotsOf(6, 2);
+        var children = new ChildSlotsChildren<int, HeapArraySlots<int>>(
+            new HeapArraySlots<int>(Storage(SlotCount), 6));
 
-        Assert.True(slots.HasChildIn(0));
-        Assert.False(slots.HasChildIn(1));
+        Assert.Equal(0, children.Count);
     }
 
     [Fact]
-    public void ChildIn_EachSlot_IsTheArraysOwnChildIndex()
+    public void ChildSlotsChildren_ABranch_CompactsItsSlotsInOrder()
     {
-        var slots = SlotsOf(7, 1);
+        var children = new ChildSlotsChildren<int, HeapArraySlots<int>>(
+            new HeapArraySlots<int>(Storage(SlotCount), 2));
 
-        Assert.Equal(3, slots.ChildIn(0));
-        Assert.Equal(4, slots.ChildIn(1));
-    }
-
-    [Fact]
-    public void Count_ThroughTheBridge_ALeafReportsNoChild() =>
-        Assert.Equal(0, new ChildSlotsChildren<int, HeapArraySlots<int>>(SlotsOf(7, 6)).Count);
-
-    [Fact]
-    public void Get_ThroughTheBridge_AnInteriorSlotGivesItsChildrenInOrder()
-    {
-        var children = new ChildSlotsChildren<int, HeapArraySlots<int>>(SlotsOf(7, 2));
-
+        Assert.Equal(2, children.Count);
         Assert.Equal(5, children.Get(0));
         Assert.Equal(6, children.Get(1));
     }
 
     [Fact]
     public void ChildIn_ASlotOutsideTheTwo_Throws() =>
-        Assert.Throws<ArgumentOutOfRangeException>(() => SlotsOf(7, 0).ChildIn(2));
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => new HeapArraySlots<int>(Storage(SlotCount), 0).ChildIn(2));
 
-    private static HeapArraySlots<int> SlotsOf(int count, int index)
+    [Fact]
+    public void HasChildIn_ASlotOutsideTheTwo_Throws() =>
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => new HeapArraySlots<int>(Storage(SlotCount), 0).HasChildIn(2));
+
+    private static HeapArray<int> Storage(int count)
     {
         var storage = new HeapArray<int>();
 
-        for (var value = 0; value < count; value++)
+        for (var slot = 0; slot < count; slot++)
         {
-            storage.Add(value);
+            storage.Add(slot);
         }
 
-        return new HeapArraySlots<int>(storage, index);
+        return storage;
     }
 }
