@@ -3114,10 +3114,10 @@ audit, so the arm it ships is the arm the pass measured.
   records, not a construction rule.
   - Why: the two tier contracts state their promises but nothing checks one over a whole topology:
     the tier is a declared marker whose witnesses agree by inspection, and §21.5 requires a law to
-    be checked rather than assumed from agreement. Two witnesses rest on a construction path no test
+    be checked rather than assumed from agreement. One witness rests on a construction path no test
     holds: `RootedTreeTopology` rests on `ParentArrayTree.Build`, which links a cyclic or multi-root
     array without checking, so its unique-ancestry promise is an assumption about its input rather
-    than a rule of construction. Two more rest on no construction path at all: `BinaryTreeTopology`'s
+    than a rule of construction. Another rests on no construction path at all: `BinaryTreeTopology`'s
     node is public and settable, so its promise is a documented caller precondition that only a suite
     can hold the library's own builder to. This pass states the laws and holds every library witness
     to them, so the tier means something before W2 freezes the two solution witnesses on it; making
@@ -3299,6 +3299,7 @@ audit, so the arm it ships is the arm the pass measured.
     arena and a parent array are the five witnesses. Re-deriving one hand-written recursion on the
     general engines proves the identity is not merely declarable, and the cheapest is the heap
     array's sift.
+
 - **P2.6-W1a The five array-and-index witnesses — DONE (2026-12-04; first of P2.6's three
   passes; ran after P2.5-W2).**
   - Why: the five identities are declarable today but no view states them, so no engine can walk an
@@ -6395,7 +6396,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `HammingValues`, `HammingValueGraph`, `HammingVertices`, `HammingSuccessors`,
   `HammingMutationSuccessors` and `HammingValueDistances` and W1i's `StateChildren`,
   `StateSpaceSuccessors` and `StateSpaceVertices` exist; W1f's eight drops are recorded; the
-  pending list names every class the arms add or extend; `[LeetCodeQuestion` still counts 1,105; and
+  pending list names every class the arms add or extend; `[LeetCodeQuestion]` still counts 1,105; and
   the 80 arm-related solution tests and the 164 library, Hamming, state and grid tests pass. No
   consumer moved, which is W2's work after the phase's measurement pass. Closing the parent now is
   this pass's unit because every implementation item of phase 2 is DONE or waits on the owner
@@ -6585,6 +6586,29 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   came from `635b8095` and `4b3e54a1`, each citing the same seven hashes, and the surviving text
   keeps every fact once; docs-only, so the ledger is the only changed file and no build, test or
   lint scope applies. (w1)
+- 2026-12-04 — Three small records defects in the phase-2 section are corrected, found by reading
+  P2.1 to P2.7-M in full rather than by a landing conflict. P2.5-W1's Why counted four witnesses
+  where its own Change and per-witness rows identify two: "Two witnesses rest on a construction path
+  no test holds" named only `RootedTreeTopology`, and "Two more rest on no construction path at all"
+  named only `BinaryTreeTopology` (the trie witnesses are kept by construction and tested, as the
+  same item states), so each numeral becomes the one witness it introduces. The P2.6-W1a heading
+  lacked the blank line that precedes every other item heading in the section, and P2.7-W1's closing
+  decision had lost the closing bracket of `[LeetCodeQuestion]`. No item boundary, status,
+  done-when, finding, hash, class name or pending entry changes. The phase-2 pending list's one
+  dangling clause ("every class P2.7-W1h to W1i, P2.7-W1b and P2.7-W1e to P2.7-W1f add or extend")
+  is left to w3, which holds `records-p2.7-m-pending-list`; it is the only defect the scan found in
+  that paragraph, whose 37 class names partition exactly 9/7/11/10 across P2.7-M's four parts and
+  whose hand-written classes all have files under `DSAExperimentation.Benchmarks`. The three
+  decisions recording P2.7-W1's closure and the two recording the D16-to-D35 renumber are kept:
+  each records a separate pass's own checks, and the phase-1 double audit set the precedent of
+  keeping both records and naming the second rather than deleting one. This is the pass's unit
+  because every implementable item is claimed or blocked — the phase measurement by w4, P2.7-W2 on
+  it, P2.5-W3 and P2.6-W1b on the owner, phase 3 on the phase-2 audit — and a DONE item whose Why
+  contradicts its own Change is a records defect the phase-2 audit would read as a gap. Checked:
+  the numerals against the Change's four configured witnesses (two kept by construction; the other
+  two are the ones the Why names); the blank line before every heading in 2498-4185; and
+  `[LeetCodeQuestion]` as written at the earlier checks in these decisions. Docs-only, so the ledger
+  is the only changed file and no build, test or lint scope applies. (w5)
 
 - 2026-12-04 — The phase-2 pending list is repaired where `79554da1` rewrote it. That commit's
   decision says every class the earlier paragraph named is kept once, but its landed hunk removed
