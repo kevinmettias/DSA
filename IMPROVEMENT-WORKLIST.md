@@ -5832,16 +5832,6 @@ recommendation. The loop works on other items meanwhile.
   owner's continuous operation actually spends, and the one the harness already thresholds at
   three hours — so every sub-pass is well inside it and the parts run as planned (recommended:
   the 2026-12-03 ruling that benchmarks come at each phase's end already authorizes the measurement, and a part's
-  M1a-1's one class (about 14 m, recorded) and M2a-1's, M2a-2's and M2a-3's two classes each
-  (`HeapSiftBenchmarks` with `ArrayTreeWalkBenchmarks`, `GridShortestPathBenchmarks` with
-  `HammingValueDistanceBenchmarks`, and `HammingMutationSearchBenchmarks` with
-  `StateSpaceWalkBenchmarks`), each a recorded two-pass sub-pass, so three of M2a's six sub-passes
-  are done and the stale lock no longer blocks a pass; by the item's own per-sub-pass figures those
-  runs come to about 1 h 08 m, and the attempts the stale lock stopped produced no row and are
-  recorded above. Options: (a) the one-hour rule counts one pass's work — the unit the owner's
-  continuous operation actually spends, and the one the harness already thresholds at three hours —
-  so every sub-pass is well inside it and the parts run as planned (recommended: the 2026-12-03
-  ruling that benchmarks come at each phase's end already authorizes the measurement, and a part's
   total is bookkeeping over sub-passes); (b) it counts a part, so M1a, M1b, M2a and M2b each need the
   owner's sign-off — the split already keeps every single sub-pass under an hour, so the loop can
   keep recording rows and pause before a part's total crosses it; (c) it counts P2.7-M as one item,
@@ -8786,6 +8776,28 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `4c762ed9` over `HammingMutationSearchBenchmarks` and `StateSpaceWalkBenchmarks`), the M2a-1 and
   M2a-2 records beside it, `git show -s --format=%ci 02ef9a8e 72b3aba2`, and
   `git show 72b3aba2 -- IMPROVEMENT-WORKLIST.md` for the spliced insert; docs-only, so the ledger
+  is the only changed file and no build, test or lint scope applies. (w2)
+
+- 2026-12-04 — The owner queue's measurement-time entry read its tally and its Options list twice,
+  and the decision entry above that claimed the duplication gone is corrected here. `214a480a`
+  (w2, authored 12:23:13) was written against the entry as `72b3aba2` left it; `48f4ed6e` (w5,
+  authored 12:23:25) landed first and had already replaced the whole "What has run" sentence with
+  M1a-1 and M2a-1 to M2a-3 at "about 68 m" and left one Options list. `214a480a` then inserted its
+  own tally ("about 1 h 08 m", the same 68 m) and a second "Options: (a) ..." clause after the
+  first one's "and a part's", so at HEAD the entry named three of M2a's six sub-passes twice with
+  one 68 m figure in each form, carried two Options lists, and its decision entry's "the
+  duplicated clause is gone" was false. This pass removes the inserted lines (`IMPROVEMENT-WORKLIST.md`
+  lines 5835 to 5844 at `214a480a`), so the entry reads as `48f4ed6e` left it: three of M2a's six
+  sub-passes, about 68 m, one Options list and one recommendation; the previous decision entry
+  stays as the record of what that pass attempted. The tally's content is unchanged — M2a-4's
+  record has not landed — and no item, status, requirement, candidate or pending entry changes.
+  This is the pass's unit because every implementable item is claimed or waits: `measure-phase-2`
+  (w4) and its M2a part (three of six sub-passes recorded), `p2.8c` (w1), `p2.9` (w3), P2.7-W2a to
+  W2d wait on the measurement's parts, P2.8a and P2.8b wait on the owner queue, and phase 3 waits
+  on the phase-2 audit. It claims `records-phase2-splice-repair`. Checked:
+  `git show 48f4ed6e:IMPROVEMENT-WORKLIST.md` against the same entry at HEAD, `git show 214a480a
+  -- IMPROVEMENT-WORKLIST.md` (the inserted fragment), and `git diff 48f4ed6e -- IMPROVEMENT-WORKLIST.md`,
+  which now shows only the decision entry `214a480a` added (and this one); docs-only, so the ledger
   is the only changed file and no build, test or lint scope applies. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
