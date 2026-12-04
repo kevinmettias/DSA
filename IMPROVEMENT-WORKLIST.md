@@ -4022,16 +4022,21 @@ audit, so the arm it ships is the arm the pass measured.
     impossible.
 
 - **P2.7-M The phase-2 measurement — SPECIFIED (2026-12-04; the phase's measurement pass, split on
-  2026-12-04 into four measurement passes in two methods; runs after the seven arm passes and
-  before P2.7-W2 and the phase-2 audit; each part claims `measure-phase-2`).** The preamble's one
-  pass times 37 classes three ways — two A/B passes and an A/A — and a measured class-run here
-  averages 2 m 16 s (four class-runs of `FoldTierBenchmarks` and `BalancedTreeFoldBenchmarks` in
-  9 m 03 s, 2026-12-04), so 37 classes on two sides are about 2 h 48 m and the two passes and the
-  A/A about 8 h, far past the loop's three-hour cap for one pass. The
+  2026-12-04 into four parts in two methods, and M2a and M2b each into sub-passes of at most two
+  classes; runs after the seven arm passes and before P2.7-W2 and the phase-2 audit; each pass
+  claims `measure-phase-2`).** The preamble's one pass times 37 classes three ways — two A/B
+  passes and an A/A — and a measured class-run here averages 2 m 16 s (four class-runs of
+  `FoldTierBenchmarks` and `BalancedTreeFoldBenchmarks` in 9 m 03 s, 2026-12-04), so 37 classes on
+  two sides are about 2 h 48 m and the two passes and the A/A about 8 h, far past the loop's
+  three-hour cap for one pass. The
   classes also split by what an A/B can judge: 16 carry only arms that predate the phase, where the
   phase base `514c86d5` holds the old body a change can be read against; 21 carry arms the phase
   added, which no phase-base side has, so that their gain is a ratio inside one class run rather
-  than a change between sides.
+  than a change between sides. The pass window is shorter than the three-hour cap: w4's 2026-12-04
+  attempt was ended mid-class after 26 minutes (its `RetrogradeAnalysisBenchmarks` before-side log
+  stops without a summary table), and its twelve finished logs put a class side at 80-152 s, so
+  M2a's eleven classes are about 40 minutes per `-aa` pass. M2a and M2b therefore run two classes
+  to a sub-pass (one for M2a-6), each sub-pass its own two `-aa` passes over its own classes.
   - Why: the rows these passes produce are the only authority under §21.5 for which consumer
     P2.7-W2 moves and which it keeps, and a measurement that cannot pair an arm measures nothing.
     The 16 retarget classes are the engine, tier, P2.5 and P2.4 entry points whose bodies the phase
@@ -4056,40 +4061,45 @@ audit, so the arm it ships is the arm the pass measured.
       `MinimizeMaximumComponentCostBenchmarks`, `LongestCycleInAGraphBenchmarks`,
       `MaximumEmployeesToBeInvitedToAMeetingBenchmarks` and
       `CriticalConnectionsInANetworkBenchmarks`.
-    - **M2a — the added library arms at HEAD.** Two independent `bdn-ab run -aa` passes (the tree
-      serves as its own before side) over the eleven classes whose candidate arms P2.6-W1a,
-      P2.6-W2, P2.7-W1g, W1h, W1i and W1b added: `HeapSiftBenchmarks`,
-      `ArrayTreeWalkBenchmarks`, `GridShortestPathBenchmarks`, `HammingValueDistanceBenchmarks`,
-      `HammingMutationSearchBenchmarks`, `StateSpaceWalkBenchmarks`, `RetrogradeAnalysisBenchmarks`,
-      `CountVisitedNodesInADirectedGraphBenchmarks`,
-      `CountVisitedNodesInADirectedGraphCatalogBenchmarks`,
-      `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` and
-      `MinimumWeightedSubgraphWithTheRequiredPathsCatalogBenchmarks`. `report -aa <pass one>
-      <pass two>` gives each arm's ratio to the class baseline in both passes and the A/A's own
-      change for that arm; a strict gain is a reduction from 1 larger than that change, with the
-      allocated bytes not growing.
-    - **M2b — the added solution arms at HEAD.** The same two passes and judgment over the ten
-      generated classes whose new strategies W1d's and W1e's solution arms enrol:
-      `NumberOfIslandsCatalogBenchmarks`, `SurroundedRegionsCatalogBenchmarks`,
-      `CountIslandsWithTotalValueDivisibleByKCatalogBenchmarks`,
-      `MatrixCellsInDistanceOrderCatalogBenchmarks`, `LastDayWhereYouCanStillCrossCatalogBenchmarks`,
-      `MaximumNumberOfMovesToKillAllPawnsCatalogBenchmarks`,
-      `MinimumObstacleRemovalToReachCornerCatalogBenchmarks`,
-      `FindASafeWalkThroughAGridCatalogBenchmarks`, `FindTheSafestPathInAGridCatalogBenchmarks` and
+    - **M2a — the added library arms at HEAD, in six sub-passes.** Two independent `bdn-ab run -aa`
+      passes (the tree serves as its own before side) over the eleven classes whose candidate arms
+      P2.6-W1a, P2.6-W2, P2.7-W1g, W1h, W1i and W1b added, two classes to a sub-pass: M2a-1
+      `HeapSiftBenchmarks` and `ArrayTreeWalkBenchmarks`; M2a-2 `GridShortestPathBenchmarks` and
+      `HammingValueDistanceBenchmarks`; M2a-3 `HammingMutationSearchBenchmarks` and
+      `StateSpaceWalkBenchmarks`; M2a-4 `RetrogradeAnalysisBenchmarks` and
+      `CountVisitedNodesInADirectedGraphBenchmarks`; M2a-5
+      `CountVisitedNodesInADirectedGraphCatalogBenchmarks` and
+      `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks`; M2a-6
+      `MinimumWeightedSubgraphWithTheRequiredPathsCatalogBenchmarks` alone. In every sub-pass
+      `report -aa <pass one> <pass two>` gives each arm's ratio to the class baseline in both
+      passes and the A/A's own change for that arm; a strict gain is a reduction from 1 larger than
+      that change, with the allocated bytes not growing.
+    - **M2b — the added solution arms at HEAD, in five sub-passes.** The same two passes and
+      judgment over the ten generated classes whose new strategies W1d's and W1e's solution arms
+      enrol, two classes to a sub-pass: M2b-1 `NumberOfIslandsCatalogBenchmarks` and
+      `SurroundedRegionsCatalogBenchmarks`; M2b-2
+      `CountIslandsWithTotalValueDivisibleByKCatalogBenchmarks` and
+      `MatrixCellsInDistanceOrderCatalogBenchmarks`; M2b-3
+      `LastDayWhereYouCanStillCrossCatalogBenchmarks` and
+      `MaximumNumberOfMovesToKillAllPawnsCatalogBenchmarks`; M2b-4
+      `MinimumObstacleRemovalToReachCornerCatalogBenchmarks` and
+      `FindASafeWalkThroughAGridCatalogBenchmarks`; M2b-5
+      `FindTheSafestPathInAGridCatalogBenchmarks` and
       `MaximumNumberOfPointsFromGridQueriesCatalogBenchmarks`.
-    - Each part appends its record to this item: the environment block, the two passes' rows, the
-      A/A's widths, and for every candidate arm the moved-or-kept verdict with the row that
-      decides it, or the reason it was not measured. The item closes when all four are recorded.
-      The before worktree is removed after M1b, and no scratch or lock is left behind.
+    - Each sub-pass appends its record to this item: the environment block, the two passes' rows,
+      the A/A's widths, and for every candidate arm the moved-or-kept verdict with the row that
+      decides it, or the reason it was not measured. A part closes when all of its sub-passes are
+      recorded, and the item closes when the four parts are. The before worktree is removed after
+      M1b, and no scratch or lock is left behind.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
   - Done when:
     - each of the four parts has its record, with its environment, its rows and an A/A judgment for
-      every candidate arm;
-    - every class in the pending list belongs to exactly one part, and every candidate row has a
-      moved-or-kept verdict with the row that decides it, or is recorded as unmeasured with the
-      reason;
+      every candidate arm; a part's record is complete when every one of its sub-passes is;
+    - every class in the pending list belongs to exactly one part and one sub-pass, and every
+      candidate row has a moved-or-kept verdict with the row that decides it, or is recorded as
+      unmeasured with the reason;
     - no part spends more than three hours of BenchmarkDotNet, and no shipped file changed;
     - gate PASS; lint clean (docs-only).
   - Must not:
@@ -4101,9 +4111,9 @@ audit, so the arm it ships is the arm the pass measured.
     - move a consumer or select a shipped path — that is P2.7-W2's — or change a benchmark's arms;
     - leave a worktree, a log directory in the repository, or the lock behind.
   - Proof: a kept candidate's record quotes the row that kept it and a moved one's the row that
-    moved it; the pass's log directory shows the two passes and the A/A; rerunning the A/A on the
-    same HEAD reproduces its own change for every judged row; every class in "Measurement pending
-    (phase 2)" is named by exactly one part.
+    moved it; each sub-pass's log directory shows its two passes and the A/A; rerunning the A/A on
+    the same HEAD reproduces its own change for every judged row; every class in "Measurement
+    pending (phase 2)" is named by exactly one sub-pass.
 
 - **P2.7-W2 The consumer selection — SPECIFIED (2026-12-03; P2.7's selection pass, after its seven
   arm passes; runs after the phase's measurement, P2.7-M, which follows P2.7-W1g to P2.7-W1i,
@@ -6686,6 +6696,19 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   retrograde entry to the W1e sentence; `git blame` shows the two "game), added under `StrategySwaps`"
   runs came from `16290883` and `8f08c237`; docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies. (w1)
+- 2026-12-04 — P2.7-M's M2a and M2b are subdivided into sub-passes of at most two classes, M2a-1
+  to M2a-6 (two classes each except M2a-6's one) and M2b-1 to M2b-5 (two each), and each sub-pass
+  is one pass claiming `measure-phase-2`, refining this section's earlier decision that made each
+  of the four parts one pass. The pass window ended w4's first attempt mid-class: its
+  `RetrogradeAnalysisBenchmarks` before-side log stops without a summary table at 08:20 on
+  2026-12-04, after 26 minutes of the `-aa` run, when the driver started the next pass; the twelve
+  finished logs put one class side at 80-152 s, so M2a's eleven classes are about 40 minutes per
+  `-aa` pass and the two M2a runs alone about 80, past one pass. The method, the A/A judgment, the
+  class sets and the pending list are unchanged; only the pass boundaries move, so every class is
+  still named by exactly one part and exactly one sub-pass of it. This is the pass's unit because
+  every implementable item is claimed or waits — the measurement under this claim, P2.7-W2 on it,
+  P2.5-W3 and P2.6-W1b on the owner, phase 3 on the phase-2 audit — and a part that cannot fit one
+  pass would never record its rows. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
