@@ -4109,14 +4109,18 @@ and together precede the audit, so the arm each ships is the arm its part measur
       `ConnectedComponentsOrderBenchmarks`; M1a-8
       `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks`; M1a-9
       `NumberOfWaysToArriveAtDestinationBenchmarks`; all nine in the pending list. In every
-      sub-pass run `bdn-ab run -before <the 514c86d5 worktree> -after <HEAD worktree>` twice and
-      `bdn-ab run -before <the 514c86d5 worktree> -aa` once over its own class, with
-      `-lock F:/build/bdn-ab.lock`; `bdn-ab report -aa <the A/A run> <pass one>` and
+      sub-pass run `bdn-ab run -before <the 514c86d5 worktree> -after <HEAD worktree> -build`
+      twice and `bdn-ab run -before <the 514c86d5 worktree> -aa -build` once over its own class,
+      with `-lock F:/build/bdn-ab.lock`; the before worktree is a `git worktree add --detach` of
+      `514c86d5`, whose checkout carries no Release output, and `bdn-ab` runs `dotnet run -c
+      Release --no-build`, so a run without `-build` stops at its first class with no summary
+      table (exit 4); `-build` compiles both sides before any class runs, and `-aa` builds its
+      one side once. `bdn-ab report -aa <the A/A run> <pass one>` and
       `bdn-ab report -aa <the A/A run> <pass two>` each judge a row's change against the same
       class, parameter set and arm's A/A change, and a row decides only where both A/B passes
       carry the same conclusive direction — a claim from one pass alone is what this item's
-      Must-not forbids. The before worktree is a `git worktree add --detach` of `514c86d5`; every
-      class predates the phase, so both sides build.
+      Must-not forbids. Every class predates the phase, so both sides compile and `-build`
+      succeeds.
     - **M1b — the algorithm retargets against `514c86d5`, in seven sub-passes.** One class to a
       sub-pass, M1b-1 to M1b-7: M1b-1 `ShortestPathHeuristicBenchmarks`; M1b-2
       `ShortestPathAlgorithmBenchmarks`; M1b-3 `MinCostToConnectAllPointsBenchmarks`; M1b-4
@@ -4124,9 +4128,11 @@ and together precede the audit, so the arm each ships is the arm its part measur
       `MaximumEmployeesToBeInvitedToAMeetingBenchmarks`; M1b-7
       `CriticalConnectionsInANetworkBenchmarks`. Each sub-pass runs the same two A/B passes and
       A/A as M1a, over its own class.
-    - **M2a — the added library arms at HEAD, in six sub-passes.** Two independent `bdn-ab run -aa`
-      passes (the tree serves as its own before side) over the eleven classes whose candidate arms
-      P2.6-W1a, P2.6-W2, P2.7-W1g, W1h, W1i and W1b added, two classes to a sub-pass: M2a-1
+    - **M2a — the added library arms at HEAD, in six sub-passes.** Two independent
+      `bdn-ab run -aa -build` passes over the eleven classes whose candidate arms P2.6-W1a,
+      P2.6-W2, P2.7-W1g, W1h, W1i and W1b added, two classes to a sub-pass (the tree serves as
+      its own before side, and `-build` gives its one side the Release output `--no-build`
+      reads): M2a-1
       `HeapSiftBenchmarks` and `ArrayTreeWalkBenchmarks`; M2a-2 `GridShortestPathBenchmarks` and
       `HammingValueDistanceBenchmarks`; M2a-3 `HammingMutationSearchBenchmarks` and
       `StateSpaceWalkBenchmarks`; M2a-4 `RetrogradeAnalysisBenchmarks` and
@@ -7472,6 +7478,26 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   substitute path was tried, both `bdn-ab run` invocations exited 3 on the same lock, the owner
   queue's two entries read once through, and `git status` shows only the ledger; docs-only, so no
   build, test or lint scope applies. It claims `records-phase-2-lock-state`. (w2)
+
+- 2026-12-04 — P2.7-M's sub-pass invocations now carry `-build`. M1a ordered
+  `bdn-ab run -before <the 514c86d5 worktree> -after <HEAD worktree>` twice and the `-aa` run once,
+  and M2a its two `-aa` runs, with no `-build`: `runSide` (`run.go:132-135`) invokes `dotnet run -c
+  Release --no-build --project …`, so a `git worktree add --detach` checkout — which carries no
+  untracked `bin/Release` — writes a `<Class>-before.log` with no summary table, and
+  `runCommand`'s `hasSummary` check (`run.go:100-104`) stops the sub-pass with exit 4 at its first
+  class, before any row exists. `buildSide` runs only under `-build` (`run.go:81-88`), and
+  `buildSides` (`run.go:111-117`) builds the `-aa` run's one side once, so the flag costs a build
+  that finishes before any timed class and cannot contaminate a measurement. The README's own
+  example passes `-build` for the same reason. M1b inherits M1a's passes and M2b inherits M2a's,
+  so the two additions cover all four parts; no class, sub-pass, candidate, verdict, pending-list
+  entry or judgment threshold changes. This is the pass's unit because every implementable item is
+  claimed or waits: the phase measurement is claimed (`measure-phase-2`) and cannot start while
+  `F:/build/bdn-ab.lock` is present, P2.7-W2a to W2d wait on its parts, P2.5-W3 and P2.6-W1b on the
+  owner, and phase 3 on the phase-2 audit. It claims `records-p2.7-m-build-flag`. Checked:
+  `runCommand`'s build branch, `runSide`'s `--no-build`, `buildSides`, `hasSummary` and exit 4 in
+  `run.go`; the README's `-build` example and `--no-build` note; `git diff` showing only the two
+  invocations and this entry; docs-only, so the ledger is the only changed file and no build, test
+  or lint scope applies. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
