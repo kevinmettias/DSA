@@ -4655,7 +4655,13 @@ hand-written problem arms whose composed strategies call the other two —
       P2.8d LC 2246's labels-longer-than-parent rows; batches of at most twenty questions per pass,
       each batch importing its cases and adding a `<Question>Promise` stating the constraint its
       question states, then a `dataset-report` rerun showing that reason's remaining rows are only
-      unexpressible ones. **P2.8a is not batchable as written:** the `OutOfBounds` drop is removed
+      unexpressible ones. **P2.8a implemented 2026-12-04** under the owner's bounds-promise answer:
+      `CatalogColumns.IsPromiseKept` asks the question's parsed bounds (cached per question), the
+      importer's `OutOfBounds` drop and `DatasetDropReason.OutOfBounds` are gone, and the `dataset`
+      re-import kept 15,815 rows across 308 snapshot files (the other reasons unchanged). Harness
+      tests 21/21 and sync tests 131/131 pass; the full Solutions suite that holds every kept row to
+      its question's strategies was stopped by the host for low memory and has not been rerun, so
+      this batch is verified in part and lands only after that suite is green. **P2.8a is not batchable as written:** the `OutOfBounds` drop is removed
       for the whole reason at once, so all 301 questions need their promise before a `dataset` run
       imports their rows; the question of one promise per question against one harness-applied
       bounds promise is in "L12 owner queue". **P2.8b cannot proceed with the prescribed typed
@@ -5714,7 +5720,10 @@ recommendation. The loop works on other items meanwhile.
   cases visible, and matches the owner's composability ruling for D35; otherwise (a) writes all 301
   promises before the single re-import P2.8a's split requires — the part is not batchable as
   written — which at the loop's batches of at most twenty questions per pass is sixteen passes,
-  with the `dataset` run once at the end.
+  with the `dataset` run once at the end. **Answered 2026-12-04: (b).** `CatalogColumns.IsPromiseKept`
+  asks the question's own parsed bounds (cached per question) wherever it asks a promise; the
+  importer's `OutOfBounds` drop and `DatasetDropReason.OutOfBounds` are gone, and P2.8a's rows are
+  imported in one pass.
 - **P2.8b's `NotOfDeclaredType` cases cannot be carried by a typed promise — drop them, or widen
   the promise mechanism?** What: 309 dataset cases across 78 questions whose input is not of the
   parameter's declared type — integers past Int32 (add-digits' 38 cases among them), fractional
