@@ -49,6 +49,7 @@ public sealed partial class WorkloadFingerprintTests
             ["DSAExperimentation.Benchmarks.ProblemSolutions.WordLadderIIBenchmarks"] = "D30: a HashMap-backed Hamming graph",
             ["DSAExperimentation.Benchmarks.StrategySwaps.HammingValueDistanceBenchmarks"] = "D32: a HashMap-backed Hamming graph",
             ["DSAExperimentation.Benchmarks.StrategySwaps.HammingMutationSearchBenchmarks"] = "D33: a Set<string>'s bucket layout",
+            ["DSAExperimentation.Benchmarks.StrategySwaps.StateSpaceWalkBenchmarks"] = "D34: a HashMap-backed state graph and a HashMap rank table",
         };
 
     // Classes whose prepared fields FingerprintWalk cannot read. Each is listed with the reason, so a

@@ -3612,6 +3612,27 @@
       "reason": "The two Hamming witness benchmarks each declare WordLength and RandomSeed because P0.6-W2 makes every const a hand-written class declares part of its workload specification: moving them to one shared type would remove the word length and the seed from both classes' Workload columns and leave two rows whose workload the report cannot state. They are two separate comparisons - the graph walk against its value representation, and the mutation queue against its generated successors - so each class is a strategy swap with its own declared workload, not two copies of one class. The values agree because the phase's measurement then reads both arms' answers on one chain, which the arm form requires rather than forbids.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-value-sharing",
+      "path": "DSAExperimentation/DataStructures/Graph/States/StateChildren.cs",
+      "reason": "The sharing is the point: this is the view over the one buffer a state space's moves are written into, and IChildren's contract requires the view to be a struct. Every copy reads the same buffer, which is how a walk asks one state's successors and reads them before the next state's are written; an immutable snapshot per view would restore exactly the allocation the arm exists to remove. The buffer is owned by StateSpaceSuccessors, whose doc states that a view is valid until the next Successors call, and no public member of this view writes it.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-value-sharing",
+      "path": "DSAExperimentation/DataStructures/Graph/States/StateSpaceSuccessors.cs",
+      "reason": "The sharing is the point: the witness carries the one TState[] buffer its state's moves are written into, sized once from MaxSuccessors, and every copy of the witness writes and reads the same buffer - that is what makes the successor view allocation-free. A reference type would make each engine call a shared-generic class witness instead of a direct constrained call, and P2.2's instance contracts are built as struct witnesses; the view's lifetime (until the next Successors call) is stated on the type and its member.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-value-sharing",
+      "path": "DSAExperimentation/DataStructures/Graph/States/StateSpaceVertices.cs",
+      "reason": "A dense universe is a struct by design: DenseVisitGuard and IDenseVertices are struct type arguments of the walk engines, so the guard's IndexOf is a direct call. The two references are the rank table and the rank-ordered states array, both built once by the constructor and never written again, so every copy shares an answer nobody changes and the defect the rule names cannot be written; the immutable-snapshot alternative would preserve the same sharing under a second copy.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
   ]
 }

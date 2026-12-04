@@ -1,3 +1,5 @@
+using DSAExperimentation.Algorithms.ShortestPaths;
+using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.States;
 using DSAExperimentation.Domain.Devices.Locks;
 using DSAExperimentation.Domain.Mathematics.Numerals;
@@ -37,5 +39,32 @@ public sealed partial class LockTurnsTests
         Assert.True(graph.TryGetNode("0000", out var start));
         Assert.Equal(8, start.Successors.Count);
         Assert.All(start.Successors, successor => Assert.Contains(start, successor.Successors));
+    }
+
+    // The value-vertex arm answers the same fewest-turns question as the state graph: the lock's
+    // 10,000 combinations are the universe's vertices, its successor witness turns each wheel, and
+    // the early-stopping search reaches "5555" in the twenty clicks the node walk counts.
+    [Fact]
+    public void StateSpaceArm_AnswersTheTurnsTheStateGraphAnswers()
+    {
+        var space = new LockTurns<FourDigitLock, DecimalDigits>();
+        var filter = new EveryState<string>();
+        var graph = StateGraph<string>.Build(space, filter);
+        Assert.True(graph.TryGetNode("0000", out var start));
+        Assert.True(graph.TryGetNode("5555", out var target));
+
+        var viaNodes = BreadthFirstDistances.To<StateNode<string>, StateTopology<string>, ListChildren<StateNode<string>>>(start, target);
+        var viaUniverse = BreadthFirstDistances.To<
+            StateSpaceSuccessors<string, LockTurns<FourDigitLock, DecimalDigits>, EveryState<string>>,
+            StateSpaceVertices<string, LockTurns<FourDigitLock, DecimalDigits>, EveryState<string>>,
+            string,
+            StateChildren<string>>(
+            new StateSpaceSuccessors<string, LockTurns<FourDigitLock, DecimalDigits>, EveryState<string>>(space, filter),
+            new StateSpaceVertices<string, LockTurns<FourDigitLock, DecimalDigits>, EveryState<string>>(space, filter),
+            "0000",
+            "5555");
+
+        Assert.Equal(20, viaUniverse);
+        Assert.Equal(viaNodes, viaUniverse);
     }
 }

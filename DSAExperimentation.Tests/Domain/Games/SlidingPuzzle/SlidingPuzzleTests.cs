@@ -136,6 +136,36 @@ public sealed partial class SlidingPuzzleTests
         where TBoard : struct, IPuzzleBoard
         => SlidingPuzzle<TBoard>.SlideSources(empty).ToArray();
 
+    // The value-vertex arm reaches exactly the arrangements the state graph reaches: the arm's dense
+    // universe numbers the board's arrangements and its successor witness writes each board's slides,
+    // so the same law - exactly 360 arrangements are reachable from solved - reads off either
+    // representation.
+    [Fact]
+    public void StateSpaceArm_ReachesWhatTheStateGraphReaches()
+    {
+        var space = new PuzzleSlides<TwoByThree>();
+        var graph = StateGraph<string>.Build(space, new EveryState<string>());
+        Assert.True(graph.TryGetNode(SlidingPuzzle<TwoByThree>.Solved, out var solved));
+
+        var viaNodes = BreadthFirstDistances
+            .From<StateNode<string>, StateTopology<string>, ListChildren<StateNode<string>>>(solved)
+            .Keys.Select(node => node.State)
+            .ToHashSet();
+        var viaUniverse = BreadthFirstDistances
+            .From<
+                StateSpaceSuccessors<string, PuzzleSlides<TwoByThree>, EveryState<string>>,
+                StateSpaceVertices<string, PuzzleSlides<TwoByThree>, EveryState<string>>,
+                string,
+                StateChildren<string>>(
+                new StateSpaceSuccessors<string, PuzzleSlides<TwoByThree>, EveryState<string>>(space, new EveryState<string>()),
+                new StateSpaceVertices<string, PuzzleSlides<TwoByThree>, EveryState<string>>(space, new EveryState<string>()),
+                SlidingPuzzle<TwoByThree>.Solved)
+            .Keys.ToHashSet();
+
+        Assert.Equal(360, viaUniverse.Count);
+        Assert.Equal(viaNodes, viaUniverse);
+    }
+
     // LeetCode 773's board.
     private readonly struct TwoByThree : IPuzzleBoard
     {

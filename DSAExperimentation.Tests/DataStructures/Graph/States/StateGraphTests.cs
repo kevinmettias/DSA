@@ -1,3 +1,5 @@
+using DSAExperimentation.Algorithms.ShortestPaths;
+using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.States;
 
 namespace DSAExperimentation.Tests.DataStructures.Graph.States;
@@ -53,6 +55,91 @@ public sealed partial class StateGraphTests
 
         Assert.True(graph.TryGetNode(0, out var zero));
         Assert.Same(zero, zero.Successors[0].Successors.Single(successor => successor.State == 0));
+    }
+
+    // The value-vertex arm answers the same questions the graph does, over the same ring and filter:
+    // StateSpaceVertices numbers exactly the states the filter keeps, StateSpaceSuccessors writes a
+    // state's kept moves into the one buffer the space sizes, and DenseVisitGuard keys its visited set
+    // by each state's rank. The node walk's answers are the control.
+    [Fact]
+    public void StateSpaceVertices_RankEveryKeptStateAndNoOther()
+    {
+        var universe = new StateSpaceVertices<int, Ring, AllBut>(new Ring(), new AllBut(LeftOut));
+
+        Assert.Equal(RingSize - 1, universe.Count);
+        Assert.Equal([0, 1, 2, 4, 5], Enumerable.Range(0, universe.Count).Select(universe.VertexAt));
+        Assert.Equal(-1, universe.IndexOf(LeftOut));
+        Assert.All(Enumerable.Range(0, universe.Count), rank => Assert.Equal(rank, universe.IndexOf(universe.VertexAt(rank))));
+    }
+
+    [Fact]
+    public void StateSpaceVertices_WithEveryState_IsTheWholeSpace()
+        => Assert.Equal(RingSize, new StateSpaceVertices<int, Ring, EveryState<int>>(new Ring(), new EveryState<int>()).Count);
+
+    // State 2's moves are 3, which the filter left out, and 1: the value-vertex view drops the same
+    // successor StateGraph leaves out, in the order the space writes them.
+    [Fact]
+    public void StateSpaceSuccessors_LeavesOutASuccessorTheFilterLeftOut()
+    {
+        var children = new StateSpaceSuccessors<int, Ring, AllBut>(new Ring(), new AllBut(LeftOut)).Successors(2);
+
+        Assert.Equal([1], Enumerable.Range(0, children.Count).Select(children.Get));
+    }
+
+    [Fact]
+    public void StateSpaceSuccessors_AreTheKeptSuccessorsInTheSpacesOrder()
+    {
+        var children = new StateSpaceSuccessors<int, Ring, EveryState<int>>(new Ring(), new EveryState<int>()).Successors(0);
+
+        Assert.Equal([1, 5], Enumerable.Range(0, children.Count).Select(children.Get));
+    }
+
+    // The early-stopping search over the universe answers what the node walk answers on the ring, and
+    // the map search agrees state by state; the state the filter left out is in neither map, since a
+    // walk that read it would leave the dense universe at rank -1 rather than answer.
+    [Fact]
+    public void StateSpaceTo_AnswersWhatTheNodeWalkAnswers() => Assert.Equal(NodeWalkTo(), UniverseWalkTo());
+
+    [Fact]
+    public void StateSpaceFrom_AnswersWhatTheNodeWalkAnswers() => Assert.Equal(NodeWalkFrom(), UniverseWalkFrom());
+
+    private static int? NodeWalkTo()
+    {
+        var graph = StateGraph<int>.Build(new Ring(), new EveryState<int>());
+
+        return BreadthFirstDistances.To<StateNode<int>, StateTopology<int>, ListChildren<StateNode<int>>>(
+            NodeOf(graph, 0), NodeOf(graph, LeftOut));
+    }
+
+    private static int? UniverseWalkTo() =>
+        BreadthFirstDistances.To<StateSpaceSuccessors<int, Ring, EveryState<int>>, StateSpaceVertices<int, Ring, EveryState<int>>, int, StateChildren<int>>(
+            new StateSpaceSuccessors<int, Ring, EveryState<int>>(new Ring(), new EveryState<int>()),
+            new StateSpaceVertices<int, Ring, EveryState<int>>(new Ring(), new EveryState<int>()),
+            0,
+            LeftOut);
+
+    private static SortedDictionary<int, int> NodeWalkFrom()
+    {
+        var graph = StateGraph<int>.Build(new Ring(), new AllBut(LeftOut));
+        var distances = BreadthFirstDistances.From<StateNode<int>, StateTopology<int>, ListChildren<StateNode<int>>>(NodeOf(graph, 0));
+
+        return new SortedDictionary<int, int>(distances.ToDictionary(pair => pair.Key.State, pair => pair.Value));
+    }
+
+    private static SortedDictionary<int, int> UniverseWalkFrom() =>
+        new(BreadthFirstDistances.From<StateSpaceSuccessors<int, Ring, AllBut>, StateSpaceVertices<int, Ring, AllBut>, int, StateChildren<int>>(
+            new StateSpaceSuccessors<int, Ring, AllBut>(new Ring(), new AllBut(LeftOut)),
+            new StateSpaceVertices<int, Ring, AllBut>(new Ring(), new AllBut(LeftOut)),
+            0));
+
+    private static StateNode<int> NodeOf(StateGraph<int> graph, int state)
+    {
+        if (graph.TryGetNode(state, out var node))
+        {
+            return node;
+        }
+
+        throw new InvalidOperationException($"The ring graph keeps no node for state {state}.");
     }
 
     // States 0 to RingSize - 1 around a ring, each one move from its two neighbours.

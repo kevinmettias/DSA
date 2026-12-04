@@ -286,8 +286,8 @@ commit beside it, as the rest of this file does.
   make a cycle, while `BinaryTreeTopology` implements `ITreeTopology`, whose guarantee is acyclicity
   and unique ancestry. Phase 2's explicit invariant assurance decides how the guarantee is kept: a
   construction that ensures it, or a contract test over what each caller builds.
-- **D16-D31, benchmark workloads built over hash tables.** P0.6-W3's two-process fingerprint found
-  sixteen hand-written benchmark classes whose prepared state differs between processes. They share
+- **D16-D34, benchmark workloads built over hash tables.** P0.6-W3's two-process fingerprint found
+  eighteen hand-written benchmark classes whose prepared state differs between processes. They share
   one cause: the setup holds a hash table - this repository's `Set` or `HashMap`, or a `HammingGraph`,
   `StateGraph` or design system built over one - and a hash table's internal bucket layout, and the
   order `HashMapStorage.SnapshotEntries` walks it in, follow hash codes that .NET seeds afresh in
@@ -336,6 +336,8 @@ commit beside it, as the rest of this file does.
   - **D33.** Hamming mutation search (`HammingMutationSearchBenchmarks`), the phase-2 Hamming arm's
     generated-mutation search, `WordCount` 200 and 2,000, from its `Set<string>` of allowed words and
     the `HammingValues` universe built over them.
+  - **D34.** The state-space walk (`StateSpaceWalkBenchmarks`), no parameters, from its
+    `StateGraph` lock graph and `StateSpaceVertices` rank table.
 
 ### Waiting on the owner
 
@@ -3600,9 +3602,9 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     the reason recorded in this item. Make the arm's successor value drop one graph edge and the
     shared answer test must fail.
 
-- **P2.7-W1i The state-graph arm — SPECIFIED (2026-12-04; third of P2.7-W1's seven passes; split
-  out of P2.7-W1a on 2026-12-04; runs after P2.6-W2 and P2.7-W1g, whose value-vertex distance
-  overloads its `From` and `To` arms consume, committed 2026-12-04).**
+- **P2.7-W1i The state-graph arm — DONE (2026-12-04; third of P2.7-W1's seven passes; split
+  out of P2.7-W1a on 2026-12-04; ran after P2.6-W2 and P2.7-W1g, whose value-vertex distance
+  overloads its `From` and `To` arms consume).**
   - Why: `StateGraph<TState>.Build` makes a `StateNode` per kept state and joins them through a
     `HashMap`, and `StateTopology` exposes a node's successor list; an `IStateSpace`-derived
     successor and a universe over the state value present the same relation with no node per state
@@ -3999,9 +4001,10 @@ times — `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBen
 `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
 `NumberOfWaysToArriveAtDestinationBenchmarks` (P2.5); `HeapSiftBenchmarks` (P2.6-W2),
 `ArrayTreeWalkBenchmarks` (P2.6-W1a), `GridShortestPathBenchmarks` (P2.7-W1g, named when its arm
-form was committed on 2026-12-04) and `HammingValueDistanceBenchmarks` with
-`HammingMutationSearchBenchmarks` (P2.7-W1h, named when its arms were built on 2026-12-04), added
-under `StrategySwaps`; every class P2.7-W1i, P2.7-W1b and P2.7-W1d to P2.7-W1f add or extend, named
+form was committed on 2026-12-04), `HammingValueDistanceBenchmarks` with
+`HammingMutationSearchBenchmarks` (P2.7-W1h, named when its arms were built on 2026-12-04) and
+`StateSpaceWalkBenchmarks` (P2.7-W1i, named when its arm landed on 2026-12-04), added under
+`StrategySwaps`; every class P2.7-W1h to W1i, P2.7-W1b and P2.7-W1d to P2.7-W1f add or extend, named
 here by each pass when it builds the arms.
 `ArrayTreeWalkBenchmarks` (P2.6-W1a) and `GridShortestPathBenchmarks` (P2.7-W1g, named when its arm
 form was committed on 2026-12-04), added under `StrategySwaps`; `RetrogradeAnalysisBenchmarks`
@@ -5931,6 +5934,41 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   no file under `DSAExperimentation.LeetCode.Solutions/` changed, so the catalog's 1,105 classes
   hold; and the landing gate passed. The failed commit's tree is the stale-base copy and is not
   reapplied. (w3)
+- 2026-12-04 — P2.7-W1i's arm is the three public witnesses `StateChildren`,
+  `StateSpaceSuccessors` and `StateSpaceVertices` in `DataStructures/Graph/States/`, answered through
+  W1g's value-vertex `BreadthFirstDistances` overloads; no answering facade is added beside them.
+  `LayeringTests` withholds Algorithms from DataStructures, so a `StateSpaceDistances` wrapper that
+  called `BreadthFirstDistances` could not sit in the item's territory, and the item names no
+  `Algorithms/ShortestPaths` file, which W1g owns. The witnesses are held to the reference answers in
+  `StateGraphTests`, `StateTopologyTests`, `SlidingPuzzleTests` and `LockTurnsTests`; a walk's start
+  must be ranked (`IndexOf` answers -1 for an unkept state) before the dense guard is entered, as
+  `GridShortestPath.Distance` checks for a walled start. (w5)
+- 2026-12-04 — `StateSpaceSuccessors` owns the one buffer the space sizes (`MaxSuccessors`) and the
+  `StateChildren` view it returns reads that buffer until the next `Successors` call: the
+  breadth-first engine asks one state's children, reads them, and only then asks the next state, so
+  no two views are alive at once. A per-state array would restore the allocation the arm exists to
+  remove; the view's doc states the lifetime. (w5)
+- 2026-12-04 — `StateSpaceWalkBenchmarks` times both search shapes over the four-digit lock from
+  "0000" to "5555" (twenty clicks, so each walk covers most of the 10,000 combinations); all four
+  arms answer that one distance, and the node graph and the value witnesses are built in setup, as
+  the consumers' own benchmarks build their graph in setup (`OpenTheLockBenchmarks`). The rank table
+  is built there too, so the row is the two searches' cost and not the graph build; the phase's
+  measurement judges the searches, and W2's move decision reads these rows. (w5)
+- 2026-12-04 — P2.7-W1i's mutation proof ranks every kept state 0 in `StateSpaceVertices`'s table:
+  the dense guard then reads every state as visited, and the three shared-answer tests fail (the map
+  agreement, the search agreement and the rank test) while the other 12 state tests pass; the file
+  is restored byte-identically (sha256 `a2cc3763…`). (w5)
+- 2026-12-04 — `StateSpaceWalkBenchmarks` joins `WorkloadFingerprintTests.KnownProcessDependent` as
+  D34, beside the sixteen hash-backed classes the test already lists and W1h's D32/D33: its setup
+  holds the lock `StateGraph`'s `HashMap` and `StateSpaceVertices`' rank table, so the two-process
+  fingerprint reads different bucket layouts. Fixing a hash-backed workload's identity is the D16
+  group's own per-class work, not this arm's; the prepared traversal order is already the space's
+  numbering and `WriteSuccessors` order. (w5)
+- 2026-12-04 — The w5 conflict on `2e3f3b4a` is redone on HEAD rather than recorded as a duplicate:
+  the commit itself never landed and its item was not done at HEAD. The conflict is in the shared
+  ledger, the generated relationship index and the fingerprint registry, where W1h landed first; the
+  arm's code, tests and benchmark are reconciliations of the same design, and the only number that
+  moved is the workload's D number, D32 to D34, because W1h took D32 and D33. (w5)
 
 - 2026-12-04 — P2.7-W1b ran before P2.7-W1h and P2.7-W1i landed: its three arms read only
   P2.4-W1's landed `ReversedSuccessors`/`IPredecessors`, each consumer's own forward relation and
