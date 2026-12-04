@@ -2370,14 +2370,19 @@ Reconciled with phase 2's specification: none of the findings changes a phase-2 
 gaps that name the index's missing ends (a library member, a benchmark class) and the missing family
 and study-order kinds belong to phases 3 and 5, whose items do not exist yet; P2.1's rename and
 P2.2 to P2.7's additive contracts are unaffected. Phase 1 closes with this record, and phase 2 opens
-(§21.6).
+(§21.6). A second audit pass at the same tip recorded its own per-item check and four further prose
+corrections in the section below; both passes agree on every item's verdict.
 
-### L12 phase 1 audit (2026-12-03)
+### L12 phase 1 audit, second pass (2026-12-03)
 
-Run by the loop's audit pass at `58c4d792`, after all twelve items landed and with no phase-1
-measurement pending: no item changed timed code (each says so in its outcome), and the "Measurement
-pending" list holds only phase 2's classes. Each item is checked against its "Done when" lines in the
-code, tests and records at HEAD. The audit reran, in Debug: `DSAExperimentation.Learning.Tests`
+Run by the loop's second audit pass at `58c4d792` (`b220a06f`), beside the pass whose record is the
+section above (`79861920`): that pass corrected `MonotoneBoundarySearch.md`'s LC 34 bound and added the
+four `README.md` layout rows, and this one re-audited every item at the same tip with its own proofs
+(P1.1's instead of P1.7's) and found four prose claims of P1.5-W2 that the code does not support, so
+the two sections together are phase 1's audit. No phase-1 measurement is pending: no item changed
+timed code (each says so in its outcome), and the "Measurement pending" list holds only phase 2's
+classes. Each item is checked against its "Done when" lines in the code, tests and records at
+HEAD. The audit reran, in Debug: `DSAExperimentation.Learning.Tests`
 (204 of 204, 16 s), `DSAExperimentation.LeetCode.Harness.Tests` (180 of 180, 7 s), and the six
 strategy-domain agreement test classes in `DSAExperimentation.LeetCode.Solutions.Tests`
 (`--filter FullyQualifiedName~DomainTests`, 12 pass). It reran P1.1's proof: deleting
@@ -6175,6 +6180,19 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   length, as the solution's existing strategies build the safeness grid — the catalog holds a case
   whose rows are longer than the outer length, which the reference strategies treat as the square and
   which a board built from the raw cell extent would index past. (w4)
+- 2026-12-04 — Phase 1's audit was landed twice, by two passes at the same tip `58c4d792`:
+  `79861920` recorded the audit that corrected `MonotoneBoundarySearch.md`'s LC 34 bound and added
+  the four `README.md` layout rows, and `b220a06f`, minutes later, recorded a second complete
+  audit of every item that corrected four further P1.5-W2 prose claims. Both sections carried the
+  same `### L12 phase 1 audit (2026-12-03)` heading and both closed phase 1, so the section map
+  listed two identical audits and P1.5-W2's verdict read two different ways. The second section is
+  retitled `### L12 phase 1 audit, second pass (2026-12-03)` and its opening names both commits,
+  their findings and that the passes agree on every item; the first section's closing sentence
+  points to it. Every finding and per-item verdict of both sections is kept — no record is deleted
+  — and phase 1 closes on the two together. This is the pass's unit because every ready item is
+  claimed (P2.7-W1e by w4) or waits on it (P2.7-W2 and the phase measurement on W1e, P2.5-W3 and
+  P2.6-W1b on the owner, phase 3 on the phase-2 audit), and two audits presented as one is a record
+  the phase-3 reconciliation reads. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
