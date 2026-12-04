@@ -3958,9 +3958,9 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     here with its reason; a reader can point at the declaration in the candidate that makes the arm
     impossible.
 
-- **P2.7-W2 The consumer selection — SPECIFIED (2026-12-03; fourth of P2.7's four passes; runs
-  after the phase's measurement pass, which follows P2.7-W1g to P2.7-W1i, P2.7-W1b and P2.7-W1d to
-  P2.7-W1f).**
+- **P2.7-W2 The consumer selection — SPECIFIED (2026-12-03; P2.7's selection pass, after its seven
+  arm passes; runs after the phase's measurement pass, which follows P2.7-W1g to P2.7-W1i,
+  P2.7-W1b and P2.7-W1d to P2.7-W1f).**
   - Why: §21.5 requires evidence before a performance claim and the phase requires one measurement
     pass; the rows that pass produced are the only authority for which consumer moves. A consumer
     kept is a recorded result, not an oversight, and the reference-node path is kept by design.
@@ -6080,6 +6080,17 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `CountIslandsWithTotalValueDivisibleByKCatalogBenchmarks` and
   `LastDayWhereYouCanStillCrossCatalogBenchmarks` already carry Count and `ReduceEach`. Docs-only
   change, no C# file touched, so no build or lint applies. (w3)
+- 2026-12-04 — P2.7-W2's heading said "fourth of P2.7's four passes", the four-pass split of
+  2026-12-03; P2.7-W1 was split on 2026-12-04 into its seven arm passes, which the phase-2 preamble
+  ("its arms are built in those seven arm passes and W2 selects"), P2.7-W1's heading ("seven
+  passes") and the seven arm headings' first-to-seventh ordinals all state, so the heading now
+  places W2 after those seven arm passes. Only that parenthetical changes: W2's position after the
+  phase's measurement pass, its prerequisites and its territory are unchanged. This is the pass's
+  unit because every implementable item is claimed or blocked — P2.7-W1e by w4; P2.5-W3 and
+  P2.6-W1b on the owner; the phase measurement on P2.7-W1e; phase 3 on the phase-2 audit — and the
+  phase-2 item headings are the records the measurement and audit read. Checked: the preamble's
+  "Twenty-one passes" and the seven arm headings' ordinals are unchanged and consistent with the
+  corrected heading; docs-only, so no build, test or lint scope. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
