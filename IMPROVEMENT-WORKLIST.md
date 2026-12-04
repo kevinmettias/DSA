@@ -3148,6 +3148,287 @@ Measurement pending (phase 2): `NumberOfRestrictedPathsFromFirstToLastNodeBenchm
 `ArrayTreeWalkBenchmarks`, added under `StrategySwaps` (P2.6); every class P2.7-W1 adds or extends,
 named here by P2.7-W1 when it builds the arms.
 
+### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
+
+Three items, P3.3 in two passes, in this order, the binary-tree specialization experiments of §21.6
+phase 3 and of the Graphs and Computation rows of "L12 recorded objectives": one binary tree derived
+four ways, the binary-tree algorithm tier with the law and metamorphic suites that hold the
+representations to the same tree, and the specialization-frontier experiment that measures them
+together with D10's fold forms. They start only after phase 2's audit is recorded and its findings
+reconciled with them; phase 2 finishing does not start phase 3. Their files land at phase 2's final
+paths (`Graph/Dags/Trees/` after P2.1), and they build on P2.2's instance contracts, P2.3's
+universes and dense guard, P2.4's child slots and P2.5's tier suites.
+
+An item that changes timed code adds its benchmark classes to "Measurement pending (phase 3)" at the
+end of this section; the phase's measurement pass measures them together, two passes and an A/A,
+against the commit before the phase, before its audit (§21.5, §21.6). P3.3's W2 follows that pass
+and precedes the audit, so the form it ships is the form the pass measured.
+
+- **P3.1 The neutral binary tree and its four derivations — SPECIFIED (2026-12-03; runs first in phase 3).**
+  - Why: §21.6 phase 3 compares one binary tree derived four ways - from a general graph, from a DAG,
+    from an n-ary tree, and as a dedicated binary tree (§21.4) - and §21.2 requires a catalog case to
+    be read once into a neutral logical form, each representation built from it by an adapter outside
+    the timed code, with the parser never choosing a representation. Neither exists. Today
+    `LeetCodeWireFormat.ToBinaryTree` reads LeetCode's level-order notation straight into
+    `BinaryTreeNode<int>`, so the parser fixes the representation; P2.2's instance contracts, P2.3's
+    universes, P2.4's child slots and P2.5's tier suites name the four guarantees, but no
+    representation presents the same tree under all of them, and no value-vertex tree can run the
+    binary tier at all. §21.9's revision - an index under a topology that carries its storage is a
+    node identity distinct from that storage - is what lets the three derived forms use the logical
+    form's own arrays as their vertices' identity with no per-node object.
+  - Change:
+    - `BinaryTreeForm<TValue>` in `DataStructures/Graph/Dags/Trees/`: the neutral logical form, a
+      sealed class over three arrays - each node a value, a left slot and a right slot, a slot absent
+      (`-1`) or its child's node index. Its constructor validates the tree promise once: exactly one
+      root, every slot in range, and every node reached exactly once from the root, so acyclicity,
+      unique ancestry and connectivity hold by construction, as P2.5's `ParentArrayTree.Build`
+      validates its array; it throws `ArgumentException` on a cycle, a second root, a node reached
+      twice, an out-of-range slot and an unreachable node. `Count`, `Root`, `ValueAt(int)`,
+      `LeftSlotOf(int)` and `RightSlotOf(int)`. A node's identity is its index within its form
+      (§21.9), so no vertex type is added and two forms' vertices are never compared.
+    - `BinaryTreeFormSlots<TValue>` beside it: a readonly `IChildSlots<int>` over the form, slot 0
+      the left child and slot 1 the right, an absent child null - positional identity kept, which a
+      compacted view loses.
+    - `BinaryTreeFormSuccessors<TValue>`, `BinaryTreeFormDagSuccessors<TValue>` and
+      `BinaryTreeFormTreeSuccessors<TValue>` in the same folder: three readonly structs holding the
+      form and implementing, respectively, P2.2's `ISuccessors`, `IDagSuccessors` and
+      `ITreeSuccessors` over `int`, each returning P2.4's `ChildSlotsChildren<int,
+      BinaryTreeFormSlots<TValue>>` - the one compacting view, left before right - so they are the
+      same relation at three declared guarantees and the compiler, not the caller, chooses what each
+      tier may skip.
+    - `BinaryTreeFormVertices<TValue>`: the form's `IDenseVertices<int>` (and so `IVertices<int>`) -
+      `Count` the nodes, `VertexAt(i) = i`, `IndexOf(v) = v` - so P2.3's universe overloads and
+      `DenseVisitGuard` run the derived form with an array visited set and no vertex map.
+    - `SlotTreeSuccessors<TVertex, TSlots>` in `DataStructures/Graph/Contracts/Topologies/`: the
+      bridge from a slots witness to the tree tier, an `ITreeSuccessors<TVertex,
+      ChildSlotsChildren<TVertex, TSlots>>` returning P2.4's compacting view. It is how the dedicated
+      representation - P2.4's `BinaryTreeSlots<TValue>` over `BinaryTreeNode<TValue>` - reaches the
+      graph, DAG and tree algorithms through one adapter, and it is the fourth derivation's successor
+      value.
+    - `BinaryTreeForm<TValue>.ToBinaryTreeNode()`: the adapter that builds the dedicated
+      representation from the form - one `BinaryTreeNode<TValue>` per node with the slots wired left
+      and right - so all four derivations are built from the one form, outside the timed code
+      (§21.2). The reverse adapter, a form from LeetCode's level-order notation, is not library code:
+      phase 4 builds it beside the catalog harness, and the tests' fixtures build forms directly.
+  - Territory: `DataStructures/Graph/Dags/Trees/` for the form, its slots, its three witnesses, its
+    universe and the adapter; `DataStructures/Graph/Contracts/Topologies/SlotTreeSuccessors.cs`;
+    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/**` and
+    `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/**` for the new tests and
+    fixtures; `ARCHITECTURE.md` §3.2's contract list, §13.3's rows for `Graph/Dags/Trees/` and
+    `Graph/Contracts/Topologies/`, §13.7's witness paragraph, §21.6 if a detail changes; this item.
+    Nothing under `Algorithms/` is touched.
+  - Done when:
+    - the form, its slots, the three witnesses, the universe, the bridge and the adapter exist, and
+      every existing test project builds and passes unchanged;
+    - a fixture form's four derivations answer the same tree: the same node count and value set, each
+      node's slots the same, and the three successor witnesses return the same children in the same
+      order as the dedicated tree's `BinaryTreeSlots` read through `SlotTreeSuccessors`;
+    - the form's validation refuses each of its five malformed inputs with `ArgumentException`, and
+      those fixtures are the suite's negative cases;
+    - a walk of the form through P2.3's dense-guard overload visits every node once with no hash set,
+      and a value-vertex probe observes value identity with no boxing;
+    - the dedicated tree built by `ToBinaryTreeNode()` and the form answer identically through
+      `SlotTreeSuccessors` and the three successors on the fixture, and P2.5's tree suite passes over
+      the dedicated tree's successor value;
+    - gate PASS; lint clean.
+  - Must not:
+    - put LeetCode's notation in the library, or let the form know a problem, a catalog case or a
+      level-order array: the adapter that reads a case is phase 4's;
+    - change an existing public type, contract, witness or engine overload, or an existing call site;
+    - make the form mutable or give it settable slots: the dedicated representation's mutability
+      stays P2.4's `BinaryTreeSlots` and `IMutableChildSlots`;
+    - declare a tier a witness's form does not keep - all three derived witnesses read a validated
+      tree, but each declares only its own tier - or add a `class` constraint to a value-vertex path;
+    - box a vertex, a children view or a universe, or claim a cost no benchmark measured.
+  - Proof: give the form a second root and its validation test must fail; point a slot at its own
+    node and validation must refuse; make `BinaryTreeFormTreeSuccessors` return the slots right
+    before left and the agreement test must fail; remove `IDenseVertices` from
+    `BinaryTreeFormVertices` and the dense-guard overload must stop compiling; make
+    `SlotTreeSuccessors` return only slot 0 and the dedicated tree's agreement test must fail.
+
+- **P3.2 The binary-tree tier and its laws — SPECIFIED (2026-12-03; runs after P3.1).**
+  - Why: the four derivations are comparable only once the binary-tree algorithms exist over their
+    contracts, and the tier they add is slot order. §21.6 phase 3 compares them "under the graph, DAG,
+    tree and binary-tree algorithms wherever compatible", and §21.5 requires contract suites that
+    state laws and metamorphic properties, its own example being that mirroring a binary tree keeps
+    its height. Today in-order is written twice for one node type - `InOrderTraversal` in
+    DataStructures for `BinarySearchTree`, and `InOrderReduceOrder<TValue>` for a reduce - and both
+    read `BinaryTreeNode.Left` and `Right` directly, because `BinaryTreeChildren` compacts a missing
+    slot away (`BinaryTreeChildren`'s own comment says why). A value-vertex or slots-represented tree
+    therefore has no in-order at all, while pre-order and post-order already exist as the depth-first
+    reduce order's `Enter` and `Exit` over the compacted children. Nothing holds the four derivations
+    to the same orders, and nothing states the metamorphic properties the orders obey.
+  - Change:
+    - `IBinaryOrderStrategy<TVertex, TSlots>` in `Algorithms/Reducing/`: the binary tier's order
+      axis, whose `Evaluate` receives the slots value, because the orders that need position are
+      stated over a slots witness rather than over a successor value. `IReduceOrderStrategy` is left
+      as P2.2 shapes it.
+    - `InOrderSlotReduceOrder<TVertex, TSlots>` beside it: the in-order order over P2.4's
+      `IChildSlots` - the left slot's subtree, the node, the right slot's subtree - firing `Enter`
+      between the subtrees and never `Exit`, with the algebra's stop check chosen as
+      `InOrderReduceOrder` chooses it, and the caller's tree precondition documented as that type
+      documents it (the binary tier has no guard). `InOrderReduceOrder<TValue>` stays unchanged for
+      the dedicated class node it was written for.
+    - `Reduce.Binary` in `Algorithms/Reducing/`: the binary tier's entry points, `(TSlots slots,
+      TVertex root)` and `(TSlots slots, IEnumerable<TVertex> roots)`, each with an order strategy
+      and an algebra, in the full form and the natural convenience P2.2's entry points use.
+      Pre-order and post-order need no new entry point: they are `Reduce.Tree` over
+      `SlotTreeSuccessors` with the depth-first order, whose `Enter` is the pre-order moment and
+      whose `Exit` the post-order one. The slot order is what the tree tier cannot express.
+    - `BinaryTreeOrderContractTests` in `DSAExperimentation.Tests/Algorithms/Reducing/`, generic over
+      the slots witness and handed a built fixture and its root, stating laws and metamorphic
+      properties rather than agreement (§21.5): pre-order, in-order and post-order each visit every
+      node exactly once; pre-order is the node then the left slot's subtree then the right slot's;
+      post-order is the two subtrees then the node; in-order is the left slot's subtree, the node,
+      the right slot's, and a binary search tree's form answers a non-decreasing value sequence in
+      it; and mirroring the form - swapping every node's slots - keeps its size, height and diameter,
+      maps in-order to the reverse sequence, and is an involution. Two negative fixtures - a
+      test-only slots witness returning the right slot before the left, and one dropping a subtree -
+      must fail the order laws, so the suite is proved against the defects it exists to catch.
+    - The tier-compatibility matrix, in ARCHITECTURE §13.7 beside P2.5's per-witness paragraph: one
+      row per derivation (graph, DAG, tree, dedicated) and one column per algorithm tier, each cell
+      naming the machinery that tier removes or keeps - the graph tier's cycle-and-sharing defense
+      (P2.2's guard, P2.3's dense guard where a universe exists), the DAG tier's memo for shared
+      descendants, the tree tier's neither, and the binary tier's slot identity that the tree tier's
+      compacted children cannot express. The dedicated representation is compatible with all four
+      tiers through `SlotTreeSuccessors` and P2.4's `BinaryTreeSlots`; each derived form with exactly
+      the tiers its witness declares.
+    - Tests configure the suite over the dedicated tree's slots, over the form's slots, and hold
+      every compatible cell of the matrix to the same answers as the dedicated reference.
+  - Territory: `Algorithms/Reducing/` for the order contract, the in-order order and `Reduce.Binary`;
+    `DSAExperimentation.Tests/Algorithms/Reducing/**`,
+    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/**` and
+    `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/**` for the suite, its
+    fixtures and the matrix tests; `ARCHITECTURE.md` §13.3's row for `Reducing/`, §13.7's paragraph
+    and matrix, §21.6 if a detail changes; this item. Nothing in `DataStructures/` changes.
+  - Done when:
+    - the order contract, the in-order slots order and `Reduce.Binary` exist, and the existing
+      in-order types are unchanged;
+    - the suite holds the dedicated tree's slots and the form's slots to every law, and both
+      negative fixtures fail it;
+    - every compatible cell of the matrix answers exactly what the dedicated reference answers on
+      the fixture, and an incompatible cell does not compile - the tier gate proved by a mutation,
+      not asserted;
+    - the matrix is in ARCHITECTURE §13.7 with each cell's machinery;
+    - every existing test passes unchanged; gate PASS; lint clean.
+  - Must not:
+    - change `InOrderTraversal`, `InOrderReduceOrder`, `BinarySearchTree`, `BinaryTreeChildren`,
+      `BinaryTreeTopology` or any solution's behavior;
+    - remove the compaction from `ChildSlotsChildren`, or make the binary tier's order accept a
+      compacted children view: slot identity is what it exists for;
+    - add a visit guard to the binary tier, or let a DAG or tree tier take a weaker witness;
+    - state agreement as correctness: the suite's laws stand on their own, and the cross-derivation
+      comparison is a separate check;
+    - add a benchmark class: P3.3's representation experiment times the order, and P3.3-W1 names that
+      class in the pending list; nor run BenchmarkDotNet or claim a cost.
+  - Proof: return the right slot before the left in `InOrderSlotReduceOrder` and the order laws must
+    fail; drop the right subtree and the permutation law must fail; declare a graph-only witness
+    where `DagFold` is constrained and the call must not compile; make the dedicated reference's
+    in-order sequence differ from the form's and the matrix test must fail.
+
+- **P3.3-W1 The experiment arms — SPECIFIED (2026-12-03; first of P3.3's two passes, runs after P3.2).**
+  - Why: §21.6 phase 3 requires the four derivations compared, §21.2's specialization frontier asks
+    how much generality an implementation keeps before it costs something measurable, and §21.2
+    leaves the exact format of a library experiment declaration open until the binary-tree
+    experiments establish what it needs. D10 is the same question one layer down: `ZipFoldAlgebra`
+    materializes two arrays at every node it combines, and the five ways of running the product fold
+    must be compared with the product algebra kept. A normal pass may not run BenchmarkDotNet, so the
+    arms are built here as additive benchmark-tier code and the phase's measurement pass times them.
+  - Change:
+    - `BinaryTreeRepresentationBenchmarks` in `DSAExperimentation.Benchmarks/StrategySwaps/`: the
+      controlled-substitution experiment over P3.1's four derivations, one arm per compatible cell of
+      P3.2's matrix - graph tier `Reduce.Graph` and the depth-first walk with
+      `BinaryTreeFormVertices`' dense guard, DAG tier `DagFold.Fold`, tree tier `TreeFold.Fold` and
+      the `TreeMetrics` that run it, binary tier `Reduce.Binary` in-order - on a balanced and a
+      skewed form at two sizes, every arm answering the same size, height and in-order sequence. The
+      dedicated tree P3.1 builds is the baseline of every cell it shares. The forms and the dedicated
+      tree are built in the setup, outside the timed region; each arm states its scope from what its
+      code calls (§21.5, P0.5) and names its workload's specification and realized fingerprint
+      (P0.6, P0.6-W3).
+    - `BinaryTreeFoldFormBenchmarks` in the same folder: D10's five ways of running the height-and-
+      size product fold on the dedicated tree - today's materialized projections, projected child
+      views read without copying, incremental combination, a binary fold combining two child results
+      directly over P2.4's slots, and a hand-fused product algebra - on balanced and skewed trees at
+      two sizes, with the dedicated tree's hand-written recursion as the reference arm.
+    - Every class both experiments add or extend is named in "Measurement pending (phase 3)". The
+      arm types that exist only for the experiment are benchmark-tier types, not public library API,
+      so P3.3-W2's selection changes no public surface.
+  - Territory: `DSAExperimentation.Benchmarks/StrategySwaps/` for the two classes and their arm
+    helpers; `DSAExperimentation.Benchmarks.Tests/` for the tests that hold each arm to its
+    reference answer; this item. A library type is touched only where an arm needs an instance
+    overload P2 or P3 did not add, and then only by adding that overload with the existing body.
+  - Done when:
+    - both classes exist, every compatible cell of P3.2's matrix has its arm, and each arm returns
+      what the dedicated reference returns on the fixture;
+    - each arm's workload fingerprint is identical in two separate processes, or the class is listed
+      as a known case with its reason (§21.5);
+    - the pending list names every class the experiments add or extend;
+    - no shipped consumer, solution or catalog path changes, and the catalog still holds its 1,105;
+    - gate PASS; lint clean.
+  - Must not:
+    - run BenchmarkDotNet, or claim a cost the measurement pass has not produced;
+    - vary more than one choice per comparison (§21.2's controlled substitution): a representation
+      arm changes only the representation, a fold-form arm only the fold form;
+    - change a problem's semantics or recorded output, a strategy, a public type or a test;
+    - make an experiment arm a shipped path, or hand-edit a generated benchmark class;
+    - hide the preparation - building a form or a dedicated tree - inside the timed region.
+  - Proof: every arm answers its reference on the fixture; build the same fingerprint in two
+    processes and it must be identical; remove the dedicated reference arm and the matrix's shared
+    answers are no longer checked, which the class's tests catch.
+
+- **P3.3-W2 The measured records and D10's outcome — SPECIFIED (2026-12-03; second of P3.3's two passes, runs after the phase's measurement pass).**
+  - Why: §21.5 requires two passes and an A/A before a performance claim, and phase 3 exists to
+    answer the specialization frontier with measured rows rather than design preference. §21.4
+    requires a specialization record per derivation path; §21.2 requires the experiments to establish
+    what a library experiment declaration needs before its format is fixed; and D10's five fold forms
+    have a winner only after measurement.
+  - Change:
+    - After the phase's measurement pass, record one specialization record per derivation path - the
+      graph-, DAG- and tree-derived forms and the dedicated tree - in ARCHITECTURE §13.7, in §21.4's
+      fields: the guarantee it adds, the state and operations it removes, the proof obligation, what
+      fails when the guarantee is false, the complexity it changes, the implementations on each side,
+      the kind of specialization, how each property is realized, the abstractions it eliminates and
+      the evidence - the measured row, or the contract test where no row applies.
+    - D10: make the measured winning form the way `ZipFoldAlgebra` - or the evaluation that feeds it
+      - runs the product fold, keeping the product algebra and its contract; if no form beats the
+      A/A's observed variability, change nothing and record that as the result. A losing form stays
+      only in the benchmark tier; no public type or test is removed.
+    - Record the experiment-declaration needs the two experiments exposed - what a declaration must
+      state for phase 5's format (§21.2): the comparison axis, the contract the arms share, the
+      assumptions, the dimensions held constant, each configuration's status (possible, compatible,
+      implemented, admitted, verified, measured, or excluded with its reason), the workload's
+      identity, the scope and the metrics - in ARCHITECTURE §21.2's paragraph on declarations.
+    - The phase-3 pending list records each class's rows as measured, with its A/A.
+  - Territory: `Algorithms/Folding/ZipFoldAlgebra.cs`, or the evaluation it feeds, for D10's winning
+    form only; `DSAExperimentation.Tests/Algorithms/Folding/**` for the fixture that holds the
+    changed form to the product algebra's answers; `DSAExperimentation.Benchmarks/StrategySwaps/` for
+    the losing arms' removal; `ARCHITECTURE.md` §13.7's records, §21.2's declaration paragraph, §21.5
+    if a detail changes; this item.
+  - Done when:
+    - every derivation path has its record, with a measured row or a contract test as evidence;
+    - D10's outcome is committed with the rows that decided it - the changed form, or the recorded
+      no-change - and `ZipFoldAlgebra` still satisfies the product algebra, with every existing test
+      answering what it answered;
+    - the declaration needs are recorded and the pending list carries each class's rows;
+    - no public type, strategy, problem or test is removed; the catalog is still 1,105; gate PASS;
+      lint clean.
+  - Must not:
+    - claim a gain inside the A/A's observed variability, or move a form on a design preference
+      without a row;
+    - change the product algebra, its laws or its answers, or swap which algorithm a problem ships -
+      a consumer move with its own evidence;
+    - remove a public library type, a strategy or a test - an owner-queue question;
+    - keep a losing library arm "for instruction" without a contract it satisfies;
+    - run BenchmarkDotNet outside the phase's measurement pass.
+  - Proof: the commit quotes each record's row; revert the shipped winning form to the materialized
+    projections and the record's evidence no longer matches the code, which the commit's table must
+    catch; every existing test answers what it answered before.
+
+Measurement pending (phase 3): `BinaryTreeRepresentationBenchmarks` and
+`BinaryTreeFoldFormBenchmarks`, added under `StrategySwaps` (P3.3-W1); the representation class also
+times P3.1's four derivations and P3.2's in-order order and `Reduce.Binary`; every other class an
+experiment arm adds is named here by P3.3-W1 when it builds the arms.
+
 ### L12 continuous operation (owner, 2026-12-03)
 
 The owner asked for development to run continuously for days at a time, like the mod manager's
@@ -3845,6 +4126,28 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   constraint. It is recorded for phase 3, whose contract suites exercise the catalog at its
   constraints, and for a later pass to judge whether the strategy or the host's stack needs the
   change. (w5)
+- 2026-12-03 — Phase 3 is specified now, while phase 1's audit is claimed and phase 2's items are all
+  specified but blocked on it: rule 2c lets a pass write the next phase's specification when no
+  implementable item is ready, and §21.6 reconciles it with phase 2's audit before phase 3 starts.
+  (w3)
+- 2026-12-03 — P3.1's four derivations are contract tiers over one `BinaryTreeForm` plus the
+  dedicated `BinaryTreeNode` tree, not four separately built structures: §21.4 gives a derivation
+  path per guarantee removed, and §21.2 varies one choice per comparison, so the form fixes the
+  values, slots and answer while only the declared tier changes. The tree-derived arm's compacted
+  children cannot express slot identity, which is exactly why the binary tier is the dedicated
+  representation's and why the matrix is triangular. (w3)
+- 2026-12-03 — P3.1 keeps LeetCode's level-order notation out of the library: the form is the neutral
+  logical form §21.2 names, but the adapter that reads a catalog case into it belongs beside the
+  harness in phase 4, and the fixtures build forms directly meanwhile. (w3)
+- 2026-12-03 — P3.2 states the binary tier's order over a new `IBinaryOrderStrategy<TVertex, TSlots>`
+  rather than reusing `IReduceOrderStrategy`: in-order needs the two slot positions themselves, which
+  an order typed over a successor value cannot carry, and a compacted children view is what the type
+  exists to avoid. (w3)
+- 2026-12-03 — D10 is specified with phase 3 rather than left to the computation family: D10 names
+  phase 3's fold comparisons as the cost an unfixed `ZipFoldAlgebra` would carry, and P2.4's slots
+  are what its binary fold needs. P3.3 splits as P2.7 did - W1 arms, the phase measurement pass, W2
+  records - so the shipped fold form is the measured one, and the losing arms stay benchmark-tier so
+  the selection removes no public surface. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
