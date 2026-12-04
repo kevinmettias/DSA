@@ -17,7 +17,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CountWaysToBuildRoomsInAnAntColo
 // precomputing them once. The baseline is the plain post-order recursion that fold
 // stands for, with the per-node algebra written inline, so comparing it with the
 // per-node fold measures what the fold itself costs.
-[LeetCodeQuestion("count-ways-to-build-rooms-in-an-ant-colony", LeetCodeAnswerOrder.AsWritten)]
+[LeetCodeQuestion("count-ways-to-build-rooms-in-an-ant-colony", LeetCodeAnswerOrder.AsWritten, Promise = typeof(CountWaysToBuildRoomsInAnAntColonyPromise))]
 internal static class CountWaysToBuildRoomsInAnAntColonySolution
 {
     public static int WaysToBuildOrderByPostOrderRecursion(int[] prevRoom)

@@ -3242,8 +3242,13 @@ and together precede the audit, so the arm each ships is the arm its part measur
     strict-decrease test must fail; remove `IDagSuccessors` from a reworked solution witness and the
     instance fold call must not compile.
 
-- **P2.5-W3 The root-array validation — SPECIFIED (owner answered 2026-12-04; split from P2.5-W1
-  when its contract-suite half landed as `41e3c4b5`; gates nothing else).**
+- **P2.5-W3 The root-array validation — DONE (owner answered 2026-12-04; split from P2.5-W1
+  when its contract-suite half landed as `41e3c4b5`; gates nothing else).** The promise ruling is
+  implemented: `Build` validates its array, and `CountWaysToBuildRoomsInAnAntColonyPromise` and
+  `LongestPathWithDifferentAdjacentCharactersPromise` state the two problems' tree constraints with
+  `Promise = typeof(...)` on each `[LeetCodeQuestion]`; both catalog cases stay in the snapshot and
+  are reported as outside the promise. LC 2246's promise carries the tree half only; its
+  length-breaking cases are P2.8's.
   - Why: `RootedTreeTopology`'s unique-ancestry promise rests on the array its caller supplies.
     `ParentArrayTree.Build` links exactly what it is given, so a cyclic or multi-root array is
     accepted and the promise is an assumption about the input rather than a rule of construction.

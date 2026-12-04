@@ -1163,11 +1163,15 @@ one of these mechanisms:
   `Left`/`Right` are settable, so the promise is a documented caller precondition. The suite holds
   the library's own builder (`BinarySearchTree`) and the tree fixtures to it; for a caller-built
   tree the guarantee is the caller's. Retiring the setters is an owner-queue question (D15).
-- `RootedTreeTopology`'s promise rests on the array its caller supplies: `ParentArrayTree.Build`
-  links exactly what it is given, so the problem's own `parent[i] < i` convention is the caller's
-  precondition, and the suite holds the builder's valid fixtures to the law. A validation that would
-  make construction the guarantee is P2.5-W3's, blocked on two cyclic dataset cases in the catalog
-  (IMPROVEMENT-WORKLIST's owner queue), so the precondition stands until the owner decides.
+- `RootedTreeTopology` is kept by construction: `ParentArrayTree.Build` validates its array —
+  exactly one root, every parent id in range, and every node's parent links reaching the root — and
+  throws `ArgumentException` on a second root, an out-of-range id, a cycle or an unreachable node.
+  The two dataset questions whose generated rows broke their own parent-array constraints state
+  those constraints as promises (`CountWaysToBuildRoomsInAnAntColonyPromise`,
+  `LongestPathWithDifferentAdjacentCharactersPromise`), so a harness reports those rows as outside
+  the question rather than running them; the cases stay in the snapshot. The residual is named:
+  `RootedTreeNode.Children` stays freely mutable, so a caller can still add a second parent or a
+  cycle after construction.
 - `TrieTopology` and `TrieNodeTopology` are kept by construction: a node is made only by its
   store's `GetOrAddChildFor` (the library's trie node constructors are internal) and is attached
   under exactly the node the store walked from, so every node has one incoming edge. A test

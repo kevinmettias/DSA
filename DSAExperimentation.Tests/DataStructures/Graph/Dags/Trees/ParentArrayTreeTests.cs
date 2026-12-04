@@ -87,4 +87,22 @@ public sealed partial class ParentArrayTreeTests
         Assert.Equal(0, root.Id);
         Assert.Empty(root.Children);
     }
+
+    [Fact]
+    public void Build_TwoRoots_Throws() =>
+        Assert.Throws<ArgumentException>(() => ParentArrayTree.Build([-1, -1, 0]));
+
+    [Fact]
+    public void Build_NoRoot_Throws() =>
+        Assert.Throws<ArgumentException>(() => ParentArrayTree.Build([0, 0]));
+
+    [Fact]
+    public void Build_AParentIdOutsideTheArray_Throws() =>
+        Assert.Throws<ArgumentException>(() => ParentArrayTree.Build([-1, 5]));
+
+    // 1's parent is 2 and 2's parent is 1, so neither reaches the root: a cycle leaves both
+    // unreachable and the array is refused rather than linked into a tree it is not.
+    [Fact]
+    public void Build_ACycle_Throws() =>
+        Assert.Throws<ArgumentException>(() => ParentArrayTree.Build([-1, 2, 1]));
 }

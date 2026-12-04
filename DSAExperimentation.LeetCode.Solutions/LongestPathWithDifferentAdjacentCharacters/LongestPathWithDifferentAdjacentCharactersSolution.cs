@@ -14,7 +14,7 @@ namespace DSAExperimentation.LeetCode.Solutions.LongestPathWithDifferentAdjacent
 // composition, closed over LongestPathAlgebra's per-edge label check instead of
 // DiameterAlgebra's unconditional one - so the two strategies differ only in
 // whether each node's height is reused from the fold or walked again from scratch.
-[LeetCodeQuestion("longest-path-with-different-adjacent-characters", LeetCodeAnswerOrder.AsWritten)]
+[LeetCodeQuestion("longest-path-with-different-adjacent-characters", LeetCodeAnswerOrder.AsWritten, Promise = typeof(LongestPathWithDifferentAdjacentCharactersPromise))]
 internal static class LongestPathWithDifferentAdjacentCharactersSolution
 {
     // The textbook answer: for every node, walk its subtree from scratch twice -
