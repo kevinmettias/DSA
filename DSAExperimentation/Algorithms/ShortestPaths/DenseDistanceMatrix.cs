@@ -64,6 +64,81 @@ internal static class DenseDistanceMatrix
         return matrix;
     }
 
+    // The universe form seeds the same matrix without a vertex-to-index map: the universe's own
+    // indices are the matrix's rows and columns.
+    internal static TWeight[,] BuildInitialMatrix<TNode, TTopology, TEdges, TWeight, TVertices>(
+        TVertices vertices)
+        where TVertices : struct, IDenseVertices<TNode>
+        where TNode : class
+        where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
+        where TEdges : struct, IEdges<TNode, TWeight>
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+    {
+        var count = vertices.Count;
+        var matrix = new TWeight[count, count];
+
+        for (var i = 0; i < count; i++)
+        {
+            for (var j = 0; j < count; j++)
+            {
+                matrix[i, j] = i == j ? TWeight.Zero : TWeight.MaxValue;
+            }
+        }
+
+        for (var i = 0; i < count; i++)
+        {
+            SeedRow<TNode, TTopology, TEdges, TWeight, TVertices>(vertices.VertexAt(i), matrix, vertices);
+        }
+
+        return matrix;
+    }
+
+    private static void SeedRow<TNode, TTopology, TEdges, TWeight, TVertices>(
+        TNode vertex, TWeight[,] matrix, TVertices vertices)
+        where TVertices : struct, IDenseVertices<TNode>
+        where TNode : class
+        where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
+        where TEdges : struct, IEdges<TNode, TWeight>
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+    {
+        var from = vertices.IndexOf(vertex);
+        var neighbors = TTopology.GetEdges(vertex);
+
+        for (var i = 0; i < neighbors.Count; i++)
+        {
+            var (weight, neighbor) = neighbors.Get(i);
+
+            RelaxEdge(matrix, vertices, new PendingEdge<TNode, TWeight>(from, weight, neighbor));
+        }
+    }
+
+    private static void RelaxEdge<TNode, TWeight, TVertices>(
+        TWeight[,] matrix, TVertices vertices, PendingEdge<TNode, TWeight> edge)
+        where TVertices : struct, IDenseVertices<TNode>
+        where TNode : class
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+    {
+        if (edge.Weight == TWeight.MaxValue)
+        {
+            throw new ArgumentOutOfRangeException(nameof(edge), ReservedEdgeWeightMessage);
+        }
+
+        var to = vertices.IndexOf(edge.Neighbor);
+
+        // An edge whose target lies outside the universe is silently skipped, as the dictionary
+        // form's TryGetValue miss skips it: a dense universe answers a negative index for a vertex
+        // it does not have, and a negative row or column is not a cell of the matrix.
+        if (to < 0)
+        {
+            return;
+        }
+
+        if (edge.Weight < matrix[edge.From, to])
+        {
+            matrix[edge.From, to] = edge.Weight;
+        }
+    }
+
     private static void SeedRow<TNode, TTopology, TEdges, TWeight>(
         TNode vertex, TWeight[,] matrix, Dictionary<TNode, int> index)
         where TNode : class

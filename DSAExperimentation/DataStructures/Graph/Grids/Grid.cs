@@ -31,9 +31,16 @@ public sealed class Grid(bool[,] passable, ImmutableArray<GridStep> steps)
 
     private const string OffTheBoardMessage = "Expected a cell on the board.";
 
+    private const string OffTheBoardRankMessage = "Expected a rank below the board's open-cell count.";
+
     private const string TooManyStepsMessage = "A board joins a cell to at most 64 neighbours.";
 
     private GridNode?[]? _nodes;
+
+    // The dense universe of the board's open cells, built on first use: each cell's rank (-1 when it
+    // is not a vertex) and the cell at each rank. GridVertices reads them so neither VertexAt nor
+    // IndexOf scans, and a board only ever walked as a graph never allocates them.
+    private RankTables? _rankTables;
 
     /// <summary>The board's extent: its row and column counts.</summary>
     public GridSize Size { get; } = new(passable.GetLength(0), passable.GetLength(1));
@@ -46,6 +53,9 @@ public sealed class Grid(bool[,] passable, ImmutableArray<GridStep> steps)
 
     /// <summary>The steps that join a cell to its neighbours, in the order its neighbours are listed.</summary>
     public ImmutableArray<GridStep> Steps { get; } = AtMostMostSteps(steps);
+
+    // How many of the board's cells are open, and so vertices of its graph.
+    internal int OpenCellCount => RankTablesOrBuild().Cells.Length;
 
     /// <summary>A board whose cells are joined by the four orthogonal steps.</summary>
     /// <param name="passable">Which cells are open, indexed [row, col]; its dimensions are the board's.</param>
@@ -81,6 +91,30 @@ public sealed class Grid(bool[,] passable, ImmutableArray<GridStep> steps)
         var nodes = _nodes ??= new GridNode?[Rows * Cols];
 
         return nodes[(row * Cols) + col] ??= new GridNode(row, col, this);
+    }
+
+    // The rank of an open cell, or -1 when it is off the board or blocked - either way, not a vertex.
+    internal int RankOf(int row, int col)
+    {
+        if (!IsPassable(row, col))
+        {
+            return -1;
+        }
+
+        return RankTablesOrBuild().Ranks[(row * Cols) + col];
+    }
+
+    // The open cell at a rank, in row-major order.
+    internal GridCell CellAtRank(int rank)
+    {
+        var tables = RankTablesOrBuild();
+
+        if ((uint)rank >= (uint)tables.Cells.Length)
+        {
+            throw new ArgumentOutOfRangeException(nameof(rank), rank, OffTheBoardRankMessage);
+        }
+
+        return tables.Cells[rank];
     }
 
     // The board a filter opens: a flood fill over a problem's own cells - land, water, a cell
@@ -135,6 +169,34 @@ public sealed class Grid(bool[,] passable, ImmutableArray<GridStep> steps)
         }
     }
 
+    private RankTables RankTablesOrBuild() => _rankTables ??= BuildRanks();
+
+    private RankTables BuildRanks()
+    {
+        var ranks = new int[Rows * Cols];
+        var cells = new List<GridCell>();
+
+        for (var row = 0; row < Rows; row++)
+        {
+            for (var col = 0; col < Cols; col++)
+            {
+                var index = (row * Cols) + col;
+
+                if (passable[row, col])
+                {
+                    ranks[index] = cells.Count;
+                    cells.Add(new GridCell(row, col));
+                }
+                else
+                {
+                    ranks[index] = -1;
+                }
+            }
+        }
+
+        return new RankTables(ranks, cells.ToArray());
+    }
+
     private static ImmutableArray<GridStep> AtMostMostSteps(ImmutableArray<GridStep> steps)
     {
         if (steps.Length > MostSteps)
@@ -159,4 +221,8 @@ public sealed class Grid(bool[,] passable, ImmutableArray<GridStep> steps)
 
         return passable;
     }
+
+    // The two tables of the open-cell universe, made together so a reader never sees one without
+    // the other, and cached by the board because they are the board's own facts.
+    private sealed record RankTables(int[] Ranks, GridCell[] Cells);
 }

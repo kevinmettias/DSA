@@ -2700,7 +2700,7 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   - Proof: make `GridSuccessors` skip the passability test and the agreement test must fail;
     restore it byte for byte and the test returns to green.
 
-- **P2.3 The vertex universe and dense identity — SPECIFIED (2026-12-03; runs after P2.2-W2).**
+- **P2.3 The vertex universe and dense identity — DONE (2026-12-04; runs after P2.2-W2).**
   - Why: a whole-graph algorithm takes an `IEnumerable<TNode>` the caller must get right — every
     vertex, not only the sources — and nothing checks it: `TopologicalSort.TrySort`,
     `BellmanFord.TryComputeDistances`, `AllPairsShortestPaths.TryComputeDistances` and
@@ -4382,6 +4382,18 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   static fields, because `check-test-isolation` rejects mutable state shared across tests; the
   vertex hashes constantly so the visited set must compare and the identity path cannot be skipped,
   and the typed and boxed counts are reported separately so a boxed comparison would show. (w4)
+- 2026-12-04 — P2.3 regenerates `DSAExperimentation.Learning/Generated/relationships.tsv` for
+  P2.2-W1's reason: the two new contracts and the two new witnesses add their `implements` and
+  `requires` rows. The diff also renumbers `Grid`'s generated `PassableNodes` iterator (`d__22` to
+  `d__28`) because `Grid` gained a nested type and members, which the generator reads out of IL as
+  the solutions' reach. (w4)
+- 2026-12-04 — P2.3's dense `AllPairsShortestPaths` skips an edge whose target the universe does not
+  have (`IndexOf` negative), matching the dictionary form's silent `TryGetValue` miss: the
+  precondition says the set is complete, but the check keeps "wrong answer, never an exception" true
+  when a caller passes a partial universe, as this tier's algorithms already do. (w4)
+- 2026-12-04 — P2.3's `Grid` caches its rank tables as one nested `RankTables` record rather than two
+  nullable arrays, so no accessor needs a null-forgiving `!` to promise the second table exists once
+  the first does; the board builds both together or neither. (w4)
 - 2026-12-04 — P2.2-W1's phase-2 measurement entry is written by a later pass, not by its own: the
   item changed timed code (every walk, fold, reduce and traversal body now calls the successor
   capability) but its commit named no class, so the phase's measurement pass would have had nothing

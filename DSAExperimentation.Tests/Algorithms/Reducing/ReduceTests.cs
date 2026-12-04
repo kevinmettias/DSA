@@ -1,4 +1,6 @@
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graph.Grids;
 using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.Tests.Algorithms.Reducing.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
@@ -296,5 +298,109 @@ public sealed partial class ReduceTests
             NestingReduceAlgebra, string>(root, ExplicitSeed, [root]);
 
         Assert.Equal(ExplicitSeed, walk);
+    }
+
+    // The universe walk answers exactly what the list walk answers, in the same order: one guard
+    // stores a hash and the other an index, and neither changes which cells are reached.
+    [Fact]
+    public void Graph_UniverseWalk_VisitsTheSameCellsInTheSameOrderAsTheListForm()
+    {
+        var grid = new Grid(3, 3);
+        var successors = new GridSuccessors(grid);
+        var start = new GridCell(0, 0);
+
+        var viaList = Reduce.Graph<
+            GridSuccessors, GridCell, CellChildren,
+            DepthFirstReduceOrder<GridCell>,
+            CollectCellsAlgebra, List<GridCell>>(successors, start, [], []);
+
+        var viaUniverse = Reduce.Graph<
+            GridSuccessors, GridVertices, GridCell, CellChildren,
+            DepthFirstReduceOrder<GridCell>,
+            CollectCellsAlgebra, List<GridCell>>(successors, new GridVertices(grid), start);
+
+        Assert.Equal(viaList, viaUniverse);
+    }
+
+    // The visited set is a bool array keyed by the vertex's own index, so no vertex is ever hashed.
+    [Fact]
+    public void Graph_UniverseWalk_HashesNoVertex()
+    {
+        var vertices = new ArrayVertices<NoHashVertex>(NoHashTree());
+
+        var count = Reduce.Graph<
+            NoHashSuccessors, ArrayVertices<NoHashVertex>, NoHashVertex, NoHashChildren,
+            DepthFirstReduceOrder<NoHashVertex>,
+            CountNoHashAlgebra, int>(default, vertices, new NoHashVertex(0));
+
+        Assert.Equal(NoHashVertexCount, count);
+    }
+
+    // One IndexOf per ShouldVisit and none elsewhere: seven vertices, each admitted once.
+    [Fact]
+    public void Graph_CountingUniverse_AsksIndexOfOncePerVertex()
+    {
+        var indexOfCalls = new int[1];
+        var vertices = new CountingVertices<NoHashVertex>(
+            new ArrayVertices<NoHashVertex>(NoHashTree()), indexOfCalls);
+
+        var count = Reduce.Graph<
+            NoHashSuccessors, CountingVertices<NoHashVertex>, NoHashVertex, NoHashChildren,
+            DepthFirstReduceOrder<NoHashVertex>,
+            CountNoHashAlgebra, int>(default, vertices, new NoHashVertex(0));
+
+        Assert.Equal(NoHashVertexCount, count);
+        Assert.Equal(NoHashVertexCount, indexOfCalls[0]);
+    }
+
+    private const int NoHashVertexCount = 7;
+
+    private static NoHashVertex[] NoHashTree() =>
+        [.. Enumerable.Range(0, NoHashVertexCount).Select(id => new NoHashVertex(id))];
+
+    private readonly struct CollectCellsAlgebra : IReduceAlgebra<GridCell, List<GridCell>>
+    {
+        public static List<GridCell> Seed => [];
+
+        public static List<GridCell> Enter(List<GridCell> state, GridCell node, int depth)
+        {
+            state.Add(node);
+            return state;
+        }
+    }
+
+    // A value vertex that refuses to be hashed, so a walk that reached for a HashSet would throw
+    // rather than quietly pass. The tree is a perfect binary tree in heap layout.
+    private readonly struct NoHashVertex(int id) : IEquatable<NoHashVertex>
+    {
+        public int Id { get; } = id;
+
+        public bool Equals(NoHashVertex other) => Id == other.Id;
+
+        public override bool Equals(object? obj) => obj is NoHashVertex other && Equals(other);
+
+        public override int GetHashCode()
+            => throw new InvalidOperationException("The dense walk must not hash a vertex.");
+    }
+
+    private readonly struct NoHashChildren(NoHashVertex vertex) : IChildren<NoHashVertex>
+    {
+        private readonly int _first = (2 * vertex.Id) + 1;
+
+        public int Count => _first >= NoHashVertexCount ? 0 : Math.Min(2, NoHashVertexCount - _first);
+
+        public NoHashVertex Get(int index) => new(_first + index);
+    }
+
+    private readonly struct NoHashSuccessors : ITreeSuccessors<NoHashVertex, NoHashChildren>
+    {
+        public NoHashChildren Successors(NoHashVertex vertex) => new(vertex);
+    }
+
+    private readonly struct CountNoHashAlgebra : IReduceAlgebra<NoHashVertex, int>
+    {
+        public static int Seed => 0;
+
+        public static int Enter(int state, NoHashVertex node, int depth) => state + 1;
     }
 }

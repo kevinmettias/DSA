@@ -164,4 +164,50 @@ public sealed partial class GridTests
     [Fact]
     public void Steps_MoreThanAMaskHolds_AreRefused() =>
         Assert.Throws<ArgumentOutOfRangeException>(() => new Grid(new bool[1, 1], GridDirections.WithinChebyshev(4)));
+
+    [Fact]
+    public void OpenCellCount_CountsOnlyOpenCells() =>
+        Assert.Equal(6, WalledBoard().OpenCellCount);
+
+    [Fact]
+    public void RankOf_AnOpenCell_IsItsRowMajorRank()
+    {
+        var grid = WalledBoard();
+
+        Assert.Equal(0, grid.RankOf(0, 0));
+        Assert.Equal(1, grid.RankOf(0, 1));
+        Assert.Equal(2, grid.RankOf(1, 0));
+        Assert.Equal(3, grid.RankOf(1, 2));
+    }
+
+    [Fact]
+    public void RankOf_ABlockedOrOffBoardCell_IsNotAVertex()
+    {
+        var grid = WalledBoard();
+
+        Assert.Equal(-1, grid.RankOf(0, 2));
+        Assert.Equal(-1, grid.RankOf(-1, 0));
+    }
+
+    [Fact]
+    public void CellAtRank_IsTheOpenCellInRowMajorOrder()
+    {
+        var grid = WalledBoard();
+
+        Assert.Equal(new GridCell(1, 0), grid.CellAtRank(2));
+        Assert.Equal(new GridCell(2, 1), grid.CellAtRank(4));
+    }
+
+    [Fact]
+    public void CellAtRank_PastTheLastOpenCell_Throws() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => WalledBoard().CellAtRank(6));
+
+    // Three walls, so the open cells are 6 of 9 in row-major order.
+    private static Grid WalledBoard() => new(
+        new bool[3, 3]
+        {
+            { true, true, false },
+            { true, false, true },
+            { false, true, true },
+        });
 }

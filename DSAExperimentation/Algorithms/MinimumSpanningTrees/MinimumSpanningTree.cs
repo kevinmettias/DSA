@@ -76,6 +76,29 @@ public static class MinimumSpanningTree
         return spanningEdges;
     }
 
+    /// <summary>Finds a minimum spanning forest of a graph's universe, one tree per connected component.</summary>
+    /// <param name="vertices">Every vertex of the graph, as its own universe; an edge reaching a vertex outside it is left out.</param>
+    /// <returns>The forest's edges, each as its two ends and its weight.</returns>
+    public static List<(TNode A, TNode B, TWeight Weight)> Kruskal<TVertices, TNode, TTopology, TEdges, TWeight>(
+        TVertices vertices)
+        where TVertices : struct, IVertices<TNode>
+        where TNode : class
+        where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
+        where TEdges : struct, IEdges<TNode, TWeight>
+        where TWeight : IComparable<TWeight>
+        => Kruskal<TNode, TTopology, TEdges, TWeight>(Enumerate<TNode, TVertices>(vertices));
+
+    // A universe's indices are its enumeration: one vertex per index below Count, in its order.
+    private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)
+        where TVertex : notnull
+        where TVertices : struct, IVertices<TVertex>
+    {
+        for (var index = 0; index < vertices.Count; index++)
+        {
+            yield return vertices.VertexAt(index);
+        }
+    }
+
     private static List<(TNode A, TNode B, TWeight Weight)> CollectEdges<TNode, TTopology, TEdges, TWeight>(
         List<TNode> vertices)
         where TNode : class

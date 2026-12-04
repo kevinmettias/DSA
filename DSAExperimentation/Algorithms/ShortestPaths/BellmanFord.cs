@@ -65,6 +65,26 @@ public static class BellmanFord
         return !TryRelaxAll(edges, distances);
     }
 
+    /// <summary>Computes the shortest distance from a source to every vertex it reaches, given the graph's universe.</summary>
+    /// <param name="vertices">Every vertex of the graph, as its own universe; one left out has its outgoing edges ignored.</param>
+    /// <param name="source">The vertex distances are measured from, which must be a vertex of the universe.</param>
+    /// <param name="distances">
+    /// Receives each reached vertex's distance, with the source at zero and unreached vertices left out.
+    /// </param>
+    /// <returns>
+    /// True when no negative cycle is reachable from the source; false when one is, and the distances are
+    /// then not reliable.
+    /// </returns>
+    public static bool TryComputeDistances<TVertices, TNode, TTopology, TEdges, TWeight>(
+        TVertices vertices, TNode source, out Dictionary<TNode, TWeight> distances)
+        where TVertices : struct, IVertices<TNode>
+        where TNode : class
+        where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
+        where TEdges : struct, IEdges<TNode, TWeight>
+        where TWeight : INumber<TWeight>
+        => TryComputeDistances<TNode, TTopology, TEdges, TWeight>(
+            Enumerate<TNode, TVertices>(vertices), source, out distances);
+
     // Returns whether any edge still improved a known distance - true here (on the |V|th call)
     // is the negative-cycle signal; on every earlier call the return value is unused. The `Try`
     // is the attempt-returns-success convention: every round mutates `distances`, and the bool
@@ -93,6 +113,17 @@ public static class BellmanFord
         }
 
         return improved;
+    }
+
+    // A universe's indices are its enumeration: one vertex per index below Count, in its order.
+    private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)
+        where TVertex : notnull
+        where TVertices : struct, IVertices<TVertex>
+    {
+        for (var index = 0; index < vertices.Count; index++)
+        {
+            yield return vertices.VertexAt(index);
+        }
     }
 
     private static List<(TNode From, TNode To, TWeight Weight)> CollectEdges<TNode, TTopology, TEdges, TWeight>(

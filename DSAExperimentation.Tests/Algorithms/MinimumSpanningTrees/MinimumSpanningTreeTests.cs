@@ -1,6 +1,7 @@
 using DSAExperimentation.Algorithms.MinimumSpanningTrees;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures;
+using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.MinimumSpanningTrees;
 
@@ -100,6 +101,18 @@ public sealed partial class MinimumSpanningTreeTests
     private static bool IsEdgeBetween(
         (WeightedNode A, WeightedNode B, int Weight) edge, WeightedNode first, WeightedNode second)
         => (edge.A == first && edge.B == second) || (edge.A == second && edge.B == first);
+
+    [Fact]
+    public void Kruskal_Universe_AnswersWhatTheListAnswers()
+    {
+        var graph = BuildConnectedGraphWithCycle();
+
+        var mst = MinimumSpanningTree.Kruskal<
+            ArrayVertices<WeightedNode>, WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(
+            new ArrayVertices<WeightedNode>([graph.A, graph.B, graph.C, graph.D]));
+
+        AssertIsTheMinimumWeightSpanningTreeOfTheCycle(mst, graph);
+    }
 
     /// <summary>
     /// The node labels, edge weights and expected result sizes these tests use, named

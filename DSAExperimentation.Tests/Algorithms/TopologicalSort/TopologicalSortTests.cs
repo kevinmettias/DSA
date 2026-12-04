@@ -140,4 +140,39 @@ public sealed partial class TopologicalSortTests
         Assert.True(succeeded);
         Assert.Empty(ordering);
     }
+
+    [Fact]
+    public void TrySort_Universe_OrdersTheSameAsTheList()
+    {
+        var a = new TestNode("A");
+        var b = new TestNode("B");
+        var c = new TestNode("C");
+        a.Children.Add(b);
+        b.Children.Add(c);
+
+        var succeeded = TopologicalSortOperations.TrySort<
+            ArrayVertices<TestNode>, TestNode, TestTopology, ListChildren<TestNode>,
+            NaturalChildOrder<TestNode, ListChildren<TestNode>>, ListChildren<TestNode>>(
+            new ArrayVertices<TestNode>([a, b, c]), out var ordering);
+
+        Assert.True(succeeded);
+        Assert.Equal([a, b, c], ordering);
+    }
+
+    [Fact]
+    public void TrySort_UniverseWithCycle_ReturnsFalse()
+    {
+        var a = new TestNode("A");
+        var b = new TestNode("B");
+        var c = new TestNode("C");
+        a.Children.Add(b);
+        b.Children.Add(c);
+        c.Children.Add(a);
+
+        var succeeded = TopologicalSortOperations.TrySort<
+            ArrayVertices<TestNode>, TestNode, TestTopology, ListChildren<TestNode>>(
+            new ArrayVertices<TestNode>([a, b, c]), out _);
+
+        Assert.False(succeeded);
+    }
 }

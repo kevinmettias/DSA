@@ -3534,6 +3534,13 @@
       "reason": "One finding, measured: the expected value of NamespaceOf_OfALibraryType_IsItsTierRelativeNamespace, `Assert.Equal(\"Algorithms.Reducing\", LibraryTiers.NamespaceOf(typeof(Reduce)))`. The literal is the datum the test asserts - the tier-relative namespace of the Reduce type - and naming it a constant would restate the expected value as an identifier without adding a source of truth, since the assertion's whole point is to compare what the library produces with the namespace spelled once here. Same shape as the DSAExperimentation.Learning.Tests/** and DSAExperimentation.LeetCode.Solutions.Tests/** literal entries; the production projects report none.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-value-sharing",
+      "path": "DSAExperimentation/Algorithms/Walking/DenseVisitGuard.cs",
+      "reason": "A dense guard is a struct by design: IVisitGuard is a struct type argument of every walk engine, so each guard is its own JIT instantiation and ShouldVisit is a direct, inlinable call with no interface dispatch, and the guard is threaded by value so no allocation is made for it. The reference it holds is the visited array, and copies share it by design - exactly as TrackedVisitGuard's copies alias its HashSet and List<T>.Enumerator's copy shares its list: a copy must see what an earlier frame marked, or a walk revisits its root forever. The array is made once by the constructor, never replaced, and the guard is never stored or compared.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
   ]
 }

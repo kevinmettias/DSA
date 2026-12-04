@@ -357,4 +357,110 @@ public static class Reduce
         => Graph<
             TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
             TOrderStrategy, TAlgebra, TState>(successors, root, seed, visited);
+
+    /// <summary>
+    /// Reduces each vertex a root reaches, in the given child order, knowing every vertex's own index.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">The graph's vertex universe, whose index is each vertex's own identity.</param>
+    /// <param name="root">The vertex to start from, which must be a vertex of the universe.</param>
+    /// <param name="seed">The state the walk starts from.</param>
+    /// <returns>The state after each reached vertex has been visited once.</returns>
+    public static TState Graph<TSuccessors, TVertices, TVertex, TChildren, TOrder, TOrderedChildren, TOrderStrategy, TAlgebra, TState>(
+        TSuccessors successors, TVertices vertices, TVertex root, TState seed)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
+        => GraphFromRoot<
+            TSuccessors, TVertices, TVertex, TChildren, TOrder, TOrderedChildren, TOrderStrategy, TAlgebra, TState>(
+            successors, vertices, root, seed);
+
+    // The root is marked before the walk, as the list form's own entry point marks it in its
+    // visited set: Evaluate enters its root unconditionally, and only the entry point decides
+    // whether the root is reached at all.
+    private static TState GraphFromRoot<TSuccessors, TVertices, TVertex, TChildren, TOrder, TOrderedChildren, TOrderStrategy, TAlgebra, TState>(
+        TSuccessors successors, TVertices vertices, TVertex root, TState seed)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
+    {
+        var guard = new DenseVisitGuard<TVertex, TVertices>(vertices);
+        guard.ShouldVisit(root);
+
+        return TOrderStrategy.Evaluate<
+            TSuccessors, TChildren, TOrder, TOrderedChildren, DenseVisitGuard<TVertex, TVertices>, TAlgebra, TState>(
+            root, seed, successors, guard);
+    }
+
+    // In the topology's own child order.
+    /// <summary>
+    /// Reduces each vertex a root reaches, in the topology's own child order, knowing every vertex's own index.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">The graph's vertex universe, whose index is each vertex's own identity.</param>
+    /// <param name="root">The vertex to start from, which must be a vertex of the universe.</param>
+    /// <returns>The state after each reached vertex has been visited once.</returns>
+    public static TState Graph<TSuccessors, TVertices, TVertex, TChildren, TOrderStrategy, TAlgebra, TState>(
+        TSuccessors successors, TVertices vertices, TVertex root)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
+        => Graph<
+            TSuccessors, TVertices, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
+            TOrderStrategy, TAlgebra, TState>(successors, vertices, root, TAlgebra.Seed);
+
+    /// <summary>
+    /// Reduces every vertex the roots reach, in the given child order, walking from all of them at once.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">The graph's vertex universe, whose index is each vertex's own identity.</param>
+    /// <param name="roots">The vertices to start from, each at depth 0 and each a vertex of the universe.</param>
+    /// <param name="seed">The state the walk starts from.</param>
+    /// <returns>The state after each reached vertex has been visited once; <paramref name="seed"/> when there are no roots.</returns>
+    public static TState GraphFromAll<TSuccessors, TVertices, TVertex, TChildren, TOrder, TOrderedChildren, TOrderStrategy, TAlgebra, TState>(
+        TSuccessors successors, TVertices vertices, IEnumerable<TVertex> roots, TState seed)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
+        => TOrderStrategy.EvaluateFrom<
+            TSuccessors, TChildren, TOrder, TOrderedChildren, DenseVisitGuard<TVertex, TVertices>, TAlgebra, TState>(
+            roots, seed, successors, new DenseVisitGuard<TVertex, TVertices>(vertices));
+
+    // In the topology's own child order.
+    /// <summary>
+    /// Reduces every vertex the roots reach, in the topology's own child order, walking from all of them at once.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">The graph's vertex universe, whose index is each vertex's own identity.</param>
+    /// <param name="roots">The vertices to start from, each at depth 0 and each a vertex of the universe.</param>
+    /// <returns>The state after each reached vertex has been visited once; the algebra's seed when there are no roots.</returns>
+    public static TState GraphFromAll<TSuccessors, TVertices, TVertex, TChildren, TOrderStrategy, TAlgebra, TState>(
+        TSuccessors successors, TVertices vertices, IEnumerable<TVertex> roots)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
+        => GraphFromAll<
+            TSuccessors, TVertices, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
+            TOrderStrategy, TAlgebra, TState>(successors, vertices, roots, TAlgebra.Seed);
 }

@@ -90,6 +90,54 @@ public static class TopologicalSort
         where TChildren : struct, IChildren<TNode>
         => TrySort<TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren>(nodes, out ordering);
 
+    /// <summary>
+    /// Orders the vertices so each precedes all of its children, releasing each vertex's children in
+    /// <c>TOrder</c>'s order.
+    /// </summary>
+    /// <param name="vertices">Every vertex of the graph, as its own universe; a node left out can go missing unreported.</param>
+    /// <param name="ordering">
+    /// The vertices with each before all of its children; when the sort fails, only those no cycle blocked.
+    /// </param>
+    /// <returns><c>true</c> when every vertex was ordered; <c>false</c> when a cycle left some unordered.</returns>
+    public static bool TrySort<TVertices, TNode, TTopology, TChildren, TOrder, TOrderedChildren>(
+        TVertices vertices, out List<TNode> ordering)
+        where TVertices : struct, IVertices<TNode>
+        where TNode : class
+        where TTopology : struct, IGraphTopology<TNode, TChildren>
+        where TChildren : struct, IChildren<TNode>
+        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TNode>
+        => TrySort<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(Enumerate<TNode, TVertices>(vertices), out ordering);
+
+    // In the topology's own child order.
+    /// <summary>
+    /// Orders the vertices so each precedes all of its children, releasing each vertex's children in
+    /// the topology's own order.
+    /// </summary>
+    /// <param name="vertices">Every vertex of the graph, as its own universe; a node left out can go missing unreported.</param>
+    /// <param name="ordering">
+    /// The vertices with each before all of its children; when the sort fails, only those no cycle blocked.
+    /// </param>
+    /// <returns><c>true</c> when every vertex was ordered; <c>false</c> when a cycle left some unordered.</returns>
+    public static bool TrySort<TVertices, TNode, TTopology, TChildren>(TVertices vertices, out List<TNode> ordering)
+        where TVertices : struct, IVertices<TNode>
+        where TNode : class
+        where TTopology : struct, IGraphTopology<TNode, TChildren>
+        where TChildren : struct, IChildren<TNode>
+        => TrySort<TVertices, TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren>(
+            vertices, out ordering);
+
+    // A universe's indices are its enumeration: one vertex per index below Count, in its order.
+    private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)
+        where TVertex : notnull
+        where TVertices : struct, IVertices<TVertex>
+    {
+        for (var index = 0; index < vertices.Count; index++)
+        {
+            yield return vertices.VertexAt(index);
+        }
+    }
+
     private static Dictionary<TNode, int> BuildInDegree<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(
         List<TNode> vertices)
         where TNode : class

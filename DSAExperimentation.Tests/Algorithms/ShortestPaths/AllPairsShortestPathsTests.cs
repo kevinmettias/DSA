@@ -1,6 +1,7 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures;
+using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.ShortestPaths;
 
@@ -133,6 +134,51 @@ public sealed partial class AllPairsShortestPathsTests
         out Dictionary<(WeightedNode From, WeightedNode To), int> distances) =>
         AllPairsShortestPaths.TryComputeDistances<
             WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(vertices, out distances);
+
+    [Fact]
+    public void TryComputeDistances_Universe_AnswersWhatTheListAnswers()
+    {
+        var (a, b, c, d) = WeightedGraphs.SampleGraph();
+
+        var succeeded = AllPairsShortestPaths.TryComputeDistances<
+            ArrayVertices<WeightedNode>, WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(
+            new ArrayVertices<WeightedNode>([a, b, c, d]), out var distances);
+
+        Assert.True(succeeded);
+        Assert.Equal(0, distances[(a, a)]);
+        Assert.Equal(Fixtures.SampleExpectedDistanceAToC, distances[(a, c)]);
+        Assert.Equal(Fixtures.SampleExpectedDistanceAToD, distances[(a, d)]);
+        Assert.Equal(Fixtures.SampleExpectedDistanceBToD, distances[(b, d)]);
+    }
+
+    [Fact]
+    public void TryComputeDistances_UniverseWithNegativeCycle_ReturnsFalse()
+    {
+        var a = new WeightedNode(Fixtures.NodeA);
+        var b = new WeightedNode(Fixtures.NodeB);
+        var c = new WeightedNode(Fixtures.NodeC);
+        a.Edges.Add((1, b));
+        b.Edges.Add((1, c));
+        c.Edges.Add((Fixtures.NegativeCycleWeightCToB, b));
+
+        var succeeded = AllPairsShortestPaths.TryComputeDistances<
+            ArrayVertices<WeightedNode>, WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(
+            new ArrayVertices<WeightedNode>([a, b, c]), out _);
+
+        Assert.False(succeeded);
+    }
+
+    [Fact]
+    public void TryComputeDistances_UniverseUnreachablePair_IsAbsentFromResult()
+    {
+        var (a, b, _, _) = WeightedGraphs.SampleGraph();
+
+        AllPairsShortestPaths.TryComputeDistances<
+            ArrayVertices<WeightedNode>, WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(
+            new ArrayVertices<WeightedNode>([a, b]), out var distances);
+
+        Assert.False(distances.ContainsKey((b, a)));
+    }
 
     /// <summary>
     /// The node labels, edge weights and expected distances these tests use, named once

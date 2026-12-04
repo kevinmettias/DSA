@@ -1,6 +1,7 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures;
+using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.ShortestPaths;
 
@@ -95,6 +96,39 @@ public sealed partial class BellmanFordTests
         Assert.True(succeeded);
         Assert.Equal(0, distances[a]);
         Assert.Equal(1, distances[b]);
+    }
+
+    [Fact]
+    public void TryComputeDistances_Universe_AnswersWhatTheListAnswers()
+    {
+        var (a, b, c, d) = WeightedGraphs.SampleGraph();
+
+        var succeeded = BellmanFord.TryComputeDistances<
+            ArrayVertices<WeightedNode>, WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(
+            new ArrayVertices<WeightedNode>([a, b, c, d]), a, out var distances);
+
+        Assert.True(succeeded);
+        Assert.Equal(0, distances[a]);
+        Assert.Equal(1, distances[b]);
+        Assert.Equal(Fixtures.SampleExpectedDistanceToC, distances[c]);
+        Assert.Equal(Fixtures.SampleExpectedDistanceToD, distances[d]);
+    }
+
+    [Fact]
+    public void TryComputeDistances_UniverseWithNegativeCycle_ReturnsFalse()
+    {
+        var a = new WeightedNode(Fixtures.NodeA);
+        var b = new WeightedNode(Fixtures.NodeB);
+        var c = new WeightedNode(Fixtures.NodeC);
+        a.Edges.Add((1, b));
+        b.Edges.Add((1, c));
+        c.Edges.Add((Fixtures.CycleWeightCToB, b));
+
+        var succeeded = BellmanFord.TryComputeDistances<
+            ArrayVertices<WeightedNode>, WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(
+            new ArrayVertices<WeightedNode>([a, b, c]), a, out _);
+
+        Assert.False(succeeded);
     }
 
     /// <summary>

@@ -48,17 +48,56 @@ public static class AllPairsShortestPaths
 
         Refine(matrix, vertexList.Count);
 
-        distances = ToDistances(vertexList, matrix);
+        distances = ToDistances<TNode, TWeight>(vertexList, matrix);
 
-        for (var i = 0; i < vertexList.Count; i++)
+        return !HasNegativeDiagonal(matrix, vertexList.Count);
+    }
+
+    /// <summary>Computes the shortest distance between every ordered pair of a graph's universe.</summary>
+    /// <param name="vertices">
+    /// Every vertex of the graph, as its own universe whose index is each vertex's identity; an edge to a
+    /// vertex outside it is ignored.
+    /// </param>
+    /// <param name="distances">
+    /// Receives each reachable pair's distance keyed by (From, To), with every (v, v) present and unreachable
+    /// pairs left out.
+    /// </param>
+    /// <returns>
+    /// True when no cycle has negative total weight; false when one does, and the distances are then not
+    /// reliable.
+    /// </returns>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// An edge weighs <c>TWeight.MaxValue</c>, which the matrix reserves to mean unreached.
+    /// </exception>
+    public static bool TryComputeDistances<TVertices, TNode, TTopology, TEdges, TWeight>(
+        TVertices vertices, out Dictionary<(TNode From, TNode To), TWeight> distances)
+        where TVertices : struct, IDenseVertices<TNode>
+        where TNode : class
+        where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
+        where TEdges : struct, IEdges<TNode, TWeight>
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+    {
+        var matrix = DenseDistanceMatrix.BuildInitialMatrix<TNode, TTopology, TEdges, TWeight, TVertices>(vertices);
+
+        Refine(matrix, vertices.Count);
+
+        distances = ToDistances<TNode, TWeight, TVertices>(vertices, matrix);
+
+        return !HasNegativeDiagonal(matrix, vertices.Count);
+    }
+
+    private static bool HasNegativeDiagonal<TWeight>(TWeight[,] matrix, int count)
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+    {
+        for (var i = 0; i < count; i++)
         {
             if (matrix[i, i] < TWeight.Zero)
             {
-                return false;
+                return true;
             }
         }
 
-        return true;
+        return false;
     }
 
     private static void Refine<TWeight>(TWeight[,] matrix, int count)
@@ -169,6 +208,32 @@ public static class AllPairsShortestPaths
                 }
 
                 distances[(vertices[i], vertices[j])] = matrix[i, j];
+            }
+        }
+
+        return distances;
+    }
+
+    // The universe form reads each cell's ends off the universe's own identity, so the dense path
+    // builds no vertex-to-index map; the matrix's rows and columns are already its indices.
+    private static Dictionary<(TVertex From, TVertex To), TWeight> ToDistances<TVertex, TWeight, TVertices>(
+        TVertices vertices, TWeight[,] matrix)
+        where TVertex : notnull
+        where TVertices : struct, IVertices<TVertex>
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+    {
+        var distances = new Dictionary<(TVertex From, TVertex To), TWeight>();
+
+        for (var i = 0; i < vertices.Count; i++)
+        {
+            for (var j = 0; j < vertices.Count; j++)
+            {
+                if (matrix[i, j] == TWeight.MaxValue)
+                {
+                    continue;
+                }
+
+                distances[(vertices.VertexAt(i), vertices.VertexAt(j))] = matrix[i, j];
             }
         }
 
