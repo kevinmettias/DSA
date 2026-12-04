@@ -4165,11 +4165,16 @@ and together precede the audit, so the arm each ships is the arm its part measur
 
 - **P2.7-W2a The engine retarget selection — SPECIFIED (2026-12-04; first of P2.7-W2's four
   passes; runs after P2.7-M1a).** The nine classes P2.7-M1a times are the engine-level retargets
-  P2.2-W1 and P2.5 moved, read against the phase base `514c86d5`.
+  P2.2-W1 and P2.5 moved, and, in `ConnectedComponentsOrderBenchmarks`, the `Count` retarget
+  P2.4-W3 moved beside them; all are read against the phase base `514c86d5`.
   - Why: those nine rows are the only evidence for whether an engine's retargeted body beats the
-    body it replaced, and no selection may precede its own row.
+    body it replaced, and no selection may precede its own row. The `Count` retarget shares
+    `ConnectedComponentsOrderBenchmarks` with the engine path, so M1a-7's row is its only
+    phase-base evidence, and this pass's, not W2b's, selects it.
   - Change:
-    - For each candidate P2.2-W1's and P2.5's items name in those nine classes, move the consumer
+    - For each candidate P2.2-W1's, P2.5's and P2.4-W3's items name in those nine classes —
+      P2.4-W3's being `Count` in `ConnectedComponentsOrderBenchmarks`, the only one of the nine
+      that serves two items — move the consumer
       to the measured retargeted body where the row shows a strict gain — a difference outside
       the A/A's observed variability in time or allocation, judged under §21.5 — and leave every
       other candidate on its old contract, listing it with the row that kept it.
@@ -7198,6 +7203,30 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `records-phase-2-preamble-verb`. Checked: `git show` of `f9d74258`, `683328f1` and `3756f4dc`,
   the paragraph reading once through, and the 32 and seven heading counts; docs-only, so the
   ledger is the only changed file and no build, test or lint scope applies. (w3)
+
+- 2026-12-04 — P2.7-W2a's candidate scope gains P2.4-W3's `Count` retarget, which
+  `ConnectedComponentsOrderBenchmarks` times beside P2.2-W1's engine path. The W2 split assigns each
+  measured class to the pass that follows its measurement part and says each sub-pass keeps the
+  parent's change rule "for its own classes", and W2a's done-when asks for a record for every
+  candidate in its nine classes; but W2a's Change named only P2.2-W1's and P2.5's candidates, while
+  the pending list attributes `ConnectedComponentsOrderBenchmarks` to P2.4-W3 as well ("Count, named
+  above for P2.2-W1"). W2b's seven classes are M1b's and exclude this one, and M1b does not measure
+  it, so as written the `Count` retarget had no selection pass — a measured candidate the four parts
+  could not record. W2a's intro, Why and Change now name it; no class, part, candidate count,
+  territory, must-not or done-when changes. Checked: the class's two arms (`DepthFirst` at `:67`,
+  `BreadthFirst` at `:74`) call `ConnectedComponents.Count`, the entry point P2.4-W3 moved onto the
+  instance shape, and the pending list names the class under both items. The sixteen retarget
+  classes also pair at the phase base, the row's other prerequisite: each exists at `514c86d5` and
+  at HEAD with the same namespace and class name, the same arm count and Baseline position, and the
+  same `[Params]` (the nine hold 3, 3, 2, 2, 2, 2, 2, 2 and 2 arms; the seven M1b classes 2 each
+  except `ShortestPathAlgorithmBenchmarks`' four), so `bdn-ab` pairs every arm. This is the pass's
+  unit because every implementable item is claimed or waits — the phase measurement is claimed
+  (`measure-phase-2`), P2.7-W2a to W2d wait on their parts, P2.5-W3 and P2.6-W1b on the owner,
+  phase 3 on the phase-2 audit — and a measured candidate with no pass to select it would leave
+  the phase's selection incomplete. It claims `records-p2.7-w2a-count`. Checked also: all 26 commit
+  hashes the phase-2 section cites resolve, and every landed record's commit is an ancestor of HEAD
+  (`1b6576be`, the stale-base copy the record says was not reapplied, is not). Docs-only, so the
+  ledger is the only changed file and no build, test or lint scope applies. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
