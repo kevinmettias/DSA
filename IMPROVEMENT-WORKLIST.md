@@ -5162,6 +5162,25 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   of the whole item. No unclaimed ready item remained: P2.6-W1a is claimed by w4, P2.6-W1b waits on
   D16, P2.6-W2 on W1a, P2.7 on P2.6, and phase 3 awaits the phase-2 audit, so the split is this
   pass's unit of work. (w5)
+- 2026-12-04 — The w2 conflict on `4f6de079` needed no redo: P2.5-W2 is DONE at HEAD, landed
+  independently as `cdfbafea` (another pass), and its done-when lines hold — `RestrictedPathSuccessors`
+  and `WaysSuccessors` are readonly `IDagSuccessors` values each graph's `Build` constructs once,
+  after the single Dijkstra run, holding every node's accepted successors by its id, so `Successors`
+  reads a stored view rather than filtering a mutable `Dist` per call; both fold arms hand the value
+  through `DagFold.Fold`'s instance overload while the counting arms stay untouched; the witness
+  tests assert every stored edge strictly decreases `Dist`, that ordering by decreasing `Dist` is a
+  topological order, and they compose `SuccessorLaws.DagViolations` — the suite's own law, composed
+  rather than inherited because a public test class cannot name the internal solution types in a
+  base list; the two retired child topologies are gone, the two rows are in §13.7, and both timing
+  classes are named in "Measurement pending (phase 2)". The failed commit differs only in test
+  organization (it also added separate contract-test classes) and in publicizing the two witnesses
+  and their nodes, where HEAD keeps them internal and composes the law, with the same overload
+  surface and answers, so no done-when line is missed. Landing the item again would list it twice,
+  so this pass records the resolution and leaves the item's lines untouched.
+  Checked: DSAExperimentation.LeetCode.Solutions.Tests builds with no warnings at HEAD `2ed84f29`
+  and the two problems' 18 tests pass. No unclaimed ready item remained: P2.6-W1a is claimed by w4,
+  P2.6-W1b waits on D16 and P2.6-W2 on W1a, P2.7 on P2.6, P2.5-W3 on the owner, and phase 3 awaits
+  the phase-2 audit, so this resolution is the pass's unit of work. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
