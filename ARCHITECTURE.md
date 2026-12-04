@@ -1117,7 +1117,8 @@ All five successor witnesses return the one children view, `OffsetChildren`, ove
 once at construction, and neither the structures nor their hand-written recursions moved:
 `FenwickIndex` and `HeapArrayIndex` still name their steps, and §13.7's witness rows below state how
 each keeps the tree-tier promise. Deriving a structure's recursion on the general engines is a
-separate exercise, P2.6-W2, and the A/B decides nothing about which form exists.
+separate exercise, which P2.6-W2 began with the heap's sift (`HeapByTopology`, below), and the A/B
+decides nothing about which form exists.
 `SinglyLinkedList`/`DoublyLinkedList` stay out for the
 same reason: no `IChildren`, no `ITreeTopology`, and their O(1) pointer-splice operations
 (`AddFront`/`Remove`/`PopBack`, Floyd's cycle detection) don't route through Graph's generic

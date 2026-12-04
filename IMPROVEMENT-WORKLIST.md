@@ -7237,6 +7237,27 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   hashes the phase-2 section cites resolve, and every landed record's commit is an ancestor of HEAD
   (`1b6576be`, the stale-base copy the record says was not reapplied, is not). Docs-only, so the
   ledger is the only changed file and no build, test or lint scope applies. (w4)
+- 2026-12-04 — ARCHITECTURE §13.7's per-witness paragraph no longer presents P2.6-W2 as unstarted.
+  Its sentence read "Deriving a structure's recursion on the general engines is a separate exercise,
+  P2.6-W2, and the A/B decides nothing about which form exists", while the pass is DONE
+  (`b8c5a3e6`, 2026-12-04) and the same section's "The sift, derived" paragraph and §21.9 describe
+  `HeapByTopology` as landed; a reader of the paragraph would take the derivation for a future
+  objective. It now reads "a separate exercise, which P2.6-W2 began with the heap's sift
+  (`HeapByTopology`, below)", keeping the fact that the other four structures' recursions remain an
+  objective (§21.9) and that the A/B decides nothing about which form exists. Each bullet of the
+  paragraph is re-read at HEAD and no other is stale: `BinaryTreeNode.Left`/`Right` are settable and
+  `RootedTreeNode.Children` is a mutable `List` (D15), `ParentArraySuccessors` validates one root,
+  in-range entries and reachability, `HeapArray` with its successor and vertex witnesses is
+  internal, `HeapByTopology` derives the sift over `HeapArraySuccessors`, and
+  `RestrictedPathSuccessors`/`WaysSuccessors` freeze their relation at build. No item, status, class
+  set, part, verdict or pending entry changes. This is the pass's unit because every implementable
+  item is claimed or waits — the phase measurement by w1, P2.7-W2a to W2d on its measurement parts,
+  P2.5-W3 and P2.6-W1b on the owner, phase 3 on the phase-2 audit, and the preamble and W2a records
+  by w3 and w4 — and the phase-2 audit reads §13.7's witness rows for P2.5's and P2.6's passes. It
+  claims `records-arch-13-7-p2-6-w2`. Checked: `git merge-base --is-ancestor b8c5a3e6 HEAD` and
+  `git log -1 b8c5a3e6`, `HeapByTopology.cs`, `HeapArray.cs`, `HeapArraySuccessors.cs`,
+  `HeapArrayVertices.cs`, `ParentArraySuccessors.cs`, `BinaryTreeNode.cs` and `RootedTreeNode.cs`;
+  docs-only, so the ledger is the only changed file and no build, test or lint scope applies. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
