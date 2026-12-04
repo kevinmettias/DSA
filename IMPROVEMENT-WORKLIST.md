@@ -4433,6 +4433,23 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   builds with no warnings and its 83 grid tests pass. No unclaimed ready item remained: P2.3 is
   claimed by w1, P2.4-W1 to W3 await P2.3, P2.5 to P2.7 await those, and phase 3 awaits the phase 2
   audit. (w3)
+- 2026-12-04 — The w5 conflict on `d37d54cd` needed no redo: P2.3 is DONE at HEAD, landed
+  independently as `bc403b79`, and its done-when lines hold — `IVertices`/`IDenseVertices` sit in
+  `Graph/Contracts/Topologies/`, `DenseVisitGuard` reads `Count` once in its constructor and asks
+  `IndexOf` once per `ShouldVisit`, `GridVertices` reads `Grid`'s cached rank tables so a blocked
+  cell is not a vertex and neither call scans, `Reduce.Graph`/`GraphFromAll` and the four
+  algorithms' universe overloads exist, and the tests hold `GridVertices` to its laws on a walled
+  board, walk a `GetHashCode`-throwing vertex, count one `IndexOf` per visit, and compare every
+  universe overload with its list overload (the cycle and reachable-negative-cycle cases included).
+  The failed commit's tree differs in its own test and fixture organization (`UniverseReduceTests.cs`
+  and `TestUniverse.cs` against the landed `ReduceTests.cs` cases and `ArrayVertices`/
+  `CountingVertices` fixtures) and in `Reduce`'s and `Grid`'s internal organization, so no done-when
+  line is missed. The item is already marked DONE by a landed commit, so a second pass implementing
+  it would duplicate one item's work and list it twice; this pass verifies and records the
+  resolution instead. Re-verified at HEAD `bc403b79`: the library test project builds with no
+  warnings and the 115 tests of the grid, guard, reduce, topological-sort, shortest-path and
+  spanning-tree classes pass. No unclaimed ready item remained: P2.4-W1 is claimed by w3, P2.4-W2
+  and W3 wait on W1, P2.5 to P2.7 wait on those, and phase 3 awaits the phase 2 audit. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
