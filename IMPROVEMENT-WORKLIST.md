@@ -3190,7 +3190,11 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     one, the row that moved it; revert a moved call site to the old arm and the shipped code is no
     longer the measured arm, which the commit's table must catch.
 
-Measurement pending (phase 2): `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
+Measurement pending (phase 2): the seven engine-level `StrategySwaps` classes P2.2-W1's retarget
+times — `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBenchmarks`,
+`SkewedTreeFoldBenchmarks`, `ReduceOrderBenchmarks`, `VisitGuardBenchmarks` and
+`ConnectedComponentsOrderBenchmarks` (P2.2-W1);
+`NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
 `NumberOfWaysToArriveAtDestinationBenchmarks` (P2.5); `HeapSiftBenchmarks` and
 `ArrayTreeWalkBenchmarks`, added under `StrategySwaps` (P2.6); every class P2.7-W1 adds or extends,
 named here by P2.7-W1 when it builds the arms.
@@ -4251,6 +4255,14 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   static fields, because `check-test-isolation` rejects mutable state shared across tests; the
   vertex hashes constantly so the visited set must compare and the identity path cannot be skipped,
   and the typed and boxed counts are reported separately so a boxed comparison would show. (w4)
+- 2026-12-04 — P2.2-W1's phase-2 measurement entry is written by a later pass, not by its own: the
+  item changed timed code (every walk, fold, reduce and traversal body now calls the successor
+  capability) but its commit named no class, so the phase's measurement pass would have had nothing
+  with which to judge the adapter's residual cost - a cost the item leaves to that pass. The seven
+  engine-level `StrategySwaps` classes are the set because they time the retargeted engines directly
+  and predate the phase, so an A/B against the commit before the phase isolates the retarget; the
+  solution, catalog and problem arms that reach the engines stay unnamed, since they time a whole
+  solution rather than the engine layer whose adapter cost is in question. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
