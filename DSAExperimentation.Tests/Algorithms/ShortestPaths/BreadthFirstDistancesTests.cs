@@ -1,6 +1,7 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graph.Adjacency;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Grids;
 
 namespace DSAExperimentation.Tests.Algorithms.ShortestPaths;
 
@@ -99,6 +100,68 @@ public sealed partial class BreadthFirstDistancesTests
     [Fact]
     public void FromAll_NoRoots_IsEmpty()
         => Assert.Empty(BreadthFirstDistances.FromAll<AdjacencyNode, AdjacencyTopology, ListChildren<AdjacencyNode>>([]));
+
+    // The universe forms answer exactly what the reference-node forms answer on the same board: GridNode
+    // per cell with a visited set, and GridCell over GridVertices with a bool array. The wall is not a
+    // vertex of the universe, so the universe map holds only the reference map's open cells.
+    [Fact]
+    public void From_GridUniverse_AgreesWithTheReferenceNodeWalk()
+    {
+        var grid = WalledBoard();
+
+        var viaNodes = BreadthFirstDistances.From<GridNode, GridTopology<NodePerStep>, GridChildren<NodePerStep>>(
+            new GridNode(0, 0, grid));
+        var viaUniverse = BreadthFirstDistances.From<GridSuccessors, GridVertices, GridCell, CellChildren>(
+            new GridSuccessors(grid), new GridVertices(grid), new GridCell(0, 0));
+
+        Assert.Equal(ByCell(viaNodes), ByCell(viaUniverse));
+        Assert.False(viaUniverse.ContainsKey(new GridCell(1, 1)));
+    }
+
+    // The early-stopping search agrees too, and the detour proves both walks route around the wall.
+    [Fact]
+    public void To_GridUniverse_AgreesWithTheReferenceNodeWalk()
+    {
+        var grid = WalledBoard();
+
+        var viaNodes = BreadthFirstDistances.To<GridNode, GridTopology<NodePerStep>, GridChildren<NodePerStep>>(
+            new GridNode(0, 0, grid), new GridNode(2, 2, grid));
+        var viaUniverse = BreadthFirstDistances.To<GridSuccessors, GridVertices, GridCell, CellChildren>(
+            new GridSuccessors(grid), new GridVertices(grid), new GridCell(0, 0), new GridCell(2, 2));
+
+        Assert.Equal(4, viaUniverse);
+        Assert.Equal(viaNodes, viaUniverse);
+    }
+
+    [Fact]
+    public void FromAll_GridUniverse_AgreesWithTheReferenceNodeWalk()
+    {
+        var grid = WalledBoard();
+        var nodeRoots = new[] { new GridNode(0, 0, grid), new GridNode(2, 2, grid) };
+        var cellRoots = new[] { new GridCell(0, 0), new GridCell(2, 2) };
+
+        var viaNodes = BreadthFirstDistances.FromAll<GridNode, GridTopology<NodePerStep>, GridChildren<NodePerStep>>(nodeRoots);
+        var viaUniverse = BreadthFirstDistances.FromAll<GridSuccessors, GridVertices, GridCell, CellChildren>(
+            new GridSuccessors(grid), new GridVertices(grid), cellRoots);
+
+        Assert.Equal(ByCell(viaNodes), ByCell(viaUniverse));
+    }
+
+    // . . .
+    // . # .
+    // . . .
+    private static Grid WalledBoard() => new(new[,]
+    {
+        { true, true, true },
+        { true, false, true },
+        { true, true, true },
+    });
+
+    private static SortedDictionary<(int Row, int Col), int> ByCell(Dictionary<GridNode, int> distances) =>
+        new(distances.ToDictionary(pair => (pair.Key.Row, pair.Key.Col), pair => pair.Value));
+
+    private static SortedDictionary<(int Row, int Col), int> ByCell(Dictionary<GridCell, int> distances) =>
+        new(distances.ToDictionary(pair => (pair.Key.Row, pair.Key.Col), pair => pair.Value));
 
     private static int? To(AdjacencyNode root, AdjacencyNode target) =>
         BreadthFirstDistances.To<AdjacencyNode, AdjacencyTopology, ListChildren<AdjacencyNode>>(root, target);

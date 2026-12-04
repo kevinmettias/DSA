@@ -55,4 +55,28 @@ public sealed partial class GridShortestPathTests
 
         Assert.Equal(0, distance);
     }
+
+    // The same three answers over the board's value vertices, on the same two boards: the two witnesses
+    // are held to one answer, so a wall the value path forgot to exclude shows up as a shorter distance.
+    [Fact]
+    public void Distance_ValueVertex_RoutesAroundAWall() =>
+        Assert.Equal(4, GridShortestPath.Distance(GridWithCenterWall(), new GridCell(1, 0), new GridCell(1, 2)));
+
+    [Fact]
+    public void Distance_ValueVertex_UnreachableTarget_ReturnsNull()
+    {
+        var grid = new Grid(new[,] { { true, true }, { false, true } });
+
+        Assert.Null(GridShortestPath.Distance(grid, new GridCell(0, 0), new GridCell(5, 5)));
+    }
+
+    [Fact]
+    public void Distance_ValueVertex_StartEqualsTarget_ReturnsZero()
+        => Assert.Equal(0, GridShortestPath.Distance(GridWithCenterWall(), new GridCell(1, 0), new GridCell(1, 0)));
+
+    // A wall is not a vertex of the board's dense universe, so it cannot be entered at rank -1: the
+    // value path answers null for a walled start, before the search begins.
+    [Fact]
+    public void Distance_ValueVertex_WalledStart_ReturnsNull()
+        => Assert.Null(GridShortestPath.Distance(GridWithCenterWall(), new GridCell(1, 1), new GridCell(1, 2)));
 }

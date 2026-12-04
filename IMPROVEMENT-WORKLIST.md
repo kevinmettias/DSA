@@ -3476,9 +3476,9 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     W1i the state graphs, each held to its own consumers' answers — and each is green once the
     value-vertex distance overloads exist, which W1g adds.
 
-- **P2.7-W1g The grid-search arm — SPECIFIED (2026-12-04; first of P2.7-W1's seven passes; split
-  out of P2.7-W1a on 2026-12-04; runs after P2.6-W2; owns the value-vertex `BreadthFirstDistances`
-  overloads W1h and W1i consume, committed 2026-12-04).**
+- **P2.7-W1g The grid-search arm — DONE (2026-12-04; first of P2.7-W1's seven passes; split
+  out of P2.7-W1a on 2026-12-04; ran after P2.6-W2; owns the value-vertex `BreadthFirstDistances`
+  overloads W1h and W1i consume).**
   - Why: the grid search is where a value vertex carrying the board and a dense universe replace a
     `GridNode` per cell and the dictionary of nodes a breadth-first walk keeps, and it already has
     its reference-node consumer and correctness tests, so an arm can be added beside it and held
@@ -5708,6 +5708,27 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   this pass's unit of work because the one ready implementation item is claimed (P2.7-W1g by w1),
   every other P2.7 arm waits on W1g to W1i (W1h/W1i wait on W1g itself), P2.6-W1b and P2.5-W3 wait
   on the owner, and phase 3 awaits the phase-2 audit. (w2)
+- 2026-12-04 — P2.7-W1g's value-vertex grid form answers a start the board's universe does not rank
+  - a wall or an off-board cell - with 0 when it is also the target and null otherwise, before any
+  guard is constructed, rather than searching out of that cell: `DenseVisitGuard` indexes by rank and
+  cannot be entered at -1, and the item states this answer. The reference node form, handed a node
+  for a walled cell, would instead walk out of it, so the two forms differ only for a start outside
+  the universe. (w1)
+- 2026-12-04 — `GridShortestPathBenchmarks` times its reference arm through `NodePerStep`, the
+  configuration that makes a node per step, not `NodePerCell`, whose node table would be filled
+  lazily inside the timed region and mix the witness's cost with allocation; the board, its two
+  nodes and the two cells are built in setup. (w1)
+- 2026-12-04 — P2.7-W1g waives `check-responsibility-extraction` on `BreadthFirstDistances` in
+  `suppressions.json`: the type is the facade §19.4 describes, one engine call in three shapes each
+  answered twice, and the two declarations past eight are its nested stopping algebra's interface
+  members, so splitting the universe forms out would separate two answers to one question. The
+  benchmark arms are exempt from `check-test-coverage`, and the corpus run over the whole tree (the
+  two unparseable solution files set aside and restored, git sees no change) reports no row on any
+  file this pass touched; the narrow-folder run's rows are its scope artifact. (w1)
+- 2026-12-04 — `BreadthFirstDistancesTests`' `class-size` row is carried unwaived: HEAD already
+  split the class into two method clusters, and the three grid cases make it three, the same
+  advisory the class carried before; restructuring the consumers' test class is not this arm's
+  territory, and no row is on a line this pass changed. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

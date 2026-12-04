@@ -8,7 +8,10 @@ namespace DSAExperimentation.Algorithms.ShortestPaths;
 // DistanceMapReduceAlgebra, named once so a call site states only the three types that vary - the
 // node, its topology and its children - instead of the six the engine call spells out. Breadth-first
 // order is what makes the depth a node is reported at its shortest edge count; DistanceMapReduceAlgebra
-// records why the map covers every reachable node instead of stopping at a target.
+// records why the map covers every reachable node instead of stopping at a target. Each of the three
+// also has a universe-keyed form for a value vertex: it names the graph's dense IDenseVertices beside
+// the successors, so the walk's guard is a bool array indexed by the vertex's own rank rather than a
+// visited set of hashed vertices.
 //
 // Its own file, not a ShortestPath method, for §16.1's reason: the same output shape as Dijkstra's
 // distances, no shared mechanism. GridShortestPath and HammingDistances are this call fixed to one node
@@ -34,6 +37,29 @@ public static class BreadthFirstDistances
             BreadthFirstReduceOrder<TNode>,
             DistanceMapReduceAlgebra<TNode>, Dictionary<TNode, int>>(root);
 
+    // The same map when the vertex is its own dense index: DenseVisitGuard's bool array replaces the
+    // visited set, so no vertex is hashed. Every root named here must be a vertex of the universe,
+    // since the guard indexes by rank.
+    /// <summary>Counts the fewest edges from a root to every vertex it reaches, in a universe-keyed graph.</summary>
+    /// <typeparam name="TSuccessors">The graph's adjacency, as a value carrying its own context.</typeparam>
+    /// <typeparam name="TVertices">The graph's vertex universe, whose index is each vertex's own identity.</typeparam>
+    /// <typeparam name="TVertex">The vertex type, keyed by its own equality.</typeparam>
+    /// <typeparam name="TChildren">The successors view the adjacency returns.</typeparam>
+    /// <param name="successors">The graph's adjacency.</param>
+    /// <param name="vertices">The graph's vertex universe.</param>
+    /// <param name="root">The vertex the counts start from, which must be a vertex of the universe.</param>
+    /// <returns>Each reachable vertex mapped to its shortest edge count from <paramref name="root"/>, which maps to 0.</returns>
+    public static Dictionary<TVertex, int> From<TSuccessors, TVertices, TVertex, TChildren>(
+        TSuccessors successors, TVertices vertices, TVertex root)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        => Reduce.Graph<
+            TSuccessors, TVertices, TVertex, TChildren,
+            BreadthFirstReduceOrder<TVertex>,
+            DistanceMapReduceAlgebra<TVertex>, Dictionary<TVertex, int>>(successors, vertices, root);
+
     // One target's edge count, from a walk that stops at the first node of the depth holding it
     // rather than mapping everything the root reaches: DistanceToTarget is done once it enters the
     // target, and declares StopsEarly so the walk asks it. The ask is a lookup at every node, so this
@@ -54,6 +80,34 @@ public static class BreadthFirstDistances
             BreadthFirstReduceOrder<TNode>,
             DistanceToTarget<TNode>, TargetSearch<TNode>>(root, new TargetSearch<TNode>(target, Distance: null), []).Distance;
 
+    // The same stopping search over a dense universe: the guard is a bool array keyed by the vertex's
+    // rank rather than a visited set of hashed vertices. The root must be a vertex of the universe.
+    /// <summary>Counts the fewest edges from a root to one target in a universe-keyed graph, stopping once the target is reached.</summary>
+    /// <typeparam name="TSuccessors">The graph's adjacency, as a value carrying its own context.</typeparam>
+    /// <typeparam name="TVertices">The graph's vertex universe, whose index is each vertex's own identity.</typeparam>
+    /// <typeparam name="TVertex">The vertex type, compared by its own equality.</typeparam>
+    /// <typeparam name="TChildren">The successors view the adjacency returns.</typeparam>
+    /// <param name="successors">The graph's adjacency.</param>
+    /// <param name="vertices">The graph's vertex universe.</param>
+    /// <param name="root">The vertex the count starts from, which must be a vertex of the universe.</param>
+    /// <param name="target">The vertex whose distance is wanted, compared by its own equality.</param>
+    /// <returns>
+    /// The fewest edges from <paramref name="root"/> to <paramref name="target"/>, 0 when they are equal, or
+    /// null when the root does not reach the target.
+    /// </returns>
+    public static int? To<TSuccessors, TVertices, TVertex, TChildren>(
+        TSuccessors successors, TVertices vertices, TVertex root, TVertex target)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        => Reduce.Graph<
+            TSuccessors, TVertices, TVertex, TChildren,
+            NaturalChildOrder<TVertex, TChildren>, TChildren,
+            BreadthFirstReduceOrder<TVertex>,
+            DistanceToTarget<TVertex>, TargetSearch<TVertex>>(
+            successors, vertices, root, new TargetSearch<TVertex>(target, Distance: null)).Distance;
+
     // Every node's edge count from the nearest of several roots: one breadth-first search with every
     // root at depth 0 - what "how far is each cell from the nearest rotten orange, the nearest 0"
     // asks - rather than one search per root.
@@ -68,6 +122,28 @@ public static class BreadthFirstDistances
             TNode, TTopology, TChildren,
             BreadthFirstReduceOrder<TNode>,
             DistanceMapReduceAlgebra<TNode>, Dictionary<TNode, int>>(roots, []);
+
+    // The multi-source map over a dense universe: every root must be a vertex of the universe, since
+    // the guard indexes by rank.
+    /// <summary>Counts the fewest edges to every reachable vertex from whichever root is nearest, in a universe-keyed graph.</summary>
+    /// <typeparam name="TSuccessors">The graph's adjacency, as a value carrying its own context.</typeparam>
+    /// <typeparam name="TVertices">The graph's vertex universe, whose index is each vertex's own identity.</typeparam>
+    /// <typeparam name="TVertex">The vertex type, keyed by its own equality.</typeparam>
+    /// <typeparam name="TChildren">The successors view the adjacency returns.</typeparam>
+    /// <param name="successors">The graph's adjacency.</param>
+    /// <param name="vertices">The graph's vertex universe.</param>
+    /// <param name="roots">The vertices the counts start from, each at distance 0 and each a vertex of the universe.</param>
+    /// <returns>Each vertex some root reaches mapped to its fewest edges from the nearest root.</returns>
+    public static Dictionary<TVertex, int> FromAll<TSuccessors, TVertices, TVertex, TChildren>(
+        TSuccessors successors, TVertices vertices, IEnumerable<TVertex> roots)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        => Reduce.GraphFromAll<
+            TSuccessors, TVertices, TVertex, TChildren,
+            BreadthFirstReduceOrder<TVertex>,
+            DistanceMapReduceAlgebra<TVertex>, Dictionary<TVertex, int>>(successors, vertices, roots);
 
     // The search for one node: what is sought, and its depth once the walk has entered it.
     private readonly record struct TargetSearch<TNode>(TNode Target, int? Distance);
