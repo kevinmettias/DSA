@@ -4327,6 +4327,22 @@ fixed workload.
       22,885 ns in pass 1 (+18%), a possible cost of the tree fold's retarget that this class cannot
       judge, because its own baseline is that arm. Logs: `F:/build/p27m/M1a-2r/pass1/`, `.../pass2/`
       and `.../aa/`.
+    - **Record — M1a-3 `BalancedTreeFoldBenchmarks` and M1a-4 `SkewedTreeFoldBenchmarks`
+      (2026-12-04, the owner's session).** Environment and method as M1a-2's: two A/B passes,
+      `514c86d5` against `59a2216e`, and one A/A of the base per class, with `-lock
+      F:/build/bdn-ab.lock`. The candidate in each class is `Iterative`; the baseline is `Recursive`,
+      the tree fold's recursive body. `Iterative`'s rows: `BalancedTreeFold` 10,000 +19% / -24%,
+      conclusive both times but opposite, so **kept**; 200,000 -18% / -15%, inconclusive in both, so
+      **kept**; `SkewedTreeFold` 1,000 -36% / -37%, inconclusive in both, so **kept**; 3,000 -26% /
+      +37%, conclusive both times but opposite, so **kept**. No `Iterative` row moves. Flagged for
+      P2.7-W2a: the baseline `Recursive` itself ran slower after phase 2 in most readings, in
+      absolute time — `SkewedTreeFold` +24% / +47% at 1,000 and +37% / +17% at 3,000 (consistent in
+      both passes); `BalancedTreeFold` +31% / +3% at 10,000 and +12% / -6% at 200,000. Beside M1a-2's
+      `TreeTier` +18%, this suggests the retargeted recursive tree fold costs more than the body it
+      replaced. bdn-ab judges only ratios to the baseline, so this is not an A/A-judged claim: the
+      selection should confirm it with an A/A on the absolute times, or a class whose baseline the
+      phase did not change, before it moves or reverts anything. Logs:
+      `F:/build/p27m/M1a-BalancedTreeFold/` and `F:/build/p27m/M1a-SkewedTreeFold/`.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
