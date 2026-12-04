@@ -1,4 +1,6 @@
 using System.Collections.Concurrent;
+using System.Diagnostics;
+using System.Runtime.ExceptionServices;
 using System.Text.Json.Nodes;
 using DSAExperimentation.LeetCode.Catalog;
 
@@ -15,6 +17,14 @@ namespace DSAExperimentation.LeetCode.Harness;
 // answer check.
 internal sealed class CatalogVerification
 {
+    // The stack a verification runs on. A strategy's recursion is as deep as LeetCode's largest input
+    // lets it be (LC 1411's memoized recurrence descends once per row, to n = 5000), and a test runner's
+    // pool thread has 1 MB, which that depth overflows; the overflow kills the test host rather than
+    // failing one test. 64 MB is reserved address space, committed only as the recursion uses it.
+    private const int VerificationStackBytes = 64 * 1024 * 1024;
+
+    private const string NeitherResultNorFailureMessage = "The verification thread set neither a result nor a failure.";
+
     // One verification per solution, computed once however many tests ask for it.
     private static readonly ConcurrentDictionary<Type, Lazy<CatalogVerification>> BySolution = new();
 
@@ -61,7 +71,35 @@ internal sealed class CatalogVerification
             ? run
             : throw new InvalidOperationException($"{strategyName} is not a strategy of this solution.");
 
+    // Runs the verification on a thread of its own, whose stack fits the deepest recursion a catalog
+    // case asks for, and rethrows anything it throws on the caller's thread.
     private static CatalogVerification Compute(Type solution)
+    {
+        CatalogVerification? verification = null;
+        ExceptionDispatchInfo? failure = null;
+        var thread = new Thread(
+            () =>
+            {
+                try
+                {
+                    verification = ComputeHere(solution);
+                }
+                catch (Exception exception)
+                {
+                    failure = ExceptionDispatchInfo.Capture(exception);
+                }
+            },
+            VerificationStackBytes);
+
+        thread.Start();
+        thread.Join();
+        failure?.Throw();
+
+        // The thread's body either assigned the verification or captured the exception rethrown above.
+        return verification ?? throw new UnreachableException(NeitherResultNorFailureMessage);
+    }
+
+    private static CatalogVerification ComputeHere(Type solution)
     {
         var question = CatalogColumns.QuestionOf(solution);
         var strategies = CatalogStrategy.Of(solution);

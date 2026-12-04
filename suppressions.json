@@ -886,6 +886,20 @@
       "expires": "2027-04-30"
     },
     {
+      "check": "check-concurrency-primitives",
+      "path": "DSAExperimentation.LeetCode.Harness/CatalogVerification.cs",
+      "reason": "Compute runs each solution's verification on a dedicated Thread because only a Thread can choose its stack size, and the stack size is the point: LC 1411's memoized recurrence descends once per row to the catalog's largest n, which overflows a test runner's 1 MB pool thread and kills the whole test host (three landing gates aborted that way on 2026-12-04). A Task runs on the pool's stack. The thread is joined at once and carries no shared state beyond the result and the captured exception.",
+      "owner": "@kmettias",
+      "expires": "2027-05-31"
+    },
+    {
+      "check": "check-error-values",
+      "path": "DSAExperimentation.LeetCode.Harness/CatalogVerification.cs",
+      "reason": "Compute's UnreachableException states the thread contract rather than a recoverable failure: the thread body either assigns the verification or captures the exception that Compute rethrows first, so reaching the throw would mean the runtime broke that contract. An error value would make every caller handle a state the code cannot produce.",
+      "owner": "@kmettias",
+      "expires": "2027-05-31"
+    },
+    {
       "check": "check-folder-organization",
       "path": "DSAExperimentation.LeetCode.Catalog/Snapshot/**",
       "reason": "Snapshot/Questions and Snapshot/Cases/<source> are data, deliberately flat: one JSON file per enrolled question, named by leetcode.com's titleSlug - 1,110 and 862 files when written. A question file's existence is what enrols the question (QuestionFiles.Slugs), and every reader finds a question's files by its slug, so subfolders would add a lookup rule without separating anything; the flat listing is the index of what is enrolled.",
