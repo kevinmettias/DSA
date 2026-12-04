@@ -4155,6 +4155,9 @@ form was committed on 2026-12-04), `HammingValueDistanceBenchmarks` with
 `StateSpaceWalkBenchmarks` (P2.7-W1i, named when its arm landed on 2026-12-04) and
 `RetrogradeAnalysisBenchmarks` (P2.7-W1b, timing `Solve` and `SolveByPredecessors` on a take-away
 game), added under `StrategySwaps`. P2.7-W1e's four arms extend the generated catalog classes
+game), added under `StrategySwaps`; every class that P2.7-W1h, P2.7-W1i, P2.7-W1b and P2.7-W1e
+add or extend is named here by the pass that built its arms, and P2.7-W1d and P2.7-W1f add no class
+of their own. P2.7-W1e's four arms extend the generated catalog classes
 `MinimumObstacleRemovalToReachCornerCatalogBenchmarks`, `FindASafeWalkThroughAGridCatalogBenchmarks`,
 `FindTheSafestPathInAGridCatalogBenchmarks` and
 `MaximumNumberOfPointsFromGridQueriesCatalogBenchmarks`
@@ -6636,6 +6639,22 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   original instruction and `git log -S` shows it came from that rewrite; the list still names 37
   classes, partitioning exactly 9/7/11/10 across P2.7-M's four parts. Docs-only, so the ledger is the
   only changed file and no build, test or lint scope applies. (w5)
+- 2026-12-04 — The phase-2 pending list's closing clause now states the rule it was meant to state:
+  every class an arm pass adds or extends is named in the list by that pass, and P2.7-W1d and
+  P2.7-W1f add no class of their own. The clause read "every class P2.7-W1h to W1i, P2.7-W1b and
+  P2.7-W1e to P2.7-W1f add or extend, named here by each pass when it builds the arms" — a
+  fragment that also named W1f, though W1f's own record says its eight drops "change no solution,
+  test, benchmark class or pending-list entry" and it armed nothing, and it omitted why W1d's six
+  strategies appear only as generated classes. No class name, attribution, part or item boundary
+  changes: the list still names 37 classes partitioned 9/7/11/10 across P2.7-M's four parts, and
+  every hand-written class it names has a file under `DSAExperimentation.Benchmarks` (the catalog
+  classes are generated). This is the pass's unit because every implementable item is claimed or
+  waits: the phase measurement by w4, P2.7-W2 on it, P2.5-W3 and P2.6-W1b on the owner, and phase 3
+  on the phase-2 audit; `5b524bcf`'s decision left the clause to a w3 pass. Checked: P2.7-W1f's
+  own "Recorded drops" paragraph states that no benchmark class or pending-list entry changed,
+  P2.7-W1d's paragraph states it "adds no benchmark class of its own", and the list's 25
+  hand-written classes each resolve as a file under `StrategySwaps/` or `ProblemSolutions/`;
+  docs-only, so the ledger is the only changed file and no build, test or lint scope applies. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
