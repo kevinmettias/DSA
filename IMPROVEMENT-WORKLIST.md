@@ -2522,8 +2522,10 @@ phase 1 finishing does not start phase 2.
 
 An item that changes timed code adds its benchmark classes to "Measurement pending (phase 2)" at the
 end of this section; the phase's measurement pass measures them together, two passes and an A/A,
-against the commit before the phase, before its audit (§21.5, §21.6). P2.7's W2 follows that pass and
-precedes the audit, so the arm it ships is the arm the pass measured.
+before its audit (§21.5, §21.6): P2.7-M measures a class the phase retargeted against the commit
+before the phase, where its old body is, and a class whose arm the phase added at HEAD, where the
+arm's ratio to its class's baseline is the change. P2.7's W2 follows that pass and precedes the
+audit, so the arm it ships is the arm the pass measured.
 
 - **P2.1 Take `Engines` out of the graph tree path — DONE (2026-12-03).**
   - Why: `DataStructures/Graph/Engines/Dags/Trees/` holds the tree structures and their topology
@@ -6498,6 +6500,18 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   strict gain is a reduction from 1 larger than the drift for the same class, parameter set and
   arm, with allocation not growing; the record says whether a gain is algorithmic,
   representational or the compiler's (§21.5).
+- 2026-12-04 — The phase-2 preamble now states the measurement method P2.7-M specifies. Its sentence
+  said the phase's measurement pass times every pending class "two passes and an A/A, against the
+  commit before the phase", but P2.7-M splits the pass: the 16 retarget classes are read against the
+  phase base `514c86d5`, where their old bodies are, and the 21 added-arm classes at HEAD, where an
+  arm's ratio to its class's baseline is the change, because a phase base has no such arm. The
+  preamble now says both, so the section's rule agrees with its item and with the decision above.
+  No item, status, class, part or pending entry changes. This is the pass's unit because every
+  implementable item is claimed or waits: P2.7-W2 on the phase measurement, which w4 holds;
+  P2.5-W3 and P2.6-W1b on the owner; phase 3 on the phase-2 audit. Checked: the 16/21 split and the
+  two methods are P2.7-M's Change line and the decision above, and the pending list names the 37
+  classes the four parts partition; docs-only, so the ledger is the only changed file and no build,
+  test or lint scope applies. (w1)
 - 2026-12-04 — "Measurement pending (phase 2)" is rewritten as one list again: the W1e landing's
   union merge had put back an older version of the paragraph, so `ArrayTreeWalkBenchmarks`,
   `GridShortestPathBenchmarks` and `RetrogradeAnalysisBenchmarks` were each named twice, a
