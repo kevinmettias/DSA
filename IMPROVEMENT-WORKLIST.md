@@ -3310,12 +3310,12 @@ and together precede the audit, so the arm each ships is the arm its part measur
 - **P2.6 Array-and-index tree witnesses — DONE (2026-12-04; split 2026-12-04 into P2.6-W1 and
   P2.6-W2, and its W1 into P2.6-W1a and P2.6-W1b; ran after P2.5-W2).** The item held three
   passes of the size this phase has used: the children view and the five array-and-index witnesses
-  with their universes and evidence (W1a, DONE as `202b5090`), the heap array's slot view in the
-  shape D35 settles (W1b, BLOCKED ON OWNER), and the heap derived on the general walk, with its
+  with their universes and evidence (W1a, DONE as `202b5090`), the heap array's slot view in D35's
+  settled shape (W1b, SPECIFIED 2026-12-04), and the heap derived on the general walk, with its
   randomized agreement, its specialization record and its A/B arm (W2, DONE as `b8c5a3e6`). W1a ran
-  after P2.5-W2; W2 ran after W1a, whose heap successor witness it walks over; W1b waits on D35 and
-  gates nothing, so it is the item's only open part: the parent closes with W1b named, and W1b
-  stays in the order as its own item. Its why is unchanged:
+  after P2.5-W2; W2 ran after W1a, whose heap successor witness it walks over; W1b builds in D35's
+  settled shape and gates nothing, so it is the item's only open part: the parent closes with W1b
+  named, and W1b stays in the order as its own item. Its why is unchanged:
   - Why: §13.7 answers that `SegmentTree`, `FenwickTree`, `RangeFenwickTree` and `Heap` are array +
     index-arithmetic representations whose node is an index into their own storage, so none can
     carry a `TChildren` witness while the engines require `TNode : class`. P2.2 gave a topology a
@@ -4463,8 +4463,8 @@ its findings reconciled with them; phase 2 finishing does not start phase 3. The
 phase 2's final paths (`Graph/Dags/Trees/` after P2.1), and they build on P2.2's instance contracts,
 P2.3's universes and dense guard, P2.4's child slots and P2.5's tier suites. P3.1 is split on
 2026-12-04 into the form, its universe and the adapters (W1) and the slot view and successor
-witnesses that read D35's settled shape (W2), so the owner's decision holds only W2; P3.2's in-order
-slots order waits on the same decision.
+witnesses that read D35's settled shape (W2), so the owner's decision held only W2; it was answered
+on 2026-12-04, and P3.2's in-order slots order reads the same settled shape.
 
 An item that changes timed code adds its benchmark classes to "Measurement pending (phase 3)" at the
 end of this section; the phase's measurement pass measures them together, two passes and an A/A,
@@ -4489,10 +4489,11 @@ and precedes the audit, so the form it ships is the form the pass measured.
     form's own arrays as their vertices' identity with no per-node object.
   - Why the split: D35 records that `IChildSlots`'s absent child is not expressible for an `int`
     vertex, so the form's slot view and the three successor witnesses that read the compacting
-    bridge wait on the owner's decision, while the form's identity, validation, dense universe,
+    bridge waited on the owner's decision, while the form's identity, validation, dense universe,
     adapter and bridge are buildable now and their proofs use the dedicated tree's class vertices,
-    where absence is null. Holding the whole item behind D35 would stall phase 3's first pass for a
-    reason half of it does not share; W1 is green on its own and W2 is green on W1.
+    where absence is null. Holding the whole item behind D35 would have stalled phase 3's first pass
+    for a reason half of it does not share; W1 is green on its own and W2 is green on W1. D35 was
+    answered on 2026-12-04 (presence beside the read), so both passes build in that shape.
 
 - **P3.1-W1 The form, its universe and the adapters — SPECIFIED (2026-12-04; first of P3.1's two
   passes; runs first in phase 3).**
@@ -4550,8 +4551,8 @@ and precedes the audit, so the form it ships is the form the pass measured.
     - change an existing public type, contract, witness or engine overload, or an existing call site;
     - make the form mutable or give it settable slots: the dedicated representation's mutability
       stays P2.4's `BinaryTreeSlots` and `IMutableChildSlots`;
-    - build the form's slot view or its successor witnesses: those are W2's and read in the shape D35
-      settles; the test-only successor is a fixture, not a library witness;
+    - build the form's slot view or its successor witnesses: those are W2's and read in D35's
+      settled shape; the test-only successor is a fixture, not a library witness;
     - box a vertex, a children view or a universe, or claim a cost no benchmark measured;
     - decide any part of D35.
   - Proof: give the form a second root and its validation test must fail; point a slot at its own
@@ -4560,26 +4561,24 @@ and precedes the audit, so the form it ships is the form the pass measured.
     dedicated tree's agreement test must fail.
 
 - **P3.1-W2 The form's slot view and its three successor witnesses — SPECIFIED (2026-12-04; second
-  of P3.1's two passes; waits on D35 and runs after P3.1-W1).**
+  of P3.1's two passes; D35 settled as presence beside the read, and runs after P3.1-W1).**
   - Why: the form is comparable at the graph, DAG and tree tiers only once its slots value and the
     three witnesses over it exist, each declaring exactly one tier so the compiler, not the caller,
     chooses what each tier may skip; their absence test is the compacting bridge's, which for the
-    form's `int` vertex D35 must settle.
+    form's `int` vertex D35 settled: presence is asked before the value is read.
   - Change:
     - `BinaryTreeFormSlots<TValue>` beside the form: a readonly `IChildSlots<int>` over the form,
-      slot 0 the left child and slot 1 the right, an absent child null - positional identity kept,
-      which a compacted view loses - built in the shape D35 settles; under D35's recommendation the
-      contract gains a presence member and the view keeps this shape.
+      slot 0 the left child and slot 1 the right, an absent child answered by presence rather than
+      by a null - positional identity kept, which a compacted view loses - built in D35's settled
+      shape: the contract carries `HasChildIn` beside `ChildIn`, and the view keeps this shape.
     - `BinaryTreeFormSuccessors<TValue>`, `BinaryTreeFormDagSuccessors<TValue>` and
       `BinaryTreeFormTreeSuccessors<TValue>` in the same folder: three readonly structs holding the
       form and implementing, respectively, P2.2's `ISuccessors`, `IDagSuccessors` and
       `ITreeSuccessors` over `int`, each returning P2.4's `ChildSlotsChildren<int,
       BinaryTreeFormSlots<TValue>>` - the one compacting view, left before right - so they are the
-      same relation at three declared guarantees. Until D35 is settled this bridge does not read
-      correctly over an `int` vertex: `ChildSlotsChildren` decides absence with `is null`, which is
-      always false for `int`, so it would report two children for every node, a leaf included, and a
-      walk would follow a phantom index. The design compiles, so D35 is what keeps this pass from
-      being built against it.
+      same relation at three declared guarantees. D35 settled the absence test this bridge depends
+      on: `ChildSlotsChildren` asks `HasChildIn` before it reads `ChildIn`, so over an `int` vertex an
+      empty slot is reported empty and a walk cannot follow a phantom index.
   - Territory: `DataStructures/Graph/Dags/Trees/` for the slot view and the three witnesses;
     `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/**` for the agreement tests and
     fixtures; `ARCHITECTURE.md` §13.7's witness paragraph for the three successor values; this item.
@@ -4592,7 +4591,8 @@ and precedes the audit, so the form it ships is the form the pass measured.
     - P2.5's tree suite passes over the form's tree successor value;
     - gate PASS; lint clean.
   - Must not:
-    - decide D35 or add a member D35 does not settle: the contract change is the owner's;
+    - decide D35 again or add a member beyond its settled shape: the contract's change is recorded
+      and landed (`a04924a7`);
     - change the form, its universe, the bridge or the adapter (W1's), or an existing public type,
       contract, witness or engine overload;
     - declare a tier a witness's form does not keep - all three derived witnesses read a validated
@@ -4624,10 +4624,10 @@ and precedes the audit, so the form it ships is the form the pass measured.
       between the subtrees and never `Exit`, with the algebra's stop check chosen as
       `InOrderReduceOrder` chooses it, and the caller's tree precondition documented as that type
       documents it (the binary tier has no guard). `InOrderReduceOrder<TValue>` stays unchanged for
-      the dedicated class node it was written for. Its `TSlots` is P2.4's `IChildSlots` in the shape
-      D35 settles: over the form's `int` vertex the absence test must be the contract's presence
-      member, not a null, so this order and P3.1-W2's slots view are built to the same decision and
-      the suite below is configured over the settled shape.
+      the dedicated class node it was written for. Its `TSlots` is P2.4's `IChildSlots` in D35's
+      settled shape: over the form's `int` vertex the absence test is the contract's presence member
+      (`HasChildIn`), not a null, so this order and P3.1-W2's slots view read the same settled shape
+      and the suite below is configured over it.
     - `Reduce.Binary` in `Algorithms/Reducing/`: the binary tier's entry points, `(TSlots slots,
       TVertex root)` and `(TSlots slots, IEnumerable<TVertex> roots)`, each with an order strategy
       and an algebra, in the full form and the natural convenience P2.2's entry points use.
@@ -4954,6 +4954,31 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   law, one bridge and one binary-tier body for reference and value vertices, where (b) states the
   law twice and (c) rewrites every call site. The contract change and its witnesses landed in the
   D35 pass (`a04924a7`). (w4)
+- 2026-12-04 — D35's answer is propagated to the four records `7cbc15f6` left stating it unsettled.
+  That commit changed P2.6-W1b's heading to SPECIFIED, P3.1's parent heading and the D35 queue entry,
+  but P2.6's parent still said "the heap array's slot view in the shape D35 settles (W1b, BLOCKED ON
+  OWNER)" and "W1b waits on D35", the phase-3 preamble still said "the owner's decision holds only
+  W2; P3.2's in-order slots order waits on the same decision", and P3.1-W2's heading still said
+  "waits on D35". P3.1-W2 and P3.2 carried the false present-tense claim that the compacting bridge
+  "does not read correctly over an `int` vertex" while D35 is unsettled, and that "the contract
+  change is the owner's": `IChildSlots<TVertex>` carries `bool HasChildIn(int slot)` at HEAD
+  (`Graph/Contracts/Topologies/IChildSlots.cs:21`), `ChildSlotsChildren` asks presence before it
+  reads (`ChildSlotsChildren.cs:20-38`), and the contract and every witness landed in `a04924a7`.
+  The parent now says W1b is SPECIFIED in D35's settled shape and builds in it; the phase-3 preamble
+  and P3.1's split rationale read the decision in the past tense and name its 2026-12-04 answer;
+  P3.1-W2's heading, Why, first Change bullet, bridge paragraph and must-not and P3.2's `TSlots`
+  sentence read the settled shape; and W1's must-not says "read in D35's settled shape". No item
+  boundary, class set, candidate, verdict or pending-list entry changes; the P2.6 parent's
+  "(W1b, BLOCKED ON OWNER)" only aligns with W1b's own heading, which `7cbc15f6` had already set to
+  SPECIFIED. This is the pass's unit because every implementable item is claimed or waits: P2.6-W1b
+  is claimed by w5, the phase measurement (`measure-phase-2`) by w2, P2.7-W2a to W2d wait on its
+  parts, P2.5-W3 on the owner, phase 3 on the phase-2 audit, and the three open records claims
+  (`records-p2.7-m-report-invocation`, `records-p2.7-w2d-controls`, `records-phase-2-lock-state`) are
+  other passes'. It claims `records-d35-stale-references`. Checked: `git show 7cbc15f6` against the
+  four regions, `grep -n "D35"` at HEAD (the remaining "waits on D35" and "BLOCKED ON OWNER (D35)"
+  lines are historical loop-decision entries, which record what was true then), the two contract
+  files' presence code, and the D35 queue entry's Answered paragraph; docs-only, so the ledger is the
+  only changed file and no build, test or lint scope applies. (w1)
 - 2026-12-03 — P0.4's table holds one entry per generated comparison of two or more arms (1,088 of
   the 1,105 generated classes); a one-arm comparison has no ratio to fix, so its sole arm is its
   own baseline and needs no entry.
