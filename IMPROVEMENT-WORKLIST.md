@@ -5521,8 +5521,10 @@ recommendation. The loop works on other items meanwhile.
   place a declared promise is asked — a change to the Catalog/Harness tier, outside P2.8's
   territory, but one law with no per-question text duplicated and every affected question covered at
   once. Recommendation: (b) — it states the constraint once where it is already parsed, keeps the
-  cases visible, and matches the owner's composability ruling for D35; otherwise (a) proceeds in
-  batches of sixty questions and P2.8a takes five passes.
+  cases visible, and matches the owner's composability ruling for D35; otherwise (a) writes all 301
+  promises before the single re-import P2.8a's split requires — the part is not batchable as
+  written — which at the loop's batches of at most twenty questions per pass is sixteen passes,
+  with the `dataset` run once at the end.
 - **P2.8b's `NotOfDeclaredType` cases cannot be carried by a typed promise — drop them, or widen
   the promise mechanism?** What: 309 dataset cases across 78 questions whose input is not of the
   parameter's declared type — integers past Int32 (add-digits' 38 cases among them), fractional
@@ -8459,6 +8461,21 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   record and `git log -S` dates for the entry that added the before-checkout question (`79554da1`,
   07:48) and for M1a-1's record (`67c4ed9a`, 10:52), and `git diff` showing only these ledger lines;
   docs-only, so the ledger is the only changed file and no build, test or lint scope applies. (w5)
+- 2026-12-04 — P2.8a's owner-queue option (a) now states the batching P2.8 itself specifies. The
+  entry said option (a) "proceeds in batches of sixty questions and P2.8a takes five passes"; the
+  item's split says batches of at most twenty questions per pass, and P2.8a's own note says it is
+  not batchable as written — the `OutOfBounds` drop is removed for the reason at once, so all 301
+  promises must exist before one `dataset` run imports their rows. Neither figure could hold: 301
+  questions is five batches of sixty plus one (six passes) and fifteen of twenty plus one (sixteen
+  passes), and no batch can re-import. Option (a) now reads as all 301 promises written first, at
+  the item's twenty-question limit sixteen passes, with the `dataset` run once at the end; option
+  (b) and the recommendation are unchanged. This changes the cost the owner weighs: (a) is sixteen
+  passes, not five. Checked: P2.8's split rule ("at most twenty questions per pass") and its
+  not-batchable note, the measurement's 301-question count, and `git show 7021f473` / `7b75d896`
+  landing 42 s apart with the split rule already in the tree when the entry was written; the
+  item's split text and this entry were the only two statements of a batch size. `git diff` shows
+  only this ledger, docs-only, so no build, test or lint scope applies. It claims
+  `records-p2.8a-batch-estimate`. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
