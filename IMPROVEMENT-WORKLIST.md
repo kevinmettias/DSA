@@ -3984,22 +3984,27 @@ parts and together precede the audit, so the arm each ships is the arm its part 
       states `Grid`/`GridNode` model pathfinding adjacency, not line occupancy; the three strategies
       build no node — `:27` rescans rows, columns and diagonals of an `int[,]` board, `:124` keeps
       running +/-1 tallies and `:172` replays the moves through the positional game's referee.
-    - `MinimumCostPathWithAlternatingDirectionsIII` — the search state is
-      `AlternatingGridNode(Row, Col, NextActionIsOdd, Penalty)` (`AlternatingGridNode.cs:13`), so one
-      cell is two states whose edge costs differ by the action parity (the moves are read from
-      `AlternatingGridMoveTable.Moves` at `MinimumCostPathWithAlternatingDirectionsIIISolution.cs:82`
-      and costed at `:92-94`); `GridCell` and `GridSuccessors`' one step relation carry neither the
-      parity nor the penalty.
+    - `MinimumCostPathWithAlternatingDirectionsIII` — the state is a cell plus the action parity, so
+      one cell is two states whose edge costs differ by the parity: the composed arm's
+      `AlternatingGridNode(Row, Col, NextActionIsOdd, Penalty)` (`AlternatingGridNode.cs:13`) is that
+      state, and the baseline keeps the same three fields in a tuple with the penalty array passed
+      beside it (`MinimumCostPathWithAlternatingDirectionsIIISolution.cs:32-34`); the moves are read
+      from `AlternatingGridMoveTable.Moves` at
+      `MinimumCostPathWithAlternatingDirectionsIIISolution.cs:82` and costed at `:92-94` for the
+      baseline, `AlternatingGridTopology.cs:58-59` for the node arm. `GridCell` and
+      `GridSuccessors`' one step relation carry neither the parity nor the penalty.
     - `MinimumNumberOfVisitedCellsInAGrid` — `JumpGridNode` (`JumpGridNode.cs:8`) carries `JumpGrid`
       whose `JumpDistance(int row, int col)` (`JumpGrid.cs:21`) is each cell's own stored value, so
-      the successors range over `1..JumpDistance` along each axis
-      (`MinimumNumberOfVisitedCellsInAGridSolution.cs:70-88`) rather than over a fixed step table
-      `GridSuccessors` can read.
+      `JumpGridChildren` enumerates `1..min(JumpDistance, remaining)` rightward and downward
+      (`JumpGridChildren.cs:12-29`) rather than reading a fixed step table as `GridSuccessors` does;
+      the brute-force arm applies the same bound to a full-axis scan
+      (`MinimumNumberOfVisitedCellsInAGridSolution.cs:93-94`).
     - `MinimumReverseOperations` — the board is one-dimensional: `PositionNode(int Position,
       ReversalBoard)` (`PositionNode.cs:16`) over `ReversalBoard(length, windowSize, banned)`
-      (`ReversalBoard.cs:13`), and a position's mirrors are the windows covering it
-      (`MinimumReverseOperationsSolution.cs:80-94`), which neither the 2-D `Grid` nor a fixed step
-      table expresses.
+      (`ReversalBoard.cs:13`), and a position's mirrors are the windows covering it —
+      `ReversalChildren` enumerates them from the window arithmetic (`ReversalChildren.cs:57-73`)
+      while the brute-force arm tests the same identity (`MinimumReverseOperationsSolution.cs:80-94`)
+      — which neither the 2-D `Grid` nor a fixed step table expresses.
     - `MinimumTimeVisitingAllPoints` — `WeightedGridNode` is built at
       `MinimumTimeVisitingAllPointsSolution.cs:38-39` only as a coordinate pair for
       `ChebyshevHeuristic.Estimate` (`:41`); the answer sums pairwise Chebyshev distances (`:18`) and
@@ -6591,7 +6596,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   items, and W1c was closed as one (`bd178080`); W1a was never a heading after its own split, so
   W1g to W1i carry it. Each pass's done-when was rechecked at HEAD `9921a743`: W1g's three universe
   overloads sit beside the reference forms and the grid's value-vertex `Distance` beside
-  `Distance<TNodes>`; W1d's six `*ByCellVertices`/`ByGridBfs` strategies and W1e's four
+  `Distance<TNodes>`; W1d's six `*ByCellVertices` strategies and W1e's four
   `*ByValueGrid*` strategies sit beside their solutions' controls; W1b's `SolveByPredecessors`,
   `CountVisitedNodesByReversedSuccessors` and `MinimumWeightByReversedSuccessors` exist; W1h's
   `HammingValues`, `HammingValueGraph`, `HammingVertices`, `HammingSuccessors`,
@@ -7048,6 +7053,42 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   section's `^- **P2.` headings (the owner-queue bold line is outside the section), the two
   conflicting decisions read at HEAD, and `git diff` showing only the removed residue line plus
   this entry; docs-only, so no build, test or lint scope applies. (w2)
+
+- 2026-12-04 — P2.7-W1f's remaining seven drops are re-read against the code at HEAD `fca52f74`,
+  and `git log 50310264..HEAD` touches only `IMPROVEMENT-WORKLIST.md`, so no cited solution line has
+  moved since the drop pass. Three records are corrected to the declarations that carry their
+  reasons: `MinimumNumberOfVisitedCellsInAGrid` cited the brute-force arm's full-axis scan
+  (`MinimumNumberOfVisitedCellsInAGridSolution.cs:70-88`) for "the successors range over
+  `1..JumpDistance`", but the successor relation is `JumpGridChildren`'s (`JumpGridChildren.cs:12-29`)
+  and the bound is the brute-force arm's filter (`:93-94`); `MinimumReverseOperations` now names
+  `ReversalChildren`'s mirror enumeration (`ReversalChildren.cs:57-73`) beside the brute-force
+  predicate it already cited; and `MinimumCostPathWithAlternatingDirectionsIII` now calls
+  `AlternatingGridNode` the composed arm's state rather than every strategy's, the baseline's tuple
+  (`MinimumCostPathWithAlternatingDirectionsIIISolution.cs:32-34`) carrying the same three fields,
+  with the node arm's edge cost anchored at `AlternatingGridTopology.cs:58-59`. The other four
+  records hold as written — `AvailableCapturesForRook`, `ElevatorRequestsI`,
+  `MinimumTimeVisitingAllPoints` and `MinimizeTheMaximumEdgeWeightOfGraph`, each read to its strategy
+  declarations — and the `FindWinnerOnATicTacToeGame` drop was corrected at `0ce4c1c7` and is not
+  re-read. P2.7-W2c's and W2d's candidate classes are checked too, since their done-when rests on
+  them: the eleven M2a classes all exist — the seven `StrategySwaps` and two `ProblemSolutions` files
+  at HEAD, the two generated `*CatalogBenchmarks` classes by the generator the benchmarks project
+  wires in — and each declares its reference arm as the baseline and holds the expected phase arm;
+  the ten generated M2b classes enrol W1d's six `*ByCellVertices` and W1e's four `*ByValueGrid*`
+  strategies; and every one of the twelve `CatalogBaseline` entries those generated classes read
+  names a reference strategy rather than a phase-added arm, so W2c's and W2d's "the class's baseline
+  arm is the reference path" holds. One adjacent decision entry said "W1d's six
+  `*ByCellVertices`/`ByGridBfs` strategies"; all six are `*ByCellVertices` and
+  `AllCellsDistOrderByGridBfs` predates the phase, so the clause is corrected to the six. No item
+  boundary, status, part, class, pending-list entry or item requirement changes. This is the pass's
+  unit because every implementable item is claimed or blocked: the phase measurement cannot start
+  while `F:/build/bdn-ab.lock` is present (the owner-queue entry records it), P2.7-W2a to W2d wait on
+  their measurement parts, P2.5-W3 and P2.6-W1b on the owner, phase 3 on the phase-2 audit, and the
+  preamble and pass-count records are claimed by w1 and w2; a drop whose citation names the wrong
+  declaration is a record W2d quotes and the phase-2 audit would read as a gap. It claims
+  `records-p2.7-w1f-drops`. Checked: the three corrected records' cited lines and members, the four
+  standing drops' declarations, the eleven benchmark classes' arms and baselines, the twelve
+  `CatalogBaseline` entries, and the six `*ByCellVertices` strategy declarations; docs-only, so the
+  ledger is the only changed file and no build, test or lint scope applies. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
