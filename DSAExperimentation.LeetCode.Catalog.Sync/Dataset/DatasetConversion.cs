@@ -4,8 +4,9 @@ namespace DSAExperimentation.LeetCode.Catalog.Sync.Dataset;
 // were dropped for each reason.
 internal sealed record DatasetConversion(
     IReadOnlyList<LeetCodeCase> Cases,
-    IReadOnlyDictionary<DatasetDropReason, int> Dropped)
+    IReadOnlyDictionary<DatasetDropReason, int> Dropped,
+    IReadOnlyList<DroppedCase> DroppedCases)
 {
     // A question the dataset does not cover, or covers in a shape it cannot import.
-    public static DatasetConversion None { get; } = new([], new Dictionary<DatasetDropReason, int>());
+    public static DatasetConversion None { get; } = new([], new Dictionary<DatasetDropReason, int>(), []);
 }

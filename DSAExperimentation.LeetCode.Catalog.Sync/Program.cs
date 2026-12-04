@@ -9,7 +9,7 @@ using DSAExperimentation.LeetCode.Catalog.Sync;
 //
 // Run with `dotnet run --project DSAExperimentation.LeetCode.Catalog.Sync -- <verb>`.
 const string WeeklyVerb = "weekly";
-const string Usage = "usage: questions [slug...] | ratings | dataset [jsonl path or URL...] | weekly";
+const string Usage = "usage: questions [slug...] | ratings | dataset [jsonl path or URL...] | dataset-report [jsonl path or URL...] | weekly";
 const int UsageExitCode = 2;
 
 using var cancellation = new CancellationTokenSource();
@@ -30,6 +30,8 @@ switch (verb)
         return await RatingsCommand.RunAsync(Console.Out, cancellation.Token);
     case DatasetCommand.Verb:
         return await DatasetCommand.RunAsync(operands, Console.Out, cancellation.Token);
+    case DatasetCommand.ReportVerb:
+        return await DatasetCommand.RunReportAsync(operands, Console.Out, cancellation.Token);
     case WeeklyVerb:
         var questions = await QuestionsCommand.RunAsync([], Console.Out, Console.Error, cancellation.Token);
         var ratings = await RatingsCommand.RunAsync(Console.Out, cancellation.Token);

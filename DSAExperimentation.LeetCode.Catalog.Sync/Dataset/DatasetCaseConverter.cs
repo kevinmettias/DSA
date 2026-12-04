@@ -52,7 +52,11 @@ internal sealed class DatasetCaseConverter
     private readonly LeetCodeSignature _signature;
     private readonly IReadOnlyList<LeetCodeBound> _bounds;
     private readonly HashSet<string> _seenInputs;
+    private readonly string _titleSlug;
     private readonly Dictionary<DatasetDropReason, int> _dropped = [];
+    private readonly List<DroppedCase> _droppedCases = [];
+    private string _currentInput = string.Empty;
+    private string? _currentOutput;
 
     private bool IsTextAnswer => TextTypes.Contains(_signature.ReturnType);
 
@@ -61,6 +65,7 @@ internal sealed class DatasetCaseConverter
         _signature = question.Signature;
         _bounds = LeetCodeBounds.Of(question.Constraints);
         _seenInputs = question.Examples.Select(KeyOf).OfType<string>().ToHashSet(StringComparer.Ordinal);
+        _titleSlug = question.TitleSlug;
     }
 
     public DatasetConversion Convert(IReadOnlyList<DatasetCaseDto> cases)
@@ -75,11 +80,14 @@ internal sealed class DatasetCaseConverter
             }
         }
 
-        return new DatasetConversion(kept, _dropped);
+        return new DatasetConversion(kept, _dropped, _droppedCases);
     }
 
     private LeetCodeCase? ConvertOne(DatasetCaseDto datasetCase)
     {
+        _currentInput = datasetCase.Input;
+        _currentOutput = datasetCase.Output;
+
         if (AnswerOf(datasetCase.Output) is not { } answer || InputsOf(datasetCase.Input) is not { } inputs)
         {
             return null;
@@ -264,6 +272,7 @@ internal sealed class DatasetCaseConverter
     private TValue? Dropped<TValue>(DatasetDropReason reason)
     {
         _dropped[reason] = _dropped.GetValueOrDefault(reason) + 1;
+        _droppedCases.Add(new DroppedCase(_titleSlug, reason, _currentInput, _currentOutput));
         return default;
     }
 }

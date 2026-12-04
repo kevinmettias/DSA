@@ -11,7 +11,7 @@ public sealed partial class DatasetTallyTests
     public void Add_ConversionsWithAndWithoutCases_CountsOnlyCoveredQuestions()
     {
         var report = ReportOf(
-            new DatasetConversion([KeptCase, KeptCase], new Dictionary<DatasetDropReason, int>()),
+            new DatasetConversion([KeptCase, KeptCase], new Dictionary<DatasetDropReason, int>(), []),
             DatasetConversion.None);
 
         Assert.StartsWith("2 cases kept for 1 questions.", report);
@@ -21,12 +21,12 @@ public sealed partial class DatasetTallyTests
     public void Report_DropsFromSeveralConversions_SumsEachReasonLargestFirst()
     {
         var report = ReportOf(
-            new DatasetConversion([], new Dictionary<DatasetDropReason, int> { [DatasetDropReason.Duplicate] = 1 }),
+            new DatasetConversion([], new Dictionary<DatasetDropReason, int> { [DatasetDropReason.Duplicate] = 1 }, []),
             new DatasetConversion([], new Dictionary<DatasetDropReason, int>
             {
                 [DatasetDropReason.Duplicate] = 1,
                 [DatasetDropReason.OutOfBounds] = 5,
-            }));
+            }, []));
 
         var lines = report.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
         Assert.Equal(["  dropped 5: OutOfBounds", "  dropped 2: Duplicate"], lines[1..]);

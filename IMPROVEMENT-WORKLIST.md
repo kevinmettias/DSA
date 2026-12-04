@@ -4446,6 +4446,23 @@ hand-written problem arms whose composed strategies call the other two —
   - Change:
     - Measure first: the import report per reason, each dropped case with its question and the
       constraint it breaks, recorded in this item before anything changes.
+      **Measured 2026-12-04** by the new read-only `dataset-report` verb (the same conversion as
+      `dataset`, writing no case file, printing reason, question, input and output per dropped
+      case) over the default LeetCodeDataset sources: 10,263 dropped cases.
+      `Duplicate` 3,673 cases over 854 questions and `ReferenceFailed` 3,592 over 215 are the two
+      kept drops by definition; `NamesDiffer` 17 over 3 and `NotTranslatable` 17 over 7 are kept
+      because the case cannot be read at all. The constraint-breaking reasons to migrate are
+      `OutOfBounds` 2,403 over 301 questions, `NotOfDeclaredType` 309 over 78,
+      `AnswerNotOfDeclaredType` 216 over 16 and `NoAnswer` 31 over 5. Five report lines are
+      malformed: one case's input text contains newlines, so the line-oriented report split it;
+      the counts above are otherwise exact, and escaping newlines in the report is part of the
+      next pass. Report kept at `F:/build/p28/report.tsv` until the run's records are committed.
+      **Split (2026-12-04):** P2.8a `OutOfBounds` (301 questions, batched by question), P2.8b
+      `NotOfDeclaredType` (78), P2.8c `AnswerNotOfDeclaredType` (16) and `NoAnswer` (5) together,
+      P2.8d LC 2246's labels-longer-than-parent rows; batches of at most twenty questions per pass,
+      each batch importing its cases and adding a `<Question>Promise` stating the constraint its
+      question states, then a `dataset-report` rerun showing that reason's remaining rows are only
+      unexpressible ones.
     - For every reason whose cases break a stated constraint, import the cases instead, and give each
       affected question a promise (`<Question>Promise.IsKeptBy`) stating that constraint, as P0.1
       did for Ugly Number III. The recorded outputs stay as the dataset gives them.

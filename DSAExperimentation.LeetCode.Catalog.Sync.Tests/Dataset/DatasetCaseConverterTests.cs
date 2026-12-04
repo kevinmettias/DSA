@@ -38,6 +38,19 @@ public sealed partial class DatasetCaseConverterTests
     }
 
     [Fact]
+    public void Convert_ADroppedCase_RecordsItsQuestionReasonAndInput()
+    {
+        var conversion = new DatasetCaseConverter(TwoSum).Convert(
+            [new DatasetCaseDto { Input = "values = [3,3], target = 6", Output = "[0, 1]" }]);
+
+        var dropped = Assert.Single(conversion.DroppedCases);
+
+        Assert.Equal(
+            ("fixture", DatasetDropReason.NamesDiffer, "values = [3,3], target = 6", "[0, 1]"),
+            (dropped.TitleSlug, dropped.Reason, dropped.Input, dropped.Output));
+    }
+
+    [Fact]
     public void Convert_PythonLiterals_KeepsTheCaseInLeetCodeNotationInSignatureOrder()
     {
         var conversion = new DatasetCaseConverter(TwoSum).Convert([new DatasetCaseDto { Input = "target = 6, nums = [3, 3]", Output = "[0, 1]" }]);
