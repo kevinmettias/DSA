@@ -2482,14 +2482,16 @@ Phase 1 closes; phase 2 opens (§21.6), its items already specified.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
-Nine items, one pass each, in this order, the graph contracts redesigned additively (§21.6 phase 2
+Eleven passes, in this order, the graph contracts redesigned additively (§21.6 phase 2
 and the Graphs row of "L12 recorded objectives"): value vertices and context-bearing topologies,
 separate capabilities, explicit invariant assurance, the array-and-index witnesses and consumers
 moved one at a time, beside the contracts of today. P2.1 to P2.7 are specified here in phase 0's
 format (P2.5 to P2.7 on 2026-12-03); P2.2 is split into W1 and W2 on 2026-12-03 (the contract and
-the engines, then the value-vertex witness and its evidence), and P2.7's move is decided by
-measurement, so it is two passes, W1 building the arms and W2 selecting after the phase's
-measurement pass; between them that pass measures the pending items and P2.7's arms. They start
+the engines, then the value-vertex witness and its evidence), P2.4 into W1 to W3 on 2026-12-04
+(the capability contracts and their witnesses, then the weighted algorithms, then the connectivity
+algorithms), and P2.7's move is decided by measurement, so it is two passes, W1 building the arms
+and W2 selecting after the phase's measurement pass; between them that pass measures the pending
+items and P2.7's arms. They start
 only after phase 1's audit is recorded and its findings reconciled with them; phase 1 finishing
 does not start phase 2.
 
@@ -2809,7 +2811,11 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     dense overload without throwing; an existing arm run through a universe overload returns what
     its list overload returned.
 
-- **P2.4 The optional capabilities — SPECIFIED (2026-12-03; runs after P2.3).**
+- **P2.4 The optional capabilities — SPECIFIED (2026-12-03; split 2026-12-04 into P2.4-W1, P2.4-W2
+  and P2.4-W3; runs after P2.3).** The item holds three passes of the size this phase has used: the
+  four capability contracts with their witnesses, projection, adapters and views (W1), the weighted
+  algorithms moved onto the instance shape (W2), and the connectivity algorithms moved onto it (W3).
+  W1 runs after P2.3; W2 and W3 run after W1. Its why is unchanged:
   - Why: P2.2's successor capability is the one every walk, fold and reduce needs, and P2.3 gave the
     vertex set. Four further capabilities are each a promise a topology may or may not keep, and
     each is asked for today by code that has no contract to call:
@@ -2832,6 +2838,17 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       in a contract without the structure being mutable — `IStateSpace`'s write-into-a-caller-buffer
       form is the existing precedent — but no contract yet separates reading a child from setting
       one.
+
+- **P2.4-W1 The capability contracts and their witnesses — SPECIFIED (2026-12-04; first of P2.4's
+  three passes; runs after P2.3).**
+  - Why: the four capabilities P2.4's why records are promises no consumer can call until they are
+    stated and a real witness keeps each. This pass is additive: it adds the four contracts, the
+    witness, projection, adapters and bridge each needs, and changes no algorithm, so every
+    existing test stays green while W2 and W3 gain something to move onto. Two of the witnesses are
+    already named in the code: `BinaryTreeChildren` compacts a missing slot away (its own comment
+    says in-order needs the position), and `WeightedAdjacencyTopology` is the existing weighted
+    witness the static adapter must carry unchanged; the binary trie's `BinarySlots` keeps the same
+    two slots by digit and is read-only, which is the read/mutate split's second surface.
   - Change:
     - `IPredecessors<TVertex, TParents>` in `Contracts/Topologies/`: `TParents
       Predecessors(TVertex vertex)`, `where TVertex : notnull` and `where TParents : struct,
@@ -2856,8 +2873,8 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       null, so positional identity survives where `BinaryTreeChildren`'s compaction loses it.
       `IMutableChildSlots<TVertex> : IChildSlots<TVertex>` adds `void SetChildIn(int slot, TVertex?
       child)` — mutation is its own promise, so a reader constrained on `IChildSlots` never depends
-      on a structure being writable. `BinaryTreeSlots<TValue>`, in `Graph/Dags/Trees/` after P2.1,
-      is a readonly view over `BinaryTreeNode<TValue>` implementing both, reading and writing
+      on a structure being writable. `BinaryTreeSlots<TValue>`, in `Graph/Dags/Trees/`, is a
+      readonly view over `BinaryTreeNode<TValue>` implementing both, reading and writing
       `Left`/`Right`. `BinaryTrieSlots<TNode>`, in `Graph/Dags/Trees/Tries/`, is a readonly view
       over an `ITrieNode<TNode, BinarySlots<TNode>>` implementing only the read contract, since a
       trie's child is made through the store's `GetOrAddChildFor`, not set in a slot.
@@ -2867,28 +2884,18 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       witness and carries the mutable view's second implementation; the two class witnesses here are
       `IChildSlots`' two implementations, and `IMutableChildSlots` names the writer's capability a
       builder requires, which §21.9 permits before its second implementation.
-    - The shortest-path, spanning-tree and connectivity algorithms gain their instance overloads:
-      `ShortestPath.Dijkstra` and `AStar`, `BellmanFord.TryComputeDistances`,
-      `AllPairsShortestPaths.TryComputeDistances` and `MinimumSpanningTree.Kruskal` take the
-      weighted-successor value (and, where the list was their vertex set, the universe);
-      `ConnectedComponents.Count` and `ReduceEach`, `StronglyConnectedComponents.Tarjan` and
-      `BridgesAndArticulationPoints.Find` take the successor value and the universe. Each body moves
-      onto the instance shape in the same commit, and the existing overloads — P2.3's universe ones
-      included — delegate through P2.2's `Static…Successors` adapters and the new
-      `StaticWeightedSuccessors`, so no algorithm keeps two bodies. Only the full form and the
-      natural-order or default convenience are added per entry point.
-  - Territory: `Graph/Contracts/Topologies/**` for the new contracts, the projection and the
-    reversed and static adapters; `Graph/Dags/Trees/BinaryTreeSlots.cs` and
-    `Graph/Dags/Trees/Tries/BinaryTrieSlots.cs`; `Algorithms/ShortestPaths/**`,
-    `Algorithms/MinimumSpanningTrees/` and `Algorithms/Connectivity/**` for the instance overloads;
-    `DSAExperimentation.Tests/DataStructures/Graph/**` and `DSAExperimentation.Tests/Algorithms/**`
-    for the new tests and fixtures; §3.2's contract list and tiers diagram, §13.3's rows for
-    `Graph/Contracts/Topologies/`, `Graph/Dags/Trees/`, `Graph/Dags/Trees/Tries/`, `ShortestPaths/`,
-    `MinimumSpanningTrees/` and `Connectivity/`, §13.9's paragraph on the slots, §13.7 if the
-    mutability paragraph needs it, §21.6 if a detail changes, this item.
+  - Territory: `DataStructures/Graph/Contracts/Topologies/` for the four contracts and their
+    witness, projection, adapter and bridge; `DataStructures/Graph/Dags/Trees/BinaryTreeSlots.cs`
+    and `DataStructures/Graph/Dags/Trees/Tries/BinaryTrieSlots.cs`;
+    `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/**`,
+    `…/DataStructures/Graph/Dags/Trees/**` and `…/DataStructures/Graph/Dags/Trees/Tries/**` for the
+    new tests and fixtures; §3.2's contract list and tiers diagram, §13.3's rows for
+    `Graph/Contracts/Topologies/`, `Graph/Dags/Trees/` and `Graph/Dags/Trees/Tries/`, §13.9's
+    paragraph on the slots, §13.7 if the mutability paragraph needs it, §21.6 if a detail changes;
+    this item.
   - Done when:
-    - the contracts, the projection, the two adapters, the two views and the compacting view exist,
-      and the instance overloads exist for every algorithm listed;
+    - the four contracts and every witness, projection, adapter and bridge listed exist, and no
+      existing type, contract, witness or overload changed;
     - `ReversedSuccessors` answers its law on a fixture: every vertex's predecessor view holds
       exactly the vertices whose forward successors include it, and reversing the reverse restores
       the forward relation as a set;
@@ -2899,35 +2906,154 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       slot 1 and its compacted view puts it at position 0, matching `BinaryTreeChildren`'s order on
       the tree fixture; a write through `IMutableChildSlots` reads back through `IChildSlots`, and a
       reader constrained on `IChildSlots` takes the trie's read-only view;
-    - each instance overload answers exactly what its existing overload answers on the fixtures:
-      Dijkstra's distances, BellmanFord's distances and its `false` on a reachable negative cycle,
-      AllPairs' pairs and its negative-cycle `false`, Kruskal's forest, the connected components'
-      count and partition, Tarjan's partition, and the bridges and articulation points;
-    - no algorithm keeps two bodies: the existing and P2.3 overloads delegate through the static
-      adapters;
+    - every existing test project builds and its tests pass unchanged;
     - gate PASS; lint clean.
   - Must not:
-    - remove, rename or re-constrain an existing public type, contract, witness or overload, or
-      change an existing call site; do not remove `BinaryTreeNode`'s setters or
-      `RootedTreeNode.Children`, or change any existing type's mutability — D15 and every removal
-      belong to P2.5 and, when a public member would go, to the owner queue;
+    - remove, rename or re-constrain an existing public type, contract, witness or overload; do not
+      remove `BinaryTreeNode`'s setters or `RootedTreeNode.Children`, or change any existing type's
+      mutability — D15 and every removal belong to P2.5 and, when a public member would go, to the
+      owner queue;
     - make one capability imply another: no member of `ISuccessors` may be a predecessor, a weight
       or a slot;
     - move a solution's consumer onto the new contracts (`RetrogradeAnalysis`, LC 2203, LC 2876 stay
       as the recorded evidence of need), or move `HeapArray`: the first is P2.7's and the second
       P2.6's;
     - add a tier refinement of a weighted or slots capability no algorithm requires;
-    - duplicate an algorithm body, branch on `typeof(TVertex)` or `IsValueType`, or box a vertex, a
-      successor view, a slots view or a children view;
-    - claim a cost no benchmark measured: every A/B row is the phase measurement pass's to judge.
+    - add an algorithm instance overload or move an algorithm body, duplicate a body, branch on
+      `typeof(TVertex)` or `IsValueType`, or box a vertex, a successor view, a slots view or a
+      children view;
+    - add a benchmark class or run BenchmarkDotNet, or claim a cost no benchmark measured.
   - Proof: make `ReversedSuccessors` keep each vertex among its own predecessors and the law test
     must fail; make the projection read the inverted relation and the projection test must fail;
     make `ChildSlotsChildren` list slot 1 before slot 0 and the compaction test must fail; remove
     `IMutableChildSlots` from `BinaryTreeSlots` and a writer constrained on it must stop compiling,
     and declare `BinaryTrieSlots` as `IMutableChildSlots` and it must fail to compile for want of
-    the member, showing the read and write surfaces are separate; an existing arm run through an
-    instance overload returns what its old overload returned.
-- **P2.5 Explicit invariant assurance — SPECIFIED (2026-12-03; runs after P2.4).**
+    the member, showing the read and write surfaces are separate.
+
+- **P2.4-W2 The weighted algorithms on the instance shape — SPECIFIED (2026-12-04; second of
+  P2.4's three passes; runs after P2.4-W1).**
+  - Why: W1 states weighted successors, but no algorithm asks for them: `ShortestPath.Dijkstra`,
+    `AStar`, `BellmanFord.TryComputeDistances`, `AllPairsShortestPaths.TryComputeDistances` and
+    `MinimumSpanningTree.Kruskal` each take an `IEdgeTopology` type parameter, so a weighted
+    topology that carries its context (a grid's board, an array a vertex indexes) can reach none of
+    them. As P2.2 did for the unweighted engines, this pass moves each body onto the instance shape
+    with one body per algorithm and lets the existing overloads — P2.3's universe ones included —
+    delegate through `StaticWeightedSuccessors`, so an existing caller sees no change and no body
+    is duplicated.
+  - Change:
+    - `ShortestPath.Dijkstra` and `AStar` gain one instance overload each, taking the
+      weighted-successor value (and, for `AStar`, its heuristic); `Explore`, `Traverse` and
+      `RelaxNeighbors` move onto the instance shape, and the existing static overloads pass
+      `default(StaticWeightedSuccessors<…>)` into the same body. `Dijkstra` keeps the zero heuristic
+      it already applies.
+    - `BellmanFord.TryComputeDistances` gains the instance overload taking the weighted-successor
+      value, a universe and the source; `AllPairsShortestPaths.TryComputeDistances` gains the
+      instance overload taking the weighted-successor value and a dense universe, with
+      `DenseDistanceMatrix` growing an instance-shape seeding and reading beside its dictionary one
+      (`Refine` is shared, as P2.3's dense form already shares it); `MinimumSpanningTree.Kruskal`
+      gains the instance overload taking the weighted-successor value and a universe. Each body
+      moves onto the instance shape, and the existing overloads — P2.3's universe ones included —
+      delegate through `StaticWeightedSuccessors` and P2.2's `Static…Successors` adapters, a
+      universe being enumerated into the enumerable body where that is the shared one, so no
+      algorithm keeps two bodies. Only the full form and the natural-order or default convenience
+      are added per entry point, and every existing public signature keeps its `TNode : class`
+      constraint.
+    - Vertex identity is `EqualityComparer<TVertex>.Default`, as P2.2 states on the contract, so a
+      value vertex's distance map, settled set and disjoint-set key need no map entry of their own
+      and no boxing.
+  - Territory: `Algorithms/ShortestPaths/` (`ShortestPath.cs`, `BellmanFord.cs`,
+    `AllPairsShortestPaths.cs`, `DenseDistanceMatrix.cs`) and `Algorithms/MinimumSpanningTrees/`;
+    `DSAExperimentation.Tests/Algorithms/ShortestPaths/**`,
+    `…/Algorithms/MinimumSpanningTrees/**` and the shared graph fixtures for the new tests;
+    §13.3's rows for `ShortestPaths/` and `MinimumSpanningTrees/`, §13.7 if the identity paragraph
+    needs it, §21.6 if a detail changes; "Measurement pending (phase 2)" for the classes that
+    already time the moved algorithms; this item.
+  - Done when:
+    - the instance overloads exist for `Dijkstra`, `AStar`, `BellmanFord.TryComputeDistances`,
+      `AllPairsShortestPaths.TryComputeDistances` and `MinimumSpanningTree.Kruskal`, and every
+      existing overload keeps its signature and its behavior;
+    - each instance overload answers exactly what its existing overload answers on the fixtures:
+      Dijkstra's and A*'s distances (A*'s null for an unreachable target), BellmanFord's distances
+      and its `false` on a reachable negative cycle, AllPairs' pairs and its negative-cycle
+      `false`, and Kruskal's forest;
+    - a test-only struct weighted witness (a value vertex, its edges in a table) answers the same
+      as the static witness;
+    - no algorithm keeps two bodies: the existing and P2.3 overloads delegate through
+      `StaticWeightedSuccessors` and P2.2's `Static…Successors` adapters;
+    - the classes that already time these algorithms are named in "Measurement pending (phase 2)";
+    - gate PASS; lint clean.
+  - Must not:
+    - remove, rename or re-constrain an existing public type, contract, witness or overload, or
+      change an existing call site; every solution and all 1,105 generated catalog classes compile
+      unchanged;
+    - move a connectivity algorithm (P2.4-W3), a consumer, a solution, a benchmark's problem arms,
+      the catalog or the harness onto the new contracts;
+    - duplicate an algorithm body, branch on `typeof(TVertex)` or `IsValueType`, or box a vertex, a
+      successor view, an edge view or a universe;
+    - touch the P2.4 contracts' members, or add a second weighted capability or a tier refinement;
+    - add a benchmark class or run BenchmarkDotNet, or claim a cost the phase measurement pass has
+      not produced.
+  - Proof: an existing arm run through an instance overload returns what its old overload returned;
+    remove `IWeightedSuccessors` from `StaticWeightedSuccessors` and the weighted instance entry
+    points must stop compiling, showing the compile-time gate selects the instance path.
+
+- **P2.4-W3 The connectivity algorithms on the instance shape — SPECIFIED (2026-12-04; third of
+  P2.4's three passes; runs after P2.4-W1).**
+  - Why: connectivity is the family that needs the graph to answer successors for a vertex and to
+    be enumerable as a vertex set; today `ConnectedComponents.Count`, `ReduceEach`, `Tarjan` and
+    `BridgesAndArticulationPoints.Find` take an `IGraphTopology` type parameter and an
+    `IEnumerable` of roots, so a value-vertex graph reaches none of them. Moving their bodies onto
+    P2.2's successor value and P2.3's universe makes them usable by the graphs P2.2 and P2.3 built,
+    with one body per algorithm. Because P2.2's instance shape admits a value vertex, the low-link
+    recursion's parent-edge skip and its component drain must use the contract's identity —
+    `EqualityComparer<TVertex>.Default` — in place of `ReferenceEquals`; a class vertex still gets
+    reference identity from the default comparer, so no existing answer changes.
+  - Change:
+    - `ConnectedComponents.Count` and `ReduceEach` gain instance overloads taking the successor
+      value and the universe (and the caller's seed for `ReduceEach`), with the full form and the
+      natural-order convenience. Their bodies call `Reduce.Graph`'s P2.2 instance overload, and the
+      existing static overloads delegate through `StaticGraphSuccessors`.
+    - `StronglyConnectedComponents.Tarjan` and `BridgesAndArticulationPoints.Find` gain instance
+      overloads taking the successor value, the universe and the child order, with the full form and
+      the natural-order convenience. Their low-link recursions move onto the instance shape; the
+      parent-edge skip and the component drain use `EqualityComparer<TVertex>.Default`, and the
+      existing static overloads delegate through `StaticGraphSuccessors`.
+    - A universe is enumerated into the enumerable body where that is the shared one, so no
+      algorithm keeps two bodies, and every existing overload keeps its signature, its `TNode :
+      class` constraint and its answers.
+  - Territory: `Algorithms/Connectivity/`; `DSAExperimentation.Tests/Algorithms/Connectivity/**` and
+    the shared graph fixtures for the new tests; §13.3's row for `Connectivity/`, §13.7 if a detail
+    changes, §21.6 if a detail changes; "Measurement pending (phase 2)" for the classes that
+    already time the moved algorithms; this item.
+  - Done when:
+    - the instance overloads exist for `ConnectedComponents.Count` and `ReduceEach`,
+      `StronglyConnectedComponents.Tarjan` and `BridgesAndArticulationPoints.Find`, and every
+      existing overload keeps its signature and its behavior;
+    - each instance overload answers exactly what its existing overload answers on the fixtures:
+      the connected components' count and partition, Tarjan's partition, and the bridges and
+      articulation points (the existing tests' parallel-edge and root cases included);
+    - a value-vertex fixture answers the same partition and the same bridges as the reference-node
+      fixture;
+    - no algorithm keeps two bodies: the existing overloads delegate through
+      `StaticGraphSuccessors`;
+    - the classes that already time these algorithms are named in "Measurement pending (phase 2)";
+    - gate PASS; lint clean.
+  - Must not:
+    - remove, rename or re-constrain an existing public type, contract, witness or overload, or
+      change an existing call site; every solution and all 1,105 generated catalog classes compile
+      unchanged;
+    - move a weighted algorithm (P2.4-W2), a consumer, a solution, a benchmark's problem arms, the
+      catalog or the harness onto the new contracts;
+    - duplicate an algorithm body, add a visit guard, branch on `typeof(TVertex)` or `IsValueType`,
+      or box a vertex, a universe or a children view;
+    - touch the P2.4 contracts' members or W2's bodies;
+    - add a benchmark class or run BenchmarkDotNet, or claim a cost the phase measurement pass has
+      not produced.
+  - Proof: an existing arm run through an instance overload returns what its old overload returned;
+    make the parent-edge skip use reference identity and the value-vertex bridge fixture must fail,
+    because the parent edge is folded in as a back edge and its bridge disappears.
+
+- **P2.5 Explicit invariant assurance — SPECIFIED (2026-12-03; runs after P2.4-W2 and P2.4-W3).**
   - Why: P2.2's `ITreeSuccessors` restates `ITreeTopology`'s promise (unique ancestry: no node is
     reachable along two different paths) and `IDagSuccessors` restates `IDagTopology`'s
     (acyclicity), but nothing keeps either promise where a node's links are mutable. `BinaryTreeNode`
@@ -4268,6 +4394,19 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `3a0ba653`): an item whose work is complete must not stay open in the order (the P0.1-W4 ruling),
   and the split's remaining work is held by W1 and W2, which are DONE. Closing it is this pass's
   unit of work because every other ready item is claimed and P2.3 to P2.7 wait on those claims. (w2)
+- 2026-12-04 — P2.4 is split into P2.4-W1 (the four capability contracts with `ReversedSuccessors`,
+  the weighted projection and static adapter, the two slot views and `ChildSlotsChildren`), P2.4-W2
+  (the weighted algorithms — `Dijkstra`, `AStar`, `BellmanFord`, `AllPairsShortestPaths` and
+  `Kruskal` — moved onto the instance shape) and P2.4-W3 (the connectivity algorithms —
+  `ConnectedComponents.Count`/`ReduceEach`, `Tarjan` and `BridgesAndArticulationPoints.Find` —
+  moved onto it): the item as written adds ten public types in one commit and rewrites eight
+  algorithms' bodies across three algorithm folders and six §13.3 rows, more than the passes this
+  phase has used (P2.2's split, P1.8's three parts), and each part is green on its own — W1 adds
+  only types and tests, and W2 and W3 each move one family's bodies behind unchanged answers. W3's
+  item names P2.2's identity (`EqualityComparer<TVertex>.Default`) where the low-link recursion
+  uses `ReferenceEquals`, which a value vertex cannot keep, and each part names in the pending list
+  the existing classes that time its moved algorithms, the lesson P2.2-W1's late measurement entry
+  records. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
