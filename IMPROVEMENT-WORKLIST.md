@@ -3504,6 +3504,11 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   and their code agrees file for file except `bf5a2e25`'s line-ending handling in `BlindListTests.cs`
   and the ledger's later P1.8 split, both of which the stale-base copy would revert; P1.6 is DONE at
   HEAD. (w4)
+- 2026-12-03 — w3's conflict note also names `602acf40`, but that is w4's commit, not a w3 pass's:
+  its code is w5's landed `f0336635` file for file and P1.6 is DONE, so there is nothing to redo and
+  no claim to keep. Re-verified at HEAD `0b48baa1` after P1.8-W1's and W2's changes:
+  `DSAExperimentation.Learning.Tests` builds and passes 198 of 198. No unclaimed ready item
+  remained: P1.8-W3 is claimed by w1 and P1.7 waits on it. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
