@@ -16,6 +16,9 @@ public readonly struct BinaryTrieSlots<TNode>(TNode node) : IChildSlots<TNode>
     private const string SlotsOfABitTrieNode = "A bit-trie node has two child slots, 0 and 1.";
 
     /// <inheritdoc/>
+    public bool HasChildIn(int slot) => ChildIn(slot) is not null;
+
+    /// <inheritdoc/>
     public TNode? ChildIn(int slot) => slot switch
     {
         0 => node.Children.ChildFor(0),

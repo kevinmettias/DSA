@@ -180,9 +180,10 @@ IChildSlots<TVertex> -> IMutableChildSlots<...>    positional children; the writ
   is the adapter every existing weighted witness reaches the instance shape by.
 - [`IChildSlots.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/IChildSlots.cs) and
   [`IMutableChildSlots.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/IMutableChildSlots.cs) —
-  children by slot 0 and slot 1 rather than by rank, a missing child null, so a right-only node
-  keeps its position where `BinaryTreeChildren`'s compaction loses it; the writer adds
-  `SetChildIn`, so a reader never depends on the structure being writable.
+  children by slot 0 and slot 1 rather than by rank, presence stated by `HasChildIn` beside
+  `ChildIn`'s value (a dense value vertex has no null to return), so a right-only node keeps its
+  position where `BinaryTreeChildren`'s compaction loses it; the writer adds `SetChildIn`, so a
+  reader never depends on the structure being writable.
   [`ChildSlotsChildren.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/ChildSlotsChildren.cs)
   is the compacting bridge to every n-ary engine, slot 0 before slot 1. `BinaryTreeSlots` and
   `BinaryTrieSlots` are its two views (§13.9).
@@ -1469,7 +1470,10 @@ LC 421's solution at 5,000 values 3,168,768 bytes on both sides.
 The slots are also the family's positional surface. `BinarySlots` reads a child by its digit, and
 `BinaryTreeSlots` reads and writes `BinaryTreeNode`'s `Left`/`Right` by slot, so both give
 `IChildSlots` the same two positions a binary node actually has — a right-only node's child is slot
-1, where `BinaryTreeChildren`'s compaction puts it at position 0. The split is the point: a
+1, where `BinaryTreeChildren`'s compaction puts it at position 0. Presence is `HasChildIn` beside
+the value, which is why a dense value vertex's slots (a heap array's indices) can state a leaf: an
+`int` slot has no null, so the old null-only shape reported two phantom children for every leaf.
+The split is the point: a
 `BinaryTrieSlots` view implements only the read contract, because a trie child is made through the
 store's `GetOrAddChildFor`, never assigned into a slot, while `BinaryTreeSlots` implements the
 mutable one because in-place rewriters set a node's children. A walker constrained on `IChildSlots`

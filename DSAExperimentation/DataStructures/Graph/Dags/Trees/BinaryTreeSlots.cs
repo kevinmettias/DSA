@@ -14,6 +14,9 @@ public readonly struct BinaryTreeSlots<TValue>(BinaryTreeNode<TValue> node)
     private const string SlotsOfABinaryNode = "A binary node has two child slots, 0 and 1.";
 
     /// <inheritdoc/>
+    public bool HasChildIn(int slot) => ChildIn(slot) is not null;
+
+    /// <inheritdoc/>
     public BinaryTreeNode<TValue>? ChildIn(int slot) => slot switch
     {
         0 => node.Left,

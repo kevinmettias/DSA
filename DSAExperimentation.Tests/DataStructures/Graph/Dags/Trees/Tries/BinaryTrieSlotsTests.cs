@@ -25,6 +25,18 @@ public sealed partial class BinaryTrieSlotsTests
     }
 
     [Fact]
+    public void HasChildIn_AnEmptySlot_IsFalse()
+    {
+        var node = new BitTrieNode();
+        node.Children.GetOrAddChildFor(1);
+
+        var slots = new BinaryTrieSlots<BitTrieNode>(node);
+
+        Assert.False(slots.HasChildIn(0));
+        Assert.True(slots.HasChildIn(1));
+    }
+
+    [Fact]
     public void ChildIn_ASlotOutsideTheTwo_Throws() =>
         Assert.Throws<ArgumentOutOfRangeException>(() => new BinaryTrieSlots<BitTrieNode>(new BitTrieNode()).ChildIn(2));
 

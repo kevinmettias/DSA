@@ -56,6 +56,15 @@ public sealed partial class BinaryTreeSlotsTests
     public void ChildIn_ASlotOutsideTheTwo_Throws() =>
         Assert.Throws<ArgumentOutOfRangeException>(() => new BinaryTreeSlots<int>(new BinaryTreeNode<int>(1)).ChildIn(2));
 
+    [Fact]
+    public void HasChildIn_AnEmptySlot_IsFalse()
+    {
+        var slots = new BinaryTreeSlots<int>(new BinaryTreeNode<int>(1) { Right = new BinaryTreeNode<int>(2) });
+
+        Assert.False(slots.HasChildIn(0));
+        Assert.True(slots.HasChildIn(1));
+    }
+
     // A writer constrained on the mutable contract compiles: the compile-time gate that keeps a
     // reader from depending on the structure being writable.
     private static void WriteLeft<TValue, TSlots>(TSlots slots, BinaryTreeNode<TValue> child)
