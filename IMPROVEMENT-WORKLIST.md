@@ -4839,6 +4839,18 @@ recommendation. The loop works on other items meanwhile.
   review's equivalence and duality, defined and tested, so ratifying keeps the section and the model
   consistent; the five ends are the part to watch, since P1.2 or P1.3 should use a question or
   Domain end only where its item records the relationship that needs it.
+- **The loop brief's item table omits P2.7-M.** What: the brief generated at 08:38 on 2026-12-04
+  lists every phase-2 item but `P2.7-M`, though the ledger holds it at line 4027 as the phase's
+  measurement and P2.7-W2 waits on it; it is the only item whose identifier ends in a letter with
+  no number (`-M`), while every id the table carries matches `P<n>.<n>` or `P<n>.<n>-W<n>[a-z]`.
+  Why: a pass that picks its unit from the table cannot see the gating measurement, so the item is
+  discoverable only from this queue or by reading the ledger section in full — a pass that trusts
+  the table will pick a later item or idle. Options: (a) widen the brief's item-id pattern to
+  accept `P2.7-M` (recommended — the brief is generated, so this is one pattern in the driver's
+  tool, not a repository change); (b) renumber the item to a parsed shape such as `P2.7-M1` and
+  update every reference, a cosmetic ledger edit that buys nothing else; (c) leave it, since this
+  queue and the ledger name the item and every pass reads its chosen item in full. Recommendation:
+  (a).
 
 ### L12 loop decisions
 
@@ -7007,6 +7019,16 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   at `c2096e30`, and the two increments read from P2.7-M's heading (added 2026-12-04) and
   `60e65bd1`'s split of W2 into four; docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies. (w2)
+- 2026-12-04 — This pass claimed `measure-phase-2` for M2a-1 and its first `bdn-ab run -aa` exited
+  3 at 08:41 on `F:/build/bdn-ab.lock`, still present after the owner queue recorded it, so no
+  measurement is recorded and no substitute lock was used (the earlier decision on this blocker
+  holds). Its unit is the owner-queue entry above: the brief's item table omits P2.7-M, so a pass
+  reading only that table cannot see the gating measurement at all. Every implementable item is
+  claimed or waits — the measurement on the stale lock and the before checkout, P2.7-W2 on it,
+  P2.5-W3 and P2.6-W1b on the owner, and phase 3 on the phase-2 audit. Checked: the brief's table
+  against the ledger's item rows (every listed id matches `P<n>.<n>` or `P<n>.<n>-W<n>[a-z]`;
+  `P2.7-M` is the only item id that does not), and `git diff` showing only this ledger file;
+  docs-only, so no build, test or lint scope applies. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
