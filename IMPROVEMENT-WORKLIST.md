@@ -4228,6 +4228,47 @@ and together precede the audit, so the arm each ships is the arm its part measur
       strict gain. The `-aa pass1 pass2` judgment is conclusive on both `ArrayTreeWalk` rows and
       `HeapSift` 1,000, and inconclusive on `HeapSift` 10,000. Logs:
       `F:/build/loop/scratch/w4/M2a-1/pass1/` and `.../pass2/`.
+    - **Record — M2a-2 `GridShortestPathBenchmarks` and `HammingValueDistanceBenchmarks`
+      (2026-12-04).** Environment: .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402;
+      Windows 11 (10.0.26300.10075); `Job-RQDBTL(IterationCount=15, LaunchCount=1, WarmupCount=6)`.
+      Two independent `-aa` passes at `f9be4cec`, both with `-lock F:/build/bdn-ab.lock`; each run
+      is its own A/A, so its change column is that arm's A/A width and its ratio is the candidate's
+      cost against its control, which in both classes is the class baseline `ReferenceNode`.
+      `GridShortestPath`'s Workload column reads `Size=8; fingerprint d9649c91cf74ff9c` and
+      `Size=32; fingerprint 23e29f1b506a8fb2` identically in all four logs. Rows (pass 1 / pass 2;
+      candidate ratio before -> after, change, control's move): `GridShortestPath` 8 `ValueVertex`
+      0.209 -> 0.228, +9% within error (control 4.796 -> 4.527 us, -6%) / 0.235 -> 0.196, -16%
+      within error (control 4.757 -> 5,021 ns, +6%); `GridShortestPath` 32 `ValueVertex` 0.193 ->
+      0.204, +6% (control 80.171 -> 82.275 us, +3%) / 0.174 -> 0.187, +7% (control 109.021 ->
+      86.480 us, -21%, `noisy?`). `ValueVertex` allocates 1.95 KB / 26.59 KB against the control's
+      12.11 KB / 220.95 KB in every pass. Verdicts: `ValueVertex` at both sizes is a strict gain in
+      both passes — its reduction from 1 (0.77 and 0.80; 0.77 and 0.81, read from the larger ratio
+      of each pair) is above the two rows' summed A/A changes (0.15 and 0.09; 0.22 and 0.28, the
+      pass-2 32 row's `noisy?` control included) — and its allocation never exceeds the control's,
+      so it is recorded **moved**, and the measured entry point is the shipped
+      `GridShortestPath.Distance(Grid, GridCell, GridCell)`; P2.7-W2c moves the consumers now on
+      the reference-node `Distance<TNodes>` to it. The gain is representational (a dense rank guard
+      and no node per cell), not algorithmic.
+      `HammingValueDistance` 200 `ValueVertex` 1.18 -> 1.14, -4% within error (control 6.901 ->
+      6.919 us, +0%) / 1.32 -> 1.03, -22% within error (control 5.311 -> 6.457 us, +22%,
+      `noisy?`); 2,000 `ValueVertex` 1.13 -> 0.928, -18% within error (control 72.526 -> 94.203 us,
+      +30%, `noisy?`) / 1.04 -> 1.15, +10% (control 80.562 -> 68.578 us, -15%, `noisy?`).
+      `ValueVertex` allocates 14.2 KB / 142.79 KB against the control's 29.66 KB / 291.4 KB.
+      Verdicts: both sizes are **kept** — at 200 the reduction from 1 is negative in pass 1 (-0.14)
+      and inside the summed changes in pass 2 (-0.03 against 0.44), and at 2,000 it is 0.07 against
+      0.48 in pass 1 and negative in pass 2 — and this class is §21.5's known case: its Workload
+      column reads `WordCount=200; const WordLength=6, RandomSeed=127; fingerprint
+      b5acf0c2181db6de` before and `...3b6cc787017d5717` after in pass 1, and four still different
+      values across the two passes, because `HammingGraph.Build` wires its edges over
+      `HashMap.Values` (`HammingGraph.cs:45`), whose order follows
+      `EqualityComparer<string>.Default.GetHashCode` (`HashMap.cs:170-173`), a per-process
+      randomized string hash, so each process orders every node's `Neighbors` differently. The
+      value set, the edge relation and the answers are the same (the consumers' tests hold), but
+      traversal order and cache behaviour are not, so even a ratio under 1 could not move this
+      consumer on this evidence; making the fixture deterministic is a later pass's fix, since
+      P2.7-M must not change a benchmark's arms. The `-aa pass1 pass2` judgment is conclusive on
+      the grid's four rows and inconclusive on `HammingValueDistance` 2,000. Logs:
+      `F:/build/loop/scratch/w4/M2a-2/pass1/` and `.../pass2/`.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
@@ -8361,6 +8402,21 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   88x slower with 365x the control's allocation in both passes, so no re-run can turn the row into
   a strict gain and no recorded move rests on it. Checked: both passes' `HeapSift` ratio, change and
   allocated columns and the `-aa pass1 pass2` judgment. (w4)
+- 2026-12-04 — `HammingValueDistanceBenchmarks` is recorded as §21.5's known case, not silently
+  excused and not fixed here. Its Workload fingerprint differs between the two sides of one `-aa`
+  pass and between passes, because `HammingGraph.Build` wires edges in `HashMap.Values` order and
+  that order follows the per-process randomized string hash; the values, edge relation and answers
+  are unchanged, but traversal order is not, so its candidate is kept and no move may rest on its
+  row. The fix is a fixture or wiring-order change, and P2.7-M's must-not forbids changing a
+  benchmark's arms, so the item's record names the mechanism and a later pass owns the fix.
+  Checked: the four Workload cells per class in the two passes' four logs, `HammingGraph.cs:45`,
+  `HashMap.cs:170-173`, and both passes' ratio and allocated columns. (w4)
+- 2026-12-04 — M2a-2 keeps `GridShortestPath` 32's move despite pass 2's `noisy?` control, and
+  re-runs nothing. The control moved -21% there, but the candidate's reduction from 1 (0.81) is
+  above the rows' summed A/A changes (0.07 + 0.21), pass 1 read the same ratio (0.19-0.20) with no
+  noise mark, and a re-run could only confirm a margin about three times the bound. Checked: both
+  passes' `GridShortestPath` ratio, change, control and allocated columns and the `-aa` judgment.
+  (w4)
 
 - 2026-12-04 — P2.5-W3's two remaining "owner-blocked" labels are corrected to record the landing.
   `3062d345`'s propagation fixed five present-tense statements but its searches matched "BLOCKED ON
