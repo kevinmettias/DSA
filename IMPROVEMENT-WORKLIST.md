@@ -3377,9 +3377,9 @@ and together precede the audit, so the arm each ships is the arm its part measur
     bijection test must fail; make `FenwickQueryTreeSuccessors` treat a step landing at `0` as a
     child and the walk-agreement test must fail, since the walk then leaves the `1..n` vertex set.
 
-- **P2.6-W1b The heap array's slot view in D35's shape — BLOCKED ON OWNER (2026-12-04; second of
-  P2.6's three passes; waits on D35 and runs after P2.6-W1a; gates nothing — P2.6-W2, P2.7 and the
-  phase's measurement run without it).**
+- **P2.6-W1b The heap array's slot view in D35's shape — SPECIFIED (2026-12-04; second of
+  P2.6's three passes; D35 settled as presence beside the read, and runs after P2.6-W1a; gates
+  nothing — P2.6-W2, P2.7 and the phase's measurement run without it).**
   - Why: P2.4's decision names a second implementation of its child-slot contract, the heap array's
     slots, and P2.6-W1a's evidence is incomplete without it. D35 records that
     `IChildSlots<TVertex>` promises a missing child as null while `TVertex?` for a dense `int`
@@ -4406,8 +4406,8 @@ and precedes the audit, so the form it ships is the form the pass measured.
 - **P3.1 The neutral binary tree and its four derivations — SPECIFIED (2026-12-03; split 2026-12-04
   into P3.1-W1 and P3.1-W2; runs first in phase 3).** The item holds two passes: the form with its
   dense universe, its dedicated-tree adapter and the slots-to-tree bridge (W1), and the form's slot
-  view with the three successor witnesses that read it in the shape D35 settles (W2). W1 runs first
-  in phase 3; W2 waits on D35 and runs after W1. Its why is unchanged:
+  view with the three successor witnesses that read it in the shape D35 settled (W2). W1 runs first
+  in phase 3; W2 runs after W1. Its why is unchanged:
   - Why: §21.6 phase 3 compares one binary tree derived four ways - from a general graph, from a DAG,
     from an n-ary tree, and as a dedicated binary tree (§21.4) - and §21.2 requires a catalog case to
     be read once into a neutral logical form, each representation built from it by an adapter outside
@@ -4820,6 +4820,11 @@ recommendation. The loop works on other items meanwhile.
   P2.4-W1's text already permits. Whichever option the owner chooses, the contract's own change and
   every existing witness's implementation of it is a separate pass the loop specifies once the
   decision is recorded; P2.6-W1b, P3.1-W2 and P3.2 then build in the settled shape.
+  **Answered 2026-12-04:** the owner chose (a), delegating the shape to whatever best serves the
+  library's composability, modularity and generality; `IChildSlots<TVertex>` gained
+  `bool HasChildIn(int slot)`, `ChildIn` keeps its return, and `ChildSlotsChildren` asks presence
+  first. The contract change and every existing witness's implementation landed in this pass
+  (`a04924a7`); P2.6-W1b, P3.1-W2 and P3.2 build in this shape.
 - **The phase-2 measurement's before checkout cannot be created by a worker session.** What:
   P2.7-M1a and P2.7-M1b read the phase's retargeted classes against `514c86d5`, the commit before
   phase 2, and `bdn-ab` needs that commit as a built directory beside the HEAD tree; a worker may
@@ -4886,6 +4891,11 @@ recommendation. The loop works on other items meanwhile.
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
 
+- 2026-12-04 — D35 is answered with option (a), `HasChildIn` beside `ChildIn`: the owner delegated
+  the choice to the one that best serves composability, modularity and generality, and (a) keeps one
+  law, one bridge and one binary-tier body for reference and value vertices, where (b) states the
+  law twice and (c) rewrites every call site. The contract change and its witnesses landed in the
+  D35 pass (`a04924a7`). (w4)
 - 2026-12-03 — P0.4's table holds one entry per generated comparison of two or more arms (1,088 of
   the 1,105 generated classes); a one-arm comparison has no ratio to fix, so its sole arm is its
   own baseline and needs no entry.
