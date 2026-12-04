@@ -4083,7 +4083,10 @@ and together precede the audit, so the arm each ships is the arm its part measur
   `rmdir` on `F:/build`; the owner-queue entry on that stale lock carries the diagnosis and the
   options, and no measurement is recorded for the attempt. A later pass that claimed
   `measure-phase-2` began after 08:51 and retried M2a-1 twice; both attempts exited 3 on the same
-  lock, so the lock outlived the attempt that left it and a further pass start. The sub-pass stays
+  lock, so the lock outlived the attempt that left it and a further pass start. A pass at 10:32 on
+  2026-12-04 claimed `measure-phase-2` and its M2a-1 run exited 3 on the same lock at 10:33, before
+  `bdn-ab` built or started any class (`runCommand` takes the lock with `Mkdir` before
+  `buildSides`), so the lock has now outlived two further pass starts. The sub-pass stays
   unmeasured with that reason until the lock is removed.
   - Why: the rows these passes produce are the only authority under §21.5 for which consumer
     P2.7-W2 moves and which it keeps, and a measurement that cannot pair an arm measures nothing.
@@ -4973,6 +4976,9 @@ recommendation. The loop works on other items meanwhile.
   The lock has already outlived the pass end option (a) targets: the pass that held the measurement
   ended without a row, and the pass that began after 08:51 on 2026-12-04 still found the lock there —
   its two M2a-1 attempts exited 3 on it — so no measurement row exists for those attempts either.
+  A pass at 10:32 on 2026-12-04 claimed `measure-phase-2` and its M2a-1 run exited 3 on the same
+  lock at 10:33, so option (a) has not yet fired for this directory and no part of P2.7-M can
+  start until it does.
   P2.7-M resumes at M2a-1 once the lock is clear.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
@@ -7568,6 +7574,22 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `run.go`; the README's `-build` example and `--no-build` note; `git diff` showing only the two
   invocations and this entry; docs-only, so the ledger is the only changed file and no build, test
   or lint scope applies. (w4)
+- 2026-12-04 — P2.7-M's M2a-1 stays unmeasured: this pass claimed `measure-phase-2`, and its
+  `bdn-ab run -aa -build` over `HeapSiftBenchmarks` and `ArrayTreeWalkBenchmarks` exited 3 at 10:33
+  on `F:/build/bdn-ab.lock`, the same directory the owner queue records. `runCommand` takes the lock
+  with `os.Mkdir` before `buildSides` (`run.go:62-88`), so the run built nothing and started no
+  class; no row exists and none is recorded. The item's and the shared rule's `-lock
+  F:/build/bdn-ab.lock` was used and no substitute path was tried, and the pass did not attempt
+  `rmdir` a second time after the permission layer asked for approval it cannot receive. The item
+  and the owner queue now say the lock has outlived this pass start too, so the driver's option (a)
+  has not fired. This is the pass's unit because every implementable item is claimed or blocked —
+  the other measurement parts on the same lock (M1a and M1b additionally on the before checkout),
+  P2.7-W2a to W2d on those parts, P2.8 claimed by w3, and phase 3 on the phase-2 audit — and the
+  other open records claims are other passes'. Checked: the pending list's 37 classes each exist at
+  HEAD (25 hand-written files globbed, the 12 generated `*CatalogBenchmarks` written by
+  `CatalogBenchmarkGenerator`) and partition 9/7/11/10 as M1a/M1b/M2a/M2b name; `git diff` showing
+  only this ledger; docs-only, so no build, test or lint scope applies. It claims
+  `records-phase-2-lock-reach`. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
