@@ -3252,8 +3252,8 @@ and together precede the audit, so the arm each ships is the arm its part measur
   implemented: `Build` validates its array, and `CountWaysToBuildRoomsInAnAntColonyPromise` and
   `LongestPathWithDifferentAdjacentCharactersPromise` state the two problems' tree constraints with
   `Promise = typeof(...)` on each `[LeetCodeQuestion]`; both catalog cases stay in the snapshot and
-  are reported as outside the promise. LC 2246's promise carries the tree half only; its
-  length-breaking cases are P2.8's.
+  are reported as outside the promise. LC 2246's promise carried the tree half when this item
+  landed; P2.8d extended it to the length half on 2026-12-04.
   - Why: `RootedTreeTopology`'s unique-ancestry promise rests on the array its caller supplies.
     `ParentArrayTree.Build` links exactly what it is given, so a cyclic or multi-root array is
     accepted and the promise is an assumption about the input rather than a rule of construction.
@@ -4551,6 +4551,16 @@ hand-written problem arms whose composed strategies call the other two —
       cases are not dropped today — only its one tree-breaking case is — so the part extends
       `LongestPathWithDifferentAdjacentCharactersPromise` with the statement's
       `parent.Length == labels.Length`. P2.8c does not wait on P2.8a's question.
+      **Recorded 2026-12-04 (P2.8d):** `LongestPathWithDifferentAdjacentCharactersPromise.IsKeptBy`
+      now also refuses a `labels` string whose length differs from `parent`, so the 37 stored cases
+      that break `n == parent.length == s.length` are outside the promise and `CatalogCaseTests`
+      no longer runs them; 10 of LC 2246's 47 dataset cases stay inside it (the importer drops do
+      not change — no length-breaking case was dropped, so this is the part's only count). The one
+      tree-breaking case (dataset case 5) is one of the 37, so both halves share that witness; the
+      promise test adds a fixture for each half on its own (the tree break with equal lengths, the
+      length break on a valid tree) so neither is pinned only by that shared case, and all 14
+      LC 2246 tests pass. Removing the length check fails the promise test's length fixture and its pinned
+      catalog list, and restoring it byte for byte passes.
     - For every reason whose cases break a stated constraint, import the cases instead, and give each
       affected question a promise (`<Question>Promise.IsKeptBy`) stating that constraint, as P0.1
       did for Ugly Number III. The recorded outputs stay as the dataset gives them.
