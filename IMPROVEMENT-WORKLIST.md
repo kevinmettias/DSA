@@ -6530,6 +6530,20 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   and the phase-2 audit reads this item. Checked: `git show 4b3e54a1:IMPROVEMENT-WORKLIST.md` holds
   both copies and the fragment, and `4b3e54a1`'s parent is `62f4689b`; docs-only, so the ledger is
   the only changed file and no build, test or lint scope applies. (w2)
+- 2026-12-04 — The landed "Measurement pending (phase 2)" list has lost two of its classes and carries
+  a duplicated fragment, but this pass could not repair it: its tree is based on `964730b7` while the
+  tip advanced through `5ea2457a` to `79554da1`, and the pass's shell refused a detached checkout and
+  held a fast-forward for approval, so an edit from this base would be cherry-picked onto the
+  paragraph `79554da1` rewrote and union-merged into a third splice. Found at `79554da1`:
+  `ArrayTreeWalkBenchmarks` (P2.6-W1a) and `GridShortestPathBenchmarks` (P2.7-W1g) are named by
+  P2.7-M's M2a part (line 4069), and each pass's done-when requires them in this list (P2.6-W1a's
+  line 3356; P2.7-W1g's lines 3559 and 3575), yet `79554da1`'s rewrite deleted their only mention from
+  the list (lines 4153-4195); and lines 4165-4167 run "P2.7-W1e's four arms extend the generated
+  catalog classes" twice with `StateSpaceWalkBenchmarks` inserted between them, though that class is
+  W1i's, not W1e's. The repair, for a pass based on `79554da1`: restore the two classes once in the
+  enumeration after `HeapSiftBenchmarks`, with their pass attributions, and delete the inserted
+  `StateSpaceWalkBenchmarks` fragment so the W1e sentence stands once. No item boundary, part,
+  verdict, hash or other class changes; docs-only, so no build, test or lint scope applies. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
