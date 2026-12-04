@@ -4529,6 +4529,26 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   so each part is green on its own. The loop's earlier P2.5 decisions of 2026-12-03 (D15 resolved
   without a public change; the solution witnesses frozen at build) hold unchanged in their part.
   (w4)
+- 2026-12-04 — The w1 conflict on `c4cc7b36` needed no redo: P2.3 is DONE at HEAD, landed
+  independently as `bc403b79`, which carries `GridVerticesTests`, `DenseVisitGuardTests` and the
+  shared `CountingVertices` fixture, and its done-when lines hold — `IVertices` and
+  `IDenseVertices` sit in `Graph/Contracts/Topologies/`; `GridVertices` is held to the bijection on
+  a three-wall 3x3 board (six open cells in row-major order, a blocked and an off-board cell
+  answering -1); `DenseVisitGuard` reads and sets one `bool[]` slot per vertex, with a
+  `GetHashCode`-throwing vertex walked through the dense `Reduce.Graph` overload and
+  `CountingVertices` reporting one `IndexOf` per admitted vertex and none elsewhere; and the
+  universe overloads of `Reduce.Graph`/`GraphFromAll`, `TopologicalSort.TrySort`, `BellmanFord`,
+  `AllPairsShortestPaths` and `Kruskal` answer what their `IEnumerable` overloads answer — the same
+  walk order and state, `false` on a topological cycle and on a reachable negative cycle, and the
+  dense `AllPairs` matrix seeded and read through `VertexAt`/`IndexOf` with no vertex-to-index map.
+  §3.2 and §13.3 name the contracts, the guard and the universe. The failed commit's tree differs
+  only in its own test organization — a separate `DenseReduceTests` and `GridDenseWalkTests`, each
+  carrying the same proofs — so no done-when line is missed. Landing P2.3 again would list the item
+  twice, which the driver refuses, so this pass verifies and records the resolution instead of
+  re-implementing it. Re-verified at HEAD `bc403b79`: the test project builds with no warnings and
+  the eight touched test classes pass (115 tests). No unclaimed ready item remained: P2.4-W1 is
+  claimed by w3, P2.4-W2 and W3 await it, P2.5 to P2.7 await those, and phase 3 awaits the phase 2
+  audit. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
