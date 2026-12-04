@@ -7590,6 +7590,33 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `CatalogBenchmarkGenerator`) and partition 9/7/11/10 as M1a/M1b/M2a/M2b name; `git diff` showing
   only this ledger; docs-only, so no build, test or lint scope applies. It claims
   `records-phase-2-lock-reach`. (w4)
+- 2026-12-04 — The tier contract suite's summary stops claiming every library witness.
+  `SuccessorContractTests.cs`'s header read "Every library witness of the two tier contracts, each
+  over a fixture and inheriting the suite's laws", written at P2.5-W1 (`41e3c4b5`) when the four
+  static tree witnesses and the DAG fixture were the whole set; P2.6-W1a (`202b5090`) added the five
+  array-and-index tree witnesses and configured the four public ones in
+  `ArrayTreeSuccessorContractTests` (`ParentArray`, `SegmentArena`, `FenwickUpdateForest`,
+  `FenwickQueryForest`) and the internal heap array's law in `HeapArraySuccessorsTests`, so the
+  class's universal was false at HEAD and a reader would take the array witnesses for unconfigured.
+  It now says "The static tree and DAG witnesses of the two tier contracts" and names the two files
+  the array witnesses are configured in. No test, law, fixture, item, status, class, part, verdict
+  or pending entry changes; P2.5-W1's own Change is kept, since it records the witnesses that
+  existed when that pass landed and P2.6-W1a's record adds the five. This is the pass's unit because
+  every implementable item is claimed or waits — the phase-2 measurement (`measure-phase-2`) is
+  claimed by w4, P2.7-W2a to W2d wait on its rows, P2.8 is claimed by w3, phase 3 waits on the
+  phase-2 audit, and the remaining records claims are other passes' — and it redoes the record the
+  previous pass committed as `e04e3506`, which did not land: the landing gate reported
+  `DSAExperimentation.Learning.Tests` failing 0 of 189, which the same content does not reproduce
+  (the suite passes 205 of 205 and the whole gate passes at HEAD `f75bc751`), and a comment cannot
+  cause that failure. It claims `records-successor-suite-comment`. Checked: `git log -S "Every
+  library witness"` shows the sentence came from `41e3c4b5`, and `git show --stat 202b5090` shows
+  P2.6-W1a added the five witnesses without touching this file; the four public witnesses and the
+  composed heap law read as described; `dotnet build` of `DSAExperimentation.Tests` reports 0
+  warnings; the two successor-contract suites' 19 tests and the heap array suite's 3 pass; the 16
+  C# phases' sweep over the folder leaves six pre-existing live findings in three other files
+  (`SuccessorLaws.cs` 4, `StaticWeightedSuccessorsTests.cs` 1, `ChildSlotsChildrenTests.cs` 1) and
+  none in the touched file, with `diff-scoped-findings` reporting "0 of 6 findings are on lines
+  changed since HEAD". (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

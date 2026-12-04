@@ -6,10 +6,12 @@ using DSAExperimentation.Domain.Language.English;
 
 namespace DSAExperimentation.Tests.DataStructures.Graph.Contracts.Topologies;
 
-// Every library witness of the two tier contracts, each over a fixture and inheriting the suite's
-// laws. The four static tree witnesses reach the instance shape through StaticTreeSuccessors, and
-// the DAG fixture through StaticDagSuccessors, so the suite exercises the adapter as well as the
-// witness it carries.
+// The static tree and DAG witnesses of the two tier contracts, each over a fixture and inheriting
+// the suite's laws. The four static tree witnesses reach the instance shape through
+// StaticTreeSuccessors, and the DAG fixture through StaticDagSuccessors, so the suite exercises the
+// adapter as well as the witness it carries. The array-and-index tree witnesses are configured in
+// ArrayTreeSuccessorContractTests, and the internal heap array's law is composed in
+// HeapArraySuccessorsTests.
 public sealed partial class SuccessorContractTests
 {
     public sealed class BinaryTree
