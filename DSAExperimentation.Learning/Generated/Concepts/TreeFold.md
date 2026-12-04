@@ -113,8 +113,10 @@ folding the tree into its shape, even when both visit the same nodes.
 ## Complexity
 
 For a tree of n nodes the fold costs O(n) time - each node and each child link is processed once - and
-O(h) auxiliary state, where h is the height: recursion uses O(h) call frames and the result stack a
-bounded number per open node, while the iterative strategy uses O(n) collections. Per node the work is
+O(h) auxiliary state when each node's arity is bounded, as it is for the binary-tree tier: recursion
+uses O(h) call frames and at most a bounded number of child results per open node. An arbitrary n-ary
+tree's result stack is bounded by the child counts along the current path, at most n, so its
+auxiliary state is O(n); the iterative strategy uses O(n) collections. Per node the work is
 the child-order application and the inlined `Combine`. Under the slice problems' constraints:
 Maximum Depth folds `n <= 10^4` nodes in O(n) with recursion depth at most n, returning the height in
 nodes through `TreeMetrics.Height`; Diameter folds `n <= 10^4` nodes in O(n) through
@@ -179,7 +181,8 @@ was linear.
 ### The complexity changed
 
 For a genuine tree both are O(n) time. The DAG fold also needs O(n) auxiliary memo; the tree fold keeps
-only the recursion stack and the fold's own stack, so its auxiliary state is O(height). If unique
+only the recursion stack and the fold's own stack, so its auxiliary state is O(height) call frames
+plus the open path's child results - O(height) when arity is bounded, at most n otherwise. If unique
 ancestry is false, the tree fold's time degrades from O(V + E) to one visit per path.
 
 ### The kind of specialization

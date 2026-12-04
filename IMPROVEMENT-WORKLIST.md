@@ -188,9 +188,9 @@ commit beside it, as the rest of this file does.
     - P0.6 what a measurement records: the workload's specification and a fingerprint of the
       workload actually built, runtime and machine, and a difference inside the A/A's variability
       reported as inconclusive.
-  - Phase 1, the concept index and the study views: seven items specified under "L12 phase 1: work
-    items" below. **Not authorized** until a design session has audited phase 0 and reconciled its
-    findings with them. Phase 0 finishing does not start phase 1.
+  - Phase 1, the concept index and the study views: seven items (twelve passes) specified under "L12
+    phase 1: work items" below, authorized 2026-12-03 once the loop's phase-0 audit was recorded,
+    completed the same day, and closed by the phase-1 audit (below).
   - Phase 2, the additive graph contract redesign; phase 3, binary-tree specialization
     experiments, whose contract suites state their laws and metamorphic properties (§21.5); phase
     4, LC 104 on them; phase 5, library experiment declarations and their generation (their format
@@ -1304,8 +1304,8 @@ then (§21.6).
 
 Twelve items, a commit each, in this order: P1.1 to P1.3, P1.4-W1, P1.4-W2, P1.5-W1, P1.5-W2, P1.6,
 then P1.8-W1, P1.8-W2, P1.8-W3, then P1.7, under phase 0's rules (gate, lint, commit, measure,
-scratch, stop and report). All twelve are DONE as of 2026-12-03; the phase-1 audit remains the
-loop's separate pass, which must record before the phase closes. P1.4 is split on 2026-12-03 into W1, whose record model needs only P1.1
+scratch, stop and report). All twelve are DONE as of 2026-12-03, and the phase-1 audit recorded
+below on 2026-12-03 closes the phase. P1.4 is split on 2026-12-03 into W1, whose record model needs only P1.1
 and may run beside P1.2 and P1.3, and W2, which follows P1.3 and W1. P1.5 is split on 2026-12-03 (see
 "L12 loop decisions") into W1, the corpus-wide page generator and the families page, and W2, the
 authored prose of the five slice concepts: each is a pass of its own, and the prose changes the pages
@@ -2361,6 +2361,124 @@ gaps that name the index's missing ends (a library member, a benchmark class) an
 and study-order kinds belong to phases 3 and 5, whose items do not exist yet; P2.1's rename and
 P2.2 to P2.7's additive contracts are unaffected. Phase 1 closes with this record, and phase 2 opens
 (§21.6).
+
+### L12 phase 1 audit (2026-12-03)
+
+Run by the loop's audit pass at `58c4d792`, after all twelve items landed and with no phase-1
+measurement pending: no item changed timed code (each says so in its outcome), and the "Measurement
+pending" list holds only phase 2's classes. Each item is checked against its "Done when" lines in the
+code, tests and records at HEAD. The audit reran, in Debug: `DSAExperimentation.Learning.Tests`
+(204 of 204, 16 s), `DSAExperimentation.LeetCode.Harness.Tests` (180 of 180, 7 s), and the six
+strategy-domain agreement test classes in `DSAExperimentation.LeetCode.Solutions.Tests`
+(`--filter FullyQualifiedName~DomainTests`, 12 pass). It reran P1.1's proof: deleting
+`DSAExperimentation.Learning.Tests/Concepts/ProbeConcept.md` failed
+`EveryConceptUnderTest_HasAuthoredMarkdownBesideIt` and three document tests beside it, and writing
+the file back byte-identically (394 bytes, CRLF, `git diff` empty) returned all 11
+`ConceptDocumentsTests` to green. It did not rerun the full gate: the driver gates every landing in
+full, so `58c4d792` is the tip of landings that each passed it. Lint was not rerun: the pass's own
+changes are Markdown and the ledger, and every item's commit records its sweep.
+
+- P1.1 (`f8c744fb`) - HELD. `RelationshipTests` constructs every one of the twelve kinds and five
+  evidence classes over the probe and refuses a Proposed `Uses`/`Implements`;
+  `EveryVariation_BelongsToTheConceptThatDeclaresIt` holds each variation to the concept that
+  declares it, and `EveryVariation_TitleIsDeclaredOnceOnItsConcept` to one declaration; the document
+  test and its proof are above.
+- P1.2 (`e3ee0623`) - HELD. `Generated/relationships.tsv` holds 12,643 rows under five header lines,
+  summing exactly to the recorded counts: uses/derived 7,508, implements/verified 2,229,
+  benchmarked-against/declared 2,285, requires/declared 311, implements/declared 302,
+  benchmarked-against/measured 8. `EveryEnrolledStrategy_AppearsWithWhatItReaches`, both spot checks
+  (Koko's `MinEatingSpeedByPredicateSearch` to `MonotonePredicateSearch`; LC 104's
+  `MaxDepthByTreeMetrics` to `TreeFold`), `EveryRow_NamesItsEndsByIdentityThatResolves` and the
+  freshness comparison `GeneratedIndex_MatchesTheCode` pass.
+- P1.3 (`94a18c53`) - HELD. The two family files hold the 26 curated relationships (14 boundary
+  maintenance, 12 recursive decomposition, the refinements among them);
+  `EverySliceStrategy_HasAReductionAndAtLeastOneRole`,
+  `EveryReductionWithAVariation_TakesOneOfTheConceptsOwnVariations`,
+  `EveryCuratedStrategy_BelongsToASliceProblem` and the graph-DAG-tree-binary refinement chain pass.
+  The 30 `StrategyRole` uses over 18 solution files are P1.3's 23 slice roles plus P1.8-W1's seven
+  `Restricted`, and the slice guard still finds none of the seven on a slice strategy.
+- P1.4-W1 (`0a340017`) - HELD: `SpecializationRecord`'s construction and refusals, `ConceptSet`'s
+  reflection discovery, the one heading format, and the pairing check in both directions are each
+  covered, with the deleted-heading and orphan-heading tests as the proof.
+- P1.4-W2 (`8eb19026`) - HELD: `GraphFold.ToDagFold` and `DagFold.ToTreeFold` carry the recorded
+  implementations and the `FoldTierBenchmarks`/`SkewedFoldTierBenchmarks` evidence;
+  `SpecializationFindings_TheLearningProjectsRecordsPairWithTheirDocuments` and
+  `EveryLearningSpecializationRecord_CarriesTheEightAspectsAsSubsections` pass; the absence of a
+  tree-to-binary record is stated with its reason (no dedicated implementation exists).
+- P1.5-W1 (`5bb20fbf`) - HELD. `pages` writes the seven concept pages and the README; the freshness
+  test passes; the page fixture proves the twelve-section order with "not written yet", a
+  relationship of each evidence class with Proposed named Proposed, a record under its heading, and
+  an experiment with and without a measured row. Every real application necessarily names a
+  strategy, because `ConceptApplications` builds each entry from a curated strategy reduction, and
+  `ConceptApplicationsTests` holds the real monotone concept's strategies to roles and six verdict
+  counts.
+- P1.5-W2 (`b6aec552`) - HELD with four prose corrections (below).
+  `SliceConceptSectionsTests` holds the five concepts to all twelve non-empty sections, and the
+  claims check against the code where cheaply checked (IntegerSquareRoot's cap of 46,341 matches the
+  Sqrt(x) candidate statement, and the LC constraint figures match the catalog).
+- P1.6 (`f0336635`, `bf5a2e25`, re-verified `3f654e75`) - HELD. `study` writes the path, blind, key
+  and progress pages; the freshness test exempts only `progress.md`; `FamilyDefinitionRulesTests`
+  holds every family with concepts to one definition naming exactly its concepts once;
+  `BlindListTests` holds each entry to exactly `- [title](url)`, each list to its key entry for
+  entry, and the fixed-seed order; the progress tests cover medians and shares over the non-empty
+  values, an unrecognized model reported with its line, and no measure from a column the log lacks.
+- P1.7 (`ae5011c8`, count `58c4d792`) - HELD. `VerticalSliceWalkTests` walks LC 875's derived uses
+  row and curated reduction and LC 104's reach into `TreeFold` through the page models to the
+  committed blind pages, covering all twelve slice problems; the "what the slices could not express"
+  list (no library-member end, no benchmark-class end, no family end, no study-order kind, catalog
+  and harness facts outside rows, the empty dependency-evaluation blind list) is in its outcome.
+- P1.8-W1 (`a7638067`) - HELD. Seven `[LeetCodeDomain]` on six solution files (Chalkboard twice),
+  the same seven `StrategyRole.Restricted`, each domain reading the solution's one bound
+  (`LargestMaskableElementCount`, `LargestRepresentableBinaryLength`, `CellCount`, ...) with its
+  refusal throwing the domain's `Reason`; the 12 domain tests cover both sides of each bound; the
+  attribute's `AllowMultiple = false` is pinned by reflection in `CatalogStrategyTests`; Closest
+  Subsequence Sum's mask brute force carries neither, as recorded.
+- P1.8-W2 (`0b48baa1`) - HELD. `CatalogStrategy` reads the domain beside the reach and orders
+  eligibility promise, then domain, then reach; `NotApplicable` is a verdict of its own naming the
+  domain and is never judged, executed or compared; `RectangleOverlapReach` and its test are gone
+  while the scan's own run and comparison stay 91 of 99 cases; the harness's 14 `CatalogColumnsTests`
+  include the comparison-set equality over every enrolled solution, and `CatalogVerificationTests`
+  covers the six verdict cases the item names; 180 harness tests pass.
+- P1.8-W3 (`620dc3e7`) - HELD. `StrategySet.DomainOf` reads the real
+  `IsOverlappingByUnitGridIntersectionScan`'s `RectangleOverlapDomain` by test; the renderer names a
+  restricted strategy's domain type and not-applicable count and no domain for an unrestricted one;
+  the freshness test passes; the slice guard passes without naming P1.8.
+
+What the audit found and fixed, in this commit:
+
+- P1.5-W2's prose made four claims the code does not support, all now corrected:
+  - `GraphFold.md` said the graph fold's result stack is "bounded by V"; a shared child's result is
+    pushed once for each open parent that folds it, so the stack is bounded by the E child links and
+    the auxiliary memory is O(V + E), not O(V). It also said a monoid lets the children be "grouped in
+    any order"; associativity permits regrouping, while reordering needs commutativity, which the
+    library does not require - the sentence now says the grouping does not matter.
+  - `DagFold.md` said the fold's memory beyond the memo is the call stack; the fold's result stack is
+    there too, and the complexity section's O(V) is corrected to O(V + E) for the same reason. Its
+    "topological order, in which every node comes after all of its descendants" named the reverse of
+    the usual convention; it is now a bottom-up (reverse topological) order, and the child relation is
+    described as acyclic with a strict partial order as its transitive closure.
+  - `TreeFold.md` said the fold's auxiliary state is O(h); that holds for a bounded-arity tree (the
+    binary tier) but an arbitrary n-ary tree's result stack is bounded by the open path's child counts,
+    at most n. Both the complexity section and the DAG-to-tree record's "complexity changed"
+    subsection now say so.
+  - The three pages under `Generated/Concepts/` are regenerated by `pages`, not edited by hand.
+
+Observations, not gaps:
+
+- `progress.md` labels a family that has a definition by its title and one without by its
+  `ConceptFamily` name (eight families have no concepts yet). P1.6 requires a definition only for
+  every family at least one concept declares, and no done-when states a title for the others, so the
+  label is left as it is and noted here for phase 7, which designs the families; no item is opened,
+  and the decision is recorded in "L12 loop decisions".
+- One `DSAExperimentation.Learning.Tests` run aborted after 189 passes with a stack overflow in
+  `NumberOfWaysToPaintN3Grid`'s memoized replay, reached through the catalog verification the index
+  and page tests run; the immediate rerun passed 204 of 204 (16 s), as did the first run at the
+  start of this pass. It is pre-existing and outside the phase's items (P0.3's harness judging an
+  enrolled strategy at a problem's maximum constraint on the test host's stack), so no phase-1 item
+  is opened; the observation and its disposition are recorded in "L12 loop decisions" for phase 3,
+  whose contract suites exercise the catalog at its constraints.
+
+Phase 1 closes; phase 2 opens (§21.6), its items already specified.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
@@ -3710,6 +3828,23 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `Variation` pairs in the test instead of deriving it from the curation the pages are built from: a
   test that re-derived the pairing would agree with any wrong curation, and the slice's pairing is
   exactly what the walk verifies. (w3)
+- 2026-12-03 — The phase-1 audit leaves the progress page's family labels as they are: a family with
+  a `FamilyDefinition` is named by its title and one without by its `ConceptFamily` name (eight
+  families have no concepts yet). P1.6 requires a definition only for every family at least one
+  concept declares, and no done-when states a title for the others; whether the concept-less
+  families belong on the page at all is phase 7's design question, so the audit records the
+  observation rather than opening an item. (w5)
+- 2026-12-03 — The phase-1 audit corrected four of P1.5-W2's prose claims in place rather than
+  opening an item: a mathematically wrong bound is a record that must not stand, and the audit is
+  the pass P1.5-W2's Why names for reviewing the prose; the pages are regenerated by `pages` so the
+  generated copies stay derived. (w5)
+- 2026-12-03 — The phase-1 audit does not open a phase-1 item for the one-off stack overflow in
+  `NumberOfWaysToPaintN3Grid`'s memoized replay under the catalog verification (189 tests passed,
+  then the host aborted; a rerun passed 204 of 204): no phase-1 done-when is violated and this pass
+  changes no C#, and the recursion is P0.3's harness judging a strategy at its problem's maximum
+  constraint. It is recorded for phase 3, whose contract suites exercise the catalog at its
+  constraints, and for a later pass to judge whether the strategy or the host's stack needs the
+  change. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

@@ -14,7 +14,7 @@ reachable from the root.
 ## Mathematical foundations
 
 A fold is defined by a recursion over a relation: a node's value is a function of its children's
-values. The recursion has a unique solution on a finite structure exactly when that relation is
+values. The recursion has a unique solution on a finite structure when that relation is
 well-founded - no infinite descending chain of dependencies - which acyclicity supplies; the value
 of each node then follows by structural induction bottom-up. A cycle breaks well-foundedness: the
 node's value would depend on itself, and nothing in general satisfies that equation, so the only
@@ -22,7 +22,7 @@ honest answer is to report that no fold exists rather than to invent a fixed poi
 `Combine` is required to be pure - a function of the node and its children's results alone - because
 purity is what makes the value independent of visit order. When a node's own contribution combines
 with its children's values through an associative operation with an identity, the monoid laws say
-the children may be grouped in any order and a missing child contributes nothing; the library's
+the grouping of the children's values does not matter and a missing child contributes nothing; the library's
 algebra generalizes that by also showing `Combine` the node, so it states purity instead of
 associativity, and a null root folds to `Empty` because there is no node to combine.
 
@@ -123,10 +123,11 @@ that needs a value under a cycle must state the fixed-point iteration itself, ou
 
 ## Complexity
 
-For a finite reachable subgraph the fold costs O(V + E) time and O(V) auxiliary memory: each of the
-V distinct nodes is opened and closed once, each of the E child links is read once, the memo and the
-in-progress set each hold at most V entries, and the result stack holds at most the sum of the open
-nodes' child counts, bounded by V. The call stack adds O(longest path). Per node the constant work is
+For a finite reachable subgraph the fold costs O(V + E) time and O(V + E) auxiliary memory: each of
+the V distinct nodes is opened and closed once, each of the E child links is read once, the memo and
+the in-progress set each hold at most V entries, and the result stack holds at most one entry per
+child link of an open node, so at most E - a shared child's result is pushed once for each open
+parent that folds it. The call stack adds O(longest path). Per node the constant work is
 a memo lookup, an in-progress insert and remove, and a memo insert; with a reference-type node those
 go through shared generic code rather than inlined calls, a constant factor the work itself
 dominates. No slice problem reduces to this tier directly - the page's problems section is empty -

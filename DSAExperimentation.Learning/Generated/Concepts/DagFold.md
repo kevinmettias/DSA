@@ -11,9 +11,10 @@ implementation is `DagFold`, constrained on `IDagTopology`.
 
 ## Mathematical foundations
 
-Acyclicity is the statement that the child relation is a strict partial order with no cycle: there is
-no sequence of edges from a node back to itself. On a finite set that is equivalent to the existence
-of a topological order, in which every node comes after all of its descendants, so a bottom-up
+Acyclicity is the statement that the child relation has no cycle: there is no sequence of edges from
+a node back to itself, so its transitive closure is a strict partial order. On a finite set it is
+equivalent to the existence of a bottom-up (reverse topological) order, in which every node comes
+after all of its descendants, so a bottom-up
 evaluation is defined for every node - this is the well-foundedness the graph tier must discover and
 this tier is told. Sharing is a separate fact: two paths from the root may reach one node, and
 because a node's value is a pure function of its descendants alone, the value computed along either
@@ -67,7 +68,8 @@ only remembers completed results.
 every open, and stores each result on close, so the abort check after each child folds away in the
 instantiation. The recursion, the result stack and the static dispatch are the graph tier's, shared
 unchanged; the only difference between the two entry points is the policy the recursion receives.
-Because the tier is recursive only, its memory beyond the memo is the call stack.
+Because the tier is recursive only, its memory beyond the memo is the call stack and the fold's
+result stack.
 
 ## Specialization axes
 
@@ -100,9 +102,10 @@ sharing-and-trust shape is exercised by the tier comparison rather than by a pro
 
 ## Complexity
 
-For a finite DAG the fold costs O(V + E) time and O(V) auxiliary memory: each distinct node is opened
-and closed once, each child link is read once, and the memo holds at most one entry per distinct node;
-the call stack adds O(longest path). Per node the work is a memo lookup and a memo insert, both
+For a finite DAG the fold costs O(V + E) time and O(V + E) auxiliary memory: each distinct node is
+opened and closed once, each child link is read once, the memo holds at most one entry per distinct
+node, and the result stack at most one entry per child link of an open node; the call stack adds
+O(longest path). Per node the work is a memo lookup and a memo insert, both
 dictionary operations, plus the inlined `Combine`; there is no path-set insert or cycle test, which is
 the constant-factor saving over the graph tier. Compared with the tree tier, the difference is the
 memo's O(V) memory, which pays for the sharing the tree tier forbids. No problem in the slices
@@ -163,7 +166,8 @@ was linear.
 ### The complexity changed
 
 For a genuine tree both are O(n) time. The DAG fold also needs O(n) auxiliary memo; the tree fold keeps
-only the recursion stack and the fold's own stack, so its auxiliary state is O(height). If unique
+only the recursion stack and the fold's own stack, so its auxiliary state is O(height) call frames
+plus the open path's child results - O(height) when arity is bounded, at most n otherwise. If unique
 ancestry is false, the tree fold's time degrades from O(V + E) to one visit per path.
 
 ### The kind of specialization
