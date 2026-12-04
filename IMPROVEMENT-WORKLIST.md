@@ -2783,9 +2783,13 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       dictionary — `DenseDistanceMatrix` grows a universe form of its seeding and its reading beside
       the dictionary one, and `Refine` is shared. Only the full form and the natural-order or
       default convenience are added for each entry point, P2.2's rule for entry points. Each keeps
-      its existing static topology parameters; P2.4 moves the bodies onto the instance shape, and
-      these overloads and the `IEnumerable` ones then delegate through P2.2's `Static…Successors`
-      adapters, so no algorithm keeps two bodies.
+      its existing static topology parameters. `TopologicalSort` keeps its one body: its universe
+      overload enumerates into the `IEnumerable` form, the 2026-12-03 decision recorded in "L12 loop
+      decisions", and it delegates through no adapter. P2.4-W2 moves the three weighted algorithms'
+      bodies (`BellmanFord`, `AllPairsShortestPaths` and `Kruskal`) onto the instance shape; their
+      existing overloads, these universe ones included, then delegate through P2.2's
+      `Static…Successors` adapters and the new `StaticWeightedSuccessors`, so none of them keeps
+      two bodies.
   - Territory: `Graph/Contracts/Topologies/` for the two contract files,
     `Algorithms/Walking/` for `DenseVisitGuard.cs` and, if P2.2 left one at `class`, the constraint
     of the internal it implements, `Algorithms/Reducing/Reduce.cs` for the new overloads,
@@ -6211,6 +6215,26 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   Checked: `grep -n D16` leaves only workload-block references and this entry's own note;
   `grep -n D35` names exactly the child-slot item and its references; docs-only, so no build, test
   or lint scope applies. (w3)
+- 2026-12-04 — P2.3's record now states which algorithms P2.4 actually moves. Its Change said "Each
+  keeps its existing static topology parameters; P2.4 moves the bodies onto the instance shape, and
+  these overloads and the `IEnumerable` ones then delegate through P2.2's `Static…Successors`
+  adapters, so no algorithm keeps two bodies" over all four algorithms it gave a universe overload.
+  That is false for `TopologicalSort`, which no P2.4 pass lists: at HEAD it still declares
+  `TTopology : struct, IGraphTopology<TNode, TChildren>` and `TNode : class`
+  (`TopologicalSort.cs:42`, `:86`, `:102`) and its universe overload enumerates into the
+  `IEnumerable` body (`:110`), which is the 2026-12-03 decision ("`TopologicalSort`, `BellmanFord`
+  and `MinimumSpanningTree` keep their bodies ... the universe overload enumerating into them").
+  `BellmanFord`, `AllPairsShortestPaths` and `Kruskal` did gain instance bodies in P2.4-W2
+  (`BellmanFord.cs:90`, `AllPairsShortestPaths.cs:104`, `MinimumSpanningTree.cs:81`, each
+  constraining `IWeightedSuccessors`), as P2.4-W2's own text and the later 2026-12-03 decision "P2.4
+  moves each listed algorithm's body onto the instance shape" record; the earlier decision's
+  `BellmanFord`/`MinimumSpanningTree` clause is superseded by that. The sentence is split so each
+  algorithm's record matches the code it describes; no item boundary, done-when or territory
+  changes. This is the pass's unit because every implementable item is claimed (P2.7-W1e by w4) or
+  waits on one (the phase measurement and P2.7-W2 on W1e, P2.5-W3 and P2.6-W1b on the owner, phase 3
+  on the phase-2 audit), and a DONE item's text that promises a move the code never made is a
+  records defect the phase-2 audit would read as a gap. Checked: the four signatures and the
+  universe overload's delegation named above; docs-only, so no build, test or lint scope. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
