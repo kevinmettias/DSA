@@ -3242,22 +3242,32 @@ and together precede the audit, so the arm each ships is the arm its part measur
     strict-decrease test must fail; remove `IDagSuccessors` from a reworked solution witness and the
     instance fold call must not compile.
 
-- **P2.5-W3 The root-array validation — BLOCKED ON OWNER (2026-12-04; split from P2.5-W1 when its
-  contract-suite half landed as `41e3c4b5`; gates nothing, so P2.5-W2 and phase 2 proceed without
-  it).**
+- **P2.5-W3 The root-array validation — SPECIFIED (owner answered 2026-12-04; split from P2.5-W1
+  when its contract-suite half landed as `41e3c4b5`; gates nothing else).**
   - Why: `RootedTreeTopology`'s unique-ancestry promise rests on the array its caller supplies.
     `ParentArrayTree.Build` links exactly what it is given, so a cyclic or multi-root array is
     accepted and the promise is an assumption about the input rather than a rule of construction.
     Validating the array is what makes construction the guarantee for that witness, and §21.5's rule
     that a law be checked rather than assumed needs the construction path itself to be a checkable
     rule.
-  - Blocked: two catalog dataset cases hold cyclic inputs that violate their own problems'
-    constraints — LC 1916 (`count-ways-to-build-rooms-in-an-ant-colony`) dataset case 55 of 87 and
-    LC 2246 (`longest-path-with-different-adjacent-characters`) dataset case 5 of 47, both with
-    self-parent entries (e.g. `prevRoom[11] == 11`) — so rejecting them fails `CatalogCaseTests` for
-    those problems, and the loop may not change a catalog case or a recorded output. The question is
-    in "L12 owner queue" with its options and the loop's recommendation; this item lands after the
-    owner decides. The validation was written once and reverted cleanly rather than landed half-way.
+  - Owner's ruling (2026-12-04): keep the cases and give each problem a promise; never drop them.
+    Two dataset cases break their own problems' constraints: LC 1916
+    (`count-ways-to-build-rooms-in-an-ant-colony`) dataset case 56 of 87, whose
+    `prevRoom` points 8 rooms at themselves or later rooms (the first
+    `prevRoom[11]`), and LC 2246 (`longest-path-with-different-adjacent-characters`)
+    dataset case 6 of 47, with 42 such entries (the first
+    `parent[6]`). They come from LeetCodeDataset's generator, not LeetCode's judge,
+    which never sends an input that breaks LC 1916's "every room is reachable from room 0" or LC
+    2246's "parent represents a valid tree". Phase 0's rule applies (P0.1's amendment): an invalid
+    catalog input gets a promise stating the problem's constraint, as `UglyNumberIIIPromise` does,
+    so the case stays in the snapshot and the run reports it as outside the promise rather than
+    losing it. A `DatasetDropReason` is almost never the answer (owner, 2026-12-04; P2.8). An outside
+    session wrote a version that dropped the cases instead (`DatasetDropReason.ParentArrayNotATree`);
+    it is kept as `stash@{0}` because its `Build` validation may be reused, and its drop is not.
+    Recorded, not changed here: 37 of LC 2246's 47 dataset cases have `s` longer
+    than `parent`, breaking `n == parent.length == s.length`; the strategies read only the first n
+    letters, so their answers match the recorded ones, but those cases test a looser input than
+    LeetCode poses. P2.8 decides them with the other constraint breaks.
   - Change:
     - `ParentArrayTree.Build` validates its array before linking — exactly one negative entry (the
       root), every other entry a valid id in `[0, parent.Length)`, every node reaching the root — and
@@ -3266,22 +3276,31 @@ and together precede the audit, so the arm each ships is the arm its part measur
       convention stay.
     - ARCHITECTURE §13.7's `RootedTreeTopology` row changes from the caller precondition to the
       construction rule, keeping the residual that `RootedTreeNode.Children` stays freely mutable.
+    - `CountWaysToBuildRoomsInAnAntColonyPromise` and
+      `LongestPathWithDifferentAdjacentCharactersPromise`, each an `IsKeptBy` over its parent array
+      stating the problem's tree constraint (`parent[0] == -1`, every other entry a valid id, every
+      node reaching the root), attached with `Promise = typeof(...)` on the problem's
+      `[LeetCodeQuestion]`. The two cases stay in the snapshot unchanged.
   - Territory: `DSAExperimentation/DataStructures/Graph/Dags/Trees/ParentArrayTree.cs`;
     `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/**` for its validation tests;
-    `ARCHITECTURE.md` §13.7's `RootedTreeTopology` row; this item. The catalog decision that unblocks
-    it is the owner's and is made before or beside it.
+    `ARCHITECTURE.md` §13.7's `RootedTreeTopology` row; the two problems' solution folders (a promise
+    file each, and the attribute line); this item.
   - Done when:
     - `ParentArrayTree.Build` rejects a cyclic array, a second root and an unreachable node, and
       accepts every valid fixture the library and the catalog use;
     - the §13.7 row states the construction rule and is exercised by a test;
+    - both problems' `CatalogCaseTests` pass with every case kept, the invalid one reported as
+      outside its problem's promise;
     - every existing test passes unchanged; gate PASS; lint clean.
   - Must not:
     - change `Build`'s signature, the negative-entry convention or any other public member;
-    - change a problem's semantics, a catalog case or a recorded output, or remove a strategy — the
-      catalog side is the owner's decision from the owner queue;
+    - change a problem's semantics, a catalog case or a recorded output, or remove a strategy;
+    - drop a catalog case or add a `DatasetDropReason`;
     - add a runtime invariant check to a topology, walk or fold.
   - Proof: make `ParentArrayTree.Build` skip the reachability check and its unreachable-node test
-    must fail; give it a two-node cycle and its cycle test must fail.
+    must fail; give it a two-node cycle and its cycle test must fail; remove one problem's promise and
+    its invalid case must fail `CatalogCaseTests` with the `ArgumentException`. Restore each byte for
+    byte.
 
 - **P2.6 Array-and-index tree witnesses — DONE (2026-12-04; split 2026-12-04 into P2.6-W1 and
   P2.6-W2, and its W1 into P2.6-W1a and P2.6-W1b; ran after P2.5-W2).** The item held three
@@ -4391,6 +4410,43 @@ hand-written problem arms whose composed strategies call the other two —
 `CriticalConnectionsInANetworkBenchmarks` (bridges and articulation points);
 `CountVisitedNodesInADirectedGraphBenchmarks`, named above for P2.7-W1b, times Tarjan as well.
 
+- **P2.8 Dataset drops back as promised cases — SPECIFIED (2026-12-04, owner; independent of the
+  other phase-2 items, so any free worker may take it).**
+  - Why: the owner ruled on 2026-12-04 that a `DatasetDropReason` should almost never be used:
+    dropping a case hides it, where a promise keeps it visible and says why it does not test the
+    question as LeetCode poses it. Several of the importer's reasons drop cases that break a
+    constraint the statement states (`OutOfBounds`, `NoAnswer`, `AnswerNotOfDeclaredType`,
+    `NotOfDeclaredType`, and any later one of the same kind), and so lose them from the catalog and
+    from every report.
+  - Change:
+    - Measure first: the import report per reason, each dropped case with its question and the
+      constraint it breaks, recorded in this item before anything changes.
+    - For every reason whose cases break a stated constraint, import the cases instead, and give each
+      affected question a promise (`<Question>Promise.IsKeptBy`) stating that constraint, as P0.1
+      did for Ugly Number III. The recorded outputs stay as the dataset gives them.
+    - Keep a drop only where the case cannot be expressed at all: the reference failed
+      (`ReferenceFailed`), the input does not parse or names other inputs (`InputNotSplit`,
+      `NamesDiffer`, `NotTranslatable`), or it repeats an earlier case (`Duplicate`). Each kept
+      reason's comment says why no promise can carry it.
+    - LC 2246's cases with `s` longer than `parent` (P2.5-W3's note) are decided here the same way.
+    - Where one pass cannot finish, split by reason or by batches of questions, writing the split
+      here.
+  - Territory: `DSAExperimentation.LeetCode.Catalog.Sync/**` and its tests; the snapshot files the
+    re-import changes; the promise files and `[LeetCodeQuestion]` lines of affected solutions; this
+    item.
+  - Done when:
+    - no case is dropped for a reason a promise can carry, and the item records the counts per reason
+      before and after;
+    - every newly kept case is either outside its question's promise or answered correctly by every
+      strategy that reaches it;
+    - gate PASS; lint clean.
+  - Must not:
+    - change a recorded output to make a strategy pass, or a question's semantics;
+    - state a promise wider than the constraint the statement gives;
+    - treat a strategy's wrong answer on a valid case as a promise (§21.5: a defect stays a defect).
+  - Proof: re-import with one promise removed: its newly kept cases must fail `CatalogCaseTests`;
+    restore it byte for byte.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 Three items, P3.1 and P3.3 each in two passes, in this order, the binary-tree specialization
@@ -4777,25 +4833,11 @@ recommendation. The loop works on other items meanwhile.
   checked builder plus an unsafe-by-omission read-only root type. Recommendation: (a) now — phase 2
   proceeds on it — and (b) when phase 7's search-tree family redesigns the node, where the rewriters
   are already being reworked.
-- **P2.5-W3's `ParentArrayTree.Build` validation versus two cyclic catalog cases.** What: the item
-  requires `Build` to reject a cyclic array, a second root and an unreachable node, but two dataset
-  cases in the catalog hold cyclic inputs that violate their own problem's constraints: LC 1916
-  (`count-ways-to-build-rooms-in-an-ant-colony`, dataset case 55 of 87 — entries 11 through 14 and 16
-  through 19 point at themselves, e.g. `prevRoom[11] == 11`) and LC 2246
-  (`longest-path-with-different-adjacent-characters`, dataset case 5 of 47 — forty-two entries from
-  6 onward point at themselves, e.g. `parent[6] == 6`). Both problems state `parent[i] < i` for every
-  non-root i; the recorded outputs came from LeetCodeDataset's reference solution, which linked the
-  self-loops and walked only what the root reaches, so the answers are the answers of the reachable
-  tree. Why: rejecting the arrays makes the two problems' `CatalogCaseTests` fail with
-  `ArgumentException`, and the loop may not change a catalog case or a recorded output. Since
-  2026-12-04 this question is carried by P2.5-W3, which gates nothing else. Options:
-  (a) drop the two invalid dataset cases from the snapshot (recommended — they are not LeetCode
-  inputs at all, and the recorded outputs describe only the reachable tree; the snapshot sync must
-  be taught to refuse such inputs, or the corrections mechanism extended, which is the owner's
-  call); (b) keep `Build` lenient and leave the `RootedTreeTopology` row's assurance as the caller
-  precondition; (c) validate only the vertices reachable from the root and ignore unreachable ones
-  (weaker than the item's done_when, and a caller-built cycle would still go unnoticed).
-  Recommendation: (a), then P2.5-W3's validation lands unchanged.
+- **P2.5-W3's `ParentArrayTree.Build` validation versus two cyclic catalog cases — ANSWERED
+  2026-12-04.** The owner chose none of the options as written. The cases stay, and each problem
+  gets a promise stating its tree constraint (phase 0's rule for an invalid catalog input), so
+  `Build`'s validation lands unchanged. Dropping a dataset case is almost never the answer, and P2.8
+  audits the existing drop reasons. P2.5-W3 carries the work.
 - **D35 — how does a child-slot view over a dense value vertex state an empty slot, and may
   `IChildSlots` change?** (Renumbered from D16 on 2026-12-04: the deferred list's workload block
   already holds D16 for Concatenated Words, so the later item takes the next free number.) What:
