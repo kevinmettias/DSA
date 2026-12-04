@@ -16,7 +16,7 @@ internal static class FindPolygonWithTheLargestPerimeterSolution
 {
     // The most element positions an unsigned 64-bit mask can address: 1UL << 63 is the
     // last positive bound, and the subset space past it cannot be represented at all.
-    private const int LargestMaskableElementCount = 63;
+    internal const int LargestMaskableElementCount = 63;
 
     // Textbook baseline: try every subset of size >= 3 directly against the
     // problem's own definition (longest side < sum of the rest), tracking
@@ -27,6 +27,8 @@ internal static class FindPolygonWithTheLargestPerimeterSolution
     // unsigned 64-bit mask, so it covers every length up to 63 and refuses past that;
     // the question allows 10^5 sides. Within that domain 63 sides of at most 10^9 keep
     // every perimeter under 6.3*10^10, which fits a long.
+    [LeetCodeDomain(typeof(FindPolygonWithTheLargestPerimeterDomain))]
+    [StrategyRoles(StrategyRole.Restricted)]
     [LeetCodeReach(typeof(FindPolygonWithTheLargestPerimeterReach))]
     public static long LargestPerimeterByBruteForceSubsets(int[] nums)
     {
@@ -77,7 +79,7 @@ internal static class FindPolygonWithTheLargestPerimeterSolution
             throw new ArgumentOutOfRangeException(
                 nameof(elementCount),
                 elementCount,
-                "The subset enumeration's 64-bit mask reaches 63 elements at most.");
+                FindPolygonWithTheLargestPerimeterDomain.Reason);
         }
 
         return 1UL << elementCount;

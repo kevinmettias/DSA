@@ -22,7 +22,7 @@ internal static class CountTheNumberOfSquareFreeSubsetsSolution
 
     // The most element positions an unsigned 64-bit mask can address: 1UL << 63 is the
     // last positive bound, and the subset space past it cannot be represented at all.
-    private const int LargestMaskableElementCount = 63;
+    internal const int LargestMaskableElementCount = 63;
 
     private static readonly int[] Primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29];
     private static readonly int[] PrimeMask = BuildPrimeMasks();
@@ -33,6 +33,8 @@ internal static class CountTheNumberOfSquareFreeSubsetsSolution
     // 64-bit mask, so it covers every length up to 63 and refuses past that; the
     // question allows 1,000 elements. Within that domain the prime mask stays under
     // 2^10 and the running count under 2^63, which fit an int and a long.
+    [LeetCodeDomain(typeof(CountTheNumberOfSquareFreeSubsetsDomain))]
+    [StrategyRoles(StrategyRole.Restricted)]
     [LeetCodeReach(typeof(CountTheNumberOfSquareFreeSubsetsReach))]
     public static long CountByBruteForce(int[] nums)
     {
@@ -159,7 +161,7 @@ internal static class CountTheNumberOfSquareFreeSubsetsSolution
             throw new ArgumentOutOfRangeException(
                 nameof(elementCount),
                 elementCount,
-                "The subset enumeration's 64-bit mask reaches 63 elements at most.");
+                CountTheNumberOfSquareFreeSubsetsDomain.Reason);
         }
 
         return 1UL << elementCount;

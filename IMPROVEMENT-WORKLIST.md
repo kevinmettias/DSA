@@ -1891,7 +1891,7 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     rerun `study` to restore the page. Removing one concept from a family definition's
     `StudyOrder` must fail the definition test; restore it byte for byte.
 
-- **P1.8-W1 The domain attribute and the seven restricted strategies — SPECIFIED (2026-12-03; runs after P1.6).**
+- **P1.8-W1 The domain attribute and the seven restricted strategies — DONE.**
   - Why: phase 0 kept each restricted implementation's refusals under a reach, because no
     applicability verdict existed (loop decision of 2026-12-03 on W2's and W5's bounds). §21.5 makes
     applicability a fact apart from budget. The ruling the owner approved on 2026-12-03 needs an item
@@ -1961,6 +1961,26 @@ the graph, DAG and tree folds, and grow family by family afterwards.
   - Proof: shift one mask strategy's domain predicate by one around its bound (accepting 64
     elements while the refusal still reads 63): the agreement test must fail, then the predicate is
     restored byte for byte.
+  - Outcome: `LeetCodeDomainAttribute` in `DSAExperimentation.LeetCode` (`AllowMultiple = false`).
+    Seven strategies carry one `[LeetCodeDomain]` and `StrategyRole.Restricted`, and each domain's
+    `IsInDomain` and its strategy's refusal read one declaration:
+    - Chalkboard XOR Game's `CanAliceWinByBruteForceRecursion` and `CanAliceWinByMemoizedRecursion`:
+      63 elements (`ChalkboardXorGameDomainTests`);
+    - Count the Number of Square-Free Subsets' `CountByBruteForce`: 63 elements
+      (`CountTheNumberOfSquareFreeSubsetsDomainTests`);
+    - Find Polygon with the Largest Perimeter's `LargestPerimeterByBruteForceSubsets`: 63
+      (`FindPolygonWithTheLargestPerimeterDomainTests`);
+    - Longest Binary Subsequence Less Than or Equal to K's `LongestSubsequenceBySubsetEnumeration`:
+      63 characters (`LongestBinarySubsequenceLessThanOrEqualToKDomainTests`);
+    - Count K-Reducible Numbers Less Than N's `CountKReducibleNumbersByBruteForce`: 63 binary digits
+      (`CountKReducibleNumbersLessThanNDomainTests`);
+    - Rectangle Overlap's `IsOverlappingByUnitGridIntersectionScan`: int.MaxValue unit cells through
+      `IsBoxRepresentable`, which `CellCount` and the domain both read
+      (`RectangleOverlapDomainTests`).
+    Closest Subsequence Sum's mask brute force carries no domain and no `Restricted` role: its
+    63-element bound exceeds LC 1755's own 40, so it refuses no problem input. No reach changed; each
+    agreement test checks both sides of its bound. Build clean; Solutions.Tests 12,146 pass;
+    Learning.Tests 198 pass; gate PASS; lint clean on changed lines.
 
 - **P1.8-W2 The catalog's domain eligibility and not-applicable verdict — SPECIFIED (2026-12-03; after P1.8-W1).**
   - Why: W1 declares each restricted strategy's domain, but nothing reads it yet: the harness still

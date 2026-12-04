@@ -21,7 +21,7 @@ internal static class LongestBinarySubsequenceLessThanOrEqualToKSolution
 
     // The most element positions an unsigned 64-bit mask can address: 1UL << 63 is the
     // last positive bound, and the subset space past it cannot be represented at all.
-    private const int LargestMaskableElementCount = 63;
+    internal const int LargestMaskableElementCount = 63;
 
     // The textbook answer: every one of the 2^n subsequences, each read as a binary
     // number and checked against the bound. Deliberately written with nothing from
@@ -33,6 +33,8 @@ internal static class LongestBinarySubsequenceLessThanOrEqualToKSolution
     // and so fits a long, and LeetCode's k stays within an int - a property of the
     // baseline's exhaustive character, not of the problem; the greedy strategy below
     // carries no such bound.
+    [LeetCodeDomain(typeof(LongestBinarySubsequenceLessThanOrEqualToKDomain))]
+    [StrategyRoles(StrategyRole.Restricted)]
     [LeetCodeReach(typeof(LongestBinarySubsequenceLessThanOrEqualToKReach))]
     public static int LongestSubsequenceBySubsetEnumeration(string bits, int maxValue)
     {
@@ -88,7 +90,7 @@ internal static class LongestBinarySubsequenceLessThanOrEqualToKSolution
             throw new ArgumentOutOfRangeException(
                 nameof(elementCount),
                 elementCount,
-                "The subset enumeration's 64-bit mask reaches 63 elements at most.");
+                LongestBinarySubsequenceLessThanOrEqualToKDomain.Reason);
         }
 
         return 1UL << elementCount;

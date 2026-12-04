@@ -14,7 +14,7 @@ internal static class CountKReducibleNumbersLessThanNSolution
     // The brute force's declared domain: a string of at most 63 digits, since a
     // 64-digit one has no leading zero and so is at least 2^63, past a long's
     // non-negative magnitude.
-    private const int LargestRepresentableBinaryLength = 63;
+    internal const int LargestRepresentableBinaryLength = 63;
 
     // Textbook baseline: parse n and simulate the popcount chain for every x in
     // [1, n), counting how many settle to 1 within maxSteps steps. Correct, but
@@ -24,6 +24,8 @@ internal static class CountKReducibleNumbersLessThanNSolution
     // domain is narrower still: a binary string of at most 63 digits, the largest
     // non-negative value a long holds (ParseBinaryDigits enforces it). Past the
     // domain it refuses rather than count a wrapped or negative n.
+    [LeetCodeDomain(typeof(CountKReducibleNumbersLessThanNDomain))]
+    [StrategyRoles(StrategyRole.Restricted)]
     [LeetCodeReach(typeof(CountKReducibleNumbersLessThanNReach))]
     public static int CountKReducibleNumbersByBruteForce(string binaryDigits, int maxSteps)
     {
@@ -65,7 +67,7 @@ internal static class CountKReducibleNumbersLessThanNSolution
             throw new ArgumentOutOfRangeException(
                 nameof(binaryDigits),
                 binaryDigits.Length,
-                "The brute force's 64-bit value reaches 63 binary digits at most.");
+                CountKReducibleNumbersLessThanNDomain.Reason);
         }
 
         return Convert.ToInt64(binaryDigits, 2);

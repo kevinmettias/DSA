@@ -24,14 +24,15 @@ namespace DSAExperimentation.LeetCode.Solutions.RectangleOverlap;
 [LeetCodeQuestion("rectangle-overlap", LeetCodeAnswerOrder.AsWritten, Promise = typeof(RectangleOverlapPromise))]
 internal static class RectangleOverlapSolution
 {
-    private const int X1 = 0;
-    private const int Y1 = 1;
-    private const int X2 = 2;
-    private const int Y2 = 3;
+    internal const int X1 = 0;
+    internal const int Y1 = 1;
+    internal const int X2 = 2;
+    internal const int Y2 = 3;
 
     // The scan's declared domain's largest cell count: an int indexes a bool[] and
-    // holds every intermediate index arithmetic on it.
-    private const int LargestSupportedCellCount = int.MaxValue;
+    // holds every intermediate index arithmetic on it. RectangleOverlapDomain reads
+    // this declaration through IsBoxRepresentable too.
+    internal const int LargestSupportedCellCount = int.MaxValue;
 
     // Positive-area overlap on each axis independently: the intervals [x1, x2) and
     // [y1, y2) must each overlap strictly, so touching edges report false.
@@ -45,6 +46,8 @@ internal static class RectangleOverlapSolution
     // rather than O(1), and it answers the same question - a shared cell exists
     // exactly when the two rectangles share positive area. Its declared domain is
     // enforced by CellCount below; inside it the grid's int indices stay in bounds.
+    [LeetCodeDomain(typeof(RectangleOverlapDomain))]
+    [StrategyRoles(StrategyRole.Restricted)]
     [LeetCodeReach(typeof(RectangleOverlapReach))]
     public static bool IsOverlappingByUnitGridIntersectionScan(int[] rec1, int[] rec2)
     {
@@ -97,20 +100,23 @@ internal static class RectangleOverlapSolution
     // answer from a wrapped grid.
     internal static int CellCount(long boxWidth, long boxHeight)
     {
-        // The pattern checks short-circuit, so the product is only computed once both
-        // sides are known to fit an int, where it cannot overflow a long.
-        var isBoxRepresentable = boxWidth is > 0 and <= LargestSupportedCellCount
-            && boxHeight is > 0 and <= LargestSupportedCellCount
-            && boxWidth * boxHeight <= LargestSupportedCellCount;
-
-        if (!isBoxRepresentable)
+        if (!IsBoxRepresentable(boxWidth, boxHeight))
         {
             throw new ArgumentOutOfRangeException(
                 nameof(boxWidth),
                 boxWidth,
-                "The unit-grid scan's box reaches int.MaxValue unit cells at most, with positive sides.");
+                RectangleOverlapDomain.Reason);
         }
 
         return (int)(boxWidth * boxHeight);
     }
+
+    // The domain's one predicate: a box with positive sides whose cell count an int holds. CellCount
+    // and RectangleOverlapDomain both read it, so the domain and the refusal cannot disagree.
+    internal static bool IsBoxRepresentable(long boxWidth, long boxHeight) =>
+        // The pattern checks short-circuit, so the product is only computed once both
+        // sides are known to fit an int, where it cannot overflow a long.
+        boxWidth is > 0 and <= LargestSupportedCellCount
+            && boxHeight is > 0 and <= LargestSupportedCellCount
+            && boxWidth * boxHeight <= LargestSupportedCellCount;
 }

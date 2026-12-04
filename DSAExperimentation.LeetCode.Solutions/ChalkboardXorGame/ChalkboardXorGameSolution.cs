@@ -25,12 +25,16 @@ internal static class ChalkboardXorGameSolution
 
     // The most element positions an unsigned 64-bit mask can address: 1UL << 63 is the
     // last positive bound, and the subset space past it cannot be represented at all.
-    private const int LargestMaskableElementCount = 63;
+    // ChalkboardXorGameDomain reads this declaration too, so the strategy's domain and
+    // its refusal cannot drift apart.
+    internal const int LargestMaskableElementCount = 63;
 
     // The textbook baseline: the same minimax recursion with no cache, so every
     // erase ORDER that reaches a given remaining subset re-explores it (O(n!) worst
     // case). Deliberately written without this repo's primitives - it is the arm the
     // other two strategies have to justify themselves against.
+    [LeetCodeDomain(typeof(ChalkboardXorGameDomain))]
+    [StrategyRoles(StrategyRole.Restricted)]
     [LeetCodeReach(typeof(ChalkboardXorGameReach))]
     public static bool CanAliceWinByBruteForceRecursion(int[] nums) =>
         CanCurrentPlayerWinUnmemoized(FullMask(nums), nums);
@@ -39,6 +43,8 @@ internal static class ChalkboardXorGameSolution
     // remaining-elements bitmask, so each of the O(2^n) subsets is evaluated once no
     // matter how many erase orders reach it - the same bitmask memo state
     // CanIWinSolution uses for its own used-numbers mask.
+    [LeetCodeDomain(typeof(ChalkboardXorGameDomain))]
+    [StrategyRoles(StrategyRole.Restricted)]
     [LeetCodeReach(typeof(ChalkboardXorGameReach))]
     public static bool CanAliceWinByMemoizedRecursion(int[] nums) =>
         Memoizer.Memoize<ulong, bool>(FullMask(nums), new CurrentPlayerWinsFromSubset(nums));
@@ -67,7 +73,7 @@ internal static class ChalkboardXorGameSolution
             throw new ArgumentOutOfRangeException(
                 nameof(elementCount),
                 elementCount,
-                "The subset enumeration's 64-bit mask reaches 63 elements at most.");
+                ChalkboardXorGameDomain.Reason);
         }
 
         return 1UL << elementCount;
