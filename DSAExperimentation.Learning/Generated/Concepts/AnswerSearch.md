@@ -111,7 +111,7 @@ two integer bounds and a rule.
 
 ## Implementations
 
-- `DSAExperimentation.Algorithms.Searching.MonotonePredicateSearch` — reached by 32 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Searching.MonotonePredicateSearch` — reached by 33 enrolled strategies (derived)
 
 ## Experiments
 

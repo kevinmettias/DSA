@@ -18,12 +18,14 @@ namespace DSAExperimentation.LeetCode.Solutions.MaximumNumberOfMovesToKillAllPaw
 // even popcount(mask), Bob on odd - decides whether dp maximizes or minimizes
 // over the remaining pawns.
 //
-// Both strategies need the same input: pairwise knight-move distances between
+// Every strategy needs the same input: pairwise knight-move distances between
 // the start and every pawn. They differ in where those distances and the
 // minimax come from - a hand-rolled BFS plus a hand-rolled Dictionary-memoized
 // recursion, or this repo's own BreadthFirstDistances (over a knight-move
 // IGraphTopology local to this problem, since GridChildren's 4-orthogonal offsets
-// don't fit a knight) plus Memoizer.
+// don't fit a knight) plus Memoizer. The value-vertex arm keeps the composed
+// minimax and replaces only the distance walk: the knight board's own L-shaped
+// steps make a Grid that GridSuccessors reads over GridCell.
 [LeetCodeQuestion("maximum-number-of-moves-to-kill-all-pawns", LeetCodeAnswerOrder.AsWritten)]
 internal static class MaximumNumberOfMovesToKillAllPawnsSolution
 {
@@ -244,6 +246,56 @@ internal static class MaximumNumberOfMovesToKillAllPawnsSolution
         }
 
         return distances;
+    }
+
+    // The value-vertex arm: the same minimax over the same pairwise knight distances, whose matrix
+    // BreadthFirstDistances' universe form builds over GridCell. GridDirections.LShaped makes the
+    // knight board a Grid whose steps GridSuccessors reads, so the walk keeps no GridNode per square.
+    public static int MaxMovesByCellVertices(int kx, int ky, int[][] positions)
+    {
+        var knightDistances = BuildCellKnightDistances(kx, ky, positions);
+
+        return MaxMovesByReduceGraphMinimax(knightDistances);
+    }
+
+    // The value arm's prepared input, in the shape the reference builder returns: one BFS per point
+    // of interest over the knight board's GridCell vertices.
+    private static KnightDistances BuildCellKnightDistances(int kx, int ky, int[][] positions)
+    {
+        var points = BuildPoints(kx, ky, positions);
+        var distances = CellDistanceMatrix(points, KnightBoard());
+
+        return new KnightDistances(distances, positions.Length);
+    }
+
+    private static int[,] CellDistanceMatrix((int Row, int Col)[] points, Grid board)
+    {
+        var distances = new int[points.Length, points.Length];
+        var successors = new GridSuccessors(board);
+        var vertices = new GridVertices(board);
+
+        for (var i = 0; i < points.Length; i++)
+        {
+            var reach = BreadthFirstDistances.From<GridSuccessors, GridVertices, GridCell, CellChildren>(
+                successors, vertices, new GridCell(points[i].Row, points[i].Col));
+
+            for (var j = 0; j < points.Length; j++)
+            {
+                distances[i, j] = reach.TryGetValue(new GridCell(points[j].Row, points[j].Col), out var distance) ? distance : -1;
+            }
+        }
+
+        return distances;
+    }
+
+    // The board with no obstacles, joined by the knight's own L-shaped steps.
+    private static Grid KnightBoard() =>
+        Grid.Where(new GridSize(BoardSize, BoardSize), new EveryCell(), GridDirections.LShaped);
+
+    // Every cell is open: a knight passes over pawns, so the board's only walls are its edges.
+    private readonly struct EveryCell : IGridCellFilter
+    {
+        public bool CanEnter(int row, int col) => true;
     }
 
     // Index 0 = the knight's start; 1..positions.Length = the pawns, in their

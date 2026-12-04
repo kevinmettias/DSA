@@ -6,7 +6,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MatrixCellsInDistanceOrder;
 
 // LeetCode 1030. Matrix Cells in Distance Order: list every cell of a rows x cols
 // matrix sorted by Manhattan distance from (rCenter, cCenter). LeetCode accepts any
-// ordering among equidistant cells, so the two strategies here are allowed to
+// ordering among equidistant cells, so the strategies here are allowed to
 // disagree on ties and only have to agree on the distance sequence.
 [LeetCodeQuestion("matrix-cells-in-distance-order", LeetCodeAnswerOrder.AsWritten, AnswerCheck = typeof(MatrixCellsInDistanceOrderAnswerCheck))]
 internal static class MatrixCellsInDistanceOrderSolution
@@ -50,6 +50,22 @@ internal static class MatrixCellsInDistanceOrderSolution
         var start = new GridNode(rCenter, cCenter, grid);
 
         var distances = BreadthFirstDistances.From<GridNode, GridTopology<NodePerCell>, GridChildren<NodePerCell>>(start);
+
+        var cells = distances.Select(entry => (entry.Key.Row, entry.Key.Col, Distance: entry.Value)).ToArray();
+
+        MergeSort.Sort(cells, Comparer<(int Row, int Col, int Distance)>.Create(ByDistance));
+
+        return ToRowColPairs(cells);
+    }
+
+    // The value-vertex arm: the same open board, distance walk and sort, with BreadthFirstDistances'
+    // universe form producing each cell's distance over GridCell, GridSuccessors' adjacency and
+    // GridVertices' dense universe, so the walk keeps no GridNode per cell.
+    public static int[][] AllCellsDistOrderByCellVertices(int rows, int cols, int rCenter, int cCenter)
+    {
+        var grid = BuildOpenGrid(rows, cols);
+        var distances = BreadthFirstDistances.From<GridSuccessors, GridVertices, GridCell, CellChildren>(
+            new GridSuccessors(grid), new GridVertices(grid), new GridCell(rCenter, cCenter));
 
         var cells = distances.Select(entry => (entry.Key.Row, entry.Key.Col, Distance: entry.Value)).ToArray();
 

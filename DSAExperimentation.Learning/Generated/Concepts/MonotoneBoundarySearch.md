@@ -267,7 +267,7 @@ random-access sequence witness and a comparer.
 ## Implementations
 
 - `DSAExperimentation.Algorithms.Searching.BinarySearch` — reached by 81 enrolled strategies (derived)
-- `DSAExperimentation.Algorithms.Searching.MonotonePredicateSearch` — reached by 32 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Searching.MonotonePredicateSearch` — reached by 33 enrolled strategies (derived)
 
 ## Experiments
 

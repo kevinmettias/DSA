@@ -92,6 +92,19 @@ internal static class CountIslandsWithTotalValueDivisibleByKSolution
         return islands.Count(island => island.Total % divisor == 0);
     }
 
+    // The value-vertex arm: the same component reduce, walked over GridCell through GridSuccessors
+    // and GridVertices, so a walk keeps no GridNode per cell and its visited set is the dense
+    // guard's bool array. The algebra still reads each cell's value from the grid the state carries.
+    public static int CountByCellVertices(int[][] grid, int divisor)
+    {
+        var land = Grid.Where(GridSize.Of(grid), new PositiveCell(grid));
+        var islands = ConnectedComponents.ReduceEach<
+            GridSuccessors, GridVertices, GridCell, CellChildren, DepthFirstReduceOrder<GridCell>, CellIslandTotal, IslandValue>(
+            new GridSuccessors(land), new GridVertices(land), new IslandValue(grid, 0));
+
+        return islands.Count(island => island.Total % divisor == 0);
+    }
+
     // A cell of the island worth walking to: positive land rather than a zero or negative gap.
     private readonly struct PositiveCell(int[][] grid) : IGridCellFilter
     {
@@ -109,5 +122,14 @@ internal static class CountIslandsWithTotalValueDivisibleByKSolution
 
         public static IslandValue Enter(IslandValue state, GridNode node, int depth)
             => state with { Total = state.Total + state.Grid[node.Row][node.Col] };
+    }
+
+    // The value-vertex arm's algebra: the same sum, read from the cell's coordinates.
+    private readonly struct CellIslandTotal : IReduceAlgebra<GridCell, IslandValue>
+    {
+        public static IslandValue Seed => default;
+
+        public static IslandValue Enter(IslandValue state, GridCell cell, int depth)
+            => state with { Total = state.Total + state.Grid[cell.Row][cell.Col] };
     }
 }

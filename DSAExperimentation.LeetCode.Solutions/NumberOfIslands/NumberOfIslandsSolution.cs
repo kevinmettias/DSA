@@ -10,13 +10,15 @@ namespace DSAExperimentation.LeetCode.Solutions.NumberOfIslands;
 // An island is a connected component of the land, so the count is this repo's
 // ConnectedComponents over GridTopology: the land becomes a Grid whose passable
 // cells are the '1's, and every land cell the walks have not yet reached starts
-// one more island. Neither strategy writes to the grid - the pre-migration
+// one more island. No strategy writes to the grid - the pre-migration
 // version's destructive '1' -> '0' mutation is gone - so the same grid can be
 // measured repeatedly without rebuilding it between benchmark invocations.
 //
 // The baseline is the textbook flood fill the component count stands for: one scan
 // that starts an explicit-queue fill from each still-unclaimed land cell, with a
-// HashSet of claimed coordinates standing in for the walks' shared visited set.
+// HashSet of claimed coordinates standing in for the walks' shared visited set. The
+// component count also has a value-vertex arm, which walks the board's GridCell
+// vertices through GridSuccessors and GridVertices rather than a GridNode per cell.
 [LeetCodeQuestion("number-of-islands", LeetCodeAnswerOrder.AsWritten)]
 internal static class NumberOfIslandsSolution
 {
@@ -105,6 +107,18 @@ internal static class NumberOfIslandsSolution
         var land = Grid.Where(GridSize.Of(grid), new LandCell(grid)).PassableNodes<NodePerCell>();
 
         return ConnectedComponents.Count<GridNode, GridTopology<NodePerCell>, GridChildren<NodePerCell>, DepthFirstReduceOrder<GridNode>>(land);
+    }
+
+    // The value-vertex arm: the same board and the same component count, walked over GridCell with
+    // GridSuccessors' adjacency and GridVertices' dense universe, so no node is made per cell and a
+    // walk's visited set is the dense guard's bool array rather than a set of nodes. The count cannot
+    // depend on depth-first order, which is the order beside the reference arm's.
+    public static int CountIslandsByCellVertices(char[][] grid)
+    {
+        var land = Grid.Where(GridSize.Of(grid), new LandCell(grid));
+
+        return ConnectedComponents.Count<GridSuccessors, GridVertices, GridCell, CellChildren, DepthFirstReduceOrder<GridCell>>(
+            new GridSuccessors(land), new GridVertices(land));
     }
 
     // The cells an island is made of.

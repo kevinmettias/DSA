@@ -1,4 +1,6 @@
+using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.Algorithms.Traversal.DepthFirst;
+using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Grids;
 
 namespace DSAExperimentation.LeetCode.Solutions.SurroundedRegions;
@@ -12,11 +14,12 @@ namespace DSAExperimentation.LeetCode.Solutions.SurroundedRegions;
 // no-ops on cells already 'X' or already marked) instead of a flood fill
 // starting from every interior region.
 //
-// Two arms share that inversion and that flip: the depth-first search below, which
-// walks each border region with this repo's DepthFirstTraversal over GridTopology, and
-// the breadth-first search above it, which drains an explicit Queue. They write the
-// same marker to the same cells and then share one capture pass, so the boards they
-// leave are identical.
+// Three arms share that inversion and that flip: the depth-first search below, which
+// walks each border region with this repo's DepthFirstTraversal over GridTopology; the
+// breadth-first search above it, which drains an explicit Queue; and the value-vertex
+// search, which roots the same border walks over GridCell through GridSuccessors and
+// GridVertices. They write the same marker to the same cells and then share one capture
+// pass, so the boards they leave are identical.
 [LeetCodeQuestion("surrounded-regions", LeetCodeAnswerOrder.AsWritten, AnswersInPlace = true)]
 internal static class SurroundedRegionsSolution
 {
@@ -27,7 +30,7 @@ internal static class SurroundedRegionsSolution
     // The explicit-queue counterpart to the depth-first capture below: the same border
     // marking and the same in-place flip, but each border start drains a Queue in FIFO
     // order instead of recursing, so a large region cannot deepen the call stack. It
-    // marks the same cells with the same BorderConnected marker, so both arms must
+    // marks the same cells with the same BorderConnected marker, so every arm must
     // leave the board identical.
     public static void SolveByBorderBreadthFirstSearch(char[][] board)
     {
@@ -49,8 +52,8 @@ internal static class SurroundedRegionsSolution
     }
 
     // Border-reachable cells are left Open; every other cell becomes Captured, which
-    // also turns the temporary marker back into an 'O'. The two arms differ only in how
-    // they mark, so this shared pass is the same for both.
+    // also turns the temporary marker back into an 'O'. The arms differ only in how
+    // they mark, so this shared pass is the same for all of them.
     private static void CaptureUnmarked(char[][] board, int rows, int cols)
     {
         for (var r = 0; r < rows; r++)
@@ -80,6 +83,75 @@ internal static class SurroundedRegionsSolution
         {
             walk.From(0, c);
             walk.From(rows - 1, c);
+        }
+    }
+
+    // The value-vertex arm: the same border marking and the same shared capture pass, but each
+    // border 'O' roots a walk over GridCell through GridSuccessors' adjacency and GridVertices'
+    // dense universe, so no GridNode is made per step and the walks' shared visited set is the
+    // dense guard's bool array. GraphFromAll walks every border root through one guard, and the
+    // algebra marks each cell the walks enter on the board, exactly as the reference marker does.
+    public static void SolveByCellVertices(char[][] board)
+    {
+        var rows = board.Length;
+        var cols = board[0].Length;
+        MarkBorderReachableByCells(board, rows, cols);
+        CaptureUnmarked(board, rows, cols);
+    }
+
+    private static void MarkBorderReachableByCells(char[][] board, int rows, int cols)
+    {
+        var open = Grid.Where(new GridSize(rows, cols), new OpenCell(board));
+        var roots = BorderCells(open, rows, cols);
+
+        Reduce.GraphFromAll<
+            GridSuccessors, GridVertices, GridCell, CellChildren, NaturalChildOrder<GridCell, CellChildren>, CellChildren,
+            DepthFirstReduceOrder<GridCell>, BorderConnectedCells, char[][]>(
+            new GridSuccessors(open), new GridVertices(open), roots, board);
+    }
+
+    // Every border cell the board's `O`s make passable, each a root of the walks. A corner is named
+    // twice, and the dense guard starts it once.
+    private static IEnumerable<GridCell> BorderCells(Grid open, int rows, int cols)
+    {
+        for (var r = 0; r < rows; r++)
+        {
+            if (open.IsPassable(r, 0))
+            {
+                yield return new GridCell(r, 0);
+            }
+
+            if (open.IsPassable(r, cols - 1))
+            {
+                yield return new GridCell(r, cols - 1);
+            }
+        }
+
+        for (var c = 0; c < cols; c++)
+        {
+            if (open.IsPassable(0, c))
+            {
+                yield return new GridCell(0, c);
+            }
+
+            if (open.IsPassable(rows - 1, c))
+            {
+                yield return new GridCell(rows - 1, c);
+            }
+        }
+    }
+
+    // Writes the BorderConnected marker to the board as the walk enters each cell. The board is the
+    // state it travels in, since a reduce algebra's members are static.
+    private readonly struct BorderConnectedCells : IReduceAlgebra<GridCell, char[][]>
+    {
+        public static char[][] Seed => [];
+
+        public static char[][] Enter(char[][] board, GridCell cell, int depth)
+        {
+            board[cell.Row][cell.Col] = BorderConnected;
+
+            return board;
         }
     }
 

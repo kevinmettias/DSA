@@ -3730,8 +3730,9 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     arm's take-away and loopy tests, and each solution arm's case test, failed — and the file was
     restored byte for byte.
 
-- **P2.7-W1d The unit-weight grid solution arms — SPECIFIED (2026-12-04; fifth of P2.7-W1's seven
-  passes and first of P2.7-W1c's three; runs after P2.7-W1g to P2.7-W1i).**
+- **P2.7-W1d The unit-weight grid solution arms — DONE (2026-12-04; fifth of P2.7-W1's seven
+  passes and first of P2.7-W1c's three; ran after P2.7-W1g and P2.7-W1h, with P2.7-W1i still in
+  flight, since the arms touch no library code and the shared pending list union-merges).**
   - Why: six of P2.2's counted solution folders walk the board itself — every cell a vertex, every
     edge one of the board's steps, nothing else on the edge — so `GridCell`, `GridSuccessors` and
     `GridVertices` replace `GridNode`/`GridTopology` and `NodePerCell`/`NodePerStep` with no other
@@ -4016,6 +4017,14 @@ game), and with P2.7-W1b's predecessor-view arms the extended
 `MinimumWeightedSubgraphWithTheRequiredPathsCatalogBenchmarks` classes, which enrol the two new
 strategies; every class P2.7-W1h to W1i and P2.7-W1d to P2.7-W1f add or extend, named here by each
 pass when it builds the arms.
+form was committed on 2026-12-04) and `HammingValueDistanceBenchmarks` with
+`HammingMutationSearchBenchmarks` (P2.7-W1h, named when its arms were built on 2026-12-04), added
+under `StrategySwaps`; every class P2.7-W1i, P2.7-W1b and P2.7-W1e to P2.7-W1f add or extend, named
+here by each pass when it builds the arms. P2.7-W1d adds no benchmark class of its own: its six
+strategies enrol in the generated `ProblemSolutions` classes `NumberOfIslandsCatalogBenchmarks`,
+`SurroundedRegionsCatalogBenchmarks`, `CountIslandsWithTotalValueDivisibleByKCatalogBenchmarks`,
+`MatrixCellsInDistanceOrderCatalogBenchmarks`, `LastDayWhereYouCanStillCrossCatalogBenchmarks` and
+`MaximumNumberOfMovesToKillAllPawnsCatalogBenchmarks` (2026-12-04).
 P2.4-W2's retarget of the weighted algorithms onto the instance shape is timed by the two
 library-level classes that already call them:
 `ShortestPathHeuristicBenchmarks` (Dijkstra and A*) and `ShortestPathAlgorithmBenchmarks`
@@ -5985,6 +5994,36 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   does not reference the test fixture. The pass regenerates `DSAExperimentation.Learning/Generated/
   relationships.tsv` (one further `Requires` edge, for the arm's induction class), as every pass that
   adds a type with a generic constraint does. (w2)
+- 2026-12-04 — P2.7-W1d's `LastDayWhereYouCanStillCross` arm walks only the dry top row as `GridCell`
+  roots through `Reduce.GraphFromAll`, rather than `ConnectedComponents.ReduceEach` over the whole
+  `GridVertices` universe: a universe-wide reduce would count a dry island that touches only the
+  bottom rows as a crossing, so the reference probe's top-row roots are kept and the arm replaces
+  only the node form with the value form. (w1)
+- 2026-12-04 — P2.7-W1d's `MaximumNumberOfMovesToKillAllPawns` arm replaces only the distance-matrix
+  walk (a `GridDirections.LShaped` `Grid` read by `GridSuccessors`/`GridVertices` over `GridCell`)
+  and reuses `MaxMovesByReduceGraphMinimax(KnightDistances)` for the game: the board walk is the
+  per-cell allocation the item's criterion names, and the minimax is problem logic rather than a
+  grid consumer. (w1)
+- 2026-12-04 — P2.7-W1d's MaximumNumberOfMoves arm carries no `LeetCodeReach`: its cost is the
+  composed arm's, but running all 96 catalog cases adds only a few seconds and gives the strongest
+  correctness evidence, while the generated benchmark's comparison case set stays the composed
+  arm's reach. (w1)
+- 2026-12-04 — P2.7-W1d names the six generated `*CatalogBenchmarks` classes in the pending list
+  rather than adding arms to the hand-written problem classes: each strategy enrols in the generator
+  automatically against its existing `CatalogBaseline` entry, so those are the classes the phase
+  measurement times. (w1)
+- 2026-12-04 — P2.7-W1d ran while P2.7-W1i's state-graph arm was still in flight: W1d changes only
+  solution folders, consumes none of W1i's library code, and the two passes share only the benchmark
+  project (different files) and this pending list (union-merged by the lander), so holding the pass
+  idle would have serialized work with no overlap. W1b and W1f already ran the same way. (w1)
+- 2026-12-04 — The derived-index refresh a strategy arm owes is two outputs, not one: the
+  `relationships.tsv` rows and the concept pages' "reached by N enrolled strategies" counts, which
+  move for every concept the arm reaches. P2.7-W1d's first landing commit (`5b70ede9`, cherry-picked
+  as `75f36d48`) regenerated only the tab and the lander's full gate failed
+  `ConceptPagesTests.GeneratedPages_MatchTheCode` on the two stale pages; the redo re-applied the
+  same byte-identical code on `219b8cc2` and ran `dotnet run --project DSAExperimentation.Learning --
+  pages`, moving `AnswerSearch.md` and `MonotoneBoundarySearch.md` 32 to 33 (LastDayWhereYouCanStill
+  Cross's arm calls `MonotonePredicateSearch`). No other generated output moved. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

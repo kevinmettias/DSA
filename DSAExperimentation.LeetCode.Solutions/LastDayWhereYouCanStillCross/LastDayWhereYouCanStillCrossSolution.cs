@@ -2,6 +2,7 @@ using DSAExperimentation.Algorithms.Connectivity;
 using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.Algorithms.Searching;
 using DSAExperimentation.DataStructures;
+using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Grids;
 using DSAExperimentation.Domain.Mathematics.Lattices;
 
@@ -12,11 +13,12 @@ namespace DSAExperimentation.LeetCode.Solutions.LastDayWhereYouCanStillCross;
 //
 // Crossability is monotone in the day - once flooding disconnects the two rows, more
 // flooding never reconnects them - so "is day d blocked" is a [false...false,
-// true...true] sequence and the answer is one bisection away. Both strategies bisect
+// true...true] sequence and the answer is one bisection away. Every strategy bisects
 // the same predicate. The baseline runs the bisection by hand and probes each day with
 // its own explicit-stack flood fill; the composed arm hands the bisection to
 // MonotonePredicateSearch and probes with ConnectedComponents.ReduceEach over
-// GridTopology.
+// GridTopology; the value-vertex arm hands the same bisection the same search and
+// probes over GridCell through GridSuccessors and GridVertices.
 [LeetCodeQuestion("last-day-where-you-can-still-cross", LeetCodeAnswerOrder.AsWritten, Promise = typeof(LastDayWhereYouCanStillCrossPromise))]
 internal static class LastDayWhereYouCanStillCrossSolution
 {
@@ -142,6 +144,47 @@ internal static class LastDayWhereYouCanStillCrossSolution
         return walks.Contains(Crossing.Crossed);
     }
 
+    // The value-vertex arm: the same monotone bisection and the same predicate, whose probe builds
+    // the day's dry board and walks its dry top row as GridCell roots through GridSuccessors and
+    // GridVertices, so no GridNode is made per cell and the shared visited set is the dense guard's
+    // bool array. The probe answers crossed when a walk enters the last row, exactly as the
+    // reference probe does. The roots stay the top row, not the whole universe: a dry island that
+    // touches only the bottom rows is not a crossing, so a universe-wide reduce would over-report.
+    public static int LatestDayToCrossByCellVertices(int row, int col, int[][] cells)
+    {
+        var flooding = FloodSchedule.Build(row, col, cells);
+
+        return LatestDayToCrossByCellVertices(flooding);
+    }
+
+    public static int LatestDayToCrossByCellVertices(FloodSchedule flooding) =>
+        MonotonePredicateSearch.LastTrue(0, flooding.LastDay, new CrossableOnDayByCells(flooding));
+
+    private static bool CanCrossByCells(FloodSchedule flooding, int day)
+    {
+        var dry = Grid.Where(new GridSize(flooding.Rows, flooding.Cols), new DryOnDay(flooding, day));
+        var topRow = DryTopRowCells(dry, flooding.Cols);
+
+        var scan = Reduce.GraphFromAll<
+            GridSuccessors, GridVertices, GridCell, CellChildren, NaturalChildOrder<GridCell, CellChildren>, CellChildren,
+            DepthFirstReduceOrder<GridCell>, ReachesLastRowCell, CrossingScan>(
+            new GridSuccessors(dry), new GridVertices(dry), topRow, new CrossingScan(flooding.Rows - 1, Crossing.Blocked));
+
+        return scan.Result == Crossing.Crossed;
+    }
+
+    // Every dry cell of the top row, the roots the reference probe takes from PassableNodes' first row.
+    private static IEnumerable<GridCell> DryTopRowCells(Grid dry, int cols)
+    {
+        for (var col = 0; col < cols; col++)
+        {
+            if (dry.IsPassable(0, col))
+            {
+                yield return new GridCell(0, col);
+            }
+        }
+    }
+
     // IsSatisfiedBy(day) answers "can the grid still be crossed on this day" - true up to the
     // answer and false from there on, the monotonicity LastTrue assumes but never
     // checks. The range starts at day 0 because nothing flooded yet is a legitimate
@@ -150,6 +193,13 @@ internal static class LastDayWhereYouCanStillCrossSolution
     private readonly struct CrossableOnDay(FloodSchedule flooding) : IMonotonePredicate<int>
     {
         public bool IsSatisfiedBy(int day) => CanCross(flooding, day);
+    }
+
+    // The value-vertex arm's predicate: the same crossability rule, probed over the dry board's
+    // GridCell vertices.
+    private readonly struct CrossableOnDayByCells(FloodSchedule flooding) : IMonotonePredicate<int>
+    {
+        public bool IsSatisfiedBy(int day) => CanCrossByCells(flooding, day);
     }
 
     // The cells still land on the day being probed.
@@ -179,6 +229,27 @@ internal static class LastDayWhereYouCanStillCrossSolution
             var isOnLastRow = node.Row == node.Grid.Rows - 1;
 
             return isOnLastRow ? Crossing.Crossed : state;
+        }
+    }
+
+    // The value-vertex arm's state: the last row to reach, and what the walk has found so far. A
+    // cell cannot carry the board's height the way GridNode carries its Grid, so the height travels
+    // in the state.
+    private readonly record struct CrossingScan(int LastRow, Crossing Result);
+
+    // Crossed once a walk enters a cell on the last row, and crossed from then on.
+    private readonly struct ReachesLastRowCell : IReduceAlgebra<GridCell, CrossingScan>
+    {
+        public static CrossingScan Seed => default;
+
+        public static CrossingScan Enter(CrossingScan state, GridCell cell, int depth)
+        {
+            if (cell.Row != state.LastRow)
+            {
+                return state;
+            }
+
+            return state with { Result = Crossing.Crossed };
         }
     }
 }
