@@ -5755,6 +5755,11 @@ recommendation. The loop works on other items meanwhile.
   sub-pass and this entry's premise, that no measurement part can materialize it, did not hold for
   M1a-1; how it was materialized is not recorded. The remaining M1a and M1b sub-passes need the same
   side, and the options above stand if one hits the refusal again.
+  **Answered 2026-12-04 (owner's session, option (b) by hand):** the before checkout exists at
+  `F:/build/loop/scratch/phase2-base`, a `git worktree` of `514c86d5` that a worker can read and build
+  (it lies under the scratch folder every pass may use). Every remaining M1a and M1b sub-pass names it
+  as `-before`, and `bdn-ab -build` compiles it in Release. Do not remove it or move it: the phase-2
+  audit removes it once M1a and M1b are recorded.
 - **The measurement lock outlives the run that took it, and a worker session cannot clear it.**
   What: `bdn-ab` takes `F:/build/bdn-ab.lock` with an atomic `Mkdir` and removes it when it exits;
   the 2026-12-04 attempt that the pass window ended mid-class left the directory behind (its last
@@ -5785,6 +5790,11 @@ recommendation. The loop works on other items meanwhile.
   P2.7-M resumes at M2a-1 once the lock is clear. **Resolved 2026-12-04:** the lock was clear when
   the 11:12 pass started; that pass measured M2a-1 and its runs removed their own lock. The entry
   stays for the remaining P2.7-M parts, whose sub-passes take the same lock.
+  **Answered 2026-12-04 (owner's session, option (a)):** agent-loop's driver now removes
+  `F:/build/bdn-ab.lock` after every pass when no `bdn-ab.exe` or benchmark process is running (the
+  policy's `stale_locks`), so a lock left by a pass the driver ended no longer blocks the next
+  measurement pass. A pass that still finds the lock when no measurement is running reports it
+  instead of waiting.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
