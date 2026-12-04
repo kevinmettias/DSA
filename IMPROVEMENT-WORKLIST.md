@@ -5829,6 +5829,11 @@ recommendation. The loop works on other items meanwhile.
   figures those runs come to about 50 m. Options: (a) the one-hour rule counts one pass's work —
   the unit the owner's
   continuous operation actually spends, and the one the harness already thresholds at three hours —
+  P2.7-M's records: M1a-1 (one class, about 14 m), and M2a-1's and M2a-2's two classes each, from
+  two `-aa` passes apiece; the attempts the stale lock stopped produced no row and are recorded
+  above. None of those readings changes the question below. Options: (a) the one-hour rule counts
+  one pass's work — the unit the owner's continuous operation actually spends, and the one the
+  harness already thresholds at three hours —
   so every sub-pass is well inside it and the parts run as planned (recommended: the 2026-12-03
   ruling that benchmarks come at each phase's end already authorizes the measurement, and a part's
   total is bookkeeping over sub-passes); (b) it counts a part, so M1a, M1b, M2a and M2b each need the
@@ -8714,6 +8719,29 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `ReferenceMap` itself. The two readings are the same pass's rows. Checked:
   `StateSpaceWalkBenchmarks.cs`'s four arms and their `Benchmark` marks, the report's ratio column,
   and P2.7-M's `StateSpaceWalk` sentence. (w4)
+
+- 2026-12-04 — The owner queue's measurement-time entry no longer says no M2a-1 row exists. Its
+  sentence "What has run so far is M1a-1's one class ... and no M2a-1 row, since the stale lock
+  stopped that part before it built" was true when `ca53c298` wrote it (11:36:33, 37 s before the
+  M2a-1 record landed in `f9be4cec` at 11:37:14) and no later pass updated it, while the lock entry
+  above it already records the lock's resolution as "the lock was clear when the 11:12 pass started;
+  that pass measured M2a-1". At HEAD P2.7-M records M2a-1 (two `-aa` passes at `83352cc6` over
+  `HeapSiftBenchmarks` and `ArrayTreeWalkBenchmarks`) and M2a-2 (`4c762ed9`, two `-aa` passes at
+  `f9be4cec` over `GridShortestPathBenchmarks` and `HammingValueDistanceBenchmarks`), so the entry
+  now states what has run as those three sub-passes' records and leaves the lock's blocked attempts
+  where they are recorded. This is the owner's evidence for the question the entry asks — whether
+  the one-hour rule counts a pass, a part or the item — and the two owner-queue entries no longer
+  contradict each other; no count, option, recommendation or item status changes. This is the
+  pass's unit because every implementable item is claimed or waits: the phase measurement is
+  claimed (`measure-phase-2` by w4), P2.7-W2a to W2d wait on its parts, P2.8c is claimed by w1,
+  P2.8a and P2.8b wait on the owner queue, `spec-phase-2` and `records-phase2-measurement-tally`
+  are other passes', and phase 3 waits on the phase-2 audit. It claims
+  `records-measurement-time-state`. Checked: `git show -s --format=%ci` for `ca53c298`,
+  `f9be4cec` and `4c762ed9`, `git log -S "no M2a-1 row"` (only `ca53c298`),
+  `git log -S "Record — M2a-1"` (`f9be4cec`) and `git log -S "Record — M2a-2"` (`4c762ed9`),
+  both records' measured commits (`83352cc6`, `f9be4cec`), their class names and log paths, and
+  the lock entry's resolution sentence; docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
