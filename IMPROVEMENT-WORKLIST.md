@@ -4104,7 +4104,8 @@ and together precede the audit, so the arm each ships is the arm its part measur
   2026-12-04 claimed `measure-phase-2` and its M2a-1 run exited 3 on the same lock at 10:33, before
   `bdn-ab` built or started any class (`runCommand` takes the lock with `Mkdir` before
   `buildSides`), so the lock has now outlived two further pass starts. The sub-pass stays
-  unmeasured with that reason until the lock is removed.
+  unmeasured with that reason until the lock is removed; the lock was clear when the 11:12 pass on
+  2026-12-04 started, and that pass measured M2a-1 (its record is below).
   - Why: the rows these passes produce are the only authority under §21.5 for which consumer
     P2.7-W2 moves and which it keeps, and a measurement that cannot pair an arm measures nothing.
     The 16 retarget classes are the engine, tier, P2.5 and P2.4 entry points whose bodies the phase
@@ -4200,6 +4201,31 @@ and together precede the audit, so the arm each ships is the arm its part measur
       24,144,400 ns (-24%), inconclusive then conclusive, so one pass alone -> **kept**. The
       A/A's own change bounds every row, and no claim rests on a single pass. Logs:
       `F:/build/p27m/M1a-1/`.
+    - **Record — M2a-1 `HeapSiftBenchmarks` and `ArrayTreeWalkBenchmarks` (2026-12-04).**
+      Environment: .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11
+      (10.0.26300.10075). Two independent `-aa` passes at `83352cc6`, both with `-lock
+      F:/build/bdn-ab.lock`; each run is its own A/A, so its change column is that arm's A/A width
+      and its ratio is the candidate's cost against its control, which in both classes is the class
+      baseline. Rows (pass 1 / pass 2; candidate ratio before -> after, change, control's change):
+      `ArrayTreeWalk` 1,000 `ArrayIndices` 0.203 -> 0.202, -1% within error (control `ClassNodes`
+      15,060 ns, -3%) / 0.202 -> 0.196, -3% (control 14,693 ns, +1%); 100,000 `ArrayIndices`
+      0.187 -> 0.184, -1% within error (control 1,561,943 ns, +2%) / 0.194 -> 0.187, -4% within
+      error (control 1,440,268 ns, +4%). `ArrayIndices` allocates 216 B at both sizes in both
+      passes; the control allocates 216 B, except 217 B at 100,000 in pass 2.
+      `HeapSift` 1,000 `GeneralWalk` 88.3 -> 87.7, -1%, control moved -12% (`noisy?`) / 85.7 ->
+      88.3, +3% within error, control moved -4%; 10,000 `GeneralWalk` 227 -> 262, +15% within error
+      / 218 -> 241, +10%. The control `HandWritten` reads 15.26 us / 488.94 us (pass 1) and
+      14.07 us / 492.91 us (pass 2) and allocates 8.25 KB / 128.34 KB, against `GeneralWalk`'s
+      3,080,448 B (364.64x) / 300,851,548 B (2,289.17x). Verdicts: `ArrayIndices` at both sizes is a
+      strict gain in both passes — its reduction from 1 (0.80) is an order of magnitude above the
+      two rows' summed A/A changes (at most 0.08), and its allocation never exceeds the control's —
+      so it is recorded **moved** (P2.7-W2c rewires the shipped call site); `GeneralWalk` at both
+      sizes is **kept**: its ratio is 86x to 262x against the hand-written sift (a negative
+      reduction from 1) and its allocation is 365x to 2,289x the control's, so no reading could
+      make it a gain; pass 1's `HeapSift` 1,000 `noisy?` mark cannot turn that regression into a
+      strict gain. The `-aa pass1 pass2` judgment is conclusive on both `ArrayTreeWalk` rows and
+      `HeapSift` 1,000, and inconclusive on `HeapSift` 10,000. Logs:
+      `F:/build/loop/scratch/w4/M2a-1/pass1/` and `.../pass2/`.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
@@ -5539,7 +5565,9 @@ recommendation. The loop works on other items meanwhile.
   A pass at 10:32 on 2026-12-04 claimed `measure-phase-2` and its M2a-1 run exited 3 on the same
   lock at 10:33, so option (a) has not yet fired for this directory and no part of P2.7-M can
   start until it does.
-  P2.7-M resumes at M2a-1 once the lock is clear.
+  P2.7-M resumes at M2a-1 once the lock is clear. **Resolved 2026-12-04:** the lock was clear when
+  the 11:12 pass started; that pass measured M2a-1 and its runs removed their own lock. The entry
+  stays for the remaining P2.7-M parts, whose sub-passes take the same lock.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
@@ -8306,6 +8334,11 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   counts and per-class costs, the M1a-1 record's scope, and §21.5's measurement rules (no time
   limit); docs-only, so the ledger is the only changed file and no build, test or lint scope
   applies. (w1)
+- 2026-12-04 — M2a-1 records pass 1's `noisy?` `HeapSift` 1,000 row without a re-run. The control
+  moved -12% there, and the README treats such a row as unmeasured; but the candidate reads 86x to
+  88x slower with 365x the control's allocation in both passes, so no re-run can turn the row into
+  a strict gain and no recorded move rests on it. Checked: both passes' `HeapSift` ratio, change and
+  allocated columns and the `-aa pass1 pass2` judgment. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
