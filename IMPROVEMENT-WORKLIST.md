@@ -4468,15 +4468,15 @@ hand-written problem arms whose composed strategies call the other two —
       constraint it breaks, recorded in this item before anything changes.
       **Measured 2026-12-04** by the new read-only `dataset-report` verb (the same conversion as
       `dataset`, writing no case file, printing reason, question, input and output per dropped
-      case) over the default LeetCodeDataset sources: 10,263 dropped cases.
+      case) over the default LeetCodeDataset sources: 10,258 dropped cases.
       `Duplicate` 3,673 cases over 854 questions and `ReferenceFailed` 3,592 over 215 are the two
       kept drops by definition; `NamesDiffer` 17 over 3 and `NotTranslatable` 17 over 7 are kept
       because the case cannot be read at all. The constraint-breaking reasons to migrate are
       `OutOfBounds` 2,403 over 301 questions, `NotOfDeclaredType` 309 over 78,
-      `AnswerNotOfDeclaredType` 216 over 16 and `NoAnswer` 31 over 5. Five report lines are
-      malformed: one case's input text contains newlines, so the line-oriented report split it;
-      the counts above are otherwise exact, and escaping newlines in the report is part of the
-      next pass. Report kept at `F:/build/p28/report.tsv` until the run's records are committed.
+      `AnswerNotOfDeclaredType` 216 over 16 and `NoAnswer` 31 over 5. The first report run printed
+      10,263 lines, five more than the dropped cases: five cases' input text contains newlines, so
+      the line-oriented report split them. The report now escapes backslashes, newlines and tabs,
+      so each case is exactly one row; the per-case record below is the exact 10,258.
       **Split (2026-12-04):** P2.8a `OutOfBounds` (301 questions, batched by question), P2.8b
       `NotOfDeclaredType` (78), P2.8c `AnswerNotOfDeclaredType` (16) and `NoAnswer` (5) together,
       P2.8d LC 2246's labels-longer-than-parent rows; batches of at most twenty questions per pass,
@@ -4485,7 +4485,14 @@ hand-written problem arms whose composed strategies call the other two —
       unexpressible ones. **P2.8a is not batchable as written:** the `OutOfBounds` drop is removed
       for the whole reason at once, so all 301 questions need their promise before a `dataset` run
       imports their rows; the question of one promise per question against one harness-applied
-      bounds promise is in "L12 owner queue". P2.8b, P2.8c and P2.8d do not wait on it.
+      bounds promise is in "L12 owner queue". **P2.8b cannot proceed with the prescribed typed
+      promise:** its cases' inputs have no value in the question's declared parameter types, so
+      `NotationReader.Read` throws and no `IsKeptBy` over the strategy's parameters can see them;
+      its options are in "L12 owner queue" (recommendation: keep dropping it, with its comment
+      stating why). **P2.8d is a promise change, not a re-import:** LC 2246's 37 length-breaking
+      cases are not dropped today — only its one tree-breaking case is — so the part extends
+      `LongestPathWithDifferentAdjacentCharactersPromise` with the statement's
+      `parent.Length == labels.Length`. P2.8c does not wait on P2.8a's question.
     - For every reason whose cases break a stated constraint, import the cases instead, and give each
       affected question a promise (`<Question>Promise.IsKeptBy`) stating that constraint, as P0.1
       did for Ugly Number III. The recorded outputs stay as the dataset gives them.
@@ -4511,6 +4518,498 @@ hand-written problem arms whose composed strategies call the other two —
     - treat a strategy's wrong answer on a valid case as a promise (§21.5: a defect stays a defect).
   - Proof: re-import with one promise removed: its newly kept cases must fail `CatalogCaseTests`;
     restore it byte for byte.
+  - Measurement record (2026-12-04, recorded before anything changed). A probe read the
+    two Hugging Face JSONL files the importer's default sources name through `DatasetCaseConverter`
+    for every question file, compared the kept cases with `Snapshot/Cases/Dataset/`, and wrote each
+    dropped case with its question, its index in the question's dataset row, its reason and the
+    detail that decided it. 866 questions are covered and 76,190 cases kept; every question's kept
+    list is identical to its stored file, so the snapshot's kept cases are exactly what this
+    release imports. The drops, by reason:
+
+    | reason | cases | questions |
+    | --- | --- | --- |
+    | Duplicate | 3,673 | 854 |
+    | ReferenceFailed | 3,592 | 215 |
+    | OutOfBounds | 2,403 | 301 |
+    | NotOfDeclaredType | 309 | 78 |
+    | AnswerNotOfDeclaredType | 216 | 16 |
+    | NoAnswer | 31 | 5 |
+    | NamesDiffer | 17 | 3 |
+    | NotTranslatable | 17 | 7 |
+    | InputNotSplit | 0 | 0 |
+
+    The four constraint-breaking reasons, every dropped case by its 0-based index in the question's
+    dataset row and the constraint that case breaks. An OutOfBounds row names the bound the
+    catalog's own `LeetCodeBounds` read and the case violates; a NotOfDeclaredType row names the
+    parameter and declared type the value does not fit; an AnswerNotOfDeclaredType or NoAnswer row
+    names the declared return type.
+
+    - AnswerNotOfDeclaredType `baseball-game` cases 25, 42, 68: returnType=integer.
+    - AnswerNotOfDeclaredType `burst-balloons` cases 25: returnType=integer.
+    - AnswerNotOfDeclaredType `coin-change-ii` cases 10, 18, 26, 31, 32, 33, 34, 36, 37, 38, 42, 43, 44, 45, 47, 48, 50, 52, 53, 55, 60, 65, 67, 71, 74, 76, 80, 81, 83, 84, 86, 88, 93, 94, 95, 99, 102, 103, 109, 111, 113, 114, 116, 118, 119, 122, 123: returnType=integer.
+    - AnswerNotOfDeclaredType `combination-sum-iv` cases 0, 11, 12, 16, 18, 20, 24, 25, 26, 28, 29, 38, 40, 41, 42, 44, 46, 47, 52, 54, 56, 60, 62, 63, 64, 65, 67, 74, 76, 80, 81, 85, 87, 90, 92, 100, 105, 106, 108, 109, 110, 111: returnType=integer.
+    - AnswerNotOfDeclaredType `convert-binary-number-in-a-linked-list-to-integer` cases 52: returnType=integer.
+    - AnswerNotOfDeclaredType `decode-ways` cases 22, 31, 52, 53, 56, 57, 62, 63, 65, 70, 74, 80, 89, 91, 93, 95, 97, 98, 102, 104, 106, 107, 108, 118, 126, 128, 141, 142, 143, 145, 149, 158, 159, 160, 172, 173: returnType=integer.
+    - AnswerNotOfDeclaredType `different-ways-to-add-parentheses` cases 153: returnType=list<integer>.
+    - AnswerNotOfDeclaredType `distinct-subsequences` cases 63: returnType=integer.
+    - AnswerNotOfDeclaredType `maximum-product-difference-between-two-pairs` cases 84: returnType=integer.
+    - AnswerNotOfDeclaredType `maximum-product-subarray` cases 18, 22, 41, 70: returnType=integer.
+    - AnswerNotOfDeclaredType `minimum-score-triangulation-of-polygon` cases 84: returnType=integer.
+    - AnswerNotOfDeclaredType `number-of-digit-one` cases 20, 26, 69: returnType=integer.
+    - AnswerNotOfDeclaredType `product-of-array-except-self` cases 12, 14, 18, 21, 22, 24, 26, 31, 32, 34, 38, 39, 40, 44, 45, 46, 49, 50, 53, 54, 55, 56, 60, 61, 62, 65, 72, 80, 92, 93, 98: returnType=integer[].
+    - AnswerNotOfDeclaredType `replace-non-coprime-numbers-in-array` cases 23, 43, 54, 63, 76, 89, 93, 95, 113, 117, 119, 120: returnType=list<integer>.
+    - AnswerNotOfDeclaredType `reverse-bits` cases 9: returnType=integer.
+    - AnswerNotOfDeclaredType `unique-paths` cases 0, 6, 10, 11, 12, 16, 17, 18, 19, 20, 21, 22, 23, 25, 27, 32, 33, 36, 37, 39, 40, 41, 43, 44, 46, 47, 49, 51, 52, 53, 54: returnType=integer.
+    - NoAnswer `kth-smallest-element-in-a-bst` cases 12, 24, 25, 31, 33, 42, 46, 52, 55, 61, 63, 66, 75: returnType=integer.
+    - NoAnswer `maximum-prime-difference` cases 30, 32, 50: returnType=integer.
+    - NoAnswer `n-repeated-element-in-size-2n-array` cases 43: returnType=integer.
+    - NoAnswer `two-sum-ii-input-array-is-sorted` cases 29, 42, 43, 46, 53, 76: returnType=integer[].
+    - NoAnswer `two-sum` cases 1, 33, 41, 47, 63, 75, 76, 78: returnType=integer[].
+    - NotOfDeclaredType `add-digits` cases 20, 23, 24, 25, 28, 30, 32, 33, 34, 35, 36, 38, 39, 42, 44, 47, 48, 50, 51, 52, 54, 55, 57, 58, 59, 61, 62, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74: num:integer.
+    - NotOfDeclaredType `all-elements-in-two-binary-search-trees` cases 95: root1:TreeNode, root2:TreeNode.
+    - NotOfDeclaredType `all-paths-from-source-to-target` cases 13: graph:integer[][].
+    - NotOfDeclaredType `assign-cookies` cases 51: s:integer[].
+    - NotOfDeclaredType `assign-cookies` cases 71: g:integer[], s:integer[].
+    - NotOfDeclaredType `balance-a-binary-search-tree` cases 44, 56, 69: root:TreeNode.
+    - NotOfDeclaredType `baseball-game` cases 67: operations:string[].
+    - NotOfDeclaredType `car-fleet-ii` cases 84, 88, 97, 109: cars:integer[][].
+    - NotOfDeclaredType `check-if-it-is-a-good-array` cases 85: nums:integer[].
+    - NotOfDeclaredType `check-if-it-is-a-straight-line` cases 68: coordinates:integer[][].
+    - NotOfDeclaredType `check-if-the-rectangle-corner-is-reachable` cases 33: circles:integer[][].
+    - NotOfDeclaredType `closest-nodes-queries-in-a-binary-search-tree` cases 47: root:TreeNode.
+    - NotOfDeclaredType `contains-duplicate-ii` cases 69, 83: nums:integer[].
+    - NotOfDeclaredType `contains-duplicate-iii` cases 164, 170: valueDiff:integer.
+    - NotOfDeclaredType `contains-duplicate-iii` cases 56: nums:integer[].
+    - NotOfDeclaredType `count-non-decreasing-subarrays-after-k-operations` cases 67: k:integer.
+    - NotOfDeclaredType `count-of-range-sum` cases 14, 45, 49, 65, 87, 94, 96, 103: lower:integer, upper:integer.
+    - NotOfDeclaredType `count-of-range-sum` cases 97: nums:integer[], lower:integer, upper:integer.
+    - NotOfDeclaredType `delete-node-in-a-bst` cases 62, 132: root:TreeNode.
+    - NotOfDeclaredType `detonate-the-maximum-bombs` cases 37, 63: bombs:integer[][].
+    - NotOfDeclaredType `divide-two-integers` cases 41: divisor:integer.
+    - NotOfDeclaredType `evaluate-reverse-polish-notation` cases 31: tokens:string[].
+    - NotOfDeclaredType `expression-add-operators` cases 24: target:integer.
+    - NotOfDeclaredType `find-a-value-of-a-mysterious-function-closest-to-target` cases 30: arr:integer[].
+    - NotOfDeclaredType `find-minimum-time-to-reach-last-room-ii` cases 44: moveTime:integer[][].
+    - NotOfDeclaredType `find-the-length-of-the-longest-common-prefix` cases 18, 23, 24, 31, 34, 36, 39, 40, 48, 49, 51, 55, 57, 59, 62, 64, 72, 77, 79, 84, 89, 95, 101, 106, 108, 117: arr2:integer[].
+    - NotOfDeclaredType `find-the-length-of-the-longest-common-prefix` cases 88, 104: arr1:integer[], arr2:integer[].
+    - NotOfDeclaredType `happy-number` cases 29, 48: n:integer.
+    - NotOfDeclaredType `increasing-order-search-tree` cases 10, 39, 51, 77: root:TreeNode.
+    - NotOfDeclaredType `incremental-memory-leak` cases 35, 65: memory1:integer, memory2:integer.
+    - NotOfDeclaredType `incremental-memory-leak` cases 38: memory1:integer.
+    - NotOfDeclaredType `insert-into-a-binary-search-tree` cases 17, 42, 49, 70: root:TreeNode, val:integer.
+    - NotOfDeclaredType `insert-into-a-binary-search-tree` cases 57: val:integer.
+    - NotOfDeclaredType `integer-to-english-words` cases 34, 37, 55, 64: num:integer.
+    - NotOfDeclaredType `koko-eating-bananas` cases 1, 101: h:integer.
+    - NotOfDeclaredType `largest-triangle-area` cases 13, 36, 50, 100: points:integer[][].
+    - NotOfDeclaredType `last-stone-weight` cases 113: stones:integer[].
+    - NotOfDeclaredType `least-operators-to-express-number` cases 37, 42, 43, 47, 57, 58, 72, 88, 104, 106, 112, 119, 125: target:integer.
+    - NotOfDeclaredType `make-array-empty` cases 102: nums:integer[].
+    - NotOfDeclaredType `maximum-balanced-subsequence-sum` cases 72, 103: nums:integer[].
+    - NotOfDeclaredType `maximum-elegance-of-a-k-length-subsequence` cases 28: items:integer[][].
+    - NotOfDeclaredType `maximum-genetic-difference-query` cases 41: queries:integer[][].
+    - NotOfDeclaredType `maximum-number-of-darts-inside-of-a-circular-dartboard` cases 42, 126, 131: r:integer.
+    - NotOfDeclaredType `maximum-number-of-darts-inside-of-a-circular-dartboard` cases 8, 37, 63, 119: darts:integer[][].
+    - NotOfDeclaredType `maximum-number-of-groups-getting-fresh-donuts` cases 27: groups:integer[].
+    - NotOfDeclaredType `maximum-segment-sum-after-removals` cases 46: nums:integer[].
+    - NotOfDeclaredType `maximum-students-taking-exam` cases 2: seats:character[][].
+    - NotOfDeclaredType `maximum-xor-of-two-numbers-in-an-array` cases 7, 17, 20, 28, 55, 99: nums:integer[].
+    - NotOfDeclaredType `minimize-deviation-in-array` cases 58: nums:integer[].
+    - NotOfDeclaredType `minimum-deletions-to-make-array-divisible` cases 70: nums:integer[], numsDivide:integer[].
+    - NotOfDeclaredType `minimum-distance-between-bst-nodes` cases 52: root:TreeNode.
+    - NotOfDeclaredType `minimum-lines-to-represent-a-line-chart` cases 28: stockPrices:integer[][].
+    - NotOfDeclaredType `minimum-number-of-arrows-to-burst-balloons` cases 58: points:integer[][].
+    - NotOfDeclaredType `minimum-number-of-days-to-eat-n-oranges` cases 173: n:integer.
+    - NotOfDeclaredType `number-of-1-bits` cases 12, 21, 48, 64, 65, 68, 91, 96, 97, 101, 103: n:integer.
+    - NotOfDeclaredType `number-of-digit-one` cases 30, 48: n:integer.
+    - NotOfDeclaredType `number-of-flowers-in-full-bloom` cases 46: flowers:integer[][], people:integer[].
+    - NotOfDeclaredType `partition-list` cases 38: x:integer.
+    - NotOfDeclaredType `perfect-rectangle` cases 76: rectangles:integer[][].
+    - NotOfDeclaredType `power-of-four` cases 4, 22, 25, 26, 28, 32, 34, 37, 39, 40, 42, 44, 45, 46, 52, 53, 57: n:integer.
+    - NotOfDeclaredType `power-of-three` cases 27, 30, 31, 40, 51, 54, 73: n:integer.
+    - NotOfDeclaredType `power-of-two` cases 27, 42, 49, 59, 73, 76, 85, 88, 92, 94: n:integer.
+    - NotOfDeclaredType `prime-palindrome` cases 26: n:integer.
+    - NotOfDeclaredType `product-of-array-except-self` cases 19: nums:integer[].
+    - NotOfDeclaredType `recover-binary-search-tree` cases 50: root:TreeNode.
+    - NotOfDeclaredType `rectangle-area-ii` cases 30: rectangles:integer[][].
+    - NotOfDeclaredType `rectangle-overlap` cases 36, 45, 64, 78, 96, 99: rec2:integer[].
+    - NotOfDeclaredType `reverse-bits` cases 2, 4, 5, 8, 10, 14, 16, 20, 23, 25, 26, 29, 31, 33, 34, 35, 36, 37, 40, 43: n:integer.
+    - NotOfDeclaredType `reverse-integer` cases 35, 36, 42, 44, 46, 50, 53, 55, 56, 60: x:integer.
+    - NotOfDeclaredType `rotate-list` cases 44: k:integer.
+    - NotOfDeclaredType `search-a-2d-matrix-ii` cases 21: matrix:integer[][].
+    - NotOfDeclaredType `search-a-2d-matrix-ii` cases 39: matrix:integer[][], target:integer.
+    - NotOfDeclaredType `search-insert-position` cases 38, 68: target:integer.
+    - NotOfDeclaredType `separate-squares-ii` cases 15, 17, 18, 25, 29, 35, 56, 79, 95, 102: squares:integer[][].
+    - NotOfDeclaredType `shortest-subarray-with-sum-at-least-k` cases 59: k:integer.
+    - NotOfDeclaredType `single-number-ii` cases 33: nums:integer[].
+    - NotOfDeclaredType `single-number-iii` cases 13, 18, 29, 53, 90: nums:integer[].
+    - NotOfDeclaredType `split-the-array-to-make-coprime-products` cases 83: nums:integer[].
+    - NotOfDeclaredType `sqrtx` cases 11, 12, 13, 19, 25, 28, 33, 35, 55, 58, 66: x:integer.
+    - NotOfDeclaredType `string-transformation` cases 13, 22, 33, 85: k:long.
+    - NotOfDeclaredType `subarray-product-less-than-k` cases 98: nums:integer[].
+    - NotOfDeclaredType `subarray-with-elements-greater-than-varying-threshold` cases 45, 93: threshold:integer.
+    - NotOfDeclaredType `the-skyline-problem` cases 40: buildings:integer[][].
+    - NotOfDeclaredType `trim-a-binary-search-tree` cases 14: root:TreeNode, low:integer, high:integer.
+    - NotOfDeclaredType `trim-a-binary-search-tree` cases 27, 28: root:TreeNode.
+    - NotOfDeclaredType `two-sum` cases 32: nums:integer[], target:integer.
+    - NotOfDeclaredType `validate-binary-search-tree` cases 19, 32: root:TreeNode.
+    - OutOfBounds `3sum-closest` cases 56: -1000 <= nums[i] <= 1000.
+    - OutOfBounds `3sum-with-multiplicity` cases 23, 63: 0 <= arr[i] <= 100.
+    - OutOfBounds `airplane-seat-assignment-probability` cases 14, 16, 18, 26, 29, 30: 1 <= n <= 100000.
+    - OutOfBounds `ambiguous-coordinates` cases 21, 26, 27, 37, 44, 51, 56, 57, 62, 64, 66, 75, 76, 78, 90: 4 <= s.length <= 12.
+    - OutOfBounds `array-partition` cases 83, 93: -10000 <= nums[i] <= 10000.
+    - OutOfBounds `assign-cookies` cases 10, 18, 114: 1 <= g.length <= 30000.
+    - OutOfBounds `backspace-string-compare` cases 0, 11, 16, 17, 22, 37, 44, 54, 56, 73, 78, 90, 96, 100, 103, 104, 105: 1 <= s.length, t.length <= 200.
+    - OutOfBounds `beautiful-towers-i` cases 29, 39, 75, 79, 112, 119: 1 <= heights[i] <= 1000000000.
+    - OutOfBounds `beautiful-towers-ii` cases 82: 1 <= maxHeights[i] <= 1000000000.
+    - OutOfBounds `best-time-to-buy-and-sell-stock-iv` cases 10, 14: 1 <= k <= 100.
+    - OutOfBounds `best-time-to-buy-and-sell-stock-with-cooldown` cases 60: 0 <= prices[i] <= 1000.
+    - OutOfBounds `best-time-to-buy-and-sell-stock-with-transaction-fee` cases 8, 9, 23, 51, 57, 59, 66, 76, 79, 96: 1 <= prices[i] < 50000.
+    - OutOfBounds `binary-search` cases 30, 32, 34, 44, 50, 58, 68, 75, 77, 79, 80, 81, 90, 95, 107, 108, 109, 114: -10000 < nums[i], target < 10000.
+    - OutOfBounds `burst-balloons` cases 46, 51, 52, 58, 69: 0 <= nums[i] <= 100.
+    - OutOfBounds `calculate-amount-paid-in-taxes` cases 37, 48, 96: 0 <= income <= 1000.
+    - OutOfBounds `camelcase-matching` cases 70: 1 <= queries[i].length <= 100.
+    - OutOfBounds `capacity-to-ship-packages-within-d-days` cases 19, 27, 36, 45, 73, 74: 1 <= weights[i] <= 500.
+    - OutOfBounds `chalkboard-xor-game` cases 28, 38, 62, 95, 99, 105: 0 <= nums[i] < 65536.
+    - OutOfBounds `check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence` cases 105: 1 <= searchWord.length <= 10.
+    - OutOfBounds `check-if-digits-are-equal-in-string-after-operations-i` cases 20: 3 <= s.length <= 100.
+    - OutOfBounds `check-if-it-is-a-good-array` cases 37, 57, 61, 64, 82, 104, 109, 126, 134: 1 <= nums[i] <= 1000000000.
+    - OutOfBounds `check-if-it-is-a-straight-line` cases 56: -10000 <= coordinates[i][0], coordinates[i][1] <= 10000.
+    - OutOfBounds `check-if-point-is-reachable` cases 63: 1 <= targetX, targetY <= 1000000000.
+    - OutOfBounds `closest-divisors` cases 24, 26, 39, 51: 1 <= num <= 1000000000.
+    - OutOfBounds `closest-nodes-queries-in-a-binary-search-tree` cases 4, 8, 9, 14, 18, 21, 25, 26, 32, 34, 35, 40, 43, 46, 50, 53, 57: 1 <= queries[i] <= 1000000.
+    - OutOfBounds `closest-subsequence-sum` cases 0, 4, 11, 18, 55, 61, 66, 82, 88: 1 <= nums.length <= 40.
+    - OutOfBounds `closest-subsequence-sum` cases 44, 51, 90: -10000000 <= nums[i] <= 10000000.
+    - OutOfBounds `coin-change-ii` cases 5, 25, 40, 41, 106, 107: 0 <= amount <= 5000.
+    - OutOfBounds `coin-change` cases 41, 45, 52, 58, 62, 66, 77, 80, 105: 0 <= amount <= 10000.
+    - OutOfBounds `combination-sum-ii` cases 11, 12, 13, 14, 17, 18, 22, 24, 33, 37, 43, 45, 63, 70, 71, 78, 81, 84, 93: 1 <= target <= 30.
+    - OutOfBounds `combination-sum-ii` cases 58, 60, 83, 97: 1 <= candidates[i] <= 50;1 <= target <= 30.
+    - OutOfBounds `combination-sum-iii` cases 7, 10, 20, 22, 52: 1 <= n <= 60.
+    - OutOfBounds `combination-sum-iv` cases 30: 1 <= target <= 1000.
+    - OutOfBounds `combination-sum` cases 0, 10, 16, 17, 21, 22, 23, 24, 31, 34, 42, 44, 53, 59, 60, 79, 92, 96: 2 <= candidates[i] <= 40.
+    - OutOfBounds `combination-sum` cases 26, 33, 40, 46, 50, 54, 58, 61, 63, 65, 67, 73, 74, 77, 99, 104, 105, 109, 113, 115, 116: 1 <= target <= 40.
+    - OutOfBounds `combination-sum` cases 27, 29, 30, 37, 41, 45, 48, 49, 52, 56, 66, 68, 72, 75, 78, 82, 89, 94, 95, 97, 102, 103, 108, 110: 2 <= candidates[i] <= 40;1 <= target <= 40.
+    - OutOfBounds `concatenated-words` cases 30: 1 <= words[i].length <= 30.
+    - OutOfBounds `constrained-subsequence-sum` cases 82: -10000 <= nums[i] <= 10000.
+    - OutOfBounds `construct-binary-search-tree-from-preorder-traversal` cases 52, 59, 64: 1 <= preorder[i] <= 1000.
+    - OutOfBounds `contains-duplicate-ii` cases 73, 85, 100: -1000000000 <= nums[i] <= 1000000000.
+    - OutOfBounds `contains-duplicate-iii` cases 140: 2 <= nums.length <= 100000.
+    - OutOfBounds `contains-duplicate-iii` cases 29, 55, 62, 82, 85, 124, 188: -1000000000 <= nums[i] <= 1000000000.
+    - OutOfBounds `contains-duplicate-iii` cases 35, 44, 76, 111, 166, 176, 219: 0 <= valueDiff <= 1000000000.
+    - OutOfBounds `contains-duplicate-iii` cases 7, 14, 139, 189, 216, 225: -1000000000 <= nums[i] <= 1000000000;0 <= valueDiff <= 1000000000.
+    - OutOfBounds `contains-duplicate` cases 17, 22, 58: -1000000000 <= nums[i] <= 1000000000.
+    - OutOfBounds `continuous-subarrays` cases 47, 48, 69, 73, 75, 81, 88, 133, 140, 175, 176, 189, 201: 1 <= nums[i] <= 1000000000.
+    - OutOfBounds `count-all-possible-routes` cases 1, 11, 12, 18, 21, 25, 26, 29, 34, 36, 37, 38, 41, 45, 50, 53, 57, 62, 63, 64, 66, 68, 69, 71, 73, 75, 76, 79, 82, 83, 85, 86, 90, 95, 97, 102: 1 <= fuel <= 200.
+    - OutOfBounds `count-almost-equal-pairs-ii` cases 44, 45, 95, 108, 129: 1 <= nums[i] < 10000000.
+    - OutOfBounds `count-array-pairs-divisible-by-k` cases 93: 1 <= nums[i], k <= 100000.
+    - OutOfBounds `count-connected-components-in-lcm-graph` cases 31, 75, 82, 90, 94: 1 <= threshold <= 200000.
+    - OutOfBounds `count-non-decreasing-subarrays-after-k-operations` cases 12, 16, 20, 24, 45, 64, 87, 98, 116, 128: 1 <= k <= 1000000000.
+    - OutOfBounds `count-non-decreasing-subarrays-after-k-operations` cases 55, 85: 1 <= nums[i] <= 1000000000.
+    - OutOfBounds `count-number-of-balanced-permutations` cases 48, 72: 2 <= num.length <= 80.
+    - OutOfBounds `count-pairs-with-xor-in-a-range` cases 5, 6, 8, 9, 10, 21, 24, 25, 29, 39, 43, 49, 50, 55, 57, 58, 63, 64, 68, 70, 80, 82, 85, 86, 92: 1 <= nums[i] <= 20000.
+    - OutOfBounds `count-prefix-and-suffix-pairs-i` cases 2, 6, 7, 8, 35, 39, 40, 44, 48, 56, 57, 58, 59, 60, 61, 62, 64, 68, 70, 77, 78, 79, 83, 85, 88, 96, 97, 99, 101, 105, 106, 111, 112: 1 <= words[i].length <= 10.
+    - OutOfBounds `count-primes` cases 17, 22, 23: 0 <= n <= 5000000.
+    - OutOfBounds `count-subarrays-with-fixed-bounds` cases 7: 1 <= nums[i], minK, maxK <= 1000000.
+    - OutOfBounds `count-the-number-of-square-free-subsets` cases 3, 5, 8, 11, 19, 22, 27, 30, 31, 34, 35, 36, 40, 42, 44, 48, 50, 53, 55, 56, 58, 61, 63, 64, 66, 68, 69, 71, 72, 73, 76, 77, 80, 81, 83, 84, 88, 89, 90, 91, 92, 96, 99, 102, 103, 108: 1 <= nums[i] <= 30.
+    - OutOfBounds `create-maximum-number` cases 61, 65, 75, 96: 0 <= nums1[i], nums2[i] <= 9.
+    - OutOfBounds `cyclically-rotating-a-grid` cases 18, 25, 51, 53: 1 <= k <= 1000000000.
+    - OutOfBounds `daily-temperatures` cases 17, 20, 27, 28, 29, 32, 37, 38, 39, 43, 46, 48, 49, 55, 60, 63, 66, 68, 71, 74, 77, 78, 81, 82, 85, 88, 94, 97, 98, 99, 101, 103: 30 <= temperatures[i] <= 100.
+    - OutOfBounds `decode-string` cases 42, 107, 115, 131, 137: 1 <= s.length <= 30.
+    - OutOfBounds `delete-duplicate-folders-in-system` cases 17, 23, 25, 39, 48, 52, 60, 62: 1 <= paths[i][j].length <= 10.
+    - OutOfBounds `delete-greatest-value-in-each-row` cases 17, 46, 59, 60, 65, 76: 1 <= grid[i][j] <= 100.
+    - OutOfBounds `different-ways-to-add-parentheses` cases 34, 44, 80, 123, 175, 183, 197: 1 <= expression.length <= 20.
+    - OutOfBounds `distinct-echo-substrings` cases 1: 1 <= text.length <= 2000.
+    - OutOfBounds `distinct-prime-factors-of-product-of-array` cases 2, 28, 33, 35, 43, 47, 48, 50, 51, 52, 55, 58, 63, 64, 67, 73, 74, 81, 89, 90, 91, 92, 93, 96, 98, 99, 100, 104, 105, 112, 114, 115: 2 <= nums[i] <= 1000.
+    - OutOfBounds `distinct-subsequences` cases 4, 8, 16: 1 <= s.length, t.length <= 1000.
+    - OutOfBounds `divisor-game` cases 25: 1 <= n <= 1000.
+    - OutOfBounds `elimination-game` cases 61: 1 <= n <= 1000000000.
+    - OutOfBounds `evaluate-division` cases 50: 0 < values[i] <= 20.
+    - OutOfBounds `extra-characters-in-a-string` cases 69: 1 <= dictionary.length <= 50.
+    - OutOfBounds `fair-distribution-of-cookies` cases 15, 33: 1 <= cookies[i] <= 100000.
+    - OutOfBounds `fair-distribution-of-cookies` cases 39, 51, 63, 80, 97: 2 <= cookies.length <= 8.
+    - OutOfBounds `final-prices-with-a-special-discount-in-a-shop` cases 25, 52, 63, 67, 83, 97, 106: 1 <= prices[i] <= 1000.
+    - OutOfBounds `find-a-value-of-a-mysterious-function-closest-to-target` cases 28, 71, 91, 93: 1 <= arr[i] <= 1000000;0 <= target <= 10000000.
+    - OutOfBounds `find-a-value-of-a-mysterious-function-closest-to-target` cases 42, 46, 57, 60, 61, 82, 84, 85, 86: 1 <= arr[i] <= 1000000.
+    - OutOfBounds `find-all-possible-recipes-from-given-supplies` cases 9, 18, 22, 25, 26, 28, 29, 31, 32, 34, 37, 41, 42, 44, 45, 51, 53, 54, 55, 58, 59, 63, 68, 69, 76, 79, 81, 82, 85, 87, 91, 94, 95, 99, 103: 1 <= recipes[i].length, ingredients[i][j].length, supplies[k].length <= 10.
+    - OutOfBounds `find-beautiful-indices-in-the-given-array-i` cases 56, 98: 1 <= a.length, b.length <= 10.
+    - OutOfBounds `find-greatest-common-divisor-of-array` cases 21, 23, 28, 50, 51, 52, 55, 61, 70, 74, 81, 83, 89, 93, 104, 106, 111, 112: 1 <= nums[i] <= 1000.
+    - OutOfBounds `find-minimum-time-to-finish-all-jobs` cases 21: 1 <= jobs[i] <= 10000000.
+    - OutOfBounds `find-minimum-time-to-reach-last-room-i` cases 17: 0 <= moveTime[i][j] <= 1000000000.
+    - OutOfBounds `find-number-of-ways-to-reach-the-k-th-stair` cases 45: 0 <= k <= 1000000000.
+    - OutOfBounds `find-subarray-with-bitwise-or-closest-to-k` cases 108: 1 <= nums[i] <= 1000000000;1 <= k <= 1000000000.
+    - OutOfBounds `find-subarray-with-bitwise-or-closest-to-k` cases 14, 75, 79, 91, 98: 1 <= k <= 1000000000.
+    - OutOfBounds `find-subarray-with-bitwise-or-closest-to-k` cases 43, 70, 104: 1 <= nums[i] <= 1000000000.
+    - OutOfBounds `find-substring-with-given-hash-value` cases 0, 2, 13, 16, 17, 18, 19, 20, 22, 25, 26, 31, 32, 34, 36, 37, 38, 39, 40, 41, 46, 52, 53, 54, 56, 57, 59, 60, 62, 63, 65, 67, 68, 69, 70, 72, 73, 74, 76, 81, 86, 88, 89, 90, 91, 93, 94, 96: 1 <= power, modulo <= 1000000000.
+    - OutOfBounds `find-the-count-of-monotonic-pairs-i` cases 25, 45, 57, 74, 84, 91, 95, 98: 1 <= nums[i] <= 50.
+    - OutOfBounds `find-the-count-of-monotonic-pairs-ii` cases 24, 32, 47, 63, 70, 71: 1 <= nums[i] <= 1000.
+    - OutOfBounds `find-the-index-of-the-first-occurrence-in-a-string` cases 16, 23, 76, 104, 105: 1 <= haystack.length, needle.length <= 10000.
+    - OutOfBounds `find-the-k-th-character-in-string-game-ii` cases 14: 1 <= operations.length <= 100.
+    - OutOfBounds `find-the-k-th-character-in-string-game-ii` cases 96: 1 <= k <= 100000000000000.
+    - OutOfBounds `find-the-length-of-the-longest-common-prefix` cases 9, 16, 27, 30, 32, 35, 38, 43, 47, 63, 66, 67, 68, 73, 74, 76, 78, 80, 82, 90, 100, 102, 105, 110, 111, 116, 118, 120: 1 <= arr1[i], arr2[i] <= 100000000.
+    - OutOfBounds `find-the-number-of-subsequences-with-equal-gcd` cases 10, 19, 20, 22, 23, 26, 28, 35, 36, 39, 44, 46, 47, 53, 74, 87, 103, 104, 105: 1 <= nums[i] <= 200.
+    - OutOfBounds `find-the-number-of-ways-to-place-people-i` cases 37, 39, 79, 101: 0 <= points[i][0], points[i][1] <= 50.
+    - OutOfBounds `find-the-shortest-superstring` cases 20, 61, 87, 94: 1 <= words.length <= 12.
+    - OutOfBounds `find-the-sum-of-subsequence-powers` cases 8, 25, 31, 36, 40: -100000000 <= nums[i] <= 100000000.
+    - OutOfBounds `find-the-winning-player-in-coin-game` cases 77, 98: 1 <= x, y <= 100.
+    - OutOfBounds `find-triangular-sum-of-an-array` cases 15, 31, 63, 86: 0 <= nums[i] <= 9.
+    - OutOfBounds `first-unique-character-in-a-string` cases 10: 1 <= s.length <= 100000.
+    - OutOfBounds `four-divisors` cases 100: 1 <= nums[i] <= 100000.
+    - OutOfBounds `gcd-sort-of-an-array` cases 5, 8, 142, 153: 2 <= nums[i] <= 100000.
+    - OutOfBounds `greatest-common-divisor-of-strings` cases 74, 85, 158: 1 <= str1.length, str2.length <= 1000.
+    - OutOfBounds `greatest-common-divisor-traversal` cases 55, 65, 80, 89, 91: 1 <= nums[i] <= 100000.
+    - OutOfBounds `groups-of-strings` cases 21, 35, 39: 1 <= words[i].length <= 26.
+    - OutOfBounds `h-index` cases 38: 0 <= citations[i] <= 1000.
+    - OutOfBounds `height-checker` cases 51, 52, 78: 1 <= heights.length <= 100.
+    - OutOfBounds `height-checker` cases 81: 1 <= heights[i] <= 100.
+    - OutOfBounds `house-robber-iv` cases 46, 76: 1 <= nums[i] <= 1000000000.
+    - OutOfBounds `house-robber` cases 17, 21, 25, 48, 58, 94, 114: 0 <= nums[i] <= 400.
+    - OutOfBounds `how-many-numbers-are-smaller-than-the-current-number` cases 42, 75: 0 <= nums[i] <= 100.
+    - OutOfBounds `insert-into-a-binary-search-tree` cases 69: -100000000 <= val <= 100000000.
+    - OutOfBounds `ipo` cases 34, 62: 0 <= profits[i] <= 10000.
+    - OutOfBounds `jump-game-v` cases 11, 18, 41, 102: 1 <= arr[i] <= 100000.
+    - OutOfBounds `k-divisible-elements-subarrays` cases 8, 37, 40, 53, 63, 65, 77, 86, 103, 118, 119, 127, 133: 1 <= nums[i], p <= 200.
+    - OutOfBounds `kth-smallest-amount-with-single-denomination-combination` cases 0, 2, 3, 4, 6, 8, 12, 21, 26, 32, 35, 37, 38, 39, 43, 44, 46, 50, 51, 53, 54, 55, 57, 58, 59, 60, 64, 65, 66, 67, 68, 69, 72, 73, 75, 76, 78, 79, 82, 84, 85, 87, 89, 90, 93, 96, 97, 98, 104, 106, 107, 108: 1 <= coins[i] <= 25.
+    - OutOfBounds `largest-component-size-by-common-factor` cases 63, 80: 1 <= nums[i] <= 100000.
+    - OutOfBounds `largest-perimeter-triangle` cases 60, 69: 1 <= nums[i] <= 1000000.
+    - OutOfBounds `last-stone-weight-ii` cases 19, 26, 27, 32, 37, 38, 41, 42, 51, 52, 79, 90, 96: 1 <= stones[i] <= 100.
+    - OutOfBounds `last-stone-weight` cases 6, 35, 53, 55, 68, 69, 92, 97, 99, 101, 116, 117, 118: 1 <= stones.length <= 30.
+    - OutOfBounds `last-stone-weight` cases 62, 67, 70, 82, 108: 1 <= stones[i] <= 1000.
+    - OutOfBounds `least-operators-to-express-number` cases 21, 23, 32, 38, 69, 78, 83, 84, 85, 86, 89, 92, 100, 103, 107, 120, 121, 140, 150, 153, 159: 1 <= target <= 200000000.
+    - OutOfBounds `letter-combinations-of-a-phone-number` cases 8, 41, 68, 79: 1 <= digits.length <= 4.
+    - OutOfBounds `longest-binary-subsequence-less-than-or-equal-to-k` cases 0, 21, 26, 38, 39, 59, 66, 77, 85: 1 <= k <= 1000000000.
+    - OutOfBounds `longest-common-prefix-of-k-strings-after-removal` cases 167: 1 <= words[i].length <= 10000.
+    - OutOfBounds `longest-common-subsequence` cases 15, 17, 23, 97, 108: 1 <= text1.length, text2.length <= 1000.
+    - OutOfBounds `longest-common-suffix-queries` cases 22, 25, 58: 1 <= wordsContainer[i].length <= 5000;1 <= wordsQuery[i].length <= 5000.
+    - OutOfBounds `longest-common-suffix-queries` cases 48: 1 <= wordsQuery[i].length <= 5000.
+    - OutOfBounds `longest-consecutive-sequence` cases 33, 34, 53, 55, 56, 74, 82, 102, 107, 108, 111, 124: -1000000000 <= nums[i] <= 1000000000.
+    - OutOfBounds `longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit` cases 21, 25, 63, 70, 97, 156: 1 <= nums[i] <= 1000000000.
+    - OutOfBounds `longest-increasing-subsequence-ii` cases 67, 69, 84, 90: 1 <= nums[i], k <= 100000.
+    - OutOfBounds `longest-increasing-subsequence` cases 33: -10000 <= nums[i] <= 10000.
+    - OutOfBounds `longest-nice-substring` cases 8, 30, 37, 44, 45, 46, 47, 53, 64, 65, 66, 70, 73, 76, 77, 78, 80, 81, 83, 94, 96, 112, 115, 118, 120, 121, 130, 131, 143, 151: 1 <= s.length <= 100.
+    - OutOfBounds `longest-repeating-character-replacement` cases 3: 1 <= s.length <= 100000.
+    - OutOfBounds `longest-substring-with-at-least-k-repeating-characters` cases 3: 1 <= s.length <= 10000.
+    - OutOfBounds `longest-word-in-dictionary` cases 65, 114: 1 <= words[i].length <= 30.
+    - OutOfBounds `make-array-elements-equal-to-zero` cases 105: 0 <= nums[i] <= 100.
+    - OutOfBounds `make-array-empty` cases 96, 104: -1000000000 <= nums[i] <= 1000000000.
+    - OutOfBounds `make-lexicographically-smallest-array-by-swapping-elements` cases 0, 10, 48: 1 <= limit <= 1000000000.
+    - OutOfBounds `make-lexicographically-smallest-array-by-swapping-elements` cases 42, 115, 126: 1 <= nums[i] <= 1000000000.
+    - OutOfBounds `matchsticks-to-square` cases 26, 30, 73, 74: 1 <= matchsticks.length <= 15.
+    - OutOfBounds `max-chunks-to-make-sorted-ii` cases 129: 0 <= arr[i] <= 100000000.
+    - OutOfBounds `max-sum-of-rectangle-no-larger-than-k` cases 24, 73, 87, 166, 187: -100 <= matrix[i][j] <= 100.
+    - OutOfBounds `max-value-of-equation` cases 42: 0 <= k <= 200000000.
+    - OutOfBounds `maximum-and-minimum-sums-of-at-most-size-k-subsequences` cases 86, 92: 0 <= nums[i] <= 1000000000.
+    - OutOfBounds `maximum-and-sum-of-array` cases 16, 22, 72, 83: 1 <= numSlots <= 9.
+    - OutOfBounds `maximum-and-sum-of-array` cases 39, 42, 64, 71, 73, 74, 75, 79: 1 <= nums[i] <= 15.
+    - OutOfBounds `maximum-and-sum-of-array` cases 85: 1 <= numSlots <= 9;1 <= nums[i] <= 15.
+    - OutOfBounds `maximum-area-rectangle-with-point-constraints-i` cases 21, 22, 23, 24, 25, 28, 29, 32, 33, 34, 35, 37, 41, 42, 43, 44, 45, 48, 50, 53, 54, 56, 57, 58, 59, 60, 64, 65, 66, 67, 68, 69, 70, 75, 78, 79, 80, 82, 83, 84, 85, 86, 87, 89: 1 <= points.length <= 10.
+    - OutOfBounds `maximum-area-rectangle-with-point-constraints-ii` cases 22, 29, 98: 0 <= xCoord[i], yCoord[i] <= 80000000.
+    - OutOfBounds `maximum-balanced-subsequence-sum` cases 53: -1000000000 <= nums[i] <= 1000000000.
+    - OutOfBounds `maximum-binary-tree` cases 44, 58, 68, 74, 117: 0 <= nums[i] <= 1000.
+    - OutOfBounds `maximum-gap` cases 41, 57, 94, 106: 0 <= nums[i] <= 1000000000.
+    - OutOfBounds `maximum-ice-cream-bars` cases 23, 27: 1 <= costs[i] <= 100000.
+    - OutOfBounds `maximum-length-of-repeated-subarray` cases 99, 104: 0 <= nums1[i], nums2[i] <= 100.
+    - OutOfBounds `maximum-nesting-depth-of-the-parentheses` cases 6, 21, 51, 67, 76, 80, 81, 93, 96, 104, 105: 1 <= s.length <= 100.
+    - OutOfBounds `maximum-number-of-coins-you-can-get` cases 38, 56, 73, 79: 1 <= piles[i] <= 10000.
+    - OutOfBounds `maximum-number-of-darts-inside-of-a-circular-dartboard` cases 1, 43, 89, 108: 1 <= r <= 5000.
+    - OutOfBounds `maximum-number-of-fish-in-a-grid` cases 46, 55, 57, 63, 77, 82, 97: 0 <= grid[i][j] <= 10.
+    - OutOfBounds `maximum-number-of-moves-to-kill-all-pawns` cases 86: 1 <= positions.length <= 15.
+    - OutOfBounds `maximum-number-of-operations-with-the-same-score-ii` cases 50, 95: 1 <= nums[i] <= 1000.
+    - OutOfBounds `maximum-number-of-points-from-grid-queries` cases 20, 49, 51, 86, 87, 88: 1 <= grid[i][j], queries[i] <= 1000000.
+    - OutOfBounds `maximum-number-of-robots-within-budget` cases 0: 1 <= chargeTimes[i], runningCosts[i] <= 100000.
+    - OutOfBounds `maximum-number-of-visible-points` cases 12, 15, 22, 23, 98, 99: 0 <= angle < 360.
+    - OutOfBounds `maximum-points-after-collecting-coins-from-all-nodes` cases 31, 35, 60: 0 <= coins[i] <= 10000.
+    - OutOfBounds `maximum-prime-difference` cases 17, 34, 35, 36, 39, 42, 43, 45, 46, 47, 48, 49, 51: 1 <= nums[i] <= 100.
+    - OutOfBounds `maximum-product-difference-between-two-pairs` cases 5, 91: 1 <= nums[i] <= 10000.
+    - OutOfBounds `maximum-product-of-the-length-of-two-palindromic-subsequences` cases 18, 29, 39, 40, 44, 46, 49, 53, 54, 55, 56, 60, 61, 63, 64, 65, 72, 76, 79, 81: 2 <= s.length <= 12.
+    - OutOfBounds `maximum-product-subarray` cases 3, 38, 65, 77, 81, 85, 87: -10 <= nums[i] <= 10.
+    - OutOfBounds `maximum-score-words-formed-by-letters` cases 4: 1 <= words[i].length <= 15;0 <= score[i] <= 10.
+    - OutOfBounds `maximum-score-words-formed-by-letters` cases 54: 1 <= words[i].length <= 15.
+    - OutOfBounds `maximum-score-words-formed-by-letters` cases 62: 1 <= words.length <= 14;0 <= score[i] <= 10.
+    - OutOfBounds `maximum-score-words-formed-by-letters` cases 9, 11, 14, 17, 20, 24, 33, 45, 46, 51, 60, 68, 71, 74: 0 <= score[i] <= 10.
+    - OutOfBounds `maximum-segment-sum-after-removals` cases 25, 87: 1 <= nums[i] <= 1000000000.
+    - OutOfBounds `maximum-strong-pair-xor-i` cases 105: 1 <= nums.length <= 50.
+    - OutOfBounds `maximum-strong-pair-xor-i` cases 17, 21, 28, 29, 30, 31, 32, 33, 35, 38, 42, 46, 47, 48, 49, 51, 52, 54, 55, 56, 59, 65, 66, 67, 69, 71, 72, 77, 79, 80, 81, 83, 84, 86, 87, 88, 90, 92, 94, 95, 97, 99, 100, 102, 104, 107, 108, 110, 111, 114, 115, 117, 118, 120, 121, 124: 1 <= nums[i] <= 100.
+    - OutOfBounds `maximum-strong-pair-xor-ii` cases 6, 24, 48, 50, 58, 72, 80, 84, 87, 96, 103, 106, 115, 127, 132: 1 <= nums[i] <= 1048575.
+    - OutOfBounds `maximum-sum-of-subsequence-with-non-adjacent-elements` cases 75, 80: -100000 <= nums[i] <= 100000.
+    - OutOfBounds `maximum-total-beauty-of-the-gardens` cases 10, 77: 1 <= newFlowers <= 10000000000.
+    - OutOfBounds `maximum-total-beauty-of-the-gardens` cases 22, 28, 29, 95, 99: 1 <= flowers[i], target <= 100000.
+    - OutOfBounds `maximum-width-ramp` cases 37: 0 <= nums[i] <= 50000.
+    - OutOfBounds `maximum-xor-with-an-element-from-array` cases 17, 22, 44: 0 <= nums[j], xi, mi <= 1000000000.
+    - OutOfBounds `median-of-two-sorted-arrays` cases 23, 24, 46, 73: -1000000 <= nums1[i], nums2[i] <= 1000000.
+    - OutOfBounds `min-cost-climbing-stairs` cases 45, 61, 69, 73, 98: 0 <= cost[i] <= 999.
+    - OutOfBounds `minimize-deviation-in-array` cases 29, 30, 59, 89, 101: 1 <= nums[i] <= 1000000000.
+    - OutOfBounds `minimize-manhattan-distances` cases 8, 53, 65: 1 <= points[i][0], points[i][1] <= 100000000.
+    - OutOfBounds `minimize-the-maximum-of-two-arrays` cases 17, 44, 63, 77, 95, 96: 2 <= divisor1, divisor2 <= 100000.
+    - OutOfBounds `minimum-absolute-difference-between-elements-with-constraint` cases 45, 49, 60, 68, 76, 124, 137, 155, 178: 1 <= nums[i] <= 1000000000.
+    - OutOfBounds `minimum-absolute-sum-difference` cases 48, 67, 85: 1 <= nums1[i], nums2[i] <= 100000.
+    - OutOfBounds `minimum-add-to-make-parentheses-valid` cases 7: 1 <= s.length <= 1000.
+    - OutOfBounds `minimum-cost-to-convert-string-i` cases 76, 79: 1 <= cost[i] <= 1000000.
+    - OutOfBounds `minimum-cost-to-convert-string-ii` cases 56: 1 <= cost[i] <= 1000000.
+    - OutOfBounds `minimum-cost-to-divide-array-into-subarrays` cases 61, 76: 1 <= nums[i], cost[i] <= 1000.
+    - OutOfBounds `minimum-cost-tree-from-leaf-values` cases 11, 29, 31, 42, 45, 47, 50, 52, 68, 70, 73, 87, 95, 97, 102, 103: 1 <= arr[i] <= 15.
+    - OutOfBounds `minimum-genetic-mutation` cases 9, 11, 12, 25, 26, 28, 36, 37, 38, 41, 44, 46, 49, 53, 55, 57, 61, 63, 65, 68, 72, 75, 78: 0 <= bank.length <= 10.
+    - OutOfBounds `minimum-increments-for-target-multiples-in-an-array` cases 69, 142: 1 <= target.length <= 4.
+    - OutOfBounds `minimum-interval-to-include-each-query` cases 48: 1 <= queries[j] <= 10000000.
+    - OutOfBounds `minimum-moves-to-capture-the-queen` cases 24: 1 <= a, b, c, d, e, f <= 8.
+    - OutOfBounds `minimum-number-of-coins-for-fruits` cases 23, 26, 29, 30, 38, 75, 84, 86, 117: 1 <= prices[i] <= 100000.
+    - OutOfBounds `minimum-number-of-days-to-eat-n-oranges` cases 23: 1 <= n <= 2000000000.
+    - OutOfBounds `minimum-number-of-increments-on-subarrays-to-form-a-target-array` cases 33, 48, 53, 64, 80: 1 <= target[i] <= 100000.
+    - OutOfBounds `minimum-number-of-moves-to-seat-everyone` cases 51, 56, 61, 72, 82: 1 <= seats[i], students[j] <= 100.
+    - OutOfBounds `minimum-number-of-work-sessions-to-finish-the-tasks` cases 8, 12, 13, 18, 22, 28, 37, 38, 42, 44, 46, 52, 79, 84, 96, 97, 109, 115: 1 <= tasks[i] <= 10.
+    - OutOfBounds `minimum-one-bit-operations-to-make-integers-zero` cases 23, 43, 46: 0 <= n <= 1000000000.
+    - OutOfBounds `minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits` cases 9, 45: 1 <= k <= 1000000000.
+    - OutOfBounds `minimum-score-triangulation-of-polygon` cases 31, 36, 42, 49, 52, 55, 56, 62, 73, 75, 80, 86, 109: 1 <= values[i] <= 100.
+    - OutOfBounds `minimum-size-subarray-sum` cases 55: 1 <= nums[i] <= 10000.
+    - OutOfBounds `minimum-sum-of-values-by-dividing-array` cases 169: 1 <= nums[i] < 100000;0 <= andValues[j] < 100000.
+    - OutOfBounds `minimum-sum-of-values-by-dividing-array` cases 51, 57, 59, 72, 80, 81, 85, 89, 92, 106, 118, 120, 122, 125, 136, 150, 154, 157, 159: 1 <= nums[i] < 100000.
+    - OutOfBounds `minimum-time-to-break-locks-i` cases 22, 27, 62, 63, 88: 1 <= k <= 10.
+    - OutOfBounds `minimum-time-to-break-locks-i` cases 7, 38, 117, 149: 1 <= strength[i] <= 1000000.
+    - OutOfBounds `minimum-time-to-visit-a-cell-in-a-grid` cases 98: 0 <= grid[i][j] <= 100000.
+    - OutOfBounds `minimum-xor-sum-of-two-arrays` cases 31, 76: 0 <= nums1[i], nums2[i] <= 10000000.
+    - OutOfBounds `most-frequent-prime` cases 11, 13, 14, 20, 24, 25, 26, 29, 33, 35, 41, 43, 47, 54, 63, 66, 67, 72, 76, 78, 80: 1 <= mat[i][j] <= 9.
+    - OutOfBounds `n-repeated-element-in-size-2n-array` cases 24, 27, 46: 0 <= nums[i] <= 10000.
+    - OutOfBounds `nth-magical-number` cases 7, 13, 18, 26, 33, 37, 42, 47, 52, 54, 56, 70, 74, 77, 78, 80, 81, 84, 85, 87, 88, 96, 100: 2 <= a, b <= 40000.
+    - OutOfBounds `number-of-1-bits` cases 0: 1 <= n <= 2147483647.
+    - OutOfBounds `number-of-beautiful-integers-in-the-range` cases 58, 83: 0 < k <= 20.
+    - OutOfBounds `number-of-common-factors` cases 30, 43, 54, 58, 75, 76, 78, 92: 1 <= a, b <= 1000.
+    - OutOfBounds `number-of-different-subsequences-gcds` cases 8, 25, 94: 1 <= nums[i] <= 200000.
+    - OutOfBounds `number-of-digit-one` cases 41, 55, 58, 72: 0 <= n <= 1000000000.
+    - OutOfBounds `number-of-distinct-roll-sequences` cases 11: 1 <= n <= 10000.
+    - OutOfBounds `number-of-flowers-in-full-bloom` cases 44, 65: 1 <= people[i] <= 1000000000.
+    - OutOfBounds `number-of-increasing-paths-in-a-grid` cases 21, 23, 25, 35, 58, 70, 71: 1 <= grid[i][j] <= 100000.
+    - OutOfBounds `number-of-matching-subsequences` cases 37: 1 <= words[i].length <= 50.
+    - OutOfBounds `number-of-pairs-satisfying-inequality` cases 8, 18, 25, 26, 43, 70, 80, 101: -10000 <= diff <= 10000.
+    - OutOfBounds `number-of-subarrays-that-match-a-pattern-i` cases 12, 77, 85: 1 <= nums[i] <= 1000000000.
+    - OutOfBounds `number-of-subarrays-with-and-value-of-k` cases 44, 92: 0 <= nums[i], k <= 1000000000.
+    - OutOfBounds `number-of-valid-words-for-each-puzzle` cases 1, 4, 5, 6, 7, 8, 9, 10, 12, 14, 18, 20, 26, 28, 29, 30, 32, 34, 43, 46, 50, 52, 53, 57, 58, 60, 61, 63, 65, 67: 4 <= words[i].length <= 50.
+    - OutOfBounds `number-of-ways-to-paint-n-3-grid` cases 21: 1 <= n <= 5000.
+    - OutOfBounds `number-of-ways-to-reach-a-position-after-exactly-k-steps` cases 1, 2, 6, 16, 26, 28, 31, 37, 43, 46, 51, 60, 67, 71, 73, 84, 89, 90: 1 <= startPos, endPos, k <= 1000.
+    - OutOfBounds `number-of-ways-to-wear-different-hats-to-each-other` cases 1, 4, 72: 1 <= hats[i][j] <= 40.
+    - OutOfBounds `odd-even-jump` cases 22, 143, 152, 163, 173, 189: 0 <= arr[i] < 100000.
+    - OutOfBounds `open-the-lock` cases 0, 18: 1 <= deadends.length <= 500.
+    - OutOfBounds `palindrome-partitioning` cases 9, 32, 42, 50, 51, 65, 78, 85, 93, 94, 110, 114, 118, 124, 129, 132, 135, 139, 142: 1 <= s.length <= 16.
+    - OutOfBounds `palindromic-substrings` cases 8: 1 <= s.length <= 1000.
+    - OutOfBounds `partition-array-into-two-arrays-to-minimize-sum-difference` cases 41, 88: -10000000 <= nums[i] <= 10000000.
+    - OutOfBounds `partition-equal-subset-sum` cases 12, 14, 15, 16, 19, 20, 32, 36, 42, 47, 50, 56, 63, 64, 65, 73, 75, 79, 84, 85: 1 <= nums[i] <= 100.
+    - OutOfBounds `partition-to-k-equal-sum-subsets` cases 18: 1 <= nums[i] <= 10000.
+    - OutOfBounds `path-with-minimum-effort` cases 46: 1 <= heights[i][j] <= 1000000.
+    - OutOfBounds `peak-index-in-a-mountain-array` cases 30, 49, 75, 79, 82: 0 <= arr[i] <= 1000000.
+    - OutOfBounds `permutations-ii` cases 73: -10 <= nums[i] <= 10.
+    - OutOfBounds `permutations-iv` cases 46, 87: 1 <= k <= 1000000000000000.
+    - OutOfBounds `permutations` cases 1, 6, 13, 14, 17, 25, 26, 31, 34, 39, 40, 41, 50, 51, 61: -10 <= nums[i] <= 10.
+    - OutOfBounds `poor-pigs` cases 13, 21, 24, 39, 45, 70, 85, 97: 1 <= buckets <= 1000.
+    - OutOfBounds `prime-palindrome` cases 10, 19, 24, 42, 43, 47, 53: 1 <= n <= 100000000.
+    - OutOfBounds `prison-cells-after-n-days` cases 31, 64: 1 <= n <= 1000000000.
+    - OutOfBounds `product-of-array-except-self` cases 20, 23, 30, 35, 57, 59, 73: -30 <= nums[i] <= 30.
+    - OutOfBounds `properties-graph` cases 37: 1 <= properties[i][j] <= 100.
+    - OutOfBounds `race-car` cases 9, 13, 17, 35, 37: 1 <= target <= 10000.
+    - OutOfBounds `rectangle-overlap` cases 93, 109: -1000000000 <= rec1[i], rec2[i] <= 1000000000.
+    - OutOfBounds `regular-expression-matching` cases 19, 64, 89, 92, 110, 131: 1 <= p.length <= 20.
+    - OutOfBounds `relative-sort-array` cases 52, 99: 0 <= arr1[i], arr2[i] <= 1000.
+    - OutOfBounds `remove-linked-list-elements` cases 35: 0 <= val <= 50.
+    - OutOfBounds `remove-outermost-parentheses` cases 6: 1 <= s.length <= 100000.
+    - OutOfBounds `remove-sub-folders-from-the-filesystem` cases 19, 57: 2 <= folder[i].length <= 100.
+    - OutOfBounds `repeated-string-match` cases 132: 1 <= a.length, b.length <= 10000.
+    - OutOfBounds `replace-non-coprime-numbers-in-array` cases 125: 1 <= nums[i] <= 100000.
+    - OutOfBounds `reveal-cards-in-increasing-order` cases 17, 55, 73: 1 <= deck[i] <= 1000000.
+    - OutOfBounds `rotate-image` cases 20: -1000 <= matrix[i][j] <= 1000.
+    - OutOfBounds `rotate-list` cases 64: 0 <= k <= 2000000000.
+    - OutOfBounds `search-a-2d-matrix-ii` cases 14: -1000000000 <= matrix[i][j] <= 1000000000;-1000000000 <= target <= 1000000000.
+    - OutOfBounds `search-a-2d-matrix` cases 137: -10000 <= matrix[i][j], target <= 10000.
+    - OutOfBounds `search-in-a-binary-search-tree` cases 58: 1 <= val <= 10000000.
+    - OutOfBounds `search-insert-position` cases 40, 101, 111: -10000 <= nums[i] <= 10000;-10000 <= target <= 10000.
+    - OutOfBounds `search-insert-position` cases 55: -10000 <= target <= 10000.
+    - OutOfBounds `select-cells-in-grid-with-maximum-score` cases 30, 41, 44, 72, 92: 1 <= grid[i][j] <= 100.
+    - OutOfBounds `shift-2d-grid` cases 23, 28, 53, 62: -1000 <= grid[i][j] <= 1000.
+    - OutOfBounds `shopping-offers` cases 2, 25, 32, 43, 45, 48, 49, 56, 58, 59, 61, 71, 77, 89: 0 <= price[i], needs[i] <= 10.
+    - OutOfBounds `shopping-offers` cases 20, 22, 33, 39, 50, 54, 65, 69, 73, 75, 79, 82, 91: 0 <= price[i], needs[i] <= 10;0 <= special[i][j] <= 50.
+    - OutOfBounds `shopping-offers` cases 34, 60, 67, 68, 87, 90: 0 <= special[i][j] <= 50.
+    - OutOfBounds `short-encoding-of-words` cases 1, 7, 8, 27, 33, 34, 36, 37, 39, 42, 44, 45, 46, 52, 56, 57, 63, 64, 69, 71, 72, 81, 83, 84, 85, 86, 87, 89, 91, 97, 98, 101, 102, 111, 112, 114: 1 <= words[i].length <= 7.
+    - OutOfBounds `shortest-matching-substring` cases 22: 1 <= s.length <= 100000.
+    - OutOfBounds `shortest-subarray-with-sum-at-least-k` cases 28, 51: 1 <= k <= 1000000000.
+    - OutOfBounds `shortest-subarray-with-sum-at-least-k` cases 44: -100000 <= nums[i] <= 100000.
+    - OutOfBounds `single-number` cases 7, 10, 12, 13, 27, 28, 32, 42, 45, 48, 60, 70, 71, 72, 74, 77, 80, 83, 90, 91, 102, 104, 106: -30000 <= nums[i] <= 30000.
+    - OutOfBounds `smallest-integer-divisible-by-k` cases 36, 39, 40, 44, 45, 46, 47, 50, 58, 60, 61, 64, 66, 68, 73, 74, 80, 81, 86, 89: 1 <= k <= 100000.
+    - OutOfBounds `smallest-sufficient-team` cases 26, 31, 39, 41, 47, 58, 70, 75: 1 <= req_skills[i].length <= 16;1 <= people[i][j].length <= 16.
+    - OutOfBounds `sort-characters-by-frequency` cases 11: 1 <= s.length <= 500000.
+    - OutOfBounds `sorted-gcd-pair-queries` cases 29, 36: 1 <= nums[i] <= 50000.
+    - OutOfBounds `soup-servings` cases 7, 16, 37: 0 <= n <= 1000000000.
+    - OutOfBounds `special-permutations` cases 47, 50, 60, 65, 86, 95, 96, 97, 99: 2 <= nums.length <= 14.
+    - OutOfBounds `spiral-matrix` cases 49: -100 <= matrix[i][j] <= 100.
+    - OutOfBounds `split-array-with-same-average` cases 28, 58: 0 <= nums[i] <= 10000.
+    - OutOfBounds `split-array-with-same-average` cases 29, 31: 1 <= nums.length <= 30.
+    - OutOfBounds `split-array-with-same-average` cases 73: 1 <= nums.length <= 30;0 <= nums[i] <= 10000.
+    - OutOfBounds `split-the-array-to-make-coprime-products` cases 36, 79, 116: 1 <= nums[i] <= 1000000.
+    - OutOfBounds `steps-to-make-array-non-decreasing` cases 39, 79, 81, 118: 1 <= nums[i] <= 1000000000.
+    - OutOfBounds `stickers-to-spell-word` cases 20, 24, 27, 29, 38, 42, 44, 46, 48, 53, 55, 60, 61, 65, 72, 73, 75, 76, 77, 78, 81, 86, 90, 91, 95, 98, 99, 100, 103, 106, 113, 114, 117, 123, 125, 129, 132, 135, 139, 140, 141, 143, 144, 146, 147: 1 <= target.length <= 15.
+    - OutOfBounds `stickers-to-spell-word` cases 21, 25, 37, 67, 111, 124: 1 <= stickers[i].length <= 10;1 <= target.length <= 15.
+    - OutOfBounds `stone-game-ii` cases 39: 1 <= piles[i] <= 10000.
+    - OutOfBounds `stone-game-iii` cases 27, 96: -1000 <= stoneValue[i] <= 1000.
+    - OutOfBounds `stone-game-ix` cases 26, 27, 31, 68: 1 <= stones[i] <= 10000.
+    - OutOfBounds `stone-game-v` cases 18, 30: 1 <= stoneValue[i] <= 1000000.
+    - OutOfBounds `stone-game-vi` cases 35, 71, 102: 1 <= aliceValues[i], bobValues[i] <= 100.
+    - OutOfBounds `stone-game-vii` cases 36, 37, 39, 49, 55, 58, 60, 61, 75, 77, 90, 92, 103: 1 <= stones[i] <= 1000.
+    - OutOfBounds `stone-game-viii` cases 52, 57, 63, 71: -10000 <= stones[i] <= 10000.
+    - OutOfBounds `stone-game` cases 12, 47, 61, 62, 65, 75, 76, 78, 89, 97, 105, 106, 110: 1 <= piles[i] <= 500.
+    - OutOfBounds `string-matching-in-an-array` cases 38, 64, 90, 94: 1 <= words[i].length <= 30.
+    - OutOfBounds `string-transformation` cases 17, 23, 26, 43, 44, 45, 67, 71, 73, 82: 1 <= k <= 1000000000000000.
+    - OutOfBounds `subarray-product-less-than-k` cases 25, 33, 62, 83, 86, 110: 0 <= k <= 1000000.
+    - OutOfBounds `subarray-product-less-than-k` cases 85: 1 <= nums[i] <= 1000.
+    - OutOfBounds `subarray-sum-equals-k` cases 25, 27: -1000 <= nums[i] <= 1000.
+    - OutOfBounds `subarray-with-elements-greater-than-varying-threshold` cases 25: 1 <= nums[i], threshold <= 1000000000.
+    - OutOfBounds `subarrays-distinct-element-sum-of-squares-i` cases 100: 1 <= nums[i] <= 100.
+    - OutOfBounds `subsets-ii` cases 51, 68, 70, 93, 95: 1 <= nums.length <= 10.
+    - OutOfBounds `subsets` cases 12, 16, 31, 33, 34, 35, 36, 37, 40, 43, 44, 45, 49, 50, 64, 66, 67, 74, 75, 77, 80, 82, 83, 86, 90, 91, 92: -10 <= nums[i] <= 10.
+    - OutOfBounds `sum-of-all-subset-xor-totals` cases 1, 13, 14, 19, 25, 26, 27, 28, 29, 31, 32, 34, 35, 37, 38, 39, 41, 42, 44, 45, 47, 48, 49, 50, 51, 52, 53, 54, 55, 57, 60, 61, 63, 64, 65, 67, 68, 69, 70, 71, 73, 74, 75, 76, 77, 78, 80, 83, 84, 85, 86, 87, 88, 89, 92, 93, 95, 98: 1 <= nums[i] <= 20.
+    - OutOfBounds `sum-of-all-subset-xor-totals` cases 30, 43: 1 <= nums.length <= 12.
+    - OutOfBounds `sum-of-all-subset-xor-totals` cases 46: 1 <= nums.length <= 12;1 <= nums[i] <= 20.
+    - OutOfBounds `sum-of-subarray-minimums` cases 1, 19, 46, 47, 62, 70, 74, 90: 1 <= arr[i] <= 30000.
+    - OutOfBounds `sum-of-total-strength-of-wizards` cases 59: 1 <= strength[i] <= 1000000000.
+    - OutOfBounds `sum-of-two-integers` cases 19, 26, 43, 78: -1000 <= a, b <= 1000.
+    - OutOfBounds `surface-area-of-3d-shapes` cases 67: 0 <= grid[i][j] <= 50.
+    - OutOfBounds `tallest-billboard` cases 23, 38, 44, 63, 90: 1 <= rods.length <= 20.
+    - OutOfBounds `tallest-billboard` cases 26: 1 <= rods.length <= 20;1 <= rods[i] <= 1000.
+    - OutOfBounds `tallest-billboard` cases 8, 22, 30, 34, 41, 43, 45, 54, 57, 62, 65, 67, 70, 71, 85: 1 <= rods[i] <= 1000.
+    - OutOfBounds `target-sum` cases 17, 19, 34, 53, 63, 70, 72: -1000 <= target <= 1000.
+    - OutOfBounds `the-number-of-beautiful-subsets` cases 32, 33, 48, 50, 54, 63, 64, 67: 1 <= nums[i], k <= 1000.
+    - OutOfBounds `the-number-of-good-subsets` cases 21, 23, 25, 28, 39, 41, 50, 51, 62, 63, 68, 75, 84, 86, 88, 93, 95: 1 <= nums[i] <= 30.
+    - OutOfBounds `the-score-of-students-solving-math-expression` cases 36: 3 <= s.length <= 31.
+    - OutOfBounds `the-score-of-students-solving-math-expression` cases 39, 78, 85: 0 <= answers[i] <= 1000.
+    - OutOfBounds `three-divisors` cases 42, 43, 44, 45, 46, 47, 49, 52, 53, 54, 57, 59, 60, 61, 62, 65, 67, 69, 71, 72, 75, 77, 78, 80, 82, 83, 86, 87, 90, 91, 92, 93, 94, 97, 98, 99, 100, 102, 104, 105, 106, 107, 108, 109, 110, 111, 114, 115, 116, 117, 121, 122, 123, 124, 125, 126, 127, 128, 129, 131, 132, 133, 134, 135, 139, 142: 1 <= n <= 10000.
+    - OutOfBounds `top-k-frequent-words` cases 22, 47: 1 <= words[i].length <= 10.
+    - OutOfBounds `two-sum-ii-input-array-is-sorted` cases 17, 38: -1000 <= numbers[i] <= 1000.
+    - OutOfBounds `two-sum-ii-input-array-is-sorted` cases 32, 33, 35, 55, 60, 66: -1000 <= target <= 1000.
+    - OutOfBounds `two-sum` cases 16, 65: -1000000000 <= nums[i] <= 1000000000.
+    - OutOfBounds `two-sum` cases 2, 43, 53, 56, 59, 68: -1000000000 <= target <= 1000000000.
+    - OutOfBounds `type-of-triangle` cases 24: 1 <= nums[i] <= 100.
+    - OutOfBounds `ugly-number-iii` cases 47, 81: 1 <= n, a, b, c <= 1000000000.
+    - OutOfBounds `unique-3-digit-even-numbers` cases 30, 31, 33, 36, 40, 42, 45, 52, 54, 55, 58, 60, 62, 63, 65, 66, 75, 84, 90, 96, 101, 107, 108, 113, 120, 121, 123: 3 <= digits.length <= 10.
+    - OutOfBounds `valid-anagram` cases 17, 36, 96: 1 <= s.length, t.length <= 50000.
+    - OutOfBounds `valid-parentheses` cases 7: 1 <= s.length <= 10000.
+    - OutOfBounds `vowels-game-in-a-string` cases 11: 1 <= s.length <= 100000.
+    - OutOfBounds `vowels-of-all-substrings` cases 17: 1 <= word.length <= 100000.
+    - OutOfBounds `water-and-jug-problem` cases 22, 48, 101, 117, 121, 154, 159: 1 <= x, y, target <= 1000.
+    - OutOfBounds `wiggle-sort-ii` cases 42, 59, 105, 110: 0 <= nums[i] <= 5000.
+    - OutOfBounds `word-break-ii` cases 12, 18, 25, 27, 43, 49, 50, 58, 66: 1 <= wordDict[i].length <= 10.
+    - OutOfBounds `word-break-ii` cases 26, 28, 33, 37, 38, 40, 48, 69, 70: 1 <= s.length <= 20;1 <= wordDict[i].length <= 10.
+    - OutOfBounds `word-break-ii` cases 9, 16, 20, 22, 31, 34, 35, 42, 51, 55, 57, 63: 1 <= s.length <= 20.
+    - OutOfBounds `word-break` cases 32, 73: 1 <= wordDict[i].length <= 20.
+    - OutOfBounds `word-search-ii` cases 16, 17, 24, 30, 46, 47, 50, 74, 77, 80: 1 <= words[i].length <= 10.
+    - OutOfBounds `zigzag-grid-traversal-with-skip` cases 16, 23, 44, 63: 1 <= grid[i][j] <= 2500.
+    - OutOfBounds `zuma-game` cases 227: 1 <= hand.length <= 5.
+
+    Findings the split rests on:
+    - All 301 OutOfBounds, 16 AnswerNotOfDeclaredType and 5 NoAnswer questions are enrolled.
+      NotOfDeclaredType's 78 include `minimum-distance-between-bst-nodes`, which has no solution
+      file, so no promise can be attached for it.
+    - An OutOfBounds, AnswerNotOfDeclaredType or NoAnswer case's inputs read into the question's
+      declared types, so a typed `IsKeptBy` can see them. A NotOfDeclaredType case's inputs cannot:
+      `NotationReader.Read` throws on `num = 1010101010101010101` for an `int` (add-digits' 38
+      cases), on `1.5` in an integer array or tree, and on `-1` in a `string[]`. The prescribed
+      promise takes the strategy's parameter types, so no such case can reach one; the reason stays
+      a drop unless the owner widens the mechanism (owner queue).
+    - LC 2246's 37 length-breaking cases are not dropped today — only its one tree-breaking case is,
+      which the existing promise already excludes — so its length half is a promise change, not a
+      re-import.
 
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
@@ -4915,6 +5414,23 @@ recommendation. The loop works on other items meanwhile.
   once. Recommendation: (b) — it states the constraint once where it is already parsed, keeps the
   cases visible, and matches the owner's composability ruling for D35; otherwise (a) proceeds in
   batches of sixty questions and P2.8a takes five passes.
+- **P2.8b's `NotOfDeclaredType` cases cannot be carried by a typed promise — drop them, or widen
+  the promise mechanism?** What: 309 dataset cases across 78 questions whose input is not of the
+  parameter's declared type — integers past Int32 (add-digits' 38 cases among them), fractional
+  values in integer arrays and trees, a negative entry in a `string[]`. `NotationReader.Read`
+  throws on every one, and a promise's `IsKeptBy` takes the strategy's parameter types, so a value
+  with no such typed representation reaches neither a strategy nor a promise; one of the 78,
+  `minimum-distance-between-bst-nodes`, also has no solution file to carry an attribute. Why:
+  P2.8's Why names NotOfDeclaredType among the reasons to keep, but its own keep-only clause keeps
+  a drop where the case cannot be expressed at all, and with the prescribed mechanism this is that
+  case. Options: (a) keep dropping NotOfDeclaredType and let the reason's comment state that the
+  case has no value in the question's declared types (recommended — such a case can test no
+  strategy, and a promise it can never reach would only restate that); (b) add a notation-level
+  promise whose predicate takes the raw input strings and is evaluated before the harness reads
+  them — outside P2.8's territory, it makes the cases visible but still unrun, and
+  `minimum-distance-between-bst-nodes` stays dropped for want of a solution; (c) widen the
+  declared types (long, decimal) — it changes strategies and the questions' declared shapes, not an
+  import decision. Recommendation: (a).
 - **D35 — how does a child-slot view over a dense value vertex state an empty slot, and may
   `IChildSlots` change?** (Renumbered from D16 on 2026-12-04: the deferred list's workload block
   already holds D16 for Concatenated Words, so the later item takes the next free number.) What:
@@ -7663,6 +8179,28 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   section), `git diff 683328f1..HEAD` showing P2.8's row as the only item row added since the last
   count, and `git diff` showing only the preamble's two clauses plus this entry; docs-only, so the
   ledger is the only changed file and no build, test or lint scope applies. (w1)
+- 2026-12-04 — P2.8's import report is recorded in the item, replayed onto the branch's landed
+  P2.8 split after the first attempt conflicted. The split that landed (P2.8a to P2.8d, batched by
+  question) stays; the failed pass's W1 to W8 split is not re-introduced, because the landed split
+  is the ledger's record and the owner queue's P2.8a entry is built on it. What the landed commits
+  lacked is the item's own "each dropped case with its question and the constraint it breaks":
+  the record now names all four constraint-breaking reasons' cases by 0-based dataset index, their
+  questions and the constraint each breaks (2,403 OutOfBounds over 301 questions, 309
+  NotOfDeclaredType over 78, 216 AnswerNotOfDeclaredType over 16, 31 NoAnswer over 5), and states
+  the findings the split rests on. 866 questions covered, 76,190 kept and every kept list identical
+  to `Snapshot/Cases/Dataset/`; 10,258 dropped. (w3)
+- 2026-12-04 — `dataset-report` now escapes backslash, CR, LF and TAB in each dropped case's input
+  and output, so a case is exactly one tab-separated row. The first run printed 10,263 lines for
+  10,258 dropped cases because five cases' input text contains newlines; the escaping makes the
+  report's rows the item's per-case record and keeps its four fields splittable. Checked:
+  `DatasetCommand.FormatReportRow`'s test, and a mutation removing the LF escape fails it. (w3)
+- 2026-12-04 — P2.8b (`NotOfDeclaredType`) is parked on the owner queue instead of being
+  implemented with the prescribed typed promise, and P2.8d (LC 2246's length half) is recorded as a
+  promise change, not a re-import. P2.8b's cases' inputs have no value in the question's declared
+  parameter types, so `NotationReader.Read` throws and a promise's `IsKeptBy` over the strategy's
+  parameters can never see them; LC 2246's 37 length-breaking cases are stored today (only its one
+  tree-breaking case is dropped), so a re-import changes nothing. Both findings come from the
+  measurement and keep a later pass from starting work the mechanism cannot carry. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

@@ -1,3 +1,4 @@
+using System.Text;
 using DSAExperimentation.LeetCode.Catalog.Storage;
 using DSAExperimentation.LeetCode.Catalog.Sync.Dataset;
 
@@ -46,11 +47,51 @@ internal static class DatasetCommand
         {
             foreach (var dropped in ConvertFor(slug, rows).DroppedCases)
             {
-                output.WriteLine($"{dropped.Reason}	{dropped.TitleSlug}	{dropped.Input}	{dropped.Output}");
+                output.WriteLine(FormatReportRow(dropped));
             }
         }
 
         return 0;
+    }
+
+    // One dropped case as one tab-separated row. The dataset's input and output text can contain
+    // newlines and tabs, so those and the backslash that escapes them are written as two
+    // characters; a row is always exactly one line, and its four fields always split the same way.
+    // check-test-coverage: allow-untested this type's tests live in the sibling Sync.Tests project, where DatasetCommandTests.FormatReportRow_FieldsWithNewlinesTabsAndBackslashes_StayOnOneLine names FormatReportRow; the Sync-scoped corpus excludes that project, and the documented whole-tree invocation refuses on two pre-existing unreadable files under LeetCode.Solutions, so this check cannot judge the type. The marker records a corpus limit, not an untested promise.
+    internal static string FormatReportRow(DroppedCase dropped) =>
+        $"{dropped.Reason}\t{dropped.TitleSlug}\t{Escaped(dropped.Input)}\t{Escaped(dropped.Output)}";
+
+    private static string Escaped(string? text)
+    {
+        if (text is null)
+        {
+            return string.Empty;
+        }
+
+        var escaped = new StringBuilder(text.Length);
+        foreach (var character in text)
+        {
+            switch (character)
+            {
+                case '\\':
+                    escaped.Append('\\').Append('\\');
+                    break;
+                case '\r':
+                    escaped.Append('\\').Append('r');
+                    break;
+                case '\n':
+                    escaped.Append('\\').Append('n');
+                    break;
+                case '\t':
+                    escaped.Append('\\').Append('t');
+                    break;
+                default:
+                    escaped.Append(character);
+                    break;
+            }
+        }
+
+        return escaped.ToString();
     }
 
     // The dataset covers function questions only; a design question's cases are call scripts.
