@@ -4275,6 +4275,40 @@ fixed workload.
       P2.7-M must not change a benchmark's arms. The `-aa pass1 pass2` judgment is conclusive on
       the grid's four rows and inconclusive on `HammingValueDistance` 2,000. Logs:
       `F:/build/loop/scratch/w4/M2a-2/pass1/` and `.../pass2/`.
+    - **Record — M2a-3 `HammingMutationSearchBenchmarks` and `StateSpaceWalkBenchmarks`
+      (2026-12-04).** Environment: .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402;
+      Windows 11 (10.0.26300.10075); `Job-GTSYOE(IterationCount=15, LaunchCount=1, WarmupCount=6)`.
+      Two independent `-aa` passes at `4c762ed9`, both with `-lock F:/build/bdn-ab.lock`; each run
+      is its own A/A, so its change column is that arm's A/A width and its ratio is the arm's cost
+      against the class baseline. Both classes are §21.5's known process-dependent workloads —
+      `HammingMutationSearchBenchmarks` is D33 (a `Set<string>`'s bucket layout) and
+      `StateSpaceWalkBenchmarks` is D34 (a `HashMap`-backed state graph and rank table) — and the
+      Workload fingerprint differs between the two sides of every run: `HammingMutationSearch` 200
+      reads `2711a46a011d9afe` before and `d0fceb1d0ec82dd8` after in pass 1 and `e1827a339410e07b`
+      before and `d40cbc0a77009c58` after in pass 2; 2,000 reads `58d4b92e5d3fe776` /
+      `36bdb335efc514ab` in pass 1 and `912c35f982233fd9` / `d06ab376a54b03c7` in pass 2;
+      `StateSpaceWalk` reads `2a5b062f55970152` / `2de907178a0604f9` in pass 1 and
+      `29ba6fe61b19f211` / `497ebb91e66b3ccb` in pass 2. Rows (pass 1 / pass 2; candidate ratio
+      before -> after, change, control's move): `HammingMutationSearch` 200 `ValueVertex` 0.894 ->
+      0.819, -8% within error (control `ReferenceSearch` 637.8 -> 681.3 us, +7%) / 0.996 -> 1.000,
+      +1% (control 577.0 -> 523.1 us, -9%); 2,000 `ValueVertex` 1.02 -> 0.957, -6% within error
+      (control 6,432.0 -> 6,736.1 us, +5%) / 0.973 -> 1.05, +8% within error (control 6,526.0 ->
+      6,248.4 us, -4%). `ValueVertex` allocates 1.18 MB / 11.87 MB against the control's 1.17 MB /
+      11.71 MB in every pass. `StateSpaceWalk` `ValueMap` 1.69 -> 1.71, +1% within error (its
+      control is the class baseline `ReferenceMap`, so the candidate costs 69-71% more) / 1.58 ->
+      2.05, +30% within error (58-105% more); `ValueSearch` 1.03 -> 1.15, +12% within error
+      (control `ReferenceSearch` 0.673 -> 0.697, so 1.53-1.65x the control) / 1.10 -> 1.16, +5%
+      within error (control 0.689 -> 0.755, so 1.54-1.60x). `ValueMap` allocates 3,686.5 KB against
+      `ReferenceMap`'s 1,834.02 KB (2.01x) and `ValueSearch` 2,766.22 KB against `ReferenceSearch`'s
+      913.99 / 914.23 KB (about 3.03x). Verdicts: `ValueVertex` at both sizes is **kept** — pass 1's
+      conservative reduction from 1 is 0.11 at 200 (below the rows' summed A/A changes, 0.15) and
+      negative at 2,000, pass 2's is 0.00 at 200 and negative at 2,000, and its allocation exceeds
+      the control's — so no reading makes it a gain; `ValueMap` and `ValueSearch` are **kept** as
+      strict regressions, 53-105% above their controls in both passes with 2.0x and 3.0x the
+      allocation, beyond any A/A width. The `-aa pass1 pass2` judgment is conclusive on
+      `HammingMutationSearch` 2,000, `ValueMap` and `ReferenceSearch` and inconclusive on
+      `HammingMutationSearch` 200 and `ValueSearch`; no candidate moves. Logs:
+      `F:/build/loop/scratch/w4/M2a-3/pass1/` and `.../pass2/`.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
@@ -8664,6 +8698,22 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   directories (`F:/build/loop/scratch/w4/M2a-1/` and `M2a-2/`, the two passes each), the lock
   entry's "Resolved" note, the claims directory's owners, and `git diff` showing only these ledger
   lines; docs-only, so no build, test or lint scope applies. (w5)
+
+- 2026-12-04 — M2a-3 keeps all three of its candidates. `HammingMutationSearch`'s `ValueVertex` has
+  no strict gain over `ReferenceSearch` in either pass (pass 1's reduction from 1 is 0.11 at 200
+  against 0.15 summed A/A changes and negative at 2,000; pass 2's is 0.00 at 200 and negative at
+  2,000) and allocates 1.01x the control, and D33's fingerprint shows the class builds a different
+  workload in every process, so no ratio under 1 could move it; `StateSpaceWalk`'s `ValueMap` and
+  `ValueSearch` are strict regressions (58-105% and 53-65% above `ReferenceMap` and
+  `ReferenceSearch`, with 2.0x and 3.0x the allocation) and are kept. W2c leaves all three on the
+  old path. Checked: both passes' rows and the controls' rows in the same logs, the Workload
+  column's four fingerprints per class in both passes, and the `-aa pass1 pass2` judgment. (w4)
+- 2026-12-04 — M2a-3 judges `StateSpaceWalk`'s `ValueSearch` against `ReferenceSearch`, not the
+  class baseline `ReferenceMap`: the baseline only normalizes the report, and `ValueSearch`
+  retargets the early-stopping `To` walk. `ValueMap` retargets the map walk and is judged against
+  `ReferenceMap` itself. The two readings are the same pass's rows. Checked:
+  `StateSpaceWalkBenchmarks.cs`'s four arms and their `Benchmark` marks, the report's ratio column,
+  and P2.7-M's `StateSpaceWalk` sentence. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
