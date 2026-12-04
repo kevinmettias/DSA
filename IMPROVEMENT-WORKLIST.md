@@ -2498,6 +2498,7 @@ Phase 1 closes; phase 2 opens (§21.6), its items already specified.
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
 The phase's passes, in this order, redesign the graph contracts additively (§21.6 phase 2
+Twenty-five passes, in this order, the graph contracts redesigned additively (§21.6 phase 2
 and the Graphs row of "L12 recorded objectives"): value vertices and context-bearing topologies,
 separate capabilities, explicit invariant assurance, the array-and-index witnesses and consumers
 moved one at a time, beside the contracts of today. P2.1 to P2.7 are specified here in phase 0's
@@ -6989,6 +6990,23 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   through its parts and sub-passes), P2.7-M's Change lines for the sub-pass methods and for the two
   measurement methods, and `git diff` showing only this ledger file; docs-only, so no build, test or
   lint scope applies. (w1)
+- 2026-12-04 — The phase-2 preamble's pass count is corrected from twenty-one to twenty-five. The
+  number was last set by `c2096e30` (which split P2.7-W1a into W1g, W1h and W1i): at that commit
+  the section held 27 item rows, six of them grouping rows (P2.2, P2.4, P2.5, P2.6, P2.7-W1 and
+  P2.7-W1c), leaving 21 leaf passes — the number the preamble stated, which fixes the counting rule
+  as one per leaf item row, the selection pass included. Since then P2.7-M was added as the phase's
+  measurement pass (one more leaf) and P2.7-W2 was split into W2a to W2d (three more), the changes
+  their own headings record while the preamble still said twenty-one. At HEAD the section holds 32
+  item rows, seven of them grouping rows (the six above plus P2.7-W2), so 25 leaf passes. Only the
+  number changes: the sentence's list of splits, every item boundary and every item's status are
+  unchanged, and an earlier decision's "Twenty-one passes ... unchanged and consistent" remains a
+  true record of what that pass checked before the two later splits. This is the pass's unit
+  because every implementable item is claimed or blocked — the phase measurement by w1, P2.7-W2 on
+  it, P2.5-W3 and P2.6-W1b on the owner, phase 3 on the phase-2 audit. Checked: the 32 item rows
+  and 7 grouping rows counted from the section's `^- **P2.` headings, the same rule reproducing 21
+  at `c2096e30`, and the two increments read from P2.7-M's heading (added 2026-12-04) and
+  `60e65bd1`'s split of W2 into four; docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
