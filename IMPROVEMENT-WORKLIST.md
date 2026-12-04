@@ -4154,9 +4154,7 @@ form was committed on 2026-12-04), `HammingValueDistanceBenchmarks` with
 `HammingMutationSearchBenchmarks` (P2.7-W1h, named when its arms were built on 2026-12-04) and
 `StateSpaceWalkBenchmarks` (P2.7-W1i, named when its arm landed on 2026-12-04) and
 `RetrogradeAnalysisBenchmarks` (P2.7-W1b, timing `Solve` and `SolveByPredecessors` on a take-away
-game), added under `StrategySwaps`; every class P2.7-W1h to W1i, P2.7-W1b and P2.7-W1e to P2.7-W1f
-add or extend, named
-here by each pass when it builds the arms. P2.7-W1e's four arms extend the generated catalog classes
+game), added under `StrategySwaps`. P2.7-W1e's four arms extend the generated catalog classes
 `MinimumObstacleRemovalToReachCornerCatalogBenchmarks`, `FindASafeWalkThroughAGridCatalogBenchmarks`,
 `FindTheSafestPathInAGridCatalogBenchmarks` and
 `MaximumNumberOfPointsFromGridQueriesCatalogBenchmarks`
@@ -6624,6 +6622,20 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   paragraph, `79554da1`'s diff shows the removal and the insertion, each of M2a's eleven classes is
   named once in the list, and both restored names now appear in the paragraph; docs-only, so the
   ledger is the only changed file and no build, test or lint scope applies. (w3)
+- 2026-12-04 — "Measurement pending (phase 2)" loses its dangling naming clause. The paragraph read
+  "... added under `StrategySwaps`; every class P2.7-W1h to W1i, P2.7-W1b and P2.7-W1e to P2.7-W1f
+  add or extend, named here by each pass when it builds the arms." — a clause with no predicate after
+  "extend", written at `ca1c6298` as an instruction to the arm passes ("every class P2.7-W1a, W1b
+  and W1c add or extend, named here by each pass when it builds the arms") and left stale once W1's
+  seven passes all landed. Every class it could name is already in the list with its pass
+  attribution, in the enumeration or in the W1e, W1b and W1d sentences that follow, so the clause is
+  deleted rather than reworded and no class, attribution, item boundary or P2.7-M part changes. This
+  is the pass's unit because every implementable item is claimed or waits — the phase measurement by
+  w4, P2.7-W2 on it, P2.5-W3 and P2.6-W1b on the owner, phase 3 on the phase-2 audit — and the
+  phase-2 measurement reads this list. Checked: `git show ca1c6298:IMPROVEMENT-WORKLIST.md` holds the
+  original instruction and `git log -S` shows it came from that rewrite; the list still names 37
+  classes, partitioning exactly 9/7/11/10 across P2.7-M's four parts. Docs-only, so the ledger is the
+  only changed file and no build, test or lint scope applies. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
