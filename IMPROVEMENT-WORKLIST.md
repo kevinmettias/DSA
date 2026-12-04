@@ -7271,6 +7271,67 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `records-phase-2-preamble-verb`. Checked: `git show` of `f9d74258`, `683328f1` and `3756f4dc`,
   the paragraph reading once through, and the 32 and seven heading counts; docs-only, so the
   ledger is the only changed file and no build, test or lint scope applies. (w3)
+- 2026-12-04 — The control each M2b added strategy is judged against is recorded from the code, as
+  the M2a controls were recorded in the 2026-12-04 entry beginning "An added arm is judged against
+  its control arm": P2.7-M names the control for only two of W2d's
+  ten classes (`NumberOfIslands`' `CountIslandsByCellVertices` against
+  `CountIslandsByConnectedComponents`, and `MatrixCellsInDistanceOrder`'s
+  `AllCellsDistOrderByCellVertices` against `AllCellsDistOrderByGridBfs`), while W1d's and W1e's
+  items name the control only as "the existing strategies", plural, and the class baseline is a
+  different arm in eight of the ten. The eight unrecorded pairs, each with the declaration its arm
+  re-expresses and the baseline it is not:
+  `SurroundedRegions`' `SolveByCellVertices` against `SolveByBorderDepthFirstSearch`, the one
+  existing arm that builds a `Grid` and marks through `GridNode`/`GridTopology`
+  (`SurroundedRegionsSolution.cs:44-46`; `SolveByBorderBreadthFirstSearch` at `:35` is the
+  baseline); `CountIslandsWithTotalValueDivisibleByK`'s `CountByCellVertices` against
+  `CountByConnectedComponents`, the `ReduceEach` over `GridTopology` (`…Solution.cs:79-84`;
+  `CountByFloodFillStack` at `:17` is the baseline); `LastDayWhereYouCanStillCross`'s
+  `LatestDayToCrossByCellVertices` against `LatestDayToCrossByPredicateSearch`, the
+  `MonotonePredicateSearch` arm (`…Solution.cs:63-70`; `LatestDayToCrossByManualBisection` at
+  `:29` is the baseline); `MaximumNumberOfMovesToKillAllPawns`' `MaxMovesByCellVertices` against
+  `MaxMovesByReduceGraphMinimax`, whose answer it returns given a value-built input
+  (`…Solution.cs:254-260`; `MaxMovesByBruteForceMinimax` at `:38` is the baseline);
+  `MinimumObstacleRemovalToReachCorner`'s `MinimumObstaclesByValueGridBellmanFord` against
+  `MinimumObstaclesByWeightedGridDijkstra`, the obstacle-cost `WeightedGridNode` composition the
+  arm reads beside a `GridCell` (`…Solution.cs:128-130`; `MinimumObstaclesByArrayScanDijkstra` at
+  `:33` is the baseline); `FindASafeWalkThroughAGrid`'s `IsSafeByValueGridBellmanFord` against
+  `IsSafeByWeightedGridDijkstra` (`…Solution.cs:121-124`; `IsSafeByBruteForceArrayDijkstra` at
+  `:32` is the baseline); `FindTheSafestPathInAGrid`'s `MaximumSafenessFactorByValueGridBfs`
+  against `MaximumSafenessFactorByBclBfs`, whose safeness grid and binary search it keeps
+  (`…Solution.cs:30`, arm at `:247-253`; `MaximumSafenessFactorByHeap` at `:174` is the class's
+  third arm); and `MaximumNumberOfPointsFromGridQueries`' `MaxPointsByValueGridFloodFill` against
+  `MaxPointsByFloodFillPerQuery`, whose per-query thresholded flood fill it runs
+  (`…Solution.cs:31`, arm at `:171-177`; `MaxPointsByMinHeapFrontier` at `:120` is the third arm).
+  The same gap in W2c's two generated classes is closed here: in
+  `CountVisitedNodesInADirectedGraphCatalogBenchmarks`, `CountVisitedNodesByReversedSuccessors`
+  (`…Solution.cs:85-88`) re-expresses `CountVisitedNodesBySccAndReverseBfs` (`:69`), and in
+  `MinimumWeightedSubgraphWithTheRequiredPathsCatalogBenchmarks`,
+  `MinimumWeightByReversedSuccessors` (`…Solution.cs:180-184`) re-expresses
+  `MinimumWeightByReverseGraphDijkstra` (`:145-152`). No item, requirement, class, part, pending
+  entry or done-when changes; W2c and W2d read these pairs when they name the control in their
+  records.
+- 2026-12-04 — P2.4-W3's `ReduceEach` retarget has no phase-base benchmark row, and no pass owes
+  one. The retarget's only callers are two solutions, `CountIslandsWithTotalValueDivisibleByK`
+  (`…Solution.cs:87`, `:101`) and `LastDayWhereYouCanStillCross` (`…Solution.cs:140`), whose
+  generated classes are M2b's and measured at HEAD on both sides; no `StrategySwaps` class names
+  `ReduceEach`, so none of M1a's nine or M1b's seven classes times it, and M1a is where the phase
+  base `514c86d5` could hold the body it replaced. Nothing is left to select either: the static
+  overload delegates through `StaticGraphSuccessors` and no alternative consumer path remains
+  (`P2.4-W3`'s own "no algorithm keeps two bodies"), and neither W2c nor W2d names a P2.4-W3
+  candidate, so W2d owes no `ReduceEach` verdict and the phase makes no cost claim about it. A
+  future claim about its cost needs a class that pairs at `514c86d5`. This is recorded so the
+  phase-2 audit reads the absence as a known limit of the measurement's class set, not a gap in a
+  record.
+  Checked: each of the eight strategy declarations and its class's `CatalogBaseline` entry in
+  `DSAExperimentation.Benchmarks/Catalog/CatalogComparisons.cs` (`:1034`, `:144`, `:444`, `:552`,
+  `:669`, `:283`, `:342`, `:554`), the two catalog strategies' declarations, the `ReduceEach` call
+  sites and the benchmark sources' silence on it, and `ConnectedComponents`' static delegation at
+  `:107`. Docs-only, so the ledger is the only changed file and no build, test or lint scope
+  applies. This is the pass's unit because every implementable item is claimed or waits — the
+  phase measurement is claimed (`measure-phase-2`) and cannot start while `F:/build/bdn-ab.lock` is
+  present, P2.7-W2a to W2d wait on its parts, P2.5-W3 and P2.6-W1b on the owner, and phase 3 on
+  the phase-2 audit — and the control each added arm is judged against is the fact W2c and W2d
+  must name, which no record held for these ten. It claims `records-p2.7-w2d-controls`. (w3)
 
 - 2026-12-04 — P2.7-W2a's candidate scope gains P2.4-W3's `Count` retarget, which
   `ConnectedComponentsOrderBenchmarks` times beside P2.2-W1's engine path. The W2 split assigns each
