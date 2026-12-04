@@ -3667,95 +3667,55 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     - add a library type or a general abstraction for one solution's arm: the arm uses the existing
       `GridCell`, `GridSuccessors` and `GridVertices`, and a board a fixed step table cannot carry
       is dropped rather than given a new witness;
-    - touch W1a's library arms, W1b's predecessor arms, W1e's cost-bearing candidates or W1f's
-      recorded drops;
-    - run BenchmarkDotNet or claim a cost: the phase's measurement pass alone measures.
-  - Proof: each arm answers what its solution answered on the catalog cases before the arm
-    existed; make an arm's `Grid` leave one wall open in its passability and its shared case must
-    fail.
-
-- **P2.7-W1c The node-per-cell solution arms — SPECIFIED (2026-12-04; third of P2.7-W1's three
-  passes; runs after P2.7-W1a).** **Committed candidate list (measured at HEAD `eb7cb0e1`):** the
-  item inherited `108` references to `GridNode`/`WeightedGridNode` in `28` solution files, which the
-  code does not reproduce — the two library identifiers match 78 lines across 21 solution files, and
-  their own per-cell type names make the string `GridNode` match 102 lines across 27 files. Read by the item's own criterion, a solution that builds a node per cell or per state over
-  a graph, the list is thirteen folders: eight the value-vertex grid capabilities can arm, and five
-  dropped with their reason below. The arm's form is the harness's own: a public static
-  `<Operation>By<Strategy>` method with the shipped strategies' signature, answer notation and any
-  `[RewritesInput]` marker (in place where the solution answers in place) is run by
-  `CatalogCaseTests` and becomes an arm of the solution's generated catalog benchmark class against
-  its existing `CatalogBaseline` entry, so no harness or comparisons-table change is needed.
-  - Why: the grid allocations P2.2 counted are in the solutions — nodes per cell or per state, each
-    its own candidate — so an arm beside each consumer, held to the same answers, is what the phase
-    measurement compares solution by solution. The existing solution paths stay untouched and are
-    the control arm. The list is committed here because the figure the item inherited names files
-    the criterion excludes and misses per-cell consumers only the code shows; an implementing pass
-    would otherwise have to guess the set.
-  - Change:
-    - Add the arm in each of these eight candidates, whose relation the value-vertex grid
-      capabilities express (`Graph/Grids/NodePerCell.cs` and `NodePerStep.cs` are the shared cell and
-      step identities to read first):
-      - `CountIslandsWithTotalValueDivisibleByK` — its `Grid.Where` flood fill over
-        `GridSuccessors`/`GridVertices`, the island total kept in the reduce algebra as now;
-      - `FindTheSafestPathInAGrid` — its hand-written bottleneck frontier over the all-open `Grid`,
-        with the safeness value read from the solution's own board;
-      - `LastDayWhereYouCanStillCross` — the probed day's `Grid.Where` flood;
-      - `MatrixCellsInDistanceOrder` — `BreadthFirstDistances` over the open board, on the
-        instance/universe overload P2.7-W1a adds beside the static one;
-      - `MaximumNumberOfMovesToKillAllPawns` — the knight distances over a `Grid` whose steps are
-        `GridDirections.LShaped`, beside the local `KnightTopology`/`KnightChildren`; the minimax
-        over pawn positions stays the solution's;
-      - `MaximumNumberOfPointsFromGridQueries` — its threshold flood over the open board;
-      - `NumberOfIslands` — its land `Grid.Where` components;
-      - `SurroundedRegions` — its border flood over the open board.
-    - Record a drop, with its reason, for each candidate the capabilities cannot express, and
-      change no file for it:
-      - `FindASafeWalkThroughAGrid` — the graph's edge weight is the destination cell's 0/1 health
-        cost, and `GridCell`/`GridSuccessors`/`GridVertices` carry no edge weights; the weighted
-        capability has no grid successor witness this item may add;
-      - `MinimumObstacleRemovalToReachCorner` — the same, with the destination cell's obstacle flag
-        as the edge weight;
-      - `MinimumCostPathWithAlternatingDirectionsIII` — the searched vertex is (cell, next-action
-        parity) and the move's cost depends on that parity, so the cell alone loses the state;
-      - `MinimumNumberOfVisitedCellsInAGrid` — a cell's children depend on its own stored jump
-        distance, not on a fixed step table;
-      - `MinimumReverseOperations` — a 1-D position whose children are the mirror positions of every
-        window containing it, minus a per-board banned set; there is no 2-D board.
-    - These folders the two type names touch are outside the list, each for the reason stated:
-      `AvailableCapturesForRook` and `FindWinnerOnATicTacToeGame` (comment only; the relations are a
-      ray cast and line occupancy, not adjacency), `ElevatorRequestsI` and
-      `MinimumTimeVisitingAllPoints` (a `WeightedGridNode` held as a coordinate pair for
-      `ManhattanHeuristic`/`ChebyshevHeuristic`; no graph), and
-      `MinimizeTheMaximumEdgeWeightOfGraph` (its own `EdgeWeightNode` over an arbitrary weighted
-      graph with a threshold; no grid board). Two grid consumers the token count misses are not
-      candidates either: `ShortestPathInBinaryMatrix` reaches `GridNode` only through
-      `Grid.NodeAt`/`GridShortestPath`, whose library consumer is P2.7-W1a's grid-search candidate,
-      and `CatAndMouseII` builds a `Grid` but searches variable-length jumps without a per-cell
-      node.
-    - Every benchmark class an arm adds or extends is named in "Measurement pending (phase 2)".
-  - Territory: the eight solution folders armed above and their tests,
-    `DSAExperimentation.Benchmarks/StrategySwaps/` and the generated problem benchmark classes the
-    arms extend, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row changes, this item. No
-    library type change, and none of the five drop candidates' files change.
-  - Done when:
-    - every candidate in the committed list is either armed or dropped with its reason recorded in
-      this item, and each arm shares its solution's current tests and answers;
-    - the pending list names every class the arms add or extend;
-    - no shipped solution's default path changed, no problem's semantics or recorded output
-      changed, no strategy removed, and the catalog still holds its 1,105 classes;
-    - gate PASS; lint clean.
-  - Must not:
-    - change a shipped solution's default path (that is W2), a problem's semantics, a recorded
-      output, a strategy, a public type or a test;
-    - add a library type or a general abstraction for one solution's arm: the arm uses the existing
-      `GridCell`, `GridSuccessors` and `GridVertices`, and a board a fixed step table cannot carry
-      is dropped rather than given a new witness;
     - touch W1g to W1i's library arms, W1b's predecessor arms, W1e's cost-bearing candidates or
       W1f's recorded drops;
     - run BenchmarkDotNet or claim a cost: the phase's measurement pass alone measures.
   - Proof: each arm answers what its solution answered on the catalog cases before the arm
     existed; make an arm's `Grid` leave one wall open in its passability and its shared case must
     fail.
+
+- **P2.7-W1c The node-per-cell solution arms — DONE (2026-12-04; split the same day into
+  P2.7-W1d, P2.7-W1e and P2.7-W1f, which carry the arms; this item records the measured candidate
+  inventory and assigns each of the eighteen folders to exactly one of them).** **Committed
+  candidate inventory (measured at HEAD `eb7cb0e1`, reconciled with the split at `f4c03dd8`):** the
+  item inherited `108` references to `GridNode`/`WeightedGridNode` in `28` solution files, which the
+  code does not reproduce — the two library identifiers match 78 lines across 21 solution files, and
+  their own per-cell type names make the string `GridNode` match 102 lines across 27 files. Read by
+  the item's own criterion, a solution that builds a node per cell or per state over a graph, the
+  candidates divide by the mechanism an arm needs, and each of the three parts carries its own
+  list:
+  - P2.7-W1d's six unit-weight boards — `CountIslandsWithTotalValueDivisibleByK`,
+    `LastDayWhereYouCanStillCross`, `MatrixCellsInDistanceOrder`,
+    `MaximumNumberOfMovesToKillAllPawns`, `NumberOfIslands` and `SurroundedRegions` — whose edges
+    are the board's own steps;
+  - P2.7-W1e's four cost-bearing boards — `FindASafeWalkThroughAGrid`, `FindTheSafestPathInAGrid`,
+    `MaximumNumberOfPointsFromGridQueries` and `MinimumObstacleRemovalToReachCorner` — whose weight
+    is problem data, read beside the cell through a solution-local `IWeightedSuccessors` arm, which
+    adds no library witness;
+  - P2.7-W1f's eight recorded drops — `AvailableCapturesForRook`, `ElevatorRequestsI`,
+    `FindWinnerOnATicTacToeGame`, `MinimumCostPathWithAlternatingDirectionsIII`,
+    `MinimumNumberOfVisitedCellsInAGrid`, `MinimumReverseOperations`, `MinimumTimeVisitingAllPoints`
+    and `MinimizeTheMaximumEdgeWeightOfGraph` — five of which the type names touch only in a comment
+    or as a coordinate pair.
+  The three lists are disjoint and their union is the eighteen folders that declare a local
+  per-cell node type. Two grid consumers the token count misses are not candidates:
+  `ShortestPathInBinaryMatrix` reaches `GridNode` only through `Grid.NodeAt`/`GridShortestPath`,
+  whose library consumer is P2.7-W1g's grid-search arm, and `CatAndMouseII` builds a `Grid` but
+  searches variable-length jumps without a per-cell node. The arm's form is the harness's own: a
+  public static `<Operation>By<Strategy>` method with the shipped strategies' signature, answer
+  notation and any `[RewritesInput]` marker (in place where the solution answers in place) is run
+  by `CatalogCaseTests` and becomes an arm of the solution's generated catalog benchmark class
+  against its existing `CatalogBaseline` entry, so no harness or comparisons-table change is
+  needed.
+  - Why: the grid allocations P2.2 counted are in the solutions — nodes per cell or per state, each
+    its own candidate — so an arm beside each consumer, held to the same answers, is what the phase
+    measurement compares solution by solution. The existing solution paths stay untouched and are
+    the control arm. The list is committed here because the figure the item inherited names files
+    the criterion excludes and misses per-cell consumers only the code shows; an implementing pass
+    would otherwise have to guess the set. The split separates the candidates by the mechanism
+    their arm needs, so this item implements nothing: W1d, W1e and W1f carry the arms, and where
+    this inventory and a part's list differ the part's list decided it (see "L12 loop decisions",
+    2026-12-04).
 
 - **P2.7-W1e The cost-bearing grid solution arms — SPECIFIED (2026-12-04; sixth of P2.7-W1's seven
   passes and second of P2.7-W1c's three; runs after P2.7-W1g to P2.7-W1i).**
@@ -5534,6 +5494,27 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   ready unclaimed item remained: P2.6-W1a is claimed by w4 and P2.7-W1c by w3, P2.6-W1b waits on
   D16 and P2.5-W3 on the owner, P2.6-W2 and P2.7's other arms on W1a, and phase 3 on the phase-2
   audit, so this repair is the pass's unit of work. (w5)
+- 2026-12-04 — P2.7-W1c is closed as the split's grouping item. Its committed candidate inventory is
+  reconciled with P2.7-W1d to P2.7-W1f: the eighteen solution folders whose own declarations name a
+  per-cell node type (27 files under `DSAExperimentation.LeetCode.Solutions`, measured at HEAD
+  `9fd24b3a`) divide disjointly into W1d's six unit-weight boards, W1e's four cost-bearing boards and
+  W1f's eight recorded drops, so W1c records the list and the partition and implements nothing. The
+  two boards the committed list dropped, `FindASafeWalkThroughAGrid` and
+  `MinimumObstacleRemovalToReachCorner`, are W1e's: the drop rested on an arm needing a library
+  weighted grid witness, while W1e's specified arm supplies a solution-local readonly struct
+  implementing P2.4's existing public `IWeightedSuccessors` over the board and the problem's cost
+  data and adds no library type, which W1e's must-not permits; W1e's own done-when still records a
+  candidate found unarmable at implementation as a drop. `FindTheSafestPathInAGrid` and
+  `MaximumNumberOfPointsFromGridQueries`, which the committed list called unit-weight armable, are
+  W1e's cost-bearing boards by their own mechanism, a per-cell safeness value and a query threshold.
+  The redo lands on `9fd24b3a`: w2's repair had restored P2.7-W1d's tail, but from pre-split text, so
+  W1d's bullet named W1a after c2096e30 had split it into W1g to W1i, and P2.7-W1e's must-not still
+  held ed80be5b's stray fragment and two stale bullets (the
+  `GridCell`/`GridSuccessors`/`GridVertices` continuation and the two "touch W1a's …" bullets)
+  because that commit repaired W1d only. Those lines are repaired, and the restored bullets name
+  W1g to W1i. Checked: the ledger is the only changed file; the 27 files and 18 folders are measured
+  by grep for the two node type names in the solution project; docs-only, so no build, test or lint
+  scope. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
