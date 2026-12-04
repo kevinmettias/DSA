@@ -7258,6 +7258,31 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `git log -1 b8c5a3e6`, `HeapByTopology.cs`, `HeapArray.cs`, `HeapArraySuccessors.cs`,
   `HeapArrayVertices.cs`, `ParentArraySuccessors.cs`, `BinaryTreeNode.cs` and `RootedTreeNode.cs`;
   docs-only, so the ledger is the only changed file and no build, test or lint scope applies. (w5)
+- 2026-12-04 — P2.7-W1f's drop record's log check is corrected. The entry recording its three
+  re-read citations (`27ad2f68`) says `git log 50310264..HEAD` "touches only
+  `IMPROVEMENT-WORKLIST.md`, so no cited solution line has moved since the drop pass", and
+  `27ad2f68`'s message repeats it; at its stated HEAD `fca52f74` that range changes 59 files
+  outside the ledger — the five arm passes'
+  code (`49ecf346` W1h's Hamming arms, `3a2eab03` W1b's predecessor arms, `003349a2` W1i's
+  state-space witnesses, `da391dc5` W1d's unit-weight grid arms and `637bd130` W1e's cost-bearing
+  grid arms), `1b63d6f4`'s fingerprint registry, `ARCHITECTURE.md`, `suppressions.json` and the
+  regenerated index and pages — so the range is not ledger-only. The conclusion the check was
+  for still holds, and this records it directly: none of the eight dropped candidates' files
+  appears in `git diff --name-only 50310264 fca52f74 -- '*AvailableCapturesForRook*'
+  '*ElevatorRequestsI*' '*FindWinnerOnATicTacToeGame*'
+  '*MinimumCostPathWithAlternatingDirectionsIII*' '*MinimumNumberOfVisitedCellsInAGrid*'
+  '*MinimumReverseOperations*' '*MinimumTimeVisitingAllPoints*'
+  '*MinimizeTheMaximumEdgeWeightOfGraph*'`, and the entry's substantive evidence is its own
+  reading of each cited line, which it states. No drop, citation, item or requirement changes.
+  This is the pass's unit because every implementable item is claimed or waits: P2.7-M cannot
+  start while `F:/build/bdn-ab.lock` is present (this pass's three probes between 08:44 and 08:50
+  each exited 3), P2.7-W2 waits on its parts, P2.5-W3 and P2.6-W1b on the owner, phase 3 on the
+  phase-2 audit, and the two open records claims (`records-p2.7-w2a-count`,
+  `records-phase-2-preamble-verb`) are other passes'. It claims `records-p2.7-w1f-log-check`.
+  Checked: `git log --oneline 50310264..fca52f74`, `git diff --stat 50310264 fca52f74 -- .
+  ':!IMPROVEMENT-WORKLIST.md'` (59 files changed, 2,853 insertions), and the eight-candidate
+  pathspec diff (empty); docs-only, so the ledger is the only changed file and no build, test or
+  lint scope applies. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
