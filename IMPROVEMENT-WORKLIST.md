@@ -4066,25 +4066,21 @@ times — `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBen
 `ArrayTreeWalkBenchmarks` (P2.6-W1a), `GridShortestPathBenchmarks` (P2.7-W1g, named when its arm
 form was committed on 2026-12-04), `HammingValueDistanceBenchmarks` with
 `HammingMutationSearchBenchmarks` (P2.7-W1h, named when its arms were built on 2026-12-04) and
-`StateSpaceWalkBenchmarks` (P2.7-W1i, named when its arm landed on 2026-12-04), added under
-`StrategySwaps`; `RetrogradeAnalysisBenchmarks`
-`StrategySwaps`; every class P2.7-W1h to W1i, P2.7-W1b and P2.7-W1d to P2.7-W1f add or extend, named
+`StateSpaceWalkBenchmarks` (P2.7-W1i, named when its arm landed on 2026-12-04) and
+`RetrogradeAnalysisBenchmarks` (P2.7-W1b, timing `Solve` and `SolveByPredecessors` on a take-away
+game), added under `StrategySwaps`; every class P2.7-W1h to W1i, P2.7-W1b and P2.7-W1e to P2.7-W1f
+add or extend, named
 here by each pass when it builds the arms. P2.7-W1e's four arms extend the generated catalog classes
 `MinimumObstacleRemovalToReachCornerCatalogBenchmarks`, `FindASafeWalkThroughAGridCatalogBenchmarks`,
 `FindTheSafestPathInAGridCatalogBenchmarks` and
 `MaximumNumberOfPointsFromGridQueriesCatalogBenchmarks`
 (named 2026-12-04; the generated class is the one `CatalogBenchmarkGenerator` writes for the solution's
-strategies, and it times the catalog's own cases).
-`ArrayTreeWalkBenchmarks` (P2.6-W1a) and `GridShortestPathBenchmarks` (P2.7-W1g, named when its arm
-form was committed on 2026-12-04), added under `StrategySwaps`; `RetrogradeAnalysisBenchmarks`
-(P2.7-W1b, added under `StrategySwaps`, timing `Solve` and `SolveByPredecessors` on a take-away
-game), and with P2.7-W1b's predecessor-view arms the extended
+strategies, and it times the catalog's own cases). P2.7-W1b's predecessor-view arms also extend
 `CountVisitedNodesInADirectedGraphBenchmarks` and
 `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` beside their generated
 `CountVisitedNodesInADirectedGraphCatalogBenchmarks` and
 `MinimumWeightedSubgraphWithTheRequiredPathsCatalogBenchmarks` classes, which enrol the two new
-strategies; every class P2.7-W1h to W1i, P2.7-W1b and P2.7-W1e to P2.7-W1f add or extend, named
-here by each pass when it builds the arms. P2.7-W1d adds no benchmark class of its own: its six
+strategies. P2.7-W1d adds no benchmark class of its own: its six
 strategies enrol in the generated `ProblemSolutions` classes `NumberOfIslandsCatalogBenchmarks`,
 `SurroundedRegionsCatalogBenchmarks`, `CountIslandsWithTotalValueDivisibleByKCatalogBenchmarks`,
 `MatrixCellsInDistanceOrderCatalogBenchmarks`, `LastDayWhereYouCanStillCrossCatalogBenchmarks` and
@@ -4510,7 +4506,6 @@ recommendation. The loop works on other items meanwhile.
   (weaker than the item's done_when, and a caller-built cycle would still go unnoticed).
   Recommendation: (a), then P2.5-W3's validation lands unchanged.
 - **D35 — how does a child-slot view over a dense value vertex state an empty slot, and may
-  `IChildSlots` change?** What: P2.4's `IChildSlots<TVertex>` (`where TVertex : notnull`) promises a
   `IChildSlots` change?** (Renumbered from D16 on 2026-12-04: the deferred list's workload block
   already holds D16 for Concatenated Words, so the later item takes the next free number.) What:
   P2.4's `IChildSlots<TVertex>` (`where TVertex : notnull`) promises a
@@ -6287,6 +6282,24 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   (P2.5-W3, P2.6-W1b), P2.7-W2 waits on the measurement, and phase 3 waits on the phase-2 audit:
   leaving the parent SPECIFIED would head the order with a measurement-dependent item, the outcome
   the P2.5 and P2.6 parent closes avoided. Docs-only, so the ledger is the only changed file. (w2)
+- 2026-12-04 — Repair the two union-merge corruptions in phase 2's records. "Measurement pending
+  (phase 2)" had been left as two overlapping versions after the lander union-merged P2.7-W1b's,
+  W1h's, W1i's and W1d's sentences into it: the paragraph named `ArrayTreeWalkBenchmarks` and
+  `GridShortestPathBenchmarks` twice, carried a broken "`RetrogradeAnalysisBenchmarks`
+  `StrategySwaps`;" fragment, and one arms clause read "P2.7-W1d to P2.7-W1f" while the next
+  sentence says W1d adds no benchmark class of its own — contradicting the earlier 2026-12-04
+  decision that fixed the clause to "W1h to W1i, W1b and W1e to W1f". It is one list again: every
+  class the two versions named is kept once and none is added or dropped, and the corrected clause
+  is the one kept. The owner queue's D35 entry was also spliced: the renumbering note the
+  D16-to-D35 renumbering inserted landed between two copies of the entry's opening "What: P2.4's
+  `IChildSlots<TVertex>` ... promises a", so the heading's question ran into a second "What:"; the
+  note now follows the heading and the sentence reads once. No item boundary, finding, class name,
+  pending entry or owner-queue question changes. This is the pass's unit because every implementable
+  item is claimed (P2.7-W1 by w2) or waits on one (P2.7-W2 on the phase measurement, which w4
+  holds; P2.5-W3 and P2.6-W1b on the owner; phase 3 on the phase-2 audit), and the phase-2 audit
+  reads these two passages. Checked: every hand-written class the list names has a file under
+  `DSAExperimentation.Benchmarks` (its declaration found by grep); docs-only, so no build, test or
+  lint scope applies. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
