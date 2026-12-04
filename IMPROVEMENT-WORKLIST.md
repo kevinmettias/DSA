@@ -2839,7 +2839,7 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       form is the existing precedent — but no contract yet separates reading a child from setting
       one.
 
-- **P2.4-W1 The capability contracts and their witnesses — SPECIFIED (2026-12-04; first of P2.4's
+- **P2.4-W1 The capability contracts and their witnesses — DONE (2026-12-04; first of P2.4's
   three passes; runs after P2.3).**
   - Why: the four capabilities P2.4's why records are promises no consumer can call until they are
     stated and a real witness keeps each. This pass is additive: it adds the four contracts, the
@@ -4462,6 +4462,20 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-04 — P2.3's `Grid` caches its rank tables as one nested `RankTables` record rather than two
   nullable arrays, so no accessor needs a null-forgiving `!` to promise the second table exists once
   the first does; the board builds both together or neither. (w4)
+- 2026-12-04 — P2.4-W1 regenerates `DSAExperimentation.Learning/Generated/relationships.tsv` for
+  P2.2-W1's reason: the new contracts, witnesses, projection, adapter and bridge add their
+  `implements` and `requires` rows (19, no deletions). (w4)
+- 2026-12-04 — P2.4-W1's `IChildSlots<TVertex>` declares `TVertex? ChildIn(int slot)` over an
+  unconstrained `TVertex : notnull`, so for a value instantiation the return is the value type
+  itself (an unconstrained `T?` is a nullability annotation, not `Nullable<T>`) and a missing slot
+  cannot be null. Its two witnesses are class nodes, where it can. P2.6's `IMutableChildSlots<int>`
+  over `HeapArray` therefore cannot express an absent slot through this member and needs its own
+  decision before it is built; if that decision changes this contract or adds a member it goes to
+  the owner queue. (w4)
+- 2026-12-04 — P2.4-W1's `ReversedSuccessors` takes a `check-value-sharing` waiver: the instance
+  contracts are struct type arguments of the engines, and the witness's predecessor lists are made
+  once by the constructor and only read afterwards, so copies sharing them is the one-relation
+  reading every view in `Contracts/Ordering` uses. Recorded in `suppressions.json`. (w4)
 - 2026-12-04 — P2.2-W1's phase-2 measurement entry is written by a later pass, not by its own: the
   item changed timed code (every walk, fold, reduce and traversal body now calls the successor
   capability) but its commit named no class, so the phase's measurement pass would have had nothing
