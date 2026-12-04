@@ -6668,6 +6668,24 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   phase-2 audit — and the phase-2 measurement reads this list. Checked: the paragraph is read end to
   end at HEAD and holds one copy of each sentence; the 37 names are the four parts' own lists;
   docs-only, so the ledger is the only changed file and no build, test or lint scope applies. (w3)
+- 2026-12-04 — The phase-2 pending list's duplicated half-sentence is removed. `8f08c237`'s repair of
+  the closing clause re-inserted the tail of the retrograde entry ("game), added under
+  `StrategySwaps`;") in front of the new rule clause, while `16290883`'s replacement had already ended
+  the line above with "P2.7-W1e's four arms extend the generated catalog classes", so the paragraph
+  read "...catalog classes game), added under `StrategySwaps`; every class that ..." with the class
+  list that sentence introduces beginning only two lines later. The duplicated fragment is deleted, so
+  the retrograde entry ends once at "added under `StrategySwaps`;" and the rule clause and the W1e
+  sentence each stand once. No class name, attribution, P2.7-M part or item boundary changes: the
+  list still names 37 classes partitioned 9/7/11/10 across M1a, M1b, M2a and M2b, and the only names
+  that repeat are the cross-references already present: `ConnectedComponentsOrderBenchmarks` and
+  W1d's three classes in the P2.4-W3 sentence, and `CountVisitedNodesInADirectedGraphBenchmarks` in
+  its closing line. This is the pass's unit because every implementable item is claimed or waits:
+  the phase measurement by w4, P2.7-W2 on it, P2.5-W3 and P2.6-W1b on the owner, and phase 3 on the
+  phase-2 audit; and the phase-2 measurement reads this list to identify the classes it must time.
+  It claims `records-p2.7-m-pending-splice`. Checked: the paragraph reads once through from the
+  retrograde entry to the W1e sentence; `git blame` shows the two "game), added under `StrategySwaps`"
+  runs came from `16290883` and `8f08c237`; docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
