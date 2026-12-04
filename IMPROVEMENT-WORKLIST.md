@@ -4676,8 +4676,9 @@ hand-written problem arms whose composed strategies call the other two —
 `CountVisitedNodesInADirectedGraphBenchmarks`, named above for P2.7-W1b, times Tarjan as well.
 
 - **P2.8 Dataset drops back as promised cases — SPECIFIED (2026-12-04, owner; independent of the
-  other phase-2 items; split the same day into P2.8a to P2.8e, each part its own claim — P2.8a and
-  P2.8b wait on the owner queue — so no pass takes P2.8 whole).**
+  other phase-2 items; split the same day into P2.8a to P2.8e, each part its own claim — P2.8a is
+  DONE (2026-12-04, `61c45fb1`) and P2.8b waits on the owner queue — so no pass takes P2.8
+  whole).**
   - Why: the owner ruled on 2026-12-04 that a `DatasetDropReason` should almost never be used:
     dropping a case hides it, where a promise keeps it visible and says why it does not test the
     question as LeetCode poses it. Several of the importer's reasons drop cases that break a
@@ -4711,10 +4712,18 @@ hand-written problem arms whose composed strategies call the other two —
       A full Solutions confirmation run's only failures were three promise tests whose pinned
       catalog positions the re-import shifted (Ugly Number III, Maximum and Sum of Array, Open the
       Lock); their lists are updated and they pass. The confirmation rerun itself was stopped by the
-      host for low memory, so the full gate is the lander's. **P2.8a is not batchable as written:** the `OutOfBounds` drop is removed
-      for the whole reason at once, so all 301 questions need their promise before a `dataset` run
-      imports their rows; the question of one promise per question against one harness-applied
-      bounds promise is in "L12 owner queue". **P2.8b cannot proceed with the prescribed typed
+      host for low memory, so the full gate is the lander's; the landed commit is `61c45fb1`, and the
+      driver's full gate on it passed. **Recorded 2026-12-04 (P2.8a):** the split's per-question
+      batching did not apply — the owner answered the promise question with one harness-applied
+      bounds promise ("L12 owner queue") — and the `dataset-report` rerun over the default sources
+      now prints 7,909 dropped cases in exactly 7,909 rows, no `OutOfBounds` row among them:
+      `Duplicate` 3,727, `ReferenceFailed` 3,592, `NotOfDeclaredType` 309,
+      `AnswerNotOfDeclaredType` 216, `NoAnswer` 31, `NamesDiffer` 17, `NotTranslatable` 17 and
+      `InputNotSplit` 0. The before table's 2,403 `OutOfBounds` rows therefore split into 2,349 now
+      kept cases and 54 that repeat an earlier case, which the duplicate check now sees because the
+      bounds check ran before it; kept cases rise from 76,190 to 78,539 and the total 86,448 is
+      unchanged. This corrects the earlier note's "the other reasons unchanged": `Duplicate` rose by
+      the 54. P2.8a is DONE; P2.8b cannot proceed with the prescribed typed
       promise:** its cases' inputs have no value in the question's declared parameter types, so
       `NotationReader.Read` throws and no `IsKeptBy` over the strategy's parameters can see them;
       its options are in "L12 owner queue" (recommendation: keep dropping it, with its comment
@@ -9053,6 +9062,30 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   -- IMPROVEMENT-WORKLIST.md` (the inserted fragment), and `git diff 48f4ed6e -- IMPROVEMENT-WORKLIST.md`,
   which now shows only the decision entry `214a480a` added (and this one); docs-only, so the ledger
   is the only changed file and no build, test or lint scope applies. (w2)
+
+- 2026-12-04 — P2.8a is recorded DONE with the split's `dataset-report` rerun. Its owner question
+  was answered 2026-12-04 with one harness-applied bounds promise and its implementation landed as
+  `61c45fb1`, but the item text still read "P2.8a is not batchable as written ... the question ...
+  is in 'L12 owner queue'" (from `7b75d896`) and no pass had taken the part's remaining step, so
+  the ledger still listed P2.8a among the parts waiting on the owner queue. The rerun over the
+  default sources prints 7,909 dropped cases in exactly 7,909 rows with no `OutOfBounds` row:
+  `Duplicate` 3,727, `ReferenceFailed` 3,592, `NotOfDeclaredType` 309,
+  `AnswerNotOfDeclaredType` 216, `NoAnswer` 31, `NamesDiffer` 17, `NotTranslatable` 17 and
+  `InputNotSplit` 0. Against the before table's 10,258 drops, the 2,403 `OutOfBounds` rows are
+  2,349 kept cases and 54 that repeat an earlier case, which the duplicate check now sees because
+  the bounds check ran before it; kept cases rise from 76,190 to 78,539 with the 86,448 total
+  unchanged, and the earlier note's "the other reasons unchanged" is corrected. The heading and
+  the P2.8a paragraph now record the answer, the landing and the rerun; P2.8b still waits on its
+  own unanswered entry. This is the pass's unit because every other implementable item is claimed
+  or waits: `measure-phase-2` (w4), `p2.8c` (w1), `p2.9` (w3), `P3.1` and `P3.1-W1` (opus) and
+  `records-phase-2-lock-reappeared` (w5) are claimed; P2.7-W2a to W2d wait on the measurement's
+  unrecorded parts, P2.8b waits on the owner queue, P3.1-W2 waits on P3.1-W1, and phase 3 waits on
+  the phase-2 audit. It claims `p2.8a`. Checked: `git show 61c45fb1` (the importer's drop and
+  `DatasetDropReason.OutOfBounds` removed, the re-import), `git log -S "P2.8a is not batchable"`
+  (`7b75d896`), the owner queue's answered P2.8a entry, the report at
+  `F:/build/loop/scratch/w2/p2.8a/report.txt` (7,909 lines by `wc -l`, each reason's count by a
+  `^reason<TAB>` match, and `DatasetCaseConverter`'s check order for the 54) and the before table
+  in P2.8. Docs-only; the only changed file is the ledger, and the rerun wrote no case file. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
