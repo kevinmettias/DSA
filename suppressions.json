@@ -3396,6 +3396,20 @@
       "expires": "2027-05-01"
     },
     {
+      "check": "check-primary-constructor",
+      "path": "DSAExperimentation.Learning/Index/BaselineMeasurements.cs",
+      "reason": "BaselineMeasurements keeps an explicit private constructor so its get-only Captured, ArmIdentities and Source properties can appear before it, as check-vertical-organization requires; a primary constructor puts the constructor at the declaration line, ahead of those properties, and re-opens that finding. The two checks conflict for a context type whose values are read-only properties that it also exposes, and vertical order is the one kept.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-scope-discipline",
+      "path": "DSAExperimentation.Benchmarks/LibraryReach.cs",
+      "reason": "ReferencesByMethod is the walk's one process-wide memo: a method's IL cannot change within a process, the dictionary is written once per method through GetOrAdd, and its only reader and writer is LibraryReach, which the field's own comment names. The derived index walks every enrolled strategy and the benchmark categoriser walks every arm, so an instance-scoped memo would decode the same IL once per strategy; sharing it is what keeps both the index and discovery cheap, and it changes no result because the stored references are never mutated.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
       "check": "check-class-size",
       "path": "DSAExperimentation.Benchmarks.Generators/BenchmarkScopeGenerator.cs",
       "reason": "One generator with no instance state: Emit walks the compilation's arms and Write renders the source Emit hands it, so the checker sees two clusters only because every member is static and none shares a field. Splitting Emit from Write would separate the table's text from the arms it was built from, which is one record (the generated table) kept whole.",
@@ -3420,6 +3434,20 @@
       "check": "check-literals",
       "path": "DSAExperimentation.Learning.Tests/**",
       "reason": "Measured rather than assumed: 43 findings in the learning model's own test tree, in 6 files, every one classified by the line it sits on. 28 are enum member names read as the expected values of the three pinning tests that state ARCHITECTURE 21.4's closed sets - 11 concept families, 12 relationship kinds and 5 evidence classes - where the literal IS the claim the test makes (`Enum.GetNames<ConceptFamily>()` must equal these eleven), and lifting them into constants would compare a constant with itself and destroy the only thing the test proves. 9 are the folder, project and marker names the tests locate sources and prose by: the six in ConceptDocumentsTests (the test project's folder, the Concepts folder and the expected `<TypeName>.md` and absent-folder paths), the two in ConceptTests naming the learning project and its Concepts folder, and the ARCHITECTURE.md root marker in TestRepository. 3 are the probe's own data read as expected values: its title and its two variation titles. 2 are negative-case inputs: a method name the solution type does not declare, and a blank source. 1 is the sentence the root finder throws when it finds no ARCHITECTURE.md. None is an arbitrary business constant: each literal is the datum a single test asserts about, and the check's remedy would either restate a datum as an identifier or, for the enum pinning tests, make the test compare a constant with itself. The production projects report none.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-nested-call",
+      "path": "DSAExperimentation.Learning.Tests/**",
+      "reason": "Measured against the learning tests' tree: 8 findings today, in 5 files, every one a call carrying more than one position handed straight to another call inside an expression-bodied [Fact] - `IdentityOf(Table)` into `Assert.Equal`, `Path.Combine(Repository.Root(), \"ARCHITECTURE.md\")` into `File.Exists`, `Combine(...)` into `Equal`. The rule's remedy is a named local, and in these tests it buys nothing the check cannot see: the intermediate lives inside the assertion and is read by no later statement, and its one moment is the failure, where xUnit prints it as the Actual beside the Expected with the line. Naming it would also rewrite each one-statement body into a block, which check-expression-bodies forbids, so the remedy would trade this finding for another. Same shape and same reasoning as the DSAExperimentation.Benchmarks.Tests/**, DSAExperimentation.Tests/** and DSAExperimentation.LeetCode.Solutions.Tests/** entries above; the marker route is unavailable under the default safety-only policy, so the ledger is the sanctioned one.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-literals",
+      "path": "DSAExperimentation.Benchmarks.Tests/LibraryTiersTests.cs",
+      "reason": "One finding, measured: the expected value of NamespaceOf_OfALibraryType_IsItsTierRelativeNamespace, `Assert.Equal(\"Algorithms.Reducing\", LibraryTiers.NamespaceOf(typeof(Reduce)))`. The literal is the datum the test asserts - the tier-relative namespace of the Reduce type - and naming it a constant would restate the expected value as an identifier without adding a source of truth, since the assertion's whole point is to compare what the library produces with the namespace spelled once here. Same shape as the DSAExperimentation.Learning.Tests/** and DSAExperimentation.LeetCode.Solutions.Tests/** literal entries; the production projects report none.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     }

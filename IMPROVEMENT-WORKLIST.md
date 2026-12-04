@@ -1371,7 +1371,7 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     byte-identically). `suppressions.json` gains one `check-literals` glob for the tests, classified
     by line. Gate PASS.
 
-- **P1.2 The derived index.** The facts the code already states, gathered for the whole corpus.
+- **P1.2 The derived index — DONE (2026-12-03).** The facts the code already states, gathered for the whole corpus.
   - Change: `dotnet run --project DSAExperimentation.Learning -- index` writes
     `DSAExperimentation.Learning/Generated/relationships.tsv`, one sorted row per relationship
     (from, kind, to, evidence, source), committed. Its sources:
@@ -1406,6 +1406,38 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     - present Derived evidence as Verified.
   - Proof: removing one strategy's library call must change its rows and fail the freshness test
     until the file is regenerated.
+  - Outcome: `DSAExperimentation.Learning` gains `Repository` (the ARCHITECTURE.md root walk, which
+    `TestRepository` now shares) and `Index/`: `GeneratedIndex` (composes the rows, renders the file
+    and runs the per-solution half in parallel), `DeclaredRelationships` (library interfaces and
+    generic constraints), `BenchmarkArms` (each arm against its class's declared baseline),
+    `BaselineMeasurements` (`baseline.tsv`'s captured date and measured arms), `MeasuredRelationships`,
+    `UsesRelationships` (the `LibraryReach` walk, started at each strategy), `VerifiedRelationships`
+    (P0.3's judged cases), `EnrolledStrategies`, `StrategyIdentity`, `TypeIdentity`, `IndexRow`,
+    `IndexEnds` and `RelationshipKindText`. `dotnet run --project DSAExperimentation.Learning --
+    index` writes `DSAExperimentation.Learning/Generated/relationships.tsv`: 12,643 rows over 2,237
+    enrolled strategies - uses/derived 7,508, implements/verified 2,229, benchmarked-against/declared
+    2,285, requires/declared 311, implements/declared 302, benchmarked-against/measured 8.
+    `LibraryReach` and `LibraryTiers` are extracted from `LibraryCategoryDiscoverer`, which now reads
+    the one walk; the harness grants the learning project its internals and `CatalogStrategy.Method`
+    exposes the strategy's own method. 77 learning tests pass, including the freshness comparison
+    (naming the refresh command and the first differing line), the two spot checks (Koko's
+    `MinEatingSpeedByPredicateSearch` uses `MonotonePredicateSearch`; LC 104's `MaxDepthByTreeMetrics`
+    uses `TreeFold`), one uses row for every enrolled strategy, and every end resolving to a type or
+    method; 15 reach, tier, discoverer and IL-reader benchmarks tests pass. The proof held: replacing
+    Koko's predicate-search body with the manual bisection removed its two uses rows and
+    `GeneratedIndex_MatchesTheCode` failed naming line 6490 and the refresh command; restoring the
+    saved file and rebuilding returned all 77 to green. Lint: every C# phase over the four touched
+    projects reports no live finding on a line this item changed; the two solution files
+    `check-test-coverage` cannot parse were set aside and restored byte-identically for that check,
+    which then reports none in the new code. `suppressions.json` gains one `check-primary-constructor`
+    entry (a private constructor must follow the properties `check-vertical-organization` orders),
+    one `check-scope-discipline` entry (the walk's process-wide IL memo), one `check-nested-call` glob
+    for `DSAExperimentation.Learning.Tests/**` (the eight assertion-argument sites whose local-variable
+    remedy would rewrite each expression-bodied test into a block, which `check-expression-bodies`
+    forbids) and one `check-literals` entry for `LibraryTiersTests.cs` (the asserted tier-relative
+    namespace), each with its measured reason.
+    The full Benchmarks.Tests (12,717) and Learning.Tests (77) suites pass on the pass's own tree;
+    the landing gate runs every project in full.
 
 - **P1.3 Curated relationships and strategy roles, for the two slices — DONE (2026-12-03).**
   - Change:
@@ -3084,6 +3116,44 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `ConceptSetTests`, not in a new `SpecializationPairingTests`: `check-test-coverage` attributes a
   member only to a test class named for its declaring type, so the heading and discovery tests are
   in their subjects' companion classes. (w3)
+- 2026-12-03 — P1.2 defines a strategy's `uses` rows as the full `LibraryReach` closure, not only
+  the library types its own method names: the LC 104 spot check requires `TreeFold`, which
+  `MaxDepthByTreeMetrics` reaches only through `TreeMetrics.Height`, and the benchmark categories
+  already define reach transitively, so the index and the categories must ask one question. The
+  walk is extracted from `LibraryCategoryDiscoverer` into `LibraryReach`, with one IL-read memo
+  shared across the process; a second walk or a second reader would let the two answers drift.
+- 2026-12-03 — P1.2's `benchmarked against` rows name benchmark arms (class and method), not solution
+  strategies: a `StrategySwaps` arm times a fixture rather than a solution strategy, and a generated
+  class's arm is the thing the report times even when it calls a strategy. A class with one arm, or
+  with no declared `[Benchmark(Baseline = true)]`, states no direction and adds no row; the index
+  does not invent a baseline the code never declared.
+- 2026-12-03 — P1.2's declared scan ends at library-declared types: a library type implementing
+  `IComparable<T>` or `IEnumerable` adds no row, since the BCL's names are not concepts the index
+  joins, and a closed generic interface or constraint is named by its generic type definition, whose
+  identity does not change with the arguments.
+- 2026-12-03 — P1.2 records a strategy that reaches nothing from the library as one `uses` row to
+  `(no library type)`, a sentinel the file's header documents: the item asks that every strategy
+  have "a row saying it uses nothing", and an absence would be an inference rather than a fact.
+  Koko's manual bisection is the ordinary case: it is the comparison's deliberately BCL-only arm.
+- 2026-12-03 — P1.2 reads strategy discovery, strategy methods and judged cases from the catalog
+  harness itself (`CatalogStrategy`, `CatalogVerification`, and a one-line `Method` accessor),
+  granting the learning project its internals: a second rule for which methods are strategies or a
+  stored verdict table would be the hand-kept list and stale cache the item forbids. The Verified
+  rows therefore run the harness's real verification inside `index`, parallelised per solution; the
+  freshness test pays the same cost (about 20 seconds here) rather than trusting a cache.
+- 2026-12-03 — P1.2 lets the learning project reference the harness and adds
+  `LibraryReachTests`/`LibraryTiersTests` to `DSAExperimentation.Benchmarks.Tests`, beyond the
+  item's literal file list: the reference is what reuses the harness's discovery, and the tests are
+  the extraction's proof and its `check-test-coverage` address. No new library type or second
+  implementation is introduced.
+- 2026-12-03 — P1.2 adds `Repository` as the one ARCHITECTURE.md root walk and has `TestRepository`
+  delegate to it: the program and its tests must agree on where the repository is, and two walks
+  could disagree only silently.
+- 2026-12-03 — P1.2 leaves `README.md`'s layout table alone: P1.1 deferred the two Learning rows to
+  the phase-1 audit, which corrects records in place, and this item's territory does not name it.
+- 2026-12-03 — P1.2's `-- index` also prints the number of strategies that have a `uses` row, and
+  the counts per kind and evidence class: the item asks the commit to give the counts, and printing
+  them beside the write makes the numbers reproducible by anyone who reruns the command.
 
 ### L12 recorded objectives (not yet specified or authorized)
 

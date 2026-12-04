@@ -23,13 +23,6 @@ namespace DSAExperimentation.Benchmarks;
 // Categories BenchmarkDotNet's own discoverer finds, from [BenchmarkCategory], are kept.
 internal sealed class LibraryCategoryDiscoverer : ICategoryDiscoverer
 {
-    private const string RepositoryPrefix = "DSAExperimentation.";
-    private const char NamespaceSeparator = '.';
-
-    // The library tiers a category may name. The solution tier and the harnesses are where the
-    // reach starts, not what it is looking for.
-    private static readonly string[] LibraryTiers = ["DataStructures", "Algorithms", "Mechanisms", "Domain"];
-
     private readonly ConcurrentDictionary<Type, SortedSet<string>> _classCategories = new();
 
     public static LibraryCategoryDiscoverer Instance { get; } = new();
@@ -73,107 +66,47 @@ internal sealed class LibraryCategoryDiscoverer : ICategoryDiscoverer
         var rootNamespace = typeof(LibraryCategoryDiscoverer).Namespace;
         var benchmarkNamespace = benchmark.Namespace;
 
-        return benchmarkNamespace is not null && benchmarkNamespace.StartsWith(rootNamespace + NamespaceSeparator, StringComparison.Ordinal)
-            ? benchmarkNamespace[(rootNamespace!.Length + 1)..]
-            : null;
+        if (rootNamespace is null)
+        {
+            return null;
+        }
+
+        if (benchmarkNamespace is null)
+        {
+            return null;
+        }
+
+        if (!IsUnder(benchmarkNamespace, rootNamespace))
+        {
+            return null;
+        }
+
+        return benchmarkNamespace[(rootNamespace.Length + 1)..];
     }
+
+    private static bool IsUnder(string benchmarkNamespace, string rootNamespace) =>
+        benchmarkNamespace.StartsWith(rootNamespace + LibraryTiers.NamespaceSeparator, StringComparison.Ordinal);
 
     private static SortedSet<string> LibraryNamespacesReachedFrom(MethodInfo arm)
     {
         var reached = new SortedSet<string>(StringComparer.Ordinal);
-        var visited = new HashSet<MethodBase>();
-        var pending = new Queue<MethodBase>();
-        pending.Enqueue(arm);
 
-        while (pending.TryDequeue(out var method))
+        foreach (var type in LibraryReach.LibraryTypesReachedFrom(arm))
         {
-            if (!visited.Add(method))
+            if (LibraryTiers.NamespaceOf(type) is { } libraryNamespace)
             {
-                continue;
-            }
-
-            var references = MethodReferences.Of(method);
-
-            foreach (var type in references.Types.Concat(references.Methods.Select(target => target.DeclaringType)).OfType<Type>())
-            {
-                NoteLibraryNamespaces(type, reached);
-            }
-
-            foreach (var target in references.Methods.Where(IsRepositoryCode))
-            {
-                pending.Enqueue(target);
-
-                if (target is ConstructorInfo { DeclaringType: { } constructed })
-                {
-                    EnqueueMethodsOf(constructed, pending);
-                }
+                reached.Add(libraryNamespace);
             }
         }
 
         return reached;
     }
 
-    private static void EnqueueMethodsOf(Type type, Queue<MethodBase> pending)
-    {
-        const BindingFlags Declared = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance
-            | BindingFlags.Static | BindingFlags.DeclaredOnly;
-
-        foreach (var method in type.GetMethods(Declared))
-        {
-            pending.Enqueue(method);
-        }
-    }
-
-    // A type and every type argument it was built from, so ListEdges<WeightedAdjacencyNode<int>, int> notes the
-    // edge list's namespace and a Dijkstra over a library topology notes the topology's.
-    private static void NoteLibraryNamespaces(Type type, SortedSet<string> reached)
-    {
-        var element = type.HasElementType ? type.GetElementType() : type;
-
-        if (element is null || element.IsGenericParameter)
-        {
-            return;
-        }
-
-        if (LibraryNamespaceOf(element) is { } libraryNamespace)
-        {
-            reached.Add(libraryNamespace);
-        }
-
-        if (element.IsConstructedGenericType)
-        {
-            foreach (var argument in element.GetGenericArguments())
-            {
-                NoteLibraryNamespaces(argument, reached);
-            }
-        }
-    }
-
-    // DSAExperimentation.DataStructures.Heap -> DataStructures.Heap; anything outside the
-    // library tiers has none.
-    private static string? LibraryNamespaceOf(Type type)
-    {
-        var typeNamespace = type.Namespace;
-
-        if (typeNamespace is null || !typeNamespace.StartsWith(RepositoryPrefix, StringComparison.Ordinal))
-        {
-            return null;
-        }
-
-        var relative = typeNamespace[RepositoryPrefix.Length..];
-        var tier = relative.Split(NamespaceSeparator)[0];
-
-        return LibraryTiers.Contains(tier) ? relative : null;
-    }
-
-    // Repository code is followed; the BCL and BenchmarkDotNet are not, since nothing they call
-    // can reach back into the library.
-    private static bool IsRepositoryCode(MethodBase method)
-        => method.DeclaringType?.Assembly.GetName().Name?.StartsWith(RepositoryPrefix.TrimEnd(NamespaceSeparator), StringComparison.Ordinal) == true;
-
     private static IEnumerable<string> PrefixesOf(string libraryNamespace)
     {
-        for (var end = libraryNamespace.IndexOf(NamespaceSeparator); end > 0; end = libraryNamespace.IndexOf(NamespaceSeparator, end + 1))
+        for (var end = libraryNamespace.IndexOf(LibraryTiers.NamespaceSeparator);
+            end > 0;
+            end = libraryNamespace.IndexOf(LibraryTiers.NamespaceSeparator, end + 1))
         {
             yield return libraryNamespace[..end];
         }

@@ -52,6 +52,10 @@ internal sealed class CatalogStrategy
 
     public string Name => _method.Name;
 
+    // The strategy's own method, for an analysis that walks its IL: the learning project's derived
+    // index reads a strategy's library reach from the same method the harness calls (P1.2).
+    internal MethodInfo Method => _method;
+
     // The reach this strategy carries, as LeetCodeReachAttribute names it; null when it states none.
     public Type? Reach => _reach;
 
