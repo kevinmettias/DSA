@@ -1150,6 +1150,14 @@ one of these mechanisms:
 - `StaticTreeSuccessors` and `StaticDagSuccessors` hold nothing and inherit the wrapped witness's
   mechanism, and a DAG-tier fixture proves sharing a descendant is allowed where only the DAG law
   applies.
+- `RestrictedPathSuccessors` (LC 1786) and `WaysSuccessors` (LC 1976) are the two solution
+  witnesses, kept by construction: each graph's `Build` freezes the relation once, after the one
+  Dijkstra run that assigns every node's distance, storing each node's accepted successors by the
+  node's own id. Every stored edge strictly decreases that distance — the tests assert the strict
+  decrease and that ordering by decreasing distance is a topological order — so acyclicity follows
+  from the build, and a consumer that later changes a node's `Dist` cannot change the relation the
+  fold walks. Freezing is why these replaced the two static child topologies that filtered a
+  mutable `Dist` per call.
 
 `LruCache`/`LfuCache` sit in `Mechanisms/Cache/LruCache/` and `Mechanisms/Cache/LfuCache/` beside
 `Mechanisms/Cache/ICache.cs`, which both implement; §17.6b says why they are mechanisms rather than

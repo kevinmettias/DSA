@@ -5,9 +5,14 @@ namespace DSAExperimentation.Tests.DataStructures.Graph.Contracts.Topologies;
 
 // The two tier laws as functions over a successor value and its roots, so a suite can assert
 // "no violation" and a negative fixture can assert that the same law reports the defect. Vertex
-// identity is EqualityComparer<TVertex>.Default, the identity the contracts state.
-internal static class SuccessorLaws
+// identity is EqualityComparer<TVertex>.Default, the identity the contracts state. Public because
+// the solutions test project composes it too (a public test class there cannot inherit the generic
+// suite with an internal solution type in its arguments), and it is a test assembly's helper, not
+// shipped code.
+/// <summary>The two tier laws over a successor value and its roots, as violation lists.</summary>
+public static class SuccessorLaws
 {
+    /// <summary>Reports every violation of the DAG tier's laws: a path that re-enters a vertex it holds.</summary>
     public static IReadOnlyList<string> DagViolations<TVertex, TSuccessors, TChildren>(
         TSuccessors successors, IEnumerable<TVertex> roots)
         where TVertex : notnull
@@ -25,6 +30,7 @@ internal static class SuccessorLaws
         return violations;
     }
 
+    /// <summary>Reports every violation of the tree tier's laws, including the DAG law.</summary>
     public static IReadOnlyList<string> TreeViolations<TVertex, TSuccessors, TChildren>(
         TSuccessors successors, IEnumerable<TVertex> roots)
         where TVertex : notnull

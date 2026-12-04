@@ -53,10 +53,11 @@ internal static class NumberOfRestrictedPathsFromFirstToLastNodeSolution
         return total;
     }
 
-    // This repo's own memoized fold: RestrictedPathChildTopology turns "step only to
-    // a strictly-closer neighbor" into an IDagTopology, and DagFold.Fold then visits
-    // each distinct node once and reuses its count everywhere it is reached from -
-    // one Combine per node instead of one per path prefix.
+    // This repo's own memoized fold: RestrictedPathSuccessors turns "step only to
+    // a strictly-closer neighbor" into an IDagSuccessors value frozen when the graph
+    // is built, and DagFold.Fold then visits each distinct node once and reuses its
+    // count everywhere it is reached from - one Combine per node instead of one per
+    // path prefix.
     public static long CountRestrictedPathsByDagFold(int nodeCount, int[][] edges)
     {
         var graph = RestrictedPathGraph.Build(nodeCount, edges);
@@ -66,6 +67,6 @@ internal static class NumberOfRestrictedPathsFromFirstToLastNodeSolution
 
     public static long CountRestrictedPathsByDagFold(RestrictedPathGraph graph) =>
         DagFold.Fold<
-            RestrictedPathNode, RestrictedPathChildTopology, ListChildren<RestrictedPathNode>,
-            RestrictedPathCountAlgebra, long>(graph.First);
+            RestrictedPathSuccessors, RestrictedPathNode, ListChildren<RestrictedPathNode>,
+            RestrictedPathCountAlgebra, long>(graph.Successors, graph.First, default);
 }

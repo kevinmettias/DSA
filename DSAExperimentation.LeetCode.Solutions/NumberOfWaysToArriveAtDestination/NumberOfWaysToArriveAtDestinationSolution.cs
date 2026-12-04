@@ -54,10 +54,11 @@ internal static class NumberOfWaysToArriveAtDestinationSolution
         return total;
     }
 
-    // This repo's own memoized fold: WaysChildTopology turns "step only onto a road
-    // that stays on a shortest path" into an IDagTopology, and DagFold.Fold then
-    // visits each distinct intersection once and reuses its count everywhere it is
-    // reached from - one Combine per intersection instead of one per journey prefix.
+    // This repo's own memoized fold: WaysSuccessors turns "step only onto a road that
+    // stays on a shortest path" into an IDagSuccessors value frozen when the graph is
+    // built, and DagFold.Fold then visits each distinct intersection once and reuses
+    // its count everywhere it is reached from - one Combine per intersection instead
+    // of one per journey prefix.
     public static long CountWaysByDagFold(int intersectionCount, int[][] roads)
     {
         var graph = WaysGraph.Build(intersectionCount, roads);
@@ -67,6 +68,6 @@ internal static class NumberOfWaysToArriveAtDestinationSolution
 
     public static long CountWaysByDagFold(WaysGraph graph) =>
         DagFold.Fold<
-            WaysNode, WaysChildTopology, ListChildren<WaysNode>,
-            WaysCountAlgebra, long>(graph.Start);
+            WaysSuccessors, WaysNode, ListChildren<WaysNode>,
+            WaysCountAlgebra, long>(graph.Successors, graph.Start, default);
 }

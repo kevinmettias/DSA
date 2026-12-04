@@ -11,7 +11,7 @@ namespace DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirst
 // Labelling is part of building the model rather than part of either count: the
 // "restricted" rule is stated in terms of these distances, so a node without its
 // Dist is not yet this problem's graph.
-internal sealed class RestrictedPathGraph
+internal sealed class RestrictedPathGraph(RestrictedPathNode first, RestrictedPathSuccessors successors)
 {
     // The endpoints' and the weight's slots in LeetCode's own three-element edge array.
     private const int From = 0;
@@ -19,9 +19,11 @@ internal sealed class RestrictedPathGraph
     private const int Weight = 2;
 
     // Node 1, where every restricted path starts.
-    public RestrictedPathNode First { get; }
+    public RestrictedPathNode First { get; } = first;
 
-    private RestrictedPathGraph(RestrictedPathNode first) => First = first;
+    // The restricted relation, computed once from the distances just assigned: a consumer can
+    // change a node's Dist afterwards without changing what the fold walks.
+    public RestrictedPathSuccessors Successors { get; } = successors;
 
     public static RestrictedPathGraph Build(int nodeCount, int[][] edges)
     {
@@ -29,7 +31,7 @@ internal sealed class RestrictedPathGraph
 
         AssignDistancesFromLastNode(nodes);
 
-        return new RestrictedPathGraph(nodes[0]);
+        return new RestrictedPathGraph(nodes[0], RestrictedPathSuccessors.Build(nodes));
     }
 
     // LeetCode labels the nodes 1..nodeCount; the node labelled id sits at slot id - 1.

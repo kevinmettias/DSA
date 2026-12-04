@@ -3162,8 +3162,10 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     two-node-cycle fixture's assertion must fail; make `ParentArrayTree.Build` skip the reachability
     check and its unreachable-node test must fail.
 
-- **P2.5-W2 The construction-guaranteed solution witnesses — SPECIFIED (2026-12-04; second of P2.5's
-  two passes; runs after P2.5-W1).**
+- **P2.5-W2 The construction-guaranteed solution witnesses — DONE (2026-12-04; second of P2.5's
+  two passes; runs after P2.5-W1).** **Note:** taken while P2.5-W1 is BLOCKED ON OWNER because this
+  pass's named dependency is W1's DAG suite, which is landed, and W1's blocked piece
+  (`ParentArrayTree.Build`'s validation) is disjoint from the two solution witnesses.
   - Why: `RestrictedPathChildTopology` and `WaysChildTopology` decide every edge by reading a node's
     mutable `Dist` at call time, so the acyclicity the `IDagTopology` tier lets `DagFold` rely on is
     a property of a field the walk does not own: a consumer that changes a node's `Dist` after the
@@ -4745,6 +4747,22 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-04 — P2.5-W1 regenerates no derived index and adds no measurement-list entry: it adds no
   public type or member and changes construction-time validation only, which the benchmarks charge
   to `[GlobalSetup]`, not to a measured region. (w4)
+- 2026-12-04 — P2.5-W2 regenerates `DSAExperimentation.Learning/Generated/relationships.tsv` (2
+  lines) for P2.2-W1's reason: both fold strategies stop reaching `StaticDagSuccessors` and now pass
+  their stored relation through `DagFold`'s instance overload. (w4)
+- 2026-12-04 — P2.5-W2's solution witnesses stay internal, so their public test classes cannot
+  inherit W1's generic suite (a public base list cannot name internal types); they compose
+  `SuccessorLaws` instead, which became public in the test assembly for that. The suite remains the
+  law's home, and each solution test class also names its own `Successors` directly for coverage.
+  (w4)
+- 2026-12-04 — P2.5-W2 adds no measurement-list entry: the two classes that time these algorithms,
+  `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
+  `NumberOfWaysToArriveAtDestinationBenchmarks`, are already named for P2.5 and their names and
+  measured arms do not change. (w4)
+- 2026-12-04 — The full gate's `Learning.Tests` host has now crashed twice with a stack overflow in
+  `NumberOfWaysToPaintN3Grid`'s memoized recursion while the gate runs every project, and passes
+  when the project runs alone; the flake predates P2.5, is outside this item's territory, and is
+  recorded here for the phase-2 audit rather than fixed in passing. (w4)
 - 2026-12-04 — P2.2-W1's phase-2 measurement entry is written by a later pass, not by its own: the
   item changed timed code (every walk, fold, reduce and traversal body now calls the successor
   capability) but its commit named no class, so the phase's measurement pass would have had nothing

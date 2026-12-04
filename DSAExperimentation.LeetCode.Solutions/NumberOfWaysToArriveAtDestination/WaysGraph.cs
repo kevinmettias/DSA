@@ -11,15 +11,17 @@ namespace DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestinatio
 // Labelling is part of building the model rather than part of either count: "on a
 // shortest path" is stated in terms of these distances, so an intersection without
 // its Dist is not yet this problem's graph.
-internal sealed class WaysGraph
+internal sealed class WaysGraph(WaysNode start, WaysSuccessors successors)
 {
     // The travel time's slot in LeetCode's own three-element road array.
     private const int Time = 2;
 
     // Intersection 0, where every counted journey begins.
-    public WaysNode Start { get; }
+    public WaysNode Start { get; } = start;
 
-    private WaysGraph(WaysNode start) => Start = start;
+    // The shortest-path relation, computed once from the distances just assigned: a consumer can
+    // change a node's Dist afterwards without changing what the fold walks.
+    public WaysSuccessors Successors { get; } = successors;
 
     public static WaysGraph Build(int intersectionCount, int[][] roads)
     {
@@ -27,7 +29,7 @@ internal sealed class WaysGraph
 
         AssignDistancesFromDestination(nodes);
 
-        return new WaysGraph(nodes[0]);
+        return new WaysGraph(nodes[0], WaysSuccessors.Build(nodes));
     }
 
     // LeetCode labels the intersections 0..n-1, so slot i holds intersection i.
