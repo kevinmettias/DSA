@@ -3461,7 +3461,7 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     compiling; `HeapByTopology` and `Heap` agree on the randomized fixture, and the A/B row is the
     phase measurement's.
 
-- **P2.7-W1 The consumer arms — SPECIFIED (2026-12-03; split 2026-12-04 into P2.7-W1a, P2.7-W1b
+- **P2.7-W1 The consumer arms — DONE (2026-12-04; split 2026-12-04 into P2.7-W1a, P2.7-W1b
   and P2.7-W1c, its W1c into P2.7-W1d, P2.7-W1e and P2.7-W1f, and its W1a into P2.7-W1g,
   P2.7-W1h and P2.7-W1i; runs after P2.6).** The item holds seven passes of the size this phase has
   used: the library-level consumers in three — the grid search (W1g), Hamming (W1h) and the state
@@ -3476,6 +3476,20 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   to W1i, with whose arms they share the benchmark project and the pending list; W1b, W1d and W1f
   began before that order's later passes landed, each with its run order and the reason recorded
   in its heading and in "L12 loop decisions". Its why is unchanged:
+  P2.7-W1h and P2.7-W1i; ran after P2.6).** The item held seven passes of the size this phase has
+  used: the library-level consumers in three — the grid search (W1g, DONE as `77730dd7`), Hamming
+  (W1h, DONE as `49ecf346`) and the state graphs (W1i, DONE as `003349a2`) against their
+  reference-node witnesses; the three consumers P2.4 recorded as the evidence of need, over
+  `ReversedSuccessors` (W1b, DONE as `3a2eab03`); and the solutions that build a node per cell
+  or per state, each its own candidate, in three passes — the unit-weight grid solutions (W1d, DONE
+  as `da391dc5`), the cost-bearing grid solutions (W1e, DONE as `637bd130`), and the candidates
+  that stay on the reference node with their reasons (W1f, DONE as `52453c17`). W1g, W1h and W1i
+  ran after P2.6-W2; W1g owns the value-vertex `BreadthFirstDistances` overloads all three arms
+  search through (measured 2026-12-04: only W1g's territory names that file, and the early-stopping
+  `To` algebra is private to it), so W1h and W1i ran after W1g and concurrently with each other; W1b
+  and W1d to W1f ran after W1g to W1i, with whose arms they share the benchmark project and the
+  pending list. P2.7-W2 follows the phase's measurement pass, so no arm's consumer has moved yet:
+  this item closes with the arms built, not with a selection. Its why is unchanged:
   - Why: P2.4 gave the instance, weighted, universe and predecessor capabilities and P2.3 the dense
     identity, but no consumer has moved, because §21.5's rule is that a move follows evidence: a
     consumer moves only where an experiment shows a strict gain, behind the correctness tests it
@@ -6254,6 +6268,25 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   phase measurement on P2.7-W1e; phase 3 on the phase-2 audit. Checked: each arm's commit and
   decision give its start (W1b before W1h and W1i landed, W1d with W1i in flight, W1f before all
   five), and the ledger is the only changed file, so no build, test or lint scope applies. (w1)
+- 2026-12-04 — P2.7-W1's parent is marked DONE now that its seven arm passes have landed (`77730dd7`
+  W1g, `49ecf346` W1h, `003349a2` W1i, `3a2eab03` W1b, `da391dc5` W1d, `637bd130` W1e, `52453c17`
+  W1f). The two parts the item left out of the passes — W1a and W1c — are the splits' grouping
+  items, and W1c was closed as one (`bd178080`); W1a was never a heading after its own split, so
+  W1g to W1i carry it. Each pass's done-when was rechecked at HEAD `9921a743`: W1g's three universe
+  overloads sit beside the reference forms and the grid's value-vertex `Distance` beside
+  `Distance<TNodes>`; W1d's six `*ByCellVertices`/`ByGridBfs` strategies and W1e's four
+  `*ByValueGrid*` strategies sit beside their solutions' controls; W1b's `SolveByPredecessors`,
+  `CountVisitedNodesByReversedSuccessors` and `MinimumWeightByReversedSuccessors` exist; W1h's
+  `HammingValues`, `HammingValueGraph`, `HammingVertices`, `HammingSuccessors`,
+  `HammingMutationSuccessors` and `HammingValueDistances` and W1i's `StateChildren`,
+  `StateSpaceSuccessors` and `StateSpaceVertices` exist; W1f's eight drops are recorded; the
+  pending list names every class the arms add or extend; `[LeetCodeQuestion` still counts 1,105; and
+  the 80 arm-related solution tests and the 164 library, Hamming, state and grid tests pass. No
+  consumer moved, which is W2's work after the phase's measurement pass. Closing the parent now is
+  this pass's unit because every implementation item of phase 2 is DONE or waits on the owner
+  (P2.5-W3, P2.6-W1b), P2.7-W2 waits on the measurement, and phase 3 waits on the phase-2 audit:
+  leaving the parent SPECIFIED would head the order with a measurement-dependent item, the outcome
+  the P2.5 and P2.6 parent closes avoided. Docs-only, so the ledger is the only changed file. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
