@@ -3574,6 +3574,72 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     - each of the six has its arm, and each arm answers what its solution answered on every case
       `CatalogCaseTests` runs; a candidate found unarmable is dropped in this item with its reason
       recorded;
+- **P2.7-W1c The node-per-cell solution arms — SPECIFIED (2026-12-04; third of P2.7-W1's three
+  passes; runs after P2.7-W1a).** **Committed candidate list (measured at HEAD `eb7cb0e1`):** the
+  item inherited `108` references to `GridNode`/`WeightedGridNode` in `28` solution files, which the
+  code does not reproduce — the two library identifiers match 78 lines across 21 solution files, and
+  their own per-cell type names make the string `GridNode` match 102 lines across 27 files. Read by the item's own criterion, a solution that builds a node per cell or per state over
+  a graph, the list is thirteen folders: eight the value-vertex grid capabilities can arm, and five
+  dropped with their reason below. The arm's form is the harness's own: a public static
+  `<Operation>By<Strategy>` method with the shipped strategies' signature, answer notation and any
+  `[RewritesInput]` marker (in place where the solution answers in place) is run by
+  `CatalogCaseTests` and becomes an arm of the solution's generated catalog benchmark class against
+  its existing `CatalogBaseline` entry, so no harness or comparisons-table change is needed.
+  - Why: the grid allocations P2.2 counted are in the solutions — nodes per cell or per state, each
+    its own candidate — so an arm beside each consumer, held to the same answers, is what the phase
+    measurement compares solution by solution. The existing solution paths stay untouched and are
+    the control arm. The list is committed here because the figure the item inherited names files
+    the criterion excludes and misses per-cell consumers only the code shows; an implementing pass
+    would otherwise have to guess the set.
+  - Change:
+    - Add the arm in each of these eight candidates, whose relation the value-vertex grid
+      capabilities express (`Graph/Grids/NodePerCell.cs` and `NodePerStep.cs` are the shared cell and
+      step identities to read first):
+      - `CountIslandsWithTotalValueDivisibleByK` — its `Grid.Where` flood fill over
+        `GridSuccessors`/`GridVertices`, the island total kept in the reduce algebra as now;
+      - `FindTheSafestPathInAGrid` — its hand-written bottleneck frontier over the all-open `Grid`,
+        with the safeness value read from the solution's own board;
+      - `LastDayWhereYouCanStillCross` — the probed day's `Grid.Where` flood;
+      - `MatrixCellsInDistanceOrder` — `BreadthFirstDistances` over the open board, on the
+        instance/universe overload P2.7-W1a adds beside the static one;
+      - `MaximumNumberOfMovesToKillAllPawns` — the knight distances over a `Grid` whose steps are
+        `GridDirections.LShaped`, beside the local `KnightTopology`/`KnightChildren`; the minimax
+        over pawn positions stays the solution's;
+      - `MaximumNumberOfPointsFromGridQueries` — its threshold flood over the open board;
+      - `NumberOfIslands` — its land `Grid.Where` components;
+      - `SurroundedRegions` — its border flood over the open board.
+    - Record a drop, with its reason, for each candidate the capabilities cannot express, and
+      change no file for it:
+      - `FindASafeWalkThroughAGrid` — the graph's edge weight is the destination cell's 0/1 health
+        cost, and `GridCell`/`GridSuccessors`/`GridVertices` carry no edge weights; the weighted
+        capability has no grid successor witness this item may add;
+      - `MinimumObstacleRemovalToReachCorner` — the same, with the destination cell's obstacle flag
+        as the edge weight;
+      - `MinimumCostPathWithAlternatingDirectionsIII` — the searched vertex is (cell, next-action
+        parity) and the move's cost depends on that parity, so the cell alone loses the state;
+      - `MinimumNumberOfVisitedCellsInAGrid` — a cell's children depend on its own stored jump
+        distance, not on a fixed step table;
+      - `MinimumReverseOperations` — a 1-D position whose children are the mirror positions of every
+        window containing it, minus a per-board banned set; there is no 2-D board.
+    - These folders the two type names touch are outside the list, each for the reason stated:
+      `AvailableCapturesForRook` and `FindWinnerOnATicTacToeGame` (comment only; the relations are a
+      ray cast and line occupancy, not adjacency), `ElevatorRequestsI` and
+      `MinimumTimeVisitingAllPoints` (a `WeightedGridNode` held as a coordinate pair for
+      `ManhattanHeuristic`/`ChebyshevHeuristic`; no graph), and
+      `MinimizeTheMaximumEdgeWeightOfGraph` (its own `EdgeWeightNode` over an arbitrary weighted
+      graph with a threshold; no grid board). Two grid consumers the token count misses are not
+      candidates either: `ShortestPathInBinaryMatrix` reaches `GridNode` only through
+      `Grid.NodeAt`/`GridShortestPath`, whose library consumer is P2.7-W1a's grid-search candidate,
+      and `CatAndMouseII` builds a `Grid` but searches variable-length jumps without a per-cell
+      node.
+    - Every benchmark class an arm adds or extends is named in "Measurement pending (phase 2)".
+  - Territory: the eight solution folders armed above and their tests,
+    `DSAExperimentation.Benchmarks/StrategySwaps/` and the generated problem benchmark classes the
+    arms extend, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row changes, this item. No
+    library type change, and none of the five drop candidates' files change.
+  - Done when:
+    - every candidate in the committed list is either armed or dropped with its reason recorded in
+      this item, and each arm shares its solution's current tests and answers;
     - the pending list names every class the arms add or extend;
     - no shipped solution's default path changed, no problem's semantics or recorded output
       changed, no strategy removed, and the catalog still holds its 1,105 classes;
@@ -3635,6 +3701,9 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     - add a library type or a general abstraction for one solution's arm;
     - touch W1a's library arms, W1b's predecessor arms, W1d's unit-weight candidates or W1f's
       recorded drops;
+      `GridCell`, `GridSuccessors` and `GridVertices` (and the existing `Grid` step configuration
+      where the moves differ);
+    - touch W1a's library arms or W1b's predecessor arms;
     - run BenchmarkDotNet or claim a cost: the phase's measurement pass alone measures.
   - Proof: each arm answers what its solution answered on the catalog cases before the arm existed;
     make a cell-cost arm charge the source instead of the destination and its shared case must
@@ -5293,6 +5362,23 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   claimed (P2.6-W1a by w4) and the rest wait on it (P2.6-W2, P2.7-W1a) or on the owner (P2.5-W3,
   P2.6-W1b), while phase 3 waits on the phase-2 audit; a docs pass is the unit step 2d authorizes.
   (w1)
+- 2026-12-04 — P2.7-W1c's committed candidate list is read from the code at HEAD `eb7cb0e1` and the
+  figure it inherited corrected: the two library node identifiers match 78 lines across 21 solution
+  files, not 108 references in 28, and the string `GridNode` matches 102 lines across 27 files, of
+  which five folders name the type only in a comment or hold it as a coordinate pair while two
+  folders' local `JumpGridNode`/`AlternatingGridNode` types supply the rest. The item's criterion —
+  a solution building a node per cell or per state over a graph — names thirteen folders: eight the
+  value-vertex grid capabilities can arm, and five dropped with the reason recorded in the item, two
+  because their cost is a per-destination edge weight and three because they search a state a cell
+  cannot express (turn parity, a per-cell jump reach, a 1-D reversal interval). Two real per-cell
+  consumers the token count misses are recorded there as non-candidates: `ShortestPathInBinaryMatrix`
+  reaches `GridNode` through `Grid.NodeAt`/`GridShortestPath`, whose consumer is W1a's grid-search
+  candidate, and `CatAndMouseII` builds a `Grid` without a per-cell node. The arm's form is stated as
+  an enrolled `<Operation>By<Strategy>` method, which the catalog harness tests automatically and
+  benchmarks against the solution's existing baseline entry, so no comparisons-table change is
+  implied. This is the pass's unit because every ready item is claimed (P2.6-W1a by w4) or waits on
+  one (P2.6-W2 on W1a, P2.7 on P2.6, phase 3 on the phase-2 audit), and the next phase-2 pass would
+  otherwise meet a count the code does not reproduce with no committed set to implement. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
