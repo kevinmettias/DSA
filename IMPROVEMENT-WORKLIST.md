@@ -3253,7 +3253,8 @@ and together precede the audit, so the arm each ships is the arm its part measur
   `LongestPathWithDifferentAdjacentCharactersPromise` state the two problems' tree constraints with
   `Promise = typeof(...)` on each `[LeetCodeQuestion]`; both catalog cases stay in the snapshot and
   are reported as outside the promise. LC 2246's promise carried the tree half when this item
-  landed; P2.8d extended it to the length half on 2026-12-04.
+  landed; P2.8d extended it to the length half on 2026-12-04, and P2.8e then corrected both
+  promises' tree check from `parent[i] < i` to the tree law their statements actually give.
   - Why: `RootedTreeTopology`'s unique-ancestry promise rests on the array its caller supplies.
     `ParentArrayTree.Build` links exactly what it is given, so a cyclic or multi-root array is
     accepted and the promise is an assumption about the input rather than a rule of construction.
@@ -4554,7 +4555,7 @@ hand-written problem arms whose composed strategies call the other two —
 `CountVisitedNodesInADirectedGraphBenchmarks`, named above for P2.7-W1b, times Tarjan as well.
 
 - **P2.8 Dataset drops back as promised cases — SPECIFIED (2026-12-04, owner; independent of the
-  other phase-2 items; split the same day into P2.8a to P2.8d, each part its own claim — P2.8a and
+  other phase-2 items; split the same day into P2.8a to P2.8e, each part its own claim — P2.8a and
   P2.8b wait on the owner queue — so no pass takes P2.8 whole).**
   - Why: the owner ruled on 2026-12-04 that a `DatasetDropReason` should almost never be used:
     dropping a case hides it, where a promise keeps it visible and says why it does not test the
@@ -4592,6 +4593,12 @@ hand-written problem arms whose composed strategies call the other two —
       cases are not dropped today — only its one tree-breaking case is — so the part extends
       `LongestPathWithDifferentAdjacentCharactersPromise` with the statement's
       `parent.Length == labels.Length`. P2.8c does not wait on P2.8a's question.
+      **P2.8e is a promise correction, not an import:** the two tree promises P2.5-W3 wrote checked
+      `parent[i] < i`, which neither statement gives (LC 1916 gives `0 <= prevRoom[i] < n` and
+      "Every room is reachable from room 0"; LC 2246 gives `0 <= parent[i] <= n - 1` and "parent
+      represents a valid tree"), so a valid tree that names a larger parent id was outside them;
+      P2.8e makes both state the statement's own tree law — one root at 0, every parent id in
+      range, and every node's parent links reaching 0.
       **Recorded 2026-12-04 (P2.8d):** `LongestPathWithDifferentAdjacentCharactersPromise.IsKeptBy`
       now also refuses a `labels` string whose length differs from `parent`, so the 37 stored cases
       that break `n == parent.length == s.length` are outside the promise and `CatalogCaseTests`
@@ -4602,6 +4609,16 @@ hand-written problem arms whose composed strategies call the other two —
       length break on a valid tree) so neither is pinned only by that shared case, and all 14
       LC 2246 tests pass. Removing the length check fails the promise test's length fixture and its pinned
       catalog list, and restoring it byte for byte passes.
+      **Recorded 2026-12-04 (P2.8e):** `CountWaysToBuildRoomsInAnAntColonyPromise.IsKeptBy` and
+      `LongestPathWithDifferentAdjacentCharactersPromise.IsKeptBy` now refuse an entry outside
+      `[0, n)` and a walk that closes a cycle or misses node 0, instead of refusing every entry at
+      or above its own index. The stored outcomes do not change — LC 1916 keeps its one dropped
+      case and LC 2246 its 37 length-broken ones, of which the tree-break witness is also one — so
+      no newly kept case reaches a strategy; what changes is the law the harness asks. Each promise
+      test adds an unordered-tree fixture (kept) beside a cycle and an out-of-range fixture
+      (refused); restoring the per-index check fails the unordered fixture in both questions, and
+      accepting a cycle fails four fixtures and LC 1916's pinned catalog list, with byte-identical
+      restores passing.
     - For every reason whose cases break a stated constraint, import the cases instead, and give each
       affected question a promise (`<Question>Promise.IsKeptBy`) stating that constraint, as P0.1
       did for Ugly Number III. The recorded outputs stay as the dataset gives them.
@@ -8476,6 +8493,31 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   item's split text and this entry were the only two statements of a batch size. `git diff` shows
   only this ledger, docs-only, so no build, test or lint scope applies. It claims
   `records-p2.8a-batch-estimate`. (w5)
+
+- 2026-12-04 — The two tree promises P2.5-W3 wrote state a tree rule their statements do not give,
+  and P2.8e corrects it. Both checked `parent[i] < i`, a sufficient ordering the dataset generators
+  happen to produce, not a statement constraint: LC 1916's statement gives
+  `0 <= prevRoom[i] < n for all 1 <= i < n` and "Every room is reachable from room 0", and LC
+  2246's gives `0 <= parent[i] <= n - 1 for all i >= 1` and "parent represents a valid tree",
+  neither ordering a node's id against its parent's. A valid tree may name a larger parent id, so
+  the old check excluded valid inputs; none is stored, so the kept/dropped sets are unchanged and
+  no strategy answer moves, but the promise is the law the harness asks. Both now check
+  `parent[0] == -1`, every entry in range, and every node's parent links reaching 0 without a
+  cycle, in a promise-local walk. The walk duplicates `ParentArrayTree.Validate`'s law rather than
+  calling `Build`, because a promise is a predicate that must not construct a tree or throw on a
+  kept case's shape, and the LeetCode tier's promises keep their own checks
+  (`RedundantConnectionIIPromise` does the same); lint's boolean-predicate check also required the
+  helper's name to read as an answer, so it is `IsTreeRootedAtZero`, and check-abbreviations
+  required renaming the new LC 1916 theory off `_PrevRoom_`. This is the pass's unit because every other
+  implementable item is claimed or waits: the phase measurement is claimed (`measure-phase-2`),
+  P2.7-W2a to W2d wait on its parts, P2.8c is claimed by w1, P2.8a and P2.8b wait on the owner
+  queue, and phase 3 waits on the phase-2 audit. It claims `p2.8e`. Checked: both questions'
+  `Constraints` in the snapshot; the 24 tests of the four classes pass; two mutations (the old
+  per-index check fails the unordered-tree fixture in both promises, accepting a cycle fails four
+  fixtures and LC 1916's pinned catalog list) with byte-identical restores; diff-scoped lint over
+  the union of the 15 C# phases' checks against the four changed folders reports no finding on a
+  changed line, and the name-semantics advisories it leaves sit on lines this pass did not change.
+  (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

@@ -7,8 +7,27 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.CountWaysToBuildRoomsInAnA
 public sealed partial class CountWaysToBuildRoomsInAnAntColonyPromiseTests
 {
     // Dataset case 55 (catalog index 57, after the two examples) has self-parent entries from 11
-    // onward, so rooms 11-19 are unreachable from room 0 - past "0 <= prevRoom[i] < i".
+    // onward, so rooms 11-19 are unreachable from room 0 - past "Every room is reachable from room
+    // 0 once all the rooms are built".
     private static readonly int[] DroppedCaseIndexes = [57];
+
+    // A valid tree need not list every room's previous room below its own id, so the second valid
+    // fixture keeps an unordered tree the statement allows; the other three pin one tree rule each
+    // (a cycle, a self-parent, and a previous room outside the array).
+    public static TheoryData<int[], bool> Inputs =>
+        new()
+        {
+            { [-1, 0, 0], true },
+            { [-1, 2, 0], true },
+            { [-1, 2, 1], false },
+            { [-1, 0, 2], false },
+            { [-1, 0, 3], false },
+        };
+
+    [Theory]
+    [MemberData(nameof(Inputs))]
+    public void IsKeptBy_ParentArray_HoldsWhenTheRoomsFormATreeRootedAtZero(int[] prevRoom, bool expected)
+        => Assert.Equal(expected, CountWaysToBuildRoomsInAnAntColonyPromise.IsKeptBy(prevRoom));
 
     [Fact]
     public void IsKeptBy_CatalogCases_DropsOnlyTheSelfParentCase()

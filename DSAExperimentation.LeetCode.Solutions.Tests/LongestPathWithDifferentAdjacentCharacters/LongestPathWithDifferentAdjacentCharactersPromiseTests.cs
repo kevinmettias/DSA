@@ -15,13 +15,19 @@ public sealed partial class LongestPathWithDifferentAdjacentCharactersPromiseTes
         34, 36, 37, 38, 40, 41, 42, 43, 44, 45, 46, 47, 48,
     ];
 
-    // Two valid fixtures and one for each constraint break, so each half stays pinned once every
-    // catalog witness breaks both (dataset case 5 does).
+    // Two valid fixtures and one for each rule the promise checks, so each half stays pinned once
+    // every catalog witness breaks both (dataset case 5 does). The second valid fixture keeps a
+    // tree whose child ids are not all below their parents' ids, which the statement allows; the
+    // other three pin the tree half's range, self-parent and cycle rules (P2.8e) and the length
+    // half.
     public static TheoryData<int[], string, bool> Inputs =>
         new()
         {
             { [-1, 0, 0], "abc", true },
+            { [-1, 2, 0], "abc", true },
             { [-1, 0, 2], "abc", false },
+            { [-1, 2, 1], "abc", false },
+            { [-1, 0, 3], "abc", false },
             { [-1, 0, 1], "abcd", false },
         };
 
