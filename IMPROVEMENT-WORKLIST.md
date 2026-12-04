@@ -4028,8 +4028,92 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     here with its reason; a reader can point at the declaration in the candidate that makes the arm
     impossible.
 
+- **P2.7-M The phase-2 measurement — SPECIFIED (2026-12-04; the phase's measurement pass, split on
+  2026-12-04 into four measurement passes in two methods; runs after the seven arm passes and
+  before P2.7-W2 and the phase-2 audit; each part claims `measure-phase-2`).** The preamble's one
+  pass times 37 classes three ways — two A/B passes and an A/A — and a measured class-run here
+  averages 2 m 16 s (four class-runs of `FoldTierBenchmarks` and `BalancedTreeFoldBenchmarks` in
+  9 m 03 s, 2026-12-04), so 37 classes on two sides are about 2 h 48 m and the two passes and the
+  A/A about 8 h, far past the loop's three-hour cap for one pass. The
+  classes also split by what an A/B can judge: 16 carry only arms that predate the phase, where the
+  phase base `514c86d5` holds the old body a change can be read against; 21 carry arms the phase
+  added, which no phase-base side has, so that their gain is a ratio inside one class run rather
+  than a change between sides.
+  - Why: the rows these passes produce are the only authority under §21.5 for which consumer
+    P2.7-W2 moves and which it keeps, and a measurement that cannot pair an arm measures nothing.
+    The 16 retarget classes are the engine, tier, P2.5 and P2.4 entry points whose bodies the phase
+    replaced, so only the phase base holds the code they replaced. The 21 added-arm classes hold
+    both the candidate and its reference path at HEAD — the class's baseline arm is the reference
+    path — so the gain is the candidate's ratio to that baseline, which one class run measures.
+  - Change:
+    - **M1a — the engine-level retargets against `514c86d5`.** Two A/B passes and an A/A over the
+      nine classes P2.2-W1's and P2.5's retargets time: `FoldTierBenchmarks`,
+      `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBenchmarks`, `SkewedTreeFoldBenchmarks`,
+      `ReduceOrderBenchmarks`, `VisitGuardBenchmarks`, `ConnectedComponentsOrderBenchmarks`,
+      `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
+      `NumberOfWaysToArriveAtDestinationBenchmarks`, all in the pending list. Run
+      `bdn-ab run -before <the 514c86d5 worktree> -after <HEAD worktree>` twice and
+      `bdn-ab run -before <the 514c86d5 worktree> -aa` once, with `-lock F:/build/bdn-ab.lock`;
+      `report -aa` judges each row's change against the same class, parameter set and arm's A/A
+      change. The before worktree is a `git worktree add --detach` of `514c86d5`; every class
+      predates the phase, so both sides build.
+    - **M1b — the algorithm retargets against `514c86d5`.** The same two passes and A/A over the
+      seven classes P2.4-W2's and P2.4-W3's retargets time: `ShortestPathHeuristicBenchmarks`,
+      `ShortestPathAlgorithmBenchmarks`, `MinCostToConnectAllPointsBenchmarks`,
+      `MinimizeMaximumComponentCostBenchmarks`, `LongestCycleInAGraphBenchmarks`,
+      `MaximumEmployeesToBeInvitedToAMeetingBenchmarks` and
+      `CriticalConnectionsInANetworkBenchmarks`.
+    - **M2a — the added library arms at HEAD.** Two independent `bdn-ab run -aa` passes (the tree
+      serves as its own before side) over the eleven classes whose candidate arms P2.6-W1a,
+      P2.6-W2, P2.7-W1g, W1h, W1i and W1b added: `HeapSiftBenchmarks`,
+      `ArrayTreeWalkBenchmarks`, `GridShortestPathBenchmarks`, `HammingValueDistanceBenchmarks`,
+      `HammingMutationSearchBenchmarks`, `StateSpaceWalkBenchmarks`, `RetrogradeAnalysisBenchmarks`,
+      `CountVisitedNodesInADirectedGraphBenchmarks`,
+      `CountVisitedNodesInADirectedGraphCatalogBenchmarks`,
+      `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` and
+      `MinimumWeightedSubgraphWithTheRequiredPathsCatalogBenchmarks`. `report -aa <pass one>
+      <pass two>` gives each arm's ratio to the class baseline in both passes and the A/A's own
+      change for that arm; a strict gain is a reduction from 1 larger than that change, with the
+      allocated bytes not growing.
+    - **M2b — the added solution arms at HEAD.** The same two passes and judgment over the ten
+      generated classes whose new strategies W1d's and W1e's solution arms enrol:
+      `NumberOfIslandsCatalogBenchmarks`, `SurroundedRegionsCatalogBenchmarks`,
+      `CountIslandsWithTotalValueDivisibleByKCatalogBenchmarks`,
+      `MatrixCellsInDistanceOrderCatalogBenchmarks`, `LastDayWhereYouCanStillCrossCatalogBenchmarks`,
+      `MaximumNumberOfMovesToKillAllPawnsCatalogBenchmarks`,
+      `MinimumObstacleRemovalToReachCornerCatalogBenchmarks`,
+      `FindASafeWalkThroughAGridCatalogBenchmarks`, `FindTheSafestPathInAGridCatalogBenchmarks` and
+      `MaximumNumberOfPointsFromGridQueriesCatalogBenchmarks`.
+    - Each part appends its record to this item: the environment block, the two passes' rows, the
+      A/A's widths, and for every candidate arm the moved-or-kept verdict with the row that
+      decides it, or the reason it was not measured. The item closes when all four are recorded.
+      The before worktree is removed after M1b, and no scratch or lock is left behind.
+  - Territory: this item and "Measurement pending (phase 2)"; scratch under
+    `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
+    repository file, so nothing it ships moves.
+  - Done when:
+    - each of the four parts has its record, with its environment, its rows and an A/A judgment for
+      every candidate arm;
+    - every class in the pending list belongs to exactly one part, and every candidate row has a
+      moved-or-kept verdict with the row that decides it, or is recorded as unmeasured with the
+      reason;
+    - no part spends more than three hours of BenchmarkDotNet, and no shipped file changed;
+    - gate PASS; lint clean (docs-only).
+  - Must not:
+    - measure a class outside the part's list, run a pass without `-lock F:/build/bdn-ab.lock`, or
+      act on one pass alone or on a row inside the A/A's variability (§21.5);
+    - judge a retarget arm at HEAD alone (its old body exists only at the phase base), or judge an
+      added arm by a phase-base A/B (the base has no such arm, and `bdn-ab` pairs arms by position
+      and reports only arms both sides measured);
+    - move a consumer or select a shipped path — that is P2.7-W2's — or change a benchmark's arms;
+    - leave a worktree, a log directory in the repository, or the lock behind.
+  - Proof: a kept candidate's record quotes the row that kept it and a moved one's the row that
+    moved it; the pass's log directory shows the two passes and the A/A; rerunning the A/A on the
+    same HEAD reproduces its own change for every judged row; every class in "Measurement pending
+    (phase 2)" is named by exactly one part.
+
 - **P2.7-W2 The consumer selection — SPECIFIED (2026-12-03; P2.7's selection pass, after its seven
-  arm passes; runs after the phase's measurement pass, which follows P2.7-W1g to P2.7-W1i,
+  arm passes; runs after the phase's measurement, P2.7-M, which follows P2.7-W1g to P2.7-W1i,
   P2.7-W1b and P2.7-W1d to P2.7-W1f).**
   - Why: §21.5 requires evidence before a performance claim and the phase requires one measurement
     pass; the rows that pass produced are the only authority for which consumer moves. A consumer
@@ -4071,15 +4155,16 @@ times — `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBen
 `SkewedTreeFoldBenchmarks`, `ReduceOrderBenchmarks`, `VisitGuardBenchmarks` and
 `ConnectedComponentsOrderBenchmarks` (P2.2-W1);
 `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
-`NumberOfWaysToArriveAtDestinationBenchmarks` (P2.5); `HeapSiftBenchmarks` (P2.6-W2),
-`ArrayTreeWalkBenchmarks` (P2.6-W1a), `GridShortestPathBenchmarks` (P2.7-W1g, named when its arm
-form was committed on 2026-12-04), `HammingValueDistanceBenchmarks` with
+`NumberOfWaysToArriveAtDestinationBenchmarks` (P2.5); `HeapSiftBenchmarks` (P2.6-W2);
+`HammingValueDistanceBenchmarks` with
 `HammingMutationSearchBenchmarks` (P2.7-W1h, named when its arms were built on 2026-12-04) and
 `StateSpaceWalkBenchmarks` (P2.7-W1i, named when its arm landed on 2026-12-04) and
 `RetrogradeAnalysisBenchmarks` (P2.7-W1b, timing `Solve` and `SolveByPredecessors` on a take-away
 game), added under `StrategySwaps`; every class P2.7-W1h to W1i, P2.7-W1b and P2.7-W1e to P2.7-W1f
 add or extend, named
 here by each pass when it builds the arms. P2.7-W1e's four arms extend the generated catalog classes
+`StateSpaceWalkBenchmarks` (P2.7-W1i, named when its arm landed on 2026-12-04), added under
+`StrategySwaps`. P2.7-W1e's four arms extend the generated catalog classes
 `MinimumObstacleRemovalToReachCornerCatalogBenchmarks`, `FindASafeWalkThroughAGridCatalogBenchmarks`,
 `FindTheSafestPathInAGridCatalogBenchmarks` and
 `MaximumNumberOfPointsFromGridQueriesCatalogBenchmarks`
@@ -4545,6 +4630,21 @@ recommendation. The loop works on other items meanwhile.
   P2.4-W1's text already permits. Whichever option the owner chooses, the contract's own change and
   every existing witness's implementation of it is a separate pass the loop specifies once the
   decision is recorded; P2.6-W1b, P3.1-W2 and P3.2 then build in the settled shape.
+- **The phase-2 measurement's before checkout cannot be created by a worker session.** What:
+  P2.7-M1a and P2.7-M1b read the phase's retargeted classes against `514c86d5`, the commit before
+  phase 2, and `bdn-ab` needs that commit as a built directory beside the HEAD tree; a worker may
+  write only its own tree under `F:/build/loop/trees/w<i>` and `F:/build/loop/scratch`, and this
+  session's permission layer refused both `git worktree add --detach` and `git archive` (tried on
+  2026-12-04 by w4), so no measurement part can materialize the before side. Why: the retargets'
+  old bodies exist only at that commit, so without the before checkout their rows — the evidence
+  P2.7-W2 moves or keeps those sixteen classes' consumers on, and a prerequisite of the phase-2
+  audit — cannot be measured, and M2a/M2b alone leave them unjudged. Options: (a) grant worker
+  sessions `git worktree add --detach` under `F:/build/loop/scratch` (recommended: it adds only
+  metadata to the shared `.git` and a checkout the pass removes, and keeps no copy of the
+  repository); (b) have the driver create and keep one before worktree at `514c86d5` under
+  `F:/build/loop/before/phase-2`, built or buildable, for the two parts to read; (c) run M1a and
+  M1b in the main checkout, with the owner creating the before worktree there. Recommendation:
+  (a), with (b) as the fallback; M2a and M2b need no before tree and run without it.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
@@ -6376,6 +6476,36 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   owner; phase 3 on the phase-2 audit. Checked: every hash the repaired passage cites resolves in
   the tree (`git cat-file -t`), the removed false sentence has no other reference in the ledger,
   and no distinct fact is dropped; docs-only, so the ledger is the only changed file. (w5)
+
+- 2026-12-04 — The phase-2 measurement is specified as P2.7-M and split into four measurement
+  parts, M1a, M1b, M2a and M2b, each a pass claiming `measure-phase-2`. The preamble's one pass
+  cannot fit the loop's three-hour cap: it names 37 classes and a measured class-run on this
+  machine averages 2 m 16 s (four class-runs of `FoldTierBenchmarks` and
+  `BalancedTreeFoldBenchmarks` in 9 m 03 s, a sizing A/A run on 2026-12-04 and discarded), so 37
+  classes on two sides are about 2 h 48 m and the two passes and the A/A about 8 h. The parts also
+  differ in method, which is why the split follows it: the 16 retarget classes carry only arms that
+  predate the phase and are read against `514c86d5`, whose worktree only a session able to create
+  one can build (the owner queue records
+  the refusal), while the 21 added-arm classes hold both the candidate and its control at HEAD and
+  need no before tree, so M2a and M2b run now.
+- 2026-12-04 — An arm the phase added is judged by its ratio to its class's baseline arm inside one
+  class run, with two HEAD passes and an A/A at HEAD, not by a phase-base A/B: `bdn-ab` pairs arms
+  by position and reports only arms both sides measured, so a class that did not exist before the
+  phase aborts the run (its filter matches nothing) and a class that gained an arm drops the new
+  arm from the comparison. The A/A's per-arm change is the run-to-run drift of that ratio, so a
+  strict gain is a reduction from 1 larger than the drift for the same class, parameter set and
+  arm, with allocation not growing; the record says whether a gain is algorithmic,
+  representational or the compiler's (§21.5).
+- 2026-12-04 — "Measurement pending (phase 2)" is rewritten as one list again: the W1e landing's
+  union merge had put back an older version of the paragraph, so `ArrayTreeWalkBenchmarks`,
+  `GridShortestPathBenchmarks` and `RetrogradeAnalysisBenchmarks` were each named twice, a
+  `RetrogradeAnalysisBenchmarks` fragment carried no attribution, and two "every class ... add or
+  extend" clauses named no class. Every class the two versions named is kept once, with the
+  detailed attribution P2.7-W1b's sentence carried, and none is added or dropped. The list is what
+  P2.7-M's four parts partition. (w4)
+- 2026-12-04 — P2.7-W1's seven arm passes are all DONE and landed, so the parent's closure is due
+  under the P2.6 precedent; it is left to the records pass that closes it so this pass makes one
+  unit, the measurement's specification. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
