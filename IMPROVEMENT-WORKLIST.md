@@ -4245,14 +4245,26 @@ and together precede the audit, so the arm each ships is the arm its part measur
   - Change:
     - For each candidate P2.2-W1's, P2.5's and P2.4-W3's items name in those nine classes —
       P2.4-W3's being `Count` in `ConnectedComponentsOrderBenchmarks`, the only one of the nine
-      that serves two items — move the consumer
-      to the measured retargeted body where the row shows a strict gain — a difference outside
-      the A/A's observed variability in time or allocation, judged under §21.5 — and leave every
-      other candidate on its old contract, listing it with the row that kept it.
-    - The measured code is what ships: rewire the shipped call site and remove the losing arm,
-      never rewrite the winning arm's body.
+      that serves two items — record a verdict with its row: **moved** where both A/B passes show a
+      strict gain — a difference outside the A/A's observed variability in time or allocation,
+      judged under §21.5 — and **kept** where they do not. A retarget has one body at HEAD:
+      P2.2-W1, P2.5-W2 and P2.4-W3 moved each body onto the instance shape with no second copy
+      ("no operation has two bodies"), the class-based entry points delegate through
+      `Static…Successors`, and the old body exists only at the phase base `514c86d5`, so `moved`
+      records that the shipped retarget is the body the row measured and `kept` records that the
+      row does not show it faster — never a consumer left on a body that is no longer there.
+      Nothing is rewired: each of the nine classes' arms, parameters and baseline are what it held
+      at the phase base (only P2.1's namespace move edits six of their files), so a row reads the
+      body change, and swapping a consumer between two call paths that reach the same body would
+      be a cost no pass measured.
+    - A kept candidate ships unchanged, because the retargeted body is the only one there is; a
+      strict regression in both passes is recorded as a finding for the phase-2 audit rather than
+      acted on, and reverting a retarget — restoring the old body or removing an overload — is an
+      owner-queue question, not this pass's. The losing-arm removal W2c and W2d perform applies to
+      an added arm, which has its control at HEAD beside it.
     - The commit lists every candidate in these nine classes as moved or kept with the row that
-      decided it, so a consumer kept on the old contract is a recorded result, not an oversight.
+      decided it, and names for a moved candidate the shipped entry point whose body the row
+      measured, so a kept candidate is a recorded result, not an oversight.
   - Territory: the shipped call sites and losing arms of the consumers the nine classes time, the
     tests of every moved or kept consumer, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a
     row changes, this item.
@@ -4262,8 +4274,9 @@ and together precede the audit, so the arm each ships is the arm its part measur
       `VisitGuardBenchmarks`, `ConnectedComponentsOrderBenchmarks`,
       `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
       `NumberOfWaysToArriveAtDestinationBenchmarks` has a moved or kept record citing its row;
-    - each moved consumer's existing tests pass with unchanged answers, and its shipped call site
-      names the measured arm;
+    - each moved candidate's existing tests pass with unchanged answers, and its record names the
+      shipped entry point whose body the row measured; its shipped call site already reaches that
+      body through the adapter and no call site is rewired;
     - the reference-node witness and its consumer are untouched, the catalog is still 1,105, and
       every generated benchmark class still builds;
     - gate PASS; lint clean.
@@ -4275,24 +4288,35 @@ and together precede the audit, so the arm each ships is the arm its part measur
       queue", and keep the consumer until the owner decides;
     - change a problem's semantics or a recorded output, or touch the P2.4/P2.5 contracts' members;
     - measure anything outside P2.7-M, or claim a cost a row did not measure.
-  - Proof: the commit quotes, for every kept consumer, the row that kept it and, for every moved
-    one, the row that moved it; revert a moved call site to the old arm and the shipped code is no
-    longer the measured arm, which the commit's table must catch.
+  - Proof: the commit quotes, for every kept candidate, the row that kept it and, for every moved
+    one, the row that moved it and the shipped entry point it measured; `git diff 514c86d5 HEAD`
+    over each candidate's benchmark class shows its arms, parameters and baseline unchanged, so
+    both sides measured the same arm and the row reads only the body change; no shipped call site
+    is rewired, so there is no losing arm to revert.
 
 - **P2.7-W2b The algorithm retarget selection — SPECIFIED (2026-12-04; second of P2.7-W2's four
   passes; runs after P2.7-M1b).** The seven classes P2.7-M1b times are the algorithm retargets
   P2.4-W2 and P2.4-W3 moved, read against the phase base `514c86d5`.
   - Why: as W2a's, for the algorithm bodies rather than the engines: their old bodies exist only
-    at the phase base, so only M1b's rows can decide whether a consumer moves.
+    at the phase base, so only M1b's rows can judge the retarget's cost for those consumers.
   - Change:
-    - For each candidate P2.4-W2's and P2.4-W3's items name in those seven classes, move the
-      consumer to the measured retargeted body where the row shows a strict gain under §21.5's
-      judgment, and leave every other candidate on its old contract, listing it with the row that
-      kept it.
-    - The measured code is what ships: rewire the shipped call site and remove the losing arm,
-      never rewrite the winning arm's body.
+    - For each candidate P2.4-W2's and P2.4-W3's items name in those seven classes, record a
+      verdict with its row: **moved** where both A/B passes show a strict gain under §21.5's
+      judgment, and **kept** where they do not. As in W2a, a retarget has one body at HEAD:
+      P2.4-W2 and P2.4-W3 moved each algorithm onto the instance shape with no second copy ("no
+      algorithm keeps two bodies"), the existing overloads delegate through
+      `StaticWeightedSuccessors`/`StaticGraphSuccessors`, and the old body exists only at
+      `514c86d5`, so `moved` records that the shipped retarget is the body the row measured and
+      `kept` records that the row does not show it faster — never a consumer left on a body that
+      is no longer there. Each of the seven classes is byte-identical at the phase base and HEAD,
+      so a row reads the body change and no call path is swapped.
+    - A kept candidate ships unchanged; a strict regression in both passes is recorded as a finding
+      for the phase-2 audit, and reverting a retarget is an owner-queue question, not this pass's.
+      The losing-arm removal W2c and W2d perform applies to an added arm, which has its control at
+      HEAD.
     - The commit lists every candidate in these seven classes as moved or kept with the row that
-      decided it.
+      decided it, and names for a moved candidate the shipped entry point whose body the row
+      measured.
   - Territory: the shipped call sites and losing arms of the consumers the seven classes time, the
     tests of every moved or kept consumer, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a
     row changes, this item.
@@ -4301,8 +4325,9 @@ and together precede the audit, so the arm each ships is the arm its part measur
       `MinCostToConnectAllPointsBenchmarks`, `MinimizeMaximumComponentCostBenchmarks`,
       `LongestCycleInAGraphBenchmarks`, `MaximumEmployeesToBeInvitedToAMeetingBenchmarks` and
       `CriticalConnectionsInANetworkBenchmarks` has a moved or kept record citing its row;
-    - each moved consumer's existing tests pass with unchanged answers, and its shipped call site
-      names the measured arm;
+    - each moved candidate's existing tests pass with unchanged answers, and its record names the
+      shipped entry point whose body the row measured; its shipped call site already reaches that
+      body through the adapter and no call site is rewired;
     - the reference-node witness and its consumer are untouched, the catalog is still 1,105, and
       every generated benchmark class still builds;
     - gate PASS; lint clean.
@@ -4313,9 +4338,10 @@ and together precede the audit, so the arm each ships is the arm its part measur
       queue", and keep the consumer until the owner decides;
     - change a problem's semantics or a recorded output, or touch the P2.4/P2.5 contracts' members;
     - measure anything outside P2.7-M, or claim a cost a row did not measure.
-  - Proof: the commit quotes, for every kept consumer, the row that kept it and, for every moved
-    one, the row that moved it; revert a moved call site to the old arm and the shipped code is no
-    longer the measured arm, which the commit's table must catch.
+  - Proof: the commit quotes, for every kept candidate, the row that kept it and, for every moved
+    one, the row that moved it and the shipped entry point it measured; each of the seven classes
+    is byte-identical at `514c86d5` and HEAD, so both sides measured the same arm and the row reads
+    only the body change; no shipped call site is rewired, so there is no losing arm to revert.
 
 - **P2.7-W2c The library-arm selection — SPECIFIED (2026-12-04; third of P2.7-W2's four passes;
   runs after P2.7-M2a).** The eleven classes P2.7-M2a times carry the added library arms P2.6-W1a,
@@ -8201,6 +8227,39 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   parameters can never see them; LC 2246's 37 length-breaking cases are stored today (only its one
   tree-breaking case is dropped), so a re-import changes nothing. Both findings come from the
   measurement and keep a later pass from starting work the mechanism cannot carry. (w3)
+- 2026-12-04 — P2.7-W2a's and W2b's retarget candidates get a recorded verdict, not a move. The
+  two items said a pass "move[s] the consumer to the measured retargeted body" on a strict gain
+  and "leave[s] every other candidate on its old contract", with "rewire the shipped call site
+  and remove the losing arm"; but a retarget class has one body at HEAD. P2.2-W1 states "no
+  operation has two bodies", P2.4-W2 and P2.4-W3 "no algorithm keeps two bodies", and P2.5-W2
+  retired the two old solution child topologies. The class-based entry points delegate through
+  the static adapters into the same body the instance overloads run: `TreeFold.Fold`'s
+  class-based overloads end in `TStrategy.Evaluate`, whose `StaticTreeSuccessors` carries them
+  into `TreeFoldRecursion.Visit` (`TreeFold.cs:108-119`, `RecursiveFoldEvaluation.cs:23-32`,
+  `TreeFold.cs:145-154`); `ShortestPath.Dijkstra`'s class-based overload passes
+  `StaticWeightedSuccessors` into the body its instance overload also calls
+  (`ShortestPath.cs:46-52`, `:64`); `ConnectedComponents.Count`'s class-based overload delegates
+  to the same `CountCore` (`ConnectedComponents.cs:32-42`, `:62-71`). The old bodies exist only at
+  the phase base `514c86d5`, so "leave it on its old contract" names no code at HEAD, and no row
+  measured a call path swapped between two overloads: the nine M1a classes are unchanged at the
+  base and HEAD except P2.1's namespace move in six `using` lines, and the seven M1b classes are
+  byte-identical. W2a and W2b now define the verdicts — moved = both A/B passes show a strict
+  gain under §21.5; kept = they do not, and the candidate ships unchanged because the retargeted
+  body is the only one — record a strict regression as a finding for the phase-2 audit, and name
+  reverting a retarget as owner-queue territory, since it would restore the old body or remove an
+  overload. M1a-1's existing record already reads its verdicts this way, "moved, faster" for the
+  one row both passes showed a strict gain. W2c's and W2d's added arms keep the original move/keep
+  language, because such an arm does have its control at HEAD beside it. No status, class,
+  candidate, part, pending entry, territory or done-when requirement changes; each item's
+  Done-when's second bullet and its Proof are reworded to what the code supports. This is the
+  pass's unit because every implementable item is claimed or waits — the phase measurement is
+  claimed (`measure-phase-2`), P2.7-W2a to W2d wait on its parts, P2.8 is claimed by w3, P2.5-W3
+  and P2.6-W1b are DONE, and phase 3 waits on the phase-2 audit — and the next available pass runs
+  W2a. It claims `records-p2.7-w2ab-retarget-verdicts`. Checked: the cited overload bodies,
+  `git diff --stat 514c86d5 HEAD` over the nine M1a
+  classes (six files, two lines each, all the `using` line) and over the seven M1b classes
+  (empty), and `git diff` showing only this ledger. Docs-only, so no build, test or lint scope
+  applies. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
