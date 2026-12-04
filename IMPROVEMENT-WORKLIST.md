@@ -4039,6 +4039,10 @@ and together precede the audit, so the arm each ships is the arm its part measur
   stops without a summary table), and its twelve finished logs put a class side at 80-152 s, so
   M2a's eleven classes are about 40 minutes per `-aa` pass. M2a and M2b therefore run two classes
   to a sub-pass (one for M2a-6), each sub-pass its own two `-aa` passes over its own classes.
+  M2a-1's first attempt on 2026-12-04 could not start: the ended attempt's `F:/build/bdn-ab.lock`
+  directory was still there, `bdn-ab` exits 3 on it, and a worker session's permission layer refuses
+  `rmdir` on `F:/build`; the owner-queue entry on that stale lock carries the diagnosis and the
+  options, and no measurement is recorded for the attempt.
   - Why: the rows these passes produce are the only authority under §21.5 for which consumer
     P2.7-W2 moves and which it keeps, and a measurement that cannot pair an arm measures nothing.
     The 16 retarget classes are the engine, tier, P2.5 and P2.4 entry points whose bodies the phase
@@ -4792,6 +4796,28 @@ recommendation. The loop works on other items meanwhile.
   `F:/build/loop/before/phase-2`, built or buildable, for the two parts to read; (c) run M1a and
   M1b in the main checkout, with the owner creating the before worktree there. Recommendation:
   (a), with (b) as the fallback; M2a and M2b need no before tree and run without it.
+- **The measurement lock outlives the run that took it, and a worker session cannot clear it.**
+  What: `bdn-ab` takes `F:/build/bdn-ab.lock` with an atomic `Mkdir` and removes it when it exits;
+  the 2026-12-04 attempt that the pass window ended mid-class left the directory behind (its last
+  class-side log, `RetrogradeAnalysis-before.log`, stops at 08:20:22, and no worker's scratch held a
+  newer benchmark log when the sub-pass tried to start), and the P2.7-M sub-passes then cannot
+  start: `bdn-ab run` exits 3 on the
+  existing directory, while the session's permission layer refuses both `stat` and `rmdir` on
+  `F:/build/bdn-ab.lock` — only the tree, `F:/build/loop/shared`, `F:/build/loop/scratch` and
+  `~/.claude/tools/bdn-ab` are writable. `bdn-ab` itself can still create and remove a lock under
+  `F:/build` (a fresh probe path did both), so the blocker is the leftover directory, not a write
+  denial. A surviving `dotnet` child of the ended attempt would hold the lock legitimately, and a
+  worker session has no permitted way to list processes to tell the two cases apart. Why: P2.7-M's
+  M2a and M2b must run with `-lock F:/build/bdn-ab.lock` (the item's and the shared rule's Must-not),
+  so no sub-pass can run until the directory is removed; the measurement gates P2.7-W2 and the
+  phase-2 audit, so every other phase-2 step waits behind it. Options: (a) the driver, which runs
+  outside the worker's permission layer and is the process that ends a pass, checks for a live
+  `bdn-ab`/`dotnet` and removes `F:/build/bdn-ab.lock` after any pass it ends and before the next
+  measurement pass (recommended — a killed pass cannot run the lock's removal, and only the driver
+  can both check and remove); (b) grant worker sessions `rmdir` on exactly that path, so a pass that
+  observes a stale lock can clear it; (c) give `bdn-ab` an `unlock` verb and let the driver call it
+  before a pass. Recommendation: (a) now; (b) or (c) if the owner prefers worker-side recovery.
+  P2.7-M resumes at M2a-1 once the lock is clear.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
@@ -6899,6 +6925,11 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   sub-pass's done-when, the 9/7/11/10 partition is unchanged, and `grep -n "P2.7-W2"` names the
   parent, the four sub-passes and only historical or phase-wide references; docs-only, so the
   ledger is the only changed file and no build, test or lint scope applies. (w1)
+- 2026-12-04 — The P2.7-M sub-pass that found `F:/build/bdn-ab.lock` present with no accessible way
+  to clear it did not run its passes under a substitute lock path: P2.7-M's and the shared rule's
+  Must-not name `F:/build/bdn-ab.lock`, and a second lock would let two measurement passes load the
+  machine at once, which is what the lock prevents. The attempt is recorded as blocked in the item
+  and the owner queue instead. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
