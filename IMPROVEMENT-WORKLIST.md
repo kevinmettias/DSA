@@ -287,7 +287,8 @@ commit beside it, as the rest of this file does.
   and unique ancestry. Phase 2's explicit invariant assurance decides how the guarantee is kept: a
   construction that ensures it, or a contract test over what each caller builds.
 - **D16-D34, benchmark workloads built over hash tables.** P0.6-W3's two-process fingerprint found
-  eighteen hand-written benchmark classes whose prepared state differs between processes. They share
+  sixteen hand-written benchmark classes whose prepared state differs between processes, and phase 2's
+  arm passes added D32 to D34 beside them. They share
   one cause: the setup holds a hash table - this repository's `Set` or `HashMap`, or a `HammingGraph`,
   `StateGraph` or design system built over one - and a hash table's internal bucket layout, and the
   order `HashMapStorage.SnapshotEntries` walks it in, follow hash codes that .NET seeds afresh in
@@ -6024,6 +6025,23 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   same byte-identical code on `219b8cc2` and ran `dotnet run --project DSAExperimentation.Learning --
   pages`, moving `AnswerSearch.md` and `MonotoneBoundarySearch.md` 32 to 33 (LastDayWhereYouCanStill
   Cross's arm calls `MonotonePredicateSearch`). No other generated output moved. (w1)
+
+- 2026-12-04 — `WorkloadFingerprintTests`' registry labels name the ledger's D items again. The
+  sixteen P0.6-W3 entries were written D15-D30 before the phase-0 audit renumbered that block
+  D16-D31, and the audit's correction reached the ledger's two references but not the test's own
+  strings, so at HEAD the test's D15 names Concatenated Words while the ledger's D15 is the
+  `BinaryTreeNode` setter item, and every entry D15-D30 names a different item than the ledger's
+  same number. The sixteen labels are shifted one place to D16-D31, D32 to D34 already matched
+  and are unchanged, and the D16-D34 block's opening count is corrected from the eighteen it had
+  carried since D33 to the sixteen P0.6-W3 found plus phase 2's three arm classes. The mapping is
+  read off the ledger's list, which orders the same classes; only the label strings and that
+  count change, so no dictionary key, no test behaviour and no measured workload moves. This is
+  the pass's unit because every implementable item is claimed (P2.7-W1d by w1, P2.7-W1e by w4)
+  or waits on one (P2.7-W2 on the phase measurement, P2.5-W3 and P2.6-W1b on the owner, phase 3
+  on the phase-2 audit), and a registry that names the wrong D item is corrected rather than left
+  for the phase-2 audit to trip on. Checked: `DSAExperimentation.Benchmarks.Tests` builds and its
+  three `WorkloadFingerprintTests` pass in Debug; the clean-file sweep judges the changed file
+  with 0 live findings, 16 literals waived by the ledger. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
