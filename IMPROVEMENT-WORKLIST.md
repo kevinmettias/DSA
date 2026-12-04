@@ -4024,9 +4024,10 @@ and together precede the audit, so the arm each ships is the arm its part measur
     impossible.
 
 - **P2.7-M The phase-2 measurement — SPECIFIED (2026-12-04; the phase's measurement pass, split on
-  2026-12-04 into four parts in two methods, and M2a and M2b each into sub-passes of at most two
-  classes; runs after the seven arm passes and before P2.7-W2 and the phase-2 audit; each pass
-  claims `measure-phase-2`).** The preamble's one pass times 37 classes three ways — two A/B
+  2026-12-04 into four parts in two methods, then into sub-passes that each fit one pass — one
+  class each in M1a and M1b, at most two in M2a and M2b; runs after the seven arm passes and before
+  P2.7-W2 and the phase-2 audit; each pass claims `measure-phase-2`).** The preamble's one pass
+  times 37 classes three ways — two A/B
   passes and an A/A — and a measured class-run here averages 2 m 16 s (four class-runs of
   `FoldTierBenchmarks` and `BalancedTreeFoldBenchmarks` in 9 m 03 s, 2026-12-04), so 37 classes on
   two sides are about 2 h 48 m and the two passes and the A/A about 8 h, far past the loop's
@@ -4043,6 +4044,11 @@ and together precede the audit, so the arm each ships is the arm its part measur
   directory was still there, `bdn-ab` exits 3 on it, and a worker session's permission layer refuses
   `rmdir` on `F:/build`; the owner-queue entry on that stale lock carries the diagnosis and the
   options, and no measurement is recorded for the attempt.
+  M2a's eleven classes are about 40 minutes per `-aa` pass. A retarget sub-pass runs three passes —
+  two A/B and the A/A — so at 2 m 16 s a class-run one class costs about 13 m 36 s and two would be
+  about 27 minutes plus builds: M1a and M1b therefore run one class to a sub-pass. An added-arm
+  sub-pass runs two passes, about 18 minutes over two classes, so M2a and M2b run two (one for
+  M2a-6). Each sub-pass is its own two passes, plus the A/A in M1a and M1b, over its own classes.
   - Why: the rows these passes produce are the only authority under §21.5 for which consumer
     P2.7-W2 moves and which it keeps, and a measurement that cannot pair an arm measures nothing.
     The 16 retarget classes are the engine, tier, P2.5 and P2.4 entry points whose bodies the phase
@@ -4050,23 +4056,26 @@ and together precede the audit, so the arm each ships is the arm its part measur
     both the candidate and its reference path at HEAD — the class's baseline arm is the reference
     path — so the gain is the candidate's ratio to that baseline, which one class run measures.
   - Change:
-    - **M1a — the engine-level retargets against `514c86d5`.** Two A/B passes and an A/A over the
-      nine classes P2.2-W1's and P2.5's retargets time: `FoldTierBenchmarks`,
-      `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBenchmarks`, `SkewedTreeFoldBenchmarks`,
-      `ReduceOrderBenchmarks`, `VisitGuardBenchmarks`, `ConnectedComponentsOrderBenchmarks`,
-      `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
-      `NumberOfWaysToArriveAtDestinationBenchmarks`, all in the pending list. Run
-      `bdn-ab run -before <the 514c86d5 worktree> -after <HEAD worktree>` twice and
-      `bdn-ab run -before <the 514c86d5 worktree> -aa` once, with `-lock F:/build/bdn-ab.lock`;
-      `report -aa` judges each row's change against the same class, parameter set and arm's A/A
-      change. The before worktree is a `git worktree add --detach` of `514c86d5`; every class
-      predates the phase, so both sides build.
-    - **M1b — the algorithm retargets against `514c86d5`.** The same two passes and A/A over the
-      seven classes P2.4-W2's and P2.4-W3's retargets time: `ShortestPathHeuristicBenchmarks`,
-      `ShortestPathAlgorithmBenchmarks`, `MinCostToConnectAllPointsBenchmarks`,
-      `MinimizeMaximumComponentCostBenchmarks`, `LongestCycleInAGraphBenchmarks`,
-      `MaximumEmployeesToBeInvitedToAMeetingBenchmarks` and
-      `CriticalConnectionsInANetworkBenchmarks`.
+    - **M1a — the engine-level retargets against `514c86d5`, in nine sub-passes.** One class to a
+      sub-pass, M1a-1 to M1a-9: M1a-1 `FoldTierBenchmarks`; M1a-2 `SkewedFoldTierBenchmarks`;
+      M1a-3 `BalancedTreeFoldBenchmarks`; M1a-4 `SkewedTreeFoldBenchmarks`; M1a-5
+      `ReduceOrderBenchmarks`; M1a-6 `VisitGuardBenchmarks`; M1a-7
+      `ConnectedComponentsOrderBenchmarks`; M1a-8
+      `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks`; M1a-9
+      `NumberOfWaysToArriveAtDestinationBenchmarks`; all nine in the pending list. In every
+      sub-pass run `bdn-ab run -before <the 514c86d5 worktree> -after <HEAD worktree>` twice and
+      `bdn-ab run -before <the 514c86d5 worktree> -aa` once over its own class, with
+      `-lock F:/build/bdn-ab.lock`; `report -aa <pass one> <pass two>` judges each row's change
+      against the same class, parameter set and arm's A/A change. The before worktree is a
+      `git worktree add --detach` of `514c86d5`; every class predates the phase, so both sides
+      build.
+    - **M1b — the algorithm retargets against `514c86d5`, in seven sub-passes.** One class to a
+      sub-pass, M1b-1 to M1b-7: M1b-1 `ShortestPathHeuristicBenchmarks`; M1b-2
+      `ShortestPathAlgorithmBenchmarks`; M1b-3 `MinCostToConnectAllPointsBenchmarks`; M1b-4
+      `MinimizeMaximumComponentCostBenchmarks`; M1b-5 `LongestCycleInAGraphBenchmarks`; M1b-6
+      `MaximumEmployeesToBeInvitedToAMeetingBenchmarks`; M1b-7
+      `CriticalConnectionsInANetworkBenchmarks`. Each sub-pass runs the same two A/B passes and
+      A/A as M1a, over its own class.
     - **M2a — the added library arms at HEAD, in six sub-passes.** Two independent `bdn-ab run -aa`
       passes (the tree serves as its own before side) over the eleven classes whose candidate arms
       P2.6-W1a, P2.6-W2, P2.7-W1g, W1h, W1i and W1b added, two classes to a sub-pass: M2a-1
@@ -6930,6 +6939,20 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   Must-not name `F:/build/bdn-ab.lock`, and a second lock would let two measurement passes load the
   machine at once, which is what the lock prevents. The attempt is recorded as blocked in the item
   and the owner queue instead. (w4)
+- 2026-12-04 — P2.7-M's M1a and M1b are subdivided too, one class to a sub-pass (M1a-1 to M1a-9,
+  M1b-1 to M1b-7), by the arithmetic that split M2a and M2b: a retarget sub-pass runs three
+  passes, two A/B and the A/A, so six class runs, about 13 m 36 s for one class at the recorded
+  2 m 16 s a class-run and about 27 minutes for two plus builds, while an added-arm sub-pass runs
+  two passes and fits two classes in about 18 minutes. As one part M1a is nine classes times six
+  runs, about 41 minutes a run and 2 h 02 m of BenchmarkDotNet over its three runs, and M1b
+  about 1 h 35 m, so neither could record its rows in one pass even once the owner provides the
+  before checkout; the split prepares for that and changes neither the method, the A/A judgment,
+  the parts' class sets nor the pending list. This is the pass's unit because every implementable
+  item is claimed or waits: the measurement is claimed by w4, P2.7-W2 on it, P2.5-W3 and P2.6-W1b
+  on the owner, and phase 3 on the phase-2 audit. Checked: the 16 retarget classes become 9 + 7
+  sub-passes with every name unchanged and each named once, the 21 added-arm classes keep their
+  6 + 5 sub-passes, so all 37 still belong to exactly one part and one sub-pass; docs-only, so the
+  ledger is the only changed file and no build, test or lint scope applies. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
