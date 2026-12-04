@@ -3485,14 +3485,8 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   successors and vertices), the arms' solution strategies and the benchmark classes the
   pending list names are present; the 164 scoped library tests and the 99 tests of the twelve
   touched solution folders pass; `CatalogCaseTests` passes all 2,252 case runs; and the catalog
-  holds its 1,105 classes. P2.7-W2 awaits the phase's measurement pass. Its why is unchanged:
-  and W1d to W1f were placed after W1g to W1i, with whose arms they share the benchmark project and
-  the pending list, and W1b, W1d and W1f began before that order's later passes landed, each with
-  its run order and the reason recorded in its heading and in "L12 loop decisions". P2.7-W2 follows
-  the phase's measurement pass, so no arm's consumer has moved yet: this item closes with the arms
-  built, not with a selection. Its why is unchanged:
   holds its 1,105 classes. P2.7-W2 awaits the phase's measurement pass, so no arm's consumer has
-  moved yet and the item closes with the arms built, not with a selection. Its why is unchanged:
+  moved yet and the item closes with the arms built, not with a selection.
   - Why: P2.4 gave the instance, weighted, universe and predecessor capabilities and P2.3 the dense
     identity, but no consumer has moved, because §21.5's rule is that a move follows evidence: a
     consumer moves only where an experiment shows a strict gain, behind the correctness tests it
@@ -6476,6 +6470,19 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   owner; phase 3 on the phase-2 audit. Checked: every hash the repaired passage cites resolves in
   the tree (`git cat-file -t`), the removed false sentence has no other reference in the ledger,
   and no distinct fact is dropped; docs-only, so the ledger is the only changed file. (w5)
+- 2026-12-04 — P2.7-W1's record now reads as one paragraph. `5ea2457a` removed the second copy of
+  the opening, but its own repair left the block between the landing paragraph and the Why bullets
+  spliced: the placement sentence again, a "P2.7-W2 follows ..." sentence, and two "holds its 1,105
+  classes ... Its why is unchanged:" fragments, the last of which that repair's diff re-added. The
+  block is now the landing paragraph's end — "the catalog holds its 1,105 classes. P2.7-W2 awaits
+  the phase's measurement pass, so no arm's consumer has moved yet and the item closes with the
+  arms built, not with a selection." — followed by the Why bullets; the placement note stays once,
+  where the repaired item's opening already carries it. No item boundary, status, commit, finding,
+  class name or pending entry changes. This is the pass's unit because every implementable item is
+  claimed or waits: P2.7-W2 on the phase measurement (claimed `measure-phase-2` by w4), P2.5-W3 and
+  P2.6-W1b on the owner, and phase 3 on the phase-2 audit. Checked: each deleted fragment repeats
+  text the item keeps above, and docs-only means the ledger is the only changed file, so no build,
+  test or lint scope applies. (w5)
 
 - 2026-12-04 — The phase-2 measurement is specified as P2.7-M and split into four measurement
   parts, M1a, M1b, M2a and M2b, each a pass claiming `measure-phase-2`. The preamble's one pass
