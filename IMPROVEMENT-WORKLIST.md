@@ -2497,7 +2497,7 @@ Phase 1 closes; phase 2 opens (§21.6), its items already specified.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
-Twenty-one passes, in this order, the graph contracts redesigned additively (§21.6 phase 2
+The phase's passes, in this order, redesign the graph contracts additively (§21.6 phase 2
 and the Graphs row of "L12 recorded objectives"): value vertices and context-bearing topologies,
 separate capabilities, explicit invariant assurance, the array-and-index witnesses and consumers
 moved one at a time, beside the contracts of today. P2.1 to P2.7 are specified here in phase 0's
@@ -2513,20 +2513,21 @@ witnesses, then the heap array's slot view in the shape D35 settles), P2.7's arm
 on 2026-12-04 (the library-level consumers, then the predecessor consumers, then the node-per-cell
 solutions), its W1c into W1d to W1f on 2026-12-04 (the unit-weight grid solutions, the
 cost-bearing ones, then the candidates that stay on the reference node with their reasons) and its
-W1a into W1g to W1i on 2026-12-04 (the grid search, then Hamming, then the state graphs), and
-its selection into W2a to W2d on 2026-12-04 (one per P2.7-M part); P2.7's move is decided by
-measurement, so its arms are built in those seven arm passes
-and W2's four parts select after their measurement parts; between them that pass measures the
-pending items and P2.7's arms. They start only after phase 1's audit is recorded and its findings reconciled
+W1a into W1g to W1i on 2026-12-04 (the grid search, then Hamming, then the state graphs), its
+measurement P2.7-M into four parts and then, on 2026-12-04, into sub-passes that each fit one pass,
+and its selection into W2a to W2d on 2026-12-04 (one per P2.7-M part); P2.7's move is decided by
+measurement, so its arms are built in those seven arm passes, P2.7-M's sub-passes measure the
+pending classes between the arm passes and the selections, and each W2 part selects after its own
+measurement part. They start only after phase 1's audit is recorded and its findings reconciled
 with them;
 phase 1 finishing does not start phase 2.
 
 An item that changes timed code adds its benchmark classes to "Measurement pending (phase 2)" at the
-end of this section; the phase's measurement pass measures them together, two passes and an A/A,
-before its audit (§21.5, §21.6): P2.7-M measures a class the phase retargeted against the commit
-before the phase, where its old body is, and a class whose arm the phase added at HEAD, where the
-arm's ratio to its class's baseline is the change. P2.7's W2 parts follow their measurement parts
-and together precede the audit, so the arm each ships is the arm its part measured.
+end of this section; P2.7-M measures them in its sub-passes, each with its own passes and A/A,
+before the audit (§21.5, §21.6): a class the phase retargeted is read against the commit
+before the phase, where its old body is, and a class whose arm the phase added is read at HEAD,
+where the arm's ratio to its class's baseline is the change. P2.7's W2 parts follow their measurement
+parts and together precede the audit, so the arm each ships is the arm its part measured.
 
 - **P2.1 Take `Engines` out of the graph tree path — DONE (2026-12-03).**
   - Why: `DataStructures/Graph/Engines/Dags/Trees/` holds the tree structures and their topology
@@ -6969,6 +6970,25 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   earlier paragraph, and the paragraph reads once through; no class name, part boundary or
   pending-list entry changes. Docs-only, so the ledger is the only changed file and no build, test
   or lint scope applies. (w3)
+- 2026-12-04 — The phase-2 preamble now describes the phase's passes without a hard count and names
+  P2.7-M's split. Its "Twenty-one passes" was true before P2.7-W2 was split; that split replaces one
+  selection pass with W2a to W2d, so the phrase was three short in the same commit that enumerated
+  the split, and any fixed number would be falsified again by the next split. The paragraph now
+  opens "The phase's passes, in this order, redesign ..." and its closing sentence lists P2.7-M's
+  four parts and sub-passes beside W2's four parts, saying the measurement's sub-passes measure the
+  pending classes between the arm passes and the selections. The next paragraph no longer says one
+  pass "measures them together ... two passes and an A/A", which P2.7-M's sub-passes each running
+  their own passes contradicted; it says P2.7-M measures them in its sub-passes. The earlier
+  decision of 2026-12-04 that left "Twenty-one passes" unchanged and consistent is superseded by
+  the later split, not reversed: the count held when it was checked. No item boundary, status,
+  class set, part, verdict or pending entry changes. This is the pass's unit because every
+  implementable item is claimed or waits: the phase measurement on the owner queue's stale-lock and
+  before-checkout entries (this pass's attempt exited 3 on `F:/build/bdn-ab.lock`), P2.7-W2 on the
+  measurement, P2.5-W3 and P2.6-W1b on the owner, and phase 3 on the phase-2 audit. Checked: the
+  count arithmetic (the W2 split accounts for the three-pass gap; P2.7-M stays one pass-level row
+  through its parts and sub-passes), P2.7-M's Change lines for the sub-pass methods and for the two
+  measurement methods, and `git diff` showing only this ledger file; docs-only, so no build, test or
+  lint scope applies. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
