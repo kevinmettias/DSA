@@ -2482,18 +2482,18 @@ Phase 1 closes; phase 2 opens (§21.6), its items already specified.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
-Eleven passes, in this order, the graph contracts redesigned additively (§21.6 phase 2
+Twelve passes, in this order, the graph contracts redesigned additively (§21.6 phase 2
 and the Graphs row of "L12 recorded objectives"): value vertices and context-bearing topologies,
 separate capabilities, explicit invariant assurance, the array-and-index witnesses and consumers
 moved one at a time, beside the contracts of today. P2.1 to P2.7 are specified here in phase 0's
 format (P2.5 to P2.7 on 2026-12-03); P2.2 is split into W1 and W2 on 2026-12-03 (the contract and
 the engines, then the value-vertex witness and its evidence), P2.4 into W1 to W3 on 2026-12-04
 (the capability contracts and their witnesses, then the weighted algorithms, then the connectivity
-algorithms), and P2.7's move is decided by measurement, so it is two passes, W1 building the arms
-and W2 selecting after the phase's measurement pass; between them that pass measures the pending
-items and P2.7's arms. They start
-only after phase 1's audit is recorded and its findings reconciled with them; phase 1 finishing
-does not start phase 2.
+algorithms), P2.5 into W1 and W2 on 2026-12-04 (the contract suites and the existing witnesses'
+assurance, then the construction-guaranteed solution witnesses), and P2.7's move is decided by
+measurement, so it is two passes, W1 building the arms and W2 selecting after the phase's measurement
+pass; between them that pass measures the pending items and P2.7's arms. They start only after phase
+1's audit is recorded and its findings reconciled with them; phase 1 finishing does not start phase 2.
 
 An item that changes timed code adds its benchmark classes to "Measurement pending (phase 2)" at the
 end of this section; the phase's measurement pass measures them together, two passes and an A/A,
@@ -3053,7 +3053,12 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     make the parent-edge skip use reference identity and the value-vertex bridge fixture must fail,
     because the parent edge is folded in as a back edge and its bridge disappears.
 
-- **P2.5 Explicit invariant assurance — SPECIFIED (2026-12-03; runs after P2.4-W2 and P2.4-W3).**
+- **P2.5 Explicit invariant assurance — SPECIFIED (2026-12-03; split 2026-12-04 into P2.5-W1 and
+  P2.5-W2; runs after P2.4-W2 and P2.4-W3).** The item holds two passes of the size this phase has
+  used: the two contract suites, the existing witnesses' construction rules and their per-witness
+  rows (W1), and the two solution witnesses rebuilt as construction-guaranteed values (W2). W1 runs
+  after P2.4-W2 and P2.4-W3; W2 runs after W1, whose DAG suite it configures its witnesses in. Its
+  why is unchanged:
   - Why: P2.2's `ITreeSuccessors` restates `ITreeTopology`'s promise (unique ancestry: no node is
     reachable along two different paths) and `IDagSuccessors` restates `IDagTopology`'s
     (acyclicity), but nothing keeps either promise where a node's links are mutable. `BinaryTreeNode`
@@ -3064,60 +3069,67 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     mutable `Dist` at call time, so the acyclicity a fold relies on is a property of a field the walk
     does not own. D15 records the first two; §21.5 requires a law to be checked rather than assumed
     from agreement, and §21.9's tree tier is worth nothing if the promise is merely declared.
+
+- **P2.5-W1 The contract suites and the existing witnesses' assurance — SPECIFIED (2026-12-04; first
+  of P2.5's two passes; runs after P2.4-W2 and P2.4-W3).**
+  - Why: the two tier contracts state their promises but nothing checks one over a whole topology:
+    the tier is a declared marker whose witnesses agree by inspection, and §21.5 requires a law to
+    be checked rather than assumed from agreement. Two witnesses rest on a construction path no test
+    holds: `RootedTreeTopology` rests on `ParentArrayTree.Build`, which links a cyclic or multi-root
+    array without checking, so its unique-ancestry promise is an assumption about its input rather
+    than a rule of construction. Two more rest on no construction path at all: `BinaryTreeTopology`'s
+    node is public and settable, so its promise is a documented caller precondition that only a suite
+    can hold the library's own builder to. This pass states the laws, holds every library witness to
+    them, and makes the root array checked, so the tier means something before W2 freezes the two
+    solution witnesses on it.
   - Change:
     - Two contract suites in `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/`:
-      `TreeSuccessorsContractTests` and `DagSuccessorsContractTests`, each generic over the topology,
-      vertex and children types and handed a built fixture and its roots. They state laws, not
-      agreement (§21.5). DAG: a depth-first walk that tracks the current path never re-enters a
-      vertex on it. Tree: the DAG law, plus every vertex has at most one incoming edge among the
-      fixture's and every non-root exactly one, plus a walk from the roots reaches every reachable
-      vertex exactly once. Negative fixtures — a two-node cycle and a diamond that shares one node
-      between two parents — must fail, so the suite is proved against the defects it exists to catch.
-      Vertex identity is `EqualityComparer<TVertex>.Default`, the identity P2.2 states on the
+      `TreeSuccessorsContractTests` and `DagSuccessorsContractTests`, each an abstract generic suite
+      over the successor value, vertex and children types, with each concrete configuration named
+      beside its fixture as `TrieContractTests` does — how to build the graph, its roots and a
+      vertex's children. They state laws, not agreement (§21.5). DAG: a depth-first walk that tracks
+      the current path never re-enters a vertex on it. Tree: the DAG law, plus every vertex has at
+      most one incoming edge among the fixture's and every non-root exactly one, plus a walk from the
+      roots reaches every reachable vertex exactly once. Negative fixtures — a two-node cycle for the
+      DAG suite and a diamond that shares one node between two parents for the tree suite — assert
+      that the law reports the defect, so the suite is proved against the defects it exists to
+      catch. Vertex identity is `EqualityComparer<TVertex>.Default`, the identity P2.2 states on the
       contract.
+    - Every library witness of the two tier contracts is configured: the four static tree witnesses
+      through `StaticTreeSuccessors` (`BinaryTreeTopology`, `RootedTreeTopology`, `TrieTopology` and
+      `TrieNodeTopology`) and a DAG-tier fixture through `StaticDagSuccessors`. The two solution
+      witnesses are P2.5-W2's and join this suite there.
+    - `ParentArrayTree.Build` validates its array before linking — exactly one negative entry (the
+      root), every other entry a valid id in `[0, parent.Length)`, every node reaching the root — and
+      throws `ArgumentException` on a cycle, a second root or an unreachable node, while accepting
+      every valid fixture the library and the catalog use. Its signature and the negative-entry
+      convention stay.
     - One row per witness of `IDagSuccessors`/`ITreeSuccessors` and the mechanism keeping its
-      promise, in a new paragraph of ARCHITECTURE §13.7. `StaticTreeSuccessors` and
-      `StaticDagSuccessors` inherit the wrapped witness's row. `TrieTopology` and
-      `TrieNodeTopology` are kept by construction: a node is made only by its store's
-      `GetOrAddChildFor` (the library's trie nodes' constructors are internal) and is attached under exactly the
-      node the store walked from, which a test inserting keys confirms by counting each node's
-      incoming edge as one. `RootedTreeTopology` is kept by construction once `ParentArrayTree.Build`
-      validates its array — exactly one negative entry, every other entry a valid id, every node
-      reaching the root — and throws `ArgumentException` on a cycle, a second root or an unreachable
-      node; the residual that `RootedTreeNode.Children` stays freely mutable is named in the row.
-      `BinaryTreeTopology` has no construction path at all: `BinaryTreeNode` is public and settable,
-      so its promise is a documented caller precondition, the suite holds the library's own builder
-      (`BinarySearchTree`) and the tree fixtures to it, and the row says the guarantee for a
-      caller-built tree is the caller's. Retiring the setters is an owner-queue question, not this
-      item's.
-    - The two solution witnesses become construction-guaranteed. Each is rebuilt as a readonly struct
-      implementing `IDagSuccessors` over P2.2's instance shape — `RestrictedPathSuccessors` and
-      `WaysSuccessors` — constructed once inside `RestrictedPathGraph.Build`/`WaysGraph.Build` after
-      the shared Dijkstra run, holding each node's filtered successor view by the node's id.
-      `Successors(node)` reads the stored view; it does not filter a mutable `Dist` per call, so the
-      relation is frozen when the graph is. Acyclicity follows from the strictly decreasing distance
-      every accepted edge records, and a test asserts that strict decrease over the stored edges and
-      that a topological order exists. The solution's `DagFold.Fold` call passes the value through
-      P2.2's instance overload. The counting algorithms, their bodies and their answers do not
-      change.
+      promise, in a new paragraph of ARCHITECTURE §13.7, each mechanism exercised by a test.
+      `StaticTreeSuccessors` and `StaticDagSuccessors` inherit the wrapped witness's row.
+      `TrieTopology` and `TrieNodeTopology` are kept by construction: a node is made only by its
+      store's `GetOrAddChildFor` (the library's trie nodes' constructors are internal) and is
+      attached under exactly the node the store walked from, which a test inserting keys confirms by
+      counting each node's incoming edge as one. `RootedTreeTopology` is kept by construction once
+      `ParentArrayTree.Build` validates its array; the residual that `RootedTreeNode.Children` stays
+      freely mutable is named in the row. `BinaryTreeTopology` has no construction path at all:
+      `BinaryTreeNode` is public and settable, so its row states the documented caller precondition,
+      the suite holds the library's own builder (`BinarySearchTree`) and the tree fixtures to it, and
+      the row says the guarantee for a caller-built tree is the caller's. Retiring the setters is an
+      owner-queue question, not this item's.
   - Territory: `DSAExperimentation/DataStructures/Graph/Dags/Trees/ParentArrayTree.cs`;
     `DataStructures/Graph/Contracts/Topologies/` for doc comments only (no member change);
-    `DSAExperimentation.LeetCode.Solutions/NumberOfRestrictedPathsFromFirstToLastNode/`
-    (`RestrictedPathChildTopology.cs`, `RestrictedPathGraph.cs`, the solution's fold call) and
-    `…/NumberOfWaysToArriveAtDestination/` (`WaysChildTopology.cs`, `WaysGraph.cs`, its fold call);
-    `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/`,
-    `…/DataStructures/Graph/Dags/Trees/` and `…/LeetCode.Solutions.Tests` for the new fixtures and
-    tests; `ARCHITECTURE.md` §13.7 (the new paragraph), §13.9 if the identity paragraph needs it,
-    §21.9 if a detail changes; this item.
+    `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/**` and
+    `…/DataStructures/Graph/Dags/Trees/**` for the suites, configurations, fixtures and tests;
+    `ARCHITECTURE.md` §13.7 (the new paragraph), §13.9 if the identity paragraph needs it, §21.9 if
+    a detail changes; this item.
   - Done when:
-    - the two contract suites exist, every witness of the two tier contracts is configured in the
-      suite, and both negative fixtures make it fail;
-    - the per-witness row is in ARCHITECTURE §13.7 and every row's mechanism is exercised by a test
-      rather than only stated;
+    - the two contract suites exist and configure every library witness of the two tier contracts,
+      and each negative fixture makes its suite report the defect;
+    - the per-witness paragraph is in ARCHITECTURE §13.7 and every row's mechanism is exercised by a
+      test rather than only stated;
     - `ParentArrayTree.Build` rejects a cyclic array, a second root and an unreachable node, and
       accepts every valid fixture the library and the catalog use;
-    - each solution witness stores its relation once, passes the DAG suite, and its solution's tests
-      pass with unchanged answers; the stored relation's edges all strictly decrease `Dist`;
     - every existing topology witness compiles and its tests pass unchanged;
     - gate PASS; lint clean.
   - Must not:
@@ -3126,17 +3138,73 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       only); a removal or a narrowed setter is the owner's, recorded in "L12 owner queue";
     - add a runtime invariant check to a topology, walk or fold: the tree tier's zero-cost promise
       stays, so assurance is a suite and a construction rule, never a per-call check;
+    - rebuild, move or configure the two solution witnesses (`RestrictedPathChildTopology`,
+      `WaysChildTopology`): those are P2.5-W2's, and this pass touches no solution;
     - change a solution's answer, a catalog case or a recorded output, or remove a strategy;
     - move any other consumer onto the new contracts (that is P2.7), or touch the P2.4 contracts'
       members;
-    - claim a cost no benchmark measured: the solution witnesses' cost is the phase measurement's.
-  - Proof: share one node between two parents and the tree suite must fail; make
-    `ParentArrayTree.Build` skip the reachability check and its cyclic-array test must fail; add an
-    edge to an equal-`Dist` target in a solution witness and its strict-decrease test must fail;
-    remove `IDagSuccessors` from a reworked solution witness and the instance fold call must not
-    compile.
+    - claim a cost no benchmark measured.
+  - Proof: remove the tree law's incoming-edge count and its exactly-once walk and the diamond
+    fixture's assertion must fail; give the DAG suite's walk no current-path check and the
+    two-node-cycle fixture's assertion must fail; make `ParentArrayTree.Build` skip the reachability
+    check and its unreachable-node test must fail.
 
-- **P2.6 Array-and-index tree witnesses — SPECIFIED (2026-12-03; runs after P2.5).**
+- **P2.5-W2 The construction-guaranteed solution witnesses — SPECIFIED (2026-12-04; second of P2.5's
+  two passes; runs after P2.5-W1).**
+  - Why: `RestrictedPathChildTopology` and `WaysChildTopology` decide every edge by reading a node's
+    mutable `Dist` at call time, so the acyclicity the `IDagTopology` tier lets `DagFold` rely on is
+    a property of a field the walk does not own: a consumer that changes a node's `Dist` after the
+    graph is built silently changes the relation the fold memoizes over. The relation is already a
+    fact of the built graph — the Dijkstra run fixed every `Dist` — so it should be computed once
+    when the graph is built and stored, exactly as the graph's nodes and edges are. This pass makes
+    both witnesses construction-guaranteed over P2.2's instance shape and joins them to W1's DAG
+    suite; the counting algorithms, their bodies and their answers do not change.
+  - Change:
+    - Each is rebuilt as a readonly struct implementing `IDagSuccessors` over P2.2's instance shape —
+      `RestrictedPathSuccessors` and `WaysSuccessors` — constructed once inside
+      `RestrictedPathGraph.Build`/`WaysGraph.Build` after the shared Dijkstra run, holding each
+      node's filtered successor view by the node's id. `Successors(node)` reads the stored view; it
+      does not filter a mutable `Dist` per call, so the relation is frozen when the graph is. Each
+      graph exposes the built value beside `First`/`Start` for its solution to fold over.
+    - Acyclicity follows from the strictly decreasing distance every accepted edge records: a test
+      asserts that strict decrease over the stored edges and that a topological order exists.
+    - The solution's `DagFold.Fold` call passes the value through P2.2's instance overload. The two
+      old static child topologies are retired as the item authorizes, their configurations in W1's
+      DAG suite replaced by the two new witnesses' and their two rows added to §13.7.
+    - The counting algorithms and their direct adjacency walk stay untouched as the arm the fold is
+      measured against; only the fold arm's topology changes.
+  - Territory: `DSAExperimentation.LeetCode.Solutions/NumberOfRestrictedPathsFromFirstToLastNode/`
+    (`RestrictedPathChildTopology.cs`, `RestrictedPathGraph.cs`, the solution's fold call) and
+    `…/NumberOfWaysToArriveAtDestination/` (`WaysChildTopology.cs`, `WaysGraph.cs`, its fold call);
+    `DSAExperimentation.LeetCode.Solutions.Tests/**` for the new configurations and tests;
+    `ARCHITECTURE.md` §13.7 (the two rows), §13.9 if the identity paragraph needs it; "Measurement
+    pending (phase 2)" for the two classes that already time these algorithms, if a name changes;
+    this item.
+  - Done when:
+    - each solution witness stores its relation once, is configured in P2.5-W1's DAG suite and
+      passes it, and its solution's tests pass with unchanged answers;
+    - the stored relation's edges all strictly decrease `Dist`, and a topological order exists over
+      the stored relation;
+    - the fold arm keeps one body and hands its witness through `DagFold`'s instance overload;
+    - the two classes that time these algorithms are named in "Measurement pending (phase 2)";
+    - every existing test project builds and its tests pass unchanged;
+    - gate PASS; lint clean.
+  - Must not:
+    - change a solution's answer, a catalog case or a recorded output, or remove a strategy; the
+      naive arm and the fold arm both stay;
+    - add a runtime invariant check per call: acyclicity is a fact of the build, never a per-call
+      test in `Successors`;
+    - remove or re-constrain a public member: the retired types are internal solution types and no
+      public surface changes;
+    - move any other consumer onto the new contracts (that is P2.7), touch the P2.4 contracts'
+      members, or change W1's suite classes beyond adding the two configurations in
+      `DSAExperimentation.LeetCode.Solutions.Tests` and the two §13.7 rows;
+    - claim a cost no benchmark measured: the solution witnesses' cost is the phase measurement's.
+  - Proof: add an edge to an equal-`Dist` target in a solution witness's stored relation and its
+    strict-decrease test must fail; remove `IDagSuccessors` from a reworked solution witness and the
+    instance fold call must not compile.
+
+- **P2.6 Array-and-index tree witnesses — SPECIFIED (2026-12-03; runs after P2.5-W2).**
   - Why: §13.7 answers that `SegmentTree`, `FenwickTree`, `RangeFenwickTree` and `Heap` are array +
     index-arithmetic representations whose node is an index into their own storage, so none can
     carry a `TChildren` witness while the engines require `TNode : class`. P2.2 gave a topology a
@@ -4450,6 +4518,17 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   warnings and the 115 tests of the grid, guard, reduce, topological-sort, shortest-path and
   spanning-tree classes pass. No unclaimed ready item remained: P2.4-W1 is claimed by w3, P2.4-W2
   and W3 wait on W1, P2.5 to P2.7 wait on those, and phase 3 awaits the phase 2 audit. (w5)
+- 2026-12-04 — P2.5 is split into P2.5-W1 (the two tier contract suites with their laws and negative
+  fixtures, the existing witnesses' per-witness §13.7 rows, and `ParentArrayTree.Build`'s array
+  validation) and P2.5-W2 (the two solution witnesses rebuilt as construction-guaranteed
+  `IDagSuccessors` values, their DAG-suite configurations and their §13.7 rows): as one item it owes
+  two generic suites, a construction-rule change with its tests, an architecture paragraph with a
+  row per witness and a frozen relation in two separate solution assemblies, more than one pass of
+  this phase's size. W1 runs first because W2's done-when requires its witnesses to pass W1's DAG
+  suite; W1 touches no solution, and W2's only shared edits are the two configurations and two rows,
+  so each part is green on its own. The loop's earlier P2.5 decisions of 2026-12-03 (D15 resolved
+  without a public change; the solution witnesses frozen at build) hold unchanged in their part.
+  (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
