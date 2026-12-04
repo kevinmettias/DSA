@@ -14,6 +14,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MaximumDepthOfBinaryTree;
 internal static class MaximumDepthOfBinaryTreeSolution
 {
     // Textbook baseline: plain recursion, stopping at null.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int MaxDepthByRecursion(BinaryTreeNode<int>? root) =>
         root is null ? 0 : DepthBelow(root);
 
@@ -22,6 +23,7 @@ internal static class MaximumDepthOfBinaryTreeSolution
         => 1 + Math.Max(MaxDepthByRecursion(node.Left), MaxDepthByRecursion(node.Right));
 
     // This repo's own height metric.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int MaxDepthByTreeMetrics(BinaryTreeNode<int>? root) =>
         TreeMetrics.Height<
             BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>>(root);

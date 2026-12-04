@@ -19,6 +19,7 @@ namespace DSAExperimentation.LeetCode.Solutions.SplitArrayLargestSum;
 [LeetCodeQuestion("split-array-largest-sum", LeetCodeAnswerOrder.AsWritten)]
 internal static class SplitArrayLargestSumSolution
 {
+    [StrategyRoles(StrategyRole.Interview)]
     public static int MinimizedLargestSumByManualBinarySearch(int[] nums, int subarrayCount)
     {
         var low = nums.Max();
@@ -59,6 +60,7 @@ internal static class SplitArrayLargestSumSolution
         return subarrays <= subarrayCount;
     }
 
+    [StrategyRoles(StrategyRole.Composed)]
     public static int MinimizedLargestSumByPredicateSearch(int[] nums, int subarrayCount) =>
         MonotonePredicateSearch.FirstTrue(nums.Max(), nums.Sum(), new SplitsWithinLimit(nums, subarrayCount));
 

@@ -1,4 +1,5 @@
 using DSAExperimentation.Algorithms.Reducing;
+using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Tests.Concepts;
 
@@ -68,6 +69,58 @@ public sealed partial class RelationshipTests
 
         Assert.Equal(statement.From, relationship.From);
         Assert.Equal(statement.To, relationship.To);
+    }
+
+    [Fact]
+    public void ReducesTo_AStrategyToAConcept_KeepsTheVariationItNames()
+    {
+        var (solution, strategy) = TestStrategies.Any();
+
+        var reduction = Relationship.ReducesTo(
+            (solution, strategy),
+            typeof(TreeFold),
+            TreeFold.HeightMeasure,
+            Source);
+
+        Assert.Same(TreeFold.HeightMeasure, reduction.Variation);
+        Assert.Equal(RelationshipKind.ReducesTo, reduction.Kind);
+    }
+
+    [Fact]
+    public void ReducesTo_AStrategyReductionWithoutAVariation_IsRefused()
+    {
+        var (solution, strategy) = TestStrategies.Any();
+
+        Assert.Throws<ArgumentException>(
+            () => new Relationship(
+                new RelationshipStatement(
+                    RelationshipEnd.Strategy(solution, strategy),
+                    RelationshipKind.ReducesTo,
+                    RelationshipEnd.Concept(typeof(TreeFold))),
+                EvidenceClass.Declared,
+                Source));
+    }
+
+    [Fact]
+    public void AVariationOnANonReduction_IsRefused()
+    {
+        var statement = new RelationshipStatement(
+            RelationshipEnd.Concept(typeof(TreeFold)),
+            RelationshipKind.Refines,
+            RelationshipEnd.Concept(typeof(DagFold)));
+
+        Assert.Throws<ArgumentException>(
+            () => new Relationship(statement, EvidenceClass.Declared, Source, TreeFold.HeightMeasure));
+    }
+
+    [Fact]
+    public void Refines_SpecialisedAndGeneralConcepts_StatesTheSpecialisedOneAsFrom()
+    {
+        var relationship = Relationship.Refines(typeof(TreeFold), typeof(DagFold), Source);
+
+        Assert.Equal(typeof(TreeFold), relationship.From.Type);
+        Assert.Equal(typeof(DagFold), relationship.To.Type);
+        Assert.Equal(RelationshipKind.Refines, relationship.Kind);
     }
 
     [Fact]

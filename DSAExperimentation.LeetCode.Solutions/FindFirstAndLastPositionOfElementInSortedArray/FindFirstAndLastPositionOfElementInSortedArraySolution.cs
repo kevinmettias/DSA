@@ -14,6 +14,7 @@ internal static class FindFirstAndLastPositionOfElementInSortedArraySolution
     // The textbook answer: BCL Array.IndexOf/LastIndexOf scan from each end toward the
     // middle. Deliberately written without this repo's primitives - it is the arm the
     // composed solution below has to justify itself against.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int[] SearchRangeByLinearScan(int[] nums, int target)
     {
         var first = Array.IndexOf(nums, target);
@@ -34,6 +35,7 @@ internal static class FindFirstAndLastPositionOfElementInSortedArraySolution
     // This repo's own LowerBound/UpperBound already delimit exactly the run of indices
     // equal to target ([LowerBound, UpperBound)), so the puzzle reduces to one bisection
     // pair and a length check.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int[] SearchRangeByBinarySearchBounds(int[] nums, int target)
     {
         var lower = BinarySearch.LowerBound(nums, target);

@@ -1407,7 +1407,7 @@ the graph, DAG and tree folds, and grow family by family afterwards.
   - Proof: removing one strategy's library call must change its rows and fail the freshness test
     until the file is regenerated.
 
-- **P1.3 Curated relationships and strategy roles, for the two slices.**
+- **P1.3 Curated relationships and strategy roles, for the two slices — DONE (2026-12-03).**
   - Change:
     - Curated relationships in `DSAExperimentation.Learning/Relationships/<Family>.cs`, every end
       named with `typeof` or `nameof`: refines, composes, represents, reduces to (a strategy to a
@@ -1438,6 +1438,37 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     - derive a role from a name;
     - state a Proposed relationship as `uses` or `implements`.
   - Proof: a `reduces to` naming another concept's variation must fail the test.
+  - Outcome: `Concepts/` holds `MonotoneBoundarySearch` (four variations: explicit sorted sequence,
+    implicit numeric range, computed feasibility and composed feasibility) and the four fold concepts
+    `GraphFold`, `DagFold`, `TreeFold` and `BinaryTreeFold` (three and five variations), each with its
+    authored `.md`. The refinements are curated: `DagFold` refines `GraphFold`, `TreeFold` refines
+    `DagFold` and `BinaryTreeFold` refines `TreeFold`. `Relationships/BoundaryMaintenance.cs` and
+    `Relationships/RecursiveDecomposition.cs` hold 26 `Declared` relationships - 14 monotone
+    reductions, 9 fold reductions and the 3 refinements - every end a `typeof` or `nameof`, and
+    `Relationship` now carries the variation a reduction takes (a fourth constructor parameter, inside
+    the limit) while `CuratedRelationships` discovers the two family files. `StrategyRole` and
+    `StrategyRolesAttribute` in `DSAExperimentation.LeetCode` put one role on each of the 23 strategies
+    of the 12 slice problems: 6 `Reference`, 7 `Interview`, 10 `Composed`, none `Restricted`. 51
+    learning tests pass (39 before; the 12 new ones check the variation's concept, every slice
+    strategy's role and reduction, that nothing is curated outside the slices, and the fold chain).
+    The proof held on the final tree: giving Koko Eating Bananas' predicate-search reduction
+    `TreeFold.HeightMeasure` failed `EveryReductionWithAVariation_TakesOneOfTheConceptsOwnVariations`;
+    restoring `MonotoneBoundarySearch.ComputedFeasibility` returned all 51 to green. Lint: every C#
+    phase's checks over `DSAExperimentation.Learning`, `DSAExperimentation.Learning.Tests`,
+    `DSAExperimentation.LeetCode` and `DSAExperimentation.LeetCode.Solutions`, with
+    `check-test-coverage` (which needs source and tests in one tree) run over the whole tree. The two
+    solution files whose C# front end cannot read were set aside for that corpus run and the other
+    corpus-sensitive checks and restored byte-identically (their sha256 unchanged). `diff-scoped-
+    findings` puts 0 of the Solutions project's 236 live findings on a changed line, including 0 of
+    the 2 pre-existing findings on `BalancedBinaryTreeSolution.cs` (vertical organization and
+    conditional expression); no advisory finding on a new file counts, and the corpus
+    `check-test-coverage` run reports none in any file the item added or changed. Gate PASS.
+    This redo on 2026-12-03 restates the same tree on the current tip after the lander reported a
+    conflict outside the shared ledger files; the code files are unchanged byte for byte (checked by
+    sha1 against their blobs), and with P1.4-W1's fifteen specialization tests the merged tree runs
+    66 learning tests, all passing. The redo's own `diff-scoped-findings` read puts 0 of the merged
+    Solutions project's 235 live findings on a changed line, and its only findings on a changed line
+    are the two advisory `name-semantics` rows on the new stateless test classes.
 
 - **P1.4 Specialization records, for the two slices — DONE (split 2026-12-03 into P1.4-W1 and
   P1.4-W2).** The item holds two things that land in different places and are proved apart: the
@@ -2983,6 +3014,28 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   insertions; P1.1 1,022), and the prose changes the pages the generator's freshness test holds, so
   W1 runs before W2. No other open phase-1 item is ready: P1.2, P1.3 and P1.4-W1 are claimed, and
   every remaining item's prerequisite is one of them.
+- 2026-12-03 — P1.3 classes every curated relationship `Declared`: the relationship is declared in
+  compiled C# with `typeof`/`nameof`, so the compiler checks its ends, while `Derived` is P1.2's
+  Roslyn/IL class, `Measured` needs a benchmark, `Verified` needs a contract test, and `Proposed` is
+  reserved for unimplemented reductions (§21.4's table).
+- 2026-12-03 — P1.3 gives the LeetCode project's new `StrategyRole` and `StrategyRolesAttribute` the
+  project's usual `InternalsVisibleTo` for the learning project, which must read the typed attribute;
+  the line P1.8's territory anticipated is therefore already present when P1.8 runs. The enum and the
+  attribute are two files because the repository keeps one type per file.
+- 2026-12-03 — P1.3 reduces a hand-written `BinaryTreeNode` recursion to `BinaryTreeFold` and a call
+  into `TreeFold`, `TreeMetrics` or the breadth-first `Reduce` to `TreeFold`: the two concepts then
+  both have applications, and P1.7's walk from LC 104 reaches the tree fold through the composed arm
+  and the binary-tree fold through the recursion.
+- 2026-12-03 — P1.3 reduces LC 69's Newton arm to `MonotoneBoundarySearch.ImplicitNumericRange`: it
+  locates the same boundary of the monotone predicate `i^2 <= value` over the same implicit range,
+  by a contraction rather than a midpoint probe, and the concept's variation names the sequence the
+  search reads rather than the probe rule. LC 111's breadth-first arm reduces to
+  `TreeFold.LevelOrderFirstLeaf`, the level-order variation, while its recursion reduces to
+  `BinaryTreeFold.ShortestLeaf`.
+- 2026-12-03 — P1.3 validates a variation's structure in `Relationship` (only a reduction to a concept
+  carries one, and a strategy's reduction must name one) but leaves "this variation belongs to that
+  concept" to a test over the curated list, so the item's proof fails that test with a clear message
+  instead of a static constructor's exception.
 - 2026-12-03 — This specification pass writes the last two unspecified phase-1 items, P1.6 and P1.7,
   in phase 0's format; P1.6 runs after P1.5-W2 and P1.7 after P1.8, as phase 1's intro orders them.
   Every phase-2 item is already specified and phase 2 is not yet authorized, so neither was touched.

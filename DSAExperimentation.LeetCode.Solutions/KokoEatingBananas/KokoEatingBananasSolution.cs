@@ -20,6 +20,7 @@ internal static class KokoEatingBananasSolution
     private const int SlowestSpeed = 1;
 
     // The textbook answer: a hand-written bisection over the speed range, BCL-only.
+    [StrategyRoles(StrategyRole.Interview)]
     public static int MinEatingSpeedByManualBisection(int[] piles, int hourBudget)
     {
         var low = SlowestSpeed;
@@ -62,6 +63,7 @@ internal static class KokoEatingBananasSolution
     // This repo's own MonotonePredicateSearch over the speed range: the speeds are
     // never materialized, each probe just recomputes the hour count, and the first
     // speed that clears every pile is the answer.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int MinEatingSpeedByPredicateSearch(int[] piles, int hourBudget) =>
         MonotonePredicateSearch.FirstTrue(SlowestSpeed, piles.Max(), new ClearsEveryPile(piles, hourBudget));
 

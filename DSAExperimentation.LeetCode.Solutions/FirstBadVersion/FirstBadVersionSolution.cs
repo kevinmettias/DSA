@@ -13,6 +13,7 @@ internal static class FirstBadVersionSolution
     // The textbook answer: call the oracle once per version, in order, until it turns
     // bad - O(n) worst case. Deliberately BCL-only; the oracle check is the only thing
     // either strategy is allowed to know about the input's shape.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int FirstBadVersionByLinearScan(int versionCount, int firstBad)
     {
         for (var version = 1; version <= versionCount; version++)
@@ -33,6 +34,7 @@ internal static class FirstBadVersionSolution
     // and FirstTrue finds the flip point in O(log n) probes. The range is stated in
     // long because LeetCode allows versionCount = int.MaxValue, and an int range
     // ending there leaves no room for the "none is bad" answer one past it.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int FirstBadVersionByPredicateSearch(int versionCount, int firstBad) =>
         (int)MonotonePredicateSearch.FirstTrue(1L, versionCount, new VersionIsBad(firstBad));
 

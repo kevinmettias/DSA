@@ -1,5 +1,3 @@
-using System.Reflection;
-
 using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.Domain.Devices.Compass;
 using DSAExperimentation.Learning.Model;
@@ -12,8 +10,6 @@ namespace DSAExperimentation.Learning.Tests;
 // its own tier, so a curated relationship's typeof is held to the tier it claims.
 public sealed partial class RelationshipEndTests
 {
-    private const string SolutionsAssemblyName = "DSAExperimentation.LeetCode.Solutions";
-
     [Fact]
     public void Concept_StatesAConceptType()
     {
@@ -42,19 +38,19 @@ public sealed partial class RelationshipEndTests
     [Fact]
     public void Strategy_StatesASolutionTypeAndItsMethod()
     {
-        var (solution, method) = AStrategy();
+        var (solution, strategy) = TestStrategies.Any();
 
-        var end = RelationshipEnd.Strategy(solution, method.Name);
+        var end = RelationshipEnd.Strategy(solution, strategy);
 
         Assert.Equal(RelationshipEndKind.Strategy, end.Kind);
-        Assert.Equal(method.Name, end.Member);
-        Assert.Equal($"{solution.FullName}.{method.Name}", end.Identity);
+        Assert.Equal(strategy, end.Member);
+        Assert.Equal($"{solution.FullName}.{strategy}", end.Identity);
     }
 
     [Fact]
     public void Strategy_AMethodTheTypeDoesNotDeclare_IsRefused()
     {
-        var (solution, _) = AStrategy();
+        var (solution, _) = TestStrategies.Any();
 
         Assert.Throws<ArgumentException>(() => RelationshipEnd.Strategy(solution, "NoSuchStrategy"));
     }
@@ -62,7 +58,7 @@ public sealed partial class RelationshipEndTests
     [Fact]
     public void Question_StatesASolutionType()
     {
-        var (solution, _) = AStrategy();
+        var (solution, _) = TestStrategies.Any();
 
         var end = RelationshipEnd.Question(solution);
 
@@ -83,13 +79,13 @@ public sealed partial class RelationshipEndTests
     [Fact]
     public void EveryKindOfEnd_IsConstructibleInOnePlace()
     {
-        var (solution, method) = AStrategy();
+        var (solution, strategy) = TestStrategies.Any();
 
         RelationshipEnd[] ends =
         [
             RelationshipEnd.Concept(typeof(ProbeConcept)),
             RelationshipEnd.LibraryType(typeof(Reduce)),
-            RelationshipEnd.Strategy(solution, method.Name),
+            RelationshipEnd.Strategy(solution, strategy),
             RelationshipEnd.Question(solution),
             RelationshipEnd.DomainModel(typeof(CompassPoint)),
         ];
@@ -108,29 +104,11 @@ public sealed partial class RelationshipEndTests
     [Fact]
     public void RelationshipEnd_Identity_IsTheTypesFullNameAndAStrategysMethodSuffix()
     {
-        var (solution, method) = AStrategy();
+        var (solution, strategy) = TestStrategies.Any();
         var question = RelationshipEnd.Question(solution);
-        var strategy = RelationshipEnd.Strategy(solution, method.Name);
+        var strategyEnd = RelationshipEnd.Strategy(solution, strategy);
 
         Assert.Equal(solution.FullName, question.Identity);
-        Assert.Equal($"{solution.FullName}.{method.Name}", strategy.Identity);
+        Assert.Equal($"{solution.FullName}.{strategy}", strategyEnd.Identity);
     }
-
-    // The solutions are internal to their project, and the item grants that project's internals to the
-    // learning project alone, not to its tests, so the probe reads one solution type and method by
-    // reflection rather than naming them.
-    private static (Type Solution, MethodInfo Method) AStrategy()
-    {
-        var solutions = Assembly.Load(SolutionsAssemblyName);
-        var solution = solutions.GetTypes()
-            .Where(type => type.IsClass && type.Namespace?.StartsWith($"{SolutionsAssemblyName}.", StringComparison.Ordinal) == true)
-            .OrderBy(type => type.FullName, StringComparer.Ordinal)
-            .First(type => StrategyMethodsOf(type).Any());
-
-        return (solution, StrategyMethodsOf(solution).First());
-    }
-
-    private static IEnumerable<MethodInfo> StrategyMethodsOf(Type type) =>
-        type.GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly)
-            .Where(method => !method.IsSpecialName);
 }

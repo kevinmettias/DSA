@@ -1,7 +1,9 @@
 namespace DSAExperimentation.Learning.Model;
 
 // One relationship of the concept index (ARCHITECTURE 21.4): the statement it makes, the class of
-// evidence for it, and the source - the file, analysis or measurement - it came from. Potential
+// evidence for it, and the source - the file, analysis or measurement - it came from. A strategy's
+// reduction to a concept also names the variation it takes of that concept, which is what groups the
+// problems that apply a concept on its page; every other relationship carries none. Potential
 // applicability is a Proposed relationship: an unimplemented reduction, such as a question solvable by
 // a concept no strategy uses. Uses and Implements say the code already does it, so Proposed is refused
 // with either kind.
@@ -12,6 +14,8 @@ internal readonly record struct Relationship
     private const string UnknownEvidenceMessage = "Unknown evidence class.";
     private const string ProposedReductionNote = "potential applicability is recorded as an unimplemented reduction (ARCHITECTURE 21.4).";
     private const string NoSourceMessage = "A relationship names its source.";
+    private const string VariationOnNonReductionMessage = "Only a reduction to a concept carries the variation it takes.";
+    private const string ReductionWithoutVariationMessage = "A strategy's reduction to a concept names the variation it takes.";
 
     public RelationshipStatement Statement { get; }
 
@@ -19,18 +23,76 @@ internal readonly record struct Relationship
 
     public string Source { get; }
 
+    // The variation a strategy takes of the concept it reduces to (ARCHITECTURE 21.4); null on every
+    // other relationship. A test checks that it is one of that concept's own variations.
+    public Variation? Variation { get; }
+
     public RelationshipEnd From => Statement.From;
 
     public RelationshipKind Kind => Statement.Kind;
 
     public RelationshipEnd To => Statement.To;
 
-    internal Relationship(RelationshipStatement statement, EvidenceClass evidence, string source)
+    internal Relationship(
+        RelationshipStatement statement,
+        EvidenceClass evidence,
+        string source,
+        Variation? variation = null)
     {
         Statement = statement;
         Evidence = evidence;
         Source = source;
+        Variation = variation;
         RequireValid(statement, evidence, source);
+        RequireVariation(statement, variation);
+    }
+
+    // A curated reduction: the strategy takes one named variation of the concept it reduces to. The
+    // strategy is stated as its solution type and method, and the variation apart from the concept end,
+    // so the test that checks the two agree is not reading a value the factory derived from itself.
+    internal static Relationship ReducesTo(
+        (Type Solution, string Method) strategy,
+        Type concept,
+        Variation variation,
+        string source)
+    {
+        var strategyEnd = RelationshipEnd.Strategy(strategy.Solution, strategy.Method);
+
+        return new(
+            new RelationshipStatement(strategyEnd, RelationshipKind.ReducesTo, RelationshipEnd.Concept(concept)),
+            EvidenceClass.Declared,
+            source,
+            variation);
+    }
+
+    // A curated refinement: the specialised concept adds a guarantee the general one does not state.
+    internal static Relationship Refines(Type specialised, Type general, string source) =>
+        new(
+            new RelationshipStatement(
+                RelationshipEnd.Concept(specialised),
+                RelationshipKind.Refines,
+                RelationshipEnd.Concept(general)),
+            EvidenceClass.Declared,
+            source);
+
+    private static void RequireVariation(RelationshipStatement statement, Variation? variation)
+    {
+        var variationAccompaniesAReduction = variation is null
+            || (statement.Kind == RelationshipKind.ReducesTo && statement.To.Kind == RelationshipEndKind.Concept);
+        var strategyReductionNamesItsVariation = statement.Kind != RelationshipKind.ReducesTo
+            || statement.From.Kind != RelationshipEndKind.Strategy
+            || statement.To.Kind != RelationshipEndKind.Concept
+            || variation is not null;
+
+        if (!variationAccompaniesAReduction)
+        {
+            throw new ArgumentException(VariationOnNonReductionMessage, nameof(variation));
+        }
+
+        if (!strategyReductionNamesItsVariation)
+        {
+            throw new ArgumentException(ReductionWithoutVariationMessage, nameof(variation));
+        }
     }
 
     private static void RequireValid(RelationshipStatement statement, EvidenceClass evidence, string source)

@@ -24,6 +24,7 @@ internal static class MinimumDepthOfBinaryTreeSolution
     // shallowest one - unlike the recursion, which may follow the long side of a
     // one-child node down before reaching that leaf. Depth counts edges from the root, so
     // the leaf's depth in nodes is one more; no tree has depth 0.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int MinDepthByBreadthFirstReduce(BinaryTreeNode<int>? node)
         => Reduce.Tree<
             BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
@@ -47,6 +48,7 @@ internal static class MinimumDepthOfBinaryTreeSolution
         public static bool IsDone(int state) => state > 0;
     }
 
+    [StrategyRoles(StrategyRole.Interview)]
     public static int MinDepthByRecursion(BinaryTreeNode<int>? node)
     {
         if (node is null)

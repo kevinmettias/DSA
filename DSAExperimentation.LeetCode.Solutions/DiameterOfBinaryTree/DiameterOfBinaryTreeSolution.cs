@@ -19,11 +19,13 @@ internal static class DiameterOfBinaryTreeSolution
     // height from scratch for every node visited. Deliberately written without
     // this repo's fold machinery - it is the arm the composed solution below has
     // to justify itself against.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int DiameterByRecomputedHeightPerNode(BinaryTreeNode<int> root)
         => DiameterVia(root).Diameter;
 
     // This repo's own bottom-up fold: DiameterAlgebra computes height and the best
     // diameter-through-this-node together in a single TreeFold pass.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int DiameterByTreeMetricsFold(BinaryTreeNode<int> root)
         => TreeMetrics.Diameter<
             BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>>(root);

@@ -16,6 +16,7 @@ namespace DSAExperimentation.LeetCode.Solutions.BinaryTreeMaximumPathSum;
 [LeetCodeQuestion("binary-tree-maximum-path-sum", LeetCodeAnswerOrder.AsWritten)]
 internal static class BinaryTreeMaximumPathSumSolution
 {
+    [StrategyRoles(StrategyRole.Interview)]
     public static int MaxPathSumByGainRecursion(BinaryTreeNode<int>? root)
     {
         var best = int.MinValue;

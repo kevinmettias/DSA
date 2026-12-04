@@ -20,6 +20,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CapacityToShipPackagesWithinDDay
 internal static class CapacityToShipPackagesWithinDDaysSolution
 {
     // The textbook answer: a hand-written bisection over the capacity range, BCL-only.
+    [StrategyRoles(StrategyRole.Interview)]
     public static int ShipWithinDaysByManualBisection(int[] weights, int days)
     {
         var low = weights.Max();
@@ -67,6 +68,7 @@ internal static class CapacityToShipPackagesWithinDDaysSolution
     // This repo's own MonotonePredicateSearch over the capacity range: the capacities
     // are never materialized, each probe just replays the loading walk, and the first
     // capacity that clears every package is the answer.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int ShipWithinDaysByPredicateSearch(int[] weights, int days) =>
         MonotonePredicateSearch.FirstTrue(weights.Max(), weights.Sum(), new ShipsWithinDays(weights, days));
 

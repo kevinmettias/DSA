@@ -29,6 +29,7 @@ internal static class SqrtXSolution
     // floor(sqrt(value)) by the AM-GM inequality and strictly below guess, since
     // value / guess < guess. The guess therefore falls to exactly the floor of the root
     // and stops there; the sum never exceeds 2 * guess, so it never overflows.
+    [StrategyRoles(StrategyRole.Interview)]
     public static int RootByNewtonIteration(int value)
     {
         if (value < SmallestValueWithSmallerRoot)
@@ -46,5 +47,6 @@ internal static class SqrtXSolution
         return guess;
     }
 
+    [StrategyRoles(StrategyRole.Composed)]
     public static int RootByBinarySearch(int value) => IntegerSquareRoot.Floor(value);
 }

@@ -25,6 +25,7 @@ internal static class BalancedBinaryTreeSolution
     // once per ancestor, which is the O(n log n) cost the bottom-up arm avoids with its
     // sentinel - but it assumes nothing about when an imbalance is found, and it reaches
     // the same verdict.
+    [StrategyRoles(StrategyRole.Reference)]
     public static bool IsBalancedByTopDownHeightCheck(BinaryTreeNode<int>? root)
     {
         if (root is null)
@@ -45,6 +46,7 @@ internal static class BalancedBinaryTreeSolution
     private static int Height(BinaryTreeNode<int>? node) =>
         node is null ? 0 : 1 + Math.Max(Height(node.Left), Height(node.Right));
 
+    [StrategyRoles(StrategyRole.Interview)]
     public static bool IsBalancedByHeightRecursion(BinaryTreeNode<int>? root) =>
         HeightOrUnbalanced(root) >= 0;
 
