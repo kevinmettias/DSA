@@ -3443,9 +3443,11 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   evidence of need, over `ReversedSuccessors` (W1b); and the solutions that build a node per cell
   or per state, each its own candidate, in three passes — the unit-weight grid solutions (W1d), the
   cost-bearing grid solutions (W1e), and the candidates that stay on the reference node with their
-  reasons (W1f). W1g to W1i run after P2.6-W2 and may run concurrently, sharing no code with each
-  other; W1b and W1d to W1f run after W1g to W1i, with whose arms they share the benchmark project
-  and the pending list. Its why is unchanged:
+  reasons (W1f). W1g, W1h and W1i run after P2.6-W2; W1g owns the value-vertex
+  `BreadthFirstDistances` overloads all three arms search through (measured 2026-12-04: only W1g's
+  territory names that file, and the early-stopping `To` algebra is private to it), so W1h and W1i
+  run after W1g and may run concurrently with each other; W1b and W1d to W1f run after W1g to W1i,
+  with whose arms they share the benchmark project and the pending list. Its why is unchanged:
   - Why: P2.4 gave the instance, weighted, universe and predecessor capabilities and P2.3 the dense
     identity, but no consumer has moved, because §21.5's rule is that a move follows evidence: a
     consumer moves only where an experiment shows a strict gain, behind the correctness tests it
@@ -3463,11 +3465,13 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   - Why the second split: W1a's three candidates are three mechanisms in three folders — a value
     grid, a value vertex over the Hamming graph and an `IStateSpace`-derived successor with its
     universe — each with its own structures, algorithms, tests and benchmark arm, so as one pass
-    it is three of this phase's. Each is green on its own and touches no solution: W1g the
-    grid search, W1h Hamming and W1i the state graphs, each held to its own consumers' answers.
+    it is three of this phase's. None touches a solution — W1g the grid search, W1h Hamming and
+    W1i the state graphs, each held to its own consumers' answers — and each is green once the
+    value-vertex distance overloads exist, which W1g adds.
 
 - **P2.7-W1g The grid-search arm — SPECIFIED (2026-12-04; first of P2.7-W1's seven passes; split
-  out of P2.7-W1a on 2026-12-04; runs after P2.6-W2).**
+  out of P2.7-W1a on 2026-12-04; runs after P2.6-W2; owns the value-vertex `BreadthFirstDistances`
+  overloads W1h and W1i consume, committed 2026-12-04).**
   - Why: the grid search is where a value vertex carrying the board and a dense universe replace a
     `GridNode` per cell and the dictionary of nodes a breadth-first walk keeps, and it already has
     its reference-node consumer and correctness tests, so an arm can be added beside it and held
@@ -3475,27 +3479,56 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     still being refactored, so the arm is additive code and the phase's measurement pass times it.
   - Change:
     - Add the new-contract arm beside `GridShortestPath` and `BreadthFirstDistances`' grid path,
-      unchanged: a strategy or an alternate benchmark arm that runs the same search over P2.2's
-      `GridCell`/`GridSuccessors` and P2.3's `GridVertices`, against `GridNode`/`GridTopology`, and
-      that shares the consumers' current correctness tests (`GridShortestPathTests` and
-      `BreadthFirstDistancesTests`' grid cases) so the two are held to the same answers. The
-      reference-node witness `GridNode`/`GridTopology` and its consumer are not candidates and do
-      not move in any pass.
-    - Every benchmark class the arm adds or extends is named in "Measurement pending (phase 2)" by
-      this pass, which changes no shipped consumer's default path.
+      unchanged: a strategy that runs the same search over P2.2's `GridCell`/`GridSuccessors` and
+      P2.3's `GridVertices`, against `GridNode`/`GridTopology`, held to the consumers' current
+      answers. The arm's form is committed here, read from the code at HEAD `9fd24b3a` (2026-12-04),
+      because three arms search through it and the item otherwise leaves the public surface to the
+      implementer:
+      - `BreadthFirstDistances` gains the value-vertex universe overloads beside its reference-node
+        forms, each one body with its reference form through `Reduce.Graph`/`GraphFromAll`'s
+        universe overloads and `DenseVisitGuard` (P2.3): `From<TSuccessors, TVertices, TVertex,
+        TChildren>(TSuccessors successors, TVertices vertices, TVertex root)` answering the same
+        `Dictionary<TVertex, int>`, `FromAll<...>(TSuccessors successors, TVertices vertices,
+        IEnumerable<TVertex> roots)` answering the same, and `To<...>(TSuccessors successors,
+        TVertices vertices, TVertex root, TVertex target)` answering the same `int?` through the
+        existing private `DistanceToTarget` algebra. Every vertex the caller names as a root must
+        be a vertex of the universe, since `DenseVisitGuard` indexes by rank, and the overloads'
+        docs state it; the reference-node overloads keep their bodies and answers.
+      - `GridShortestPath.Distance(Grid grid, GridCell start, GridCell target)` — the grid's
+        value-vertex specialization over `new GridSuccessors(grid)` and `new GridVertices(grid)`,
+        forwarding to the universe `To` beside the reference-node `Distance<TNodes>`. A start the
+        universe does not rank — a wall or an off-board cell — is answered as the reference path
+        answers it, 0 when the two cells are equal and null otherwise, since the guard cannot be
+        entered at rank -1.
+    - The tests share the consumers' cases. `GridShortestPathTests` gains a partial part asserting
+      the same three answers over `GridCell` on the same two boards, and `BreadthFirstDistancesTests`
+      gains cases over a grid's value vertices for `From` and `To`. It holds no grid case today, so
+      the test set this item first named there did not exist; the existing methods of both classes
+      stay unchanged.
+    - `GridShortestPathBenchmarks` under `StrategySwaps` times the reference-node `Distance<TNodes>`
+      and the value-vertex `Distance(Grid, GridCell, GridCell)` on the same boards, each built
+      outside the timed region, and is named in "Measurement pending (phase 2)" by this pass, which
+      changes no shipped consumer's default path.
+    - The reference-node witness `GridNode`/`GridTopology` and its consumer are not candidates and
+      do not move in any pass.
   - Territory: `Algorithms/ShortestPaths/Grids/**` and
     `Algorithms/ShortestPaths/BreadthFirstDistances.cs` (the arm only), `DataStructures/Graph/Grids/**`
-    only where the arm needs the existing value types' call shape, the grid tests,
-    `DSAExperimentation.Benchmarks/StrategySwaps/` and the generated problem benchmark classes the
-    arm extends, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row changes, this item.
+    only where the arm needs the existing value types' call shape, the grid tests and
+    `DSAExperimentation.Tests/Algorithms/ShortestPaths/BreadthFirstDistancesTests.cs` for the arm's
+    cases, `DSAExperimentation.Benchmarks/StrategySwaps/` and the generated problem benchmark classes
+    the arm extends, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row changes, this item.
   - Done when:
-    - the arm exists, shares the consumers' current tests and the same answers;
+    - the arm exists: the three universe overloads answer what their reference forms answer on the
+      same fixtures (`BreadthFirstDistancesTests`' new cases and the grid's `From`), and the grid's
+      value-vertex `Distance` answers the three `GridShortestPathTests` cases on the same two boards;
     - the pending list names every class the arm adds or extends;
     - no shipped consumer's default path changed, and the catalog still holds its 1,105 classes;
     - gate PASS; lint clean.
   - Must not:
     - change a shipped consumer's default path (that is W2), a problem's semantics, a recorded
-      output, a strategy, a public type or a test;
+      output, a strategy, an existing public member's behavior or signature, or an existing test;
+      adding the universe overloads and the grid overload beside the reference forms is the arm, as
+      P2.4-W2 added the instance overloads beside the static ones;
     - remove the reference-node witness or move its consumer;
     - build the Hamming arm (W1h), the state-graph arm (W1i), the predecessor arms (W1b) or a
       solution's node-per-cell arm (W1d to W1f);
@@ -3503,10 +3536,12 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   - Proof: the arm returns what `GridShortestPath` and `BreadthFirstDistances` returned on their
     tests before the arm existed; a candidate whose arm cannot share its consumer's test is dropped
     with the reason recorded in this item. Make the arm's `Grid` leave one wall passable and the
-    shared answer test must fail.
+    shared answer test must fail; rank two cells the same in the arm's universe and the grid
+    agreement test must fail, since the dense guard would skip one of them.
 
 - **P2.7-W1h The Hamming arm — SPECIFIED (2026-12-04; second of P2.7-W1's seven passes; split
-  out of P2.7-W1a on 2026-12-04; runs after P2.6-W2).**
+  out of P2.7-W1a on 2026-12-04; runs after P2.6-W2 and P2.7-W1g, whose value-vertex distance
+  overloads its `To` and generated-mutation arms consume, committed 2026-12-04).**
   - Why: `HammingGraph`, `HammingSearch` and `HammingDistances` are where a value vertex carrying
     the graph (the string or its index) replaces a `HammingNode` per string, and each already has
     its reference-node consumer and correctness tests, so an arm can be added beside them and held
@@ -3514,11 +3549,18 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     still being refactored, so the arm is additive code and the phase's measurement pass times it.
   - Change:
     - Add the new-contract arm beside `HammingGraph`, `HammingSearch` and `HammingDistances`,
-      unchanged: a value vertex carrying the graph (the string or its index), presented through
-      P2.2's successor contract with a universe over the graph's values, as a strategy or an
-      alternate benchmark arm that shares the consumers' current correctness tests
-      (`HammingGraphTests`, `HammingSearchTests`, `HammingTopologyTests` and
-      `HammingDistancesTests`) so the two are held to the same answers.
+      unchanged: a strategy whose vertex is the value the graph carries (the string), presented
+      through P2.2's successor contract with a universe over the graph's values, answering through
+      the value-vertex `BreadthFirstDistances` overloads P2.7-W1g adds (the early-stopping `To`
+      among them), and held to the consumers' current answers (`HammingGraphTests`, `HammingSearchTests`,
+      `HammingTopologyTests` and `HammingDistancesTests`) so the two answer the same on every case.
+      `HammingGraph` exposes neither its values nor a value-indexed adjacency — its edges live as
+      each `HammingNode`'s public `Neighbors` — so the graph-following arm's value representation is
+      built once, outside any timed region, from the values its caller supplies and the reference
+      graph's `TryGetNode` and `Neighbors`, which stay one source for the wiring, while the
+      generated-mutation arm's successors are the mutations `HammingGraph.OneCharacterMutations`
+      yields, filtered by the allowed set as `HammingSearch` does; `HammingGraph`, `HammingNode` and
+      `HammingTopology` do not change.
       The reference-node `HammingNode`/`HammingTopology` and its consumer are not candidates and do
       not move in any pass.
     - Every benchmark class the arm adds or extends is named in "Measurement pending (phase 2)" by
@@ -3534,7 +3576,8 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     - gate PASS; lint clean.
   - Must not:
     - change a shipped consumer's default path (that is W2), a problem's semantics, a recorded
-      output, a strategy, a public type or a test;
+      output, a strategy, an existing public member's behavior or signature, or an existing test;
+      the arm is added beside them, as P2.4-W2 added the instance overloads beside the static ones;
     - remove the reference-node witness or move its consumer;
     - build the grid arm (W1g), the state-graph arm (W1i), the predecessor arms (W1b) or a
       solution's node-per-cell arm (W1d to W1f);
@@ -3545,21 +3588,28 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     shared answer test must fail.
 
 - **P2.7-W1i The state-graph arm — SPECIFIED (2026-12-04; third of P2.7-W1's seven passes; split
-  out of P2.7-W1a on 2026-12-04; runs after P2.6-W2).**
+  out of P2.7-W1a on 2026-12-04; runs after P2.6-W2 and P2.7-W1g, whose value-vertex distance
+  overloads its `From` and `To` arms consume, committed 2026-12-04).**
   - Why: `StateGraph<TState>.Build` makes a `StateNode` per kept state and joins them through a
     `HashMap`, and `StateTopology` exposes a node's successor list; an `IStateSpace`-derived
-    successor and a dense universe over the state value present the same relation with no node per
-    state and no hash lookup per step, and the state graphs already have their reference-node
-    consumer and correctness tests, so an arm can be added beside them and held to the same answers
-    without moving a shipped path. No measurement happens while an area is still being refactored,
-    so the arm is additive code and the phase's measurement pass times it.
+    successor and a universe over the state value present the same relation with no node per state
+    and no per-state successor list, the space's successors written into one buffer, and the state
+    graphs already have their reference-node consumer and correctness tests, so an arm can be added
+    beside them and held to the same answers without moving a shipped path. The universe is dense
+    over the kept states, but the space numbers them without naming a state's index, so the arm's
+    rank table is built once and a visited vertex's rank is one lookup: the arm saves the node per
+    state, the per-state successor list and the graph build, and the measurement decides whether
+    that pays. No measurement happens while an area is still being refactored, so the arm is
+    additive code and the phase's measurement pass times it.
   - Change:
     - Add the new-contract arm beside `StateGraph`, `StateTopology` and their consumers,
-      unchanged: an `IStateSpace`-derived successor and dense universe over the state value, as a
-      strategy or an alternate benchmark arm that shares the consumers' current correctness tests
-      (`StateGraphTests`, `StateTopologyTests` and the Domain tests that configure a state space)
-      so the two are held to the same answers. The reference-node `StateNode` and its `HashMap` are
-      not candidates and do not move in any pass.
+      unchanged: a strategy whose `IStateSpace`-derived successor writes a state's successors into
+      the one buffer the space sizes, with a dense universe over the kept states, answering through
+      the value-vertex `BreadthFirstDistances` overloads P2.7-W1g adds, and held to the consumers'
+      current answers (`StateGraphTests`, `StateTopologyTests` and the Domain tests that configure a
+      state space) so the two answer the same on every case. Its rank table over the kept states is
+      built once, outside the timed region, from the space's own numbering and the filter; the
+      reference-node `StateNode` and its `HashMap` are not candidates and do not move in any pass.
     - Every benchmark class the arm adds or extends is named in "Measurement pending (phase 2)" by
       this pass, which changes no shipped consumer's default path.
   - Territory: `DataStructures/Graph/States/**`, `Algorithms/Connectivity/**` and
@@ -3575,7 +3625,8 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     - gate PASS; lint clean.
   - Must not:
     - change a shipped consumer's default path (that is W2), a problem's semantics, a recorded
-      output, a strategy, a public type or a test;
+      output, a strategy, an existing public member's behavior or signature, or an existing test;
+      the arm is added beside them, as P2.4-W2 added the instance overloads beside the static ones;
     - remove the reference-node `StateNode`, `StateGraph` or `StateTopology`, or move their
       consumers;
     - build the grid arm (W1g), the Hamming arm (W1h), the predecessor arms (W1b) or a solution's
@@ -3849,10 +3900,11 @@ times — `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBen
 `SkewedTreeFoldBenchmarks`, `ReduceOrderBenchmarks`, `VisitGuardBenchmarks` and
 `ConnectedComponentsOrderBenchmarks` (P2.2-W1);
 `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
-`NumberOfWaysToArriveAtDestinationBenchmarks` (P2.5); `HeapSiftBenchmarks` (P2.6-W2) and
-`ArrayTreeWalkBenchmarks` (P2.6-W1a), added under `StrategySwaps`; every class P2.7-W1g to
-P2.7-W1i, P2.7-W1b and P2.7-W1d to P2.7-W1f add or extend, named here by each pass when it builds
-the arms. P2.4-W2's retarget of the weighted algorithms onto the instance shape is timed by the two
+`NumberOfWaysToArriveAtDestinationBenchmarks` (P2.5); `HeapSiftBenchmarks` (P2.6-W2),
+`ArrayTreeWalkBenchmarks` (P2.6-W1a) and `GridShortestPathBenchmarks` (P2.7-W1g, named when its arm
+form was committed on 2026-12-04), added under `StrategySwaps`; every class P2.7-W1h to W1i,
+P2.7-W1b and P2.7-W1d to P2.7-W1f add or extend, named here by each pass when it builds the arms.
+P2.4-W2's retarget of the weighted algorithms onto the instance shape is timed by the two
 library-level classes that already call them:
 `ShortestPathHeuristicBenchmarks` (Dijkstra and A*) and `ShortestPathAlgorithmBenchmarks`
 (Dijkstra, Bellman-Ford and Floyd-Warshall through LC 743's strategies); Kruskal is timed only by
@@ -5515,6 +5567,39 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   W1g to W1i. Checked: the ledger is the only changed file; the 27 files and 18 folders are measured
   by grep for the two node type names in the solution project; docs-only, so no build, test or lint
   scope. (w3)
+- 2026-12-04 — P2.7-W1g's, W1h's and W1i's arm forms are read from the code at HEAD `9fd24b3a` and
+  the split's "W1g to W1i ... share no code, may run concurrently" corrected, superseding that
+  sentence in the W1a split entry of the same day: all three arms' early-stopping searches are
+  `BreadthFirstDistances.To`'s shape fixed to one vertex type (`GridShortestPath.Distance`,
+  `HammingDistances.To`, `HammingSearch.MutationDistance`, and OpenTheLock's and SlidingPuzzle's
+  `To`), the class exposes only reference-node overloads (`TNode : class`), and its early-stopping
+  algebra `DistanceToTarget` is private, so the value-vertex `To` overload — and the `From` that
+  RaceCar's `StateGraph` consumer uses — can only be added in `BreadthFirstDistances.cs`, which
+  only W1g's territory names. W1g therefore owns the value-vertex overloads (`From`, `FromAll`,
+  `To`, each one body with its reference form through `Reduce.Graph`/`GraphFromAll`'s universe
+  overloads and `DenseVisitGuard`, already public), its committed form also adds
+  `GridShortestPath.Distance(Grid, GridCell, GridCell)`, and W1h and W1i run after it and may run
+  concurrently with each other. Three further code facts are committed with the forms: (1)
+  `BreadthFirstDistancesTests` holds no grid case — its only fixture is `AdjacencyNode` — so the
+  "`BreadthFirstDistancesTests`' grid cases" the item named did not exist; the arm's cases go
+  there as new methods and the grid's three cases are asserted again over `GridCell` in a partial
+  part of `GridShortestPathTests`, with every existing method unchanged, and W1g's territory gains
+  that one test file; (2) `HammingGraph` exposes neither its values nor a value-indexed adjacency
+  (`_nodesByValue` is private and the edges are each `HammingNode`'s public `Neighbors`), so the
+  Hamming arm's representation is built once, outside any timed region, from the values its caller
+  supplies and the reference graph's `TryGetNode`/`Neighbors`, with `HammingGraph` unchanged; (3)
+  `IStateSpace` numbers its states (`StateCount`/`StateAt`) but names no state's index, so a dense
+  universe over the kept states ranks a state with one lookup and W1i's "no hash lookup per step"
+  could not hold as written — its why now states what the arm saves (no node per state, no
+  per-state successor list, no graph build) and leaves the decision to the measurement, with no
+  contract change and so no owner block. The three items' must-nots now say that adding the arm
+  beside the reference forms is not changing an existing public member, as P2.4-W2's instance
+  overloads were added beside the static ones; `GridShortestPathBenchmarks` (W1g) is named in
+  "Measurement pending (phase 2)". This is the pass's unit because every ready item is claimed
+  (P2.6-W1a by w4, P2.7-W1c by w3) or waits on one (P2.6-W2 on W1a, P2.7 on P2.6, phase 3 on the
+  phase-2 audit), and because two of the group's passes would otherwise add the same public
+  overloads or meet a test set that does not exist; the claim is `spec-2`. Docs-only, so the
+  ledger is the only changed file and no build, test or lint scope applies. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
