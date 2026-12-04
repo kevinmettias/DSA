@@ -2497,11 +2497,12 @@ Phase 1 closes; phase 2 opens (§21.6), its items already specified.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
-Twenty-six passes, in this order, redesign the graph contracts additively (§21.6 phase 2
+Twenty-seven passes, in this order, redesign the graph contracts additively (§21.6 phase 2
 and the Graphs row of "L12 recorded objectives"): value vertices and context-bearing topologies,
 separate capabilities, explicit invariant assurance, the array-and-index witnesses and consumers
-moved one at a time, beside the contracts of today. P2.1 to P2.8 are specified here in phase 0's
-format (P2.5 to P2.7 on 2026-12-03, P2.8 on 2026-12-04 by the owner); P2.2 is split into W1 and W2
+moved one at a time, beside the contracts of today. P2.1 to P2.9 are specified here in phase 0's
+format (P2.5 to P2.7 on 2026-12-03, P2.8 on 2026-12-04 by the owner, P2.9 the same day by the loop
+fixing forward the D16-D34 block's phase-2 classes); P2.2 is split into W1 and W2
 on 2026-12-03 (the contract and the engines, then the value-vertex witness and its evidence), P2.4
 into W1 to W3 on 2026-12-04
 (the capability contracts and their witnesses, then the weighted algorithms, then the connectivity
@@ -2530,7 +2531,11 @@ before the audit (§21.5, §21.6): a class the phase retargeted is read against 
 before the phase, where its old body is, and a class whose arm the phase added is read at HEAD,
 where the arm's ratio to the arm it retargets — its control — is the change, the class's baseline
 only normalizing the report. P2.7's W2 parts follow their measurement parts
-and together precede the audit, so the arm each ships is the arm its part measured.
+and together precede the audit, so the arm each ships is the arm its part measured. P2.9 repairs the
+identity of the hash-backed workloads the measurement times: it rides no measurement part, runs after
+the arm passes and before P2.7-W2c's Hamming selection and the audit, and the classes whose prepared
+state it made process-independent are measured after it, so a row taken before it does not judge the
+fixed workload.
 
 - **P2.1 Take `Engines` out of the graph tree path — DONE (2026-12-03).**
   - Why: `DataStructures/Graph/Engines/Dags/Trees/` holds the tree structures and their topology
@@ -5136,6 +5141,106 @@ hand-written problem arms whose composed strategies call the other two —
     - LC 2246's 37 length-breaking cases are not dropped today — only its one tree-breaking case is,
       which the existing promise already excludes — so its length half is a promise change, not a
       re-import.
+
+- **P2.9 The hash-backed workloads' process-independent identity — SPECIFIED (2026-12-04; the
+  first fix of the D16-D34 block and phase 2's own share of it; runs after the seven arm passes,
+  needs no measurement part, and precedes P2.7-W2c's Hamming selection and the phase-2 audit).** Six
+  hand-written benchmark classes build a different prepared state in every process: D21, D30 and D31
+  from a `Set<string>` and a `HammingGraph`, D32 from a `HammingGraph`, D33 from a `Set<string>`, and
+  D34 from a `StateGraph` and a rank table. Each is listed in
+  `WorkloadFingerprintTests.KnownProcessDependent`, and removing its entry is how a fix is proved.
+  - Why: §21.5 makes the realized fingerprint half of a workload's identity, because "equal
+    specifications can produce different workloads", and states the rule this item exists to satisfy:
+    "the same workload hashes the same everywhere", while a hand-written class whose fingerprints
+    differ between two separate processes "is listed as a known case with its reason rather than
+    silently excused". The D block records the cause — a hash table's bucket layout, and the order
+    `HashMapStorage.SnapshotEntries` walks it in, follow hash codes that .NET seeds afresh in every
+    process, with both string and `ValueTuple` keys — and the fix direction: "order the build (a
+    sorted or insertion-ordered walk) so the workload is process-independent, or decide that an inert
+    table's layout is outside the workload's identity and stop walking it." P2.7-M's M2a-2 record
+    then measured the consequence on the phase's own class: `HammingValueDistance`'s `ValueVertex`
+    arm read four different fingerprints across its four logs while allocating about half its
+    control's bytes, so it was kept on no evidence, and the record says "making the fixture
+    deterministic is a later pass's fix" — a fix no item owned. The six classes split by what the
+    table's order is for: `HammingGraph.Build` wires its edges over the order it reads the nodes in
+    (`HammingGraph.cs:45`), so the neighbour order, which is the timed workload, varies; in
+    `StateGraph.Build` the map is only looked up (`StateGraph.cs:35-46` writes each node's successors
+    in the space's own order), so only the fingerprint sees its layout; a `Set<string>` used for
+    membership and a rank table used for lookup are the same inert case. For every class here the
+    fix makes the table's order a function of its contents; none of them is excused by a known case
+    and none weakens what the fingerprint states.
+  - Change:
+    - Add one process-independent string comparer, in the family a general computing fact belongs to
+      (`Domain/Computing/Hashing/`, the exact name the pass chooses): an `IEqualityComparer<string>`
+      whose equality is exactly `StringComparer.Ordinal`'s (null handling included), so it is
+      interchangeable with the default for every lookup and answer, and whose `GetHashCode` is a
+      written-out, fully specified function of the UTF-16 code units (FNV-1a over `char`s;
+      `WorkloadHash`'s FNV is the benchmark project's own, which the library cannot and must not
+      reach), so it is the same in every process and runtime. The type's doc states that property,
+      and a test pins its value for fixed strings.
+    - `HammingGraph.Build` gains an overload taking `IEqualityComparer<string>`; the graph's lookup
+      map is built with it, so the `Values` order `Build` wires over, and therefore every node's
+      `Neighbors` order, is a function of the values alone. The existing overload keeps its signature
+      and delegates with `EqualityComparer<string>.Default`, so no existing caller changes.
+    - `StateGraph<TState>.Build` and `StateSpaceVertices<TState, TSpace, TFilter>` gain an overload
+      taking `IEqualityComparer<TState>`, and each type's `HashMap` is built with it. Their existing
+      overloads and constructors keep their signatures and delegate with the default; no existing
+      caller changes.
+    - The six benchmark classes pass the comparer to every hash-backed construction in
+      `[GlobalSetup]`: `WordLadderBenchmarks` and `WordLadderIIBenchmarks` (`Set<string>` and
+      `HammingGraph`), `MinimumGeneticMutationBenchmarks` (the same two),
+      `HammingValueDistanceBenchmarks` (`HammingGraph`), `HammingMutationSearchBenchmarks`
+      (`Set<string>`) and `StateSpaceWalkBenchmarks` (`StateGraph` and `StateSpaceVertices`). `Set`
+      already takes a comparer; if the bulk-seed form is wanted, add an items-and-comparer
+      constructor rather than repeating the seed loop at each site.
+    - Remove the six classes from `WorkloadFingerprintTests.KnownProcessDependent`; none may be
+      added. Correct D29's recorded cause in the same commit: D29's class,
+      `WalkingRobotSimulationBenchmarks`, holds a `Set<(int X, int Y)>`
+      (`WalkingRobotSimulationBenchmarks.cs:24`, built at `:57-67`), not the Hamming graph both the
+      registry reason and its D entry name, so its fix needs a process-independent tuple comparer and
+      stays in the block's remainder with D16-D20 and D22-D28.
+    - Mark D21, D30, D31, D32, D33 and D34 DONE with this item's commit, each naming what cleared it.
+    - Add `MinimumGeneticMutationBenchmarks`, `WordLadderBenchmarks` and `WordLadderIIBenchmarks` to
+      "Measurement pending (phase 2)" (the three phase-2 classes are already named). The comparer
+      changes the hash function a timed lookup uses, so every one of the six classes is measured
+      after this item in the measurement pass, with two independent `-aa` passes as the added-arm
+      parts take theirs, and a row taken before it — M2a-2's `HammingValueDistance` rows included —
+      is recorded as superseded.
+  - Territory: the new comparer and its tests; `DataStructures/Graph/Hamming/HammingGraph.cs`,
+    `DataStructures/Graph/States/StateGraph.cs` and `StateSpaceVertices.cs` with their tests;
+    `DataStructures/Set/Set.cs` only if the items-and-comparer constructor is added; the six
+    benchmark classes; the registry in `WorkloadFingerprintTests.cs`; "Deferred loose ends"'s D21 and
+    D29 to D34 entries; "Measurement pending (phase 2)"; this item. No solution file and no catalog
+    case changes.
+  - Done when:
+    - `WorkloadFingerprintTests.TwoProcesses_BuildTheSameFingerprints` passes with the six entries
+      removed and none added, and D29 remains listed with its corrected reason;
+    - the comparer's test pins a fixed hash for a fixed string, so a delegation to
+      `string.GetHashCode` fails it, and shows equality with `StringComparer.Ordinal` on equal,
+      unequal and null strings;
+    - every Hamming and state consumer's existing tests pass with unchanged answers, the catalog is
+      still 1,105, and every generated benchmark class still builds;
+    - the six classes are named in "Measurement pending (phase 2)", their rows are taken after this
+      item in a measurement pass, and M2a-2's `HammingValueDistance` rows are recorded superseded;
+    - D21, D30, D31, D32, D33 and D34 are marked DONE, and D29's cause is corrected;
+    - gate PASS; lint clean.
+  - Must not:
+    - change `HashMap`'s, `Set`'s or any structure's default comparer or `HashMapStorage`, or teach
+      `FingerprintWalk` to skip a hash table's layout or contents — the fix is the workload's order,
+      not a weaker identity;
+    - hash with `string.GetHashCode`, `HashCode`, `ValueTuple`'s hash, object identity or any
+      runtime-seeded value;
+    - change a solution's timed call site (the added overloads leave every existing caller alone), a
+      benchmark's arms, a problem's semantics or a recorded output;
+    - add a class to `KnownProcessDependent`, or leave one there that the two-process test no longer
+      needs;
+    - move a consumer (that is P2.7-W2's), judge a row on one pass, or claim a row taken before this
+      item;
+    - take the D16-D20 or D22-D28 classes, or D29's fix, into this item.
+  - Proof: the two-process test above holds for the six classes; remove the comparer from one class's
+    `[GlobalSetup]` and its fingerprint differs again, restore the file byte for byte and it holds
+    again; the comparer's pinned value fails if it delegates to the platform hash; `git diff` shows
+    no file under `DSAExperimentation.LeetCode.Solutions/` and no catalog case changed.
 
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
@@ -8497,6 +8602,28 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   item's split text and this entry were the only two statements of a batch size. `git diff` shows
   only this ledger, docs-only, so no build, test or lint scope applies. It claims
   `records-p2.8a-batch-estimate`. (w5)
+- 2026-12-04 — P2.9 specifies the fix of the D16-D34 block's phase-2 classes, and the specification
+  is this pass's unit because every implementable item is claimed or waits: the phase measurement is
+  claimed (`measure-phase-2`, w4), P2.7-W2a to W2d wait on its parts, P2.8c and P2.8e are claimed
+  (w1, w2), P2.8a and P2.8b wait on the owner queue, P2.8d is DONE, and phase 3 waits on the
+  phase-2 audit. The D block records the defect, its cause and its fix direction, but no item owned
+  it, and M2a-2's record names a "later pass's fix" that no item carried; the pass claims
+  `spec-phase-2`. The item fixes the six classes the block records as phase 2's (D21, D30, D31, D32
+  through `HammingGraph` and their `Set<string>`s; D33 through a `Set<string>`; D34 through a
+  `StateGraph` and its rank table) by making each table's order a function of its contents: one
+  process-independent string comparer (ordinal equality, a written-out hash) passed to the builders'
+  new overloads and to the setups' tables, never a change to `HashMap`'s or `Set`'s default hashing
+  and never a weaker fingerprint. D29's entry is corrected, not fixed: `WalkingRobotSimulationBenchmarks`
+  holds a `Set<(int X, int Y)>` (`WalkingRobotSimulationBenchmarks.cs:24`, built at `:57-67`), not the
+  Hamming graph both the registry reason and the D entry name, so its fix needs a tuple comparer and
+  stays with D16-D20 and D22-D28, which this pass leaves recorded and unchanged. Checked: each
+  registry entry against its class's `[GlobalSetup]` (D21/D30/D31 hold a `Set<string>` and a
+  `HammingGraph`, D32 a `HammingGraph`, D33 a `Set<string>`, D34 a `StateGraph` and
+  `StateSpaceVertices`), `HammingGraph.cs:45`'s wiring over `HashMap.Values`, `StateGraph.cs:35-46`'s
+  successor write in the space's order, `HashMapStorage.SnapshotEntries`' bucket-chain walk,
+  `Set`'s comparer constructor, §21.5's fingerprint rules, M2a-2's four fingerprints, and the
+  phase-2 preamble (26 leaf passes to 27). docs-only: `IMPROVEMENT-WORKLIST.md` is the only file
+  changed, so no build, test or lint scope applies. (w3)
 
 - 2026-12-04 — The two tree promises P2.5-W3 wrote state a tree rule their statements do not give,
   and P2.8e corrects it. Both checked `parent[i] < i`, a sufficient ordering the dataset generators
