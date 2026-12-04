@@ -4627,6 +4627,27 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   derived over W1's `HeapArraySuccessors`, the dependency the item's own compile proof names, and
   W1 changes no consumer. The two benchmark classes are already recorded in "Measurement pending
   (phase 2)" under P2.6; each part adds its own class there. P2.7 still runs after both parts. (w4)
+- 2026-12-04 — The w3 conflict on `d7c5436b` needed no redo: P2.4-W1 is DONE at HEAD, landed
+  independently as `562d6741` (w4), and its six done-when lines hold — `IPredecessors` with
+  `ReversedSuccessors`, `IWeightedSuccessors` with `WeightedSuccessorsAsSuccessors` and
+  `StaticWeightedSuccessors`, and `IChildSlots`/`IMutableChildSlots` with `ChildSlotsChildren`,
+  `BinaryTreeSlots` and `BinaryTrieSlots` all sit in `Graph/Contracts/Topologies/` and
+  `Graph/Dags/Trees/`, additive with no existing type, contract, witness or overload changed; the
+  reverse-law test checks every vertex's predecessor view against the forward relation and reverses
+  the reverse back to the forward set; the projection and the static adapter are held to their
+  fixtures' weighted edges; and the slot tests keep a right-only node's child at slot 1 beside
+  `BinaryTreeChildren`'s position 0, read a write back through `IChildSlots`, and take the trie's
+  read-only view through a reader constrained on `IChildSlots`. The failed commit's tree differs
+  only in its own test and fixture organization — separate `ChildSlotReader`/`ChildSlotWriter`,
+  `ValueGraphSuccessors` and `WeightedGraphFixture` fixtures against the landed version's private
+  `PredecessorsAsSuccessors`/`ReadSlot`/`WriteLeft` test bridges over the existing `WeightedGraphs`
+  and `TestTopology` fixtures — so no done-when line is missed. The item's claim belongs to the
+  landing pass, and landing it again would list the item twice, which the driver refuses, so this
+  pass verifies and records the resolution instead of re-implementing it. Re-verified at HEAD
+  `f90724c0`: the library test project builds with no warnings and its 28 capability-contract,
+  tree-slot and trie-slot tests pass. No unclaimed ready item remained: P2.4-W2 is claimed by w2,
+  P2.4-W3 by w1, P2.5 waits on both, P2.6 on P2.5-W2, P2.7 on P2.6, and phase 3 awaits the phase 2
+  audit. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
