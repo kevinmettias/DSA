@@ -4462,7 +4462,10 @@ hand-written problem arms whose composed strategies call the other two —
       P2.8d LC 2246's labels-longer-than-parent rows; batches of at most twenty questions per pass,
       each batch importing its cases and adding a `<Question>Promise` stating the constraint its
       question states, then a `dataset-report` rerun showing that reason's remaining rows are only
-      unexpressible ones.
+      unexpressible ones. **P2.8a is not batchable as written:** the `OutOfBounds` drop is removed
+      for the whole reason at once, so all 301 questions need their promise before a `dataset` run
+      imports their rows; the question of one promise per question against one harness-applied
+      bounds promise is in "L12 owner queue". P2.8b, P2.8c and P2.8d do not wait on it.
     - For every reason whose cases break a stated constraint, import the cases instead, and give each
       affected question a promise (`<Question>Promise.IsKeptBy`) stating that constraint, as P0.1
       did for Ugly Number III. The recorded outputs stay as the dataset gives them.
@@ -4880,6 +4883,18 @@ recommendation. The loop works on other items meanwhile.
   gets a promise stating its tree constraint (phase 0's rule for an invalid catalog input), so
   `Build`'s validation lands unchanged. Dropping a dataset case is almost never the answer, and P2.8
   audits the existing drop reasons. P2.5-W3 carries the work.
+- **P2.8a's `OutOfBounds` migration: 301 promise types, or one harness-applied bounds promise?**
+  What: 2,403 dataset cases over 301 questions break a bound their statement states, which the
+  importer currently drops (`OutOfBounds`). The owner's rule is a promise per affected question, but
+  the drop is per reason, so all 301 promises must exist before a re-import can keep the rows.
+  Options: (a) generate one `<Question>Promise` per question (301 files, each restating its
+  constraints, mechanical but large); (b) have the harness apply the question's own parsed bounds
+  (`LeetCodeBounds.Of(question.Constraints)`) as a built-in promise in `CatalogColumns`, the same
+  place a declared promise is asked — a change to the Catalog/Harness tier, outside P2.8's
+  territory, but one law with no per-question text duplicated and every affected question covered at
+  once. Recommendation: (b) — it states the constraint once where it is already parsed, keeps the
+  cases visible, and matches the owner's composability ruling for D35; otherwise (a) proceeds in
+  batches of sixty questions and P2.8a takes five passes.
 - **D35 — how does a child-slot view over a dense value vertex state an empty slot, and may
   `IChildSlots` change?** (Renumbered from D16 on 2026-12-04: the deferred list's workload block
   already holds D16 for Concatenated Words, so the later item takes the next free number.) What:
