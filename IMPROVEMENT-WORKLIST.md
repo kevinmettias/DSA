@@ -2815,8 +2815,9 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     dense overload without throwing; an existing arm run through a universe overload returns what
     its list overload returned.
 
-- **P2.4 The optional capabilities — SPECIFIED (2026-12-03; split 2026-12-04 into P2.4-W1, P2.4-W2
-  and P2.4-W3; runs after P2.3).** The item holds three passes of the size this phase has used: the
+- **P2.4 The optional capabilities — DONE (2026-12-04; split 2026-12-04 into P2.4-W1, P2.4-W2
+  and P2.4-W3, landed as `562d6741`, `d4d2cfa7` and `42504110`; runs after P2.3).** The item holds
+  three passes of the size this phase has used: the
   four capability contracts with their witnesses, projection, adapters and views (W1), the weighted
   algorithms moved onto the instance shape (W2), and the connectivity algorithms moved onto it (W3).
   W1 runs after P2.3; W2 and W3 run after W1. Its why is unchanged:
@@ -4795,6 +4796,13 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   before that measurement, and W2 still selects afterwards. This pass writes the split because
   every ready item is claimed (P2.4-W3 by w1) or waits on it (P2.5-W1 onwards), and a docs pass is
   the unit the loop's step 2d authorizes. (w5)
+- 2026-12-04 — P2.4's parent is marked DONE now that all three of its passes landed (`562d6741`,
+  `d4d2cfa7`, `42504110`): an item whose work is complete must not stay open in the order (the
+  P0.1-W4 ruling, applied to P2.2 the same way), and its split's remaining work is held entirely
+  by W1 to W3, which are DONE. Closing it is this pass's unit of work because every other ready
+  item is claimed or waits on a claim: P2.5-W1 is claimed by w3, P2.5-W2 waits on W1, P2.6-W1 on
+  P2.5-W2, P2.7-W1 on P2.6, and phase 3 awaits the phase 2 audit. The close changes only the
+  ledger, so the driver's docs-only gate covers the landing. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
