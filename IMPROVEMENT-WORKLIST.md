@@ -4370,6 +4370,27 @@ fixed workload.
       directory is not still writing. The sub-pass stays unmeasured with that reason until the lock
       is removed; this pass made no second attempt because the item's and the shared rule's
       `-lock F:/build/bdn-ab.lock` is the only lock a sub-pass may take.
+    - **Record — M1a-5 `ReduceOrderBenchmarks` (2026-12-04).** Environment: .NET 10.0.13
+      (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11 (10.0.26300.10075). Two A/B
+      passes, phase base `514c86d5` (`F:/build/loop/scratch/phase2-base`) against `917ca92a`, and
+      one A/A of the base, all with `-lock F:/build/bdn-ab.lock`; the machine ran no gate or other
+      benchmark meanwhile. The class is byte-identical at the phase base and HEAD except P2.1's
+      namespace move (`git diff 514c86d5 HEAD` shows only `Graph.Engines.Dags.Trees` becoming
+      `Graph.Dags.Trees`), so both sides measured the same arms, parameters and baseline and the row
+      reads the retargeted `Reduce.Tree` body. The candidate is `DepthFirst`; `BreadthFirst` is the
+      baseline. Rows (before -> after, pass 1 / pass 2, each judged against the A/A): 10,000
+      525,400 -> 726,700 ns (+15%, conclusive) / 568,800 -> 521,000 ns (-10%, `within error`,
+      inconclusive); 200,000 16,718,200 -> 22,213,800 ns (+24%, `within error`, inconclusive) /
+      12,749,200 -> 14,359,500 ns (+34%, `within error`, conclusive). The A/A read 10,000 530,800 ->
+      491,400 ns (-10%, `within error`; baseline +3%) and 200,000 11,261,300 -> 19,261,700 ns
+      (+26%; baseline +35%, `noisy?`), so at 200,000 identical code read apart almost as far as the
+      candidate's change. Verdict: **kept** — no row is conclusive in the same direction in both
+      passes (10,000 is conclusive up then inconclusive down, 200,000 inconclusive then conclusive
+      up), and the 200,000 A/A moved +26% on identical code; the baseline's own body is retargeted
+      and moved +21%, +8%, +3% and -16% between sides across the two passes and the A/A, so the
+      ratio mixes two changes, M1a-2's finding. Allocation is flat (942,080 -> 942,080 B at 10,000;
+      17,537,546 -> 17,537,853 B at 200,000, 0.002%). Logs:
+      `F:/build/loop/scratch/w4/M1a-5/pass1/`, `.../pass2/` and `.../aa/`.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
