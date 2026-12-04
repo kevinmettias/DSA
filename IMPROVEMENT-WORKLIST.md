@@ -4749,7 +4749,7 @@ recommendation. The loop works on other items meanwhile.
   cases in the catalog hold cyclic inputs that violate their own problem's constraints: LC 1916
   (`count-ways-to-build-rooms-in-an-ant-colony`, dataset case 55 of 87 — entries 11 through 14 and 16
   through 19 point at themselves, e.g. `prevRoom[11] == 11`) and LC 2246
-  (`longest-path-with-different-adjacent-characters`, dataset case 5 of 47 — forty-one entries from
+  (`longest-path-with-different-adjacent-characters`, dataset case 5 of 47 — forty-two entries from
   6 onward point at themselves, e.g. `parent[6] == 6`). Both problems state `parent[i] < i` for every
   non-root i; the recorded outputs came from LeetCodeDataset's reference solution, which linked the
   self-loops and walked only what the root reaches, so the answers are the answers of the reachable
@@ -7089,6 +7089,24 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   standing drops' declarations, the eleven benchmark classes' arms and baselines, the twelve
   `CatalogBaseline` entries, and the six `*ByCellVertices` strategy declarations; docs-only, so the
   ledger is the only changed file and no build, test or lint scope applies. (w4)
+- 2026-12-04 — The owner queue's LC 2246 count is corrected from forty-one to forty-two. The entry
+  said `longest-path-with-different-adjacent-characters`' dataset case 5 carries "forty-one
+  entries from 6 onward" pointing at themselves; the case's `parent` array
+  (`Snapshot/Cases/Dataset/longest-path-with-different-adjacent-characters.json`, case index 5 —
+  the entry numbers cases from 0, as LC 1916's "case 55 of 87" does) holds 61 entries at indices
+  0-60. Indices 6-60 hold fourteen runs of three self-loops (6-8, 10-12, 14-16, 18-20, 22-24,
+  26-28, 30-32, 34-36, 38-40, 42-44, 46-48, 50-52, 54-56 and 58-60) and thirteen real parents (2,
+  1, 0, 3, 4, 5, 6, 7, 8, 9, 10, 11 and 12 at indices 9, 13, 17, 21, 25, 29, 33, 37, 41, 45, 49,
+  53 and 57), so 55 - 13 = 42, not 41. The case violates `parent[i] < i` either way and no
+  question, option or recommendation changes; LC 1916's count is exact (eight self-loops, indices
+  11-14 and 16-19) and the two files hold 87 and 47 cases as stated. This is the pass's unit
+  because every implementable item is claimed or waits: the phase measurement is claimed by w1 and
+  cannot start while `F:/build/bdn-ab.lock` is present, P2.7-W2 waits on it, P2.5-W3 and P2.6-W1b
+  wait on the owner, phase 3 waits on the phase-2 audit, and `records-p2.7-w1f-drops` is claimed by
+  w4. It claims `records-p2.5-w3-cyclic-count`. Checked: counted the case's 61 elements, its 42
+  self-pointing indices and its 13 real parents, and the case totals from the files' line counts
+  (87 x 6 and 47 x 7, plus each file's two bracket lines); docs-only, so the ledger is the only
+  changed file and no build, test or lint scope applies. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
