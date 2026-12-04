@@ -4080,12 +4080,14 @@ and together precede the audit, so the arm each ships is the arm its part measur
   times 37 classes three ways — two A/B
   passes and an A/A — and a measured class-run here averages 2 m 16 s (four class-runs of
   `FoldTierBenchmarks` and `BalancedTreeFoldBenchmarks` in 9 m 03 s, 2026-12-04), so 37 classes on
-  two sides are about 2 h 48 m and the two passes and the A/A about 8 h, far past the loop's
-  three-hour cap for one pass. The
+  two sides are about 2 h 48 m and the two passes and the A/A about 8 h, far past the three hours
+  one measurement pass may spend before the owner must decide (the threshold the loop's pass
+  instructions state; the owner queue's measurement-time entry asks how it relates to the owner's
+  one-hour-per-item rule). The
   classes also split by what an A/B can judge: 16 carry only arms that predate the phase, where the
   phase base `514c86d5` holds the old body a change can be read against; 21 carry arms the phase
   added, which no phase-base side has, so that their gain is a ratio inside one class run rather
-  than a change between sides. The pass window is shorter than the three-hour cap: w4's 2026-12-04
+  than a change between sides. The pass window is shorter than that budget: w4's 2026-12-04
   attempt was ended mid-class after 26 minutes (its `RetrogradeAnalysisBenchmarks` before-side log
   stops without a summary table), and its twelve finished logs put a class side at 80-152 s, so
   M2a's eleven classes are about 40 minutes per `-aa` pass. M2a and M2b therefore run two classes
@@ -4207,7 +4209,8 @@ and together precede the audit, so the arm each ships is the arm its part measur
     - every class in the pending list belongs to exactly one part and one sub-pass, and every
       candidate row has a moved-or-kept verdict with its own row and its control's row, which
       together decide it, or is recorded as unmeasured with the reason;
-    - no part spends more than three hours of BenchmarkDotNet, and no shipped file changed;
+    - no part spends more than three hours of BenchmarkDotNet (the owner queue's measurement-time
+      entry asks whether the owner's one-hour rule counts a part instead), and no shipped file changed;
     - gate PASS; lint clean (docs-only).
   - Must not:
     - measure a class outside the part's list, run a pass without `-lock F:/build/bdn-ab.lock`, or
@@ -5561,6 +5564,27 @@ recommendation. The loop works on other items meanwhile.
   update every reference, a cosmetic ledger edit that buys nothing else; (c) leave it, since this
   queue and the ledger name the item and every pass reads its chosen item in full. Recommendation:
   (a).
+- **What time limit governs the phase-2 measurement: one hour per item, or three hours per
+  measurement pass?** What: "L12 continuous operation" (owner, 2026-12-03) makes "more than an hour
+  of BenchmarkDotNet time on one item" an owner decision, while P2.7-M cited "the loop's three-hour
+  cap" — the threshold the loop's pass instructions state for one measurement pass — and its
+  done-when let a part spend three hours. No ledger entry, §21.5 or §21.6 records three hours.
+  Why: P2.7-M's four parts are each about 1 h 30 m to 2 h of BenchmarkDotNet
+  (M1a's nine sub-passes at about 13 m 36 s each, M1b's seven, M2a's and M2b's six and five at about
+  18 m), and the item as planned is about 8 h, so which unit the owner's one-hour rule counts decides
+  whether a part may run to completion or needs the owner's word first. What has run so far is
+  M1a-1's one class (about 14 m, recorded) and no M2a-1 row, since the stale lock stopped that part
+  before it built. Options: (a) the one-hour rule counts one pass's work — the unit the owner's
+  continuous operation actually spends, and the one the harness already thresholds at three hours —
+  so every sub-pass is well inside it and the parts run as planned (recommended: the 2026-12-03
+  ruling that benchmarks come at each phase's end already authorizes the measurement, and a part's
+  total is bookkeeping over sub-passes); (b) it counts a part, so M1a, M1b, M2a and M2b each need the
+  owner's sign-off — the split already keeps every single sub-pass under an hour, so the loop can
+  keep recording rows and pause before a part's total crosses it; (c) it counts P2.7-M as one item,
+  so the owner approves the whole measurement or it goes unmeasured and the phase-2 audit records it
+  outstanding. Recommendation: (a), with the item's three-hour figure named as the pass budget so the
+  two rules are not read as one. Until answered the loop reads the rule per pass, and every sub-pass
+  it runs stays under an hour.
 
 ### L12 loop decisions
 
@@ -8260,6 +8284,28 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   classes (six files, two lines each, all the `using` line) and over the seven M1b classes
   (empty), and `git diff` showing only this ledger. Docs-only, so no build, test or lint scope
   applies. (w2)
+
+- 2026-12-04 — The phase-2 measurement's "three-hour cap" is the pass budget, not a recorded owner
+  ruling, and P2.7-M now says so. The item's heading called it "the loop's three-hour cap", its pass
+  window compared itself to the same figure, and its done-when let a part spend three hours, while
+  "L12 continuous operation" (owner, 2026-12-03) records "more than an hour of BenchmarkDotNet time
+  on one item" as an owner decision; nothing in the ledger, §21.5 or §21.6 records three hours. The
+  figure is the threshold the loop's pass instructions state for one measurement pass, so the item
+  now calls it the three hours one pass may spend before the owner must decide, and the done-when
+  names the question the figure leaves open instead of reading it as the item's own ceiling. That
+  entry asks which unit the owner's one-hour rule counts — a pass, a part or the whole of P2.7-M —
+  and recommends the pass, the unit the owner's continuous operation actually spends.
+  Nothing in the measurement changes: M1a-1's recorded row stands (one class, about 14 m), no M2a-1
+  row exists (the stale lock stopped it before it built), and every planned sub-pass is about 14 to
+  30 minutes, under an hour by any per-pass reading; the parts' and item's totals exceed an hour,
+  which is the question the entry asks. This is the pass's unit because every implementable item is
+  claimed or waits: the phase measurement is claimed (`measure-phase-2` by w4), P2.7-W2a to W2d wait
+  on its parts, phase 3 waits on the phase-2 audit, P2.8 is w3's, and P2.6-W1b is DONE. It claims
+  `records-measurement-time-limit`. Checked: the owner section's one-hour sentence, P2.7-M's three
+  statements naming three hours (heading, pass window, done-when) and its four parts' sub-pass
+  counts and per-class costs, the M1a-1 record's scope, and §21.5's measurement rules (no time
+  limit); docs-only, so the ledger is the only changed file and no build, test or lint scope
+  applies. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
