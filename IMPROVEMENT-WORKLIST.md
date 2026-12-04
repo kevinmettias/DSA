@@ -5328,7 +5328,8 @@ hand-written problem arms whose composed strategies call the other two —
 
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
-Three items, P3.1 and P3.3 each in two passes, in this order, the binary-tree specialization
+Four items, P3.1 and P3.3 each in two passes and P3.4 the phase's measurement pass between P3.3-W1
+and P3.3-W2, in this order, the binary-tree specialization
 experiments of §21.6 phase 3 and of the Graphs and Computation rows of "L12 recorded objectives": one
 binary tree derived four ways, the binary-tree algorithm tier with the law and metamorphic suites
 that hold the representations to the same tree, and the specialization-frontier experiment that
@@ -5341,9 +5342,10 @@ witnesses that read D35's settled shape (W2), so the owner's decision held only 
 on 2026-12-04, and P3.2's in-order slots order reads the same settled shape.
 
 An item that changes timed code adds its benchmark classes to "Measurement pending (phase 3)" at the
-end of this section; the phase's measurement pass measures them together, two passes and an A/A,
-against the commit before the phase, before its audit (§21.5, §21.6). P3.3's W2 follows that pass
-and precedes the audit, so the form it ships is the form the pass measured.
+end of this section; P3.4, the phase's measurement pass, measures them in two HEAD-only `-aa` passes,
+each run its own A/A, because both classes are additive and no phase-base side carries their arms
+(§21.5, §21.6). P3.3's W2 follows P3.4 and precedes the audit, so the form it ships is the form P3.4
+measured.
 
 - **P3.1 The neutral binary tree and its four derivations — SPECIFIED (2026-12-03; split 2026-12-04
   into P3.1-W1 and P3.1-W2; runs first in phase 3).** The item holds two passes: the form with its
@@ -5609,14 +5611,14 @@ and precedes the audit, so the form it ships is the form the pass measured.
     processes and it must be identical; remove the dedicated reference arm and the matrix's shared
     answers are no longer checked, which the class's tests catch.
 
-- **P3.3-W2 The measured records and D10's outcome — SPECIFIED (2026-12-03; second of P3.3's two passes, runs after the phase's measurement pass).**
+- **P3.3-W2 The measured records and D10's outcome — SPECIFIED (2026-12-03; second of P3.3's two passes, runs after P3.4, the phase's measurement pass).**
   - Why: §21.5 requires two passes and an A/A before a performance claim, and phase 3 exists to
     answer the specialization frontier with measured rows rather than design preference. §21.4
     requires a specialization record per derivation path; §21.2 requires the experiments to establish
     what a library experiment declaration needs before its format is fixed; and D10's five fold forms
     have a winner only after measurement.
   - Change:
-    - After the phase's measurement pass, record one specialization record per derivation path - the
+    - After P3.4, record one specialization record per derivation path - the
       graph-, DAG- and tree-derived forms and the dedicated tree - in ARCHITECTURE §13.7, in §21.4's
       fields: the guarantee it adds, the state and operations it removes, the proof obligation, what
       fails when the guarantee is false, the complexity it changes, the implementations on each side,
@@ -5652,10 +5654,68 @@ and precedes the audit, so the form it ships is the form the pass measured.
       a consumer move with its own evidence;
     - remove a public library type, a strategy or a test - an owner-queue question;
     - keep a losing library arm "for instruction" without a contract it satisfies;
-    - run BenchmarkDotNet outside the phase's measurement pass.
+    - run BenchmarkDotNet outside P3.4, the phase's measurement pass.
   - Proof: the commit quotes each record's row; revert the shipped winning form to the materialized
     projections and the record's evidence no longer matches the code, which the commit's table must
     catch; every existing test answers what it answered before.
+
+- **P3.4 The phase-3 measurement — SPECIFIED (2026-12-04; the phase's measurement pass, in two
+  sub-passes of one class each; runs after P3.3-W1 and before P3.3-W2).** P3.3-W2's records, D10's
+  outcome and the specialization frontier all rest on the rows this pass produces, and the phase's
+  items cannot supply them: a normal pass may not run BenchmarkDotNet, and P3.3-W2 waits on this
+  pass, so without an item of its own phase 3 deadlocks at P3.3-W1.
+  - Why: §21.5 requires two passes and an A/A before a performance claim. Both classes P3.3-W1
+    builds are additive - the phase base carries neither the class nor any of its arms - so a
+    phase-base A/B would pair nothing; the question the experiment asks is a controlled substitution
+    inside one class run, each derivation or fold form against the dedicated-tree arm the class
+    holds as its control. P2.7-M's M2a and M2b already settled that an added arm's gain is a ratio
+    inside one class run, not a change between two sides.
+  - Change:
+    - **P3.4-1 `BinaryTreeRepresentationBenchmarks`.** Run `bdn-ab run -aa -build` twice over the
+      class at HEAD, each with `-lock F:/build/bdn-ab.lock`; each run is its own A/A, so its change
+      column is that arm's A/A width and its ratio is the arm's cost against the class's baseline,
+      the dedicated tree. The two runs are independent passes; a row is judged only where both
+      carry the same conclusive direction.
+    - **P3.4-2 `BinaryTreeFoldFormBenchmarks`.** The same two HEAD-only `-aa` passes over the second
+      class, judged the same way; its control is the dedicated tree's hand-written recursion, which
+      the class holds as its reference arm.
+    - For every arm of both classes record its ratio to its control and its own change in each pass,
+      the class's Workload column exactly as the run prints it, and whether the arm is a strict gain
+      over its control: strict where, in both passes, the arm's reduction from 1 is larger than the
+      two rows' A/A changes added together and its allocated bytes do not exceed the control's. An
+      arm's ratio to its control is its baseline ratio divided by the control's row in the same
+      pass; where the control is the class baseline, the two are the same. This pass measures and
+      records; it selects nothing.
+    - Each sub-pass appends its record to this item: the environment block, both passes' rows, the
+      A/A widths, the Workload column of each pass, and every arm's verdict with its own row and its
+      control's. The item closes when both sub-passes are recorded. No phase-base worktree is
+      created, because no base side exists to read.
+  - Territory: this item. A measurement changes no repository file - the pending list's measured
+    marks and every selection are P3.3-W2's - so scratch under `F:/build/loop/scratch/w<i>/` and the
+    lock are the only files it touches.
+  - Done when:
+    - both classes have a record with the environment, two independent passes' rows, each arm's
+      ratio to its control and its own change, the A/A widths, and the Workload column read
+      identically in both passes or the class listed as a known case with its reason;
+    - every arm either class times is named with a row, and no arm is added, removed or changed;
+    - no repository file but this item changes, no sub-pass spends more than the owner's one hour of
+      BenchmarkDotNet, no worktree is created, and no scratch directory, log directory in the
+      repository or lock is left behind;
+    - gate PASS; lint clean (docs-only).
+  - Must not:
+    - judge a class or an arm against a phase-base A/B - the base carries neither class nor its
+      arms - or claim a change a row did not measure;
+    - run a pass without `-lock F:/build/bdn-ab.lock`, act on one pass alone, or treat a difference
+      inside the A/A's variability as a gain;
+    - select a form, ship a change, or touch D10 - P3.3-W2's - or change a benchmark's arms, a
+      class, a fixture or a shipped consumer;
+    - measure anything outside the two classes named in "Measurement pending (phase 3)", or change a
+      problem's semantics or a recorded output.
+  - Proof: each record quotes both passes' rows and the A/A width for every arm, with the rows
+    deciding each arm's verdict; each class's log directory shows its two `-aa` passes;
+    rerunning the A/A on the same HEAD reproduces its own change for every judged row; every class
+    in "Measurement pending (phase 3)" is named by exactly one sub-pass; `git diff` shows only this
+    ledger file.
 
 Measurement pending (phase 3): `BinaryTreeRepresentationBenchmarks` and
 `BinaryTreeFoldFormBenchmarks`, added under `StrategySwaps` (P3.3-W1); the representation class also
@@ -5914,6 +5974,26 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-04 — Phase 3's measurement pass is specified as P3.4, because the phase named the pass in
+  prose but gave it no item: P3.3-W2 "runs after the phase's measurement pass", while the pass rule
+  that takes a phase's measurement applies only once that phase's items are all DONE - a condition
+  P3.3-W2 prevents by waiting on the measurement. A normal pass may not run BenchmarkDotNet outside
+  a measurement pass, so without an item phase 3 would deadlock at P3.3-W1. P3.4 runs two sub-passes
+  of one class each, each two HEAD-only `-aa` passes, because both classes P3.3-W1 adds are
+  additive: the phase base carries neither class nor its arms, so the experiment is a ratio inside
+  one class run and a phase-base A/B would pair nothing. The phase-3 preamble's "two passes and an
+  A/A, against the commit before the phase" described the retarget method P2.7-M's M1a and M1b used;
+  the preamble and
+  P3.3-W2 now name P3.4 and record the added-arm method P2.7-M's M2a and M2b settled. This is the
+  pass's unit because every phase-2 implementable item is claimed or waits: the phase measurement is
+  claimed (`measure-phase-2`, w4, now at M2a-4), P2.7-W2a to W2d wait on its parts, P2.8c is claimed
+  by w1, P2.9 by w3, P2.8a and P2.8b wait on the owner queue, and phase 3 waits on the phase-2
+  audit. It claims `spec-phase3`. Checked: the phase-3 preamble, P3.3-W1's two classes and their
+  reference arms, P3.3-W2's "runs after the phase's measurement pass", P2.7-M's M2a and M2b method
+  and their `-aa -build` invocations, §21.5's two-passes-and-an-A/A and Workload rules, and the
+  phase-3 pending list's two classes; docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies. (w2)
 
 - 2026-12-04 — The owner queue's measurement-time entry now states three M2a sub-passes and reads as
   one sentence set again. Its tally said "two of M2a's six sub-passes are done ... about 50 m", true
