@@ -18,9 +18,11 @@ namespace DSAExperimentation.LeetCode.Solutions.RectangleOverlap;
 // the largest grid an int index and a bool[] can address. The statement's coordinates
 // reach 10^9, so a box can hold 4 * 10^18 cells; there width * height wraps an int and
 // the scan would paint or read the wrong cells (P0.1's probe saw
-// IndexOutOfRangeException and OverflowException). Past the domain it refuses. That
-// is an applicability limit, kept apart from the budget: RectangleOverlapReach's
-// 9,000,000-cell bound is the separate limit on the cases its timed runs finish.
+// IndexOutOfRangeException and OverflowException). Past the domain it refuses, and a
+// catalog case it refuses is not applicable - never judged, executed or compared.
+// P0.1-W6a's evidence found the six cases the scan's former 9,000,000-cell reach left
+// out were all domain refusals, so that budget reach was removed in P1.8-W2 and the
+// domain alone keeps them out.
 [LeetCodeQuestion("rectangle-overlap", LeetCodeAnswerOrder.AsWritten, Promise = typeof(RectangleOverlapPromise))]
 internal static class RectangleOverlapSolution
 {
@@ -45,10 +47,10 @@ internal static class RectangleOverlapSolution
     // cells looking for one already painted. O(width * height) in the bounding box
     // rather than O(1), and it answers the same question - a shared cell exists
     // exactly when the two rectangles share positive area. Its declared domain is
-    // enforced by CellCount below; inside it the grid's int indices stay in bounds.
+    // enforced by CellCount below; inside it the grid's int indices stay in bounds,
+    // and the catalog cases it refuses are not applicable rather than run.
     [LeetCodeDomain(typeof(RectangleOverlapDomain))]
     [StrategyRoles(StrategyRole.Restricted)]
-    [LeetCodeReach(typeof(RectangleOverlapReach))]
     public static bool IsOverlappingByUnitGridIntersectionScan(int[] rec1, int[] rec2)
     {
         var minX = Math.Min(rec1[X1], rec2[X1]);

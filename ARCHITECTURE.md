@@ -3367,21 +3367,35 @@ internal static class TwoSumSolution
   cases within every compared strategy's reach, each reach evaluated over its own strategy's inputs,
   so all of them still answer the same cases and the ratio to the baseline keeps its meaning. It
   bounds the strategy's own measure - a length, a value - and chooses no input of its own.
+- The type that states a strategy's implementation domain (`LeetCodeDomain`), when its code refuses
+  part of the problem's input space: a static class whose `IsInDomain` takes that strategy's inputs as
+  a promise's `IsKeptBy` does, on the one overload the catalog binds, at most one per strategy and a
+  second refused at compile time by the attribute's `AllowMultiple = false`. It states applicability
+  (§21.3's restricted role), which is neither the promise's ground - a fact about the question - nor
+  the reach's - a budget. A case the domain refuses is not applicable: never judged, executed or
+  compared, with the domain type named in the verdict. Eligibility is read promise, then domain, then
+  reach, so a case the domain refuses is not applicable even where a reach would also leave it out. A
+  strategy's own run keeps the cases inside its domain, and a comparison leaves out a case any
+  compared strategy's domain refuses, as it leaves out one beyond any strategy's reach, so every
+  compared arm still answers the same cases. The strategy's own refusal reads the same bound
+  declaration the domain does, so the guarantee, the exception and the verdict cannot disagree; a
+  strategy that carries a domain is restricted and never counts as a complete solution.
 
-The first seven are facts about the problem; a reach is a budget fact about one strategy, and a
-comparison's own workload limit is a measurement decision that lives in the benchmark tier
-(`CatalogComparisonReach` in `CatalogComparisons.cs`, applied after the strategies' own reaches, §17.7).
-Neither attribute names a workload: the catalog's cases are the inputs LeetCode poses, and choosing
-sizes stays a tier-5 decision (§17.7). A reach is the one size named, by the owner's ruling of
-2026-11-05: it says which of LeetCode's own cases a strategy can finish, where a workload would choose
-inputs. Being data, both keep tier 4 off the machine (§17.6c). Nothing in the solutions project reads
-the catalog.
+The first seven are facts about the problem; a reach is a budget fact and a domain an applicability fact
+about one strategy, and a comparison's own workload limit is a measurement decision that lives in the
+benchmark tier (`CatalogComparisonReach` in `CatalogComparisons.cs`, applied after the strategies' own
+domains and reaches, §17.7). None of these attributes names a workload: the catalog's cases are the
+inputs LeetCode poses, and choosing sizes stays a tier-5 decision (§17.7). A reach is the one size named,
+by the owner's ruling of 2026-11-05: it says which of LeetCode's own cases a strategy can finish, where a
+workload would choose inputs. Being data, all three keep tier 4 off the machine (§17.6c). Nothing in the
+solutions project reads the catalog.
 
 A strategy's own rewrite of its inputs is not a fact about the question, so it is stated on the
 strategy: `[RewritesInput]`, an attribute in the same tier, on the one overload the catalog binds.
 A question may hold one strategy that relinks its list and another that rebuilds a fresh one from
 the values, and only the first may leave the inputs changed; a flag on the question would copy for
-both.
+both. A strategy's declared domain is stated there for the same reason: it is an applicability fact
+about one implementation, and a flag on the question would restrict every strategy it holds.
 
 **What is generated.** `DSAExperimentation.Benchmarks.Generators` is a source generator the
 benchmarks project runs as an analyzer. It writes one `<Problem>CatalogBenchmarks` class per
@@ -3487,8 +3501,9 @@ The tests split by whose correctness each one is about:
 - `CatalogCaseTests`, in the solutions' tests, runs every strategy of every enrolled solution over
   every catalog case and states each run's verdict (§21.5): judged against the recorded output or the
   question's answer check, differential where no oracle exists and every eligible strategy that
-  finished agrees, execution-only where there is nothing to compare, skipped for the promise or the
-  strategy's own reach, or failed. It is the one test those strategies need for LeetCode's cases.
+  finished agrees, execution-only where there is nothing to compare, not applicable where the
+  strategy's declared domain refuses the case, skipped for the promise or the strategy's own reach,
+  or failed. It is the one test those strategies need for LeetCode's cases.
   `LeetCodeStrategyCoverageTests` counts a strategy it runs as named (§17.7) only when at least one
   of its cases was judged, taking the set of strategies from the harness itself, so a strategy whose
   whole run was differential, execution-only or skipped still needs a test of its own.
@@ -3812,12 +3827,13 @@ in under 250 ms each, and 509 more:
   cost for every rule, lowercase letters, and in II each rule's change as long as its original.
 - 3 whose unit-grid arms count every cell of the shapes' box, once the scan, ordered by that box's area
   and reading inputs spread over records, timed them (2026-11-05): no case is beyond them, only their
-  sum. Rectangle Area reaches boxes of 4,000,000 cells (70 of 76 cases; the next three add 522 ms),
-  Circle and Rectangle Overlapping rectangles of 36,000,000 (111 of 114), and Rectangle Overlap boxes of
-  9,000,000 (93 of 99; that bound is the budget, and the scan's separate declared domain is a box of at
-  most int.MaxValue unit cells, past which it refuses rather than index a wrapped grid, P0.1-W5).
-  Rectangle Overlap also promises rectangles of non-zero area, which one generated case
-  breaks with a rectangle of no width, where its grid arm finds no overlap and the closed form one.
+  sum. Rectangle Area reaches boxes of 4,000,000 cells (70 of 76 cases; the next three add 522 ms) and
+  Circle and Rectangle Overlapping rectangles of 36,000,000 (111 of 114). Rectangle Overlap's scan has
+  no reach: its 9,000,000-cell budget left out six of its 99 cases, and all six are refused by its
+  declared domain (a box of at most int.MaxValue unit cells with positive sides), so P1.8-W2 removed
+  the reach and the domain reports those six not applicable. Rectangle Overlap also promises rectangles
+  of non-zero area, which one generated case breaks with a rectangle of no width, where its grid arm
+  finds no overlap and the closed form one.
 - Check If There Is a Valid Parentheses String Path, once it took LeetCode's `char[][]` beside its own
   `char[,]` (§17.4) and promised a rectangle of parentheses: 15 generated grids have rows of different
   lengths, which no `char[,]` holds. Every case it keeps finishes in 7.8 ms, unmemoized arm included.
@@ -4823,25 +4839,30 @@ look instructive.
 
 ### 21.5 Correctness and measurement integrity
 
-- **Coverage is per strategy.** A strategy's reach (its case limit) and whether it rewrites its
-  inputs are its own. Adding a slower strategy cannot reduce another strategy's correctness
-  coverage; a comparison runs the cases every compared strategy reaches.
+- **Coverage is per strategy.** A strategy's reach (its case limit), its declared domain and whether it
+  rewrites its inputs are its own. Adding a slower or more restricted strategy cannot reduce another
+  strategy's correctness coverage; a comparison runs the cases inside every compared strategy's domain
+  and within every compared strategy's reach.
 - **Applicability, correctness and budget are separate facts.** Whether a strategy's assumptions
-  hold for a case is its applicability (§21.3's restricted role). Whether its answer is right is its
-  correctness. Whether running it is practical is its budget, which a reach states. A wrong answer is
-  a defect to fix or a domain to declare, never a reason for a reach. A comparison may limit its own
-  workload apart from every strategy's reach; that limit is a measurement decision and stays in the
-  benchmark tier.
+  hold for a case is its applicability (§21.3's restricted role), which a declared domain states
+  (`LeetCodeDomain`). Whether its answer is right is its correctness. Whether running it is practical
+  is its budget, which a reach states. A case the domain refuses is not applicable: it is never
+  judged, executed or compared, and the comparison leaves it out, so it is neither a budget skip nor
+  a failure. Eligibility is read promise, then domain, then reach. A wrong answer is a defect to fix
+  or a domain to declare, never a reason for a reach. A comparison may limit its own workload apart
+  from every strategy's reach; that limit is a measurement decision and stays in the benchmark tier.
 - **Input rewriting is declared from the code.** A declaration says a strategy may leave its inputs
   changed. A probe over the catalog's cases supports it but cannot prove the opposite, so a permanent
   check catches a strategy that rewrites an input it does not declare. The check compares the
   identity and links of input nodes as well as their values.
 - **Verification is reported.** Each case a strategy runs is independently judged (against a
   recorded output or an answer check), differentially checked (held only to another strategy),
-  execution-only, skipped (with its reason) or failed.
+  execution-only, not applicable (a case its declared domain refuses, with the domain named), skipped
+  (with its reason) or failed.
 - **Differential verification respects the question's answer semantics.** Strategies are held to
   one another only where the statement makes the answer unique up to its order rule and tolerance,
-  and only among the strategies eligible for the case (within their own reach) that finished it.
+  and only among the strategies eligible for the case (inside their own domain and within their own
+  reach) that finished it. A strategy the case is not applicable for is never a finisher for it.
   Where the statement lets several answers stand, as randomized and "return any" questions do, a
   case with no recorded output is execution-only: two right answers can differ, and two equal
   refusals prove nothing.

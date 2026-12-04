@@ -19,6 +19,7 @@ internal static class ConceptApplications
             [CatalogVerdictKind.Judged] = "judged",
             [CatalogVerdictKind.Differential] = "differential",
             [CatalogVerdictKind.ExecutionOnly] = "execution only",
+            [CatalogVerdictKind.NotApplicable] = "not applicable",
             [CatalogVerdictKind.Skipped] = "skipped",
             [CatalogVerdictKind.Failed] = "failed",
         };

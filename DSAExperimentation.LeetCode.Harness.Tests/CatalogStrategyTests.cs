@@ -1,3 +1,4 @@
+using System.Reflection;
 using DSAExperimentation.LeetCode.Catalog;
 using DSAExperimentation.LeetCode.Harness.Tests.Probes;
 using DSAExperimentation.LeetCode.Solutions.TwoSum;
@@ -132,6 +133,53 @@ public sealed partial class CatalogStrategyTests
         Assert.Equal(typeof(ReachProbeReach), strategy.Reach);
     }
 
+    [Fact]
+    public void Domain_StrategyCarryingOne_IsTheDomainTypeItsAttributeNames()
+    {
+        var strategy = RestrictedDomainStrategy();
+
+        Assert.Equal(typeof(MoveZeroesShortDomain), strategy.Domain);
+    }
+
+    [Fact]
+    public void Domain_StrategyCarryingNone_IsNull() =>
+        Assert.All(CatalogStrategy.Of(typeof(TwoSumSolution)), strategy => Assert.Null(strategy.Domain));
+
+    // A second domain on one strategy is refused at compile time by the attribute's own usage, not by the
+    // harness at run time, so no probe can carry two.
+    [Fact]
+    public void LeetCodeDomainAttribute_SecondOnOneStrategy_IsRefusedByName()
+    {
+        // Every attribute type carries AttributeUsage; its absence is the one thing this test would fail to
+        // read, so it names that failure rather than asserting the value is present.
+        var usage = typeof(LeetCodeDomainAttribute).GetCustomAttribute<AttributeUsageAttribute>()
+            ?? throw new InvalidOperationException("LeetCodeDomainAttribute carries no AttributeUsage.");
+
+        Assert.False(usage.AllowMultiple);
+        Assert.Equal(AttributeTargets.Method, usage.ValidOn);
+    }
+
+    // The domain a strategy's own run keeps every case of is the domain its cases were read from: a case
+    // outside it is not in the run at all, and no case the run kept is refused.
+    [Fact]
+    public void IsInDomain_EachCaseOfTheStrategysOwnRun_Holds()
+    {
+        var strategy = RestrictedDomainStrategy();
+
+        Assert.All(strategy.Columns().Cases, testCase => Assert.True(strategy.IsInDomain(testCase)));
+    }
+
+    [Fact]
+    public void IsEligibleFor_CaseBeyondTheStrategysDomain_IsFalse()
+    {
+        var strategy = RestrictedDomainStrategy();
+        var outside = LeetCodeCatalog.Cases("move-zeroes")
+            .First(testCase => !MoveZeroesShortDomain.IsInDomain(testCase.Input<int[]>(0)));
+
+        Assert.False(strategy.IsInDomain(outside));
+        Assert.False(strategy.IsEligibleFor(outside));
+    }
+
     // The reach a strategy carries is the one its own run applies, so every case that run keeps is within it.
     [Fact]
     public void IsWithinReach_EachCaseOfTheStrategysOwnRun_Holds()
@@ -199,4 +247,8 @@ public sealed partial class CatalogStrategyTests
 
     private static CatalogStrategy StrategyOf(string name) =>
         CatalogStrategy.Of(typeof(RelinkingProbeSolution)).Single(strategy => strategy.Name == name);
+
+    private static CatalogStrategy RestrictedDomainStrategy() =>
+        CatalogStrategy.Of(typeof(MoveZeroesDomainProbeSolution))
+            .Single(strategy => strategy.Name == nameof(MoveZeroesDomainProbeSolution.MoveByRestrictedCompaction));
 }

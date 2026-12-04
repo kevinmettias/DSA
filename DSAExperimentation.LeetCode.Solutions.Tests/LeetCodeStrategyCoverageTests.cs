@@ -95,7 +95,8 @@ public sealed partial class LeetCodeStrategyCoverageTests
 
     // An enrolled solution's strategies are run, every one, by CatalogCaseTests (section 17.13), which
     // names each in a theory row rather than in a method name. The set is the harness's own, so a strategy
-    // it would not run still needs a test of its own.
+    // it would not run still needs a test of its own. A strategy every case of which is not applicable
+    // was never judged, so it is not in this set and still needs its own test.
     private static IEnumerable<string> RunByTheCatalogHarness(Type solution)
     {
         if (!solution.IsDefined(typeof(LeetCodeQuestionAttribute)))

@@ -33,6 +33,10 @@ internal sealed class CatalogStrategy
     // none, which the catalog harness never runs.
     private readonly LeetCodeQuestionAttribute? _question;
 
+    // The domain this strategy declares, from LeetCodeDomainAttribute on the bound overload; null when it
+    // supports the question's whole input space.
+    private readonly Type? _domain;
+
     // The reach this strategy carries, from LeetCodeReachAttribute on the bound overload; null when it
     // finishes every case the catalog holds.
     private readonly Type? _reach;
@@ -56,6 +60,9 @@ internal sealed class CatalogStrategy
     // index reads a strategy's library reach from the same method the harness calls (P1.2).
     internal MethodInfo Method => _method;
 
+    // The domain this strategy declares, as LeetCodeDomainAttribute names it; null when it states none.
+    public Type? Domain => _domain;
+
     // The reach this strategy carries, as LeetCodeReachAttribute names it; null when it states none.
     public Type? Reach => _reach;
 
@@ -73,12 +80,15 @@ internal sealed class CatalogStrategy
     // Whether the question's promise keeps this case for this strategy, read over the strategy's inputs.
     // A design question's case is a call script, not the constructor's inputs, so its promise is never
     // read here; none of the catalog's design questions states one.
-    public bool KeepsPromise(LeetCodeCase testCase) =>
-        _calls is not null || _question is null || CatalogColumns.KeepsPromise(_question, _inputTypes, testCase);
+    public bool IsPromiseKept(LeetCodeCase testCase) =>
+        _calls is not null || _question is null || CatalogColumns.IsPromiseKept(_question, _inputTypes, testCase);
 
-    // Whether this strategy runs the case at all: the promise keeps it and the case is within the
-    // strategy's own reach (ARCHITECTURE 21.5). An ineligible case is skipped, and never compared.
-    public bool IsEligibleFor(LeetCodeCase testCase) => KeepsPromise(testCase) && IsWithinReach(testCase);
+    // Whether this strategy runs the case at all: the promise keeps it, the case is inside the strategy's
+    // declared domain and it is within the strategy's own reach (ARCHITECTURE 21.5). Eligibility is read
+    // in that order - promise, then domain, then reach - so a case the domain refuses is not applicable
+    // even where the reach would also leave it out. An ineligible case is never judged, executed or
+    // compared.
+    public bool IsEligibleFor(LeetCodeCase testCase) => IsPromiseKept(testCase) && IsInDomain(testCase) && IsWithinReach(testCase);
 
     // The solutions project: every solution class, enrolled or not.
     public static Assembly SolutionsAssembly { get; } = Assembly.Load(SolutionsAssemblyName);
@@ -95,6 +105,7 @@ internal sealed class CatalogStrategy
         _answersInPlace = question?.AnswersInPlace ?? false;
         _rewritesInput = method.GetCustomAttribute<RewritesInputAttribute>() is not null;
         _inputTypes = [.. method.GetParameters().Where(parameter => !parameter.IsOut).Select(parameter => parameter.ParameterType)];
+        _domain = DomainOf(method);
         _reach = ReachOf(solution, method);
         _calls = calls;
     }
@@ -150,25 +161,6 @@ internal sealed class CatalogStrategy
 
         return new CatalogStrategy(solution, factory, question, calls);
     }
-
-    // The reach LeetCodeReachAttribute names on the bound overload; null when it states none. A second on
-    // the same strategy is refused by name, since a strategy has one budget.
-    private static Type? ReachOf(Type solution, MethodInfo method)
-    {
-        var reaches = method.GetCustomAttributes<LeetCodeReachAttribute>().ToList();
-
-        if (reaches.Count > 1)
-        {
-            throw new InvalidOperationException(
-                $"{solution.Name}.{method.Name} carries {reaches.Count} reaches, and a strategy has at most one.");
-        }
-
-        return reaches.Count == 1 ? reaches[0].Reach : null;
-    }
-
-    // Whether the catalog's case is within this strategy's own reach, the reach evaluated over this
-    // strategy's inputs; true when it states none.
-    public bool IsWithinReach(LeetCodeCase testCase) => _reach is null || CatalogColumns.IsWithin(_reach, _inputTypes, testCase);
 
     // The one overload a case can feed; of several, the one LeetCode's signature shapes (LeetCodeShape).
     private static MethodInfo TheBoundOverload(Type solution, List<MethodInfo> overloads, LeetCodeQuestionAttribute? question)
@@ -243,9 +235,38 @@ internal sealed class CatalogStrategy
         return parameters.All(parameter => IsReadableInput(parameter.ParameterType));
     }
 
+    // The domain LeetCodeDomainAttribute names on the bound overload; null when it states none. A second
+    // domain on one strategy is refused at compile time by the attribute's AllowMultiple = false.
+    private static Type? DomainOf(MethodInfo method) =>
+        method.GetCustomAttribute<LeetCodeDomainAttribute>()?.Domain;
+
+    // The reach LeetCodeReachAttribute names on the bound overload; null when it states none. A second on
+    // the same strategy is refused by name, since a strategy has one budget.
+    private static Type? ReachOf(Type solution, MethodInfo method)
+    {
+        var reaches = method.GetCustomAttributes<LeetCodeReachAttribute>().ToList();
+
+        if (reaches.Count > 1)
+        {
+            throw new InvalidOperationException(
+                $"{solution.Name}.{method.Name} carries {reaches.Count} reaches, and a strategy has at most one.");
+        }
+
+        return reaches.Count == 1 ? reaches[0].Reach : null;
+    }
+
+    // Whether the catalog's case is within this strategy's own reach, the reach evaluated over this
+    // strategy's inputs; true when it states none.
+    public bool IsWithinReach(LeetCodeCase testCase) => _reach is null || CatalogColumns.IsWithin(_reach, _inputTypes, testCase);
+
+    // Whether this strategy's declared domain holds for the catalog's case, the domain evaluated over the
+    // strategy's inputs; true when it states none. The domain is an applicability limit (ARCHITECTURE
+    // 21.5), apart from the promise and the reach: a case it refuses is not applicable.
+    public bool IsInDomain(LeetCodeCase testCase) => _domain is null || CatalogColumns.IsInDomain(_domain, _inputTypes, testCase);
+
     // The catalog's cases read into this strategy's parameter types, fresh on every call, so a strategy
     // that rewrites its input rewrites only its own copy; a design question's, as its call scripts. A
-    // strategy's own run applies only the reach it carries, never another strategy's.
+    // strategy's own run applies only the domain and the reach it carries, never another strategy's.
     public CatalogColumns Columns()
     {
         if (_calls is not null)
@@ -253,7 +274,7 @@ internal sealed class CatalogStrategy
             return CatalogColumns.ForScripts(Solution);
         }
 
-        return CatalogColumns.ForStrategy(Solution, _reach, _inputTypes);
+        return CatalogColumns.ForStrategy(Solution, _domain, _reach, _inputTypes);
     }
 
     // The answer to the case at caseIndex of columns: the return value, or for a Try strategy the outputs

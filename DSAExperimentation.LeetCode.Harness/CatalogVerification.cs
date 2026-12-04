@@ -6,11 +6,13 @@ namespace DSAExperimentation.LeetCode.Harness;
 
 // The verification status of every strategy of one enrolled solution over the catalog's cases
 // (ARCHITECTURE 17.13, 21.5): each eligible strategy-case run is judged, differential, execution-only or
-// failed, and every ineligible case is skipped with its reason. A strategy is eligible for a case when
-// the question's promise keeps it and the case is within the strategy's own reach; only eligible
-// strategies are ever compared with one another. The whole solution is run once per process, so the
-// per-strategy theories read from one computation and other strategies are run only where a case records
-// no answer and the question has no answer check.
+// failed, a case the strategy's declared domain refuses is not applicable with the domain named, and a
+// case the promise or the strategy's own reach leaves out is skipped with its reason. A strategy is
+// eligible for a case when the question's promise keeps it, the case is inside the strategy's declared
+// domain and it is within the strategy's own reach; only eligible strategies are ever compared with one
+// another. The whole solution is run once per process, so the per-strategy theories read from one
+// computation and other strategies are run only where a case records no answer and the question has no
+// answer check.
 internal sealed class CatalogVerification
 {
     // One verification per solution, computed once however many tests ask for it.
@@ -77,8 +79,9 @@ internal sealed class CatalogVerification
 
     // Every case a strategy runs once, recording its answer or its exception and whether the call changed
     // its inputs. The columns hold exactly the eligible cases, in catalog order, so the kept index is the
-    // position of the next eligible case. A successful run stays Pending until Classify has an answer for
-    // every strategy on the case.
+    // position of the next eligible case. Eligibility is read promise, then domain, then reach, so a case
+    // the domain refuses is not applicable even where the reach would also leave it out. A successful run
+    // stays Pending until Classify has an answer for every strategy on the case.
     private static StrategyRun Run(CatalogStrategy strategy, LeetCodeQuestionAttribute question, IReadOnlyList<LeetCodeCase> cases)
     {
         var verdicts = new CatalogVerdict[cases.Count];
@@ -94,9 +97,15 @@ internal sealed class CatalogVerification
 
             if (!strategy.IsDesign)
             {
-                if (!strategy.KeepsPromise(testCase))
+                if (!strategy.IsPromiseKept(testCase))
                 {
                     verdicts[index] = CatalogVerdict.Skipped("the question's promise");
+                    continue;
+                }
+
+                if (!strategy.IsInDomain(testCase))
+                {
+                    verdicts[index] = CatalogVerdict.NotApplicable($"the strategy's domain, {DomainNameOf(strategy)}");
                     continue;
                 }
 
@@ -140,6 +149,12 @@ internal sealed class CatalogVerification
 
         return new StrategyRun(cases, question, verdicts, answers, threw, inputChanges);
     }
+
+    // The domain type a strategy's case was refused by, named in the verdict. A strategy refuses a case
+    // only through a declared domain, so the type is present whenever the case reached this check.
+    private static string DomainNameOf(CatalogStrategy strategy) =>
+        strategy.Domain?.Name
+            ?? throw new InvalidOperationException($"{strategy.Name} refused a case without declaring a domain.");
 
     // Resolves every pending run: a case with a recorded output is judged or failed; with no recorded
     // output and an answer check it is execution-only; with no oracle at all it is differential when every

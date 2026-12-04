@@ -6,9 +6,10 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests;
 // Every strategy of every solution that names its LeetCode question, run over every case the LeetCode
 // catalog holds for that question, with each run's verdict stated (ARCHITECTURE 17.13, 21.5): judged
 // against the recorded output or the question's answer check, differential against the other eligible
-// strategies where no oracle exists, execution-only where there is nothing to compare, skipped for the
-// promise or the strategy's own reach, or failed. It is the one test those strategies need for LeetCode's
-// cases. A solution's own <Problem>SolutionTests keeps only what the catalog cannot state, such as an
+// strategies where no oracle exists, execution-only where there is nothing to compare, not applicable for
+// a case the strategy's declared domain refuses, skipped for the promise or the strategy's own reach, or
+// failed. It is the one test those strategies need for LeetCode's cases. A solution's own
+// <Problem>SolutionTests keeps only what the catalog cannot state, such as an
 // input outside the question's promise, and LeetCodeStrategyCoverageTests counts a strategy run here as
 // named only when at least one of its cases was judged. A failure lists the strategy, the case, the
 // recorded output and the answer, or the groups of strategies that disagreed.
@@ -95,5 +96,40 @@ public sealed partial class CatalogCaseTests(ITestOutputHelper output)
 
         output.WriteLine(string.Join(", ", totals.OrderBy(pair => pair.Key).Select(pair => $"{pair.Key} {pair.Value}")));
         Assert.NotEmpty(totals);
+    }
+
+    // P1.8-W2: a case a restricted strategy's declared domain refuses is reported not applicable, never
+    // judged, executed or compared. The seven restricted strategies account for the 58 strategy-case rows
+    // P0.1-W6a's evidence marks applicability; Find Polygon's brute force refuses no catalog case, since
+    // its 63-element bound lies past every input LC 2971 holds.
+    [Fact]
+    public void RestrictedStrategies_ReportTheirDomainRefusedCasesNotApplicable()
+    {
+        var expected = new Dictionary<string, int>(StringComparer.Ordinal)
+        {
+            ["ChalkboardXorGameSolution.CanAliceWinByBruteForceRecursion"] = 1,
+            ["ChalkboardXorGameSolution.CanAliceWinByMemoizedRecursion"] = 1,
+            ["CountKReducibleNumbersLessThanNSolution.CountKReducibleNumbersByBruteForce"] = 26,
+            ["CountTheNumberOfSquareFreeSubsetsSolution.CountByBruteForce"] = 2,
+            ["FindPolygonWithTheLargestPerimeterSolution.LargestPerimeterByBruteForceSubsets"] = 0,
+            ["LongestBinarySubsequenceLessThanOrEqualToKSolution.LongestSubsequenceBySubsetEnumeration"] = 22,
+            ["RectangleOverlapSolution.IsOverlappingByUnitGridIntersectionScan"] = 6,
+        };
+        var actual = new Dictionary<string, int>(StringComparer.Ordinal);
+
+        foreach (var solution in CatalogStrategy.EnrolledSolutions())
+        {
+            var verification = CatalogVerification.For(solution);
+
+            foreach (var strategy in CatalogStrategy.Of(solution).Where(strategy => strategy.Domain is not null))
+            {
+                actual[$"{solution.Name}.{strategy.Name}"] =
+                    verification.CountsOf(strategy.Name).GetValueOrDefault(CatalogVerdictKind.NotApplicable);
+            }
+        }
+
+        Assert.Equal(expected.Count, actual.Count);
+        Assert.All(expected, pair => Assert.Equal(pair.Value, actual[pair.Key]));
+        Assert.Equal(58, actual.Values.Sum());
     }
 }

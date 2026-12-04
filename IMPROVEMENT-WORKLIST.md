@@ -1982,7 +1982,7 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     agreement test checks both sides of its bound. Build clean; Solutions.Tests 12,146 pass;
     Learning.Tests 198 pass; gate PASS; lint clean on changed lines.
 
-- **P1.8-W2 The catalog's domain eligibility and not-applicable verdict — SPECIFIED (2026-12-03; after P1.8-W1).**
+- **P1.8-W2 The catalog's domain eligibility and not-applicable verdict — DONE.**
   - Why: W1 declares each restricted strategy's domain, but nothing reads it yet: the harness still
     runs a strategy past its domain and reports the refusal as a failure, or excludes the case
     through the reach as a budget skip. §21.5 makes applicability a verdict of its own, so a case the
@@ -2068,6 +2068,32 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     refusal surfacing) and the comparison's case set must change, then restore the declaration and
     the reach's absence byte for byte and show the not-applicable count and the comparison set
     return.
+  - Outcome: `CatalogStrategy` reads `LeetCodeDomainAttribute` beside the reach (`Domain`,
+    `IsInDomain`, and an `IsEligibleFor` that is promise, then domain, then reach).
+    `CatalogColumns.ForStrategy` takes the strategy's domain beside its reach, and `For` and
+    `ForComparison` leave out a case any compared strategy's domain refuses.
+    `CatalogVerdictKind.NotApplicable` and `CatalogVerdict.NotApplicable` name the domain type in the
+    case's verdict, counted in the strategy's totals; it is never judged, executed or compared, and
+    `Differential` holds no strategy to one not applicable for the case. The seven restricted
+    strategies report 58 not-applicable strategy-case rows, P0.1-W6a's count: Chalkboard XOR Game's
+    brute force 1 and memoized recursion 1, Count K-Reducible's brute force 26, Square-Free Subsets'
+    brute force 2, Find Polygon's brute force 0, Longest Binary Subsequence's subset enumeration 22,
+    Rectangle Overlap's unit-grid scan 6. `RectangleOverlapReach` and its test are deleted with the
+    scan's reach attribute: its own run is 91 of the 99 catalog cases (2 refused by the promise, 6 by
+    its domain), the same 91 the removed 9,000,000-cell reach kept once the promise applied, and its
+    comparison is the same 91 cases. `ConceptApplications`' word table names "not applicable", and
+    the three concept pages that list slice strategies are regenerated with its 0 column. Checked:
+    Harness.Tests 180 pass; Solutions.Tests 12,145 pass in 34 s (12,146 in 34 s before; the two
+    deleted reach tests and the added pin account for the count, the timing is unchanged, and no
+    generated arm's case set changed, so no measurement is owed); Learning.Tests 198 pass; a harness
+    test holds every enrolled solution's comparison set equal to the pre-change rule (promise and
+    reaches, with the removed reach restated in the test); lint leaves 0 of 124 findings on a changed
+    line across every C# phase over the changed folders and 0 of 45 on the whole-tree
+    duplicate-constant check (the testing phase's test-coverage and the sealed-classes and
+    composition-over-inheritance checks cannot judge this repository; see the loop decision of this
+    date); the proof removed the scan's `[LeetCodeDomain]`, saw case 35 fail with its refusal and the
+    comparison grow by six, then restored the declaration byte for byte and saw the sixth verdict and
+    the comparison return.
 
 - **P1.8-W3 The concept page's domain entry — SPECIFIED (2026-12-03; after P1.8-W2).**
   - Why: W2 makes the catalog report a restricted strategy's refused cases as not applicable, but a
@@ -3022,6 +3048,30 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-03 — P1.8 refuses a domain on a design question's factory by name rather than supporting
   it: no catalog design strategy is restricted, and a predicate over constructor inputs would make
   `ForScripts` re-read them, scope the first design strategy that needs one should carry.
+- 2026-12-03 — P1.8-W2 regenerates the three concept pages that list slice strategies
+  (BinaryTreeFold, MonotoneBoundarySearch, TreeFold): the sixth verdict word adds a "not applicable 0"
+  field to every strategy line the renderer writes, so the freshness test requires the renderer's
+  output to be committed with the word table. The pages are generated, W3 still owns their domain
+  entry, and no authored content changes; leaving them stale would fail the gate the item requires.
+- 2026-12-03 — P1.8-W2 moves `ConceptApplicationsTests`' verdict-count assertion from five to six:
+  "one count per verdict class" is the property the test states, and this item adds the class it
+  pins. That test project file is outside the item's stated territory, as P0.5's benchmark-scope
+  file was; the alternative is a stale count asserting a falsehood.
+- 2026-12-03 — P1.8-W2 proves the comparison sets unchanged by restating the removed reach's
+  9,000,000-cell bound in the harness test as the pre-change rule and comparing every enrolled
+  solution's `For` set with it: the set is what must not change, and that bound is the only place
+  the old rule stated it, so the test keeps it as recorded evidence rather than a live limit.
+- 2026-12-03 — P1.8-W2's not-applicable detail reads "the strategy's domain, <DomainType>", the
+  shape the skipped reasons use ("the question's promise", "the strategy's reach") plus the type
+  name the item requires; the type is the declaration a reader follows, and the prose stays in the
+  problem's comment and the concept page.
+- 2026-12-03 — P1.8-W2 reads the testing phase's `test-coverage`, and the `sealed-classes` and
+  `composition-over-inheritance` checks, as not applicable to this repository: at the root each
+  refuses to judge because two catalog solution files carry syntax the checker cannot parse (an
+  incomplete corpus falsifies an absence-based check), and a per-project target hides the sibling
+  test project, so their findings there are the tool's scope rather than this change's. Every other
+  C# phase over the changed folders leaves 0 of 124 findings on a changed line, and the whole-tree
+  `duplicate-constant` check leaves 0 of 45.
 - 2026-12-03 — Phase 2 is written as seven items and this pass specifies only P2.1 and P2.2: each
   contract item depends on the vocabulary the one before it adds, and a specification pass writes one
   to three items, so P2.3 to P2.7 carry their scope and are specified before they start.
