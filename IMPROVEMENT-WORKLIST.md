@@ -4082,10 +4082,12 @@ and together precede the audit, so the arm each ships is the arm its part measur
       `NumberOfWaysToArriveAtDestinationBenchmarks`; all nine in the pending list. In every
       sub-pass run `bdn-ab run -before <the 514c86d5 worktree> -after <HEAD worktree>` twice and
       `bdn-ab run -before <the 514c86d5 worktree> -aa` once over its own class, with
-      `-lock F:/build/bdn-ab.lock`; `report -aa <pass one> <pass two>` judges each row's change
-      against the same class, parameter set and arm's A/A change. The before worktree is a
-      `git worktree add --detach` of `514c86d5`; every class predates the phase, so both sides
-      build.
+      `-lock F:/build/bdn-ab.lock`; `bdn-ab report -aa <the A/A run> <pass one>` and
+      `bdn-ab report -aa <the A/A run> <pass two>` each judge a row's change against the same
+      class, parameter set and arm's A/A change, and a row decides only where both A/B passes
+      carry the same conclusive direction — a claim from one pass alone is what this item's
+      Must-not forbids. The before worktree is a `git worktree add --detach` of `514c86d5`; every
+      class predates the phase, so both sides build.
     - **M1b — the algorithm retargets against `514c86d5`, in seven sub-passes.** One class to a
       sub-pass, M1b-1 to M1b-7: M1b-1 `ShortestPathHeuristicBenchmarks`; M1b-2
       `ShortestPathAlgorithmBenchmarks`; M1b-3 `MinCostToConnectAllPointsBenchmarks`; M1b-4
@@ -4103,12 +4105,14 @@ and together precede the audit, so the arm each ships is the arm its part measur
       `CountVisitedNodesInADirectedGraphCatalogBenchmarks` and
       `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks`; M2a-6
       `MinimumWeightedSubgraphWithTheRequiredPathsCatalogBenchmarks` alone. In every sub-pass
-      `report -aa <pass one> <pass two>` gives each arm's ratio to the class baseline in both
-      passes and the A/A's own change for that arm. A candidate's gain over its control is its
-      baseline ratio divided by the control's in the same pass; it is strict when that reduction
-      from 1 is larger than the two rows' A/A changes added together — the derived ratio's drift
-      is their difference, so their sum bounds it — and the candidate's allocated bytes do not
-      exceed the control's.
+      `bdn-ab report <pass one>` and `bdn-ab report <pass two>` give each arm's ratio to the class
+      baseline and its own change in that run — each run is itself an A/A, so its change is that
+      arm's A/A width — and `bdn-ab report -aa <pass one> <pass two>` judges the second run's rows
+      against the first's per-arm changes. A candidate's gain over its control is its baseline
+      ratio divided by the control's in the same pass; it is strict when, in both passes, that
+      reduction from 1 is larger than the two rows' A/A changes added together — the derived
+      ratio's drift is their difference, so their sum bounds it — and the candidate's allocated
+      bytes do not exceed the control's.
     - **M2b — the added solution arms at HEAD, in five sub-passes.** The same two passes and
       judgment, each candidate against its control, over the ten generated classes whose new
       strategies W1d's and W1e's solution arms enrol, two classes to a sub-pass: M2b-1
@@ -7283,6 +7287,32 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   ':!IMPROVEMENT-WORKLIST.md'` (59 files changed, 2,853 insertions), and the eight-candidate
   pathspec diff (empty); docs-only, so the ledger is the only changed file and no build, test or
   lint scope applies. (w1)
+
+- 2026-12-04 — P2.7-M's report invocation now names the A/A run, and the two A/B passes decide a row
+  only where both agree. M1a said `report -aa <pass one> <pass two>`, which names the first A/B pass
+  in the A/A slot: `bdn-ab`'s signature is `report [-aa AA_DIR] DIR` (`main.go`'s `usage`, one
+  positional dir enforced at `report.go:73-97`), and `readAARun` (`report.go:164-185`) computes each
+  of that directory's rows as a before/after change, so it reads the A/B change and judges the
+  second pass against a difference of the same magnitude as the one being judged — equality counts
+  inconclusive (the 2026-12-03 decision on the judgment), so a literal reader would record every
+  retarget row inconclusive and keep every consumer. The A/A run the same bullet orders
+  (`run -before <514c86d5> -aa`) was never read by any invocation. M1a now reports each A/B pass
+  with `-aa <the A/A run>`, and a row decides only where both passes carry the same conclusive
+  direction, which is what the item's Must-not against acting on one pass alone already required;
+  M1b inherits it. M2a's two runs are both `-aa` at HEAD, so its old sentence was mechanically
+  valid but claimed the ratio "in both passes" from one report: it now reads `report <pass one>` and
+  `report <pass two>` for each run's baseline ratio and its own A/A change, uses
+  `report -aa <pass one> <pass two>` only to judge the second run against the first's per-arm
+  changes, and requires the strictness in both passes; M2b inherits it. No class, part, sub-pass,
+  candidate, pending-list entry or judgment threshold changes, and §21.5's two-passes-and-an-A/A
+  requirement is unchanged — this states the invocation that produces those numbers. This is the
+  pass's unit because every implementable item is claimed or waits: the phase measurement is claimed
+  (`measure-phase-2`) and cannot start while `F:/build/bdn-ab.lock` is present, P2.7-W2a to W2d wait
+  on its parts, P2.5-W3 and P2.6-W1b on the owner, and phase 3 on the phase-2 audit. It claims
+  `records-p2.7-m-report-invocation`. Checked: `bdn-ab`'s `usage` in `main.go`, `reportCommand`'s
+  flag parsing and `NArg` check and `readAARun` in `report.go`, the three run commands M1a orders,
+  and `git diff` showing only the two invocations and this entry; docs-only, so the ledger is the
+  only changed file and no build, test or lint scope applies. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
