@@ -1803,7 +1803,11 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     build and tests rather than the full gate; the loop's lander gates the whole repository on
     every landing.
 
-- **P1.6 Study views — SPECIFIED (2026-12-03; runs after P1.5-W2).**
+- **P1.6 Study views — DONE (2026-12-03).** The `study` command writes the concept-first paths, the
+  blind practice lists with their keys, and the progress summary; three families carry a
+  `FamilyDefinition` with its authored prose; `Practice/log.tsv` is added with its header row only.
+  The family-definition, blind-entry, key-order and progress-summarizer tests hold the rules, and the
+  freshness test covers every study page but `progress.md`.
   - Why: the concept index answers "what serves this problem" only for a reader who already knows
     which concept to look up. §21.7's study views turn the index outward: a concept-first path
     orders a family's concepts for study, a blind list withholds every label so recognition is
@@ -3398,6 +3402,25 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   strategy's domain: the two slices' pages list only curated reductions, and none of the seven
   restricted strategies is curated, so curating them is not authorized here and the mechanism is
   proved as P1.5-W1 proves its page writer. (w1)
+- 2026-12-03 — P1.6's study path renders the family definition's authored prose above the concept
+  order: the item makes `<Name>.md` the definition the study order comes from, and a definition no
+  generated page shows would be authored but unread, so the path page is where the definition is read
+  and the freshness test holds the prose to it.
+- 2026-12-03 — P1.6's progress page lists every family and every concept, stating "no attempts
+  recorded" where there are none, so the committed page is a complete empty summary rather than a
+  page that silently omits every entity with no rows.
+- 2026-12-03 — P1.6 keeps the definition data (`FamilyDefinition`) and the check
+  (`FamilyDefinitionRules`) apart and names the latter with a "Rules" suffix, ending the
+  `check-tree-legibility` ambiguity the check reported between `FamilyDefinition.cs` and
+  `FamilyDefinitions.cs`.
+- 2026-12-03 — P1.6 records `check-class-size` waivers for `FamilyDocuments`, `FamilySet`,
+  `BlindList` and `StudyPathsTests`: each class's clusters are stages of one naming convention, one
+  discovery rule, or one generated page and its key, and the inline `responsibility: allow` marker the
+  check suggests is not honoured under the ledger's safety-only marker policy.
+- 2026-12-03 — P1.6 scopes `check-test-coverage` with the test project beside the production folder,
+  as the check requires: a production-folder-only run reports the learning project's existing types
+  unexercised because their companion tests sit in the sibling project, and each new type now has a
+  same-named companion test class with a member-named test.
 
 ### L12 recorded objectives (not yet specified or authorized)
 

@@ -5,13 +5,15 @@ using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
 
-// The learning program (ARCHITECTURE 21.4): the concept index's model, and the commands that write
-// the index and the study views. `index` writes the derived relationship file (P1.2); `pages` writes
-// a page for every concept and the families README (P1.5); the study views follow in P1.6. An
-// unknown command is refused rather than silently ignored.
+// The learning program (ARCHITECTURE 21.4, 21.7): the concept index's model, and the commands that
+// write the index and the study views. `index` writes the derived relationship file (P1.2); `pages`
+// writes a page for every concept and the families README (P1.5); `study` writes the concept-first
+// paths, the blind practice lists with their keys, and the progress summary (P1.6). An unknown
+// command is refused rather than silently ignored.
 const int NoCommandExitCode = 2;
 const string IndexCommand = "index";
 const string PagesCommand = "pages";
+const string StudyCommand = "study";
 
 if (args is [IndexCommand])
 {
@@ -46,6 +48,22 @@ if (args is [PagesCommand])
     ConceptPages.Write(Repository.Root(), pages);
 
     Console.WriteLine($"Wrote {pages.Count} concept pages to {LearningConstants.GeneratedFolder}.");
+
+    foreach (var page in pages)
+    {
+        Console.WriteLine($"  {page.RelativePath}");
+    }
+
+    return 0;
+}
+
+if (args is [StudyCommand])
+{
+    var pages = StudyPages.Render();
+
+    StudyPages.Write(Repository.Root(), pages);
+
+    Console.WriteLine($"Wrote {pages.Count} study pages to {StudyPages.StudyDirectory}.");
 
     foreach (var page in pages)
     {
