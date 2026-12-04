@@ -3862,7 +3862,7 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     make a cell-cost arm charge the source instead of the destination and its shared case must
     fail.
 
-- **P2.7-W1f The candidates that stay on the reference node — SPECIFIED (2026-12-04; seventh of
+- **P2.7-W1f The candidates that stay on the reference node — DONE (2026-12-04; seventh of
   P2.7-W1's seven passes and third of P2.7-W1c's three; runs after P2.7-W1g to P2.7-W1i).**
   - Why: the remaining eight folders P2.2's count names build no consumer the grid capabilities
     can arm, and the rule P2.7-W1c stated — a solution whose node carries context the capabilities
@@ -3886,6 +3886,44 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     - No solution, test, strategy or benchmark changes are expected: the deliverable is the
       recorded candidate list and its reasons, so W2's selection knows which consumers were never
       in the measurement and why.
+    **Recorded drops (re-read at HEAD `50310264`, 2026-12-04; none is armable over the same
+    capabilities, so nothing was armed and no solution, test, strategy, benchmark class or
+    pending-list entry changes):**
+    - `AvailableCapturesForRook` — no node and no graph walk: the comment at
+      `AvailableCapturesForRookSolution.cs:13` names `Grid`/`GridNode`/`GridChildren` only to say
+      they model pathfinding adjacency and do not fit, and the ray arm advances along
+      `ChessPiece.RookRide.Steps` (`:72`) while the square is empty (`:77`), stopping at the first
+      non-empty square — a directional cast, not a successor relation.
+    - `ElevatorRequestsI` — `WeightedGridNode` is built at `ElevatorRequestsISolution.cs:46` and
+      `:51` only as a coordinate pair handed to `ManhattanHeuristic.Estimate` (`:52`); the answer is
+      the sum of consecutive absolute differences (`:26`) and no adjacency is walked.
+    - `FindWinnerOnATicTacToeGame` — the comment at `FindWinnerOnATicTacToeGameSolution.cs:12`
+      states `Grid`/`GridNode` model pathfinding adjacency, not line occupancy; both strategies scan
+      rows, columns and diagonals of an `int[,]` board (`:27`, `:124`) and build no node.
+    - `MinimumCostPathWithAlternatingDirectionsIII` — the search state is
+      `AlternatingGridNode(Row, Col, NextActionIsOdd, Penalty)` (`AlternatingGridNode.cs:13`), so one
+      cell is two states whose edge costs differ by the action parity (the moves are read from
+      `AlternatingGridMoveTable.Moves` at `MinimumCostPathWithAlternatingDirectionsIIISolution.cs:82`
+      and costed at `:92-94`); `GridCell` and `GridSuccessors`' one step relation carry neither the
+      parity nor the penalty.
+    - `MinimumNumberOfVisitedCellsInAGrid` — `JumpGridNode` (`JumpGridNode.cs:8`) carries `JumpGrid`
+      whose `JumpDistance(int row, int col)` (`JumpGrid.cs:21`) is each cell's own stored value, so
+      the successors range over `1..JumpDistance` along each axis
+      (`MinimumNumberOfVisitedCellsInAGridSolution.cs:70-88`) rather than over a fixed step table
+      `GridSuccessors` can read.
+    - `MinimumReverseOperations` — the board is one-dimensional: `PositionNode(int Position,
+      ReversalBoard)` (`PositionNode.cs:16`) over `ReversalBoard(length, windowSize, banned)`
+      (`ReversalBoard.cs:13`), and a position's mirrors are the windows covering it
+      (`MinimumReverseOperationsSolution.cs:80-94`), which neither the 2-D `Grid` nor a fixed step
+      table expresses.
+    - `MinimumTimeVisitingAllPoints` — `WeightedGridNode` is built at
+      `MinimumTimeVisitingAllPointsSolution.cs:38-39` only as a coordinate pair for
+      `ChebyshevHeuristic.Estimate` (`:41`); the answer sums pairwise Chebyshev distances (`:18`) and
+      walks no graph.
+    - `MinimizeTheMaximumEdgeWeightOfGraph` — the graph is edge-weighted and general, not a board:
+      `EdgeWeightNode(Id, EdgeWeightGraph, MaxWeight)` (`EdgeWeightNode.cs:9`) carries the probe's
+      threshold, and feasibility is a reversed-adjacency reachability check under that threshold
+      (`MinimizeTheMaximumEdgeWeightOfGraphSolution.cs:33`, `:71`).
   - Territory: this item, and only if a candidate is armed here, that solution folder, its tests
     and the benchmark class its arm extends. No library type changes.
   - Done when:
@@ -5845,6 +5883,19 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   where that is stated. The registry is the item's sanctioned place for a class that cannot be made
   stable by the test, and removing an entry stays the proof of a fix; the ledger gains the matching
   D32/D33 entries with their parameter sets, after the audit's renumbering left them free. (w1)
+- 2026-12-04 — P2.7-W1f is recorded before P2.7-W1h, P2.7-W1i, P2.7-W1b, P2.7-W1d and P2.7-W1e
+  land. Its text places it after W1g to W1i, but that clause's stated rationale is the benchmark
+  project and the pending list they share, and W1f changes neither: re-reading its eight candidates
+  at HEAD `50310264` found none armable, so the pass records their drops and deciding declarations
+  with no solution, test, strategy, benchmark class or pending-list change. W1g — whose value-vertex
+  overloads every arm pass consumes — is DONE, so the clause's only code dependency is met. Every
+  other unclaimed item is unreachable (P2.7-W1d and P2.7-W1e carry the same W1g-to-W1i clause and
+  would touch the shared benchmark project, P2.7-W2 waits on the phase measurement), the three
+  remaining arm passes are claimed (W1h by w3, W1i by w5, W1b by w2), P2.5-W3 and P2.6-W1b wait on
+  the owner, and phase 3 waits on the phase-2 audit. Checked: the eight folders are read in full and
+  each reason points at a declaration or a line; `[LeetCodeQuestion]` still matches 1,105 files in
+  `DSAExperimentation.LeetCode.Solutions`; the ledger is the only changed file, so no build, test or
+  lint scope applies. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
