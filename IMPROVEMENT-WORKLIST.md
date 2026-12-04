@@ -3799,11 +3799,6 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     - move a cost into a node or let the arm charge an edge the control does not: the arm reads the
       weight from the board or the cost data exactly as the control's edges do;
     - add a library type or a general abstraction for one solution's arm;
-    - touch W1a's library arms, W1b's predecessor arms, W1d's unit-weight candidates or W1f's
-      recorded drops;
-      `GridCell`, `GridSuccessors` and `GridVertices` (and the existing `Grid` step configuration
-      where the moves differ);
-    - touch W1a's library arms or W1b's predecessor arms;
     - touch W1g to W1i's library arms, W1b's predecessor arms, W1d's unit-weight candidates or
       W1f's recorded drops;
     - run BenchmarkDotNet or claim a cost: the phase's measurement pass alone measures.
@@ -5513,6 +5508,17 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   ready item remained: P2.6-W1a is claimed by w4 and P2.7-W1c by w3, P2.6-W1b waits on D16 and
   P2.5-W3 on the owner, P2.6-W2 on W1a, P2.7's other arms on W1a, and phase 3 on the phase-2 audit,
   so this repair is the pass's unit of work. (w2)
+- 2026-12-04 — P2.7-W1e's Must not is repaired. The previous repair (`9fd24b3a`) claimed to restore
+  it byte for byte from `ed80be5b^` but its diff touched only P2.7-W1d, so W1e's list still held
+  `ed80be5b`'s botched insertion: a stale "touch W1a's library arms..." bullet, a dangling
+  `GridCell`/`GridSuccessors`/`GridVertices` fragment, and a duplicate "touch W1a's library arms or
+  W1b's predecessor arms" bullet, all before the correct "W1g to W1i" bullet `c2096e30` added. The
+  three corrupted lines are deleted, leaving W1e's five intended bullets — its `f4c03dd8` list with
+  the split's `W1a` renamed to `W1g to W1i` — and no other item's lines change. Checked: the kept
+  bullet and the deleted lines are compared with `f4c03dd8`'s block, `ed80be5b`'s diff and
+  `c2096e30`'s diff; docs-only, so no build, test or lint scope. This is the pass's unit because no
+  ready item is unclaimed: P2.6-W1a is claimed by w4, P2.7-W1c by w3, P2.6-W1b waits on D16,
+  P2.5-W3 on the owner, P2.6-W2 on W1a, P2.7's arms on W1a, and phase 3 on the phase-2 audit. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
