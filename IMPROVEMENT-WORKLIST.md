@@ -4114,6 +4114,16 @@ fixed workload.
   `buildSides`), so the lock has now outlived two further pass starts. The sub-pass stays
   unmeasured with that reason until the lock is removed; the lock was clear when the 11:12 pass on
   2026-12-04 started, and that pass measured M2a-1 (its record is below).
+  An attempt at 12:20 on 2026-12-04 claimed `measure-phase-2` for M2a-4 and ran its first `-aa`
+  pass over `RetrogradeAnalysisBenchmarks` and `CountVisitedNodesInADirectedGraphBenchmarks`; the
+  pass harness's ten-minute background-command limit ended it at about 12:30, mid-way through
+  `CountVisitedNodesInADirectedGraph`'s after side, and the ended run left `F:/build/bdn-ab.lock`
+  behind, so M2a-4 stays unmeasured with that reason and no row is recorded. An `-aa` run stopped
+  mid-class is not an A/A: its `RetrogradeAnalysis` sides measured identical code and its
+  `CountVisitedNodesInADirectedGraph` after side has no summary table. The attempt's four logs (one
+  truncated) are under `F:/build/loop/scratch/w4/M2a-4/pass1/`; its `RetrogradeAnalysis` sides read
+  the candidate 1.7-2.7x its control with 2.9-3.2x the allocation, which is consistent with the
+  strict regression a later sub-pass must confirm, never a verdict. M2a-4 re-runs from a clear lock.
   - Why: the rows these passes produce are the only authority under §21.5 for which consumer
     P2.7-W2 moves and which it keeps, and a measurement that cannot pair an arm measures nothing.
     The 16 retarget classes are the engine, tier, P2.5 and P2.4 entry points whose bodies the phase
@@ -5838,6 +5848,14 @@ recommendation. The loop works on other items meanwhile.
   policy's `stale_locks`), so a lock left by a pass the driver ended no longer blocks the next
   measurement pass. A pass that still finds the lock when no measurement is running reports it
   instead of waiting.
+  **Recurred 2026-12-04:** the 12:20 pass's M2a-4 first attempt was ended by the pass harness's
+  ten-minute background-command limit at about 12:30, mid-`CountVisitedNodesInADirectedGraph`'s
+  after side, and left `F:/build/bdn-ab.lock` again; the same permission layer still refuses
+  `rmdir` on it, so M2a-4 cannot run until the driver or the owner clears it. This is the second
+  time option (a) was needed at a pass end and the first time the ended process was a measured
+  run rather than a start that exited 3, so "after any pass it ends" must cover a pass the harness
+  kills, not only one that exits. The cost is one whole sub-pass re-runs, since a killed `-aa` run
+  is no A/A and records no row.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
@@ -8788,6 +8806,17 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `ReferenceMap` itself. The two readings are the same pass's rows. Checked:
   `StateSpaceWalkBenchmarks.cs`'s four arms and their `Benchmark` marks, the report's ratio column,
   and P2.7-M's `StateSpaceWalk` sentence. (w4)
+- 2026-12-04 — M2a-4's first attempt is recorded as an attempt, not as a row, and the sub-pass is
+  left for a later pass from a clear lock. The run's first `-aa` pass was ended by the harness's
+  ten-minute background-command limit mid-`CountVisitedNodesInADirectedGraph`'s after side; an
+  `-aa` run with one truncated log is no A/A, and its `RetrogradeAnalysis` sides measured identical
+  code, so its candidate ratios (1.7-2.7x the control, 2.9-3.2x the allocation) are consistent with
+  a strict regression but decide nothing. The ended run left `F:/build/bdn-ab.lock`, which this
+  session cannot remove (`rmdir` on `F:/build` is refused); the owner queue's lock entry records
+  the recurrence, and M2a-4 re-runs both classes once the driver or owner clears it. The
+  measurement claim is released rather than held across the gap. Checked: the four logs under
+  `F:/build/loop/scratch/w4/M2a-4/pass1/` (one has no summary table), `test -d
+  F:/build/bdn-ab.lock` present, and the scratch directory's own `RetrogradeAnalysis` rows. (w4)
 
 - 2026-12-04 — The owner queue's measurement-time entry no longer says no M2a-1 row exists. Its
   sentence "What has run so far is M1a-1's one class ... and no M2a-1 row, since the stale lock
