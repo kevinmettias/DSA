@@ -1,16 +1,21 @@
 using DSAExperimentation.LeetCode.Catalog;
 using DSAExperimentation.LeetCode.Harness;
+using DSAExperimentation.Learning.Index;
 
 namespace DSAExperimentation.Learning.Model;
 
 // The problems that apply a concept, grouped by the variation each takes of it (ARCHITECTURE 21.4):
 // read from the curated reductions, where a strategy's `reduces to` names the concept and its
 // variation, so no problem is listed by hand and a variation with no reduction simply has no page
-// section. Each strategy's roles (P1.3), verdict counts (P0.3) and further required concepts (P1.3)
-// travel with it; the problem's title, slug and constraints are the catalog's. P1.6 reads this same
-// model for its study views rather than deriving the grouping a second time.
+// section. Each strategy's roles (P1.3), verdict counts (P0.3), further required concepts (P1.3) and
+// declared domain (P1.8) travel with it; the problem's title, slug and constraints are the catalog's.
+// P1.6 reads this same model for its study views rather than deriving the grouping a second time.
 internal static class ConceptApplications
 {
+    // The word a reader sees for a case the strategy's declared domain refuses (ARCHITECTURE 21.5's
+    // not-applicable verdict), shared so the page's verdict column and its domain entry spell it once.
+    internal const string NotApplicableWord = "not applicable";
+
     // ARCHITECTURE 21.4's verdict classes, in the order the page writes them, as the words a reader
     // sees; one table so the model and the renderer never spell a class two ways.
     private static readonly IReadOnlyDictionary<CatalogVerdictKind, string> VerdictWords =
@@ -19,7 +24,7 @@ internal static class ConceptApplications
             [CatalogVerdictKind.Judged] = "judged",
             [CatalogVerdictKind.Differential] = "differential",
             [CatalogVerdictKind.ExecutionOnly] = "execution only",
-            [CatalogVerdictKind.NotApplicable] = "not applicable",
+            [CatalogVerdictKind.NotApplicable] = NotApplicableWord,
             [CatalogVerdictKind.Skipped] = "skipped",
             [CatalogVerdictKind.Failed] = "failed",
         };
@@ -76,8 +81,8 @@ internal static class ConceptApplications
     private static IReadOnlyList<string> ConstraintsOf(Type solution) => LeetCodeCatalog.Question(SlugOf(solution)).Constraints;
 
     // The problem appears once; each strategy that reduces to the concept through this variation is
-    // listed with the roles, verdicts and required concepts the code states for it. A strategy end's
-    // member is its method, and the strategy factory refuses an end without one.
+    // listed with the roles, verdicts, required concepts and declared domain the code states for it. A
+    // strategy end's member is its method, and the strategy factory refuses an end without one.
     private static IReadOnlyList<StrategyApplication> StrategiesOf(
         Type solution,
         IEnumerable<(Relationship Relationship, Variation Taken)> reductions) =>
@@ -90,7 +95,8 @@ internal static class ConceptApplications
                 method,
                 StrategySet.RolesOf(solution, method),
                 VerdictCountsOf(solution, method),
-                RequiredConceptsOf(solution, method)))];
+                RequiredConceptsOf(solution, method),
+                DomainIdentityOf(solution, method)))];
 
     private static IReadOnlyList<(string Kind, int Count)> VerdictCountsOf(Type solution, string method)
     {
@@ -109,6 +115,11 @@ internal static class ConceptApplications
             .Select(relationship => ConceptSet.InstanceOf(relationship.To.Type).Title)
             .Distinct(StringComparer.Ordinal)
             .OrderBy(title => title, StringComparer.Ordinal)];
+
+    // A restricted strategy's declared domain, named by its index identity as the page names every
+    // other type; null when the strategy declares none and answers the problem's every input.
+    private static string? DomainIdentityOf(Type solution, string method) =>
+        StrategySet.DomainOf(solution, method) is { } domain ? TypeIdentity.Of(domain) : null;
 
     private static string SlugOf(Type solution) => CatalogColumns.QuestionOf(solution).TitleSlug;
 }

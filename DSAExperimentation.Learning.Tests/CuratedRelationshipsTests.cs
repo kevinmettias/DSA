@@ -5,9 +5,10 @@ namespace DSAExperimentation.Learning.Tests;
 
 // P1.3's curation over the two slices (ARCHITECTURE 21.4): every strategy of every slice problem has at
 // least one role and reduces to a concept through one of that concept's own variations, nothing is
-// curated outside the slices, the folds refine from graph through DAG and tree to binary tree, and the
-// restricted role waits for P1.8. A relationship's variation is checked against its concept's own
-// variations here, so the model itself does not derive the concept end from the variation it checks.
+// curated outside the slices, and the folds refine from graph through DAG and tree to binary tree. None
+// of the seven restricted strategies is a slice strategy, so a slice strategy carrying Restricted is
+// still caught here (P1.8). A relationship's variation is checked against its concept's
+// own variations here, so the model itself does not derive the concept end from the variation it checks.
 public sealed partial class CuratedRelationshipsTests
 {
     private const string RestrictedRoleName = "Restricted";
@@ -88,7 +89,7 @@ public sealed partial class CuratedRelationshipsTests
             {
                 if (StrategySet.RolesOf(problem, strategy).Contains(RestrictedRoleName, StringComparer.Ordinal))
                 {
-                    findings.Add($"{problem.FullName}.{strategy} carries the restricted role, which P1.8 assigns.");
+                    findings.Add($"{problem.FullName}.{strategy} carries the restricted role; no slice strategy may be restricted.");
                 }
             }
         }

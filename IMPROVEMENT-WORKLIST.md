@@ -2095,7 +2095,7 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     comparison grow by six, then restored the declaration byte for byte and saw the sixth verdict and
     the comparison return.
 
-- **P1.8-W3 The concept page's domain entry — SPECIFIED (2026-12-03; after P1.8-W2).**
+- **P1.8-W3 The concept page's domain entry — DONE (2026-12-03).**
   - Why: W2 makes the catalog report a restricted strategy's refused cases as not applicable, but a
     reader of a concept page sees only the strategy's roles and verdict counts: nothing on the page
     says the strategy is restricted or names what it cannot answer. §21.4's page is the index's unit
@@ -2135,6 +2135,26 @@ the graph, DAG and tree folds, and grow family by family afterwards.
   - Proof: removing the domain entry from the page model (or the renderer's domain text) must fail
     the fixture test that names a restricted strategy's domain; restore it byte for byte and the
     fixture test and the freshness test return green.
+  - Outcome: the learning model reads a restricted strategy's domain beside the roles it reads.
+    `StrategySet.DomainOf` returns the type a strategy's `LeetCodeDomainAttribute` names (null when
+    it declares none), and `StrategyApplication` carries it as its index identity;
+    `ConceptApplications` fills it from the code, so a curated page states it without new curation.
+    `ConceptPageRenderer` appends `— domain <type> (N not applicable)` to a restricted strategy's
+    entry only, the count read from the same verdict counts the line already states, so a
+    non-restricted entry names no domain; the prose explaining the limit stays the concept's
+    Markdown. Proved over the fixture page's `RestrictedFixtureStrategy` (domain
+    `Example.RestrictedDomain`, 4 not applicable) and a real restricted strategy, Rectangle Overlap's
+    `IsOverlappingByUnitGridIntersectionScan`, whose domain `RectangleOverlapDomain` the model reads
+    by test. None of the seven restricted strategies is curated, so every generated page stays
+    byte-identical and the freshness test passes. `NoSliceStrategy_CarriesTheRestrictedRole` keeps its
+    slice scope and now reports "no slice strategy may be restricted", without naming P1.8.
+    Learning.Tests 203 pass (198 before; +5). Proof: removing the renderer's domain block and its helper
+    failed `ARestrictedStrategy_NamesItsDomainTypeAndNotApplicableCount` on `Example.RestrictedDomain`;
+    restoring both byte for byte returned the fixture and freshness tests to green. Gate PASS (eight
+    test projects, 30,325 tests). Lint: 0 new findings on a changed line across the C# phases over the
+    two changed folders; the `duplicate-constant` `LineFeed` finding and `check-test-coverage`'s
+    single-folder findings sit on unchanged lines or are the not-applicable check the 2026-12-03
+    decision records.
 
 - **P1.7 Vertical-slice verification — SPECIFIED (2026-12-03; runs after P1.8-W3).**
   - Why: phase 1's two slices are its proof, and pages that each look right can still disagree

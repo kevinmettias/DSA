@@ -181,6 +181,12 @@ internal static class ConceptPageRenderer
                 text.Append(" — requires ").Append(required);
             }
 
+            if (strategy.Domain is { } domain)
+            {
+                text.Append(" — domain `").Append(domain).Append("` (")
+                    .Append(NotApplicableCount(strategy)).Append(' ').Append(ConceptApplications.NotApplicableWord).Append(')');
+            }
+
             text.Append(LearningConstants.LineFeed);
         }
 
@@ -195,6 +201,11 @@ internal static class ConceptPageRenderer
 
     private static string VerdictCountsText(IReadOnlyList<(string Kind, int Count)> counts) =>
         string.Join(", ", counts.Select(count => $"{count.Kind} {count.Count}"));
+
+    // A restricted strategy's domain entry states how many cases the catalog reports not applicable
+    // for it, read from the verdict counts the line already carries rather than a second fact.
+    private static int NotApplicableCount(StrategyApplication strategy) =>
+        strategy.VerdictCounts.FirstOrDefault(count => count.Kind == ConceptApplications.NotApplicableWord).Count;
 
     private static void AppendNone(StringBuilder text) => text.Append("- none").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 }

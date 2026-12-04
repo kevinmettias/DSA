@@ -4797,7 +4797,10 @@ for instance, runs over an explicit sorted sequence (LC 35, LC 34), an implicit 
 LC 278), a computed feasibility test (LC 875, LC 1011) or a feasibility test that is itself an
 algorithm (LC 410). Each problem lists its constraints and its complexity under them, its
 strategies with their roles (§21.3) and how far each was verified (§21.5), and the concepts each
-strategy requires beyond the one it applies, which a study order and readiness need.
+strategy requires beyond the one it applies, which a study order and readiness need. A strategy that
+declares a domain (§21.5) also names that domain type and the number of its cases the catalog reports
+not applicable, so a restricted strategy's limit sits beside the verdict counts it bounds; why the
+limit exists stays the concept's prose, never a generated string.
 
 Concepts are grouped by computational behaviour rather than by how the input looks, and the groups
 overlap: Dijkstra belongs to frontier exploration and to state-space optimization, a segment tree to

@@ -6,9 +6,10 @@ namespace DSAExperimentation.Learning.Tests;
 
 // The concept page's text (ARCHITECTURE 21.4, P1.5-W1): its twelve authored sections in order with an
 // absent one written as "not written yet", each evidence class under its name, a Proposed relationship
-// named Proposed, a specialization record under its heading with its prose, and an experiment that
-// says it has no measured row rather than stating a measurement. The page fixture omits most of the
-// twelve, and the probe record is what the written heading pairs with.
+// named Proposed, a specialization record under its heading with its prose, an experiment that says it
+// has no measured row rather than stating a measurement, and a restricted strategy's entry naming its
+// domain type and not-applicable count beside a non-restricted entry that names none (P1.8). The page
+// fixture omits most of the twelve, and the probe record is what the written heading pairs with.
 public sealed partial class ConceptPageRendererTests
 {
     private const string RefreshCommand = "dotnet run --project DSAExperimentation.Learning -- pages";
@@ -71,6 +72,23 @@ public sealed partial class ConceptPageRendererTests
     }
 
     [Fact]
+    public void ARestrictedStrategy_NamesItsDomainTypeAndNotApplicableCount()
+    {
+        var line = LineContaining("RestrictedFixtureStrategy");
+
+        Assert.Contains("Example.RestrictedDomain", line, StringComparison.Ordinal);
+        Assert.Contains("4 not applicable", line, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ANonRestrictedStrategy_NamesNoDomain()
+    {
+        var line = LineContaining("`FixtureStrategy`");
+
+        Assert.DoesNotContain("domain", line, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public void AnImplementation_NamesTheStrategiesTheIndexReachesItFrom() =>
         AssertRendered("`Example.Type` — reached by 5 enrolled strategies (derived)");
 
@@ -119,8 +137,15 @@ public sealed partial class ConceptPageRendererTests
                                 new(
                                     "FixtureStrategy",
                                     ["Reference", "Interview"],
-                                    [("judged", 3), ("differential", 1), ("execution only", 2), ("skipped", 0), ("failed", 0)],
-                                    ["Some required concept"]),
+                                    [("judged", 3), ("differential", 1), ("execution only", 2), ("not applicable", 0), ("skipped", 0), ("failed", 0)],
+                                    ["Some required concept"],
+                                    null),
+                                new(
+                                    "RestrictedFixtureStrategy",
+                                    ["Restricted"],
+                                    [("judged", 1), ("differential", 0), ("execution only", 0), ("not applicable", 4), ("skipped", 0), ("failed", 0)],
+                                    [],
+                                    "Example.RestrictedDomain"),
                             ]),
                     ]),
             ],
