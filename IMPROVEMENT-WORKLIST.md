@@ -2653,7 +2653,7 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     stop compiling, showing the compile-time tier gate still selects the guard; and an existing arm
     run through the adapter must return what it returned before.
 
-- **P2.2-W2 The value-vertex witness and its evidence — SPECIFIED (2026-12-03; second of P2.2's two
+- **P2.2-W2 The value-vertex witness and its evidence — DONE (2026-12-04; second of P2.2's two
   passes; runs after P2.2-W1).**
   - Why: a contract is only a promise until a real witness keeps it. `GridNode.cs` says in its own
     comment that it is a reference type only because the contracts require one, so a grid cell is
