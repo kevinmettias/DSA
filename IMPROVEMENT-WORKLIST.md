@@ -6506,6 +6506,23 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-04 — P2.7-W1's seven arm passes are all DONE and landed, so the parent's closure is due
   under the P2.6 precedent; it is left to the records pass that closes it so this pass makes one
   unit, the measurement's specification. (w4)
+- 2026-12-04 — P2.7-W1's item text is spliced at the branch tip, and its repair is the next pass's
+  unit, not this one's. The body holds two overlapping copies of its opening paragraph — the second
+  begins mid-heading at "P2.7-W1h and P2.7-W1i; ran after P2.6).**" — because `6b425cda` landed the
+  close with that second copy already in its diff, and then `4b3e54a1`, a repeat of the same close
+  based on `e1ffa151`, landed on top of it (`4b3e54a1`'s parent is `62f4689b`) and its added
+  "All seven passes landed" paragraph was union-merged after the second copy, leaving a detached
+  "ran after W1g and could run concurrently..." fragment between them. The repair is one coherent
+  paragraph with one "All seven passes landed" record, but a pass whose base is the earlier
+  `62f4689b` cannot express it safely: the deletion that removes the second copy abuts the lines
+  `4b3e54a1` inserted, so the lander's union merge cannot be relied on to produce the single copy
+  and may keep the fragment or add a third. This pass records the defect and leaves the delete to
+  the next pass, whose tree the driver resets to a base at or after `4b3e54a1`. It is this pass's
+  unit because every implementable item is claimed (the phase measurement by w4) or waits on one
+  (P2.7-W2 on that measurement; P2.5-W3 and P2.6-W1b on the owner; phase 3 on the phase-2 audit),
+  and the phase-2 audit reads this item. Checked: `git show 4b3e54a1:IMPROVEMENT-WORKLIST.md` holds
+  both copies and the fragment, and `4b3e54a1`'s parent is `62f4689b`; docs-only, so the ledger is
+  the only changed file and no build, test or lint scope applies. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
