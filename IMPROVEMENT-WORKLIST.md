@@ -3387,8 +3387,9 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   - Proof: make the view report a child for a leaf position and the slot law's leaf test must fail;
     the absence test is the one D16's settled shape provides.
 
-- **P2.6-W2 The heap on the general walk — SPECIFIED (2026-12-04; third of P2.6's three passes;
-  runs after P2.6-W1a).**
+- **P2.6-W2 The heap on the general walk — DONE (2026-12-04; third of P2.6's three passes;
+  ran after P2.6-W1a; landed in `Algorithms/Sifting/`, since composing an `Algorithms/` engine moves
+  the type up to that tier by §13.5's override).**
   - Why: a witness that only enumerates the node set shows the identity is declarable, not that it
     carries an algorithm. Re-deriving one hand-written recursion on the general engines proves the
     latter, and the cheapest is the heap array's sift: `Heap`'s `SiftUp`/`SiftDown` are the array's
@@ -3396,7 +3397,10 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     them with the same answers, so the two can be held side by side and compared by measurement.
     Both remain, as the A/B's arms.
   - Change:
-    - `HeapByTopology<Element, TOrder>` in `DataStructures/Heap/`: a public sealed class with
+    - `HeapByTopology<Element, TOrder>` in `Algorithms/Sifting/` (the item's original
+      `DataStructures/Heap/` path contradicts §13.5's tier override, which moves a type that composes
+      an `Algorithms/` engine up to `Algorithms/`; filed the same way as `HammingDistances` and
+      `CompressedCoordinates`): a public sealed class with
       `Heap`'s public surface (`Count`, `Push`, `TryPeek`, `TryPop`) whose sift is the general
       engine's, derived over W1a's `HeapArraySuccessors`/`HeapArrayVertices` for the child relation
       (so removing the witness's `ITreeSuccessors` stops it compiling). `Push` appends and sifts up
@@ -3411,9 +3415,9 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     - The tree tier's per-witness paragraph gains `HeapArray`'s mechanism; §13.7's array-tree
       answer and §13.9's first-test paragraph gain the derived sift; §13.3's rows and §21.9 if a
       detail changes are updated with it.
-  - Territory: `DataStructures/Heap/HeapByTopology.cs` (and no change to `Heap.cs`, `HeapArray.cs`
+  - Territory: `Algorithms/Sifting/HeapByTopology.cs` (and no change to `Heap.cs`, `HeapArray.cs`
     or `HeapArrayIndex.cs` beyond a doc comment naming the new witness);
-    `DSAExperimentation.Tests/DataStructures/Heap/**`;
+    `DSAExperimentation.Tests/Algorithms/Sifting/**`;
     `DSAExperimentation.Benchmarks/StrategySwaps/` for `HeapSiftBenchmarks`;
     `ARCHITECTURE.md` §13.3, §13.7, §13.9, §13.10, §13.13, §21.9 if a detail changes; this item.
   - Done when:
@@ -5662,6 +5666,34 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   lint scope applies beyond that run. Closing it is this pass's unit of work because the one ready
   implementation item is claimed (P2.6-W2 by w1), P2.7's arms wait on it, P2.5-W3 and P2.6-W1b wait
   on the owner, and phase 3 awaits the phase-2 audit. (w4)
+- 2026-12-04 — P2.6-W2's `HeapByTopology` is filed in `Algorithms/Sifting/`, not the
+  `DataStructures/Heap/` path the item names: §13.5's tier override moves a type that composes an
+  `Algorithms/` engine up to `Algorithms/` (tier 1 may not depend on tier 2), exactly as
+  `HammingDistances` and `CompressedCoordinates` are filed, and `LayeringTests` enforces it. The
+  item's own Change and Territory lines are corrected in the same commit. The type rebuilds
+  `HeapArraySuccessors` once per `TryPop`, since the witness reads `Count` at construction, and
+  sifts up by `HeapArrayIndex.Parent`, since the
+  witness supplies children and not parents: the derived form pays O(n) per removal beside the
+  specialization's O(log n), which the phase measurement records, and the compile dependency on the
+  witness is held through `SiftDownPath`'s constrained type argument. (w1)
+- 2026-12-04 — P2.6-W2 holds the randomized agreement on the storage itself, read through each
+  class's private `_store` field from the test, because no public surface exposes a heap's array and
+  `Heap` may change only its doc comment; the removal order alone cannot show the sifts swap the
+  same positions. (w1)
+- 2026-12-04 — P2.6-W2's first landing failed the driver's gate in
+  `DSAExperimentation.Learning.Tests` with the known stack overflow in `NumberOfWaysToPaintN3Grid`'s
+  memoized replay, reached through the catalog verification the index tests run (recorded on
+  2026-12-04 as pre-existing and outside its item's territory): the same tree passes 205 of 205 when
+  the project runs alone, and the untouched HEAD passes it twice, so the failure is not this item's
+  code. It is re-committed from the same blobs so the gate retries; the phase-2 audit still owns the
+  flake's disposition. (w1)
+- 2026-12-04 — P2.6-W2's lint runs the corpus `check-test-coverage` over the whole tree with the two
+  solution files the checker's parser cannot read set aside for the run and restored byte-identically
+  (sha256 unchanged; the P2.6-W1a precedent). It reports no finding on `HeapByTopology.cs` or its
+  test, so the narrow-folder run's four "no test names it" rows are scope artifacts: the companion
+  test class lives in the Tests project and the check attributes it by name only when both are in the
+  corpus. The four `name-semantics` advisory rows on the new test class are the same rows the
+  existing `HeapTests` carries unwaived, so none is new debt. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

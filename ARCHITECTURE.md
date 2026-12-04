@@ -937,6 +937,7 @@ specifically:
 | `Sampling/` | `PrefixSumSampler`, `AliasSampler` | flat — an index drawn with probability proportional to its weight, from a ticket the caller draws: prefix sums and a binary search, O(log n) per draw, or Vose's alias table, O(1); both exact, so a test enumerates every ticket |
 | `Searching/` | `BinarySearch`, `SearchRange`, `NearestBoundary` (§19.7), `MonotonePredicateSearch`, `IMonotonePredicate` (§9.6), `CompressedCoordinates` (§19.3) | flat — no topology axis at all; `BinarySearch` is generic over `Sequence.IRandomAccessSequence<T>` (§13.6), `MonotonePredicateSearch` over a rule on an integer interval (§9.6) |
 | `ShortestPaths/` | `IPathHeuristic`, `ZeroHeuristic`, `ManhattanHeuristic`, `ChebyshevHeuristic`, `ShortestPath`, `BellmanFord`, `AllPairsShortestPaths`, `DenseDistanceMatrix` (general edge-weighted tier, §16; `ShortestPath`, `BellmanFord` and `AllPairsShortestPaths` each carry universe and weighted-successor instance overloads beside the static ones, which delegate through `StaticWeightedSuccessors`) + `BreadthFirstDistances` (unweighted, §19.4) + `Grids/{GridShortestPath,GridEarliestArrival,IArrivalRule,WaitInPlaceArrival,ParityBounceArrival}` (grid tier; `GridEarliestArrival` is the time-dependent search, where a move's cost depends on the second it leaves at and a static-abstract `IArrivalRule` prices it) + `Hamming/HammingDistances` (Hamming tier, §17.6) | structure-specific tiers nested beside the general one (§13.1) |
+| `Sifting/` | `HeapByTopology` | flat — the heap array's sift derived on `Traversal/TopDown`'s walk over `Graph/Dags/Trees/Arrays/`' heap witness; filed here rather than in `DataStructures/Heap/` because it composes an `Algorithms/` engine (§13.5's tier override), beside `Heap`'s hand-written sift (§13.7) |
 | `Sorting/` | `MergeSort`, `SortBounds` | flat — no topology axis at all, generic over `Sequence.IIndexedSequence<T>` instead (§13.6) |
 | `StringMatching/` | `PrefixFunctionSearch`, `ZFunction`, `RollingHashSearch`, `Manacher` | flat — over a `ReadOnlySpan<char>` with an optional `IEqualityComparer<char>`, no topology axis and no Representation of this repo's own |
 | `TopologicalSort/` | `TopologicalSort`, with a vertex-universe overload beside its `IEnumerable` one | flat — only one tier exists (§15) |
@@ -1059,8 +1060,8 @@ one real implementation, so they stay in `Algorithms/`, decoupled from any one.
 
 The one thing that overrides the hardwired rule is the tier order (§17.2): a type that would belong
 in `DataStructures/` by this section but composes an `Algorithms/` engine moves up to `Algorithms/`,
-because tier 1 may not depend on tier 2. `HammingDistances` (§17.6) and `CompressedCoordinates`
-(§19.3) are filed this way.
+because tier 1 may not depend on tier 2. `HammingDistances` (§17.6), `CompressedCoordinates`
+(§19.3) and `HeapByTopology` (§13.7) are filed this way.
 
 ### 13.6 `DataStructures/` folders are named for identity: `Sequence/`
 
@@ -1100,7 +1101,8 @@ indices are identities under, in `Graph/Dags/Trees/Arrays/`:
   implicit tree's children; `FenwickVertices` numbers the 1-based positions.
 - `HeapArraySuccessors` and `HeapArrayVertices` read a `HeapArray`: the successor's complete tree is
   read once from the storage at construction, and the universe follows its `Count`; both are
-  internal, as the storage is.
+  internal, as the storage is. `HeapByTopology` derives `Heap`'s sift on the general walk over them
+  (§13.7's array-tree answer).
 - `ParentArraySuccessors` and `ParentArrayVertices` carry a parent array, validated at construction,
   and a node id is its own index.
 
@@ -1171,7 +1173,8 @@ one of these mechanisms:
   each component, and the position 0 the query loop stops at is never a vertex.
 - `HeapArraySuccessors` is kept by construction from the storage's `Count` at the moment the witness
   is made: children 2i+1 and 2i+2 below `Count`, the complete tree `HeapArrayIndex` names, whose
-  walk from slot 0 reaches every slot once. It is internal, as `HeapArray` is.
+  walk from slot 0 reaches every slot once. It is internal, as `HeapArray` is. The derived sift
+  walks it: removing its `ITreeSuccessors` stops `HeapByTopology` compiling.
 - `StaticTreeSuccessors` and `StaticDagSuccessors` hold nothing and inherit the wrapped witness's
   mechanism, and a DAG-tier fixture proves sharing a descendant is allowed where only the DAG law
   applies.
@@ -1415,8 +1418,8 @@ structure stays domain-local, correctly, for a stated reason — not a default.
 distinct from that storage. On that reading the segment tree's arena, the Fenwick array's two
 implicit trees and the heap array pass it, through the struct witnesses in
 `Graph/Dags/Trees/Arrays/` (§13.7); a parent array passes it trivially, its id already its own
-index. Their own recursions stay beside the witnesses, and deriving one on the general engines is
-P2.6-W2's.
+index. Their own recursions stay beside the witnesses, and the heap array's sift is also derived on
+the general walk in `HeapByTopology` (§13.7).
 
 `BitTrie` passes both, and it is the one trie now: `Int32BitsKey` over `BinarySlots`, a store that
 keeps a node's two children inline, one per binary digit (`BinaryDigits`), with `BitTrieNode`, which
@@ -1855,8 +1858,18 @@ loop stops at is never a vertex. The structure's own loops are unchanged.
 and which children a slot has depends on `Count` — which is why the witness is a struct that reads
 its storage (`HeapArraySuccessors`, internal as the storage is), building the complete tree once
 from `Count` at construction, with `HeapArrayVertices` its universe. `HeapArrayIndex` still names
-its steps (§4), and `Heap`'s own sift is unchanged; P2.6-W2 derives the sift on the general walk
-beside it.
+its steps (§4), and `Heap`'s own sift is unchanged.
+
+**The sift, derived.** `HeapByTopology<Element, TOrder>`, filed in `Algorithms/Sifting/` because it
+composes an engine (§13.5), has `Heap`'s public surface, and its `Push` and `TryPop` sift on
+`TopDownTraversal.Walk` over a path successor built from
+`HeapArraySuccessors`, the child chosen before the walk enters it and each step's `Descend` swapping
+the two positions, so the path's vertices are exactly `SiftUp`'s and `SiftDown`'s. Its
+specialization record reads the other way round: the general top-down rule is specialized to the
+array's arithmetic in `Heap`, whose hand-written sift stays beside it. The derived form reads the
+witness's child table, which is built from `Count`, so it rebuilds that table once per removal and
+pays O(n) where the specialization pays O(log n); the phase measurement records the difference and
+the A/B decides nothing about which form exists.
 
 **What the JIT made of it.** Tier-1 code read with `DOTNET_JitDisasm` under the `inlining` verb
 (§19.8), 15 s an arm, twice a side with dynamic PGO and once without, against 6645be36:
@@ -5292,5 +5305,5 @@ history, and each points here.
   indexes rows). The hand-written recursion stays beside it as a specialization with its own
   record, and the A/B decides nothing about which one exists. P2.6's first pass lands them: the
   five witnesses sit in `Graph/Dags/Trees/Arrays/` (§13.7), sharing the one `OffsetChildren` view,
-  and the structures and their recursions are unchanged; P2.6-W2 derives the heap's sift on the
-  general walk beside the hand-written one.
+  and the structures and their recursions are unchanged; P2.6-W2 derived the heap's sift on the
+  general walk beside the hand-written one (`HeapByTopology`, §13.7).

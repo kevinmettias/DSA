@@ -578,6 +578,13 @@
     },
     {
       "check": "check-presumption",
+      "path": "DSAExperimentation/Algorithms/Sifting/HeapByTopology.cs",
+      "reason": "TryPeek's default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true), the same member Heap.cs has; named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
       "path": "DSAExperimentation/DataStructures/Stack/Stack.cs",
       "reason": "default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true); named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
@@ -734,6 +741,13 @@
       "check": "check-function-cohesion",
       "path": "DSAExperimentation.Tests/DataStructures/Heap/HeapTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Of the 3 tests this entry waives, 1 performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. The remaining tests are not that shape: `Count_ReflectsPushesAndPops` asserts between mutations because the count is the subject rather than the mutations: the name claims Count reflects a *sequence* of operations, so the test has to observe it partway through to show which operation moved it; `Push_Pop_InterleavedOperations_MaintainsHeapOrder` interleaves pushes and pops and asserts between them because the interleaving is its subject: the name claims heap order holds *across* the mixed sequence, so observing only the end state would not show that an intermediate push or pop left the heap valid. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-function-cohesion",
+      "path": "DSAExperimentation.Tests/Algorithms/Sifting/HeapByTopologyTests.cs",
+      "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' `Count_ReflectsPushesAndPops` asserts between mutations because the count is the subject rather than the mutations: the name claims Count reflects a *sequence* of operations, so the test has to observe it partway through to show which operation moved it, exactly as HeapTests' waiver for the same member records. `TryPeek_NonEmptyHeap_ReturnsTrueAndDoesNotRemoveElement` pushes two elements, peeks twice and asserts the count because a peek that does not remove is one claim about one subject, observed on both sides: a helper per step would fragment the single assertion the test makes. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
@@ -3567,6 +3581,13 @@
       "check": "check-value-sharing",
       "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Arrays/ParentArraySuccessors.cs",
       "reason": "P2.3's decision makes every capability witness a struct, and this one carries a parent array's child table: two arrays built once by one scan at construction and never written again, so every copy shares an answer nobody changes and the defect the rule names - a write through one copy seen by another - cannot be written. The rule's remedy, giving the sharing an identity as a reference type, is unavailable because the witness itself must stay a value; the accepted immutable-snapshot alternative would replace the flat int[] the witness is specified to carry.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-value-sharing",
+      "path": "DSAExperimentation/Algorithms/Sifting/HeapByTopology.cs",
+      "reason": "The sharing is the point, and P2.3's decision makes a capability witness a struct: the two path witnesses reach the heap array's live storage, and the whole walk is that one storage being swapped by the hooks, so a copy must see the same array every other copy sees - a value holding an immutable snapshot could not sift in place, and a reference type would make each engine call a shared-generic class witness instead of a direct constrained call. The one-element buffer is written and read inside a single Successors call before the walk recurses, so no copy relies on it across calls. The rule's remedy - give the sharing an identity as a reference type - contradicts the struct-witness decision the same way the waived array witnesses' entries record.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     }
