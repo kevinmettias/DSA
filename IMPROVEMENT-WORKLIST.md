@@ -3472,8 +3472,10 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   reasons (W1f). W1g, W1h and W1i run after P2.6-W2; W1g owns the value-vertex
   `BreadthFirstDistances` overloads all three arms search through (measured 2026-12-04: only W1g's
   territory names that file, and the early-stopping `To` algebra is private to it), so W1h and W1i
-  run after W1g and may run concurrently with each other; W1b and W1d to W1f run after W1g to W1i,
-  with whose arms they share the benchmark project and the pending list. Its why is unchanged:
+  run after W1g and may run concurrently with each other; W1b and W1d to W1f are placed after W1g
+  to W1i, with whose arms they share the benchmark project and the pending list; W1b, W1d and W1f
+  began before that order's later passes landed, each with its run order and the reason recorded
+  in its heading and in "L12 loop decisions". Its why is unchanged:
   - Why: P2.4 gave the instance, weighted, universe and predecessor capabilities and P2.3 the dense
     identity, but no consumer has moved, because §21.5's rule is that a move follows evidence: a
     consumer moves only where an experiment shows a strict gain, behind the correctness tests it
@@ -3922,7 +3924,11 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     fail.
 
 - **P2.7-W1f The candidates that stay on the reference node — DONE (2026-12-04; seventh of
-  P2.7-W1's seven passes and third of P2.7-W1c's three; runs after P2.7-W1g to P2.7-W1i).**
+  P2.7-W1's seven passes and third of P2.7-W1c's three; its text places it after P2.7-W1g to
+  P2.7-W1i, and it ran before P2.7-W1h, P2.7-W1i, P2.7-W1b, P2.7-W1d and P2.7-W1e landed because
+  its eight drops (re-read at HEAD `50310264`) change no solution, test, benchmark class or
+  pending-list entry, W1g's overloads being its only code dependency — the reason is recorded in
+  "L12 loop decisions").**
   - Why: the remaining eight folders P2.2's count names build no consumer the grid capabilities
     can arm, and the rule P2.7-W1c stated — a solution whose node carries context the capabilities
     cannot express is dropped with its reason recorded — is what makes that a recorded result
@@ -6235,6 +6241,19 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   on the phase-2 audit), and a DONE item's text that promises a move the code never made is a
   records defect the phase-2 audit would read as a gap. Checked: the four signatures and the
   universe overload's delegation named above; docs-only, so no build, test or lint scope. (w5)
+- 2026-12-04 — P2.7-W1f's heading said it "runs after P2.7-W1g to P2.7-W1i", but its own commit's
+  decision records that the pass ran before P2.7-W1h, P2.7-W1i, P2.7-W1b, P2.7-W1d and P2.7-W1e
+  landed: none of its eight candidates is armable, so it changes no solution, test, benchmark class
+  or pending-list entry, and W1g's value-vertex overloads are its only code dependency. P2.7-W1b's
+  and P2.7-W1d's headings already state the same kind of early start with its reason; W1f's did
+  not, and P2.7-W1's ordering clause read beside them as a rule the three passes broke. The heading
+  now records the actual run order and the parent marks its placement as the order with the early
+  starts recorded in the headings and in these decisions. Only those two passages change; no item
+  boundary, prerequisite, finding or work order moves. This is the pass's unit because every
+  implementable item is claimed or blocked — P2.7-W1e by w4; P2.5-W3 and P2.6-W1b on the owner; the
+  phase measurement on P2.7-W1e; phase 3 on the phase-2 audit. Checked: each arm's commit and
+  decision give its start (W1b before W1h and W1i landed, W1d with W1i in flight, W1f before all
+  five), and the ledger is the only changed file, so no build, test or lint scope applies. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
