@@ -4407,6 +4407,20 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   uses `ReferenceEquals`, which a value vertex cannot keep, and each part names in the pending list
   the existing classes that time its moved algorithms, the lesson P2.2-W1's late measurement entry
   records. (w4)
+- 2026-12-04 — The w3 conflict on `8c06b704` needed no redo: P2.2-W2 is DONE at HEAD, landed
+  independently as `3a0ba653` (w4), and its four done-when lines hold — `GridCell`, `CellChildren`
+  and `GridSuccessors` sit beside `GridTopology` with agreement tests on a walled and an octilinear
+  board, `ValueVertexIdentityTests` walks a struct vertex through `Reduce.Graph` (a nonzero typed
+  `IEquatable<T>.Equals` count and none on the boxed overload) and `TreeFold.Fold`, and §3.2 and
+  §13.3 name the witness. The failed commit's tree differs only in its own test and fixture
+  organization and in the shared `GridOpenSteps` helper it introduced; the landed version keeps a
+  private `OpenStepsOf` in each children view, which the item's "built the way `GridChildren` is"
+  permits, so no done-when line is missed. The item's claim belongs to the landing pass, and landing
+  it again would list the item twice, which the driver refuses, so this pass verifies and records the
+  resolution instead of re-implementing it. Re-verified at HEAD `0966fa15`: the library test project
+  builds with no warnings and its 83 grid tests pass. No unclaimed ready item remained: P2.3 is
+  claimed by w1, P2.4-W1 to W3 await P2.3, P2.5 to P2.7 await those, and phase 3 awaits the phase 2
+  audit. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
