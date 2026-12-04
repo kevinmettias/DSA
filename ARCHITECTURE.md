@@ -1141,8 +1141,8 @@ one of these mechanisms:
 - `RootedTreeTopology`'s promise rests on the array its caller supplies: `ParentArrayTree.Build`
   links exactly what it is given, so the problem's own `parent[i] < i` convention is the caller's
   precondition, and the suite holds the builder's valid fixtures to the law. A validation that would
-  make construction the guarantee is specified and blocked on two cyclic dataset cases in the
-  catalog (IMPROVEMENT-WORKLIST's owner queue), so the precondition stands until the owner decides.
+  make construction the guarantee is P2.5-W3's, blocked on two cyclic dataset cases in the catalog
+  (IMPROVEMENT-WORKLIST's owner queue), so the precondition stands until the owner decides.
 - `TrieTopology` and `TrieNodeTopology` are kept by construction: a node is made only by its
   store's `GetOrAddChildFor` (the library's trie node constructors are internal) and is attached
   under exactly the node the store walked from, so every node has one incoming edge. A test

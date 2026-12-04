@@ -2482,7 +2482,7 @@ Phase 1 closes; phase 2 opens (§21.6), its items already specified.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
-Sixteen passes, in this order, the graph contracts redesigned additively (§21.6 phase 2
+Seventeen passes, in this order, the graph contracts redesigned additively (§21.6 phase 2
 and the Graphs row of "L12 recorded objectives"): value vertices and context-bearing topologies,
 separate capabilities, explicit invariant assurance, the array-and-index witnesses and consumers
 moved one at a time, beside the contracts of today. P2.1 to P2.7 are specified here in phase 0's
@@ -2490,14 +2490,16 @@ format (P2.5 to P2.7 on 2026-12-03); P2.2 is split into W1 and W2 on 2026-12-03 
 the engines, then the value-vertex witness and its evidence), P2.4 into W1 to W3 on 2026-12-04
 (the capability contracts and their witnesses, then the weighted algorithms, then the connectivity
 algorithms), P2.5 into W1 and W2 on 2026-12-04 (the contract suites and the existing witnesses'
-assurance, then the construction-guaranteed solution witnesses), P2.6 into W1 and W2 on 2026-12-04
-(the children view and the five array-and-index witnesses with their evidence, then the heap derived
-on the general walk) and its W1 into W1a and W1b on 2026-12-04 (the five witnesses, then the heap
-array's slot view in the shape D16 settles), P2.7's arms into W1a to W1c on 2026-12-04 (the
-library-level consumers, then the predecessor consumers, then the node-per-cell solutions), and
-P2.7's move is decided by measurement, so its arms are built in those three passes and W2 selects
-after the phase's measurement pass; between them that pass measures the pending items and P2.7's
-arms. They start only after phase 1's audit is recorded and its findings reconciled with them;
+assurance, then the construction-guaranteed solution witnesses), its owner-blocked array validation
+split out as P2.5-W3 on 2026-12-04 (the root-array validation, gating nothing), P2.6 into W1 and W2
+on 2026-12-04 (the children view and the five array-and-index witnesses with their evidence, then
+the heap derived on the general walk) and its W1 into W1a and W1b on 2026-12-04 (the five
+witnesses, then the heap array's slot view in the shape D16 settles), P2.7's arms into W1a to W1c
+on 2026-12-04 (the library-level consumers, then the predecessor consumers, then the node-per-cell
+solutions), and P2.7's move is decided by measurement, so its arms are built in those three passes
+and W2 selects after the phase's measurement pass; between them that pass measures the pending
+items and P2.7's arms. They start only after phase 1's audit is recorded and its findings reconciled
+with them;
 phase 1 finishing does not start phase 2.
 
 An item that changes timed code adds its benchmark classes to "Measurement pending (phase 2)" at the
@@ -3060,11 +3062,13 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     because the parent edge is folded in as a back edge and its bridge disappears.
 
 - **P2.5 Explicit invariant assurance — SPECIFIED (2026-12-03; split 2026-12-04 into P2.5-W1 and
-  P2.5-W2; runs after P2.4-W2 and P2.4-W3).** The item holds two passes of the size this phase has
-  used: the two contract suites, the existing witnesses' construction rules and their per-witness
-  rows (W1), and the two solution witnesses rebuilt as construction-guaranteed values (W2). W1 runs
-  after P2.4-W2 and P2.4-W3; W2 runs after W1, whose DAG suite it configures its witnesses in. Its
-  why is unchanged:
+  P2.5-W2, and P2.5-W1's owner-blocked array validation split out as P2.5-W3 on 2026-12-04; runs
+  after P2.4-W2 and P2.4-W3).** The item holds three passes: the two contract suites, the existing
+  witnesses' per-witness rows and the negative fixtures (W1, DONE as `41e3c4b5`), the two solution
+  witnesses rebuilt as construction-guaranteed values (W2, DONE as `cdfbafea`), and
+  `ParentArrayTree.Build`'s root-array validation (W3, BLOCKED ON OWNER). W1 ran after P2.4-W2 and
+  P2.4-W3; W2 ran after W1, whose DAG suite it configured its witnesses in; W3 waits on the owner
+  and gates nothing. Its why is unchanged:
   - Why: P2.2's `ITreeSuccessors` restates `ITreeTopology`'s promise (unique ancestry: no node is
     reachable along two different paths) and `IDagSuccessors` restates `IDagTopology`'s
     (acyclicity), but nothing keeps either promise where a node's links are mutable. `BinaryTreeNode`
@@ -3076,17 +3080,13 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     does not own. D15 records the first two; §21.5 requires a law to be checked rather than assumed
     from agreement, and §21.9's tree tier is worth nothing if the promise is merely declared.
 
-- **P2.5-W1 The contract suites and the existing witnesses' assurance — BLOCKED ON OWNER (2026-12-04;
-  first of P2.5's two passes; runs after P2.4-W2 and P2.4-W3).** **Landed** (`41e3c4b5`): the two
-  suites, every library witness's configuration, the negative fixtures and ARCHITECTURE §13.7's
-  per-witness paragraph. **Blocked:** `ParentArrayTree.Build`'s validation cannot land as
-  specified, because two catalog dataset cases are cyclic inputs that violate their own problem's
-  constraints — LC 1916
-  (`count-ways-to-build-rooms-in-an-ant-colony`) dataset case 55 and LC 2246
-  (`longest-path-with-different-adjacent-characters`) dataset case 5, both with self-parent entries
-  (e.g. `prevRoom[11] == 11`) — so rejecting them fails `CatalogCaseTests` for those problems. The
-  validation was written and reverts cleanly; whether to drop those two cases or keep the builder
-  lenient is in "L12 owner queue" below.
+- **P2.5-W1 The contract suites and the existing witnesses' assurance — DONE (2026-12-04; first of
+  P2.5's passes; runs after P2.4-W2 and P2.4-W3; split 2026-12-04, its array-validation half moving
+  to P2.5-W3 when that could not land without the owner).** **Landed** as `41e3c4b5`: the two suites,
+  every library witness's configuration, the negative fixtures and ARCHITECTURE §13.7's per-witness
+  paragraph. `ParentArrayTree.Build`'s validation is P2.5-W3's and is BLOCKED ON OWNER, so this
+  item's row for `RootedTreeTopology` states the caller precondition the landed §13.7 paragraph
+  records, not a construction rule.
   - Why: the two tier contracts state their promises but nothing checks one over a whole topology:
     the tier is a declared marker whose witnesses agree by inspection, and §21.5 requires a law to
     be checked rather than assumed from agreement. Two witnesses rest on a construction path no test
@@ -3094,9 +3094,9 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     array without checking, so its unique-ancestry promise is an assumption about its input rather
     than a rule of construction. Two more rest on no construction path at all: `BinaryTreeTopology`'s
     node is public and settable, so its promise is a documented caller precondition that only a suite
-    can hold the library's own builder to. This pass states the laws, holds every library witness to
-    them, and makes the root array checked, so the tier means something before W2 freezes the two
-    solution witnesses on it.
+    can hold the library's own builder to. This pass states the laws and holds every library witness
+    to them, so the tier means something before W2 freezes the two solution witnesses on it; making
+    the root array checked is P2.5-W3's, which two cyclic catalog dataset cases block on the owner.
   - Change:
     - Two contract suites in `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/`:
       `TreeSuccessorsContractTests` and `DagSuccessorsContractTests`, each an abstract generic suite
@@ -3114,26 +3114,21 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       through `StaticTreeSuccessors` (`BinaryTreeTopology`, `RootedTreeTopology`, `TrieTopology` and
       `TrieNodeTopology`) and a DAG-tier fixture through `StaticDagSuccessors`. The two solution
       witnesses are P2.5-W2's and join this suite there.
-    - `ParentArrayTree.Build` validates its array before linking — exactly one negative entry (the
-      root), every other entry a valid id in `[0, parent.Length)`, every node reaching the root — and
-      throws `ArgumentException` on a cycle, a second root or an unreachable node, while accepting
-      every valid fixture the library and the catalog use. Its signature and the negative-entry
-      convention stay.
     - One row per witness of `IDagSuccessors`/`ITreeSuccessors` and the mechanism keeping its
       promise, in a new paragraph of ARCHITECTURE §13.7, each mechanism exercised by a test.
       `StaticTreeSuccessors` and `StaticDagSuccessors` inherit the wrapped witness's row.
       `TrieTopology` and `TrieNodeTopology` are kept by construction: a node is made only by its
       store's `GetOrAddChildFor` (the library's trie nodes' constructors are internal) and is
       attached under exactly the node the store walked from, which a test inserting keys confirms by
-      counting each node's incoming edge as one. `RootedTreeTopology` is kept by construction once
-      `ParentArrayTree.Build` validates its array; the residual that `RootedTreeNode.Children` stays
-      freely mutable is named in the row. `BinaryTreeTopology` has no construction path at all:
-      `BinaryTreeNode` is public and settable, so its row states the documented caller precondition,
-      the suite holds the library's own builder (`BinarySearchTree`) and the tree fixtures to it, and
-      the row says the guarantee for a caller-built tree is the caller's. Retiring the setters is an
-      owner-queue question, not this item's.
-  - Territory: `DSAExperimentation/DataStructures/Graph/Dags/Trees/ParentArrayTree.cs`;
-    `DataStructures/Graph/Contracts/Topologies/` for doc comments only (no member change);
+      counting each node's incoming edge as one. `RootedTreeTopology`'s row states the caller
+      precondition the builder leaves, because the validation that would make construction the
+      guarantee is P2.5-W3's and is blocked on the owner; the residual that `RootedTreeNode.Children`
+      stays freely mutable is named in the row either way. `BinaryTreeTopology` has no construction
+      path at all: `BinaryTreeNode` is public and settable, so its row states the documented caller
+      precondition, the suite holds the library's own builder (`BinarySearchTree`) and the tree
+      fixtures to it, and the row says the guarantee for a caller-built tree is the caller's.
+      Retiring the setters is an owner-queue question, not this item's.
+  - Territory: `DataStructures/Graph/Contracts/Topologies/` for doc comments only (no member change);
     `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/**` and
     `…/DataStructures/Graph/Dags/Trees/**` for the suites, configurations, fixtures and tests;
     `ARCHITECTURE.md` §13.7 (the new paragraph), §13.9 if the identity paragraph needs it, §21.9 if
@@ -3143,14 +3138,12 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       and each negative fixture makes its suite report the defect;
     - the per-witness paragraph is in ARCHITECTURE §13.7 and every row's mechanism is exercised by a
       test rather than only stated;
-    - `ParentArrayTree.Build` rejects a cyclic array, a second root and an unreachable node, and
-      accepts every valid fixture the library and the catalog use;
     - every existing topology witness compiles and its tests pass unchanged;
     - gate PASS; lint clean.
   - Must not:
-    - remove, rename or re-constrain a public member — not `BinaryTreeNode`'s `Left`/`Right`, not
-      `RootedTreeNode.Children`, and `ParentArrayTree.Build`'s signature stays (it gains validation
-      only); a removal or a narrowed setter is the owner's, recorded in "L12 owner queue";
+    - remove, rename or re-constrain a public member — not `BinaryTreeNode`'s `Left`/`Right` and not
+      `RootedTreeNode.Children`; a removal or a narrowed setter is the owner's, recorded in "L12
+      owner queue";
     - add a runtime invariant check to a topology, walk or fold: the tree tier's zero-cost promise
       stays, so assurance is a suite and a construction rule, never a per-call check;
     - rebuild, move or configure the two solution witnesses (`RestrictedPathChildTopology`,
@@ -3161,13 +3154,13 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     - claim a cost no benchmark measured.
   - Proof: remove the tree law's incoming-edge count and its exactly-once walk and the diamond
     fixture's assertion must fail; give the DAG suite's walk no current-path check and the
-    two-node-cycle fixture's assertion must fail; make `ParentArrayTree.Build` skip the reachability
-    check and its unreachable-node test must fail.
+    two-node-cycle fixture's assertion must fail.
 
 - **P2.5-W2 The construction-guaranteed solution witnesses — DONE (2026-12-04; second of P2.5's
-  two passes; runs after P2.5-W1).** **Note:** taken while P2.5-W1 is BLOCKED ON OWNER because this
-  pass's named dependency is W1's DAG suite, which is landed, and W1's blocked piece
-  (`ParentArrayTree.Build`'s validation) is disjoint from the two solution witnesses.
+  passes; runs after P2.5-W1).** **Note:** taken while P2.5-W1 was BLOCKED ON OWNER because this
+  pass's named dependency is W1's DAG suite, which had landed, and W1's blocked piece
+  (`ParentArrayTree.Build`'s validation, since split out as P2.5-W3) is disjoint from the two
+  solution witnesses.
   - Why: `RestrictedPathChildTopology` and `WaysChildTopology` decide every edge by reading a node's
     mutable `Dist` at call time, so the acyclicity the `IDagTopology` tier lets `DagFold` rely on is
     a property of a field the walk does not own: a consumer that changes a node's `Dist` after the
@@ -3220,6 +3213,47 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   - Proof: add an edge to an equal-`Dist` target in a solution witness's stored relation and its
     strict-decrease test must fail; remove `IDagSuccessors` from a reworked solution witness and the
     instance fold call must not compile.
+
+- **P2.5-W3 The root-array validation — BLOCKED ON OWNER (2026-12-04; split from P2.5-W1 when its
+  contract-suite half landed as `41e3c4b5`; gates nothing, so P2.5-W2 and phase 2 proceed without
+  it).**
+  - Why: `RootedTreeTopology`'s unique-ancestry promise rests on the array its caller supplies.
+    `ParentArrayTree.Build` links exactly what it is given, so a cyclic or multi-root array is
+    accepted and the promise is an assumption about the input rather than a rule of construction.
+    Validating the array is what makes construction the guarantee for that witness, and §21.5's rule
+    that a law be checked rather than assumed needs the construction path itself to be a checkable
+    rule.
+  - Blocked: two catalog dataset cases hold cyclic inputs that violate their own problems'
+    constraints — LC 1916 (`count-ways-to-build-rooms-in-an-ant-colony`) dataset case 55 of 87 and
+    LC 2246 (`longest-path-with-different-adjacent-characters`) dataset case 5 of 47, both with
+    self-parent entries (e.g. `prevRoom[11] == 11`) — so rejecting them fails `CatalogCaseTests` for
+    those problems, and the loop may not change a catalog case or a recorded output. The question is
+    in "L12 owner queue" with its options and the loop's recommendation; this item lands after the
+    owner decides. The validation was written once and reverted cleanly rather than landed half-way.
+  - Change:
+    - `ParentArrayTree.Build` validates its array before linking — exactly one negative entry (the
+      root), every other entry a valid id in `[0, parent.Length)`, every node reaching the root — and
+      throws `ArgumentException` on a cycle, a second root or an unreachable node, while accepting
+      every valid fixture the library and the catalog use. Its signature and the negative-entry
+      convention stay.
+    - ARCHITECTURE §13.7's `RootedTreeTopology` row changes from the caller precondition to the
+      construction rule, keeping the residual that `RootedTreeNode.Children` stays freely mutable.
+  - Territory: `DSAExperimentation/DataStructures/Graph/Dags/Trees/ParentArrayTree.cs`;
+    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/**` for its validation tests;
+    `ARCHITECTURE.md` §13.7's `RootedTreeTopology` row; this item. The catalog decision that unblocks
+    it is the owner's and is made before or beside it.
+  - Done when:
+    - `ParentArrayTree.Build` rejects a cyclic array, a second root and an unreachable node, and
+      accepts every valid fixture the library and the catalog use;
+    - the §13.7 row states the construction rule and is exercised by a test;
+    - every existing test passes unchanged; gate PASS; lint clean.
+  - Must not:
+    - change `Build`'s signature, the negative-entry convention or any other public member;
+    - change a problem's semantics, a catalog case or a recorded output, or remove a strategy — the
+      catalog side is the owner's decision from the owner queue;
+    - add a runtime invariant check to a topology, walk or fold.
+  - Proof: make `ParentArrayTree.Build` skip the reachability check and its unreachable-node test
+    must fail; give it a two-node cycle and its cycle test must fail.
 
 - **P2.6 Array-and-index tree witnesses — SPECIFIED (2026-12-03; split 2026-12-04 into P2.6-W1 and
   P2.6-W2, and its W1 into P2.6-W1a and P2.6-W1b; runs after P2.5-W2).** The item holds three
@@ -3629,11 +3663,11 @@ and precedes the audit, so the form it ships is the form the pass measured.
       sealed class over three arrays - each node a value, a left slot and a right slot, a slot absent
       (`-1`) or its child's node index. Its constructor validates the tree promise once: exactly one
       root, every slot in range, and every node reached exactly once from the root, so acyclicity,
-      unique ancestry and connectivity hold by construction, as P2.5's `ParentArrayTree.Build`
-      validates its array; it throws `ArgumentException` on a cycle, a second root, a node reached
-      twice, an out-of-range slot and an unreachable node. `Count`, `Root`, `ValueAt(int)`,
-      `LeftSlotOf(int)` and `RightSlotOf(int)`. A node's identity is its index within its form
-      (§21.9), so no vertex type is added and two forms' vertices are never compared.
+      unique ancestry and connectivity hold by construction, as P2.6-W1a's `ParentArraySuccessors`
+      validates its array at construction; it throws `ArgumentException` on a cycle, a second root,
+      a node reached twice, an out-of-range slot and an unreachable node. `Count`, `Root`,
+      `ValueAt(int)`, `LeftSlotOf(int)` and `RightSlotOf(int)`. A node's identity is its index within
+      its form (§21.9), so no vertex type is added and two forms' vertices are never compared.
     - `BinaryTreeFormSlots<TValue>` beside it: a readonly `IChildSlots<int>` over the form, slot 0
       the left child and slot 1 the right, an absent child null - positional identity kept, which a
       compacted view loses. **Waits on D16:** "an absent child null" is not expressible when the
@@ -3937,7 +3971,7 @@ recommendation. The loop works on other items meanwhile.
   checked builder plus an unsafe-by-omission read-only root type. Recommendation: (a) now — phase 2
   proceeds on it — and (b) when phase 7's search-tree family redesigns the node, where the rewriters
   are already being reworked.
-- **P2.5-W1's `ParentArrayTree.Build` validation versus two cyclic catalog cases.** What: the item
+- **P2.5-W3's `ParentArrayTree.Build` validation versus two cyclic catalog cases.** What: the item
   requires `Build` to reject a cyclic array, a second root and an unreachable node, but two dataset
   cases in the catalog hold cyclic inputs that violate their own problem's constraints: LC 1916
   (`count-ways-to-build-rooms-in-an-ant-colony`, dataset case 55 of 87 — entries 11 through 14 and 16
@@ -3947,14 +3981,15 @@ recommendation. The loop works on other items meanwhile.
   non-root i; the recorded outputs came from LeetCodeDataset's reference solution, which linked the
   self-loops and walked only what the root reaches, so the answers are the answers of the reachable
   tree. Why: rejecting the arrays makes the two problems' `CatalogCaseTests` fail with
-  `ArgumentException`, and the loop may not change a catalog case or a recorded output. Options:
+  `ArgumentException`, and the loop may not change a catalog case or a recorded output. Since
+  2026-12-04 this question is carried by P2.5-W3, which gates nothing else. Options:
   (a) drop the two invalid dataset cases from the snapshot (recommended — they are not LeetCode
   inputs at all, and the recorded outputs describe only the reachable tree; the snapshot sync must
   be taught to refuse such inputs, or the corrections mechanism extended, which is the owner's
   call); (b) keep `Build` lenient and leave the `RootedTreeTopology` row's assurance as the caller
   precondition; (c) validate only the vertices reachable from the root and ignore unreachable ones
   (weaker than the item's done_when, and a caller-built cycle would still go unnoticed).
-  Recommendation: (a), then P2.5-W1's validation lands unchanged.
+  Recommendation: (a), then P2.5-W3's validation lands unchanged.
 - **D16 — how does a child-slot view over a dense value vertex state an empty slot, and may
   `IChildSlots` change?** What: P2.4's `IChildSlots<TVertex>` (`where TVertex : notnull`) promises a
   missing child as null, and `ChildSlotsChildren` decides absence with `is null`. For `TVertex =
@@ -5053,6 +5088,19 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   D16's owner-queue entry. Docs-only, so no build, test or lint scope. No unclaimed ready item
   remained: P2.6-W1a is claimed by w4, P2.6-W1b waits on D16, P2.6-W2 on W1a, P2.7 on P2.6, and
   phase 3 awaits the phase 2 audit. (w1)
+- 2026-12-04 — P2.5-W1 is split into its landed half (the two tier contract suites with their
+  negative fixtures and §13.7's per-witness paragraph; DONE as `41e3c4b5`) and P2.5-W3 (the
+  `ParentArrayTree.Build` array validation; BLOCKED ON OWNER): the validation is the only piece that
+  could not land, P2.5-W2's only dependency on W1 is the DAG suite it configures its witnesses in,
+  which landed (and W2 has since landed as `cdfbafea`), and leaving W1 open would stall every
+  remaining phase-2 item and the phase's audit behind a question only the owner can answer —
+  contrary to "L12 continuous operation"'s rule that the loop continues with other work while the
+  owner decides. P2.5-W3 gates nothing and its owner queue entry is unchanged. The first attempt
+  (`3add06e5`, on `db3f416c`) did not land because HEAD had moved to `76305363` (w1's D16
+  owner-queue sentence and its conflict-resolution entry); this redo applies the same split over
+  that text, keeps w1's additions byte for byte, renumbers phase 2 to seventeen passes, and
+  retargets P3.1's construction analogy at P2.6-W1a's `ParentArraySuccessors`, where the validation
+  is specified. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
