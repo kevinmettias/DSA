@@ -3502,6 +3502,11 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   pending list names are present; the 164 scoped library tests and the 99 tests of the twelve
   touched solution folders pass; `CatalogCaseTests` passes all 2,252 case runs; and the catalog
   holds its 1,105 classes. P2.7-W2 awaits the phase's measurement pass. Its why is unchanged:
+  and W1d to W1f were placed after W1g to W1i, with whose arms they share the benchmark project and
+  the pending list, and W1b, W1d and W1f began before that order's later passes landed, each with
+  its run order and the reason recorded in its heading and in "L12 loop decisions". P2.7-W2 follows
+  the phase's measurement pass, so no arm's consumer has moved yet: this item closes with the arms
+  built, not with a selection. Its why is unchanged:
   - Why: P2.4 gave the instance, weighted, universe and predecessor capabilities and P2.3 the dense
     identity, but no consumer has moved, because §21.5's rule is that a move follows evidence: a
     consumer moves only where an experiment shows a strict gain, behind the correctness tests it
@@ -6352,6 +6357,21 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   Closing it is this pass's unit of work because the next implementable item, P2.7-W2, waits on the
   phase's measurement pass (claimed `measure-phase-2` by w4), P2.5-W3 and P2.6-W1b wait on the
   owner, and phase 3 awaits the phase-2 audit. (w5)
+- 2026-12-04 — Repair the union-merge splice in P2.7-W1's record. The parent's close (`6b425cda`)
+  was landed over the placement note (`d3698584`); the union merge kept the placement version's
+  paragraph and its closing "Its why is unchanged:", then inserted the close's remainder beginning
+  mid-heading ("P2.7-W1h and P2.7-W1i; ran after P2.6).**"), so the item read its paragraph twice
+  and the second copy came in without the heading's first clause. It is one paragraph again, in the
+  past tense, keeping every fact of both versions: the seven arm commits (`77730dd7` W1g,
+  `49ecf346` W1h, `003349a2` W1i, `3a2eab03` W1b, `da391dc5` W1d, `637bd130` W1e, `52453c17` W1f),
+  the run order, W1b's and W1d's and W1f's early starts with their reason recorded in their own
+  headings and decisions, W1g's value-vertex overloads, and the close's "no arm's consumer has moved
+  yet" sentence. W1a and W1c stay the splits' grouping items. No item boundary, finding, hash,
+  prerequisite or work order changes. This is the pass's unit because every implementable item is
+  claimed or blocked — P2.7-W2 waits on the phase measurement (claimed by w4 as measure-phase-2),
+  P2.5-W3 and P2.6-W1b wait on the owner, and phase 3 waits on the phase-2 audit. Checked: the seven
+  arm hashes resolve in history and the ledger is the only changed file, so no build, test or lint
+  scope applies. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
