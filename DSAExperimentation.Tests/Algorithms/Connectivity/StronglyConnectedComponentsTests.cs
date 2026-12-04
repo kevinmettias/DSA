@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Grids;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 using StronglyConnectedComponentsOperations = DSAExperimentation.Algorithms.Connectivity.StronglyConnectedComponents;
 
@@ -125,5 +126,37 @@ public sealed partial class StronglyConnectedComponentsTests
             []);
 
         Assert.Empty(components);
+    }
+
+    [Fact]
+    public void Tarjan_ValueVertexUniverse_FindsWhatTheReferenceNodesFind()
+    {
+        var grid = GridBoards.Cycle();
+
+        var byNodes = StronglyConnectedComponentsOperations.Tarjan<
+            GridNode, GridTopology<NodePerCell>, GridChildren<NodePerCell>>(GridBoards.PassableNodes(grid));
+        var byCells = StronglyConnectedComponentsOperations.Tarjan<
+            GridSuccessors, GridVertices, GridCell, CellChildren>(
+            new GridSuccessors(grid), new GridVertices(grid));
+
+        Assert.Single(byNodes);
+        Assert.Equal(4, byNodes[0].Count);
+        Assert.Single(byCells);
+        Assert.Equal(4, byCells[0].Count);
+    }
+
+    // Symmetric adjacency makes every undirected edge run both ways, so a chain is one strongly
+    // connected component: every cell reaches every other.
+    [Fact]
+    public void Tarjan_ValueVertexChain_IsOneComponent()
+    {
+        var grid = GridBoards.Chain(5);
+
+        var components = StronglyConnectedComponentsOperations.Tarjan<
+            GridSuccessors, GridVertices, GridCell, CellChildren>(
+            new GridSuccessors(grid), new GridVertices(grid));
+
+        Assert.Single(components);
+        Assert.Equal(5, components[0].Count);
     }
 }

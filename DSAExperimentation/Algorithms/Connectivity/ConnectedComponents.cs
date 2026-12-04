@@ -11,6 +11,12 @@ namespace DSAExperimentation.Algorithms.Connectivity;
 // node in a component gets double-counted as a component of its own. The single-root
 // overloads can't express this, since each constructs its own guard fresh, internally,
 // per call.
+//
+// The adjacency arrives as a TSuccessors value and the roots as a vertex universe, so a graph
+// that carries its context or whose vertices are values reaches the same body; the static
+// overloads hand it default(StaticGraphSuccessors<...>) and the universe is enumerated into the
+// enumerable body. The vertex is TVertex : notnull, so the visited set is keyed by
+// EqualityComparer<TVertex>.Default with no box.
 /// <summary>Counts, or reduces one by one, the connected components of an undirected graph stored as symmetric adjacency.</summary>
 public static class ConnectedComponents
 {
@@ -31,26 +37,9 @@ public static class ConnectedComponents
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
         where TOrderStrategy : struct, IReduceOrderStrategy<TNode>
-    {
-        var visited = new HashSet<TNode>();
-        var count = 0;
-
-        foreach (var node in nodes)
-        {
-            if (visited.Contains(node))
-            {
-                continue;
-            }
-
-            Reduce.Graph<
-                TNode, TTopology, TChildren, TOrder, TOrderedChildren,
-                TOrderStrategy, NoOpReduceAlgebra<TNode>, Unit>(node, default, visited);
-
-            count++;
-        }
-
-        return count;
-    }
+        => CountCore<
+            TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
+            TOrderStrategy>(default, nodes);
 
     // In the topology's own child order.
     /// <summary>Counts the components holding the nodes, in the topology's own child order.</summary>
@@ -65,6 +54,38 @@ public static class ConnectedComponents
         where TChildren : struct, IChildren<TNode>
         where TOrderStrategy : struct, IReduceOrderStrategy<TNode>
         => Count<TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren, TOrderStrategy>(nodes);
+
+    /// <summary>Counts the components of a graph's universe, in <c>TOrder</c>'s child order.</summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">Every vertex of the graph, as its own universe.</param>
+    /// <returns>The number of distinct components, 0 when the universe is empty.</returns>
+    public static int Count<TSuccessors, TVertices, TVertex, TChildren, TOrder, TOrderedChildren, TOrderStrategy>(
+        TSuccessors successors, TVertices vertices)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        => CountCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TOrderStrategy>(
+            successors, Enumerate<TVertex, TVertices>(vertices));
+
+    // In the topology's own child order.
+    /// <summary>Counts the components of a graph's universe, in the topology's own child order.</summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">Every vertex of the graph, as its own universe.</param>
+    /// <returns>The number of distinct components, 0 when the universe is empty.</returns>
+    public static int Count<TSuccessors, TVertices, TVertex, TChildren, TOrderStrategy>(
+        TSuccessors successors, TVertices vertices)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        => Count<
+            TSuccessors, TVertices, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
+            TOrderStrategy>(successors, vertices);
 
     // Each component reduced on its own, in the order the nodes first reach one: the walk Count
     // rides, with the caller's algebra in place of the no-op and every component starting from
@@ -82,15 +103,72 @@ public static class ConnectedComponents
         where TChildren : struct, IChildren<TNode>
         where TOrderStrategy : struct, IReduceOrderStrategy<TNode>
         where TAlgebra : struct, IReduceAlgebra<TNode, TState>
+        => ReduceEachCore<
+            TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrderStrategy, TAlgebra, TState>(
+            default, nodes, seed);
+
+    /// <summary>Reduces every component of a graph's universe, each from the same seed.</summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">Every vertex of the graph, as its own universe.</param>
+    /// <param name="seed">The state each component's walk starts from.</param>
+    /// <returns>Each component's reduced state, in universe order.</returns>
+    public static List<TState> ReduceEach<TSuccessors, TVertices, TVertex, TChildren, TOrderStrategy, TAlgebra, TState>(
+        TSuccessors successors, TVertices vertices, TState seed)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
+        => ReduceEachCore<TVertex, TSuccessors, TChildren, TOrderStrategy, TAlgebra, TState>(
+            successors, Enumerate<TVertex, TVertices>(vertices), seed);
+
+    private static int CountCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TOrderStrategy>(
+        TSuccessors successors, IEnumerable<TVertex> nodes)
+        where TVertex : notnull
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
     {
-        var visited = new HashSet<TNode>();
+        var visited = new HashSet<TVertex>();
+        var count = 0;
+
+        foreach (var node in nodes)
+        {
+            if (visited.Contains(node))
+            {
+                continue;
+            }
+
+            Reduce.Graph<
+                TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren,
+                TOrderStrategy, NoOpReduceAlgebra<TVertex>, Unit>(successors, node, default, visited);
+
+            count++;
+        }
+
+        return count;
+    }
+
+    private static List<TState> ReduceEachCore<TVertex, TSuccessors, TChildren, TOrderStrategy, TAlgebra, TState>(
+        TSuccessors successors, IEnumerable<TVertex> nodes, TState seed)
+        where TVertex : notnull
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
+    {
+        var visited = new HashSet<TVertex>();
         var states = new List<TState>();
 
         foreach (var node in nodes)
         {
             if (!visited.Contains(node))
             {
-                var component = Reduce.Graph<TNode, TTopology, TChildren, TOrderStrategy, TAlgebra, TState>(node, seed, visited);
+                var component = Reduce.Graph<TSuccessors, TVertex, TChildren, TOrderStrategy, TAlgebra, TState>(
+                    successors, node, seed, visited);
                 states.Add(component);
             }
         }
@@ -98,10 +176,22 @@ public static class ConnectedComponents
         return states;
     }
 
+    // A universe's indices are its enumeration: one vertex per index below Count, in its order.
+    private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)
+        where TVertex : notnull
+        where TVertices : struct, IVertices<TVertex>
+    {
+        for (var index = 0; index < vertices.Count; index++)
+        {
+            yield return vertices.VertexAt(index);
+        }
+    }
+
     // Marks a component's nodes as visited via the walk itself; the count comes
     // from how many times a fresh root was found above, not from anything this
     // algebra computes.
     private readonly struct NoOpReduceAlgebra<TNode> : IReduceAlgebra<TNode, Unit>
+        where TNode : notnull
     {
         public static Unit Seed => default;
     }

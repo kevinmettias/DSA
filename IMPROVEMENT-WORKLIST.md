@@ -2999,7 +2999,7 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     remove `IWeightedSuccessors` from `StaticWeightedSuccessors` and the weighted instance entry
     points must stop compiling, showing the compile-time gate selects the instance path.
 
-- **P2.4-W3 The connectivity algorithms on the instance shape — SPECIFIED (2026-12-04; third of
+- **P2.4-W3 The connectivity algorithms on the instance shape — DONE (2026-12-04; third of
   P2.4's three passes; runs after P2.4-W1).**
   - Why: connectivity is the family that needs the graph to answer successors for a vertex and to
     be enumerable as a vertex set; today `ConnectedComponents.Count`, `ReduceEach`, `Tarjan` and
@@ -4549,6 +4549,22 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-04 — P2.4-W2's `RelaxNeighbors` takes a `check-parameter-count` waiver: the weighted
   value is the one parameter this pass added, and the four before it were already at the limit.
   Recorded in `suppressions.json`, as `DepthFirstWalk`'s waiver records the same shape. (w4)
+- 2026-12-04 — P2.4-W3 regenerates `DSAExperimentation.Learning/Generated/relationships.tsv` (14
+  additions, 3 removals) for P2.2-W1's reason: the connectivity algorithms now require
+  `ISuccessors`/`IVertices` instead of `IGraphTopology`, which the generator reads out of IL. (w4)
+- 2026-12-04 — P2.4-W3's low-link walkers compare parent and drain identity with
+  `EqualityComparer<TVertex>.Default`, replacing `ReferenceEquals`. For a class vertex that keeps
+  reference identity unless it overrides `Equals` (unchanged answers), while a value vertex's
+  parent edge is skipped and its component drain terminates; the mutation proof (reference identity
+  restored) fails both value-vertex bridge tests. (w4)
+- 2026-12-04 — P2.4-W3 splits `BridgesAndArticulationPoints`' one recursion into `VisitRoot` and
+  `VisitChild` rather than threading a has-parent bool: a root has no parent edge to skip and a
+  non-root always does, so the two methods remove the bool parameter, the six-parameter helper and
+  the duplicated loop body the lint checks would otherwise flag. Back-edge folding, tree-edge
+  recursion and the bridge test are shared helpers. (w4)
+- 2026-12-04 — P2.4-W3 adds no measurement-list entry: `ConnectedComponentsOrderBenchmarks`, already
+  named for P2.2-W1, times `ConnectedComponents.Count`, and Tarjan and Bridges are timed only by
+  problem arms, which the phase-2 precedent leaves unnamed. (w4)
 - 2026-12-04 — P2.2-W1's phase-2 measurement entry is written by a later pass, not by its own: the
   item changed timed code (every walk, fold, reduce and traversal body now calls the successor
   capability) but its commit named no class, so the phase's measurement pass would have had nothing

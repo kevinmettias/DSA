@@ -1,4 +1,6 @@
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graph.Grids;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 using BridgesAndArticulationPointsOperations = DSAExperimentation.Algorithms.Connectivity.BridgesAndArticulationPoints;
 
@@ -244,4 +246,62 @@ public sealed partial class BridgesAndArticulationPointsTests
 
         Assert.Empty(articulationPoints);
     }
+
+    // A one-row board is a chain: every edge is a bridge, and the three inner cells are the
+    // articulation points. The value vertex is a struct, so the parent-edge skip must compare by
+    // the contract's identity, not by reference, or the parent edge folds in as a back edge and
+    // the bridges disappear.
+    [Fact]
+    public void Find_ValueVertexUniverse_FindsTheChainsBridgesAndArticulationPoints()
+    {
+        var grid = GridBoards.Chain(5);
+
+        var (bridges, articulationPoints) = BridgesAndArticulationPointsOperations.Find<
+            GridSuccessors, GridVertices, GridCell, CellChildren>(
+            new GridSuccessors(grid), new GridVertices(grid));
+
+        Assert.Equal(4, bridges.Count);
+        Assert.Equal(3, articulationPoints.Count);
+    }
+
+    [Fact]
+    public void Find_ValueVerticesAndReferenceNodes_AgreeOnTheChain()
+    {
+        var grid = GridBoards.Chain(5);
+
+        var (nodeBridges, nodePoints) = BridgesAndArticulationPointsOperations.Find<
+            GridNode, GridTopology<NodePerCell>, GridChildren<NodePerCell>>(GridBoards.PassableNodes(grid));
+        var (cellBridges, cellPoints) = BridgesAndArticulationPointsOperations.Find<
+            GridSuccessors, GridVertices, GridCell, CellChildren>(
+            new GridSuccessors(grid), new GridVertices(grid));
+
+        Assert.Equal(NormalizeNodeBridges(nodeBridges), NormalizeCellBridges(cellBridges));
+        Assert.Equal(
+            nodePoints.Select(point => (point.Row, point.Col)).Order().ToArray(),
+            cellPoints.Select(point => (point.Row, point.Col)).Order().ToArray());
+    }
+
+    // A 2x2 open board is one cycle: no edge is a bridge and no cell is an articulation point.
+    [Fact]
+    public void Find_ValueVertexUniverseOnACycle_FindsNoBridgesOrArticulationPoints()
+    {
+        var (bridges, articulationPoints) = BridgesAndArticulationPointsOperations.Find<
+            GridSuccessors, GridVertices, GridCell, CellChildren>(
+            new GridSuccessors(GridBoards.Cycle()), new GridVertices(GridBoards.Cycle()));
+
+        Assert.Empty(bridges);
+        Assert.Empty(articulationPoints);
+    }
+
+    private static List<(int, int, int, int)> NormalizeNodeBridges(List<(GridNode A, GridNode B)> bridges) =>
+        bridges
+            .Select(bridge => (bridge.A.Row, bridge.A.Col, bridge.B.Row, bridge.B.Col))
+            .Order()
+            .ToList();
+
+    private static List<(int, int, int, int)> NormalizeCellBridges(List<(GridCell A, GridCell B)> bridges) =>
+        bridges
+            .Select(bridge => (bridge.A.Row, bridge.A.Col, bridge.B.Row, bridge.B.Col))
+            .Order()
+            .ToList();
 }

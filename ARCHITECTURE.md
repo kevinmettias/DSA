@@ -921,7 +921,7 @@ specifically:
 | `Ancestry/` | `LowestCommonAncestor` | flat — only one tier exists |
 | `Backtracking/` | `Backtrack`, `BacktrackingSteps` | flat — generic over a search state and its steps, no topology axis |
 | `Bipartiteness/` | `BipartiteCheck` | flat — graph tier only |
-| `Connectivity/` | `ConnectedComponents`, `StronglyConnectedComponents`, `BridgesAndArticulationPoints` | flat — three algorithms, all on the graph tier |
+| `Connectivity/` | `ConnectedComponents`, `StronglyConnectedComponents`, `BridgesAndArticulationPoints` | flat — three algorithms, all on the graph tier; each runs one body over `ISuccessors` and an `IVertices` universe, with the static overloads delegating through `StaticGraphSuccessors` |
 | `DynamicProgramming/` | `IRecurrence`, `Memoizer`, `DenseMemoizer` | flat — generic over a state and its recurrence, no topology axis. `DenseMemoizer` runs the same recurrences over int states below a stated bound, with flat arrays as the cache: it saves memory when the states reached fill their range, and time only while the range is small |
 | `Enumeration/` | `PolyformGrowth` | flat — generic over a polyform's lattice and how its cells are joined (`Domain/Mathematics/Polyominoes`), no topology axis; every fixed polyform of n cells grown from those of n - 1, each grown set normalized and kept once, and an equivalence's classes as their distinct least orientations, the lists a puzzle's piece set needs; Redelmeier's method would count fixed polyforms faster without listing them, and is not built |
 | `ExactCover/` | `AlgorithmX`, `ICoverVisitor`, and internal to them `DancingLinks`, `FirstCover`, `CoverCount` | flat — generic over an exact cover problem (`Domain/Mathematics/Combinatorics/ExactCovers`' `IExactCoverProblem`), no topology axis; Knuth's Algorithm X over dancing links in the flat layout of his DLX1, every link an int index into arrays and a spacer node between rows in place of left and right links, the column with the fewest rows chosen at each level, and secondary columns kept off the list that choice reads; the problem is read once, into the links, and a visitor struct passed by reference says what each cover is for: the first (`TryFindCover`), a count (`CountCovers`) or the caller's own (`TrySearch`) |
@@ -1121,7 +1121,10 @@ feeds `TopologicalSort`, `BellmanFord` and `Kruskal`, which enumerate it, while
 weighted entry points key their maps and sets by the same identity: `Dijkstra`'s distance map and
 settled set, `BellmanFord`'s distance map and `Kruskal`'s disjoint set all use
 `EqualityComparer<TVertex>.Default`, so a value vertex is a key with no box and the algorithm keeps
-no index of its own.
+no index of its own. The connectivity walkers use it where reference identity would silently be
+wrong: `BridgesAndArticulationPoints`' parent-edge skip and `StronglyConnectedComponents`' component
+drain both compare by the default comparer, so a value vertex's parent edge is skipped and its
+drain terminates, while a class vertex keeps reference identity unless it overrides `Equals`.
 
 `LruCache`/`LfuCache` sit in `Mechanisms/Cache/LruCache/` and `Mechanisms/Cache/LfuCache/` beside
 `Mechanisms/Cache/ICache.cs`, which both implement; §17.6b says why they are mechanisms rather than

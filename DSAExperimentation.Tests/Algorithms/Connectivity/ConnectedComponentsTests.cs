@@ -1,5 +1,6 @@
 using DSAExperimentation.Algorithms.Connectivity;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Grids;
 using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 
@@ -104,5 +105,52 @@ public sealed partial class ConnectedComponentsTests
 
             Assert.Equal(1, count);
         }
+    }
+
+    [Fact]
+    public void Count_ValueVertexUniverse_CountsWhatTheReferenceNodesCount()
+    {
+        var grid = GridBoards.Chain(5);
+
+        var byNodes = ConnectedComponents.Count<
+            GridNode, GridTopology<NodePerCell>, GridChildren<NodePerCell>, DepthFirstReduceOrder<GridNode>>(
+            GridBoards.PassableNodes(grid));
+        var byCells = ConnectedComponents.Count<
+            GridSuccessors, GridVertices, GridCell, CellChildren, DepthFirstReduceOrder<GridCell>>(
+            new GridSuccessors(grid), new GridVertices(grid));
+
+        Assert.Equal(1, byNodes);
+        Assert.Equal(byNodes, byCells);
+    }
+
+    [Fact]
+    public void Count_ValueVertexUniverseWithTwoIslands_CountsTwo()
+    {
+        var grid = GridBoards.TwoIslands();
+
+        var count = ConnectedComponents.Count<
+            GridSuccessors, GridVertices, GridCell, CellChildren, DepthFirstReduceOrder<GridCell>>(
+            new GridSuccessors(grid), new GridVertices(grid));
+
+        Assert.Equal(2, count);
+    }
+
+    [Fact]
+    public void ReduceEach_ValueVertexUniverse_ReducesEachIslandOnItsOwn()
+    {
+        var grid = GridBoards.TwoIslands();
+
+        var states = ConnectedComponents.ReduceEach<
+            GridSuccessors, GridVertices, GridCell, CellChildren, DepthFirstReduceOrder<GridCell>,
+            CountCellsAlgebra, int>(new GridSuccessors(grid), new GridVertices(grid), 0);
+
+        Assert.Equal([2, 2], states);
+    }
+
+    private readonly struct CountCellsAlgebra : IReduceAlgebra<GridCell, int>
+    {
+        public static int Seed => 0;
+
+        public static int Enter(int state, GridCell node, int depth) => state + 1;
     }
 }
