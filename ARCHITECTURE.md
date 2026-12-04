@@ -1193,6 +1193,11 @@ one of these mechanisms:
   is made: children 2i+1 and 2i+2 below `Count`, the complete tree `HeapArrayIndex` names, whose
   walk from slot 0 reaches every slot once. It is internal, as `HeapArray` is. The derived sift
   walks it: removing its `ITreeSuccessors` stops `HeapByTopology` compiling.
+- `HeapArraySlots` is the same array's child-slot view in D35's shape: its children are the same
+  arithmetic, read live from the storage, and presence is `HasChildIn` beside `ChildIn`, so a leaf
+  reports none where the old null-only shape would have reported two phantom children for a dense
+  `int` vertex. It implements the read contract only, because an implicit array tree's slots are
+  arithmetic and cannot be emptied.
 - `StaticTreeSuccessors` and `StaticDagSuccessors` hold nothing and inherit the wrapped witness's
   mechanism, and a DAG-tier fixture proves sharing a descendant is allowed where only the DAG law
   applies.

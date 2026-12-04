@@ -3401,9 +3401,11 @@ and together precede the audit, so the arm each ships is the arm its part measur
     bijection test must fail; make `FenwickQueryTreeSuccessors` treat a step landing at `0` as a
     child and the walk-agreement test must fail, since the walk then leaves the `1..n` vertex set.
 
-- **P2.6-W1b The heap array's slot view in D35's shape — SPECIFIED (2026-12-04; second of
-  P2.6's three passes; D35 settled as presence beside the read, and runs after P2.6-W1a; gates
-  nothing — P2.6-W2, P2.7 and the phase's measurement run without it).**
+- **P2.6-W1b The heap array's slot view in D35's shape — DONE (2026-12-04; second of
+  P2.6's three passes; D35 settled as presence beside the read).** `HeapArraySlots` implements
+  `IChildSlots<int>` over `HeapArray<Element>` with `HasChildIn` answering presence; read contract
+  only, as D35 permits. The mutation proof held: reporting a child for every slot failed the leaf
+  and bridge tests.
   - Why: P2.4's decision names a second implementation of its child-slot contract, the heap array's
     slots, and P2.6-W1a's evidence is incomplete without it. D35 records that
     `IChildSlots<TVertex>` promises a missing child as null while `TVertex?` for a dense `int`
