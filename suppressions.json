@@ -3555,6 +3555,20 @@
       "reason": "RelaxNeighbors threads five independent things: the weighted adjacency value, the node whose settled distance it relaxes from, that distance, the search's target (only A* has one), and the search state holding the distance map, settled set and frontier. P2.4-W2 added only the weighted value, carrying the topology's adjacency onto the instance shape; the four before it were already at the limit. Folding the pair into one context type would hide which witness decided the walk, the same reason DepthFirstWalk's waiver records.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-value-sharing",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Arrays/HeapArraySuccessors.cs",
+      "reason": "P2.3's decision makes every capability witness a struct, and this one carries the heap array's child table: two arrays built once from Count at construction and never written again, so every copy shares an answer nobody changes and the defect the rule names - a write through one copy seen by another - cannot be written. The rule's remedy, giving the sharing an identity as a reference type, is unavailable because the witness itself must stay a value; the accepted immutable-snapshot alternative would replace the flat int[] the witness is specified to carry.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-value-sharing",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Arrays/ParentArraySuccessors.cs",
+      "reason": "P2.3's decision makes every capability witness a struct, and this one carries a parent array's child table: two arrays built once by one scan at construction and never written again, so every copy shares an answer nobody changes and the defect the rule names - a write through one copy seen by another - cannot be written. The rule's remedy, giving the sharing an identity as a reference type, is unavailable because the witness itself must stay a value; the accepted immutable-snapshot alternative would replace the flat int[] the witness is specified to carry.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
   ]
 }

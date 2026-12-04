@@ -882,19 +882,20 @@ Representations (§5 step 7, §13.5) co-locates with it:
 | `DisjointSet/` | `DisjointSetForest`, `DisjointSet` (§10) |
 | `DoublyLinkedList/` | `DoublyLinkedList`, `DoublyLinkedListNode`, the one linked node with `Previous` added (§13.7, §13.11) |
 | `DynamicArray/` | `DynamicArrayStorage`, `DynamicArray` (§14.3) |
-| `FenwickTree/` | `FenwickArray`, `FenwickIndex`, `FenwickTree` and `RangeFenwickTree` — the one Fenwick tree and its range configuration, the tree over the direct product of its group with itself; `FenwickIndex` steps through the two trees the array holds implicitly (§13.13) |
+| `FenwickTree/` | `FenwickArray`, `FenwickIndex`, `FenwickTree` and `RangeFenwickTree` — the one Fenwick tree and its range configuration, the tree over the direct product of its group with itself; `FenwickIndex` steps through the two trees the array holds implicitly (§13.13), each walkable through `Graph/Dags/Trees/Arrays/` |
 | `Graph/Adjacency/` | `AdjacencyNode`, `AdjacencyTopology`, `WeightedAdjacencyNode`, `WeightedAdjacencyTopology` — the general-graph sibling of `RootedTreeNode`/`RootedTreeTopology`, graph tier only: an adjacency list promises no acyclicity, so a DAG or tree witness over it is written by the caller who can vouch for one. A LeetCode problem whose node is exactly this shape uses it through a per-file `using` alias that keeps the problem's own name (`using CourseNode = …AdjacencyNode;`), and the file that wires the edges says what an edge means there, since that is the caller's reading of the list, not a property of the node |
-| `Graph/Contracts/Ordering/` | `IChildren`, `IEdges`, `IChildOrder` and their witnesses (§3.1) |
+| `Graph/Contracts/Ordering/` | `IChildren`, `IEdges`, `IChildOrder` and their witnesses (§3.1), and `OffsetChildren`, the slice-of-a-flat-table children view the array-and-index witnesses return (§13.7) |
 | `Graph/Contracts/Topologies/` | `IGraphTopology`, `IEdgeTopology`, `EdgeTopologyAsGraphTopology`, the successor contracts `ISuccessors`/`IDagSuccessors`/`ITreeSuccessors` with their static adapters, the vertex universe's `IVertices`/`IDenseVertices`, and the capabilities beside the chain — `IPredecessors` with `ReversedSuccessors`, `IWeightedSuccessors` with its projection and static adapter, and `IChildSlots`/`IMutableChildSlots` with `ChildSlotsChildren` (§3.2) |
 | `Graph/Dags/` | `IDagTopology` (§3.2) |
 | `Graph/Dags/Trees/` | `ITreeTopology`; the binary tree (`BinaryTreeNode`, `BinaryTreeChildren`, `BinaryTreeSlots`, `BinaryTreeTopology`, `ChildSide`, `BinarySearchTree`, `InOrderTraversal`, `IInOrderHooks`, `FindClosest`); the rooted tree (`RootedTreeNode`, `RootedTreeTopology`, `ParentArrayTree`, `EdgeListTree`, `PreOrderTour`, `PreOrderLowestCommonAncestor`); the quad tree (`QuadTreeNode`, `QuadTreeGrid`). `EdgeListTree` roots LeetCode's undirected edge list with a breadth-first walk, returning the parent array `ParentArrayTree` reads and, for each node, the index of the edge that joins it to its parent - the one thing a parent array cannot recover. `PreOrderTour` lays a `RootedTreeNode` tree out in pre-order, so every subtree is one contiguous range of positions; `PreOrderLowestCommonAncestor` reads ancestors off that layout with one range minimum, O(log n) per query after O(n) preparation. It is hardwired to the tour, so it lives here rather than beside `Algorithms/Ancestry/LowestCommonAncestor`, which is generic over `ITreeTopology` (§13.5) |
+| `Graph/Dags/Trees/Arrays/` | The array-and-index tree witnesses (§13.7, §21.9): a parent array's `ParentArraySuccessors` with its `ParentArrayVertices`, validated at construction; the segment tree's arena `SegmentTreeSuccessors` with `SegmentTreeVertices`; the Fenwick array's two implicit forests `FenwickUpdateTreeSuccessors` and `FenwickQueryTreeSuccessors` with `FenwickVertices`; and the heap array's `HeapArraySuccessors` with `HeapArrayVertices` (internal, as the storage is). Each carries the storage or layout its indices are identities under and returns `OffsetChildren` over a table built once; `RangeFenwickTree` needs no witness of its own, being `FenwickTree` over a product group |
 | `Graph/Dags/Trees/Tries/` | The one trie (§13.8): `IPrefixMap`, the map's contract, and `IPrefixSet`, the set's, which the trie meets through `PrefixSet`, its view of a map to `bool`; `TrieWalk`, the walk down a key written once for every configuration; the key each configuration injects, `ITrieKey`: `TextKey`, a string's characters, `Int32BitsKey`, an int's 32 bits from the most significant, and `KeyPrefix`, a key's first letters, which a prefix query walks; the node, `ITrieNode`, whose class is the configuration's payload: `TrieNode`, a value and whether a key ends there, `BitTrieNode`, nothing, and `CountedBitTrieNode`, a count of the values whose path passes through it; the map, `Trie<TKey, TLetter, TStore, TValue>`, with the word trie `Trie<TStore, TValue>` as its configuration, and the set `BitTrie`, the trie over an int's bits with its maximum-XOR walk; the maximum-XOR set's contract, `IMaxXorSet`, which `BitTrie` meets through its view `BitTrieSet` and `TwoFieldBitTrie`, the hand-specialized strategy for that layer, meets on its own (§13.9); the counted bit trie `CountedBitTrie`, the trie over an int's bits with a count per node, so values can be removed, and the XOR multiset's contract, `IXorMultiset`, which `CountedBitTrie` meets through its view `CountedBitTrieMultiset` and `PooledCountedBitTrie`, the hand-specialized strategy whose nodes are slots in shared arrays, through `PooledCountedBitTrieMultiset` (§13.9); `IBitTrieNode`, a bit trie's node, whose payload says which children hold a value, `MaxXorWalk`, the maximum-XOR walk both bit tries share, and `ITrieStep`, what a walk does to each node on a key's path; `ITrieEdgeLabels`, how a trie whose edges each carry a run of letters reads the label on an edge, which `TrieWalk`'s edge-label `Find` takes; the suffix tree `SuffixTree`, the one trie with compressed edges over ranges of one text, with its node `SuffixTreeNode` (the edge's range, the suffix ending there and how many suffixes run through it), its labels `SuffixTreeEdges`, and `SortedLeafWalk`, the state of its conversion to a suffix array (§13.8, §13.12); and the child store each configuration injects, `ITrieChildStore`, or `IOrderedTrieChildStore` for a store whose children have an order. `AlphabetSlots` (with `AlphabetSlotsEnumerator`) keeps a node's children in slots over any `IAlphabet` of up to 64 letters, in letter order, so its trie has a real witness (`TrieTopology`, `TrieChildren`); `HashedChildren` takes any `char` and has no order, so its trie has none; `HashedNodeChildren` is the same store for a node class that is not generic over its store, the suffix tree's, with `SetChildFor` for a build that splits edges. `BinarySlots` keeps a node's two children inline, one per binary digit, 0 before 1, for any node class, so the bit trie has a witness too, `TrieNodeTopology` with `TrieNodeChildren`, the witness for a node class other than `TrieNode` (§13.9); `BinaryTrieSlots` is the same two slots read by position, the read-only view a slots reader takes (§13.9). `ITrieLayout`, `DenseTrieLayout`, `PackedTrieLayout` — where the slot store keeps its children, a type argument each trie names |
 | `Graph/Grids/` | `Grid`, `GridNode`, `GridChildren`, `GridSize`, `GridNeighbors`, `IGridCellFilter`, `GridTopology`, `IGridNodeSource` with `NodePerCell` and `NodePerStep`, the value-vertex witness `GridCell` with `CellChildren`, `GridSuccessors` and `GridVertices`, and the weighted `WeightedGrid*` (§17.6). The steps they walk by, `GridStep` and `GridDirections`, are facts about the square lattice, in `Domain/Mathematics/Lattices`; a `Grid` carries the table its cells are joined by (`Steps`, the orthogonal four unless it is built with others, such as the octilinear eight LC 1091 moves by), and `GridChildren` reads which of them lead somewhere open into a mask once per node, so its `Count` is a population count and `Get` a set bit. `GridSize` is a board's extent and its one bounds rule, the bounded rectangle's (`Domain/Mathematics/Surfaces`); a walk's `IGridNodeSource` says whether a cell's node is the board's one node for it or a new one per step; `GridNeighbors` is a cell's on-board neighbours in a direction table's order, filtered by an `IGridCellFilter`, for a `DepthFirstSearch.Traverse` successor whose "open" is decided by the problem's cells rather than a fixed map like `Grid`'s. `GridCell`, `CellChildren` and `GridSuccessors` are the same board on the instance successor path (§3.2): `GridCell` is a record of its coordinates and so its identity, `GridSuccessors` holds the board the vertex no longer carries, and `CellChildren` reads the same open-step mask, so a walk reaches the same cells in the same order with no node object and no boxing. `GridVertices` is the board's dense universe — its open cells in row-major order, the two rank tables built once and cached on the board — so a whole-board algorithm's visited set is a `bool[]`, each open cell has one index, and a blocked cell is not a vertex |
 | `Graph/Hamming/` | `HammingNode`, `HammingTopology`, `HammingGraph`, `HammingSearch`, `MutationStart`, `MutationTarget` (§17.6); the letters a mutation writes are an `IAlphabet` type argument (§19.6) |
 | `Graph/ShortestPaths/` | `ByPriorityOrder` (§13.2) |
 | `Graph/States/` | `IStateSpace`, `IStateFilter`, `EveryState`, `StateNode`, `StateTopology`, `StateGraph`. A state space numbers its states and writes a state's successors into a buffer; `StateGraph` makes the explicit graph of the states a filter keeps, which a breadth-first walk then searches. The spaces are Domain models' to state: a combination lock's turns (`LockTurns`), a sliding puzzle's slides (`PuzzleSlides`) |
 | `HashMap/` | `HashMapStorage`, `HashMapEntry`, `HashMap` (§14.2) |
-| `Heap/` | `IHeapOrder`, `MinHeapOrder`, `MaxHeapOrder`, `HeapArrayIndex`, `HeapArray`, `Heap` (§4) |
+| `Heap/` | `IHeapOrder`, `MinHeapOrder`, `MaxHeapOrder`, `HeapArrayIndex`, `HeapArray`, `Heap` (§4); the heap array's complete tree is a witness in `Graph/Dags/Trees/Arrays/` |
 | `IntervalSet/` | `IntervalSet` — the one sanctioned upward reference, to `Algorithms/Searching` (§17.6a) |
 | `KeyedDisjointSet/` | `KeyedDisjointSet` — composes `DisjointSet` and `HashMap` (§10.4) |
 | `LinkedList/` | `LinkedNode` — the one linked node: a value and the forward link every list has, from which the singly, doubly and random-pointer nodes derive; `CycleDetection`, Floyd's walk over the forward link alone (§13.11) |
@@ -902,7 +903,7 @@ Representations (§5 step 7, §13.5) co-locates with it:
 | `PrefixSums/` | `PrefixSums`, `MatrixPrefixSums` — consume `Domain/Mathematics/Algebra`'s `IAbelianGroup` (§19.2) |
 | `Queue/` | `Queue`, `BoundedQueue` — `CircularBuffer` unbounded and bounded, restricted to FIFO's ends (§20) |
 | `RollingHash/` | `RollingHash`, `RollingHashLane`, `RollingHashValue` |
-| `SegmentTree/` | `SegmentTree` and its array, build, index and range helpers; the one tree in two configurations (§13.10): `SegmentTree<Element, TUpdate, TOperation, TAction>`, abstract, and the two that derive from it, `SegmentTree<Element, TOperation>` with the trivial action (`NoAction`, whose update type `NoUpdate` has one value) and `SegmentTree<Element, TUpdate, TOperation>` with `TOperation`'s own; the action contract `IRangeAction`, and `IRangeUpdateOperation`, a monoid and its action in one witness, with `RangeAddSumOperation` and `RangeAssignMaxOperation` (§11.4) |
+| `SegmentTree/` | `SegmentTree` and its array, build, index and range helpers; the one tree in two configurations (§13.10): `SegmentTree<Element, TUpdate, TOperation, TAction>`, abstract, and the two that derive from it, `SegmentTree<Element, TOperation>` with the trivial action (`NoAction`, whose update type `NoUpdate` has one value) and `SegmentTree<Element, TUpdate, TOperation>` with `TOperation`'s own; the action contract `IRangeAction`, and `IRangeUpdateOperation`, a monoid and its action in one witness, with `RangeAddSumOperation` and `RangeAssignMaxOperation` (§11.4); its arena is a tree witness in `Graph/Dags/Trees/Arrays/` |
 | `Sequence/` | `IRandomAccessSequence`, `ArraySequence`, `DynamicArraySequence`, `OffsetSequence`, `MatrixSequence`, `IIndexedSequence`, `ArrayIndexedSequence`, `DynamicArrayIndexedSequence` (§9, §11, §13.6) |
 | `Set/` | `Set` — composes `HashMap<T,bool>` (§4.1) |
 | `SinglyLinkedList/` | `SinglyLinkedListNode`, `RandomLinkedListNode`, the one linked node with `Random` added (§13.7, §13.11) |
@@ -1084,23 +1085,30 @@ beside the contract it witnesses. `BinaryTreeTopology` implements
 `ITreeTopology<BinaryTreeNode<TValue>,BinaryTreeChildren<TValue>>`, so the binary tree sits at
 `Graph/Dags/Trees/` — the same relationship `Grids/` has with `IGraphTopology`.
 
-A tree-*named* structure is not thereby a tree witness. `SegmentTree` (both configurations,
+A tree-*named* structure is not thereby a static tree witness. `SegmentTree` (both configurations,
 §13.10), `FenwickTree`, `RangeFenwickTree`, and `Heap` (§4) are all array + index-arithmetic
-representations with no separate node identity for a `TChildren` parameter to vary over — the same
-reason §4 gives for keeping `Heap` out of `IGraphTopology`. Promoting any of these to a real
-`ITreeTopology`/`IDagTopology` witness — and re-deriving their hand-written recursion as instances
-of Graph's generic `Fold`/`Walk` engines — is a per-structure algorithm redesign, not a file
-move, and is a deliberate future exercise. C2's plan offered `SegmentTree` one, "children 2i and
-2i+1", if it fell out naturally, and it did not: the engines' recursion takes
-`ITreeSuccessors<TVertex, TChildren>` with `TVertex : notnull`, while each public entry point keeps
-`TNode : class` and hands the recursion `default(StaticTreeSuccessors<…>)`. A segment tree's node is
-still an index into its arena, and an index has no identity apart from the storage it indexes, so
-walking one still needs a topology that carries that storage and treats the index as an identity
-distinct from it — phase 2's vertex universe and array-and-index witnesses (P2.3, P2.6), not this
-pass. The plan's other two fail at the same place:
-the Fenwick array's two implicit trees and the heap's children 2i+1 and 2i+2 (§13.13).
-`FenwickIndex` and `HeapArrayIndex` name their steps instead. §21.9 revises this answer once
-phase 2's value vertices and context-bearing topologies exist.
+representations whose node is a position in their own storage, which a static `GetChildren(node)`
+cannot carry: how many children a position has depends on the array's length or `Count`. The engines
+take `ITreeSuccessors<TVertex, TChildren>` with a successor *value*, though, and §21.9 revises the
+identity test: an index under a topology that carries its storage is a node identity distinct from
+that storage. So each is a tree witness through a struct that holds the storage or the layout its
+indices are identities under, in `Graph/Dags/Trees/Arrays/`:
+
+- `SegmentTreeSuccessors` and `SegmentTreeVertices` carry the leaf count and the arena layout the
+  split recursion visits, so `TreeFold` over the arena yields every live node's combined value.
+- `FenwickUpdateTreeSuccessors` and `FenwickQueryTreeSuccessors` carry the array's size and each
+  implicit tree's children; `FenwickVertices` numbers the 1-based positions.
+- `HeapArraySuccessors` and `HeapArrayVertices` read a `HeapArray`: the successor's complete tree is
+  read once from the storage at construction, and the universe follows its `Count`; both are
+  internal, as the storage is.
+- `ParentArraySuccessors` and `ParentArrayVertices` carry a parent array, validated at construction,
+  and a node id is its own index.
+
+All five successor witnesses return the one children view, `OffsetChildren`, over a flat table built
+once at construction, and neither the structures nor their hand-written recursions moved:
+`FenwickIndex` and `HeapArrayIndex` still name their steps, and §13.7's witness rows below state how
+each keeps the tree-tier promise. Deriving a structure's recursion on the general engines is a
+separate exercise, P2.6-W2, and the A/B decides nothing about which form exists.
 `SinglyLinkedList`/`DoublyLinkedList` stay out for the
 same reason: no `IChildren`, no `ITreeTopology`, and their O(1) pointer-splice operations
 (`AddFront`/`Remove`/`PopBack`, Floyd's cycle detection) don't route through Graph's generic
@@ -1113,9 +1121,10 @@ structure, not about one algorithm. `IVertices` names every vertex a topology ha
 the vertex's identity only when the representation that carries the vertex defines it:
 `GridVertices` numbers a board's open cells, so a cell's rank is the board's own fact and
 `DenseVisitGuard` is a `bool[]` whose `ShouldVisit` reads and sets the vertex's own slot. An index
-into an arena whose storage lives elsewhere is not that — it has no identity apart from the
-storage it indexes — which is why the segment tree, Fenwick tree and heap still wait for P2.6's
-array-and-index tree witnesses. The weaker promise stays useful on its own: `IVertices` alone
+into an arena whose storage lives elsewhere is that identity once a witness carries the storage, so
+the array-and-index witnesses above each have their universe beside them — `SegmentTreeVertices`,
+`FenwickVertices`, `HeapArrayVertices`, `ParentArrayVertices` — and a `bool[]` guard over one is
+sized by the witness's own vertices. The weaker promise stays useful on its own: `IVertices` alone
 feeds `TopologicalSort`, `BellmanFord` and `Kruskal`, which enumerate it, while
 `AllPairsShortestPaths` and `Reduce`'s dense guard take `IDenseVertices` and key by index. The
 weighted entry points key their maps and sets by the same identity: `Dijkstra`'s distance map and
@@ -1147,6 +1156,22 @@ one of these mechanisms:
   store's `GetOrAddChildFor` (the library's trie node constructors are internal) and is attached
   under exactly the node the store walked from, so every node has one incoming edge. A test
   inserting keys counts each node's incoming edge as one.
+- `ParentArraySuccessors` is kept by construction: it validates the array before reading it — one
+  root, every other entry an id in range, every node reaching the root — and throws
+  `ArgumentException` on a cycle, a second root or an unreachable node, so a malformed array cannot
+  become a tree-tier vertex. `ParentArrayTree.Build`'s own validation is still blocked (bullet
+  above); the witness does not presume it.
+- `SegmentTreeSuccessors` is kept by construction: its layout is the split recursion
+  `SegmentTreeBuild` and the tree's own recursions walk, so only the indices that recursion visits
+  are vertices, each reached once from node 0.
+- `FenwickUpdateTreeSuccessors` and `FenwickQueryTreeSuccessors` are kept by construction and are
+  forests, not trees: a position's parent step strictly increases or strictly decreases, so no
+  component has a cycle, and the positions whose step leaves `1..n` — past the end for the update
+  tree, at 0 for the query tree — are exactly the components' roots. Unique ancestry holds within
+  each component, and the position 0 the query loop stops at is never a vertex.
+- `HeapArraySuccessors` is kept by construction from the storage's `Count` at the moment the witness
+  is made: children 2i+1 and 2i+2 below `Count`, the complete tree `HeapArrayIndex` names, whose
+  walk from slot 0 reaches every slot once. It is internal, as `HeapArray` is.
 - `StaticTreeSuccessors` and `StaticDagSuccessors` hold nothing and inherit the wrapped witness's
   mechanism, and a DAG-tier fixture proves sharing a descendant is allowed where only the DAG law
   applies.
@@ -1386,6 +1411,13 @@ balance invariant, ...) is what to name and isolate, the same "inject the one ne
 `IPathHeuristic`/`IHeapOrder`/`TOperation` already use elsewhere in this repo. Either false → the
 structure stays domain-local, correctly, for a stated reason — not a default.
 
+§21.9 revises the first test: an index under a topology that carries its storage is a node identity
+distinct from that storage. On that reading the segment tree's arena, the Fenwick array's two
+implicit trees and the heap array pass it, through the struct witnesses in
+`Graph/Dags/Trees/Arrays/` (§13.7); a parent array passes it trivially, its id already its own
+index. Their own recursions stay beside the witnesses, and deriving one on the general engines is
+P2.6-W2's.
+
 `BitTrie` passes both, and it is the one trie now: `Int32BitsKey` over `BinarySlots`, a store that
 keeps a node's two children inline, one per binary digit (`BinaryDigits`), with `BitTrieNode`, which
 carries no payload. A `BitTrieNode` is an object with an identity of its own, and the store's two
@@ -1584,6 +1616,12 @@ The contract suite, `SegmentTreeTests`, runs over five configurations, the trivi
 after a seeded script to the monoid's fold of a plain array that took the same updates, a range
 update reaching each element as the action's own `ApplyUpdate` over a range of one. That the trivial
 action keeps no tags is read off what its constructor allocates.
+
+The arena is also a tree witness now: `SegmentTreeSuccessors` carries the leaf count, builds the
+split recursion's layout once, and returns each live node's two children as `OffsetChildren`, so a
+`TreeFold` over it reproduces every node's combined value that `SegmentTreeBuild` stored — the
+agreement a non-commutative monoid makes sensitive to child order (P2.6-W1a). The tree's own
+recursion is unchanged and stays beside the witness.
 
 ### 13.11 One linked node: the forward link is the template's, a configuration adds its own
 
@@ -1801,24 +1839,24 @@ configuration lacks). That is one object more than deriving would make, and the 
 nothing for it: its code is what it was. The `RangeFenwickTree/` folder is gone; the type sits
 beside the tree in `FenwickTree/`.
 
-**Two implicit trees, named as steps, not witnesses.** A Fenwick array holds two trees over its
+**Two implicit trees, now witnesses beside their steps.** A Fenwick array holds two trees over its
 1-based positions. Node i covers the elements (i - (i & -i), i]. An update climbs the update tree,
 whose parent of i is i + (i & -i), until it passes the end; a prefix query climbs the query tree,
 whose parent of i is i - (i & -i), down to its root, 0. `FenwickIndex.UpdateTreeParent` and
-`FenwickIndex.QueryTreeParent` name the two steps, as `HeapArrayIndex` names a heap's, and the point
-tree's loops step by them. Neither tree is a topology witness the generic engines walk. §13.9's test
-fails at its first part, as the segment tree's did (§13.7): a node is a position in the array, with
-no identity apart from its storage, and the engines take `ITreeTopology<TNode, TChildren>` with
-`TNode : class` and a static `GetChildren(node)`. Which children a node has depends on the array's
-length too: in the query tree the children of i are i + 2^k for each 2^k below its lowest set bit,
-as far as n reaches, and in the update tree the nodes whose parents pass n are roots of a forest.
-Walking either would take an object per position, or an engine over struct nodes that carry the
-length, a redesign of its own.
+`FenwickIndex.QueryTreeParent` name the two steps, and the point tree's loops still step by them.
+The trees are also walkable now, as forests: `FenwickUpdateTreeSuccessors` and
+`FenwickQueryTreeSuccessors` carry the size and build each position's children once — the positions
+whose step lands on it — and `FenwickVertices` numbers the positions. A position whose step leaves
+1..n is a root, so each tree is a forest whose components have unique ancestry, and the 0 the query
+loop stops at is never a vertex. The structure's own loops are unchanged.
 
-**The heap fails the same test.** The plan gave `Heap` a topology witness, children 2i+1 and 2i+2.
-Its node is a slot of `HeapArray`, an index whose occupant changes with every sift, and which
-children a slot has depends on `Count`, which a static `GetChildren` cannot read. `HeapArrayIndex`
-already names its steps (§4), so the heap is unchanged.
+**The heap is a witness too, over its storage.** The plan gave `Heap` a topology witness, children
+2i+1 and 2i+2. Its node is a slot of `HeapArray`, an index whose occupant changes with every sift,
+and which children a slot has depends on `Count` — which is why the witness is a struct that reads
+its storage (`HeapArraySuccessors`, internal as the storage is), building the complete tree once
+from `Count` at construction, with `HeapArrayVertices` its universe. `HeapArrayIndex` still names
+its steps (§4), and `Heap`'s own sift is unchanged; P2.6-W2 derives the sift on the general walk
+beside it.
 
 **What the JIT made of it.** Tier-1 code read with `DOTNET_JitDisasm` under the `inlining` verb
 (§19.8), 15 s an arm, twice a side with dynamic PGO and once without, against 6645be36:
@@ -5252,5 +5290,7 @@ history, and each points here.
   the segment tree, the Fenwick tree's two implicit trees, the heap array and a parent array.
   Re-deriving their recursions on the general engines becomes an objective (L12's Graphs and Range
   indexes rows). The hand-written recursion stays beside it as a specialization with its own
-  record, and the A/B decides nothing about which one exists. Until phase 2 lands, §13.7's current
-  answer stands.
+  record, and the A/B decides nothing about which one exists. P2.6's first pass lands them: the
+  five witnesses sit in `Graph/Dags/Trees/Arrays/` (§13.7), sharing the one `OffsetChildren` view,
+  and the structures and their recursions are unchanged; P2.6-W2 derives the heap's sift on the
+  general walk beside the hand-written one.

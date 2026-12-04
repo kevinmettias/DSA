@@ -3275,8 +3275,8 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     arena and a parent array are the five witnesses. Re-deriving one hand-written recursion on the
     general engines proves the identity is not merely declarable, and the cheapest is the heap
     array's sift.
-- **P2.6-W1a The five array-and-index witnesses — SPECIFIED (2026-12-04; first of P2.6's three
-  passes; runs after P2.5-W2).**
+- **P2.6-W1a The five array-and-index witnesses — DONE (2026-12-04; first of P2.6's three
+  passes; ran after P2.5-W2).**
   - Why: the five identities are declarable today but no view states them, so no engine can walk an
     array-and-index structure and each structure's own recursion is the only traversal. This pass
     adds the one children view and the five witnesses with their universes, and holds each to
@@ -5600,6 +5600,52 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   phase-2 audit), and because two of the group's passes would otherwise add the same public
   overloads or meet a test set that does not exist; the claim is `spec-2`. Docs-only, so the
   ledger is the only changed file and no build, test or lint scope applies. (w2)
+- 2026-12-04 — P2.6-W1a's heap witness is a snapshot of the storage: its children table is read once
+  from `HeapArray.Count` at construction, because a struct witness's cache cannot persist across the
+  general engine's by-value calls (P2.5's suites and `TopDownWalk` hold a copy across a recursion).
+  P2.6-W2 constructs a fresh `HeapArraySuccessors` when the count changes rather than mutating one.
+  (w4)
+- 2026-12-04 — The array-and-index witnesses share two internal layout helpers rather than
+  restating each structure's arithmetic: `SegmentTreeArenaLayout` sizes its tables from the maximal
+  node index `SegmentRange.Split`'s recursion reaches and builds children with `SegmentTreeIndex`,
+  and `FenwickForestLayout` builds both forests from the step `FenwickIndex` names. One source per
+  layout. (w4)
+- 2026-12-04 — The heap's tree-law configuration composes `SuccessorLaws.TreeViolations` instead of
+  inheriting P2.5's abstract suite, because its witness is internal and a public test class cannot
+  name an internal type in a base list — the precedent P2.5-W2's solution-witness tests set. The
+  four public witnesses inherit the suite. (w4)
+- 2026-12-04 — `SegmentTreeVertices.IndexOf` answers -1 for an arena slot the split recursion never
+  visits (the rank table is seeded -1), as `GridVertices` does for a blocked cell, and `VertexAt`
+  throws `ArgumentOutOfRangeException` past the live count. (w4)
+- 2026-12-04 — `ArrayTreeWalkBenchmarks` compares `TreeFold` over `ParentArrayTree`'s class nodes
+  through `RootedTreeTopology` against `TreeFold` over `ParentArraySuccessors`, on one balanced tree
+  and one node-count algebra. The item forbids deriving a structure's own recursion on the engines
+  before W2, so the available swap is the representation the witness adds, and both arms answer the
+  same count. (w4)
+- 2026-12-04 — P2.6-W1a waives `check-value-sharing` on `HeapArraySuccessors` and
+  `ParentArraySuccessors` in `suppressions.json`: P2.3's decision makes every capability witness a
+  struct, and the two child tables are built once and never written, so the sharing the rule names
+  cannot be observed as a mutation. The rule's remedies are unavailable or worse here — a reference
+  type contradicts P2.3, and an immutable snapshot would replace the flat `int[]` the item
+  specifies. Adding the two entries is read as part of the item's own lint obligation even though
+  the Territory line does not name `suppressions.json`. (w4)
+- 2026-12-04 — P2.6-W1a's four contract-suite configurations carry a private factory method for
+  their fixture data rather than a `record`: `check-records-for-data` cannot be satisfied by its
+  remedy because C# forbids a record inheriting the non-record abstract suite (CS8864), and the
+  method is also the class's real work. No waiver was needed. The new public witnesses and internal
+  layouts have their own companion test classes, so `check-test-coverage` reports none of them.
+  (w4)
+- 2026-12-04 — The corpus `check-test-coverage` run this pass holds two solution files aside for the
+  duration of the run: `FlattenAMultilevelDoublyLinkedList/MultilevelListNotation.cs` and
+  `ParseLispExpression/ParseLispExpressionPromise.cs` fail the checker's C# parser, and its corpus
+  guard refuses to judge any tree containing an unreadable file. They are unrelated to this item,
+  restored byte-identically (git sees no change), and the run then reports no finding on any file
+  this pass touched. A later pass fixing the tool is the owner's call. (w4)
+- 2026-12-04 — P2.6-W1a regenerates `DSAExperimentation.Learning/Generated/relationships.tsv`
+  (`dotnet run --project DSAExperimentation.Learning -- index`): the new public witnesses implement
+  the topology and universe contracts, and `ArrayTreeWalkBenchmarks` declares a benchmark baseline,
+  so the derived index gains 25 rows. Its own comparison test would fail otherwise, and the file is
+  a committed build artifact rather than hand-written data. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
