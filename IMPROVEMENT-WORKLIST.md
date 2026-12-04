@@ -3832,7 +3832,7 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     this inventory and a part's list differ the part's list decided it (see "L12 loop decisions",
     2026-12-04).
 
-- **P2.7-W1e The cost-bearing grid solution arms — SPECIFIED (2026-12-04; sixth of P2.7-W1's seven
+- **P2.7-W1e The cost-bearing grid solution arms — DONE (2026-12-04; sixth of P2.7-W1's seven
   passes and second of P2.7-W1c's three; runs after P2.7-W1g to P2.7-W1i).**
   - Why: four of P2.2's counted solution folders walk a board whose weight is problem data rather
     than the board's step, and today each hand-wires `WeightedGridNode` edges or reads a `GridNode`
@@ -3856,6 +3856,37 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     - Every benchmark class an arm adds or extends is named in "Measurement pending (phase 2)"; a
       generated `ProblemSolutions` class is regenerated from the solution's strategies, never
       hand-edited.
+  **Recorded arm forms (built 2026-12-04; every shipped strategy unchanged and the control):**
+  - `MinimumObstacleRemovalToReachCorner.MinimumObstaclesByValueGridBellmanFord` and
+    `FindASafeWalkThroughAGrid.IsSafeByValueGridBellmanFord` build an all-open `Grid` — the
+    problem's obstacle or damage is a cost, not a wall — and answer through
+    `BellmanFord.TryComputeDistances` over a solution-local `CellCostSuccessors` (a private
+    `IWeightedSuccessors<GridCell, Edges, int>` whose `Edges` reads `cells[target.Row][target.Col]`,
+    the destination-cost rule `WireCellCosts` wires) and `GridVertices`. Dijkstra's and A*'s
+    instance overloads keep `TVertex : class` (the 2026-12-04 decision), so the value path's
+    weighted single-source engine today is Bellman-Ford; the answers are identical for
+    non-negative weights, and the difference the measurement sees is algorithmic, not
+    representational (ARCHITECTURE 21.5), which W2 must weigh. The walk's weight is read exactly
+    as the control's edge is: the arm does not charge the source, and the proof mutating it to do
+    so fails two catalog cases (5 against the recorded 6).
+  - `FindTheSafestPathInAGrid.MaximumSafenessFactorByValueGridBfs` keeps the composed strategy's
+    safeness grid (`ComputeSafenessByRepoQueue`) and runs the baseline's binary search over
+    thresholds, each probe a `Grid.Where(size, SafenessFloor)`, a start/target passability guard
+    (a root the universe does not rank is never handed to the dense guard), and the value-vertex
+    `BreadthFirstDistances.To`. The board is `n` by `n` from the outer length, as every existing
+    strategy builds the safeness grid, so a catalog case whose rows are longer than the outer
+    length is treated as the square the other strategies treat it as.
+  - `MaximumNumberOfPointsFromGridQueries.MaxPointsByValueGridFloodFill` runs the baseline's
+    per-query thresholded flood fill, each query a `Grid.Where(size, BelowQuery)` over the grid's
+    own `GridSize` and a value-vertex `BreadthFirstDistances.From` from `(0, 0)`, whose count is
+    the answer; a start the query does not admit is answered 0 before the guard is entered.
+  - No candidate was dropped: every one of the four has its arm and each answers every catalog
+    case the catalog judges (the two Bellman-Ford arms judge 59 and 81 cases, the two thresholded
+    arms 66 and 97). The arms are enrolled strategies, so the generated
+    `<Problem>CatalogBenchmarks` classes are the benchmark classes they extend, and the derived
+    relationship index is regenerated for the four new strategies, the four new arms and their
+    `uses` rows. No `ARCHITECTURE.md` row changes: no library type or witness is added and §13.3
+    and §13.7 name types, not overloads.
   - Territory: the four solution folders and their tests,
     `DSAExperimentation.Benchmarks/StrategySwaps/` and the generated problem benchmark classes the
     arms extend, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row changes, this item. No
@@ -4008,6 +4039,15 @@ form was committed on 2026-12-04), `HammingValueDistanceBenchmarks` with
 `HammingMutationSearchBenchmarks` (P2.7-W1h, named when its arms were built on 2026-12-04) and
 `StateSpaceWalkBenchmarks` (P2.7-W1i, named when its arm landed on 2026-12-04), added under
 `StrategySwaps`; `RetrogradeAnalysisBenchmarks`
+`StrategySwaps`; every class P2.7-W1h to W1i, P2.7-W1b and P2.7-W1d to P2.7-W1f add or extend, named
+here by each pass when it builds the arms. P2.7-W1e's four arms extend the generated catalog classes
+`MinimumObstacleRemovalToReachCornerCatalogBenchmarks`, `FindASafeWalkThroughAGridCatalogBenchmarks`,
+`FindTheSafestPathInAGridCatalogBenchmarks` and
+`MaximumNumberOfPointsFromGridQueriesCatalogBenchmarks`
+(named 2026-12-04; the generated class is the one `CatalogBenchmarkGenerator` writes for the solution's
+strategies, and it times the catalog's own cases).
+`ArrayTreeWalkBenchmarks` (P2.6-W1a) and `GridShortestPathBenchmarks` (P2.7-W1g, named when its arm
+form was committed on 2026-12-04), added under `StrategySwaps`; `RetrogradeAnalysisBenchmarks`
 (P2.7-W1b, added under `StrategySwaps`, timing `Solve` and `SolveByPredecessors` on a take-away
 game), and with P2.7-W1b's predecessor-view arms the extended
 `CountVisitedNodesInADirectedGraphBenchmarks` and
@@ -6107,6 +6147,34 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   on the phase-2 audit). Checked: `D16` remains only in this ledger's workload-class references, in
   the historical "D16, now D35" notes and in `WorkloadFingerprintTests`' Concatenated Words label,
   and ARCHITECTURE.md names D15 but not D16; docs-only, so no build, test or lint scope. (w5)
+- 2026-12-04 — P2.7-W1e is taken while P2.7-W1i is still in flight, on the reading of its ordering
+  clause the W1f decision above already recorded: "runs after P2.7-W1g to P2.7-W1i" states the shared
+  benchmark project and pending list as its rationale, and W1e touches neither file — its four arms are
+  enrolled solution strategies whose benchmark class the generator writes, so the only shared document
+  is the pending list, whose entry is one sentence this item adds. W1i's territory
+  (`DataStructures/Graph/States/`, the connectivity algorithms, the state-space Domain models) is
+  disjoint from the four solution folders, and W1g/W1h — the passes whose value-vertex overloads every
+  other arm pass consumes — are DONE. With W1f landed, W1e is the last unclaimed arm pass; the other
+  open items are claimed (W1i by w5, W1b by w2, W1d by w1) or wait on the owner or the phase
+  measurement, so taking it keeps the phase moving. (w4)
+- 2026-12-04 — P2.7-W1e's two cell-cost arms answer through `BellmanFord.TryComputeDistances`, not
+  Dijkstra: the instance `Dijkstra`/`AStar` overloads keep `TVertex : class` (the recorded 2026-12-04
+  decision), and Bellman-Ford is the one value-vertex weighted single-source engine P2.4-W2 moved
+  (`IWeightedSuccessors` + a universe + a source, exactly the shape the item's "solution-local
+  weighted successor" sentence describes). The arms' answers are the solution's on every catalog
+  case, the weight is the destination cell's exactly as `WireCellCosts` reads it, and the phase
+  measurement will see an algorithmic difference beside the representational one, which P2.7-W2 must
+  weigh rather than read as the value path's cost. A future item that widens `IPathHeuristic`'s
+  `TNode : class` would let the two arms run Dijkstra over a value vertex and isolate the
+  representation; none is specified, and W1e forbids a library change. (w4)
+- 2026-12-04 — P2.7-W1e's two thresholded arms build a board per threshold or query with
+  `Grid.Where` and a solution-local `IGridCellFilter` (`SafenessFloor`, `BelowQuery`), and neither
+  hands the dense guard a root it does not rank: the start (and, for the safeness search, the target)
+  is checked passable before `BreadthFirstDistances` is entered, since `DenseVisitGuard` indexes by
+  rank and `-1` cannot be entered. `FindTheSafestPathInAGrid`'s board is `n` by `n` from the outer
+  length, as the solution's existing strategies build the safeness grid — the catalog holds a case
+  whose rows are longer than the outer length, which the reference strategies treat as the square and
+  which a board built from the raw cell extent would index past. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

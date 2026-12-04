@@ -43,4 +43,16 @@ public sealed partial class MaximumNumberOfPointsFromGridQueriesSolutionTests
 
         Assert.Equal(expected, actual);
     }
+
+    // The value-vertex arm answers the same counts per query, one thresholded flood fill
+    // over a Grid whose open cells are those below the query.
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void MaxPointsByValueGridFloodFill_Cases_ReturnsPerQueryReachableCellCounts(
+        int[][] grid, int[] queries, int[] expected)
+    {
+        var actual = MaximumNumberOfPointsFromGridQueriesSolution.MaxPointsByValueGridFloodFill(grid, queries);
+
+        Assert.Equal(expected, actual);
+    }
 }

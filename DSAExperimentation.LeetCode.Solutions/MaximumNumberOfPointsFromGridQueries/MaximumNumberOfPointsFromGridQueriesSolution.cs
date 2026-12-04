@@ -1,3 +1,4 @@
+using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graph.Grids;
 using DSAExperimentation.Domain.Mathematics.Lattices;
 
@@ -166,4 +167,45 @@ internal static class MaximumNumberOfPointsFromGridQueriesSolution
     }
 
     private readonly record struct HeapWalk(CellFrontier Frontier, HashSet<GridNode> Visited, int[][] Grid);
+
+    // The value-vertex arm (L12 P2.7-W1e): the same per-query thresholded flood fill
+    // the baseline runs, over a Grid whose open cells are those below the query,
+    // with GridSuccessors/GridVertices and GridCell counting the reachable cells
+    // through the value-vertex BreadthFirstDistances overloads. A start cell the
+    // query does not admit is answered 0 before the dense guard can be entered at
+    // rank -1.
+    public static int[] MaxPointsByValueGridFloodFill(int[][] grid, int[] queries)
+    {
+        var size = GridSize.Of(grid);
+        var answers = new int[queries.Length];
+
+        for (var index = 0; index < queries.Length; index++)
+        {
+            answers[index] = PointsBelowQueryByValueGrid(grid, size, queries[index]);
+        }
+
+        return answers;
+    }
+
+    // One query's reachable-region size: the cells below its threshold, joined by the
+    // orthogonal steps, counted by a breadth-first walk from the start cell.
+    private static int PointsBelowQueryByValueGrid(int[][] cells, GridSize size, int query)
+    {
+        var board = Grid.Where(size, new BelowQuery(cells, query));
+
+        if (!board.IsPassable(0, 0))
+        {
+            return 0;
+        }
+
+        return BreadthFirstDistances.From<GridSuccessors, GridVertices, GridCell, CellChildren>(
+            new GridSuccessors(board), new GridVertices(board), new GridCell(0, 0)).Count;
+    }
+
+    // A board cell is open when its value is strictly below the query, as the
+    // baseline's flood fill requires.
+    private readonly struct BelowQuery(int[][] cells, int query) : IGridCellFilter
+    {
+        public bool CanEnter(int row, int col) => cells[row][col] < query;
+    }
 }

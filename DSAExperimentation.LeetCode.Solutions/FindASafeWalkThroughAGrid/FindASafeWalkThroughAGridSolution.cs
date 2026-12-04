@@ -1,5 +1,6 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.DataStructures.Graph.Grids;
 using DSAExperimentation.Domain.Mathematics.Lattices;
 
@@ -156,6 +157,53 @@ internal static class FindASafeWalkThroughAGridSolution
     {
         var totalDamage = startCost + pathDamage;
         return health - totalDamage >= 1;
+    }
+
+    // The value-vertex arm (L12 P2.7-W1e): the same cell cost read beside the cell,
+    // over a Grid whose every cell is open - damage is a cost, not a wall - and
+    // GridVertices' dense universe, answered by Bellman-Ford's relaxation over the
+    // solution-local weighted successor below. Dijkstra's instance overload keeps
+    // TVertex : class (the recorded 2026-12-04 decision), so the value path's
+    // weighted single-source engine today is Bellman-Ford; the answers are the same
+    // and the phase measurement records the algorithmic difference (ARCHITECTURE
+    // 21.5). The source cell's own damage is added back exactly as HasHealthToSpare
+    // adds it for the reference-node form.
+    public static bool IsSafeByValueGridBellmanFord(int[][] grid, int health)
+    {
+        var board = new Grid(grid.Length, grid[0].Length);
+        var weighted = new CellCostSuccessors(board, grid);
+
+        BellmanFord.TryComputeDistances<
+            CellCostSuccessors, GridVertices, GridCell, CellCostSuccessors.Edges, int>(
+            weighted, new GridVertices(board), new GridCell(0, 0), out var distances);
+
+        if (!distances.TryGetValue(new GridCell(grid.Length - 1, grid[0].Length - 1), out var pathDamage))
+        {
+            return false;
+        }
+
+        return HasHealthToSpare(grid[0][0], pathDamage, health);
+    }
+
+    // The weighted successor the value arm walks: GridSuccessors' open neighbours,
+    // each edge carrying the DESTINATION cell's own cost exactly as WireCellCosts
+    // charges the reference-node graph.
+    private readonly struct CellCostSuccessors(Grid grid, int[][] cells)
+        : IWeightedSuccessors<GridCell, CellCostSuccessors.Edges, int>
+    {
+        public Edges Successors(GridCell vertex) => new(new GridSuccessors(grid).Successors(vertex), cells);
+
+        internal readonly struct Edges(CellChildren children, int[][] cells) : IEdges<GridCell, int>
+        {
+            public int Count => children.Count;
+
+            public (int Data, GridCell Target) Get(int index)
+            {
+                var target = children.Get(index);
+
+                return (cells[target.Row][target.Col], target);
+            }
+        }
     }
 
     // The prepared input the composed strategy's hoisted overload takes: a

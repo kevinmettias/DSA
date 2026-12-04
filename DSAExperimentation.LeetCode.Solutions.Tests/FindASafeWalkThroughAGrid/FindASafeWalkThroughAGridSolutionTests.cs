@@ -30,4 +30,19 @@ public sealed partial class FindASafeWalkThroughAGridSolutionTests
     private static (int Weight, int Row, int Col)[] EdgesOf(
         Dictionary<(int Row, int Col), WeightedGridNode> nodes, (int Row, int Col) cell)
         => [.. nodes[cell].Edges.Select(edge => (edge.Weight, edge.Target.Row, edge.Target.Col))];
+
+    // The value-vertex arm answers the same health question as the reference-node arms: an
+    // all-zero board costs nothing, a board whose corner needs a 1 spent costs one point.
+    public static TheoryData<int[][], int, bool> Cases =>
+        new()
+        {
+            { [[0, 0], [0, 0]], 1, true },
+            { [[0, 1], [1, 1]], 1, false },
+        };
+
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void IsSafeByValueGridBellmanFord_Cases_ReturnsWhetherHealthSurvivesTheCheapestWalk(
+        int[][] grid, int health, bool expected) =>
+        Assert.Equal(expected, FindASafeWalkThroughAGridSolution.IsSafeByValueGridBellmanFord(grid, health));
 }

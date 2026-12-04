@@ -1,3 +1,4 @@
+using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graph.Grids;
 using DSAExperimentation.DataStructures.Graph.ShortestPaths;
 using DSAExperimentation.DataStructures.Heap;
@@ -83,23 +84,6 @@ internal static class FindTheSafestPathInAGridSolution
         }
 
         return answer;
-    }
-
-    // No path can visit a cell safer than the safest cell, so the grid's maximum
-    // safeness factor is a sound upper bound for the threshold search.
-    private static int MaxSafeness(int[][] safeness, int gridSize)
-    {
-        var high = 0;
-
-        for (var r = 0; r < gridSize; r++)
-        {
-            for (var c = 0; c < gridSize; c++)
-            {
-                high = Math.Max(high, safeness[r][c]);
-            }
-        }
-
-        return high;
     }
 
     // One probe of the binary search for the largest threshold the walk still accepts:
@@ -204,46 +188,6 @@ internal static class FindTheSafestPathInAGridSolution
         return DrainFrontierByBottleneck(frontier, settled, safeness, bestBottleneck);
     }
 
-    private static int[][] ComputeSafenessByRepoQueue(int[][] grid)
-    {
-        var n = grid.Length;
-        var safeness = new int[n][];
-        var frontier = new RepoCellQueue();
-
-        // This repo's Queue<T> has no constructor from a sequence (only Count,
-        // Enqueue, TryPeek and TryDequeue), so the shared seed cells are enqueued
-        // one at a time - same row-major order the BCL arm's constructor preserves.
-        foreach (var (row, col) in SeedSafeness(grid, safeness))
-        {
-            frontier.Enqueue((row, col));
-        }
-
-        SpreadSafenessByRepoQueue(safeness, n, frontier);
-
-        return safeness;
-    }
-
-    // The same multi-source BFS as SpreadSafenessByBclBfs, over this repo's own
-    // Queue<T> instead of the BCL one.
-    private static void SpreadSafenessByRepoQueue(int[][] safeness, int gridSize, RepoCellQueue frontier)
-    {
-        while (frontier.TryDequeue(out var cell))
-        {
-            foreach (var (dRow, dCol) in GridDirections.Orthogonal)
-            {
-                var (nextRow, nextCol) = (cell.Row + dRow, cell.Col + dCol);
-
-                if (IsOutsideGrid(nextRow, nextCol, gridSize) || safeness[nextRow][nextCol] != -1)
-                {
-                    continue;
-                }
-
-                safeness[nextRow][nextCol] = safeness[cell.Row][cell.Col] + 1;
-                frontier.Enqueue((nextRow, nextCol));
-            }
-        }
-    }
-
     // Pop the best-bottleneck node first, skipping any already settled, until the
     // bottom-right corner comes off the heap - that bottleneck is the answer.
     private static int DrainFrontierByBottleneck(
@@ -300,6 +244,117 @@ internal static class FindTheSafestPathInAGridSolution
         }
     }
 
+    // The value-vertex arm (L12 P2.7-W1e): the same safeness threshold search the
+    // baseline runs, over a Grid whose open cells are those meeting the threshold,
+    // with GridSuccessors/GridVertices and GridCell answering reachability through
+    // the value-vertex BreadthFirstDistances overloads. The safeness grid itself is
+    // the composed strategy's, so the two differ only in how a threshold's walk is
+    // represented.
+    public static int MaximumSafenessFactorByValueGridBfs(int[][] grid)
+    {
+        var safeness = ComputeSafenessByRepoQueue(grid);
+        // The safeness grid is n by n, built from the outer length as the other strategies
+        // build it, so the board is that square and not the raw cells' extent.
+        var size = new GridSize(grid.Length, grid.Length);
+        var start = new GridCell(0, 0);
+        var low = 0;
+        var high = MaxSafeness(safeness, size.Rows);
+        var answer = 0;
+
+        while (low <= high)
+        {
+            var mid = low + ((high - low) / 2);
+
+            if (IsReachableByValueGrid(safeness, size, mid, start))
+            {
+                answer = mid;
+                low = mid + 1;
+            }
+            else
+            {
+                high = mid - 1;
+            }
+        }
+
+        return answer;
+    }
+
+    // A threshold's board: the cells whose safeness still meets it, joined by the
+    // orthogonal steps, with the target the board's own far corner. A root the universe
+    // does not rank - a cell below the threshold - is answered false before the dense
+    // guard can be entered at rank -1.
+    private static bool IsReachableByValueGrid(
+        int[][] safeness, GridSize size, int threshold, GridCell start)
+    {
+        var board = Grid.Where(size, new SafenessFloor(safeness, threshold));
+        var target = new GridCell(size.Rows - 1, size.Cols - 1);
+
+        if (!board.IsPassable(start.Row, start.Col) || !board.IsPassable(target.Row, target.Col))
+        {
+            return false;
+        }
+
+        return BreadthFirstDistances.To<GridSuccessors, GridVertices, GridCell, CellChildren>(
+            new GridSuccessors(board), new GridVertices(board), start, target) is not null;
+    }
+
+    // No path can visit a cell safer than the safest cell, so the grid's maximum
+    // safeness factor is a sound upper bound for the threshold search.
+    private static int MaxSafeness(int[][] safeness, int gridSize)
+    {
+        var high = 0;
+
+        for (var r = 0; r < gridSize; r++)
+        {
+            for (var c = 0; c < gridSize; c++)
+            {
+                high = Math.Max(high, safeness[r][c]);
+            }
+        }
+
+        return high;
+    }
+
+    private static int[][] ComputeSafenessByRepoQueue(int[][] grid)
+    {
+        var n = grid.Length;
+        var safeness = new int[n][];
+        var frontier = new RepoCellQueue();
+
+        // This repo's Queue<T> has no constructor from a sequence (only Count,
+        // Enqueue, TryPeek and TryDequeue), so the shared seed cells are enqueued
+        // one at a time - same row-major order the BCL arm's constructor preserves.
+        foreach (var (row, col) in SeedSafeness(grid, safeness))
+        {
+            frontier.Enqueue((row, col));
+        }
+
+        SpreadSafenessByRepoQueue(safeness, n, frontier);
+
+        return safeness;
+    }
+
+    // The same multi-source BFS as SpreadSafenessByBclBfs, over this repo's own
+    // Queue<T> instead of the BCL one.
+    private static void SpreadSafenessByRepoQueue(int[][] safeness, int gridSize, RepoCellQueue frontier)
+    {
+        while (frontier.TryDequeue(out var cell))
+        {
+            foreach (var (dRow, dCol) in GridDirections.Orthogonal)
+            {
+                var (nextRow, nextCol) = (cell.Row + dRow, cell.Col + dCol);
+
+                if (IsOutsideGrid(nextRow, nextCol, gridSize) || safeness[nextRow][nextCol] != -1)
+                {
+                    continue;
+                }
+
+                safeness[nextRow][nextCol] = safeness[cell.Row][cell.Col] + 1;
+                frontier.Enqueue((nextRow, nextCol));
+            }
+        }
+    }
+
     // Both safeness grids start identically: every cell is 0 on a thief and -1
     // ("not reached yet") everywhere else, and the thieves come back as the seed
     // frontier for the multi-source BFS that follows.
@@ -331,4 +386,10 @@ internal static class FindTheSafestPathInAGridSolution
     // Off the board is not a cell at all: both coordinates have to land inside the n-by-n grid.
     private static bool IsOutsideGrid(int row, int col, int size) =>
         row < 0 || row >= size || col < 0 || col >= size;
+
+    // A board cell is open when its safeness still meets the walk's threshold.
+    private readonly struct SafenessFloor(int[][] safeness, int threshold) : IGridCellFilter
+    {
+        public bool CanEnter(int row, int col) => safeness[row][col] >= threshold;
+    }
 }

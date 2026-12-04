@@ -34,6 +34,16 @@ public sealed partial class MinimumObstacleRemovalToReachCornerSolutionTests
             expected,
             MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByWeightedGridDijkstra(grid));
 
+    // The value-vertex arm answers the same two cases the reference-node arms do, on a
+    // Board whose obstacles are costs rather than walls.
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void MinimumObstaclesByValueGridBellmanFord_Cases_ReturnsFewestObstaclesOnTheWayToTheCorner(
+        int[][] grid, int expected) =>
+        Assert.Equal(
+            expected,
+            MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByValueGridBellmanFord(grid));
+
     // LeetCode's first grid, 0 1 1 / 1 1 0 / 1 1 0. An edge costs the obstacle flag of
     // the cell it ENTERS, listed up, down, left, right: (0,0) enters (1,0) and (0,1), both
     // 1s; the centre enters three 1s and, to its right, the 0 at (1,2); the far corner
