@@ -3654,22 +3654,45 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     consumer gets one beside it, over the same answers, before the phase measures.
   - Change:
     - For each of the three consumers, add the new-contract arm beside the existing consumer,
-      unchanged: a strategy or an alternate benchmark arm that reads `ReversedSuccessors` over the
-      forward `ISuccessors` value and the dense `IDenseVertices` the consumer's graph already has,
-      and that shares the consumer's current correctness tests so the two are held to the same
-      answers.
-    - A consumer whose arm cannot share its current test is dropped with the reason recorded in
-      this item. The existing consumer paths stay untouched and are the control arm.
+      unchanged: a strategy or an alternate benchmark arm whose answers come through
+      `ReversedSuccessors`, held to the consumer's own cases. None of the three graphs holds an
+      `ISuccessors` value or an `IDenseVertices`: LC 2203's `RequiredPathsGraph` holds two
+      `WeightedAdjacencyNode<long>[]` orientations, LC 2876's `FunctionalGraph` a
+      `(int[] Edges, List<AdjacencyNode> Nodes)` pair, both filled in `Build`, and
+      `RetrogradeAnalysis`'s game is an `IGameGraph<TPosition>` whose numbering is
+      `PositionCount`/`PositionAt`/`IndexOf`. The arm therefore builds the forward value and the
+      dense universe once, outside any timed region, from what the consumer already holds:
+      - LC 2876: `StaticGraphSuccessors` over `AdjacencyTopology` as the forward value and a
+        solution-local readonly struct over `FunctionalGraph.Nodes` as the universe (`Count` and
+        `VertexAt` by position, `IndexOf` by `AdjacencyNode.Id`);
+      - LC 2203: `WeightedSuccessorsAsSuccessors` over `StaticWeightedSuccessors` carrying
+        `WeightedAdjacencyTopology<long>` as the forward value and a solution-local universe over
+        `RequiredPathsGraph.Forward`. `ReversedSuccessors` lays out predecessor vertices only
+        (`ListChildren<TVertex>`), and the reverse walk relaxes weighted edges, so the arm reads
+        each reversed edge's weight from the forward edge beside the view, or LC 2203 is dropped
+        with that reason recorded;
+      - `RetrogradeAnalysis`: private nested `ISuccessors<TPosition>` and
+        `IDenseVertices<TPosition>` structs in `RetrogradeAnalysis.cs` over the game's own
+        numbering and moves, and a public arm beside `Solve` whose new entry point carries the
+        `notnull` constraint the two contracts state.
+    - The evidence is the consumer's cases: the two solutions' arms are strategies the catalog
+      enrolls, so `CatalogCaseTests` runs every case it runs today, and `RetrogradeAnalysis`'s arm
+      gains a new partial test part replaying the existing `TokenGraphs` fixtures and their public
+      `TheoryData`, every existing test method unchanged (the P2.7-W1g partial-part precedent). A
+      consumer whose arm cannot answer those cases is dropped with the reason recorded in this
+      item. The existing consumer paths stay untouched and are the control arm.
     - Every benchmark class an arm adds or extends is named in "Measurement pending (phase 2)".
   - Territory: `Algorithms/GameSearch/RetrogradeAnalysis.cs` and its tests; the solution folders
     `MinimumWeightedSubgraphWithTheRequiredPaths/` (LC 2203) and
     `CountVisitedNodesInADirectedGraph/` (LC 2876) and their tests; `Domain`'s games only where
     `RetrogradeAnalysis`'s arm needs their call shape; `DSAExperimentation.Benchmarks/StrategySwaps/`
     and the problem benchmark classes the arms extend; `ARCHITECTURE.md` §13.7's predecessor row and
-    §13.3 if a row changes; this item.
+    §13.3 if a row changes; this item. No `DataStructures/Graph/` file changes: the arm's universes
+    and adapters are the private nested types in `RetrogradeAnalysis.cs` and solution-local structs
+    in the two solution folders.
   - Done when:
-    - each of the three consumers has its arm or a recorded drop reason, and each arm shares its
-      consumer's current tests and answers;
+    - each of the three consumers has its arm or a recorded drop reason, and each arm answers what
+      its consumer answers on the cases its consumer's tests and the catalog run;
     - the pending list names every class the arms add or extend;
     - no shipped consumer's default path changed, no recorded output changed, and the catalog still
       holds its 1,105 classes;
@@ -3677,8 +3700,8 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   - Must not:
     - change a shipped consumer's default path (that is W2), a problem's semantics, a recorded
       output, a strategy, a public type or a test;
-    - rebuild a predecessor relation in the arm: the arm reads `ReversedSuccessors` over the
-      consumer's existing forward value and universe;
+    - rebuild a predecessor relation in the arm: the reverse view is `ReversedSuccessors`', built
+      once over a forward value and dense universe presenting what the consumer already holds;
     - touch W1g to W1i's library arms or W1d to W1f's solution arms;
     - run BenchmarkDotNet or claim a cost: the phase's measurement pass alone measures.
   - Proof: each arm returns what its consumer returned on that consumer's tests before the arm
@@ -5729,6 +5752,32 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   split the class into two method clusters, and the three grid cases make it three, the same
   advisory the class carried before; restructuring the consumers' test class is not this arm's
   territory, and no row is on a line this pass changed. (w1)
+- 2026-12-04 — P2.7-W1b's arm form is corrected against the code at HEAD `77730dd7`: the item said
+  each arm reads `ReversedSuccessors` over "the forward `ISuccessors` value and the dense
+  `IDenseVertices` the consumer's graph already has", and none of the three consumers has either.
+  LC 2203's `RequiredPathsGraph` holds two `WeightedAdjacencyNode<long>[]` orientations, LC 2876's
+  `FunctionalGraph` a `(int[] Edges, List<AdjacencyNode> Nodes)` pair, and `RetrogradeAnalysis`'s
+  consumer an `IGameGraph<TPosition>`; the library's only public dense universes are
+  `GridVertices`, `ParentArrayVertices`, `FenwickVertices` and `SegmentTreeVertices`, none over
+  nodes or a game's positions, and no adapter turns `IGameGraph` into `ISuccessors`/`IDenseVertices`.
+  The Change now states each arm builds the forward value and universe once outside the timed
+  region from what the consumer holds — `StaticGraphSuccessors` over `AdjacencyTopology` and a
+  solution-local universe over `FunctionalGraph.Nodes` for LC 2876; `WeightedSuccessorsAsSuccessors`
+  over `StaticWeightedSuccessors` carrying `WeightedAdjacencyTopology<long>` and a solution-local
+  universe over `RequiredPathsGraph.Forward` for LC 2203; private nested successor and universe
+  structs inside `RetrogradeAnalysis.cs` over the game's numbering and moves — the same "built
+  once, outside any timed region" rule P2.7-W1h's `HammingGraph` arm records. Two further facts are
+  committed with it: `ReversedSuccessors` lays out predecessor vertices only
+  (`ListChildren<TVertex>`), while LC 2203's reverse walk relaxes weighted edges, so its arm reads
+  each reversed edge's weight from the forward edge beside the view or is dropped with that reason
+  recorded; and a `RetrogradeAnalysis` arm's new entry point needs the `notnull` constraint the
+  contracts state. "Shares the consumer's current test" is now stated as what it can be without
+  editing a test — catalog enrolment for the two solutions and a new partial test part over the
+  existing public `TheoryData` for the game (the P2.7-W1g precedent) — since the Must not forbids
+  changing a test. Docs-only: the ledger is the only changed file, so no build, test or lint scope
+  applies. Every ready item is claimed (P2.7-W1h by w3, P2.7-W1i by w5), the rest wait on them or on
+  the owner (P2.5-W3, P2.6-W1b), and phase 3 waits on the phase-2 audit, so this correction is the
+  pass's unit of work. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
