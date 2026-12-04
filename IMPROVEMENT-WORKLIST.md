@@ -2208,7 +2208,8 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     `FoldTierBenchmarks` and `SkewedFoldTierBenchmarks`, and the five fold problems appear under
     their variations on the tiers they reduce to. The walk covers all twelve slice problems.
     Proof: removing LC 875's curated reduction failed the walk test; restored byte for byte, it and
-    the full suite pass (Learning.Tests 203). Lint clean on changed lines.
+    the full suite pass (Learning.Tests 204, one more than 203 before the walk). Lint clean on
+    changed lines.
   - What the slices could not express (input to phases 3 and 5 and the reconciliation):
     - no library-member end: derived rows name `TreeMetrics` and `TreeFold`, not
       `TreeMetrics.Height`, which the walk text uses; a strategy's reach into a library member
