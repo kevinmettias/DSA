@@ -2552,8 +2552,9 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     deterministic and its output is committed); the moved count is 115 and the old namespace's C#
     matches are zero; `suppressions.json` is read entry by entry and every path resolves.
 
-- **P2.2 Value vertices and the successor capability — SPECIFIED (2026-12-03; split 2026-12-03 into
-  P2.2-W1 and P2.2-W2; runs after P2.1).** The item holds two passes of the size this phase has
+- **P2.2 Value vertices and the successor capability — DONE (2026-12-04; split 2026-12-03 into
+  P2.2-W1 and P2.2-W2, landed as `a402eebf` and `3a0ba653`; runs after P2.1).** The item holds two
+  passes of the size this phase has
   used: the successor contract with the engines moved onto it, the new public overloads and the
   adapter-frame evidence (W1), and the first value-vertex witness with the value-identity evidence
   the new path owes (W2). W1 runs after P2.1, W2 after W1, and P2.3 after W2. Its why is unchanged:
@@ -4263,6 +4264,10 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   and predate the phase, so an A/B against the commit before the phase isolates the retarget; the
   solution, catalog and problem arms that reach the engines stay unnamed, since they time a whole
   solution rather than the engine layer whose adapter cost is in question. (w4)
+- 2026-12-04 — P2.2's parent is marked DONE now that both of its passes landed (`a402eebf`,
+  `3a0ba653`): an item whose work is complete must not stay open in the order (the P0.1-W4 ruling),
+  and the split's remaining work is held by W1 and W2, which are DONE. Closing it is this pass's
+  unit of work because every other ready item is claimed and P2.3 to P2.7 wait on those claims. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
