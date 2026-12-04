@@ -5832,6 +5832,16 @@ recommendation. The loop works on other items meanwhile.
   owner's continuous operation actually spends, and the one the harness already thresholds at
   three hours — so every sub-pass is well inside it and the parts run as planned (recommended:
   the 2026-12-03 ruling that benchmarks come at each phase's end already authorizes the measurement, and a part's
+  M1a-1's one class (about 14 m, recorded) and M2a-1's, M2a-2's and M2a-3's two classes each
+  (`HeapSiftBenchmarks` with `ArrayTreeWalkBenchmarks`, `GridShortestPathBenchmarks` with
+  `HammingValueDistanceBenchmarks`, and `HammingMutationSearchBenchmarks` with
+  `StateSpaceWalkBenchmarks`), each a recorded two-pass sub-pass, so three of M2a's six sub-passes
+  are done and the stale lock no longer blocks a pass; by the item's own per-sub-pass figures those
+  runs come to about 1 h 08 m, and the attempts the stale lock stopped produced no row and are
+  recorded above. Options: (a) the one-hour rule counts one pass's work — the unit the owner's
+  continuous operation actually spends, and the one the harness already thresholds at three hours —
+  so every sub-pass is well inside it and the parts run as planned (recommended: the 2026-12-03
+  ruling that benchmarks come at each phase's end already authorizes the measurement, and a part's
   total is bookkeeping over sub-passes); (b) it counts a part, so M1a, M1b, M2a and M2b each need the
   owner's sign-off — the split already keeps every single sub-pass under an hour, so the loop can
   keep recording rows and pause before a part's total crosses it; (c) it counts P2.7-M as one item,
@@ -8758,6 +8768,25 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   both records' measured commits (`83352cc6`, `f9be4cec`), their class names and log paths, and
   the lock entry's resolution sentence; docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies. (w2)
+- 2026-12-04 — The owner queue's measurement-time entry under-stated what has run and carried a
+  spliced Options clause. Its "What has run so far" sentence named M1a-1, M2a-1 and M2a-2 and
+  "two of M2a's six sub-passes", but `02ef9a8e` recorded M2a-3 at 12:18:43 and the entry's last
+  edit landed as `72b3aba2` at 12:20:05, so the entry was stale when it landed; that edit also
+  inserted its "P2.7-M's records:" fragment between the first "three hours —" and its
+  continuation "so every sub-pass is well inside it", duplicating the clause "Options: (a) the
+  one-hour rule counts one pass's work — the unit ... at three hours —". The sentence now names
+  M2a-3's two classes beside M2a-1's and M2a-2's, counts three of M2a's six sub-passes and about
+  1 h 08 m by the item's own per-sub-pass figures (14 m + 3 x 18 m), keeps the stale-lock fact
+  the fragment carried ("the attempts the stale lock stopped produced no row"), and the
+  duplicated clause is gone; no option, recommendation or item status changes. This is the
+  pass's unit because every implementable item is claimed or waits: `measure-phase-2` (w4),
+  `p2.8c` (w1), `p2.9` (w3) and `p2.7-w2a` are claimed, P2.7-W2b to W2d wait on the measurement's
+  parts, P2.8a and P2.8b wait on the owner queue, and phase 3 waits on the phase-2 audit. It
+  claims `records-phase2-tally-m2a3`. Checked: the M2a-3 record at HEAD (two `-aa` passes at
+  `4c762ed9` over `HammingMutationSearchBenchmarks` and `StateSpaceWalkBenchmarks`), the M2a-1 and
+  M2a-2 records beside it, `git show -s --format=%ci 02ef9a8e 72b3aba2`, and
+  `git show 72b3aba2 -- IMPROVEMENT-WORKLIST.md` for the spliced insert; docs-only, so the ledger
+  is the only changed file and no build, test or lint scope applies. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
