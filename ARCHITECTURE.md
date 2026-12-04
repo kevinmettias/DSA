@@ -1126,6 +1126,31 @@ wrong: `BridgesAndArticulationPoints`' parent-edge skip and `StronglyConnectedCo
 drain both compare by the default comparer, so a value vertex's parent edge is skipped and its
 drain terminates, while a class vertex keeps reference identity unless it overrides `Equals`.
 
+The two tier contracts are laws, not labels: `TreeSuccessorsContractTests` and
+`DagSuccessorsContractTests` hold every library witness to them over a whole graph. The DAG law is
+that a depth-first walk tracking its current path never re-enters a vertex on it; the tree laws add
+one incoming edge per non-root, none per root, and a walk from the roots that reaches every
+reachable vertex exactly once. A two-node cycle and a diamond that shares one node between two
+parents prove each suite reports the defect it exists to catch. Each witness keeps its promise by
+one of these mechanisms:
+
+- `BinaryTreeTopology` has no construction path at all: `BinaryTreeNode` is public and its
+  `Left`/`Right` are settable, so the promise is a documented caller precondition. The suite holds
+  the library's own builder (`BinarySearchTree`) and the tree fixtures to it; for a caller-built
+  tree the guarantee is the caller's. Retiring the setters is an owner-queue question (D15).
+- `RootedTreeTopology`'s promise rests on the array its caller supplies: `ParentArrayTree.Build`
+  links exactly what it is given, so the problem's own `parent[i] < i` convention is the caller's
+  precondition, and the suite holds the builder's valid fixtures to the law. A validation that would
+  make construction the guarantee is specified and blocked on two cyclic dataset cases in the
+  catalog (IMPROVEMENT-WORKLIST's owner queue), so the precondition stands until the owner decides.
+- `TrieTopology` and `TrieNodeTopology` are kept by construction: a node is made only by its
+  store's `GetOrAddChildFor` (the library's trie node constructors are internal) and is attached
+  under exactly the node the store walked from, so every node has one incoming edge. A test
+  inserting keys counts each node's incoming edge as one.
+- `StaticTreeSuccessors` and `StaticDagSuccessors` hold nothing and inherit the wrapped witness's
+  mechanism, and a DAG-tier fixture proves sharing a descendant is allowed where only the DAG law
+  applies.
+
 `LruCache`/`LfuCache` sit in `Mechanisms/Cache/LruCache/` and `Mechanisms/Cache/LfuCache/` beside
 `Mechanisms/Cache/ICache.cs`, which both implement; §17.6b says why they are mechanisms rather than
 data structures. They are peer implementations of one public contract, and `ICache<TKey,TValue>`

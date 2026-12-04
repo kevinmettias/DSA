@@ -3075,8 +3075,16 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     does not own. D15 records the first two; §21.5 requires a law to be checked rather than assumed
     from agreement, and §21.9's tree tier is worth nothing if the promise is merely declared.
 
-- **P2.5-W1 The contract suites and the existing witnesses' assurance — SPECIFIED (2026-12-04; first
-  of P2.5's two passes; runs after P2.4-W2 and P2.4-W3).**
+- **P2.5-W1 The contract suites and the existing witnesses' assurance — BLOCKED ON OWNER (2026-12-04;
+  first of P2.5's two passes; runs after P2.4-W2 and P2.4-W3).** **Landed:** the two suites, every
+  library witness's configuration, the negative fixtures and ARCHITECTURE §13.7's per-witness
+  paragraph. **Blocked:** `ParentArrayTree.Build`'s validation cannot land as specified, because two
+  catalog dataset cases are cyclic inputs that violate their own problem's constraints — LC 1916
+  (`count-ways-to-build-rooms-in-an-ant-colony`) dataset case 55 and LC 2246
+  (`longest-path-with-different-adjacent-characters`) dataset case 5, both with self-parent entries
+  (e.g. `prevRoom[11] == 11`) — so rejecting them fails `CatalogCaseTests` for those problems. The
+  validation was written and reverts cleanly; whether to drop those two cases or keep the builder
+  lenient is in "L12 owner queue" below.
   - Why: the two tier contracts state their promises but nothing checks one over a whole topology:
     the tier is a declared marker whose witnesses agree by inspection, and §21.5 requires a law to
     be checked rather than assumed from agreement. Two witnesses rest on a construction path no test
@@ -3879,6 +3887,24 @@ recommendation. The loop works on other items meanwhile.
   checked builder plus an unsafe-by-omission read-only root type. Recommendation: (a) now — phase 2
   proceeds on it — and (b) when phase 7's search-tree family redesigns the node, where the rewriters
   are already being reworked.
+- **P2.5-W1's `ParentArrayTree.Build` validation versus two cyclic catalog cases.** What: the item
+  requires `Build` to reject a cyclic array, a second root and an unreachable node, but two dataset
+  cases in the catalog hold cyclic inputs that violate their own problem's constraints: LC 1916
+  (`count-ways-to-build-rooms-in-an-ant-colony`, dataset case 55 of 87 — entries 11 through 14 and 16
+  through 19 point at themselves, e.g. `prevRoom[11] == 11`) and LC 2246
+  (`longest-path-with-different-adjacent-characters`, dataset case 5 of 47 — forty-one entries from
+  6 onward point at themselves, e.g. `parent[6] == 6`). Both problems state `parent[i] < i` for every
+  non-root i; the recorded outputs came from LeetCodeDataset's reference solution, which linked the
+  self-loops and walked only what the root reaches, so the answers are the answers of the reachable
+  tree. Why: rejecting the arrays makes the two problems' `CatalogCaseTests` fail with
+  `ArgumentException`, and the loop may not change a catalog case or a recorded output. Options:
+  (a) drop the two invalid dataset cases from the snapshot (recommended — they are not LeetCode
+  inputs at all, and the recorded outputs describe only the reachable tree; the snapshot sync must
+  be taught to refuse such inputs, or the corrections mechanism extended, which is the owner's
+  call); (b) keep `Build` lenient and leave the `RootedTreeTopology` row's assurance as the caller
+  precondition; (c) validate only the vertices reachable from the root and ignore unreachable ones
+  (weaker than the item's done_when, and a caller-built cycle would still go unnoticed).
+  Recommendation: (a), then P2.5-W1's validation lands unchanged.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
@@ -4663,6 +4689,20 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-04 — P2.4-W3 adds no measurement-list entry: `ConnectedComponentsOrderBenchmarks`, already
   named for P2.2-W1, times `ConnectedComponents.Count`, and Tarjan and Bridges are timed only by
   problem arms, which the phase-2 precedent leaves unnamed. (w4)
+- 2026-12-04 — P2.5-W1 states the two tier laws in one `SuccessorLaws` helper rather than inside the
+  suites' facts: a negative fixture that inherited "no violation" facts would be reported as a
+  failing test, so the suites assert the helper reports nothing and the negative fixtures assert it
+  reports the defect. The tree law composes the DAG law, so a tree configuration checks both. (w4)
+- 2026-12-04 — P2.5-W1's prepared `ParentArrayTree.Build` validation is one linear pass over colour
+  states, not a parent-chain walk per node: the catalog and benchmarks build arrays up to 1e5
+  entries, and a per-node walk would make every build quadratic. It did not land (see the owner
+  queue: two cyclic dataset cases), and the working tree's copy reverted with it. (w4)
+- 2026-12-04 — P2.5-W1's DAG configuration is a shared-descendant diamond over `RootedTreeNode`
+  rather than the test assembly's internal `TestNode`: the nested configuration class is public for
+  xUnit, and a public base type cannot name an internal fixture. (w4)
+- 2026-12-04 — P2.5-W1 regenerates no derived index and adds no measurement-list entry: it adds no
+  public type or member and changes construction-time validation only, which the benchmarks charge
+  to `[GlobalSetup]`, not to a measured region. (w4)
 - 2026-12-04 — P2.2-W1's phase-2 measurement entry is written by a later pass, not by its own: the
   item changed timed code (every walk, fold, reduce and traversal body now calls the successor
   capability) but its commit named no class, so the phase's measurement pass would have had nothing
