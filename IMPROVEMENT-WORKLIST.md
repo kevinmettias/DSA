@@ -2482,7 +2482,7 @@ Phase 1 closes; phase 2 opens (§21.6), its items already specified.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
-Fifteen passes, in this order, the graph contracts redesigned additively (§21.6 phase 2
+Sixteen passes, in this order, the graph contracts redesigned additively (§21.6 phase 2
 and the Graphs row of "L12 recorded objectives"): value vertices and context-bearing topologies,
 separate capabilities, explicit invariant assurance, the array-and-index witnesses and consumers
 moved one at a time, beside the contracts of today. P2.1 to P2.7 are specified here in phase 0's
@@ -2492,12 +2492,13 @@ the engines, then the value-vertex witness and its evidence), P2.4 into W1 to W3
 algorithms), P2.5 into W1 and W2 on 2026-12-04 (the contract suites and the existing witnesses'
 assurance, then the construction-guaranteed solution witnesses), P2.6 into W1 and W2 on 2026-12-04
 (the children view and the five array-and-index witnesses with their evidence, then the heap derived
-on the general walk), P2.7's arms into W1a to W1c on 2026-12-04 (the library-level consumers, then
-the predecessor consumers, then the node-per-cell solutions), and P2.7's move is decided by
-measurement, so its arms are built in those three passes and W2 selects after the phase's
-measurement pass; between them that pass measures the pending items and P2.7's arms. They start
-only after phase 1's audit is recorded and its findings reconciled with them; phase 1 finishing
-does not start phase 2.
+on the general walk) and its W1 into W1a and W1b on 2026-12-04 (the five witnesses, then the heap
+array's slot view in the shape D16 settles), P2.7's arms into W1a to W1c on 2026-12-04 (the
+library-level consumers, then the predecessor consumers, then the node-per-cell solutions), and
+P2.7's move is decided by measurement, so its arms are built in those three passes and W2 selects
+after the phase's measurement pass; between them that pass measures the pending items and P2.7's
+arms. They start only after phase 1's audit is recorded and its findings reconciled with them;
+phase 1 finishing does not start phase 2.
 
 An item that changes timed code adds its benchmark classes to "Measurement pending (phase 2)" at the
 end of this section; the phase's measurement pass measures them together, two passes and an A/A,
@@ -3221,11 +3222,12 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     instance fold call must not compile.
 
 - **P2.6 Array-and-index tree witnesses — SPECIFIED (2026-12-03; split 2026-12-04 into P2.6-W1 and
-  P2.6-W2; runs after P2.5-W2).** The item holds two passes of the size this phase has used: the
-  children view and the five array-and-index witnesses with their universes, slot view and evidence
-  (W1), and the heap derived on the general walk, with its randomized agreement, its specialization
-  record and its A/B arm (W2). W1 runs after P2.5-W2; W2 runs after W1, whose heap witness it walks
-  over. Its why is unchanged:
+  P2.6-W2, and its W1 into P2.6-W1a and P2.6-W1b; runs after P2.5-W2).** The item holds three
+  passes of the size this phase has used: the children view and the five array-and-index witnesses
+  with their universes and evidence (W1a), the heap array's slot view in the shape D16 settles
+  (W1b), and the heap derived on the general walk, with its randomized agreement, its
+  specialization record and its A/B arm (W2). W1a runs after P2.5-W2; W1b waits on D16 and runs
+  after W1a; W2 runs after W1a, whose heap successor witness it walks over. Its why is unchanged:
   - Why: §13.7 answers that `SegmentTree`, `FenwickTree`, `RangeFenwickTree` and `Heap` are array +
     index-arithmetic representations whose node is an index into their own storage, so none can
     carry a `TChildren` witness while the engines require `TNode : class`. P2.2 gave a topology a
@@ -3236,14 +3238,15 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     arena and a parent array are the five witnesses. Re-deriving one hand-written recursion on the
     general engines proves the identity is not merely declarable, and the cheapest is the heap
     array's sift.
-- **P2.6-W1 The array-and-index witnesses — SPECIFIED (2026-12-04; first of P2.6's two passes;
-  runs after P2.5-W2).**
+- **P2.6-W1a The five array-and-index witnesses — SPECIFIED (2026-12-04; first of P2.6's three
+  passes; runs after P2.5-W2).**
   - Why: the five identities are declarable today but no view states them, so no engine can walk an
     array-and-index structure and each structure's own recursion is the only traversal. This pass
-    adds the one children view and the five witnesses with their universes and slot view, and holds
-    each to P2.5's tree suite and P2.3's universe laws by showing a general walk or fold reaches
-    exactly the nodes, in the same order, its structure's recursion does. Re-deriving a structure's
-    own recursion on the general engines is W2's, with the heap array's sift as the cheapest.
+    adds the one children view and the five witnesses with their universes, and holds each to
+    P2.5's tree suite and P2.3's universe laws by showing a general walk or fold reaches exactly the
+    nodes, in the same order, its structure's recursion does. Re-deriving a structure's own
+    recursion on the general engines is W2's, with the heap array's sift as the cheapest; the heap
+    array's slot view is W1b's, in the shape D16 settles.
   - Change:
     - `OffsetChildren` in `DataStructures/Graph/Contracts/Ordering/`: a readonly `IChildren<int>`
       over a flat `int[]` at an offset and a count, no allocation per call; the one children view
@@ -3255,14 +3258,8 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       - `HeapArraySuccessors<Element>` — internal `ITreeSuccessors<int, OffsetChildren>` over
         `HeapArray<Element>` (the storage is internal, so the witness is too; the tests see it
         through IVT): children `2i + 1` then `2i + 2` below `Count`. `HeapArrayVertices` is its
-        `IDenseVertices<int>` (`Count` vertices, `VertexAt`/`IndexOf` the identity).
-        `HeapArraySlots` implements P2.4's `IMutableChildSlots<int>` over the same array — the
-        second implementation P2.4's decision names: `ChildIn` reads each slot below `Count` and
-        `SetChildIn` writes it. **Waits on D16:** P2.4's slot contract states a missing child as
-        null, which an `int` vertex cannot express, so `HeapArraySlots` is built only after D16
-        settles the dense-value slot shape; under D16's recommendation it implements the read
-        contract alone, because an implicit array tree's slots are arithmetic and cannot be emptied,
-        and `IMutableChildSlots`' second implementation waits for a structure whose slots can be.
+        `IDenseVertices<int>` (`Count` vertices, `VertexAt`/`IndexOf` the identity). The heap
+        array's slot view, `HeapArraySlots`, is P2.6-W1b's, in the shape D16 settles.
       - `ParentArraySuccessors` — public `ITreeSuccessors<int, OffsetChildren>` over a parent array
         (`IReadOnlyList<int>`), validated at construction exactly as P2.5's row requires (one root,
         in-range entries, every id reaching the root), carrying the children table built once by
@@ -3297,8 +3294,6 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       loops visit, and the parent-array witness agrees with `ParentArrayTree.Build` plus
       `RootedTreeTopology`;
     - `ParentArraySuccessors` rejects a cyclic, second-root or unreachable array at construction;
-    - `HeapArraySlots` passes P2.4's slot law in the shape D16 settles (presence beside the read,
-      the write member only if D16 permits one);
     - `ArrayTreeWalkBenchmarks` is added under `StrategySwaps` and named in "Measurement pending
       (phase 2)";
     - every existing test passes unchanged; gate PASS; lint clean.
@@ -3317,8 +3312,44 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     bijection test must fail; make `FenwickQueryTreeSuccessors` treat a step landing at `0` as a
     child and the walk-agreement test must fail, since the walk then leaves the `1..n` vertex set.
 
-- **P2.6-W2 The heap on the general walk — SPECIFIED (2026-12-04; second of P2.6's two passes;
-  runs after P2.6-W1).**
+- **P2.6-W1b The heap array's slot view in D16's shape — SPECIFIED (2026-12-04; second of P2.6's
+  three passes; waits on D16 and runs after P2.6-W1a).**
+  - Why: P2.4's decision names a second implementation of its child-slot contract, the heap array's
+    slots, and P2.6-W1a's evidence is incomplete without it. D16 records that
+    `IChildSlots<TVertex>` promises a missing child as null while `TVertex?` for a dense `int`
+    vertex is `int`, so no slot view over the heap array can state an empty slot until the owner
+    settles the contract's shape. This pass builds that one view in the settled shape; it changes
+    no other witness and decides nothing D16 leaves open.
+  - Change:
+    - `HeapArraySlots` in `DataStructures/Graph/Dags/Trees/Arrays/`: P2.4's child-slot contract in
+      the shape D16 settles, over `HeapArray<Element>`'s storage — `ChildIn` reads each slot below
+      `Count`. Under D16's recommendation (a) it adds the presence answer beside the read and
+      implements the read contract alone, because an implicit array tree's slots are arithmetic and
+      cannot be emptied, so `SetChildIn` and the `IMutableChildSlots` implementation P2.4's decision
+      names wait for a structure whose slots can be cleared.
+    - ARCHITECTURE §13.7's per-witness paragraph names the heap array's slot mechanism beside the
+      five successor witnesses; §21.9 is updated if a detail changes.
+  - Territory: `DataStructures/Graph/Dags/Trees/Arrays/HeapArraySlots.cs`;
+    `DataStructures/Graph/Contracts/Topologies/IChildSlots.cs` and `IMutableChildSlots.cs` only as
+    D16 settles them; `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/Arrays/**`;
+    `ARCHITECTURE.md` §13.7, §21.9 if a detail changes; this item.
+  - Done when:
+    - `HeapArraySlots` passes P2.4's slot law in the shape D16 settles (presence beside the read,
+      the write member only if D16 permits one), including a leaf reporting no child;
+    - the slot mechanism is stated in ARCHITECTURE §13.7 and exercised by a test;
+    - every existing test passes unchanged; gate PASS; lint clean.
+  - Must not:
+    - decide D16 or add a member D16 does not settle: the contract change is the owner's;
+    - build the general-walk heap (P2.6-W2) or touch W1a's witnesses beyond consuming
+      `HeapArraySuccessors`' storage;
+    - box a vertex, a slot or a children view, or allocate per call;
+    - change a solution, a benchmark's problem arms, the catalog or the harness, or claim a cost no
+      benchmark measured.
+  - Proof: make the view report a child for a leaf position and the slot law's leaf test must fail;
+    the absence test is the one D16's settled shape provides.
+
+- **P2.6-W2 The heap on the general walk — SPECIFIED (2026-12-04; third of P2.6's three passes;
+  runs after P2.6-W1a).**
   - Why: a witness that only enumerates the node set shows the identity is declarable, not that it
     carries an algorithm. Re-deriving one hand-written recursion on the general engines proves the
     latter, and the cheapest is the heap array's sift: `Heap`'s `SiftUp`/`SiftDown` are the array's
@@ -3328,7 +3359,7 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   - Change:
     - `HeapByTopology<Element, TOrder>` in `DataStructures/Heap/`: a public sealed class with
       `Heap`'s public surface (`Count`, `Push`, `TryPeek`, `TryPop`) whose sift is the general
-      engine's, derived over W1's `HeapArraySuccessors`/`HeapArrayVertices` for the child relation
+      engine's, derived over W1a's `HeapArraySuccessors`/`HeapArrayVertices` for the child relation
       (so removing the witness's `ITreeSuccessors` stops it compiling). `Push` appends and sifts up
       as a `TopDownWalk` from the new index over a path topology whose successor is the parent while
       the node outranks it; `TryPop` swaps the root with the last element, removes it, and sifts
@@ -3358,7 +3389,7 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       witness;
     - remove the hand-written sift, or let the A/B decide which form exists;
     - give `HeapByTopology` a second hand-written sift: its sift is the general engine's;
-    - touch W1's witnesses beyond consuming `HeapArraySuccessors`/`HeapArrayVertices`;
+    - touch W1a's witnesses beyond consuming `HeapArraySuccessors`/`HeapArrayVertices`;
     - box a vertex, a children view or a universe, or allocate per walk step;
     - change a solution, a benchmark's problem arms, the catalog or the harness; make a timing claim
       before the phase measurement.
@@ -3555,9 +3586,10 @@ times — `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBen
 `SkewedTreeFoldBenchmarks`, `ReduceOrderBenchmarks`, `VisitGuardBenchmarks` and
 `ConnectedComponentsOrderBenchmarks` (P2.2-W1);
 `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
-`NumberOfWaysToArriveAtDestinationBenchmarks` (P2.5); `HeapSiftBenchmarks` and
-`ArrayTreeWalkBenchmarks`, added under `StrategySwaps` (P2.6); every class P2.7-W1a, P2.7-W1b and
-P2.7-W1c add or extend, named here by each pass when it builds the arms. P2.4-W2's retarget of the
+`NumberOfWaysToArriveAtDestinationBenchmarks` (P2.5); `HeapSiftBenchmarks` (P2.6-W2) and
+`ArrayTreeWalkBenchmarks` (P2.6-W1a), added under `StrategySwaps`; every class P2.7-W1a,
+P2.7-W1b and P2.7-W1c add or extend, named here by each pass when it builds the arms. P2.4-W2's
+retarget of the
 weighted algorithms onto the instance shape is timed by the two library-level classes that already
 call them:
 `ShortestPathHeuristicBenchmarks` (Dijkstra and A*) and `ShortestPathAlgorithmBenchmarks`
@@ -3931,7 +3963,7 @@ recommendation. The loop works on other items meanwhile.
   slot and the compacting bridge would report two children for every node, a leaf included, and
   hand a walk a phantom index. P2.4-W1's recorded decision sends any change to this contract, or an
   added member, to the owner queue, and §21.9 records the heap array among the domains that share
-  binary child slots. Three specified items name the impossible shape: P2.6-W1's `HeapArraySlots`
+  binary child slots. Three specified items name the impossible shape: P2.6-W1b's `HeapArraySlots`
   and P3.1's `BinaryTreeFormSlots` with its three successor witnesses, which P3.2's in-order order
   and suite read. Why: the design compiles, so nothing stops an implementer from building it, and
   the defect would surface only as a phantom vertex in a walk, a later and harder place to see it;
@@ -4994,6 +5026,14 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   self-parented; LC 2246 case 5, `parent[6] == 6`), so the owner-queue blocker stands. No unclaimed
   ready item remained: P2.5-W2 is claimed by w2, P2.6-W1 by w4 and spec-2 by w5, and P2.5's audit
   waits on the blocked item. (w3)
+- 2026-12-04 — P2.6-W1 is split into P2.6-W1a (the `OffsetChildren` view, the five array-and-index
+  successor witnesses with their universes and evidence, and `ArrayTreeWalkBenchmarks`) and
+  P2.6-W1b (`HeapArraySlots` in the shape D16 settles), and P2.6-W2 becomes the third pass, running
+  after W1a. D16 is the owner's and stands in "L12 owner queue", so the one done-when line that
+  names the dense-value slot shape would hold all of P2.6, and with it P2.7 and phase 3's audit,
+  behind that decision; isolating the one view lets the five witnesses, their evidence and the
+  derived heap proceed as soon as P2.5-W2 lands. The split changes no specification beyond the
+  boundary, the ordering and the item names, and it decides no part of D16. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
