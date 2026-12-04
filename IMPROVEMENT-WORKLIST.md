@@ -3064,14 +3064,15 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     make the parent-edge skip use reference identity and the value-vertex bridge fixture must fail,
     because the parent edge is folded in as a back edge and its bridge disappears.
 
-- **P2.5 Explicit invariant assurance — SPECIFIED (2026-12-03; split 2026-12-04 into P2.5-W1 and
+- **P2.5 Explicit invariant assurance — DONE (2026-12-04; split 2026-12-04 into P2.5-W1 and
   P2.5-W2, and P2.5-W1's owner-blocked array validation split out as P2.5-W3 on 2026-12-04; runs
-  after P2.4-W2 and P2.4-W3).** The item holds three passes: the two contract suites, the existing
+  after P2.4-W2 and P2.4-W3).** The item held three passes: the two contract suites, the existing
   witnesses' per-witness rows and the negative fixtures (W1, DONE as `41e3c4b5`), the two solution
   witnesses rebuilt as construction-guaranteed values (W2, DONE as `cdfbafea`), and
   `ParentArrayTree.Build`'s root-array validation (W3, BLOCKED ON OWNER). W1 ran after P2.4-W2 and
   P2.4-W3; W2 ran after W1, whose DAG suite it configured its witnesses in; W3 waits on the owner
-  and gates nothing. Its why is unchanged:
+  and gates nothing, so it is the item's only open part: the parent closes with W3 named, and W3
+  stays in the order as its own item. Its why is unchanged:
   - Why: P2.2's `ITreeSuccessors` restates `ITreeTopology`'s promise (unique ancestry: no node is
     reachable along two different paths) and `IDagSuccessors` restates `IDagTopology`'s
     (acyclicity), but nothing keeps either promise where a node's links are mutable. `BinaryTreeNode`
@@ -5646,6 +5647,21 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the topology and universe contracts, and `ArrayTreeWalkBenchmarks` declares a benchmark baseline,
   so the derived index gains 25 rows. Its own comparison test would fail otherwise, and the file is
   a committed build artifact rather than hand-written data. (w4)
+- 2026-12-04 — P2.5's parent is marked DONE now that both of its landable passes have landed
+  (`41e3c4b5`, `cdfbafea`) and its only open part is P2.5-W3, the `ParentArrayTree.Build` validation
+  that the 2026-12-04 split isolated as BLOCKED ON OWNER and whose heading says it gates nothing.
+  Leaving the parent open would head the order with a question only the owner can answer and stall
+  P2.6's remaining pass, P2.7 and the phase-2 audit behind it, exactly the outcome P2.5-W1's own
+  split avoided; an item whose specified, landable work is complete must not stay open in the order
+  (the P0.1-W4 and P2.4 rulings), and W3 remains in the order as its own item with its owner-queue
+  entry unchanged. Checked at HEAD `202b5090`: the two tier contract suites and their negative
+  fixtures exist, both solution witnesses implement `IDagSuccessors` and are configured in the DAG
+  suite (`RestrictedPathSuccessorsTests`, `WaysSuccessorsTests`), and ARCHITECTURE §13.7's
+  per-witness paragraph names every mechanism, both solution witnesses and the blocked validation;
+  the successor tests pass. Docs-only, so the ledger is the only changed file and no build, test or
+  lint scope applies beyond that run. Closing it is this pass's unit of work because the one ready
+  implementation item is claimed (P2.6-W2 by w1), P2.7's arms wait on it, P2.5-W3 and P2.6-W1b wait
+  on the owner, and phase 3 awaits the phase-2 audit. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
