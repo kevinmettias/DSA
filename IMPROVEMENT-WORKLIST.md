@@ -5683,8 +5683,12 @@ recommendation. The loop works on other items meanwhile.
   (M1a's nine sub-passes at about 13 m 36 s each, M1b's seven, M2a's and M2b's six and five at about
   18 m), and the item as planned is about 8 h, so which unit the owner's one-hour rule counts decides
   whether a part may run to completion or needs the owner's word first. What has run so far is
-  M1a-1's one class (about 14 m, recorded) and no M2a-1 row, since the stale lock stopped that part
-  before it built. Options: (a) the one-hour rule counts one pass's work — the unit the owner's
+  M1a-1's one class (about 14 m, recorded), M2a-1's `HeapSiftBenchmarks` and
+  `ArrayTreeWalkBenchmarks`, and M2a-2's `GridShortestPathBenchmarks` and
+  `HammingValueDistanceBenchmarks` (each a recorded two-pass sub-pass), so two of M2a's six
+  sub-passes are done and the stale lock no longer blocks a pass; by the item's own per-sub-pass
+  figures those runs come to about 50 m. Options: (a) the one-hour rule counts one pass's work —
+  the unit the owner's
   continuous operation actually spends, and the one the harness already thresholds at three hours —
   so every sub-pass is well inside it and the parts run as planned (recommended: the 2026-12-03
   ruling that benchmarks come at each phase's end already authorizes the measurement, and a part's
@@ -8518,6 +8522,21 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the union of the 15 C# phases' checks against the four changed folders reports no finding on a
   changed line, and the name-semantics advisories it leaves sit on lines this pass did not change.
   (w2)
+- 2026-12-04 — The owner queue's measurement-time entry now states what P2.7-M has run so far. It
+  said "M1a-1's one class (about 14 m, recorded) and no M2a-1 row, since the stale lock stopped
+  that part before it built", but `f9be4cec` and `4c762ed9` recorded M2a-1's and M2a-2's
+  sub-passes — four classes, each two `-aa` passes — so the tally the owner weighs the one-hour
+  rule against was two sub-passes out of date. The entry now names those four classes, M2a's
+  two-of-six position, that the stale lock no longer blocks a pass, and the item's own per-sub-pass
+  estimate that the recorded runs come to about 50 m, the size of the one-hour question. No item,
+  status, requirement, part or pending entry changes. This is the pass's unit because every
+  implementable item is claimed or blocked: the phase measurement is claimed (`measure-phase-2`,
+  w4), P2.8c and P2.8e are claimed (w1, w2), P2.8a and P2.8b wait on the owner queue, P2.7-W2a to
+  W2d wait on the measurement's parts, and phase 3 waits on the phase-2 audit. It claims
+  `records-phase2-measurement-tally`. Checked: M2a-1's and M2a-2's records in P2.7-M, their log
+  directories (`F:/build/loop/scratch/w4/M2a-1/` and `M2a-2/`, the two passes each), the lock
+  entry's "Resolved" note, the claims directory's owners, and `git diff` showing only these ledger
+  lines; docs-only, so no build, test or lint scope applies. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
