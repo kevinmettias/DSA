@@ -4020,10 +4020,19 @@ strategies enrol in the generated `ProblemSolutions` classes `NumberOfIslandsCat
 `MatrixCellsInDistanceOrderCatalogBenchmarks`, `LastDayWhereYouCanStillCrossCatalogBenchmarks` and
 `MaximumNumberOfMovesToKillAllPawnsCatalogBenchmarks` (2026-12-04).
 P2.4-W2's retarget of the weighted algorithms onto the instance shape is timed by the two
-library-level classes that already call them:
+classes that already call them:
 `ShortestPathHeuristicBenchmarks` (Dijkstra and A*) and `ShortestPathAlgorithmBenchmarks`
-(Dijkstra, Bellman-Ford and Floyd-Warshall through LC 743's strategies); Kruskal is timed only by
-the problem arms, which the phase-2 precedent leaves unnamed.
+(Dijkstra, Bellman-Ford and Floyd-Warshall through LC 743's strategies), and by the two
+hand-written problem arms whose composed strategy calls Kruskal —
+`MinCostToConnectAllPointsBenchmarks` and `MinimizeMaximumComponentCostBenchmarks` (each's
+`KruskalMst` arm). P2.4-W3's retarget of the connectivity algorithms is timed by
+`ConnectedComponentsOrderBenchmarks` (Count, named above for P2.2-W1) and by W1d's generated
+`NumberOfIslandsCatalogBenchmarks`, `CountIslandsWithTotalValueDivisibleByKCatalogBenchmarks` and
+`LastDayWhereYouCanStillCrossCatalogBenchmarks` (Count and `ReduceEach`), and by the three
+hand-written problem arms whose composed strategies call the other two —
+`LongestCycleInAGraphBenchmarks` and `MaximumEmployeesToBeInvitedToAMeetingBenchmarks` (Tarjan) and
+`CriticalConnectionsInANetworkBenchmarks` (bridges and articulation points);
+`CountVisitedNodesInADirectedGraphBenchmarks`, named above for P2.7-W1b, times Tarjan as well.
 
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
@@ -6043,6 +6052,34 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   for the phase-2 audit to trip on. Checked: `DSAExperimentation.Benchmarks.Tests` builds and its
   three `WorkloadFingerprintTests` pass in Debug; the clean-file sweep judges the changed file
   with 0 live findings, 16 literals waived by the ledger. (w5)
+- 2026-12-04 — "Measurement pending (phase 2)" now names a timing class for every entry point
+  P2.4-W2 and P2.4-W3 moved, as both items' done-when requires: the phase measurement reads this
+  list, so an entry point with no named class is a retarget whose cost the phase never measures.
+  P2.4-W2's record claimed Kruskal was "timed only by the problem arms, which the phase-2
+  precedent leaves unnamed", but no such precedent exists — P2.4-W2 itself named
+  `ShortestPathAlgorithmBenchmarks`, a hand-written problem arm — so the two hand-written arms
+  that call the moved Kruskal entry point are named too (`MinCostToConnectAllPointsBenchmarks` and
+  `MinimizeMaximumComponentCostBenchmarks`, each's `KruskalMst` arm). P2.4-W3's record named none
+  of the arms over Tarjan or bridges: `LongestCycleInAGraphBenchmarks` and
+  `MaximumEmployeesToBeInvitedToAMeetingBenchmarks` time Tarjan and
+  `CriticalConnectionsInANetworkBenchmarks` times `BridgesAndArticulationPoints.Find`, each through
+  the solution's composed strategy. The sentence is corrected and the five classes added; no
+  further generated class is named, since the hand-written arms are the harnesses built to compare
+  the primitive and the paragraph's existing W1d sentence already names the generated classes whose
+  strategies call Count and `ReduceEach`.
+  This is the pass's unit because every implementable item is claimed (P2.7-W1e by w4) or waits on
+  one (P2.7-W2 on the phase measurement, P2.5-W3 and P2.6-W1b on the owner, phase 3 on the
+  phase-2 audit), and the list the measurement runs from is completed rather than left for the
+  phase-2 audit to trip on. Checked: each of the five classes exists under
+  `DSAExperimentation.Benchmarks/ProblemSolutions/`, its named arm reaches the moved entry point
+  (`MinCostToConnectPointsByKruskalMst` calls `MinimumSpanningTree.Kruskal`,
+  `MinCostByKruskalMst` likewise, `LongestCycleByTarjanComponents` and
+  `MaximumInvitedByGraphPrimitiveComposition` call `StronglyConnectedComponents.Tarjan`, and
+  `CriticalConnectionsByLowLinkSearch` calls `BridgesAndArticulationPoints.Find`), and
+  `ConnectedComponentsOrderBenchmarks`, `NumberOfIslandsCatalogBenchmarks`,
+  `CountIslandsWithTotalValueDivisibleByKCatalogBenchmarks` and
+  `LastDayWhereYouCanStillCrossCatalogBenchmarks` already carry Count and `ReduceEach`. Docs-only
+  change, no C# file touched, so no build or lint applies. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
