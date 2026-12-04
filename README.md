@@ -135,6 +135,8 @@ reading an old file rather than something checked.
 | Project | Contents |
 |---|---|
 | `DSAExperimentation` | The library: `DataStructures/`, `Algorithms/`, `Mechanisms/` (the LRU and LFU caches) and `Domain/` (what problems say about their world, such as arithmetic modulo LeetCode's 1e9+7) |
+| `DSAExperimentation.LeetCode` | At the root of the solution tier: LeetCode's own notation (trees, intervals, wiring, quad trees, random lists, neighbour slots) and answer rules, plus the question, reach, domain, input-rewrite and strategy-role attributes every strategy declares |
+| `DSAExperimentation.LeetCode.Tests` | The notation and answer helpers' own tests |
 | `DSAExperimentation.LeetCode.Solutions` | One folder per problem, plus `Conventions/`: LeetCode's array notation for trees and lists, and its answer-equality rules |
 | `DSAExperimentation.Tests` | Library and architecture tests; no reference to the solution tier |
 | `DSAExperimentation.LeetCode.Solutions.Tests` | Per-problem `<Problem>SolutionTests` and the seams between problems and the library |
@@ -145,3 +147,5 @@ reading an old file rather than something checked.
 | `DSAExperimentation.Benchmarks.Generators` | The source generator that writes those catalog benchmark classes at build time (ARCHITECTURE §17.13) |
 | `DSAExperimentation.LeetCode.Harness`, `DSAExperimentation.LeetCode.Harness.Tests` | What both harnesses share to run an enrolled solution's strategies over the catalog's cases and judge the answers, and its tests; `CatalogCaseTests` in the solutions' tests is the one test those strategies need for LeetCode's cases |
 | `DSAExperimentation.Benchmarks.Tests` | Checks that benchmark arms agree and that their workloads are reproducible |
+| `DSAExperimentation.Learning` | The concept index and the study views (ARCHITECTURE §21.4, §21.7): the relationship model, the derived `Generated/relationships.tsv`, the curated relationships and specialization records, and the `index`, `pages` and `study` commands that write `Generated/` |
+| `DSAExperimentation.Learning.Tests` | The learning project's tests: the model's rules, the slices' relationships and authored prose, the generated pages' freshness, and the two vertical slices' walk |

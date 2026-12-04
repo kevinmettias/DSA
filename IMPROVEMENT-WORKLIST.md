@@ -2269,6 +2269,99 @@ for this line.**
     - no relationship kind states a family's study concepts or their order; that fact lives in
       `FamilyDefinition.StudyOrder`, apart from the index.
 
+### L12 phase 1 audit (2026-12-03)
+
+Run by the loop's audit pass, reading the landed tip `58c4d792`: the worktree applied P1.7's two
+commits' ledger diff (verified: `git diff 58c4d792 -- IMPROVEMENT-WORKLIST.md` is empty) and the walk
+test byte for byte (12,547 bytes, the blob's size), because the driver resets a worktree only at pass
+start. Each item is checked against its "Done when" lines in the code, tests and records at that tip.
+The audit reran, in Debug: `DSAExperimentation.Learning.Tests` (204 pass, the walk included, 14 s),
+the seven domain test classes in `Solutions.Tests` (12 pass), the `index` command (the regenerated
+`relationships.tsv` is byte-identical to the committed file: 3,132,113 bytes, no line differs), and
+P1.7's mutation proof (below). It did not rerun
+the full gate, `Solutions.Tests` in full or the harness suite: the driver gates every landing in full,
+and the items' commits record their own runs.
+
+- P1.1 — HELD. Both projects are in `DSA.slnx`; the solutions' and benchmarks' project files each
+  grant the learning project their internals, and `SectionCitationTests` names both; `Model/` holds
+  the concept, family, variation, relationship, end, kind, evidence and document types;
+  `ConceptDocumentsTests` reports a concept with no `.md`, the probe concepts construct every kind
+  and evidence class, and a variation belongs to one concept.
+- P1.2 — HELD. The index is 12,643 rows beside five comment lines: uses/Derived 7,508,
+  benchmarked-against/Declared 2,285, implements/Verified 2,229, requires/Declared 311,
+  implements/Declared 302, benchmarked-against/Measured 8 — the item's counts — and a fresh `index`
+  reproduces the file byte for byte. The two spot checks (Koko's predicate search uses
+  `MonotonePredicateSearch`; LC 104's tree-metrics strategy uses `TreeFold`), one `uses` row per
+  enrolled strategy and the ends' resolution pass, and the freshness test compares the committed
+  file. The three Benchmarks-project files the item touched (`LibraryReach`, `LibraryTiers`,
+  `LibraryCategoryDiscoverer`) are discovery helpers, not timed arms, so no measurement is owed.
+- P1.3 — HELD. 26 curated relationships (14 in `BoundaryMaintenance.cs`, 9 in
+  `RecursiveDecomposition.cs`, 3 refinements), every end a `typeof`/`nameof`; the 23 strategies of the
+  twelve slice problems carry 6 `Reference`, 7 `Interview` and 10 `Composed` roles and no
+  `Restricted`; the slice-scoped guard passes.
+- P1.4-W1 — HELD. `SpecializationRecord` carries its two concept ends, its implementations and its
+  evidence, refusing a non-concept end, an implementation outside the two kinds and evidence that is
+  not a class; `ConceptSet.SpecializationRecordsOf` discovers records with no hand list; the pairing
+  check reports a deleted and an orphan heading, over the probe and over the real concepts.
+- P1.4-W2 — HELD. The four records pair with their headings in `DagFold.md`, `TreeFold.md`,
+  `AnswerSearch.md` and `LowerBoundSearch.md`; each `to` document carries the eight subsections; the
+  four evidence classes exist (`FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`,
+  `SearchInsertPositionBenchmarks`, `KokoEatingBananasBenchmarks`); no tree-to-binary record is
+  written, for the reason the item records.
+- P1.5-W1 — HELD. `pages` writes the seven concepts' pages and `Generated/README.md`; the twelve
+  authored titles and their marker are declared once; the fixture proves the authored order, the
+  "not written yet" rule, a relationship of each evidence class with Proposed named Proposed, a
+  record with its heading, an experiment with and without a measured row, and an application's
+  roles and verdict counts; the freshness test passes.
+- P1.5-W2 — HELD except one claim, corrected in this commit. The five slice concepts, derived from
+  the curated relationships and closed under the refinements, carry all twelve sections non-empty.
+  The audit's mathematical review confirmed the definitions, the theorems named (monotonicity and
+  transitivity for the boundary; well-foundedness, structural induction and the monoid laws for the
+  folds), the recurrences, the marker arguments (the balanced `-1`, the max-path-sum seed below the
+  constraint floor) and the code claims checked by reading it (`FirstTrue` answering `high + 1`,
+  `LastTrue` stepping back from the first failing candidate, the range validation and its
+  `ArgumentOutOfRangeException`, `UpperBound`'s test, `Reduce.Tree` with `StopsEarly` for Minimum
+  Depth, `TreeMetrics`' four metrics, `ZipFoldAlgebra`, `BinaryTreeChildren`'s compaction,
+  `MemoizedFold.Aborted => false`, `IntegerSquareRoot`'s 46,341 cap). One claim was false: the
+  boundary concept's Complexity section gave both sorted-sequence problems `n <= 10^4`, but the
+  catalog's LC 34 bound is `0 <= nums.length <= 10^5` - the same page's problems section states it
+  correctly. The `.md` now names each problem's own bound, and `pages` regenerated the one page.
+- P1.6 — HELD. `study` writes the three families' paths, every blind list with its key, and
+  `progress.md`; each family definition names exactly its concepts once; the blind-entry, key-order,
+  definition and progress tests pass; `log.tsv` is header-only; `progress.md` is the empty-log
+  summary and is not freshness-tested, as the item states.
+- P1.8-W1 — HELD. Seven strategies carry one `[LeetCodeDomain]` and `StrategyRole.Restricted` -
+  Chalkboard XOR Game's two, Square-Free Subsets', Find Polygon's, Longest Binary Subsequence's,
+  Count K-Reducible's and Rectangle Overlap's - and Closest Subsequence Sum's mask brute force carries
+  neither; the seven domain test classes pass (12 tests); no reach changed.
+- P1.8-W2 — HELD. `CatalogStrategy` reads the domain beside the reach and eligibility is promise,
+  then domain, then reach; `CatalogColumns` leaves a domain-refused case out of the strategy's own
+  run and of any comparison holding that strategy; `CatalogVerdictKind.NotApplicable` exists and the
+  differential holds no strategy to it; `RectangleOverlapReach.cs` and its test are gone; the item's
+  commit records the 58 not-applicable rows and the 91-case own run.
+- P1.8-W3 — HELD. `StrategySet.DomainOf` reads the attribute by test, `ConceptPageRenderer` appends
+  the domain type and not-applicable count to a restricted entry only, the fixture proves the text,
+  the real Rectangle Overlap scan's domain is read, and the slice guard's message names no P1.8.
+- P1.7 — HELD. The walk test passes here (204 in the suite). Its proof was rerun: removing LC 875's
+  `MinEatingSpeedByPredicateSearch` `reduces to` failed `VerticalSliceWalkTests` at the walk's
+  single-reduction `Single`, and restoring the five lines byte for byte returned the test and the
+  suite to green. The walk reads the model and parses only the committed blind pages, covers all
+  twelve slice problems, and the gaps the slices could not express are recorded for phases 3 and 5.
+
+What the audit found and fixed, in this commit:
+
+- `MonotoneBoundarySearch.md`'s Complexity claim (LC 34's bound), as above, and its regenerated page.
+- `README.md`'s layout table lacked the two Learning rows that P1.1's and P1.2's loop decisions
+  deferred to this audit; it also lacked `DSAExperimentation.LeetCode` and
+  `DSAExperimentation.LeetCode.Tests`, both in `DSA.slnx` and both named in §13. All four rows are
+  added.
+
+Reconciled with phase 2's specification: none of the findings changes a phase-2 item. The two slice
+gaps that name the index's missing ends (a library member, a benchmark class) and the missing family
+and study-order kinds belong to phases 3 and 5, whose items do not exist yet; P2.1's rename and
+P2.2 to P2.7's additive contracts are unaffected. Phase 1 closes with this record, and phase 2 opens
+(§21.6).
+
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
 Seven items, one or two passes each, in this order, the graph contracts redesigned additively (§21.6 phase 2

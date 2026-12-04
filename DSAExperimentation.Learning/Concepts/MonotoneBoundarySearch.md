@@ -129,15 +129,16 @@ one evaluates a greedy split inside the probe.
 The general cost is O(log W) rule evaluations for a domain of W candidates - O(log n) probes over n
 array elements - with O(1) auxiliary state, where one evaluation costs one comparison in the lower
 bound and one run of the caller's rule in the answer search. Under the slice problems' constraints:
-Search Insert Position and Find First and Last Position each search `n <= 10^4` elements in O(log n)
-comparisons and O(1) extra, their linear-scan references taking O(n) comparisons; Sqrt(x) probes at
-most `min(x, 46341) + 1` candidates of `x <= 2^31 - 1`, so O(log 46342) steps, each one multiplication
-of a candidate widened to `long`, and its Newton reference is not a bisection and is not held to that
-probe count; First Bad Version asks its oracle O(log n) times for `1 <= n <= 2^31 - 1`; Koko Eating
-Bananas costs O(n log(max pile)) - O(log(max pile)) probes, each summing ceil(pile / speed) over
-O(n) piles - for `n <= 10^4` and `piles[i] <= 10^9`; Capacity To Ship costs O(n log(sum)) with one
-O(n) greedy load per probe for `n <= 5 * 10^4` and `weights[i] <= 500`; Split Array Largest Sum costs
-O(n log(sum)) with one O(n) greedy split per probe for `n <= 1000` and `nums[i] <= 10^6`.
+Search Insert Position searches `n <= 10^4` elements and Find First and Last Position `n <= 10^5`,
+each in O(log n) comparisons with O(1) extra, their linear-scan references taking O(n) comparisons;
+Sqrt(x) probes at most `min(x, 46341) + 1` candidates of `x <= 2^31 - 1`, so O(log 46342) steps, each
+one multiplication of a candidate widened to `long`, and its Newton reference is not a bisection and
+is not held to that probe count; First Bad Version asks its oracle O(log n) times for
+`1 <= n <= 2^31 - 1`; Koko Eating Bananas costs O(n log(max pile)) - O(log(max pile)) probes, each
+summing ceil(pile / speed) over O(n) piles - for `n <= 10^4` and `piles[i] <= 10^9`; Capacity To
+Ship costs O(n log(sum)) with one O(n) greedy load per probe for `n <= 5 * 10^4` and
+`weights[i] <= 500`; Split Array Largest Sum costs O(n log(sum)) with one O(n) greedy split per probe
+for `n <= 1000` and `nums[i] <= 10^6`.
 
 ## Interview derivation
 
