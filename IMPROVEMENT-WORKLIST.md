@@ -4243,6 +4243,14 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   derived file that no longer matches is false text. This follows P2.1's recorded precedent that a
   code change regenerates the derived Learning artifacts rather than hand-editing them; the pages
   came back byte-identical. (w4)
+- 2026-12-04 — P2.2-W2 regenerates `DSAExperimentation.Learning/Generated/relationships.tsv` though
+  the file is not in its territory, for P2.2-W1's reason: the two new public types add two
+  `implements` rows, and `GeneratedIndexTests.GeneratedIndex_MatchesTheCode` fails until the derived
+  file is refreshed. The diff is exactly those two rows. (w4)
+- 2026-12-04 — P2.2-W2's probe keeps its equality counts in an observer the test owns instead of in
+  static fields, because `check-test-isolation` rejects mutable state shared across tests; the
+  vertex hashes constantly so the visited set must compare and the identity path cannot be skipped,
+  and the typed and boxed counts are reported separately so a boxed comparison would show. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
