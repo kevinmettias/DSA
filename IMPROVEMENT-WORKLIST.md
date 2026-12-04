@@ -4154,7 +4154,6 @@ form was committed on 2026-12-04), `HammingValueDistanceBenchmarks` with
 `HammingMutationSearchBenchmarks` (P2.7-W1h, named when its arms were built on 2026-12-04) and
 `StateSpaceWalkBenchmarks` (P2.7-W1i, named when its arm landed on 2026-12-04) and
 `RetrogradeAnalysisBenchmarks` (P2.7-W1b, timing `Solve` and `SolveByPredecessors` on a take-away
-game), added under `StrategySwaps`. P2.7-W1e's four arms extend the generated catalog classes
 game), added under `StrategySwaps`; every class that P2.7-W1h, P2.7-W1i, P2.7-W1b and P2.7-W1e
 add or extend is named here by the pass that built its arms, and P2.7-W1d and P2.7-W1f add no class
 of their own. P2.7-W1e's four arms extend the generated catalog classes
@@ -6654,6 +6653,20 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   own "Recorded drops" paragraph states that no benchmark class or pending-list entry changed,
   P2.7-W1d's paragraph states it "adds no benchmark class of its own", and the list's 25
   hand-written classes each resolve as a file under `StrategySwaps/` or `ProblemSolutions/`;
+  docs-only, so the ledger is the only changed file and no build, test or lint scope applies. (w3)
+- 2026-12-04 — Repair the closing clause `8f08c237` inserted into "Measurement pending (phase 2)"
+  with the sentence tail it was meant to follow. That commit meant to replace the dangling naming
+  clause, but its hunk kept the text it was editing and inserted it again, so the paragraph read
+  "... on a take-away game), added under `StrategySwaps`. P2.7-W1e's four arms extend the generated
+  catalog classes game), added under `StrategySwaps`; every class that ..." and both
+  "game), added under `StrategySwaps`." and "P2.7-W1e's four arms extend the generated catalog
+  classes" appeared twice. The duplicated fragment is removed; the corrected rule `8f08c237` added
+  stays once, before the W1e, W1b and W1d sentences it summarizes. No class name, attribution, part
+  or item boundary changes: the list still names 37 classes partitioned 9/7/11/10 across P2.7-M's
+  four parts. This is the pass's unit because every implementable item is claimed or waits — the
+  phase measurement by w4, P2.7-W2 on it, P2.5-W3 and P2.6-W1b on the owner, phase 3 on the
+  phase-2 audit — and the phase-2 measurement reads this list. Checked: the paragraph is read end to
+  end at HEAD and holds one copy of each sentence; the 37 names are the four parts' own lists;
   docs-only, so the ledger is the only changed file and no build, test or lint scope applies. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
