@@ -109,6 +109,12 @@
   },
   {
     "Inputs": [
+      "[\"abc\",\"bcd\",\"cde\",\"def\",\"efg\",\"fgh\",\"ghi\",\"hij\",\"ijk\",\"jkl\",\"klm\",\"lmn\",\"mno\",\"nop\"]"
+    ],
+    "ExpectedOutput": "\"abcdefghijklmnop\""
+  },
+  {
+    "Inputs": [
       "[\"abcd\",\"cdabcd\",\"bcdaabcd\",\"dabcabcd\",\"abcdabcd\",\"bcabcd\",\"cdababcd\",\"dababcd\",\"abcabcd\",\"bcdabc\",\"cdabc\",\"dabc\"]"
     ],
     "ExpectedOutput": "\"cdababcdabcabcdaabcdabcd\""
@@ -307,6 +313,12 @@
   },
   {
     "Inputs": [
+      "[\"prefix\",\"refixa\",\"fixato\",\"fixatra\",\"ixatrace\",\"xatracer\",\"atracerp\",\"tracerpx\",\"racerpxy\",\"acerpxyz\",\"cerpxyzl\",\"erpxyzlh\",\"rpxyzlhe\",\"pxyzlhet\",\"xyzlhetr\"]"
+    ],
+    "ExpectedOutput": "\"fixatracerpxyzlhetrprefixato\""
+  },
+  {
+    "Inputs": [
       "[\"ab\",\"bc\",\"cd\",\"da\"]"
     ],
     "ExpectedOutput": "\"bcdab\""
@@ -439,6 +451,12 @@
   },
   {
     "Inputs": [
+      "[\"abcdefg\",\"bcdefgh\",\"cdefghi\",\"defghij\",\"efghijk\",\"fghijkl\",\"ghijklm\",\"hijklmn\",\"ijklmno\",\"jklmnop\",\"klmnopq\",\"lmnopqr\",\"mnopqrs\",\"nopqrst\"]"
+    ],
+    "ExpectedOutput": "\"abcdefghijklmnopqrst\""
+  },
+  {
+    "Inputs": [
       "[\"unique\",\"strings\",\"for\",\"this\",\"problem\",\"are\",\"here\",\"and\",\"there\",\"everywhere\"]"
     ],
     "ExpectedOutput": "\"thereverywhereareproblemforthistringsuniqueand\""
@@ -466,6 +484,12 @@
       "[\"pqr\",\"qrs\",\"rst\",\"stu\",\"tuv\",\"uvw\",\"vwx\",\"wxy\",\"xyz\",\"yza\",\"zab\"]"
     ],
     "ExpectedOutput": "\"pqrstuvwxyzab\""
+  },
+  {
+    "Inputs": [
+      "[\"ab\",\"ba\",\"ac\",\"ca\",\"ad\",\"da\",\"ae\",\"ea\",\"af\",\"fa\",\"ag\",\"ga\",\"ah\",\"ha\",\"ai\",\"ia\"]"
+    ],
+    "ExpectedOutput": "\"baiahagafaeadacab\""
   },
   {
     "Inputs": [

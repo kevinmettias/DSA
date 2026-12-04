@@ -211,6 +211,12 @@
   },
   {
     "Inputs": [
+      "[\"quick\",\"brown\",\"fox\",\"the\",\"quickbrownfoxjumpsoverthelazydog\"]"
+    ],
+    "ExpectedOutput": "[\"quick\",\"brown\",\"fox\",\"the\"]"
+  },
+  {
+    "Inputs": [
       "[\"substring\",\"string\",\"sub\",\"ing\",\"substr\",\"str\",\"ingstr\",\"substrin\"]"
     ],
     "ExpectedOutput": "[\"string\",\"sub\",\"ing\",\"substr\",\"str\",\"substrin\"]"
@@ -358,6 +364,12 @@
       "[\"fantastic\",\"fant\",\"ast\",\"astic\",\"tic\"]"
     ],
     "ExpectedOutput": "[\"fant\",\"ast\",\"astic\",\"tic\"]"
+  },
+  {
+    "Inputs": [
+      "[\"supercalifragilisticexpialidocious\",\"cali\",\"frag\",\"listic\",\"expiali\",\"docious\",\"super\"]"
+    ],
+    "ExpectedOutput": "[\"cali\",\"frag\",\"listic\",\"expiali\",\"docious\",\"super\"]"
   },
   {
     "Inputs": [
@@ -511,6 +523,12 @@
   },
   {
     "Inputs": [
+      "[\"supercalifragilisticexpialidocious\",\"super\",\"cali\",\"fragi\",\"listic\",\"expiali\",\"docious\",\"fragilisticexpialidocious\"]"
+    ],
+    "ExpectedOutput": "[\"super\",\"cali\",\"fragi\",\"listic\",\"expiali\",\"docious\",\"fragilisticexpialidocious\"]"
+  },
+  {
+    "Inputs": [
       "[\"unbelievable\",\"un\",\"believe\",\"able\",\"e\",\"a\",\"i\",\"o\",\"u\"]"
     ],
     "ExpectedOutput": "[\"un\",\"able\",\"e\",\"a\",\"i\",\"u\"]"
@@ -526,6 +544,12 @@
       "[\"abcdefghijklmnopqrstuvwxyz\",\"abcdefghijklmnop\",\"qrstuvwxyz\",\"mnopqrstu\",\"vwxyz\"]"
     ],
     "ExpectedOutput": "[\"abcdefghijklmnop\",\"qrstuvwxyz\",\"mnopqrstu\",\"vwxyz\"]"
+  },
+  {
+    "Inputs": [
+      "[\"supercalifragilisticexpialidocious\",\"fragilistic\",\"expialidocious\",\"docious\",\"ious\",\"ous\",\"us\",\"s\"]"
+    ],
+    "ExpectedOutput": "[\"fragilistic\",\"expialidocious\",\"docious\",\"ious\",\"ous\",\"us\",\"s\"]"
   },
   {
     "Inputs": [

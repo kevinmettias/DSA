@@ -29,9 +29,6 @@ internal enum DatasetDropReason
     // promises will fit, so the input broke that promise.
     AnswerNotOfDeclaredType,
 
-    // An input lies outside one of the question's stated bounds.
-    OutOfBounds,
-
     // The inputs repeat an example's or an earlier case's.
     Duplicate,
 }

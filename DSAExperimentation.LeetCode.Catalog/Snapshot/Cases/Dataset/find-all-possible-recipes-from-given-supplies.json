@@ -41,6 +41,14 @@
   },
   {
     "Inputs": [
+      "[\"steak_dinner\",\"chicken_soup\",\"pasta\"]",
+      "[[\"steak\",\"potato\",\"carrot\"],[\"chicken\",\"vegetable_stock\",\"carrot\"],[\"noodles\",\"sauce\",\"meat\"]]",
+      "[\"steak\",\"potato\",\"carrot\",\"chicken\",\"vegetable_stock\",\"noodles\",\"sauce\",\"meat\"]"
+    ],
+    "ExpectedOutput": "[\"steak_dinner\",\"chicken_soup\",\"pasta\"]"
+  },
+  {
+    "Inputs": [
       "[\"soup\",\"stew\"]",
       "[[\"water\",\"vegetables\",\"spices\"],[\"water\",\"meat\",\"vegetables\",\"spices\"]]",
       "[\"water\",\"vegetables\",\"spices\"]"
@@ -105,6 +113,14 @@
   },
   {
     "Inputs": [
+      "[\"chocolate_chip_cookie\",\"oatmeal_cookie\"]",
+      "[[\"flour\",\"sugar\",\"chocolate_chips\"],[\"flour\",\"sugar\",\"oatmeal\"]]",
+      "[\"flour\",\"sugar\",\"oatmeal\"]"
+    ],
+    "ExpectedOutput": "[\"oatmeal_cookie\"]"
+  },
+  {
+    "Inputs": [
       "[\"pizza\",\"pasta\",\"omelette\"]",
       "[[\"dough\",\"tomato\",\"cheese\"],[\"noodles\",\"sauce\"],[\"eggs\",\"milk\"]]",
       "[\"dough\",\"tomato\",\"cheese\",\"noodles\",\"sauce\",\"eggs\",\"milk\",\"flour\"]"
@@ -129,6 +145,14 @@
   },
   {
     "Inputs": [
+      "[\"cheese_pizza\",\"pepperoni_pizza\",\"margherita_pizza\"]",
+      "[[\"dough\",\"tomato\",\"cheese\"],[\"dough\",\"tomato\",\"cheese\",\"pepperoni\"],[\"dough\",\"tomato\",\"basil\",\"cheese\"]]",
+      "[\"dough\",\"tomato\",\"cheese\",\"pepperoni\",\"basil\"]"
+    ],
+    "ExpectedOutput": "[\"cheese_pizza\",\"pepperoni_pizza\",\"margherita_pizza\"]"
+  },
+  {
+    "Inputs": [
       "[\"soup\",\"stew\"]",
       "[[\"water\",\"vegetables\",\"meat\"],[\"water\",\"vegetables\",\"meat\",\"tomato\"]]",
       "[\"water\",\"vegetables\",\"meat\",\"tomato\",\"salt\"]"
@@ -145,11 +169,43 @@
   },
   {
     "Inputs": [
+      "[\"salmon\",\"trout\"]",
+      "[[\"salmon_filet\",\"vegetables\",\"lemon\"],[\"trout_filet\",\"vegetables\",\"lemon\"]]",
+      "[\"vegetables\",\"lemon\"]"
+    ],
+    "ExpectedOutput": "[]"
+  },
+  {
+    "Inputs": [
+      "[\"steak_dinner\",\"pasta_dinner\",\"chicken_dinner\"]",
+      "[[\"steak\",\"potato\",\"carrot\"],[\"pasta\",\"sauce\"],[\"chicken\",\"vegetable_oil\"]]",
+      "[\"steak\",\"potato\",\"carrot\",\"pasta\",\"sauce\",\"chicken\",\"vegetable_oil\"]"
+    ],
+    "ExpectedOutput": "[\"steak_dinner\",\"pasta_dinner\",\"chicken_dinner\"]"
+  },
+  {
+    "Inputs": [
       "[\"smoothie\",\"juice\"]",
       "[[\"banana\",\"orange\",\"milk\"],[\"apple\",\"orange\",\"water\"]]",
       "[\"banana\",\"orange\",\"water\"]"
     ],
     "ExpectedOutput": "[]"
+  },
+  {
+    "Inputs": [
+      "[\"apple_crisp\",\"apple_pie\",\"blueberry_pie\"]",
+      "[[\"apple\",\"oat\",\"sugar\"],[\"apple\",\"pie_crust\"],[\"blueberry\",\"pie_crust\"]]",
+      "[\"apple\",\"oat\",\"sugar\",\"blueberry\",\"pie_crust\"]"
+    ],
+    "ExpectedOutput": "[\"apple_crisp\",\"apple_pie\",\"blueberry_pie\"]"
+  },
+  {
+    "Inputs": [
+      "[\"chocolate_cake\",\"vanilla_cake\",\"red_velvet\"]",
+      "[[\"flour\",\"eggs\",\"chocolate\",\"sugar\"],[\"flour\",\"eggs\",\"vanilla\",\"sugar\"],[\"chocolate_cake\",\"red_food_color\"]]",
+      "[\"flour\",\"eggs\",\"chocolate\",\"vanilla\",\"sugar\",\"red_food_color\"]"
+    ],
+    "ExpectedOutput": "[\"chocolate_cake\",\"vanilla_cake\",\"red_velvet\"]"
   },
   {
     "Inputs": [
@@ -161,11 +217,35 @@
   },
   {
     "Inputs": [
+      "[\"cake_layer\",\"chocolate_ganache\",\"frosting\"]",
+      "[[\"flour\",\"sugar\",\"eggs\"],[\"chocolate\",\"cream\"],[\"powdered_sugar\",\"milk\"]]",
+      "[\"flour\",\"sugar\",\"eggs\",\"chocolate\",\"cream\",\"powdered_sugar\",\"milk\"]"
+    ],
+    "ExpectedOutput": "[\"cake_layer\",\"chocolate_ganache\",\"frosting\"]"
+  },
+  {
+    "Inputs": [
+      "[\"pizza\",\"pasta\"]",
+      "[[\"dough\",\"tomato_sauce\",\"cheese\"],[\"dough\",\"noodles\",\"sauce\"]]",
+      "[\"dough\",\"tomato_sauce\",\"cheese\",\"noodles\",\"sauce\"]"
+    ],
+    "ExpectedOutput": "[\"pizza\",\"pasta\"]"
+  },
+  {
+    "Inputs": [
       "[\"taco\",\"burrito\",\"enchilada\"]",
       "[[\"beef\",\"shell\"],[\"beef\",\"tortilla\"],[\"beef\",\"taco_shell\",\"sauce\"]]",
       "[\"beef\",\"shell\",\"tortilla\",\"taco_shell\",\"sauce\"]"
     ],
     "ExpectedOutput": "[\"taco\",\"burrito\",\"enchilada\"]"
+  },
+  {
+    "Inputs": [
+      "[\"chocolate_cake\",\"vanilla_cake\",\"red_velvet_cake\"]",
+      "[[\"flour\",\"sugar\",\"cocoa\"],[\"flour\",\"sugar\"],[\"vanilla_cake\",\"cocoa\",\"red_food_color\"]]",
+      "[\"flour\",\"sugar\",\"cocoa\",\"red_food_color\"]"
+    ],
+    "ExpectedOutput": "[\"vanilla_cake\",\"chocolate_cake\",\"red_velvet_cake\"]"
   },
   {
     "Inputs": [
@@ -182,6 +262,14 @@
       "[\"bread\",\"meat\",\"cheese\",\"patty\",\"eggs\",\"spinach\"]"
     ],
     "ExpectedOutput": "[\"sandwich\",\"burger\",\"omelet\"]"
+  },
+  {
+    "Inputs": [
+      "[\"salmon\",\"steak\",\"chicken\"]",
+      "[[\"salmon_fillet\",\"lemon\"],[\"beef_steak\",\"salt\"],[\"chicken_breast\",\"pepper\"]]",
+      "[\"salmon_fillet\",\"lemon\",\"beef_steak\",\"salt\",\"chicken_breast\",\"pepper\",\"oil\"]"
+    ],
+    "ExpectedOutput": "[\"salmon\",\"steak\",\"chicken\"]"
   },
   {
     "Inputs": [
@@ -209,11 +297,43 @@
   },
   {
     "Inputs": [
+      "[\"chocolate_cake\",\"vanilla_cake\",\"red_velvet_cake\"]",
+      "[[\"flour\",\"sugar\",\"eggs\",\"chocolate\"],[\"flour\",\"sugar\",\"eggs\"],[\"vanilla_cake\",\"red_food_color\"]]",
+      "[\"flour\",\"sugar\",\"eggs\",\"chocolate\",\"red_food_color\"]"
+    ],
+    "ExpectedOutput": "[\"vanilla_cake\",\"chocolate_cake\",\"red_velvet_cake\"]"
+  },
+  {
+    "Inputs": [
+      "[\"mashed_potatoes\",\"grilled_cheese\",\"mac_n_cheese\"]",
+      "[[\"potatoes\",\"butter\",\"milk\"],[\"bread\",\"cheese\"],[\"macaroni\",\"cheese\",\"milk\"]]",
+      "[\"potatoes\",\"butter\",\"milk\",\"bread\",\"cheese\",\"macaroni\"]"
+    ],
+    "ExpectedOutput": "[\"mashed_potatoes\",\"grilled_cheese\",\"mac_n_cheese\"]"
+  },
+  {
+    "Inputs": [
       "[\"pancake\",\"waffle\",\"muffin\"]",
       "[[\"flour\",\"eggs\",\"milk\"],[\"flour\",\"eggs\",\"milk\",\"butter\"],[\"flour\",\"sugar\",\"eggs\"]]",
       "[\"flour\",\"eggs\",\"milk\",\"butter\",\"sugar\"]"
     ],
     "ExpectedOutput": "[\"pancake\",\"waffle\",\"muffin\"]"
+  },
+  {
+    "Inputs": [
+      "[\"apple_pie\",\"blueberry_pie\"]",
+      "[[\"apple\",\"pie_crust\"],[\"blueberry\",\"pie_crust\"]]",
+      "[\"apple\",\"blueberry\",\"pie_crust\"]"
+    ],
+    "ExpectedOutput": "[\"apple_pie\",\"blueberry_pie\"]"
+  },
+  {
+    "Inputs": [
+      "[\"chocolate_cake\",\"vanilla_cake\",\"red_velvet_cake\"]",
+      "[[\"flour\",\"sugar\",\"eggs\",\"chocolate\"],[\"flour\",\"sugar\",\"eggs\"],[\"vanilla_cake\",\"red_food_coloring\"]]",
+      "[\"flour\",\"sugar\",\"eggs\",\"chocolate\",\"vanilla\",\"red_food_coloring\"]"
+    ],
+    "ExpectedOutput": "[\"vanilla_cake\",\"chocolate_cake\",\"red_velvet_cake\"]"
   },
   {
     "Inputs": [
@@ -257,11 +377,43 @@
   },
   {
     "Inputs": [
+      "[\"fish_stew\",\"chicken_stew\",\"beef_stew\"]",
+      "[[\"fish\",\"potatoes\",\"carrots\"],[\"chicken\",\"potatoes\",\"carrots\"],[\"beef\",\"potatoes\",\"carrots\"]]",
+      "[\"potatoes\",\"carrots\",\"fish\",\"chicken\"]"
+    ],
+    "ExpectedOutput": "[\"fish_stew\",\"chicken_stew\"]"
+  },
+  {
+    "Inputs": [
       "[\"omelette\",\"pancake\"]",
       "[[\"eggs\",\"milk\"],[\"flour\",\"eggs\",\"milk\"]]",
       "[\"eggs\",\"milk\",\"flour\",\"butter\"]"
     ],
     "ExpectedOutput": "[\"omelette\",\"pancake\"]"
+  },
+  {
+    "Inputs": [
+      "[\"cheesecake\",\"ice_cream\",\"fruit_salad\"]",
+      "[[\"cream\",\"sugar\",\"cheese\"],[\"cream\",\"sugar\"],[\"fruit\",\"sugar\"]]",
+      "[\"cream\",\"sugar\",\"cheese\",\"fruit\"]"
+    ],
+    "ExpectedOutput": "[\"ice_cream\",\"cheesecake\",\"fruit_salad\"]"
+  },
+  {
+    "Inputs": [
+      "[\"omelette\",\"scrambled_eggs\"]",
+      "[[\"egg\",\"cheese\",\"milk\"],[\"egg\",\"milk\"]]",
+      "[\"egg\",\"milk\",\"cheese\",\"salt\"]"
+    ],
+    "ExpectedOutput": "[\"scrambled_eggs\",\"omelette\"]"
+  },
+  {
+    "Inputs": [
+      "[\"chocolate_cake\",\"vanilla_cake\"]",
+      "[[\"flour\",\"sugar\",\"cocoa\"],[\"flour\",\"sugar\"]]",
+      "[\"flour\",\"sugar\",\"cocoa\"]"
+    ],
+    "ExpectedOutput": "[\"vanilla_cake\",\"chocolate_cake\"]"
   },
   {
     "Inputs": [
@@ -278,6 +430,22 @@
       "[\"water\",\"vegetables\",\"meat\",\"eggs\",\"cheese\",\"pepper\"]"
     ],
     "ExpectedOutput": "[\"stew\",\"omelette\"]"
+  },
+  {
+    "Inputs": [
+      "[\"banana_bread\",\"apple_pie\",\"cheese_pie\"]",
+      "[[\"banana\",\"flour\",\"eggs\",\"sugar\"],[\"apple\",\"flour\",\"sugar\",\"eggs\"],[\"cheese\",\"flour\",\"eggs\",\"sugar\"]]",
+      "[\"banana\",\"apple\",\"flour\",\"eggs\",\"sugar\",\"cheese\"]"
+    ],
+    "ExpectedOutput": "[\"banana_bread\",\"apple_pie\",\"cheese_pie\"]"
+  },
+  {
+    "Inputs": [
+      "[\"steak_dish\",\"chicken_dish\",\"beef_dish\"]",
+      "[[\"steak\",\"salt\",\"pepper\"],[\"chicken\",\"salt\",\"pepper\"],[\"beef\",\"salt\",\"pepper\"]]",
+      "[\"steak\",\"chicken\",\"beef\",\"salt\",\"pepper\"]"
+    ],
+    "ExpectedOutput": "[\"steak_dish\",\"chicken_dish\",\"beef_dish\"]"
   },
   {
     "Inputs": [
@@ -302,6 +470,14 @@
       "[\"carrot\",\"onion\",\"beef\",\"potato\",\"pepper\",\"lettuce\",\"cucumber\"]"
     ],
     "ExpectedOutput": "[\"soup\",\"stew\",\"salad\"]"
+  },
+  {
+    "Inputs": [
+      "[\"pizza\",\"spaghetti\"]",
+      "[[\"dough\",\"tomato_sauce\",\"cheese\"],[\"pasta\",\"meat_sauce\",\"cheese\"]]",
+      "[\"dough\",\"pasta\",\"cheese\"]"
+    ],
+    "ExpectedOutput": "[]"
   },
   {
     "Inputs": [
@@ -334,6 +510,22 @@
       "[\"dough\",\"tomato\",\"cheese\",\"bread\",\"meat\",\"egg\",\"milk\",\"patty\",\"bun\"]"
     ],
     "ExpectedOutput": "[\"pizza\",\"sandwich\",\"omelette\",\"burger\"]"
+  },
+  {
+    "Inputs": [
+      "[\"chicken_salad\",\"turkey_salad\",\"veggie_salad\"]",
+      "[[\"chicken\",\"lettuce\",\"tomato\"],[\"turkey\",\"lettuce\",\"tomato\"],[\"lettuce\",\"tomato\",\"carrot\"]]",
+      "[\"chicken\",\"turkey\",\"lettuce\",\"tomato\",\"carrot\"]"
+    ],
+    "ExpectedOutput": "[\"chicken_salad\",\"turkey_salad\",\"veggie_salad\"]"
+  },
+  {
+    "Inputs": [
+      "[\"apple_pie\",\"banana_bread\",\"cherry_pie\"]",
+      "[[\"apples\",\"dough\",\"sugar\"],[\"bananas\",\"dough\",\"sugar\"],[\"cherries\",\"dough\",\"sugar\"]]",
+      "[\"apples\",\"bananas\",\"cherries\",\"dough\",\"sugar\"]"
+    ],
+    "ExpectedOutput": "[\"apple_pie\",\"banana_bread\",\"cherry_pie\"]"
   },
   {
     "Inputs": [
@@ -385,6 +577,14 @@
   },
   {
     "Inputs": [
+      "[\"apple_pie\",\"cherry_pie\",\"blueberry_pie\"]",
+      "[[\"crust\",\"apple\",\"sugar\"],[\"crust\",\"cherry\",\"sugar\"],[\"crust\",\"blueberry\",\"sugar\"]]",
+      "[\"crust\",\"sugar\",\"apple\",\"blueberry\"]"
+    ],
+    "ExpectedOutput": "[\"apple_pie\",\"blueberry_pie\"]"
+  },
+  {
+    "Inputs": [
       "[\"soup\",\"stew\",\"chili\"]",
       "[[\"water\",\"carrot\",\"potato\"],[\"water\",\"tomato\",\"carrot\",\"potato\"],[\"water\",\"tomato\",\"beef\",\"potato\"]]",
       "[\"water\",\"carrot\",\"potato\",\"tomato\",\"beef\"]"
@@ -401,11 +601,35 @@
   },
   {
     "Inputs": [
+      "[\"omelette\",\"french_toast\"]",
+      "[[\"egg\",\"milk\",\"cheese\"],[\"egg\",\"bread\",\"milk\"]]",
+      "[\"egg\",\"milk\",\"cheese\",\"bread\"]"
+    ],
+    "ExpectedOutput": "[\"omelette\",\"french_toast\"]"
+  },
+  {
+    "Inputs": [
       "[\"bread\",\"cake\",\"pudding\"]",
       "[[\"flour\",\"yeast\",\"water\"],[\"flour\",\"eggs\",\"sugar\"],[\"milk\",\"cornstarch\",\"water\"]]",
       "[\"flour\",\"yeast\",\"eggs\",\"sugar\",\"milk\"]"
     ],
     "ExpectedOutput": "[\"cake\"]"
+  },
+  {
+    "Inputs": [
+      "[\"steak_dish\",\"chicken_dish\"]",
+      "[[\"steak\",\"garlic\",\"onion\"],[\"chicken\",\"garlic\",\"onion\"]]",
+      "[\"steak\",\"chicken\",\"garlic\",\"onion\",\"potato\"]"
+    ],
+    "ExpectedOutput": "[\"steak_dish\",\"chicken_dish\"]"
+  },
+  {
+    "Inputs": [
+      "[\"pizza\",\"lasagna\"]",
+      "[[\"dough\",\"tomato_sauce\",\"cheese\"],[\"pasta\",\"meat\",\"cheese\",\"tomato_sauce\"]]",
+      "[\"dough\",\"tomato_sauce\",\"cheese\",\"pasta\",\"meat\"]"
+    ],
+    "ExpectedOutput": "[\"pizza\",\"lasagna\"]"
   },
   {
     "Inputs": [
@@ -425,11 +649,27 @@
   },
   {
     "Inputs": [
+      "[\"taco\",\"burrito\"]",
+      "[[\"tortilla\",\"ground_beef\",\"cheese\"],[\"tortilla\",\"beans\",\"cheese\",\"lettuce\"]]",
+      "[\"tortilla\",\"ground_beef\",\"beans\",\"cheese\",\"lettuce\"]"
+    ],
+    "ExpectedOutput": "[\"taco\",\"burrito\"]"
+  },
+  {
+    "Inputs": [
       "[\"steak\",\"chicken\",\"beef\"]",
       "[[\"meat\",\"seasoning\"],[\"meat\",\"vegetables\"],[\"meat\",\"sauce\"]]",
       "[\"meat\",\"seasoning\",\"vegetables\"]"
     ],
     "ExpectedOutput": "[\"steak\",\"chicken\"]"
+  },
+  {
+    "Inputs": [
+      "[\"tacos\",\"burritos\",\"enchiladas\"]",
+      "[[\"shell\",\"ground beef\",\"cheese\"],[\"shell\",\"ground beef\",\"beans\"],[\"tortilla\",\"ground beef\",\"cheese\",\"sauce\"]]",
+      "[\"shell\",\"tortilla\",\"ground beef\",\"cheese\"]"
+    ],
+    "ExpectedOutput": "[\"tacos\"]"
   },
   {
     "Inputs": [
@@ -457,6 +697,14 @@
   },
   {
     "Inputs": [
+      "[\"chicken_soup\",\"veggie_soup\",\"beef_stew\"]",
+      "[[\"chicken\",\"carrot\",\"potato\"],[\"carrot\",\"potato\",\"onion\"],[\"beef\",\"carrot\",\"potato\"]]",
+      "[\"chicken\",\"carrot\",\"potato\",\"onion\",\"beef\"]"
+    ],
+    "ExpectedOutput": "[\"chicken_soup\",\"veggie_soup\",\"beef_stew\"]"
+  },
+  {
+    "Inputs": [
       "[\"taco\",\"burrito\"]",
       "[[\"shell\",\"meat\",\"cheese\"],[\"wrap\",\"meat\",\"cheese\",\"lettuce\"]]",
       "[\"shell\",\"wrap\",\"meat\",\"cheese\",\"lettuce\",\"tomato\"]"
@@ -470,6 +718,22 @@
       "[\"flour\",\"eggs\",\"sugar\",\"chocolate\"]"
     ],
     "ExpectedOutput": "[\"cake\",\"brownie\"]"
+  },
+  {
+    "Inputs": [
+      "[\"smoothie\",\"juice\",\"shake\"]",
+      "[[\"banana\",\"milk\"],[\"orange\",\"apple\"],[\"banana\",\"milk\",\"peanut_butter\"]]",
+      "[\"banana\",\"milk\",\"orange\",\"apple\",\"peanut_butter\"]"
+    ],
+    "ExpectedOutput": "[\"smoothie\",\"juice\",\"shake\"]"
+  },
+  {
+    "Inputs": [
+      "[\"chocolate_cake\",\"vanilla_cake\"]",
+      "[[\"flour\",\"sugar\",\"cocoa\",\"eggs\"],[\"flour\",\"sugar\",\"vanilla\",\"eggs\"]]",
+      "[\"flour\",\"sugar\",\"eggs\",\"vanilla\"]"
+    ],
+    "ExpectedOutput": "[\"vanilla_cake\"]"
   },
   {
     "Inputs": [
@@ -497,6 +761,14 @@
   },
   {
     "Inputs": [
+      "[\"smoothie\",\"yogurt_parfait\"]",
+      "[[\"banana\",\"mango\",\"yogurt\"],[\"yogurt\",\"berry\",\"honey\"]]",
+      "[\"banana\",\"mango\",\"yogurt\",\"berry\",\"honey\"]"
+    ],
+    "ExpectedOutput": "[\"smoothie\",\"yogurt_parfait\"]"
+  },
+  {
+    "Inputs": [
       "[\"pancake\",\"waffle\",\"omelette\"]",
       "[[\"flour\",\"eggs\",\"milk\"],[\"flour\",\"eggs\",\"syrup\"],[\"eggs\",\"milk\",\"cheese\"]]",
       "[\"flour\",\"eggs\",\"milk\",\"syrup\",\"cheese\"]"
@@ -518,5 +790,13 @@
       "[\"dough\",\"sauce\",\"pasta\"]"
     ],
     "ExpectedOutput": "[]"
+  },
+  {
+    "Inputs": [
+      "[\"chicken_soup\",\"beef_stew\"]",
+      "[[\"chicken\",\"vegetables\",\"water\"],[\"beef\",\"vegetables\",\"water\",\"potato\"]]",
+      "[\"chicken\",\"vegetables\",\"water\",\"beef\",\"potato\"]"
+    ],
+    "ExpectedOutput": "[\"chicken_soup\",\"beef_stew\"]"
   }
 ]

@@ -715,6 +715,13 @@
   },
   {
     "Inputs": [
+      "\"abcdefghij abcdefghij abcdefghij\"",
+      "\"abcdefghijk\""
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
       "\"abracadabra abracadabra abracadabra\"",
       "\"abra\""
     ],

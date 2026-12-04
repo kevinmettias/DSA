@@ -12,7 +12,8 @@ public sealed partial class UglyNumberIIIPromiseTests
     // 10^18". Cases 12 and 124 keep the product bound but break "It is guaranteed that the result will
     // be in range [1, 2 * 10^9]": their ranks are reached at 2,207,652,973 (rank 100,000,000 over 41,
     // 89 and 97) and 4,125,000,000 (rank 1,000,000,000 over 10, 11 and 12).
-    private static readonly int[] DroppedCaseIndexes = [3, 12, 31, 57, 67, 79, 97, 111, 118, 124];
+    // P2.8a's re-import kept the out-of-bounds dataset rows, so catalog positions after the first few shifts.
+    private static readonly int[] DroppedCaseIndexes = [3, 12, 31, 47, 58, 68, 80, 81, 99, 113, 120, 126];
 
     [Fact]
     public void IsKeptBy_CatalogCases_DropsOnlyTheCasesPastTheProductOrResultBounds()

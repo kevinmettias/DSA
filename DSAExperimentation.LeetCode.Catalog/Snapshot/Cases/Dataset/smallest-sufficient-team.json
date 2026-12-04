@@ -162,6 +162,13 @@
   },
   {
     "Inputs": [
+      "[\"project_management\",\"communication\",\"problem_solving\",\"decision_making\"]",
+      "[[\"project_management\"],[\"communication\"],[\"problem_solving\"],[\"decision_making\"],[\"project_management\",\"communication\"],[\"problem_solving\",\"decision_making\"],[\"project_management\",\"problem_solving\"],[\"communication\",\"decision_making\"],[\"project_management\",\"communication\",\"problem_solving\"],[\"communication\",\"problem_solving\",\"decision_making\"]]"
+    ],
+    "ExpectedOutput": "[9,0]"
+  },
+  {
+    "Inputs": [
       "[\"database\",\"frontend\",\"backend\",\"devops\",\"cloud\",\"security\"]",
       "[[\"database\"],[\"frontend\"],[\"backend\"],[\"devops\"],[\"cloud\"],[\"security\"],[\"database\",\"frontend\"],[\"backend\",\"devops\"],[\"cloud\",\"security\"],[\"database\",\"backend\"],[\"frontend\",\"devops\"],[\"cloud\",\"frontend\"],[\"database\",\"cloud\"],[\"devops\",\"security\"],[\"database\",\"frontend\",\"backend\"],[\"devops\",\"cloud\",\"security\"]]"
     ],
@@ -180,6 +187,13 @@
       "[[\"sql\"],[\"nosql\"],[\"devops\"],[\"cloud\"],[\"agile\"],[\"sql\",\"nosql\"],[\"devops\",\"cloud\"],[\"cloud\",\"agile\"],[\"sql\",\"devops\"],[\"nosql\",\"agile\"]]"
     ],
     "ExpectedOutput": "[7,8,1]"
+  },
+  {
+    "Inputs": [
+      "[\"leadership\",\"communication\",\"programming\",\"project-management\",\"design\"]",
+      "[[\"leadership\"],[\"communication\"],[\"programming\"],[\"project-management\"],[\"design\"],[\"leadership\",\"communication\"],[\"programming\",\"project-management\"],[\"design\",\"communication\"],[\"leadership\",\"programming\"],[\"project-management\",\"design\"],[\"leadership\",\"programming\",\"design\"],[\"communication\",\"project-management\",\"design\"],[\"leadership\",\"communication\",\"design\"]]"
+    ],
+    "ExpectedOutput": "[11,8]"
   },
   {
     "Inputs": [
@@ -225,6 +239,20 @@
   },
   {
     "Inputs": [
+      "[\"communication\",\"problem_solving\",\"critical_thinking\",\"leadership\"]",
+      "[[\"communication\"],[\"problem_solving\"],[\"critical_thinking\"],[\"leadership\"],[\"communication\",\"problem_solving\"],[\"critical_thinking\",\"leadership\"],[\"communication\",\"critical_thinking\"],[\"problem_solving\",\"leadership\"],[\"communication\",\"problem_solving\",\"critical_thinking\"],[\"communication\",\"problem_solving\",\"leadership\"],[\"communication\",\"critical_thinking\",\"leadership\"],[\"problem_solving\",\"critical_thinking\",\"leadership\"],[\"communication\",\"problem_solving\",\"critical_thinking\",\"leadership\"]]"
+    ],
+    "ExpectedOutput": "[12]"
+  },
+  {
+    "Inputs": [
+      "[\"image_processing\",\"natural_language_processing\",\"deep_learning\",\"computer_vision\"]",
+      "[[\"image_processing\"],[\"natural_language_processing\"],[\"deep_learning\"],[\"computer_vision\"],[\"image_processing\",\"natural_language_processing\"],[\"deep_learning\",\"computer_vision\"],[\"image_processing\",\"deep_learning\"],[\"natural_language_processing\",\"computer_vision\"],[\"image_processing\",\"natural_language_processing\",\"deep_learning\"],[\"natural_language_processing\",\"deep_learning\",\"computer_vision\"],[\"image_processing\",\"deep_learning\",\"computer_vision\"],[\"image_processing\",\"natural_language_processing\",\"deep_learning\",\"computer_vision\"]]"
+    ],
+    "ExpectedOutput": "[11]"
+  },
+  {
+    "Inputs": [
       "[\"java\",\"spring\",\"hibernate\",\"react\"]",
       "[[\"java\"],[\"spring\"],[\"hibernate\"],[\"react\"],[\"java\",\"spring\"],[\"spring\",\"hibernate\"],[\"hibernate\",\"react\"],[\"java\",\"react\"],[\"java\",\"spring\",\"hibernate\"],[\"java\",\"spring\",\"react\"],[\"spring\",\"hibernate\",\"react\"],[\"java\",\"spring\",\"hibernate\",\"react\"]]"
     ],
@@ -257,6 +285,13 @@
       "[[\"data_science\"],[\"data_engineering\"],[\"ai\"],[\"ml\"],[\"data_science\",\"data_engineering\"],[\"ai\",\"ml\"],[\"data_science\",\"ai\"],[\"data_engineering\",\"ml\"],[\"data_science\",\"data_engineering\",\"ai\"],[\"data_engineering\",\"ai\",\"ml\"],[\"data_science\",\"ai\",\"ml\"],[\"data_science\",\"data_engineering\",\"ai\",\"ml\"]]"
     ],
     "ExpectedOutput": "[11]"
+  },
+  {
+    "Inputs": [
+      "[\"security\",\"testing\",\"projectmanagement\",\"communication\",\"design\"]",
+      "[[\"security\"],[\"testing\"],[\"projectmanagement\"],[\"communication\"],[\"design\"],[\"security\",\"testing\"],[\"projectmanagement\",\"communication\"],[\"design\",\"security\"],[\"testing\",\"communication\"],[\"security\",\"projectmanagement\",\"design\"],[\"testing\",\"communication\",\"design\"]]"
+    ],
+    "ExpectedOutput": "[9,8]"
   },
   {
     "Inputs": [
@@ -323,6 +358,13 @@
   },
   {
     "Inputs": [
+      "[\"networking\",\"security\",\"project_management\",\"budgeting\"]",
+      "[[\"networking\"],[\"security\"],[\"project_management\"],[\"budgeting\"],[\"networking\",\"security\"],[\"project_management\",\"budgeting\"],[\"networking\",\"project_management\"],[\"security\",\"budgeting\"],[\"networking\",\"project_management\",\"budgeting\"],[\"networking\",\"security\",\"project_management\",\"budgeting\"]]"
+    ],
+    "ExpectedOutput": "[9]"
+  },
+  {
+    "Inputs": [
       "[\"aws\",\"azure\",\"gcp\",\"docker\",\"kubernetes\"]",
       "[[\"aws\",\"azure\"],[\"gcp\",\"docker\"],[\"kubernetes\"],[\"aws\",\"docker\"],[\"azure\",\"gcp\"],[\"aws\",\"gcp\",\"kubernetes\"]]"
     ],
@@ -379,6 +421,13 @@
   },
   {
     "Inputs": [
+      "[\"algorithm\",\"data_structure\",\"design_patterns\",\"software_architecture\"]",
+      "[[\"algorithm\"],[\"data_structure\"],[\"design_patterns\"],[\"software_architecture\"],[\"algorithm\",\"data_structure\"],[\"design_patterns\",\"software_architecture\"],[\"algorithm\",\"design_patterns\"],[\"data_structure\",\"software_architecture\"],[\"algorithm\",\"data_structure\",\"design_patterns\"],[\"algorithm\",\"data_structure\",\"software_architecture\"],[\"algorithm\",\"design_patterns\",\"software_architecture\"],[\"data_structure\",\"design_patterns\",\"software_architecture\"],[\"algorithm\",\"data_structure\",\"design_patterns\",\"software_architecture\"]]"
+    ],
+    "ExpectedOutput": "[12]"
+  },
+  {
+    "Inputs": [
       "[\"frontend\",\"backend\",\"devops\",\"qa\"]",
       "[[\"frontend\"],[\"backend\"],[\"devops\"],[\"qa\"],[\"frontend\",\"backend\"],[\"devops\",\"qa\"],[\"frontend\",\"devops\"],[\"backend\",\"qa\"],[\"frontend\",\"devops\",\"qa\"],[\"backend\",\"devops\",\"qa\"],[\"frontend\",\"backend\",\"devops\"],[\"frontend\",\"backend\",\"qa\"],[\"frontend\",\"backend\",\"devops\",\"qa\"]]"
     ],
@@ -390,6 +439,13 @@
       "[[\"machine-learning\"],[\"deep-learning\"],[\"neural-networks\"],[\"cv\"],[\"nlp\"],[\"machine-learning\",\"deep-learning\"],[\"neural-networks\",\"cv\"],[\"nlp\",\"machine-learning\"],[\"deep-learning\",\"cv\"],[\"neural-networks\",\"nlp\"],[\"machine-learning\",\"cv\"],[\"deep-learning\",\"nlp\"],[\"machine-learning\",\"neural-networks\"],[\"deep-learning\",\"neural-networks\"],[\"cv\",\"nlp\"],[\"machine-learning\",\"deep-learning\",\"cv\"],[\"neural-networks\",\"cv\",\"nlp\"],[\"machine-learning\",\"deep-learning\",\"nlp\"],[\"neural-networks\",\"deep-learning\",\"cv\",\"nlp\"],[\"machine-learning\",\"neural-networks\",\"cv\",\"nlp\"]]"
     ],
     "ExpectedOutput": "[18,0]"
+  },
+  {
+    "Inputs": [
+      "[\"network_security\",\"cyber_security\",\"penetration_testing\",\"vulnerability_assessment\"]",
+      "[[\"network_security\"],[\"cyber_security\"],[\"penetration_testing\"],[\"vulnerability_assessment\"],[\"network_security\",\"cyber_security\"],[\"penetration_testing\",\"vulnerability_assessment\"],[\"network_security\",\"penetration_testing\"],[\"cyber_security\",\"vulnerability_assessment\"],[\"network_security\",\"vulnerability_assessment\"],[\"cyber_security\",\"penetration_testing\"],[\"network_security\",\"cyber_security\",\"penetration_testing\",\"vulnerability_assessment\"]]"
+    ],
+    "ExpectedOutput": "[10]"
   },
   {
     "Inputs": [

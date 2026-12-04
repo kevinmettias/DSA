@@ -8,7 +8,8 @@ public sealed partial class OpenTheLockPromiseTests
 {
     // Cases 35, 36, 51, 88, 97, 98 and 99 have targets "0123", "9999", "4567", "5678", "8888", "9090" and
     // "0000" in their deadends. In each, the target is in the list, which the statement rules out.
-    private static readonly int[] DroppedCaseIndexes = [35, 36, 51, 88, 97, 98, 99];
+    // P2.8a's re-import kept the out-of-bounds dataset rows, so catalog positions shift.
+    private static readonly int[] DroppedCaseIndexes = [37, 38, 53, 90, 99, 100, 101];
 
     [Fact]
     public void IsKeptBy_CatalogCases_DropsOnlyTheDeadendsThatContainTheTarget()

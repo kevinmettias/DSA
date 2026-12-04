@@ -85,6 +85,12 @@
   },
   {
     "Inputs": [
+      "\"\""
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
       "\"bbaaeekkeeaabbaaeekkeeaabbaaeekkeeaabb\""
     ],
     "ExpectedOutput": "6576"

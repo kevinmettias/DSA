@@ -31,6 +31,12 @@
   },
   {
     "Inputs": [
+      "1000000003"
+    ],
+    "ExpectedOutput": "1"
+  },
+  {
+    "Inputs": [
       "999999999"
     ],
     "ExpectedOutput": "1"
@@ -76,6 +82,12 @@
       "1000"
     ],
     "ExpectedOutput": "0.9765650521094358"
+  },
+  {
+    "Inputs": [
+      "1000000002"
+    ],
+    "ExpectedOutput": "1"
   },
   {
     "Inputs": [
@@ -194,6 +206,12 @@
   {
     "Inputs": [
       "9999"
+    ],
+    "ExpectedOutput": "1"
+  },
+  {
+    "Inputs": [
+      "1000000001"
     ],
     "ExpectedOutput": "1"
   },

@@ -58,8 +58,32 @@
   {
     "Inputs": [
       "\"AACCGGTT\"",
+      "\"TTTTCCCC\"",
+      "[\"AACCGGTA\",\"AACCGGCA\",\"AACCGGCT\",\"AACCGGCG\",\"TTACGGCG\",\"TTACGGCC\",\"TTACGGTC\",\"TTACGGTT\",\"TTAGGGTT\",\"TTAGGGTC\",\"TTAGGGCC\",\"TTAGGGCG\",\"TTTTGGCG\",\"TTTTGGCC\",\"TTTTGGTC\",\"TTTTGGTT\",\"TTTTGGGA\",\"TTTTGGAA\",\"TTTTGGAT\",\"TTTTGCAA\",\"TTTTGCCA\",\"TTTTGCTA\",\"TTTTGCAC\",\"TTTTGCGA\",\"TTTTGCAG\",\"TTTTGCGT\",\"TTTTGCTC\",\"TTTTGCCG\",\"TTTTGGCG\",\"TTTTGCCC\",\"TTTTCCCC\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "\"AACCGGTT\"",
       "\"GGCCGACT\"",
       "[\"AACCGGCA\",\"AACCGGAA\",\"AACCGGGA\",\"GGCCGGTA\",\"GGCCGGCA\",\"GGCCGGAA\",\"GGCCGGGA\",\"GGCCGACT\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "\"AAAAAAAA\"",
+      "\"TTTTTTTT\"",
+      "[\"AAAAAGGG\",\"AAAGGGGG\",\"AAGGGGGG\",\"AGGGGGGG\",\"GGGGGGGG\",\"GGGGGGGT\",\"GGGGGGTT\",\"GGGGGTTT\",\"GGGGTTTT\",\"GGGTTTTT\",\"GGTTTTTT\",\"GTTTTTTT\",\"TTTTTTTT\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "\"AAAAAAAA\"",
+      "\"TTTTTTTT\"",
+      "[\"AAAAAACC\",\"AAAAACCC\",\"AAAAACGG\",\"AAAACGGG\",\"AAACGGGG\",\"AACGGGGG\",\"ACGGGGGG\",\"CGGGGGGG\",\"TTTTTTTA\",\"TTTTTTAG\",\"TTTTTTCG\",\"TTTTTCGG\",\"TTTTGCGG\",\"TTTTGGGG\",\"TTTGCGGG\",\"TTTGGGGG\",\"TTGCGGGG\",\"TTGGGGGG\",\"TGCGGGGG\",\"TGGGGGGG\",\"GCGGGGGG\",\"GGGGGGGG\"]"
     ],
     "ExpectedOutput": "-1"
   },
@@ -161,9 +185,33 @@
   },
   {
     "Inputs": [
+      "\"AAAACCCC\"",
+      "\"CCCCAAAA\"",
+      "[\"AAAACCCA\",\"AAAACCAA\",\"AAAACCAA\",\"AAAACAAA\",\"AAACAAAA\",\"AACAAAAA\",\"ACAAAAAA\",\"CAAAAAAA\",\"CAAACCAA\",\"CCAACCAA\",\"CCCCAAAC\",\"CCCCACAA\",\"CCCCAACC\",\"CCCCAAAC\",\"CCCCAACA\",\"CCCCAAAA\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "\"AAAAACCC\"",
+      "\"CCCCCCCC\"",
+      "[\"AAAACCCC\",\"AAACCCCC\",\"AACCCCCC\",\"AACCACCC\",\"AACCGCCC\",\"AACCGCCC\",\"AACCGGCC\",\"AACCGGTC\",\"AACCGGTA\",\"AACCGGTT\",\"AACCGGCT\",\"AACCGGCG\",\"AACCGGCA\",\"AACCGGCC\",\"AACCGGCG\",\"AACCGGCA\",\"GGCCCCCC\",\"GGCCCACC\",\"GGCCCCGC\",\"GGCCCCGA\",\"GGCCCCTC\",\"GGCCCCTG\",\"GGCCCCTA\",\"GGCCGGCC\",\"GGCCGGCG\",\"GGCCGGCA\",\"GGCCGGTC\",\"GGCCGGTA\",\"GGCCGGTT\",\"GGCCGCCC\",\"GGCCGGGG\",\"CCCCGGGG\",\"CCCCGGGC\",\"CCCCGGCG\",\"CCCCGGCA\",\"CCCCGGTC\",\"CCCCGGTA\",\"CCCCGGTT\",\"CCCCGCCC\",\"CCCCGGGG\",\"CCCCCCCC\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
       "\"AACCGGTT\"",
       "\"TTCGCGCG\"",
       "[\"AACCGGTA\",\"AACCGGCA\",\"AAACGGTA\",\"TTCGCGTA\",\"TTCGCGCG\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "\"AACCGGTT\"",
+      "\"AAGGCGTT\"",
+      "[\"AACCGGTA\",\"AACCGGCT\",\"AACCGGCA\",\"AACCGGCG\",\"AACCGGTC\",\"AACCGCTA\",\"AAACGGTA\",\"AACAGGTA\",\"AAACGGTC\",\"AAACGGCT\",\"AAACGGCG\",\"AAACGGTT\",\"AAGGCGTA\",\"AAGGCGTC\",\"AAGGCGCA\",\"AAGGCGCG\",\"AAGGCGCT\",\"AAGGCGTT\"]"
     ],
     "ExpectedOutput": "-1"
   },
@@ -225,6 +273,30 @@
   },
   {
     "Inputs": [
+      "\"GGGGCCCC\"",
+      "\"AACCGGTT\"",
+      "[\"GGGGCCCG\",\"GGGGCCCT\",\"GGGGCCTT\",\"GGGGCCGG\",\"GGGGACGG\",\"GGGAGCGG\",\"GGGAACGG\",\"GGAACCGG\",\"GAACCGGG\",\"AACCGGGG\",\"AACCGGTT\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "\"TTTTTTTT\"",
+      "\"AAAAAAAA\"",
+      "[\"ATTTTTTT\",\"AATTTTTT\",\"AAATTTTT\",\"AAAATTTT\",\"AAAAATTT\",\"AAAAATTA\",\"AAAAAATT\",\"AAAAAAAT\",\"AAAAAAAC\",\"AAAACAAA\",\"AAACAAAA\",\"AACAAAAA\",\"ACAAAAAA\",\"CAAAAAAA\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "\"AACCGGTT\"",
+      "\"AGCTAGCA\"",
+      "[\"AACCGGCA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AACCGGTA\",\"AGCTAGCA\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
       "\"AACCGGTT\"",
       "\"ACCGTGTA\"",
       "[\"AACCGGTA\",\"AACCGCTA\",\"AAACGGTA\",\"ACCGTGTA\",\"ACCGTGGT\",\"ACCGTGTT\"]"
@@ -236,6 +308,14 @@
       "\"AACCGGTT\"",
       "\"ACCGCGCG\"",
       "[\"AACCGGTA\",\"AACCGGCA\",\"AAACGGTA\",\"ACCGCGTA\",\"ACCGCGCG\",\"ACCGCGCT\",\"ACCGCGTT\",\"ACCGCGGA\",\"ACCGCGGC\",\"ACCGCGCC\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "\"AACCGGTT\"",
+      "\"AGCGGTTA\"",
+      "[\"AACCGGTA\",\"AACCGGCT\",\"AACCGGCA\",\"AACCGGCG\",\"AACCGGTC\",\"AACCGCTA\",\"AAACGGTA\",\"AACAGGTA\",\"AAACGGTC\",\"AAACGGCT\",\"AAACGGCG\",\"AAACGGTT\",\"AAGGCGTA\",\"AAGGCGTC\",\"AAGGCGCA\",\"AAGGCGCG\",\"AAGGCGCT\",\"AAGGCGTT\",\"AGCGGTTA\",\"AGCGGCTA\",\"AGCGGCTC\",\"AGCGGCGT\",\"AGCGGCGC\",\"AGCGGCCC\",\"AGCGGGTA\",\"AGCGGGCA\",\"AGCGGGCG\",\"AGCGGGCT\",\"AGCGGGAA\",\"AGCGGGAC\",\"AGCGGGAG\",\"AGCGGCGT\"]"
     ],
     "ExpectedOutput": "-1"
   },
@@ -257,11 +337,27 @@
   },
   {
     "Inputs": [
+      "\"AACCGGTT\"",
+      "\"ACCGTGGT\"",
+      "[\"AACCGGTA\",\"AACCGGCA\",\"AACCGGCG\",\"AACCGGCT\",\"AACCGGAT\",\"AACCGGAA\",\"AACCGCAT\",\"AACCGCCT\",\"AACCGCGT\",\"AACCGCGC\",\"AAACGGTA\",\"AAACGGCA\",\"AAACGGCG\",\"AAACGGCT\",\"AAACGGAT\",\"AAACGGAA\",\"AAACGGCA\",\"AAACGGCC\",\"AAACGCCG\",\"AAACGCCT\",\"ACCGGGTA\",\"ACCGGGCA\",\"ACCGGGCG\",\"ACCGGGCT\",\"ACCGGGAT\",\"ACCGGGAA\",\"ACCGGGCA\",\"ACCGGGCC\",\"ACCGGGCG\",\"ACCGGGCT\",\"ACCGGCTA\",\"ACCGGCCA\",\"ACCGGCGT\",\"ACCGGCGC\",\"ACCGGCCT\",\"ACCGGCCC\",\"ACCGGTAA\",\"ACCGGTCG\",\"ACCGGTTA\",\"ACCGGTCA\",\"ACCGGTCC\",\"ACCGGTCG\",\"ACCGGTCA\",\"ACCGGTCC\",\"ACCGGTCG\",\"ACCGGTCA\",\"ACCGGTCC\",\"ACCGTGGC\",\"ACCGTGGT\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
       "\"AAACGGTA\"",
       "\"AACCGGTA\"",
       "[\"AAACGGTT\",\"AACCGGTT\",\"AACCGGTA\"]"
     ],
     "ExpectedOutput": "1"
+  },
+  {
+    "Inputs": [
+      "\"AACCGGTT\"",
+      "\"GACCGGTA\"",
+      "[\"AACCGGTA\",\"AACCGGCA\",\"AACCGGAA\",\"AACCGGTC\",\"AACCGGTA\",\"AACCGGTC\",\"AACCGGTT\",\"AACCGGTA\",\"AACCGGTC\",\"AACCGGTT\",\"AACCGGTA\",\"AACCGGTC\",\"AACCGGTT\",\"AACCGGTA\",\"AACCGGTC\",\"AACCGGTT\",\"AACCGGTA\",\"AACCGGTC\",\"AACCGGTT\",\"GACCGGTA\"]"
+    ],
+    "ExpectedOutput": "2"
   },
   {
     "Inputs": [
@@ -276,6 +372,14 @@
       "\"AACCGGTT\"",
       "\"GGGGGGGG\"",
       "[\"AACCGGTA\",\"AAACGGTA\",\"GGAAAAAA\",\"GGGGGGGA\",\"GGGGGGGG\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "\"GAGGACAA\"",
+      "\"AACCGGTA\"",
+      "[\"AACCGGTA\",\"GAGGAGAA\",\"GAGGAGGA\",\"GAGGACGA\",\"GAGGACCA\",\"GAGGACTA\",\"GAGGACAA\",\"GAGGACAT\",\"GAAGACAA\",\"AACGACAA\",\"AACGGCAA\",\"AACGGGAA\",\"AACGGGTA\",\"AACCGGTA\"]"
     ],
     "ExpectedOutput": "-1"
   },
@@ -306,6 +410,14 @@
   {
     "Inputs": [
       "\"AACCGGTT\"",
+      "\"TTCCGGAA\"",
+      "[\"AACCGGTA\",\"AACCGGCA\",\"AAACGGTA\",\"AAACGGCA\",\"TTACGGTA\",\"TTACGGCA\",\"TTCCGGTA\",\"TTCCGGCA\",\"TTCCGGAA\",\"GGCCGGTA\",\"GGCCGGCA\",\"GGCCGGAA\",\"TTCCGGTG\",\"TTCCGGTC\",\"TTCCGGAU\",\"TTCCGGAC\",\"TTCCGGAG\",\"TTCCGGAT\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "\"AACCGGTT\"",
       "\"AACCGGTC\"",
       "[\"AACCGGCA\",\"AACCGGTA\",\"AAACGGTA\",\"AACCGGAC\",\"AACCGGTC\"]"
     ],
@@ -313,9 +425,25 @@
   },
   {
     "Inputs": [
+      "\"AAAAACCC\"",
+      "\"GGGGGGGG\"",
+      "[\"AAAACCCC\",\"AAACCCCC\",\"AACCCCCC\",\"AACCACCC\",\"AACCGCCC\",\"AACCGGCC\",\"AACCGGTC\",\"AACCGGTA\",\"AACCGGTT\",\"AACCGGCT\",\"AACCGGCG\",\"AACCGGCA\",\"GGCCCCCC\",\"GGCCCACC\",\"GGCCCCGC\",\"GGCCCCGA\",\"GGCCCCTC\",\"GGCCCCTG\",\"GGCCCCTA\",\"GGCCGGCC\",\"GGCCGGCG\",\"GGCCGGCA\",\"GGCCGGTC\",\"GGCCGGTA\",\"GGCCGGTT\",\"GGCCGCCC\",\"GGCCGGGG\",\"GGGGGGGG\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
       "\"AACCGGTT\"",
       "\"GGGGGGGG\"",
       "[\"AACCGGTA\",\"AACCGGCA\",\"AAACGGTA\",\"GGGGGGTA\",\"GGGGGGGG\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "\"AACCGGTT\"",
+      "\"AAAAAAGG\"",
+      "[\"AACCGGTA\",\"AACCGGCA\",\"AACCGGCG\",\"AACCGGCT\",\"AACCGGAT\",\"AACCGGAA\",\"AACCGCAC\",\"AACCGCCA\",\"AACCGCCG\",\"AACCGCCT\",\"AAACGGTA\",\"AAACGGCA\",\"AAACGGCG\",\"AAACGGCT\",\"AAACGGAT\",\"AAACGGAA\",\"AAACGGCA\",\"AAACGGCC\",\"AAACGCCG\",\"AAACGCCT\",\"AAAAGGTA\",\"AAAAGGCA\",\"AAAAGGCG\",\"AAAAGGCT\",\"AAAAGGAA\",\"AAAAGGAC\",\"AAAAGGAG\",\"AAAAAGTA\",\"AAAAAGCA\",\"AAAAAGCG\",\"AAAAAGCT\",\"AAAAAGAA\",\"AAAAAGAC\",\"AAAAAGAG\",\"AAAAAAGT\",\"AAAAAAGC\",\"AAAAAAGA\",\"AAAAAAGG\"]"
     ],
     "ExpectedOutput": "-1"
   },
@@ -346,6 +474,14 @@
   {
     "Inputs": [
       "\"AACCGGTT\"",
+      "\"CGGTTTAA\"",
+      "[\"AACCGGTA\",\"AACCGGTC\",\"AACCGGTA\",\"CCCGGGTT\",\"CGGTTTTT\",\"CGGTTTAA\",\"CGGTTTTG\",\"CGGTGGAA\",\"CGGACGAA\",\"AACCGGAG\",\"AACCGGCG\",\"AACCGGGA\",\"AACCGGTT\",\"AACCGGAT\",\"AACCGGTA\",\"AACCGGTC\",\"AACCGGTT\",\"AACCGGTT\",\"AACCGGTA\",\"AACCGGTT\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "\"AACCGGTT\"",
       "\"AAACGGGA\"",
       "[\"AACCGGTA\",\"AACCGCTA\",\"AAACGGTA\",\"AAACGGGA\",\"AAACGGGC\",\"AACCGGGT\",\"AACCGGGG\"]"
     ],
@@ -353,9 +489,25 @@
   },
   {
     "Inputs": [
+      "\"AAAAAAAA\"",
+      "\"TTTTTTTT\"",
+      "[\"AAAAAAGA\",\"AAAACAAA\",\"AAACAAAA\",\"AAGAAAAA\",\"AGAAAAAA\",\"GAAAAAAA\",\"TAAAAAAA\",\"TTAAAAAA\",\"TTTAAAAA\",\"TTTTAAAA\",\"TTTTTAAA\",\"TTTTTTAA\",\"TTTTTTTA\",\"TTTTTTTT\"]"
+    ],
+    "ExpectedOutput": "8"
+  },
+  {
+    "Inputs": [
       "\"ACGTACGT\"",
       "\"TGCATGCA\"",
       "[\"ACGTACGA\",\"ACGTACGC\",\"ACGTCAGT\",\"TACGACGT\",\"TGCATGCA\",\"TGCATGCG\",\"TGCATGTA\",\"TGCAACGT\",\"TGCGACGT\",\"TGCAACGG\"]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "\"AACCGGTT\"",
+      "\"TTCCGCCC\"",
+      "[\"AACCGGTA\",\"AACCGGTC\",\"AACCGGCA\",\"AACCGGCC\",\"AACCGGCG\",\"AACCGGCT\",\"AACCGGAT\",\"AACCGGAC\",\"AACCGGAG\",\"AACCGGAA\",\"AACCGCAT\",\"AACCGCCT\",\"AACCGCGT\",\"AACCGCGC\",\"AACCGCCT\",\"AACCGCCC\",\"AACCAGCC\",\"AACCAGCA\",\"AACCAGCT\",\"AACCAGCG\",\"AACCGCCA\",\"AACCGCCC\",\"AACCGCCA\",\"AACCGCCC\",\"AACCGCCT\",\"AACCGCCA\",\"AACCGCCG\",\"AACCGCCC\",\"AACCGCCC\",\"AACCGCCC\",\"TTACGGCC\",\"TTACGGCA\",\"TTACGGCT\",\"TTACGGCG\",\"TTACGGTA\",\"TTACGGTC\",\"TTACGGAA\",\"TTACGGAC\",\"TTACGGAG\",\"TTACGGCG\",\"TTACGGCA\",\"TTACGGCT\",\"TTACGGCG\",\"TTAGGGCC\",\"TTAGGGCA\",\"TTAGGGCT\",\"TTAGGGCG\",\"TTAGGGTA\",\"TTAGGGTC\",\"TTAGGGAA\",\"TTAGGGAC\",\"TTAGGGAG\",\"TTAGGGCG\",\"TTAGGGCA\",\"TTAGGGCT\",\"TTAGGGCG\",\"TTTTGGCC\",\"TTTTGGCA\",\"TTTTGGCT\",\"TTTTGGCG\",\"TTTTGGTA\",\"TTTTGGTC\",\"TTTTGGAA\",\"TTTTGGAC\",\"TTTTGGAG\",\"TTTTGGCA\",\"TTTTGGCC\",\"TTTTGGCT\",\"TTTTGGCG\",\"TTTTGGAA\",\"TTTTGGAC\",\"TTTTGGAG\",\"TTTTGCAA\",\"TTTTGCCA\",\"TTTTGCTA\",\"TTTTGCAC\",\"TTTTGCGA\",\"TTTTGCAG\",\"TTTTGCGT\",\"TTTTGCTC\",\"TTTTGCCG\",\"TTTTGGCG\",\"TTTTGCCC\",\"TTTTCCCC\"]"
     ],
     "ExpectedOutput": "-1"
   },
@@ -374,6 +526,14 @@
       "[\"AACCGGCA\",\"AACCGGTA\",\"AAACGGTA\",\"AACCGGAC\",\"AACCGGCA\",\"AACCGGCT\"]"
     ],
     "ExpectedOutput": "1"
+  },
+  {
+    "Inputs": [
+      "\"AAAAAAAA\"",
+      "\"TTTTTTTT\"",
+      "[\"AAAAAAAA\",\"AAAACCCC\",\"AAAAACCC\",\"AAAAAACC\",\"AAAAAAAC\",\"AAAAAAAT\",\"AAAAAATT\",\"AAAAATTT\",\"AAAATTTT\",\"AAATTTTT\",\"AATTTTTT\",\"ATTTTTTT\",\"TTTTTTTT\"]"
+    ],
+    "ExpectedOutput": "8"
   },
   {
     "Inputs": [
@@ -402,6 +562,14 @@
   {
     "Inputs": [
       "\"AACCGGTT\"",
+      "\"AACCGGTC\"",
+      "[\"AACCGGTA\",\"AACCGGTC\",\"AACCGGTT\",\"AACCGGGA\",\"AACCGGGA\",\"AACCGGGA\",\"AACCGGGA\",\"AACCGGGA\",\"AACCGGGA\",\"AACCGGGA\",\"AACCGGGA\",\"AACCGGGA\",\"AACCGGGA\"]"
+    ],
+    "ExpectedOutput": "1"
+  },
+  {
+    "Inputs": [
+      "\"AACCGGTT\"",
       "\"TTTTTTTT\"",
       "[\"AACCGGTA\",\"AACCGGCA\",\"AAACGGTA\",\"TTTTGGTA\",\"TTTTTTTA\",\"TTTTTTTT\"]"
     ],
@@ -412,6 +580,14 @@
       "\"AACCGGTT\"",
       "\"AAGCGGTA\"",
       "[\"AACCGGCA\",\"AACCGGTA\",\"AACCGGTA\",\"AAGCGGTA\"]"
+    ],
+    "ExpectedOutput": "2"
+  },
+  {
+    "Inputs": [
+      "\"AACCGGTT\"",
+      "\"AAACGGTA\"",
+      "[\"AACCGGTA\",\"AACCGCTA\",\"AAACGGTA\",\"AACCGGCA\",\"AACCGGAA\",\"AAACGGCA\",\"AAACGGAA\",\"AACCGGTC\",\"AAACGGTC\",\"AAACGGCA\",\"AAACGGAA\",\"AACCGGTT\",\"AACCGGTA\",\"AACCGGTC\",\"AACCGGTT\",\"AACCGGTA\",\"AACCGGTC\",\"AACCGGTT\",\"AACCGGTA\",\"AACCGGTT\"]"
     ],
     "ExpectedOutput": "2"
   },
@@ -430,6 +606,14 @@
       "[\"AACCGGTA\",\"AACCGGCA\",\"AACCGGGA\",\"AAGCGGGA\",\"AAGCGGTA\",\"AAGCGGGA\",\"GGGGGGGA\",\"GGGGGGGG\"]"
     ],
     "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "\"AACCGGTT\"",
+      "\"AACCGGTT\"",
+      "[\"AACCGGTA\",\"AACCGGCT\",\"AACCGGCA\",\"AACCGGCG\",\"AACCGGTC\",\"AACCGCTA\",\"AAACGGTA\",\"AACAGGTA\",\"AAACGGTC\",\"AAACGGCT\",\"AAACGGCG\",\"AAACGGTT\",\"AAGGCGTA\",\"AAGGCGTC\",\"AAGGCGCA\",\"AAGGCGCG\",\"AAGGCGCT\",\"AAGGCGTT\"]"
+    ],
+    "ExpectedOutput": "0"
   },
   {
     "Inputs": [

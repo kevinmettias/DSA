@@ -92,7 +92,21 @@
   },
   {
     "Inputs": [
+      "\"abc\"",
+      "\"\""
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
       "\"xyz\"",
+      "\"abc\""
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
+      "\"\"",
       "\"abc\""
     ],
     "ExpectedOutput": "0"
@@ -124,6 +138,13 @@
       "\"shmtulqrypy\""
     ],
     "ExpectedOutput": "2"
+  },
+  {
+    "Inputs": [
+      "\"\"",
+      "\"\""
+    ],
+    "ExpectedOutput": "0"
   },
   {
     "Inputs": [
@@ -638,6 +659,13 @@
   },
   {
     "Inputs": [
+      "\"abcde\"",
+      "\"\""
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
       "\"pneumonoultramicroscopicsilicovolcanoconiosis\"",
       "\"supercalifragilisticexpialidocious\""
     ],
@@ -705,6 +733,13 @@
       "\"dcbaabcd\""
     ],
     "ExpectedOutput": "6"
+  },
+  {
+    "Inputs": [
+      "\"\"",
+      "\"abcde\""
+    ],
+    "ExpectedOutput": "0"
   },
   {
     "Inputs": [

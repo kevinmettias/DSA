@@ -1,10 +1,66 @@
 [
   {
     "Inputs": [
+      "[\"hello\",\"world\",\"abc\",\"def\",\"ghi\"]",
+      "[\"ahelloz\",\"dworldz\",\"abcdefg\",\"xyzghif\",\"mnopqrs\"]"
+    ],
+    "ExpectedOutput": "[0,1,1,0,0]"
+  },
+  {
+    "Inputs": [
       "[\"hello\",\"world\"]",
       "[\"ehlol\",\"dlrow\"]"
     ],
     "ExpectedOutput": "[1,1]"
+  },
+  {
+    "Inputs": [
+      "[\"cat\",\"dog\",\"bird\"]",
+      "[\"act\",\"dgo\",\"bdir\"]"
+    ],
+    "ExpectedOutput": "[1,1,1]"
+  },
+  {
+    "Inputs": [
+      "[\"zzzz\",\"zzz\",\"zz\",\"z\"]",
+      "[\"zabcdefghijklmnopqrstuvwxy\"]"
+    ],
+    "ExpectedOutput": "[4]"
+  },
+  {
+    "Inputs": [
+      "[\"aaaa\",\"aaa\",\"aa\",\"a\"]",
+      "[\"abcdefg\",\"gfedcba\",\"agfedcb\",\"bagfedc\",\"cagfedb\"]"
+    ],
+    "ExpectedOutput": "[4,0,4,0,0]"
+  },
+  {
+    "Inputs": [
+      "[\"aaa\",\"aa\",\"a\"]",
+      "[\"abcdefg\",\"ghijklm\",\"nopqrst\"]"
+    ],
+    "ExpectedOutput": "[3,0,0]"
+  },
+  {
+    "Inputs": [
+      "[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\"]",
+      "[\"abcdefg\"]"
+    ],
+    "ExpectedOutput": "[1]"
+  },
+  {
+    "Inputs": [
+      "[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\"]",
+      "[\"abcdefg\",\"gfedcba\",\"agfedcb\",\"bagfedc\",\"cagfedb\"]"
+    ],
+    "ExpectedOutput": "[1,1,1,1,1]"
+  },
+  {
+    "Inputs": [
+      "[\"a\",\"b\",\"c\"]",
+      "[\"abc\",\"def\",\"ghi\"]"
+    ],
+    "ExpectedOutput": "[1,0,0]"
   },
   {
     "Inputs": [
@@ -15,10 +71,24 @@
   },
   {
     "Inputs": [
+      "[\"abc\",\"def\",\"ghi\"]",
+      "[\"abcdefg\",\"ghijklm\",\"nopqrst\"]"
+    ],
+    "ExpectedOutput": "[1,1,0]"
+  },
+  {
+    "Inputs": [
       "[\"abcd\",\"abce\",\"abcf\",\"abcg\",\"abch\",\"abci\",\"abcj\",\"abck\",\"abcl\",\"abcm\",\"abcp\",\"abcd\",\"abcde\",\"abcdf\",\"abcde\",\"abcde\",\"abcdf\"]",
       "[\"abcdefg\",\"gfedcba\",\"agfedcb\",\"bagfedc\",\"cagfedb\",\"defghij\",\"ghijklm\",\"ijklmno\",\"jklmnop\",\"klmnopq\",\"lmnopqr\",\"mnopqrs\",\"nopqrst\",\"opqrstu\",\"pqrstuv\",\"qrstuvw\",\"rstuvwx\",\"stuvwxy\",\"tuvwxyz\"]"
     ],
     "ExpectedOutput": "[10,1,10,10,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0]"
+  },
+  {
+    "Inputs": [
+      "[\"ab\",\"bc\",\"cd\",\"de\",\"ef\",\"fg\",\"gh\"]",
+      "[\"abcdefgh\",\"bcdefghi\",\"cdefghij\",\"defghijk\",\"efghijkl\"]"
+    ],
+    "ExpectedOutput": "[1,1,1,1,1]"
   },
   {
     "Inputs": [
@@ -43,10 +113,24 @@
   },
   {
     "Inputs": [
+      "[\"umbrella\",\"raincoat\",\"boot\",\"galoshes\",\"sunglasses\",\"scarf\",\"jacket\",\"boots\",\"mittens\",\"hat\"]",
+      "[\"blutgos\",\"mireach\",\"nabstgr\",\"lgohtua\",\"ogtsbem\",\"rtgpsha\",\"suboegt\",\"ahrctbq\",\"smrguth\",\"bmeghiu\"]"
+    ],
+    "ExpectedOutput": "[2,0,0,0,2,0,1,1,0,0]"
+  },
+  {
+    "Inputs": [
       "[\"hello\",\"world\",\"python\",\"programming\",\"challenge\",\"algorithms\",\"data\",\"structure\",\"complexity\",\"algorithm\"]",
       "[\"ehlol\",\"dlrow\",\"htpon\",\"gnimmargorp\",\"llengec\",\"smhtloga\",\"aadtt\",\"ctreusd\",\"xytacpml\",\"lgoitamha\"]"
     ],
     "ExpectedOutput": "[1,1,0,1,0,0,1,1,0,0]"
+  },
+  {
+    "Inputs": [
+      "[\"apple\",\"pleas\",\"please\",\"apples\",\"please\",\"applesauce\",\"pease\",\"app\",\"leap\",\"pelase\"]",
+      "[\"aelwxyz\",\"aelpxyz\",\"aelpsxy\",\"saelpxy\",\"xaelpsy\",\"applsey\",\"peasely\",\"ppleasy\",\"leaps\",\"peaslp\"]"
+    ],
+    "ExpectedOutput": "[0,3,9,6,0,9,9,9,7,9]"
   },
   {
     "Inputs": [
@@ -78,10 +162,38 @@
   },
   {
     "Inputs": [
+      "[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\",\"k\",\"l\",\"m\",\"n\",\"o\",\"p\",\"q\",\"r\",\"s\",\"t\",\"u\",\"v\",\"w\",\"x\",\"y\",\"z\"]",
+      "[\"abcdefg\",\"hijklmn\",\"opqrstu\",\"vwxyzab\",\"cdefghi\",\"jklmnop\",\"qrstuvw\",\"xyzabcd\",\"efghijk\",\"lmnopqr\",\"stuvxyz\",\"abcdefghi\",\"jklmnopqr\",\"stuvwxyz\",\"abcdefghijklmnop\",\"qrstuvwxyzabc\",\"defghijklmn\",\"opqrstuvwxy\",\"zabcdefghij\",\"klmnopqrstu\",\"vwxyzabcde\",\"fghijklmnop\",\"ghijklmnopq\",\"ijklmnopqr\",\"jklmnopqrs\",\"klmnopqrst\",\"mnopqrstu\",\"nopqrstuv\",\"opqrstuvw\",\"pqrsuvwxy\",\"qrstuvxyz\",\"rstuvwxyz\",\"stuvwxyz\",\"tuvwxyz\",\"uvwxyz\",\"vwxyz\",\"wxyz\",\"xyz\",\"yz\",\"z\"]"
+    ],
+    "ExpectedOutput": "[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]"
+  },
+  {
+    "Inputs": [
       "[\"small\",\"larger\",\"largest\",\"tiny\",\"little\",\"biggest\"]",
       "[\"smallest\",\"largestp\",\"tinyabc\",\"littlezyx\",\"biggestuvw\",\"smallxyz\"]"
     ],
     "ExpectedOutput": "[1,2,1,1,1,1]"
+  },
+  {
+    "Inputs": [
+      "[\"algorithm\",\"backpack\",\"calculator\",\"database\",\"encoder\",\"firewall\",\"government\",\"hierarchy\",\"identifier\",\"jungle\",\"kangaroo\",\"lemonade\",\"molecule\",\"narrative\",\"occasion\",\"printer\",\"queue\",\"rabbit\",\"snapshot\",\"treatment\",\"umbrella\",\"vaccinate\",\"wonderful\",\"xylophone\",\"yield\",\"zoo\"]",
+      "[\"acdeinor\",\"bfjkpstu\",\"aghlmopt\",\"cddegkln\",\"egilnoqs\",\"fhiklmpr\",\"ajnpqrsv\",\"bcdghstv\",\"adeikmou\",\"bcfgimnp\"]"
+    ],
+    "ExpectedOutput": "[0,0,0,0,0,0,0,0,0,0]"
+  },
+  {
+    "Inputs": [
+      "[\"quick\",\"brown\",\"fox\",\"jumps\",\"over\",\"lazy\",\"dogs\"]",
+      "[\"quickbz\",\"brownxz\",\"foxgjkl\",\"jumpsxz\",\"overmnp\",\"lazyuvw\",\"dogswyz\"]"
+    ],
+    "ExpectedOutput": "[1,1,1,1,1,1,1]"
+  },
+  {
+    "Inputs": [
+      "[\"aaa\",\"bbb\",\"ccc\",\"ddd\",\"eee\",\"fff\",\"ggg\",\"hhh\",\"iii\",\"jjj\",\"kkk\",\"lll\",\"mmm\",\"nnn\",\"ooo\",\"ppp\",\"qqq\",\"rrr\",\"sss\",\"ttt\",\"uuu\",\"vvv\",\"www\",\"xxx\",\"yyy\",\"zzz\"]",
+      "[\"abcdefgh\",\"ijklmnop\",\"qrstuvwx\",\"yzabcdef\",\"mnopqrst\",\"vwxyzabc\",\"defghijk\",\"lmnopqrs\",\"tuvwxyz\",\"abcdeefg\"]"
+    ],
+    "ExpectedOutput": "[1,1,1,1,1,1,1,1,1,1]"
   },
   {
     "Inputs": [
@@ -92,10 +204,24 @@
   },
   {
     "Inputs": [
+      "[\"alphabet\",\"apricot\",\"banana\",\"character\",\"date\",\"elderberry\",\"fig\",\"grape\",\"honeydew\"]",
+      "[\"abcdefgh\",\"bdegijkm\",\"aehlstu\",\"cfimnpr\",\"dgoqrsv\",\"fhiklmt\",\"ajnoprt\",\"bgpqwxyz\"]"
+    ],
+    "ExpectedOutput": "[0,0,0,0,0,0,0,0]"
+  },
+  {
+    "Inputs": [
       "[\"apple\",\"apricot\",\"banana\",\"berry\",\"blueberry\",\"grape\",\"orange\",\"peach\",\"pear\",\"pineapple\",\"plum\",\"raspberry\",\"strawberry\"]",
       "[\"abcde\",\"fghij\",\"klmno\",\"pqrst\",\"uvwxy\",\"zabcde\",\"efghij\",\"klmnop\",\"qrstuv\",\"vwxyz\",\"abcdefg\",\"hijklmnop\",\"qrstuvwxy\"]"
     ],
     "ExpectedOutput": "[0,0,0,0,0,0,0,0,0,0,0,0,0]"
+  },
+  {
+    "Inputs": [
+      "[\"programming\",\"puzzle\",\"valid\",\"word\",\"condition\",\"satisfied\",\"contain\",\"letter\",\"each\",\"given\",\"example\",\"explained\",\"characters\",\"repeated\",\"wordlist\",\"respect\",\"array\",\"answer\",\"number\",\"words\",\"validity\",\"requirements\",\"constraint\",\"solution\",\"algorithm\",\"datastructure\",\"python\",\"java\",\"cpp\",\"ruby\",\"javascript\"]",
+      "[\"rogrammping\",\"zlepuz\",\"dlivav\",\"drwo\",\"noitcnidio\",\"tdiatseifas\",\"naicton\",\"ttelr\",\"aech\",\"nevig\",\"elpmaxe\",\"dnaiexpleid\",\"srcahracter\",\"tepreprea\",\"ltsidrowd\",\"ectspor\",\"yarra\",\"srnaa\",\"mrubov\",\"noitpircsaj\",\"vaftsiw\",\"ogp\",\"tsur\",\"perl\",\"alcas\",\"niltok\",\"lleksah\",\"tpircsavaj\",\"tekcarr\",\"ual\",\"gnerl\",\"xirele\",\"ailuj\",\"lboc\"]"
+    ],
+    "ExpectedOutput": "[1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0]"
   },
   {
     "Inputs": [
@@ -148,6 +274,13 @@
   },
   {
     "Inputs": [
+      "[\"a\",\"aa\",\"aaa\",\"aaaa\",\"aaaaa\"]",
+      "[\"a\",\"aa\",\"aaa\",\"aaaa\",\"aaaaa\"]"
+    ],
+    "ExpectedOutput": "[5,5,5,5,5]"
+  },
+  {
+    "Inputs": [
       "[\"aaaa\",\"asas\",\"able\",\"ability\",\"actt\",\"actor\",\"access\",\"zzzz\",\"zzzzz\",\"zzzzzz\"]",
       "[\"aboveyz\",\"abrodyz\",\"abslute\",\"absoryz\",\"actresz\",\"gaswxyz\",\"zzzzzzy\",\"zzzzzzz\",\"zzzzzz\",\"zzzzz\"]"
     ],
@@ -159,6 +292,13 @@
       "[\"uniqwxyz\",\"wordpqr\",\"onlyzxcv\",\"oncevbnm\"]"
     ],
     "ExpectedOutput": "[0,0,1,1]"
+  },
+  {
+    "Inputs": [
+      "[\"apple\",\"banana\",\"cherry\",\"date\",\"elderberry\",\"fig\",\"grape\"]",
+      "[\"plea\",\"anab\",\"rehcyr\",\"ated\",\"rielderby\",\"gfi\",\"erap\"]"
+    ],
+    "ExpectedOutput": "[1,1,1,1,1,1,0]"
   },
   {
     "Inputs": [
@@ -183,10 +323,31 @@
   },
   {
     "Inputs": [
+      "[\"python\",\"java\",\"javascript\",\"csharp\",\"ruby\",\"swift\",\"go\",\"kotlin\",\"typescript\",\"scala\"]",
+      "[\"japvoty\",\"pryanst\",\"thcykop\",\"itvslgo\",\"khpscrw\",\"gytrskf\",\"sptiygo\",\"otpsrga\",\"ksvcrtp\",\"dgipyst\"]"
+    ],
+    "ExpectedOutput": "[1,0,0,0,0,0,0,1,0,0]"
+  },
+  {
+    "Inputs": [
       "[\"zebra\",\"elephant\",\"giraffe\",\"hippopotamus\",\"kangaroo\",\"koala\",\"panda\",\"penguin\",\"rhinoceros\",\"sloth\",\"tiger\",\"wombat\"]",
       "[\"zebraele\",\"elephantg\",\"giraffehi\",\"hippopota\",\"kangaroop\",\"koalapd\",\"pandarh\",\"penguinr\",\"rhinocerosl\",\"slothti\",\"tigerwo\",\"wombatze\"]"
     ],
     "ExpectedOutput": "[1,1,1,0,1,1,1,1,1,1,1,1]"
+  },
+  {
+    "Inputs": [
+      "[\"qwertyuiop\",\"asdfghjklz\",\"xcvbnm\",\"python\",\"java\",\"csharp\",\"javascript\",\"html\",\"css\"]",
+      "[\"qwertyui\",\"asdfghjk\",\"zxcvbnmq\",\"pythonj\",\"javabc\",\"csharpx\",\"javascriptz\",\"htmlc\",\"cssd\"]"
+    ],
+    "ExpectedOutput": "[0,0,0,1,1,2,2,1,1]"
+  },
+  {
+    "Inputs": [
+      "[\"a\",\"ab\",\"abc\",\"abcd\",\"abcde\",\"abcdef\",\"abcdefg\",\"abcdefgh\",\"abcdefghi\",\"abcdefghij\",\"abcdefghijk\",\"abcdefghijkl\",\"abcdefghijklm\",\"abcdefghijklmn\"]",
+      "[\"abcdefghijkl\",\"ijklmnopqr\",\"mnopqrstuvwx\",\"nopqrstuvwxy\",\"opqrstuvwxy\",\"pqrstuvwxy\",\"qrstuvwxyzab\",\"rstuvwxy\",\"stuvwxyz\",\"tuvwxyz\",\"uvwxyz\",\"vwxyz\",\"wxyz\",\"xyz\",\"yz\",\"z\"]"
+    ],
+    "ExpectedOutput": "[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]"
   },
   {
     "Inputs": [
@@ -211,10 +372,38 @@
   },
   {
     "Inputs": [
+      "[\"ability\",\"actt\",\"actor\",\"access\",\"apple\",\"pleas\",\"please\",\"zzzz\",\"zzyz\",\"zzx\",\"zzy\",\"zzzzz\"]",
+      "[\"aboveyz\",\"abrodyz\",\"abslute\",\"absoryz\",\"actresz\",\"gaswxyz\",\"zzzzzzz\",\"zzzzzzy\",\"zzzzzzy\",\"zzzzzzx\",\"zzzzzzy\",\"zzzzzzz\"]"
+    ],
+    "ExpectedOutput": "[0,0,0,0,2,0,2,4,4,3,4,2]"
+  },
+  {
+    "Inputs": [
+      "[\"a\",\"aa\",\"aaa\",\"aaaa\",\"ab\",\"abc\",\"abcd\",\"abcde\",\"abcdef\",\"abcdefg\"]",
+      "[\"abcdefg\",\"bagfedc\",\"cagfedb\",\"bcadefg\",\"abcgfed\",\"gfedcba\",\"agfedcb\",\"bagfedc\",\"cagfedb\",\"bcadefg\",\"abcgfed\",\"gfedcba\",\"agfedcb\",\"bagfedc\",\"cagfedb\",\"bcadefg\",\"abcgfed\",\"gfedcba\",\"agfedcb\",\"bagfedc\",\"cagfedb\",\"bcadefg\",\"abcgfed\",\"gfedcba\",\"agfedcb\",\"bagfedc\",\"cagfedb\"]"
+    ],
+    "ExpectedOutput": "[10,6,5,6,10,1,10,6,5,6,10,1,10,6,5,6,10,1,10,6,5,6,10,1,10,6,5]"
+  },
+  {
+    "Inputs": [
       "[\"abcdef\",\"abcdefg\",\"bcdefg\",\"cdefgh\",\"defghi\",\"efghij\",\"fghijk\",\"ghijkl\"]",
       "[\"abcdefgh\",\"bcdefghi\",\"cdefghij\",\"defghijk\",\"efghijkl\",\"fghijklm\",\"ghijklmn\"]"
     ],
     "ExpectedOutput": "[2,1,1,1,1,1,1]"
+  },
+  {
+    "Inputs": [
+      "[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\",\"k\",\"l\",\"m\",\"n\",\"o\",\"p\",\"q\",\"r\",\"s\",\"t\",\"u\",\"v\",\"w\",\"x\",\"y\",\"z\"]",
+      "[\"abcdefg\",\"hijklmn\",\"opqrstu\",\"vwxyzab\",\"cdefghi\",\"jklmnop\",\"qrstuvi\",\"wxyzabc\",\"defghij\",\"klmnopq\",\"rstuvwx\",\"yzabcde\",\"fghijkl\",\"mnopqrs\",\"tuvwxy\",\"xyzabcd\",\"ghijklm\",\"nopqrst\",\"stuvwxy\",\"tuvwxya\",\"uvwxyab\",\"vwxyzabc\",\"wxyzabcd\",\"xyzabcde\"]"
+    ],
+    "ExpectedOutput": "[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]"
+  },
+  {
+    "Inputs": [
+      "[\"xylophone\",\"wonderful\",\"algorithm\",\"backpack\",\"calculator\",\"database\",\"encoder\",\"firewall\",\"government\",\"hierarchy\",\"identifier\",\"jungle\",\"kangaroo\",\"lemonade\",\"molecule\",\"narrative\",\"occasion\",\"printer\",\"queue\",\"rabbit\",\"snapshot\",\"treatment\",\"umbrella\",\"vaccinate\",\"yield\",\"zoo\"]",
+      "[\"zxylophon\",\"wonderfll\",\"algorithm\",\"bacpack\",\"calcutor\",\"datbase\",\"enconder\",\"frwall\",\"govrnment\",\"hierchy\",\"idenfitier\",\"jngl\",\"kngroo\",\"lmndade\",\"mclucule\",\"nrrtive\",\"oacasion\",\"printer\",\"queue\",\"rabbit\",\"snapshot\",\"tratment\",\"umbrlla\",\"vcninate\",\"yeld\",\"zoo\"]"
+    ],
+    "ExpectedOutput": "[1,0,1,1,1,1,1,0,1,0,1,0,0,0,0,0,1,1,1,1,1,1,0,1,0,1]"
   },
   {
     "Inputs": [
@@ -225,10 +414,31 @@
   },
   {
     "Inputs": [
+      "[\"abc\",\"bcd\",\"cde\",\"def\",\"efg\",\"fgh\",\"ghi\",\"hij\",\"ijk\",\"jkl\",\"klm\",\"lmn\",\"mno\",\"nop\",\"opq\",\"pqr\",\"qrs\",\"rst\",\"stu\",\"tuv\",\"uvw\",\"vwx\",\"wxy\",\"xyz\"]",
+      "[\"abcdef\",\"bcdefg\",\"cdefgh\",\"defghi\",\"efghij\",\"fghijk\",\"ghijkl\",\"hijklm\",\"ijklmn\",\"jklmno\",\"klmnop\",\"lmnopq\",\"mnopqr\",\"nopqrs\",\"opqrst\",\"pqrstu\",\"qrstuv\",\"rstuvw\",\"stuvwx\",\"tuvwxy\",\"uvwxy\",\"vwxyz\",\"wxyz\",\"xyz\"]"
+    ],
+    "ExpectedOutput": "[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]"
+  },
+  {
+    "Inputs": [
       "[\"hello\",\"world\",\"python\",\"programming\"]",
       "[\"hellozp\",\"dlrowxy\",\"thonpqr\",\"grammxyz\"]"
     ],
     "ExpectedOutput": "[1,1,0,0]"
+  },
+  {
+    "Inputs": [
+      "[\"aabbcc\",\"abcde\",\"xyz\",\"mnopqr\",\"stuv\",\"wxyz\",\"abcdefgh\",\"ijklmnop\",\"qrstuv\",\"vwxyz\"]",
+      "[\"abcdefgh\",\"hgfedcba\",\"ijklmnop\",\"ponmlkji\",\"qrstuv\",\"vutsrq\",\"wxyz\",\"zyxw\",\"mnopqrs\",\"tuvwxyz\"]"
+    ],
+    "ExpectedOutput": "[3,1,1,1,1,2,1,2,1,0]"
+  },
+  {
+    "Inputs": [
+      "[\"a\",\"aa\",\"aaa\",\"aaaa\",\"aaaaa\",\"aaaaaa\",\"aaaaaaa\"]",
+      "[\"aabcdef\",\"aabbcde\",\"aaccdde\",\"aadddee\",\"aaeefgg\",\"aaffggg\",\"aaggghh\"]"
+    ],
+    "ExpectedOutput": "[7,7,7,7,7,7,7]"
   },
   {
     "Inputs": [

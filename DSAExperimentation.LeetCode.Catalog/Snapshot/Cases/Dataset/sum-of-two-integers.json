@@ -120,6 +120,13 @@
   },
   {
     "Inputs": [
+      "1234",
+      "-5678"
+    ],
+    "ExpectedOutput": "-4444"
+  },
+  {
+    "Inputs": [
       "7",
       "13"
     ],
@@ -159,6 +166,13 @@
       "-999"
     ],
     "ExpectedOutput": "-1999"
+  },
+  {
+    "Inputs": [
+      "-1234",
+      "5678"
+    ],
+    "ExpectedOutput": "4444"
   },
   {
     "Inputs": [
@@ -271,6 +285,13 @@
       "-777"
     ],
     "ExpectedOutput": "-554"
+  },
+  {
+    "Inputs": [
+      "1234",
+      "-1234"
+    ],
+    "ExpectedOutput": "0"
   },
   {
     "Inputs": [
@@ -509,6 +530,13 @@
       "-250"
     ],
     "ExpectedOutput": "250"
+  },
+  {
+    "Inputs": [
+      "1024",
+      "-1024"
+    ],
+    "ExpectedOutput": "0"
   },
   {
     "Inputs": [

@@ -487,6 +487,15 @@
   },
   {
     "Inputs": [
+      "\"longstringwithmultipleoccurrencesofaandb\"",
+      "\"multiple\"",
+      "\"occurrences\"",
+      "30"
+    ],
+    "ExpectedOutput": "[14]"
+  },
+  {
+    "Inputs": [
       "\"overlappingoverlapping\"",
       "\"over\"",
       "\"lap\"",
@@ -853,6 +862,15 @@
       "10"
     ],
     "ExpectedOutput": "[7]"
+  },
+  {
+    "Inputs": [
+      "\"complexstringwithmultipleoccurrences\"",
+      "\"with\"",
+      "\"occurrences\"",
+      "28"
+    ],
+    "ExpectedOutput": "[13]"
   },
   {
     "Inputs": [

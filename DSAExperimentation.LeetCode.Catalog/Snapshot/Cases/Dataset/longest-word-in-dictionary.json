@@ -379,6 +379,12 @@
   },
   {
     "Inputs": [
+      "[\"w\",\"wo\",\"wor\",\"worl\",\"world\",\"worldly\",\"worldlyy\",\"worldlyyy\",\"worldlyyyy\",\"worldlyyyyy\",\"worldlyyyyyy\",\"worldlyyyyyyy\",\"worldlyyyyyyyy\",\"worldlyyyyyyyyy\",\"worldlyyyyyyyyyy\",\"worldlyyyyyyyyyyy\",\"worldlyyyyyyyyyyyy\",\"worldlyyyyyyyyyyyyy\",\"worldlyyyyyyyyyyyyyy\",\"worldlyyyyyyyyyyyyyyy\",\"worldlyyyyyyyyyyyyyyyy\",\"worldlyyyyyyyyyyyyyyyyy\",\"worldlyyyyyyyyyyyyyyyyyy\",\"worldlyyyyyyyyyyyyyyyyyyy\",\"worldlyyyyyyyyyyyyyyyyyyyy\",\"worldlyyyyyyyyyyyyyyyyyyyyy\",\"worldlyyyyyyyyyyyyyyyyyyyyyy\",\"worldlyyyyyyyyyyyyyyyyyyyyyyy\",\"worldlyyyyyyyyyyyyyyyyyyyyyyyy\",\"worldlyyyyyyyyyyyyyyyyyyyyyyyyy\",\"worldlyyyyyyyyyyyyyyyyyyyyyyyyyy\"]"
+    ],
+    "ExpectedOutput": "\"world\""
+  },
+  {
+    "Inputs": [
       "[\"education\",\"educati\",\"educatio\",\"educat\",\"educati\",\"educati\",\"educati\",\"educati\",\"educati\",\"educati\"]"
     ],
     "ExpectedOutput": "\"\""
@@ -658,6 +664,12 @@
       "[\"abcdefghijklmnopqrstuvwxyz\",\"abcdefghijklmnopqrstuvwxy\",\"abcdefghijklmnopqrstuvwx\",\"abcdefghijklmnopqrstuvw\",\"abcdefghijklmnopqrstu\",\"abcdefghijklmnopqrst\",\"abcdefghijklmnopqr\",\"abcdefghijklmnopq\",\"abcdefghijklmnop\",\"abcdefghijklnmopqrstu\",\"abcdefghijklnmopqrst\",\"abcdefghijklnmopqr\",\"abcdefghijklnmopq\",\"abcdefghijklnmop\",\"abcdefghijklnmo\",\"abcdefghijklnm\",\"abcdefghijkln\",\"abcdefghijk\",\"abcdefghij\",\"abcdefghi\",\"abcdefgh\",\"abcdefg\",\"abcdef\",\"abcde\",\"abcd\",\"abc\",\"ab\",\"a\"]"
     ],
     "ExpectedOutput": "\"abcdefghijk\""
+  },
+  {
+    "Inputs": [
+      "[\"one\",\"only\",\"onely\",\"onelys\",\"onelyso\",\"onelysom\",\"onelysome\",\"onelysomeo\",\"onelysomeon\",\"onelysomeone\",\"onelysomeonely\",\"onelysomeonelys\",\"onelysomeonelyso\",\"onelysomeonelysom\",\"onelysomeonelysome\",\"onelysomeonelysomeo\",\"onelysomeonelysomeon\",\"onelysomeonelysomeone\",\"onelysomeonelysomeonely\",\"onelysomeonelysomeonelys\",\"onelysomeonelysomeonelyso\",\"onelysomeonelysomeonelysom\",\"onelysomeonelysomeonelysome\",\"onelysomeonelysomeonelysomeo\",\"onelysomeonelysomeonelysomeon\",\"onelysomeonelysomeonelysomeone\",\"onelysomeonelysomeonelysomeonely\",\"onelysomeonelysomeonelysomeonelys\",\"onelysomeonelysomeonelysomeonelyso\",\"onelysomeonelysomeonelysomeonelysom\",\"onelysomeonelysomeonelysomeonelysome\"]"
+    ],
+    "ExpectedOutput": "\"\""
   },
   {
     "Inputs": [

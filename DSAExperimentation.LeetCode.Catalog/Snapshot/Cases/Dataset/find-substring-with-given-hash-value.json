@@ -1,6 +1,16 @@
 [
   {
     "Inputs": [
+      "\"zxcvbnm\"",
+      "10",
+      "1000000007",
+      "4",
+      "807311072"
+    ],
+    "ExpectedOutput": "\"vbnm\""
+  },
+  {
+    "Inputs": [
       "\"abracadabra\"",
       "5",
       "11",
@@ -8,6 +18,16 @@
       "4"
     ],
     "ExpectedOutput": "\"dab\""
+  },
+  {
+    "Inputs": [
+      "\"zzzzzzzzzz\"",
+      "29",
+      "1000000007",
+      "4",
+      "78608631"
+    ],
+    "ExpectedOutput": "\"zzzz\""
   },
   {
     "Inputs": [
@@ -91,6 +111,16 @@
   },
   {
     "Inputs": [
+      "\"thisisaverylongstringthatweneedtofindasubstringwithagivenhashvalue\"",
+      "5",
+      "1000000009",
+      "12",
+      "543"
+    ],
+    "ExpectedOutput": "\"venhashvalue\""
+  },
+  {
+    "Inputs": [
       "\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"",
       "29",
       "101",
@@ -111,6 +141,56 @@
   },
   {
     "Inputs": [
+      "\"complexityisimportantinbigdatatechnology\"",
+      "19",
+      "1000000009",
+      "8",
+      "543210987"
+    ],
+    "ExpectedOutput": "\"chnology\""
+  },
+  {
+    "Inputs": [
+      "\"zxcvbnmasdfghjklqwertyuiop\"",
+      "29",
+      "1000000007",
+      "6",
+      "563872"
+    ],
+    "ExpectedOutput": "\"tyuiop\""
+  },
+  {
+    "Inputs": [
+      "\"abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz\"",
+      "19",
+      "1000000007",
+      "26",
+      "267973410"
+    ],
+    "ExpectedOutput": "\"abcdefghijklmnopqrstuvwxyz\""
+  },
+  {
+    "Inputs": [
+      "\"aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz\"",
+      "17",
+      "1000000009",
+      "7",
+      "123456789"
+    ],
+    "ExpectedOutput": "\"wxxyyzz\""
+  },
+  {
+    "Inputs": [
+      "\"abababababababababababababababababababababababababab\"",
+      "5",
+      "1000000003",
+      "11",
+      "543210987"
+    ],
+    "ExpectedOutput": "\"bababababab\""
+  },
+  {
+    "Inputs": [
       "\"a\"",
       "7",
       "13",
@@ -118,6 +198,16 @@
       "1"
     ],
     "ExpectedOutput": "\"a\""
+  },
+  {
+    "Inputs": [
+      "\"mississippi\"",
+      "19",
+      "1000000007",
+      "4",
+      "683"
+    ],
+    "ExpectedOutput": "\"ippi\""
   },
   {
     "Inputs": [
@@ -138,6 +228,26 @@
       "28"
     ],
     "ExpectedOutput": "\"abcabcabcabcabc\""
+  },
+  {
+    "Inputs": [
+      "\"lkjihgfedcbazyxwvutsrqponml\"",
+      "41",
+      "1000000009",
+      "14",
+      "102474831"
+    ],
+    "ExpectedOutput": "\"yxwvutsrqponml\""
+  },
+  {
+    "Inputs": [
+      "\"ababababababababababababababababababababababababababababababab\"",
+      "11",
+      "1000000007",
+      "10",
+      "543210987"
+    ],
+    "ExpectedOutput": "\"ababababab\""
   },
   {
     "Inputs": [
@@ -171,6 +281,26 @@
   },
   {
     "Inputs": [
+      "\"mmmmmmmmmabcdefghimnopqrstuvwxyz\"",
+      "37",
+      "1000000007",
+      "8",
+      "987654321"
+    ],
+    "ExpectedOutput": "\"stuvwxyz\""
+  },
+  {
+    "Inputs": [
+      "\"thisisaverylongstringthatweneedtofindthesubstringwiththespecifiedhashvalue\"",
+      "13",
+      "1000000007",
+      "20",
+      "345234657"
+    ],
+    "ExpectedOutput": "\"hespecifiedhashvalue\""
+  },
+  {
+    "Inputs": [
       "\"thisisjustanexampleofalongsstringwithseveralhashvalues\"",
       "3",
       "100",
@@ -181,6 +311,16 @@
   },
   {
     "Inputs": [
+      "\"qponmlkjihgfedcbaabcdefghijklmnopqrstuvwxyz\"",
+      "43",
+      "1000000007",
+      "22",
+      "872889924"
+    ],
+    "ExpectedOutput": "\"efghijklmnopqrstuvwxyz\""
+  },
+  {
+    "Inputs": [
       "\"aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz\"",
       "37",
       "100000007",
@@ -188,6 +328,66 @@
       "876543210"
     ],
     "ExpectedOutput": "\"bbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz\""
+  },
+  {
+    "Inputs": [
+      "\"abcdefghijklmnopqrstuvwxyzyxwvutsrqponmlkjihgfedcba\"",
+      "43",
+      "1000000007",
+      "25",
+      "54321"
+    ],
+    "ExpectedOutput": "\"yxwvutsrqponmlkjihgfedcba\""
+  },
+  {
+    "Inputs": [
+      "\"xylophonepianoxylophonepianoxylophonepianoxyloph\"",
+      "23",
+      "1000000009",
+      "9",
+      "765432109"
+    ],
+    "ExpectedOutput": "\"anoxyloph\""
+  },
+  {
+    "Inputs": [
+      "\"abcdefghijkabcdefghijkabcdefghijk\"",
+      "19",
+      "1000000009",
+      "11",
+      "123456789"
+    ],
+    "ExpectedOutput": "\"abcdefghijk\""
+  },
+  {
+    "Inputs": [
+      "\"mississippiissi\"",
+      "5",
+      "1000000007",
+      "7",
+      "432109876"
+    ],
+    "ExpectedOutput": "\"ppiissi\""
+  },
+  {
+    "Inputs": [
+      "\"bcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbc\"",
+      "17",
+      "1000000007",
+      "12",
+      "617980928"
+    ],
+    "ExpectedOutput": "\"bcbcbcbcbcbc\""
+  },
+  {
+    "Inputs": [
+      "\"aquickbrownfoxjumpsoverthelazydog\"",
+      "37",
+      "1000000007",
+      "15",
+      "756839574"
+    ],
+    "ExpectedOutput": "\"soverthelazydog\""
   },
   {
     "Inputs": [
@@ -228,6 +428,16 @@
       "31"
     ],
     "ExpectedOutput": "\"acaba\""
+  },
+  {
+    "Inputs": [
+      "\"programmingisfun\"",
+      "5",
+      "1000000009",
+      "8",
+      "77777777"
+    ],
+    "ExpectedOutput": "\"ingisfun\""
   },
   {
     "Inputs": [
@@ -281,6 +491,36 @@
   },
   {
     "Inputs": [
+      "\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"",
+      "31",
+      "1000000007",
+      "5",
+      "35852459"
+    ],
+    "ExpectedOutput": "\"zzzzz\""
+  },
+  {
+    "Inputs": [
+      "\"kjfslafjslkafjslkfjslkfjlskjflskjflskfjslkfjslkfjslk\"",
+      "11",
+      "1000000001",
+      "8",
+      "987654321"
+    ],
+    "ExpectedOutput": "\"slkfjslk\""
+  },
+  {
+    "Inputs": [
+      "\"zyxwvutsrqponmlkjihgfedcba\"",
+      "13",
+      "1000000007",
+      "20",
+      "689648594"
+    ],
+    "ExpectedOutput": "\"tsrqponmlkjihgfedcba\""
+  },
+  {
+    "Inputs": [
       "\"abcdefghijklmnopqrstuvwxyzzzzzzzzzzzzzzzzzzzzzzzzzz\"",
       "23",
       "999983",
@@ -288,6 +528,26 @@
       "123456"
     ],
     "ExpectedOutput": "\"zzzzzzzzzzzzzzz\""
+  },
+  {
+    "Inputs": [
+      "\"quickbrownfoxjumpsoverthelazydog\"",
+      "41",
+      "1000000009",
+      "6",
+      "345678"
+    ],
+    "ExpectedOutput": "\"azydog\""
+  },
+  {
+    "Inputs": [
+      "\"thisisaverylongstringthatcontainsmanywordsandcharactersforhashing\"",
+      "41",
+      "1000000009",
+      "18",
+      "897530987"
+    ],
+    "ExpectedOutput": "\"aractersforhashing\""
   },
   {
     "Inputs": [
@@ -301,6 +561,26 @@
   },
   {
     "Inputs": [
+      "\"racecar\"",
+      "17",
+      "1000000009",
+      "3",
+      "113"
+    ],
+    "ExpectedOutput": "\"car\""
+  },
+  {
+    "Inputs": [
+      "\"abcdefghijklmnopqrstuvwxyza\"",
+      "23",
+      "1000000009",
+      "21",
+      "850494334"
+    ],
+    "ExpectedOutput": "\"ghijklmnopqrstuvwxyza\""
+  },
+  {
+    "Inputs": [
       "\"racecarannakayak\"",
       "37",
       "109",
@@ -308,6 +588,26 @@
       "87"
     ],
     "ExpectedOutput": "\"nakayak\""
+  },
+  {
+    "Inputs": [
+      "\"rollinghashingisaveryefficientalgorithm\"",
+      "29",
+      "1000000007",
+      "10",
+      "987654321"
+    ],
+    "ExpectedOutput": "\"talgorithm\""
+  },
+  {
+    "Inputs": [
+      "\"hashfunctionexample\"",
+      "31",
+      "1000000007",
+      "13",
+      "234567890"
+    ],
+    "ExpectedOutput": "\"nctionexample\""
   },
   {
     "Inputs": [
@@ -321,6 +621,16 @@
   },
   {
     "Inputs": [
+      "\"abcdefghijabcdefghijabcdefghijabcdefghijabcdefghij\"",
+      "31",
+      "1000000009",
+      "10",
+      "109876543"
+    ],
+    "ExpectedOutput": "\"abcdefghij\""
+  },
+  {
+    "Inputs": [
       "\"abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz\"",
       "27",
       "10007",
@@ -331,6 +641,76 @@
   },
   {
     "Inputs": [
+      "\"thisproblemisfunandchallengingandfunandchallenging\"",
+      "41",
+      "1000000011",
+      "14",
+      "543210987"
+    ],
+    "ExpectedOutput": "\"andchallenging\""
+  },
+  {
+    "Inputs": [
+      "\"jqwertyuiopasdfghjklzxcvbnmnbvcxzlkjhgfdsapoiuytrewq\"",
+      "17",
+      "1000000009",
+      "15",
+      "765432109"
+    ],
+    "ExpectedOutput": "\"gfdsapoiuytrewq\""
+  },
+  {
+    "Inputs": [
+      "\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"",
+      "1000000007",
+      "1000000009",
+      "10",
+      "999999939"
+    ],
+    "ExpectedOutput": "\"zzzzzzzzzz\""
+  },
+  {
+    "Inputs": [
+      "\"acacacacacacacacacacacacacacacacacacacacacacacacacacac\"",
+      "19",
+      "1000000007",
+      "12",
+      "876543210"
+    ],
+    "ExpectedOutput": "\"acacacacacac\""
+  },
+  {
+    "Inputs": [
+      "\"loremipsumdolorsitametloremipsumdolorsitametlorem\"",
+      "43",
+      "1000000017",
+      "15",
+      "432109876"
+    ],
+    "ExpectedOutput": "\"lorsitametlorem\""
+  },
+  {
+    "Inputs": [
+      "\"mnopqrstuvwxyzaabcdefghijklmnopqr\"",
+      "37",
+      "1000000007",
+      "25",
+      "519164833"
+    ],
+    "ExpectedOutput": "\"uvwxyzaabcdefghijklmnopqr\""
+  },
+  {
+    "Inputs": [
+      "\"thesoundofsilencethesoundofsilencethesoundofsilence\"",
+      "37",
+      "1000000013",
+      "13",
+      "654321098"
+    ],
+    "ExpectedOutput": "\"oundofsilence\""
+  },
+  {
+    "Inputs": [
       "\"ababababababababababababababababababababababababab\"",
       "23",
       "29",
@@ -338,6 +718,16 @@
       "17"
     ],
     "ExpectedOutput": "\"bababab\""
+  },
+  {
+    "Inputs": [
+      "\"xyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzxy\"",
+      "31",
+      "1000000009",
+      "15",
+      "987654321"
+    ],
+    "ExpectedOutput": "\"zzzzzzzzzzzzzxy\""
   },
   {
     "Inputs": [
@@ -381,6 +771,16 @@
   },
   {
     "Inputs": [
+      "\"aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz\"",
+      "7",
+      "1000000009",
+      "15",
+      "324434711"
+    ],
+    "ExpectedOutput": "\"sttuuvvwwxxyyzz\""
+  },
+  {
+    "Inputs": [
       "\"xyzzxyzzxyzzxyzzxyzzxyzzxyzzxyzzxyzzxyzzxyzzxyzzxyzz\"",
       "11",
       "97",
@@ -421,6 +821,16 @@
   },
   {
     "Inputs": [
+      "\"hashingisawesome\"",
+      "37",
+      "1000000007",
+      "7",
+      "88888888"
+    ],
+    "ExpectedOutput": "\"awesome\""
+  },
+  {
+    "Inputs": [
       "\"abcdefghijklmnopqrstuvwxyz\"",
       "23",
       "41",
@@ -428,6 +838,46 @@
       "35"
     ],
     "ExpectedOutput": "\"cdefghi\""
+  },
+  {
+    "Inputs": [
+      "\"thefastbrownfoxjumpedoverthelazydog\"",
+      "43",
+      "1000000007",
+      "5",
+      "234567"
+    ],
+    "ExpectedOutput": "\"zydog\""
+  },
+  {
+    "Inputs": [
+      "\"abcdefghijklmnopqrstuvwxyzyxwvutsrqponmlkjihgfedcba\"",
+      "26",
+      "1000000009",
+      "26",
+      "987654321"
+    ],
+    "ExpectedOutput": "\"zyxwvutsrqponmlkjihgfedcba\""
+  },
+  {
+    "Inputs": [
+      "\"abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz\"",
+      "1000000007",
+      "1000000009",
+      "10",
+      "876543210"
+    ],
+    "ExpectedOutput": "\"qrstuvwxyz\""
+  },
+  {
+    "Inputs": [
+      "\"abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz\"",
+      "31",
+      "1000000007",
+      "26",
+      "680151233"
+    ],
+    "ExpectedOutput": "\"abcdefghijklmnopqrstuvwxyz\""
   },
   {
     "Inputs": [
@@ -441,6 +891,26 @@
   },
   {
     "Inputs": [
+      "\"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"",
+      "5",
+      "1000000009",
+      "10",
+      "740006228"
+    ],
+    "ExpectedOutput": "\"cabcabcabc\""
+  },
+  {
+    "Inputs": [
+      "\"aquickbrownfoxjumpsoverthelazydog\"",
+      "33",
+      "1000000007",
+      "4",
+      "123"
+    ],
+    "ExpectedOutput": "\"ydog\""
+  },
+  {
+    "Inputs": [
       "\"aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz\"",
       "5",
       "1000",
@@ -448,6 +918,16 @@
       "500"
     ],
     "ExpectedOutput": "\"wxxyyzz\""
+  },
+  {
+    "Inputs": [
+      "\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"",
+      "31",
+      "1000000007",
+      "15",
+      "123456789"
+    ],
+    "ExpectedOutput": "\"zzzzzzzzzzzzzzz\""
   },
   {
     "Inputs": [

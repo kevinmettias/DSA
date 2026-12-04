@@ -99,6 +99,13 @@
   },
   {
     "Inputs": [
+      "\"abcdefg\"",
+      "\"\""
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
       "\"a quick brown fox jumps over the lazy dog\"",
       "\"quack\""
     ],
@@ -136,6 +143,13 @@
     "Inputs": [
       "\"abababab\"",
       "\"aba\""
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
+      "\"abcde\"",
+      "\"\""
     ],
     "ExpectedOutput": "0"
   },
@@ -505,6 +519,13 @@
   },
   {
     "Inputs": [
+      "\"\"",
+      "\"\""
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
       "\"findinganoccurrenceinanarray\"",
       "\"anoccurrence\""
     ],
@@ -691,6 +712,20 @@
       "\"aaaaa\""
     ],
     "ExpectedOutput": "39"
+  },
+  {
+    "Inputs": [
+      "\"\"",
+      "\"a\""
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "\"a\"",
+      "\"\""
+    ],
+    "ExpectedOutput": "0"
   },
   {
     "Inputs": [

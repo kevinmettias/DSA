@@ -470,6 +470,13 @@
   },
   {
     "Inputs": [
+      "[\"SamePatternSamePattern\",\"SamePattern\",\"Pattern\",\"Same\",\"\"]",
+      "\"SPSP\""
+    ],
+    "ExpectedOutput": "[true,false,false,false,false]"
+  },
+  {
+    "Inputs": [
       "[\"CamelCasePatternMatching\",\"camelCasePatternMatching\",\"CamelCasePattern\",\"CamelCasePatternMatch\",\"CamelCasePatt\"]",
       "\"CCPM\""
     ],

@@ -120,6 +120,20 @@
   },
   {
     "Inputs": [
+      "[\"abcdef\",\"ghijkl\",\"mnopqr\"]",
+      "\"abcdefghijklmnopqr\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"mississippi\",\"helloworld\"]",
+      "\"mississippiworldhello\""
+    ],
+    "ExpectedOutput": "2"
+  },
+  {
+    "Inputs": [
       "[\"aabb\",\"bbcc\",\"cdda\"]",
       "\"aabbccddaabb\""
     ],
@@ -134,6 +148,20 @@
   },
   {
     "Inputs": [
+      "[\"one\",\"two\",\"three\",\"four\",\"five\"]",
+      "\"onetwothreefourfive\""
+    ],
+    "ExpectedOutput": "5"
+  },
+  {
+    "Inputs": [
+      "[\"mississippi\",\"pennsylvania\"]",
+      "\"mississippipennsylvania\""
+    ],
+    "ExpectedOutput": "2"
+  },
+  {
+    "Inputs": [
       "[\"aaaaa\",\"bbbbb\",\"ccccc\",\"ddddd\",\"eeeee\"]",
       "\"abcdeabcde\""
     ],
@@ -141,10 +169,24 @@
   },
   {
     "Inputs": [
+      "[\"flower\",\"garden\",\"sun\",\"moon\",\"star\"]",
+      "\"flowergardenstar\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
       "[\"aabbcc\",\"abcabc\",\"aabbc\"]",
       "\"abcabcabc\""
     ],
     "ExpectedOutput": "2"
+  },
+  {
+    "Inputs": [
+      "[\"alphabet\",\"soup\",\"letters\",\"words\",\"sticker\",\"pack\"]",
+      "\"alphabetwordsoupstickersoup\""
+    ],
+    "ExpectedOutput": "5"
   },
   {
     "Inputs": [
@@ -197,6 +239,20 @@
   },
   {
     "Inputs": [
+      "[\"programming\",\"is\",\"fun\"]",
+      "\"funisprogramming\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"leetcode\",\"love\",\"coding\"]",
+      "\"lovecodingleetcode\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
       "[\"hello\",\"world\",\"python\"]",
       "\"pythonhello\""
     ],
@@ -218,10 +274,24 @@
   },
   {
     "Inputs": [
+      "[\"hello\",\"world\",\"again\"]",
+      "\"againhelloagainworld\""
+    ],
+    "ExpectedOutput": "4"
+  },
+  {
+    "Inputs": [
       "[\"puzzle\",\"piece\",\"fit\"]",
       "\"fittingpuzzle\""
     ],
     "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "[\"happy\",\"birthday\",\"friend\"]",
+      "\"happybirthdayfriend\""
+    ],
+    "ExpectedOutput": "3"
   },
   {
     "Inputs": [
@@ -232,10 +302,24 @@
   },
   {
     "Inputs": [
+      "[\"hello\",\"world\",\"abc\",\"def\",\"ghi\",\"jkl\"]",
+      "\"helloworldabcdefghijk\""
+    ],
+    "ExpectedOutput": "6"
+  },
+  {
+    "Inputs": [
       "[\"sunshine\",\"rainbow\",\"cloud\"]",
       "\"sunshinecloud\""
     ],
     "ExpectedOutput": "2"
+  },
+  {
+    "Inputs": [
+      "[\"xyz\",\"abc\",\"def\",\"ghi\"]",
+      "\"zyxwvutsrqponmlkjihgfedcba\""
+    ],
+    "ExpectedOutput": "-1"
   },
   {
     "Inputs": [
@@ -267,10 +351,24 @@
   },
   {
     "Inputs": [
+      "[\"orange\",\"juice\",\"smoothie\"]",
+      "\"smoothieorangejuice\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
       "[\"aabb\",\"bbcc\",\"ccdd\"]",
       "\"bbaaccd\""
     ],
     "ExpectedOutput": "2"
+  },
+  {
+    "Inputs": [
+      "[\"quick\",\"brown\",\"fox\",\"jumps\",\"over\",\"lazy\"]",
+      "\"quickbrownfoxjumpsoveralazydog\""
+    ],
+    "ExpectedOutput": "-1"
   },
   {
     "Inputs": [
@@ -290,6 +388,20 @@
     "Inputs": [
       "[\"zebra\",\"lion\",\"tiger\"]",
       "\"tigerlionzebra\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"apple\",\"banana\",\"cherry\"]",
+      "\"bananaapplecherry\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"algorithm\",\"data\",\"structure\"]",
+      "\"algorithmdatastructure\""
     ],
     "ExpectedOutput": "3"
   },
@@ -316,10 +428,24 @@
   },
   {
     "Inputs": [
+      "[\"abcdefg\",\"ghijklm\",\"nopqrstu\",\"vwxyz\"]",
+      "\"abcdefghijklmnopqrstuvwxyz\""
+    ],
+    "ExpectedOutput": "4"
+  },
+  {
+    "Inputs": [
       "[\"aaaa\",\"bbbb\",\"cccc\"]",
       "\"aabbcc\""
     ],
     "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"aabbccddeeff\",\"bbccddeeffgghh\",\"ccddeeffgghhiijj\"]",
+      "\"aabbccddeeffgghhiijj\""
+    ],
+    "ExpectedOutput": "2"
   },
   {
     "Inputs": [
@@ -351,10 +477,52 @@
   },
   {
     "Inputs": [
+      "[\"hello\",\"world\",\"python\"]",
+      "\"pythonworldhello\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"aabbcc\",\"ddeeff\",\"gghhii\",\"jjkkll\",\"mmnnoo\"]",
+      "\"aabbccddeeffgghhiijjkkllmmnnoo\""
+    ],
+    "ExpectedOutput": "5"
+  },
+  {
+    "Inputs": [
       "[\"jump\",\"over\",\"lazy\"]",
       "\"jumplazyover\""
     ],
     "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"abcdef\",\"ghijkl\",\"mnopqr\",\"stuvwx\",\"yzabcd\"]",
+      "\"abcdefghijklmnopqrstuvwxyz\""
+    ],
+    "ExpectedOutput": "5"
+  },
+  {
+    "Inputs": [
+      "[\"abcdefghij\",\"klmnopqrst\",\"uvwxyz\",\"mnopqrstuv\",\"wxyzabcde\"]",
+      "\"zyxwvutsrqponmlkjihgfedcba\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"hello\",\"world\",\"again\"]",
+      "\"helloworldhelloagainworld\""
+    ],
+    "ExpectedOutput": "5"
+  },
+  {
+    "Inputs": [
+      "[\"unique\",\"letters\"]",
+      "\"uniquelettersuniqueletters\""
+    ],
+    "ExpectedOutput": "4"
   },
   {
     "Inputs": [
@@ -369,6 +537,13 @@
       "\"thehatexample\""
     ],
     "ExpectedOutput": "4"
+  },
+  {
+    "Inputs": [
+      "[\"abcdef\",\"ghijkl\",\"mnopqr\",\"stuvwx\",\"yz\"]",
+      "\"abcdefghijklmnopqrstuvwxyz\""
+    ],
+    "ExpectedOutput": "5"
   },
   {
     "Inputs": [
@@ -393,6 +568,13 @@
   },
   {
     "Inputs": [
+      "[\"overlap\",\"partial\",\"coverage\"]",
+      "\"overlappartialcoverage\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
       "[\"aabb\",\"bbcc\",\"ccdd\",\"ddeeff\",\"ffgg\"]",
       "\"aabbccddeeffgg\""
     ],
@@ -411,6 +593,20 @@
       "\"sindgnif\""
     ],
     "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"happy\",\"birthday\",\"party\"]",
+      "\"birthdaypartyparty\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"zzzz\",\"yyyy\",\"xxxx\"]",
+      "\"zyxwvutsrqponmlkjihgfedcba\""
+    ],
+    "ExpectedOutput": "-1"
   },
   {
     "Inputs": [
@@ -435,6 +631,13 @@
   },
   {
     "Inputs": [
+      "[\"python\",\"java\",\"cplus\"]",
+      "\"javapythoncpluspython\""
+    ],
+    "ExpectedOutput": "4"
+  },
+  {
+    "Inputs": [
       "[\"steak\",\"egg\",\"bacon\"]",
       "\"eggnestake\""
     ],
@@ -446,6 +649,27 @@
       "\"xyzyzxzyxzyzx\""
     ],
     "ExpectedOutput": "7"
+  },
+  {
+    "Inputs": [
+      "[\"abcdef\",\"ghijkl\",\"mnopqr\",\"stuvwx\",\"yzabcd\",\"efghij\",\"klmnop\",\"qrstuv\",\"wxzyab\"]",
+      "\"abcdefghijklmnopqrstuvwxyzabc\""
+    ],
+    "ExpectedOutput": "5"
+  },
+  {
+    "Inputs": [
+      "[\"one\",\"two\",\"three\",\"four\",\"five\",\"six\"]",
+      "\"onetwothreefourfivesix\""
+    ],
+    "ExpectedOutput": "6"
+  },
+  {
+    "Inputs": [
+      "[\"one\",\"two\",\"three\"]",
+      "\"onetwothreeonetwothree\""
+    ],
+    "ExpectedOutput": "6"
   },
   {
     "Inputs": [
@@ -463,8 +687,22 @@
   },
   {
     "Inputs": [
+      "[\"red\",\"green\",\"blue\"]",
+      "\"greenbluegreengreen\""
+    ],
+    "ExpectedOutput": "4"
+  },
+  {
+    "Inputs": [
       "[\"up\",\"down\",\"left\",\"right\"]",
       "\"rightleftdownup\""
+    ],
+    "ExpectedOutput": "4"
+  },
+  {
+    "Inputs": [
+      "[\"red\",\"blue\",\"green\",\"yellow\",\"purple\"]",
+      "\"bluegreenyellowpurple\""
     ],
     "ExpectedOutput": "4"
   },
@@ -498,10 +736,31 @@
   },
   {
     "Inputs": [
+      "[\"programming\",\"in\",\"python\"]",
+      "\"grammipnnoingtih\""
+    ],
+    "ExpectedOutput": "4"
+  },
+  {
+    "Inputs": [
       "[\"aabbcc\",\"bbccdd\",\"ccddeeff\",\"ddeeffgg\"]",
       "\"aabbccddeeffgg\""
     ],
     "ExpectedOutput": "2"
+  },
+  {
+    "Inputs": [
+      "[\"apple\",\"banana\",\"cherry\",\"date\"]",
+      "\"abacaxibananacherry\""
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "[\"abcdefgh\",\"ijklmnop\",\"qrstuvwx\",\"yz\"]",
+      "\"abcdefghijklmnopqrstuvwxyz\""
+    ],
+    "ExpectedOutput": "4"
   },
   {
     "Inputs": [
@@ -514,6 +773,13 @@
     "Inputs": [
       "[\"red\",\"blue\",\"green\"]",
       "\"greengreenblue\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"hello\",\"world\",\"python\"]",
+      "\"worldhellopython\""
     ],
     "ExpectedOutput": "3"
   },
@@ -547,6 +813,27 @@
   },
   {
     "Inputs": [
+      "[\"hello\",\"world\",\"foo\",\"bar\",\"baz\"]",
+      "\"helloworldfoobarbaz\""
+    ],
+    "ExpectedOutput": "5"
+  },
+  {
+    "Inputs": [
+      "[\"hello\",\"world\",\"python\",\"programming\"]",
+      "\"helloprogrammingworld\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"repeated\",\"words\",\"here\"]",
+      "\"repeatedwordshere\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
       "[\"happy\",\"new\",\"year\"]",
       "\"happynewyear\""
     ],
@@ -568,10 +855,24 @@
   },
   {
     "Inputs": [
+      "[\"ab\",\"cd\",\"ef\",\"gh\",\"ij\",\"kl\",\"mn\",\"op\",\"qr\",\"st\",\"uv\",\"wx\",\"yz\"]",
+      "\"abcdefghijklmnopqrstuvwxyz\""
+    ],
+    "ExpectedOutput": "13"
+  },
+  {
+    "Inputs": [
       "[\"ab\",\"bc\",\"ca\"]",
       "\"abcabcabc\""
     ],
     "ExpectedOutput": "5"
+  },
+  {
+    "Inputs": [
+      "[\"repeated\",\"words\",\"here\",\"in\",\"this\",\"example\"]",
+      "\"repeatedwordshereinthisexample\""
+    ],
+    "ExpectedOutput": "6"
   },
   {
     "Inputs": [
@@ -586,6 +887,13 @@
       "\"worldwide\""
     ],
     "ExpectedOutput": "2"
+  },
+  {
+    "Inputs": [
+      "[\"abcdefg\",\"hijklmn\",\"opqrstu\",\"vwxyz\"]",
+      "\"abcdefghijklmnopqrstuvwxyz\""
+    ],
+    "ExpectedOutput": "4"
   },
   {
     "Inputs": [
@@ -610,6 +918,27 @@
   },
   {
     "Inputs": [
+      "[\"one\",\"two\",\"three\"]",
+      "\"threethreetwoone\""
+    ],
+    "ExpectedOutput": "4"
+  },
+  {
+    "Inputs": [
+      "[\"xylophone\",\"piano\",\"violin\"]",
+      "\"xylophonepianoviolin\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"aabbcc\",\"bbccdd\",\"ccddaa\"]",
+      "\"aabbccbbccddccddaa\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
       "[\"abcdef\",\"abcde\",\"abcd\"]",
       "\"abcdef\""
     ],
@@ -617,10 +946,38 @@
   },
   {
     "Inputs": [
+      "[\"abcde\",\"fghij\",\"klmno\"]",
+      "\"ejihfckgmldnbaio\""
+    ],
+    "ExpectedOutput": "4"
+  },
+  {
+    "Inputs": [
+      "[\"abcdef\",\"ghijkl\",\"mnopqr\"]",
+      "\"jklmnopqrfgedbica\""
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
       "[\"abc\",\"def\",\"ghi\",\"jkl\"]",
       "\"abcdefghijkln\""
     ],
     "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "[\"abcde\",\"fghij\",\"klmno\",\"pqrst\",\"uvwxy\"]",
+      "\"abcdefghijklmnopqrstuvwxyz\""
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
+      "[\"quick\",\"brown\",\"fox\",\"jumps\",\"over\",\"lazy\",\"dog\"]",
+      "\"quickbrownfoxjumpsoverlazydog\""
+    ],
+    "ExpectedOutput": "7"
   },
   {
     "Inputs": [

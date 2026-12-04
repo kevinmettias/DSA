@@ -4669,9 +4669,11 @@ hand-written problem arms whose composed strategies call the other two —
       `CatalogColumns.IsPromiseKept` asks the question's parsed bounds (cached per question), the
       importer's `OutOfBounds` drop and `DatasetDropReason.OutOfBounds` are gone, and the `dataset`
       re-import kept 15,815 rows across 308 snapshot files (the other reasons unchanged). Harness
-      tests 21/21 and sync tests 131/131 pass; the full Solutions suite that holds every kept row to
-      its question's strategies was stopped by the host for low memory and has not been rerun, so
-      this batch is verified in part and lands only after that suite is green. **P2.8a is not batchable as written:** the `OutOfBounds` drop is removed
+      tests 21/21 and sync tests 131/131 pass, and the catalog-strategy suite passes 2,252/2,252.
+      A full Solutions confirmation run's only failures were three promise tests whose pinned
+      catalog positions the re-import shifted (Ugly Number III, Maximum and Sum of Array, Open the
+      Lock); their lists are updated and they pass. The confirmation rerun itself was stopped by the
+      host for low memory, so the full gate is the lander's. **P2.8a is not batchable as written:** the `OutOfBounds` drop is removed
       for the whole reason at once, so all 301 questions need their promise before a `dataset` run
       imports their rows; the question of one promise per question against one harness-applied
       bounds promise is in "L12 owner queue". **P2.8b cannot proceed with the prescribed typed

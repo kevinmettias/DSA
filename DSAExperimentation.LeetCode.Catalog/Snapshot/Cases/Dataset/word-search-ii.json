@@ -64,6 +64,20 @@
   },
   {
     "Inputs": [
+      "[[\"a\",\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\",\"a\"]]",
+      "[\"a\",\"aa\",\"aaa\",\"aaaa\",\"aaaaa\",\"aaaaaa\",\"aaaaaaaaaaaaaaaaaaaaaaaaa\"]"
+    ],
+    "ExpectedOutput": "[\"a\",\"aa\",\"aaa\",\"aaaa\",\"aaaaa\",\"aaaaaa\",\"aaaaaaaaaaaaaaaaaaaaaaaaa\"]"
+  },
+  {
+    "Inputs": [
+      "[[\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\"]]",
+      "[\"aaaaaaaaaa\",\"aaaaaaaaaab\",\"aaaaaaaaaac\",\"aaaaaaaaaad\"]"
+    ],
+    "ExpectedOutput": "[\"aaaaaaaaaa\"]"
+  },
+  {
+    "Inputs": [
       "[[\"a\",\"b\",\"c\"],[\"a\",\"b\",\"c\"],[\"a\",\"b\",\"c\"]]",
       "[\"abc\",\"bca\",\"cab\",\"cba\",\"bac\",\"acb\",\"aabc\",\"abca\",\"bcab\",\"cbac\"]"
     ],
@@ -106,6 +120,13 @@
   },
   {
     "Inputs": [
+      "[[\"a\",\"b\",\"c\",\"d\"],[\"e\",\"f\",\"g\",\"h\"],[\"i\",\"j\",\"k\",\"l\"],[\"m\",\"n\",\"o\",\"p\"],[\"q\",\"r\",\"s\",\"t\"]]",
+      "[\"abcdefghijlkmnoprst\",\"bcegikmnort\",\"afgknprt\"]"
+    ],
+    "ExpectedOutput": "[]"
+  },
+  {
+    "Inputs": [
       "[[\"c\",\"c\",\"c\",\"c\"],[\"c\",\"c\",\"c\",\"c\"],[\"c\",\"c\",\"c\",\"c\"],[\"c\",\"c\",\"c\",\"c\"]]",
       "[\"cccc\",\"cccccc\",\"cccccccc\"]"
     ],
@@ -131,6 +152,13 @@
       "[\"oath\",\"pea\",\"eat\",\"rain\",\"oathk\",\"vli\",\"hek\",\"tae\",\"rat\",\"iate\",\"tier\",\"neif\",\"heat\"]"
     ],
     "ExpectedOutput": "[\"oath\",\"oathk\",\"tae\",\"eat\"]"
+  },
+  {
+    "Inputs": [
+      "[[\"z\",\"y\",\"x\"],[\"w\",\"v\",\"u\"],[\"t\",\"s\",\"r\"],[\"q\",\"p\",\"o\"],[\"n\",\"m\",\"l\"],[\"k\",\"j\",\"i\"],[\"h\",\"g\",\"f\"],[\"e\",\"d\",\"c\"],[\"b\",\"a\",\"a\"]]",
+      "[\"zyx\",\"wvu\",\"tsr\",\"qpo\",\"nml\",\"kji\",\"hgf\",\"edc\",\"baa\",\"zyxwvutsrqponmlkjihgfedcba\"]"
+    ],
+    "ExpectedOutput": "[\"zyx\",\"wvu\",\"tsr\",\"qpo\",\"nml\",\"kji\",\"hgf\",\"edc\",\"baa\"]"
   },
   {
     "Inputs": [
@@ -232,6 +260,20 @@
   },
   {
     "Inputs": [
+      "[[\"a\",\"b\",\"c\",\"d\"],[\"e\",\"f\",\"g\",\"h\"],[\"i\",\"j\",\"k\",\"l\"],[\"m\",\"n\",\"o\",\"p\"]]",
+      "[\"abcdefgh\",\"ponmlkjihgfedcba\",\"abcd\",\"efgh\",\"ijkl\",\"mnop\",\"mnopijkl\"]"
+    ],
+    "ExpectedOutput": "[\"abcd\",\"efgh\",\"ijkl\",\"mnop\"]"
+  },
+  {
+    "Inputs": [
+      "[[\"a\",\"b\",\"c\",\"d\",\"e\"],[\"f\",\"g\",\"h\",\"i\",\"j\"],[\"k\",\"l\",\"m\",\"n\",\"o\"],[\"p\",\"q\",\"r\",\"s\",\"t\"],[\"u\",\"v\",\"w\",\"x\",\"y\"]]",
+      "[\"abcdefghij\",\"klmnopqrstu\",\"vwxyz\",\"zutrqponmlk\",\"ytxwvusrqponmlkjihgfedcba\"]"
+    ],
+    "ExpectedOutput": "[]"
+  },
+  {
+    "Inputs": [
       "[[\"a\",\"z\",\"a\",\"n\"],[\"e\",\"t\",\"a\",\"e\"],[\"i\",\"h\",\"k\",\"r\"],[\"i\",\"f\",\"l\",\"v\"]]",
       "[\"zath\",\"zeat\",\"kait\",\"lain\"]"
     ],
@@ -243,6 +285,13 @@
       "[\"zzz\",\"zzzz\",\"zzzzz\"]"
     ],
     "ExpectedOutput": "[\"zzz\",\"zzzz\",\"zzzzz\"]"
+  },
+  {
+    "Inputs": [
+      "[[\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\"]]",
+      "[\"aaaaaaaaaaaaa\",\"aaaaaaaab\"]"
+    ],
+    "ExpectedOutput": "[\"aaaaaaaaaaaaa\"]"
   },
   {
     "Inputs": [
@@ -393,6 +442,13 @@
   },
   {
     "Inputs": [
+      "[[\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\"]]",
+      "[\"aaaa\",\"aaa\",\"aa\",\"a\",\"aaaaaaaaaaaaaaaa\"]"
+    ],
+    "ExpectedOutput": "[\"a\",\"aa\",\"aaa\",\"aaaa\",\"aaaaaaaaaaaaaaaa\"]"
+  },
+  {
+    "Inputs": [
       "[[\"a\",\"b\",\"c\"],[\"b\",\"c\",\"d\"],[\"c\",\"d\",\"e\"]]",
       "[\"abc\",\"bcd\",\"cde\",\"abcd\",\"bcde\",\"ab\",\"cd\",\"de\"]"
     ],
@@ -407,6 +463,13 @@
   },
   {
     "Inputs": [
+      "[[\"z\",\"z\",\"z\",\"z\"],[\"z\",\"z\",\"z\",\"z\"],[\"z\",\"z\",\"z\",\"z\"],[\"z\",\"z\",\"z\",\"z\"]]",
+      "[\"zzzzzzzzzz\",\"zzzzzzzzzza\",\"zzzzzzzzzzb\",\"zzzzzzzzzzc\"]"
+    ],
+    "ExpectedOutput": "[\"zzzzzzzzzz\"]"
+  },
+  {
+    "Inputs": [
       "[[\"d\",\"o\",\"g\"],[\"d\",\"o\",\"g\"],[\"d\",\"o\",\"g\"]]",
       "[\"dog\",\"god\",\"dogo\",\"dogod\",\"dogodu\"]"
     ],
@@ -418,6 +481,13 @@
       "[\"pqrs\",\"tuvw\",\"xyzab\",\"pqru\",\"rtxy\",\"styz\",\"uvwz\"]"
     ],
     "ExpectedOutput": "[\"pqrs\",\"tuvw\"]"
+  },
+  {
+    "Inputs": [
+      "[[\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\",\"a\"]]",
+      "[\"aaaaaaaaaaaaa\",\"aaaabaaa\",\"aaaaabaa\"]"
+    ],
+    "ExpectedOutput": "[\"aaaaaaaaaaaaa\"]"
   },
   {
     "Inputs": [

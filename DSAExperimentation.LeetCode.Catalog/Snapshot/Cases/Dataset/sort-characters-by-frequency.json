@@ -55,6 +55,12 @@
   },
   {
     "Inputs": [
+      "\"\""
+    ],
+    "ExpectedOutput": "\"\""
+  },
+  {
+    "Inputs": [
       "\"aAaaaAaaAAaAa\""
     ],
     "ExpectedOutput": "\"aaaaaaaaAAAAA\""

@@ -113,6 +113,14 @@
   },
   {
     "Inputs": [
+      "\"aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz\"",
+      "\"zzabcdefghijklmnopqrstuvwxyzabcd\"",
+      "100000000000000000"
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
       "\"abcdabcdabcdabcd\"",
       "\"dabcdabcdabcdabc\"",
       "10"
@@ -145,6 +153,14 @@
   },
   {
     "Inputs": [
+      "\"cryptography\"",
+      "\"graphycrypto\"",
+      "500000000000000000"
+    ],
+    "ExpectedOutput": "547734217"
+  },
+  {
+    "Inputs": [
       "\"aaaaabbbbb\"",
       "\"bbbbbbaaaa\"",
       "15"
@@ -158,6 +174,14 @@
       "1"
     ],
     "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
+      "\"abcdefabcdef\"",
+      "\"defabcdefabc\"",
+      "123456789123456789"
+    ],
+    "ExpectedOutput": "93349771"
   },
   {
     "Inputs": [
@@ -278,6 +302,30 @@
       "123456789"
     ],
     "ExpectedOutput": "882829284"
+  },
+  {
+    "Inputs": [
+      "\"hellohellohellohellohello\"",
+      "\"ohellohellohellohellohel\"",
+      "987654321987654321"
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
+      "\"mississippi\"",
+      "\"pimississi\"",
+      "999999999999999999"
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
+      "\"abcdabcdabcdabcd\"",
+      "\"cdabcdabcdabcdab\"",
+      "666666666666666666"
+    ],
+    "ExpectedOutput": "518849396"
   },
   {
     "Inputs": [
@@ -449,6 +497,14 @@
   },
   {
     "Inputs": [
+      "\"repeatedrepeated\"",
+      "\"atedrepeatedrepe\"",
+      "200000000000000000"
+    ],
+    "ExpectedOutput": "212764291"
+  },
+  {
+    "Inputs": [
       "\"aaaabbbbccccdddd\"",
       "\"bbbbccccddddaaaa\"",
       "987654321"
@@ -473,11 +529,27 @@
   },
   {
     "Inputs": [
+      "\"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"",
+      "\"cabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcab\"",
+      "500000000000000000"
+    ],
+    "ExpectedOutput": "816699960"
+  },
+  {
+    "Inputs": [
       "\"abcdabcdabcdabcd\"",
       "\"ddddabcdabcdabcdabcd\"",
       "2000000"
     ],
     "ExpectedOutput": "395130602"
+  },
+  {
+    "Inputs": [
+      "\"abababababababababab\"",
+      "\"babababababababababa\"",
+      "999999999999999999"
+    ],
+    "ExpectedOutput": "238518966"
   },
   {
     "Inputs": [
@@ -542,6 +614,14 @@
       "1000000000000000"
     ],
     "ExpectedOutput": "907107378"
+  },
+  {
+    "Inputs": [
+      "\"repeatthisrepeatthis\"",
+      "\"thisrepeatthisrepeat\"",
+      "654321987654321987"
+    ],
+    "ExpectedOutput": "726267327"
   },
   {
     "Inputs": [

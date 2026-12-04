@@ -7,6 +7,12 @@
   },
   {
     "Inputs": [
+      "\"\""
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
       "\"aaaa\""
     ],
     "ExpectedOutput": "2"

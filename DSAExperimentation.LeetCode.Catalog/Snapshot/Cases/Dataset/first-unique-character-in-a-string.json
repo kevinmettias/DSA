@@ -61,6 +61,12 @@
   },
   {
     "Inputs": [
+      "\"\""
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
       "\"repetition\""
     ],
     "ExpectedOutput": "0"

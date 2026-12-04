@@ -71,6 +71,13 @@
   },
   {
     "Inputs": [
+      "\"\"",
+      "\"**\""
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
       "\"mississippi\"",
       "\"mis*is*ip\""
     ],

@@ -355,6 +355,12 @@
   },
   {
     "Inputs": [
+      "1000000001"
+    ],
+    "ExpectedOutput": "534765398"
+  },
+  {
+    "Inputs": [
       "127"
     ],
     "ExpectedOutput": "64"

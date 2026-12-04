@@ -1,6 +1,12 @@
 [
   {
     "Inputs": [
+      "0"
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
       "4095"
     ],
     "ExpectedOutput": "12"

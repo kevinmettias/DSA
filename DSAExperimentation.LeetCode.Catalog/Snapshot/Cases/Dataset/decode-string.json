@@ -235,6 +235,12 @@
   },
   {
     "Inputs": [
+      "\"abc2[def3[ghi]]jkl4[mno5[pqr]]stu\""
+    ],
+    "ExpectedOutput": "\"abcdefghighighidefghighighijklmnopqrpqrpqrpqrpqrmnopqrpqrpqrpqrpqrmnopqrpqrpqrpqrpqrmnopqrpqrpqrpqrpqrstu\""
+  },
+  {
+    "Inputs": [
       "\"2[3[a]2[b3[c]2[d]]]\""
     ],
     "ExpectedOutput": "\"aaabcccddbcccddaaabcccddbcccdd\""
@@ -589,6 +595,12 @@
   },
   {
     "Inputs": [
+      "\"9[8[7[6[5[4[3[2[1[0[a]]]]]]]]]]\""
+    ],
+    "ExpectedOutput": "\"\""
+  },
+  {
+    "Inputs": [
       "\"4[x5[y]]\""
     ],
     "ExpectedOutput": "\"xyyyyyxyyyyyxyyyyyxyyyyy\""
@@ -622,6 +634,12 @@
       "\"1[abc2[def]]\""
     ],
     "ExpectedOutput": "\"abcdefdef\""
+  },
+  {
+    "Inputs": [
+      "\"2[3[4[5[6[7[8[9[0[1[a]]]]]]]]]]\""
+    ],
+    "ExpectedOutput": "\"\""
   },
   {
     "Inputs": [
@@ -703,6 +721,12 @@
   },
   {
     "Inputs": [
+      "\"1[2[3[4[5[6[7[8[9[0[x]]]]]]]]]]\""
+    ],
+    "ExpectedOutput": "\"\""
+  },
+  {
+    "Inputs": [
       "\"1[2[3[4[5[6[x]]]]]]\""
     ],
     "ExpectedOutput": "\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\""
@@ -724,6 +748,12 @@
       "\"3[2[3[4[5[a]]]]]\""
     ],
     "ExpectedOutput": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+  },
+  {
+    "Inputs": [
+      "\"1[xyz]2[uvw]3[2[abc]3[def]]4[ghi]\""
+    ],
+    "ExpectedOutput": "\"xyzuvwuvwabcabcdefdefdefabcabcdefdefdefabcabcdefdefdefghighighighi\""
   },
   {
     "Inputs": [

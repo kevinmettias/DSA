@@ -23,7 +23,6 @@ public sealed partial class DatasetCaseConverterTests
             { "nums = [-1,-2], target = 5", "None", nameof(DatasetDropReason.NoAnswer) },
             { "nums = [3, 1.5], target = 6", "[0, 1]", nameof(DatasetDropReason.NotOfDeclaredType) },
             { "nums = [3, 4], target = 7", "[0, 2147483648]", nameof(DatasetDropReason.AnswerNotOfDeclaredType) },
-            { "nums = [3], target = 6", "[0, 0]", nameof(DatasetDropReason.OutOfBounds) },
             { "nums = [2, 7, 11, 15], target = 9", "[0, 1]", nameof(DatasetDropReason.Duplicate) },
         };
 
@@ -48,6 +47,18 @@ public sealed partial class DatasetCaseConverterTests
         Assert.Equal(
             ("fixture", DatasetDropReason.NamesDiffer, "values = [3,3], target = 6", "[0, 1]"),
             (dropped.TitleSlug, dropped.Reason, dropped.Input, dropped.Output));
+    }
+
+    // The stated bounds are a promise the harness asks, not an importer drop, so a row outside them
+    // is imported and reported by the harness instead of disappearing.
+    [Fact]
+    public void Convert_CaseOutsideAStatedBound_KeepsIt()
+    {
+        var conversion = new DatasetCaseConverter(TwoSum).Convert(
+            [new DatasetCaseDto { Input = "nums = [3], target = 6", Output = "[0, 0]" }]);
+
+        Assert.Single(conversion.Cases);
+        Assert.DoesNotContain(conversion.DroppedCases, dropped => dropped.Reason == DatasetDropReason.NotOfDeclaredType);
     }
 
     [Fact]

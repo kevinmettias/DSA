@@ -1128,6 +1128,13 @@
   },
   {
     "Inputs": [
+      "[\"abab\",\"aba\",\"\"]",
+      "2"
+    ],
+    "ExpectedOutput": "[0,0,3]"
+  },
+  {
+    "Inputs": [
       "[\"test\",\"testing\",\"testcase\",\"testing\",\"testcases\"]",
       "3"
     ],

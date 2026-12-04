@@ -1,6 +1,8 @@
+using System.Collections.Concurrent;
 using System.Reflection;
 using System.Text.Json.Nodes;
 using DSAExperimentation.LeetCode.Catalog;
+using DSAExperimentation.LeetCode.Catalog.Bounds;
 
 namespace DSAExperimentation.LeetCode.Harness;
 
@@ -55,7 +57,24 @@ internal sealed class CatalogColumns(IReadOnlyList<LeetCodeCase> cases, object?[
     {
         var arguments = ArgumentsOf(testCase, parameterTypes);
 
-        return IsTrueOf(question.Promise, PromiseMethod, parameterTypes, arguments);
+        return KeepsDeclaredBounds(question, testCase)
+            && IsTrueOf(question.Promise, PromiseMethod, parameterTypes, arguments);
+    }
+
+    // The question's own statement's bounds are a promise like a declared type's: a dataset case that
+    // breaks one tests an input LeetCode never poses, so the harness asks them everywhere it asks a
+    // promise. Parsed once per question and cached, because every case of every strategy asks.
+    private static readonly ConcurrentDictionary<string, IReadOnlyList<LeetCodeBound>> BoundsByQuestion =
+        new(StringComparer.Ordinal);
+
+    private static bool KeepsDeclaredBounds(LeetCodeQuestionAttribute question, LeetCodeCase testCase)
+    {
+        var catalogQuestion = LeetCodeCatalog.Question(question.TitleSlug);
+        var bounds = BoundsByQuestion.GetOrAdd(
+            question.TitleSlug,
+            _ => LeetCodeBounds.Of(catalogQuestion.Constraints));
+
+        return bounds.All(bound => bound.Check(testCase, catalogQuestion.Signature.Parameters) != LeetCodeBoundCheck.Violated);
     }
 
     // Whether a reach type's IsWithin holds for one case's inputs, read into a strategy's parameter types,
@@ -109,7 +128,7 @@ internal sealed class CatalogColumns(IReadOnlyList<LeetCodeCase> cases, object?[
         var question = QuestionOf(solution);
         var kept = LeetCodeCatalog.Cases(question.TitleSlug)
             .Select(testCase => (Case: testCase, Arguments: ArgumentsOf(testCase, parameterTypes)))
-            .Where(row => IsKept(question, parameterTypes, row.Arguments, statements.ComparisonReach))
+            .Where(row => IsKept(question, row.Case, parameterTypes, row.Arguments, statements.ComparisonReach))
             .Where(row => IsTrueOf(statements.Domain, DomainMethod, parameterTypes, row.Arguments))
             .Where(row => IsTrueOf(statements.Reach, ReachMethod, parameterTypes, row.Arguments))
             .Where(row => strategies.All(strategy => strategy.IsInDomain(row.Case) && strategy.IsWithinReach(row.Case)))
@@ -167,8 +186,10 @@ internal sealed class CatalogColumns(IReadOnlyList<LeetCodeCase> cases, object?[
         return NotationReader.ReadSpread(texts, type);
     }
 
-    private static bool IsKept(LeetCodeQuestionAttribute question, Type[] parameterTypes, object?[] arguments, Type? reach) =>
-        IsTrueOf(question.Promise, PromiseMethod, parameterTypes, arguments)
+    private static bool IsKept(
+        LeetCodeQuestionAttribute question, LeetCodeCase testCase, Type[] parameterTypes, object?[] arguments, Type? reach) =>
+        KeepsDeclaredBounds(question, testCase)
+            && IsTrueOf(question.Promise, PromiseMethod, parameterTypes, arguments)
             && IsTrueOf(reach, ReachMethod, parameterTypes, arguments);
 
     // Whether a statement type's predicate over the strategy's inputs holds for one case: a promise's

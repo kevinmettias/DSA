@@ -204,6 +204,13 @@
   },
   {
     "Inputs": [
+      "\"supercalifragilisticexpialidocious\"",
+      "[\"super\",\"cali\",\"fragilistic\",\"expiali\",\"docious\",\"superfragilisticexpialidocious\"]"
+    ],
+    "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
       "\"banana\"",
       "[\"ba\",\"na\",\"nan\",\"ban\",\"nana\",\"an\"]"
     ],
@@ -481,6 +488,13 @@
       "[\"xy\",\"xyz\",\"zy\",\"zyx\",\"yx\",\"xx\",\"zz\",\"zyxzyx\"]"
     ],
     "ExpectedOutput": "false"
+  },
+  {
+    "Inputs": [
+      "\"supercalifragilisticexpialidocious\"",
+      "[\"super\",\"cali\",\"fragi\",\"listic\",\"expi\",\"ali\",\"docious\",\"supercalifragilisticexpialidoci\"]"
+    ],
+    "ExpectedOutput": "true"
   },
   {
     "Inputs": [

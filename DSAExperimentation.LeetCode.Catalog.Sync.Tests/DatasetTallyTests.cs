@@ -25,11 +25,11 @@ public sealed partial class DatasetTallyTests
             new DatasetConversion([], new Dictionary<DatasetDropReason, int>
             {
                 [DatasetDropReason.Duplicate] = 1,
-                [DatasetDropReason.OutOfBounds] = 5,
+                [DatasetDropReason.NotOfDeclaredType] = 5,
             }, []));
 
         var lines = report.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
-        Assert.Equal(["  dropped 5: OutOfBounds", "  dropped 2: Duplicate"], lines[1..]);
+        Assert.Equal(["  dropped 5: NotOfDeclaredType", "  dropped 2: Duplicate"], lines[1..]);
     }
 
     private static string ReportOf(params DatasetConversion[] conversions)

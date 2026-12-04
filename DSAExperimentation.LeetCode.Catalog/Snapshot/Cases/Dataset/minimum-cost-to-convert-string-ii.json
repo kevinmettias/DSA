@@ -521,6 +521,16 @@
   },
   {
     "Inputs": [
+      "\"abcdefghij\"",
+      "\"ijabcdefgh\"",
+      "[\"abcdefgh\",\"ijkl\"]",
+      "[\"ijkl\",\"abcdefgh\"]",
+      "[2000000,2000000]"
+    ],
+    "ExpectedOutput": "-1"
+  },
+  {
+    "Inputs": [
       "\"abcdef\"",
       "\"fedcba\"",
       "[\"abc\",\"def\"]",

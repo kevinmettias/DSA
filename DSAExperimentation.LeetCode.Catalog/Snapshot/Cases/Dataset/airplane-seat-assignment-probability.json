@@ -73,13 +73,31 @@
   },
   {
     "Inputs": [
+      "250000"
+    ],
+    "ExpectedOutput": "0.5"
+  },
+  {
+    "Inputs": [
       "4"
     ],
     "ExpectedOutput": "0.5"
   },
   {
     "Inputs": [
+      "750000"
+    ],
+    "ExpectedOutput": "0.5"
+  },
+  {
+    "Inputs": [
       "1001"
+    ],
+    "ExpectedOutput": "0.5"
+  },
+  {
+    "Inputs": [
+      "200000"
     ],
     "ExpectedOutput": "0.5"
   },
@@ -127,6 +145,12 @@
   },
   {
     "Inputs": [
+      "500000"
+    ],
+    "ExpectedOutput": "0.5"
+  },
+  {
+    "Inputs": [
       "200"
     ],
     "ExpectedOutput": "0.5"
@@ -134,6 +158,18 @@
   {
     "Inputs": [
       "99998"
+    ],
+    "ExpectedOutput": "0.5"
+  },
+  {
+    "Inputs": [
+      "1000000"
+    ],
+    "ExpectedOutput": "0.5"
+  },
+  {
+    "Inputs": [
+      "100001"
     ],
     "ExpectedOutput": "0.5"
   },

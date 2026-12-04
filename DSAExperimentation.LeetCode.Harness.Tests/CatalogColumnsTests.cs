@@ -23,6 +23,19 @@ public sealed partial class CatalogColumnsTests
             LeetCodeCatalog.Cases(ClimbingStairsSlug).Select(InputTextOf),
             CatalogColumns.For(typeof(ClimbingStairsSolution), typeof(int)).Cases.Select(InputTextOf));
 
+    // The question's own statement's bounds are a promise: Climbing Stairs states 1 <= n <= 45, so a
+    // zero-stair case is outside it even though the question declares no promise type.
+    [Fact]
+    public void IsPromiseKept_ACaseOutsideTheStatementsBounds_IsNotKept()
+    {
+        var question = CatalogColumns.QuestionOf(typeof(ClimbingStairsSolution));
+        var outside = new LeetCodeCase { Inputs = ["0"], ExpectedOutput = "1" };
+        var inside = new LeetCodeCase { Inputs = ["3"], ExpectedOutput = "3" };
+
+        Assert.False(CatalogColumns.IsPromiseKept(question, [typeof(int)], outside));
+        Assert.True(CatalogColumns.IsPromiseKept(question, [typeof(int)], inside));
+    }
+
     // LC 1 promises exactly one pair, and LeetCodeDataset's generated inputs do not always keep it.
     [Fact]
     public void For_SolutionWithAPromise_KeepsOnlyTheCasesThatKeepIt()

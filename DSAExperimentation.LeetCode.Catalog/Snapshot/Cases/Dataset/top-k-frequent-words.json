@@ -141,6 +141,13 @@
   },
   {
     "Inputs": [
+      "[\"coding\",\"programming\",\"hacking\",\"debugging\",\"coding\",\"programming\",\"debugging\",\"hacking\",\"hacking\",\"hacking\"]",
+      "2"
+    ],
+    "ExpectedOutput": "[\"hacking\",\"coding\"]"
+  },
+  {
+    "Inputs": [
       "[\"x\",\"y\",\"z\",\"x\",\"y\",\"x\",\"y\",\"x\",\"y\",\"x\",\"y\",\"x\",\"y\",\"x\",\"y\",\"x\",\"y\",\"x\",\"y\",\"x\",\"y\",\"x\",\"y\",\"x\",\"y\",\"x\",\"y\"]",
       "2"
     ],
@@ -306,6 +313,13 @@
       "3"
     ],
     "ExpectedOutput": "[\"frequency\",\"sentence\",\"a\"]"
+  },
+  {
+    "Inputs": [
+      "[\"ab\",\"abc\",\"abcd\",\"abcde\",\"abcdef\",\"abcdefg\",\"abcdefgh\",\"abcdefghi\",\"abcdefghij\",\"abcdefghijk\"]",
+      "4"
+    ],
+    "ExpectedOutput": "[\"ab\",\"abc\",\"abcd\",\"abcde\"]"
   },
   {
     "Inputs": [

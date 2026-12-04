@@ -22,6 +22,13 @@
   },
   {
     "Inputs": [
+      "\"\"",
+      "\"abc\""
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
       "\"mississippi\"",
       "\"isip\""
     ],
@@ -38,6 +45,13 @@
     "Inputs": [
       "\"abcde\"",
       "\"ae\""
+    ],
+    "ExpectedOutput": "1"
+  },
+  {
+    "Inputs": [
+      "\"abcde\"",
+      "\"\""
     ],
     "ExpectedOutput": "1"
   },
@@ -80,6 +94,13 @@
     "Inputs": [
       "\"abab\"",
       "\"aba\""
+    ],
+    "ExpectedOutput": "1"
+  },
+  {
+    "Inputs": [
+      "\"\"",
+      "\"\""
     ],
     "ExpectedOutput": "1"
   },

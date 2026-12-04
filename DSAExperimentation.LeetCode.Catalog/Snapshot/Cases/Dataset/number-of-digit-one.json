@@ -217,6 +217,12 @@
   },
   {
     "Inputs": [
+      "1101101101"
+    ],
+    "ExpectedOutput": "1082954833"
+  },
+  {
+    "Inputs": [
       "101010101"
     ],
     "ExpectedOutput": "81624329"
@@ -289,6 +295,12 @@
   },
   {
     "Inputs": [
+      "1000000001"
+    ],
+    "ExpectedOutput": "900000003"
+  },
+  {
+    "Inputs": [
       "50001"
     ],
     "ExpectedOutput": "30001"
@@ -298,6 +310,12 @@
       "111111111"
     ],
     "ExpectedOutput": "100000008"
+  },
+  {
+    "Inputs": [
+      "1010101010"
+    ],
+    "ExpectedOutput": "917253346"
   },
   {
     "Inputs": [
@@ -370,6 +388,12 @@
       "199"
     ],
     "ExpectedOutput": "140"
+  },
+  {
+    "Inputs": [
+      "1111111111"
+    ],
+    "ExpectedOutput": "1111111120"
   },
   {
     "Inputs": [

@@ -79,6 +79,12 @@
   },
   {
     "Inputs": [
+      "[\"/1/2/3/4/5/6/7/8/9/10/11/12/13/14/15/16/17/18/19/20/21/22/23/24/25/26/27/28/29/30\",\"/1/2/3/4/5/6/7/8/9/10/11/12/13/14/15/16/17/18/19/20/21/22/23/24/25/26/27/28/29\",\"/1/2/3/4/5/6/7/8/9/10/11/12/13/14/15/16/17/18/19/20/21/22/23/24/25/26/27/28\",\"/1/2/3/4/5/6/7/8/9/10/11/12/13/14/15/16/17/18/19/20/21/22/23/24/25/26/27\",\"/1/2/3/4/5/6/7/8/9/10/11/12/13/14/15/16/17/18/19/20/21/22/23/24/25/26\",\"/1/2/3/4/5/6/7/8/9/10/11/12/13/14/15/16/17/18/19/20/21/22/23/24/25/26/27/28/29/30/31/32/33/34/35/36/37/38/39/40/41/42/43/44/45/46/47/48/49/50\"]"
+    ],
+    "ExpectedOutput": "[\"/1/2/3/4/5/6/7/8/9/10/11/12/13/14/15/16/17/18/19/20/21/22/23/24/25/26\"]"
+  },
+  {
+    "Inputs": [
       "[\"/lib/modules/5.4.0-generic\",\"/lib/modules/5.4.0-generic/kernel\",\"/lib/modules/5.4.0-generic/kernel/net\",\"/lib/modules/5.4.0-generic/kernel/net/core\",\"/lib/modules/5.4.0-generic/kernel/net/ipv4\"]"
     ],
     "ExpectedOutput": "[\"/lib/modules/5.4.0-generic\"]"
@@ -298,6 +304,12 @@
       "[\"/documents/2023/january\",\"/documents/2023/february/reports\",\"/documents/2023/february/presentations\",\"/documents/2023/march\",\"/documents/2023/april/meetings\",\"/documents/2023/april/holidays\"]"
     ],
     "ExpectedOutput": "[\"/documents/2023/april/holidays\",\"/documents/2023/april/meetings\",\"/documents/2023/february/presentations\",\"/documents/2023/february/reports\",\"/documents/2023/january\",\"/documents/2023/march\"]"
+  },
+  {
+    "Inputs": [
+      "[\"/complex/folder/structure/with/deep/nesting/level1/level2/level3/level4/level5/level6/level7/level8/level9/level10/level11/level12/level13/level14/level15/level16/level17/level18/level19/level20\"]"
+    ],
+    "ExpectedOutput": "[\"/complex/folder/structure/with/deep/nesting/level1/level2/level3/level4/level5/level6/level7/level8/level9/level10/level11/level12/level13/level14/level15/level16/level17/level18/level19/level20\"]"
   },
   {
     "Inputs": [

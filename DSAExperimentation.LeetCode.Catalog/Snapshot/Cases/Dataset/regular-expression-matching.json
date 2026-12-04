@@ -113,6 +113,13 @@
   },
   {
     "Inputs": [
+      "\"aaa\"",
+      "\"a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a\""
+    ],
+    "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
       "\"mississippi\"",
       "\"mi*ss*is*si*p*i*\""
     ],
@@ -421,6 +428,13 @@
   },
   {
     "Inputs": [
+      "\"zzzzzzzzzzzz\"",
+      "\"z*z*z*z*z*z*z*z*z*z*z*z*z*z*z*z*z*\""
+    ],
+    "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
       "\"aabbccddeeff\"",
       "\"a*b*c*d*e*f*\""
     ],
@@ -589,6 +603,13 @@
   },
   {
     "Inputs": [
+      "\"xyxyxyxyxyx\"",
+      "\"x.y.x.y.x.y.x.y.x.y.x\""
+    ],
+    "ExpectedOutput": "false"
+  },
+  {
+    "Inputs": [
       "\"a\"",
       "\"a*a*a*a*\""
     ],
@@ -598,6 +619,13 @@
     "Inputs": [
       "\"abababab\"",
       "\"a*b*a*b*a*b*a*b\""
+    ],
+    "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
+      "\"abcdeabcdeabcde\"",
+      "\"abc*de*abc*de*abc*de*f*\""
     ],
     "ExpectedOutput": "true"
   },
@@ -717,6 +745,13 @@
     "Inputs": [
       "\"abc\"",
       "\"a*b*c*\""
+    ],
+    "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
+      "\"abcdeabcdeabcde\"",
+      "\"abc*de*abc*de*abc*de*\""
     ],
     "ExpectedOutput": "true"
   },
@@ -859,6 +894,13 @@
       "\"h.*o w*r*d\""
     ],
     "ExpectedOutput": "false"
+  },
+  {
+    "Inputs": [
+      "\"abcdefgh\"",
+      "\"a.*b.*c.*d.*e.*f.*g.*h\""
+    ],
+    "ExpectedOutput": "true"
   },
   {
     "Inputs": [

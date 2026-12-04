@@ -67,6 +67,12 @@
   },
   {
     "Inputs": [
+      "\"\""
+    ],
+    "ExpectedOutput": "false"
+  },
+  {
+    "Inputs": [
       "\"xyz\""
     ],
     "ExpectedOutput": "false"

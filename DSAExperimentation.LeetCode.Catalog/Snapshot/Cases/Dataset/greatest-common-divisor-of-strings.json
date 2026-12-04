@@ -498,6 +498,13 @@
   },
   {
     "Inputs": [
+      "\"A\"",
+      "\"\""
+    ],
+    "ExpectedOutput": "\"\""
+  },
+  {
+    "Inputs": [
       "\"WOWOWOWOWOWO\"",
       "\"WOWOWO\""
     ],
@@ -565,6 +572,13 @@
       "\"ABCABCABC\""
     ],
     "ExpectedOutput": "\"ABCABCABC\""
+  },
+  {
+    "Inputs": [
+      "\"\"",
+      "\"A\""
+    ],
+    "ExpectedOutput": "\"\""
   },
   {
     "Inputs": [
@@ -1069,6 +1083,13 @@
       "\"PYTHONPYTHON\""
     ],
     "ExpectedOutput": "\"PYTHONPYTHON\""
+  },
+  {
+    "Inputs": [
+      "\"\"",
+      "\"\""
+    ],
+    "ExpectedOutput": "\"\""
   },
   {
     "Inputs": [

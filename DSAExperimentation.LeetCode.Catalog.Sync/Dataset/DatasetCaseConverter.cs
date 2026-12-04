@@ -50,7 +50,6 @@ internal sealed class DatasetCaseConverter
     private static readonly JsonSerializerOptions TextEncoding = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     private readonly LeetCodeSignature _signature;
-    private readonly IReadOnlyList<LeetCodeBound> _bounds;
     private readonly HashSet<string> _seenInputs;
     private readonly string _titleSlug;
     private readonly Dictionary<DatasetDropReason, int> _dropped = [];
@@ -63,7 +62,6 @@ internal sealed class DatasetCaseConverter
     public DatasetCaseConverter(LeetCodeQuestion question)
     {
         _signature = question.Signature;
-        _bounds = LeetCodeBounds.Of(question.Constraints);
         _seenInputs = question.Examples.Select(KeyOf).OfType<string>().ToHashSet(StringComparer.Ordinal);
         _titleSlug = question.TitleSlug;
     }
@@ -231,11 +229,6 @@ internal sealed class DatasetCaseConverter
             return Dropped<bool>(DatasetDropReason.AnswerNotOfDeclaredType);
         }
 
-        if (IsOutOfBounds(testCase))
-        {
-            return Dropped<bool>(DatasetDropReason.OutOfBounds);
-        }
-
         if (KeyOf(testCase) is not { } key || !_seenInputs.Add(key))
         {
             return Dropped<bool>(DatasetDropReason.Duplicate);
@@ -250,9 +243,6 @@ internal sealed class DatasetCaseConverter
     // A question that answers through its input has no answer recorded to check.
     private bool IsAnswerOfDeclaredType(LeetCodeCase testCase)
         => testCase.ExpectedOutput is not { } answer || _signature.ReturnType is not { } returnType || DeclaredType.IsOf(JsonNode.Parse(answer), returnType);
-
-    private bool IsOutOfBounds(LeetCodeCase testCase)
-        =>_bounds.Any(bound => bound.Check(testCase, _signature.Parameters) == LeetCodeBoundCheck.Violated);
 
     // Two cases are the same case when their inputs are the same values, however each source
     // spaced or escaped them; null when an input is not JSON at all, which only an example can be.

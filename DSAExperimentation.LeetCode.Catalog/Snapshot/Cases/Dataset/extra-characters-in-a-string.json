@@ -470,6 +470,13 @@
   },
   {
     "Inputs": [
+      "\"programming\"",
+      "[\"pro\",\"gram\",\"ming\",\"gramming\",\"prog\",\"program\",\"mming\",\"progr\",\"gram\",\"ming\",\"gramm\",\"pro\",\"gram\",\"ming\",\"programming\",\"gram\",\"ming\",\"pro\",\"gram\",\"ming\",\"gramming\",\"pro\",\"gram\",\"ming\",\"gramm\",\"pro\",\"gram\",\"ming\",\"program\",\"ming\",\"pro\",\"gramming\",\"gram\",\"ming\",\"gramm\",\"prog\",\"ming\",\"pro\",\"gramming\",\"pro\",\"gram\",\"ming\",\"gramm\",\"pro\",\"gram\",\"ming\",\"gramming\",\"prog\",\"gram\",\"ming\",\"pro\",\"gramming\"]"
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
       "\"partitioning\"",
       "[\"parti\",\"tion\",\"ion\",\"part\",\"itioning\",\"parti\",\"tion\",\"ing\"]"
     ],

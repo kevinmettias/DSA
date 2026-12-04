@@ -911,6 +911,13 @@
   },
   {
     "Inputs": [
+      "\"ab\"",
+      "\"\""
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
       "\"abc\"",
       "\"cba\""
     ],

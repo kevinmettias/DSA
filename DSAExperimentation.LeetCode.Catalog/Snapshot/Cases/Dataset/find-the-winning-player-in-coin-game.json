@@ -526,6 +526,13 @@
   },
   {
     "Inputs": [
+      "15",
+      "0"
+    ],
+    "ExpectedOutput": "\"Bob\""
+  },
+  {
+    "Inputs": [
       "6",
       "2"
     ],
@@ -663,6 +670,13 @@
       "15"
     ],
     "ExpectedOutput": "\"Alice\""
+  },
+  {
+    "Inputs": [
+      "0",
+      "15"
+    ],
+    "ExpectedOutput": "\"Bob\""
   },
   {
     "Inputs": [

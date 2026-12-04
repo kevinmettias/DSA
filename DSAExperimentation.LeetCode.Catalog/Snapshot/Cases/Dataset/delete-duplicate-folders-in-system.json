@@ -85,6 +85,12 @@
   },
   {
     "Inputs": [
+      "[[\"system\",\"folderA\"],[\"system\",\"folderB\"],[\"system\",\"folderA\",\"subfolderA1\"],[\"system\",\"folderB\",\"subfolderA1\"],[\"system\",\"folderA\",\"subfolderA2\"],[\"system\",\"folderB\",\"subfolderA2\"],[\"system\",\"folderA\",\"subfolderA1\",\"subsubfolderA1\"],[\"system\",\"folderB\",\"subfolderA1\",\"subsubfolderA1\"],[\"system\",\"folderA\",\"subfolderA1\",\"subsubfolderA2\"],[\"system\",\"folderB\",\"subfolderA1\",\"subsubfolderA2\"],[\"system\",\"folderA\",\"subfolderA2\",\"subsubfolderA1\"],[\"system\",\"folderB\",\"subfolderA2\",\"subsubfolderA1\"],[\"system\",\"folderA\",\"subfolderA2\",\"subsubfolderA2\"],[\"system\",\"folderB\",\"subfolderA2\",\"subsubfolderA2\"]]"
+    ],
+    "ExpectedOutput": "[[\"system\"]]"
+  },
+  {
+    "Inputs": [
       "[[\"home\",\"user\",\"docs\"],[\"home\",\"user\",\"photos\"],[\"home\",\"guest\",\"docs\"],[\"home\",\"guest\",\"photos\"],[\"home\",\"user\",\"docs\",\"file1\"],[\"home\",\"guest\",\"docs\",\"file1\"],[\"home\",\"user\",\"photos\",\"image1\"],[\"home\",\"guest\",\"photos\",\"image1\"],[\"home\",\"user\",\"docs\",\"file2\"],[\"home\",\"guest\",\"docs\",\"file2\"]]"
     ],
     "ExpectedOutput": "[[\"home\"]]"
@@ -115,9 +121,21 @@
   },
   {
     "Inputs": [
+      "[[\"app\"],[\"app\",\"module1\"],[\"app\",\"module2\"],[\"app\",\"module1\",\"component1\"],[\"app\",\"module2\",\"component1\"],[\"app\",\"module1\",\"component2\"],[\"app\",\"module2\",\"component2\"],[\"app\",\"module1\",\"component1\",\"subcomponent1\"],[\"app\",\"module2\",\"component1\",\"subcomponent1\"],[\"app\",\"module1\",\"component2\",\"subcomponent1\"],[\"app\",\"module2\",\"component2\",\"subcomponent1\"],[\"app\",\"module1\",\"component1\",\"subcomponent2\"],[\"app\",\"module2\",\"component1\",\"subcomponent2\"],[\"app\",\"module1\",\"component2\",\"subcomponent2\"],[\"app\",\"module2\",\"component2\",\"subcomponent2\"],[\"app\",\"module1\",\"component1\",\"subcomponent2\",\"deep1\"],[\"app\",\"module2\",\"component1\",\"subcomponent2\",\"deep1\"]]"
+    ],
+    "ExpectedOutput": "[[\"app\"]]"
+  },
+  {
+    "Inputs": [
       "[[\"root\",\"a\"],[\"root\",\"b\"],[\"root\",\"a\",\"c\"],[\"root\",\"b\",\"c\"],[\"root\",\"a\",\"d\"],[\"root\",\"b\",\"d\"],[\"root\",\"a\",\"c\",\"e\"],[\"root\",\"b\",\"c\",\"e\"]]"
     ],
     "ExpectedOutput": "[[\"root\"]]"
+  },
+  {
+    "Inputs": [
+      "[[\"root\",\"folder1\"],[\"root\",\"folder2\"],[\"root\",\"folder1\",\"subfolder1\"],[\"root\",\"folder2\",\"subfolder1\"],[\"root\",\"folder1\",\"subfolder1\",\"subsubfolder1\"],[\"root\",\"folder2\",\"subfolder1\",\"subsubfolder1\"],[\"root\",\"unique\",\"folder1\"],[\"root\",\"unique\",\"folder1\",\"subfolder1\"],[\"root\",\"unique\",\"folder1\",\"subfolder1\",\"subsubfolder1\"]]"
+    ],
+    "ExpectedOutput": "[[\"root\",\"unique\"],[\"root\"]]"
   },
   {
     "Inputs": [
@@ -199,6 +217,12 @@
   },
   {
     "Inputs": [
+      "[[\"nested\",\"folder1\"],[\"nested\",\"folder2\"],[\"nested\",\"folder1\",\"subfolder1\"],[\"nested\",\"folder2\",\"subfolder1\"],[\"nested\",\"folder1\",\"subfolder1\",\"subsubfolder1\"],[\"nested\",\"folder2\",\"subfolder1\",\"subsubfolder1\"],[\"nested\",\"folder1\",\"subfolder2\"],[\"nested\",\"folder2\",\"subfolder2\"],[\"nested\",\"folder1\",\"subfolder2\",\"subsubfolder2\"],[\"nested\",\"folder2\",\"subfolder2\",\"subsubfolder2\"],[\"nested\",\"folder1\",\"subfolder2\",\"subsubfolder2\",\"file1\"],[\"nested\",\"folder2\",\"subfolder2\",\"subsubfolder2\",\"file1\"]]"
+    ],
+    "ExpectedOutput": "[[\"nested\"]]"
+  },
+  {
+    "Inputs": [
       "[[\"a\",\"b\",\"c\",\"d\",\"e\"],[\"f\",\"g\",\"h\"],[\"a\",\"b\",\"c\",\"d\",\"f\"],[\"f\",\"g\",\"h\",\"i\"],[\"a\",\"b\",\"c\",\"d\",\"j\"],[\"j\",\"k\"],[\"f\",\"g\",\"h\",\"i\",\"k\"]]"
     ],
     "ExpectedOutput": "[[\"a\",\"b\",\"c\",\"d\",\"e\"],[\"a\",\"b\",\"c\",\"d\",\"f\"],[\"a\",\"b\",\"c\",\"d\",\"j\"],[\"a\",\"b\",\"c\",\"d\"],[\"a\",\"b\",\"c\"],[\"a\",\"b\"],[\"a\"],[\"f\",\"g\",\"h\"],[\"f\",\"g\"],[\"f\"]]"
@@ -247,6 +271,12 @@
   },
   {
     "Inputs": [
+      "[[\"root\",\"folder1\",\"subfolder1\",\"subsubfolder1\"],[\"root\",\"folder2\",\"subfolder2\",\"subsubfolder1\"],[\"root\",\"folder3\",\"subfolder3\"],[\"root\",\"folder1\",\"subfolder1\"],[\"root\",\"folder2\",\"subfolder2\"]]"
+    ],
+    "ExpectedOutput": "[[\"root\",\"folder1\"],[\"root\",\"folder2\"],[\"root\",\"folder3\",\"subfolder3\"],[\"root\",\"folder3\"],[\"root\"]]"
+  },
+  {
+    "Inputs": [
       "[[\"folderA\"],[\"folderB\"],[\"folderA\",\"subA\"],[\"folderB\",\"subA\"],[\"folderA\",\"subA\",\"subsubA\"],[\"folderB\",\"subA\",\"subsubA\"],[\"folderC\"],[\"folderC\",\"subB\"],[\"folderD\"],[\"folderD\",\"subB\",\"subsubB\"],[\"folderE\"],[\"folderE\",\"subB\",\"subsubB\",\"deepB\"]]"
     ],
     "ExpectedOutput": "[[\"folderC\",\"subB\"],[\"folderC\"],[\"folderD\",\"subB\",\"subsubB\"],[\"folderD\",\"subB\"],[\"folderD\"],[\"folderE\",\"subB\",\"subsubB\",\"deepB\"],[\"folderE\",\"subB\",\"subsubB\"],[\"folderE\",\"subB\"],[\"folderE\"]]"
@@ -262,6 +292,12 @@
       "[[\"folder1\",\"subfolder1\",\"deepsub1\"],[\"folder2\",\"subfolder2\",\"deepsub2\"],[\"folder1\",\"subfolder1\",\"deepsub3\"],[\"folder2\",\"subfolder2\",\"deepsub3\"],[\"folder1\",\"subfolder2\"],[\"folder2\",\"subfolder2\"],[\"folder3\",\"subfolder3\"]]"
     ],
     "ExpectedOutput": "[[\"folder1\",\"subfolder1\",\"deepsub1\"],[\"folder1\",\"subfolder1\",\"deepsub3\"],[\"folder1\",\"subfolder1\"],[\"folder1\",\"subfolder2\"],[\"folder1\"],[\"folder2\",\"subfolder2\",\"deepsub2\"],[\"folder2\",\"subfolder2\",\"deepsub3\"],[\"folder2\",\"subfolder2\"],[\"folder2\"],[\"folder3\",\"subfolder3\"],[\"folder3\"]]"
+  },
+  {
+    "Inputs": [
+      "[[\"parent\",\"child1\",\"grandchild1\"],[\"parent\",\"child2\",\"grandchild1\"],[\"parent\",\"child1\",\"grandchild2\"],[\"parent\",\"child2\",\"grandchild2\"],[\"parent\",\"child1\",\"grandchild3\"],[\"parent\",\"child2\",\"grandchild3\"],[\"parent\",\"child1\",\"subchild1\",\"subsubchild1\"],[\"parent\",\"child2\",\"subchild1\",\"subsubchild1\"],[\"parent\",\"child1\",\"subchild2\",\"subsubchild2\"],[\"parent\",\"child2\",\"subchild2\",\"subsubchild2\"]]"
+    ],
+    "ExpectedOutput": "[[\"parent\"]]"
   },
   {
     "Inputs": [
@@ -307,9 +343,21 @@
   },
   {
     "Inputs": [
+      "[[\"root\",\"folder1\",\"subfolder1\"],[\"root\",\"folder2\",\"subfolder1\"],[\"root\",\"folder3\",\"subfolder2\"],[\"root\",\"folder3\",\"subfolder2\",\"deepsubfolder1\"],[\"root\",\"folder4\",\"subfolder2\",\"deepsubfolder1\"],[\"root\",\"folder5\",\"subfolder2\",\"deepsubfolder1\",\"deeper1\"]]"
+    ],
+    "ExpectedOutput": "[[\"root\",\"folder5\",\"subfolder2\",\"deepsubfolder1\",\"deeper1\"],[\"root\",\"folder5\",\"subfolder2\",\"deepsubfolder1\"],[\"root\",\"folder5\",\"subfolder2\"],[\"root\",\"folder5\"],[\"root\"]]"
+  },
+  {
+    "Inputs": [
       "[[\"home\",\"user1\",\"docs\"],[\"home\",\"user2\",\"docs\"],[\"home\",\"user1\",\"music\"],[\"home\",\"user2\",\"music\"],[\"home\",\"user1\",\"docs\",\"report\"],[\"home\",\"user2\",\"docs\",\"report\"],[\"home\",\"user1\",\"music\",\"song1\"],[\"home\",\"user2\",\"music\",\"song2\"],[\"home\",\"user1\",\"docs\",\"report\",\"summary\"],[\"home\",\"user2\",\"docs\",\"report\",\"summary\"],[\"home\",\"user1\",\"docs\",\"report\",\"summary\",\"details\"],[\"home\",\"user2\",\"docs\",\"report\",\"summary\",\"details\"]]"
     ],
     "ExpectedOutput": "[[\"home\",\"user1\",\"music\",\"song1\"],[\"home\",\"user1\",\"music\"],[\"home\",\"user1\"],[\"home\",\"user2\",\"music\",\"song2\"],[\"home\",\"user2\",\"music\"],[\"home\",\"user2\"],[\"home\"]]"
+  },
+  {
+    "Inputs": [
+      "[[\"main\",\"project\",\"src\",\"module1\"],[\"main\",\"project\",\"src\",\"module2\"],[\"main\",\"project\",\"src\",\"module1\",\"submodule1\"],[\"main\",\"project\",\"src\",\"module2\",\"submodule1\"],[\"main\",\"project\",\"src\",\"module1\",\"submodule2\"],[\"main\",\"project\",\"src\",\"module2\",\"submodule2\"],[\"main\",\"project\",\"src\",\"module1\",\"submodule1\",\"subsubmodule1\"],[\"main\",\"project\",\"src\",\"module2\",\"submodule1\",\"subsubmodule1\"],[\"main\",\"unique\",\"project\",\"src\",\"module1\"],[\"main\",\"unique\",\"project\",\"src\",\"module1\",\"submodule1\"],[\"main\",\"unique\",\"project\",\"src\",\"module1\",\"submodule1\",\"subsubmodule1\"]]"
+    ],
+    "ExpectedOutput": "[[\"main\",\"project\",\"src\"],[\"main\",\"project\"],[\"main\",\"unique\",\"project\",\"src\",\"module1\"],[\"main\",\"unique\",\"project\",\"src\"],[\"main\",\"unique\",\"project\"],[\"main\",\"unique\"],[\"main\"]]"
   },
   {
     "Inputs": [

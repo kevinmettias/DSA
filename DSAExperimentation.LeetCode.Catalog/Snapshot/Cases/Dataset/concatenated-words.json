@@ -169,6 +169,12 @@
   },
   {
     "Inputs": [
+      "[\"repetition\",\"reprepetition\",\"prepetition\",\"rep\",\"pre\",\"replication\",\"prepresentation\",\"replicationrepetition\",\"repetitionreplicationrepetition\"]"
+    ],
+    "ExpectedOutput": "[\"reprepetition\",\"replicationrepetition\",\"repetitionreplicationrepetition\"]"
+  },
+  {
+    "Inputs": [
       "[\"prefix\",\"suffix\",\"prefixsuffix\",\"suffixprefix\",\"prefixsuffixprefix\",\"suffixprefixsuffix\",\"prefixsuffixsuffixprefix\",\"prefixprefixsuffix\",\"suffixsuffixprefix\"]"
     ],
     "ExpectedOutput": "[\"prefixsuffix\",\"suffixprefix\",\"prefixsuffixprefix\",\"suffixprefixsuffix\",\"prefixprefixsuffix\",\"suffixsuffixprefix\",\"prefixsuffixsuffixprefix\"]"

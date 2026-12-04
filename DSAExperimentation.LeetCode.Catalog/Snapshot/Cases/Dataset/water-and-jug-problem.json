@@ -169,6 +169,14 @@
   },
   {
     "Inputs": [
+      "666",
+      "777",
+      "1434"
+    ],
+    "ExpectedOutput": "false"
+  },
+  {
+    "Inputs": [
       "23",
       "54",
       "77"
@@ -364,6 +372,14 @@
       "23",
       "37",
       "60"
+    ],
+    "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
+      "727",
+      "1019",
+      "1746"
     ],
     "ExpectedOutput": "true"
   },
@@ -785,6 +801,14 @@
   },
   {
     "Inputs": [
+      "750",
+      "900",
+      "1500"
+    ],
+    "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
       "43",
       "59",
       "102"
@@ -905,6 +929,14 @@
   },
   {
     "Inputs": [
+      "800",
+      "900",
+      "1600"
+    ],
+    "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
       "13",
       "17",
       "20"
@@ -924,6 +956,14 @@
       "37",
       "53",
       "90"
+    ],
+    "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
+      "1000",
+      "1001",
+      "2001"
     ],
     "ExpectedOutput": "true"
   },
@@ -1185,6 +1225,14 @@
   },
   {
     "Inputs": [
+      "1000",
+      "1000",
+      "1500"
+    ],
+    "ExpectedOutput": "false"
+  },
+  {
+    "Inputs": [
       "5",
       "11",
       "2"
@@ -1212,6 +1260,14 @@
       "7",
       "11",
       "8"
+    ],
+    "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
+      "1",
+      "1",
+      "0"
     ],
     "ExpectedOutput": "true"
   },

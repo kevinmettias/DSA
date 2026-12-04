@@ -37,6 +37,12 @@
   },
   {
     "Inputs": [
+      "\"\""
+    ],
+    "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
       "\"{{{{{{}}}}}}\""
     ],
     "ExpectedOutput": "true"

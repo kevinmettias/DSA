@@ -13,6 +13,12 @@
   },
   {
     "Inputs": [
+      "[\"hello\",\"hellohello\",\"hellohellohello\"]"
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
       "[\"z\",\"zaz\",\"zzz\",\"zazaz\"]"
     ],
     "ExpectedOutput": "4"
@@ -26,6 +32,24 @@
   {
     "Inputs": [
       "[\"cat\",\"tac\",\"catcat\",\"tacatc\"]"
+    ],
+    "ExpectedOutput": "1"
+  },
+  {
+    "Inputs": [
+      "[\"prefix\",\"prefixprefix\",\"fixpre\",\"refixpre\"]"
+    ],
+    "ExpectedOutput": "1"
+  },
+  {
+    "Inputs": [
+      "[\"repeat\",\"repeattorepeat\",\"eat\",\"eateateat\"]"
+    ],
+    "ExpectedOutput": "2"
+  },
+  {
+    "Inputs": [
+      "[\"suffix\",\"suffixsuffix\",\"fixsuf\",\"ffixsuf\"]"
     ],
     "ExpectedOutput": "1"
   },
@@ -163,6 +187,12 @@
   },
   {
     "Inputs": [
+      "[\"noon\",\"noonnoon\",\"noonnoonnoon\",\"noonoonoonnoon\",\"noonnoonnoonnoon\"]"
+    ],
+    "ExpectedOutput": "7"
+  },
+  {
+    "Inputs": [
       "[\"aabb\",\"bbaa\",\"aabbcc\",\"ccaabb\",\"aabbccaabb\",\"bbaaabbbaa\",\"ccaabbaacc\"]"
     ],
     "ExpectedOutput": "2"
@@ -178,6 +208,18 @@
       "[\"z\",\"zz\",\"zzz\",\"zzzz\",\"zzzzz\",\"zzzzzz\",\"zzzzzzz\"]"
     ],
     "ExpectedOutput": "21"
+  },
+  {
+    "Inputs": [
+      "[\"aabb\",\"aabbcc\",\"aabbccaabb\",\"aabbccaabbcc\",\"aabbccaabbccaabb\",\"aabbccaabbccaabbcc\"]"
+    ],
+    "ExpectedOutput": "6"
+  },
+  {
+    "Inputs": [
+      "[\"abcde\",\"abcdeabcde\",\"bcdeabcde\",\"cdeabcde\",\"deabcde\",\"eabcde\",\"abcdeabcdeabcde\"]"
+    ],
+    "ExpectedOutput": "3"
   },
   {
     "Inputs": [
@@ -199,6 +241,12 @@
   },
   {
     "Inputs": [
+      "[\"aaaa\",\"aaa\",\"aa\",\"a\",\"abcabcabc\",\"abcabc\",\"abc\",\"ab\",\"a\",\"abcabcabcabc\",\"abcabcabcabcabcabcabc\",\"abcabcabcabcabc\",\"abcabcabcabcabcabcabcabcabc\",\"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\",\"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"]"
+    ],
+    "ExpectedOutput": "33"
+  },
+  {
+    "Inputs": [
       "[\"pqr\",\"pqrpqr\",\"qrpqrpqr\",\"rpqrpqrpqr\",\"pqrpqrpqr\",\"qrpqrpqr\",\"rpqrpqrpqr\",\"pqrpqrpqr\"]"
     ],
     "ExpectedOutput": "8"
@@ -214,6 +262,12 @@
       "[\"abcabc\",\"abc\",\"abcabcabc\",\"abca\",\"abcb\",\"abcab\",\"abcabcab\",\"a\",\"aa\",\"aaa\"]"
     ],
     "ExpectedOutput": "6"
+  },
+  {
+    "Inputs": [
+      "[\"racecar\",\"racecaracecar\",\"car\",\"racecaracecaracecar\"]"
+    ],
+    "ExpectedOutput": "3"
   },
   {
     "Inputs": [
@@ -259,9 +313,57 @@
   },
   {
     "Inputs": [
+      "[\"repeat\",\"peatre\",\"eatrep\",\"atrep\",\"trepeat\",\"peatpeatpeat\"]"
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
+      "[\"xyzzyx\",\"zyxzyxzyx\",\"xyzzyxzyxzyx\",\"zyxzyxzyxzyxzyx\",\"xyzzyxzyxzyxzyxzyx\"]"
+    ],
+    "ExpectedOutput": "1"
+  },
+  {
+    "Inputs": [
+      "[\"abcd\",\"dcba\",\"cdab\",\"abcdabcd\",\"cdabcdcd\",\"dcabcd\",\"abcdabdc\",\"abcdabcdabcd\"]"
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"mnop\",\"mnopm\",\"nopmnop\",\"mnopm\",\"mnopm\",\"mnopmnopm\",\"nopmnopm\",\"mnopmnopm\",\"mnopmnopmnop\",\"mnopmnopmnopm\",\"nopmnopmnopm\"]"
+    ],
+    "ExpectedOutput": "17"
+  },
+  {
+    "Inputs": [
+      "[\"xyz\",\"xyzyx\",\"zyxzyxzyx\",\"zxzyx\",\"xyzxyzxyz\",\"xyzzyxzyxzyx\"]"
+    ],
+    "ExpectedOutput": "1"
+  },
+  {
+    "Inputs": [
+      "[\"hello\",\"hellohello\",\"hell\",\"hellohellohello\",\"lohel\"]"
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"mnop\",\"opmnop\",\"nopmnop\",\"mnopmnop\",\"opmnopmnop\",\"nopmnopnop\",\"mnopmnopmnop\"]"
+    ],
+    "ExpectedOutput": "4"
+  },
+  {
+    "Inputs": [
       "[\"abcabc\",\"abc\",\"bcabc\",\"abcabcabc\",\"abcabca\"]"
     ],
     "ExpectedOutput": "2"
+  },
+  {
+    "Inputs": [
+      "[\"pqr\",\"pqrpqr\",\"pqrpqrpqr\",\"pqrpqrpqrpqr\",\"pqrpqrpqrpqrpqr\",\"pqrpqrpqrpqrpqrpqr\",\"pqrpqrpqrpqrpqrpqrpqr\"]"
+    ],
+    "ExpectedOutput": "21"
   },
   {
     "Inputs": [
@@ -283,9 +385,21 @@
   },
   {
     "Inputs": [
+      "[\"hello\",\"hellohello\",\"hellohellohello\",\"world\",\"worldworld\",\"worldworldworld\"]"
+    ],
+    "ExpectedOutput": "6"
+  },
+  {
+    "Inputs": [
       "[\"aaaa\",\"aa\",\"a\",\"aaaaaa\",\"aaa\"]"
     ],
     "ExpectedOutput": "5"
+  },
+  {
+    "Inputs": [
+      "[\"abcd\",\"abcdabcd\",\"abcdabcdabcd\",\"abcdabcdabcdabcd\",\"abcdabcdabcdabcdabcd\"]"
+    ],
+    "ExpectedOutput": "10"
   },
   {
     "Inputs": [
@@ -325,6 +439,24 @@
   },
   {
     "Inputs": [
+      "[\"abcd\",\"cdabcd\",\"abcdabcd\",\"abcdabcdabcd\",\"dabcdabcd\"]"
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
+      "[\"zzz\",\"zzzz\",\"zzzzz\",\"zzzzzz\",\"zzzzzzz\",\"zzzzzzzz\",\"zzzzzzzzz\",\"zzzzzzzzzz\",\"zzzzzzzzzzz\",\"zzzzzzzzzzzz\",\"zzzzzzzzzzzzz\"]"
+    ],
+    "ExpectedOutput": "55"
+  },
+  {
+    "Inputs": [
+      "[\"aabbcc\",\"aabb\",\"cc\",\"aabbccaabbcc\",\"aabbccaa\",\"bbccaa\"]"
+    ],
+    "ExpectedOutput": "1"
+  },
+  {
+    "Inputs": [
       "[\"ab\",\"abcba\",\"abcabcba\",\"a\",\"aba\",\"abababa\"]"
     ],
     "ExpectedOutput": "3"
@@ -343,9 +475,21 @@
   },
   {
     "Inputs": [
+      "[\"level\",\"levellevel\",\"levellevellevel\",\"llevevllevevllevell\"]"
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
       "[\"xyxy\",\"yxyx\",\"xyxyxy\",\"yxyxyx\",\"xyxyxyxy\",\"yxyxyxyx\",\"xyxyxyxyxy\",\"yxyxyxyxyx\"]"
     ],
     "ExpectedOutput": "12"
+  },
+  {
+    "Inputs": [
+      "[\"ab\",\"aba\",\"abab\",\"ababa\",\"abababa\",\"ababababa\",\"abababababa\",\"ababababababa\",\"abababababababa\",\"ababababababababa\",\"abababababababababa\"]"
+    ],
+    "ExpectedOutput": "37"
   },
   {
     "Inputs": [
@@ -356,6 +500,12 @@
   {
     "Inputs": [
       "[\"aaa\",\"aaaa\",\"aaaaa\",\"aaaaaa\"]"
+    ],
+    "ExpectedOutput": "6"
+  },
+  {
+    "Inputs": [
+      "[\"abc\",\"cab\",\"bac\",\"abcabc\",\"abcabcabc\",\"abcabcabcabc\"]"
     ],
     "ExpectedOutput": "6"
   },
@@ -403,15 +553,39 @@
   },
   {
     "Inputs": [
+      "[\"deified\",\"deifieddeified\",\"deifieddeifieddeified\",\"deifieddeifieddeifieddeified\",\"deifieddeifieddeifieddeifieddeified\"]"
+    ],
+    "ExpectedOutput": "10"
+  },
+  {
+    "Inputs": [
+      "[\"abcdabcd\",\"abcdeabcde\",\"abcdefabcdef\",\"abcd\",\"abcde\",\"abcdef\",\"abc\",\"ab\",\"a\",\"ababab\",\"abcabcabc\"]"
+    ],
+    "ExpectedOutput": "2"
+  },
+  {
+    "Inputs": [
       "[\"xyz\",\"xyzxyz\",\"xyzxyzxyz\",\"xyx\"]"
     ],
     "ExpectedOutput": "3"
   },
   {
     "Inputs": [
+      "[\"pqr\",\"pqrpqr\",\"rpqrpqr\",\"pqrpqrpqr\",\"qpqrpqrpqr\",\"pqrqpqrpqrpqr\",\"pqrpqrpqrpqr\",\"rpqrpqrpqrpqr\",\"pqrpqrpqrpqrpqr\",\"qpqrpqrpqrpqrpqr\"]"
+    ],
+    "ExpectedOutput": "12"
+  },
+  {
+    "Inputs": [
       "[\"abcd\",\"abcdabcd\",\"abcde\",\"abcdeabcde\",\"ab\",\"abab\",\"abc\",\"abcabc\",\"a\",\"aaaa\"]"
     ],
     "ExpectedOutput": "5"
+  },
+  {
+    "Inputs": [
+      "[\"xyz\",\"xyzxyz\",\"xyzxyzxyz\",\"xyzxyzxyzxyz\"]"
+    ],
+    "ExpectedOutput": "6"
   },
   {
     "Inputs": [
@@ -430,6 +604,18 @@
       "[\"x\",\"xx\",\"xxx\",\"xxxx\",\"xxxxx\",\"xxxxxx\",\"xxxxxxx\",\"xxxxxxxx\",\"xxxxxxxxx\",\"xxxxxxxxxx\"]"
     ],
     "ExpectedOutput": "45"
+  },
+  {
+    "Inputs": [
+      "[\"hello\",\"hellohello\",\"hellohellohello\",\"hellohellohellohello\",\"hellohellohellohellohello\"]"
+    ],
+    "ExpectedOutput": "10"
+  },
+  {
+    "Inputs": [
+      "[\"radar\",\"radarradar\",\"radarradarradar\",\"radarradarradarradar\",\"radarradarradarradarradar\"]"
+    ],
+    "ExpectedOutput": "10"
   },
   {
     "Inputs": [
@@ -454,6 +640,18 @@
       "[\"abc\",\"abca\",\"abcabc\",\"cabcabc\"]"
     ],
     "ExpectedOutput": "1"
+  },
+  {
+    "Inputs": [
+      "[\"abcabc\",\"abc\",\"abcabcabcabc\",\"abcabcabc\",\"abcabcabcabcabcabc\"]"
+    ],
+    "ExpectedOutput": "8"
+  },
+  {
+    "Inputs": [
+      "[\"rotor\",\"rotorrotor\",\"rotorrotorrotor\",\"torotorotor\"]"
+    ],
+    "ExpectedOutput": "3"
   },
   {
     "Inputs": [

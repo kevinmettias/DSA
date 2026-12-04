@@ -197,6 +197,13 @@
   },
   {
     "Inputs": [
+      "504",
+      "1008"
+    ],
+    "ExpectedOutput": "24"
+  },
+  {
+    "Inputs": [
       "840",
       "420"
     ],
@@ -281,6 +288,13 @@
   },
   {
     "Inputs": [
+      "840",
+      "1008"
+    ],
+    "ExpectedOutput": "16"
+  },
+  {
+    "Inputs": [
       "432",
       "504"
     ],
@@ -351,6 +365,13 @@
   },
   {
     "Inputs": [
+      "729",
+      "2187"
+    ],
+    "ExpectedOutput": "7"
+  },
+  {
+    "Inputs": [
       "48",
       "180"
     ],
@@ -369,6 +390,13 @@
       "220"
     ],
     "ExpectedOutput": "2"
+  },
+  {
+    "Inputs": [
+      "1024",
+      "512"
+    ],
+    "ExpectedOutput": "10"
   },
   {
     "Inputs": [
@@ -484,10 +512,31 @@
   },
   {
     "Inputs": [
+      "1024",
+      "256"
+    ],
+    "ExpectedOutput": "9"
+  },
+  {
+    "Inputs": [
+      "675",
+      "1025"
+    ],
+    "ExpectedOutput": "3"
+  },
+  {
+    "Inputs": [
       "882",
       "630"
     ],
     "ExpectedOutput": "12"
+  },
+  {
+    "Inputs": [
+      "840",
+      "1050"
+    ],
+    "ExpectedOutput": "16"
   },
   {
     "Inputs": [
@@ -579,6 +628,13 @@
       "256"
     ],
     "ExpectedOutput": "8"
+  },
+  {
+    "Inputs": [
+      "1234",
+      "456"
+    ],
+    "ExpectedOutput": "2"
   },
   {
     "Inputs": [

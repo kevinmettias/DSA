@@ -134,6 +134,13 @@
   },
   {
     "Inputs": [
+      "[\"zzzzzzzzzzzzzzzz\",\"zzzzzzzzzzzzzzz\",\"zzzzzzzzzzzzzz\",\"zzzzzzzzzzzzz\",\"zzzzzzzzzzzz\",\"zzzzzzzzzzz\",\"zzzzzzzzzz\",\"zzzzzzzzz\",\"zzzzzzzz\",\"zzzzzzz\",\"zzzzzz\",\"zzzzz\",\"zzzz\",\"zzz\",\"zz\",\"z\",\"\"]",
+      "[\"zzzzzzzzzzzzzzzz\",\"zzzzzzzzzzzzzzz\",\"zzzzzzzzzzzzzz\",\"zzzzzzzzzzzzz\",\"zzzzzzzzzzzz\",\"zzzzzzzzzzz\",\"zzzzzzzzzz\",\"zzzzzzzzz\",\"zzzzzzzz\",\"zzzzzzz\",\"zzzzzz\",\"zzzzz\",\"zzzz\",\"zzz\",\"zz\",\"z\",\"\",\"abc\",\"def\",\"ghi\",\"jkl\",\"mno\",\"pqr\",\"stu\",\"vwx\",\"yz\"]"
+    ],
+    "ExpectedOutput": "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,16,16,16,16,16,16,16,16,15]"
+  },
+  {
+    "Inputs": [
       "[\"aaaaa\",\"aaabaaa\",\"aaacaaa\",\"aaad\",\"aa\",\"a\",\"aaeaaa\"]",
       "[\"aa\",\"aaa\",\"aaaa\",\"aaaaa\",\"aaab\",\"aaac\",\"aaad\",\"aae\"]"
     ],
@@ -145,6 +152,13 @@
       "[\"ple\",\"le\",\"e\",\"apple\",\"orange\",\"range\",\"nge\",\"ge\"]"
     ],
     "ExpectedOutput": "[2,3,4,0,5,6,8,9]"
+  },
+  {
+    "Inputs": [
+      "[\"abcd\",\"bcd\",\"cd\",\"d\",\"\"]",
+      "[\"abcd\",\"bcd\",\"cd\",\"d\",\"\",\"a\",\"b\",\"c\"]"
+    ],
+    "ExpectedOutput": "[0,1,2,3,4,4,4,4]"
   },
   {
     "Inputs": [
@@ -281,6 +295,13 @@
   },
   {
     "Inputs": [
+      "[\"repeated\",\"repeatedword\",\"repeat\",\"rep\",\"re\",\"r\"]",
+      "[\"repeated\",\"repeatedword\",\"repeat\",\"rep\",\"re\",\"r\",\"ed\",\"at\",\"t\",\"e\",\"\"]"
+    ],
+    "ExpectedOutput": "[0,1,2,3,4,5,0,2,2,4,5]"
+  },
+  {
+    "Inputs": [
       "[\"suffix\",\"fix\",\"suffixfix\",\"suffixsuffix\",\"ffix\",\"fixfix\",\"suffixfixfix\"]",
       "[\"suffix\",\"fix\",\"suffixfix\",\"suffixsuffix\",\"ffix\",\"fixfix\",\"suffixfixfix\",\"ff\",\"ix\",\"x\"]"
     ],
@@ -327,6 +348,13 @@
       "[\"xyz\",\"zyx\",\"yz\",\"zx\",\"xz\",\"yy\"]"
     ],
     "ExpectedOutput": "[0,1,0,1,2,5]"
+  },
+  {
+    "Inputs": [
+      "[\"aaaa\",\"aaa\",\"aa\",\"a\",\"\"]",
+      "[\"aaaa\",\"aaa\",\"aa\",\"a\",\"\",\"b\"]"
+    ],
+    "ExpectedOutput": "[0,1,2,3,4,4]"
   },
   {
     "Inputs": [

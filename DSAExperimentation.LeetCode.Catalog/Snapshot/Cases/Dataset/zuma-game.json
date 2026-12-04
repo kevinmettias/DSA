@@ -1,0 +1,9 @@
+[
+  {
+    "Inputs": [
+      "\"RRYYGG\"",
+      "\"\""
+    ],
+    "ExpectedOutput": "-1"
+  }
+]

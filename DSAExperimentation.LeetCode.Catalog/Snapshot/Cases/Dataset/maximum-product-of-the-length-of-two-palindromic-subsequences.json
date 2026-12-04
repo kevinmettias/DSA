@@ -91,6 +91,12 @@
   },
   {
     "Inputs": [
+      "\"palindromeabcdcba\""
+    ],
+    "ExpectedOutput": "20"
+  },
+  {
+    "Inputs": [
       "\"aaabbbccc\""
     ],
     "ExpectedOutput": "9"
@@ -136,6 +142,12 @@
       "\"xyzyzyzyzyzy\""
     ],
     "ExpectedOutput": "30"
+  },
+  {
+    "Inputs": [
+      "\"racecarlevelmadam\""
+    ],
+    "ExpectedOutput": "45"
   },
   {
     "Inputs": [
@@ -187,6 +199,18 @@
   },
   {
     "Inputs": [
+      "\"noonbedalabamoon\""
+    ],
+    "ExpectedOutput": "35"
+  },
+  {
+    "Inputs": [
+      "\"levelonelevel\""
+    ],
+    "ExpectedOutput": "35"
+  },
+  {
+    "Inputs": [
       "\"abccbaabcba\""
     ],
     "ExpectedOutput": "30"
@@ -205,9 +229,21 @@
   },
   {
     "Inputs": [
+      "\"zzzyzzyyzzyzz\""
+    ],
+    "ExpectedOutput": "42"
+  },
+  {
+    "Inputs": [
       "\"racecarabc\""
     ],
     "ExpectedOutput": "15"
+  },
+  {
+    "Inputs": [
+      "\"noonabbadammadam\""
+    ],
+    "ExpectedOutput": "32"
   },
   {
     "Inputs": [
@@ -223,6 +259,12 @@
   },
   {
     "Inputs": [
+      "\"abcdefghihgfedcba\""
+    ],
+    "ExpectedOutput": "72"
+  },
+  {
+    "Inputs": [
       "\"levelup\""
     ],
     "ExpectedOutput": "6"
@@ -232,6 +274,30 @@
       "\"rotorositor\""
     ],
     "ExpectedOutput": "25"
+  },
+  {
+    "Inputs": [
+      "\"madamracecarmadam\""
+    ],
+    "ExpectedOutput": "72"
+  },
+  {
+    "Inputs": [
+      "\"abcddcbaabcddcba\""
+    ],
+    "ExpectedOutput": "64"
+  },
+  {
+    "Inputs": [
+      "\"abcdefgfedcba\""
+    ],
+    "ExpectedOutput": "42"
+  },
+  {
+    "Inputs": [
+      "\"zyxzyxzyxzyxzyx\""
+    ],
+    "ExpectedOutput": "49"
   },
   {
     "Inputs": [
@@ -253,9 +319,39 @@
   },
   {
     "Inputs": [
+      "\"noonappaloopnoon\""
+    ],
+    "ExpectedOutput": "56"
+  },
+  {
+    "Inputs": [
+      "\"abcabcabcabcabcabc\""
+    ],
+    "ExpectedOutput": "81"
+  },
+  {
+    "Inputs": [
       "\"abcbaabcba\""
     ],
     "ExpectedOutput": "25"
+  },
+  {
+    "Inputs": [
+      "\"aabbbaaaabbbb\""
+    ],
+    "ExpectedOutput": "42"
+  },
+  {
+    "Inputs": [
+      "\"aabbccddeeffgg\""
+    ],
+    "ExpectedOutput": "4"
+  },
+  {
+    "Inputs": [
+      "\"aabbccddeeefff\""
+    ],
+    "ExpectedOutput": "9"
   },
   {
     "Inputs": [
@@ -295,6 +391,12 @@
   },
   {
     "Inputs": [
+      "\"madamatadammadamada\""
+    ],
+    "ExpectedOutput": "81"
+  },
+  {
+    "Inputs": [
       "\"xyzzazxy\""
     ],
     "ExpectedOutput": "15"
@@ -304,6 +406,12 @@
       "\"xyxxyxyxyxyx\""
     ],
     "ExpectedOutput": "35"
+  },
+  {
+    "Inputs": [
+      "\"levelracecarlevel\""
+    ],
+    "ExpectedOutput": "72"
   },
   {
     "Inputs": [
@@ -319,9 +427,21 @@
   },
   {
     "Inputs": [
+      "\"levelracecara\""
+    ],
+    "ExpectedOutput": "35"
+  },
+  {
+    "Inputs": [
       "\"zzzzzyzzzz\""
     ],
     "ExpectedOutput": "25"
+  },
+  {
+    "Inputs": [
+      "\"racecarannakayak\""
+    ],
+    "ExpectedOutput": "40"
   },
   {
     "Inputs": [

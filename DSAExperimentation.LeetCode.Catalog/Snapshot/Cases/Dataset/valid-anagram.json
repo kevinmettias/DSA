@@ -106,6 +106,13 @@
   },
   {
     "Inputs": [
+      "\"\"",
+      "\"\""
+    ],
+    "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
       "\"ababababababababab\"",
       "\"bababababababababa\""
     ],
@@ -222,6 +229,13 @@
       "\"naanaanna\""
     ],
     "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
+      "\"\"",
+      "\"a\""
+    ],
+    "ExpectedOutput": "false"
   },
   {
     "Inputs": [
@@ -598,6 +612,13 @@
     "Inputs": [
       "\"ab\"",
       "\"aabb\""
+    ],
+    "ExpectedOutput": "false"
+  },
+  {
+    "Inputs": [
+      "\"a\"",
+      "\"\""
     ],
     "ExpectedOutput": "false"
   },

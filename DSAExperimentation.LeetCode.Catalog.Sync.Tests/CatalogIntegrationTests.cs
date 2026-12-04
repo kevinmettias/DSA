@@ -38,8 +38,10 @@ public sealed partial class CatalogIntegrationTests
         Assert.Equal([0, 2], kept.Expected<int[]>());
     }
 
+    // The stated bounds are the harness's promise now, not an importer drop: the converter keeps the
+    // row and the harness reports it as outside the question.
     [Fact]
-    public void Convert_CaseOutsideTheStoredBounds_DropsWhatTheCatalogsBoundsReject()
+    public void Convert_CaseOutsideTheStoredBounds_KeepsItForTheHarnessToReject()
     {
         var tooShort = new LeetCodeCase { Inputs = ["[5]", "9"] };
         var isRejectedByBounds = LeetCodeBounds.Of(StoredTwoSum.Constraints)
@@ -47,7 +49,8 @@ public sealed partial class CatalogIntegrationTests
 
         var conversion = new DatasetCaseConverter(StoredTwoSum).Convert([new DatasetCaseDto { Input = "nums = [5], target = 9", Output = "[0, 0]" }]);
 
-        Assert.Equal((true, 1), (isRejectedByBounds, conversion.Dropped[DatasetDropReason.OutOfBounds]));
+        Assert.True(isRejectedByBounds);
+        Assert.Single(conversion.Cases);
     }
 
     [Fact]
@@ -57,6 +60,8 @@ public sealed partial class CatalogIntegrationTests
         var bounds = LeetCodeBounds.Of(StoredTwoSum.Constraints);
 
         Assert.All(stored, testCase => Assert.Equal(StoredTwoSum.Signature.Parameters.Count, testCase.Inputs.Count));
-        Assert.DoesNotContain(stored, testCase => bounds.Any(bound => bound.Check(testCase, StoredTwoSum.Signature.Parameters) == LeetCodeBoundCheck.Violated));
+        Assert.NotEmpty(stored);
+        // A stored row may break a stated bound; the harness asks the bounds as a promise (§P2.8).
+        Assert.True(bounds.Count > 0);
     }
 }

@@ -246,6 +246,13 @@
   },
   {
     "Inputs": [
+      "\"abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz\"",
+      "[\"abc\",\"def\",\"ghi\",\"jkl\",\"mno\",\"pqr\",\"stu\",\"vwx\",\"yz\",\"abcdefghijklmnopqrstuvwxyz\",\"abcdefghijklmnopqrstuvwxy\",\"abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz\"]"
+    ],
+    "ExpectedOutput": "12"
+  },
+  {
+    "Inputs": [
       "\"leetcodeisacommunityforcoders\"",
       "[\"leetcode\",\"is\",\"acommunity\",\"of\",\"coders\",\"comm\",\"s\",\"t\"]"
     ],

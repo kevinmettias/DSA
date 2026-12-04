@@ -115,6 +115,12 @@
   },
   {
     "Inputs": [
+      "[\"xyz\",\"xy\",\"xz\",\"yz\",\"x\",\"y\",\"z\",\"xyza\",\"xyzab\",\"xyzabc\",\"xyzabcd\",\"xyzabcde\",\"xyzabcdef\",\"xyzabcdefg\",\"xyzabcdefgh\",\"xyzabcdefghi\",\"xyzabcdefghij\",\"xyzabcdefghijk\",\"xyzabcdefghijkl\",\"xyzabcdefghijklm\",\"xyzabcdefghijklmn\",\"xyzabcdefghijklmno\",\"xyzabcdefghijklmnop\",\"xyzabcdefghijklmnopq\",\"xyzabcdefghijklmnopqr\",\"xyzabcdefghijklmnopqrst\",\"xyzabcdefghijklmnopqrstu\",\"xyzabcdefghijklmnopqrstuv\",\"xyzabcdefghijklmnopqrstuvw\",\"xyzabcdefghijklmnopqrstuvwxy\",\"xyzabcdefghijklmnopqrstuvwxyz\"]"
+    ],
+    "ExpectedOutput": "[2,25]"
+  },
+  {
+    "Inputs": [
       "[\"ab\",\"ac\",\"ad\",\"bc\",\"bd\",\"cd\",\"abcd\",\"abef\",\"acde\",\"bcde\",\"cdef\",\"defg\",\"efgh\",\"fghi\",\"ghij\",\"hijk\",\"ijkl\",\"jklm\",\"klmn\",\"lmno\",\"mnop\",\"nopq\",\"opqr\",\"pqrs\",\"qrst\",\"rstu\",\"stuv\",\"tuvw\",\"uvwx\",\"vwxy\",\"wxyz\"]"
     ],
     "ExpectedOutput": "[3,24]"
@@ -193,6 +199,12 @@
   },
   {
     "Inputs": [
+      "[\"abcdefghijklmnopqrstuvwxyz\",\"abcdefghijklmnopqrstuvwxyzq\",\"abcdefghijklmnopqrstuvwxyzp\",\"abcdefghijklmnopqrstuvwxyzr\",\"abcdefghijklmnopqrstuvwxyzs\"]"
+    ],
+    "ExpectedOutput": "[1,5]"
+  },
+  {
+    "Inputs": [
       "[\"abcd\",\"abcf\",\"abdf\",\"acdf\",\"bcdf\",\"abcdef\",\"bcdefg\",\"cdefgh\",\"defghi\",\"efghij\",\"fghijk\",\"ghijkl\",\"hijklm\",\"ijklmn\",\"jklmno\",\"klmnop\",\"lmnopq\",\"mnopqr\",\"nopqrs\",\"opqrst\",\"pqrstu\",\"qrstuv\",\"rstuvw\",\"stuvwx\",\"tuvwxy\",\"uvwxy\"]"
     ],
     "ExpectedOutput": "[2,21]"
@@ -208,6 +220,12 @@
       "[\"abcdefghijklmnopqrstuvwxyz\",\"abcdefghijklmnopqrstuvwxy\",\"abcdefghijklmnopqrstuvwx\",\"abcdefghijklmnopqrstuvw\"]"
     ],
     "ExpectedOutput": "[1,4]"
+  },
+  {
+    "Inputs": [
+      "[\"a\",\"aa\",\"aaa\",\"aaaa\",\"aaaaa\",\"aaaaaa\",\"aaaaaaa\",\"aaaaaaaa\",\"aaaaaaaaa\",\"aaaaaaaaaa\",\"aaaaaaaaaaa\",\"aaaaaaaaaaaa\",\"aaaaaaaaaaaaa\",\"aaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"]"
+    ],
+    "ExpectedOutput": "[1,31]"
   },
   {
     "Inputs": [

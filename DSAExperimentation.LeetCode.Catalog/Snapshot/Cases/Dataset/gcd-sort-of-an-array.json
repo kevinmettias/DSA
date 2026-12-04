@@ -25,6 +25,12 @@
   },
   {
     "Inputs": [
+      "[1,2,3,4]"
+    ],
+    "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
       "[18,9,27,3,6]"
     ],
     "ExpectedOutput": "true"
@@ -32,6 +38,12 @@
   {
     "Inputs": [
       "[3,9,6,18,27]"
+    ],
+    "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
+      "[1,2,3,4,5]"
     ],
     "ExpectedOutput": "true"
   },
@@ -811,6 +823,12 @@
   },
   {
     "Inputs": [
+      "[64,32,16,8,4,2,1]"
+    ],
+    "ExpectedOutput": "false"
+  },
+  {
+    "Inputs": [
       "[101,103,107,109,113,127,131,137,139,149]"
     ],
     "ExpectedOutput": "true"
@@ -868,6 +886,12 @@
       "[23,46,69,92,115]"
     ],
     "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
+      "[16,8,4,2,1]"
+    ],
+    "ExpectedOutput": "false"
   },
   {
     "Inputs": [

@@ -109,6 +109,12 @@
   },
   {
     "Inputs": [
+      "\"55\""
+    ],
+    "ExpectedOutput": "true"
+  },
+  {
+    "Inputs": [
       "\"101010\""
     ],
     "ExpectedOutput": "true"

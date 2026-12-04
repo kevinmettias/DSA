@@ -43,6 +43,12 @@
   },
   {
     "Inputs": [
+      "\"\""
+    ],
+    "ExpectedOutput": "0"
+  },
+  {
+    "Inputs": [
       "\"civic\""
     ],
     "ExpectedOutput": "7"
