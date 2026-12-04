@@ -2482,7 +2482,7 @@ Phase 1 closes; phase 2 opens (§21.6), its items already specified.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
-Nineteen passes, in this order, the graph contracts redesigned additively (§21.6 phase 2
+Twenty-one passes, in this order, the graph contracts redesigned additively (§21.6 phase 2
 and the Graphs row of "L12 recorded objectives"): value vertices and context-bearing topologies,
 separate capabilities, explicit invariant assurance, the array-and-index witnesses and consumers
 moved one at a time, beside the contracts of today. P2.1 to P2.7 are specified here in phase 0's
@@ -2496,9 +2496,10 @@ on 2026-12-04 (the children view and the five array-and-index witnesses with the
 the heap derived on the general walk) and its W1 into W1a and W1b on 2026-12-04 (the five
 witnesses, then the heap array's slot view in the shape D16 settles), P2.7's arms into W1a to W1c
 on 2026-12-04 (the library-level consumers, then the predecessor consumers, then the node-per-cell
-solutions) and its W1c into W1d to W1f on 2026-12-04 (the unit-weight grid solutions, the
-cost-bearing ones, then the candidates that stay on the reference node with their reasons), and
-P2.7's move is decided by measurement, so its arms are built in those five arm passes
+solutions), its W1c into W1d to W1f on 2026-12-04 (the unit-weight grid solutions, the
+cost-bearing ones, then the candidates that stay on the reference node with their reasons) and its
+W1a into W1g to W1i on 2026-12-04 (the grid search, then Hamming, then the state graphs), and
+P2.7's move is decided by measurement, so its arms are built in those seven arm passes
 and W2 selects after the phase's measurement pass; between them that pass measures the pending
 items and P2.7's arms. They start only after phase 1's audit is recorded and its findings reconciled
 with them;
@@ -2702,7 +2703,7 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     - change the reference-node witness or its consumer, or move any consumer onto the new path:
       that is P2.7's, decided by measurement;
     - add a benchmark class or run BenchmarkDotNet: the grid witness is timed by the phase's
-      measurement pass through P2.7-W1a's grid-search arm, and no cost is asserted from the design;
+      measurement pass through P2.7-W1g's grid-search arm, and no cost is asserted from the design;
     - box a vertex or a children view, or branch on `typeof(TVertex)` or `IsValueType`;
     - re-open W1's engine retarget, duplicate an engine body, or change a solution, the catalog or
       the harness.
@@ -3435,14 +3436,16 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     phase measurement's.
 
 - **P2.7-W1 The consumer arms — SPECIFIED (2026-12-03; split 2026-12-04 into P2.7-W1a, P2.7-W1b
-  and P2.7-W1c, and its W1c into P2.7-W1d, P2.7-W1e and P2.7-W1f; runs after P2.6).** The item
-  holds five passes of the size this phase has used: the library-level consumers — the grid search,
-  Hamming and the state graphs against their reference-node witnesses (W1a); the three consumers
-  P2.4 recorded as the evidence of need, over `ReversedSuccessors` (W1b); and the solutions that
-  build a node per cell or per state, each its own candidate, in three passes — the unit-weight
-  grid solutions (W1d), the cost-bearing grid solutions (W1e), and the candidates that stay on the
-  reference node with their reasons (W1f). W1a runs after P2.6-W2; W1b and W1d to W1f run after
-  W1a, with whose arms they share the benchmark project and the pending list. Its why is unchanged:
+  and P2.7-W1c, its W1c into P2.7-W1d, P2.7-W1e and P2.7-W1f, and its W1a into P2.7-W1g,
+  P2.7-W1h and P2.7-W1i; runs after P2.6).** The item holds seven passes of the size this phase has
+  used: the library-level consumers in three — the grid search (W1g), Hamming (W1h) and the state
+  graphs (W1i) against their reference-node witnesses; the three consumers P2.4 recorded as the
+  evidence of need, over `ReversedSuccessors` (W1b); and the solutions that build a node per cell
+  or per state, each its own candidate, in three passes — the unit-weight grid solutions (W1d), the
+  cost-bearing grid solutions (W1e), and the candidates that stay on the reference node with their
+  reasons (W1f). W1g to W1i run after P2.6-W2 and may run concurrently, sharing no code with each
+  other; W1b and W1d to W1f run after W1g to W1i, with whose arms they share the benchmark project
+  and the pending list. Its why is unchanged:
   - Why: P2.4 gave the instance, weighted, universe and predecessor capabilities and P2.3 the dense
     identity, but no consumer has moved, because §21.5's rule is that a move follows evidence: a
     consumer moves only where an experiment shows a strict gain, behind the correctness tests it
@@ -3457,54 +3460,134 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     solution count rather than by one pass. The three parts are green on their own: W1a touches no
     solution, W1b adds only the predecessor arms, and W1c adds one arm per solution, each held to
     its consumer's existing tests.
+  - Why the second split: W1a's three candidates are three mechanisms in three folders — a value
+    grid, a value vertex over the Hamming graph and an `IStateSpace`-derived successor with its
+    universe — each with its own structures, algorithms, tests and benchmark arm, so as one pass
+    it is three of this phase's. Each is green on its own and touches no solution: W1g the
+    grid search, W1h Hamming and W1i the state graphs, each held to its own consumers' answers.
 
-- **P2.7-W1a The library-level consumer arms — SPECIFIED (2026-12-04; first of P2.7-W1's three
-  passes; runs after P2.6-W2).**
-  - Why: the grid, Hamming and state graphs are where a value vertex carrying the graph and a dense
-    universe replace a node-per-cell object and a `HashMap`, and each already has its reference-node
-    consumer and correctness tests, so an arm can be added beside it and held to the same answers
-    without moving a shipped path. No measurement happens while an area is still being refactored,
-    so the arm is additive code and the phase's measurement pass times it.
+- **P2.7-W1g The grid-search arm — SPECIFIED (2026-12-04; first of P2.7-W1's seven passes; split
+  out of P2.7-W1a on 2026-12-04; runs after P2.6-W2).**
+  - Why: the grid search is where a value vertex carrying the board and a dense universe replace a
+    `GridNode` per cell and the dictionary of nodes a breadth-first walk keeps, and it already has
+    its reference-node consumer and correctness tests, so an arm can be added beside it and held
+    to the same answers without moving a shipped path. No measurement happens while an area is
+    still being refactored, so the arm is additive code and the phase's measurement pass times it.
   - Change:
-    - For each candidate below, add the new-contract arm beside the existing consumer, unchanged:
-      a strategy or an alternate benchmark arm that shares the consumer's current correctness
-      tests, so the two are held to the same answers. The candidate list:
-      - the grid search: `GridShortestPath` and `BreadthFirstDistances`' grid path over P2.2's
-        `GridCell`/`GridSuccessors` and P2.3's `GridVertices`, against `GridNode`/`GridTopology`;
-      - Hamming: `HammingGraph`, `HammingSearch` and `HammingDistances` over a value vertex carrying
-        the graph (the string or its index), against `HammingNode`;
-      - the state graphs: `StateGraph`, `StateTopology` and their consumers over the state value and
-        an `IStateSpace`-derived successor and dense universe, against `StateNode` and its
-        `HashMap`.
-    - The reference-node witness `GridNode`/`GridTopology` and its consumer are not candidates and
-      do not move in any pass.
-    - Every benchmark class an arm adds or extends is named in "Measurement pending (phase 2)" by
+    - Add the new-contract arm beside `GridShortestPath` and `BreadthFirstDistances`' grid path,
+      unchanged: a strategy or an alternate benchmark arm that runs the same search over P2.2's
+      `GridCell`/`GridSuccessors` and P2.3's `GridVertices`, against `GridNode`/`GridTopology`, and
+      that shares the consumers' current correctness tests (`GridShortestPathTests` and
+      `BreadthFirstDistancesTests`' grid cases) so the two are held to the same answers. The
+      reference-node witness `GridNode`/`GridTopology` and its consumer are not candidates and do
+      not move in any pass.
+    - Every benchmark class the arm adds or extends is named in "Measurement pending (phase 2)" by
       this pass, which changes no shipped consumer's default path.
-  - Territory: `Algorithms/ShortestPaths/**` (`Grids/`, `Hamming/`, the shortest-path algorithms),
-    `Algorithms/Connectivity/**`, `Algorithms/MinimumSpanningTrees/**` where a state-graph consumer
-    calls them, `DataStructures/Graph/Grids/**`, `DataStructures/Graph/Hamming/**`,
-    `DataStructures/Graph/States/**`, `Domain`'s state-space models only where a state-graph arm
-    needs their call shape, the tests of the three candidates,
+  - Territory: `Algorithms/ShortestPaths/Grids/**` and
+    `Algorithms/ShortestPaths/BreadthFirstDistances.cs` (the arm only), `DataStructures/Graph/Grids/**`
+    only where the arm needs the existing value types' call shape, the grid tests,
     `DSAExperimentation.Benchmarks/StrategySwaps/` and the generated problem benchmark classes the
-    arms extend, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row changes, this item.
+    arm extends, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row changes, this item.
   - Done when:
-    - each of the three candidates has its arm, and each arm shares the consumer's current tests
-      and the same answers;
-    - the pending list names every class the arms add or extend;
+    - the arm exists, shares the consumers' current tests and the same answers;
+    - the pending list names every class the arm adds or extends;
     - no shipped consumer's default path changed, and the catalog still holds its 1,105 classes;
     - gate PASS; lint clean.
   - Must not:
     - change a shipped consumer's default path (that is W2), a problem's semantics, a recorded
       output, a strategy, a public type or a test;
     - remove the reference-node witness or move its consumer;
-    - build the predecessor arms (W1b) or a solution's node-per-cell arm (W1d to W1f);
+    - build the Hamming arm (W1h), the state-graph arm (W1i), the predecessor arms (W1b) or a
+      solution's node-per-cell arm (W1d to W1f);
     - run BenchmarkDotNet or claim a cost: the phase's measurement pass alone measures.
-  - Proof: each arm returns what its consumer returned on that consumer's tests before the arm
-    existed; a candidate whose arm cannot share its consumer's test is dropped from the list with
-    the reason recorded in this item.
+  - Proof: the arm returns what `GridShortestPath` and `BreadthFirstDistances` returned on their
+    tests before the arm existed; a candidate whose arm cannot share its consumer's test is dropped
+    with the reason recorded in this item. Make the arm's `Grid` leave one wall passable and the
+    shared answer test must fail.
 
-- **P2.7-W1b The predecessor arms — SPECIFIED (2026-12-04; second of P2.7-W1's three passes; runs
-  after P2.7-W1a).**
+- **P2.7-W1h The Hamming arm — SPECIFIED (2026-12-04; second of P2.7-W1's seven passes; split
+  out of P2.7-W1a on 2026-12-04; runs after P2.6-W2).**
+  - Why: `HammingGraph`, `HammingSearch` and `HammingDistances` are where a value vertex carrying
+    the graph (the string or its index) replaces a `HammingNode` per string, and each already has
+    its reference-node consumer and correctness tests, so an arm can be added beside them and held
+    to the same answers without moving a shipped path. No measurement happens while an area is
+    still being refactored, so the arm is additive code and the phase's measurement pass times it.
+  - Change:
+    - Add the new-contract arm beside `HammingGraph`, `HammingSearch` and `HammingDistances`,
+      unchanged: a value vertex carrying the graph (the string or its index), presented through
+      P2.2's successor contract with a universe over the graph's values, as a strategy or an
+      alternate benchmark arm that shares the consumers' current correctness tests
+      (`HammingGraphTests`, `HammingSearchTests`, `HammingTopologyTests` and
+      `HammingDistancesTests`) so the two are held to the same answers.
+      The reference-node `HammingNode`/`HammingTopology` and its consumer are not candidates and do
+      not move in any pass.
+    - Every benchmark class the arm adds or extends is named in "Measurement pending (phase 2)" by
+      this pass, which changes no shipped consumer's default path.
+  - Territory: `DataStructures/Graph/Hamming/**`, `Algorithms/ShortestPaths/Hamming/**`, the
+    Hamming tests, `DSAExperimentation.Benchmarks/StrategySwaps/` and the generated problem
+    benchmark classes the arm extends, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row
+    changes, this item.
+  - Done when:
+    - the arm exists, shares the consumers' current tests and the same answers;
+    - the pending list names every class the arm adds or extends;
+    - no shipped consumer's default path changed, and the catalog still holds its 1,105 classes;
+    - gate PASS; lint clean.
+  - Must not:
+    - change a shipped consumer's default path (that is W2), a problem's semantics, a recorded
+      output, a strategy, a public type or a test;
+    - remove the reference-node witness or move its consumer;
+    - build the grid arm (W1g), the state-graph arm (W1i), the predecessor arms (W1b) or a
+      solution's node-per-cell arm (W1d to W1f);
+    - run BenchmarkDotNet or claim a cost: the phase's measurement pass alone measures.
+  - Proof: the arm returns what `HammingSearch` and `HammingDistances` returned on their tests
+    before the arm existed; a candidate whose arm cannot share its consumer's test is dropped with
+    the reason recorded in this item. Make the arm's successor value drop one graph edge and the
+    shared answer test must fail.
+
+- **P2.7-W1i The state-graph arm — SPECIFIED (2026-12-04; third of P2.7-W1's seven passes; split
+  out of P2.7-W1a on 2026-12-04; runs after P2.6-W2).**
+  - Why: `StateGraph<TState>.Build` makes a `StateNode` per kept state and joins them through a
+    `HashMap`, and `StateTopology` exposes a node's successor list; an `IStateSpace`-derived
+    successor and a dense universe over the state value present the same relation with no node per
+    state and no hash lookup per step, and the state graphs already have their reference-node
+    consumer and correctness tests, so an arm can be added beside them and held to the same answers
+    without moving a shipped path. No measurement happens while an area is still being refactored,
+    so the arm is additive code and the phase's measurement pass times it.
+  - Change:
+    - Add the new-contract arm beside `StateGraph`, `StateTopology` and their consumers,
+      unchanged: an `IStateSpace`-derived successor and dense universe over the state value, as a
+      strategy or an alternate benchmark arm that shares the consumers' current correctness tests
+      (`StateGraphTests`, `StateTopologyTests` and the Domain tests that configure a state space)
+      so the two are held to the same answers. The reference-node `StateNode` and its `HashMap` are
+      not candidates and do not move in any pass.
+    - Every benchmark class the arm adds or extends is named in "Measurement pending (phase 2)" by
+      this pass, which changes no shipped consumer's default path.
+  - Territory: `DataStructures/Graph/States/**`, `Algorithms/Connectivity/**` and
+    `Algorithms/MinimumSpanningTrees/**` where a state-graph consumer calls them, `Domain`'s
+    state-space models only where a state-graph arm needs their call shape, the tests of the
+    candidate, `DSAExperimentation.Benchmarks/StrategySwaps/` and the generated problem benchmark
+    classes the arm extends, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row changes,
+    this item.
+  - Done when:
+    - the arm exists, shares the consumers' current tests and the same answers;
+    - the pending list names every class the arm adds or extends;
+    - no shipped consumer's default path changed, and the catalog still holds its 1,105 classes;
+    - gate PASS; lint clean.
+  - Must not:
+    - change a shipped consumer's default path (that is W2), a problem's semantics, a recorded
+      output, a strategy, a public type or a test;
+    - remove the reference-node `StateNode`, `StateGraph` or `StateTopology`, or move their
+      consumers;
+    - build the grid arm (W1g), the Hamming arm (W1h), the predecessor arms (W1b) or a solution's
+      node-per-cell arm (W1d to W1f);
+    - run BenchmarkDotNet or claim a cost: the phase's measurement pass alone measures.
+  - Proof: the arm returns what `StateGraph.Build` and `StateTopology` returned on the consumers'
+    tests; a candidate whose arm cannot share its consumer's test is dropped with the reason
+    recorded in this item. Rank two kept states the same in the arm's universe and the shared
+    answer test must fail.
+
+- **P2.7-W1b The predecessor arms — SPECIFIED (2026-12-04; fourth of P2.7-W1's seven passes; runs
+  after P2.7-W1g to P2.7-W1i).**
   - Why: P2.4-W1's `IPredecessors` and `ReversedSuccessors` exist because three consumers rebuild an
     inverted relation by hand — `RetrogradeAnalysis` lays out every game's predecessor runs in two
     flat arrays before it can work back, LC 2203's `RequiredPathsGraph` builds its whole graph
@@ -3538,14 +3621,14 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       output, a strategy, a public type or a test;
     - rebuild a predecessor relation in the arm: the arm reads `ReversedSuccessors` over the
       consumer's existing forward value and universe;
-    - touch W1a's library arms or W1d to W1f's solution arms;
+    - touch W1g to W1i's library arms or W1d to W1f's solution arms;
     - run BenchmarkDotNet or claim a cost: the phase's measurement pass alone measures.
   - Proof: each arm returns what its consumer returned on that consumer's tests before the arm
     existed; make the arm's `ReversedSuccessors` drop one predecessor and its shared answer test
     must fail.
 
-- **P2.7-W1d The unit-weight grid solution arms — SPECIFIED (2026-12-04; first of P2.7-W1c's
-  three passes; runs after P2.7-W1a).**
+- **P2.7-W1d The unit-weight grid solution arms — SPECIFIED (2026-12-04; fifth of P2.7-W1's seven
+  passes and first of P2.7-W1c's three; runs after P2.7-W1g to P2.7-W1i).**
   - Why: six of P2.2's counted solution folders walk the board itself — every cell a vertex, every
     edge one of the board's steps, nothing else on the edge — so `GridCell`, `GridSuccessors` and
     `GridVertices` replace `GridNode`/`GridTopology` and `NodePerCell`/`NodePerStep` with no other
@@ -3650,15 +3733,15 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     - add a library type or a general abstraction for one solution's arm: the arm uses the existing
       `GridCell`, `GridSuccessors` and `GridVertices`, and a board a fixed step table cannot carry
       is dropped rather than given a new witness;
-    - touch W1a's library arms, W1b's predecessor arms, W1e's cost-bearing candidates or W1f's
-      recorded drops;
+    - touch W1g to W1i's library arms, W1b's predecessor arms, W1e's cost-bearing candidates or
+      W1f's recorded drops;
     - run BenchmarkDotNet or claim a cost: the phase's measurement pass alone measures.
   - Proof: each arm answers what its solution answered on the catalog cases before the arm
     existed; make an arm's `Grid` leave one wall open in its passability and its shared case must
     fail.
 
-- **P2.7-W1e The cost-bearing grid solution arms — SPECIFIED (2026-12-04; second of P2.7-W1c's
-  three passes; runs after P2.7-W1a).**
+- **P2.7-W1e The cost-bearing grid solution arms — SPECIFIED (2026-12-04; sixth of P2.7-W1's seven
+  passes and second of P2.7-W1c's three; runs after P2.7-W1g to P2.7-W1i).**
   - Why: four of P2.2's counted solution folders walk a board whose weight is problem data rather
     than the board's step, and today each hand-wires `WeightedGridNode` edges or reads a `GridNode`
     with the cost beside it: `MinimumObstacleRemovalToReachCorner` and `FindASafeWalkThroughAGrid`
@@ -3704,13 +3787,15 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       `GridCell`, `GridSuccessors` and `GridVertices` (and the existing `Grid` step configuration
       where the moves differ);
     - touch W1a's library arms or W1b's predecessor arms;
+    - touch W1g to W1i's library arms, W1b's predecessor arms, W1d's unit-weight candidates or
+      W1f's recorded drops;
     - run BenchmarkDotNet or claim a cost: the phase's measurement pass alone measures.
   - Proof: each arm answers what its solution answered on the catalog cases before the arm existed;
     make a cell-cost arm charge the source instead of the destination and its shared case must
     fail.
 
-- **P2.7-W1f The candidates that stay on the reference node — SPECIFIED (2026-12-04; third of
-  P2.7-W1c's three passes; runs after P2.7-W1a).**
+- **P2.7-W1f The candidates that stay on the reference node — SPECIFIED (2026-12-04; seventh of
+  P2.7-W1's seven passes and third of P2.7-W1c's three; runs after P2.7-W1g to P2.7-W1i).**
   - Why: the remaining eight folders P2.2's count names build no consumer the grid capabilities
     can arm, and the rule P2.7-W1c stated — a solution whose node carries context the capabilities
     cannot express is dropped with its reason recorded — is what makes that a recorded result
@@ -3750,7 +3835,8 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     impossible.
 
 - **P2.7-W2 The consumer selection — SPECIFIED (2026-12-03; fourth of P2.7's four passes; runs
-  after the phase's measurement pass, which follows P2.7-W1a, P2.7-W1b and P2.7-W1d to P2.7-W1f).**
+  after the phase's measurement pass, which follows P2.7-W1g to P2.7-W1i, P2.7-W1b and P2.7-W1d to
+  P2.7-W1f).**
   - Why: §21.5 requires evidence before a performance claim and the phase requires one measurement
     pass; the rows that pass produced are the only authority for which consumer moves. A consumer
     kept is a recorded result, not an oversight, and the reference-node path is kept by design.
@@ -3792,11 +3878,10 @@ times — `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBen
 `ConnectedComponentsOrderBenchmarks` (P2.2-W1);
 `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
 `NumberOfWaysToArriveAtDestinationBenchmarks` (P2.5); `HeapSiftBenchmarks` (P2.6-W2) and
-`ArrayTreeWalkBenchmarks` (P2.6-W1a), added under `StrategySwaps`; every class P2.7-W1a,
-P2.7-W1b and P2.7-W1d to P2.7-W1f add or extend, named here by each pass when it builds the arms. P2.4-W2's
-retarget of the
-weighted algorithms onto the instance shape is timed by the two library-level classes that already
-call them:
+`ArrayTreeWalkBenchmarks` (P2.6-W1a), added under `StrategySwaps`; every class P2.7-W1g to
+P2.7-W1i, P2.7-W1b and P2.7-W1d to P2.7-W1f add or extend, named here by each pass when it builds
+the arms. P2.4-W2's retarget of the weighted algorithms onto the instance shape is timed by the two
+library-level classes that already call them:
 `ShortestPathHeuristicBenchmarks` (Dijkstra and A*) and `ShortestPathAlgorithmBenchmarks`
 (Dijkstra, Bellman-Ford and Floyd-Warshall through LC 743's strategies); Kruskal is timed only by
 the problem arms, which the phase-2 precedent leaves unnamed.
@@ -5379,6 +5464,17 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   implied. This is the pass's unit because every ready item is claimed (P2.6-W1a by w4) or waits on
   one (P2.6-W2 on W1a, P2.7 on P2.6, phase 3 on the phase-2 audit), and the next phase-2 pass would
   otherwise meet a count the code does not reproduce with no committed set to implement. (w2)
+- 2026-12-04 — P2.7-W1a is split into P2.7-W1g (the grid search), P2.7-W1h (Hamming) and
+  P2.7-W1i (the state graphs): its three candidates are three mechanisms in three folders — a value
+  grid, a value vertex over the Hamming graph, and an `IStateSpace`-derived successor with its
+  universe — each with its own structures, algorithms, tests and benchmark arm, so as one pass it
+  is the size of three of this phase's. The parts are green on their own and touch no solution,
+  each held to its own consumers' answers; W1g to W1i run after P2.6-W2 and may run concurrently
+  because they share no code, while W1b and W1d to W1f keep the group's sequence after them, with
+  whose arms they share the benchmark project and the pending list. This pass writes the split
+  because the only ready item is claimed (P2.6-W1a by w4) and the rest wait on it (P2.6-W2,
+  P2.7-W1g to P2.7-W1i) or on the owner (P2.5-W3, P2.6-W1b), while phase 3 waits on the phase-2
+  audit; a docs pass is the unit step 2d authorizes. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
