@@ -3753,15 +3753,21 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     - run BenchmarkDotNet or claim a cost: the phase's measurement pass alone measures.
   - Proof: each arm answers what its solution answered on the catalog cases before the arm
     existed; make an arm's `Grid` leave one wall open in its passability and its shared case must
-    fail.
+    fail — on the two all-open boards, `MatrixCellsInDistanceOrder`'s and
+    `MaximumNumberOfMovesToKillAllPawns`'s, the mutation is the reverse, blocking an open cell, and
+    for the knight board it is giving the square lattice's orthogonal steps in place of
+    `GridDirections.LShaped`, since that board has no wall to open.
 
 - **P2.7-W1c The node-per-cell solution arms — DONE (2026-12-04; split the same day into
   P2.7-W1d, P2.7-W1e and P2.7-W1f, which carry the arms; this item records the measured candidate
   inventory and assigns each of the eighteen folders to exactly one of them).** **Committed
   candidate inventory (measured at HEAD `eb7cb0e1`, reconciled with the split at `f4c03dd8`):** the
   item inherited `108` references to `GridNode`/`WeightedGridNode` in `28` solution files, which the
-  code does not reproduce — the two library identifiers match 78 lines across 21 solution files, and
-  their own per-cell type names make the string `GridNode` match 102 lines across 27 files. Read by
+  code does not reproduce — the two library identifiers match 78 lines across 21 solution files as
+  whole words, and the substring `GridNode` matches 102 lines across 27 files, the six extra files
+  being those of `MinimumCostPathWithAlternatingDirectionsIII` and
+  `MinimumNumberOfVisitedCellsInAGrid`, whose own `AlternatingGridNode` and `JumpGridNode` carry the
+  name (re-measured at HEAD `d9de4ad9`, 2026-12-04: both figures reproduce). Read by
   the item's own criterion, a solution that builds a node per cell or per state over a graph, the
   candidates divide by the mechanism an arm needs, and each of the three parts carries its own
   list:
@@ -3776,10 +3782,13 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   - P2.7-W1f's eight recorded drops — `AvailableCapturesForRook`, `ElevatorRequestsI`,
     `FindWinnerOnATicTacToeGame`, `MinimumCostPathWithAlternatingDirectionsIII`,
     `MinimumNumberOfVisitedCellsInAGrid`, `MinimumReverseOperations`, `MinimumTimeVisitingAllPoints`
-    and `MinimizeTheMaximumEdgeWeightOfGraph` — five of which the type names touch only in a comment
-    or as a coordinate pair.
-  The three lists are disjoint and their union is the eighteen folders that declare a local
-  per-cell node type. Two grid consumers the token count misses are not candidates:
+    and `MinimizeTheMaximumEdgeWeightOfGraph` — four of which name `GridNode`/`WeightedGridNode`
+    only in a comment or as a coordinate pair (`AvailableCapturesForRook`, `ElevatorRequestsI`,
+    `FindWinnerOnATicTacToeGame` and `MinimumTimeVisitingAllPoints`), the other four each declaring
+    a per-cell node type of its own (`AlternatingGridNode`, `JumpGridNode`, `PositionNode` and
+    `EdgeWeightNode`).
+  The three lists are disjoint and their union is the eighteen folders that build a node per cell
+  or per state over a graph. Two grid consumers the token count misses are not candidates:
   `ShortestPathInBinaryMatrix` reaches `GridNode` only through `Grid.NodeAt`/`GridShortestPath`,
   whose library consumer is P2.7-W1g's grid-search arm, and `CatAndMouseII` builds a `Grid` but
   searches variable-length jumps without a per-cell node. The arm's form is the harness's own: a
@@ -5778,6 +5787,17 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   applies. Every ready item is claimed (P2.7-W1h by w3, P2.7-W1i by w5), the rest wait on them or on
   the owner (P2.5-W3, P2.6-W1b), and phase 3 waits on the phase-2 audit, so this correction is the
   pass's unit of work. (w4)
+- 2026-12-04 — P2.7-W1c's candidate inventory is re-measured at HEAD `d9de4ad9` while every
+  implementable item is claimed or waits on P2.7-W1h/W1i: the committed figures reproduce (the
+  whole-word `GridNode`/`WeightedGridNode` match is 78 lines across 21 solution files, the plain
+  substring match 102 across 27), but two summary claims do not. The substring's six extra files
+  belong to `MinimumCostPathWithAlternatingDirectionsIII` and
+  `MinimumNumberOfVisitedCellsInAGrid`, so only four of the eighteen folders declare a per-cell
+  node type of their own, and four of P2.7-W1f's eight name `GridNode`/`WeightedGridNode` only in a
+  comment or as a coordinate pair, not five. The item, its status and the three lists stand; the
+  two senses of "local per-cell node type" are corrected in place and P2.7-W1d's wall mutation
+  gains the reverse form its two all-open boards need, since neither has a wall to open. Docs-only:
+  the ledger is the only changed file, so no build, test or lint scope applies. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
