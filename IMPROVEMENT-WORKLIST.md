@@ -3657,6 +3657,23 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     - each of the six has its arm, and each arm answers what its solution answered on every case
       `CatalogCaseTests` runs; a candidate found unarmable is dropped in this item with its reason
       recorded;
+    - the pending list names every class the arms add or extend;
+    - no shipped solution's default path changed, no problem's semantics or recorded output
+      changed, no strategy removed, and the catalog still holds its 1,105 classes;
+    - gate PASS; lint clean.
+  - Must not:
+    - change a shipped solution's default path (that is W2), a problem's semantics, a recorded
+      output, a strategy, a public type or a test;
+    - add a library type or a general abstraction for one solution's arm: the arm uses the existing
+      `GridCell`, `GridSuccessors` and `GridVertices`, and a board a fixed step table cannot carry
+      is dropped rather than given a new witness;
+    - touch W1a's library arms, W1b's predecessor arms, W1e's cost-bearing candidates or W1f's
+      recorded drops;
+    - run BenchmarkDotNet or claim a cost: the phase's measurement pass alone measures.
+  - Proof: each arm answers what its solution answered on the catalog cases before the arm
+    existed; make an arm's `Grid` leave one wall open in its passability and its shared case must
+    fail.
+
 - **P2.7-W1c The node-per-cell solution arms — SPECIFIED (2026-12-04; third of P2.7-W1's three
   passes; runs after P2.7-W1a).** **Committed candidate list (measured at HEAD `eb7cb0e1`):** the
   item inherited `108` references to `GridNode`/`WeightedGridNode` in `28` solution files, which the
@@ -5475,6 +5492,27 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   because the only ready item is claimed (P2.6-W1a by w4) and the rest wait on it (P2.6-W2,
   P2.7-W1g to P2.7-W1i) or on the owner (P2.5-W3, P2.6-W1b), while phase 3 waits on the phase-2
   audit; a docs pass is the unit step 2d authorizes. (w1)
+- 2026-12-04 — The P2.7-W1c split's text is repaired where the previous pass's insertion broke it:
+  P2.7-W1d lost its remaining Done-when bullets, its Must not and its Proof, and P2.7-W1e's Must not
+  gained a dangling fragment and a duplicated bullet. Both are restored byte for byte from
+  `ed80be5b^`; the changed lines are P2.7-W1d's own and P2.7-W1e's own, and P2.7-W1c's lines are left
+  untouched because w3 holds that claim. Two substantive findings are recorded for the holder of
+  P2.7-W1c, which owns the fix: (1) its committed list re-arms all six of W1d's folders and two of
+  W1e's four, so the eight-arm Change duplicates W1d and W1e instead of being the split's grouping
+  item — the item should record the candidate list and assign each of the eighteen folders to exactly
+  one of W1d (six, whose edges are the board's own step table), W1e (four, whose weight is a value
+  read beside the successor) and W1f (eight, recorded drops), and implement nothing; (2) its two
+  drops, `MinimumObstacleRemovalToReachCorner` and `FindASafeWalkThroughAGrid`, are wrong: W1e's
+  Change authorizes a solution-local readonly `IWeightedSuccessors` edge view over the board and the
+  problem's cost data, which adds no library type and so breaches neither item's must-not, and
+  `IWeightedSuccessors` exists with `WeightedSuccessorsAsSuccessors` beside it.
+  `FindTheSafestPathInAGrid` and `MaximumNumberOfPointsFromGridQueries`, which both items name, are
+  W1e's as the split placed them, since their walk reads a per-cell value or a query threshold rather
+  than the board's step table. Checked: the ledger is the only changed file; the restored blocks are
+  compared line by line with `ed80be5b^`; docs-only, so no build, test or lint scope. No unclaimed
+  ready item remained: P2.6-W1a is claimed by w4 and P2.7-W1c by w3, P2.6-W1b waits on D16 and
+  P2.5-W3 on the owner, P2.6-W2 on W1a, P2.7's other arms on W1a, and phase 3 on the phase-2 audit,
+  so this repair is the pass's unit of work. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
