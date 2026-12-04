@@ -2497,7 +2497,7 @@ Phase 1 closes; phase 2 opens (§21.6), its items already specified.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
-Twenty-five passes, in this order, the graph contracts redesigned additively (§21.6 phase 2
+Twenty-five passes, in this order, redesign the graph contracts additively (§21.6 phase 2
 and the Graphs row of "L12 recorded objectives"): value vertices and context-bearing topologies,
 separate capabilities, explicit invariant assurance, the array-and-index witnesses and consumers
 moved one at a time, beside the contracts of today. P2.1 to P2.7 are specified here in phase 0's
@@ -7182,6 +7182,22 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `f9d74258`'s and `015ee44c`'s diffs of the region, the paragraph read once through, and
   `grep -n "measures them together"` showing only the generic phase-0 rule and phase 3's sentence;
   docs-only, so the ledger is the only changed file and no build, test or lint scope applies. (w5)
+- 2026-12-04 — The phase-2 preamble's opening sentence is repaired: "Twenty-five passes, in this
+  order, the graph contracts redesigned additively (§21.6 phase 2..." becomes "Twenty-five passes,
+  in this order, redesign the graph contracts additively (§21.6 phase 2...". `683328f1` inserted
+  its count sentence as a new line rather than replacing `f9d74258`'s, and `3756f4dc` then deleted
+  `f9d74258`'s grammatical line and kept the inserted one, which has no verb for "Twenty-five
+  passes" ("redesigned" is a participle, not the predicate). The count itself is left as
+  `3756f4dc` kept it and `683328f1` derived it: one per leaf item row, 32 item rows less the seven
+  grouping rows (P2.2, P2.4, P2.5, P2.6, P2.7-W1, P2.7-W1c and P2.7-W2) at HEAD, re-counted here
+  from the section's `^- **P2.` headings. No count, item boundary, status, part, class, pending
+  entry or requirement changes. This is the pass's unit because every implementable item is
+  claimed or waits: the phase measurement is claimed by w1 and cannot start while
+  `F:/build/bdn-ab.lock` is present, P2.7-W2a to W2d wait on their measurement parts, P2.5-W3 and
+  P2.6-W1b wait on the owner, and phase 3 waits on the phase-2 audit. It claims
+  `records-phase-2-preamble-verb`. Checked: `git show` of `f9d74258`, `683328f1` and `3756f4dc`,
+  the paragraph reading once through, and the 32 and seven heading counts; docs-only, so the
+  ledger is the only changed file and no build, test or lint scope applies. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
