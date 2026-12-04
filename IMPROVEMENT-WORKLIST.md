@@ -4166,6 +4166,18 @@ and together precede the audit, so the arm each ships is the arm its part measur
       its control's row, which together decide it, or the reason it was not measured. A part closes
       when all of its sub-passes are recorded, and the item closes when the four parts are. The
       before worktree is removed after M1b, and no scratch or lock is left behind.
+    - **Record — M1a-1 `FoldTierBenchmarks` (2026-12-04).** Environment: .NET 10.0.13
+      (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11 (10.0.26300.10075). Two A/B
+      passes (phase base `514c86d5` vs `69d3473b`) and one A/A, all with `-lock F:/build/bdn-ab.lock`.
+      Rows (before -> after, pass 1 / pass 2, each judged against the A/A): `DagTier` 10,000
+      655,950 -> 596,200 ns (-27%) / 555,520 -> 681,000 ns (-13%), conclusive in both and the
+      same direction -> **moved, faster**; `GraphTier` 10,000 810,700 -> 715,200 ns (-29%) /
+      1,083,770 -> 1,064,900 ns (-30%), inconclusive in both -> **kept**; `DagTier` 200,000
+      15,840,530 -> 11,967,500 ns (-18%) / 18,784,770 -> 18,758,400 ns (-21%), inconclusive in
+      both -> **kept**; `GraphTier` 200,000 18,885,960 -> 15,096,600 ns (-13%) / 25,068,950 ->
+      24,144,400 ns (-24%), inconclusive then conclusive, so one pass alone -> **kept**. The
+      A/A's own change bounds every row, and no claim rests on a single pass. Logs:
+      `F:/build/p27m/M1a-1/`.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
