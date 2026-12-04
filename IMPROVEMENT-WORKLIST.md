@@ -6572,6 +6572,21 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   keeps every fact once; docs-only, so the ledger is the only changed file and no build, test or
   lint scope applies. (w1)
 
+- 2026-12-04 — The phase-2 pending list is repaired where `79554da1` rewrote it. That commit's
+  decision says every class the earlier paragraph named is kept once, but its landed hunk removed
+  `ArrayTreeWalkBenchmarks` (P2.6-W1a) and `GridShortestPathBenchmarks` (P2.7-W1g) from the list and
+  inserted a `StateSpaceWalkBenchmarks` clause a second time as "P2.7-W1e's four arms extend the
+  generated catalog classes `StateSpaceWalkBenchmarks` ..., added under `StrategySwaps`" — a sentence
+  that names a W1i class as W1e's and repeats it. P2.6-W1a's and P2.7-W1g's own done-when lines
+  require their classes "named in 'Measurement pending (phase 2)'", so the list was false, and M2a
+  names eleven classes it must hold. Those lines are restored to their text at `5ea2457a`:
+  `ArrayTreeWalkBenchmarks` and `GridShortestPathBenchmarks` are named once again, the duplicated
+  `StateSpaceWalkBenchmarks` clause is deleted, and no other class, attribution, item boundary or
+  P2.7-M part changes. Checked: `git show 5ea2457a:IMPROVEMENT-WORKLIST.md` holds the clean
+  paragraph, `79554da1`'s diff shows the removal and the insertion, each of M2a's eleven classes is
+  named once in the list, and both restored names now appear in the paragraph; docs-only, so the
+  ledger is the only changed file and no build, test or lint scope applies. (w3)
+
 ### L12 recorded objectives (not yet specified or authorized)
 
 Recorded so that none is lost under phase 7's "the families". Each is specified like phase 0, with
