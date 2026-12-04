@@ -3463,13 +3463,13 @@ precedes the audit, so the arm it ships is the arm the pass measured.
 
 - **P2.7-W1 The consumer arms — DONE (2026-12-04; split 2026-12-04 into P2.7-W1a, P2.7-W1b
   and P2.7-W1c, its W1c into P2.7-W1d, P2.7-W1e and P2.7-W1f, and its W1a into P2.7-W1g,
-  P2.7-W1h and P2.7-W1i; runs after P2.6).** The item holds seven passes of the size this phase has
+  P2.7-W1h and P2.7-W1i; ran after P2.6).** The item held seven passes of the size this phase has
   used: the library-level consumers in three — the grid search (W1g), Hamming (W1h) and the state
   graphs (W1i) against their reference-node witnesses; the three consumers P2.4 recorded as the
   evidence of need, over `ReversedSuccessors` (W1b); and the solutions that build a node per cell
   or per state, each its own candidate, in three passes — the unit-weight grid solutions (W1d), the
   cost-bearing grid solutions (W1e), and the candidates that stay on the reference node with their
-  reasons (W1f). W1g, W1h and W1i run after P2.6-W2; W1g owns the value-vertex
+  reasons (W1f). W1g, W1h and W1i ran after P2.6-W2; W1g owns the value-vertex
   `BreadthFirstDistances` overloads all three arms search through (measured 2026-12-04: only W1g's
   territory names that file, and the early-stopping `To` algebra is private to it), so W1h and W1i
   run after W1g and may run concurrently with each other; W1b and W1d to W1f are placed after W1g
@@ -3490,6 +3490,18 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   and W1d to W1f ran after W1g to W1i, with whose arms they share the benchmark project and the
   pending list. P2.7-W2 follows the phase's measurement pass, so no arm's consumer has moved yet:
   this item closes with the arms built, not with a selection. Its why is unchanged:
+  ran after W1g and could run concurrently with each other; W1b and W1d to W1f ran after W1g to W1i,
+  with whose arms they share the benchmark project and the pending list.
+  **All seven passes landed:** W1g as `77730dd7`, W1h as `49ecf346` (the stale-base copy
+  `1b6576be` was not reapplied; `219b8cc2` records why), W1i as `003349a2`, W1b as `3a2eab03`
+  with its arm form repaired against the code by `d9de4ad9`, W1d as `da391dc5`, W1e as
+  `637bd130`, and W1f as `52453c17`, a docs-only pass that recorded its eight drops; the
+  grouping item W1c closed as `bd178080`. Checked at HEAD `e1ffa151`: the library witnesses
+  (`BreadthFirstDistances`' three universe overloads, the Hamming value types, the state-space
+  successors and vertices), the arms' solution strategies and the benchmark classes the
+  pending list names are present; the 164 scoped library tests and the 99 tests of the twelve
+  touched solution folders pass; `CatalogCaseTests` passes all 2,252 case runs; and the catalog
+  holds its 1,105 classes. P2.7-W2 awaits the phase's measurement pass. Its why is unchanged:
   - Why: P2.4 gave the instance, weighted, universe and predecessor capabilities and P2.3 the dense
     identity, but no consumer has moved, because §21.5's rule is that a move follows evidence: a
     consumer moves only where an experiment shows a strict gain, behind the correctness tests it
@@ -6300,6 +6312,20 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   reads these two passages. Checked: every hand-written class the list names has a file under
   `DSAExperimentation.Benchmarks` (its declaration found by grep); docs-only, so no build, test or
   lint scope applies. (w1)
+- 2026-12-04 — P2.7-W1's parent is marked DONE now that all seven of its passes have landed
+  (`77730dd7`, `49ecf346`, `003349a2`, `3a2eab03`, `da391dc5`, `637bd130`, `52453c17`) and its
+  grouping item W1c closed as `bd178080`; its heading now names each pass's landing commit, as the
+  P2.5 and P2.6 parent closes did. Checked at HEAD `e1ffa151`: the library witnesses
+  (`BreadthFirstDistances`' three universe overloads, `HammingValues`/`HammingValueGraph`/
+  `HammingVertices`/`HammingSuccessors`/`HammingMutationSuccessors`/`HammingValueDistances`,
+  `StateChildren`/`StateSpaceSuccessors`/`StateSpaceVertices`), the twelve solution folders'
+  arm strategies and the benchmark classes the pending list names are all present; the 164 scoped
+  library tests and the 99 tests of the twelve touched solution folders pass; `CatalogCaseTests`
+  passes all 2,252 case runs; `[LeetCodeQuestion]` still matches 1,105 files under
+  `DSAExperimentation.LeetCode.Solutions`; docs-only, so the ledger is the only changed file.
+  Closing it is this pass's unit of work because the next implementable item, P2.7-W2, waits on the
+  phase's measurement pass (claimed `measure-phase-2` by w4), P2.5-W3 and P2.6-W1b wait on the
+  owner, and phase 3 awaits the phase-2 audit. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
