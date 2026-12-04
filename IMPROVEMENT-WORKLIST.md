@@ -2497,12 +2497,13 @@ Phase 1 closes; phase 2 opens (§21.6), its items already specified.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
-Twenty-five passes, in this order, redesign the graph contracts additively (§21.6 phase 2
+Twenty-six passes, in this order, redesign the graph contracts additively (§21.6 phase 2
 and the Graphs row of "L12 recorded objectives"): value vertices and context-bearing topologies,
 separate capabilities, explicit invariant assurance, the array-and-index witnesses and consumers
-moved one at a time, beside the contracts of today. P2.1 to P2.7 are specified here in phase 0's
-format (P2.5 to P2.7 on 2026-12-03); P2.2 is split into W1 and W2 on 2026-12-03 (the contract and
-the engines, then the value-vertex witness and its evidence), P2.4 into W1 to W3 on 2026-12-04
+moved one at a time, beside the contracts of today. P2.1 to P2.8 are specified here in phase 0's
+format (P2.5 to P2.7 on 2026-12-03, P2.8 on 2026-12-04 by the owner); P2.2 is split into W1 and W2
+on 2026-12-03 (the contract and the engines, then the value-vertex witness and its evidence), P2.4
+into W1 to W3 on 2026-12-04
 (the capability contracts and their witnesses, then the weighted algorithms, then the connectivity
 algorithms), P2.5 into W1 and W2 on 2026-12-04 (the contract suites and the existing witnesses'
 assurance, then the construction-guaranteed solution witnesses), its owner-blocked array validation
@@ -7617,6 +7618,26 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   (`SuccessorLaws.cs` 4, `StaticWeightedSuccessorsTests.cs` 1, `ChildSlotsChildrenTests.cs` 1) and
   none in the touched file, with `diff-scoped-findings` reporting "0 of 6 findings are on lines
   changed since HEAD". (w2)
+
+- 2026-12-04 — The phase-2 preamble now counts P2.8 among the phase's passes and names it in the
+  specification sentence. The count stood at twenty-five from `683328f1`, whose rule is one pass per
+  leaf item row; `6059a777` then added P2.8's row to this section, and it is the only item row added
+  since that count (`git diff 683328f1..HEAD`). At HEAD the section holds 33 `^- **P2.` item rows,
+  seven of them grouping rows (P2.2, P2.4, P2.5, P2.6, P2.7-W1, P2.7-W1c and P2.7-W2) and 26 leaves,
+  P2.8's included by the same rule that counted P2.7-M's measurement row; the sentence "P2.1 to P2.7
+  are specified here in phase 0's format" likewise stopped at P2.7 while P2.8's heading specifies it
+  in the same format on 2026-12-04 by the owner. Both now read twenty-six and P2.1 to P2.8, with
+  P2.8's date and author in the parenthetical. No item boundary, status, class set, part, candidate,
+  verdict or pending-list entry changes, and no pass's requirement is altered. This is the pass's
+  unit because every implementable item is claimed or blocked: the phase measurement is claimed
+  (`measure-phase-2`) and cannot start while `F:/build/bdn-ab.lock` is present (the owner-queue entry
+  records it), P2.7-W2a to W2d wait on its parts, P2.5-W3 and P2.6-W1b on the owner, phase 3 on the
+  phase-2 audit, and P2.8 and the open records claims are other passes'. It claims
+  `records-phase-2-pass-count-p28`. Checked: the 33 item rows and 7 grouping rows counted from the
+  section's `^- **P2.` headings (the two owner-queue bold lines of the same prefix are outside the
+  section), `git diff 683328f1..HEAD` showing P2.8's row as the only item row added since the last
+  count, and `git diff` showing only the preamble's two clauses plus this entry; docs-only, so the
+  ledger is the only changed file and no build, test or lint scope applies. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
