@@ -5896,6 +5896,17 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   each reason points at a declaration or a line; `[LeetCodeQuestion]` still matches 1,105 files in
   `DSAExperimentation.LeetCode.Solutions`; the ledger is the only changed file, so no build, test or
   lint scope applies. (w4)
+- 2026-12-04 — The w3 conflict on `1b6576be` needed no redo: P2.7-W1h is DONE at HEAD, landed as
+  `49ecf346`, and its done-when lines hold — `HammingValues`, `HammingValueGraph`, `HammingVertices`,
+  `HammingSuccessors`, `HammingMutationSuccessors` and `HammingValueDistances` sit beside the
+  reference `HammingGraph`/`HammingNode`/`HammingTopology`/`HammingSearch`/`HammingDistances`, whose
+  sources the commit does not touch; `HammingGraphTests`, `HammingTopologyTests`,
+  `HammingDistancesTests` and `HammingSearchTests` gain agreement facts as pure insertions (no
+  existing test method changed) and the 67 Hamming tests pass at HEAD `49ecf346`; "Measurement
+  pending (phase 2)" names `HammingValueDistanceBenchmarks` and `HammingMutationSearchBenchmarks`;
+  no file under `DSAExperimentation.LeetCode.Solutions/` changed, so the catalog's 1,105 classes
+  hold; and the landing gate passed. The failed commit's tree is the stale-base copy and is not
+  reapplied. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
