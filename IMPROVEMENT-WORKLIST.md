@@ -3255,7 +3255,11 @@ precedes the audit, so the arm it ships is the arm the pass measured.
         `IDenseVertices<int>` (`Count` vertices, `VertexAt`/`IndexOf` the identity).
         `HeapArraySlots` implements P2.4's `IMutableChildSlots<int>` over the same array — the
         second implementation P2.4's decision names: `ChildIn` reads each slot below `Count` and
-        `SetChildIn` writes it.
+        `SetChildIn` writes it. **Waits on D16:** P2.4's slot contract states a missing child as
+        null, which an `int` vertex cannot express, so `HeapArraySlots` is built only after D16
+        settles the dense-value slot shape; under D16's recommendation it implements the read
+        contract alone, because an implicit array tree's slots are arithmetic and cannot be emptied,
+        and `IMutableChildSlots`' second implementation waits for a structure whose slots can be.
       - `ParentArraySuccessors` — public `ITreeSuccessors<int, OffsetChildren>` over a parent array
         (`IReadOnlyList<int>`), validated at construction exactly as P2.5's row requires (one root,
         in-range entries, every id reaching the root), carrying the children table built once by
@@ -3290,7 +3294,8 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       loops visit, and the parent-array witness agrees with `ParentArrayTree.Build` plus
       `RootedTreeTopology`;
     - `ParentArraySuccessors` rejects a cyclic, second-root or unreachable array at construction;
-    - `HeapArraySlots` passes P2.4's slot law;
+    - `HeapArraySlots` passes P2.4's slot law in the shape D16 settles (presence beside the read,
+      the write member only if D16 permits one);
     - `ArrayTreeWalkBenchmarks` is added under `StrategySwaps` and named in "Measurement pending
       (phase 2)";
     - every existing test passes unchanged; gate PASS; lint clean.
@@ -3596,14 +3601,20 @@ and precedes the audit, so the form it ships is the form the pass measured.
       (§21.9), so no vertex type is added and two forms' vertices are never compared.
     - `BinaryTreeFormSlots<TValue>` beside it: a readonly `IChildSlots<int>` over the form, slot 0
       the left child and slot 1 the right, an absent child null - positional identity kept, which a
-      compacted view loses.
+      compacted view loses. **Waits on D16:** "an absent child null" is not expressible when the
+      vertex is `int` (an unconstrained `TVertex?` is the value type itself and `is null` is always
+      false), so this view and its two consumers below are built in the shape D16 settles; under
+      D16's recommendation the contract gains a presence member and the view keeps this shape.
     - `BinaryTreeFormSuccessors<TValue>`, `BinaryTreeFormDagSuccessors<TValue>` and
       `BinaryTreeFormTreeSuccessors<TValue>` in the same folder: three readonly structs holding the
       form and implementing, respectively, P2.2's `ISuccessors`, `IDagSuccessors` and
       `ITreeSuccessors` over `int`, each returning P2.4's `ChildSlotsChildren<int,
       BinaryTreeFormSlots<TValue>>` - the one compacting view, left before right - so they are the
       same relation at three declared guarantees and the compiler, not the caller, chooses what each
-      tier may skip.
+      tier may skip. Until D16 is settled this bridge does not read correctly over an `int` vertex:
+      `ChildSlotsChildren` decides absence with `is null`, which is always false for `int`, so it
+      would report two children for every node, a leaf included, and a walk would follow a phantom
+      index. The design compiles, so D16 is what keeps this item from being built against it.
     - `BinaryTreeFormVertices<TValue>`: the form's `IDenseVertices<int>` (and so `IVertices<int>`) -
       `Count` the nodes, `VertexAt(i) = i`, `IndexOf(v) = v` - so P2.3's universe overloads and
       `DenseVisitGuard` run the derived form with an array visited set and no vertex map.
@@ -3630,7 +3641,8 @@ and precedes the audit, so the form it ships is the form the pass measured.
       every existing test project builds and passes unchanged;
     - a fixture form's four derivations answer the same tree: the same node count and value set, each
       node's slots the same, and the three successor witnesses return the same children in the same
-      order as the dedicated tree's `BinaryTreeSlots` read through `SlotTreeSuccessors`;
+      order as the dedicated tree's `BinaryTreeSlots` read through `SlotTreeSuccessors` (this and the
+      slots' own done-when line are read in D16's settled shape);
     - the form's validation refuses each of its five malformed inputs with `ArgumentException`, and
       those fixtures are the suite's negative cases;
     - a walk of the form through P2.3's dense-guard overload visits every node once with no hash set,
@@ -3676,7 +3688,10 @@ and precedes the audit, so the form it ships is the form the pass measured.
       between the subtrees and never `Exit`, with the algebra's stop check chosen as
       `InOrderReduceOrder` chooses it, and the caller's tree precondition documented as that type
       documents it (the binary tier has no guard). `InOrderReduceOrder<TValue>` stays unchanged for
-      the dedicated class node it was written for.
+      the dedicated class node it was written for. Its `TSlots` is P2.4's `IChildSlots` in the shape
+      D16 settles: over the form's `int` vertex the absence test must be the contract's presence
+      member, not a null, so this order and P3.1's slots view are built to the same decision and the
+      suite below is configured over the settled shape.
     - `Reduce.Binary` in `Algorithms/Reducing/`: the binary tier's entry points, `(TSlots slots,
       TVertex root)` and `(TSlots slots, IEnumerable<TVertex> roots)`, each with an order strategy
       and an algebra, in the full form and the natural convenience P2.2's entry points use.
@@ -3905,6 +3920,33 @@ recommendation. The loop works on other items meanwhile.
   precondition; (c) validate only the vertices reachable from the root and ignore unreachable ones
   (weaker than the item's done_when, and a caller-built cycle would still go unnoticed).
   Recommendation: (a), then P2.5-W1's validation lands unchanged.
+- **D16 — how does a child-slot view over a dense value vertex state an empty slot, and may
+  `IChildSlots` change?** What: P2.4's `IChildSlots<TVertex>` (`where TVertex : notnull`) promises a
+  missing child as null, and `ChildSlotsChildren` decides absence with `is null`. For `TVertex =
+  int` — the identity §21.9 gives an index under a topology that carries its storage — `TVertex?`
+  is `int` and `is null` is always false, so no slot view over a dense vertex can state an empty
+  slot and the compacting bridge would report two children for every node, a leaf included, and
+  hand a walk a phantom index. P2.4-W1's recorded decision sends any change to this contract, or an
+  added member, to the owner queue, and §21.9 records the heap array among the domains that share
+  binary child slots. Three specified items name the impossible shape: P2.6-W1's `HeapArraySlots`
+  and P3.1's `BinaryTreeFormSlots` with its three successor witnesses, which P3.2's in-order order
+  and suite read. Why: the design compiles, so nothing stops an implementer from building it, and
+  the defect would surface only as a phantom vertex in a walk, a later and harder place to see it;
+  this pass marks the three items as waiting on this decision and changes no code or contract.
+  Options: (a)
+  add `bool HasChildIn(int slot)` to `IChildSlots<TVertex>` — presence beside the null-returning
+  read, whose value is read only after it, so one law, one bridge and one binary-tier body serve
+  both vertex shapes; each existing witness adds one member and `ChildSlotsChildren` tests presence
+  first (recommended); (b) add a second contract pair constrained `where TVertex : struct`, where
+  `TVertex?` is `Nullable<TVertex>` and absence is literally null — additive, no landed member
+  changes, but the law and the bridge are stated twice and a binary-tier algorithm written over
+  `IChildSlots` cannot run over a value witness without a second body; (c) change `ChildIn` to
+  return a presence-carrying `ChildSlot<TVertex>` — one call and one law, but every existing call
+  site, witness and test changes. Recommendation: (a); under it `HeapArraySlots` implements the read
+  contract alone (`SetChildIn`'s "empty the slot with null" is equally inexpressible for `int`, and
+  an implicit array tree's slots are arithmetic rather than rewritable), and `IMutableChildSlots`
+  keeps one implementation until a structure whose slots can be cleared needs the second, which
+  P2.4-W1's text already permits.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
@@ -4895,6 +4937,21 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   and the bridges disappear), and the file's content is restored (git diff empty). No unclaimed
   ready item remained: P2.4 is claimed by w4, P2.5-W1 by w3, P2.5-W2 waits on W1, P2.6 on W2,
   P2.7 on P2.6, and phase 3 awaits the phase 2 audit. (w1)
+- 2026-12-04 — The dense-value slot gap is recorded as D16 and the three items that name the shape
+  wait on it: `IChildSlots<TVertex>` promises a missing child as null and `ChildSlotsChildren`
+  decides absence with `is null`, while for `TVertex = int` — the identity §21.9 gives a dense
+  vertex — `TVertex?` is `int` and `is null` is always false, so the bridge would read two children
+  for every node, a leaf included, and a walk would follow a phantom index. P2.6-W1's
+  `HeapArraySlots`, P3.1's `BinaryTreeFormSlots` and its three successor witnesses, and P3.2's
+  in-order order and suite over the form's slots all name that shape, and the design compiles, so
+  the compiler catches nothing and the defect would surface only as a phantom vertex in a walk. The
+  repair changes a public contract
+  or adds a member, which P2.4-W1's recorded decision reserves to the owner, and §21.9 names the
+  heap array among the domains that share binary child slots; this pass therefore records the
+  finding, D16's options and the recommendation (a `HasChildIn` presence member), and marks the
+  three items waiting, changing no code or contract. It is this pass's unit because every other
+  ready item is claimed (P2.5-W1 by w3) or waits on one (P2.5-W2 on P2.5-W1, P2.6 on P2.5-W2, P2.7
+  on P2.6), and phase 3 awaits phase 2's audit. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
