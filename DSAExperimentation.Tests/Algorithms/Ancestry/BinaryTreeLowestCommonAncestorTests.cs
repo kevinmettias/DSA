@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.Algorithms.Ancestry;
-using DSAExperimentation.Tests.DataStructures.Graph.Engines.Dags.Trees.Fixtures;
+using DSAExperimentation.Tests.DataStructures.Graph.Dags.Trees.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.Ancestry;
 

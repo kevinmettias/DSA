@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.LeetCode.Solutions.ImplementTrie;
 

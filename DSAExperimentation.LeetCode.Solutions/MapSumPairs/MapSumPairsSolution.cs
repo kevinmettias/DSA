@@ -1,27 +1,27 @@
 using DSAExperimentation.Algorithms.Folding.Dags.Trees;
 using DSAExperimentation.Domain.Language.English;
-using SumNode = DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.TrieNode<
-    DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.AlphabetSlots<
+using SumNode = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieNode<
+    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
-using SumTrie = DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.Trie<
-    DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.AlphabetSlots<
+using SumTrie = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.Trie<
+    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
-using SumTopology = DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.TrieTopology<
-    DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.AlphabetSlots<
+using SumTopology = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieTopology<
+    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
-using SumChildren = DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.TrieChildren<
-    DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.AlphabetSlots<
+using SumChildren = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieChildren<
+    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
 

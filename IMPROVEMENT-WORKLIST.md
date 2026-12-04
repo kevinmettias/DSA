@@ -2498,7 +2498,7 @@ end of this section; the phase's measurement pass measures them together, two pa
 against the commit before the phase, before its audit (§21.5, §21.6). P2.7's W2 follows that pass and
 precedes the audit, so the arm it ships is the arm the pass measured.
 
-- **P2.1 Take `Engines` out of the graph tree path — SPECIFIED (2026-12-03; runs first in phase 2).**
+- **P2.1 Take `Engines` out of the graph tree path — DONE (2026-12-03).**
   - Why: `DataStructures/Graph/Engines/Dags/Trees/` holds the tree structures and their topology
     witnesses, not engines. §17.2 puts operations in `Algorithms/` — the traversal, reduce and fold
     engines are `Algorithms/Walking`, `Traversal`, `Reducing` and `Folding` — and §13.7 says a
@@ -4205,6 +4205,16 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   witnesses and W2 builds the value path the overloads make possible, the two passes this phase
   has used elsewhere (P1.5, P2.7). (w4; P2.1 was claimed by w5 and P2.3 to P2.7 already wait on
   P2.2.)
+- 2026-12-03 — P2.1 also moves the path constants in
+  `DSAExperimentation.Learning/Relationships/RecursiveDecomposition.cs`, the prose path references in
+  five solution comments, and regenerates `Generated/relationships.tsv` and the generated concept
+  pages with the Learning program's `index` and `pages` commands. The item's territory names none of
+  these, but a curated source link or a committed generated page naming a vanished path is false, and
+  the concept pages are derived text that must be refreshed rather than edited. (w5)
+- 2026-12-03 — P2.1 renames the test project's mirror namespace
+  `DSAExperimentation.Tests.DataStructures.Graph.Engines.Dags` to `…Graph.Dags` as well as the
+  library's: the item's "either old namespace" and its test-mirror move require it, and 40 files'
+  `namespace`/`using` declarations carry it. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

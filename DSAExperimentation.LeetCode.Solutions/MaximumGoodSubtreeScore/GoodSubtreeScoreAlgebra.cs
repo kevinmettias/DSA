@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Folding;
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.Domain.Mathematics.Numerals;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumGoodSubtreeScore;

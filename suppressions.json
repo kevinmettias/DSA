@@ -87,21 +87,21 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/MaxXorWalk.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/MaxXorWalk.cs",
       "reason": "Pattern's ChildFor(...)! promises the query's own digit's child holds a value once the opposite digit's child holds none. The walk's precondition is that the root holds a value (BitTrie and CountedBitTrie call it only once Count \u003e 0), and a node holds a value exactly when one of its children does: for BitTrieNode every Insert walks all 32 levels and nothing is removed, so a node above the last level has a child; for CountedBitTrieNode a node's count is the sum of its children's. So with the opposite child empty the own child holds every value the node does, by elimination between exactly two. Moved here from BitTrie.cs with the walk it waives. Named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-error-values",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/TrieFailures.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/TrieFailures.cs",
       "reason": "ThrowCountFull is CountedBitTrie's refusal of an insert past int.MaxValue copies, the OverflowException IXorMultiset's contract names. It is a capacity boundary, not an outcome a caller handles: no LeetCode bound comes within six orders of magnitude of it, a count that wrapped would read as nothing held and corrupt every later walk, and PooledCountedBitTrie, the other implementation of the contract, throws the same exception from checked arithmetic. An error value would put a test after every Insert in every caller for a case none of them can reach. Thrown from here so the insert walk keeps no throw in its body, as ThrowNotAChildRank is.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/CountedBitTrie.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/CountedBitTrie.cs",
       "message": "is exercised by a test, and NO TEST NAMES IT",
       "reason": "CountedBitTrie's Count, TryRemove, TryMaxXor and CountXorBelow are held to IXorMultiset's contract by XorMultisetContractTests, the layer's one contract suite, which CountedBitTrieMultisetTests runs over CountedBitTrie through its view CountedBitTrieMultiset; its private steps' Apply run in every Insert and TryRemove there, and SeedRootCount, the test seam, in CountedBitTrieTests' overflow facts, which name Insert. check-test-coverage reads a test's subject from the class that declares the test method, so facts a configuration inherits from a contract suite never reach the type it configures, and it reports members that the contract's run exercises and names. Writing the facts again in each configuration would be a second copy of the contract, the duplication one suite per layer exists to avoid (ARCHITECTURE 17.5). Scoped by message to exercised-but-unnamed findings: a member no test runs is still reported.",
       "owner": "@kmettias",
@@ -109,7 +109,7 @@
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/CountedBitTrieMultiset.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/CountedBitTrieMultiset.cs",
       "message": "is exercised by a test, and NO TEST NAMES IT",
       "reason": "CountedBitTrieMultiset's Count, Empty, TryRemove, TryMaxXor and CountXorBelow are held to IXorMultiset's contract by XorMultisetContractTests, the layer's one contract suite, whose every fact CountedBitTrieMultisetTests inherits; its own fact is that the view holds no state of its own. check-test-coverage reads a test's subject from the class that declares the test method, so facts a configuration inherits from a contract suite never reach the type it configures, and it reports members that the contract's run exercises and names. Writing the facts again in each configuration would be a second copy of the contract, the duplication one suite per layer exists to avoid (ARCHITECTURE 17.5). Scoped by message to exercised-but-unnamed findings: a member no test runs is still reported.",
       "owner": "@kmettias",
@@ -117,7 +117,7 @@
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/PooledCountedBitTrie.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/PooledCountedBitTrie.cs",
       "message": "is exercised by a test, and NO TEST NAMES IT",
       "reason": "PooledCountedBitTrie's Count, TryRemove, TryMaxXor and CountXorBelow are held to IXorMultiset's contract by XorMultisetContractTests, the layer's one contract suite, which PooledCountedBitTrieMultisetTests runs over PooledCountedBitTrie through its view, the same suite the template meets; SeedRootCount, the test seam, runs in PooledCountedBitTrieTests' overflow facts, which name Insert. check-test-coverage reads a test's subject from the class that declares the test method, so facts a configuration inherits from a contract suite never reach the type it configures, and it reports members that the contract's run exercises and names. Writing the facts again in each configuration would be a second copy of the contract, the duplication one suite per layer exists to avoid (ARCHITECTURE 17.5). Scoped by message to exercised-but-unnamed findings: a member no test runs is still reported.",
       "owner": "@kmettias",
@@ -125,7 +125,7 @@
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/PooledCountedBitTrieMultiset.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/PooledCountedBitTrieMultiset.cs",
       "message": "is exercised by a test, and NO TEST NAMES IT",
       "reason": "PooledCountedBitTrieMultiset's Count, Empty, TryRemove, TryMaxXor and CountXorBelow are held to IXorMultiset's contract by XorMultisetContractTests, the layer's one contract suite, whose every fact PooledCountedBitTrieMultisetTests inherits; its own fact is that the view holds no state of its own. check-test-coverage reads a test's subject from the class that declares the test method, so facts a configuration inherits from a contract suite never reach the type it configures, and it reports members that the contract's run exercises and names. Writing the facts again in each configuration would be a second copy of the contract, the duplication one suite per layer exists to avoid (ARCHITECTURE 17.5). Scoped by message to exercised-but-unnamed findings: a member no test runs is still reported.",
       "owner": "@kmettias",
@@ -263,28 +263,28 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/BinarySlots.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/BinarySlots.cs",
       "reason": "ChildOfRank's _slots[digit]! reads the slot a rank below the child count maps to: rank 0 is the 0 slot when it holds a child and the 1 slot otherwise, and rank 1 exists only when both do, so the slot read is one the count counted. Named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-mutable-struct",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/BinarySlots.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/BinarySlots.cs",
       "reason": "BinarySlots is a trie node's own child store, kept inline as a field of its TrieNode so that a step from a node to its child reads the child straight from the node, as AlphabetSlots' waiver says of the slot store. Adding a child writes a slot, so the store changes; TrieNode hands it out only by ref, so the change lands in the node's own field. Its nested DigitSlots is the C# inline array that holds the two slots, and an inline array is a struct of writable elements by the language's own definition; a class would put an object between each node and its children, the hop this store exists to avoid.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/TwoFieldBitTrie.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/TwoFieldBitTrie.cs",
       "reason": "DescendOneLevel's (...)! promises the same bit's child is present once the opposite bit's child is absent: every Insert walks all 32 levels before it returns and nothing is ever removed, so every node the walk reaches above the last level has a child, and with the opposite one absent the same one is present by elimination between exactly two. TryMaxXor walks only once Count \u003e 0. It is the old flat BitTrie's walk and the reasoning its waiver gave. Named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/BitTrie.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/BitTrie.cs",
       "message": "is exercised by a test, and NO TEST NAMES IT",
       "reason": "BitTrie's Insert, HasKey, HasPrefix and TryMaxXor are held to IMaxXorSet's contract by MaxXorSetContractTests, the layer's one contract suite, which BitTrieSetTests runs over BitTrie through its view BitTrieSet, and to the key-set contract by TrieContractTests' OverInt32Bits configuration in TrieTests. check-test-coverage reads a test's subject from the class that declares the test method, so facts a configuration inherits from a contract suite never reach the type it configures, and it reports members that the contract's run exercises and names. Writing the facts again in each configuration would be a second copy of the contract, the duplication one suite per layer exists to avoid (ARCHITECTURE 17.5). Scoped by message to exercised-but-unnamed findings: a member no test runs is still reported.",
       "owner": "@kmettias",
@@ -292,7 +292,7 @@
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/BitTrieSet.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/BitTrieSet.cs",
       "message": "is exercised by a test, and NO TEST NAMES IT",
       "reason": "BitTrieSet's Count, Empty, HasKey, HasPrefix and TryMaxXor are held to IMaxXorSet's contract by MaxXorSetContractTests, the layer's one contract suite, whose every fact BitTrieSetTests inherits; BitTrieSetTests' own fact is that the view holds no state of its own. check-test-coverage reads a test's subject from the class that declares the test method, so facts a configuration inherits from a contract suite never reach the type it configures, and it reports members that the contract's run exercises and names. Writing the facts again in each configuration would be a second copy of the contract, the duplication one suite per layer exists to avoid (ARCHITECTURE 17.5). Scoped by message to exercised-but-unnamed findings: a member no test runs is still reported.",
       "owner": "@kmettias",
@@ -300,7 +300,7 @@
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/TwoFieldBitTrie.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/TwoFieldBitTrie.cs",
       "message": "is exercised by a test, and NO TEST NAMES IT",
       "reason": "TwoFieldBitTrie's Count, Empty, HasKey, HasPrefix and TryMaxXor are held to IMaxXorSet's contract by MaxXorSetContractTests, the layer's one contract suite, whose every fact TwoFieldBitTrieTests inherits, and to the key-set contract by TrieContractTests' OverTwoFieldBits configuration in TrieTests, the same two suites the template meets. check-test-coverage reads a test's subject from the class that declares the test method, so facts a configuration inherits from a contract suite never reach the type it configures, and it reports members that the contract's run exercises and names. Writing the facts again in each configuration would be a second copy of the contract, the duplication one suite per layer exists to avoid (ARCHITECTURE 17.5). Scoped by message to exercised-but-unnamed findings: a member no test runs is still reported.",
       "owner": "@kmettias",
@@ -816,7 +816,7 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/FindClosest.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/FindClosest.cs",
       "reason": "each default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true); named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -935,77 +935,77 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/SuffixTree.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/SuffixTree.cs",
       "reason": "RequireChild's ChildFor(key)! is named inline as a `presumption: allow` comment stating the invariant that makes it true (key freshly enumerated from the store's Letters immediately before the call) - recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-readonly-fields",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/SuffixTreeNode.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/SuffixTreeNode.cs",
       "reason": "_children is returned by ref from Children, which ITrieNode asks of every node class so that adding a child through the store changes the node's own field, as TrieNode's waiver says. A readonly field can only be returned as ref readonly, which does not meet that contract. This node's store is a hash map behind a reference, so a copy would share its children, but the contract is the one walk's for every store, slots kept inline among them.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/Trie.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/Trie.cs",
       "reason": "TryGetValue's value = default! is named inline as a `presumption: allow` comment stating the invariant that makes it true (value is only meaningful when the method returns true, the standard TryGetValue/TryParse out-parameter contract Dictionary\u003cTKey, TValue\u003e.TryGetValue uses) - recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-mutable-struct",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/AlphabetSlotsEnumerator.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/AlphabetSlotsEnumerator.cs",
       "reason": "An enumerator exists to be advanced: foreach calls MoveNext on it, which moves the unvisited-letters mask on and sets Current. It is a struct so that walking a node's children allocates nothing, the reason List<T>.Enumerator is a mutable struct too; a class would cost an allocation per node a walk visits.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/AlphabetSlotsEnumerator.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/AlphabetSlotsEnumerator.cs",
       "reason": "MoveNext's _slots.ChildAt(letter)! is named inline as a `presumption: allow` comment stating the invariant that makes it true (the letter was read from the store's child mask, so the store has a child for it) - recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/TrieNode.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/TrieNode.cs",
       "reason": "Value's default! is named inline as a `presumption: allow` comment stating the invariant that makes it true (Value is only meaningful once HasValue is true, checked by every reader before use) - recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/AlphabetSlots.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/AlphabetSlots.cs",
       "reason": "The two slot reads in ChildOfRank and GetOrAddChild are named inline as `presumption: allow` comments stating the invariant that makes them true (the store's mask has the child's bit set, and every set bit has its child stored at the layout's position) - recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-mutable-struct",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/AlphabetSlots.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/AlphabetSlots.cs",
       "reason": "AlphabetSlots is a trie node's own child store, kept inline as a field of its TrieNode so that a step from a node to its child reads the mask and the slot array with no object between them, as the node itself held them before the store was split out (one-trie plan, 2026-11-04). Adding a child sets a mask bit, so the store changes; TrieNode hands it out only by ref (`ref TStore Children`), so every change lands in the node's own field and never in a copy, and no caller copies a store out of its node (checked across every user, 2026-11-04). A readonly struct would make each add return a new store for the node to write back, a change to ITrieChildStore's contract for every store with no gain in behavior.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-value-sharing",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/AlphabetSlots.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/AlphabetSlots.cs",
       "reason": "Copies of a store share its slot array, and a copy is not meant to exist: the store's one home is its TrieNode's field, reached by ref. A reference-type store would put an object between each node and its children, the hop this layout exists to avoid. The one copy taken on purpose is the enumerator's, which reads the children as they stand, like List\u003cT\u003e.Enumerator; adding to a node while walking it is as invalid as changing a list while enumerating it.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/AlphabetSlots.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/AlphabetSlots.cs",
       "reason": "ChildAt, ChildFor and ChildOfRank are the store's three ways of finding one child: by the alphabet's slot, by a key character, and by rank in letter order. The store already is the module for a node's children, so the shared prefix names its one subject rather than a hidden second responsibility, and ChildFor and ChildOfRank are the names ITrieChildStore and IOrderedTrieChildStore give every store.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-readonly-fields",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/Tries/TrieNode.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/TrieNode.cs",
       "reason": "_children is returned by ref from Children, so that adding a child through the store changes this node's own field. A readonly field can only be returned as ref readonly, through which each add would act on a defensive copy and the child would be lost.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -2294,7 +2294,7 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/QuadTreeGrid.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/QuadTreeGrid.cs",
       "fingerprint": "893c440b53f5fb62",
       "reason": "A non-leaf QuadTreeNode carries all four quadrants - QuadTreeNode's own all-or-nothing invariant - and Fill reaches these four lines only after its own IsLeaf early return above, which returns for every leaf. Every builder of a non-leaf sets IsLeaf false only in the object initializer that fills all four quadrants: ConstructQuadTreeSolution's two BuildRegion strategies, and OrByDirectRecursiveMerge, which builds its merged parent the same way.",
       "owner": "@kmettias",
@@ -2302,7 +2302,7 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/QuadTreeGrid.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/QuadTreeGrid.cs",
       "fingerprint": "ddc6946345d2f0d7",
       "reason": "A non-leaf QuadTreeNode carries all four quadrants - QuadTreeNode's own all-or-nothing invariant - and Fill reaches these four lines only after its own IsLeaf early return above, which returns for every leaf. Every builder of a non-leaf sets IsLeaf false only in the object initializer that fills all four quadrants: ConstructQuadTreeSolution's two BuildRegion strategies, and OrByDirectRecursiveMerge, which builds its merged parent the same way.",
       "owner": "@kmettias",
@@ -2310,7 +2310,7 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/QuadTreeGrid.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/QuadTreeGrid.cs",
       "fingerprint": "2c89b71b90fa78c8",
       "reason": "A non-leaf QuadTreeNode carries all four quadrants - QuadTreeNode's own all-or-nothing invariant - and Fill reaches these four lines only after its own IsLeaf early return above, which returns for every leaf. Every builder of a non-leaf sets IsLeaf false only in the object initializer that fills all four quadrants: ConstructQuadTreeSolution's two BuildRegion strategies, and OrByDirectRecursiveMerge, which builds its merged parent the same way.",
       "owner": "@kmettias",
@@ -2318,7 +2318,7 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/QuadTreeGrid.cs",
+      "path": "DSAExperimentation/DataStructures/Graph/Dags/Trees/QuadTreeGrid.cs",
       "fingerprint": "569c243d048f3b67",
       "reason": "A non-leaf QuadTreeNode carries all four quadrants - QuadTreeNode's own all-or-nothing invariant - and Fill reaches these four lines only after its own IsLeaf early return above, which returns for every leaf. Every builder of a non-leaf sets IsLeaf false only in the object initializer that fills all four quadrants: ConstructQuadTreeSolution's two BuildRegion strategies, and OrByDirectRecursiveMerge, which builds its merged parent the same way.",
       "owner": "@kmettias",
@@ -3385,7 +3385,7 @@
     },
     {
       "check": "check-mutable-struct",
-      "path": "DSAExperimentation.Tests/DataStructures/Graph/Engines/Dags/Trees/Fixtures/CountingInOrderHooks.cs",
+      "path": "DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/Fixtures/CountingInOrderHooks.cs",
       "reason": "The fixture exists to be mutable: it counts by value so a test can see that every in-order visit acted on the one hook value Walk hands back, rather than on a copy a recursive frame was given - which a hook appending to a list it holds cannot show. Its setter is private and only Visit changes it, so the hazard this rule names cannot be written outside the type.",
       "owner": "@kmettias",
       "expires": "2027-01-01"

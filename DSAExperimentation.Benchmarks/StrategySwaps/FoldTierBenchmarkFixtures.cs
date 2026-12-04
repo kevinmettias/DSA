@@ -3,7 +3,7 @@ using DSAExperimentation.Algorithms.Folding.Dags;
 using DSAExperimentation.Algorithms.Folding.Dags.Trees;
 using DSAExperimentation.Algorithms.Metrics;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

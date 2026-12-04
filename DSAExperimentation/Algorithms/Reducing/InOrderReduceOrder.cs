@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.Walking;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 
 namespace DSAExperimentation.Algorithms.Reducing;
 

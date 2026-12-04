@@ -12,7 +12,7 @@ public sealed partial class NotationTypesTests
 
     private const string Holder = """
         using System.Collections.Generic;
-        using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+        using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 
         internal sealed class Holder
         {

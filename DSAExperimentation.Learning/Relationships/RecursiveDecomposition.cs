@@ -15,13 +15,13 @@ namespace DSAExperimentation.Learning.Relationships;
 internal static class RecursiveDecompositionRelationships
 {
     private const string DagGuaranteeSource =
-        "DSAExperimentation/DataStructures/Graph/Engines/Dags/IDagTopology.cs";
+        "DSAExperimentation/DataStructures/Graph/Dags/IDagTopology.cs";
 
     private const string TreeGuaranteeSource =
-        "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/ITreeTopology.cs";
+        "DSAExperimentation/DataStructures/Graph/Dags/Trees/ITreeTopology.cs";
 
     private const string BinaryTreeSource =
-        "DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/BinaryTreeTopology.cs";
+        "DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs";
 
     private const string MaxDepthSource =
         "DSAExperimentation.LeetCode.Solutions/MaximumDepthOfBinaryTree/MaximumDepthOfBinaryTreeSolution.cs";

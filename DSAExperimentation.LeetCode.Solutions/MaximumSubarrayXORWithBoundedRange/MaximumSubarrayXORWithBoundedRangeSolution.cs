@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.DataStructures.MonotonicDeque;
 using DSAExperimentation.DataStructures.PrefixSums;

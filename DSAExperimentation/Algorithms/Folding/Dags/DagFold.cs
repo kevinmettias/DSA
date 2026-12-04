@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Engines.Dags;
+using DSAExperimentation.DataStructures.Graph.Dags;
 using DSAExperimentation.Algorithms.Folding;
 
 namespace DSAExperimentation.Algorithms.Folding.Dags;

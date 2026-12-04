@@ -1,9 +1,9 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.LeetCode.Solutions.LongestCommonSuffixQueries;
-using SuffixTrie = DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.Trie<
-    DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.AlphabetSlots<
+using SuffixTrie = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.Trie<
+    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.DenseTrieLayout,
+        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.DenseTrieLayout,
         int>,
     int>;
 

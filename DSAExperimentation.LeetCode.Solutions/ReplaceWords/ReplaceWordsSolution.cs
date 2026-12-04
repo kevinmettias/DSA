@@ -1,8 +1,8 @@
 using DSAExperimentation.Domain.Language.English;
-using RootTrie = DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.Trie<
-    DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.AlphabetSlots<
+using RootTrie = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.Trie<
+    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
         bool>,
     bool>;
 

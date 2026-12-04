@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.Algorithms.Traversal.BreadthFirst;
 
 namespace DSAExperimentation.Tests.Algorithms.Traversal.BreadthFirst.Fixtures;

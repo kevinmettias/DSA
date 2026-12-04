@@ -33,7 +33,7 @@ internal static class GeneratorProbe
             }
         }
 
-        namespace DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees
+        namespace DSAExperimentation.DataStructures.Graph.Dags.Trees
         {
             public sealed class BinaryTreeNode<T> { }
         }

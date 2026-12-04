@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 using DSAExperimentation.LeetCode.Solutions.ImplementTrie;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.ImplementTrie;

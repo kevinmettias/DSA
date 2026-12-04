@@ -2,7 +2,7 @@ using DSAExperimentation.Algorithms.DynamicProgramming;
 using DSAExperimentation.Algorithms.Folding;
 using DSAExperimentation.Algorithms.Folding.Dags.Trees;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfWaysToReorderArrayToGetSameBST;
 

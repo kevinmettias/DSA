@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.Metrics;
 using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 
 namespace DSAExperimentation.Benchmarks.Tests.ProblemSolutions;
 

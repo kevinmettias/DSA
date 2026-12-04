@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.LeetCode.Solutions.RecoverBinarySearchTree;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.RecoverBinarySearchTree;

@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using RootMaskTree = DSAExperimentation.DataStructures.FenwickTree.FenwickTree<
     int, DSAExperimentation.Domain.Mathematics.Algebra.BitwiseXor<int>>;
 

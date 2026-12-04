@@ -1,9 +1,9 @@
 using DSAExperimentation.DataStructures.Set;
 using DSAExperimentation.LeetCode.Solutions.ConcatenatedWords;
-using WordTrie = DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.Trie<
-    DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.AlphabetSlots<
+using WordTrie = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.Trie<
+    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.DenseTrieLayout,
+        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.DenseTrieLayout,
         bool>,
     bool>;
 

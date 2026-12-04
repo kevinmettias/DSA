@@ -1,5 +1,5 @@
 using System.Text;
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.DataStructures.RollingHash;
 
 namespace DSAExperimentation.LeetCode.Solutions.CheckIfDfsStringsArePalindromes;

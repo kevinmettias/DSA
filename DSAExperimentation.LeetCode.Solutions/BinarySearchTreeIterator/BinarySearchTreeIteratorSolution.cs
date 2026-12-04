@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
-using NodeStack = DSAExperimentation.DataStructures.Stack.Stack<DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.BinaryTreeNode<int>>;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
+using NodeStack = DSAExperimentation.DataStructures.Stack.Stack<DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeNode<int>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.BinarySearchTreeIterator;
 

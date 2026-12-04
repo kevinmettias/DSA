@@ -1,13 +1,13 @@
 using DSAExperimentation.DataStructures;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.DataStructures.FenwickTree;
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 
 namespace DSAExperimentation.LeetCode.Solutions.ConstructQuadTree;
 
 // LeetCode 427. Construct Quad Tree: recursively split an n x n binary grid into
 // four equal quadrants, stopping and emitting a leaf the moment a region is
-// uniform (all 0s or all 1s). QuadTreeNode is DataStructures.Graph.Engines.Dags.
+// uniform (all 0s or all 1s). QuadTreeNode is DataStructures.Graph.Dags.
 // Trees' fixed-4-ary tree node - the same shape LC 558 (Logical Or of Two Binary
 // Grids Represented as Quad Trees) needs, so it lives beside its arity siblings
 // (BinaryTreeNode, RootedTreeNode) rather than pinned to this one problem.

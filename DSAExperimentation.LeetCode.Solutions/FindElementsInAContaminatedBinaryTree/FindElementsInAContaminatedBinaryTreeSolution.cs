@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Traversal.TopDown;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.DataStructures.Set;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindElementsInAContaminatedBinaryTree;

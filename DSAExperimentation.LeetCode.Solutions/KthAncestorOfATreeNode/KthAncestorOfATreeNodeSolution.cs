@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 
 namespace DSAExperimentation.LeetCode.Solutions.KthAncestorOfATreeNode;
 

@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.DisjointSet;
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.Domain.Mathematics.Lattices;
 
 namespace DSAExperimentation.LeetCode.Solutions.DetectCyclesIn2DGrid;

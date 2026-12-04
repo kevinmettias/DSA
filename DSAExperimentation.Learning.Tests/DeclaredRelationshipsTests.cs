@@ -28,7 +28,7 @@ public sealed partial class DeclaredRelationshipsTests
         var expected = new IndexRow(
             new IndexEnds(
                 "DSAExperimentation.Algorithms.Ancestry.LowestCommonAncestor",
-                "DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.ITreeTopology`2"),
+                "DSAExperimentation.DataStructures.Graph.Dags.Trees.ITreeTopology`2"),
             RelationshipKind.Requires,
             EvidenceClass.Declared,
             DeclaredRelationships.ConstraintSource);

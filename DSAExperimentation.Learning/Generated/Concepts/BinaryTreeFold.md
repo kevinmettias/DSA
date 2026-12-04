@@ -137,7 +137,7 @@ per node correct, and the shape of the report decides whether the answer is at t
 
 ### refines
 
-- Declared: Binary-tree fold refines Tree fold — DSAExperimentation/DataStructures/Graph/Engines/Dags/Trees/BinaryTreeTopology.cs
+- Declared: Binary-tree fold refines Tree fold — DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs
 
 ## Specialization records
 

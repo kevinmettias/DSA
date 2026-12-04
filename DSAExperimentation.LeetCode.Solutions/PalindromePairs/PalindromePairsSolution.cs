@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.StringMatching;
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 using DSAExperimentation.DataStructures.HashMap;
 using DSAExperimentation.Domain.Language.English;
 

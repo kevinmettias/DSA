@@ -89,13 +89,13 @@ public sealed partial class BaselineTraceTests
     [Fact]
     public void From_LibraryWitnessAsATypeArgument_IsCharged()
         => Assert.Contains(
-            "DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.PackedTrieLayout",
+            "DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout",
             ReachedLibraryNames(
                 """
-                public static int Baseline(int[] values) => values.Length + Slots<DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.PackedTrieLayout>.First;
+                public static int Baseline(int[] values) => values.Length + Slots<DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout>.First;
 
                 private static class Slots<TLayout>
-                    where TLayout : struct, DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.ITrieLayout
+                    where TLayout : struct, DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieLayout
                 {
                     public static int First => TLayout.InitialCapacity(26);
                 }
@@ -439,7 +439,7 @@ public sealed partial class BaselineTraceTests
     private static string ProbeSource(string solutionMembers, string benchmarkMembers, string fixtureMembers)
         => $$"""
             using BenchmarkDotNet.Attributes;
-            using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees;
+            using DSAExperimentation.DataStructures.Graph.Dags.Trees;
             using DSAExperimentation.LeetCode.Solutions.Probe;
             using RepoStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
 

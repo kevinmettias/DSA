@@ -1,16 +1,16 @@
-using DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 using DSAExperimentation.Domain.Language.English;
-using DenseWords = DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.PrefixSet<
-    DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.AlphabetSlots<
+using DenseWords = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PrefixSet<
+    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.DenseTrieLayout,
+        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.DenseTrieLayout,
         bool>>;
-using HashedWords = DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.PrefixSet<
-    DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.HashedChildren<bool>>;
-using PackedWords = DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.PrefixSet<
-    DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.AlphabetSlots<
+using HashedWords = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PrefixSet<
+    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.HashedChildren<bool>>;
+using PackedWords = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PrefixSet<
+    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
         bool>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ImplementTrie;

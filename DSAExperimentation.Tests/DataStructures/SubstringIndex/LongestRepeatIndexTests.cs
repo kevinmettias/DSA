@@ -3,7 +3,7 @@ using DSAExperimentation.Tests.DataStructures.SubstringIndex.Fixtures;
 using SuffixArrayStructure = DSAExperimentation.DataStructures.SuffixArray.SuffixArray;
 using SuffixAutomatonStructure = DSAExperimentation.DataStructures.SuffixAutomaton.SuffixAutomaton;
 using SuffixTreeStructure =
-    DSAExperimentation.DataStructures.Graph.Engines.Dags.Trees.Tries.SuffixTree;
+    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.SuffixTree;
 
 namespace DSAExperimentation.Tests.DataStructures.SubstringIndex;
 
