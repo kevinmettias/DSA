@@ -1803,7 +1803,7 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     build and tests rather than the full gate; the loop's lander gates the whole repository on
     every landing.
 
-- **P1.6 Study views — DONE (2026-12-03).** The `study` command writes the concept-first paths, the
+- **P1.6 Study views — DONE (2026-12-03; `f0336635`, `bf5a2e25`).** The `study` command writes the concept-first paths, the
   blind practice lists with their keys, and the progress summary; three families carry a
   `FamilyDefinition` with its authored prose; `Practice/log.tsv` is added with its header row only.
   The family-definition, blind-entry, key-order and progress-summarizer tests hold the rules, and the
@@ -3421,6 +3421,13 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   as the check requires: a production-folder-only run reports the learning project's existing types
   unexercised because their companion tests sit in the sibling project, and each new type now has a
   same-named companion test class with a member-named test.
+- 2026-12-03 — The w2 conflict on `602acf40` needed no redo: P1.6 is DONE at HEAD and that commit's
+  content is there, landed as `f0336635` and followed by `bf5a2e25`. Every file of `602acf40`'s tree
+  is identical to HEAD's except `BlindListTests.cs`, which `bf5a2e25` fixed to read an entry line
+  independently of CRLF, and the ledger, whose other differences are later items' lines. The item's
+  claim belongs to w5, and landing it again would list the item twice, which the driver refuses, so
+  the pass recorded the resolution instead of re-implementing it. No unclaimed ready item remained:
+  P1.8-W1 is claimed by w1, and P1.8-W2, P1.8-W3 and P1.7 await it. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
