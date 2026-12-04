@@ -4053,7 +4053,10 @@ and together precede the audit, so the arm each ships is the arm its part measur
   M2a-1's first attempt on 2026-12-04 could not start: the ended attempt's `F:/build/bdn-ab.lock`
   directory was still there, `bdn-ab` exits 3 on it, and a worker session's permission layer refuses
   `rmdir` on `F:/build`; the owner-queue entry on that stale lock carries the diagnosis and the
-  options, and no measurement is recorded for the attempt.
+  options, and no measurement is recorded for the attempt. A later pass that claimed
+  `measure-phase-2` began after 08:51 and retried M2a-1 twice; both attempts exited 3 on the same
+  lock, so the lock outlived the attempt that left it and a further pass start. The sub-pass stays
+  unmeasured with that reason until the lock is removed.
   - Why: the rows these passes produce are the only authority under §21.5 for which consumer
     P2.7-W2 moves and which it keeps, and a measurement that cannot pair an arm measures nothing.
     The 16 retarget classes are the engine, tier, P2.5 and P2.4 entry points whose bodies the phase
@@ -4843,7 +4846,8 @@ recommendation. The loop works on other items meanwhile.
   repository); (b) have the driver create and keep one before worktree at `514c86d5` under
   `F:/build/loop/before/phase-2`, built or buildable, for the two parts to read; (c) run M1a and
   M1b in the main checkout, with the owner creating the before worktree there. Recommendation:
-  (a), with (b) as the fallback; M2a and M2b need no before tree and run without it.
+  (a), with (b) as the fallback. M2a and M2b need no before tree, so this entry does not gate them;
+  the stale lock recorded below does, and it now gates every part of P2.7-M.
 - **The measurement lock outlives the run that took it, and a worker session cannot clear it.**
   What: `bdn-ab` takes `F:/build/bdn-ab.lock` with an atomic `Mkdir` and removes it when it exits;
   the 2026-12-04 attempt that the pass window ended mid-class left the directory behind (its last
@@ -4865,6 +4869,9 @@ recommendation. The loop works on other items meanwhile.
   can both check and remove); (b) grant worker sessions `rmdir` on exactly that path, so a pass that
   observes a stale lock can clear it; (c) give `bdn-ab` an `unlock` verb and let the driver call it
   before a pass. Recommendation: (a) now; (b) or (c) if the owner prefers worker-side recovery.
+  The lock has already outlived the pass end option (a) targets: the pass that held the measurement
+  ended without a row, and the pass that began after 08:51 on 2026-12-04 still found the lock there —
+  its two M2a-1 attempts exited 3 on it — so no measurement row exists for those attempts either.
   P2.7-M resumes at M2a-1 once the lock is clear.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
@@ -7313,6 +7320,22 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   flag parsing and `NArg` check and `readAARun` in `report.go`, the three run commands M1a orders,
   and `git diff` showing only the two invocations and this entry; docs-only, so the ledger is the
   only changed file and no build, test or lint scope applies. (w4)
+- 2026-12-04 — P2.7-M's M2a-1 is recorded as unmeasured with its reason, and the owner queue states
+  the blocker's current reach. The item already recorded the first attempt's failure on the leftover
+  `F:/build/bdn-ab.lock`; this pass began after 08:51 and claimed `measure-phase-2`, and its two
+  M2a-1 attempts each exited 3 on the same lock, so the lock has now outlived the attempt
+  that left it, the pass that recorded it and a further pass start, and no row exists for either
+  attempt. The before-checkout entry's closing "M2a and M2b need no before tree and run without it"
+  was written before the lock was found and read beside the later entry as though M2a and M2b run
+  now; it now says the entry does not gate them while the lock gates every part, and the lock entry
+  carries the later attempts. No item, status, part, class, verdict or pending-list entry changes.
+  This is the pass's unit because every implementable item is claimed or blocked — the phase
+  measurement by the lock, P2.7-W2 on that measurement, P2.5-W3 and P2.6-W1b on the owner, phase 3 on
+  the phase-2 audit — and P2.7-M's Change requires each sub-pass's record to give the reason a
+  candidate was not measured. Checked: the item's own `-lock F:/build/bdn-ab.lock` was used and no
+  substitute path was tried, both `bdn-ab run` invocations exited 3 on the same lock, the owner
+  queue's two entries read once through, and `git status` shows only the ledger; docs-only, so no
+  build, test or lint scope applies. It claims `records-phase-2-lock-state`. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
