@@ -4513,7 +4513,8 @@ hand-written problem arms whose composed strategies call the other two —
 `CountVisitedNodesInADirectedGraphBenchmarks`, named above for P2.7-W1b, times Tarjan as well.
 
 - **P2.8 Dataset drops back as promised cases — SPECIFIED (2026-12-04, owner; independent of the
-  other phase-2 items, so any free worker may take it).**
+  other phase-2 items; split the same day into P2.8a to P2.8d, each part its own claim — P2.8a and
+  P2.8b wait on the owner queue — so no pass takes P2.8 whole).**
   - Why: the owner ruled on 2026-12-04 that a `DatasetDropReason` should almost never be used:
     dropping a case hides it, where a promise keeps it visible and says why it does not test the
     question as LeetCode poses it. Several of the importer's reasons drop cases that break a
@@ -5538,8 +5539,13 @@ recommendation. The loop works on other items meanwhile.
   repository); (b) have the driver create and keep one before worktree at `514c86d5` under
   `F:/build/loop/before/phase-2`, built or buildable, for the two parts to read; (c) run M1a and
   M1b in the main checkout, with the owner creating the before worktree there. Recommendation:
-  (a), with (b) as the fallback. M2a and M2b need no before tree, so this entry does not gate them;
-  the stale lock recorded below does, and it now gates every part of P2.7-M.
+  (a), with (b) as the fallback. M2a and M2b need no before tree, so this entry does not gate them.
+  **Updated 2026-12-04:** the stale lock recorded below no longer gates any part — it was clear when
+  the 11:12 pass started and M2a-1's runs removed their own — and M1a-1's record (`67c4ed9a`) shows
+  its two A/B passes ran between `514c86d5` and `69d3473b`, so the phase base was available to that
+  sub-pass and this entry's premise, that no measurement part can materialize it, did not hold for
+  M1a-1; how it was materialized is not recorded. The remaining M1a and M1b sub-passes need the same
+  side, and the options above stand if one hits the refusal again.
 - **The measurement lock outlives the run that took it, and a worker session cannot clear it.**
   What: `bdn-ab` takes `F:/build/bdn-ab.lock` with an atomic `Mkdir` and removes it when it exits;
   the 2026-12-04 attempt that the pass window ended mid-class left the directory behind (its last
@@ -8364,6 +8370,29 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   entry), the item's own heading saying DONE with the owner's ruling, `git log --oneline -1
   7eb6e2e1`, and `git diff` showing only these ledger lines; docs-only, so the ledger is the only
   changed file and no build, test or lint scope applies. (w5)
+
+- 2026-12-04 — P2.8's heading now names its split and its per-part claims, so no pass takes the
+  item whole while a part is held. The brief's table showed P2.8 as one open row, "independent of
+  the other phase-2 items, so any free worker may take it", while the shared claims directory holds
+  `p2.8c` (w1) and `p2.8d` (w2); a pass that believed the heading would `mkdir claims/p2.8`, which
+  collides with neither part's claim, and then duplicate or conflict with a part another worker is
+  already implementing. The heading now records the same-day split into P2.8a to P2.8d, that each
+  part is its own claim, and that P2.8a and P2.8b wait on the owner queue (their entries in "L12
+  owner queue"), so the brief's title alone warns a reader. The item stays one item row — its split
+  creates no `^- **P2.` headings — so the preamble's "Twenty-six passes" under the recorded
+  leaf-row rule is unchanged. The owner-queue entry on the measurement's before checkout is also
+  updated: M1a-1's record (`67c4ed9a`) shows its two A/B passes ran between `514c86d5` and
+  `69d3473b`, so the phase base was available to that sub-pass and the entry's present-tense
+  premise, that no measurement part can materialize it, did not hold for M1a-1, and the lock entry
+  below no longer gates any part (it was clear at 11:12 and M2a-1 removed its own). This is the
+  pass's unit because every implementable item is claimed or waits: the phase measurement is
+  claimed (`measure-phase-2`, w4), P2.8c and P2.8d are claimed (w1, w2), P2.8a and P2.8b wait on the
+  owner queue, P2.7-W2a to W2d wait on P2.7-M's parts, and phase 3 waits on the phase-2 audit. It
+  claims `records-p2.8-split-heading`. Checked: the claims directory's owners, the brief's P2.8
+  row and the ledger's P2.8 split text, the two owner-queue entries P2.8a and P2.8b restate, M1a-1's
+  record and `git log -S` dates for the entry that added the before-checkout question (`79554da1`,
+  07:48) and for M1a-1's record (`67c4ed9a`, 10:52), and `git diff` showing only these ledger lines;
+  docs-only, so the ledger is the only changed file and no build, test or lint scope applies. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
