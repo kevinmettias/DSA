@@ -3259,13 +3259,15 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   - Proof: make `ParentArrayTree.Build` skip the reachability check and its unreachable-node test
     must fail; give it a two-node cycle and its cycle test must fail.
 
-- **P2.6 Array-and-index tree witnesses — SPECIFIED (2026-12-03; split 2026-12-04 into P2.6-W1 and
-  P2.6-W2, and its W1 into P2.6-W1a and P2.6-W1b; runs after P2.5-W2).** The item holds three
+- **P2.6 Array-and-index tree witnesses — DONE (2026-12-04; split 2026-12-04 into P2.6-W1 and
+  P2.6-W2, and its W1 into P2.6-W1a and P2.6-W1b; ran after P2.5-W2).** The item held three
   passes of the size this phase has used: the children view and the five array-and-index witnesses
-  with their universes and evidence (W1a), the heap array's slot view in the shape D16 settles
-  (W1b), and the heap derived on the general walk, with its randomized agreement, its
-  specialization record and its A/B arm (W2). W1a runs after P2.5-W2; W1b waits on D16 and runs
-  after W1a; W2 runs after W1a, whose heap successor witness it walks over. Its why is unchanged:
+  with their universes and evidence (W1a, DONE as `202b5090`), the heap array's slot view in the
+  shape D16 settles (W1b, BLOCKED ON OWNER), and the heap derived on the general walk, with its
+  randomized agreement, its specialization record and its A/B arm (W2, DONE as `b8c5a3e6`). W1a ran
+  after P2.5-W2; W2 ran after W1a, whose heap successor witness it walks over; W1b waits on D16 and
+  gates nothing, so it is the item's only open part: the parent closes with W1b named, and W1b
+  stays in the order as its own item. Its why is unchanged:
   - Why: §13.7 answers that `SegmentTree`, `FenwickTree`, `RangeFenwickTree` and `Heap` are array +
     index-arithmetic representations whose node is an index into their own storage, so none can
     carry a `TChildren` witness while the engines require `TNode : class`. P2.2 gave a topology a
@@ -5694,6 +5696,18 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   test class lives in the Tests project and the check attributes it by name only when both are in the
   corpus. The four `name-semantics` advisory rows on the new test class are the same rows the
   existing `HeapTests` carries unwaived, so none is new debt. (w1)
+- 2026-12-04 — P2.6's parent is marked DONE now that its landable passes have landed (`202b5090`,
+  `b8c5a3e6`) and its only open part is P2.6-W1b, the heap array's slot view that waits on D16 and
+  whose heading says it gates nothing. Leaving the parent open would head the order with a question
+  only the owner can answer and stall P2.7 and the phase-2 audit behind it — the same outcome the
+  P2.5 parent close avoided — and P2.6-W1b remains in the order as its own item with the owner
+  queue unchanged. Checked at HEAD `b8c5a3e6`: the five successor witnesses and their universes,
+  the shared `OffsetChildren`, and `HeapByTopology` exist, ARCHITECTURE §13.7's per-witness
+  paragraph names each mechanism and the derived sift, and the 77 array-tree and sifting tests in
+  `DSAExperimentation.Tests` pass. Docs-only, so the ledger is the only changed file. Closing it is
+  this pass's unit of work because the one ready implementation item is claimed (P2.7-W1g by w1),
+  every other P2.7 arm waits on W1g to W1i (W1h/W1i wait on W1g itself), P2.6-W1b and P2.5-W3 wait
+  on the owner, and phase 3 awaits the phase-2 audit. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
