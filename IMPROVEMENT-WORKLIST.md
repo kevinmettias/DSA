@@ -2526,13 +2526,8 @@ An item that changes timed code adds its benchmark classes to "Measurement pendi
 end of this section; P2.7-M measures them in its sub-passes, each with its own passes and A/A,
 before the audit (§21.5, §21.6): a class the phase retargeted is read against the commit
 before the phase, where its old body is, and a class whose arm the phase added is read at HEAD,
-where the arm's ratio to its class's baseline is the change. P2.7's W2 parts follow their measurement
-parts and together precede the audit, so the arm each ships is the arm its part measured.
-end of this section; the phase's measurement pass measures them together, two passes and an A/A,
-before its audit (§21.5, §21.6): P2.7-M measures a class the phase retargeted against the commit
-before the phase, where its old body is, and a class whose arm the phase added at HEAD, where the
-arm's ratio to the arm it retargets — its control — is the change, the class's baseline only
-normalizing the report. P2.7's W2 parts follow their measurement parts
+where the arm's ratio to the arm it retargets — its control — is the change, the class's baseline
+only normalizing the report. P2.7's W2 parts follow their measurement parts
 and together precede the audit, so the arm each ships is the arm its part measured.
 
 - **P2.1 Take `Engines` out of the graph tree path — DONE (2026-12-03).**
@@ -7168,6 +7163,25 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   classes, and the solution doc comments at HEAD; the classes partition, the pending list and the
   M-parts' class sets are unchanged. Docs-only, so the ledger is the only changed file and
   no build, test or lint scope applies. (w5)
+- 2026-12-04 — The phase-2 pending-list paragraph is repaired to one paragraph. `015ee44c` was to
+  correct the preamble's "the arm's ratio to its class's baseline is the change"; it appended the
+  corrected text as a second paragraph instead of replacing the first, so HEAD held the old
+  baseline claim and a duplicate whose opening was the earlier sentence's tail, "end of this
+  section; the phase's measurement pass measures them together, two passes and an A/A" — language
+  `f9d74258` had already replaced because P2.7-M's sub-passes each run their own passes, not one
+  pass over all classes. The paragraph now opens once, keeps `f9d74258`'s sub-pass sentence and
+  `015ee44c`'s control rule ("the arm's ratio to the arm it retargets — its control — is the
+  change, the class's baseline only normalizing the report"), and closes once. No item, status,
+  class set, part, pending-list entry or requirement changes; phase 3's identical-sounding sentence
+  stays, since phase 3 has no measurement split and its one pass really does measure the classes
+  together. This is the pass's unit because every implementable item is claimed or waits — the
+  phase measurement is claimed by w1 and cannot start while `F:/build/bdn-ab.lock` is present,
+  P2.7-W2a to W2d wait on its parts, P2.5-W3 and P2.6-W1b wait on the owner, and phase 3 waits on
+  the phase-2 audit — and a preamble that still states the baseline rule contradicts P2.7-M, which
+  the measurement and W2c/W2d must read. It claims `records-phase-2-pending-splice`. Checked:
+  `f9d74258`'s and `015ee44c`'s diffs of the region, the paragraph read once through, and
+  `grep -n "measures them together"` showing only the generic phase-0 rule and phase 3's sentence;
+  docs-only, so the ledger is the only changed file and no build, test or lint scope applies. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
