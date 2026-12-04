@@ -1,3 +1,4 @@
+using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Concepts;
@@ -11,4 +12,15 @@ internal sealed record DagFold : Concept
 
     public override IReadOnlyList<ConceptFamily> Families =>
         [ConceptFamily.DependencyEvaluation, ConceptFamily.RecursiveDecomposition];
+
+    // The second fold record (P1.4-W2): the DAG fold specializes to the tree fold once its topology
+    // promises unique ancestry, so the memo leaves too. SkewedFoldTierBenchmarks measures the tiers on a
+    // deep chain, where the memo's absence shows.
+    public static SpecializationRecord ToTreeFold { get; } = new(
+        RelationshipEnd.Concept(typeof(DagFold)),
+        RelationshipEnd.Concept(typeof(TreeFold)),
+        new SpecializationImplementations(
+            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Folding.Dags.DagFold))],
+            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold))]),
+        typeof(SkewedFoldTierBenchmarks));
 }

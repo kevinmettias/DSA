@@ -110,6 +110,64 @@ public sealed partial class ConceptDocumentsTests
 
     private static Type[] ProbeConcepts => [typeof(ProbeConcept), typeof(SpecializedProbeConcept)];
 
+    // The learning project's own concepts, whose records must pair with their documents and carry the
+    // eight subsections the record's prose argues (ARCHITECTURE 21.4, P1.4-W2).
+    [Fact]
+    public void SpecializationFindings_TheLearningProjectsRecordsPairWithTheirDocuments()
+    {
+        var findings = ConceptDocuments.SpecializationFindings(
+            ConceptSet.TypesIn(typeof(Concept).Assembly),
+            LearningConceptsFolder());
+
+        Assert.Empty(findings);
+    }
+
+    [Fact]
+    public void EveryLearningSpecializationRecord_CarriesTheEightAspectsAsSubsections()
+    {
+        var findings = AspectFindings();
+        var report = string.Join(Environment.NewLine, findings);
+
+        Assert.True(findings.Count == 0, report);
+    }
+
+    private static IReadOnlyList<string> AspectFindings()
+    {
+        string[] aspectHeadings =
+        [
+            "The guarantee added",
+            "The state and operations removed",
+            "The proof obligation",
+            "What fails when the guarantee is false",
+            "The complexity changed",
+            "The kind of specialization",
+            "How each property is realized",
+            "The abstractions eliminated",
+        ];
+        var folder = LearningConceptsFolder();
+
+        return ConceptSet.TypesIn(typeof(Concept).Assembly)
+            .SelectMany(ConceptSet.SpecializationRecordsOf)
+            .SelectMany(record => MissingAspectsOf(record, folder, aspectHeadings))
+            .ToList();
+    }
+
+    private static IReadOnlyList<string> MissingAspectsOf(
+        SpecializationRecord record,
+        string folder,
+        IReadOnlyList<string> aspectHeadings)
+    {
+        var path = ConceptDocuments.PathOf(record.To.Type, folder);
+        var document = File.ReadAllText(path);
+
+        return aspectHeadings
+            .Where(heading => !document.Contains($"### {heading}", StringComparison.Ordinal))
+            .Select(heading => $"{record.To.Identity} lacks the subsection '{heading}'.")
+            .ToList();
+    }
+
+    private static string LearningConceptsFolder() => Path.Combine(TestRepository.FolderOf("DSAExperimentation.Learning"), "Concepts");
+
     private static string ProbeHeading() =>
         ConceptDocuments.SpecializationHeading(
             ConceptSet.InstanceOf(typeof(ProbeConcept)),

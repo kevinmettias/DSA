@@ -1571,7 +1571,7 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     the worktree that holds both learning projects. No timed code changed, so nothing joins phase
     1's measurement list.
 
-- **P1.4-W2 The two slices' specialization records.**
+- **P1.4-W2 The two slices' specialization records — DONE (2026-12-03).**
   - Why: the records and the prose that argues each are what the concept pages show; they can be
     written only once P1.3 has created the slice concepts whose ends they name.
   - Change:
@@ -1614,6 +1614,29 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     - write the applicable problems down by hand.
   - Proof: deleting a real record's heading must fail the pairing test, and restoring it must return
     the test to green.
+  - Outcome: `Concepts/GraphFold` declares `ToDagFold` (graph fold to DAG fold, implementations
+    `CheckedFold` to `DagFold`, evidence `FoldTierBenchmarks`) and `Concepts/DagFold` declares
+    `ToTreeFold` (DAG fold to tree fold, implementations `DagFold` to `TreeFold`, evidence
+    `SkewedFoldTierBenchmarks`); each heading and its eight subsections sit in the `to` concept's
+    `.md` (`DagFold.md`, `TreeFold.md`). `Concepts/MonotoneBoundarySearch` declares
+    `ToLowerBoundSearch` (implementations `MonotonePredicateSearch` to `BinarySearch`, evidence
+    `SearchInsertPositionBenchmarks`) and `ToAnswerSearch` (implementations `BinarySearch` to
+    `MonotonePredicateSearch`, evidence `KokoEatingBananasBenchmarks`), whose `to` concepts are the
+    new `Concepts/LowerBoundSearch` and `Concepts/AnswerSearch` - sealed `Concept`s in
+    `BoundaryMaintenance`, no variations, each with a document carrying the heading and the eight
+    subsections. No tree-fold-to-binary-tree-fold record is written: `BinaryTreeFold` is reached
+    through `TreeFold` with `BinaryTreeTopology` as the topology, and no dedicated binary-tree fold
+    implementation exists, so such a record would name an implementation the repository lacks. The
+    library implementation ends are named fully-qualified because the learning concepts `DagFold` and
+    `TreeFold` shadow the library types of the same names inside the learning namespace. Two tests
+    join `ConceptDocumentsTests`: `SpecializationFindings` over the learning project's real concepts
+    both ways, and the eight-subsections check over each real record's `to` document. 106 learning
+    tests pass (2 new). The proof held: deleting `TreeFold.md`'s
+    `## Specialization: DAG fold to Tree fold` heading failed
+    `SpecializationFindings_TheLearningProjectsRecordsPairWithTheirDocuments`, and writing the heading
+    back returned all 106 to green. This re-commits the item on the current tip after the landing
+    gate reported a conflict; the code is the same tree. No timed code changed, so nothing joins
+    phase 1's measurement list.
 
 - **P1.5-W1 The page generator — SPECIFIED (2026-12-03; runs after P1.4-W2).**
   - Why: P1.1's model, P1.2's derived index, P1.3's curated relationships and strategy roles and
@@ -3155,6 +3178,34 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-03 — P1.2's `-- index` also prints the number of strategies that have a `uses` row, and
   the counts per kind and evidence class: the item asks the commit to give the counts, and printing
   them beside the write makes the numbers reproducible by anyone who reruns the command.
+- 2026-12-03 — P1.4-W2 adds two concepts for the monotone ends the slice modelled as variations:
+  `LowerBoundSearch` (explicit sorted sequence) and `AnswerSearch` (computed feasibility), each a
+  sealed `Concept` in `BoundaryMaintenance` with a document and no variations. The problems stay under
+  MonotoneBoundarySearch's `ExplicitSortedSequence` and `ComputedFeasibility` variations; only the
+  record's ends are concepts, as the item requires. (w1)
+- 2026-12-03 — P1.4-W2 writes no tree-fold-to-binary-tree-fold record: `BinaryTreeFold` is reached
+  through `TreeFold` with `BinaryTreeTopology` as the topology, and no dedicated binary-tree fold
+  implementation exists in the library, so a record would name an implementation the repository lacks,
+  which the item forbids (a Proposed relationship). (w1)
+- 2026-12-03 — P1.4-W2 maps the monotone records' implementation ends to `BinarySearch` (the
+  stored-sequence lower bound) and `MonotonePredicateSearch` (the integer-range predicate search).
+  No existing benchmark compares those two library types head-to-head, so each record names the
+  existing class that compares its `to`-side form against a hand-written form on a slice problem:
+  `SearchInsertPositionBenchmarks` for the lower bound and `KokoEatingBananasBenchmarks` for the
+  answer search. The pair is recorded as an equivalence in ARCHITECTURE 21.4, so the two records state
+  the sorted-array and integer-range forms from each side. (w1)
+- 2026-12-03 — P1.4-W2 assigns the fold records' evidence one benchmark each: `FoldTierBenchmarks`
+  (balanced tree) for graph-fold to DAG-fold, `SkewedFoldTierBenchmarks` (deep chain) for DAG-fold to
+  tree-fold. Both classes measure all three tiers, so either could serve both records; one each keeps
+  the evidence distinct and names the case where the removed state shows. (w1)
+- 2026-12-03 — P1.4-W2 names the library ends fully-qualified (`DSAExperimentation.Algorithms.Folding
+  .Dags.DagFold`, `...Trees.TreeFold`) where a learning concept shares the type's simple name: inside
+  `DSAExperimentation.Learning.Concepts` the same-namespace concept shadows the imported library type,
+  so a bare `typeof(DagFold)` names the concept and `RelationshipEnd.LibraryType` refuses it. (w1)
+- 2026-12-03 — P1.4-W2 adds, beside the probe tests, a pairing test over the learning project's real
+  concepts and an eight-subsections check over each real record's `to` document: the item's proof is
+  stated over the real records, and the probe tests alone would leave the slices' own records
+  unchecked. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

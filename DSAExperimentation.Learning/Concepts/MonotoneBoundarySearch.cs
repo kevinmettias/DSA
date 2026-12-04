@@ -1,3 +1,5 @@
+using DSAExperimentation.Algorithms.Searching;
+using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Concepts;
@@ -11,6 +13,30 @@ internal sealed record MonotoneBoundarySearch : Concept
     public override string Title => "Monotone boundary search";
 
     public override IReadOnlyList<ConceptFamily> Families => [ConceptFamily.BoundaryMaintenance];
+
+    // The first monotone record (P1.4-W2): first-true over a monotone predicate specializes to a lower
+    // bound over a sorted array once the sequence is stored and sorted and the predicate becomes one
+    // comparison. SearchInsertPositionBenchmarks compares the hand-written first-true against
+    // BinarySearch.LowerBound on the same question.
+    public static SpecializationRecord ToLowerBoundSearch { get; } = new(
+        RelationshipEnd.Concept(typeof(MonotoneBoundarySearch)),
+        RelationshipEnd.Concept(typeof(LowerBoundSearch)),
+        new SpecializationImplementations(
+            [RelationshipEnd.LibraryType(typeof(MonotonePredicateSearch))],
+            [RelationshipEnd.LibraryType(typeof(BinarySearch))]),
+        typeof(SearchInsertPositionBenchmarks));
+
+    // The second monotone record (P1.4-W2): first-true over a monotone predicate specializes to an
+    // answer search over an integer range with a computed feasibility test, which drops the stored
+    // sequence and keeps only the interval and the rule. KokoEatingBananasBenchmarks compares the
+    // hand-written bisection against MonotonePredicateSearch.FirstTrue on that rule.
+    public static SpecializationRecord ToAnswerSearch { get; } = new(
+        RelationshipEnd.Concept(typeof(MonotoneBoundarySearch)),
+        RelationshipEnd.Concept(typeof(AnswerSearch)),
+        new SpecializationImplementations(
+            [RelationshipEnd.LibraryType(typeof(BinarySearch))],
+            [RelationshipEnd.LibraryType(typeof(MonotonePredicateSearch))]),
+        typeof(KokoEatingBananasBenchmarks));
 
     // An array already sorted, searched in place: a probe reads an element.
     public static Variation ExplicitSortedSequence { get; } = new()
