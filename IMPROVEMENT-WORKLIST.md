@@ -4676,9 +4676,9 @@ hand-written problem arms whose composed strategies call the other two —
 `CountVisitedNodesInADirectedGraphBenchmarks`, named above for P2.7-W1b, times Tarjan as well.
 
 - **P2.8 Dataset drops back as promised cases — SPECIFIED (2026-12-04, owner; independent of the
-  other phase-2 items; split the same day into P2.8a to P2.8e, each part its own claim — P2.8a is
-  DONE (2026-12-04, `61c45fb1`) and P2.8b waits on the owner queue — so no pass takes P2.8
-  whole).**
+  other phase-2 items; split the same day into P2.8a to P2.8e, each part its own claim — P2.8a,
+  P2.8d and P2.8e are DONE (2026-12-04, `61c45fb1`, `efc1c0e5`, `84dad124`), P2.8b waits on the
+  owner queue and P2.8c is open, so no pass takes P2.8 whole).**
   - Why: the owner ruled on 2026-12-04 that a `DatasetDropReason` should almost never be used:
     dropping a case hides it, where a promise keeps it visible and says why it does not test the
     question as LeetCode poses it. Several of the importer's reasons drop cases that break a
@@ -4704,7 +4704,9 @@ hand-written problem arms whose composed strategies call the other two —
       P2.8d LC 2246's labels-longer-than-parent rows; batches of at most twenty questions per pass,
       each batch importing its cases and adding a `<Question>Promise` stating the constraint its
       question states, then a `dataset-report` rerun showing that reason's remaining rows are only
-      unexpressible ones. **P2.8a implemented 2026-12-04** under the owner's bounds-promise answer:
+      unexpressible ones. P2.8e was added the same day as a promise correction rather than a
+      drop-reason batch; the note below states it. **P2.8a implemented 2026-12-04** under the
+      owner's bounds-promise answer:
       `CatalogColumns.IsPromiseKept` asks the question's parsed bounds (cached per question), the
       importer's `OutOfBounds` drop and `DatasetDropReason.OutOfBounds` are gone, and the `dataset`
       re-import kept 15,815 rows across 308 snapshot files (the other reasons unchanged). Harness
@@ -9086,6 +9088,23 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `F:/build/loop/scratch/w2/p2.8a/report.txt` (7,909 lines by `wc -l`, each reason's count by a
   `^reason<TAB>` match, and `DatasetCaseConverter`'s check order for the 54) and the before table
   in P2.8. Docs-only; the only changed file is the ledger, and the rerun wrote no case file. (w2)
+
+- 2026-12-04 — P2.8's heading records P2.8d and P2.8e DONE beside P2.8a, and the split paragraph
+  names P2.8e's origin. The heading still read "P2.8a is DONE (2026-12-04, `61c45fb1`) and P2.8b
+  waits on the owner queue", though P2.8d landed as `efc1c0e5` and P2.8e as `84dad124` the same
+  day and both carry a "Recorded 2026-12-04" note in the item; P2.8e was also absent from the
+  split paragraph, which lists only a to d, while the heading called the item split into a to e.
+  The heading now reads a, d and e DONE with their three commits, P2.8b waiting on the owner queue
+  and P2.8c open, and the split paragraph says P2.8e was added as a promise correction rather than
+  a drop-reason batch. No count, requirement, part or pending entry changes. This is the pass's
+  unit because every implementable item is claimed or waits: `measure-phase-2` (w2),
+  `p2.8c` (w1), `p2.9` (w3) and `P3.1`/`P3.1-W2` (opus) are claimed; P2.7-W2a to W2d wait on the
+  measurement's unrecorded parts, P2.8b waits on the owner queue, P3.2 waits on P3.1-W2, and
+  phase 3's other items wait on P3.2. It claims `records-p2.8-de-status`. Checked:
+  `git show --stat efc1c0e5` and `git show --stat 84dad124` (the two promises, their tests and
+  their recorded notes), the P2.8 heading and split paragraph at HEAD, and `git log -S
+  "Recorded 2026-12-04 (P2.8d)"` / `-S "Recorded 2026-12-04 (P2.8e)"` for those two commits. A
+  `git diff` shows only this ledger, docs-only, so no build, test or lint scope applies. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
