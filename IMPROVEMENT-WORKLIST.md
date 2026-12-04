@@ -2506,8 +2506,9 @@ on 2026-12-03 (the contract and the engines, then the value-vertex witness and i
 into W1 to W3 on 2026-12-04
 (the capability contracts and their witnesses, then the weighted algorithms, then the connectivity
 algorithms), P2.5 into W1 and W2 on 2026-12-04 (the contract suites and the existing witnesses'
-assurance, then the construction-guaranteed solution witnesses), its owner-blocked array validation
-split out as P2.5-W3 on 2026-12-04 (the root-array validation, gating nothing), P2.6 into W1 and W2
+assurance, then the construction-guaranteed solution witnesses), its array validation split out
+as P2.5-W3 on 2026-12-04 (the root-array validation, gating nothing; it waited on the owner until
+the same day's ruling and landed as `7eb6e2e1`), P2.6 into W1 and W2
 on 2026-12-04 (the children view and the five array-and-index witnesses with their evidence, then
 the heap derived on the general walk) and its W1 into W1a and W1b on 2026-12-04 (the five
 witnesses, then the heap array's slot view in the shape D35 settles), P2.7's arms into W1a to W1c
@@ -3090,7 +3091,8 @@ and together precede the audit, so the arm each ships is the arm its part measur
     because the parent edge is folded in as a back edge and its bridge disappears.
 
 - **P2.5 Explicit invariant assurance — DONE (2026-12-04; split 2026-12-04 into P2.5-W1 and
-  P2.5-W2, and P2.5-W1's owner-blocked array validation split out as P2.5-W3 on 2026-12-04; runs
+  P2.5-W2, and P2.5-W1's array validation split out as P2.5-W3 on 2026-12-04, where it waited on
+  the owner until the same day's ruling and landed as `7eb6e2e1`; runs
   after P2.4-W2 and P2.4-W3).** The item held three passes: the two contract suites, the existing
   witnesses' per-witness rows and the negative fixtures (W1, DONE as `41e3c4b5`), the two solution
   witnesses rebuilt as construction-guaranteed values (W2, DONE as `cdfbafea`), and
@@ -5586,7 +5588,11 @@ recommendation. The loop works on other items meanwhile.
   no number (`-M`), while every id the table carries matches `P<n>.<n>` or `P<n>.<n>-W<n>[a-z]`.
   Why: a pass that picks its unit from the table cannot see the gating measurement, so the item is
   discoverable only from this queue or by reading the ledger section in full — a pass that trusts
-  the table will pick a later item or idle. Options: (a) widen the brief's item-id pattern to
+  the table will pick a later item or idle. The same parser also reads an owner-queue heading's
+  leading id as an item: the brief generated at 11:30 on 2026-12-04 lists `P2.5-W3` as open at line
+  4901 with the title "s `ParentArrayTree.Build` validation versus two cyclic catalog cases", which
+  is this section's queue heading with its id consumed and its `'s` left behind, while P2.5-W3's
+  own item heading says DONE. Options: (a) widen the brief's item-id pattern to
   accept `P2.7-M` (recommended — the brief is generated, so this is one pattern in the driver's
   tool, not a repository change); (b) renumber the item to a parsed shape such as `P2.7-M1` and
   update every reference, a cosmetic ledger edit that buys nothing else; (c) leave it, since this
@@ -8339,6 +8345,25 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   88x slower with 365x the control's allocation in both passes, so no re-run can turn the row into
   a strict gain and no recorded move rests on it. Checked: both passes' `HeapSift` ratio, change and
   allocated columns and the `-aa pass1 pass2` judgment. (w4)
+
+- 2026-12-04 — P2.5-W3's two remaining "owner-blocked" labels are corrected to record the landing.
+  `3062d345`'s propagation fixed five present-tense statements but its searches matched "BLOCKED ON
+  OWNER", "waits on the owner" and "is blocked on the owner", so two lines that called the validation
+  "owner-blocked" survived: the phase-2 preamble's split list ("its owner-blocked array validation
+  split out as P2.5-W3") and P2.5's parent heading ("P2.5-W1's owner-blocked array validation split
+  out as P2.5-W3"). Both now say the validation was split out, waited on the owner, and landed the
+  same day as `7eb6e2e1`, matching P2.5-W3's DONE heading and `Build`'s validation. The owner-queue
+  entry on the brief's item-id pattern also records the 11:30 brief's second misparse: it lists
+  `P2.5-W3` as open at line 4901 with the owner-queue heading's text, though the item's own heading
+  says DONE. No item, status, requirement or pending entry changes. This is the pass's unit because
+  every implementable item is claimed or blocked as the earlier decisions record — the phase
+  measurement (`measure-phase-2`) is claimed and locked, P2.7-W2a to W2d wait on its parts, P2.8 is
+  claimed by w3, P2.5-W3 and P2.6-W1b are DONE, and phase 3 waits on the phase-2 audit — so
+  P2.5-W3's own record was the remaining untruthful text. It claims `records-p25w3-labels`. Checked:
+  `grep -n "owner-blocked"` before the edit (two lines, both item text, neither a loop-decision
+  entry), the item's own heading saying DONE with the owner's ruling, `git log --oneline -1
+  7eb6e2e1`, and `git diff` showing only these ledger lines; docs-only, so the ledger is the only
+  changed file and no build, test or lint scope applies. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
