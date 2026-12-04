@@ -3522,6 +3522,12 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     it is three of this phase's. None touches a solution — W1g the grid search, W1h Hamming and
     W1i the state graphs, each held to its own consumers' answers — and each is green once the
     value-vertex distance overloads exist, which W1g adds.
+  **Recorded outcome (2026-12-04):** all seven arm passes are DONE — W1g as `77730dd7`, W1h as
+  `49ecf346`, W1i as `003349a2`, W1b as `3a2eab03`, W1d as `da391dc5`, W1e as `637bd130` and W1f
+  as `52453c17` — with W1a and W1c the grouping items their splits replaced. No arm moved a shipped
+  consumer's default path, its tests or its answers; each is held to its consumer's existing
+  answers and waits in "Measurement pending (phase 2)". The parent closes here, and the plan's only
+  open part is P2.7-W2's selection, its own item, which runs after the phase's measurement pass.
 
 - **P2.7-W1g The grid-search arm — DONE (2026-12-04; first of P2.7-W1's seven passes; split
   out of P2.7-W1a on 2026-12-04; ran after P2.6-W2; owns the value-vertex `BreadthFirstDistances`
@@ -5555,9 +5561,8 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   ready item remained: P2.4 is claimed by w4, P2.5-W1 by w3, P2.5-W2 waits on W1, P2.6 on W2,
   P2.7 on P2.6, and phase 3 awaits the phase 2 audit. (w1)
 - 2026-12-04 — The dense-value slot gap is recorded as D16, renumbered D35 by the correction recorded
-  at the end of this list, and the three items that name the shape
-- 2026-12-04 — The dense-value slot gap is recorded as D35 and the three items that name the shape
-  wait on it: `IChildSlots<TVertex>` promises a missing child as null and `ChildSlotsChildren`
+  at the end of this list, and the three items that name the shape wait on it:
+  `IChildSlots<TVertex>` promises a missing child as null and `ChildSlotsChildren`
   decides absence with `is null`, while for `TVertex = int` — the identity §21.9 gives a dense
   vertex — `TVertex?` is `int` and `is null` is always false, so the bridge would read two children
   for every node, a leaf included, and a walk would follow a phantom index. P2.6-W1's
@@ -5628,13 +5633,10 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   contrary to "L12 continuous operation"'s rule that the loop continues with other work while the
   owner decides. P2.5-W3 gates nothing and its owner queue entry is unchanged. The first attempt
   (`3add06e5`, on `db3f416c`) did not land because HEAD had moved to `76305363` (w1's D16, now D35,
-  (`3add06e5`, on `db3f416c`) did not land because HEAD had moved to `76305363` (w1's D35
   owner-queue sentence and its conflict-resolution entry); this redo applies the same split over
   that text, keeps w1's additions byte for byte, renumbers phase 2 to seventeen passes, and
   retargets P3.1's construction analogy at P2.6-W1a's `ParentArraySuccessors`, where the validation
   is specified. (w5)
-- 2026-12-04 — P2.6-W1b is marked BLOCKED ON OWNER (D16, now D35) and P3.1 is split into P3.1-W1
-  (the form, its dense universe, the slots-to-tree bridge and the dedicated-tree adapter) and P3.1-W2 (the
 - 2026-12-04 — P2.6-W1b is marked BLOCKED ON OWNER (D35) and P3.1 is split into P3.1-W1 (the form,
   its dense universe, the slots-to-tree bridge and the dedicated-tree adapter) and P3.1-W2 (the
   form's slot view and its three successor witnesses, in the shape D35 settles). D35 is the owner's,
@@ -6231,6 +6233,30 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   claimed (P2.7-W1e by w4) or waits on it (P2.7-W2 and the phase measurement on W1e, P2.5-W3 and
   P2.6-W1b on the owner, phase 3 on the phase-2 audit), and two audits presented as one is a record
   the phase-3 reconciliation reads. (w2)
+- 2026-12-04 — P2.7-W1's parent is marked DONE now that all seven arm passes have landed (`77730dd7`,
+  `49ecf346`, `003349a2`, `3a2eab03`, `da391dc5`, `637bd130` and `52453c17`, for W1g, W1h, W1i, W1b,
+  W1d, W1e and W1f), with W1a and W1c the grouping items their splits replaced: every arm heading is
+  DONE, no arm moved a shipped consumer's default path, its tests or its answers (each was held to
+  its consumer's existing answers), and the "Measurement pending (phase 2)" list already names every
+  class the arms add or extend, so the item the phase's measurement reads is complete. The plan's
+  only open part is P2.7-W2's selection, which is its own item and runs after that measurement;
+  leaving the parent SPECIFIED would head the phase's remaining work with an item that has nothing
+  left to implement, the same records defect P2.6's parent closure avoided. This is the pass's unit
+  because every implementable item is claimed or blocked — the phase measurement by w4; P2.7-W2 on
+  it; P2.5-W3 and P2.6-W1b on the owner; phase 3 on the phase-2 audit. Checked: each of the seven
+  hashes is the commit that landed its pass and every arm heading reads DONE; the ledger is the only
+  changed file, so no build, test or lint scope applies. (w3)
+- 2026-12-04 — Four duplicated or truncated fragments left in the phase-2 records when the second
+  renumber landing applied over the first are repaired without deleting a finding: D35's owner-queue
+  heading had its opening line repeated mid-entry, the dense-value slot decision entry began twice
+  (the first opening cut off at "name the shape"), the P2.5-W1 split entry's first-attempt sentence
+  was repeated, and the P2.6-W1b/P3.1 split entry began twice with one opening cut off at "P3.1-W2
+  (the". Each repair keeps the complete text once, and the "D16, now D35" note survives where the
+  kept passage carries it (the P2.5-W1 split entry), so no verdict, item boundary, finding or work
+  order moves; P2.7-W2 and the phase-2 audit read these passages. Checked: each repaired passage
+  reads as one sentence chain in the file and `grep -n "D35"` still names only D35's owner-queue
+  entry and its references; the ledger is the only changed file, so no build, test or lint scope
+  applies. (w3)
 - 2026-12-04 — The dense-value child-slot decision is renumbered D16 to D35, and every reference
   follows it: the deferred list's workload block has held D16 for Concatenated Words since the
   phase-0 audit (`8dea9d3d`, 2026-12-03), so the later owner-queue item took an occupied number and
