@@ -4870,6 +4870,31 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   builds with no warnings and its 102 shortest-path and spanning-tree tests pass. No unclaimed ready
   item remained: P2.4-W3 landed as `42504110`, P2.5-W1 is claimed by w3, P2.5-W2 waits on it, P2.6
   on P2.5-W2, P2.7 on P2.6, and phase 3 awaits the phase 2 audit. (w2)
+- 2026-12-04 — The w1 conflict on `81565d2c` needed no redo: P2.4-W3 is DONE at HEAD, landed
+  independently as `42504110` (w4), and its done-when lines hold — `ConnectedComponents.Count` and
+  `ReduceEach`, `StronglyConnectedComponents.Tarjan` and `BridgesAndArticulationPoints.Find` keep
+  every existing static overload (both `Count` forms and `ReduceEach`) and gain the full and
+  natural-order instance overloads taking `ISuccessors` and an `IVertices` universe; each existing
+  overload delegates through `StaticGraphSuccessors` to one shared core body; the low-link walkers
+  compare the parent edge and the component drain with `EqualityComparer<TVertex>.Default`
+  (`StronglyConnectedComponents`' drain and `BridgesAndArticulationPoints`' `VisitChild`); the
+  value-vertex grid tests hold the instance forms to the reference-node answers for components
+  (chain and two islands), the Tarjan partition, and the bridges/articulation points (chain, cycle
+  and root cases, the parallel-edge rule unchanged); and `ConnectedComponentsOrderBenchmarks`,
+  already named for P2.2-W1, times `Count`, with the landing's recorded decision leaving `Tarjan`
+  and `Bridges` to the unnamed problem arms as P2.4-W2 did for `Kruskal`. The failed commit's tree
+  differs in its test and fixture organization — its own `IntGraphSuccessors` fixture and separate
+  tests against the landed `GridBoards` value-vertex grids — and in `BridgesAndArticulationPoints`'
+  internal walk (`VisitRoot`/`VisitChild` rather than the failed version's `IsDfsTreeChild` check),
+  with the same overload surface and answers, so no done-when line is missed. The item's claim
+  belongs to the landing pass, and landing it again would list the item twice, which the driver
+  refuses, so this pass verifies and records the resolution instead of re-implementing it.
+  Re-verified at HEAD `42504110`: `DSAExperimentation.Tests` builds with no warnings, its 33
+  connectivity tests pass, and the item's proof reproduces — replacing the parent-edge comparison
+  with `ReferenceEquals` fails both value-vertex bridge tests (the parent folds in as a back edge
+  and the bridges disappear), and the file's content is restored (git diff empty). No unclaimed
+  ready item remained: P2.4 is claimed by w4, P2.5-W1 by w3, P2.5-W2 waits on W1, P2.6 on W2,
+  P2.7 on P2.6, and phase 3 awaits the phase 2 audit. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
