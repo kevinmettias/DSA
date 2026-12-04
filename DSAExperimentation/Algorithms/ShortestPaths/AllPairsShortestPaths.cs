@@ -43,8 +43,10 @@ public static class AllPairsShortestPaths
     {
         var vertexList = vertices.ToList();
         var index = DenseDistanceMatrix.BuildIndex(vertexList);
-        var matrix = DenseDistanceMatrix.BuildInitialMatrix<TNode, TTopology, TEdges, TWeight>(
-            vertexList, index);
+        var weighted = default(StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>);
+        var matrix = DenseDistanceMatrix.BuildInitialMatrix<
+            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight>(
+            weighted, vertexList, index);
 
         Refine(matrix, vertexList.Count);
 
@@ -76,8 +78,37 @@ public static class AllPairsShortestPaths
         where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
         where TEdges : struct, IEdges<TNode, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        => TryComputeDistances<
+            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TVertices, TNode, TEdges, TWeight>(
+            default, vertices, out distances);
+
+    /// <summary>Computes the shortest distance between every ordered pair of a graph's universe, given the weighted adjacency.</summary>
+    /// <param name="weighted">The graph's weighted adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">
+    /// Every vertex of the graph, as its own universe whose index is each vertex's identity; an edge to a
+    /// vertex outside it is ignored.
+    /// </param>
+    /// <param name="distances">
+    /// Receives each reachable pair's distance keyed by (From, To), with every (v, v) present and unreachable
+    /// pairs left out.
+    /// </param>
+    /// <returns>
+    /// True when no cycle has negative total weight; false when one does, and the distances are then not
+    /// reliable.
+    /// </returns>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// An edge weighs <c>TWeight.MaxValue</c>, which the matrix reserves to mean unreached.
+    /// </exception>
+    public static bool TryComputeDistances<TWeighted, TVertices, TNode, TEdges, TWeight>(
+        TWeighted weighted, TVertices vertices, out Dictionary<(TNode From, TNode To), TWeight> distances)
+        where TWeighted : struct, IWeightedSuccessors<TNode, TEdges, TWeight>
+        where TVertices : struct, IDenseVertices<TNode>
+        where TNode : notnull
+        where TEdges : struct, IEdges<TNode, TWeight>
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
     {
-        var matrix = DenseDistanceMatrix.BuildInitialMatrix<TNode, TTopology, TEdges, TWeight, TVertices>(vertices);
+        var matrix = DenseDistanceMatrix.BuildInitialMatrix<TWeighted, TNode, TEdges, TWeight, TVertices>(
+            weighted, vertices);
 
         Refine(matrix, vertices.Count);
 

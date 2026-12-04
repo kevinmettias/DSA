@@ -2932,7 +2932,7 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     and declare `BinaryTrieSlots` as `IMutableChildSlots` and it must fail to compile for want of
     the member, showing the read and write surfaces are separate.
 
-- **P2.4-W2 The weighted algorithms on the instance shape — SPECIFIED (2026-12-04; second of
+- **P2.4-W2 The weighted algorithms on the instance shape — DONE (2026-12-04; second of
   P2.4's three passes; runs after P2.4-W1).**
   - Why: W1 states weighted successors, but no algorithm asks for them: `ShortestPath.Dijkstra`,
     `AStar`, `BellmanFord.TryComputeDistances`, `AllPairsShortestPaths.TryComputeDistances` and
@@ -3444,7 +3444,11 @@ times — `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBen
 `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and
 `NumberOfWaysToArriveAtDestinationBenchmarks` (P2.5); `HeapSiftBenchmarks` and
 `ArrayTreeWalkBenchmarks`, added under `StrategySwaps` (P2.6); every class P2.7-W1 adds or extends,
-named here by P2.7-W1 when it builds the arms.
+named here by P2.7-W1 when it builds the arms. P2.4-W2's retarget of the weighted algorithms onto
+the instance shape is timed by the two library-level classes that already call them:
+`ShortestPathHeuristicBenchmarks` (Dijkstra and A*) and `ShortestPathAlgorithmBenchmarks`
+(Dijkstra, Bellman-Ford and Floyd-Warshall through LC 743's strategies); Kruskal is timed only by
+the problem arms, which the phase-2 precedent leaves unnamed.
 
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
@@ -4528,6 +4532,23 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   contracts are struct type arguments of the engines, and the witness's predecessor lists are made
   once by the constructor and only read afterwards, so copies sharing them is the one-relation
   reading every view in `Contracts/Ordering` uses. Recorded in `suppressions.json`. (w4)
+- 2026-12-04 — P2.4-W2 regenerates `DSAExperimentation.Learning/Generated/relationships.tsv` (75
+  additions, 37 removals) for P2.2-W1's reason: every solution strategy that reaches a moved
+  algorithm now reaches `IWeightedSuccessors` and several no longer reach `IEdgeTopology` directly,
+  which the generator reads out of IL. (w4)
+- 2026-12-04 — P2.4-W2's instance `Dijkstra` and `AStar` keep `TVertex : class`, unlike the other
+  three instance entries: `IPathHeuristic<TNode, TWeight>` states `TNode : class`, and widening it
+  would re-constrain an existing public contract, which the item forbids. A value vertex therefore
+  reaches Bellman-Ford, All-Pairs and Kruskal now; A* and Dijkstra keep serving reference vertices
+  until a future item owns the heuristic widening. (w4)
+- 2026-12-04 — P2.4-W2 keeps two seeding/reading forms in `DenseDistanceMatrix`: the dictionary one
+  numbers an enumeration for the existing `IEnumerable` overload, and the universe one reads the
+  indices a dense universe carries. Both feed the one shared `Refine` and the one negative-diagonal
+  check, which is the reading of "no algorithm keeps two bodies" this item takes: the algorithm
+  body is shared, and only the numbering differs. (w4)
+- 2026-12-04 — P2.4-W2's `RelaxNeighbors` takes a `check-parameter-count` waiver: the weighted
+  value is the one parameter this pass added, and the four before it were already at the limit.
+  Recorded in `suppressions.json`, as `DepthFirstWalk`'s waiver records the same shape. (w4)
 - 2026-12-04 — P2.2-W1's phase-2 measurement entry is written by a later pass, not by its own: the
   item changed timed code (every walk, fold, reduce and traversal body now calls the successor
   capability) but its commit named no class, so the phase's measurement pass would have had nothing

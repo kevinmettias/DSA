@@ -102,4 +102,43 @@ public sealed partial class ShortestPathTests
 
         Assert.Equal(4, count);
     }
+
+    [Fact]
+    public void Dijkstra_InstanceOverload_AnswersWhatTheStaticOverloadAnswers()
+    {
+        var (a, _, _, _) = WeightedGraphs.SampleGraph();
+
+        var instance = ShortestPath.Dijkstra<
+            StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
+            WeightedNode, ListEdges<WeightedNode, int>, int>(default, a);
+        var expected = ShortestPath.Dijkstra<
+            WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(a);
+
+        Assert.Equal(expected, instance);
+    }
+
+    [Fact]
+    public void AStar_InstanceOverload_AnswersWhatTheStaticOverloadAnswers()
+    {
+        var (a, _, _, d) = WeightedGraphs.SampleGraph();
+
+        var distance = ShortestPath.AStar<
+            StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
+            WeightedNode, ListEdges<WeightedNode, int>, int, ZeroHeuristic<WeightedNode, int>>(default, a, d);
+
+        Assert.Equal(4, distance);
+    }
+
+    [Fact]
+    public void AStar_InstanceUnreachableTarget_ReturnsNull()
+    {
+        var (a, _, _, _) = WeightedGraphs.SampleGraph();
+
+        var distance = ShortestPath.AStar<
+            StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
+            WeightedNode, ListEdges<WeightedNode, int>, int, ZeroHeuristic<WeightedNode, int>>(
+            default, a, new WeightedNode("Z"));
+
+        Assert.Null(distance);
+    }
 }

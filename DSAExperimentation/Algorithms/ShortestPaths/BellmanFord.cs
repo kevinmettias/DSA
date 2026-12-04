@@ -16,7 +16,12 @@ namespace DSAExperimentation.Algorithms.ShortestPaths;
 // queue, no settled set, no single shared "one algorithm, one injected axis" shape to close
 // over (contrast ShortestPath.cs's own AStar-is-Dijkstra-closed-over-a-heuristic framing) - so
 // this stays its own file/class rather than a third method on ShortestPath, even though it
-// reuses ShortestPath's own IEdgeTopology/IEdges contracts unchanged.
+// reuses ShortestPath's own IEdges contract unchanged.
+//
+// The adjacency arrives as a TWeighted value, the instance shape of IEdgeTopology, so a weighted
+// topology that carries its context reaches the same body; the static overloads hand it
+// default(StaticWeightedSuccessors<...>). The vertex is TVertex : notnull, so a value vertex's
+// distance map is keyed by EqualityComparer<TVertex>.Default with no boxed key.
 //
 // vertices must enumerate the graph's complete vertex set, not merely nodes reachable from
 // source - the same precondition shape TopologicalSort.TrySort has for its own `nodes`
@@ -46,24 +51,9 @@ public static class BellmanFord
         where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
         where TEdges : struct, IEdges<TNode, TWeight>
         where TWeight : INumber<TWeight>
-    {
-        var vertexList = vertices.ToList();
-        var edges = CollectEdges<TNode, TTopology, TEdges, TWeight>(vertexList);
-
-        distances = new Dictionary<TNode, TWeight> { [source] = TWeight.Zero };
-
-        for (var round = 0; round < vertexList.Count - 1; round++)
-        {
-            TryRelaxAll(edges, distances);
-        }
-
-        // A distance can still improve on this extra round only if some cycle on the path
-        // to it keeps paying off forever - the definition of a negative cycle reachable from
-        // source. When one is, this check has relaxed distances one round past the |V| - 1
-        // guaranteed-valid ones - a wrong/incomplete answer, not an exception, the same shape
-        // TrySort's own false case already establishes.
-        return !TryRelaxAll(edges, distances);
-    }
+        => TryComputeDistancesCore<
+            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight>(
+            default, vertices, source, out distances);
 
     /// <summary>Computes the shortest distance from a source to every vertex it reaches, given the graph's universe.</summary>
     /// <param name="vertices">Every vertex of the graph, as its own universe; one left out has its outgoing edges ignored.</param>
@@ -82,16 +72,63 @@ public static class BellmanFord
         where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
         where TEdges : struct, IEdges<TNode, TWeight>
         where TWeight : INumber<TWeight>
-        => TryComputeDistances<TNode, TTopology, TEdges, TWeight>(
-            Enumerate<TNode, TVertices>(vertices), source, out distances);
+        => TryComputeDistances<
+            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TVertices, TNode, TEdges, TWeight>(
+            default, vertices, source, out distances);
+
+    /// <summary>Computes the shortest distance from a source to every vertex it reaches, given the weighted adjacency.</summary>
+    /// <param name="weighted">The graph's weighted adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">Every vertex of the graph, as its own universe; one left out has its outgoing edges ignored.</param>
+    /// <param name="source">The vertex distances are measured from, which must be a vertex of the universe.</param>
+    /// <param name="distances">
+    /// Receives each reached vertex's distance, with the source at zero and unreached vertices left out.
+    /// </param>
+    /// <returns>
+    /// True when no negative cycle is reachable from the source; false when one is, and the distances are
+    /// then not reliable.
+    /// </returns>
+    public static bool TryComputeDistances<TWeighted, TVertices, TVertex, TEdges, TWeight>(
+        TWeighted weighted, TVertices vertices, TVertex source, out Dictionary<TVertex, TWeight> distances)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertices : struct, IVertices<TVertex>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : INumber<TWeight>
+        => TryComputeDistancesCore<TWeighted, TVertex, TEdges, TWeight>(
+            weighted, Enumerate<TVertex, TVertices>(vertices), source, out distances);
+
+    private static bool TryComputeDistancesCore<TWeighted, TVertex, TEdges, TWeight>(
+        TWeighted weighted, IEnumerable<TVertex> vertices, TVertex source, out Dictionary<TVertex, TWeight> distances)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : INumber<TWeight>
+    {
+        var vertexList = vertices.ToList();
+        var edges = CollectEdges<TWeighted, TVertex, TEdges, TWeight>(weighted, vertexList);
+
+        distances = new Dictionary<TVertex, TWeight> { [source] = TWeight.Zero };
+
+        for (var round = 0; round < vertexList.Count - 1; round++)
+        {
+            TryRelaxAll(edges, distances);
+        }
+
+        // A distance can still improve on this extra round only if some cycle on the path
+        // to it keeps paying off forever - the definition of a negative cycle reachable from
+        // source. When one is, this check has relaxed distances one round past the |V| - 1
+        // guaranteed-valid ones - a wrong/incomplete answer, not an exception, the same shape
+        // TrySort's own false case already establishes.
+        return !TryRelaxAll(edges, distances);
+    }
 
     // Returns whether any edge still improved a known distance - true here (on the |V|th call)
     // is the negative-cycle signal; on every earlier call the return value is unused. The `Try`
     // is the attempt-returns-success convention: every round mutates `distances`, and the bool
     // is whether the attempt found anything left to improve.
-    private static bool TryRelaxAll<TNode, TWeight>(
-        List<(TNode From, TNode To, TWeight Weight)> edges, Dictionary<TNode, TWeight> distances)
-        where TNode : class
+    private static bool TryRelaxAll<TVertex, TWeight>(
+        List<(TVertex From, TVertex To, TWeight Weight)> edges, Dictionary<TVertex, TWeight> distances)
+        where TVertex : notnull
         where TWeight : INumber<TWeight>
     {
         var improved = false;
@@ -115,28 +152,17 @@ public static class BellmanFord
         return improved;
     }
 
-    // A universe's indices are its enumeration: one vertex per index below Count, in its order.
-    private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)
+    private static List<(TVertex From, TVertex To, TWeight Weight)> CollectEdges<TWeighted, TVertex, TEdges, TWeight>(
+        TWeighted weighted, List<TVertex> vertices)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
         where TVertex : notnull
-        where TVertices : struct, IVertices<TVertex>
+        where TEdges : struct, IEdges<TVertex, TWeight>
     {
-        for (var index = 0; index < vertices.Count; index++)
-        {
-            yield return vertices.VertexAt(index);
-        }
-    }
-
-    private static List<(TNode From, TNode To, TWeight Weight)> CollectEdges<TNode, TTopology, TEdges, TWeight>(
-        List<TNode> vertices)
-        where TNode : class
-        where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
-        where TEdges : struct, IEdges<TNode, TWeight>
-    {
-        var edges = new List<(TNode From, TNode To, TWeight Weight)>();
+        var edges = new List<(TVertex From, TVertex To, TWeight Weight)>();
 
         foreach (var vertex in vertices)
         {
-            var neighbors = TTopology.GetEdges(vertex);
+            var neighbors = weighted.Successors(vertex);
 
             for (var i = 0; i < neighbors.Count; i++)
             {
@@ -146,5 +172,16 @@ public static class BellmanFord
         }
 
         return edges;
+    }
+
+    // A universe's indices are its enumeration: one vertex per index below Count, in its order.
+    private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)
+        where TVertex : notnull
+        where TVertices : struct, IVertices<TVertex>
+    {
+        for (var index = 0; index < vertices.Count; index++)
+        {
+            yield return vertices.VertexAt(index);
+        }
     }
 }

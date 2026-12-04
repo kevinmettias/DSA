@@ -1,6 +1,8 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures;
+using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.ShortestPaths;
 
@@ -35,7 +37,8 @@ public sealed partial class DenseDistanceMatrixTests
         var index = DenseDistanceMatrix.BuildIndex(vertices);
 
         var matrix = DenseDistanceMatrix.BuildInitialMatrix<
-            WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(vertices, index);
+            StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
+            WeightedNode, ListEdges<WeightedNode, int>, int>(default, vertices, index);
 
         // Every vertex's own cell, not a sampled pair: the zero the walk's first refinement
         // step relies on has to hold for all four rows.
@@ -51,5 +54,23 @@ public sealed partial class DenseDistanceMatrixTests
         // sentinel rather than a zero that would read as a free hop.
         Assert.Equal(int.MaxValue, matrix[index[b], index[a]]);
         Assert.Equal(int.MaxValue, matrix[index[d], index[a]]);
+    }
+
+    [Fact]
+    public void BuildInitialMatrix_UniverseSeedsTheSameCellsAsTheDictionaryForm()
+    {
+        var (a, b, c, d) = WeightedGraphs.SampleGraph();
+        var vertices = new List<WeightedNode> { a, b, c, d };
+        var index = DenseDistanceMatrix.BuildIndex(vertices);
+
+        var byIndex = DenseDistanceMatrix.BuildInitialMatrix<
+            StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
+            WeightedNode, ListEdges<WeightedNode, int>, int>(default, vertices, index);
+        var byUniverse = DenseDistanceMatrix.BuildInitialMatrix<
+            StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
+            WeightedNode, ListEdges<WeightedNode, int>, int, ArrayVertices<WeightedNode>>(
+            default, new ArrayVertices<WeightedNode>([a, b, c, d]));
+
+        Assert.Equal(byIndex, byUniverse);
     }
 }

@@ -1,5 +1,6 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 
@@ -127,6 +128,53 @@ public sealed partial class BellmanFordTests
         var succeeded = BellmanFord.TryComputeDistances<
             ArrayVertices<WeightedNode>, WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(
             new ArrayVertices<WeightedNode>([a, b, c]), a, out _);
+
+        Assert.False(succeeded);
+    }
+
+    [Fact]
+    public void TryComputeDistances_InstanceOverload_AnswersWhatTheStaticOverloadAnswers()
+    {
+        var (a, b, c, d) = WeightedGraphs.SampleGraph();
+
+        var succeeded = BellmanFord.TryComputeDistances<
+            StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
+            ArrayVertices<WeightedNode>, WeightedNode, ListEdges<WeightedNode, int>, int>(
+            default, new ArrayVertices<WeightedNode>([a, b, c, d]), a, out var distances);
+
+        Assert.True(succeeded);
+        Assert.Equal(0, distances[a]);
+        Assert.Equal(1, distances[b]);
+        Assert.Equal(Fixtures.SampleExpectedDistanceToC, distances[c]);
+        Assert.Equal(Fixtures.SampleExpectedDistanceToD, distances[d]);
+    }
+
+    [Fact]
+    public void TryComputeDistances_ValueVertexTable_AnswersWhatTheReferenceGraphAnswers()
+    {
+        var succeeded = BellmanFord.TryComputeDistances<
+            TableSuccessors, ArrayVertices<TableVertex>, TableVertex, TableSuccessors.Edges, int>(
+            TableWeightedGraphs.Sample(),
+            new ArrayVertices<TableVertex>(TableWeightedGraphs.Vertices()),
+            new TableVertex(0),
+            out var distances);
+
+        Assert.True(succeeded);
+        Assert.Equal(0, distances[new TableVertex(0)]);
+        Assert.Equal(1, distances[new TableVertex(1)]);
+        Assert.Equal(3, distances[new TableVertex(2)]);
+        Assert.Equal(4, distances[new TableVertex(3)]);
+    }
+
+    [Fact]
+    public void TryComputeDistances_ValueVertexNegativeCycle_ReturnsFalse()
+    {
+        var succeeded = BellmanFord.TryComputeDistances<
+            TableSuccessors, ArrayVertices<TableVertex>, TableVertex, TableSuccessors.Edges, int>(
+            TableWeightedGraphs.NegativeCycle(),
+            new ArrayVertices<TableVertex>([new TableVertex(0), new TableVertex(1), new TableVertex(2)]),
+            new TableVertex(0),
+            out _);
 
         Assert.False(succeeded);
     }

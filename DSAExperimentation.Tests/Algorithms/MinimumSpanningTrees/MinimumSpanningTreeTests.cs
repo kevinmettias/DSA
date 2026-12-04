@@ -1,5 +1,6 @@
 using DSAExperimentation.Algorithms.MinimumSpanningTrees;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 
@@ -112,6 +113,31 @@ public sealed partial class MinimumSpanningTreeTests
             new ArrayVertices<WeightedNode>([graph.A, graph.B, graph.C, graph.D]));
 
         AssertIsTheMinimumWeightSpanningTreeOfTheCycle(mst, graph);
+    }
+
+    [Fact]
+    public void Kruskal_InstanceOverload_AnswersWhatTheStaticOverloadAnswers()
+    {
+        var graph = BuildConnectedGraphWithCycle();
+
+        var mst = MinimumSpanningTree.Kruskal<
+            StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
+            ArrayVertices<WeightedNode>, WeightedNode, ListEdges<WeightedNode, int>, int>(
+            default, new ArrayVertices<WeightedNode>([graph.A, graph.B, graph.C, graph.D]));
+
+        AssertIsTheMinimumWeightSpanningTreeOfTheCycle(mst, graph);
+    }
+
+    [Fact]
+    public void Kruskal_ValueVertexTable_AnswersTheSameForestWeightAsTheReferenceGraph()
+    {
+        var mst = MinimumSpanningTree.Kruskal<
+            TableSuccessors, ArrayVertices<TableVertex>, TableVertex, TableSuccessors.Edges, int>(
+            TableWeightedGraphs.Sample(),
+            new ArrayVertices<TableVertex>(TableWeightedGraphs.Vertices()));
+
+        Assert.Equal(3, mst.Count);
+        Assert.Equal(4, mst.Sum(edge => edge.Weight));
     }
 
     /// <summary>

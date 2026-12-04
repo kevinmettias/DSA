@@ -1,5 +1,6 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 
@@ -178,6 +179,49 @@ public sealed partial class AllPairsShortestPathsTests
             new ArrayVertices<WeightedNode>([a, b]), out var distances);
 
         Assert.False(distances.ContainsKey((b, a)));
+    }
+
+    [Fact]
+    public void TryComputeDistances_InstanceOverload_AnswersWhatTheStaticOverloadAnswers()
+    {
+        var (a, b, c, d) = WeightedGraphs.SampleGraph();
+
+        var succeeded = AllPairsShortestPaths.TryComputeDistances<
+            StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
+            ArrayVertices<WeightedNode>, WeightedNode, ListEdges<WeightedNode, int>, int>(
+            default, new ArrayVertices<WeightedNode>([a, b, c, d]), out var distances);
+
+        Assert.True(succeeded);
+        Assert.Equal(Fixtures.SampleExpectedDistanceAToC, distances[(a, c)]);
+        Assert.Equal(Fixtures.SampleExpectedDistanceAToD, distances[(a, d)]);
+        Assert.Equal(Fixtures.SampleExpectedDistanceBToD, distances[(b, d)]);
+    }
+
+    [Fact]
+    public void TryComputeDistances_ValueVertexTable_AnswersWhatTheReferenceGraphAnswers()
+    {
+        var succeeded = AllPairsShortestPaths.TryComputeDistances<
+            TableSuccessors, ArrayVertices<TableVertex>, TableVertex, TableSuccessors.Edges, int>(
+            TableWeightedGraphs.Sample(),
+            new ArrayVertices<TableVertex>(TableWeightedGraphs.Vertices()),
+            out var distances);
+
+        Assert.True(succeeded);
+        Assert.Equal(0, distances[(new TableVertex(0), new TableVertex(0))]);
+        Assert.Equal(3, distances[(new TableVertex(0), new TableVertex(2))]);
+        Assert.Equal(4, distances[(new TableVertex(0), new TableVertex(3))]);
+    }
+
+    [Fact]
+    public void TryComputeDistances_ValueVertexNegativeCycle_ReturnsFalse()
+    {
+        var succeeded = AllPairsShortestPaths.TryComputeDistances<
+            TableSuccessors, ArrayVertices<TableVertex>, TableVertex, TableSuccessors.Edges, int>(
+            TableWeightedGraphs.NegativeCycle(),
+            new ArrayVertices<TableVertex>([new TableVertex(0), new TableVertex(1), new TableVertex(2)]),
+            out _);
+
+        Assert.False(succeeded);
     }
 
     /// <summary>

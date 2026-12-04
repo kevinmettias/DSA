@@ -19,6 +19,12 @@ namespace DSAExperimentation.Algorithms.ShortestPaths;
 // otherwise - a settled node could still have a cheaper path through an edge this
 // hasn't relaxed yet - and nothing here checks it; it's on the caller's TEdges.
 //
+// The adjacency arrives as a TWeighted value, the instance shape of IEdgeTopology, so
+// a weighted topology that carries its context can reach the same body; the static
+// overloads hand the engines default(StaticWeightedSuccessors<...>). AStar and Dijkstra
+// keep TNode : class because IPathHeuristic states it, and widening that contract is
+// not this pass's to make.
+//
 // TWeight uses .NET's generic math (INumber/IMinMaxValue) for +, <, Zero - the same
 // static-abstract-member dispatch used everywhere else in this library, just from
 // the BCL instead of a hand-rolled interface. The frontier is Collections.Heap's
@@ -42,7 +48,27 @@ public static class ShortestPath
         where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
         where TEdges : struct, IEdges<TNode, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        => Explore<TNode, TTopology, TEdges, TWeight, ZeroHeuristic<TNode, TWeight>>(source, target: null);
+        => Explore<
+            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight,
+            ZeroHeuristic<TNode, TWeight>>(default, source, target: null);
+
+    /// <summary>
+    /// Finds the shortest distance from the source to every vertex it reaches, given the weighted successor value.
+    /// </summary>
+    /// <param name="weighted">The graph's weighted adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="source">The vertex every distance is measured from.</param>
+    /// <returns>
+    /// Each vertex reachable from <paramref name="source"/>, the source itself at zero, mapped to its shortest
+    /// distance.
+    /// </returns>
+    public static Dictionary<TVertex, TWeight> Dijkstra<TWeighted, TVertex, TEdges, TWeight>(
+        TWeighted weighted, TVertex source)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertex : class
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        => Explore<TWeighted, TVertex, TEdges, TWeight, ZeroHeuristic<TVertex, TWeight>>(
+            weighted, source, target: null);
 
     // Only sound when THeuristic is consistent (see IPathHeuristic) - that's exactly
     // what guarantees a node's first pop already carries its true shortest distance,
@@ -65,35 +91,60 @@ public static class ShortestPath
         where TWeight : struct, INumber<TWeight>, IMinMaxValue<TWeight>
         where THeuristic : struct, IPathHeuristic<TNode, TWeight>
     {
-        var distances = Explore<TNode, TTopology, TEdges, TWeight, THeuristic>(source, target);
+        var distances = Explore<
+            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, THeuristic>(
+            default, source, target);
 
         return distances.TryGetValue(target, out var distance) ? distance : null;
     }
 
-    private static Dictionary<TNode, TWeight> Explore<TNode, TTopology, TEdges, TWeight, THeuristic>(
-        TNode source, TNode? target)
-        where TNode : class
-        where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
-        where TEdges : struct, IEdges<TNode, TWeight>
-        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        where THeuristic : struct, IPathHeuristic<TNode, TWeight>
+    /// <summary>
+    /// Finds the shortest distance from the source to the target with A*, given the weighted successor value.
+    /// </summary>
+    /// <param name="weighted">The graph's weighted adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="source">The vertex the path starts at.</param>
+    /// <param name="target">The vertex the path ends at; the search stops once its distance is settled.</param>
+    /// <returns>
+    /// The shortest distance, zero when the two vertices are the same, or <c>null</c> when <paramref
+    /// name="target"/> cannot be reached.
+    /// </returns>
+    public static TWeight? AStar<TWeighted, TVertex, TEdges, TWeight, THeuristic>(
+        TWeighted weighted, TVertex source, TVertex target)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertex : class
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : struct, INumber<TWeight>, IMinMaxValue<TWeight>
+        where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
     {
-        var state = new SearchState<TNode, TWeight>();
+        var distances = Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic>(weighted, source, target);
+
+        return distances.TryGetValue(target, out var distance) ? distance : null;
+    }
+
+    private static Dictionary<TVertex, TWeight> Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic>(
+        TWeighted weighted, TVertex source, TVertex? target)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertex : class
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
+    {
+        var state = new SearchState<TVertex, TWeight>();
         state.Distances[source] = TWeight.Zero;
         var initialPriority = THeuristic.Estimate(source, target);
         state.Queue.Push((source, initialPriority));
-        Traverse<TNode, TTopology, TEdges, TWeight, THeuristic>(state, target);
+        Traverse<TWeighted, TVertex, TEdges, TWeight, THeuristic>(weighted, state, target);
 
         return state.Distances;
     }
 
-    private static void Traverse<TNode, TTopology, TEdges, TWeight, THeuristic>(
-        SearchState<TNode, TWeight> state, TNode? target)
-        where TNode : class
-        where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
-        where TEdges : struct, IEdges<TNode, TWeight>
+    private static void Traverse<TWeighted, TVertex, TEdges, TWeight, THeuristic>(
+        TWeighted weighted, SearchState<TVertex, TWeight> state, TVertex? target)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertex : class
+        where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        where THeuristic : struct, IPathHeuristic<TNode, TWeight>
+        where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
     {
         while (state.Queue.TryPop(out var entry))
         {
@@ -112,19 +163,20 @@ public static class ShortestPath
                 break;
             }
 
-            RelaxNeighbors<TNode, TTopology, TEdges, TWeight, THeuristic>(node, state.Distances[node], target, state);
+            RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, THeuristic>(
+                weighted, node, state.Distances[node], target, state);
         }
     }
 
-    private static void RelaxNeighbors<TNode, TTopology, TEdges, TWeight, THeuristic>(
-        TNode node, TWeight distance, TNode? target, SearchState<TNode, TWeight> state)
-        where TNode : class
-        where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
-        where TEdges : struct, IEdges<TNode, TWeight>
+    private static void RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, THeuristic>(
+        TWeighted weighted, TVertex node, TWeight distance, TVertex? target, SearchState<TVertex, TWeight> state)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertex : class
+        where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        where THeuristic : struct, IPathHeuristic<TNode, TWeight>
+        where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
     {
-        var edges = TTopology.GetEdges(node);
+        var edges = weighted.Successors(node);
 
         for (var i = 0; i < edges.Count; i++)
         {
@@ -142,12 +194,12 @@ public static class ShortestPath
 
     // Bundles the search's mutable collections so a relaxation step names one state
     // parameter instead of the distance map, the settled set and the frontier queue.
-    private sealed record SearchState<TNode, TWeight>
-        where TNode : class
+    private sealed record SearchState<TVertex, TWeight>
+        where TVertex : class
         where TWeight : IComparable<TWeight>
     {
-        public Dictionary<TNode, TWeight> Distances { get; } = new();
-        public HashSet<TNode> Settled { get; } = new();
-        public Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>> Queue { get; } = new();
+        public Dictionary<TVertex, TWeight> Distances { get; } = new();
+        public HashSet<TVertex> Settled { get; } = new();
+        public Heap<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>> Queue { get; } = new();
     }
 }
