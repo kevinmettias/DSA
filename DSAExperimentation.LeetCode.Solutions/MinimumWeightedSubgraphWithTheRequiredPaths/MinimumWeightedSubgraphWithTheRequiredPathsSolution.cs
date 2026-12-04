@@ -3,6 +3,12 @@ using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using RequiredPathsNode = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>;
 using RequiredPathsTopology = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyTopology<long>;
+using ForwardWeighted = DSAExperimentation.DataStructures.Graph.Contracts.Topologies.StaticWeightedSuccessors<
+    DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyTopology<long>,
+    DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>,
+    DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<
+        DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>, long>,
+    long>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths;
 
@@ -163,6 +169,41 @@ internal static class MinimumWeightedSubgraphWithTheRequiredPathsSolution
         {
             if (TryGetSourceDistanceTotal(fromSrc1, fromSrc2, graph.Forward[id], out var sourceTotal)
                 && toDest.TryGetValue(graph.Reverse[id], out var distanceToDest))
+            {
+                best = Math.Min(best, sourceTotal + distanceToDest);
+            }
+        }
+
+        return best == long.MaxValue ? LeetCodeAnswer.None : best;
+    }
+
+    // The same reverse-graph trick over the shared reverse relation: only the forward orientation is
+    // built, and "distance to dest" is Dijkstra from dest over ReversedSuccessors' predecessor view,
+    // each edge's weight read from the predecessor's own forward edges. The forward distances read
+    // the same forward value every existing strategy's graph holds.
+    public static long MinimumWeightByReversedSuccessors(int nodeCount, int[][] edges, PathEndpoints endpoints)
+    {
+        var forward = RequiredPathsGraph.BuildForward(nodeCount, edges);
+
+        return MinimumWeightByReversedSuccessors(forward, endpoints);
+    }
+
+    public static long MinimumWeightByReversedSuccessors(RequiredPathsNode[] forward, PathEndpoints endpoints)
+    {
+        var fromSrc1 = ShortestPath.Dijkstra<ForwardWeighted, RequiredPathsNode, ListEdges<RequiredPathsNode, long>, long>(
+            default, forward[endpoints.Src1]);
+        var fromSrc2 = ShortestPath.Dijkstra<ForwardWeighted, RequiredPathsNode, ListEdges<RequiredPathsNode, long>, long>(
+            default, forward[endpoints.Src2]);
+        var toDest = ShortestPath.Dijkstra<
+            ReverseWeightedSuccessors, RequiredPathsNode, ReverseWeightedSuccessors.Edges, long>(
+            ReverseWeightedSuccessors.Build(forward), forward[endpoints.Dest]);
+
+        var best = long.MaxValue;
+
+        for (var id = 0; id < forward.Length; id++)
+        {
+            if (TryGetSourceDistanceTotal(fromSrc1, fromSrc2, forward[id], out var sourceTotal)
+                && toDest.TryGetValue(forward[id], out var distanceToDest))
             {
                 best = Math.Min(best, sourceTotal + distanceToDest);
             }

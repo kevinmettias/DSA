@@ -45,4 +45,24 @@ internal sealed class RequiredPathsGraph
 
         return new RequiredPathsGraph(forward, reverse);
     }
+
+    // The forward orientation alone, for an arm that derives the reverse relation from
+    // ReversedSuccessors instead of building both arrays at once.
+    public static RequiredPathsNode[] BuildForward(int nodeCount, int[][] edges)
+    {
+        var forward = new RequiredPathsNode[nodeCount];
+
+        for (var i = 0; i < nodeCount; i++)
+        {
+            forward[i] = new RequiredPathsNode(i);
+        }
+
+        foreach (var edge in edges)
+        {
+            var (from, to, weight) = (edge[0], edge[1], (long)edge[2]);
+            forward[from].Edges.Add((weight, forward[to]));
+        }
+
+        return forward;
+    }
 }

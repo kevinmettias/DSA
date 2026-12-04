@@ -40,4 +40,8 @@ public class CountVisitedNodesInADirectedGraphBenchmarks
     [Benchmark]
     public int[] SccPlusReverseBfs() =>
         CountVisitedNodesInADirectedGraphSolution.CountVisitedNodesBySccAndReverseBfs(_graph);
+
+    [Benchmark]
+    public int[] SccPlusReversedSuccessors() =>
+        CountVisitedNodesInADirectedGraphSolution.CountVisitedNodesByReversedSuccessors(_graph);
 }

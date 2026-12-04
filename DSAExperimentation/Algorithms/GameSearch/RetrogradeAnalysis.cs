@@ -1,3 +1,5 @@
+using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Domain.Mathematics.GameTheory;
 
 namespace DSAExperimentation.Algorithms.GameSearch;
@@ -33,6 +35,26 @@ public static class RetrogradeAnalysis
         where TGame : struct, IGameGraph<TPosition>
     {
         var induction = new BackwardInduction<TGame, TPosition>(game);
+
+        return induction.Run();
+    }
+
+    /// <summary>
+    /// Values every position of a game as a win, a loss or a draw, taking each position's
+    /// predecessors from <see cref="ReversedSuccessors{TVertex, TSuccessors, TChildren, TVertices}"/> rather than laying them out.
+    /// </summary>
+    /// <param name="game">The game's rules, carrying the problem's input.</param>
+    /// <typeparam name="TGame">The game's rules.</typeparam>
+    /// <typeparam name="TPosition">A position, with the player to move implied.</typeparam>
+    /// <returns>
+    /// Every position's outcome, and how many moves best play lasts from it, by the game's
+    /// numbering.
+    /// </returns>
+    public static SolvedGame SolveByPredecessors<TGame, TPosition>(TGame game)
+        where TGame : struct, IGameGraph<TPosition>
+        where TPosition : notnull
+    {
+        var induction = new BackwardInductionByPredecessors<TGame, TPosition>(game);
 
         return induction.Run();
     }
@@ -208,5 +230,149 @@ public static class RetrogradeAnalysis
             _movesToEnd[index] = movesToEnd;
             _decided[_decidedCount++] = index;
         }
+    }
+
+    // The same backward induction with its reverse relation read from the shared view: the game's
+    // moves written as a forward successor value and its numbered positions as the dense universe,
+    // so every position's run of predecessors is laid out once by ReversedSuccessors and no flat
+    // runs are built by hand. Everything the rules decide a position by is unchanged.
+    private sealed class BackwardInductionByPredecessors<TGame, TPosition>(TGame game)
+        where TGame : struct, IGameGraph<TPosition>
+        where TPosition : notnull
+    {
+        private readonly int[] _undecidedMoves = new int[game.PositionCount];
+
+        private readonly GameOutcome[] _outcomes = new GameOutcome[game.PositionCount];
+        private readonly int[] _movesToEnd = new int[game.PositionCount];
+
+        // The decided positions in the order they were decided, worked back from in that order.
+        private readonly int[] _decided = new int[game.PositionCount];
+
+        private readonly ReversedSuccessors<
+            TPosition, GameMoves<TGame, TPosition>, GameMoveChildren<TGame, TPosition>, GamePositions<TGame, TPosition>>
+            _predecessors = new(new GameMoves<TGame, TPosition>(game), new GamePositions<TGame, TPosition>(game));
+
+        private int _decidedCount;
+
+        internal SolvedGame Run()
+        {
+            CountMoves();
+            DecideByRules();
+            WorkBack();
+
+            return new SolvedGame(_outcomes, _movesToEnd);
+        }
+        private void CountMoves()
+        {
+            for (var index = 0; index < _undecidedMoves.Length; index++)
+            {
+                _undecidedMoves[index] = game.MoveCount(game.PositionAt(index));
+            }
+        }
+
+        // A position with no move left takes the outcome its rules give; a drawn one settles no
+        // predecessor, since a move to it is a way to draw.
+        private void DecideByRules()
+        {
+            for (var index = 0; index < _undecidedMoves.Length; index++)
+            {
+                if (_undecidedMoves[index] > 0)
+                {
+                    continue;
+                }
+
+                var outcome = game.OutcomeWhenOver(game.PositionAt(index));
+
+                if (outcome != GameOutcome.Draw)
+                {
+                    Decide(index, outcome, movesToEnd: 0);
+                }
+            }
+        }
+
+        private void WorkBack()
+        {
+            for (var cursor = 0; cursor < _decidedCount; cursor++)
+            {
+                SettlePredecessorsOf(_decided[cursor]);
+            }
+        }
+
+        // The predecessors a decided position settles take the outcome opposite its own, one move
+        // further from the end. The view answers the position's predecessors by its own identity.
+        private void SettlePredecessorsOf(int position)
+        {
+            var outcome = _outcomes[position];
+            var settledOutcome = outcome == GameOutcome.Loss ? GameOutcome.Win : GameOutcome.Loss;
+            var settledMovesToEnd = _movesToEnd[position] + 1;
+            var predecessors = _predecessors.Predecessors(game.PositionAt(position));
+
+            for (var slot = 0; slot < predecessors.Count; slot++)
+            {
+                var predecessor = game.IndexOf(predecessors.Get(slot));
+
+                if (TrySettle(predecessor, outcome))
+                {
+                    Decide(predecessor, settledOutcome, settledMovesToEnd);
+                }
+            }
+        }
+
+        private bool TrySettle(int predecessor, GameOutcome successorOutcome)
+        {
+            if (_outcomes[predecessor] != GameOutcome.Draw)
+            {
+                return false;
+            }
+
+            if (successorOutcome == GameOutcome.Loss)
+            {
+                return true;
+            }
+
+            _undecidedMoves[predecessor]--;
+
+            return _undecidedMoves[predecessor] == 0;
+        }
+
+        private void Decide(int index, GameOutcome outcome, int movesToEnd)
+        {
+            _outcomes[index] = outcome;
+            _movesToEnd[index] = movesToEnd;
+            _decided[_decidedCount++] = index;
+        }
+    }
+
+    // A game's moves as a forward successor value: a position's children are the positions its
+    // moves leave, in move order, read from the rules rather than stored.
+    private readonly struct GameMoves<TGame, TPosition>(TGame game)
+        : ISuccessors<TPosition, GameMoveChildren<TGame, TPosition>>
+        where TGame : struct, IGameGraph<TPosition>
+        where TPosition : notnull
+    {
+        GameMoveChildren<TGame, TPosition> ISuccessors<TPosition, GameMoveChildren<TGame, TPosition>>.Successors(
+            TPosition position) => new(game, position);
+    }
+
+    private readonly struct GameMoveChildren<TGame, TPosition>(TGame game, TPosition position)
+        : IChildren<TPosition>
+        where TGame : struct, IGameGraph<TPosition>
+    {
+        int IChildren<TPosition>.Count => game.MoveCount(position);
+
+        TPosition IChildren<TPosition>.Get(int index) => game.Next(position, index);
+    }
+
+    // A game's numbered positions as the dense universe the reverse view indexes by: the game's own
+    // PositionAt and IndexOf are already inverses over the numbers 0 to PositionCount - 1.
+    private readonly struct GamePositions<TGame, TPosition>(TGame game) : IDenseVertices<TPosition>
+        where TGame : struct, IGameGraph<TPosition>
+        where TPosition : notnull
+    {
+        int IVertices<TPosition>.Count => game.PositionCount;
+
+        TPosition IVertices<TPosition>.VertexAt(int index) => game.PositionAt(index);
+
+        int IDenseVertices<TPosition>.IndexOf(TPosition vertex) => game.IndexOf(vertex);
     }
 }

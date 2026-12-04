@@ -38,4 +38,12 @@ public sealed partial class CountVisitedNodesInADirectedGraphSolutionTests
         Assert.Equal(
             expected,
             CountVisitedNodesInADirectedGraphSolution.CountVisitedNodesBySccAndReverseBfs(edges));
+
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void CountVisitedNodesByReversedSuccessors_Cases_ReturnsExpectedVisitCounts(
+        int[] edges, int[] expected) =>
+        Assert.Equal(
+            expected,
+            CountVisitedNodesInADirectedGraphSolution.CountVisitedNodesByReversedSuccessors(edges));
 }

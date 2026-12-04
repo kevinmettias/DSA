@@ -1,5 +1,6 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths;
+using RequiredPathsNode = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
@@ -21,6 +22,7 @@ public class MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks
     private int[][] _edges = [];
 
     private RequiredPathsGraph _graph = null!;
+    private RequiredPathsNode[] _forward = null!;
     private int _dest;
     [Params(30, 150)]
     public int NodeCount { get; set; }
@@ -30,6 +32,7 @@ public class MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks
     {
         _edges = MinimumWeightedSubgraphWorkloads.BuildEdges(NodeCount, ExtraEdgesPerNode, seed: RandomSeed);
         _graph = RequiredPathsGraph.Build(NodeCount, _edges);
+        _forward = RequiredPathsGraph.BuildForward(NodeCount, _edges);
         _dest = NodeCount - 1;
     }
 
@@ -44,5 +47,11 @@ public class MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks
     public long ReverseGraphDijkstra() =>
         MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReverseGraphDijkstra(
             _graph,
+            new MinimumWeightedSubgraphWithTheRequiredPathsSolution.PathEndpoints(Src1, Src2, _dest));
+
+    [Benchmark]
+    public long ReversedSuccessorsDijkstra() =>
+        MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReversedSuccessors(
+            _forward,
             new MinimumWeightedSubgraphWithTheRequiredPathsSolution.PathEndpoints(Src1, Src2, _dest));
 }

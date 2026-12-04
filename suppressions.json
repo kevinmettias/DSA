@@ -132,6 +132,14 @@
       "expires": "2027-05-01"
     },
     {
+      "check": "check-test-coverage",
+      "path": "DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs",
+      "message": "is exercised by a test, and NO TEST NAMES IT IN ITS COMPANION",
+      "reason": "The file's public entry points, Solve and SolveByPredecessors, are each named and exercised by a RetrogradeAnalysisTests method, which is the file's unit and is why neither is reported. The flagged members are Run on the two private nested induction classes, reached only from those entry points: check-test-coverage reads a test's subject from the class that declares the test method, and a private nested type cannot have a companion test class, so no test can carry its name. Scoped by message to exercised-but-unnamed findings: a member no test runs is still reported.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
       "check": "check-responsibility-extraction",
       "path": "DSAExperimentation/Domain/Games/PositionalGames/Bitboard256.cs",
       "reason": "Bitboard256 is a value type, and its public surface is its arithmetic, as ulong's is: the four bitwise operators and the two shifts that carry bits across its words; the reads by which a game numbers its moves by the open cells (Count, LowestCell, NthCell, CountBelow, WithoutLowestCell); and Cell, Of and HasCell, which make and test a mask of cells. Its words are private so that no other type depends on the representation, and every operation reads them, so moving any out would expose the words or give a second type the same four fields. Counted the way the check counts, nine declarations of one subject.",

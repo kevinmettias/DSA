@@ -165,7 +165,13 @@ IChildSlots<TVertex> -> IMutableChildSlots<...>    positional children; the writ
   the reverse of `ISuccessors`, promising the view holds exactly the vertices whose successors
   include the vertex. [`ReversedSuccessors.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/ReversedSuccessors.cs)
   is its witness: built once from a forward successor value and a dense `IDenseVertices`, each
-  predecessor list laid out by the vertices' own indices.
+  predecessor list laid out by the vertices' own indices. Three consumers read it in phase 2's
+  experiment arms beside their hand-built inversions (§21.6): `RetrogradeAnalysis.SolveByPredecessors`
+  over the game's moves and numbered positions, LC 2876's `CountVisitedNodesByReversedSuccessors` over
+  the existing adjacency topology and `FunctionalVertices`, and LC 2203's
+  `MinimumWeightByReversedSuccessors`, whose `ReverseWeightedSuccessors` reads each backward edge's
+  weight from the predecessor's own forward edges because the reverse view carries none. Each arm is
+  held to its consumer's answers, and the hand-built paths stay the control.
 - [`IWeightedSuccessors.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/IWeightedSuccessors.cs) —
   the instance restatement of `IEdgeTopology`, over `TEdges : struct, IEdges<TVertex, TEdgeData>`.
   [`WeightedSuccessorsAsSuccessors.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/WeightedSuccessorsAsSuccessors.cs)

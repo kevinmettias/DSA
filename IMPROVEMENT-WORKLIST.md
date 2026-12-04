@@ -3650,8 +3650,11 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     recorded in this item. Rank two kept states the same in the arm's universe and the shared
     answer test must fail.
 
-- **P2.7-W1b The predecessor arms — SPECIFIED (2026-12-04; fourth of P2.7-W1's seven passes; runs
-  after P2.7-W1g to P2.7-W1i).**
+- **P2.7-W1b The predecessor arms — DONE (2026-12-04; fourth of P2.7-W1's seven passes; ran before
+  P2.7-W1h and P2.7-W1i landed because its three arms read only P2.4's landed contracts and share
+  no file with either pass — the reason is recorded in "L12 loop decisions").** **Note:** the
+  consumers' existing paths stay untouched as the control arms; each new arm is held to its
+  consumer's current tests and answers.
   - Why: P2.4-W1's `IPredecessors` and `ReversedSuccessors` exist because three consumers rebuild an
     inverted relation by hand — `RetrogradeAnalysis` lays out every game's predecessor runs in two
     flat arrays before it can work back, LC 2203's `RequiredPathsGraph` builds its whole graph
@@ -3713,6 +3716,17 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   - Proof: each arm returns what its consumer returned on that consumer's tests before the arm
     existed; make the arm's `ReversedSuccessors` drop one predecessor and its shared answer test
     must fail.
+  - Outcome: `RetrogradeAnalysis.SolveByPredecessors` sits beside `Solve` and reads the game's moves
+    through `ISuccessors` and its numbered positions through `IDenseVertices`; LC 2876's
+    `CountVisitedNodesByReversedSuccessors` reads `ReversedSuccessors` over the existing
+    `AdjacencyTopology` and the new `FunctionalVertices`; LC 2203's
+    `MinimumWeightByReversedSuccessors` reads it over `ForwardVertices` and
+    `RequiredPathsGraph.BuildForward`, with `ReverseWeightedSuccessors` giving the backward view its
+    weights from the predecessor's own forward edges. Each arm is enrolled as a catalog strategy (or,
+    for `RetrogradeAnalysis`, a sibling entry point) and held to its consumer's tests; the mutation
+    proof dropped each vertex's last successor in `ReversedSuccessors` — the `RetrogradeAnalysis`
+    arm's take-away and loopy tests, and each solution arm's case test, failed — and the file was
+    restored byte for byte.
 
 - **P2.7-W1d The unit-weight grid solution arms — SPECIFIED (2026-12-04; fifth of P2.7-W1's seven
   passes and first of P2.7-W1c's three; runs after P2.7-W1g to P2.7-W1i).**
@@ -3989,6 +4003,16 @@ form was committed on 2026-12-04) and `HammingValueDistanceBenchmarks` with
 `HammingMutationSearchBenchmarks` (P2.7-W1h, named when its arms were built on 2026-12-04), added
 under `StrategySwaps`; every class P2.7-W1i, P2.7-W1b and P2.7-W1d to P2.7-W1f add or extend, named
 here by each pass when it builds the arms.
+`ArrayTreeWalkBenchmarks` (P2.6-W1a) and `GridShortestPathBenchmarks` (P2.7-W1g, named when its arm
+form was committed on 2026-12-04), added under `StrategySwaps`; `RetrogradeAnalysisBenchmarks`
+(P2.7-W1b, added under `StrategySwaps`, timing `Solve` and `SolveByPredecessors` on a take-away
+game), and with P2.7-W1b's predecessor-view arms the extended
+`CountVisitedNodesInADirectedGraphBenchmarks` and
+`MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` beside their generated
+`CountVisitedNodesInADirectedGraphCatalogBenchmarks` and
+`MinimumWeightedSubgraphWithTheRequiredPathsCatalogBenchmarks` classes, which enrol the two new
+strategies; every class P2.7-W1h to W1i and P2.7-W1d to P2.7-W1f add or extend, named here by each
+pass when it builds the arms.
 P2.4-W2's retarget of the weighted algorithms onto the instance shape is timed by the two
 library-level classes that already call them:
 `ShortestPathHeuristicBenchmarks` (Dijkstra and A*) and `ShortestPathAlgorithmBenchmarks`
@@ -5907,6 +5931,22 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   no file under `DSAExperimentation.LeetCode.Solutions/` changed, so the catalog's 1,105 classes
   hold; and the landing gate passed. The failed commit's tree is the stale-base copy and is not
   reapplied. (w3)
+
+- 2026-12-04 — P2.7-W1b ran before P2.7-W1h and P2.7-W1i landed: its three arms read only
+  P2.4-W1's landed `ReversedSuccessors`/`IPredecessors`, each consumer's own forward relation and
+  its dense identity, share no file with either arm pass, and meet the sequencing clause's stated
+  reason — the shared benchmark project and the pending list — by adding distinct classes and one
+  pending-list sentence, which the driver union-merges. The item's heading records the early start.
+  LC 2203's arm builds only the forward orientation (`RequiredPathsGraph.BuildForward`) and states
+  the reverse weighted relation as a value, `ReverseWeightedSuccessors` over `ReversedSuccessors`
+  and the forward edges, each edge's weight read from the predecessor's own forward edges (the least
+  of parallel edges), since the reverse view carries no weight of its own; the reference graph's
+  two-pass build stays the control. `RetrogradeAnalysis.SolveByPredecessors` narrows
+  `TPosition : notnull` because `ISuccessors`/`IDenseVertices` state it, not by preference. The new
+  `RetrogradeAnalysisBenchmarks` carries a take-away game of its own, because the benchmark project
+  does not reference the test fixture. The pass regenerates `DSAExperimentation.Learning/Generated/
+  relationships.tsv` (one further `Requires` edge, for the arm's induction class), as every pass that
+  adds a type with a generic constraint does. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

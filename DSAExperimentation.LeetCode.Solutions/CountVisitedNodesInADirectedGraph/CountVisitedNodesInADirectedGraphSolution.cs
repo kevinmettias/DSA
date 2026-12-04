@@ -1,5 +1,6 @@
 using DSAExperimentation.Algorithms.Connectivity;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using RepoQueue = DSAExperimentation.DataStructures.Queue.Queue<int>;
 using FunctionalGraphNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
 using FunctionalGraphTopology = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyTopology;
@@ -81,6 +82,36 @@ internal static class CountVisitedNodesInADirectedGraphSolution
         return walk.Answer;
     }
 
+    // The same reduction with its inverted relation read from the shared view: ReversedSuccessors
+    // over the graph's own forward topology and the dense universe of its nodes, so no predecessor
+    // array is built by hand and every predecessor list is laid out by the node's own id.
+    public static int[] CountVisitedNodesByReversedSuccessors(int[] edges)
+    {
+        var graph = FunctionalGraph.Build(edges);
+
+        return CountVisitedNodesByReversedSuccessors(graph);
+    }
+
+    public static int[] CountVisitedNodesByReversedSuccessors(FunctionalGraph graph)
+    {
+        var components = StronglyConnectedComponents.Tarjan<
+            FunctionalGraphNode, FunctionalGraphTopology, ListChildren<FunctionalGraphNode>>(graph.Nodes);
+
+        var walk = new ReverseWalk(new int[graph.Edges.Length], new bool[graph.Edges.Length], new RepoQueue());
+
+        SeedCycleAnswers(components, walk);
+        PropagateToTailsByPredecessors(
+            new ReversedSuccessors<
+                FunctionalGraphNode,
+                StaticGraphSuccessors<FunctionalGraphTopology, FunctionalGraphNode, ListChildren<FunctionalGraphNode>>,
+                ListChildren<FunctionalGraphNode>,
+                FunctionalVertices>(default, new FunctionalVertices(graph.Nodes)),
+            graph.Nodes,
+            walk);
+
+        return walk.Answer;
+    }
+
     // Every member of a cycle sees exactly the cycle, so all of them are settled
     // before any tail is, which is what lets the BFS below run outward only.
     private static void SeedCycleAnswers(List<List<FunctionalGraphNode>> components, ReverseWalk walk)
@@ -107,6 +138,32 @@ internal static class CountVisitedNodesInADirectedGraphSolution
         {
             foreach (var predecessor in predecessors[current])
             {
+                if (walk.Settled[predecessor])
+                {
+                    continue;
+                }
+
+                walk.Answer[predecessor] = walk.Answer[current] + 1;
+                walk.Settled[predecessor] = true;
+                walk.Frontier.Enqueue(predecessor);
+            }
+        }
+    }
+
+    // The same outward walk over the shared reverse relation: a settled node's predecessors are read
+    // from the view by the node itself, and each one's Id is its answer's slot.
+    private static void PropagateToTailsByPredecessors<TPredecessors>(
+        TPredecessors predecessors, List<FunctionalGraphNode> nodes, ReverseWalk walk)
+        where TPredecessors : struct, IPredecessors<FunctionalGraphNode, ListChildren<FunctionalGraphNode>>
+    {
+        while (walk.Frontier.TryDequeue(out var current))
+        {
+            var parents = predecessors.Predecessors(nodes[current]);
+
+            for (var index = 0; index < parents.Count; index++)
+            {
+                var predecessor = parents.Get(index).Id;
+
                 if (walk.Settled[predecessor])
                 {
                     continue;

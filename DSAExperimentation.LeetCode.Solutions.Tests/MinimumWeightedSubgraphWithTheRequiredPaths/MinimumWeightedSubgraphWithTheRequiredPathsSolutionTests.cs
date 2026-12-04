@@ -74,6 +74,20 @@ public sealed partial class MinimumWeightedSubgraphWithTheRequiredPathsSolutionT
         Assert.Equal(example.Expected, actual);
     }
 
+    [Theory]
+    [MemberData(nameof(Examples))]
+    public void MinimumWeightByReversedSuccessors_LeetCodeExamples_ReturnsCheapestSharedSubgraph(
+        SubgraphExample example)
+    {
+        var actual = MinimumWeightedSubgraphWithTheRequiredPathsSolution.MinimumWeightByReversedSuccessors(
+            example.N,
+            example.Edges,
+            new MinimumWeightedSubgraphWithTheRequiredPathsSolution.PathEndpoints(
+                example.Src1, example.Src2, example.Dest));
+
+        Assert.Equal(example.Expected, actual);
+    }
+
     // One LeetCode example: the graph, the two required starting vertices, the
     // destination they both have to reach, and the cheapest shared subgraph's weight.
     // The three vertices are all `int`, so the fields name each one rather than
