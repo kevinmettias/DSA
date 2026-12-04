@@ -1304,7 +1304,8 @@ then (§21.6).
 
 Twelve items, a commit each, in this order: P1.1 to P1.3, P1.4-W1, P1.4-W2, P1.5-W1, P1.5-W2, P1.6,
 then P1.8-W1, P1.8-W2, P1.8-W3, then P1.7, under phase 0's rules (gate, lint, commit, measure,
-scratch, stop and report). P1.4 is split on 2026-12-03 into W1, whose record model needs only P1.1
+scratch, stop and report). All twelve are DONE as of 2026-12-03; the phase-1 audit remains the
+loop's separate pass, which must record before the phase closes. P1.4 is split on 2026-12-03 into W1, whose record model needs only P1.1
 and may run beside P1.2 and P1.3, and W2, which follows P1.3 and W1. P1.5 is split on 2026-12-03 (see
 "L12 loop decisions") into W1, the corpus-wide page generator and the families page, and W2, the
 authored prose of the five slice concepts: each is a pass of its own, and the prose changes the pages
@@ -2156,7 +2157,7 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     single-folder findings sit on unchanged lines or are the not-applicable check the 2026-12-03
     decision records.
 
-- **P1.7 Vertical-slice verification — SPECIFIED (2026-12-03; runs after P1.8-W3).**
+- **P1.7 Vertical-slice verification — DONE (2026-12-03).**
   - Why: phase 1's two slices are its proof, and pages that each look right can still disagree
     with one another: a strategy's derived use, its curated reduction, the variation it takes, the
     concept page that lists it, the specialization record that names its implementation and the
@@ -2194,6 +2195,37 @@ the graph, DAG and tree folds, and grow family by family afterwards.
       generator writes for a fact the model states.
   - Proof: removing one slice problem's `reduces to` (LC 875's, from the curated relationships)
     must fail the walk test, and restoring it must return the test to green.
+  - Outcome: one walk test, `VerticalSliceWalkTests.TheTwoSlices_WalkFromTheCodeToThePagesAndBack`,
+    walks the derived index (`GeneratedIndex.Rows`), the built concept-page models
+    (`ConceptPageBuilder`), the curated reductions, the specialization records and the committed
+    blind pages. Per the loop's P1.7 decision it reads the model for each fact and parses only the
+    committed blind pages, for list-to-key agreement. LC 875's `MinEatingSpeedByPredicateSearch`
+    has its derived `uses` row naming `MonotonePredicateSearch` and its curated reduction to
+    `MonotoneBoundarySearch` under `ComputedFeasibility`; the page's model holds the seven slice
+    problems exactly under the four variations. LC 104's `MaxDepthByTreeMetrics` reaches
+    `TreeMetrics` and `TreeFold` by its IL and reduces to `TreeFold` under `HeightMeasure`; the
+    graph-to-DAG and DAG-to-tree records appear on the tree fold's page model with
+    `FoldTierBenchmarks` and `SkewedFoldTierBenchmarks`, and the five fold problems appear under
+    their variations on the tiers they reduce to. The walk covers all twelve slice problems.
+    Proof: removing LC 875's curated reduction failed the walk test; restored byte for byte, it and
+    the full suite pass (Learning.Tests 203). Lint clean on changed lines.
+  - What the slices could not express (input to phases 3 and 5 and the reconciliation):
+    - no library-member end: derived rows name `TreeMetrics` and `TreeFold`, not
+      `TreeMetrics.Height`, which the walk text uses; a strategy's reach into a library member
+      has no kind, end or evidence class of its own;
+    - no benchmark-class end: a specialization record's evidence is a type
+      (`FoldTierBenchmarks`), while the index's benchmark ends are arms (class.method); the
+      record's evidence is reachable only through its arms' `benchmarked against` rows;
+    - no family end or membership kind: a blind key states Family / Concept / Variation, and a
+      family is carried by the concept's `Families`, not by a relationship the index holds;
+    - no study-order kind: `FamilyDefinition.StudyOrder` is authored sequencing, and the index
+      has no prerequisite or ordering relationship to state it;
+    - page entries the index cannot state: a problem's constraints and a strategy's verdict
+      counts are catalog and harness facts the model composes, not relationship rows, and the
+      page's title and URL come from the catalog;
+    - observation, not a gap: the dependency-evaluation family's blind list is empty because its
+      two concepts (graph and DAG fold) serve no strategy directly; the problems sit at the tree
+      tiers, under recursive decomposition.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
