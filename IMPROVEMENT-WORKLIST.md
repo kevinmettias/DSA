@@ -1323,7 +1323,9 @@ library, `DSAExperimentation.LeetCode`, the solutions, the catalog and the bench
 references it, so the library carries no learning metadata at all and the solutions carry only
 strategy roles (P1.3). Derived relationships cover the whole corpus. Curated relationships,
 specialization records and authored pages cover two vertical slices, monotone boundary search and
-the graph, DAG and tree folds, and grow family by family afterwards.
+the graph, DAG and tree folds, and grow family by family afterwards. **All twelve items are DONE as
+of 2026-12-03, P1.7 last; the phase-1 audit remains the loop's separate pass and does not stand in
+for this line.**
 
 - **P1.1 The relationship model — DONE (2026-12-03).** Nothing in the repository says what relates to what, beyond the
   benchmark categories `LibraryCategoryDiscoverer` reads from the IL.
@@ -2227,6 +2229,45 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     - observation, not a gap: the dependency-evaluation family's blind list is empty because its
       two concepts (graph and DAG fold) serve no strategy directly; the problems sit at the tree
       tiers, under recursive decomposition.
+  - Outcome: `SliceWalkTests.TheTwoSlices_AgreeEndToEnd` walks both slices over the model
+    `GeneratedIndex.Rows()`, `ConceptPageBuilder` and the study pages build. The monotone slice: the
+    computed-feasibility strategies whose derived reach names `MonotonePredicateSearch` reduce to
+    `MonotoneBoundarySearch` through that variation, LC 875's is listed on the concept's page under
+    it, and the page's seven problems (LC 35, 34, 69, 278, 875, 1011 and 410) each take the variation
+    the slice states. The folds slice: LC 104's height strategies reach `TreeMetrics` and `TreeFold`,
+    reduce to `TreeFold` through `HeightMeasure`, and name the `DAG fold to Tree fold` record, whose
+    evidence is `SkewedFoldTierBenchmarks` and whose implementation `TreeFold` the index reaches; the
+    refinement chain tree-DAG-graph carries the `Graph fold to DAG fold` record with
+    `FoldTierBenchmarks`'s benchmarked-against rows in the index; and the fold pages run back to
+    LC 104, 110, 111, 124 and 543 under their variations. Every blind list's entries are its key's in
+    the same order and carry only the title and URL; the boundary-maintenance list holds the seven
+    monotone problems and the recursive-decomposition list the five fold problems. Learning.Tests
+    204 pass (203 before; +1). Proof: removing LC 875's two `reduces to` entries from
+    `BoundaryMaintenanceRelationships` failed the walk at `SliceWalkTests.cs:76` (`Sequence contains
+    no matching element`); restoring the file byte for byte (the worktree file's sha1 equals the HEAD
+    blob's content) and rebuilding returned the walk to green. Lint: all C# checks over
+    `DSAExperimentation.Learning.Tests` report 0 live findings; the `boolean-predicate` finding on the
+    first draft's `Reaches` was fixed by naming it `HasReachTo`. The lander gates the landing in full.
+  - What the two slices could not express, as input to phases 3 and 5 and the reconciliation:
+    - the index has no producer for a curated fact: `reduces to` and `refines` have a kind and no row,
+      because `GeneratedIndex.Rows` unions declarations, benchmark baselines, measurements, reach and
+      verification only, and no evidence or source spelling names an authored curation;
+    - an `IndexRow`'s ends are identity strings with no end kind, so a type, a question (a solution
+      type's full name) and a strategy (a type and method) are told apart only out of band;
+    - no member-level end exists, so `TreeMetrics.Height` is reachable only as the type `TreeMetrics`
+      beside the reduction, never as the member the strategy calls;
+    - a `Variation` is not a relationship end, so "reduces through variation X" lives only in the
+      curated `Relationship` and cannot be an index row;
+    - a `SpecializationRecord` is not a relationship: its evidence is a benchmark class, not an index
+      row or a comparison, so the page joins it to the arm rows by class name and the record names no
+      arms;
+    - no model fact maps a problem's catalog slug to its solution type (the harness's internal
+      `CatalogColumns` does), so the walk names problems by slug and resolves a strategy over
+      `SliceProblems` and `StrategySet`;
+    - the blind list's hiding is a rendering rule with no model field: one `BlindEntry` list feeds both
+      pages and only the key writes the applications, so the walk reads the written pages;
+    - no relationship kind states a family's study concepts or their order; that fact lives in
+      `FamilyDefinition.StudyOrder`, apart from the index.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
@@ -3562,6 +3603,20 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   no claim to keep. Re-verified at HEAD `0b48baa1` after P1.8-W1's and W2's changes:
   `DSAExperimentation.Learning.Tests` builds and passes 198 of 198. No unclaimed ready item
   remained: P1.8-W3 is claimed by w1 and P1.7 waits on it. (w3)
+- 2026-12-03 — P1.7's walk reads a fact from the model where the model holds it — the index row, the
+  curated reduction and its variation, the concept page's applications, the record and its
+  implementations — and parses the written study pages only for the two page facts the model has no
+  field for: the list's title-and-URL-only body and its order against its key. This is the item's
+  must-not read as narrowly as it is written: only the pages' rendering rules are read from the page.
+  (w3)
+- 2026-12-03 — P1.7 identifies LC 875's and LC 104's strategies from their derived reach (the uses row
+  naming the library type) intersected with their curated reduction, rather than naming solution
+  types: the solutions are internal to `DSAExperimentation.LeetCode.Solutions`, the test project holds
+  no visibility to them, and the reach is the fact the item states. (w3)
+- 2026-12-03 — P1.7 states the two slices' problem/variation pairing as literal slug and named
+  `Variation` pairs in the test instead of deriving it from the curation the pages are built from: a
+  test that re-derived the pairing would agree with any wrong curation, and the slice's pairing is
+  exactly what the walk verifies. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

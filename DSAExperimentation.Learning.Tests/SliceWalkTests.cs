@@ -1,0 +1,302 @@
+using System.Text.RegularExpressions;
+
+using DSAExperimentation.Algorithms.Metrics;
+using DSAExperimentation.Algorithms.Searching;
+using DSAExperimentation.Benchmarks.StrategySwaps;
+using DSAExperimentation.Learning.Concepts;
+using DSAExperimentation.Learning.Index;
+using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Learning.Pages;
+
+namespace DSAExperimentation.Learning.Tests;
+
+// P1.7: phase 1's two slices are its proof, and each item before this one proves only its own
+// statement. This walk follows a slice in both directions over the model the `index` and `pages`
+// commands build and the pages they write: a strategy's derived use, its curated reduction, the
+// variation it takes, the concept page that lists it, the specialization record that names its
+// implementation and the blind list that hides it are six statements about one fact, and a break
+// anywhere in that chain fails this one test. A fact the model states is read from the model; only a
+// page fact the model has no field for (a list's title-and-URL-only body, its order against its key)
+// is read from the written page.
+public sealed partial class SliceWalkTests
+{
+    private static readonly Regex PageEntry = new(
+        @"^- \[(?<title>.+)\]\((?<url>https://leetcode\.com/problems/(?<slug>[^/]+)/)\)$",
+        RegexOptions.CultureInvariant);
+
+    private static readonly Regex EntryLink = new(
+        @"^- \[(?<title>.+)\]\((?<url>https://leetcode\.com/problems/(?<slug>[^/]+)/)\)",
+        RegexOptions.CultureInvariant);
+
+    // One computation per test process of each source: the index walks every strategy's IL and judges
+    // every catalog case, and the concept page reads it, so the walk holds one of each.
+    private static readonly Lazy<IReadOnlyList<IndexRow>> Index = new(GeneratedIndex.Rows);
+
+    private static readonly Lazy<IReadOnlyDictionary<Type, ConceptPage>> Pages = new(BuildConceptPages);
+
+    private static IReadOnlyList<string> MonotoneSlugs { get; } =
+    [
+        "capacity-to-ship-packages-within-d-days",
+        "find-first-and-last-position-of-element-in-sorted-array",
+        "first-bad-version",
+        "koko-eating-bananas",
+        "search-insert-position",
+        "split-array-largest-sum",
+        "sqrtx",
+    ];
+
+    private static IReadOnlyList<string> FoldSlugs { get; } =
+    [
+        "balanced-binary-tree",
+        "binary-tree-maximum-path-sum",
+        "diameter-of-binary-tree",
+        "maximum-depth-of-binary-tree",
+        "minimum-depth-of-binary-tree",
+    ];
+
+    [Fact]
+    public void TheTwoSlices_AgreeEndToEnd()
+    {
+        AssertMonotoneBoundarySlice();
+        AssertFoldSlice();
+        AssertEveryBlindListMatchesItsKey();
+    }
+
+    // The monotone boundary slice: the computed-feasibility strategies whose IL reaches the library's
+    // search reduce to the concept through that variation, LC 875's is listed on the concept's page
+    // under it, and the page runs back to all seven slice problems under the variation each takes.
+    private static void AssertMonotoneBoundarySlice()
+    {
+        var concept = typeof(MonotoneBoundarySearch);
+        var reaching = ReachingReductions(concept, MonotoneBoundarySearch.ComputedFeasibility, typeof(MonotonePredicateSearch));
+
+        Assert.NotEmpty(reaching);
+        Assert.All(reaching, reduction => Assert.Equal(EvidenceClass.Declared, reduction.Evidence));
+
+        var koko = Pages.Value[concept].Applications
+            .Single(group => group.Variation == MonotoneBoundarySearch.ComputedFeasibility)
+            .Problems.Single(problem => problem.TitleSlug == "koko-eating-bananas");
+
+        Assert.Contains(
+            koko.Strategies,
+            strategy => reaching.Any(reduction => reduction.From.Member == strategy.Name));
+
+        Assert.Equal(
+            LinesOf(
+                ("search-insert-position", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("find-first-and-last-position-of-element-in-sorted-array", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("sqrtx", MonotoneBoundarySearch.ImplicitNumericRange),
+                ("first-bad-version", MonotoneBoundarySearch.ImplicitNumericRange),
+                ("koko-eating-bananas", MonotoneBoundarySearch.ComputedFeasibility),
+                ("capacity-to-ship-packages-within-d-days", MonotoneBoundarySearch.ComputedFeasibility),
+                ("split-array-largest-sum", MonotoneBoundarySearch.ComposedFeasibility)),
+            ApplicationLinesOf(concept));
+
+        AssertPageApplicationsAgreeWithTheCuration(concept);
+    }
+
+    // The folds slice: LC 104's height strategies reach TreeMetrics and TreeFold, reduce to the tree
+    // fold through the height variation, and are listed there; the record beside the concept names
+    // the implementation the reach names with its evidence; the refinement chain carries the
+    // DAG-fold-to-tree-fold and graph-fold-to-DAG-fold records; and the fold concepts run back to
+    // the five slice problems under their variations.
+    private static void AssertFoldSlice()
+    {
+        var treeFold = typeof(DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold);
+        var reaching = ReachingReductions(typeof(TreeFold), TreeFold.HeightMeasure, typeof(TreeMetrics));
+
+        Assert.NotEmpty(reaching);
+        Assert.All(
+            reaching,
+            reduction => Assert.True(
+                HasReachTo(reduction.From.Identity, treeFold),
+                $"{reduction.From.Identity} reduces to the tree fold through the height variation without reaching TreeFold."));
+
+        var maxDepth = Pages.Value[typeof(TreeFold)].Applications
+            .Single(group => group.Variation == TreeFold.HeightMeasure)
+            .Problems.Single(problem => problem.TitleSlug == "maximum-depth-of-binary-tree");
+
+        Assert.Contains(maxDepth.Strategies, strategy => reaching.Any(reduction => reduction.From.Member == strategy.Name));
+
+        var treeFoldPage = Pages.Value[typeof(TreeFold)];
+        var dagToTree = treeFoldPage.Specializations.Select(view => view.Record)
+            .Single(record => record.From.Type == typeof(DagFold) && record.To.Type == typeof(TreeFold));
+
+        Assert.Equal(typeof(SkewedFoldTierBenchmarks), dagToTree.Evidence);
+        Assert.Contains(dagToTree.ToImplementations, end => end.Identity == TypeIdentity.Of(treeFold));
+        Assert.Contains(
+            treeFoldPage.Implementations,
+            entry => entry.Identity == TypeIdentity.Of(treeFold) && entry.ReachingStrategies > 0);
+
+        Assert.Contains(
+            CuratedRelationships.All,
+            relationship => relationship.Kind == RelationshipKind.Refines
+                && relationship.From.Type == typeof(TreeFold)
+                && relationship.To.Type == typeof(DagFold));
+        Assert.Contains(
+            CuratedRelationships.All,
+            relationship => relationship.Kind == RelationshipKind.Refines
+                && relationship.From.Type == typeof(DagFold)
+                && relationship.To.Type == typeof(GraphFold));
+
+        var graphToDag = Pages.Value[typeof(DagFold)].Specializations.Select(view => view.Record)
+            .Single(record => record.From.Type == typeof(GraphFold) && record.To.Type == typeof(DagFold));
+
+        Assert.Equal(typeof(FoldTierBenchmarks), graphToDag.Evidence);
+        Assert.Contains(
+            graphToDag.ToImplementations,
+            end => end.Identity == TypeIdentity.Of(typeof(DSAExperimentation.Algorithms.Folding.Dags.DagFold)));
+
+        Assert.Contains(
+            Index.Value,
+            row => row.Kind == RelationshipKind.BenchmarkedAgainst
+                && row.From.StartsWith($"{TypeIdentity.Of(typeof(SkewedFoldTierBenchmarks))}.", StringComparison.Ordinal));
+        Assert.Contains(
+            Index.Value,
+            row => row.Kind == RelationshipKind.BenchmarkedAgainst
+                && row.From.StartsWith($"{TypeIdentity.Of(typeof(FoldTierBenchmarks))}.", StringComparison.Ordinal));
+
+        Assert.Equal(
+            LinesOf(
+                ("maximum-depth-of-binary-tree", TreeFold.HeightMeasure),
+                ("minimum-depth-of-binary-tree", TreeFold.LevelOrderFirstLeaf),
+                ("diameter-of-binary-tree", TreeFold.DiameterMeasure)),
+            ApplicationLinesOf(typeof(TreeFold)));
+        Assert.Equal(
+            LinesOf(
+                ("maximum-depth-of-binary-tree", BinaryTreeFold.HeightMeasure),
+                ("balanced-binary-tree", BinaryTreeFold.BalancedVerdict),
+                ("minimum-depth-of-binary-tree", BinaryTreeFold.ShortestLeaf),
+                ("binary-tree-maximum-path-sum", BinaryTreeFold.BentPathExtremum),
+                ("diameter-of-binary-tree", BinaryTreeFold.DiameterMeasure)),
+            ApplicationLinesOf(typeof(BinaryTreeFold)));
+        Assert.Empty(Pages.Value[typeof(DagFold)].Applications);
+        Assert.Empty(Pages.Value[typeof(GraphFold)].Applications);
+
+        var foldSlugs = new[] { typeof(GraphFold), typeof(DagFold), typeof(TreeFold), typeof(BinaryTreeFold) }
+            .SelectMany(concept => Pages.Value[concept].Applications.SelectMany(group => group.Problems))
+            .Select(problem => problem.TitleSlug)
+            .Distinct(StringComparer.Ordinal)
+            .Order(StringComparer.Ordinal)
+            .ToList();
+
+        Assert.Equal(FoldSlugs, foldSlugs);
+
+        AssertPageApplicationsAgreeWithTheCuration(typeof(TreeFold));
+        AssertPageApplicationsAgreeWithTheCuration(typeof(BinaryTreeFold));
+    }
+
+    // Every blind list and its key (ARCHITECTURE 21.7): the list's problems are the key's, in the
+    // same order, and the list carries only LeetCode's title and URL while nothing labels it. The
+    // family lists, read from the written pages, are exactly the slice problems each family covers,
+    // and the all list is their union.
+    private static void AssertEveryBlindListMatchesItsKey()
+    {
+        var pairs = FamilySet.All()
+            .Select(definition => (List: StudyPages.BlindPagePath(definition.Family), Key: StudyPages.BlindKeyPath(definition.Family)))
+            .Append((List: StudyPages.AllBlindPagePath, Key: StudyPages.AllBlindKeyPath))
+            .ToList();
+
+        foreach (var (listPath, keyPath) in pairs)
+        {
+            var listed = EntryLines(ContentOf(listPath));
+            var keyed = EntryLines(ContentOf(keyPath));
+
+            Assert.Equal(listed.Select(SlugOf).ToList(), keyed.Select(SlugOf).ToList());
+            Assert.All(listed, line => Assert.True(PageEntry.IsMatch(line), $"{listPath}: '{line}' is more than a title and a URL."));
+            Assert.All(keyed, line => Assert.True(EntryLink.IsMatch(line), $"{keyPath}: '{line}' is not a problem link."));
+        }
+
+        Assert.Equal(MonotoneSlugs, SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));
+        Assert.Equal(FoldSlugs, SlugsIn(StudyPages.BlindPagePath(ConceptFamily.RecursiveDecomposition)));
+        Assert.Empty(SlugsIn(StudyPages.BlindPagePath(ConceptFamily.DependencyEvaluation)));
+        Assert.Equal(
+            MonotoneSlugs.Union(FoldSlugs, StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList(),
+            SlugsIn(StudyPages.AllBlindPagePath));
+    }
+
+    // Each listed strategy is a curated reduction to the concept through the variation the page
+    // groups it under, and the problem's strategy name resolves to the one slice solution declaring it.
+    private static void AssertPageApplicationsAgreeWithTheCuration(Type concept)
+    {
+        foreach (var group in Pages.Value[concept].Applications)
+        {
+            foreach (var problem in group.Problems)
+            {
+                foreach (var strategy in problem.Strategies)
+                {
+                    var solution = SliceProblems.All.Single(candidate =>
+                        StrategySet.NamesIn(candidate).Contains(strategy.Name, StringComparer.Ordinal));
+
+                    Assert.Contains(
+                        CuratedRelationships.All,
+                        relationship => relationship.Kind == RelationshipKind.ReducesTo
+                            && relationship.From.Kind == RelationshipEndKind.Strategy
+                            && relationship.From.Type == solution
+                            && relationship.From.Member == strategy.Name
+                            && relationship.To.Type == concept
+                            && relationship.Variation == group.Variation);
+                }
+            }
+        }
+    }
+
+    // The curated reductions to a concept through one variation whose strategy's own IL reaches the
+    // named library type: the "from the strategy" end of a walk, read from the two model sources.
+    private static IReadOnlyList<Relationship> ReachingReductions(Type concept, Variation variation, Type libraryType) =>
+        [.. ReductionsTo(concept)
+            .Where(reduction => reduction.Variation == variation && HasReachTo(reduction.From.Identity, libraryType))];
+
+    private static bool HasReachTo(string strategyIdentity, Type libraryType) =>
+        Index.Value.Any(row => row.Kind == RelationshipKind.Uses
+            && row.From == strategyIdentity
+            && row.To == TypeIdentity.Of(libraryType));
+
+    private static IReadOnlyList<Relationship> ReductionsTo(Type concept) =>
+        [.. CuratedRelationships.All.Where(relationship => relationship.Kind == RelationshipKind.ReducesTo
+            && relationship.From.Kind == RelationshipEndKind.Strategy
+            && relationship.To.Type == concept)];
+
+    private static IReadOnlyList<string> ApplicationLinesOf(Type concept) =>
+        [.. Pages.Value[concept].Applications
+            .SelectMany(group => group.Problems.Select(problem => $"{problem.TitleSlug} / {group.Variation.Title}"))
+            .Order(StringComparer.Ordinal)];
+
+    private static IReadOnlyList<string> LinesOf(params (string Slug, Variation Variation)[] pairs) =>
+        [.. pairs.Select(pair => $"{pair.Slug} / {pair.Variation.Title}").Order(StringComparer.Ordinal)];
+
+    private static IReadOnlyDictionary<Type, ConceptPage> BuildConceptPages()
+    {
+        var conceptsDirectory = Path.Combine(TestRepository.FolderOf("DSAExperimentation.Learning"), "Concepts");
+        var measurements = BaselineMeasurements.Read(GeneratedIndex.BaselinePathIn(TestRepository.Root()));
+
+        return new[]
+        {
+            typeof(MonotoneBoundarySearch),
+            typeof(GraphFold),
+            typeof(DagFold),
+            typeof(TreeFold),
+            typeof(BinaryTreeFold),
+        }.ToDictionary(concept => concept, concept => ConceptPageBuilder.Build(concept, conceptsDirectory, Index.Value, measurements));
+    }
+
+    private static IReadOnlyList<string> SlugsIn(string relativePath) =>
+        [.. EntryLines(ContentOf(relativePath)).Select(SlugOf).Order(StringComparer.Ordinal)];
+
+    private static string ContentOf(string relativePath) =>
+        File.ReadAllText(Path.Combine(TestRepository.Root(), relativePath));
+
+    private static IReadOnlyList<string> EntryLines(string content) =>
+        [.. content.Replace("\r\n", "\n", StringComparison.Ordinal)
+            .Split('\n')
+            .Where(line => line.StartsWith("- ", StringComparison.Ordinal))];
+
+    private static string SlugOf(string line)
+    {
+        var match = EntryLink.Match(line);
+
+        Assert.True(match.Success, $"'{line}' is not a problem link.");
+
+        return match.Groups["slug"].Value;
+    }
+}
