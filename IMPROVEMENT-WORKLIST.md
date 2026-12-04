@@ -3076,10 +3076,11 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     from agreement, and §21.9's tree tier is worth nothing if the promise is merely declared.
 
 - **P2.5-W1 The contract suites and the existing witnesses' assurance — BLOCKED ON OWNER (2026-12-04;
-  first of P2.5's two passes; runs after P2.4-W2 and P2.4-W3).** **Landed:** the two suites, every
-  library witness's configuration, the negative fixtures and ARCHITECTURE §13.7's per-witness
-  paragraph. **Blocked:** `ParentArrayTree.Build`'s validation cannot land as specified, because two
-  catalog dataset cases are cyclic inputs that violate their own problem's constraints — LC 1916
+  first of P2.5's two passes; runs after P2.4-W2 and P2.4-W3).** **Landed** (`41e3c4b5`): the two
+  suites, every library witness's configuration, the negative fixtures and ARCHITECTURE §13.7's
+  per-witness paragraph. **Blocked:** `ParentArrayTree.Build`'s validation cannot land as
+  specified, because two catalog dataset cases are cyclic inputs that violate their own problem's
+  constraints — LC 1916
   (`count-ways-to-build-rooms-in-an-ant-colony`) dataset case 55 and LC 2246
   (`longest-path-with-different-adjacent-characters`) dataset case 5, both with self-parent entries
   (e.g. `prevRoom[11] == 11`) — so rejecting them fails `CatalogCaseTests` for those problems. The
@@ -4970,6 +4971,29 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   three items waiting, changing no code or contract. It is this pass's unit because every other
   ready item is claimed (P2.5-W1 by w3) or waits on one (P2.5-W2 on P2.5-W1, P2.6 on P2.5-W2, P2.7
   on P2.6), and phase 3 awaits phase 2's audit. (w4)
+- 2026-12-04 — The w3 conflict on `200f3809` needs no redo of its landed part: P2.5-W1's authorized
+  content is at HEAD, landed independently as `41e3c4b5`, and only the owner-blocked
+  `ParentArrayTree.Build` validation is absent, so the item stays BLOCKED ON OWNER rather than DONE.
+  The suites hold every library witness of the two tiers — `BinaryTreeTopology` over a hand-built
+  tree and over `BinarySearchTree`'s output, `RootedTreeTopology` over `ParentArrayTree.Build`'s
+  valid fixture, `TrieTopology` over a word trie, `TrieNodeTopology` over a bit trie, and a
+  `StaticDagSuccessors` fixture that shares one descendant between two parents — with
+  `SuccessorLaws` stating the DAG law (a path never re-enters a vertex it holds) and the tree laws
+  (one incoming edge per non-root, none per root, every reachable vertex reached once) under
+  `EqualityComparer<TVertex>.Default`, and `SuccessorLawNegativeTests` proving each defect is
+  reported. ARCHITECTURE §13.7's per-witness paragraph names each mechanism, the caller
+  precondition and the blocked validation. The failed commit differs in test organization —
+  per-witness classes with their own fixtures rather than the nested configurations — with the same
+  laws and witnesses, plus the blocked validation, so no done-when line that can land is missed.
+  Re-verified at HEAD `ec1f48fa`: `DSAExperimentation.Tests` builds with no warnings and the 13
+  successor tests pass; the item's proof reproduces (removing the tree laws' incoming-edge and
+  arrival checks fails the diamond assertion, and removing the walk's current-path check fails the
+  two-node-cycle assertion; the file is restored, git diff empty); and both cyclic dataset cases are
+  still in the snapshot (LC 1916 case 55 in
+  `Cases/Dataset/count-ways-to-build-rooms-in-an-ant-colony.json`, entries 11-14 and 16-19
+  self-parented; LC 2246 case 5, `parent[6] == 6`), so the owner-queue blocker stands. No unclaimed
+  ready item remained: P2.5-W2 is claimed by w2, P2.6-W1 by w4 and spec-2 by w5, and P2.5's audit
+  waits on the blocked item. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
