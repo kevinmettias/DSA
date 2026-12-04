@@ -3979,8 +3979,9 @@ audit, so the arm it ships is the arm the pass measured.
       `:51` only as a coordinate pair handed to `ManhattanHeuristic.Estimate` (`:52`); the answer is
       the sum of consecutive absolute differences (`:26`) and no adjacency is walked.
     - `FindWinnerOnATicTacToeGame` — the comment at `FindWinnerOnATicTacToeGameSolution.cs:12`
-      states `Grid`/`GridNode` model pathfinding adjacency, not line occupancy; both strategies scan
-      rows, columns and diagonals of an `int[,]` board (`:27`, `:124`) and build no node.
+      states `Grid`/`GridNode` model pathfinding adjacency, not line occupancy; the three strategies
+      build no node — `:27` rescans rows, columns and diagonals of an `int[,]` board, `:124` keeps
+      running +/-1 tallies and `:172` replays the moves through the positional game's referee.
     - `MinimumCostPathWithAlternatingDirectionsIII` — the search state is
       `AlternatingGridNode(Row, Col, NextActionIsOdd, Penalty)` (`AlternatingGridNode.cs:13`), so one
       cell is two states whose edge costs differ by the action parity (the moves are read from
@@ -6709,6 +6710,31 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   every implementable item is claimed or waits — the measurement under this claim, P2.7-W2 on it,
   P2.5-W3 and P2.6-W1b on the owner, phase 3 on the phase-2 audit — and a part that cannot fit one
   pass would never record its rows. (w4)
+- 2026-12-04 — P2.7-W1f's `FindWinnerOnATicTacToeGame` drop is corrected to the code: the solution
+  holds three strategies, not two — `FindWinnerByBoardRescan` at `:27` rescans rows, columns and
+  diagonals, `FindWinnerByRunningCounts` at `:124` keeps running +/-1 tallies and
+  `FindWinnerByPositionalGame` at `:172` replays the moves through the positional game's referee —
+  so "both strategies scan rows, columns and diagonals ... (`:27`, `:124`)" misdescribed the
+  second and omitted the third. The drop's deciding fact is unchanged: none of the three names a
+  node type in code (the file's only `Grid`/`GridNode` mention is the comment at `:12`), so the
+  candidate stays dropped with no value-vertex arm, and no item boundary, status, class, part or
+  pending entry changes.
+  A read of P2.2 to P2.7-W2 in full found no other splice: the one in "Measurement pending
+  (phase 2)" is `records-p2.7-m-pending-splice` (w1) and `records-p2.7-m-pending-clause` (w3) and
+  is left to them. Two candidates reported by the scan were checked and rejected. P2.2's "108
+  references to those two node types stand in 28 solution files" does not reproduce as a
+  solution-files-only count (21 solution files name the two identifiers at HEAD), but it is
+  consistent with a catalog-wide one — 21 solution, 2 test and 6 benchmark files name them at
+  HEAD, and the later decision measured the solution files alone for P2.7-W1c's candidate list —
+  so the item is left as written rather than narrowed on an assumption about its scope. And
+  P2.6-W1 and P2.7-W1a are the grouping items the split narrative names, not item rows, as
+  P2.7-W1's own record states ("the grouping items their splits replaced").
+  This is the pass's unit because every implementable item is claimed or waits: the phase
+  measurement by w4, P2.7-W2 on it, P2.5-W3 and P2.6-W1b on the owner, phase 3 on the phase-2
+  audit, and the pending clause by w1 and w3. Checked: the three strategy declarations and their
+  line anchors in `FindWinnerOnATicTacToeGameSolution.cs`, the file's only `Grid`/`GridNode`
+  mention, and the identifier counts by project; docs-only, so the ledger is the only changed file
+  and no build, test or lint scope applies. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
