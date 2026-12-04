@@ -2482,14 +2482,16 @@ Phase 1 closes; phase 2 opens (§21.6), its items already specified.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
-Seven items, one or two passes each, in this order, the graph contracts redesigned additively (§21.6 phase 2
+Nine items, one pass each, in this order, the graph contracts redesigned additively (§21.6 phase 2
 and the Graphs row of "L12 recorded objectives"): value vertices and context-bearing topologies,
 separate capabilities, explicit invariant assurance, the array-and-index witnesses and consumers
 moved one at a time, beside the contracts of today. P2.1 to P2.7 are specified here in phase 0's
-format (P2.5 to P2.7 on 2026-12-03). P2.7's move is decided by measurement, so it is two passes, W1
-building the arms and W2 selecting after the phase's measurement pass; between them that pass
-measures the pending items and P2.7's arms. They start only after phase 1's audit is recorded and
-its findings reconciled with them; phase 1 finishing does not start phase 2.
+format (P2.5 to P2.7 on 2026-12-03); P2.2 is split into W1 and W2 on 2026-12-03 (the contract and
+the engines, then the value-vertex witness and its evidence), and P2.7's move is decided by
+measurement, so it is two passes, W1 building the arms and W2 selecting after the phase's
+measurement pass; between them that pass measures the pending items and P2.7's arms. They start
+only after phase 1's audit is recorded and its findings reconciled with them; phase 1 finishing
+does not start phase 2.
 
 An item that changes timed code adds its benchmark classes to "Measurement pending (phase 2)" at the
 end of this section; the phase's measurement pass measures them together, two passes and an A/A,
@@ -2550,26 +2552,39 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     deterministic and its output is committed); the moved count is 115 and the old namespace's C#
     matches are zero; `suppressions.json` is read entry by entry and every path resolves.
 
-- **P2.2 Value vertices and the successor capability — SPECIFIED (2026-12-03; runs after P2.1).**
-  - Why: each of the four topology contracts constrains `TNode : class`, so a vertex's identity is
-    an object's address and a topology is a type with no instance. Three costs are visible in the
-    code today:
-    - a grid allocates one heap object per cell, because nothing else can be a vertex: `Grid.NodeAt`
-      caches a `GridNode?[]` sized `Rows * Cols`, `WeightedGrid.BuildNodes` allocates one
-      `WeightedGridNode` per open cell, 108 references to those two node types stand in 28 solution
-      files, and `GridNode.cs` says in its own comment that it is a reference type only because the
-      contracts require one;
-    - adjacency that depends on context has no channel, so every node carries its context
-      (`GridNode.Grid`, `JumpGridNode.JumpGrid`, `PositionNode.ReversalBoard`,
-      `AlternatingGridNode.Penalty`), and a rule that depends on runtime state is pushed into
-      mutable node fields: the two solution `IDagTopology` witnesses
-      (`RestrictedPathChildTopology`, `WaysChildTopology`) filter each node's edges by that node's
-      mutable `Dist` at call time;
-    - an index cannot be a vertex, so the array-and-index trees fail §13.9's first test, which
-      §21.9 revised to pass once a topology carries its storage and the index is an identity
-      distinct from it (§13.7).
-    §21.6 keeps the redesign beside the current contracts; §21.9's first revision permits a contract
-    before its second implementation when it names a capability an algorithm requires.
+- **P2.2 Value vertices and the successor capability — SPECIFIED (2026-12-03; split 2026-12-03 into
+  P2.2-W1 and P2.2-W2; runs after P2.1).** The item holds two passes of the size this phase has
+  used: the successor contract with the engines moved onto it, the new public overloads and the
+  adapter-frame evidence (W1), and the first value-vertex witness with the value-identity evidence
+  the new path owes (W2). W1 runs after P2.1, W2 after W1, and P2.3 after W2. Its why is unchanged:
+  each of the four topology contracts constrains `TNode : class`, so a vertex's identity is an
+  object's address and a topology is a type with no instance. Three costs are visible in the code
+  today:
+  - a grid allocates one heap object per cell, because nothing else can be a vertex: `Grid.NodeAt`
+    caches a `GridNode?[]` sized `Rows * Cols`, `WeightedGrid.BuildNodes` allocates one
+    `WeightedGridNode` per open cell, 108 references to those two node types stand in 28 solution
+    files, and `GridNode.cs` says in its own comment that it is a reference type only because the
+    contracts require one;
+  - adjacency that depends on context has no channel, so every node carries its context
+    (`GridNode.Grid`, `JumpGridNode.JumpGrid`, `PositionNode.ReversalBoard`,
+    `AlternatingGridNode.Penalty`), and a rule that depends on runtime state is pushed into
+    mutable node fields: the two solution `IDagTopology` witnesses
+    (`RestrictedPathChildTopology`, `WaysChildTopology`) filter each node's edges by that node's
+    mutable `Dist` at call time;
+  - an index cannot be a vertex, so the array-and-index trees fail §13.9's first test, which
+    §21.9 revised to pass once a topology carries its storage and the index is an identity
+    distinct from it (§13.7).
+  §21.6 keeps the redesign beside the current contracts; §21.9's first revision permits a contract
+  before its second implementation when it names a capability an algorithm requires.
+
+- **P2.2-W1 The successor contract and the engines on one body — SPECIFIED (2026-12-03; first of
+  P2.2's two passes; runs after P2.1).**
+  - Why: the engines are the layer every walk, fold, reduce and traversal sits on, and each takes
+    `ITreeTopology<TNode, TChildren>`, `IDagTopology` or `IGraphTopology` with `TNode : class`, so a
+    value vertex and a topology value carrying its adjacency's context reach none of them. The
+    contract alone would change nothing: this pass states it and moves every engine onto it with
+    one body per operation, while three adapters carry every existing witness and call site through
+    the new path unchanged.
   - Change:
     - `ISuccessors<TVertex, TChildren>` in
       `DSAExperimentation/DataStructures/Graph/Contracts/Topologies/ISuccessors.cs`: one instance
@@ -2603,35 +2618,25 @@ precedes the audit, so the arm it ships is the arm the pass measured.
       `LowestCommonAncestor.Find`, `AllRootToLeafPaths.Find` and the four traversals. Only the full
       form and the natural-order or default-algebra convenience are added for each entry point; a
       further permutation waits for the consumer that needs it.
-    - The first real witness: `GridCell`, a `readonly record struct(int Row, int Col)`, and
-      `GridSuccessors`, a readonly struct holding a `Grid`, in `DataStructures/Graph/Grids/`, with a
-      `CellChildren : IChildren<GridCell>` built the way `GridChildren` is (the open-step mask read
-      once and returned as cells), beside the reference-node `GridTopology`. A test holds the two
-      witnesses to the same cells in the same order on a fixture.
-    - Identity is stated on the contract and proved by the probe: a vertex's identity is
-      `EqualityComparer<TVertex>.Default` — reference identity for a class that does not override
-      `Equals`, value identity for a struct; a value vertex implements `IEquatable<TVertex>`, as
-      `GridCell` does, so the default comparer does not box.
-  - Territory: the new contract, adapter and grid files above; the engine files listed;
-    `DataStructures/Graph/Contracts/Topologies/**` and `DataStructures/Graph/Grids/**` for the new
-    siblings; `DSAExperimentation.Tests/DataStructures/Graph/**` and
-    `DSAExperimentation.Tests/Algorithms/**` for the new tests; §3.2's contract list and tiers
-    diagram, §13.3's row for the new grid types and §13.7's paragraph on the engines' `TNode :
-    class`, §21.6 if a detail changes; this item.
+  - Territory: `DataStructures/Graph/Contracts/Topologies/` for the three new contracts and their
+    three adapter files; `Algorithms/Walking/`, `Algorithms/Folding/` (including `Dags/` and
+    `Dags/Trees/`), `Algorithms/Reducing/`, `Algorithms/Traversal/`, `Algorithms/Metrics/
+    TreeMetrics`, `Algorithms/Ancestry/LowestCommonAncestor` and
+    `Algorithms/Paths/AllRootToLeafPaths`; `DSAExperimentation.Tests/DataStructures/Graph/
+    Contracts/**` and `DSAExperimentation.Tests/Algorithms/**` for the new tests; §3.2's contract
+    list and §13.7's paragraph on the engines' `TNode : class`, where the change makes them stale;
+    this item.
   - Done when:
-    - the new contracts, the three adapters and the value-vertex grid witness exist, and
-      `GridSuccessors` and `GridTopology` agree cell for cell and in order on a fixture;
-    - a probe walks a value-vertex topology through `Reduce.Graph` and `TreeFold.Fold` with no class
-      node and no boxing: its vertex counts its `IEquatable<TVertex>.Equals` calls, so value
-      identity is observed rather than inferred;
+    - the new contracts and the three adapters exist, and every existing witness reaches the new
+      path through the matching adapter unchanged;
     - every existing test project builds and its tests pass unchanged, since the retarget changes no
       behavior;
+    - no operation has two bodies: each body calls the successor capability, and the old static
+      constraints appear only on public signatures that build the adapter;
     - a representative existing call's tier-1 code shows no adapter frame — `LC 104`'s
       `MaxDepthByTreeMetrics` or the tree-fold StrategySwaps benchmark read with the Benchmarks
       runner's `inlining` verb and `DOTNET_JitDisasm` — with the before and after instruction count
       in the commit; the cost itself is the phase measurement pass's to judge;
-    - no operation has two bodies: each body calls the successor capability, and the old static
-      constraints appear only on public signatures that build the adapter;
     - gate PASS; lint clean.
   - Must not:
     - remove, rename or re-constrain an existing public type, contract, witness or engine overload,
@@ -2642,15 +2647,57 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     - box a topology, a vertex or a children view, or branch on `typeof(TVertex)` or `IsValueType`;
     - move a shortest-path, connectivity, spanning-tree or sorting algorithm onto the new contract
       here: those need the universe and weighted capabilities of P2.3 and P2.4;
-    - claim a cost a benchmark has not measured: the grid witness's time is measured in the phase's
-      measurement pass, never asserted from the design;
-    - change a solution, a benchmark, the catalog or the harness.
-  - Proof: make `GridSuccessors` skip the passability test and the agreement test must fail; remove
-    `ITreeSuccessors` from `StaticTreeSuccessors` and the tree-only entry points must stop
-    compiling, showing the compile-time tier gate still selects the guard; and an existing arm run
-    through the adapter must return what it returned before.
+    - add the value-vertex witness or any benchmark class (that is P2.2-W2 and P2.7), claim a cost
+      no benchmark measured, or change a solution, a benchmark, the catalog or the harness.
+  - Proof: remove `ITreeSuccessors` from `StaticTreeSuccessors` and the tree-only entry points must
+    stop compiling, showing the compile-time tier gate still selects the guard; and an existing arm
+    run through the adapter must return what it returned before.
 
-- **P2.3 The vertex universe and dense identity — SPECIFIED (2026-12-03; runs after P2.2).**
+- **P2.2-W2 The value-vertex witness and its evidence — SPECIFIED (2026-12-03; second of P2.2's two
+  passes; runs after P2.2-W1).**
+  - Why: a contract is only a promise until a real witness keeps it. `GridNode.cs` says in its own
+    comment that it is a reference type only because the contracts require one, so a grid cell is
+    exactly the vertex the new path exists for, and the reference-node `GridTopology` beside it is
+    the control the witness is held to, cell for cell. Identity must be observed rather than
+    inferred: the probe's vertex counts its `IEquatable<TVertex>.Equals` calls, and the default
+    comparer must not box a value vertex to reach them.
+  - Change:
+    - The first real witness: `GridCell`, a `readonly record struct(int Row, int Col)`, and
+      `GridSuccessors`, a readonly struct holding a `Grid`, in `DataStructures/Graph/Grids/`, with a
+      `CellChildren : IChildren<GridCell>` built the way `GridChildren` is (the open-step mask read
+      once and returned as cells), beside the reference-node `GridTopology`. A test holds the two
+      witnesses to the same cells in the same order on a fixture.
+    - Identity is stated on the contract and proved by the probe: a vertex's identity is
+      `EqualityComparer<TVertex>.Default` — reference identity for a class that does not override
+      `Equals`, value identity for a struct; a value vertex implements `IEquatable<TVertex>`, as
+      `GridCell` does, so the default comparer does not box.
+    - The probe: a value-vertex topology walked through `Reduce.Graph` and `TreeFold.Fold` with no
+      class node and no boxing, its vertex counting its `IEquatable<TVertex>.Equals` calls, so value
+      identity is observed rather than inferred.
+  - Territory: `DataStructures/Graph/Grids/**` for the new siblings;
+    `DSAExperimentation.Tests/DataStructures/Graph/Grids/**` for the agreement and probe tests;
+    §3.2's tiers diagram and §13.3's row for the new grid types, where the change makes them stale;
+    this item.
+  - Done when:
+    - `GridCell`, `CellChildren` and `GridSuccessors` exist beside `GridTopology`, and
+      `GridSuccessors` and `GridTopology` agree cell for cell and in order on a fixture;
+    - the probe walks a value-vertex topology through `Reduce.Graph` and `TreeFold.Fold` with no
+      class node and no boxing, and its vertex counts its `IEquatable<TVertex>.Equals` calls, so
+      value identity is observed rather than inferred;
+    - the sections the change makes stale are corrected, and no other section is rewritten;
+    - gate PASS; lint clean.
+  - Must not:
+    - change the reference-node witness or its consumer, or move any consumer onto the new path:
+      that is P2.7's, decided by measurement;
+    - add a benchmark class or run BenchmarkDotNet: the grid witness is timed by the phase's
+      measurement pass through P2.7-W1's arm, and no cost is asserted from the design;
+    - box a vertex or a children view, or branch on `typeof(TVertex)` or `IsValueType`;
+    - re-open W1's engine retarget, duplicate an engine body, or change a solution, the catalog or
+      the harness.
+  - Proof: make `GridSuccessors` skip the passability test and the agreement test must fail;
+    restore it byte for byte and the test returns to green.
+
+- **P2.3 The vertex universe and dense identity — SPECIFIED (2026-12-03; runs after P2.2-W2).**
   - Why: a whole-graph algorithm takes an `IEnumerable<TNode>` the caller must get right — every
     vertex, not only the sources — and nothing checks it: `TopologicalSort.TrySort`,
     `BellmanFord.TryComputeDistances`, `AllPairsShortestPaths.TryComputeDistances` and
@@ -4148,6 +4195,16 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   are what its binary fold needs. P3.3 splits as P2.7 did - W1 arms, the phase measurement pass, W2
   records - so the shipped fold form is the measured one, and the losing arms stay benchmark-tier so
   the selection removes no public surface. (w3)
+- 2026-12-03 — P2.2 is split into P2.2-W1 (the successor contract, the three adapters, every listed
+  engine moved onto one body per operation, the new public overloads and the adapter-frame
+  disassembly evidence) and P2.2-W2 (the `GridCell`/`GridSuccessors` witness, its agreement with
+  `GridTopology`, the value-identity probe and the grid's docs): the item's territory is more than
+  thirty engine files (some 2,500 lines), six new contract and adapter files, more than two dozen
+  new public overloads with their docs, and a tier-1 disassembly study, and its first value vertex
+  cannot be exercised until the overloads exist; W1 keeps every existing test green on the old
+  witnesses and W2 builds the value path the overloads make possible, the two passes this phase
+  has used elsewhere (P1.5, P2.7). (w4; P2.1 was claimed by w5 and P2.3 to P2.7 already wait on
+  P2.2.)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
