@@ -3485,8 +3485,10 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   successors and vertices), the arms' solution strategies and the benchmark classes the
   pending list names are present; the 164 scoped library tests and the 99 tests of the twelve
   touched solution folders pass; `CatalogCaseTests` passes all 2,252 case runs; and the catalog
-  holds its 1,105 classes. P2.7-W2 awaits the phase's measurement pass, so no arm's consumer has
-  moved yet and the item closes with the arms built, not with a selection.
+  holds its 1,105 classes. W1a and W1c are the grouping items their splits replaced; no arm moved
+  a shipped consumer's default path, its tests or its answers, and each waits in "Measurement
+  pending (phase 2)". P2.7-W2 awaits the phase's measurement pass, so the parent closes here with
+  the arms built, not with a selection.
   - Why: P2.4 gave the instance, weighted, universe and predecessor capabilities and P2.3 the dense
     identity, but no consumer has moved, because §21.5's rule is that a move follows evidence: a
     consumer moves only where an experiment shows a strict gain, behind the correctness tests it
@@ -3507,12 +3509,6 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     it is three of this phase's. None touches a solution — W1g the grid search, W1h Hamming and
     W1i the state graphs, each held to its own consumers' answers — and each is green once the
     value-vertex distance overloads exist, which W1g adds.
-  **Recorded outcome (2026-12-04):** all seven arm passes are DONE — W1g as `77730dd7`, W1h as
-  `49ecf346`, W1i as `003349a2`, W1b as `3a2eab03`, W1d as `da391dc5`, W1e as `637bd130` and W1f
-  as `52453c17` — with W1a and W1c the grouping items their splits replaced. No arm moved a shipped
-  consumer's default path, its tests or its answers; each is held to its consumer's existing
-  answers and waits in "Measurement pending (phase 2)". The parent closes here, and the plan's only
-  open part is P2.7-W2's selection, its own item, which runs after the phase's measurement pass.
 
 - **P2.7-W1g The grid-search arm — DONE (2026-12-04; first of P2.7-W1's seven passes; split
   out of P2.7-W1a on 2026-12-04; ran after P2.6-W2; owns the value-vertex `BreadthFirstDistances`
@@ -6559,6 +6555,22 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   pending list to name their class, and every class the list names belongs to exactly one of the
   four parts; docs-only, so the ledger is the only changed file and no build, test or lint scope
   applies. (w2)
+- 2026-12-04 — P2.7-W1's record is one closing paragraph again. Two passes closed the parent and the
+  lander kept both: `635b8095`'s "Recorded outcome (2026-12-04)" stood after the Why bullets and
+  `4b3e54a1`'s "All seven passes landed" before them, each naming the same seven commits and
+  stating that the item closes with W2's selection still to come. The paragraph kept is the one
+  before the Why bullets, which also records the `1b6576be` stale-base note, W1b's arm form
+  repaired by `d9de4ad9` and the checks at `e1ffa151`; it now takes the other's two unique facts —
+  W1a and W1c are the grouping items their splits replaced, and no arm moved a shipped consumer's
+  default path, its tests or its answers (each waits in "Measurement pending (phase 2)") — and the
+  duplicate paragraph is deleted. No item boundary, status, commit, finding, class name or pending
+  entry changes. This is the pass's unit because every implementable item is claimed or waits:
+  P2.7-W2 on the phase measurement (claimed `measure-phase-2` by w4), P2.5-W3 and P2.6-W1b on the
+  owner, phase 3 on the phase-2 audit, and the pending list and phase-2 records claimed by w3 and
+  w2; this pass claims `records-p2.7-w1-outcome`. Checked: `git blame` shows the two paragraphs
+  came from `635b8095` and `4b3e54a1`, each citing the same seven hashes, and the surviving text
+  keeps every fact once; docs-only, so the ledger is the only changed file and no build, test or
+  lint scope applies. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
