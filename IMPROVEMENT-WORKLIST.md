@@ -2528,6 +2528,12 @@ before the audit (§21.5, §21.6): a class the phase retargeted is read against 
 before the phase, where its old body is, and a class whose arm the phase added is read at HEAD,
 where the arm's ratio to its class's baseline is the change. P2.7's W2 parts follow their measurement
 parts and together precede the audit, so the arm each ships is the arm its part measured.
+end of this section; the phase's measurement pass measures them together, two passes and an A/A,
+before its audit (§21.5, §21.6): P2.7-M measures a class the phase retargeted against the commit
+before the phase, where its old body is, and a class whose arm the phase added at HEAD, where the
+arm's ratio to the arm it retargets — its control — is the change, the class's baseline only
+normalizing the report. P2.7's W2 parts follow their measurement parts
+and together precede the audit, so the arm each ships is the arm its part measured.
 
 - **P2.1 Take `Engines` out of the graph tree path — DONE (2026-12-03).**
   - Why: `DataStructures/Graph/Engines/Dags/Trees/` holds the tree structures and their topology
@@ -4057,8 +4063,20 @@ parts and together precede the audit, so the arm each ships is the arm its part 
     P2.7-W2 moves and which it keeps, and a measurement that cannot pair an arm measures nothing.
     The 16 retarget classes are the engine, tier, P2.5 and P2.4 entry points whose bodies the phase
     replaced, so only the phase base holds the code they replaced. The 21 added-arm classes hold
-    both the candidate and its reference path at HEAD — the class's baseline arm is the reference
-    path — so the gain is the candidate's ratio to that baseline, which one class run measures.
+    both the candidate and the arm it retargets at HEAD — its control, named by the item that added
+    it — so the gain is the candidate's ratio to that control, which one class run measures:
+    `bdn-ab` reports every arm's ratio to the class's own baseline, so the candidate's ratio to the
+    control is its baseline ratio divided by the control's, read from the two arms' rows in the
+    same pass. The control is the baseline arm only in a class that holds the candidate and its
+    control alone. `StateSpaceWalkBenchmarks`, `CountVisitedNodesInADirectedGraphBenchmarks`,
+    `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` and the two predecessor catalog classes
+    are not such classes — StateSpaceWalk's `ValueSearch` retargets `ReferenceSearch`, not the
+    `ReferenceMap` baseline — and in the generated catalog classes P0.4's baseline is the
+    first-declared strategy while the added strategy retargets a composed one, as
+    `NumberOfIslands`'s `CountIslandsByCellVertices` retargets `CountIslandsByConnectedComponents`
+    while the baseline is `CountIslandsByBreadthFirstSink`, and
+    `MatrixCellsInDistanceOrder`'s `AllCellsDistOrderByCellVertices` retargets
+    `AllCellsDistOrderByGridBfs` while the baseline is `AllCellsDistOrderByManhattanFormula`.
   - Change:
     - **M1a — the engine-level retargets against `514c86d5`, in nine sub-passes.** One class to a
       sub-pass, M1a-1 to M1a-9: M1a-1 `FoldTierBenchmarks`; M1a-2 `SkewedFoldTierBenchmarks`;
@@ -4091,11 +4109,15 @@ parts and together precede the audit, so the arm each ships is the arm its part 
       `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks`; M2a-6
       `MinimumWeightedSubgraphWithTheRequiredPathsCatalogBenchmarks` alone. In every sub-pass
       `report -aa <pass one> <pass two>` gives each arm's ratio to the class baseline in both
-      passes and the A/A's own change for that arm; a strict gain is a reduction from 1 larger than
-      that change, with the allocated bytes not growing.
+      passes and the A/A's own change for that arm. A candidate's gain over its control is its
+      baseline ratio divided by the control's in the same pass; it is strict when that reduction
+      from 1 is larger than the two rows' A/A changes added together — the derived ratio's drift
+      is their difference, so their sum bounds it — and the candidate's allocated bytes do not
+      exceed the control's.
     - **M2b — the added solution arms at HEAD, in five sub-passes.** The same two passes and
-      judgment over the ten generated classes whose new strategies W1d's and W1e's solution arms
-      enrol, two classes to a sub-pass: M2b-1 `NumberOfIslandsCatalogBenchmarks` and
+      judgment, each candidate against its control, over the ten generated classes whose new
+      strategies W1d's and W1e's solution arms enrol, two classes to a sub-pass: M2b-1
+      `NumberOfIslandsCatalogBenchmarks` and
       `SurroundedRegionsCatalogBenchmarks`; M2b-2
       `CountIslandsWithTotalValueDivisibleByKCatalogBenchmarks` and
       `MatrixCellsInDistanceOrderCatalogBenchmarks`; M2b-3
@@ -4106,10 +4128,10 @@ parts and together precede the audit, so the arm each ships is the arm its part 
       `FindTheSafestPathInAGridCatalogBenchmarks` and
       `MaximumNumberOfPointsFromGridQueriesCatalogBenchmarks`.
     - Each sub-pass appends its record to this item: the environment block, the two passes' rows,
-      the A/A's widths, and for every candidate arm the moved-or-kept verdict with the row that
-      decides it, or the reason it was not measured. A part closes when all of its sub-passes are
-      recorded, and the item closes when the four parts are. The before worktree is removed after
-      M1b, and no scratch or lock is left behind.
+      the A/A's widths, and for every candidate arm the moved-or-kept verdict with its own row and
+      its control's row, which together decide it, or the reason it was not measured. A part closes
+      when all of its sub-passes are recorded, and the item closes when the four parts are. The
+      before worktree is removed after M1b, and no scratch or lock is left behind.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
@@ -4117,8 +4139,8 @@ parts and together precede the audit, so the arm each ships is the arm its part 
     - each of the four parts has its record, with its environment, its rows and an A/A judgment for
       every candidate arm; a part's record is complete when every one of its sub-passes is;
     - every class in the pending list belongs to exactly one part and one sub-pass, and every
-      candidate row has a moved-or-kept verdict with the row that decides it, or is recorded as
-      unmeasured with the reason;
+      candidate row has a moved-or-kept verdict with its own row and its control's row, which
+      together decide it, or is recorded as unmeasured with the reason;
     - no part spends more than three hours of BenchmarkDotNet, and no shipped file changed;
     - gate PASS; lint clean (docs-only).
   - Must not:
@@ -4129,10 +4151,10 @@ parts and together precede the audit, so the arm each ships is the arm its part 
       and reports only arms both sides measured);
     - move a consumer or select a shipped path — that is P2.7-W2's — or change a benchmark's arms;
     - leave a worktree, a log directory in the repository, or the lock behind.
-  - Proof: a kept candidate's record quotes the row that kept it and a moved one's the row that
-    moved it; each sub-pass's log directory shows its two passes and the A/A; rerunning the A/A on
-    the same HEAD reproduces its own change for every judged row; every class in "Measurement
-    pending (phase 2)" is named by exactly one sub-pass.
+  - Proof: a kept candidate's record quotes the candidate and control rows that kept it and a
+    moved one's the pair that moved it; each sub-pass's log directory shows its two passes and the
+    A/A; rerunning the A/A on the same HEAD reproduces its own change for every judged row; every
+    class in "Measurement pending (phase 2)" is named by exactly one sub-pass.
 
 - **P2.7-W2 The consumer selection — SPECIFIED (2026-12-03; split 2026-12-04 into P2.7-W2a to
   P2.7-W2d, one per P2.7-M part; P2.7's selection, after its seven arm passes).** The item held
@@ -4226,19 +4248,20 @@ parts and together precede the audit, so the arm each ships is the arm its part 
 
 - **P2.7-W2c The library-arm selection — SPECIFIED (2026-12-04; third of P2.7-W2's four passes;
   runs after P2.7-M2a).** The eleven classes P2.7-M2a times carry the added library arms P2.6-W1a,
-  P2.6-W2, P2.7-W1g, P2.7-W1h, P2.7-W1i and P2.7-W1b added; the class's baseline arm is the
-  reference path.
+  P2.6-W2, P2.7-W1g, P2.7-W1h, P2.7-W1i and P2.7-W1b added; each arm's reference path is the arm
+  it retargets, which P2.7-M's record names as its control — the class baseline only where the
+  class holds the pair alone.
   - Why: an added arm's gain is a ratio inside one class run, which M2a measures without a phase
     base; the selection must read that ratio rather than wait for a part that cannot see the arm.
   - Change:
-    - For each added arm in those eleven classes, move the consumer to it where its ratio to the
-      class's baseline shows a strict gain under §21.5's judgment, with allocated bytes not
-      growing, and leave every other candidate on its old contract, listing it with the ratio
-      that kept it.
+    - For each added arm in those eleven classes, move the consumer to it where its ratio to its
+      control shows a strict gain under §21.5's judgment, with its allocated bytes not exceeding
+      the control's, and leave every other candidate on its old contract, listing it with the
+      ratio that kept it.
     - The measured code is what ships: rewire the shipped call site and remove the losing arm,
       never rewrite the winning arm's body.
-    - The commit lists every candidate in these eleven classes as moved or kept with the row that
-      decided it.
+    - The commit lists every candidate in these eleven classes as moved or kept with its own row
+      and its control's row, which together decided it.
   - Territory: the shipped call sites and losing arms of the consumers the eleven classes time, the
     tests of every moved or kept consumer, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a
     row changes, this item.
@@ -4250,41 +4273,43 @@ parts and together precede the audit, so the arm each ships is the arm its part 
       `CountVisitedNodesInADirectedGraphCatalogBenchmarks`,
       `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` and
       `MinimumWeightedSubgraphWithTheRequiredPathsCatalogBenchmarks` has a moved or kept record
-      citing its row;
+      citing its own row and its control's, and naming that control;
     - each moved consumer's existing tests pass with unchanged answers, and its shipped call site
       names the measured arm;
     - the reference-node witness and its consumer are untouched, the catalog is still 1,105, and
       every generated benchmark class still builds;
     - gate PASS; lint clean.
   - Must not:
-    - move a consumer whose row lies inside the A/A's variability, or on a design preference with
-      no row;
+    - move a consumer whose candidate-and-control pair lies inside the A/A's variability, or on a
+      design preference with no row;
     - put a move that would remove a public overload, a strategy or a test anywhere but "L12 owner
       queue", and keep the consumer until the owner decides;
     - move the reference-node witness or its consumer — P2.7-W1f records the candidates that stay
       on it — or change a problem's semantics or a recorded output;
     - measure anything outside P2.7-M, or claim a cost a row did not measure.
-  - Proof: the commit quotes, for every kept consumer, the ratio that kept it and, for every moved
-    one, the ratio that moved it; revert a moved call site to the old arm and the shipped code is
-    no longer the measured arm, which the commit's table must catch.
+  - Proof: the commit quotes, for every kept consumer, the candidate and control rows that kept it
+    and, for every moved one, the pair that moved it; revert a moved call site to the old arm and
+    the shipped code is no longer the measured arm, which the commit's table must catch.
 
 - **P2.7-W2d The solution-arm selection — SPECIFIED (2026-12-04; fourth of P2.7-W2's four passes;
   runs after P2.7-M2b).** The ten generated classes P2.7-M2b times enrol the solution strategies
-  P2.7-W1d and P2.7-W1e added; the generated class's baseline arm is the reference path.
+  P2.7-W1d and P2.7-W1e added; each added strategy's reference path is the existing strategy it
+  retargets, which P2.7-M's record names as its control, not the generated class's baseline, which
+  P0.4 seeds from the first-declared strategy.
   - Why: the solution arms' gain is likewise a ratio inside one class run; and P2.7-W1f's eight
     dropped candidates have no row at all, so this pass is where they are recorded as kept with
     that reason rather than left silently unselected.
   - Change:
     - For each added strategy in those ten classes, move the solution's shipped path to it where
-      its ratio to the class's baseline shows a strict gain under §21.5's judgment, with allocated
-      bytes not growing, and leave every other strategy on the old path, listing the candidate with
-      the ratio that kept it.
+      its ratio to its control shows a strict gain under §21.5's judgment, with its allocated
+      bytes not exceeding the control's, and leave every other strategy on the old path, listing
+      the candidate with the ratio that kept it.
     - List P2.7-W1f's eight candidates as kept, not measured, quoting W1f's recorded reason for
       each, so no consumer the phase considered is silently skipped.
     - The measured code is what ships: rewire the shipped call site and remove the losing arm,
       never rewrite the winning arm's body.
     - The commit lists every candidate in these ten classes and the eight W1f drops as moved or
-      kept with what decided it.
+      kept with its own row and its control's row, or W1f's reason, deciding it.
   - Territory: the shipped paths and losing arms of the ten classes' solutions, the tests of every
     moved or kept solution, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row changes, this
     item.
@@ -4296,24 +4321,25 @@ parts and together precede the audit, so the arm each ships is the arm its part 
       `MaximumNumberOfMovesToKillAllPawnsCatalogBenchmarks`,
       `MinimumObstacleRemovalToReachCornerCatalogBenchmarks`,
       `FindASafeWalkThroughAGridCatalogBenchmarks`, `FindTheSafestPathInAGridCatalogBenchmarks` and
-      `MaximumNumberOfPointsFromGridQueriesCatalogBenchmarks` has a moved or kept record citing its
-      row, and the eight W1f candidates have a kept record quoting W1f's reason;
+      `MaximumNumberOfPointsFromGridQueriesCatalogBenchmarks` has a moved or kept record citing
+      its own row and its control's, and naming that control, and the eight W1f candidates have a
+      kept record quoting W1f's reason;
     - each moved solution's existing tests pass with unchanged answers, and its shipped path names
       the measured strategy;
     - the reference-node witness and its consumer are untouched, the catalog is still 1,105, and
       every generated benchmark class still builds;
     - gate PASS; lint clean.
   - Must not:
-    - move a consumer whose row lies inside the A/A's variability, or on a design preference with
-      no row;
+    - move a consumer whose candidate-and-control pair lies inside the A/A's variability, or on a
+      design preference with no row;
     - put a move that would remove a public overload, a strategy or a test anywhere but "L12 owner
       queue", and keep the consumer until the owner decides;
     - change a problem's semantics or a recorded output;
     - measure anything outside P2.7-M, or claim a cost a row did not measure.
-  - Proof: the commit quotes, for every kept consumer, the ratio that kept it and, for every moved
-    one, the ratio that moved it; each of the eight W1f drops carries W1f's reason; revert a moved
-    call site to the old arm and the shipped code is no longer the measured arm, which the commit's
-    table must catch.
+  - Proof: the commit quotes, for every kept consumer, the candidate and control rows that kept it
+    and, for every moved one, the pair that moved it; each of the eight W1f drops carries W1f's
+    reason; revert a moved call site to the old arm and the shipped code is no longer the measured
+    arm, which the commit's table must catch.
 
 Measurement pending (phase 2): the seven engine-level `StrategySwaps` classes P2.2-W1's retarget
 times — `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBenchmarks`,
@@ -6706,13 +6732,17 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   arm from the comparison. The A/A's per-arm change is the run-to-run drift of that ratio, so a
   strict gain is a reduction from 1 larger than the drift for the same class, parameter set and
   arm, with allocation not growing; the record says whether a gain is algorithmic,
-  representational or the compiler's (§21.5).
+  representational or the compiler's (§21.5). Corrected later on 2026-12-04: the ratio is taken
+  against the arm's control — the arm it retargets — not the class's baseline where the two differ;
+  the entry recording the correction gives the classes and the pair rule.
 - 2026-12-04 — The phase-2 preamble now states the measurement method P2.7-M specifies. Its sentence
   said the phase's measurement pass times every pending class "two passes and an A/A, against the
   commit before the phase", but P2.7-M splits the pass: the 16 retarget classes are read against the
   phase base `514c86d5`, where their old bodies are, and the 21 added-arm classes at HEAD, where an
   arm's ratio to its class's baseline is the change, because a phase base has no such arm. The
   preamble now says both, so the section's rule agrees with its item and with the decision above.
+  That ratio's target was corrected later on 2026-12-04 to the arm each candidate retargets; see
+  the correction entry below.
   No item, status, class, part or pending entry changes. This is the pass's unit because every
   implementable item is claimed or waits: P2.7-W2 on the phase measurement, which w4 holds;
   P2.5-W3 and P2.6-W1b on the owner; phase 3 on the phase-2 audit. Checked: the 16/21 split and the
@@ -7107,6 +7137,37 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   self-pointing indices and its 13 real parents, and the case totals from the files' line counts
   (87 x 6 and 47 x 7, plus each file's two bracket lines); docs-only, so the ledger is the only
   changed file and no build, test or lint scope applies. (w3)
+- 2026-12-04 — An added arm is judged against its control arm, not against the class's baseline:
+  P0.4 makes a generated class's baseline its first-declared strategy, and the adding items call the
+  existing strategy or consumer path the control, so in a class of three or more arms the baseline
+  is a different strategy — or another consumer's arm — from the one the candidate replaces. The
+  earlier decision of 2026-12-04 and P2.7-M's Why, M2a/M2b bullets and proof said the class's
+  baseline arm is the reference path; the code shows it is not in `StateSpaceWalkBenchmarks`
+  (`ValueSearch` retargets `ReferenceSearch`, the baseline is `ReferenceMap`),
+  `CountVisitedNodesInADirectedGraphBenchmarks` (`SccPlusReversedSuccessors` retargets
+  `SccPlusReverseBfs`, the baseline is `PerStartWalk`),
+  `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` (`ReversedSuccessorsDijkstra` retargets
+  `ReverseGraphDijkstra`, the baseline is `PerNodePointToPointSearch`), their two catalog classes,
+  and the generated classes whose added strategy retargets a composed one —
+  `CountIslandsByCellVertices` is documented as "beside the reference arm's"
+  `CountIslandsByConnectedComponents` while `CountIslandsByBreadthFirstSink` is the baseline, and
+  `AllCellsDistOrderByCellVertices` retargets `AllCellsDistOrderByGridBfs` while
+  `AllCellsDistOrderByManhattanFormula` is the baseline. This corrects that assumption and changes
+  no method, baseline, arm or P0.4 entry: the class baseline still normalizes every report, and the
+  candidate's ratio to its control is its baseline ratio divided by the control's in the same pass,
+  judged against the two rows' A/A changes added together because the derived ratio's drift is
+  their difference, so their sum bounds it; allocation is compared to the control's, not to the arm
+  it replaced on a different side. P2.7-W2c and W2d now read the ratio against the control and
+  require the record to name it. The measurement was also attempted and could not start: `bdn-ab`
+  exits 3 on the leftover `F:/build/bdn-ab.lock`, so the owner-queue entry on the stale lock still
+  gates M2a and M2b. This is the pass's unit because every implementable item is claimed or waits —
+  the phase measurement on that lock, P2.7-W2 on the measurement, P2.5-W3 and P2.6-W1b on the
+  owner, and phase 3 on the phase-2 audit — and the selection must read the right pair before it
+  runs. It claims `records-m2a-control-reference`. Checked: the cited classes and their
+  `[Benchmark(Baseline = true)]` arms, `CatalogComparisons.cs`'s baseline entries for the generated
+  classes, and the solution doc comments at HEAD; the classes partition, the pending list and the
+  M-parts' class sets are unchanged. Docs-only, so the ledger is the only changed file and
+  no build, test or lint scope applies. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
