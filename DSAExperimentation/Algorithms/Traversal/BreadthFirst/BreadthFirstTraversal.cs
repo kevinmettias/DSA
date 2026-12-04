@@ -217,6 +217,42 @@ public static class BreadthFirstTraversal
         => WalkGraph<
             TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren, THooks>(root, hooks, visited);
 
+    // The value-vertex overloads: the topology arrives as a value over a notnull vertex, so
+    // a value vertex and a context-bearing topology reach the same reduce as the static
+    // witnesses above.
+    /// <summary>Walks a tree held as a topology value breadth-first in <c>TOrder</c>'s child order, from the given hook value.</summary>
+    /// <param name="successors">The tree's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The root vertex, which is always visited.</param>
+    /// <param name="hooks">The hook value the walk starts from.</param>
+    /// <returns>The hook value the walk finished with.</returns>
+    public static THooks Walk<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren, THooks>(
+        TSuccessors successors, TVertex root, THooks hooks)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where THooks : struct, IBreadthFirstHooks<TVertex>
+        => Reduce.Tree<
+            TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren,
+            BreadthFirstReduceOrder<TVertex>, HooksStep<TVertex, THooks>, THooks>(successors, root, hooks);
+
+    // In the topology's own child order.
+    /// <summary>Walks a tree held as a topology value breadth-first in the topology's own child order, from the given hook value.</summary>
+    /// <param name="successors">The tree's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The root vertex, which is always visited.</param>
+    /// <param name="hooks">The hook value the walk starts from.</param>
+    /// <returns>The hook value the walk finished with.</returns>
+    public static THooks Walk<TSuccessors, TVertex, TChildren, THooks>(
+        TSuccessors successors, TVertex root, THooks hooks)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where THooks : struct, IBreadthFirstHooks<TVertex>
+        => Walk<
+            TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, THooks>(
+            successors, root, hooks);
+
     // The reduce step a hook rides as: the hook value is the state, so each event runs on
     // the threaded copy and passes it on. Seed is where a walk with no hook of its own
     // starts - the (root) overloads read it through Reduce's.

@@ -121,6 +121,28 @@ each paying only the defense its topology tier doesn't already rule out.
 (projection, not inheritance); `Grids/GridTopology.cs` shows a topology witness sitting over an
 arithmetically-computed representation.
 
+The same three promises are stated a second time as an adjacency *value*, so a topology can carry
+the context its adjacency depends on and a vertex can be a value rather than a heap object:
+
+```text
+ISuccessors<TVertex,TChildren>    the static chain's question, asked of a topology value
+        |
+IDagSuccessors<TVertex,TChildren> + the IDagTopology promise, for the instance shape
+        |
+ITreeSuccessors<TVertex,TChildren> + the ITreeTopology promise, for the instance shape
+```
+
+- [`ISuccessors.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/ISuccessors.cs) —
+  one instance member, `TChildren Successors(TVertex vertex)`, over `TVertex : notnull`. A struct
+  type argument's instance member is a constrained direct call exactly as a static abstract one is.
+- [`IDagSuccessors.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/IDagSuccessors.cs)
+  and [`ITreeSuccessors.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/ITreeSuccessors.cs) —
+  the two refinements, each adding no member and only its promise, mirroring the static chain.
+- `StaticGraphSuccessors`/`StaticDagSuccessors`/`StaticTreeSuccessors` in the same folder carry any
+  static witness onto the instance path by forwarding `Successors` to `GetChildren`. They hold
+  nothing, and the engines' struct constraint on the successor value lets the JIT inline the
+  forward, so the retarget costs no adapter frame (§21.6 phase 2).
+
 ### 3.3 Operations
 
 Two layers: generic **engines** (`Algorithms/Reducing/Reduce.cs`'s `Tree`/`Graph` entry points,
@@ -1031,10 +1053,13 @@ reason §4 gives for keeping `Heap` out of `IGraphTopology`. Promoting any of th
 `ITreeTopology`/`IDagTopology` witness — and re-deriving their hand-written recursion as instances
 of Graph's generic `Fold`/`Walk` engines — is a per-structure algorithm redesign, not a file
 move, and is a deliberate future exercise. C2's plan offered `SegmentTree` one, "children 2i and
-2i+1", if it fell out naturally, and it did not: the engines take `ITreeTopology<TNode,
-TChildren>` with `TNode : class`, and a segment tree's node is an index into its arena, which fails
-§13.9's first test. Walking it would mean an object per node or a struct-node engine, a redesign
-of its own. The plan's other two fail at the same place:
+2i+1", if it fell out naturally, and it did not: the engines' recursion takes
+`ITreeSuccessors<TVertex, TChildren>` with `TVertex : notnull`, while each public entry point keeps
+`TNode : class` and hands the recursion `default(StaticTreeSuccessors<…>)`. A segment tree's node is
+still an index into its arena, and an index has no identity apart from the storage it indexes, so
+walking one still needs a topology that carries that storage and treats the index as an identity
+distinct from it — phase 2's vertex universe and array-and-index witnesses (P2.3, P2.6), not this
+pass. The plan's other two fail at the same place:
 the Fenwick array's two implicit trees and the heap's children 2i+1 and 2i+2 (§13.13).
 `FenwickIndex` and `HeapArrayIndex` name their steps instead. §21.9 revises this answer once
 phase 2's value vertices and context-bearing topologies exist.

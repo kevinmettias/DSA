@@ -21,7 +21,7 @@ namespace DSAExperimentation.Algorithms.Traversal.TopDown;
 /// a sibling's.
 /// </summary>
 public interface ITopDownHooks<TNode, TState>
-    where TNode : class
+    where TNode : notnull
 {
     /// <summary>Called once per node the walk reaches, before the walk enters any of its children.</summary>
     /// <param name="node">The node being visited.</param>

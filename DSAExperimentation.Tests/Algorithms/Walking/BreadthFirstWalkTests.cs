@@ -1,5 +1,6 @@
 using DSAExperimentation.Algorithms.Walking;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.Walking.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 
@@ -100,24 +101,24 @@ public sealed partial class BreadthFirstWalkTests
     private static List<(string Name, int Depth)> WalkWith<TGuard>(TestNode root, TGuard guard)
         where TGuard : struct, IVisitGuard<TestNode> =>
         BreadthFirstWalk.Walk<
-            TestNode, TestTopology, ListChildren<TestNode>,
+            TestNode, StaticGraphSuccessors<TestTopology, TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             NaturalChildOrder<TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             TGuard, RecordingWalkStep, List<(string, int)>, NoStopCheck>(
-            root, [], guard);
+            root, [], default, guard);
 
     private static List<TestNode> NextLevelWith<TGuard>(List<TestNode> currentLevel, TGuard guard)
         where TGuard : struct, IVisitGuard<TestNode> =>
         BreadthFirstWalk.NextLevel<
-            TestNode, TestTopology, ListChildren<TestNode>,
+            TestNode, StaticGraphSuccessors<TestTopology, TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             NaturalChildOrder<TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
-            TGuard>(currentLevel, guard);
+            TGuard>(currentLevel, default, guard);
 
     private static List<TestNode> NextLevelReversed<TGuard>(List<TestNode> currentLevel, TGuard guard)
         where TGuard : struct, IVisitGuard<TestNode> =>
         BreadthFirstWalk.NextLevel<
-            TestNode, TestTopology, ListChildren<TestNode>,
+            TestNode, StaticGraphSuccessors<TestTopology, TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             ReverseChildOrder<TestNode, ListChildren<TestNode>>, ReversedChildren<TestNode, ListChildren<TestNode>>,
-            TGuard>(currentLevel, guard);
+            TGuard>(currentLevel, default, guard);
 
     private static bool IsTrackedGuardNeeded(GraphShape shape) =>
         shape == GraphShape.Cycle || shape == GraphShape.Diamond;

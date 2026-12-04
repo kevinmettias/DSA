@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.Algorithms.Traversal.TopDown;
 
@@ -52,16 +53,54 @@ public static class AllRootToLeafPaths
         where TChildren : struct, IChildren<TNode>
         => Find<TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren>(root);
 
+    // The value-vertex overloads: the topology arrives as a value over a notnull vertex.
+    /// <summary>Lists every root-to-leaf path of a tree held as a topology value, walking children in TOrder's order.</summary>
+    /// <param name="successors">The tree's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The root vertex, which is always visited.</param>
+    /// <returns>
+    /// One array of its own per leaf, root first, in the order a depth-first walk reaches the leaves.
+    /// </returns>
+    public static List<TVertex[]> Find<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren>(
+        TSuccessors successors, TVertex root)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+    {
+        var output = new List<TVertex[]>();
+
+        TopDownTraversal.Walk<
+            TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren,
+            CollectPathsHooks<TVertex>, (TVertex[] Path, List<TVertex[]> Output)>(
+            successors, root, (Path: SingletonPath(root), Output: output));
+
+        return output;
+    }
+
+    // In the topology's own child order.
+    /// <summary>Lists every root-to-leaf path of a tree held as a topology value, walking children in the topology's own order.</summary>
+    /// <param name="successors">The tree's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The root vertex, which is always visited.</param>
+    /// <returns>
+    /// One array of its own per leaf, root first, in the order a depth-first walk reaches the leaves.
+    /// </returns>
+    public static List<TVertex[]> Find<TSuccessors, TVertex, TChildren>(TSuccessors successors, TVertex root)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        => Find<TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren>(successors, root);
+
     private static TNode[] SingletonPath<TNode>(TNode root)
-        where TNode : class
+        where TNode : notnull
         => [root];
 
     private static TNode[] EmptyPath<TNode>()
-        where TNode : class
+        where TNode : notnull
         => [];
 
     private readonly struct CollectPathsHooks<TNode> : ITopDownHooks<TNode, (TNode[] Path, List<TNode[]> Output)>
-        where TNode : class
+        where TNode : notnull
     {
         public static void Visit(TNode node, (TNode[] Path, List<TNode[]> Output) state, int depth, NodePosition position)
         {

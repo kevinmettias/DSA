@@ -40,8 +40,9 @@ public static class TopDownTraversal
             return;
         }
 
-        TopDownWalk.Walk<TNode, TTopology, TChildren, TOrder, TOrderedChildren, UnguardedVisit<TNode>, THooks, TState>(
-            root, initialState, 0, default);
+        TopDownWalk.Walk<
+            TNode, StaticTreeSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
+            UnguardedVisit<TNode>, THooks, TState>(root, initialState, 0, default, default);
     }
 
     // In the topology's own child order.
@@ -86,8 +87,9 @@ public static class TopDownTraversal
         }
 
         TopDownWalk.Walk<
-            TNode, TTopology, TChildren, TOrder, TOrderedChildren, TrackedVisitGuard<TNode>, THooks, TState>(
-            root, initialState, 0, new TrackedVisitGuard<TNode>(new HashSet<TNode> { root }));
+            TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
+            TrackedVisitGuard<TNode>, THooks, TState>(
+            root, initialState, 0, default, new TrackedVisitGuard<TNode>(new HashSet<TNode> { root }));
     }
 
     // In the topology's own child order.
@@ -109,4 +111,36 @@ public static class TopDownTraversal
             TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren,
             THooks, TState>(
             root, initialState);
+
+    // The value-vertex overloads: the topology arrives as a value over a notnull vertex.
+    /// <summary>Walks a tree held as a topology value depth-first, entering children in <c>TOrder</c>'s order.</summary>
+    /// <param name="successors">The tree's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The root vertex, which is always visited.</param>
+    /// <param name="initialState">The root's state, from which <c>THooks.Descend</c> derives every other vertex's.</param>
+    public static void Walk<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren, THooks, TState>(
+        TSuccessors successors, TVertex root, TState initialState)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where THooks : struct, ITopDownHooks<TVertex, TState>
+        => TopDownWalk.Walk<
+            TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, UnguardedVisit<TVertex>, THooks, TState>(
+            root, initialState, 0, successors, default);
+
+    // In the topology's own child order.
+    /// <summary>Walks a tree held as a topology value depth-first, entering children in the topology's own order.</summary>
+    /// <param name="successors">The tree's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The root vertex, which is always visited.</param>
+    /// <param name="initialState">The root's state, from which <c>THooks.Descend</c> derives every other vertex's.</param>
+    public static void Walk<TSuccessors, TVertex, TChildren, THooks, TState>(
+        TSuccessors successors, TVertex root, TState initialState)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where THooks : struct, ITopDownHooks<TVertex, TState>
+        => Walk<
+            TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, THooks, TState>(
+            successors, root, initialState);
 }

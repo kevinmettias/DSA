@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 
 namespace DSAExperimentation.Algorithms.Ancestry;
@@ -15,6 +16,11 @@ namespace DSAExperimentation.Algorithms.Ancestry;
 // the subtree below one match and keep walking the rest, and that cut is the point.
 // So it does what Dijkstra does: write the recursion directly and close over
 // first/second as ordinary parameters, the way any hand-written function would.
+//
+// The recursion takes the adjacency as an ISuccessors value over a notnull vertex, so a
+// value vertex reaches it; the class entry points hand it StaticTreeSuccessors'
+// default value. A vertex's identity is EqualityComparer<TVertex>.Default, which for a
+// class calls its virtual Equals exactly as the old node.Equals(first) did.
 /// <summary>The lowest common ancestor of two tree nodes: the deepest node whose subtree holds both.</summary>
 public static class LowestCommonAncestor
 {
@@ -36,7 +42,13 @@ public static class LowestCommonAncestor
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
-        => Visit<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(root, first, second);
+    {
+        var (found, node) = Visit<
+            TNode, StaticTreeSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren>(
+            root, first, second, default);
+
+        return found ? node : null;
+    }
 
     // In the topology's own child order.
     /// <summary>Finds two nodes' lowest common ancestor in the topology's own child order.</summary>
@@ -52,38 +64,104 @@ public static class LowestCommonAncestor
         where TChildren : struct, IChildren<TNode>
         => Find<TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren>(root, first, second);
 
-    private static TNode? Visit<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(TNode node, TNode first, TNode second)
-        where TNode : class
-        where TTopology : struct, ITreeTopology<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
-        => node.Equals(first) || node.Equals(second)
-            ? node
-            : FindDivergencePoint<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(node, first, second);
+    // The value-vertex overloads: the topology arrives as a value over a notnull vertex,
+    // and "not found" is reported by the flag rather than by null.
+    /// <summary>Finds two vertices' lowest common ancestor in <c>TOrder</c>'s child order, in a topology held as a value.</summary>
+    /// <param name="successors">The tree's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The root vertex, which is always searched.</param>
+    /// <param name="first">One vertex to look for, matched with <c>Equals</c>.</param>
+    /// <param name="second">The other vertex to look for, matched with <c>Equals</c>.</param>
+    /// <returns>
+    /// Found together with their lowest common ancestor, or with the one found when only one is in the
+    /// tree; not found when neither is.
+    /// </returns>
+    public static (bool Found, TVertex Node) Find<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren>(
+        TSuccessors successors, TVertex root, TVertex first, TVertex second)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        => Visit<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(root, first, second, successors);
 
-    private static TNode? FindDivergencePoint<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(TNode node, TNode first, TNode second)
-        where TNode : class
-        where TTopology : struct, ITreeTopology<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
+    // In the topology's own child order.
+    /// <summary>Finds two vertices' lowest common ancestor in the topology's own child order, in a topology held as a value.</summary>
+    /// <param name="successors">The tree's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The root vertex, which is always searched.</param>
+    /// <param name="first">One vertex to look for, matched with <c>Equals</c>.</param>
+    /// <param name="second">The other vertex to look for, matched with <c>Equals</c>.</param>
+    /// <returns>
+    /// Found together with their lowest common ancestor, or with the one found when only one is in the
+    /// tree; not found when neither is.
+    /// </returns>
+    public static (bool Found, TVertex Node) Find<TSuccessors, TVertex, TChildren>(
+        TSuccessors successors, TVertex root, TVertex first, TVertex second)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        => Find<TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren>(
+            successors, root, first, second);
+
+    private static (bool Found, TVertex Node) Visit<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(
+        TVertex node, TVertex first, TVertex second, TSuccessors successors)
+        where TVertex : notnull
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        => IsMatch(node, first) || IsMatch(node, second)
+            ? FoundAt(node)
+            : FindDivergencePoint<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(
+                node, first, second, successors);
+
+    private static (bool Found, TVertex Node) FindDivergencePoint<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(
+        TVertex node, TVertex first, TVertex second, TSuccessors successors)
+        where TVertex : notnull
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
     {
-        var children = TOrder.Apply(TTopology.GetChildren(node));
-        TNode? foundInOneChild = null;
+        var children = TOrder.Apply(successors.Successors(node));
+
+        // When nothing below this node matches, the accompanying vertex is this node itself:
+        // the caller reads it only when Found is true, and a real value here needs no
+        // default! promise that the compiler cannot check.
+        var foundInOneChild = node;
+        var found = false;
         var subtreesWithAMatch = 0;
 
         for (var i = 0; i < children.Count; i++)
         {
-            var result = Visit<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(children.Get(i), first, second);
+            var (childFound, childNode) = Visit<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(
+                children.Get(i), first, second, successors);
 
-            if (result is not null)
+            if (childFound)
             {
-                foundInOneChild = result;
+                found = true;
+                foundInOneChild = childNode;
                 subtreesWithAMatch++;
             }
         }
 
-        return subtreesWithAMatch >= DivergingSubtreeThreshold ? node : foundInOneChild;
+        return subtreesWithAMatch >= DivergingSubtreeThreshold
+            ? FoundAt(node)
+            : Result(found, foundInOneChild);
     }
+
+    // The vertex found where it stands, reported as found.
+    private static (bool Found, TVertex Node) FoundAt<TVertex>(TVertex node)
+        where TVertex : notnull
+        => (true, node);
+
+    // The one outcome a sibling subtree found, reported with the flag that says whether it did.
+    private static (bool Found, TVertex Node) Result<TVertex>(bool found, TVertex node)
+        where TVertex : notnull
+        => (found, node);
+
+    // A vertex's identity, stated once: the default comparer, which uses IEquatable<TVertex>
+    // when the vertex implements it and never boxes such a vertex to reach it.
+    private static bool IsMatch<TVertex>(TVertex node, TVertex other)
+        where TVertex : notnull
+        => EqualityComparer<TVertex>.Default.Equals(node, other);
 }

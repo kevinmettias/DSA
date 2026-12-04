@@ -5,7 +5,8 @@ using DSAExperimentation.Algorithms.Traversal.TopDown;
 namespace DSAExperimentation.Algorithms.Walking;
 
 // The engine behind ITopDownHooks - see DepthFirstWalk for the shared-engine
-// reasoning (topology-agnostic, TGuard as the one tree-vs-graph axis). Structurally
+// reasoning (topology-agnostic, TGuard as the one tree-vs-graph axis, the adjacency
+// arriving as a TSuccessors value over a notnull TVertex). Structurally
 // this is closer to DepthFirstWalk than BreadthFirstWalk (recursive, depth-first
 // discovery), but it is not a third overload of DepthFirstWalk: that engine threads
 // ONE state value sequentially across the whole walk (a child's Exit-state becomes
@@ -17,17 +18,17 @@ namespace DSAExperimentation.Algorithms.Walking;
 // AllRootToLeafPaths for how a caller gets a result out of that).
 internal static class TopDownWalk
 {
-    internal static void Walk<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TGuard, THooks, TState>(
-        TNode node, TState state, int depth, TGuard guard)
-        where TNode : class
-        where TTopology : struct, IGraphTopology<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
-        where TGuard : struct, IVisitGuard<TNode>
-        where THooks : struct, ITopDownHooks<TNode, TState>
+    internal static void Walk<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, THooks, TState>(
+        TVertex node, TState state, int depth, TSuccessors successors, TGuard guard)
+        where TVertex : notnull
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TGuard : struct, IVisitGuard<TVertex>
+        where THooks : struct, ITopDownHooks<TVertex, TState>
     {
-        var children = TOrder.Apply(TTopology.GetChildren(node));
+        var children = TOrder.Apply(successors.Successors(node));
 
         THooks.Visit(node, state, depth, children.Count == 0 ? NodePosition.Leaf : NodePosition.Interior);
 
@@ -37,8 +38,8 @@ internal static class TopDownWalk
 
             if (guard.ShouldVisit(child))
             {
-                Walk<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TGuard, THooks, TState>(
-                    child, THooks.Descend(node, state, child), depth + 1, guard);
+                Walk<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, THooks, TState>(
+                    child, THooks.Descend(node, state, child), depth + 1, successors, guard);
             }
         }
     }

@@ -4,7 +4,7 @@ namespace DSAExperimentation.Algorithms.Walking;
 // child is visited unconditionally. Stateless, so the constrained call through this
 // should cost nothing beyond what a hardcoded "if (true)" would.
 internal readonly struct UnguardedVisit<TNode> : IVisitGuard<TNode>
-    where TNode : class
+    where TNode : notnull
 {
     public bool ShouldVisit(TNode node) => true;
 }

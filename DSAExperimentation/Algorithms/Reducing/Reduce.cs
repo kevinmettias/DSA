@@ -14,6 +14,12 @@ namespace DSAExperimentation.Algorithms.Reducing;
 // only path into a cyclic/shared topology, and it always pays for
 // TrackedVisitGuard.
 //
+// The engines beneath these entry points take ISuccessors, an adjacency value over a
+// notnull vertex. Each static-witness entry point keeps its signature and hands the
+// matching Static...Successors adapter's default value down; the value-vertex overloads
+// at the end of each tier hand over the topology value the caller built. Both reach the
+// same order strategy and the same walk - there is one body per operation.
+//
 // Traversal order is the orthogonal axis, injected as a TOrderStrategy (see
 // IReduceOrderStrategy) exactly the way TreeFold injects TStrategy - no default
 // here (unlike TreeFold.Fold's recursive default), since order can change a
@@ -71,8 +77,9 @@ public static class Reduce
         => root is null
             ? seed
             : TOrderStrategy.Evaluate<
-                TTopology, TChildren, TOrder, TOrderedChildren, UnguardedVisit<TNode>, TAlgebra, TState>(
-                root, seed, default);
+                StaticTreeSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
+                UnguardedVisit<TNode>, TAlgebra, TState>(
+                root, seed, default, default);
 
     // In the topology's own child order.
     /// <summary>Reduces a tree in the topology's own child order, from a caller-supplied state.</summary>
@@ -90,6 +97,41 @@ public static class Reduce
             TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren,
             TOrderStrategy, TAlgebra, TState>(
             root, seed);
+
+    /// <summary>Reduces a tree held as a topology value, in the given child order, from a caller-supplied state.</summary>
+    /// <param name="successors">The tree's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The root vertex, which is always visited.</param>
+    /// <param name="seed">The state the walk starts from.</param>
+    /// <returns>The state after every vertex has been visited.</returns>
+    public static TState Tree<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren, TOrderStrategy, TAlgebra, TState>(
+        TSuccessors successors, TVertex root, TState seed)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
+        => TOrderStrategy.Evaluate<
+            TSuccessors, TChildren, TOrder, TOrderedChildren, UnguardedVisit<TVertex>, TAlgebra, TState>(
+            root, seed, successors, default);
+
+    // In the topology's own child order.
+    /// <summary>Reduces a tree held as a topology value, in the topology's own child order, from a caller-supplied state.</summary>
+    /// <param name="successors">The tree's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The root vertex, which is always visited.</param>
+    /// <param name="seed">The state the walk starts from.</param>
+    /// <returns>The state after every vertex has been visited.</returns>
+    public static TState Tree<TSuccessors, TVertex, TChildren, TOrderStrategy, TAlgebra, TState>(
+        TSuccessors successors, TVertex root, TState seed)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
+        => Tree<
+            TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
+            TOrderStrategy, TAlgebra, TState>(successors, root, seed);
 
     /// <summary>Reduces each node a root reaches, in the given child order, from the algebra's seed.</summary>
     /// <param name="root">The node to start from, or null for an empty walk.</param>
@@ -158,8 +200,9 @@ public static class Reduce
         where TOrderStrategy : struct, IReduceOrderStrategy<TNode>
         where TAlgebra : struct, IReduceAlgebra<TNode, TState>
         => TOrderStrategy.EvaluateFrom<
-            TTopology, TChildren, TOrder, TOrderedChildren, TrackedVisitGuard<TNode>, TAlgebra, TState>(
-            roots, seed, new TrackedVisitGuard<TNode>([]));
+            StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
+            TrackedVisitGuard<TNode>, TAlgebra, TState>(
+            roots, seed, default, new TrackedVisitGuard<TNode>([]));
 
     // In the topology's own child order.
     /// <summary>Reduces every node the roots reach, in the topology's own child order, walking from all of them at once.</summary>
@@ -176,6 +219,41 @@ public static class Reduce
         => GraphFromAll<
             TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren,
             TOrderStrategy, TAlgebra, TState>(roots, seed);
+
+    /// <summary>Reduces every vertex the roots reach, in the given child order, walking from all of them at once.</summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="roots">The vertices to start from, each at depth 0; a repeated or already-reached root starts nothing.</param>
+    /// <param name="seed">The state the walk starts from.</param>
+    /// <returns>The state after each reached vertex has been visited once; <paramref name="seed"/> when there are no roots.</returns>
+    public static TState GraphFromAll<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren, TOrderStrategy, TAlgebra, TState>(
+        TSuccessors successors, IEnumerable<TVertex> roots, TState seed)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
+        => TOrderStrategy.EvaluateFrom<
+            TSuccessors, TChildren, TOrder, TOrderedChildren, TrackedVisitGuard<TVertex>, TAlgebra, TState>(
+            roots, seed, successors, new TrackedVisitGuard<TVertex>([]));
+
+    // In the topology's own child order.
+    /// <summary>Reduces every vertex the roots reach, in the topology's own child order, walking from all of them at once.</summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="roots">The vertices to start from, each at depth 0; a repeated or already-reached root starts nothing.</param>
+    /// <param name="seed">The state the walk starts from.</param>
+    /// <returns>The state after each reached vertex has been visited once; <paramref name="seed"/> when there are no roots.</returns>
+    public static TState GraphFromAll<TSuccessors, TVertex, TChildren, TOrderStrategy, TAlgebra, TState>(
+        TSuccessors successors, IEnumerable<TVertex> roots, TState seed)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
+        => GraphFromAll<
+            TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
+            TOrderStrategy, TAlgebra, TState>(successors, roots, seed);
 
     // visited always comes last and never without a seed. A (root, visited) overload
     // beside a (root, seed) one would let C#'s tie-break bind a HashSet<TNode> seed as
@@ -204,8 +282,9 @@ public static class Reduce
         => root is null || !visited.Add(root)
             ? seed
             : TOrderStrategy.Evaluate<
-                TTopology, TChildren, TOrder, TOrderedChildren, TrackedVisitGuard<TNode>, TAlgebra, TState>(
-                root, seed, new TrackedVisitGuard<TNode>(visited));
+                StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
+                TrackedVisitGuard<TNode>, TAlgebra, TState>(
+                root, seed, default, new TrackedVisitGuard<TNode>(visited));
 
     // In the topology's own child order.
     /// <summary>
@@ -231,4 +310,51 @@ public static class Reduce
             TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren,
             TOrderStrategy, TAlgebra, TState>(
             root, seed, visited);
+
+    /// <summary>
+    /// Reduces each vertex a root reaches, in the given child order, sharing a visited set across calls.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The vertex to start from, which is always visited unless already in <paramref name="visited"/>.</param>
+    /// <param name="seed">The state the walk starts from.</param>
+    /// <param name="visited">
+    /// Vertices walked by earlier calls, which this walk will not enter again; it adds each vertex it visits.
+    /// </param>
+    /// <returns>The state after each newly reached vertex has been visited once.</returns>
+    public static TState Graph<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren, TOrderStrategy, TAlgebra, TState>(
+        TSuccessors successors, TVertex root, TState seed, HashSet<TVertex> visited)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
+        => !visited.Add(root)
+            ? seed
+            : TOrderStrategy.Evaluate<
+                TSuccessors, TChildren, TOrder, TOrderedChildren, TrackedVisitGuard<TVertex>, TAlgebra, TState>(
+                root, seed, successors, new TrackedVisitGuard<TVertex>(visited));
+
+    // In the topology's own child order.
+    /// <summary>
+    /// Reduces each vertex a root reaches, in the topology's own child order, sharing a visited set across calls.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The vertex to start from, which is always visited unless already in <paramref name="visited"/>.</param>
+    /// <param name="seed">The state the walk starts from.</param>
+    /// <param name="visited">
+    /// Vertices walked by earlier calls, which this walk will not enter again; it adds each vertex it visits.
+    /// </param>
+    /// <returns>The state after each newly reached vertex has been visited once.</returns>
+    public static TState Graph<TSuccessors, TVertex, TChildren, TOrderStrategy, TAlgebra, TState>(
+        TSuccessors successors, TVertex root, TState seed, HashSet<TVertex> visited)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
+        => Graph<
+            TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
+            TOrderStrategy, TAlgebra, TState>(successors, root, seed, visited);
 }

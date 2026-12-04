@@ -7,8 +7,9 @@ namespace DSAExperimentation.Algorithms.Walking;
 // The single breadth-first engine behind every BFS-shaped consumer - Reduce through
 // BreadthFirstReduceOrder, and BreadthFirstTraversal through Reduce - see
 // DepthFirstWalk for the reasoning behind sharing one engine across the tree-only
-// and graph-safe cases via TGuard. Walk only ever calls TStep.Enter - BFS has no
-// Exit moment (see IBreadthFirstHooks), so Exit is simply never invoked here
+// and graph-safe cases via TGuard, and for why the adjacency arrives as a
+// TSuccessors value over a notnull TVertex. Walk only ever calls TStep.Enter - BFS has
+// no Exit moment (see IBreadthFirstHooks), so Exit is simply never invoked here
 // regardless of what TStep does with it.
 //
 // Walked one level at a time (a List per depth, computed by NextLevel below) rather
@@ -25,32 +26,33 @@ namespace DSAExperimentation.Algorithms.Walking;
 // TStopCheck, as in DepthFirstWalk.
 internal static class BreadthFirstWalk
 {
-    internal static TState Walk<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(
-        TNode root, TState state, TGuard guard)
-        where TNode : class
-        where TTopology : struct, IGraphTopology<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
-        where TGuard : struct, IVisitGuard<TNode>
-        where TStep : struct, IReduceAlgebra<TNode, TState>
+    internal static TState Walk<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(
+        TVertex root, TState state, TSuccessors successors, TGuard guard)
+        where TVertex : notnull
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TGuard : struct, IVisitGuard<TVertex>
+        where TStep : struct, IReduceAlgebra<TVertex, TState>
         where TStopCheck : struct, IStopCheck
-        => WalkLevels<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>([root], state, guard);
+        => WalkLevels<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(
+            [root], state, successors, guard);
 
     // Every root the guard admits is depth 0, so the walk is one breadth-first search from all of
     // them at once: a node's depth is its edge count from the nearest root.
-    internal static TState WalkFrom<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(
-        IEnumerable<TNode> roots, TState state, TGuard guard)
-        where TNode : class
-        where TTopology : struct, IGraphTopology<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
-        where TGuard : struct, IVisitGuard<TNode>
-        where TStep : struct, IReduceAlgebra<TNode, TState>
+    internal static TState WalkFrom<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(
+        IEnumerable<TVertex> roots, TState state, TSuccessors successors, TGuard guard)
+        where TVertex : notnull
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TGuard : struct, IVisitGuard<TVertex>
+        where TStep : struct, IReduceAlgebra<TVertex, TState>
         where TStopCheck : struct, IStopCheck
     {
-        var firstLevel = new List<TNode>();
+        var firstLevel = new List<TVertex>();
 
         foreach (var root in roots)
         {
@@ -60,18 +62,19 @@ internal static class BreadthFirstWalk
             }
         }
 
-        return WalkLevels<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(firstLevel, state, guard);
+        return WalkLevels<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(
+            firstLevel, state, successors, guard);
     }
 
-    private static TState WalkLevels<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(
-        List<TNode> firstLevel, TState state, TGuard guard)
-        where TNode : class
-        where TTopology : struct, IGraphTopology<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
-        where TGuard : struct, IVisitGuard<TNode>
-        where TStep : struct, IReduceAlgebra<TNode, TState>
+    private static TState WalkLevels<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(
+        List<TVertex> firstLevel, TState state, TSuccessors successors, TGuard guard)
+        where TVertex : notnull
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TGuard : struct, IVisitGuard<TVertex>
+        where TStep : struct, IReduceAlgebra<TVertex, TState>
         where TStopCheck : struct, IStopCheck
     {
         var currentLevel = firstLevel;
@@ -89,8 +92,8 @@ internal static class BreadthFirstWalk
                 }
             }
 
-            currentLevel = NextLevel<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TGuard>(
-                currentLevel, guard);
+            currentLevel = NextLevel<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard>(
+                currentLevel, successors, guard);
             depth++;
         }
 
@@ -100,22 +103,22 @@ internal static class BreadthFirstWalk
     // The frontier computation shared with LevelGroupedBreadthFirstTraversal: every
     // node in the current level contributes its ordered, guard-filtered children to
     // the next level. This is the one piece either consumer actually needs from a
-    // "BFS engine" - what happens to a level once it's known (step through it node
-    // by node, or fire once for the whole buffered list) is up to the caller.
-    internal static List<TNode> NextLevel<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TGuard>(
-        List<TNode> currentLevel, TGuard guard)
-        where TNode : class
-        where TTopology : struct, IGraphTopology<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
-        where TGuard : struct, IVisitGuard<TNode>
+    // "BFS engine" - what happens to a level once it's known (step through it node by
+    // node, or fire once for the whole buffered list) is up to the caller.
+    internal static List<TVertex> NextLevel<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard>(
+        List<TVertex> currentLevel, TSuccessors successors, TGuard guard)
+        where TVertex : notnull
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TGuard : struct, IVisitGuard<TVertex>
     {
-        var nextLevel = new List<TNode>();
+        var nextLevel = new List<TVertex>();
 
         foreach (var node in currentLevel)
         {
-            var children = TOrder.Apply(TTopology.GetChildren(node));
+            var children = TOrder.Apply(successors.Successors(node));
 
             for (var i = 0; i < children.Count; i++)
             {

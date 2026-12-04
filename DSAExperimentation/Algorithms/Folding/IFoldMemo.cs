@@ -15,7 +15,7 @@ namespace DSAExperimentation.Algorithms.Folding;
 // policy's members are reached through a runtime lookup rather than inlined; set against the
 // dictionary work each policy does, that lookup is small.
 internal interface IFoldMemo<TNode, TResult>
-    where TNode : class
+    where TNode : notnull
 {
     bool Aborted { get; }
 

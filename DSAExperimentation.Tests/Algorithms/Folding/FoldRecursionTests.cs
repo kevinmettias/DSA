@@ -1,5 +1,6 @@
 using DSAExperimentation.Algorithms.Folding;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.Folding.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 
@@ -51,7 +52,8 @@ public sealed partial class FoldRecursionTests
     private static string Visit<TMemo>(TestNode root, TMemo memo, List<string> combined)
         where TMemo : struct, IFoldMemo<TestNode, string>
         => FoldRecursion.Visit<
-            TestNode, TestTopology, ListChildren<TestNode>,
+            TestNode, StaticGraphSuccessors<TestTopology, TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             NaturalChildOrder<TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
-            TMemo, RecordingNamesFoldAlgebra, string>(root, memo, new RecordingNamesFoldAlgebra(combined), new FoldStack<string>());
+            TMemo, RecordingNamesFoldAlgebra, string>(
+            root, default, memo, new RecordingNamesFoldAlgebra(combined), new FoldStack<string>());
 }

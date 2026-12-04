@@ -1,6 +1,7 @@
 using DSAExperimentation.Algorithms.Traversal.TopDown;
 using DSAExperimentation.Algorithms.Walking;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.Traversal.TopDown.Fixtures;
 using DSAExperimentation.Tests.Algorithms.Walking.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
@@ -14,10 +15,10 @@ public sealed partial class TopDownWalkTests
         var recorded = new List<(string, int, NodePosition)>();
 
         TopDownWalk.Walk<
-            TestNode, TestTopology, ListChildren<TestNode>,
+            TestNode, StaticGraphSuccessors<TestTopology, TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             NaturalChildOrder<TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             UnguardedVisit<TestNode>, RecordingPathHooks, RecordingPathHooks.PathSoFar>(
-            root, new RecordingPathHooks.PathSoFar([root.Name], recorded), depth, new UnguardedVisit<TestNode>());
+            root, new RecordingPathHooks.PathSoFar([root.Name], recorded), depth, default, new UnguardedVisit<TestNode>());
 
         return recorded;
     }
@@ -61,10 +62,10 @@ public sealed partial class TopDownWalkTests
         var recorded = new List<(string, int, NodePosition)>();
 
         TopDownWalk.Walk<
-            TestNode, TestTopology, ListChildren<TestNode>,
+            TestNode, StaticGraphSuccessors<TestTopology, TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             NaturalChildOrder<TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             TrackedVisitGuard<TestNode>, RecordingPathHooks, RecordingPathHooks.PathSoFar>(
-            root, new RecordingPathHooks.PathSoFar([root.Name], recorded), 0, new TrackedVisitGuard<TestNode>([root]));
+            root, new RecordingPathHooks.PathSoFar([root.Name], recorded), 0, default, new TrackedVisitGuard<TestNode>([root]));
 
         Assert.Equal(["A", "A/B", "A/B/C"], recorded.Select(r => r.Item1));
     }
@@ -76,10 +77,10 @@ public sealed partial class TopDownWalkTests
         var recorded = new List<(string, int, NodePosition)>();
 
         TopDownWalk.Walk<
-            TestNode, TestTopology, ListChildren<TestNode>,
+            TestNode, StaticGraphSuccessors<TestTopology, TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             ReverseChildOrder<TestNode, ListChildren<TestNode>>, ReversedChildren<TestNode, ListChildren<TestNode>>,
             UnguardedVisit<TestNode>, RecordingPathHooks, RecordingPathHooks.PathSoFar>(
-            root, new RecordingPathHooks.PathSoFar([root.Name], recorded), 0, new UnguardedVisit<TestNode>());
+            root, new RecordingPathHooks.PathSoFar([root.Name], recorded), 0, default, new UnguardedVisit<TestNode>());
 
         Assert.Equal(["A", "A/C", "A/B", "A/B/E", "A/B/D"], recorded.Select(r => r.Item1));
     }

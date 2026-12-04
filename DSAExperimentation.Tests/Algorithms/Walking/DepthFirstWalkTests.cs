@@ -1,5 +1,6 @@
 using DSAExperimentation.Algorithms.Walking;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.Walking.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 
@@ -81,18 +82,18 @@ public sealed partial class DepthFirstWalkTests
     private static List<(string Name, int Depth)> WalkFrom<TGuard>(TestNode root, int startDepth, TGuard guard)
         where TGuard : struct, IVisitGuard<TestNode> =>
         DepthFirstWalk.Walk<
-            TestNode, TestTopology, ListChildren<TestNode>,
+            TestNode, StaticGraphSuccessors<TestTopology, TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             NaturalChildOrder<TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             TGuard, RecordingWalkStep, List<(string, int)>, NoStopCheck>(
-            root, startDepth, [], guard);
+            root, startDepth, [], default, guard);
 
     private static List<(string Name, int Depth)> WalkReversed<TGuard>(TestNode root, int startDepth, TGuard guard)
         where TGuard : struct, IVisitGuard<TestNode> =>
         DepthFirstWalk.Walk<
-            TestNode, TestTopology, ListChildren<TestNode>,
+            TestNode, StaticGraphSuccessors<TestTopology, TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             ReverseChildOrder<TestNode, ListChildren<TestNode>>, ReversedChildren<TestNode, ListChildren<TestNode>>,
             TGuard, RecordingWalkStep, List<(string Name, int Depth)>, NoStopCheck>(
-            root, startDepth, [], guard);
+            root, startDepth, [], default, guard);
 
     private static bool IsTrackedGuardNeeded(GraphShape shape) =>
         shape == GraphShape.Cycle || shape == GraphShape.Diamond;

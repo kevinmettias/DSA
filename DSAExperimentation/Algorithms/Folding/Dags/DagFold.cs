@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.DataStructures.Graph.Dags;
 using DSAExperimentation.Algorithms.Folding;
 
@@ -55,8 +56,9 @@ public static class DagFold
         => root is null
             ? algebra.Empty
             : FoldRecursion.Visit<
-                TNode, TTopology, TChildren, TOrder, TOrderedChildren, MemoizedFold<TNode, TResult>, TAlgebra, TResult>(
-                root, new MemoizedFold<TNode, TResult>([]), algebra, new FoldStack<TResult>());
+                TNode, StaticDagSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
+                MemoizedFold<TNode, TResult>, TAlgebra, TResult>(
+                root, default, new MemoizedFold<TNode, TResult>([]), algebra, new FoldStack<TResult>());
 
     // In the topology's own child order.
     /// <summary>Folds a DAG with the given algebra and the topology's own child order.</summary>
@@ -73,4 +75,37 @@ public static class DagFold
             TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren,
             TAlgebra, TResult>(
             root, algebra);
+
+    /// <summary>Folds a DAG held as a topology value, with the given algebra and <c>TOrder</c>'s child order.</summary>
+    /// <param name="successors">The DAG's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The vertex to fold from, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <returns>The folded result for <paramref name="root"/>.</returns>
+    public static TResult Fold<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra)
+        where TSuccessors : struct, IDagSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+        => FoldRecursion.Visit<
+            TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, MemoizedFold<TVertex, TResult>, TAlgebra, TResult>(
+            root, successors, new MemoizedFold<TVertex, TResult>([]), algebra, new FoldStack<TResult>());
+
+    // In the topology's own child order.
+    /// <summary>Folds a DAG held as a topology value, with the given algebra and the topology's own child order.</summary>
+    /// <param name="successors">The DAG's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The vertex to fold from, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <returns>The folded result for <paramref name="root"/>.</returns>
+    public static TResult Fold<TSuccessors, TVertex, TChildren, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra)
+        where TSuccessors : struct, IDagSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+        => Fold<
+            TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
+            TAlgebra, TResult>(successors, root, algebra);
 }

@@ -10,11 +10,17 @@ namespace DSAExperimentation.Algorithms.Walking;
 // A tree-only walk and a graph-safe walk differ by exactly one thing - whether a child needs to be checked against a visited-set
 // before being walked - so that's the only axis exposed as a type parameter
 // (TGuard); everything else about the recursion is shared. Constrained on the
-// weaker IGraphTopology rather than ITreeTopology since both entry points share
+// weakest ISuccessors rather than ITreeSuccessors since both entry points share
 // this engine now; the tree-vs-graph safety gate lives at those entry points
 // (which guard they construct), not here. Folding cannot share this: Combine needs
 // every child's result at once, as a batch, not one value threaded through
 // sequentially, so it keeps its own recursion.
+//
+// The adjacency arrives as a value, TSuccessors, not a static witness: a topology that
+// carries its adjacency's context is passed in beside the guard, and both are structs,
+// so each is a constrained direct call. The vertex is TVertex : notnull, so a value
+// vertex needs no heap object; the public entry points keep their TNode : class and
+// hand this engine the matching Static...Successors adapter's default value.
 //
 // A state the algebra calls done stops the walk where it stands: no further child is
 // entered and no node still open is exited, the same way at every depth. Whether to ask is
@@ -24,22 +30,23 @@ internal static class DepthFirstWalk
 {
     // Walks each root the guard admits in turn, over the one guard, so a node two roots reach is
     // walked from the first of them only.
-    internal static TState WalkEach<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(
-        IEnumerable<TNode> roots, TState state, TGuard guard)
-        where TNode : class
-        where TTopology : struct, IGraphTopology<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
-        where TGuard : struct, IVisitGuard<TNode>
-        where TStep : struct, IReduceAlgebra<TNode, TState>
+    internal static TState WalkEach<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(
+        IEnumerable<TVertex> roots, TState state, TSuccessors successors, TGuard guard)
+        where TVertex : notnull
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TGuard : struct, IVisitGuard<TVertex>
+        where TStep : struct, IReduceAlgebra<TVertex, TState>
         where TStopCheck : struct, IStopCheck
     {
         foreach (var root in roots)
         {
             if (guard.ShouldVisit(root))
             {
-                state = Walk<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(root, 0, state, guard);
+                state = Walk<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(
+                    root, 0, state, successors, guard);
 
                 if (TStopCheck.IsEnabled && TStep.IsDone(state))
                 {
@@ -51,15 +58,15 @@ internal static class DepthFirstWalk
         return state;
     }
 
-    internal static TState Walk<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(
-        TNode node, int depth, TState state, TGuard guard)
-        where TNode : class
-        where TTopology : struct, IGraphTopology<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
-        where TGuard : struct, IVisitGuard<TNode>
-        where TStep : struct, IReduceAlgebra<TNode, TState>
+    internal static TState Walk<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(
+        TVertex node, int depth, TState state, TSuccessors successors, TGuard guard)
+        where TVertex : notnull
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TGuard : struct, IVisitGuard<TVertex>
+        where TStep : struct, IReduceAlgebra<TVertex, TState>
         where TStopCheck : struct, IStopCheck
     {
         state = TStep.Enter(state, node, depth);
@@ -69,7 +76,7 @@ internal static class DepthFirstWalk
             return state;
         }
 
-        var children = TOrder.Apply(TTopology.GetChildren(node));
+        var children = TOrder.Apply(successors.Successors(node));
 
         for (var i = 0; i < children.Count; i++)
         {
@@ -77,8 +84,8 @@ internal static class DepthFirstWalk
 
             if (guard.ShouldVisit(child))
             {
-                state = Walk<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(
-                    child, depth + 1, state, guard);
+                state = Walk<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TStep, TState, TStopCheck>(
+                    child, depth + 1, state, successors, guard);
 
                 if (TStopCheck.IsEnabled && TStep.IsDone(state))
                 {

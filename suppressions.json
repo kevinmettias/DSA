@@ -1172,6 +1172,27 @@
       "expires": "2027-05-01"
     },
     {
+      "check": "check-parameter-count",
+      "path": "DSAExperimentation/Algorithms/Walking/DepthFirstWalk.cs",
+      "reason": "DepthFirstWalk.Walk threads four axes the entry point chooses independently: the node, its depth, the reduce state, and the pair of how to walk it - the successor value the topology supplies and the visit guard the tier supplies. The two halves of that pair are separate parameters because a caller picks each from a different place (the entry point names the topology's successor value; Reduce.Tree or Reduce.Graph names the guard), so folding them into one context type would hide which witness is which and which tier decided it. P2.2-W1's retarget added only the one successor parameter to this method; the four before it were already at the limit.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-parameter-count",
+      "path": "DSAExperimentation/Algorithms/Walking/TopDownWalk.cs",
+      "reason": "TopDownWalk.Walk threads the node, the inherited state, its depth, and the pair of how to walk it - the successor value the topology supplies and the visit guard the tier supplies. The two halves of that pair stay separate because a caller chooses each from a different place, so a combined context type would hide which witness decided the walk. P2.2-W1's retarget added only the one successor parameter; the four before it were already at the limit.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-parameter-count",
+      "path": "DSAExperimentation/Algorithms/Folding/FoldRecursion.cs",
+      "reason": "FoldRecursion.Visit carries the adjacency value beside the memo policy, the algebra and the result stack. The topology, the memo tier and the algebra are each chosen independently by the caller - CheckedFold and DagFold are the same recursion over any IGraphTopology with a different memo - so grouping any of them would merge two axes a caller selected separately. P2.2-W1's retarget added only the one successor parameter; the four before it were already at the limit.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
       "check": "check-sealed-classes",
       "path": "DSAExperimentation.Benchmarks/ProblemSolutions/*Benchmarks.cs",
       "reason": "BenchmarkDotNet discovers benchmark types by reflection and only accepts a benchmark class that is both public and unsealed - sealing one, or narrowing it to internal, makes BDN drop every benchmark method in it silently, with no error and no warning. Verified empirically on this repo: adding `sealed` to AddBinaryBenchmarks removed both of its benchmarks from `--list flat`, and removing the keyword put them back. There is therefore no honest rewrite for these two checks in a benchmark class: the accessibility and the sealedness are the harness contract, not a design choice.",

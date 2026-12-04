@@ -20,8 +20,8 @@ namespace DSAExperimentation.Algorithms.Reducing;
 /// <summary>Walks a binary tree in-order - left subtree, node, right subtree - entering each node between its subtrees.</summary>
 public readonly struct InOrderReduceOrder<TValue> : IReduceOrderStrategy<BinaryTreeNode<TValue>>
 {
-    static TState IReduceOrderStrategy<BinaryTreeNode<TValue>>.Evaluate<TTopology, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState>(
-        BinaryTreeNode<TValue> root, TState seed, TGuard guard)
+    static TState IReduceOrderStrategy<BinaryTreeNode<TValue>>.Evaluate<TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState>(
+        BinaryTreeNode<TValue> root, TState seed, TSuccessors successors, TGuard guard)
     {
         if (TAlgebra.StopsEarly)
         {
@@ -31,8 +31,8 @@ public readonly struct InOrderReduceOrder<TValue> : IReduceOrderStrategy<BinaryT
         return Visit<TGuard, TAlgebra, TState, NoStopCheck>(root, 0, seed, guard);
     }
 
-    static TState IReduceOrderStrategy<BinaryTreeNode<TValue>>.EvaluateFrom<TTopology, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState>(
-        IEnumerable<BinaryTreeNode<TValue>> roots, TState seed, TGuard guard)
+    static TState IReduceOrderStrategy<BinaryTreeNode<TValue>>.EvaluateFrom<TSuccessors, TChildren, TOrder, TOrderedChildren, TGuard, TAlgebra, TState>(
+        IEnumerable<BinaryTreeNode<TValue>> roots, TState seed, TSuccessors successors, TGuard guard)
     {
         if (TAlgebra.StopsEarly)
         {

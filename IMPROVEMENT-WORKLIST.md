@@ -2577,7 +2577,7 @@ precedes the audit, so the arm it ships is the arm the pass measured.
   §21.6 keeps the redesign beside the current contracts; §21.9's first revision permits a contract
   before its second implementation when it names a capability an algorithm requires.
 
-- **P2.2-W1 The successor contract and the engines on one body — SPECIFIED (2026-12-03; first of
+- **P2.2-W1 The successor contract and the engines on one body — DONE (2026-12-03; first of
   P2.2's two passes; runs after P2.1).**
   - Why: the engines are the layer every walk, fold, reduce and traversal sits on, and each takes
     `ITreeTopology<TNode, TChildren>`, `IDagTopology` or `IGraphTopology` with `TNode : class`, so a
@@ -4215,6 +4215,34 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `DSAExperimentation.Tests.DataStructures.Graph.Engines.Dags` to `…Graph.Dags` as well as the
   library's: the item's "either old namespace" and its test-mirror move require it, and 40 files'
   `namespace`/`using` declarations carry it. (w5)
+- 2026-12-03 — P2.2-W1 widens the `class` constraint to `notnull` on the public strategy surfaces
+  the successor path reaches (`IReduceOrderStrategy<TNode>`, `ITopDownHooks<TNode,TState>`) and on
+  the internal `IVisitGuard`/its guards/`IFoldMemo`/`MemoizedFold`/`CycleCheckedFold`. It is a
+  widening, not a re-constraint: every existing caller already satisfied `notnull`, and a value
+  vertex can name a reduce-order strategy or a top-down hook only if they admit one. The item's
+  "keep every public signature and its `TNode : class`" applies to the engine entry points, whose
+  signatures are unchanged and which still build the `Static…Successors` adapter. (w4)
+- 2026-12-03 — P2.2-W1's value-vertex `LowestCommonAncestor.Find` returns `(bool Found, TVertex
+  Node)` rather than `TVertex?`, because null cannot report "not found" for a `notnull` vertex; the
+  class entry point is re-expressed over the same found-flag recursion and still returns `TNode?`.
+  (w4)
+- 2026-12-03 — P2.2-W1 adds only the full form and its natural-order (or default-algebra)
+  convenience for each new entry point, and the tree tier's recursion moves to a new internal
+  `TreeFoldRecursion` so the static-witness `RecursiveFoldEvaluation` and the value-vertex
+  `TreeFold.Fold` run one body; `IterativeFoldEvaluation` keeps its public static-witness signature
+  and adapts internally. (w4)
+- 2026-12-03 — P2.2-W1's adapter-frame evidence, read from `DOTNET_JitDisasm` over a Release probe
+  on LC 104's 2,047-node complete tree: HEAD's static-witness fold recursion is 498 bytes of code
+  and the adapter path 530 (+32) with the same three indirect calls; `StaticTreeSuccessors.Successors`
+  is a 60-byte method that tail-jumps to `GetChildren`, so there is no adapter stack frame. The
+  residual cost is the phase measurement pass's to judge. (w4)
+- 2026-12-03 — P2.2-W1 regenerates `DSAExperimentation.Learning/Generated/relationships.tsv` with
+  the Learning program's `index` command (and the concept pages with `pages`) though neither path
+  is in its territory: the new public contracts and overloads change the relationship index the
+  test `GeneratedIndexTests.GeneratedIndex_MatchesTheCode` holds to the code, and a committed
+  derived file that no longer matches is false text. This follows P2.1's recorded precedent that a
+  code change regenerates the derived Learning artifacts rather than hand-editing them; the pages
+  came back byte-identical. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

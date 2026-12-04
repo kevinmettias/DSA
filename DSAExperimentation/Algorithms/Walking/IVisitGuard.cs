@@ -21,7 +21,7 @@ namespace DSAExperimentation.Algorithms.Walking;
 // (its default value holds no set and throws on first use). Reduce.Tree/Reduce.Graph
 // remain the only way in, and they still choose the guard themselves.
 internal interface IVisitGuard<TNode>
-    where TNode : class
+    where TNode : notnull
 {
     bool ShouldVisit(TNode node);
 }

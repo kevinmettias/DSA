@@ -1,6 +1,7 @@
 using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.Algorithms.Walking;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.Reducing.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 
@@ -45,7 +46,7 @@ public sealed partial class DepthFirstReduceOrderTests
         where TOrderStrategy : IReduceOrderStrategy<TestNode>
         where TGuard : struct, IVisitGuard<TestNode>
         => TOrderStrategy.Evaluate<
-            TestTopology, ListChildren<TestNode>,
+            StaticTreeSuccessors<TestTopology, TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             NaturalChildOrder<TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
-            TGuard, NestingReduceAlgebra, string>(root, NestingReduceAlgebra.Seed, guard);
+            TGuard, NestingReduceAlgebra, string>(root, NestingReduceAlgebra.Seed, default, guard);
 }

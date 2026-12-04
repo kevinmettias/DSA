@@ -32,7 +32,7 @@ namespace DSAExperimentation.Algorithms.Walking;
 // stops a walk looping. default(TrackedVisitGuard<TNode>) holds no set and throws on
 // first use; only Reduce and the traversal entry points construct one.
 internal readonly struct TrackedVisitGuard<TNode> : IVisitGuard<TNode>
-    where TNode : class
+    where TNode : notnull
 {
     private readonly HashSet<TNode> _visited;
 

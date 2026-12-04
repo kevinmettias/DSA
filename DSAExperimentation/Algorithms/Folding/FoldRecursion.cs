@@ -6,11 +6,15 @@ namespace DSAExperimentation.Algorithms.Folding;
 // The one recursion the memoizing fold tiers run: recall a finished node, open it, fold its
 // children in TOrder, Combine, close it. DagFold and CheckedFold differ only in TMemo - what must be
 // remembered about nodes already met - so that is the only axis exposed, the way the walk engines
-// expose only TGuard. Constrained on the weakest IGraphTopology because both tiers share it; the
+// expose only TGuard. Constrained on the weakest ISuccessors because both tiers share it; the
 // tier gate stays at the entry points, each choosing the policy its topology bound has earned. The
-// tree tier, which remembers nothing, keeps its own recursion (see RecursiveFoldEvaluation): with a
-// reference-type TNode this method is shared generic code, and a policy call is a runtime lookup
+// tree tier, which remembers nothing, keeps its own recursion (see TreeFoldRecursion): with a
+// reference-type vertex this method is shared generic code, and a policy call is a runtime lookup
 // there, not an inlined constant.
+//
+// The adjacency arrives as a TSuccessors value over a notnull TVertex, so a topology that carries
+// its adjacency's context, and a value vertex, reach this recursion; the public entry points pass
+// the matching Static...Successors adapter's default value.
 //
 // It returns TResult rather than a success flag: the JIT never inlines a recursion into itself, so a
 // bool/out signature would tax every tree-fold call. A cycle is reported through the policy
@@ -24,15 +28,15 @@ namespace DSAExperimentation.Algorithms.Folding;
 // overflowed the stack on a 3,000-node chain; this runs one.
 internal static class FoldRecursion
 {
-    internal static TResult Visit<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TMemo, TAlgebra, TResult>(
-        TNode node, TMemo memo, TAlgebra algebra, FoldStack<TResult> stack)
-        where TNode : class
-        where TTopology : struct, IGraphTopology<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
-        where TMemo : struct, IFoldMemo<TNode, TResult>
-        where TAlgebra : struct, IFoldAlgebra<TNode, TResult>
+    internal static TResult Visit<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TMemo, TAlgebra, TResult>(
+        TVertex node, TSuccessors successors, TMemo memo, TAlgebra algebra, FoldStack<TResult> stack)
+        where TVertex : notnull
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TMemo : struct, IFoldMemo<TVertex, TResult>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
     {
         if (memo.TryRecall(node, out var recalled))
         {
@@ -44,13 +48,13 @@ internal static class FoldRecursion
             return algebra.Empty;
         }
 
-        var orderedChildren = TOrder.Apply(TTopology.GetChildren(node));
+        var orderedChildren = TOrder.Apply(successors.Successors(node));
         var start = stack.Top;
 
         for (var i = 0; i < orderedChildren.Count; i++)
         {
-            var childResult = Visit<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TMemo, TAlgebra, TResult>(
-                orderedChildren.Get(i), memo, algebra, stack);
+            var childResult = Visit<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TMemo, TAlgebra, TResult>(
+                orderedChildren.Get(i), successors, memo, algebra, stack);
 
             if (memo.Aborted)
             {

@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 
 namespace DSAExperimentation.Algorithms.Folding;
@@ -10,6 +11,10 @@ namespace DSAExperimentation.Algorithms.Folding;
 // purity caveat on IFoldAlgebra, it produces exactly the same result as
 // RecursiveFoldEvaluation for any pure algebra; it's a different way to compute the
 // same fold, not a different traversal order in any way a caller can observe.
+//
+// The public Evaluate keeps IFoldEvaluationStrategy's static-witness signature and
+// carries the witness onto the instance path with StaticTreeSuccessors; the discovery
+// helpers below are the engine internals and take the TSuccessors value.
 /// <summary>Evaluates a tree fold without recursion, so a deep tree cannot overflow the stack.</summary>
 public readonly struct IterativeFoldEvaluation<TNode> : IFoldEvaluationStrategy<TNode>
     where TNode : class
@@ -24,14 +29,15 @@ public readonly struct IterativeFoldEvaluation<TNode> : IFoldEvaluationStrategy<
     {
         var state = new DiscoveryState();
 
-        DiscoverNodes<TTopology, TChildren, TOrder, TOrderedChildren>(root, state);
+        DiscoverNodes<StaticTreeSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren>(
+            root, default, state);
 
         return CombineBottomUp<TAlgebra, TResult>(root, state, algebra);
     }
 
-    private static void DiscoverNodes<TTopology, TChildren, TOrder, TOrderedChildren>(
-        TNode root, DiscoveryState state)
-        where TTopology : struct, ITreeTopology<TNode, TChildren>
+    private static void DiscoverNodes<TSuccessors, TChildren, TOrder, TOrderedChildren>(
+        TNode root, TSuccessors successors, DiscoveryState state)
+        where TSuccessors : struct, ITreeSuccessors<TNode, TChildren>
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
@@ -41,18 +47,19 @@ public readonly struct IterativeFoldEvaluation<TNode> : IFoldEvaluationStrategy<
 
         while (state.Pending.Count > 0)
         {
-            DiscoverChildren<TTopology, TChildren, TOrder, TOrderedChildren>(state.Pending.Dequeue(), state);
+            DiscoverChildren<TSuccessors, TChildren, TOrder, TOrderedChildren>(
+                state.Pending.Dequeue(), successors, state);
         }
     }
 
-    private static void DiscoverChildren<TTopology, TChildren, TOrder, TOrderedChildren>(
-        TNode node, DiscoveryState state)
-        where TTopology : struct, ITreeTopology<TNode, TChildren>
+    private static void DiscoverChildren<TSuccessors, TChildren, TOrder, TOrderedChildren>(
+        TNode node, TSuccessors successors, DiscoveryState state)
+        where TSuccessors : struct, ITreeSuccessors<TNode, TChildren>
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
     {
-        var orderedChildren = TOrder.Apply(TTopology.GetChildren(node));
+        var orderedChildren = TOrder.Apply(successors.Successors(node));
         var children = new List<TNode>(orderedChildren.Count);
 
         for (var i = 0; i < orderedChildren.Count; i++)

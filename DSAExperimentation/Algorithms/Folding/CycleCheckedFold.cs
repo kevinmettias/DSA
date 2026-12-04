@@ -11,7 +11,7 @@ namespace DSAExperimentation.Algorithms.Folding;
 // at, and every copy sees a cycle the moment any copy finds one. The constructor builds that ledger;
 // a default value has none and throws on first use.
 internal readonly struct CycleCheckedFold<TNode, TResult> : IFoldMemo<TNode, TResult>
-    where TNode : class
+    where TNode : notnull
 {
     private readonly Ledger _ledger;
 

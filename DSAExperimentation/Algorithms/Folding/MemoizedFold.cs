@@ -8,7 +8,7 @@ namespace DSAExperimentation.Algorithms.Folding;
 // ListChildren has over its List.
 internal readonly struct MemoizedFold<TNode, TResult>(Dictionary<TNode, TResult> completed)
     : IFoldMemo<TNode, TResult>
-    where TNode : class
+    where TNode : notnull
 {
     public bool Aborted => false;
 

@@ -88,8 +88,9 @@ public static class CheckedFold
         var memo = new CycleCheckedFold<TNode, TResult>();
 
         result = FoldRecursion.Visit<
-            TNode, TTopology, TChildren, TOrder, TOrderedChildren, CycleCheckedFold<TNode, TResult>, TAlgebra, TResult>(
-            root, memo, algebra, new FoldStack<TResult>());
+            TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
+            CycleCheckedFold<TNode, TResult>, TAlgebra, TResult>(
+            root, default, memo, algebra, new FoldStack<TResult>());
 
         return !memo.Aborted;
     }
@@ -112,4 +113,45 @@ public static class CheckedFold
             TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren,
             TAlgebra, TResult>(
             root, algebra, out result);
+
+    /// <summary>Tries to fold a graph held as a topology value, with the given algebra and <c>TOrder</c>'s child order.</summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The vertex to fold from, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <param name="result">The folded result; valid only when this returns true.</param>
+    /// <returns>False when a cycle is reachable from <paramref name="root"/>; true otherwise.</returns>
+    public static bool TryFold<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra, out TResult result)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+    {
+        var memo = new CycleCheckedFold<TVertex, TResult>();
+
+        result = FoldRecursion.Visit<
+            TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, CycleCheckedFold<TVertex, TResult>, TAlgebra, TResult>(
+            root, successors, memo, algebra, new FoldStack<TResult>());
+
+        return !memo.Aborted;
+    }
+
+    // In the topology's own child order.
+    /// <summary>Tries to fold a graph held as a topology value, with the given algebra and the topology's own child order.</summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The vertex to fold from, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <param name="result">The folded result; valid only when this returns true.</param>
+    /// <returns>False when a cycle is reachable from <paramref name="root"/>; true otherwise.</returns>
+    public static bool TryFold<TSuccessors, TVertex, TChildren, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra, out TResult result)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+        => TryFold<
+            TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
+            TAlgebra, TResult>(successors, root, algebra, out result);
 }
