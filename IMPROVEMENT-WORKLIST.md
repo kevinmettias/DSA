@@ -3346,8 +3346,9 @@ precedes the audit, so the arm it ships is the arm the pass measured.
     bijection test must fail; make `FenwickQueryTreeSuccessors` treat a step landing at `0` as a
     child and the walk-agreement test must fail, since the walk then leaves the `1..n` vertex set.
 
-- **P2.6-W1b The heap array's slot view in D16's shape — SPECIFIED (2026-12-04; second of P2.6's
-  three passes; waits on D16 and runs after P2.6-W1a).**
+- **P2.6-W1b The heap array's slot view in D16's shape — BLOCKED ON OWNER (2026-12-04; second of
+  P2.6's three passes; waits on D16 and runs after P2.6-W1a; gates nothing — P2.6-W2, P2.7 and the
+  phase's measurement run without it).**
   - Why: P2.4's decision names a second implementation of its child-slot contract, the heap array's
     slots, and P2.6-W1a's evidence is incomplete without it. D16 records that
     `IChildSlots<TVertex>` promises a missing child as null while `TVertex?` for a dense `int`
@@ -3632,21 +3633,28 @@ the problem arms, which the phase-2 precedent leaves unnamed.
 
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
-Three items, P3.3 in two passes, in this order, the binary-tree specialization experiments of §21.6
-phase 3 and of the Graphs and Computation rows of "L12 recorded objectives": one binary tree derived
-four ways, the binary-tree algorithm tier with the law and metamorphic suites that hold the
-representations to the same tree, and the specialization-frontier experiment that measures them
-together with D10's fold forms. They start only after phase 2's audit is recorded and its findings
-reconciled with them; phase 2 finishing does not start phase 3. Their files land at phase 2's final
-paths (`Graph/Dags/Trees/` after P2.1), and they build on P2.2's instance contracts, P2.3's
-universes and dense guard, P2.4's child slots and P2.5's tier suites.
+Three items, P3.1 and P3.3 each in two passes, in this order, the binary-tree specialization
+experiments of §21.6 phase 3 and of the Graphs and Computation rows of "L12 recorded objectives": one
+binary tree derived four ways, the binary-tree algorithm tier with the law and metamorphic suites
+that hold the representations to the same tree, and the specialization-frontier experiment that
+measures them together with D10's fold forms. They start only after phase 2's audit is recorded and
+its findings reconciled with them; phase 2 finishing does not start phase 3. Their files land at
+phase 2's final paths (`Graph/Dags/Trees/` after P2.1), and they build on P2.2's instance contracts,
+P2.3's universes and dense guard, P2.4's child slots and P2.5's tier suites. P3.1 is split on
+2026-12-04 into the form, its universe and the adapters (W1) and the slot view and successor
+witnesses that read D16's settled shape (W2), so the owner's decision holds only W2; P3.2's in-order
+slots order waits on the same decision.
 
 An item that changes timed code adds its benchmark classes to "Measurement pending (phase 3)" at the
 end of this section; the phase's measurement pass measures them together, two passes and an A/A,
 against the commit before the phase, before its audit (§21.5, §21.6). P3.3's W2 follows that pass
 and precedes the audit, so the form it ships is the form the pass measured.
 
-- **P3.1 The neutral binary tree and its four derivations — SPECIFIED (2026-12-03; runs first in phase 3).**
+- **P3.1 The neutral binary tree and its four derivations — SPECIFIED (2026-12-03; split 2026-12-04
+  into P3.1-W1 and P3.1-W2; runs first in phase 3).** The item holds two passes: the form with its
+  dense universe, its dedicated-tree adapter and the slots-to-tree bridge (W1), and the form's slot
+  view with the three successor witnesses that read it in the shape D16 settles (W2). W1 runs first
+  in phase 3; W2 waits on D16 and runs after W1. Its why is unchanged:
   - Why: §21.6 phase 3 compares one binary tree derived four ways - from a general graph, from a DAG,
     from an n-ary tree, and as a dedicated binary tree (§21.4) - and §21.2 requires a catalog case to
     be read once into a neutral logical form, each representation built from it by an adapter outside
@@ -3658,6 +3666,19 @@ and precedes the audit, so the form it ships is the form the pass measured.
     binary tier at all. §21.9's revision - an index under a topology that carries its storage is a
     node identity distinct from that storage - is what lets the three derived forms use the logical
     form's own arrays as their vertices' identity with no per-node object.
+  - Why the split: D16 records that `IChildSlots`'s absent child is not expressible for an `int`
+    vertex, so the form's slot view and the three successor witnesses that read the compacting
+    bridge wait on the owner's decision, while the form's identity, validation, dense universe,
+    adapter and bridge are buildable now and their proofs use the dedicated tree's class vertices,
+    where absence is null. Holding the whole item behind D16 would stall phase 3's first pass for a
+    reason half of it does not share; W1 is green on its own and W2 is green on W1.
+
+- **P3.1-W1 The form, its universe and the adapters — SPECIFIED (2026-12-04; first of P3.1's two
+  passes; runs first in phase 3).**
+  - Why: the neutral logical form is the one input all four derivations are built from, and its
+    validated construction is what makes a derived witness's tree promise hold by construction; the
+    dense universe and the adapters are what let P2.3's universe overloads walk it and what build the
+    dedicated representation from it outside the timed code (§21.2).
   - Change:
     - `BinaryTreeForm<TValue>` in `DataStructures/Graph/Dags/Trees/`: the neutral logical form, a
       sealed class over three arrays - each node a value, a left slot and a right slot, a slot absent
@@ -3668,22 +3689,6 @@ and precedes the audit, so the form it ships is the form the pass measured.
       a node reached twice, an out-of-range slot and an unreachable node. `Count`, `Root`,
       `ValueAt(int)`, `LeftSlotOf(int)` and `RightSlotOf(int)`. A node's identity is its index within
       its form (§21.9), so no vertex type is added and two forms' vertices are never compared.
-    - `BinaryTreeFormSlots<TValue>` beside it: a readonly `IChildSlots<int>` over the form, slot 0
-      the left child and slot 1 the right, an absent child null - positional identity kept, which a
-      compacted view loses. **Waits on D16:** "an absent child null" is not expressible when the
-      vertex is `int` (an unconstrained `TVertex?` is the value type itself and `is null` is always
-      false), so this view and its two consumers below are built in the shape D16 settles; under
-      D16's recommendation the contract gains a presence member and the view keeps this shape.
-    - `BinaryTreeFormSuccessors<TValue>`, `BinaryTreeFormDagSuccessors<TValue>` and
-      `BinaryTreeFormTreeSuccessors<TValue>` in the same folder: three readonly structs holding the
-      form and implementing, respectively, P2.2's `ISuccessors`, `IDagSuccessors` and
-      `ITreeSuccessors` over `int`, each returning P2.4's `ChildSlotsChildren<int,
-      BinaryTreeFormSlots<TValue>>` - the one compacting view, left before right - so they are the
-      same relation at three declared guarantees and the compiler, not the caller, chooses what each
-      tier may skip. Until D16 is settled this bridge does not read correctly over an `int` vertex:
-      `ChildSlotsChildren` decides absence with `is null`, which is always false for `int`, so it
-      would report two children for every node, a leaf included, and a walk would follow a phantom
-      index. The design compiles, so D16 is what keeps this item from being built against it.
     - `BinaryTreeFormVertices<TValue>`: the form's `IDenseVertices<int>` (and so `IVertices<int>`) -
       `Count` the nodes, `VertexAt(i) = i`, `IndexOf(v) = v` - so P2.3's universe overloads and
       `DenseVisitGuard` run the derived form with an array visited set and no vertex map.
@@ -3698,27 +3703,25 @@ and precedes the audit, so the form it ships is the form the pass measured.
       and right - so all four derivations are built from the one form, outside the timed code
       (§21.2). The reverse adapter, a form from LeetCode's level-order notation, is not library code:
       phase 4 builds it beside the catalog harness, and the tests' fixtures build forms directly.
-  - Territory: `DataStructures/Graph/Dags/Trees/` for the form, its slots, its three witnesses, its
-    universe and the adapter; `DataStructures/Graph/Contracts/Topologies/SlotTreeSuccessors.cs`;
+  - Territory: `DataStructures/Graph/Dags/Trees/` for the form, its universe and its adapter;
+    `DataStructures/Graph/Contracts/Topologies/SlotTreeSuccessors.cs`;
     `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/**` and
     `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/**` for the new tests and
     fixtures; `ARCHITECTURE.md` §3.2's contract list, §13.3's rows for `Graph/Dags/Trees/` and
-    `Graph/Contracts/Topologies/`, §13.7's witness paragraph, §21.6 if a detail changes; this item.
-    Nothing under `Algorithms/` is touched.
+    `Graph/Contracts/Topologies/` and §13.7's witness paragraph where the bridge is stated; §21.6 if
+    a detail changes; this item. Nothing under `Algorithms/` is touched.
   - Done when:
-    - the form, its slots, the three witnesses, the universe, the bridge and the adapter exist, and
-      every existing test project builds and passes unchanged;
-    - a fixture form's four derivations answer the same tree: the same node count and value set, each
-      node's slots the same, and the three successor witnesses return the same children in the same
-      order as the dedicated tree's `BinaryTreeSlots` read through `SlotTreeSuccessors` (this and the
-      slots' own done-when line are read in D16's settled shape);
+    - the form, the universe, the bridge and the adapter exist, and every existing test project
+      builds and passes unchanged;
     - the form's validation refuses each of its five malformed inputs with `ArgumentException`, and
       those fixtures are the suite's negative cases;
-    - a walk of the form through P2.3's dense-guard overload visits every node once with no hash set,
-      and a value-vertex probe observes value identity with no boxing;
-    - the dedicated tree built by `ToBinaryTreeNode()` and the form answer identically through
-      `SlotTreeSuccessors` and the three successors on the fixture, and P2.5's tree suite passes over
-      the dedicated tree's successor value;
+    - a walk of the form through P2.3's dense-guard overload, over a test-only successor fixture that
+      reads the form's slots with `-1` for absence, visits every node once with no hash set, and a
+      value-vertex probe observes value identity with no boxing;
+    - the dedicated tree built by `ToBinaryTreeNode()`, walked through `SlotTreeSuccessors`, agrees
+      with the form on the fixture node for node - the same node count, the same value at each index
+      and each node's children at the same slots - and P2.5's tree suite passes over the dedicated
+      tree's successor value;
     - gate PASS; lint clean.
   - Must not:
     - put LeetCode's notation in the library, or let the form know a problem, a catalog case or a
@@ -3726,16 +3729,59 @@ and precedes the audit, so the form it ships is the form the pass measured.
     - change an existing public type, contract, witness or engine overload, or an existing call site;
     - make the form mutable or give it settable slots: the dedicated representation's mutability
       stays P2.4's `BinaryTreeSlots` and `IMutableChildSlots`;
+    - build the form's slot view or its successor witnesses: those are W2's and read in the shape D16
+      settles; the test-only successor is a fixture, not a library witness;
+    - box a vertex, a children view or a universe, or claim a cost no benchmark measured;
+    - decide any part of D16.
+  - Proof: give the form a second root and its validation test must fail; point a slot at its own
+    node and validation must refuse; remove `IDenseVertices` from `BinaryTreeFormVertices` and the
+    dense-guard overload must stop compiling; make `SlotTreeSuccessors` return only slot 0 and the
+    dedicated tree's agreement test must fail.
+
+- **P3.1-W2 The form's slot view and its three successor witnesses — SPECIFIED (2026-12-04; second
+  of P3.1's two passes; waits on D16 and runs after P3.1-W1).**
+  - Why: the form is comparable at the graph, DAG and tree tiers only once its slots value and the
+    three witnesses over it exist, each declaring exactly one tier so the compiler, not the caller,
+    chooses what each tier may skip; their absence test is the compacting bridge's, which for the
+    form's `int` vertex D16 must settle.
+  - Change:
+    - `BinaryTreeFormSlots<TValue>` beside the form: a readonly `IChildSlots<int>` over the form,
+      slot 0 the left child and slot 1 the right, an absent child null - positional identity kept,
+      which a compacted view loses - built in the shape D16 settles; under D16's recommendation the
+      contract gains a presence member and the view keeps this shape.
+    - `BinaryTreeFormSuccessors<TValue>`, `BinaryTreeFormDagSuccessors<TValue>` and
+      `BinaryTreeFormTreeSuccessors<TValue>` in the same folder: three readonly structs holding the
+      form and implementing, respectively, P2.2's `ISuccessors`, `IDagSuccessors` and
+      `ITreeSuccessors` over `int`, each returning P2.4's `ChildSlotsChildren<int,
+      BinaryTreeFormSlots<TValue>>` - the one compacting view, left before right - so they are the
+      same relation at three declared guarantees. Until D16 is settled this bridge does not read
+      correctly over an `int` vertex: `ChildSlotsChildren` decides absence with `is null`, which is
+      always false for `int`, so it would report two children for every node, a leaf included, and a
+      walk would follow a phantom index. The design compiles, so D16 is what keeps this pass from
+      being built against it.
+  - Territory: `DataStructures/Graph/Dags/Trees/` for the slot view and the three witnesses;
+    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/**` for the agreement tests and
+    fixtures; `ARCHITECTURE.md` §13.7's witness paragraph for the three successor values; this item.
+  - Done when:
+    - the slot view and the three witnesses exist in D16's settled shape, and every existing test
+      project builds and passes unchanged;
+    - a fixture form's four derivations answer the same tree: the same node count and value set, each
+      node's slots the same, and the three successor witnesses return the same children in the same
+      order as the dedicated tree's `BinaryTreeSlots` read through `SlotTreeSuccessors`;
+    - P2.5's tree suite passes over the form's tree successor value;
+    - gate PASS; lint clean.
+  - Must not:
+    - decide D16 or add a member D16 does not settle: the contract change is the owner's;
+    - change the form, its universe, the bridge or the adapter (W1's), or an existing public type,
+      contract, witness or engine overload;
     - declare a tier a witness's form does not keep - all three derived witnesses read a validated
       tree, but each declares only its own tier - or add a `class` constraint to a value-vertex path;
-    - box a vertex, a children view or a universe, or claim a cost no benchmark measured.
-  - Proof: give the form a second root and its validation test must fail; point a slot at its own
-    node and validation must refuse; make `BinaryTreeFormTreeSuccessors` return the slots right
-    before left and the agreement test must fail; remove `IDenseVertices` from
-    `BinaryTreeFormVertices` and the dense-guard overload must stop compiling; make
-    `SlotTreeSuccessors` return only slot 0 and the dedicated tree's agreement test must fail.
+    - box a vertex, a children view or a universe, or claim a cost no benchmark measured;
+    - change a solution, a benchmark's problem arms, the catalog or the harness.
+  - Proof: make `BinaryTreeFormTreeSuccessors` return the slots right before left and the agreement
+    test must fail.
 
-- **P3.2 The binary-tree tier and its laws — SPECIFIED (2026-12-03; runs after P3.1).**
+- **P3.2 The binary-tree tier and its laws — SPECIFIED (2026-12-03; runs after P3.1-W2).**
   - Why: the four derivations are comparable only once the binary-tree algorithms exist over their
     contracts, and the tier they add is slot order. §21.6 phase 3 compares them "under the graph, DAG,
     tree and binary-tree algorithms wherever compatible", and §21.5 requires contract suites that
@@ -3759,8 +3805,8 @@ and precedes the audit, so the form it ships is the form the pass measured.
       documents it (the binary tier has no guard). `InOrderReduceOrder<TValue>` stays unchanged for
       the dedicated class node it was written for. Its `TSlots` is P2.4's `IChildSlots` in the shape
       D16 settles: over the form's `int` vertex the absence test must be the contract's presence
-      member, not a null, so this order and P3.1's slots view are built to the same decision and the
-      suite below is configured over the settled shape.
+      member, not a null, so this order and P3.1-W2's slots view are built to the same decision and
+      the suite below is configured over the settled shape.
     - `Reduce.Binary` in `Algorithms/Reducing/`: the binary tier's entry points, `(TSlots slots,
       TVertex root)` and `(TSlots slots, IEnumerable<TVertex> roots)`, each with an order strategy
       and an algebra, in the full form and the natural convenience P2.2's entry points use.
@@ -3833,10 +3879,10 @@ and precedes the audit, so the form it ships is the form the pass measured.
       `BinaryTreeFormVertices`' dense guard, DAG tier `DagFold.Fold`, tree tier `TreeFold.Fold` and
       the `TreeMetrics` that run it, binary tier `Reduce.Binary` in-order - on a balanced and a
       skewed form at two sizes, every arm answering the same size, height and in-order sequence. The
-      dedicated tree P3.1 builds is the baseline of every cell it shares. The forms and the dedicated
-      tree are built in the setup, outside the timed region; each arm states its scope from what its
-      code calls (§21.5, P0.5) and names its workload's specification and realized fingerprint
-      (P0.6, P0.6-W3).
+      dedicated tree P3.1-W1 builds is the baseline of every cell it shares. The forms and the
+      dedicated tree are built in the setup, outside the timed region; each arm states its scope from
+      what its code calls (§21.5, P0.5) and names its workload's specification and realized
+      fingerprint (P0.6, P0.6-W3).
     - `BinaryTreeFoldFormBenchmarks` in the same folder: D10's five ways of running the height-and-
       size product fold on the dedicated tree - today's materialized projections, projected child
       views read without copying, incremental combination, a binary fold combining two child results
@@ -3999,9 +4045,9 @@ recommendation. The loop works on other items meanwhile.
   hand a walk a phantom index. P2.4-W1's recorded decision sends any change to this contract, or an
   added member, to the owner queue, and §21.9 records the heap array among the domains that share
   binary child slots. Three specified items name the impossible shape: P2.6-W1b's `HeapArraySlots`
-  and P3.1's `BinaryTreeFormSlots` with its three successor witnesses, which P3.2's in-order order
-  and suite read. Why: the design compiles, so nothing stops an implementer from building it, and
-  the defect would surface only as a phantom vertex in a walk, a later and harder place to see it;
+  and P3.1-W2's `BinaryTreeFormSlots` with its three successor witnesses, which P3.2's in-order
+  order and suite read. Why: the design compiles, so nothing stops an implementer from building it,
+  and the defect would surface only as a phantom vertex in a walk, a later and harder place to see it;
   this pass marks the three items as waiting on this decision and changes no code or contract.
   Options: (a)
   add `bool HasChildIn(int slot)` to `IChildSlots<TVertex>` — presence beside the null-returning
@@ -4018,7 +4064,7 @@ recommendation. The loop works on other items meanwhile.
   keeps one implementation until a structure whose slots can be cleared needs the second, which
   P2.4-W1's text already permits. Whichever option the owner chooses, the contract's own change and
   every existing witness's implementation of it is a separate pass the loop specifies once the
-  decision is recorded; P2.6-W1b, P3.1 and P3.2 then build in the settled shape.
+  decision is recorded; P2.6-W1b, P3.1-W2 and P3.2 then build in the settled shape.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
@@ -5101,6 +5147,21 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   that text, keeps w1's additions byte for byte, renumbers phase 2 to seventeen passes, and
   retargets P3.1's construction analogy at P2.6-W1a's `ParentArraySuccessors`, where the validation
   is specified. (w5)
+- 2026-12-04 — P2.6-W1b is marked BLOCKED ON OWNER (D16) and P3.1 is split into P3.1-W1 (the form,
+  its dense universe, the slots-to-tree bridge and the dedicated-tree adapter) and P3.1-W2 (the
+  form's slot view and its three successor witnesses, in the shape D16 settles). D16 is the owner's,
+  and leaving either item whole would gate the phase-2 audit and phase 3's first pass behind a
+  decision only the owner can make, contrary to "L12 continuous operation"'s rule that the loop works
+  on other items meanwhile; it follows the P2.6-W1 and P2.5-W3 precedent. W1b's specification is
+  unchanged — it still waits on D16 and runs after P2.6-W1a — and its heading now records that it
+  gates nothing, so P2.6-W2, P2.7 and the phase's measurement run without it. P3.1-W1 is green on its
+  own because its proofs use the dedicated tree's class vertices, where an absent child is null, and
+  its dense-guard walk uses a test-only successor fixture reading the form's `-1` slots; W2 keeps
+  every piece that reads `IChildSlots`' absence over the form's `int` vertex and runs after W1. The
+  phase-3 header, P3.2's "runs after" line and D16's owner-queue entry are updated to name W2 instead
+  of the whole item. No unclaimed ready item remained: P2.6-W1a is claimed by w4, P2.6-W1b waits on
+  D16, P2.6-W2 on W1a, P2.7 on P2.6, and phase 3 awaits the phase-2 audit, so the split is this
+  pass's unit of work. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
