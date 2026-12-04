@@ -3428,6 +3428,11 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   claim belongs to w5, and landing it again would list the item twice, which the driver refuses, so
   the pass recorded the resolution instead of re-implementing it. No unclaimed ready item remained:
   P1.8-W1 is claimed by w1, and P1.8-W2, P1.8-W3 and P1.7 await it. (w2)
+- 2026-12-03 — The P1.6 redo after a landing conflict is recorded as a duplicate, not reapplied:
+  w4's `602acf40` (based on `b6aec552`) and w5's landed `f0336635` implement the item independently,
+  and their code agrees file for file except `bf5a2e25`'s line-ending handling in `BlindListTests.cs`
+  and the ledger's later P1.8 split, both of which the stale-base copy would revert; P1.6 is DONE at
+  HEAD. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
