@@ -160,8 +160,13 @@ public sealed partial class BlindListTests
 
     private static string ContentOf(string relativePath) => File.ReadAllText(Path.Combine(TestRepository.Root(), relativePath));
 
+    // The repository's checkout rewrites a committed Markdown file's lines to CRLF (core.autocrlf),
+    // while the generator writes LF; a line taken from either is the entry without its terminator, so
+    // the exact comparison below does not depend on which side of that rewrite produced the file.
     private static IReadOnlyList<string> EntryLines(string content) =>
-        [.. content.Split('\n').Where(line => line.StartsWith("- ", StringComparison.Ordinal))];
+        [.. content.Replace("\r\n", "\n", StringComparison.Ordinal)
+            .Split('\n')
+            .Where(line => line.StartsWith("- ", StringComparison.Ordinal))];
 
     private static IReadOnlyList<(string Title, string Url)> LinksIn(string content) =>
         [.. EntryLines(content).Select(line =>
