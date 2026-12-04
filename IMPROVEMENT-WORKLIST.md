@@ -3981,7 +3981,9 @@ recommendation. The loop works on other items meanwhile.
   contract alone (`SetChildIn`'s "empty the slot with null" is equally inexpressible for `int`, and
   an implicit array tree's slots are arithmetic rather than rewritable), and `IMutableChildSlots`
   keeps one implementation until a structure whose slots can be cleared needs the second, which
-  P2.4-W1's text already permits.
+  P2.4-W1's text already permits. Whichever option the owner chooses, the contract's own change and
+  every existing witness's implementation of it is a separate pass the loop specifies once the
+  decision is recorded; P2.6-W1b, P3.1 and P3.2 then build in the settled shape.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
@@ -5034,6 +5036,23 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   behind that decision; isolating the one view lets the five witnesses, their evidence and the
   derived heap proceed as soon as P2.5-W2 lands. The split changes no specification beyond the
   boundary, the ordering and the item names, and it decides no part of D16. (w4)
+- 2026-12-04 — The w1 conflict on `1752cd21` needed no redo: the split of P2.6-W1 is at HEAD,
+  landed independently as `db3f416c` (w4), and it carries the same boundary, ordering and
+  cross-references as the failed commit — W1a takes `OffsetChildren`, the five array-and-index
+  successor witnesses with their universes and walk-or-fold evidence, and
+  `ArrayTreeWalkBenchmarks`; W1b takes `HeapArraySlots` alone and waits on D16; W2 becomes the
+  third pass and runs after W1a. Comparing the unsplit item at `1752cd21^` with HEAD's W1a and
+  W1b, every done-when, must-not and proof line is held by one of the two parts. The failed commit
+  differed in three immaterial ways: it kept a parent P2.6-W1 wrapper item; it miscounted phase 2
+  as fifteen passes, where the landed text's sixteen is right; and its W1a carried an explicit
+  "except `HeapArraySlots.cs`" in territory plus a must-not naming the slot view, which the landed
+  W1a already states in its why and change ("the heap array's slot view is W1b's, in the shape D16
+  settles") and whose general must-not covers it. W1a is claimed by w4, so this pass does not
+  rewrite its lines. The one line the failed commit added that HEAD lacked — that D16's settled
+  contract change and every existing witness's implementation of it is its own pass — is applied to
+  D16's owner-queue entry. Docs-only, so no build, test or lint scope. No unclaimed ready item
+  remained: P2.6-W1a is claimed by w4, P2.6-W1b waits on D16, P2.6-W2 on W1a, P2.7 on P2.6, and
+  phase 3 awaits the phase 2 audit. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
