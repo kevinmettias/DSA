@@ -4309,6 +4309,24 @@ fixed workload.
       `HammingMutationSearch` 2,000, `ValueMap` and `ReferenceSearch` and inconclusive on
       `HammingMutationSearch` 200 and `ValueSearch`; no candidate moves. Logs:
       `F:/build/loop/scratch/w4/M2a-3/pass1/` and `.../pass2/`.
+    - **Record — M1a-2 `SkewedFoldTierBenchmarks` (2026-12-04, the owner's session).** Environment:
+      .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11 (10.0.26300.10075);
+      BenchmarkDotNet 0.14.0. Two A/B passes, phase base `514c86d5` (`F:/build/loop/scratch/phase2-base`)
+      against `59a2216e`, and one A/A of the base, all with `-lock F:/build/bdn-ab.lock`; the
+      machine ran no gate or other benchmark meanwhile. The class's baseline arm is `TreeTier`, the
+      tree fold, which phase 2 also retargeted, so bdn-ab's ratios mix two changes: the baseline
+      itself moved +27% (pass 1) and +60% (pass 2) between sides, flagged noisy. By ratio, against
+      the A/A, `DagTier` 1000 reads -19% / -32% and `DagTier` 3000 -11% / -22% (conclusive in both
+      passes), `GraphTier` 3000 -9% / -31% (conclusive in both), and `GraphTier` 1000 -6% / -30%
+      (inconclusive, then conclusive). In absolute time no arm fell in both passes: `DagTier` 1000
+      31,208 -> 31,939 ns / 30,760 -> 33,651 ns, `DagTier` 3000 125,320 -> 131,603 ns / 133,670 ->
+      133,716 ns, `GraphTier` 1000 52,362 -> 62,691 ns / 48,906 -> 54,822 ns, `GraphTier` 3000
+      186,369 -> 199,859 ns / 204,968 -> 180,163 ns. The ratio gains are the baseline's slowdown, not
+      the arms' speed, so every row is **kept**: none is evidence that a retargeted tier got faster.
+      Flagged for M1a-3 and M1a-4, which time the tree tier directly: `TreeTier` 3000 read 19,395 ->
+      22,885 ns in pass 1 (+18%), a possible cost of the tree fold's retarget that this class cannot
+      judge, because its own baseline is that arm. Logs: `F:/build/p27m/M1a-2r/pass1/`, `.../pass2/`
+      and `.../aa/`.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
