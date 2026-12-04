@@ -4487,6 +4487,9 @@ recommendation. The loop works on other items meanwhile.
   Recommendation: (a), then P2.5-W3's validation lands unchanged.
 - **D35 — how does a child-slot view over a dense value vertex state an empty slot, and may
   `IChildSlots` change?** What: P2.4's `IChildSlots<TVertex>` (`where TVertex : notnull`) promises a
+  `IChildSlots` change?** (Renumbered from D16 on 2026-12-04: the deferred list's workload block
+  already holds D16 for Concatenated Words, so the later item takes the next free number.) What:
+  P2.4's `IChildSlots<TVertex>` (`where TVertex : notnull`) promises a
   missing child as null, and `ChildSlotsChildren` decides absence with `is null`. For `TVertex =
   int` — the identity §21.9 gives an index under a topology that carries its storage — `TVertex?`
   is `int` and `is null` is always false, so no slot view over a dense vertex can state an empty
@@ -5522,6 +5525,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   P2.7 on P2.6, and phase 3 awaits the phase 2 audit. (w1)
 - 2026-12-04 — The dense-value slot gap is recorded as D16, renumbered D35 by the correction recorded
   at the end of this list, and the three items that name the shape
+- 2026-12-04 — The dense-value slot gap is recorded as D35 and the three items that name the shape
   wait on it: `IChildSlots<TVertex>` promises a missing child as null and `ChildSlotsChildren`
   decides absence with `is null`, while for `TVertex = int` — the identity §21.9 gives a dense
   vertex — `TVertex?` is `int` and `is null` is always false, so the bridge would read two children
@@ -5593,12 +5597,15 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   contrary to "L12 continuous operation"'s rule that the loop continues with other work while the
   owner decides. P2.5-W3 gates nothing and its owner queue entry is unchanged. The first attempt
   (`3add06e5`, on `db3f416c`) did not land because HEAD had moved to `76305363` (w1's D16, now D35,
+  (`3add06e5`, on `db3f416c`) did not land because HEAD had moved to `76305363` (w1's D35
   owner-queue sentence and its conflict-resolution entry); this redo applies the same split over
   that text, keeps w1's additions byte for byte, renumbers phase 2 to seventeen passes, and
   retargets P3.1's construction analogy at P2.6-W1a's `ParentArraySuccessors`, where the validation
   is specified. (w5)
 - 2026-12-04 — P2.6-W1b is marked BLOCKED ON OWNER (D16, now D35) and P3.1 is split into P3.1-W1
   (the form, its dense universe, the slots-to-tree bridge and the dedicated-tree adapter) and P3.1-W2 (the
+- 2026-12-04 — P2.6-W1b is marked BLOCKED ON OWNER (D35) and P3.1 is split into P3.1-W1 (the form,
+  its dense universe, the slots-to-tree bridge and the dedicated-tree adapter) and P3.1-W2 (the
   form's slot view and its three successor witnesses, in the shape D35 settles). D35 is the owner's,
   and leaving either item whole would gate the phase-2 audit and phase 3's first pass behind a
   decision only the owner can make, contrary to "L12 continuous operation"'s rule that the loop works
@@ -6193,6 +6200,17 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   claimed (P2.7-W1e by w4) or waits on it (P2.7-W2 and the phase measurement on W1e, P2.5-W3 and
   P2.6-W1b on the owner, phase 3 on the phase-2 audit), and two audits presented as one is a record
   the phase-3 reconciliation reads. (w2)
+- 2026-12-04 — The dense-value child-slot decision is renumbered D16 to D35, and every reference
+  follows it: the deferred list's workload block has held D16 for Concatenated Words since the
+  phase-0 audit (`8dea9d3d`, 2026-12-03), so the later owner-queue item took an occupied number and
+  P2.6-W1b's "waits on D16" read as a wait on a benchmark workload. D35 is the next number after
+  the block's last (D34, the state-space walk); the workload labels, `WorkloadFingerprintTests` and
+  the classes' D numbers are untouched. This is the pass's unit because every implementable item is
+  claimed (P2.7-W1e by w4) or blocked on the owner (P2.5-W3, P2.6-W1b) or waits (P2.7-W2 on the
+  phase measurement; phase 3 on the phase-2 audit), and the phase-2 audit reads these items.
+  Checked: `grep -n D16` leaves only workload-block references and this entry's own note;
+  `grep -n D35` names exactly the child-slot item and its references; docs-only, so no build, test
+  or lint scope applies. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
