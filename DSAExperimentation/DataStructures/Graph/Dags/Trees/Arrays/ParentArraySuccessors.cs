@@ -8,8 +8,8 @@ namespace DSAExperimentation.DataStructures.Graph.Dags.Trees.Arrays;
 // children in. The unique-ancestry promise is kept by construction: the array is validated here,
 // with exactly the rule P2.5's row states (one root, in-range entries, every id reaching the root),
 // so a cyclic, second-root or unreachable array cannot become a vertex of a tree-tier walk. The
-// structure itself is not checked: ParentArrayTree.Build's own validation is blocked on the owner
-// queue, and this witness must not presume it.
+// structure itself is not checked here: ParentArrayTree.Build validates the same rule since P2.5-W3,
+// but this witness checks its own array and does not presume Build's.
 //
 // The two tables are built once and never written again, so a copy shares an answer nobody changes;
 // that is why check-value-sharing's finding here is waived in suppressions.json rather than repaired

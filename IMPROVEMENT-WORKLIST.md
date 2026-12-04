@@ -3093,16 +3093,16 @@ and together precede the audit, so the arm each ships is the arm its part measur
   after P2.4-W2 and P2.4-W3).** The item held three passes: the two contract suites, the existing
   witnesses' per-witness rows and the negative fixtures (W1, DONE as `41e3c4b5`), the two solution
   witnesses rebuilt as construction-guaranteed values (W2, DONE as `cdfbafea`), and
-  `ParentArrayTree.Build`'s root-array validation (W3, BLOCKED ON OWNER). W1 ran after P2.4-W2 and
-  P2.4-W3; W2 ran after W1, whose DAG suite it configured its witnesses in; W3 waits on the owner
-  and gates nothing, so it is the item's only open part: the parent closes with W3 named, and W3
-  stays in the order as its own item. Its why is unchanged:
+  `ParentArrayTree.Build`'s root-array validation (W3, DONE as `7eb6e2e1` after the owner's
+  2026-12-04 ruling). W1 ran after P2.4-W2 and P2.4-W3; W2 ran after W1, whose DAG suite it
+  configured its witnesses in; W3 ran after W2 and gates nothing. Its why is unchanged:
   - Why: P2.2's `ITreeSuccessors` restates `ITreeTopology`'s promise (unique ancestry: no node is
     reachable along two different paths) and `IDagSuccessors` restates `IDagTopology`'s
     (acyclicity), but nothing keeps either promise where a node's links are mutable. `BinaryTreeNode`
     has public `Left`/`Right` setters, so a caller can share a node or close a cycle while
     `BinaryTreeTopology` declares `ITreeTopology`. `RootedTreeNode.Children` is a mutable `List`, and
-    `ParentArrayTree.Build` accepts a cyclic or multi-root parent array without checking.
+    `ParentArrayTree.Build` accepted a cyclic or multi-root parent array without checking until
+    P2.5-W3 added the check (`7eb6e2e1`).
     `RestrictedPathChildTopology` and `WaysChildTopology` decide every edge by reading a node's
     mutable `Dist` at call time, so the acyclicity a fold relies on is a property of a field the walk
     does not own. D15 records the first two; §21.5 requires a law to be checked rather than assumed
@@ -3112,19 +3112,21 @@ and together precede the audit, so the arm each ships is the arm its part measur
   P2.5's passes; runs after P2.4-W2 and P2.4-W3; split 2026-12-04, its array-validation half moving
   to P2.5-W3 when that could not land without the owner).** **Landed** as `41e3c4b5`: the two suites,
   every library witness's configuration, the negative fixtures and ARCHITECTURE §13.7's per-witness
-  paragraph. `ParentArrayTree.Build`'s validation is P2.5-W3's and is BLOCKED ON OWNER, so this
-  item's row for `RootedTreeTopology` states the caller precondition the landed §13.7 paragraph
-  records, not a construction rule.
+  paragraph. `ParentArrayTree.Build`'s validation was P2.5-W3's, which landed as `7eb6e2e1` and
+  changed this item's `RootedTreeTopology` row from the caller precondition to the construction
+  rule.
   - Why: the two tier contracts state their promises but nothing checks one over a whole topology:
     the tier is a declared marker whose witnesses agree by inspection, and §21.5 requires a law to
-    be checked rather than assumed from agreement. One witness rests on a construction path no test
-    holds: `RootedTreeTopology` rests on `ParentArrayTree.Build`, which links a cyclic or multi-root
-    array without checking, so its unique-ancestry promise is an assumption about its input rather
-    than a rule of construction. Another rests on no construction path at all: `BinaryTreeTopology`'s
+    be checked rather than assumed from agreement. One witness rested on a construction path no test
+    held: `RootedTreeTopology` rested on `ParentArrayTree.Build`, which then linked a cyclic or
+    multi-root array without checking, so its unique-ancestry promise was an assumption about its
+    input rather than a rule of construction; P2.5-W3 made construction the guarantee (`7eb6e2e1`).
+    Another rests on no construction path at all: `BinaryTreeTopology`'s
     node is public and settable, so its promise is a documented caller precondition that only a suite
     can hold the library's own builder to. This pass states the laws and holds every library witness
     to them, so the tier means something before W2 freezes the two solution witnesses on it; making
-    the root array checked is P2.5-W3's, which two cyclic catalog dataset cases block on the owner.
+    the root array checked was P2.5-W3's, which the owner's 2026-12-04 ruling resolved by keeping the
+    two cyclic catalog cases and giving them promises (`7eb6e2e1`).
   - Change:
     - Two contract suites in `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/`:
       `TreeSuccessorsContractTests` and `DagSuccessorsContractTests`, each an abstract generic suite
@@ -3148,10 +3150,10 @@ and together precede the audit, so the arm each ships is the arm its part measur
       `TrieTopology` and `TrieNodeTopology` are kept by construction: a node is made only by its
       store's `GetOrAddChildFor` (the library's trie nodes' constructors are internal) and is
       attached under exactly the node the store walked from, which a test inserting keys confirms by
-      counting each node's incoming edge as one. `RootedTreeTopology`'s row states the caller
-      precondition the builder leaves, because the validation that would make construction the
-      guarantee is P2.5-W3's and is blocked on the owner; the residual that `RootedTreeNode.Children`
-      stays freely mutable is named in the row either way. `BinaryTreeTopology` has no construction
+      counting each node's incoming edge as one. `RootedTreeTopology`'s row stated the caller
+      precondition the builder left when this pass landed; P2.5-W3 (`7eb6e2e1`) changed it to the
+      construction rule, and the residual that `RootedTreeNode.Children` stays freely mutable is
+      named in the row either way. `BinaryTreeTopology` has no construction
       path at all: `BinaryTreeNode` is public and settable, so its row states the documented caller
       precondition, the suite holds the library's own builder (`BinarySearchTree`) and the tree
       fixtures to it, and the row says the guarantee for a caller-built tree is the caller's.
@@ -5000,6 +5002,30 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-04 — P2.5-W3's landing (`7eb6e2e1`) is propagated to the records that still called it
+  blocked or unsettled. Five present-tense statements said `ParentArrayTree.Build`'s validation was
+  blocked on the owner: P2.5's parent heading and body (W3 "BLOCKED ON OWNER", "W3 waits on the
+  owner"), P2.5-W1's landed note ("is P2.5-W3's and is BLOCKED ON OWNER, so ... states the caller
+  precondition ... not a construction rule"), W1's Why ("One witness rests on a construction path
+  no test holds ... links a cyclic or multi-root array without checking"), W1's Change bullet ("the
+  validation that would make construction the guarantee is P2.5-W3's and is blocked on the owner"),
+  and ARCHITECTURE §13.7's `ParentArraySuccessors` row ("still blocked ... the witness does not
+  presume it"); the witness's own comment in `ParentArraySuccessors.cs` carried the same claim.
+  Each now records the landing: `Build` validates one root, in-range ids and root reachability and
+  throws `ArgumentException` (`ParentArrayTree.cs:33-121`), `ParentArrayTreeTests` holds the four
+  rejections (`Build_TwoRoots_Throws`, `Build_NoRoot_Throws`,
+  `Build_AParentIdOutsideTheArray_Throws`, `Build_ACycle_Throws`), and §13.7's `RootedTreeTopology`
+  row already states the construction rule. The witness still validates its own array rather than
+  presuming `Build`'s, which is why its row and comment keep that half. This is the pass's unit
+  because every implementable item is claimed or waits: the phase measurement cannot start while
+  `F:/build/bdn-ab.lock` is present and M1a/M1b wait on the before-checkout queue entry, P2.7-W2a to
+  W2d wait on its parts, P2.6-W1b is claimed by w5, P2.8 by w3, the two other records claims by w4
+  and w2, and phase 3 on the phase-2 audit. It claims `records-p2.5-w3-stale`. Checked: `git show
+  7eb6e2e1`, `grep -n "P2.5-W3"` (the remaining "on the owner" lines are historical loop-decision
+  entries, which record what was true then), `grep -rn "blocked on the owner"` over the source
+  (clean after this pass), and the four tests above. Docs and one code comment changed, so the build
+  plus `ParentArrayTreeTests` cover it; no timed code. (w1)
 
 - 2026-12-04 — D35 is answered with option (a), `HasChildIn` beside `ChildIn`: the owner delegated
   the choice to the one that best serves composability, modularity and generality, and (a) keeps one

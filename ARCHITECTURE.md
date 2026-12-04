@@ -1179,8 +1179,8 @@ one of these mechanisms:
 - `ParentArraySuccessors` is kept by construction: it validates the array before reading it — one
   root, every other entry an id in range, every node reaching the root — and throws
   `ArgumentException` on a cycle, a second root or an unreachable node, so a malformed array cannot
-  become a tree-tier vertex. `ParentArrayTree.Build`'s own validation is still blocked (bullet
-  above); the witness does not presume it.
+  become a tree-tier vertex. `ParentArrayTree.Build` validates the same rule since P2.5-W3
+  (`7eb6e2e1`); the witness checks its own array and does not presume `Build`'s.
 - `SegmentTreeSuccessors` is kept by construction: its layout is the split recursion
   `SegmentTreeBuild` and the tree's own recursions walk, so only the indices that recursion visits
   are vertices, each reached once from node 0.
