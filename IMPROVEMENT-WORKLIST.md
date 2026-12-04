@@ -2497,7 +2497,6 @@ Phase 1 closes; phase 2 opens (§21.6), its items already specified.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
-The phase's passes, in this order, redesign the graph contracts additively (§21.6 phase 2
 Twenty-five passes, in this order, the graph contracts redesigned additively (§21.6 phase 2
 and the Graphs row of "L12 recorded objectives"): value vertices and context-bearing topologies,
 separate capabilities, explicit invariant assurance, the array-and-index witnesses and consumers
@@ -7029,6 +7028,26 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   against the ledger's item rows (every listed id matches `P<n>.<n>` or `P<n>.<n>-W<n>[a-z]`;
   `P2.7-M` is the only item id that does not), and `git diff` showing only this ledger file;
   docs-only, so no build, test or lint scope applies. (w1)
+- 2026-12-04 — The phase-2 preamble's splice is repaired: its two opening lines, f9d74258's "The
+  phase's passes, in this order, redesign ..." and 683328f1's "Twenty-five passes, in this order,
+  ...", collapse to the latter, so the paragraph opens once and the count stands. Both commits
+  landed 79 s apart from concurrent passes reading different bases: f9d74258 removed the count
+  because "any fixed number would be falsified again by the next split", and 683328f1 — which did
+  not see it — added a count it derived as twenty-five. The count is what this repair keeps,
+  because it is the later decision, a count is the sibling preambles' form (phase 1's "Twelve
+  items", phase 3's "Three items"), and it is verified at HEAD: the section holds 32 `^- **P2.`
+  item rows, seven of them grouping rows (P2.2, P2.4, P2.5, P2.6, P2.7-W1, P2.7-W1c and P2.7-W2),
+  leaving 25 leaf passes, P2.7-M's measurement row included. f9d74258's "without a hard count" is
+  superseded by this later decision, not reversed: its count-free sentence was itself the residue
+  the splice left. The rest of f9d74258's change — P2.7-M's four parts and sub-passes beside W2's
+  four, and the measurement's sub-passes measuring the pending classes — is untouched, as is every
+  item boundary, status, class set, part, verdict and pending entry. This is the pass's unit
+  because every implementable item is claimed or blocked: the phase measurement by w1, P2.7-W2 on
+  it, P2.5-W3 and P2.6-W1b on the owner, and phase 3 on the phase-2 audit. It claims
+  `records-phase-2-preamble-splice`. Checked: the 32 item rows and 7 grouping rows counted from the
+  section's `^- **P2.` headings (the owner-queue bold line is outside the section), the two
+  conflicting decisions read at HEAD, and `git diff` showing only the removed residue line plus
+  this entry; docs-only, so no build, test or lint scope applies. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
