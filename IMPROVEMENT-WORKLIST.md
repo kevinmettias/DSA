@@ -4039,16 +4039,14 @@ and together precede the audit, so the arm each ships is the arm its part measur
   attempt was ended mid-class after 26 minutes (its `RetrogradeAnalysisBenchmarks` before-side log
   stops without a summary table), and its twelve finished logs put a class side at 80-152 s, so
   M2a's eleven classes are about 40 minutes per `-aa` pass. M2a and M2b therefore run two classes
-  to a sub-pass (one for M2a-6), each sub-pass its own two `-aa` passes over its own classes.
+  to a sub-pass (one for M2a-6), each sub-pass its own two `-aa` passes over its own classes. A
+  retarget sub-pass runs three passes — two A/B and the A/A — so at 2 m 16 s a class-run one class
+  costs about 13 m 36 s and two would be about 27 minutes plus builds: M1a and M1b therefore run
+  one class to a sub-pass; an added-arm sub-pass costs about 18 minutes.
   M2a-1's first attempt on 2026-12-04 could not start: the ended attempt's `F:/build/bdn-ab.lock`
   directory was still there, `bdn-ab` exits 3 on it, and a worker session's permission layer refuses
   `rmdir` on `F:/build`; the owner-queue entry on that stale lock carries the diagnosis and the
   options, and no measurement is recorded for the attempt.
-  M2a's eleven classes are about 40 minutes per `-aa` pass. A retarget sub-pass runs three passes —
-  two A/B and the A/A — so at 2 m 16 s a class-run one class costs about 13 m 36 s and two would be
-  about 27 minutes plus builds: M1a and M1b therefore run one class to a sub-pass. An added-arm
-  sub-pass runs two passes, about 18 minutes over two classes, so M2a and M2b run two (one for
-  M2a-6). Each sub-pass is its own two passes, plus the A/A in M1a and M1b, over its own classes.
   - Why: the rows these passes produce are the only authority under §21.5 for which consumer
     P2.7-W2 moves and which it keeps, and a measurement that cannot pair an arm measures nothing.
     The 16 retarget classes are the engine, tier, P2.5 and P2.4 entry points whose bodies the phase
@@ -6953,6 +6951,24 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   sub-passes with every name unchanged and each named once, the 21 added-arm classes keep their
   6 + 5 sub-passes, so all 37 still belong to exactly one part and one sub-pass; docs-only, so the
   ledger is the only changed file and no build, test or lint scope applies. (w3)
+- 2026-12-04 — P2.7-M's split rationale is folded into the paragraph that already states the split,
+  removing the duplicated sentences `63b853eb` added. That commit put "M2a's eleven classes are
+  about 40 minutes per `-aa` pass" directly after the sentence that already concluded the same, and
+  closed with "Each sub-pass is its own two passes, plus the A/A in M1a and M1b, over its own
+  classes", which repeated "each sub-pass its own two `-aa` passes over its own classes" and the
+  M1a bullet's own A/A. The two facts the added paragraph carried that the item did not state — a
+  retarget sub-pass's three passes costing 13 m 36 s for one class and 27 minutes for two plus
+  builds, and an added-arm sub-pass's 18 minutes over two classes — are kept, merged into the
+  paragraph before the failed M2a-1 attempt they explain. No part, class, sub-pass, attribution or
+  pending-list entry changes: the item still splits 9/7/11/10. This is the pass's unit because every
+  implementable item is claimed or waits: the phase measurement is claimed (`measure-phase-2`) and
+  cannot start while `F:/build/bdn-ab.lock` is present, which this session cannot clear (the
+  owner-queue entry records it), P2.7-W2 waits on it, P2.5-W3 and P2.6-W1b wait on the owner, and
+  phase 3 waits on the phase-2 audit. It claims `records-p2.7-m-split-arithmetic`. Checked:
+  `git diff` shows only the duplicated sentences removed and the two retained facts moved into the
+  earlier paragraph, and the paragraph reads once through; no class name, part boundary or
+  pending-list entry changes. Docs-only, so the ledger is the only changed file and no build, test
+  or lint scope applies. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
