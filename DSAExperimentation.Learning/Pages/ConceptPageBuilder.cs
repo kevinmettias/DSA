@@ -1,0 +1,129 @@
+using DSAExperimentation.Learning.Index;
+using DSAExperimentation.Learning.Model;
+
+namespace DSAExperimentation.Learning.Pages;
+
+// Gathers everything a concept page states from the code and the derived index (ARCHITECTURE 21.4):
+// the authored prose from the concept's Markdown, the related concepts the curated relationships
+// state, the specialization records declared on or at the concept, the implementations those records
+// name (with how many enrolled strategies the index shows reaching each), the experiments the
+// records' evidence classes declare (with the date the baseline table holds, or none), and the
+// problems that apply the concept grouped by the variation they take. Nothing is listed by hand.
+internal static class ConceptPageBuilder
+{
+    internal static ConceptPage Build(
+        Type conceptType,
+        string conceptsDirectory,
+        IReadOnlyList<IndexRow> index,
+        BaselineMeasurements measurements)
+    {
+        var documentPath = ConceptDocuments.PathOf(conceptType, conceptsDirectory);
+        var document = File.ReadAllText(documentPath);
+        var specializations = SpecializationsOf(conceptType, conceptsDirectory);
+
+        return new ConceptPage
+        {
+            Title = ConceptSet.InstanceOf(conceptType).Title,
+            AuthoredSections = ConceptSections.BodiesOf(document),
+            Related = RelatedOf(conceptType),
+            Specializations = specializations,
+            Implementations = ImplementationsOf(conceptType, specializations, index),
+            Experiments = ExperimentsOf(specializations, index, measurements),
+            Applications = ConceptApplications.Of(conceptType),
+        };
+    }
+
+    private static IReadOnlyList<SpecializationView> SpecializationsOf(Type conceptType, string conceptsDirectory) =>
+        [.. ConceptSet.TypesIn(typeof(Concept).Assembly)
+            .SelectMany(ConceptSet.SpecializationRecordsOf)
+            .Where(record => record.From.Type == conceptType || record.To.Type == conceptType)
+            .Select(record => ViewOf(record, conceptsDirectory))
+            .OrderBy(view => view.Heading, StringComparer.Ordinal)];
+
+    private static SpecializationView ViewOf(SpecializationRecord record, string conceptsDirectory)
+    {
+        var heading = ConceptDocuments.SpecializationHeading(
+            ConceptSet.InstanceOf(record.From.Type),
+            ConceptSet.InstanceOf(record.To.Type));
+        var toDocumentPath = ConceptDocuments.PathOf(record.To.Type, conceptsDirectory);
+        var toDocument = File.ReadAllText(toDocumentPath);
+
+        return new SpecializationView(record, heading, ConceptSections.BodyUnder(toDocument, heading));
+    }
+
+    private static IReadOnlyList<RelatedConcept> RelatedOf(Type conceptType) =>
+        [.. CuratedRelationships.All
+            .Where(relationship => relationship.From.Kind == RelationshipEndKind.Concept
+                && relationship.To.Kind == RelationshipEndKind.Concept
+                && (relationship.From.Type == conceptType || relationship.To.Type == conceptType))
+            .Select(relationship => new RelatedConcept(
+                $"{TitleOf(relationship.From.Type)} {RelationshipKindText.Of(relationship.Kind)} {TitleOf(relationship.To.Type)}",
+                relationship.Kind,
+                relationship.Evidence,
+                relationship.Source))
+            .OrderBy(related => related.Kind)
+            .ThenBy(related => related.Evidence)
+            .ThenBy(related => related.Statement, StringComparer.Ordinal)];
+
+    private static string TitleOf(Type conceptType) => ConceptSet.InstanceOf(conceptType).Title;
+
+    private static IReadOnlyList<(string Identity, int ReachingStrategies)> ImplementationsOf(
+        Type conceptType,
+        IReadOnlyList<SpecializationView> specializations,
+        IReadOnlyList<IndexRow> index)
+    {
+        var identities = new SortedSet<string>(StringComparer.Ordinal);
+
+        foreach (var view in specializations)
+        {
+            var ofThisConcept = view.Record.From.Type == conceptType
+                ? view.Record.FromImplementations
+                : view.Record.ToImplementations;
+
+            foreach (var implementation in ofThisConcept)
+            {
+                identities.Add(implementation.Identity);
+            }
+        }
+
+        return
+        [
+            .. identities.Select(identity => (Identity: identity, ReachingStrategies: index.Count(
+                row => row.Kind == RelationshipKind.Uses && row.To == identity))),
+        ];
+    }
+
+    private static IReadOnlyList<(string Arm, string Baseline, DateOnly? Measured)> ExperimentsOf(
+        IReadOnlyList<SpecializationView> specializations,
+        IReadOnlyList<IndexRow> index,
+        BaselineMeasurements measurements)
+    {
+        var evidence = specializations.Select(view => view.Record.Evidence.FullName).ToHashSet(StringComparer.Ordinal);
+
+        if (evidence.Count == 0)
+        {
+            return [];
+        }
+
+        return
+        [
+            .. index
+                .Where(row => row.Kind == RelationshipKind.BenchmarkedAgainst
+                    && row.Evidence == EvidenceClass.Declared
+                    && evidence.Contains(ClassOf(row.From)))
+                .Select(row => (Arm: row.From, Baseline: row.To, Measured: MeasuredOf(row, measurements)))
+                .Distinct()
+                .OrderBy(experiment => experiment.Arm, StringComparer.Ordinal)
+                .ThenBy(experiment => experiment.Baseline, StringComparer.Ordinal),
+        ];
+    }
+
+    // A benchmark arm's identity is its class's full name and its method, joined by a dot; the
+    // containing class is what a specialization record's evidence names.
+    private static string ClassOf(string armIdentity) => armIdentity[..armIdentity.LastIndexOf('.')];
+
+    private static DateOnly? MeasuredOf(IndexRow row, BaselineMeasurements measurements) =>
+        measurements.ArmIdentities.Contains(row.From) && measurements.ArmIdentities.Contains(row.To)
+            ? measurements.Captured
+            : null;
+}

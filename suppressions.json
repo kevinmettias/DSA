@@ -2,6 +2,34 @@
   "schema": 1,
   "waivers": [
     {
+      "check": "check-literals",
+      "path": "DSAExperimentation.Learning/Pages/**",
+      "reason": "The flagged literals the page writer emits are the page's own Markdown - headings, list and bold markers, the 'not written yet' placeholder, 'none', 'no measured row' and the em dash. Each is a piece of the page's fixed shape rather than a value anything computes with, so naming each would restate the text and make the writer harder to read against the page it must produce. The strings are the output, not magic inputs.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-literals",
+      "path": "DSAExperimentation.Learning/Model/ConceptSections.cs",
+      "reason": "The two flagged literals split a concept's Markdown into lines: `\\r\\n` normalises a Windows line ending before the split, and `\\n` is the split and join separator. They are the line-ending convention itself rather than a value, and a named constant would restate the separator instead of explaining it.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-tree-legibility",
+      "path": "DSAExperimentation.Learning/Model/ConceptSection.cs",
+      "reason": "`ConceptSection` is one authored section - its title and its prose; `ConceptSections` is the twelve titles in order together with the parsing that reads each from a document. The singular record and the plural set state exactly how the two differ, and renaming either would hide the relationship between one section and the collection of them.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-tree-legibility",
+      "path": "DSAExperimentation.Learning/Pages/ConceptPage.cs",
+      "reason": "`ConceptPage` is the data one page states, gathered before it is written; `ConceptPages` is the command output that builds every page and the families README and writes them. The noun and its collection state how they differ, and a Content or Model suffix would still share the stem the check objects to.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
       "check": "check-single-letter-name",
       "path": "DSAExperimentation/Domain/Mathematics/Polyominoes/Tetrominoes.cs",
       "reason": "Each preset is named by the letter it is the shape of, which is its name, not an abbreviation: Golomb named the pentominoes F, I, L, N, P, T, U, V, W, X, Y and Z and the free tetrominoes I, O, T, S and L (Polyominoes, 1965), and the Tetris Guideline names its seven pieces I, O, T, S, Z, J and L. A reader of Pentominoes.X or Tetrominoes.T reads the piece's own name, as ChessPiece.Rook reads the rook's; spelling it out (LetterX, XPentomino) would rename the piece to something no source calls it. The letters are properties of a static class, so they are always read qualified by the set they belong to.",

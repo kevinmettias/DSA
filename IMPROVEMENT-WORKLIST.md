@@ -1638,7 +1638,7 @@ the graph, DAG and tree folds, and grow family by family afterwards.
     gate reported a conflict; the code is the same tree. No timed code changed, so nothing joins
     phase 1's measurement list.
 
-- **P1.5-W1 The page generator — SPECIFIED (2026-12-03; runs after P1.4-W2).**
+- **P1.5-W1 The page generator — DONE (2026-12-03).**
   - Why: P1.1's model, P1.2's derived index, P1.3's curated relationships and strategy roles and
     P1.4's specialization records are facts with no page to read them on, and §21.4 makes the
     generated concept page, its authored sections first and its generated ones after, the index's
@@ -1694,6 +1694,34 @@ the graph, DAG and tree folds, and grow family by family afterwards.
   - Proof: changing one slice strategy's roles must change its concept's page and fail the
     freshness test until `pages` is run; restore the roles byte for byte and run `pages` to
     restore the page.
+  - Outcome: `dotnet run --project DSAExperimentation.Learning -- pages` writes
+    `Generated/Concepts/<Name>.md` for the seven concepts `ConceptSet` discovers (AnswerSearch,
+    BinaryTreeFold, DagFold, GraphFold, LowerBoundSearch, MonotoneBoundarySearch, TreeFold) and
+    `Generated/README.md` listing the eleven families. `ConceptSections` declares the twelve
+    authored titles and the `##` marker once and reads each section's prose from the concept's
+    `.md` (`BodyUnder` also reads a specialization record's prose); `ConceptPageRenderer` writes a
+    `ConceptPage` that `ConceptPageBuilder` gathers, so a fixture in `Learning.Tests`
+    (`PageFixtureConcept`, two of the twelve sections present) proves the writer's rules: the
+    authored order with absent sections written "not written yet", a relationship of each evidence
+    class under its name with a Proposed one named Proposed, a specialization record under its
+    heading with its prose, an experiment with and without a measured row, and a problem whose
+    strategies carry roles, five verdict counts and required concepts where any.
+    `ConceptApplications` reads the problems from the curated reductions grouped by variation
+    (P1.6 reuses it); implementations are the library types the records name, each with the count of
+    enrolled strategies the derived index shows reaching it; experiments are the `benchmarked
+    against` rows whose class is a record's evidence, with `baseline.tsv`'s captured date or "no
+    measured row". 138 learning tests pass, including the freshness test that regenerates every page
+    and names the command. The proof held: changing Search Insert Position's
+    `SearchInsertByBinarySearchLowerBound` role from Composed to Interview failed
+    `GeneratedPages_MatchTheCode`; restoring the role byte for byte and rebuilding returned it to
+    green, and `pages` rewrote the committed pages unchanged. Lint: every C# phase over
+    `DSAExperimentation.Learning` and `DSAExperimentation.Learning.Tests` reports no live finding;
+    `check-test-coverage`, which needs source and tests in one tree, was run over the whole tree
+    with the two files its C# front end cannot read (`MultilevelListNotation.cs`,
+    `ParseLispExpressionPromise.cs`) set aside and restored byte-identically (sha256 unchanged), and
+    reports none on any file this item added or changed. `suppressions.json` gains two
+    `check-literals` globs (the page writer's Markdown and the section split's separators) and two
+    `check-tree-legibility` entries (a singular record against its plural set and writer). Gate PASS.
 
 - **P1.5-W2 The authored sections of the slice concepts — SPECIFIED (2026-12-03; runs after P1.5-W1).**
   - Why: §21.4 puts a page's authored sections first, and P1.5-W1 renders them as "not written
@@ -3206,6 +3234,35 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   concepts and an eight-subsections check over each real record's `to` document: the item's proof is
   stated over the real records, and the probe tests alone would leave the slices' own records
   unchecked. (w1)
+- 2026-12-03 — P1.5-W1 reads a concept's implementations from its specialization records (the `From`
+  side where the concept is the record's `From`, the `To` side where it is the `To`), each annotated
+  with the number of enrolled strategies the derived index shows reaching it. The derived index names
+  no concept, so the record is the one source joining a concept to a library type; the count is the
+  index's contribution, and a concept with no record renders no implementation rather than one
+  guessed from the strategies that apply it. (w1)
+- 2026-12-03 — P1.5-W1 attaches an experiment to a concept through its records' `Evidence` classes:
+  the derived index's `benchmarked against` rows whose benchmark class is one of those classes, each
+  stated measured with `baseline.tsv`'s captured date when both arms are in the table and "no measured
+  row" otherwise. Nothing else joins a benchmark to a concept, and the row's own class is the record's
+  declared evidence. (w1)
+- 2026-12-03 — P1.5-W1's problems are the curated reductions grouped by the variation each names; a
+  problem's LeetCode constraints come from the catalog, and its per-application complexity stays
+  P1.5-W2's authored Complexity section on the same page, so W1 adds no second complexity model. The
+  item's change names both, but P1.5-W2 explicitly owns "each application's cost under the problem's
+  constraints", and the catalog carries only the constraints. (w1)
+- 2026-12-03 — P1.5-W1 puts the heading parsing (the twelve titles, their `##` marker and `BodyUnder`,
+  which also reads a specialization record's prose) in `ConceptSections`, leaving `ConceptDocuments`
+  only the document path and pairing rules: the class-size check reported the prose reader as a second
+  responsibility of `ConceptDocuments` once it joined the pairing check. (w1)
+- 2026-12-03 — P1.5-W1 proves the writer over a fixture concept (`PageFixtureConcept`) whose `.md`
+  carries two of the twelve sections, so "not written yet" is proved without a slice concept lacking
+  prose, as the item asks, and the slice concepts keep their own documents untouched until P1.5-W2
+  writes the twelve sections. (w1)
+- 2026-12-03 — P1.5-W1 records two `check-tree-legibility` waivers rather than renaming the singular
+  records (`ConceptSection`, `ConceptPage`): each names one item, its plural names the set and the
+  writer that gathers them, and the pair is the relationship the names are meant to state. Two
+  `check-literals` globs cover the page writer's Markdown and the section split's line separators, each
+  of which means only itself. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

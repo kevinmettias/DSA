@@ -3,12 +3,15 @@ using System.Text;
 using DSAExperimentation.Learning;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Learning.Pages;
 
 // The learning program (ARCHITECTURE 21.4): the concept index's model, and the commands that write
-// the index and the study views. `index` writes the derived relationship file (P1.2); `pages` follows
-// in P1.5. An unknown command is refused rather than silently ignored.
+// the index and the study views. `index` writes the derived relationship file (P1.2); `pages` writes
+// a page for every concept and the families README (P1.5); the study views follow in P1.6. An
+// unknown command is refused rather than silently ignored.
 const int NoCommandExitCode = 2;
 const string IndexCommand = "index";
+const string PagesCommand = "pages";
 
 if (args is [IndexCommand])
 {
@@ -31,6 +34,22 @@ if (args is [IndexCommand])
     foreach (var group in rows.GroupBy(row => (row.Kind, row.Evidence)).OrderBy(group => group.Key.Kind).ThenBy(group => group.Key.Evidence))
     {
         Console.WriteLine($"  {group.Key.Kind} / {group.Key.Evidence}: {group.Count()}");
+    }
+
+    return 0;
+}
+
+if (args is [PagesCommand])
+{
+    var pages = ConceptPages.Render();
+
+    ConceptPages.Write(Repository.Root(), pages);
+
+    Console.WriteLine($"Wrote {pages.Count} concept pages to {LearningConstants.GeneratedFolder}.");
+
+    foreach (var page in pages)
+    {
+        Console.WriteLine($"  {page.RelativePath}");
     }
 
     return 0;

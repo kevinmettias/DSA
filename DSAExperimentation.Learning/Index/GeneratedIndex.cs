@@ -17,17 +17,13 @@ internal static class GeneratedIndex
 
     internal const string RefreshCommand = "dotnet run --project DSAExperimentation.Learning -- index";
 
-    private const string LearningProject = "DSAExperimentation.Learning";
-
-    private const string GeneratedFolder = "Generated";
-
     private const string IndexFileName = "relationships.tsv";
 
     private const string BenchmarksProject = "DSAExperimentation.Benchmarks";
 
     private const string BaselineFileName = "baseline.tsv";
 
-    private const string LineFeed = "\n";
+    private const string LineFeed = LearningConstants.LineFeed;
 
     private const string HeaderFirst =
         "# The derived relationship index (ARCHITECTURE 21.4): one sorted row per relationship, written";
@@ -43,7 +39,7 @@ internal static class GeneratedIndex
         "# A `uses` row whose `to` is (no library type) records a strategy whose IL reaches no library type.";
 
     internal static string PathIn(string repositoryRoot) =>
-        Path.Combine(repositoryRoot, LearningProject, GeneratedFolder, IndexFileName);
+        Path.Combine(repositoryRoot, LearningConstants.LearningFolder, LearningConstants.GeneratedFolder, IndexFileName);
 
     internal static string BaselinePathIn(string repositoryRoot) =>
         Path.Combine(repositoryRoot, BenchmarksProject, BaselineFileName);

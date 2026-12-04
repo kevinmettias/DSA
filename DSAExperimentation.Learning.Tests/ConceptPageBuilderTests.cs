@@ -1,0 +1,48 @@
+using DSAExperimentation.Learning.Concepts;
+using DSAExperimentation.Learning.Index;
+using DSAExperimentation.Learning.Pages;
+
+namespace DSAExperimentation.Learning.Tests;
+
+// The data a concept page is built from (ARCHITECTURE 21.4, P1.5-W1): the authored sections, the
+// specialization records declared on or at the concept, the implementations those records name, and
+// the problems the curated reductions group by variation. The index and measurements are passed in,
+// so the rules are read without walking the corpus a second time.
+public sealed partial class ConceptPageBuilderTests
+{
+    private static readonly Lazy<ConceptPage> Page = new(BuildMonotonePage);
+
+    [Fact]
+    public void Build_ReadsTheConceptsTitle() => Assert.Equal("Monotone boundary search", Page.Value.Title);
+
+    [Fact]
+    public void Build_CarriesOneAuthoredSectionPerTitle() => Assert.Equal(12, Page.Value.AuthoredSections.Count);
+
+    [Fact]
+    public void Build_CarriesTheRecordsDeclaredOnOrAtTheConcept() =>
+        Assert.Equal(
+            [
+                "Specialization: Monotone boundary search to Answer search over an integer range",
+                "Specialization: Monotone boundary search to Lower bound over a sorted array",
+            ],
+            Page.Value.Specializations.Select(specialization => specialization.Heading));
+
+    [Fact]
+    public void Build_NamesTheImplementationsTheRecordsName()
+    {
+        var identities = Page.Value.Implementations.Select(implementation => implementation.Identity).ToList();
+
+        Assert.Contains("DSAExperimentation.Algorithms.Searching.BinarySearch", identities);
+        Assert.Contains("DSAExperimentation.Algorithms.Searching.MonotonePredicateSearch", identities);
+    }
+
+    [Fact]
+    public void Build_CarriesTheProblemsGroupedByVariation() => Assert.Equal(4, Page.Value.Applications.Count);
+
+    private static ConceptPage BuildMonotonePage() =>
+        ConceptPageBuilder.Build(
+            typeof(MonotoneBoundarySearch),
+            Path.Combine(TestRepository.FolderOf("DSAExperimentation.Learning"), "Concepts"),
+            [],
+            BaselineMeasurements.Read(GeneratedIndex.BaselinePathIn(TestRepository.Root())));
+}
