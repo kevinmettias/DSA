@@ -4353,6 +4353,23 @@ fixed workload.
       selection should confirm it with an A/A on the absolute times, or a class whose baseline the
       phase did not change, before it moves or reverts anything. Logs:
       `F:/build/p27m/M1a-BalancedTreeFold/` and `F:/build/p27m/M1a-SkewedTreeFold/`.
+    - **Record — M2a-4 not measured (2026-12-04).** The pass that claimed `measure-phase-2`
+      attempted the sub-pass's first of its two `-aa` passes at 13:04 on 2026-12-04, at HEAD
+      `773b4f63`
+      — `bdn-ab run -before F:/build/loop/trees/w5 -aa -out
+      F:/build/loop/scratch/w5/M2a-4/pass1 -project DSAExperimentation.Benchmarks -filter
+      '*.{class}Benchmarks.*' -lock F:/build/bdn-ab.lock -build RetrogradeAnalysis
+      CountVisitedNodesInADirectedGraph` — and it exited 3 before `buildSides` ("another A/B run
+      holds F:/build/bdn-ab.lock"), so it built nothing and started no class and no row exists. The
+      lock had been clear when the 11:12 pass started and M2a-1 to M2a-3's runs removed their own,
+      but a later attempt at this same sub-pass, started at 12:20 (its build written 12:20:31, logs
+      `F:/build/loop/scratch/w4/M2a-4/pass1/`), was ended mid-class: `RetrogradeAnalysis`'s two
+      sides (12:22:17, 12:24:19) and `CountVisitedNodesInADirectedGraph-before` (12:27:10) carry
+      summary tables, while `CountVisitedNodesInADirectedGraph-after` (last written 12:30:06) does
+      not, and no worker's scratch holds a benchmark log newer than 12:30, so the run that left the
+      directory is not still writing. The sub-pass stays unmeasured with that reason until the lock
+      is removed; this pass made no second attempt because the item's and the shared rule's
+      `-lock F:/build/bdn-ab.lock` is the only lock a sub-pass may take.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
@@ -5920,6 +5937,18 @@ recommendation. The loop works on other items meanwhile.
   run rather than a start that exited 3, so "after any pass it ends" must cover a pass the harness
   kills, not only one that exits. The cost is one whole sub-pass re-runs, since a killed `-aa` run
   is no A/A and records no row.
+  P2.7-M resumed at M2a-1 once the lock was clear. **Resolved 2026-12-04:** the lock was clear when
+  the 11:12 pass started; that pass and the passes after it measured M2a-1 to M2a-3, whose runs
+  removed their own lock. **Reopened the same day:** an attempt at M2a-4 started at 12:20 was ended
+  mid-class at 12:30 and left the directory behind again (`CountVisitedNodesInADirectedGraph-after`
+  stops without a summary table; three of the four side-logs are complete under
+  `F:/build/loop/scratch/w4/M2a-4/pass1/`), and the pass that claimed `measure-phase-2` found it
+  present when it attempted M2a-4 at 13:04: its run exited 3 before building or starting a class,
+  and no worker's scratch
+  held a benchmark log written after 12:30, so the lock's holder is not still writing. Option (a)
+  therefore has to fire again before P2.7-M can resume, at M2a-4; P2.7-M's "Record — M2a-4 not
+  measured" states the evidence. The entry stays for the remaining P2.7-M parts, whose sub-passes
+  take the same lock.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
@@ -5961,7 +5990,8 @@ recommendation. The loop works on other items meanwhile.
   `ArrayTreeWalkBenchmarks`, M2a-2's `GridShortestPathBenchmarks` and
   `HammingValueDistanceBenchmarks`, and M2a-3's `HammingMutationSearchBenchmarks` and
   `StateSpaceWalkBenchmarks` (each a recorded two-pass sub-pass), so three of M2a's six
-  sub-passes are done and the stale lock no longer blocks a pass; by the item's own per-sub-pass
+  sub-passes are done, and the lock blocked a pass again from 12:30 on 2026-12-04 (P2.7-M's
+  "Record — M2a-4 not measured" states it); by the item's own per-sub-pass
   figures those runs come to about 68 m. The attempts the stale lock stopped produced no row and
   are recorded above. Options: (a) the one-hour rule counts one pass's work — the unit the
   owner's continuous operation actually spends, and the one the harness already thresholds at
@@ -6012,6 +6042,29 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   and their `-aa -build` invocations, §21.5's two-passes-and-an-A/A and Workload rules, and the
   phase-3 pending list's two classes; docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies. (w2)
+- 2026-12-04 — The stale measurement lock is recorded as reopened, and the M2a-4 sub-pass as
+  unmeasured with its evidence. `bdn-ab run` for M2a-4 at 13:04 exited 3 on
+  `F:/build/bdn-ab.lock` before `buildSides`, so no build and no class started; the earlier attempt
+  at this same sub-pass (build written 12:20:31, logs
+  `F:/build/loop/scratch/w4/M2a-4/pass1/`) was ended mid-class at 12:30:06 with three of its four
+  side-logs complete, and no benchmark log in any worker's scratch is newer than 12:30, so nothing
+  is still writing. The owner-queue lock entry's "Resolved" paragraph now records the recurrence,
+  the measurement-time entry no longer says the lock "no longer blocks a pass", and P2.7-M carries
+  the sub-pass's unmeasured record, as its Change requires ("the reason it was not measured"). No
+  item, status, part, class, candidate, verdict or pending-list entry changes; the sub-pass stays
+  M2a-4 and the lock is the only blocker. The pass did not start a late second attempt, since the
+  12:20 attempt shows the run begun this late in a pass is what was cut and a second cut would
+  leave the lock behind again. This is the pass's unit because every implementable item is claimed
+  or waits: the phase measurement cannot start while the lock is present, P2.7-W2a to W2d wait on
+  its parts, P2.8c and P2.9 are claimed by w1 and w3, P2.8a and P2.8b wait on the owner, and phase
+  3 waits on the phase-2 audit. It claims `records-phase-2-lock-reappeared`. Checked: the run's
+  own exit-3 message ("another A/B run holds F:/build/bdn-ab.lock"), `run.go`'s `runCommand`
+  taking the lock before `buildSides`, the four M2a-4 pass1 logs' timestamps and the three that
+  carry a `| Method` table against the incomplete fourth
+  (`CountVisitedNodesInADirectedGraph-after.log`), the full log-name listing across
+  `F:/build/loop/scratch` (newest benchmark log 12:30:06), the M2a-1 to M2a-3 records, and
+  `git diff` showing only this ledger; docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies. (w5)
 
 - 2026-12-04 — The owner queue's measurement-time entry now states three M2a sub-passes and reads as
   one sentence set again. Its tally said "two of M2a's six sub-passes are done ... about 50 m", true
