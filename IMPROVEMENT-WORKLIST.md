@@ -5336,7 +5336,9 @@ experiments of §21.6 phase 3 and of the Graphs and Computation rows of "L12 rec
 binary tree derived four ways, the binary-tree algorithm tier with the law and metamorphic suites
 that hold the representations to the same tree, and the specialization-frontier experiment that
 measures them together with D10's fold forms. They start only after phase 2's audit is recorded and
-its findings reconciled with them; phase 2 finishing does not start phase 3. Their files land at
+its findings reconciled with them; phase 2 finishing does not start phase 3. The owner made one
+exception on 2026-12-04: phase 3's additive library items may start before phase 2's audit, in the
+owner's own session, and that audit reconciles them (see "L12 loop decisions"). Their files land at
 phase 2's final paths (`Graph/Dags/Trees/` after P2.1), and they build on P2.2's instance contracts,
 P2.3's universes and dense guard, P2.4's child slots and P2.5's tier suites. P3.1 is split on
 2026-12-04 into the form, its universe and the adapters (W1) and the slot view and successor
@@ -5373,7 +5375,7 @@ measured.
     for a reason half of it does not share; W1 is green on its own and W2 is green on W1. D35 was
     answered on 2026-12-04 (presence beside the read), so both passes build in that shape.
 
-- **P3.1-W1 The form, its universe and the adapters — SPECIFIED (2026-12-04; first of P3.1's two
+- **P3.1-W1 The form, its universe and the adapters — DONE (2026-12-04, the owner's session, before phase 2's audit by the owner's exception in "L12 loop decisions"; first of P3.1's two
   passes; runs first in phase 3).**
   - Why: the neutral logical form is the one input all four derivations are built from, and its
     validated construction is what makes a derived witness's tree promise hold by construction; the
@@ -5976,6 +5978,20 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-04 (owner) — Phase 3's additive library items may start before phase 2's audit, in the
+  owner's own session: phase 2's library work is done and what remains is measurement and selection,
+  and an item that adds types and changes nothing existing cannot move a phase-2 row. Phase 2's audit
+  reconciles them. Workers still follow §21.6's order.
+- 2026-12-04 (owner's session, P3.1-W1) — `SlotTreeSuccessors` takes a third type parameter, a
+  source of slot views (`IChildSlotsSource<TVertex, TSlots>`, with `BinaryTreeSlotsSource` for the
+  dedicated tree): a struct witness cannot construct a generic slots view from a vertex, a delegate
+  would be runtime dispatch (§2), and a static factory on `BinaryTreeSlots` would change an existing
+  public type, which the item forbids.
+- 2026-12-04 (owner's session, P3.1-W1) — `BinaryTreeForm`'s five validation messages are
+  `internal`, so each malformed-form test names the rule that refuses it: a second root is also
+  unreachable from the first, so a test expecting only some `ArgumentException` passed with the
+  root rule removed (the item's first proof failed until the rows named their rule).
 
 - 2026-12-04 — Phase 3's measurement pass is specified as P3.4, because the phase named the pass in
   prose but gave it no item: P3.3-W2 "runs after the phase's measurement pass", while the pass rule

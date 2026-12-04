@@ -287,8 +287,8 @@ random-access sequence witness and a comparer.
 
 - **Capacity To Ship Packages Within D Days** (`capacity-to-ship-packages-within-d-days`)
   - constraints: 1 <= days <= weights.length <= 5 * 10^4; 1 <= weights[i] <= 500
-  - `ShipWithinDaysByManualBisection` [Interview] — judged 73, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-  - `ShipWithinDaysByPredicateSearch` [Composed] — judged 73, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `ShipWithinDaysByManualBisection` [Interview] — judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
+  - `ShipWithinDaysByPredicateSearch` [Composed] — judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
 - **Koko Eating Bananas** (`koko-eating-bananas`)
   - constraints: 1 <= piles.length <= 10^4; piles.length <= h <= 10^9; 1 <= piles[i] <= 10^9
@@ -304,8 +304,8 @@ random-access sequence witness and a comparer.
 
 - **Search Insert Position** (`search-insert-position`)
   - constraints: 1 <= nums.length <= 10^4; -10^4 <= nums[i] <= 10^4; nums contains distinct values sorted in ascending order.; -10^4 <= target <= 10^4
-  - `SearchInsertByBinarySearchLowerBound` [Composed] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
-  - `SearchInsertByLinearScan` [Reference] — judged 113, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `SearchInsertByBinarySearchLowerBound` [Composed] — judged 113, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
+  - `SearchInsertByLinearScan` [Reference] — judged 113, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### Implicit numeric range
 
