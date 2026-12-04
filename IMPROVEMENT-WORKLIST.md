@@ -4803,6 +4803,33 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   item is claimed or waits on a claim: P2.5-W1 is claimed by w3, P2.5-W2 waits on W1, P2.6-W1 on
   P2.5-W2, P2.7-W1 on P2.6, and phase 3 awaits the phase 2 audit. The close changes only the
   ledger, so the driver's docs-only gate covers the landing. (w4)
+- 2026-12-04 — The w2 conflict on `e57bdd0c` needed no redo: P2.4-W2 is DONE at HEAD, landed
+  independently as `d4d2cfa7` (w4), and its six done-when lines hold — `ShortestPath.Dijkstra` and
+  `AStar` each have an instance overload taking the weighted-successor value (A*'s also its
+  heuristic), `BellmanFord.TryComputeDistances` has the value/universe/source overload with its
+  universe form beside it, `AllPairsShortestPaths.TryComputeDistances` the value/dense-universe one
+  with its universe form, and `MinimumSpanningTree.Kruskal` the value/universe one with its
+  universe form, every existing signature and behavior untouched; the tests hold each instance
+  overload to its static counterpart on the shared fixtures — `Dijkstra_InstanceOverload_…`,
+  `AStar_InstanceOverload_…`, `AStar_InstanceUnreachableTarget_ReturnsNull` (the null),
+  `BellmanFordTests`' distances and negative-cycle `false`, `AllPairsShortestPathsTests`' pairs,
+  negative-cycle `false` and `TryComputeDistances_ValueVertexTable_…`, and
+  `Kruskal_ValueVertexTable_AnswersTheSameForestWeightAsTheReferenceGraph`; the test-only value
+  witness is `TableVertex` (a `readonly record struct`), `TableSuccessors` (a struct over an
+  `ImmutableArray` table) and `TableWeightedGraphs`, whose sample mirrors `WeightedGraphs.SampleGraph`
+  and whose `NegativeCycle` mirrors the reference cycle; each static overload delegates through
+  `default(StaticWeightedSuccessors<…>)` into the one body per algorithm, with `DenseDistanceMatrix`
+  sharing `Refine` between its dictionary and universe seeding; and "Measurement pending (phase 2)"
+  names `ShortestPathHeuristicBenchmarks` and `ShortestPathAlgorithmBenchmarks`. The failed commit's
+  tree differs in its own implementation shape and test organization — a private priority type and
+  an enum stop condition in `Explore`, separate `InstanceShapeTests` and a `ValueVertexWeightedGraph`
+  fixture, against the landed version's single `Explore`/`SearchState` and its `Table*` fixtures —
+  so no done-when line is missed. The item's claim belongs to the landing pass, and landing it
+  again would list the item twice, which the driver refuses, so this pass verifies and records the
+  resolution instead of re-implementing it. Re-verified at HEAD `ca1c6298`: the library test project
+  builds with no warnings and its 102 shortest-path and spanning-tree tests pass. No unclaimed ready
+  item remained: P2.4-W3 landed as `42504110`, P2.5-W1 is claimed by w3, P2.5-W2 waits on it, P2.6
+  on P2.5-W2, P2.7 on P2.6, and phase 3 awaits the phase 2 audit. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
