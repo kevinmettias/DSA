@@ -6949,9 +6949,10 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
   - Change:
     - `IEvictionPolicy<TKey>` states what a cache asks of a policy: note an access, note an
       insertion, and name the entry to give up.
-    - `PolicyCache<TKey,TValue>` implements `ICache` over a hash map and an injected policy, owning
-      storage and the capacity invariant; `FifoEvictionPolicy<TKey>` ships as a policy whose
-      observable behavior no LeetCode cache problem asks for.
+    - `PolicyCache<TKey,TValue,TPolicy>` implements `ICache` over a hash map and an injected policy
+      taken as a struct type parameter, so each call is a constrained call the JIT can inline, and
+      owns storage and the capacity invariant; `FifoEvictionPolicy<TKey>`, a readonly struct, ships
+      as a policy whose observable behavior no LeetCode cache problem asks for.
   - Territory: `Mechanisms/Cache/`; `DSAExperimentation.Tests/Mechanisms/Cache/`;
     `ARCHITECTURE.md` §13's cache row, §13.7's cache paragraph and §17.6b's mechanism paragraph;
     this item.
@@ -8175,9 +8176,10 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
       witness like `IWindowOrder`; transitivity is the caller's unchecked law, and it is what makes
       a discarded candidate safely discarded. `ParetoFrontier<TCandidate, TOrder>` holds the
       candidates no other dominates: `TryAdd` refuses a candidate a resident dominates or equals,
-      and otherwise removes every resident it dominates and admits it; `Contains` and `TryRemove`
-      compare by the candidate's own equality; removal does not resurrect, which is stated as the
-      structure's law rather than checked.
+      and otherwise removes every resident it dominates and admits it; `HasCandidate` and
+      `TryRemove` compare by the candidate's own equality (P2.88 renamed `Contains` to
+      `HasCandidate`, the predicate naming the check asks for); removal does not resurrect, which is
+      stated as the structure's law rather than checked.
   - Territory: `DataStructures/ParetoFrontier/`; `DSAExperimentation.Tests/DataStructures/ParetoFrontier/`;
     the concept's prose and comment and its curated implementation in the Learning project; the
     generated `Learning/Generated/` page and index; `ARCHITECTURE.md` §13's structure row; this item.
@@ -9022,6 +9024,423 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     fold](TreeFold.md) — source"; the equivalence-partition page's proposal links LeetCode; the
     link-integrity test covers the concept-link kind; the suite passes 224 of 224; the changed-file
     gate is clean on the six touched files; `DSA.slnx` builds with 0 warnings and 0 errors.
+### L12 phase 2 audit (2026-12-05)
+
+Run by the loop's audit pass at `f0d32873a`, under the owner's 2026-12-04 architectural-stabilization
+directive: no BenchmarkDotNet run this round, the LeetCode tiers deferred for correctness work, and
+the library with the projects that test it as the acceptance gate. This is the audit whose two earlier
+attempts (`e6768586c..acbdb679`, based on `e6768586c` and `9da7e4ca`) did not land: each carried a
+regenerated derived relationship index that matched its older base, not the landing tip, so the
+driver's full gate saw one `DSAExperimentation.Learning.Tests` test fail. At this tip the committed
+index is already current - its `PolicyCache` rows name ``PolicyCache`3`` and the policy constraint,
+and the generated-index tests pass with the committed file - so this commit touches no generated file
+and that cause is gone.
+
+The library gate, in Release at `f0d32873a`:
+
+- `dotnet build DSAExperimentation/DSAExperimentation.csproj` succeeded with 0 warnings and 0 errors.
+- `dotnet test DSAExperimentation.Tests/DSAExperimentation.Tests.csproj` passed 5,428 of 5,428 in 15 s,
+  0 failed, 0 skipped.
+- `dotnet test DSAExperimentation.Learning.Tests/DSAExperimentation.Learning.Tests.csproj` passed 222
+  of 222 in 21 s.
+
+Between the earlier audit's base (`e6768586c`) and this tip, P2.18 to P2.89 landed. Re-read at HEAD,
+the earlier verdicts stand: the only later changes in their territories are additive overloads
+(P2.84's topology-shaped predecessors, P2.86's A* frontier), P2.88's responsibility split of
+`ShortestPath` (no method body changed), P2.78's internal timed-entry store (its record says it adds
+no index row) and P2.85's `Purge` additions to the two timed caches. The audit reran one load-bearing
+proof for the oldest capability, P2.21: removing
+`: ITransition<TState>` from `IImpartialGame<TState>` failed the library build with CS1061 at
+`Algorithms/GameSearch/SpragueGrundy.cs:33` and `:38`, where the solver reads `MoveCount` and `Next`
+through the weak contract; restoring the line left `git status` and `git diff` empty.
+
+- P2.1 — HELD. No file lies under `Graph/Engines/` and no C# file names `Graph.Engines.Dags`; the tree
+  sits at `Graph/Dags/Trees/` (`IDagTopology.cs`, the trie under `Trees/Tries/`), the generator's
+  full names moved, `ARCHITECTURE.md`'s live paths point at the new tree, the moved
+  `suppressions.json` entries name files that exist, and the catalog still holds 1,105 solution
+  folders.
+- P2.2-W1 — HELD. `ISuccessors<TVertex, TChildren>` is one member over `TVertex : notnull`, with
+  `IDagSuccessors`/`ITreeSuccessors` refining it without members; `StaticGraphSuccessors`,
+  `StaticDagSuccessors` and `StaticTreeSuccessors` forward to the static witnesses; the walk, fold,
+  reduce and traversal engines take `TSuccessors`, so no operation keeps two bodies;
+  `StaticSuccessorsTests`, `SuccessorContractTests` and `SuccessorLawNegativeTests` cover the
+  adapters and refusals.
+- P2.2-W2 — HELD. `GridCell` is a `readonly record struct`, `CellChildren` builds the step mask from
+  `grid.IsPassable`, and `GridSuccessors` carries the `Grid`; `GridSuccessorsTests` holds the value
+  and reference witnesses to the same cells in the same order, and `ValueVertexIdentityTests` counts
+  typed versus boxed `Equals` (typed > 0, boxed 0) for the graph walk and the tree fold.
+- P2.3 — HELD. `IVertices` and `IDenseVertices` exist with their laws; `DenseVisitGuard` indexes a
+  `bool[]` by rank; `Reduce.Graph`/`GraphFromAll`'s universe overloads choose it while the list forms
+  keep `TrackedVisitGuard`; `GridVertices` ranks open cells and the four universe overloads are
+  covered by `GridVerticesTests`, the `ReduceTests` universes and each algorithm's
+  universe-versus-list test. Observation below on the one half held by inspection.
+- P2.4-W1 — HELD. `IPredecessors`, `IWeightedSuccessors`, `IChildSlots` and `IMutableChildSlots`
+  exist with `ReversedSuccessors`, `WeightedSuccessorsAsSuccessors`, `StaticWeightedSuccessors` and
+  `ChildSlotsChildren` beside them, the tree and trie slot views (`BinaryTreeSlots`,
+  `BinaryTrieSlots`) implement them, and their contract suites hold the laws and the read-back.
+- P2.4-W2 — HELD. `ShortestPath.Dijkstra`/`AStar`, `BellmanFord.TryComputeDistances`,
+  `AllPairsShortestPaths.TryComputeDistances` and `MinimumSpanningTree.Kruskal` each have the instance
+  overload while the static ones keep their signatures and delegate through
+  `StaticWeightedSuccessors` into the one body; the value-vertex `TableSuccessors` witness is
+  exercised by the Bellman-Ford, all-pairs and Kruskal tests; the two recorded corrections stand
+  (Dijkstra/A* keep `TVertex : class` for `IPathHeuristic`, and `DenseDistanceMatrix` keeps both
+  seeding forms). P2.88 later split the file without changing a body; P2.84 and P2.86 add overloads
+  beside it.
+- P2.4-W3 — HELD. `ConnectedComponents.Count`/`ReduceEach`,
+  `StronglyConnectedComponents.Tarjan` and `BridgesAndArticulationPoints.Find` have the instance
+  overloads and the static ones delegate through `StaticGraphSuccessors`; the low-link drain and
+  parent skip use `EqualityComparer<TVertex>.Default`; the value-vertex tests compare the count,
+  partition and bridges/articulation points against the reference-node answers.
+- P2.5-W1 — HELD. `TreeSuccessorsContractTests` and `DagSuccessorsContractTests` hold the two laws
+  (`SuccessorLaws`), every witness is configured (`BinaryTree`, `RootedTree`,
+  `BuilderBinarySearchTree`, `WordTrie`, `BitTrie`, the diamond DAG, and the later array, slot, form,
+  heap and solution witnesses), each negative fixture reports its defect, and `ARCHITECTURE.md`
+  §13.7's per-witness paragraph names each mechanism.
+- P2.5-W2 — HELD. `RestrictedPathSuccessors` and `WaysSuccessors` store each relation once after the
+  one Dijkstra run, the DAG law is composed over them, the strictly decreasing distance is asserted
+  beside the topological order, the fold call sites hand `graph.Successors` to `DagFold`'s instance
+  overload, and both timing classes are in "Measurement pending (phase 2)".
+- P2.5-W3 — HELD. `ParentArrayTree.Validate` refuses a cycle, a second root, a missing root and an
+  out-of-range parent with tests for each and accepts the valid fixtures; the §13.7 row states the
+  construction rule; the two cyclic catalog cases stay behind their questions' promises (87 and 47
+  dataset cases), a promise-refused case is `Skipped`, not dropped, and no `ParentArrayNotATree` drop
+  reason exists.
+- P2.6-W1a — HELD. `OffsetChildren` and the five witnesses with their universes exist
+  (`HeapArraySuccessors`/`Vertices` internal, `ParentArraySuccessors`, `SegmentTreeSuccessors`, the
+  two Fenwick witnesses); each universe's bijection is tested; `TreeFold` over the segment arena
+  matches `SegmentTreeBuild`, the Fenwick walks match their loops, the parent array matches
+  `ParentArrayTree.Build` with `RootedTreeTopology`, and `ArrayTreeWalkBenchmarks` is in the pending
+  list.
+- P2.6-W1b — HELD. `HeapArraySlots` implements `IChildSlots<int>` in D35's shape (`HasChildIn` beside
+  `ChildIn`, slot 0 = `2i+1`, slot 1 = `2i+2`, present below `Count`, read contract only);
+  `HeapArraySlotsTests` (8 of 8) covers both slots, a left-only node, a leaf reporting no child
+  through both members and the compaction, and a slot outside the two throwing; §13.7 names the
+  mechanism. Its header comment is corrected in this commit.
+- P2.6-W2 — HELD. `HeapByTopology` sifts on `TopDownTraversal.Walk` over `HeapArraySuccessors`,
+  `Heap`'s hand-written sift is untouched beside it, the randomized agreement test compares both
+  after every operation and on the final array, and `HeapSiftBenchmarks`' two arms are in the pending
+  list. Observation below on the specialization record's section.
+- P2.7-W1 (its seven arm passes, W1b to W1i) — HELD. Every arm is at HEAD: the three
+  `BreadthFirstDistances` universe overloads and the grid's value-vertex `Distance`; the Hamming
+  value/mutation witnesses and their two benchmark classes; the four state-space arms;
+  `RetrogradeAnalysis.SolveByPredecessors` with the LC 2876 and LC 2203 strategies; the six
+  `…ByCellVertices` arms; the four `…ByValueGrid…` arms; and W1f's eight reference-node candidates
+  recorded as dropped with their reasons. No consumer moved and the reference-node witnesses are
+  untouched.
+- P2.7-W2a — HELD. Its record (seventeen kept, two moved, each with its rows and the shipped entry
+  points the two moved rows measured) stands; no shipped call site moved since.
+- P2.7-M and P2.7-W2b to P2.7-W2d — DEFERRED, not gaps, by the owner's 2026-12-04 directive. M1a's
+  nine sub-passes and M2a's five have records; M1b, M2a-6 to M2a-9 and M2b took no row, and no
+  selection reads a row this round. The pending list is unchanged and no shipped file moves.
+- P2.8 — DEFERRED except its landed parts. P2.8a's harness-applied bounds promise
+  (`CatalogColumns.IsPromiseKept`, no `OutOfBounds` drop reason, imported rows present), P2.8c's two
+  halves (neither `AnswerNotOfDeclaredType` nor `NoAnswer` remains, and the promises its two reasons
+  added and their rows are present), P2.8d's `LongestPathWithDifferentAdjacentCharactersPromise` and P2.8e's two
+  acyclic-walk promises stand at HEAD. P2.8b and the remainder wait; the owner queue carries the
+  P2.8c question.
+- P2.9 — HELD except its measurement-row clause, deferred. `ProcessIndependentStringComparer` pins
+  FNV-1a values and ordinal equality; `HammingGraph`, `StateGraph`, `StateSpaceVertices` and `Set`
+  gained comparer overloads whose existing forms delegate with the default; the six benchmark classes
+  pass it in `[GlobalSetup]`; the registry lists D29 and none of the six; D21 and D30 to D34 are
+  marked DONE. The done-when's "their rows are taken after this item in a measurement pass" is part
+  of the deferred measurement.
+- P2.10 — HELD. The five endpoint/sequence capabilities exist, `Stack`, `Queue`, `Deque`,
+  `BoundedQueue` and `IIndexedSequence` carry them, each facade's library diff is its base list, and
+  the five capability test files run each law through the interface.
+- P2.11 — HELD. `LinkedStack<Element> : IStack<Element>` and `LinkedQueue<Element> : IQueue<Element>`
+  are built over the one linked node; their capability tests drive each through its contract.
+- P2.12 — HELD. `IPriorityQueue<Element, TOrder>`, `ICompleteTreeIndex`, `BinaryHeapIndex` and
+  `DaryHeapIndex` exist; `Heap` and `DaryHeap` implement the relation; `DaryHeapTests` holds the
+  binary configuration to `Heap`, and `3a16bd7ea` added the cross-configuration law suite recorded
+  below.
+- P2.13 — HELD. `IEnumeratedTrieChildStore` replaces the ordered store over the same rank read;
+  `TrieTopology`, `TrieChildren`, `TrieNodeTopology` and `TrieNodeChildren` require only it;
+  `HashedChildren` and `HashedNodeChildren` implement it; `AlphabetSlots` and `BinarySlots` change
+  only the interface name, their letter order untouched; `HashedTrieChildrenTests` covers the law.
+- P2.14 — HELD. `LinkedSuccessorsChildren` names one child at rank 0 and none at the path's end;
+  `LinkedSuccessors` declares the tree tier over it; `LinkedSuccessorsTests` covers the identity,
+  the empty view and the missing rank.
+- P2.15 — HELD (re-read in the records pass at HEAD). `BinaryTreeRotations.RotateLeft`/`RotateRight`
+  rewire the two links over `BinaryTreeNode` without a parent link; its tests hold the in-order
+  sequence, the missing-child throw and the round trip; `P2.41` later generalized the same methods
+  over `IBinaryChildLinks` with the existing body.
+- P2.16 — HELD. `ICommutativeMonoid` adds the law with no member, `IAbelianGroup` derives from it and
+  `IGroup`; `Minimum` and `Maximum` implement it; `PrefixFenwickTree` takes it and keeps
+  `FenwickIndex`'s walks with no inverse; its tests hold the sum prefixes, the maximum prefix and the
+  throws.
+- P2.17 — HELD, with its record's arity corrected in this commit. `IEvictionPolicy<TKey>` states the
+  three notes; `PolicyCache<TKey,TValue,TPolicy>` implements `ICache` over a hash map with the policy
+  a struct type parameter; `FifoEvictionPolicy<TKey>` is a readonly-struct policy; the cache suite
+  (31 facts under `Mechanisms/Cache`) passes. `LruCache` and `LfuCache` are unchanged and `ICache`
+  gained no member. `3a16bd7ea` also added the priority-queue law suite recorded below.
+- P2.18 — HELD. `DeadlineQueue<TItem>` schedules on the priority-queue contract with
+  `DeadlineEntry` and `DeadlineOrder` breaking deadline ties by scheduling sequence, time passed in
+  and refused when it runs backwards; `DeadlineQueueTests` holds the laws.
+- P2.19 — HELD. `IDeadlineQueue<TItem>` states the relation; `DeadlineQueue` implements it with only
+  its declaration changed; `BucketedDeadlineQueue` implements it over a horizon-plus-one ring, and
+  both implementations run through the contract.
+- P2.20 — HELD. `IAllocator<TNumber>` states allocation with a Try and release; `BoundedAllocator`
+  applies the smallest-free selection to a fixed pool and refuses an unissued or released identity;
+  `SmallestFreeAllocator` implements the relation for its growable universe; both run the shared
+  contract test.
+- P2.21 — HELD, with one recorded exception. `ITransition<TState>` declares numbered moves and the
+  position each leaves; `IImpartialGame`, `IAlternatingGame` and `IGameGraph` refine it and keep only
+  what each adds; `TransitionTests` holds the assignabilities, the weakest-contract move count and
+  the test-local game, and the mutation proof is above.
+- P2.22 — HELD, with this commit's missing hand case added. `IRotationCanonicalForm<TElement>` is a
+  static witness; `NaiveRotationCanonicalForm` and `BoothRotationCanonicalForm` implement it;
+  `RotationCanonicalFormTests` holds both to a 200-sample brute force. The proof names a decreasing
+  hand case the test lacked, so this commit adds `[3, 2, 1]` answering start 2.
+- P2.23 — HELD. `IAllDifferent<TElement>` reads equality from the element's own comparison;
+  `PairwiseAllDifferent` and `SortedAllDifferent` implement it; `AllDifferentTests` holds them
+  together over 200 random runs.
+- P2.24 — HELD. `TtlCache<TKey,TValue>` keeps values with one life per entry, purges lapsed lives
+  through `TimedEntries` while skipping stale ones, restarts a life on set and saturates expiry at
+  `int.MaxValue`; `TtlCacheTests` covers lapse, renewal, count, unknown key, backward time and a TTL
+  below 1. P2.78/P2.85 later split the shared store out and added explicit purge tests.
+- P2.25 — HELD. `SlidingWindowLimiter(limit, windowLength)` uses per-moment slots reset only on
+  full-window reuse; its tests cover the limit and refusal, one-window expiry, spread admissions,
+  backward time and non-positive configuration.
+- P2.26 — HELD. `LeaseSet<TKey>` composes `TtlCache` and uses its `Remove`; its tests cover
+  exclusivity, lapse and re-acquire, renew-only-live, early release and its false, backward time and
+  a lease length below 1.
+- P2.27 — HELD. `ISortedTrieChildStore<TSelf,TNode,TLetter>` adds `LetterOfRank`; `AlphabetSlots`
+  (both layouts) and `BinarySlots` implement it; `SortedTrieChildStoreTests` covers the alphabet
+  order, 0-before-1, digit 1 alone and the rank throw.
+- P2.28 — HELD. `DoublyLinkedPredecessors<TValue>` declares `ITreeSuccessors` over `Previous`;
+  `DoublyLinkedPredecessorsTests` covers the interior identity, the head's empty view and the
+  invalid rank.
+- P2.29 — HELD. `RandomPointerChildren<TValue>` compacts forward-then-reference;
+  `RandomPointerSuccessors<TValue>` declares only the graph tier; `RandomPointerSuccessorsTests`
+  covers both edges, reference-only rank 0, no edges, a reference naming the next node and the
+  invalid rank.
+- P2.30 — HELD. Internal `IGrowableIndexedStorage<Element>`; `DynamicArrayStorage` and `HeapArray`
+  implement it with no member gained or lost; `GrowableIndexedStorageTests` runs one generic sum over
+  both and a replace through the contract. Observation below on the snapshot half.
+- P2.31 — HELD. `ILabeledTransitionLookup<TState,TLabel>` has only `TargetFrom`; `TrieTransitionLookup`
+  and internal `AhoCorasickTransitionLookup` implement it; one generic walker is tested over both.
+- P2.32 — HELD. `IPermutationEquivalence` states the question; `ExactPermutationEquivalence` compares
+  functions and `ConjugatePermutationEquivalence` cycle types; `PermutationEquivalenceTests` covers
+  exact-only, relabelled conjugates, cycle-type and degree separation and agreement.
+- P2.33 — HELD. `IBoundedDeque<Element>` states the both-ended refusing relation; `BoundedDeque`
+  implements it through `CircularBuffer` without a member; `BoundedDequeCapabilityTests` covers full
+  refusal, capacity recovery and the empty Try forms.
+- P2.34 — HELD. `IContiguousAllocator` states capacity, free count, run allocation and exact release;
+  `FirstFitContiguousAllocator` and `BestFitContiguousAllocator` share `ContiguousFreeRuns` with
+  neighbour merging; `ContiguousAllocatorTests` covers exhaustion, merge and reallocate, the wrong
+  release, first-fit 0 versus best-fit 3 and non-positive inputs.
+- P2.35 — HELD. `IPermutationParity` states the sign question; `CycleCountParity` and
+  `InversionCountParity` answer it independently; `PermutationParityTests` holds both to the same
+  sign on hand and random permutations and to `PermutationCycles`' two constants.
+- P2.36 — HELD. `IRangeQuery<Element>` is `Count` plus the inclusive `Query`; the abstract
+  `SegmentTree` with both configurations, `FenwickTree` and `RangeFenwickTree` implement it; one
+  consumer runs over the contract array (P2.47 later adds `PrefixSums` as the fourth).
+- P2.37 — HELD. `LinkedDeque<Element> : IDeque<Element>` splices doubly linked nodes at either end;
+  `LinkedDequeCapabilityTests` covers FIFO and LIFO drains, peeks, interleaved ends and the empty Try
+  forms.
+- P2.38 — HELD. `RandomEvictionPolicy<TKey>` draws its victim from a caller-injected `Random` and
+  composes with `PolicyCache<TKey,TValue,TPolicy>`; its tests cover eviction, exhaustion, the empty
+  throw and a 20-insert capacity-3 cache.
+- P2.39 — HELD. `ICursorSequence<Element>` states the cursor relation; `CursorSequence` implements
+  it unchanged and `ArrayCursorSequence` is the index-backed strategy;
+  `CursorSequenceContractTests` runs one edit script over both, clamps the moves and asserts the
+  negative-step throw.
+- P2.40 — HELD. `IPermutationCanonicalForm` states the representative; `CycleRelabellingCanonicalForm`
+  and `CycleTypeCanonicalForm` implement it independently; `PermutationCanonicalFormTests` covers
+  shared representatives, class separation, 100-random conjugacy and agreement, idempotence and the
+  identity.
+- P2.41 — HELD. `IBinaryChildLinks<TNode>` holds the two links; `BinaryTreeRotations.RotateLeft`/
+  `RotateRight` are generic over it; `BinaryTreeNode` implements it;
+  `BinaryTreeRotationsGeneralityTests` holds the probe-node laws beside the existing in-order tests.
+- P2.42 — HELD. `Treap<TValue>` draws priorities from a caller `Random`, inserts through the shared
+  rotations and deletes by priority merge; `TreapTests` covers membership, duplicates, deletion and
+  absence, 200 interleaved and 500 sorted operations.
+- P2.43 — HELD. `OrderStatisticTreap<TValue>` answers `Select` and `RankOf`, refreshes subtree sizes
+  after rotations and supports deletion; its tests cover selection, ranks and removal.
+- P2.44 — HELD. `AvlTree<TValue>` exposes `Height`, refreshes and rebalances on insert, delete and
+  successor removal, and rotates both ways; `AvlTreeTests` bounds height and checks membership on
+  random and duplicate inserts.
+- P2.45 — HELD. `IIdempotentMonoid<Element> : IMonoid<Element>`; `Minimum` and `Maximum` implement
+  it; `SparseTable` is constrained to it and implements `IRangeQuery`; its tests brute-force min and
+  max with the edges, throws and empty cases.
+- P2.46 — HELD. `IExpiringSet<TKey>` states set, renew and alive count; `ExpiringSet` and `TtlSet`
+  implement it; `ExpiringSetContractTests` runs one script on both plus renewal and backward time.
+- P2.47 — HELD, after this commit completes its done-when. `PrefixSums<Element,TOperation>` implements
+  `IRangeQuery`; the item claimed the contract test held four decompositions on one consumer, but
+  `RangeQueryTests` instantiated three and imported `PrefixSums` unused. This commit adds
+  `PrefixSums<int, Addition<int>>` to the two read-only consumers; the three tests pass and the
+  update consumer keeps only the structures that have an update.
+- P2.48 — HELD. `ILabeledTransitionStore<TState,TLabel>` adds `GetOrAddTargetFrom`;
+  `TrieTransitionStore` and internal `AhoCorasickTransitionStore` implement lookup and add;
+  `LabeledTransitionStoreTests` covers the trie, the automaton and the interface.
+- P2.49 — HELD. `IntervalSearchTree<TValue>` is closed-interval, caller-`Random`, insert-only, and
+  refreshes subtree `MaxEnd` after each rotation; its tests cover the boundary and gap, a 300-versus-
+  200 brute force, reversed insert and query, empty and zero-length cases.
+- P2.50 — HELD. `LeftLeaningRedBlackTree<TValue>` exposes `Height` and fixes its invariants through
+  `BinaryTreeRotations` plus colour flips; its tests hold height, membership and order.
+- P2.51 — HELD. `LeftistHeap<Element,TOrder> : IPriorityQueue<Element,TOrder>` merges by rank swap and
+  empties the other heap in `MergeWith`; `LeftistHeapTests` covers the merge law and drains.
+- P2.52 — HELD. `SkewHeap<Element,TOrder> : IPriorityQueue<Element,TOrder>` merges with the
+  unconditional right-spine swap and empties the other in `MergeWith`; `SkewHeapTests` holds the same
+  laws.
+- P2.53 — HELD. `TokenBucketLimiter(burst, unitsPerToken)` carries the cap and the carried fraction
+  in `Refill`; its tests cover admission, refill, backward time and non-positive configuration.
+- P2.54 — HELD. `IMaximumMultiplicity<TElement>` with `PairwiseMaximumMultiplicity` and
+  `SortedMaximumMultiplicity` and the zero-limit rule; `MaximumMultiplicityTests` covers both
+  strategies.
+- P2.55 — HELD. `RangeAggregation` states the three decompositions and `ToPrefixDifference` records
+  the refinement; `PrefixDifference` and the family definition and prose exist;
+  `RangeSumQueryImmutableBenchmarks` carries both the Fenwick and prefix-sum arms.
+- P2.56 — HELD. `FrontierExploration` states the three orders and `ShortestPathRelaxation` the
+  relaxation; the family, prose, refinement and study path exist, with no specialization record.
+- P2.57 — HELD. `CandidateDominance` states the rule and its three variations; the family, prose and
+  study path exist. Observation below on its must-not parenthetical.
+- P2.58 — HELD. `PartitionMaintenance`, `ReachabilityComponents` and
+  `MutualReachabilityComponents` exist with their two refinements and engine sources; the README
+  lists all three.
+- P2.59 — HELD. `BacktrackingSearch` and `ExactCoverSearch` state their variations; the library's
+  `Backtrack`, `BacktrackingSteps`, `AlgorithmX` and `DancingLinks` exist; the refinement names
+  Algorithm X as its source.
+- P2.60 — HELD. `PrefixKeyIndex` states the three slot layouts and `SuffixTextIndex` the three text
+  indexes; `SuffixArray`, `SuffixArrayIndex`, `SuffixTree` and `SuffixAutomaton` exist; the
+  refinement and the automaton's stated limitation are present.
+- P2.61 — HELD. `AdversarialSearch` declares its three variations; the study order and the generated
+  page carry all twelve authored sections; the family and page rules test them.
+- P2.62 — HELD. `MemoizedRecurrence` and `ShortestPathRelaxation` declare their variations, and both
+  the state-space and frontier study orders list the shared concept.
+- P2.63 — HELD. `Relationship.AlternativeTo`/`Composes` exist over the one concept-pair path, curated
+  in the two families, with their From/To/kind/null variation tests and rendered sources.
+- P2.64 — HELD. `Relationship.Implements`, `ImplementationView`, the curated-over-derived union and
+  the two renderer lines exist; the curated implementation records and their tests are present.
+- P2.65 — HELD, with its record's member name corrected in this commit. `IParetoOrder` and
+  `ParetoFrontier` hold the candidates no other dominates; the six hand cases and the 200-insertion
+  brute force pass. The Change named `Contains`, which P2.88 renamed `HasCandidate`; the record now
+  says so.
+- P2.66 — HELD. `Tabulation.Fill` fills ascending and refuses forward and negative reads; its tests
+  cover the Fibonacci table, one call per state, the long chain, both bad reads, empty and negative.
+- P2.67 — HELD. `MruEvictionPolicy<TKey>` states the three policy members and composes with
+  `PolicyCache`; its tests cover the empty refusal, newest-insert victim, used-key victim and the
+  cache composition.
+- P2.68 — HELD. `IdleCache<TKey,TValue>` renews on `TryGetValue` through `TimedEntries`; its tests
+  cover lapse, renewal, purge, remove, a refused timeout and backward time.
+- P2.69 — HELD. `ProblemReductions.Of` reads the curated reductions, `ConceptApplications` exposes
+  the slug and strategy, the `problems` command is wired and `ProblemPagesTests` covers freshness,
+  count and a page's content.
+- P2.70 — HELD. `BranchAndBound.Search`, `BranchAndBoundSteps` and `BranchAndBoundResult` exist; the
+  tests cover the optimum, tighter-bound pruning, both seeds, the incomplete seed refusal and the
+  completion cases.
+- P2.71 — HELD. `BoundedOptimization` declares its two incumbents; the state-space study order, the
+  curated alternative, the generated page and the path page carry it.
+- P2.72 — HELD. `RollingTabulation.Fill` keeps its ring storage and refuses outside-window and
+  forward reads; its tests cover the windowed answer, the long chain and the refusals.
+- P2.73 — HELD. The two differential proofs exist: the random-knapsack search against subset
+  enumeration, and rolling tabulation against tabulation on the same recurrence for state counts 1
+  to 30.
+- P2.74 — HELD. `SlidingWindowSearch.Longest`/`Shortest`/`Count`, `SlidingWindowSteps` and
+  `SlidingWindowResult` exist; its tests pin the windows, counts, no-window and empty cases and a
+  100-sequence brute force.
+- P2.75 — HELD. `SlidingWindowMaintenance` declares its three variations; the family order, the
+  curated implementation, the path page, the README and the family prose carry it.
+- P2.76 — HELD. `ProblemReductions` carries each reduction's concept type, `ProblemPages` owns both
+  shapes, `ConceptPageRenderer` links them and the freshness tests pin the pages.
+- P2.77 — HELD. `ConceptPages.ReadmeLinkOf`/`LinkFromGenerated` exist, `StudyPages` links its
+  headings and the README links the concepts; `StudyPathsTests` compares exactly those links.
+- P2.78 — HELD. Internal `TimedEntries<TKey,TValue>` backs the two thin cache wrappers; both cache
+  suites pass and no generated index row names the internal type.
+- P2.79 — HELD. The weighted predecessor overloads exist on Dijkstra and A*, with tests for the
+  recorded path, the unreachable vertex and the null map; the generated page carries the sentence.
+- P2.80 — HELD. `Relationship.ProposedReduction`, `ProposedApplication`, the builder's
+  `ProposedOf` and the curation exist, with the relationship, curation, builder and renderer tests
+  and the rendered section.
+- P2.81 — HELD. All three generated specialization pages carry the twelve authored headings and no
+  "not written yet" remains under `Generated/Concepts`.
+- P2.82 — HELD. The records pass's markers for P2.68 are present at the item's Change, done-when,
+  must-not and proof.
+- P2.83 — HELD. `StudyPages.Render` writes the study index and the committed README names the modes
+  and links the families; `StudyPagesTests` covers the page, the count, the modes and every family's
+  path and lists.
+- P2.84 — HELD. The topology-shaped predecessor overloads exist on Dijkstra and A* with their
+  static-overload tests, and `ARCHITECTURE.md` says both shapes carry the map.
+- P2.85 — HELD. `TimedEntries.Purge` returns the forgotten count and both caches expose
+  `Purge(now)`; the two cache suites pin the purge, the refreshed idle entry and the backward time.
+- P2.86 — HELD. The A* weighted-frontier overload refuses an already-holding frontier, and
+  `ShortestPathFrontierTests` exercises `Heap` and a quaternary `DaryHeap` plus the refusal.
+- P2.87 — HELD. `TabulationTests.EveryEvaluationStrategy_AgreesOnTheSameRecurrence` loops states 0
+  through 40 through `Memoizer`, `DenseMemoizer`, `Tabulation.Fill` and `RollingTabulation.Fill`
+  independently.
+- P2.88 — HELD. The named-condition branches, the one-sentence summary, the frontier-message
+  constant, the start-state placeholder, the note above the XML docs, `HasCandidate`/
+  `IsDominantOver` and the `ShortestPath` responsibility split are all at HEAD, and no allow marker
+  was added. Its stale `Dominates` mention in `IParetoOrder`'s prose is corrected in this commit.
+- P2.89 — HELD. `ProblemReductions` uses the named local and pattern with no null-forgiving, and the
+  six reordered files and `ReadmeFileName`'s placement are at HEAD.
+
+What the audit found and fixed, in this commit:
+
+- P2.47's done-when was not met: its Change and Proof say the range-query contract tests hold
+  `PrefixSums` beside the other three decompositions, but `RangeQueryTests` instantiated three and
+  the `PrefixSums` import was unused. This commit adds the fourth member to the two read-only
+  consumers and updates the file's comment; no structure, contract or update path changes. The
+  focused tests pass 3 of 3 and the suite stays at 5,428 of 5,428 (the fact count does not change).
+- P2.65's Change named `Contains`, which P2.88 renamed `HasCandidate`; the record now states the
+  current member and names the rename. P2.17's Change named `PolicyCache<TKey,TValue>`; it now states
+  the compile-time `PolicyCache<TKey,TValue,TPolicy>` and the readonly-struct policy.
+- `HeapArraySlots`' header comment claimed a check-value-sharing waiver "as HeapArraySuccessors' is";
+  `suppressions.json` holds no `HeapArraySlots` entry (only `HeapArraySuccessors`,
+  `ParentArraySuccessors` and `HeapByTopology`). The comment now states the deliberate sharing
+  without asserting a waiver, which is also the round's stance in P2.88's accepted value-sharing
+  finding. Behaviour and the 8 tests are unchanged.
+- `IParetoOrder`'s precondition prose still said "Dominates must be a strict partial order" after
+  P2.88's rename; it now says `IsDominantOver`. Comment-only.
+- P2.22's Proof names a decreasing hand case the test did not carry; this commit adds `[3, 2, 1]`
+  answering start 2. The focused tests pass 3 of 3.
+
+Observations recorded, no item opened:
+
+- P2.3's "builds no vertex-to-index map" half is held by inspection of `DenseDistanceMatrix`'s
+  `IndexOf` seeding and relaxation; the answers it must match are tested.
+- P2.6-W2's specialization record lives in §13.13 ("The sift, derived") with §13.7 cross-referencing
+  the derived sift, so the done-when's "in §13.7" names the section loosely; the content is present.
+- `3a16bd7ea` ("Hold every priority queue to one law suite and add its third witness (L12 P2.17)")
+  landed `PriorityQueueContractTests`, `PriorityQueueCapabilityTests` and `HeapByTopology`'s
+  `IPriorityQueue` declaration with a message claiming a P2.17 ledger record its diff does not carry.
+  The artifact is real and covered by the 5,428; it is recorded under P2.12's and P2.17's entries
+  here and no item is opened.
+- P2.21's done-when says no benchmark file changes, but `a70c6d456` renamed
+  `RetrogradeAnalysisBenchmarks`' two explicit game members from `IGameGraph<int>` to
+  `ITransition<int>`, where they now live; a declaration-name fix with no arm, workload or timing
+  change.
+- P2.57's must-not parenthetical ("a partial-order rule the library does not state") was true at its
+  landing; P2.65 later added `ParetoFrontier`/`IParetoOrder`, so it describes the prior state, not
+  HEAD. No P2.57 done-when is affected.
+- `TtlCache.Remove` has no direct test of its own; the shared store's removal path is exercised
+  through `IdleCacheTests` and `LeaseSetTests`. P2.78's proof reads "`TtlCacheTests` and
+  `IdleCacheTests` ... pinning ... early removal" collectively, which holds; no done-when requires a
+  per-cache test.
+- P2.30's proof names a generic sum and snapshot over both storages; the snapshot is called on
+  `DynamicArrayStorage` alone while the generic sum spans both, so the done-when ("one generic
+  consumer over both storages") holds.
+- P2.83's mode test asserts six strings covering eight modes (one line groups three); the generated
+  README itself spells all eight. P2.88's "nine library files" counts eight named files plus the two
+  new partials, and its "eleven public declarations" is ten methods plus the partial class; no
+  overload is missing.
+
+Reconciliation:
+
+- Phase 2 stays open on its library side holding, because the directive defers P2.7-M, P2.7-W2b to
+  W2d, P2.8's remainder, P2.9's row clause and phase 3's measurement, so the phase's measurement and
+  selection are not recorded. No phase-2 item is reopened and no new item is specified: every gap
+  this audit found was a record or a named test completed in this commit.
+- Phase 3's additive items that landed in the owner's session - P3.1's W1 and W2, P3.2,
+  P3.3-W1a and P3.3-W1b - reconcile with phase 2: they add a neutral binary-tree form, its slot
+  view, the tree tier and the two experiment classes, change no existing type and retarget no
+  phase-2 row. P3.3-W2 and P3.4 stay deferred and unclaimed; the audit does not judge them.
+- `F:/build/loop/scratch/phase2-base` stays: the owner queue's entry said this audit removes it once
+  M1a and M1b are recorded, and M1b is deferred, so the entry now says so again.
+- "Measurement pending (phase 2)" is unchanged and no row is recorded by this pass. Lint was not
+  rerun: the check tools and the code-standards tree lie outside this session's permitted roots; the
+  code changes are two tests, two comments and one unused-import use, and P2.88/P2.89 report the
+  round's sources lint-clean.
 
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
@@ -9991,7 +10410,9 @@ recommendation. The loop works on other items meanwhile.
   `F:/build/loop/scratch/phase2-base`, a `git worktree` of `514c86d5` that a worker can read and build
   (it lies under the scratch folder every pass may use). Every remaining M1a and M1b sub-pass names it
   as `-before`, and `bdn-ab -build` compiles it in Release. Do not remove it or move it: the phase-2
-  audit removes it once M1a and M1b are recorded.
+  audit removes it once M1a and M1b are recorded. **Updated 2026-12-05 (phase-2 audit):** the base
+  stays. The owner's architectural-stabilization directive deferred P2.7-M and the selection, so M1b
+  is not recorded this round and no pass removes the base; the pass that records M1b removes it.
 - **The measurement lock outlives the run that took it, and a worker session cannot clear it.**
   What: `bdn-ab` takes `F:/build/bdn-ab.lock` with an atomic `Mkdir` and removes it when it exits;
   the 2026-12-04 attempt that the pass window ended mid-class left the directory behind (its last
@@ -10194,6 +10615,17 @@ recommendation. The loop works on other items meanwhile.
   page-versus-curation, all-list and `BinaryTreeFold` checks). Recommendation: (b), in a later pass
   after the owner's word.
 
+- **Is P2.8c landed? The owner's 2026-12-04 directive names P2.8a, P2.8d and P2.8e as standing, while
+  P2.8c's two halves are recorded DONE.** What: P2.8's split records P2.8c
+  (`AnswerNotOfDeclaredType` and `NoAnswer` together) as DONE (`d24badfb`, `d2862194f`), and the
+  phase-2 audit finds its artifacts at HEAD: neither drop reason remains, the seven promises exist
+  with their tests, and the re-imported dataset rows are present. The directive's completed-parts
+  list omits P2.8c. Why: a later pass repairing the LeetCode tiers needs to know whether P2.8c is
+  settled or must be redone, and the loop may not rule on the owner's own directive. Options:
+  (a) treat P2.8c as landed on its records (recommended: both proofs ran and their artifacts are
+  present); (b) treat the directive's list as exhaustive, so P2.8c is re-audited or re-run when the
+  tiers resume; (c) amend the directive's list to name P2.8c. Recommendation: (a).
+
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
@@ -10246,6 +10678,36 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   (0 warnings), the 436-test trie run and the three-test proof before, under and after the mutation,
   and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build or lint scope applies beyond the lander's gate. (w3)
+- 2026-12-05 — The phase-2 audit runs at `f0d32873a` under the owner's architectural-stabilization
+  directive and records the items whose done-whens need measurement rows as DEFERRED, not gaps:
+  P2.7-M, P2.7-W2b to P2.7-W2d, P2.8's remaining parts and P2.9's row clause. The library side is
+  audited at that tip and holds (Release build 0 warnings/0 errors; `DSAExperimentation.Tests`
+  5,428 of 5,428, 15 s; `DSAExperimentation.Learning.Tests` 222 of 222, 21 s), so phase 2 stays open
+  with those items specified and phase 3's measurement deferred. Reason: the directive reorders the
+  round, and a measurement of an unstabilized architecture measures a moving target.
+- 2026-12-05 — The two earlier audit attempts did not land on a stale generated index, so this
+  commit touches no generated file. The attempts (`e6768586c..acbdb679`, based on `e6768586c` and
+  `9da7e4ca`) regenerated `relationships.tsv` at their own base; cherry-picked onto a later landing
+  tip the file no longer matched the tip's code, and `GeneratedIndex_MatchesTheCode` failed. At
+  `f0d32873a` the committed index already names ``PolicyCache`3`` and its constraint, so the audit
+  records it current and leaves it untouched. Reason: a generated file must be regenerated at the
+  tip that lands, never carried from an older base.
+- 2026-12-05 — P2.47's done-when gap is closed in this commit by adding the fourth decomposition to
+  the item's own named test rather than by opening an item. Reason: the missing piece was one array
+  member in `RangeQueryTests`, inside the item's territory, and its Change and Proof already claimed
+  it; no new architecture or decision is involved.
+- 2026-12-05 — Four records or prose statements that no longer matched HEAD are corrected in this
+  commit: P2.17's `PolicyCache` arity, P2.65's `Contains` (renamed `HasCandidate` by P2.88),
+  `HeapArraySlots`' claimed `suppressions.json` waiver (no entry exists; the comment now states the
+  sharing rationale, as P2.88 takes it), and `IParetoOrder`'s "Dominates" prose (renamed
+  `IsDominantOver`). Reason: a record or comment must state what the code shows.
+- 2026-12-05 — P2.22's decreasing hand case is added to `RotationCanonicalFormTests` because its
+  Proof names one and the random sweep was its only decreasing input. Reason: a proof list must be
+  met by the test it names.
+- 2026-12-05 — The P2.8c owner-queue question is re-added: the directive's completed-parts list
+  omits P2.8c while its two halves are recorded DONE and their artifacts are present at HEAD.
+  Reason: the loop may not rule on the owner's own directive.
+
 - 2026-12-05 — P3.4-1's measurement was attempted and recorded as not measured rather than left
   unattempted. The pass claimed `measure-phase-3` (it was unclaimed and P3.4 is the next ready
   item: it runs after P3.3-W1b and before P3.3-W2, and both its classes are named in "Measurement

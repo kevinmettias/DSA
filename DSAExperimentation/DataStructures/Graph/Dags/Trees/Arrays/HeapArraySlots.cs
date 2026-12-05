@@ -12,8 +12,7 @@ namespace DSAExperimentation.DataStructures.Graph.Dags.Trees.Arrays;
 //
 // Internal, like HeapArray: the witness carries the storage, so it is no more public than the
 // storage is. The reference it holds is the storage itself, which is the point - a copy must see
-// the same array - so check-value-sharing's finding is waived in suppressions.json, as
-// HeapArraySuccessors' is.
+// the same live array, so the sharing is the design, not a defensive copy of a value.
 /// <summary>A heap array slot's two children, by position, read live from the array.</summary>
 /// <typeparam name="Element">The heap array's element type.</typeparam>
 internal readonly struct HeapArraySlots<Element>(HeapArray<Element> storage, int index) : IChildSlots<int>

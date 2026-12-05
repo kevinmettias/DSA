@@ -17,6 +17,7 @@ public sealed partial class RotationCanonicalFormTests
         Assert.Equal(2, StartOf<NaiveRotationCanonicalForm<int>>([2, 2, 1]));
         Assert.Equal(0, StartOf<NaiveRotationCanonicalForm<int>>([1, 2, 3]));
         Assert.Equal(1, StartOf<NaiveRotationCanonicalForm<int>>([3, 1, 2]));
+        Assert.Equal(2, StartOf<NaiveRotationCanonicalForm<int>>([3, 2, 1]));
     }
 
     [Fact]

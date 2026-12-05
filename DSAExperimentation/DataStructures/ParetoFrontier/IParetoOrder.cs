@@ -8,10 +8,10 @@ namespace DSAExperimentation.DataStructures.ParetoFrontier;
 // that membership is decided by, a static witness like IWindowOrder, so the comparison inlines per
 // candidate type.
 //
-// Precondition law, unchecked: Dominates must be a strict partial order - irreflexive, asymmetric
-// and transitive. Transitivity is what makes a discarded candidate safely discarded: the candidate
-// that removed it was itself undominated at that moment, and every later removal chain that could
-// matter preserves dominance over the discarded one.
+// Precondition law, unchecked: IsDominantOver must decide a strict partial order - irreflexive,
+// asymmetric and transitive. Transitivity is what makes a discarded candidate safely discarded: the
+// candidate that removed it was itself undominated at that moment, and every later removal chain that
+// could matter preserves dominance over the discarded one.
 /// <summary>Which candidate dominates another under the partial order a frontier is kept by.</summary>
 /// <typeparam name="TCandidate">The candidate type, compared by its own order's rules.</typeparam>
 public interface IParetoOrder<TCandidate>

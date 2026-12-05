@@ -6,9 +6,9 @@ using DSAExperimentation.Domain.Mathematics.Algebra;
 
 namespace DSAExperimentation.Tests.DataStructures.RangeQuery;
 
-// The review's range-query family: one query relation over three decompositions - recursive interval
-// partition, low-bit alignment, and the range-update encoding. A consumer written against the contract
-// answers the same on each.
+// The review's range-query family: one query relation over four decompositions - recursive interval
+// partition, low-bit alignment, the range-update encoding and prefix totals. A consumer written
+// against the contract answers the same on each.
 public sealed partial class RangeQueryTests
 {
     [Fact]
@@ -19,6 +19,7 @@ public sealed partial class RangeQueryTests
             new SegmentTree<int, Addition<int>>([1, 2, 3, 4]),
             new FenwickTree<int, Addition<int>>([1, 2, 3, 4]),
             new RangeFenwickTree<int, Addition<int>>([1, 2, 3, 4]),
+            new PrefixSums<int, Addition<int>>([1, 2, 3, 4]),
         ];
 
         foreach (var structure in structures)
@@ -54,6 +55,7 @@ public sealed partial class RangeQueryTests
             new SegmentTree<int, Addition<int>>([1, 2, 3]),
             new FenwickTree<int, Addition<int>>([1, 2, 3]),
             new RangeFenwickTree<int, Addition<int>>([1, 2, 3]),
+            new PrefixSums<int, Addition<int>>([1, 2, 3]),
         ];
 
         foreach (var structure in structures)
