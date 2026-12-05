@@ -878,7 +878,7 @@ Rules for every item:
     class. A new permanent check in `CatalogCaseTests` holds a strategy that neither carries the
     attribute nor answers in place to leaving every input as it was read. Each input is compared by
     its `AnswerNotation` text, or by its fields where it has no notation of its own. A node-shaped
-    input (list, tree or graph nodes) is also compared by a walk that records every reachable
+    input (a list, a tree or a quad tree) is also compared by a walk that records every reachable
     node's identity and links, stopping at a node already seen,
     so a strategy that relinks nodes and restores their values is still caught. A failure names the
     strategy, the case and the input.
@@ -933,6 +933,35 @@ Rules for every item:
     RotateRightByPointerRewire failed that question's row (the rebuild arm beside it still passed),
     and the file was restored byte for byte. Solutions.Tests: 52 s before, 68 s after (12,125 tests
     each), 16 s under the item's 20 s threshold, so every case is still compared.
+    **Re-read 2026-12-04 (records pass):** the record holds at HEAD, with two counts marked as the
+    landing's and one wording corrected. No solution sets `RewritesInput =`; the question attribute
+    carries no such flag (only `Promise`, `AnswersInPlace`, `Tolerance`, `AnswerCheck` and `Calls`),
+    and `[RewritesInput]` still sits 53 times over 37 solution files, exactly the landing's
+    count — no later commit added, moved or removed one (P2.1's `6896090ad` changed the node types'
+    namespace, and it reached these files only as a `using` line). The generator's
+    per-arm copy is as recorded: `RewritesInputOf` reads the attribute from the bound overload,
+    `IsCopyingArm` is `_answersInPlace || arm.RewritesInput`, a class with any copying arm carries
+    `[InvocationCount(CopiesPerIteration, 1)]` with `CopiesPerIteration` 16, and `CopySetups` emits
+    an `[IterationSetup(Target = ...)]` for each copying arm alone; the timed arm loop is unchanged
+    since the landing (P0.5 added only the scope mark before `[Benchmark]`). The generator tests
+    named above all exist (the four `Initialize_ClassWithOneRewritingArm_*` and three
+    `Initialize_SolutionThatRewritesInput_*`). The input check is `CatalogStrategy`'s
+    `AnswerToAndInputChanges`, which watches only a strategy that is neither in place nor declared,
+    over `CatalogInputSnapshot`'s notation-or-fields text and reached-node identity, and
+    `CatalogCaseTests.Strategy_EveryCatalogCase_HasOneVerdictAndNoFailure` asserts it empty; the
+    relink-and-restore probe is `RelinkingProbeSolution`, covered by two `CatalogStrategyTests`.
+    The 2,238 catalog rows and the 12,125 Solutions.Tests tests are the landing's counts: later
+    items enrolled more strategies and tests, so HEAD's corpus is larger, and HEAD's gate is what
+    holds every current strategy to the check rather than a full corpus run here. The wording
+    corrected in place is the node-shaped inputs: they are a list, a tree or a quad tree
+    (`CatalogInputText.IsNodeType`: `BinaryTreeNode<int>`, `SinglyLinkedListNode<int>`,
+    `QuadTreeNode`), not "graph nodes". The proof reran at HEAD: removing `[RewritesInput]` from
+    `RotateList.RotateRightByPointerRewire` failed its catalog row — "changed head on
+    `[1,2,3,4,5] | 2`, and neither it nor its question says it may rewrite its inputs" over five
+    cases — and restoring the file byte for byte (`cmp` against HEAD's blob) rebuilt and returned
+    the filtered run to 3 of 3 green. The done-when "the Solutions.Tests time before and after is
+    in the commit" remains the phase-0 audit's finding (the commit reports one 59 s run); the
+    52 s/68 s pair is in this outcome.
 
 - **P0.3 Verification reporting — DONE.** `CatalogJudge` skips a case with no recorded output, and
   nothing says how much of a strategy's run was judged; `LeetCodeStrategyCoverageTests` exempted a
@@ -12984,6 +13013,36 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   Release suite runs and the corpus totals run, and `git diff` showing only this ledger. Docs-only,
   so the ledger is the only changed file and no build, test or lint scope applies beyond the lander's
   gate. (w5)
+- 2026-12-04 — P0.2's record holds when re-read against HEAD, with its two counts marked as the
+  landing's and its node-shaped-input list corrected. `[RewritesInput]` sits 53 times over 37
+  solution files at HEAD, the landing's count; no solution sets `RewritesInput =`; the question
+  attribute has no rewrite flag; `CatalogBenchmarkGenerator.RewritesInputOf` reads the attribute on
+  the bound overload, `CatalogBenchmarkWriter.IsCopyingArm` is `_answersInPlace || arm.RewritesInput`,
+  `CopiesPerIteration` is 16 with the class-level `[InvocationCount]`, `CopySetups` emits
+  `[IterationSetup(Target = ...)]` per copying arm alone, and the timed arm loop is unchanged since
+  the landing (P0.5's `a2fdff042` added only the scope mark). The input check watches only a
+  strategy that neither answers in place nor declares (`CatalogStrategy.AnswerToAndInputChanges`),
+  comparing `CatalogInputSnapshot`'s notation-or-fields text and node identity, and
+  `CatalogCaseTests` asserts it empty; `RelinkingProbeSolution`'s two `CatalogStrategyTests` cover
+  the relink-and-restore case. The record's "list, tree or graph nodes" is corrected: the walk's
+  node types are `BinaryTreeNode<int>`, `SinglyLinkedListNode<int>` and `QuadTreeNode`, so the
+  third is a quad tree. The 2,238 strategy rows and 12,125 Solutions.Tests tests are the landing's;
+  later items enrolled more strategies and tests, and HEAD's gate is what holds the larger corpus
+  to the check. The proof reran at HEAD: removing the attribute from
+  `RotateList.RotateRightByPointerRewire` failed its catalog row naming `head` on five cases, and
+  restoring the file byte for byte (`cmp` against HEAD's blob) rebuilt and returned the filtered run
+  to 3 of 3. This is the pass's unit because every implementable item is claimed (`measure-phase-2`
+  by w1, `measure-phase-3` by w3, `records-p0.3-audit` by w5 and the P1.5-W2 and P1.8-W2 record
+  audits elsewhere) or waits (P2.7-W2a to W2d on the phase-2 measurement's remaining sub-passes,
+  P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3's audit on the phase-2 audit and phase 4 on
+  phase 3's). It claims `records-p0.2-audit`. Checked: the 53 attributes over their 37 files by
+  `grep`, `RewritesInputAttribute.cs` and its use in `CatalogStrategy`, the generator's
+  `RewritesInputOf`/`IsCopyingArm`/`CopySetups`/`InvocationCountMark` and the writer's diff since
+  `ec4e79cf7`, `CatalogInputText`/`CatalogInputSnapshot`, the mixed-arm and in-place generator
+  tests, `RelinkingProbeSolution` and its two harness tests, `CatalogCaseTests`' assertion, the
+  RotateList mutation, its five failing cases, its byte-identical restore (`cmp`), and the rebuilt
+  3-of-3 filtered run. Docs-only, so the ledger is the only changed file and no build, test or lint
+  scope applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
