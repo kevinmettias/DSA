@@ -8313,6 +8313,29 @@ the deferred list rather than another run.
     moving the lapse and two keys lapsed together; renewal restarts the life on both; backward time
     throws on both; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed
     5,327 of 5,327 and `DSAExperimentation.Learning.Tests` passed 205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its passing counts marked as
+    the landing's and its `TtlCache` dependency re-checked after two later items changed that cache.
+    `81a97cf18` is an ancestor of HEAD and touched seven files - the new `IExpiringSet` and `TtlSet`,
+    the three-fact contract test, the one-line `: IExpiringSet<TKey>` clause on `ExpiringSet.cs`, the
+    generated index's two `implements IExpiringSet` rows, `ARCHITECTURE.md` §13's ExpiringSet row and
+    this item - none a LeetCode, benchmark, solution or timed file, and no commit since touches
+    `DSAExperimentation/Mechanisms/ExpiringSet/` or its test folder. P2.78 and P2.85 did change
+    `TtlCache`, which `TtlSet` composes, without changing the `Set`/`TryGetValue`/`Count` relation it
+    reads, and the contract suite passes against the current cache. At HEAD `IExpiringSet<TKey>`
+    states set, renewal and count-at-a-moment, each taking the caller's moment and refusing a backward
+    one; `ExpiringSet` implements it over the FIFO of lives with its body otherwise unchanged, and
+    `TtlSet` over `TtlCache<TKey, bool>` with an unused value; no clock is read anywhere under
+    `Mechanisms/` (no `DateTime`, `Stopwatch`, `TickCount` or `TimeProvider`), and a lapsed key is
+    refused by `ExpiringSet`'s `expiry <= now` and by `TtlSet`'s `TryGetValue`. The index keeps rows
+    13550 and 13551 and §13's row (1007) names all three types. The proof reran: the thirteen focused
+    facts pass; removing `_lives.Set(key, true, now);` from `TtlSet.TryRenew` failed exactly
+    `EditScript_AnswersTheSameOnBothConfigurations` and
+    `Renewal_RestartsTheLifeOnBothConfigurations` (2 failed, 11 passed), and the byte-identical
+    restore (SHA-256 `f365bb1b…`, `git status` and `git diff` empty) passed 13 of 13. At HEAD the
+    Release library builds with 0 warnings, `DSAExperimentation.Tests` passes 5,433 of 5,433 and
+    `DSAExperimentation.Learning.Tests` 224 of 224, so the record's 5,327 and 205 are the landing's
+    counts. The must-not holds: `ExpiringSet`'s body and `TtlCache` are unchanged by this item, no
+    clock is read inside either configuration, and a lapsed key never renews.
 
 - **P2.47 Prefix sums as the range-query family's prefix-interval decomposition — DONE (2026-12-05;
   the owner's architectural-stabilization round; no timed code changes).**
@@ -19161,6 +19184,35 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   runs before, under and after the mutation, the full library and Learning suites, and `git diff`
   showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
   lint scope applies beyond the lander's gate. (w4)
+- 2026-12-05 — P2.46's expiring-set record holds when re-read against HEAD, with its passing counts
+  marked as the landing's and its `TtlCache` dependency re-checked after P2.78 and P2.85 changed that
+  cache. `81a97cf18` is an ancestor of HEAD and touched seven files - the new `IExpiringSet` and
+  `TtlSet`, the three-fact contract test, the one-line `: IExpiringSet<TKey>` clause on
+  `ExpiringSet.cs`, the generated index's two `implements` rows, `ARCHITECTURE.md` §13's ExpiringSet
+  row and this item - none a LeetCode, benchmark, solution or timed file, and no commit since touches
+  `DSAExperimentation/Mechanisms/ExpiringSet/` or its test folder. At HEAD `IExpiringSet<TKey>` states
+  set, renewal and count-at-a-moment, each taking the caller's moment and refusing a backward one;
+  `ExpiringSet` implements it over the FIFO of lives unchanged, `TtlSet` over `TtlCache<TKey, bool>`,
+  and no clock is read anywhere under `Mechanisms/`. P2.78 and P2.85 moved `TtlCache` onto the shared
+  timed-entry store and added `Purge` without changing the `Set`/`TryGetValue`/`Count` relation
+  `TtlSet` reads, and the contract suite passes against the current cache. The proof reran: the
+  thirteen focused facts pass; removing `_lives.Set(key, true, now);` from `TtlSet.TryRenew` failed
+  exactly `EditScript_AnswersTheSameOnBothConfigurations` and
+  `Renewal_RestartsTheLifeOnBothConfigurations` (2 failed, 11 passed), and the byte-identical restore
+  (`git status` and `git diff` empty, SHA-256 unchanged) passed 13 of 13. At HEAD the Release library
+  builds with 0 warnings, `DSAExperimentation.Tests` passes 5,433 of 5,433 and the Learning suite 224
+  of 224, so the record's 5,327 and 205 are the landing's counts. This is the pass's unit because
+  every implementable item is claimed (`measure-phase-2` and `records-p1.5-w2-audit` by claim
+  directories with no owner file, and `records-p2.38-audit`, `records-p2.43-audit`,
+  `records-p2.44-audit` and `records-p2.45-audit` by w5, w4, w1 and w2) or deferred by the owner's
+  2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's
+  items), and P2.46 is the next phase-2 library item no records claim had covered. It claims
+  `records-p2.46-audit`. Checked: `git merge-base --is-ancestor 81a97cf18 HEAD`, the landing's stat,
+  the empty file history since over both folders, the contract, both configurations and the test file
+  at HEAD, the two index rows and §13's row, the Release build, the focused facts before, under and
+  after the mutation, the full library and Learning suites, and `git diff` showing only this ledger.
+  Docs-only, so the ledger is the only changed file and no build, test or lint scope applies beyond
+  the lander's gate. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
