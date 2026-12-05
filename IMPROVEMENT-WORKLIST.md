@@ -11829,6 +11829,40 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the arm's paths, the pending list's line, the 1,105-question count, the 20-test runs before,
   during and after both mutations, and `git diff` showing only this ledger. Docs-only, so the ledger
   is the only changed file and no build, test or lint scope applies beyond the lander's gate. (w5)
+- 2026-12-04 — P2.8d's record holds when re-read against the parent's done-when at HEAD, and its
+  proof reruns. At HEAD `d61dc347` `LongestPathWithDifferentAdjacentCharactersPromise.IsKeptBy`
+  refuses an empty or unrooted array, a `labels` string whose length differs from `parent`
+  (`:33-36`), a parent id outside `[0, parent.Length)` (`:38-44`) and a walk that closes a cycle or
+  misses node 0 (`:46`, `:52-86`); the length guard is P2.8d's and the tree law around it is
+  P2.8e's. The pinned `DroppedCaseIndexes`
+  (`LongestPathWithDifferentAdjacentCharactersPromiseTests.cs:12-16`) holds 37 catalog indexes
+  against 49 catalog cases (2 examples plus 47 dataset), so 10 of the 47 dataset cases stay inside,
+  as the record says. The tree-break witness is dataset case 5 (catalog index 7): with the length
+  guard removed the catalog fact's actual dropped list is `[7]`, so the other 36 are dropped by the
+  length half alone and that one case breaks both, which is why the record's two fixtures pin each
+  half on its own (the equal-length tree break `[-1, 0, 2] "abc"` and the valid-tree length break
+  `[-1, 0, 1] "abcd"`, `:23-32`). The strategies index `labels` only by node id
+  (`LongestPathWithDifferentAdjacentCharactersSolution.cs:71`, `:104`), so a longer string is read
+  only up to n and the recorded answer stands; the four constraint-reason drop lists name no LC 2246
+  case, so the record's "no length-breaking case was dropped" is not contradicted, though this audit
+  does not rerun the import report. Rerun: the 15 scoped tests at HEAD (7 promise, 8 solution) pass
+  and LC 2246's 2 `CatalogCaseTests` strategy rows pass; the record's 14 is its landing count (4
+  promise, 8 solution, 2 catalog rows), and P2.8e added three promise fixtures since, which is the
+  only difference at HEAD. The proof reran: removing the length guard failed the `[-1, 0, 1] "abcd"`
+  fixture and the catalog fact (2 of 15 failed, actual dropped list `[7]`), the file was restored
+  byte for byte (`git status` clean), rebuilt and 15 of 15 pass again. `84dad1242` (P2.8e) is the
+  only commit after `efc1c0e5` over the four LC 2246 paths and it changes only the tree half, so
+  nothing else invalidates the record; no status, done-when, must-not, code, test, benchmark or
+  pending-list entry changes. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-3` by w3, `records-p2.4-w2-audit` by w4, `records-p2.8e-audit` by w2 and
+  `records-p3.3-w1-audit` by w1) or waits (P2.7-W2a to W2d on the phase-2 measurement's remaining
+  sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, P3.4 on the phase-2 measurement's lock,
+  the phase-2 audit on P2.7-W2 and P2.8, and phase 4 on the phase-3 audit). It claims
+  `records-p2.8d-audit`. Checked: the files and lines above at HEAD, `git log efc1c0e5..HEAD` over
+  the four paths, `git show --stat` of `efc1c0e5` and `84dad1242`, the 47- and 2-case file counts,
+  the 15 scoped tests and the 2 catalog rows, the mutation's two failures and the byte-identical
+  restore, and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
+  file and no build, test or lint scope applies beyond the lander's gate. (w5)
 
 - 2026-12-04 — P3.3-W1's record is re-read against HEAD and one statement corrected in three
   places. What holds: both children are DONE with their landings in history (`BinaryTreeRepresentationBenchmarks`
