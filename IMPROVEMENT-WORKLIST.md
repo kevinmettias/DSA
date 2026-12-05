@@ -5323,6 +5323,22 @@ fixed workload.
       `:69-72`, hands `graph.Successors` to `DagFold.Fold`), and `[GlobalSetup]` builds the frozen
       `WaysGraph` (`NumberOfWaysToArriveAtDestinationBenchmarks.cs:25`). No row, verdict, class or
       pending entry changes; the owner queue's M1a tally is brought to HEAD in this commit.
+    - **Record — M1b-1 `ShortestPathHeuristicBenchmarks` not measured (2026-12-04).** The pass
+      that claimed `measure-phase-2` found `F:/build/bdn-ab.lock` present when it started at
+      23:31:43 and at two further checks before 23:34; its three `bdn-ab run` attempts each exited 3
+      on it before building or starting a class (`runCommand` takes the lock at `run.go:69`, before
+      `buildSides`). No log under `F:/build/loop/scratch` is newer than 22:05:24 (M1a-9's A/A after
+      log) — the newest scratch file of any kind is w2's 23:32:55 proof backup — and no peer had
+      claimed `measure-phase-2` or `measure-phase-3` at either check, so no measurement writing
+      into this loop's scratch was live: the holder is either a run writing elsewhere or a stale
+      lock, two cases a worker session cannot tell apart and cannot clear. The owner queue's lock
+      entry records both recovery mechanisms; this occurrence shows the driver's stale-lock removal
+      had not fired for the directory by 23:34. No M1b-1 log exists, so the sub-pass stays
+      unmeasured with this reason and a later pass runs it from a clear lock. No row, verdict, class,
+      candidate, pending entry or shipped file changes. The class itself is byte-identical at
+      `514c86d5` and HEAD (`git diff 514c86d5 HEAD` over
+      `DSAExperimentation.Benchmarks/StrategySwaps/ShortestPathHeuristicBenchmarks.cs` is empty), so
+      the pair both sides will measure is the one W2b's proof requires.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/`, and the owner's `F:/build/loop/scratch/phase2-base` before
     checkout, which a sub-pass reads and `-build` compiles but never creates, removes or moves. A
@@ -7882,6 +7898,15 @@ recommendation. The loop works on other items meanwhile.
   measurement while an earlier phase's is unrecorded (the order is already §21.6's, but nothing
   enforces it across workers); (c) leave it to the lock and accept passes that report rather than
   measure, as M1a-9's first record did. Recommendation: (a), with (c) meanwhile.
+  **Recurred 2026-12-04 (23:31 to 23:34, with no measurement visible in the loop's scratch):** the
+  pass that claimed `measure-phase-2` to run M1b-1 `ShortestPathHeuristicBenchmarks` found the lock
+  at every check; its three `bdn-ab run` attempts exited 3 before building or starting a class. No
+  log under `F:/build/loop/scratch` is newer than 22:05:24, the newest scratch file of any kind is
+  w2's 23:32:55 proof backup, and no peer had claimed `measure-phase-2` or `measure-phase-3`, so
+  the holder is either a run writing outside the loop's scratch or a stale lock — a worker can
+  neither tell the cases apart nor clear the directory. The sub-pass stays unmeasured (P2.7-M's
+  "Record — M1b-1 ... not measured") and the next measurement pass reads the lock again; if the
+  driver's option (a) check ran before this pass, it found a process it took for a live measurement.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
