@@ -5135,11 +5135,18 @@ evaluation policy and termination), preconditions, invariants (§21.7), derivati
 implementation, specialization axes, failure conditions, deviations (where an application departs
 from the general structure, and whether the limit is mathematical or the library's), complexity and
 interview derivation. The generated sections follow: related concepts by
-relationship and evidence class, specialization records, implementations, experiments, and the
-problems that apply the concept, grouped by the variation each takes of it. The index's other
-direction is generated beside them: a page per problem lists its strategies and, for each, the
-concept and variation it applies, and the two page kinds link to each other; the generated README
-and the study paths link every concept to its page. Monotone boundary search,
+relationship and evidence class with a pointer to the concept graph, specialization records,
+implementations, experiments, and the problems that apply the concept, grouped by the variation each
+takes of it. The index's other direction is generated beside them: a page per problem lists its
+strategies and, for each, the concept and variation it applies, the problem index names on each entry
+the concepts and variations that problem takes, and the two page kinds link to each other. The
+generated README lists every family's concepts in the order the family's definition studies them and
+links the problem index, the study views and the concept graph; the study paths link every concept to
+its page and end in a link to the family's blind list and key; and every key entry links its family,
+its concept and the problem's study page. The concept graph restates the curated relationships whose
+two ends are concepts, grouped by kind, so the edges the pages state one at a time can be read whole.
+A test resolves every generated link, and another walks the links from the generated README and fails
+if any generated page is unreachable from it. Monotone boundary search,
 for instance, runs over an explicit sorted sequence (LC 35, LC 34), an implicit numeric range (LC 69,
 LC 278), a computed feasibility test (LC 875, LC 1011) or a feasibility test that is itself an
 algorithm (LC 410). Each problem lists its constraints and its complexity under them, its
@@ -5309,6 +5316,10 @@ modes:
 | Standalone reconstruction | Writing the minimal solution without the library, in C#, Rust or C |
 | Generalization exercise | Saying what changes when an assumption weakens |
 | Transfer assessment | Solving applications not studied before |
+
+Each mode's artifact is generated and linked from the study README: the concept index and the
+problem index, the concept graph, the family paths with their practice links, the optional blind
+lists and keys, and the progress summary.
 
 The last four matter most. Progress is measured by them rather than by a count of problems solved,
 through five questions:

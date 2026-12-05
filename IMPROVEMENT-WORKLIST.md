@@ -11004,6 +11004,27 @@ Reconciliation:
     `BinaryTreeTopology`1`; the suite passes 243 of 243; the gate reports 0 findings; `DSA.slnx`
     builds with 0 warnings and 0 errors.
 
+- **P2.122 The architecture states the views it now generates — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the generated set grew through P2.110-P2.121 - the concept graph, the problem index's
+    concepts, study order on the front door, linked headings and keys, the practice footer, and the
+    two link tests - while ARCHITECTURE 21.4 and 21.7 still described the earlier generated surface;
+    the record a reader trusts to know what exists had fallen behind the artifacts.
+  - Change:
+    - Section 21.4 now names the graph pointer on related sections, the problem index's concepts and
+      variations, the front door's study order and its links to the problem index and study views,
+      the path's practice footer and the key's family, concept and study-page links, the concept
+      graph, and the link-resolution and reachability tests. Section 21.7 states that each study
+      mode's artifact is generated and linked from the study README.
+  - Territory: `ARCHITECTURE.md`; this item.
+  - Done when: each sentence names an artifact or test that exists, no claim exceeds what the
+    generated files and tests show, and the gate reports no finding on the changed file.
+  - Must not: describe a proposed view as built, or alter sections outside 21.4's generated-outputs
+    passage and 21.7's modes.
+  - Proof: the passage names the concept graph, the problem index's concepts, the study order, the
+    practice links, the key's links, and both link tests; the suite still passes 243 of 243; the gate
+    reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
