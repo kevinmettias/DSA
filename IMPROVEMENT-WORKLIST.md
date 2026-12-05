@@ -7523,6 +7523,26 @@ the deferred list rather than another run.
     and its rank-0 read throws; a rank the path lacks throws; `DSAExperimentation` built with 0
     warnings, `DSAExperimentation.Tests` passed 5,247 of 5,247 and `DSAExperimentation.Learning.Tests`
     passed 205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its passing counts marked
+    as the landing's. The landing `6c0e9a619` is an ancestor of HEAD and touched only
+    `DoublyLinkedPredecessors.cs`, its test, three generated-index rows, `ARCHITECTURE.md` and this
+    ledger; no node shape, forward relation, LeetCode, benchmark or solution file changed. At HEAD
+    `DoublyLinkedPredecessors<TValue>` declares
+    `ITreeSuccessors<DoublyLinkedListNode<TValue>, LinkedSuccessorsChildren<...>>` and its
+    `Successors` reads `vertex.Previous` (`DoublyLinkedPredecessors.cs:16-24`, `:22-23`), while
+    `LinkedSuccessors` still reads `vertex.Next` (`LinkedSuccessors.cs:17-25`) and the one-or-none
+    view stays the shared `LinkedSuccessorsChildren` (`LinkedSuccessorsChildren.cs:14-27`). The only
+    later change in the folder is P2.29's additive `RandomPointerChildren`/`RandomPointerSuccessors`;
+    `git diff 6c0e9a619 HEAD` over the landing's five files is empty. The generated index carries the
+    three `implements` rows at HEAD (`relationships.tsv:2922-2924`), §13's linked-list row names the
+    type (`ARCHITECTURE.md:952`), and §13.11's forward-link paragraph states it
+    (`ARCHITECTURE.md:1768-1769`). The proof reran: `DoublyLinkedPredecessorsTests` passes 3 of 3 -
+    the interior node's `Previous` by identity, the head's empty view and its rank-0 throw, and a
+    rank past the single successor throwing; changing `Successors` to read `vertex.Next` failed exactly
+    `Successors_InteriorNode_NamesItsPreviousNode` (1 failed, 2 passed of 3), and the byte-identical
+    restore (1665 bytes, `git status` clean) passes 3 of 3. `DSAExperimentation.Tests` passes 5,432
+    of 5,432 and `DSAExperimentation.Learning.Tests` 224 of 224 at HEAD, so the record's 5,247 and
+    205 are the landing's counts. No status, Change, done-when, must-not, type, test or row changes.
 
 - **P2.29 The random-pointer list's reference edges as a graph-tier topology — DONE (2026-12-05;
   the owner's architectural-stabilization round; no timed code changes).**
@@ -18191,6 +18211,32 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   6-of-6, full 5,433-of-5,433 and Learning 224-of-224 runs, the mutation and its restore, sixteen
   C# phase sweeps with 0 findings on changed lines, and `git diff` naming the four code files and
   this ledger. (w3)
+- 2026-12-05 — P2.28's record holds when re-read against HEAD, with its passing counts marked as
+  the landing's. The landing `6c0e9a619` is an ancestor of HEAD and touched only
+  `DoublyLinkedPredecessors.cs`, its test, three generated-index rows, `ARCHITECTURE.md` and this
+  ledger, so no node shape, forward relation, LeetCode, benchmark or solution file changed, and
+  `git diff 6c0e9a619 HEAD` over the five landing files is empty. At HEAD the witness declares
+  `ITreeSuccessors` over the doubly linked node and reads `Previous` (`:16-24`, `:22-23`), reusing
+  the forward relation's own `LinkedSuccessorsChildren` one-or-none view (`:14-27`), while
+  `LinkedSuccessors` still reads `Next` (`:17-25`); P2.29's later `RandomPointerChildren` and
+  `RandomPointerSuccessors` are additive files beside them. The generated index carries the three
+  `implements` rows (`relationships.tsv:2922-2924`), §13's linked-list row names the type
+  (`ARCHITECTURE.md:952`), and §13.11's forward-link paragraph states it (`:1768-1769`). The proof
+  reran: `DoublyLinkedPredecessorsTests` passes 3 of 3; changing `Successors` to read `vertex.Next`
+  failed exactly `Successors_InteriorNode_NamesItsPreviousNode` (1 failed, 2 passed of 3), and the
+  byte-identical restore (1665 bytes, `git status` clean) passes 3 of 3. The full suite passes
+  5,432 of 5,432 and the learning suite 224 of 224 at HEAD, so only the landing's 5,247 and 205 are
+  annotated. This is the pass's unit because every implementable item is claimed (`measure-phase-2`
+  and `records-p1.5-w2-audit` by claim directories with no owner file, `records-p2.24-audit` to
+  `records-p2.27-audit` by other passes) or deferred by the owner's 2026-12-04 directive (P2.7-W2b
+  to W2d, P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's items), and P2.28 is a phase-2
+  library item no records claim had covered. It claims `records-p2.28-audit`. Checked:
+  `git merge-base --is-ancestor 6c0e9a619 HEAD`, the landing's `git show --stat`, the empty diff
+  since it over the five files, the witness and the shared children view at HEAD, P2.29's additive
+  folder diff, the three generated rows and §13's row and paragraph, the filtered 3-of-3, full
+  5,432-of-5,432 and learning 224-of-224 runs, the `Next` mutation and its byte-identical restore,
+  and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
