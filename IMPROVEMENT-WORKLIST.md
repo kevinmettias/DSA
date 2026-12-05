@@ -5962,8 +5962,12 @@ measured.
     processes and it must be identical; remove the dedicated reference arm and the matrix's shared
     answers are no longer checked, which the class's tests catch.
 
-- **P3.3-W1b The fold-form experiment — SPECIFIED (2026-12-04; second of P3.3-W1's two passes,
-  runs after P3.3-W1a).**
+- **P3.3-W1b The fold-form experiment — DONE (2026-12-04, the owner's session, by the owner's
+  exception in "L12 loop decisions"; second of P3.3-W1's two passes, runs after P3.3-W1a).**
+  Verified: the five fold forms and the hand-written reference answer the same height and size on
+  both shapes at both sizes; removing the reference arm breaks the class's tests (CS1061);
+  `WorkloadFingerprintTests` holds the class's fingerprint across two processes; no BenchmarkDotNet
+  run. One reading is recorded in "L12 loop decisions".
   - Why: D10 needs the five ways of running the product fold compared before its outcome is decided
     (P3.3-W2), and §21.2's specialization frontier asks whether the form that eliminates the
     per-node allocation earns its place; the five arms are the rows P3.4-2 times.
@@ -6632,6 +6636,13 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `SkewedFoldTierBenchmarks` uses: `DagFold` over the skewed dedicated tree overflowed a test thread at
   3,000 levels, its frames carrying the slot views, so the deepest size is a third of the depth that
   failed.
+- 2026-12-04 (owner's session, P3.3-W1b) — the projected-view, incremental and binary fold forms each
+  restate `HeightAlgebra` and `SizeAlgebra` in the shape the form needs (a component reading a view,
+  one adding a child at a time, one combining two child results), in `BinaryTreeFoldForms`, because
+  those algebras' `Combine` takes a span it owns and no other shape; the laws are the same two, held by
+  `BinaryTreeFoldFormsTests`, so the form is still the one thing that varies. The four span-based forms
+  run on one engine, `TreeFold` over `BinaryTreeTopology`; the binary form has no span, so it is its
+  own recursion over `BinaryTreeSlots`. The shapes and sizes are `BinaryTreeRepresentationBenchmarks'`.
 
 - 2026-12-04 — Phase 3's measurement pass is specified as P3.4, because the phase named the pass in
   prose but gave it no item: P3.3-W2 "runs after the phase's measurement pass", while the pass rule
