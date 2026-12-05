@@ -7987,6 +7987,35 @@ the deferred list rather than another run.
     drawing from an empty policy throws; 20 inserts into a capacity-3 cache keep the count at 3;
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,291 of 5,291 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its passing counts marked
+    as the landing's and one observation. `d90bcd424` is an ancestor of HEAD and touched five files -
+    the new `RandomEvictionPolicy.cs` and `RandomEvictionPolicyTests.cs`, one generated-index row
+    (`relationships.tsv:13859`), `ARCHITECTURE.md` §13's Cache row and this item - none a LeetCode,
+    benchmark, solution or timed file, and no later commit touches `RandomEvictionPolicy.cs`, its
+    test, `PolicyCache.cs`, `FifoEvictionPolicy.cs` or either specialized cache folder, so the policy
+    and its test are the landing's bytes. At HEAD `RandomEvictionPolicy<TKey>` (`where TKey : notnull`)
+    is a readonly struct over the caller's `Random`, a `List<TKey>` presence list and a
+    `HashMap<TKey,int>` index map: `OnAccess` is a no-op, `OnInsert` appends the key and records its
+    index, and `SelectVictim` throws `InvalidOperationException` on an empty policy, draws
+    `_random.Next(_keys.Count)`, and swap-removes the drawn slot (the last key moves into it with its
+    index refreshed, the last slot is removed, and the victim's map entry is dropped). `PolicyCache`
+    keeps the policy in a non-readonly field because a call through a readonly field of a generic
+    struct type copies it first, evicts through `_eviction.SelectVictim()` only when a new key finds
+    the cache full, and calls `OnInsert` after storing. The generated index carries the
+    `implements IEvictionPolicy\`1` row; §13's Cache row names the type, and both policy paragraphs
+    (§13.7 and §17.6b) name it with the other two shipped policies. The proof reran: the four focused
+    tests pass 4 of 4; deleting `OnInsert`'s `_keys.Add(key)` (leaving the presence list empty) failed
+    `Compose_IntoTheCache_EvictsOneHeldKeyAndKeepsTheOthers`,
+    `SelectVictim_ForgetsOnlyTheChosenKey` and
+    `RepeatedInserts_KeepTheCapacityAndThePresentKeys` (3 failed, 1 passed, the empty-policy throw
+    alone), and the restored file is byte-identical to the HEAD blob (SHA-256 `95ea5087...`;
+    `git status` and `git diff` empty) with the four green again. At HEAD the Release library builds
+    with 0 warnings, `DSAExperimentation.Tests` passes 5,487 of 5,487 and
+    `DSAExperimentation.Learning.Tests` 248 of 248, so the record's 5,291 and 205 are the landing's
+    counts. Observation, not a gap: `_indexByKey` is written by `OnInsert` and the swap-remove but no
+    member reads it - the drawn index comes from the presence list itself - so the map is currently
+    dead state the Change's "index map" sentence names but no done-when or proof depends on; removing
+    it is a cleanup for a later item, not a correction of this record.
 
 - **P2.39 The cursor-access capability — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -20862,6 +20891,40 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   of the three mutations, the full library and Learning suites, and `git diff` showing only this
   ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
   applies beyond the lander's gate. (w3)
+- 2026-12-05 — P2.38's random-eviction-policy record holds when re-read against HEAD, with its two
+  passing counts marked as the landing's and the policy's index map recorded as an observation.
+  `d90bcd424` is an ancestor of HEAD and touched five files - the new `RandomEvictionPolicy.cs` (72
+  lines) and `RandomEvictionPolicyTests.cs` (72), one generated-index row
+  (`relationships.tsv:13859`), `ARCHITECTURE.md` (its §13 Cache row and the two policy paragraphs)
+  and this item - none a LeetCode, benchmark, solution or timed file, and no commit since touches
+  either policy file, its test, `PolicyCache.cs`, `FifoEvictionPolicy.cs`, `LruCache/` or `LfuCache/`
+  (P2.67 added `MruEvictionPolicy` beside them and P2.88/P2.90/P2.92 reworked tests in the folder
+  without touching this test), so the type and test are the landing's bytes. At HEAD the type is a
+  readonly struct `where TKey : notnull` over the caller's `Random`, a `List<TKey>` presence list and
+  a `HashMap<TKey,int>` index map; `OnInsert` appends and indexes, `OnAccess` is a no-op, and
+  `SelectVictim` throws on an empty policy, draws `_random.Next(_keys.Count)` (uniform over the held
+  slots) and swap-removes the drawn slot, refreshing the moved key's index and dropping the victim's.
+  `PolicyCache` keeps the policy non-readonly (a call through a readonly generic-struct field copies
+  it) and calls `SelectVictim` only for a new key at capacity, then `OnInsert`. The index row, §13's
+  row and both policy paragraphs name the type. The proof reran: four of four focused tests pass;
+  deleting `_keys.Add(key)` from `OnInsert` failed three of four (`Compose...`, `Forgets...`,
+  `RepeatedInserts...`; only the empty-policy throw passed), and the restored file is byte-identical
+  to the HEAD blob (SHA-256 `95ea5087...`; `git status` and `git diff` empty) with four green again.
+  At HEAD the Release library builds with 0 warnings, `DSAExperimentation.Tests` passes 5,487 of
+  5,487 and `DSAExperimentation.Learning.Tests` 248 of 248, so the record's 5,291 and 205 are the
+  landing's counts. Observation, not a gap: the index map is maintained but never read - the drawn
+  index comes from the presence list, so the map is dead state the Change names but no done-when or
+  proof depends on; removing it is a cleanup for a later item. This is the pass's unit because every
+  implementable item is claimed (`measure-phase-2` and `records-p1.5-w2-audit` by claim directories
+  with no owner file, `records-p2.53-audit` by w3, and P2.44 by w5) or deferred by the owner's
+  2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's
+  items), and P2.38 is the next phase-2 library item no records claim had covered. It claims
+  `records-p2.38-audit`. Checked: the ancestry, the landing's stat, message and file list, the empty
+  history since over the policy, its test and the other cache files, the type and its test at HEAD,
+  the generated row and §13's two paragraphs, the Release build, the focused tests before, under and
+  after the mutation, the full library and Learning suites, and `git status`/`git diff` showing only
+  this ledger. Docs-only, so the ledger is the only changed file and no lint scope applies beyond the
+  lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
