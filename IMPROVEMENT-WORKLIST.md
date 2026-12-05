@@ -641,6 +641,41 @@ Rules for every item:
       - The timed loops change, so the benchmark arms are measured by §21.5.
       - Wider subset enumeration (an arbitrary-width bitset, recursive include and exclude,
         iterative backtracking) is an investigation in L12's recorded objectives, not this item.
+      - **Re-read 2026-12-04 (records pass):** the record holds at HEAD, with one refinement. The
+        landing `a252d999` is an ancestor, and the two later commits over the five folders
+        (`a76380676`, `3214e8119`) add a domain attribute and move the reach attribute without
+        changing a loop. Each brute force still takes its bound from a `SubsetMaskBound` that
+        returns `1UL << elementCount` and refuses above 63 (`ChalkboardXorGameSolution.cs:69-80`,
+        `ClosestSubsequenceSumSolution.cs:70-81`,
+        `CountTheNumberOfSquareFreeSubsetsSolution.cs:157`,
+        `FindPolygonWithTheLargestPerimeterSolution.cs:75` and
+        `LongestBinarySubsequenceLessThanOrEqualToKSolution.cs:86`), and tests its bits with
+        `1UL << i` (`ChalkboardXorGameSolution.cs:91,114,138`, `ClosestSubsequenceSumSolution.cs:57`,
+        `CountTheNumberOfSquareFreeSubsetsSolution.cs:135`,
+        `FindPolygonWithTheLargestPerimeterSolution.cs:57`,
+        `LongestBinarySubsequenceLessThanOrEqualToKSolution.cs:70`), so the unsigned 64-bit counter,
+        bound and bit test are the landing's. Every 31/32/33/63 bound theory and every 64-element
+        refusal survives: `ChalkboardXorGameSolutionTests.cs:24-33,54-65` with the closed form
+        answering at 64 (`:67-72`), `ClosestSubsequenceSumSolutionTests.cs:20-29,54-62`,
+        `CountTheNumberOfSquareFreeSubsetsSolutionTests.cs:19-28,48-56`,
+        `FindPolygonWithTheLargestPerimeterReachTests.cs:10-19,47-55` and
+        `LongestBinarySubsequenceLessThanOrEqualToKSolutionTests.cs:12-21,69-78` with the greedy arm
+        at `:80-84`. Each question's numeric bound is still stated where it is computed (Closest
+        `:16-19`, Square-Free `:33-39`, Find Polygon `:31-34`, Longest Binary `:33-36`), and
+        Square-Free still builds its prime table in the caller and threads it into the predicate
+        (`:43-45,135`). The refinement is the domain sentence: P1.8-W1 (`a7638067`) gave five of
+        these strategies an explicit `[LeetCodeDomain]` beside `StrategyRole.Restricted`
+        (Chalkboard's two arms at `ChalkboardXorGameSolution.cs:36-38,46-48`, Square-Free `:36-37`,
+        Find Polygon `:30-31`, Longest Binary `:36-37`), so "its declared domain" now names an
+        attribute for them; Closest Subsequence Sum's mask arm carries none — its only attributes
+        are the two `[LeetCodeReach]` lines (`ClosestSubsequenceSumSolution.cs:37,83`) — because its
+        63-element bound exceeds LC 1755's own 40, so that refusal is a guard no problem input
+        reaches. P0.1-W6b (`3214e8119`) moved the question-level reach onto each strategy, and the
+        reaches stay at or below 21 elements (`CountTheNumberOfSquareFreeSubsetsReach.cs:9` is the
+        largest), so such inputs stay out of every run, as the Change states. The landing's bdn-ab
+        timing was the item's scratch, whose logs are gone and whose result was every change inside
+        the A/A's variability; no later commit changed one of the five timed loops, so nothing
+        re-opens it. No status, done-when, must-not, code, test or pending-list entry changes.
     - **P0.1-W3, Cat and Mouse II's recursions, a correctness investigation — DONE** (`b6e4a49a`). Both `CanMouseWinByMemoizedRecursion` and
       `CanMouseWinByExhaustiveRecursion` answer true on case 31, where the recorded answer and
       retrograde analysis say false. That suggests a shared wrong assumption.
@@ -13636,6 +13671,31 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   their failure lists and `sha256sum` restores, and `git diff` showing only this ledger. Docs-only,
   so the ledger is the only changed file and no build or lint scope applies beyond the lander's
   gate. (w5)
+- 2026-12-04 — P0.1-W2's record holds when re-read against HEAD, with one refinement. The five
+  brute forces still take their bound and bit test from an unsigned 64-bit mask — `SubsetMaskBound`
+  returns `1UL << elementCount` and refuses above 63 in each of the five solution files, the
+  enumerations test `1UL << i`, and the landing `a252d999` is an ancestor — and every 31/32/33/63
+  bound theory and 64-element refusal still exists, with Chalkboard's closed form and Longest
+  Binary's greedy arm still answering at 64; each question's numeric bound is still stated where
+  it is computed, and Square-Free's prime table is still built by its caller and threaded into the
+  predicate. The refinement is the item's "the strategy's declared domain": P1.8-W1 (`a7638067`)
+  gave five of the six strategies an explicit `[LeetCodeDomain]` beside `StrategyRole.Restricted`,
+  while Closest Subsequence Sum's mask arm carries only its two `[LeetCodeReach]` lines, because its
+  63-element bound exceeds LC 1755's own 40, so its refusal is a guard no problem input reaches;
+  P0.1-W6b (`3214e8119`) moved the question-level reach onto each strategy, and those reaches stay
+  at or below 21 elements, so such inputs stay out of every run. The landing's bdn-ab timing was the
+  item's scratch, whose logs are gone and whose result was every change inside the A/A's
+  variability; no later commit changed one of the five timed loops. This is the pass's unit because
+  every implementable item is claimed (`measure-phase-2` by w4, `measure-phase-3` by w3, and the
+  records passes on P1.5-W2 and P2.7-W1g by w5) or waits (P2.7-W2b to W2d on the phase-2
+  measurement, P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 3's audit on the phase-2
+  audit), and P0.1-W2's record is one phase-0 record no records claim had covered. It claims
+  `records-p0.1-w2-audit`. Checked: the five solution files' bound, bit test, domain and reach
+  lines and their header bound statements, the five test files' `BoundCases` and 64-element
+  refusals, `git log a252d999..HEAD` over the five solution and test folders and the two commits'
+  diffs, the two reach files' bounds, `git merge-base --is-ancestor a252d999 HEAD`, and `git diff`
+  showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
+  lint scope applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
