@@ -6823,9 +6823,10 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     independent implementation of BST mechanics" - and today no rotation exists in the library at
     all.
   - Change:
-    - `BinaryTreeRotations.RotateLeft` and `RotateRight` over `BinaryTreeNode`: each names the child
-      that moves up, rewires the two links, and returns the subtree's new root, leaving the in-order
-      sequence unchanged.
+    - `BinaryTreeRotations.RotateLeft` and `RotateRight`: each names the child that moves up,
+      rewires the two links, and returns the subtree's new root, leaving the in-order sequence
+      unchanged. They landed over `BinaryTreeNode`; P2.41 generalized both over
+      `IBinaryChildLinks<TNode>`, so any node class with the two links rotates.
   - Territory: `DataStructures/Graph/Dags/Trees/`;
     `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/`; `ARCHITECTURE.md` §13's tree row;
     this item.
@@ -6838,6 +6839,23 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     needs throws; a left rotation followed by its right rotation restores the original root and
     sequence; `DSAExperimentation` built with 0 warnings and `DSAExperimentation.Tests` passed
     5,154 of 5,154.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its rotation signature
+    marked as P2.41's. What holds: the landing `e6930998a` is an ancestor of HEAD and touched only
+    `BinaryTreeRotations.cs`, its test, `ARCHITECTURE.md` §13 and this ledger; the six rotation facts
+    it added are at HEAD and pass beside P2.41's three generality facts (9 of 9, 0 failed, 19-21 ms);
+    `BinaryTreeNode` still carries only the settable `Left`/`Right` links and no parent link; and no
+    LeetCode, benchmark or solution file is in the landing. The correction the Change and this note
+    make: the landing declared `RotateLeft<TValue>(BinaryTreeNode<TValue>)` and
+    `RotateRight<TValue>(BinaryTreeNode<TValue>)`, while at HEAD both are generic over
+    `IBinaryChildLinks<TNode>` (`RotateLeft<TNode>(TNode) where TNode : class,
+    IBinaryChildLinks<TNode>`), which P2.41 (`ed035c2b0`) introduced with the `BinaryTreeNode`
+    witness and a probe node. The proof reran: replacing `root.Right = pivot.Left;` with
+    `root.Right = null;` failed 1 of 9 - the wider-tree in-order fact, which lost 5 - and restoring
+    the file byte-identically (2,994 bytes, `git status` clean) leaves 9 of 9 passing. The 5,154 is
+    the landing's `DSAExperimentation.Tests` count, not HEAD's; the landing's territory did not
+    include the concept index, and the `BinaryTreeRotations requires IBinaryChildLinks` row arrived
+    with P2.41's landing, which no P2.15 done-when required. No status, done-when, must-not, code or
+    test changes.
 
 - **P2.16 Separate the commutative monoid from the abelian group — DONE (2026-12-04; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -15656,6 +15674,27 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   tests (6 of 6) and the full `DSAExperimentation.Tests` run (5,223 of 5,223), and `git diff`
   showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
   lint scope applies beyond the lander's gate. (w5)
+- 2026-12-05 — P2.15's record is re-read against HEAD, and its Change's rotation signature is marked
+  superseded by P2.41. At HEAD `BinaryTreeRotations.RotateLeft<TNode>` and `RotateRight<TNode>` are
+  generic over `IBinaryChildLinks<TNode>` where the landing `e6930998a` declared them over
+  `BinaryTreeNode<TValue>`; the six rotation facts and P2.41's three generality facts pass 9 of 9,
+  the landing touched only its class, its test, ARCHITECTURE §13 and the ledger, `BinaryTreeNode`
+  still has no parent link, and no LeetCode, benchmark or solution file is in it. The proof reran:
+  a removed link rewire failed 1 of 9 (the wider-tree in-order fact) and the byte-identical restore
+  passes 9 of 9. The 5,154 count is marked as the landing's and the concept index's
+  `BinaryTreeRotations requires IBinaryChildLinks` row as P2.41's, which no P2.15 done-when required.
+  This is the pass's unit because every implementable item is claimed (`audit-phase-2` by w4,
+  `measure-phase-2` and `records-p1.5-w2-audit` by claim directories with no owner file,
+  `records-deferred-phase2` by w1, `records-owner-queue-p17` by w5 and `records-p0.1-w4b-audit` by
+  w2) or waits (P2.7-W2b to W2d on the measurement the owner's 2026-12-04 directive defers, P2.8b on
+  the owner queue, P3.3-W2 on P3.4, and phase 3's and phase 4's items on the directive and the
+  phase-2 audit), and P2.15 is a phase-2 library item no records claim had covered. It claims
+  `records-p2.15-audit`. Checked: `git merge-base --is-ancestor e6930998a HEAD`, the landing's
+  `git show --stat` and diff, P2.41's `ed035c2b0` stat, `BinaryTreeRotations.cs`, both rotation test
+  classes, `IBinaryChildLinks.cs` and `BinaryTreeNode`'s declaration at HEAD, the filtered 9-of-9 run
+  before, under and after the mutation, `git status` clean after the restore, and `git diff` showing
+  only this ledger. Docs-only, so the ledger is the only changed file and no build or lint scope
+  applies beyond the lander's gate.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
