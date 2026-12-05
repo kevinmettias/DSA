@@ -1233,7 +1233,7 @@ Rules for every item:
   - Proof: an A/A directory whose recorded change is shrunk below a row's change must flip that row
     from inconclusive to conclusive.
 
-- **P0.6-W2 The Workload column: the specification — DONE (2026-12-03).**
+- **P0.6-W2 The Workload column: the specification — DONE (2026-12-03, landed as `a5654718b`).**
   - Change: what builds the workload, in a `Workload` column in the Benchmarks project. A generated
     class's is its catalog snapshot — the question's slug and its snapshot case count, read from the
     solution type's `LeetCodeQuestionAttribute` and `LeetCodeCatalog.Cases`, never from a run. A
@@ -1259,6 +1259,32 @@ Rules for every item:
     - take a workload's identity from a class or method name.
   - Proof: two probe classes identical but for one constant's value must show different `Workload`
     texts, with their arms and the build unchanged.
+    **Re-read 2026-12-04 (records pass):** the record holds at HEAD, and its landing commit and
+    rerun proof are recorded. `WorkloadColumn.WorkloadOf` writes the specification and the
+    fingerprint (`WorkloadColumn.cs:74-82`): `CatalogWorkload` reads `CatalogColumns.QuestionOf` -
+    the solution type's `LeetCodeQuestionAttribute` - and `LeetCodeCatalog.Cases(question.TitleSlug)`
+    for the `catalog <slug> (<n> cases)` text, never a run (`:89-95`), and `DeclaredWorkload` lists
+    the case's `[Params]` then every `const` field the type declares, private ones included, in
+    metadata (declaration) order with `GetRawConstantValue` (`:110-134`); a class that declares
+    neither says `none`. The provider is a file of its own (`WorkloadColumnProvider.cs:8-13`) and
+    `BenchmarkConfig.For` adds it with one line (`BenchmarkConfig.cs:47`), beside P0.5's
+    `ScopeColumn` as the record anticipated. The specification reads the type and the case's
+    parameters only; the fingerprint beside it is P0.6-W3's `WorkloadFingerprint.Of`, which runs the
+    class's own `[GlobalSetup]` through `Prepare` and never an arm (`WorkloadFingerprint.cs:29,56`),
+    so nothing enters a timed method. The three value tests the done-when names exist with W3's
+    renamed spelling - `WorkloadOf_GeneratedClass_StatesItsCatalogSnapshotAndFingerprint`,
+    `WorkloadOf_HandWrittenClass_StatesItsParametersItsConstantsAndAFingerprint` and
+    `WorkloadOf_ClassDeclaringNoConstant_StatesOnlyItsParametersAndAFingerprint` - beside
+    `For_AnyArguments_AddsTheWorkloadColumn` and W3's two fingerprint facts; the class carries six
+    `[Fact]`s and passes 6 of 6 at HEAD. The landing added the `WorkloadColumnTests.cs`
+    `check-literals` waiver and the `WorkloadColumn.cs` `check-test-coverage` one; both are at HEAD
+    and the latter names the three current tests, as the phase-0 audit's correction required. The
+    phase-0 measurement's five printed rows carry the column in both shapes on real logs
+    (`:1367-1371`). The four tests the landing added and its 12,678 Benchmarks.Tests count are the
+    landing's; the proof reran: two probe classes identical but for a private `const int Seed`
+    (1 and 2) answered `const Seed=1; fingerprint ...` and `const Seed=2; fingerprint ...` from
+    `WorkloadOf` over BenchmarkDotNet's own discovery, with the same arm and no build change; the
+    probe was removed and the rebuilt project returned to 6 of 6.
 
 - **P0.6-W3 The Workload column: the realized fingerprint — DONE (2026-12-03).**
   - Change: a hash of the logical input the timed code actually receives, carried in the `Workload`
@@ -13354,6 +13380,38 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   their class's baseline arm, because each is itself a P2.2-W1 engine retarget and the item asks
   for every candidate its items name; a baseline that is only a control would not be a candidate.
   Both are kept on their absolute-time rows, which bdn-ab's ratio cannot judge. (w1)
+- 2026-12-04 — P0.6-W2's record holds when re-read against HEAD, and its landing commit and rerun
+  proof are recorded. At HEAD `a5654718b` is the item's landing: `WorkloadColumn.WorkloadOf` writes
+  the specification and the fingerprint (`WorkloadColumn.cs:74-82`), `CatalogWorkload` reading
+  `CatalogColumns.QuestionOf` - the solution's `LeetCodeQuestionAttribute` - and
+  `LeetCodeCatalog.Cases` for `catalog <slug> (<n> cases)` and `DeclaredWorkload` listing the case's
+  `[Params]` then every declared `const`, private ones included, in metadata order with
+  `GetRawConstantValue` (`:89-95`, `:110-134`); `WorkloadColumnProvider` is a file of its own
+  (`WorkloadColumnProvider.cs:8-13`) added to `BenchmarkConfig.For` by one line
+  (`BenchmarkConfig.cs:47`); and the fingerprint beside the specification is P0.6-W3's, running the
+  class's own `[GlobalSetup]` and never an arm (`WorkloadFingerprint.cs:29,56`). The three value
+  tests the done-when names exist with W3's renamed spelling and the class passes 6 of 6 at HEAD;
+  the landing's two `suppressions.json` waivers are present, the `check-test-coverage` one naming
+  the three current tests; §21.5 still states the two-part identity (`ARCHITECTURE.md:5130-5135`);
+  and `git log a5654718b..HEAD` over the four class, provider, config and test paths names only
+  `8b5452159` (W3, which added the fingerprint) and `a2fdff042` (P0.5's `ScopeColumn` in the same
+  config), so no later commit moved a fact the record states. The proof reran: two probe classes
+  identical but for a private `const int Seed` (1 and 2) answered `const Seed=1; fingerprint ...`
+  and `const Seed=2; fingerprint ...` from `WorkloadOf` over BenchmarkDotNet's own discovery, with
+  the same arm and no build change; the probe was deleted, the project rebuilt, and the six scoped
+  `WorkloadColumnTests` pass. Nothing in the record or the item text needed correction; the heading
+  gains its landing hash and the proof's rerun is marked. This is the pass's unit because every
+  implementable item is claimed (`measure-phase-2` and `measure-phase-3`, and the P1.3, P1.5-W2 and
+  P2.7-W2a record audits by other passes) or waits (P2.7-W2b to W2d on the phase-2 measurement's
+  remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3's audit on the phase-2
+  audit, and phase 4 on phase 3's), and P0.6's other two parts' records were re-read today
+  (`3e53139db`, `8c7d74f7c`) while W2's had not. It claims `records-p0.6-w2-audit`. Checked:
+  `WorkloadColumn.cs`, `WorkloadColumnProvider.cs`, `BenchmarkConfig.cs:47`,
+  `WorkloadColumnTests.cs`, `WorkloadFingerprint.cs:29,56`, `CatalogColumns.cs:98-112`,
+  `a5654718b`'s stat and its ledger and suppressions diffs, the two waiver entries at HEAD,
+  ARCHITECTURE §21.5, `git log a5654718b..HEAD` over the four paths, the six-test HEAD run, the
+  probe's run and deletion, and `git diff` showing only this ledger. Docs-only, so the ledger is
+  the only committed file and no build or lint scope applies beyond the lander's gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
