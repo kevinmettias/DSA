@@ -6586,6 +6586,28 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     hashed store answers the same node count; `DSAExperimentation` built with 0 warnings and
     `DSAExperimentation.Tests` passed 5,145 of 5,145.
 
+- **P2.14 Expose a linked list's forward path as a tree topology — DONE (2026-12-04; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's linked-structure discussion calls linked lists "the bridge between sequences
+    and graphs" and asks the topology abstraction to state which relation is exposed. Today every
+    linked configuration keeps a `Next` link nothing in the library reads as a topology, so no graph,
+    DAG or tree engine can walk a list.
+  - Change:
+    - `LinkedSuccessorsChildren<TNode,TValue>` exposes a node's forward successor as a children view:
+      one child at rank 0, none at the path's end.
+    - `LinkedSuccessors<TNode,TValue>` declares the tree tier (`ITreeSuccessors`) over it, because a
+      path has unique ancestry; the forward relation is the only one exposed, `Previous` and `Random`
+      staying each their own view.
+  - Territory: `DataStructures/LinkedList/`; `DSAExperimentation.Tests/DataStructures/LinkedList/`;
+    `ARCHITECTURE.md` §13's linked-list row and its forward-link paragraph; this item.
+  - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the forward-path
+    laws; no linked node's shape changes; no LeetCode, benchmark or solution file changes.
+  - Must not: add a link to a node configuration, expose `Previous` or `Random` through the forward
+    view, or weaken the tree tier's promise.
+  - Proof: an interior node's view names its `Next` by identity; the last node's view is empty and
+    its rank-0 read throws; a rank the path lacks throws; `DSAExperimentation` built with 0 warnings
+    and `DSAExperimentation.Tests` passed 5,148 of 5,148.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
