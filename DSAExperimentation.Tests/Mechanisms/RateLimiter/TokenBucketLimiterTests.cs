@@ -43,6 +43,18 @@ public sealed partial class TokenBucketLimiterTests
     }
 
     [Fact]
+    public void AdmittingAcrossTheIntExtremes_RefillsToTheBurst()
+    {
+        var limiter = new TokenBucketLimiter(burst: 2, unitsPerToken: 3);
+
+        Assert.True(limiter.TryAdmit(int.MinValue));
+        Assert.True(limiter.TryAdmit(int.MinValue));
+        Assert.True(limiter.TryAdmit(int.MaxValue));
+        Assert.True(limiter.TryAdmit(int.MaxValue));
+        Assert.False(limiter.TryAdmit(int.MaxValue));
+    }
+
+    [Fact]
     public void TimeRunningBackwards_Throws()
     {
         var limiter = new TokenBucketLimiter(burst: 1, unitsPerToken: 2);

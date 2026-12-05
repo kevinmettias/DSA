@@ -8812,6 +8812,57 @@ the deferred list rather than another run.
     token on schedule; backward time throws; a non-positive configuration throws;
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,354 of 5,354 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with one correctness correction,
+    its two passing counts marked as the landing's and one coverage observation. `fd67de6cd` is an
+    ancestor of HEAD and touched four files - the new `TokenBucketLimiter.cs` (76 lines) and
+    `TokenBucketLimiterTests.cs` (60), `ARCHITECTURE.md` §13's `RateLimiter/` row and this item - none
+    a LeetCode, benchmark or solution file; the generated `relationships.tsv` was regenerated with no
+    row because the class declares no relationship, which is what the commit message's "The Learning
+    index is regenerated" records. Two later commits touch the folder: `7cf438572` (P2.25's records
+    pass) moved the backwards-time message to the family's one `RateLimiterMessages` and fixed the
+    sliding window's int threshold, and `55fee8c8b` added `SlidingWindowLogLimiter` beside the two -
+    the only change to `TokenBucketLimiter` since the landing is that shared-message reference, its
+    behavior unchanged. At HEAD the class is the recorded bucket: a sealed class whose constructor
+    refuses a non-positive burst or refill, `TryAdmit` refilling by whole units elapsed, capped at
+    the burst, carrying the remainder, and throwing on a moment earlier than any named before;
+    §13's row names both configurations and §17.6b's paragraph names the sliding window. The
+    must-nots hold: the landing changed no `SlidingWindowLimiter` line, the class reads no clock, it
+    carries the remainder and caps at the burst. The correction: the record's law "refills whole
+    tokens with elapsed time, capped at the burst" failed at the int extremes - `_latest =
+    int.MinValue` served as both the never-called sentinel and a legal first moment, so a call after
+    a first at `int.MinValue` skipped the refill, and `now - _latest` was int arithmetic, so a span
+    wider than `int.MaxValue` wrapped and earned no token. P2.25's records pass had recorded both
+    halves as P2.53's to fix forward; at HEAD before the fix the new test failed on the third
+    admission (`Assert.True` expected true, actual false). `_started` now marks the first call and
+    `Refill` computes `_unitsTowardsToken + (long)now - _latest` and stores `total % unitsPerToken`,
+    so the whole-range span refills to the burst and the remainder is carried every call;
+    `AdmittingAcrossTheIntExtremes_RefillsToTheBurst` passes 1 of 1 and the five original facts pass
+    beside it. The proof reran: the six focused facts pass; dropping the cap (`_tokens += gained`)
+    failed exactly the large-jump fact (1 failed, 5 passed); making the accumulation non-cumulative
+    (`_unitsTowardsToken = now - _latest`) failed the burst-then-refill and fractional facts (2
+    failed, 4 passed); zeroing the remainder (`_unitsTowardsToken = 0`) failed the same two; each
+    reverse Edit left `git status` and `git diff` empty and the six green. At HEAD the Release
+    library builds with 0 warnings and 0 errors, `DSAExperimentation.Tests` passes 5,594 of 5,594
+    and `DSAExperimentation.Learning.Tests` 256 of 256, so the record's 5,354 and 205 are the
+    landing's counts. Lint: the sixteen C# phases swept over both changed folders report no finding
+    on a changed line (`diff-scoped-findings`: 0 of 11 over the source folder and 0 of 19 over the
+    test folder); the remaining rows are pre-existing on unchanged lines - the two constructor
+    ternaries and the public-method coverage row on this class, and the sliding-window files' own
+    rows. Observation, no item opened: the suite's polling patterns step one unit at a time and
+    land a refill on a multiple of `unitsPerToken`, so no fact pins the remainder carried across a
+    refill when the prior remainder is nonzero; the carry itself is load-bearing (zeroing it fails
+    two facts), and the arithmetic stores it every call. This is the pass's unit because every
+    implementable item is claimed (`measure-phase-2` and `records-p1.5-w2-audit` by claim
+    directories with no owner file, and `records-p2.2-w1-audit` by w2, `records-p2.38-audit` by w4
+    and `records-p2.54-audit` by w1) or deferred by the owner's 2026-12-04 directive (P2.7-W2b to
+    W2d, P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's items), and P2.53 is the next
+    phase-2 library item no records claim had covered. It claims `records-p2.53-audit`. Checked:
+    `git merge-base --is-ancestor fd67de6cd HEAD`, the landing's stat, message and name list, the
+    log and diff over both rate-limiter folders since it, the class and its test at HEAD, §13's row
+    and §17.6b's paragraph, the index's absence of a row for the type, the Release build, the six
+    focused facts before, under and after each of the three mutations, the full library and
+    Learning suites, the sixteen C# phase sweeps over both changed folders and their diff-scoped
+    reads, and `git diff` naming the two code files and this ledger. (w3)
 
 - **P2.54 The cardinality constraint, of which all-different is the limit-one case — DONE
   (2026-12-05; the owner's architectural-stabilization round; no timed code changes).**
@@ -21221,6 +21272,21 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   after the mutation, the full library and Learning suites, and `git status`/`git diff` showing only
   this ledger. Docs-only, so the ledger is the only changed file and no lint scope applies beyond the
   lander's gate. (w4)
+- 2026-12-05 — P2.53's token-bucket record holds when re-read against HEAD with one correctness
+  correction: its stated refill law failed at the int extremes, where `int.MinValue` doubled as the
+  never-called sentinel and the elapsed span was computed in int - P2.25's records pass had recorded
+  both halves as P2.53's to fix forward. `TokenBucketLimiter` now keeps a `_started` flag and
+  computes the span in long, storing `total % unitsPerToken` on every call, pinned by
+  `AdmittingAcrossTheIntExtremes_RefillsToTheBurst`, which failed at HEAD before the fix; the
+  suite's three mutations (dropped cap, non-cumulative accumulation, zeroed remainder) each failed
+  the facts they own and each restore left `git status` and `git diff` empty. The landing's 5,354
+  and 205 are marked as its counts (HEAD: 5,594 and 256); the index has no row for the type because
+  it declares no relationship, and the later shared `RateLimiterMessages` reference and
+  `SlidingWindowLogLimiter` are additive. Observation, no item opened: no fact pins a nonzero
+  remainder carried across a refill. Lint is clean on changed lines (0 of 11 source, 0 of 19
+  tests); two code files and this ledger changed. This is the pass's unit because every
+  implementable item is claimed or deferred by the owner's 2026-12-04 directive, and P2.53 was the
+  next phase-2 library item no records claim had covered. It claims `records-p2.53-audit`. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

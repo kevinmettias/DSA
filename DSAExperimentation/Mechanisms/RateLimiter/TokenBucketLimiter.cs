@@ -26,7 +26,8 @@ public sealed class TokenBucketLimiter(int burst, int unitsPerToken)
 
     private int _tokens = burst;
     private int _unitsTowardsToken;
-    private int _latest = int.MinValue;
+    private int _latest;
+    private bool _started;
 
     /// <summary>Spends a token at a named moment when the bucket holds one.</summary>
     /// <param name="now">The current time, no earlier than any time named before.</param>
@@ -34,19 +35,18 @@ public sealed class TokenBucketLimiter(int burst, int unitsPerToken)
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="now"/> is earlier than a time named before.</exception>
     public bool TryAdmit(int now)
     {
-        if (now < _latest)
+        if (_started && now < _latest)
         {
             throw new ArgumentOutOfRangeException(nameof(now), now, RateLimiterMessages.TimeRunsBackwards);
         }
 
-        if (_latest != int.MinValue)
+        if (_started)
         {
             Refill(now);
         }
-        else
-        {
-            _latest = now;
-        }
+
+        _started = true;
+        _latest = now;
 
         if (_tokens == 0)
         {
@@ -58,18 +58,17 @@ public sealed class TokenBucketLimiter(int burst, int unitsPerToken)
     }
 
     // Whole tokens for every unitsPerToken units elapsed, capped at the burst; the remainder stays so
-    // a caller that polls more often than a token takes still earns one on schedule.
+    // a caller that polls more often than a token takes still earns one on schedule. The elapsed span
+    // is computed in long so a jump across the whole int range still refills.
     private void Refill(int now)
     {
-        _unitsTowardsToken += now - _latest;
-        _latest = now;
-
-        var gained = _unitsTowardsToken / _unitsPerToken;
+        var total = _unitsTowardsToken + (long)now - _latest;
+        var gained = total / _unitsPerToken;
+        _unitsTowardsToken = (int)(total % _unitsPerToken);
 
         if (gained > 0)
         {
-            _unitsTowardsToken -= gained * _unitsPerToken;
-            _tokens = Math.Min(_burst, _tokens + gained);
+            _tokens = (int)Math.Min(_burst, _tokens + gained);
         }
     }
 }
