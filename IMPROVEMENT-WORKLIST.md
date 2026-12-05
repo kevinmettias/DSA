@@ -10219,6 +10219,31 @@ Reconciliation:
     hash is untouched; the suite passes 225 of 225; the changed-file gate is clean on both files;
     `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.100 The configurable frontier for branch and bound — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's exploration table gives branch-and-bound two components - a configurable
+    frontier and pruning by objective bounds - and P2.70's engine stated the pruning while
+    hardcoding the binary heap for the frontier. The frontier was the one axis of its own row the
+    library did not let a caller choose, though the same composition Dijkstra and A* take.
+  - Change:
+    - `BranchAndBound.Search` gains an overload taking a caller-chosen priority queue over candidate
+      (state, bound) pairs: it must start empty, any witness of `IPriorityQueue` gives the same
+      result because only the pop order changes, and the frontier-free overload delegates with the
+      binary heap. The non-empty guard's message is a constant, as the shortest-path searches'.
+  - Territory: `Algorithms/BranchAndBound/BranchAndBound.cs`;
+    `DSAExperimentation.Tests/Algorithms/BranchAndBound/BranchAndBoundTests.cs`; `ARCHITECTURE.md`
+    §13's BranchAndBound row; the regenerated `Learning/Generated/relationships.tsv` (the new
+    method-level constraint adds the type's IPriorityQueue row); this item.
+  - Done when: `DSAExperimentation` builds clean, the tests pass with a d-ary frontier answering the
+    same optimum, a preloaded frontier refused, and the learning suite passes against the
+    regenerated index.
+  - Must not: change the frontier-free overload's behaviour, accept a preloaded frontier, or let
+    the store change which complete state wins on distinct objectives.
+  - Proof: the stepped cost space answers the optimum 5 through a quaternary d-ary heap as through
+    the binary one; a preloaded frontier is refused; the index gains one declared row and the
+    learning suite passes 225 of 225; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,452 of 5,452.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

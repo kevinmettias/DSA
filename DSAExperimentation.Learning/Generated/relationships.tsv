@@ -10,6 +10,7 @@ DSAExperimentation.Algorithms.Ancestry.LowestCommonAncestor	requires	DSAExperime
 DSAExperimentation.Algorithms.Bipartiteness.BipartiteCheck	requires	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildOrder`3	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Bipartiteness.BipartiteCheck	requires	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildren`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Bipartiteness.BipartiteCheck	requires	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IGraphTopology`2	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.BranchAndBound.BranchAndBound	requires	DSAExperimentation.DataStructures.Heap.IPriorityQueue`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Connectivity.BridgesAndArticulationPoints	requires	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildOrder`3	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Connectivity.BridgesAndArticulationPoints	requires	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildren`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Connectivity.BridgesAndArticulationPoints	requires	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IGraphTopology`2	Declared	declaration: generic constraint
