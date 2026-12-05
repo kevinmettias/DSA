@@ -11613,6 +11613,26 @@ Reconciliation:
     of 5,592 and the learning suite 256 of 256; the gate reports 0 findings; `DSA.slnx` builds with
     0 warnings and 0 errors.
 
+- **P2.150 The leases agree with a model of their rule — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the lease set composes the TTL cache - holding is presence, acquiring a presence check then
+    a set, renewing a restart, releasing an early removal - and its tests are examples; the
+    interaction of a lapse at the boundary, an acquisition of a just-free key, a refused renewal and
+    an early release was unexercised.
+  - Change:
+    - A differential test runs 300 seeded acquisitions, renewals, early releases, held questions and
+      counts at nondecreasing caller-named times against a dictionary model of the stated rule: a key
+      is held while its expiry (now plus the length, saturating) is later than now, only a free key
+      is acquired, only a held one renewed, and an early release removes whatever entry the set
+      holds - a time-bearing call would already have purged a lapsed one.
+  - Territory: `DSAExperimentation.Tests/Mechanisms/Leases/LeaseSetModelTests.cs`; this item.
+  - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
+    gate reports no finding on the new file.
+  - Must not: write the model from the TTL cache's internals, or read one seed as exhaustive.
+  - Proof: the differential fact passes over its 300 operations; the main test project passes 5,593
+    of 5,593 and the learning suite 256 of 256; the gate reports 0 findings; `DSA.slnx` builds with
+    0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
