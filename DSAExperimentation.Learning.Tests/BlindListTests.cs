@@ -145,6 +145,25 @@ public sealed partial class BlindListTests
         Assert.Contains("[Recursive decomposition](path-recursive-decomposition.md) / [Tree fold](../Concepts/TreeFold.md) / Height measure", line);
     }
 
+    // A family with no slice problems says so on both pages rather than showing a bare header, and
+    // the sentence carries no concept name, so the blind list stays blind.
+    [Fact]
+    public void AnEmptyList_SaysNoProblemsAreRecorded()
+    {
+        var list = new BlindList([]);
+
+        Assert.Contains("No problems are recorded for this family yet.", list.Render("study"), StringComparison.Ordinal);
+        Assert.Contains("No problems are recorded for this family yet.", list.RenderKey("study"), StringComparison.Ordinal);
+
+        foreach (var definition in FamilySet.All().Where(definition => BlindList.Of([definition]).Entries.Count == 0))
+        {
+            Assert.Contains(
+                "No problems are recorded for this family yet.",
+                ContentOf(StudyPages.BlindPagePath(definition.Family)),
+                StringComparison.Ordinal);
+        }
+    }
+
     [Fact]
     public void HashOf_IsStableForTheSameSlug()
     {

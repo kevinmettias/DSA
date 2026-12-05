@@ -11451,6 +11451,26 @@ Reconciliation:
   - Proof: the counts above are reproduced from the committed tree at 67f0aed8b; the two suites pass
     as named; the gate reports 0 findings.
 
+- **P2.142 An empty practice list says so — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: nine of the eleven families have no slice problems yet, and their blind lists and keys
+    rendered as a bare title and generated note; a reader following the study views' family links
+    could not tell an empty practice view from a broken one.
+  - Change:
+    - An empty list writes "No problems are recorded for this family yet." on both its blind page
+      and its key. The sentence names no concept, variation, family or strategy, so the blind page
+      stays blind; a test renders an empty list directly and checks every currently empty family's
+      page.
+  - Territory: `DSAExperimentation.Learning/Pages/BlindList.cs`;
+    `DSAExperimentation.Learning.Tests/BlindListTests.cs`; the eighteen regenerated blind and key
+    pages; this item.
+  - Done when: the learning suite passes with the new test, freshness holds on the regenerated
+    pages, and the gate reports no finding on the changed files.
+  - Must not: name a concept, variation, family or strategy on a blind page, or change a non-empty
+    page.
+  - Proof: `blind-candidate-dominance.md` reads the sentence under its generated note; the suite
+    passes 256 of 256; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

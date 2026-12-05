@@ -15,6 +15,8 @@ internal sealed record BlindList(IReadOnlyList<BlindEntry> Entries)
 {
     internal const string Seed = "dsa-study";
 
+    private const string NoProblemsMessage = "No problems are recorded for this family yet.";
+
     private const ulong FnvOffsetBasis = 14695981039346656037;
 
     private const ulong FnvPrime = 1099511628211;
@@ -95,6 +97,11 @@ internal sealed record BlindList(IReadOnlyList<BlindEntry> Entries)
         text.Append("# Blind practice").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
         GeneratedNote.Append(text, refreshCommand);
 
+        if (Entries.Count == 0)
+        {
+            text.Append(NoProblemsMessage).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        }
+
         foreach (var entry in Entries)
         {
             AppendLink(text, entry);
@@ -110,6 +117,11 @@ internal sealed record BlindList(IReadOnlyList<BlindEntry> Entries)
 
         text.Append("# Blind practice key").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
         GeneratedNote.Append(text, refreshCommand);
+
+        if (Entries.Count == 0)
+        {
+            text.Append(NoProblemsMessage).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        }
 
         foreach (var entry in Entries)
         {
