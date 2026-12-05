@@ -7871,6 +7871,94 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
 
+- **P2.56 The frontier-exploration family's first curation — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the directive keeps the concept index's library-focused work eligible (ARCHITECTURE §21.4,
+    §21.7), and the review's own family list leads with ordered frontier exploration - BFS, DFS,
+    Dijkstra and A* as one loop over three frontier orders. The library states it that way
+    (`BreadthFirstTraversal`, `DepthFirstTraversal`, `ShortestPath`), so the family has a second
+    vertical slice over the traversal walkers and the weighted search.
+  - Change:
+    - `FrontierExploration` states the general loop - frontier, visited guard, expand one state -
+      with the variations LevelOrder (queue), DepthOrder (stack) and PriorityOrder (priority
+      frontier); `ShortestPathRelaxation` is its specialization once edges carry costs: relaxation,
+      the non-negativity precondition and A*'s consistency requirement. One family definition and
+      its prose, with the study order from the general concept to the specialization, and a curated
+      refinement between the two concepts.
+  - Territory: `DSAExperimentation.Learning/Concepts/`, `Families/`, `Relationships/`; the regenerated
+    `Learning/Generated/` pages, study views and README; this item.
+  - Done when: `DSAExperimentation.Learning.Tests` passes with the family's rules and the generated
+    pages are fresh; the library, its tests and the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, keep a registry list by hand (the concepts
+    name no implementation list; the generated index reads them), or claim a specialization record
+    whose evidence class does not exercise both sides.
+  - Proof: the family and document rules pass over the new definition, and the concept page renders
+    all twelve sections; the family carries a refinement but deliberately no specialization record,
+    since no benchmark class exercises the traversal walkers and the weighted search together;
+    `relationships.tsv` is byte-identical when regenerated, so the derived index did not move; the
+    generated README names the two concepts under the family and the study views add the family's
+    path beside the existing four; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests` passed
+    205 of 205.
+
+- **P2.57 The candidate-dominance family's curation — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the directive keeps the concept index's library-focused work eligible (ARCHITECTURE §21.4,
+    §21.7); the review's candidate-dominance family - monotonic stacks, monotonic queues and Pareto
+    frontiers - has its monotone-deque half realized as `MonotonicDeque` over two order witnesses,
+    with `MinMaxWindow` pairing them, and had no concepts. It is the third library family with a
+    complete implementation and no page.
+  - Change:
+    - `CandidateDominance` states the rule - a candidate dominated by a younger, at-least-as-extreme
+      arrival can never answer again, so it is dropped and the front is the extremum - with the
+      variations WindowMaximum, WindowMinimum and PairedExtrema (both fronts for a window bounded by
+      the distance between its extrema). One family definition and its prose, with the one-concept
+      study order.
+  - Territory: `DSAExperimentation.Learning/Concepts/`, `Families/`; the regenerated
+    `Learning/Generated/` pages, study views and README; this item.
+  - Done when: `DSAExperimentation.Learning.Tests` passes with the family's rules and the generated
+    pages are fresh; the library, its tests and the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, keep a registry list by hand, or claim the
+    Pareto frontier is implemented (it is named in the concept's deviations as a partial-order rule
+    the library does not state).
+  - Proof: the family and document rules pass over the definition and the concept page renders all
+    twelve sections; the family declares no specialization record or refinement, because its one
+    concept has no second concept to relate; `relationships.tsv` is byte-identical when regenerated;
+    the generated README names the concept under the family and the study views add the family's
+    path beside the existing five; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests` passed
+    205 of 205.
+
+- **P2.58 The equivalence-relations family's curation — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the directive keeps the concept index's library-focused work eligible (ARCHITECTURE §21.4,
+    §21.7), and the review's equivalence-relations family - union-find, connected components,
+    partitioning - is realized three ways in the library (`DisjointSet`/`KeyedDisjointSet`,
+    `ConnectedComponents`, `StronglyConnectedComponents`) with no concept. It is the fourth family
+    curated and the richest ladder so far: one maintained partition and the two graphs whose edges
+    generate one.
+  - Change:
+    - `PartitionMaintenance` states the maintained equivalence partition with the variations
+      DenseIdentities and KeyedIdentities; `ReachabilityComponents` is its undirected
+      specialization (one multi-root traversal carrying one shared visited set), and
+      `MutualReachabilityComponents` its directed specialization (Tarjan's one-pass low-links).
+      One family definition and its prose, and the two refinements stated as curated relationships.
+  - Territory: `DSAExperimentation.Learning/Concepts/`, `Families/`, `Relationships/`; the
+    regenerated `Learning/Generated/` pages, study views and README; this item.
+  - Done when: `DSAExperimentation.Learning.Tests` passes with the family's rules and the generated
+    pages are fresh; the library, its tests and the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, keep a registry list by hand, or claim a
+    specialization record whose evidence class does not exercise both sides (the family curates its
+    refinements without records for that reason).
+  - Proof: the family and document rules pass over the three concepts, and each page renders all
+    twelve sections; the two refinements name the concept pairs and the engine sources; the
+    `StronglyConnectedComponents` concept type is named `MutualReachabilityComponents` to avoid the
+    simple-name collision with the library algorithm, and the generated index confirms it;
+    `relationships.tsv` is byte-identical when regenerated; the generated README names the three
+    concepts under the family and the study views add the family's path beside the existing six;
+    `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,358 of 5,358
+    and `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

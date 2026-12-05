@@ -31,7 +31,7 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
-### EquivalenceRelations
+### Equivalence relations
 
 - attempts: 0
 - no attempts recorded
@@ -78,7 +78,17 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
+### Connected components
+
+- attempts: 0
+- no attempts recorded
+
 ### DAG fold
+
+- attempts: 0
+- no attempts recorded
+
+### Equivalence partition
 
 - attempts: 0
 - no attempts recorded
@@ -114,6 +124,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - no attempts recorded
 
 ### Shortest-path relaxation
+
+- attempts: 0
+- no attempts recorded
+
+### Strongly connected components
 
 - attempts: 0
 - no attempts recorded
