@@ -11533,6 +11533,26 @@ Reconciliation:
     5,587 of 5,587 and the learning suite 256 of 256; the gate reports 0 findings; `DSA.slnx` builds
     with 0 warnings and 0 errors.
 
+- **P2.146 The expiring set agrees with a model of its rule — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the expiring set shares the expiration family's machinery but has its own rules - a set
+    starts a life whether or not one was alive, a renewal restarts only a living one, and counting
+    lets lapsed keys go - and its contract tests are examples; the interaction of a life replaced by
+    a later set, a renewal refused at the boundary and the queue's stale lives was unexercised.
+  - Change:
+    - A differential test drives the set through 300 seeded sets, renewals and counts at
+      nondecreasing caller-named times and compares each renewal answer and count with a dictionary
+      model written from the stated rule (expiry now plus the lifetime, saturating; alive while the
+      expiry is later than now).
+  - Territory: `DSAExperimentation.Tests/Mechanisms/ExpiringSet/ExpiringSetModelTests.cs`; this
+    item.
+  - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
+    gate reports no finding on the new file.
+  - Must not: write the model from the queue's internals, or read one seed as exhaustive.
+  - Proof: the differential fact passes over its 300 operations; the main test project passes 5,588
+    of 5,588 and the learning suite 256 of 256; the gate reports 0 findings; `DSA.slnx` builds with
+    0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
