@@ -1,5 +1,6 @@
 using System.Numerics;
 
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 using DSAExperimentation.DataStructures.Heap;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
@@ -90,42 +91,62 @@ public static partial class ShortestPath
         return path;
     }
 
+    // The search's three pieces of per-vertex state are property maps (TDistances, TSettled,
+    // TPredecessors): the overloads here keep distances and the settled set hashed, and a search that
+    // records no path passes a DiscardingVertexMap for its predecessors, so whether to record is the
+    // type's decision at compile time, not a null check at every relaxation.
     private static Dictionary<TVertex, TWeight> Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
+        TWeighted weighted, TVertex source, TVertex? target, TFrontier frontier)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertex : class
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
+        where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
+        => Explore<
+            TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier,
+            HashVertexMap<TVertex, TWeight>, HashVertexSet<TVertex>, DiscardingVertexMap<TVertex, TVertex>>(
+            weighted, source, target, frontier, new SearchMaps<HashVertexMap<TVertex, TWeight>, HashVertexSet<TVertex>, DiscardingVertexMap<TVertex, TVertex>>(new(), new(), default))
+            .Values;
+
+    private static Dictionary<TVertex, TWeight> Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
+        TWeighted weighted, TVertex source, TVertex? target, TFrontier frontier, Dictionary<TVertex, TVertex> predecessors)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertex : class
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
+        where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
+        => Explore<
+            TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier,
+            HashVertexMap<TVertex, TWeight>, HashVertexSet<TVertex>, HashVertexMap<TVertex, TVertex>>(
+            weighted, source, target, frontier, new SearchMaps<HashVertexMap<TVertex, TWeight>, HashVertexSet<TVertex>, HashVertexMap<TVertex, TVertex>>(new(), new(), new(predecessors)))
+            .Values;
+
+    private static TDistances Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier, TDistances, TSettled, TPredecessors>(
         TWeighted weighted, TVertex source, TVertex? target, TFrontier frontier,
-        Dictionary<TVertex, TVertex>? predecessors = null)
+        SearchMaps<TDistances, TSettled, TPredecessors> maps)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
         where TVertex : class
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
         where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
+        where TDistances : struct, IVertexMap<TVertex, TWeight>
+        where TSettled : struct, IVertexSet<TVertex>
+        where TPredecessors : struct, IVertexMap<TVertex, TVertex>
     {
-        var state = new SearchState<TVertex, TWeight, TFrontier>(frontier, predecessors);
-        state.Distances[source] = TWeight.Zero;
-        var initialPriority = THeuristic.Estimate(source, target);
-        state.Queue.Push((source, initialPriority));
-        Traverse<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(weighted, state, target);
+        maps.Distances.Set(source, TWeight.Zero);
+        frontier.Push((source, THeuristic.Estimate(source, target)));
 
-        return state.Distances;
-    }
-
-    private static void Traverse<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
-        TWeighted weighted, SearchState<TVertex, TWeight, TFrontier> state, TVertex? target)
-        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : class
-        where TEdges : struct, IEdges<TVertex, TWeight>
-        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
-        where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
-    {
-        while (state.Queue.TryPop(out var entry))
+        while (frontier.TryPop(out var entry))
         {
             var node = entry.Node;
 
             // A node can be pushed more than once (once per relaxation, since the
             // priority-queue contract has no decrease-key); the first pop is always the true shortest distance, so
             // later stale entries just get skipped.
-            if (!state.Settled.Add(node))
+            if (!maps.Settled.Add(node))
             {
                 continue;
             }
@@ -135,20 +156,29 @@ public static partial class ShortestPath
                 break;
             }
 
-            RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
-                weighted, node, state.Distances[node], target, state);
+            // Every vertex pushed has a distance, so a settled one always answers here.
+            if (maps.Distances.TryGetValue(node, out var distance))
+            {
+                RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier, TDistances, TSettled, TPredecessors>(
+                    weighted, node, distance, target, frontier, maps);
+            }
         }
+
+        return maps.Distances;
     }
 
-    private static void RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
-        TWeighted weighted, TVertex node, TWeight distance, TVertex? target,
-        SearchState<TVertex, TWeight, TFrontier> state)
+    private static void RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier, TDistances, TSettled, TPredecessors>(
+        TWeighted weighted, TVertex node, TWeight distance, TVertex? target, TFrontier frontier,
+        SearchMaps<TDistances, TSettled, TPredecessors> maps)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
         where TVertex : class
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
         where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
+        where TDistances : struct, IVertexMap<TVertex, TWeight>
+        where TSettled : struct, IVertexSet<TVertex>
+        where TPredecessors : struct, IVertexMap<TVertex, TVertex>
     {
         var edges = weighted.Successors(node);
 
@@ -157,30 +187,19 @@ public static partial class ShortestPath
             var (weight, neighbor) = edges.Get(i);
             var candidate = distance + weight;
 
-            if (!state.Distances.TryGetValue(neighbor, out var known) || candidate < known)
+            if (!maps.Distances.TryGetValue(neighbor, out var known) || candidate < known)
             {
-                state.Distances[neighbor] = candidate;
-
-                if (state.Predecessors is { } predecessors)
-                {
-                    predecessors[neighbor] = node;
-                }
+                maps.Distances.Set(neighbor, candidate);
+                maps.Predecessors.Set(neighbor, node);
 
                 var priority = candidate + THeuristic.Estimate(neighbor, target);
-                state.Queue.Push((neighbor, priority));
+                frontier.Push((neighbor, priority));
             }
         }
     }
 
-    // Bundles the search's mutable collections so a relaxation step names one state
-    // parameter instead of the distance map, the settled set and the frontier queue.
-    private sealed record SearchState<TVertex, TWeight, TFrontier>(
-        TFrontier Queue, Dictionary<TVertex, TVertex>? Predecessors)
-        where TVertex : class
-        where TWeight : IComparable<TWeight>
-        where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
-    {
-        public Dictionary<TVertex, TWeight> Distances { get; } = new();
-        public HashSet<TVertex> Settled { get; } = new();
-    }
+    // Bundles the search's three property maps so a relaxation step names one state parameter; a
+    // readonly struct of three structs over shared storage, so passing it by value copies references.
+    private readonly record struct SearchMaps<TDistances, TSettled, TPredecessors>(
+        TDistances Distances, TSettled Settled, TPredecessors Predecessors);
 }

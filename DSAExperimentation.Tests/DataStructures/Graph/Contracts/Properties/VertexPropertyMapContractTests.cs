@@ -65,6 +65,17 @@ public sealed class VertexPropertyMapContractTests
         Assert.Same(values, map.Values);
     }
 
+    // The map for an unwanted output keeps nothing: a search that records no path writes through it.
+    [Fact]
+    public void DiscardingVertexMap_AfterSet_StillFindsNothing()
+    {
+        var map = default(DiscardingVertexMap<int, int>);
+
+        map.Set(Vertex(2), 7);
+
+        Assert.False(map.TryGetValue(Vertex(2), out _));
+    }
+
     private static void AssertSetModel<TSet>(TSet set)
         where TSet : struct, IVertexSet<int>
     {
