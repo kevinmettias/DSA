@@ -8241,8 +8241,9 @@ the deferred list rather than another run.
     the true return and catches a wrong false only through `Count`, while the true-on-absent case has
     no assertion; no done-when names the return, so it is an observation.
 
-- **P2.44 The AVL configuration of the search tree — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes).**
+- **P2.44 The AVL configuration of the search tree — REOPENED 2026-12-05 (landed DONE
+  2026-12-05 on the owner's architectural-stabilization round; no timed code changes; the records
+  pass found the double rotation leaves the demoted node's height stale).**
   - Why: the review's search-tree table lists AVL beside the treap, and P2.41-P2.43 built the
     rotations and their first consumers. The deterministic counterpart to the treap's random
     priorities - one height per node and the classic double rotation - completes the pair the
@@ -8266,6 +8267,42 @@ the deferred list rather than another run.
     with a reference set; a duplicate insert is ignored; `DSAExperimentation` built with 0 warnings,
     `DSAExperimentation.Tests` passed 5,319 of 5,319 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record does not hold as written, and P2.44 is
+    reopened: the double rotation never refreshes the node the first rotation demotes, so stored
+    heights overestimate the real ones, `Height` can answer a wrong value, and the AVL invariant can
+    break - which the Proof's sorted-insert fact cannot see. `ce72b4693` is an ancestor of HEAD and
+    touched only `AvlTree.cs`, `AvlTreeTests.cs`, the generated `relationships.tsv`,
+    `ARCHITECTURE.md` and this item; no later commit touches either AVL file,
+    `BinaryTreeRotations`, `Treap`, `OrderStatisticTreap` or `BinarySearchTree`, so both AVL files
+    are the landing's bytes. What holds: `AvlTree<TValue>` keeps one `Height` per private
+    `AvlNode` (`AvlTree.cs:217-226`), refreshes every node on the recursive insert, delete and
+    `RemoveMin` paths before rebalancing (`:120-121`, `:161-162`, `:176-177`), rebalances through
+    `BinaryTreeRotations.RotateLeft`/`RotateRight` including the double rotation, and exposes
+    `Height` (`:38`); §13's tree row names it (`ARCHITECTURE.md:940`), the generated index keeps the
+    node's `implements IBinaryChildLinks` row (`relationships.tsv:2745`), and the four tests
+    (`AvlTreeTests.cs:9-81`) pass 4 of 4 at HEAD. The landing's 5,319/205 are the landing's counts;
+    at HEAD `DSAExperimentation.Tests` passes 5,433 of 5,433 and `DSAExperimentation.Learning.Tests`
+    224 of 224. What does not hold: in `Rebalance`'s left-right branch the old left child is
+    demoted by `RotateLeft(node.Left!)` and never refreshed, and the next line refreshes the
+    promoted `inner` from that demoted node's stale height (`AvlTree.cs:186-191`); the right-left
+    branch has the same omission (`:201-206`). Stored heights therefore stay too high from that
+    point on, and a later balance decision made from them can miss a rotation. A probe over the
+    private nodes at HEAD: inserting `[0, 2, 1]` (the root's left-right case) leaves `Height` 3 on
+    a three-node tree whose actual height is 2, with both remaining nodes' heights wrong too;
+    inserting `[0, 1, 2, 5, 4, 3]` leaves the root `4` with actual child heights 3 and 1, one stale
+    height and one node outside AVL's balance; over every insert permutation stale heights appear
+    from n = 3 (2 of 6 sequences), and actual imbalance from n = 6 (312 of 720; n = 7: 1,924 of
+    5,040; n = 8: 16,320 of 40,320; n = 9: 161,628 of 362,880, up to 8 stale nodes and 2 imbalanced
+    nodes); 500 random seeds of 4,000 mixed insert/delete operations leave at least one stale
+    height in all 500 and actual imbalance in 363. The Change's "refreshes the nodes it touches"
+    and the file's "the balance is guaranteed rather than expected" therefore overstate HEAD, and
+    the Proof's 1,000 sorted inserts exercise only right-right single rotations. The fix is inside
+    the item's own Change: refresh the demoted node before the promoted one in both branches
+    (`var demoted = node.Left!;` then `RotateLeft(demoted)`, `node.Left = inner; Refresh(demoted);
+    Refresh(inner);`, and its mirror). Verified in scratch on that mutation: zero stale heights
+    and zero imbalanced nodes over the exhaustive n <= 9 insert permutations, the 500 random seeds
+    and both witnesses, with `[0, 2, 1]` answering `Height` 2. The file was written back from its
+    saved copy and `git diff` is empty; no code, test or benchmark file changes in this commit.
 
 - **P2.45 The sparse table and the idempotent-monoid law — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -11722,6 +11759,39 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   Release library build, the focused facts before, under and after both mutations, the full library
   and Learning suites, and `cmp`/`git diff` after each restore. Docs-only, so the ledger is the
   only committed file and no build, test or lint scope applies beyond the lander's gate. (w2)
+- 2026-12-05 — P2.44's record does not hold and the item is reopened: its double rotation leaves the
+  demoted node's height stale, so `Height` can overestimate and the AVL invariant can break, which
+  the landing's sorted-insert proof cannot see. `ce72b4693` is an ancestor of HEAD and touched only
+  `AvlTree.cs`, `AvlTreeTests.cs`, the generated `relationships.tsv`, `ARCHITECTURE.md` and the
+  item; no later commit touches either AVL file, `BinaryTreeRotations`, `Treap`,
+  `OrderStatisticTreap` or `BinarySearchTree`, so the code is the landing's bytes. At HEAD the type
+  keeps one height per node, refreshes every node on the recursive insert, delete and `RemoveMin`
+  paths, rebalances through the shared rotations including the double rotation, and exposes
+  `Height`; but in both double-rotation branches the node demoted by the first rotation is never
+  refreshed, so the promoted node's height is computed from a stale child
+  (`AvlTree.cs:186-191`, `:201-206`). A reflection probe over the private nodes: `[0, 2, 1]` leaves
+  `Height` 3 for a three-node tree whose actual height is 2; `[0, 1, 2, 5, 4, 3]` leaves the root
+  with actual child heights 3 and 1; stale heights appear in every insert permutation from n = 3
+  (2 of 6), actual imbalance from n = 6 (312 of 720, 1,924 of 5,040 at n = 7, 16,320 of 40,320 at
+  n = 8 and 161,628 of 362,880 at n = 9, worst 8 stale and 2 imbalanced nodes), and 500 random
+  seeds of 4,000 mixed operations leave stale heights in all 500 and imbalance in 363. The four
+  landed facts pass 4 of 4 at HEAD, and `DSAExperimentation.Tests` passes 5,433 of 5,433 and
+  `DSAExperimentation.Learning.Tests` 224 of 224, so the landing's 5,319/205 are marked as its
+  counts; the Proof's sorted input uses only single rotations, which is why it cannot see this. The
+  fix is inside P2.44's own Change - refresh the demoted node before the promoted one in both
+  branches - and was verified in scratch, where the exhaustive permutations, the random seeds and
+  both witnesses show zero stale heights and zero imbalance and `[0, 2, 1]` answers `Height` 2.
+  This is the pass's unit because every implementable item is claimed (`measure-phase-2` and
+  `records-p2.38-audit` to `records-p2.43-audit` by other workers) or waits (P2.7-W2b to W2d,
+  P2.8b, P3.3-W2, P3.4 and phase 4 on the owner's 2026-12-04 directive), and P2.44 is a phase-2
+  item no records claim had covered. It claims `records-p2.44-audit`. Checked: `git merge-base
+  --is-ancestor ce72b4693 HEAD`, the landing's stat and file list, the history over the two AVL
+  files and the five related files since, the source and test, §13's row at `ARCHITECTURE.md:940`,
+  the generated row at `relationships.tsv:2745`, the probe's runs against HEAD and against the
+  scratch fix, the focused 4-of-4, the 5,433 and 224 suites, and the saved-copy restore (its
+  content is `git diff`-empty; the worktree file is LF where the checkout form is CRLF, an
+  end-of-line-only artifact the commit does not carry). Docs-only, so the ledger is the only
+  changed file and no build or lint scope applies beyond the lander's gate. (w1)
 
 - 2026-12-05 — P2.40's canonical-form record holds when re-read against HEAD, with its Proof's
   strategy attribution made literal and its two passing counts marked as the landing's. `71827f106`
