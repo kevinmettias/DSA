@@ -8865,6 +8865,32 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     suites printed the counts above; the three gate runs printed 7, 0 and 8 findings; the commit
     range listing contained no LeetCode or Benchmarks path.
 
+- **P2.92 The five oversized test classes split by responsibility — DONE (2026-12-05; the owner's
+  architectural-stabilization round; test organization only).**
+  - Why: P2.90 accepted five class-size findings because the check's offered `responsibility: allow`
+    waiver has no effect under any spelling tried. The check's diagnosis was still right - each of
+    the five classes held a landing's hand cases and its independent verification, clusters sharing
+    no state - so the organizational fix was to split them rather than keep excusing them.
+  - Change:
+    - `BranchAndBoundTests` keeps the hand cases; `BranchAndBoundDifferentialTests` owns the
+      random-knapsack comparison. `SlidingWindowSearchTests` keeps the classic conditions;
+      `SlidingWindowSearchDifferentialTests` owns the brute-force sweep check, with both drawing
+      their window states from a shared `Fixtures/SlidingWindowStates`. `ParetoFrontierTests` keeps
+      the hand cases; `ParetoFrontierDifferentialTests` owns the random-insertion check, with the
+      minimized-both order a shared `Fixtures/MinimizeBothOrder`. `MruEvictionPolicyTests` keeps the
+      policy's order; `PolicyCacheWithMruTests` owns its composition in the cache.
+      `StudyPagesTests` keeps the page set; `StudyReadmeTests` owns the README. The two static
+      imports the split needed were replaced with qualified calls, and the README's mode assertions
+      collapsed into one `Assert.All`. No fact was lost: the counts are unchanged.
+  - Territory: the five split classes, the six new files and the two fixtures; this item.
+  - Done when: the gate over the test files reports only the accepted `TtlCacheTests` abbreviation,
+    and both suites pass with the same facts as before.
+  - Must not: change a library type, generated view or Learning source; drop or weaken an assertion
+    in the move; or leave a `using static` the gate flags.
+  - Proof: the test-file gate falls from 8 findings to 2, both the accepted abbreviation; the suites
+    pass 5,432 and 222 with the same totals as before the split; `DSA.slnx` builds with 0 warnings
+    and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

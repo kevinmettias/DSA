@@ -7,7 +7,6 @@ namespace DSAExperimentation.Learning.Tests;
 // compared, so a stale page fails rather than being trusted; the progress page is exempt because the
 // owner's log changes without running a command. The file names are fixed by the family's kebab-case
 // element, the same one its definition uses.
-// responsibility: allow one record's tests: the study views' page set and README freshness are one landing's evidence.
 public sealed partial class StudyPagesTests
 {
     [Fact]
@@ -36,42 +35,6 @@ public sealed partial class StudyPagesTests
             Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.BlindPagePath(definition.Family));
             Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.BlindKeyPath(definition.Family));
         });
-    }
-
-    [Fact]
-    public void Render_WritesTheStudyReadme()
-    {
-        Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.ReadmePath);
-
-        var content = ReadmeContent();
-
-        Assert.Contains("## Modes", content, StringComparison.Ordinal);
-        Assert.Contains("Concept study", content, StringComparison.Ordinal);
-        Assert.Contains("Specialization study", content, StringComparison.Ordinal);
-        Assert.Contains("Comparative study", content, StringComparison.Ordinal);
-        Assert.Contains("Guided derivation", content, StringComparison.Ordinal);
-        Assert.Contains("Blind problem solving", content, StringComparison.Ordinal);
-        Assert.Contains("Standalone reconstruction", content, StringComparison.Ordinal);
-        Assert.Contains("(../README.md)", content, StringComparison.Ordinal);
-        Assert.Contains("(../Problems/README.md)", content, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void TheStudyReadme_LinksEveryFamilysPathBlindListAndKey()
-    {
-        var content = ReadmeContent();
-
-        foreach (var definition in FamilySet.All())
-        {
-            Assert.All(
-                new[]
-                {
-                    StudyPages.PathPagePath(definition.Family),
-                    StudyPages.BlindPagePath(definition.Family),
-                    StudyPages.BlindKeyPath(definition.Family),
-                },
-                path => AssertLinksTo(content, path));
-        }
     }
 
     [Fact]
@@ -140,11 +103,6 @@ public sealed partial class StudyPagesTests
             Directory.Delete(root, recursive: true);
         }
     }
-
-    private static string ReadmeContent() => StudyPageSet.At(StudyPages.ReadmePath).Content;
-
-    private static void AssertLinksTo(string content, string path) =>
-        Assert.Contains($"({Path.GetFileName(path)})", content, StringComparison.Ordinal);
 
     private static string Committed(string relativePath)
     {
