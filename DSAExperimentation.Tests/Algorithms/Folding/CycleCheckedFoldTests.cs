@@ -1,5 +1,6 @@
 using DSAExperimentation.Algorithms.Folding;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Tests.Algorithms.Folding;
 
@@ -12,15 +13,15 @@ public sealed partial class CycleCheckedFoldTests
     private static readonly TestNode Node = new("A");
 
     [Fact]
-    public void Aborted_BeforeAnyCycle_IsFalse() => Assert.False(new CycleCheckedFold<TestNode, string>().Aborted);
+    public void Aborted_BeforeAnyCycle_IsFalse() => Assert.False(new CycleCheckedFold<TestNode, string, HashVertexMap<TestNode, string>, HashVertexSet<TestNode>>(new(), new()).Aborted);
 
     [Fact]
-    public void TryOpen_FirstTime_Opens() => Assert.True(new CycleCheckedFold<TestNode, string>().TryOpen(Node));
+    public void TryOpen_FirstTime_Opens() => Assert.True(new CycleCheckedFold<TestNode, string, HashVertexMap<TestNode, string>, HashVertexSet<TestNode>>(new(), new()).TryOpen(Node));
 
     [Fact]
     public void TryOpen_NodeStillOnThePath_RefusesAndAborts()
     {
-        var memo = new CycleCheckedFold<TestNode, string>();
+        var memo = new CycleCheckedFold<TestNode, string, HashVertexMap<TestNode, string>, HashVertexSet<TestNode>>(new(), new());
         memo.TryOpen(Node);
 
         Assert.False(memo.TryOpen(Node));
@@ -32,7 +33,7 @@ public sealed partial class CycleCheckedFoldTests
     [Fact]
     public void Close_TakesTheNodeOffThePathAndRemembersItsResult()
     {
-        var memo = new CycleCheckedFold<TestNode, string>();
+        var memo = new CycleCheckedFold<TestNode, string, HashVertexMap<TestNode, string>, HashVertexSet<TestNode>>(new(), new());
         memo.TryOpen(Node);
 
         memo.Close(Node, Result);
@@ -44,14 +45,14 @@ public sealed partial class CycleCheckedFoldTests
     }
 
     [Fact]
-    public void TryRecall_BeforeClose_Misses() => Assert.False(new CycleCheckedFold<TestNode, string>().TryRecall(Node, out _));
+    public void TryRecall_BeforeClose_Misses() => Assert.False(new CycleCheckedFold<TestNode, string, HashVertexMap<TestNode, string>, HashVertexSet<TestNode>>(new(), new()).TryRecall(Node, out _));
 
     // FoldRecursion threads the policy by value, so a cycle found through one copy must abort
     // every copy - the reason the flag lives in a shared ledger rather than in the struct.
     [Fact]
     public void TryOpen_CycleFoundThroughACopy_AbortsTheOriginal()
     {
-        var memo = new CycleCheckedFold<TestNode, string>();
+        var memo = new CycleCheckedFold<TestNode, string, HashVertexMap<TestNode, string>, HashVertexSet<TestNode>>(new(), new());
         var copy = memo;
         copy.TryOpen(Node);
 

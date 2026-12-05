@@ -3,6 +3,7 @@ using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.Folding.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Tests.Algorithms.Folding;
 
@@ -16,7 +17,7 @@ public sealed partial class FoldRecursionTests
     {
         var combined = new List<string>();
 
-        var spelled = Visit(TestGraphs.Diamond(), new MemoizedFold<TestNode, string>([]), combined);
+        var spelled = Visit(TestGraphs.Diamond(), new MemoizedFold<TestNode, string, HashVertexMap<TestNode, string>>(new()), combined);
 
         Assert.Equal("ABDCD", spelled);
         Assert.Equal(["D", "B", "C", "A"], combined);
@@ -28,7 +29,7 @@ public sealed partial class FoldRecursionTests
     public void Visit_CycleChecked_SharedDescendantIsNotACycle()
     {
         var combined = new List<string>();
-        var memo = new CycleCheckedFold<TestNode, string>();
+        var memo = new CycleCheckedFold<TestNode, string, HashVertexMap<TestNode, string>, HashVertexSet<TestNode>>(new(), new());
 
         var spelled = Visit(TestGraphs.Diamond(), memo, combined);
 
@@ -41,7 +42,7 @@ public sealed partial class FoldRecursionTests
     public void Visit_CycleChecked_TrueCycleAbortsBeforeCombiningAnything()
     {
         var combined = new List<string>();
-        var memo = new CycleCheckedFold<TestNode, string>();
+        var memo = new CycleCheckedFold<TestNode, string, HashVertexMap<TestNode, string>, HashVertexSet<TestNode>>(new(), new());
 
         Visit(TestGraphs.CycleWithLeaf(), memo, combined);
 

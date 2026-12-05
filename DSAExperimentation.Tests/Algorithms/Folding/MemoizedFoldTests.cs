@@ -1,5 +1,6 @@
 using DSAExperimentation.Algorithms.Folding;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Tests.Algorithms.Folding;
 
@@ -11,15 +12,15 @@ public sealed partial class MemoizedFoldTests
     private static readonly TestNode Node = new("A");
 
     [Fact]
-    public void Aborted_IsAlwaysFalse() => Assert.False(new MemoizedFold<TestNode, string>([]).Aborted);
+    public void Aborted_IsAlwaysFalse() => Assert.False(new MemoizedFold<TestNode, string, HashVertexMap<TestNode, string>>(new()).Aborted);
 
     [Fact]
-    public void TryRecall_BeforeClose_Misses() => Assert.False(new MemoizedFold<TestNode, string>([]).TryRecall(Node, out _));
+    public void TryRecall_BeforeClose_Misses() => Assert.False(new MemoizedFold<TestNode, string, HashVertexMap<TestNode, string>>(new()).TryRecall(Node, out _));
 
     [Fact]
     public void Close_ThenTryRecall_ReturnsTheClosedResult()
     {
-        var memo = new MemoizedFold<TestNode, string>([]);
+        var memo = new MemoizedFold<TestNode, string, HashVertexMap<TestNode, string>>(new());
 
         memo.Close(Node, Result);
 
@@ -31,7 +32,7 @@ public sealed partial class MemoizedFoldTests
     [Fact]
     public void TryOpen_SameNodeTwice_OpensBothTimes()
     {
-        var memo = new MemoizedFold<TestNode, string>([]);
+        var memo = new MemoizedFold<TestNode, string, HashVertexMap<TestNode, string>>(new());
 
         Assert.True(memo.TryOpen(Node));
         Assert.True(memo.TryOpen(Node));
@@ -41,7 +42,7 @@ public sealed partial class MemoizedFoldTests
     [Fact]
     public void Close_OnACopy_IsRecalledThroughTheOriginal()
     {
-        var memo = new MemoizedFold<TestNode, string>([]);
+        var memo = new MemoizedFold<TestNode, string, HashVertexMap<TestNode, string>>(new());
         var copy = memo;
 
         copy.Close(Node, Result);

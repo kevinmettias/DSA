@@ -1,5 +1,6 @@
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Algorithms.Folding;
 
@@ -85,11 +86,11 @@ public static class CheckedFold
             return true;
         }
 
-        var memo = new CycleCheckedFold<TNode, TResult>();
+        var memo = new CycleCheckedFold<TNode, TResult, HashVertexMap<TNode, TResult>, HashVertexSet<TNode>>(new(), new());
 
         result = FoldRecursion.Visit<
             TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
-            CycleCheckedFold<TNode, TResult>, TAlgebra, TResult>(
+            CycleCheckedFold<TNode, TResult, HashVertexMap<TNode, TResult>, HashVertexSet<TNode>>, TAlgebra, TResult>(
             root, default, memo, algebra, new FoldStack<TResult>());
 
         return !memo.Aborted;
@@ -129,10 +130,10 @@ public static class CheckedFold
         where TOrderedChildren : struct, IChildren<TVertex>
         where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
     {
-        var memo = new CycleCheckedFold<TVertex, TResult>();
+        var memo = new CycleCheckedFold<TVertex, TResult, HashVertexMap<TVertex, TResult>, HashVertexSet<TVertex>>(new(), new());
 
         result = FoldRecursion.Visit<
-            TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, CycleCheckedFold<TVertex, TResult>, TAlgebra, TResult>(
+            TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, CycleCheckedFold<TVertex, TResult, HashVertexMap<TVertex, TResult>, HashVertexSet<TVertex>>, TAlgebra, TResult>(
             root, successors, memo, algebra, new FoldStack<TResult>());
 
         return !memo.Aborted;
