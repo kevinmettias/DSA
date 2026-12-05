@@ -5339,6 +5339,32 @@ fixed workload.
       `514c86d5` and HEAD (`git diff 514c86d5 HEAD` over
       `DSAExperimentation.Benchmarks/StrategySwaps/ShortestPathHeuristicBenchmarks.cs` is empty), so
       the pair both sides will measure is the one W2b's proof requires.
+    - **Record — M1b-1 `ShortestPathHeuristicBenchmarks` not measured (2026-12-04).** The pass that
+      claimed `measure-phase-2` at about 23:51 found `F:/build/bdn-ab.lock` present at every check
+      (23:51:22, 23:52:23, 23:52:46 and 23:53:07), its directory written at 22:34:15. No measurement
+      claim was live: `F:/build/loop/shared/claims/` held `audit-phase-2`, `records-p0.1-w4b-audit`,
+      `records-p1.5-w2-audit` and `records-p2.10-audit` before this pass's own `measure-phase-2`
+      claim was written, none of them a measurement pass, and no worker's scratch holds a benchmark
+      log newer than `F:/build/loop/scratch/w1/M1a-9/aa/`'s 22:05, so the holder is not a
+      measurement still writing. The session's permission layer refuses `rmdir` on
+      `F:/build/bdn-ab.lock` and a worker has no permitted way to list processes to tell a stale
+      directory from a surviving stray benchmark child, so the sub-pass started no run: its own
+      attempt at 23:53:37 — `bdn-ab run -before F:/build/loop/scratch/phase2-base -after
+      F:/build/loop/trees/w3 -out F:/build/loop/scratch/w3/M1b-1/pass1 -project
+      DSAExperimentation.Benchmarks -filter '*.{class}Benchmarks.*' -lock F:/build/bdn-ab.lock
+      -build ShortestPathHeuristic` — exited 3 ("another A/B run holds F:/build/bdn-ab.lock")
+      before `buildSides` (`run.go:69`), so it built nothing, started no class and wrote no log
+      (`F:/build/loop/scratch/w3/M1b-1/` is empty). No M1b-1 log exists, and no row, verdict, class,
+      candidate, pending entry or shipped file changes: the sub-pass stays unmeasured with this
+      reason and a later pass runs it from a clear lock, as M1a-9's first record did. The run it
+      owes, at HEAD `2cab435d7`: two `bdn-ab run -before F:/build/loop/scratch/phase2-base -after
+      F:/build/loop/trees/w3 -build` passes and one `-aa -build` A/A over
+      `ShortestPathHeuristicBenchmarks`, each with `-lock F:/build/bdn-ab.lock`; the class is
+      byte-identical at the phase base `514c86d5` and HEAD (`git diff 514c86d5 HEAD` over its file
+      is empty), so both sides measure the same two arms and a row reads only the retargeted
+      bodies: its `Dijkstra` arm (the baseline) and its `AStar` arm both call the static overloads,
+      which hand `default(StaticWeightedSuccessors<...>)` to the instance-shaped body
+      (`ShortestPath.cs:52`, `:95`).
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/`, and the owner's `F:/build/loop/scratch/phase2-base` before
     checkout, which a sub-pass reads and `-build` compiles but never creates, removes or moves. A
