@@ -11516,6 +11516,31 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the 11-test filtered run before, during and after the mutation, with `git diff` showing only this
   ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope applies
   beyond the lander's gate. (w1)
+- 2026-12-04 — P3.3-W1b's record holds when re-read against HEAD. At HEAD `37d08d53`
+  `BinaryTreeFoldFormBenchmarks` (:17) runs the height-and-size product fold five ways —
+  `MaterializedProjections`, `ProjectedChildViews`, `IncrementalCombination`, `BinaryFoldOverSlots`
+  and `HandFusedProduct` — with `HandWrittenRecursion` (:34) as the reference and the class's one
+  baseline, over balanced and skewed trees at 500 and 1,000 nodes; `BinaryTreeFoldForms` holds their
+  algebras and `BinaryTreeFoldFormsTests` holds both laws; and `BinaryTreeFoldFormBenchmarksTests`
+  checks the reference against each shape's known height and size and every form against the
+  reference on all four workloads. The class is absent from `WorkloadFingerprintTests`'
+  `KnownProcessDependent` (:31-47), so the corpus's two-process test covers its fingerprint.
+  `dcb167ea` (after `d08da8c9`) added only the class, its forms, their two test classes, five
+  `relationships.tsv` rows and this ledger, so no shipped consumer, solution or catalog path
+  changed; the catalog still holds 1,105 `[LeetCodeQuestion` classes; "Measurement pending (phase
+  3)" (:6274-6278) names the class under `StrategySwaps`; the owner's exception is recorded
+  (:6769); and the item's one reading is at :6806. The proof rerun: removing `HandWrittenRecursion`
+  failed the test project's compile with CS1061 on `BinaryTreeFoldFormBenchmarksTests.cs` :21 and
+  :28, and restoring the file byte for byte (3,932 bytes, `git status` clean, `git diff` empty)
+  returns its 14 tests to green. This is the pass's unit because every implementable item is
+  claimed (`measure-phase-2` and `records-p2.7m-m1a-9-lock` by w5, `records-p2.7-w1c-audit` by w4,
+  `records-p2.7-w1e-audit` by w1 and `records-p2.7-w1f-audit` by w2) or waits (P2.7-W2a to W2d on
+  the phase-2 measurement, P2.8b on the owner queue, P3.4 and P3.3-W2 on the phase-2 audit, and
+  phase 4 on the phase-3 audit). It claims `records-p3.3-w1b-audit`. Checked: the class, the forms,
+  both test classes, `WorkloadFingerprintTests`, the pending-list line, the two commits' stats, the
+  catalog count, the 14-test run, the mutation's CS1061 and the byte-identical restore. Docs-only,
+  so the ledger is the only changed file and no build, test or lint scope applies beyond the
+  lander's gate. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
