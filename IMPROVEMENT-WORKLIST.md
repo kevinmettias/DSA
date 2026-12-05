@@ -11422,6 +11422,35 @@ Reconciliation:
     learning suite 255 of 255; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0
     errors.
 
+- **P2.141 The learning index re-measured against the review's list — DONE (2026-12-05; the
+  owner's architectural-stabilization round; measurement only, no code change).**
+  - Why: the index changed through P2.110-P2.140, and a checkpoint that names what exists and what
+    remains keeps the review's asks from being re-litigated from memory or mistaken for missing.
+  - Measurement at HEAD 67f0aed8b:
+    - 11 families and 27 concepts; every concept has its Markdown and all twelve authored sections
+      (checked for every concept, not only the slices).
+    - 80 generated pages: the concept index with study order and view links; 27 concept pages
+      (families linked, related concepts with a graph pointer, 5 specialization records, explained
+      implementations with curated sources and derived reaches, experiments, problems by variation,
+      proposed applications); the concept graph with 19 curated concept-to-concept edges over seven
+      kinds (12 refines, 2 composes, 1 requires, 2 alternatives, 1 equivalence, and the remaining
+      kinds have no concept pair); the specialization index (5 records with both ends and evidence);
+      the problem index with 12 slice problems each naming its concepts and 2 proposed questions;
+      12 problem pages; 37 study pages (11 paths with practice links, 11 blind lists and keys, the
+      all-families pair, the modes page and progress).
+    - 14,007 derived relationship rows in the index; Learning 255/255 and the main project
+      5,581/5,581 tests at this HEAD, including freshness, link resolution, front-door reachability
+      over all 80 pages, document/index consistency, proposal IL-reach and the algebra and
+      range-action law suites.
+    - Remaining by the owner's decision, not by accident: per-application complexity (no authored
+      column or measurement), measured experiments (benchmark runs deferred this round),
+      LeetCode-tier work, and P2.7/P2.8's selection and measurement items.
+  - Territory: this item only.
+  - Done when: each number is reproduced from the tree and every claim names an artifact.
+  - Must not: count a proposed question as implemented, or present a deferred item as done.
+  - Proof: the counts above are reproduced from the committed tree at 67f0aed8b; the two suites pass
+    as named; the gate reports 0 findings.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
