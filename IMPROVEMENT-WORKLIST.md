@@ -5190,8 +5190,10 @@ fixed workload.
     records; `git diff 514c86d5 HEAD` over the nine benchmark classes shows their arms, parameters
     and baseline unchanged (six differ only by P2.1's namespace move, M1a-7 to M1a-9 not at all),
     so every row below reads only a retargeted body. Nineteen candidates (arms and bodies) are
-    recorded: seventeen **kept** and two **moved**, because in five classes the baseline arm is
-    itself a P2.2-W1 retarget and its record names its move. Nothing is rewired, no shipped file
+    recorded: seventeen **kept** and two **moved**, because the baseline arm is itself a P2.2-W1
+    retarget in seven classes - five distinct arms, since `TreeTier` baselines both fold-tier
+    classes and `Recursive` both tree-fold classes, beside `BreadthFirst`, `Unguarded` and
+    `DepthFirst` - and their records name their moves. Nothing is rewired, no shipped file
     changes, and each verdict names the row that decided it:
     - `FoldTierBenchmarks` (M1a-1): `TreeTier` (the baseline, and itself a retarget of
       `TreeFold.Fold`) **kept** — its own move is +24% / +41%, past the 10% mark and so unmeasured
@@ -5252,7 +5254,7 @@ fixed workload.
       operation, so the shipped retargeted body is the one the row measured and there is no second
       call path to swap to. The moved candidates' tests pass unchanged (18 tests over
       `NumberOfRestrictedPathsFromFirstToLastNodeSolutionTests`, `RestrictedPathSuccessorsTests`,
-      `NumberOfWaysToArriveAtDestinationSolutionTests` and
+      `WaysSuccessorsTests`, `NumberOfWaysToArriveAtDestinationSolutionTests` and
       `NumberOfWaysToArriveAtDestinationPromiseTests`). No candidate's ratio is a strict
       regression in both passes; the baseline arms' absolute slowdowns are flagged to the phase-2
       audit by M1a-2, M1a-3/M1a-4 and M1a-6. The `NaiveDfs` baselines in the two solution classes
@@ -5260,6 +5262,35 @@ fixed workload.
       measured against. The reference-node witness and its consumer are untouched, no catalog file
       changed (the catalog still holds 1,105), and the generated benchmark classes are unchanged.
       Logs: the per-sub-pass directories P2.7-M's records name.
+      **Re-read 2026-12-04 (records pass):** the record holds against HEAD with two corrections.
+      What holds: the landing `c411824af` is docs-only (87 ledger lines) and an ancestor of HEAD;
+      `git diff 514c86d5 HEAD` over the nine classes shows six one-line P2.1 namespace moves
+      (`Graph.Engines.Dags.Trees` -> `Graph.Dags.Trees`) and three files byte-identical, so their
+      arms, parameters and baselines are the phase base's and each row reads only a retargeted
+      body; the nine M1a records quote every row the verdicts cite (M1a-1's `DagTier` -27% / -13%
+      beside the +24% / +41% baseline, M1a-2's all-`noisy?` baselines, M1a-3/M1a-4's opposite
+      conclusive rows and +31% / +3%, +12% / -6%, +24% / +47%, +37% / +17% baseline moves, M1a-5's
+      +15% then -10%, M1a-6's second run, M1a-7's -2% / -5% and +34%, M1a-8's -34% / -41% and
+      M1a-9's -29% / -23%, each with the 3,960 -> 2,168 B and 4,840 -> 2,168 B allocations and the
+      flat A/A); the catalog still holds 1,105 `[LeetCodeQuestion(` solution classes and
+      `DSAExperimentation.Benchmarks` builds Release with 0 warnings; and both moved entry points
+      are at HEAD as recorded - `NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold(RestrictedPathGraph)`
+      (`:68-72`) and `NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold(WaysGraph)`
+      (`:69-73`) each hand `graph.Successors` to `DagFold.Fold` with no call site rewired. The two
+      corrections: the summary's "in five classes the baseline arm is itself a P2.2-W1 retarget"
+      counted distinct arm names, not classes - `TreeTier` baselines `FoldTierBenchmarks` and
+      `SkewedFoldTierBenchmarks`, `Recursive` baselines `BalancedTreeFoldBenchmarks` and
+      `SkewedTreeFoldBenchmarks`, and `BreadthFirst`, `Unguarded` and `DepthFirst` one class each,
+      so five arms span seven classes and the sentence now says so; and the 18 tests are five
+      classes' - the run also covers `WaysSuccessorsTests` (3 facts), and the four classes the
+      sentence named hold 15 at HEAD, so the fifth is now named (18 pass, 0 fail, at HEAD, the
+      files unchanged since `cdfbafea3`). No status, done-when, must-not, candidate, verdict,
+      pending-list entry or shipped file changes. Checked: the landing's stat, the nine-file diff,
+      the nine M1a records against the quoted rows, the two entry points, the four named test
+      classes (15) and the five-class run (18), the 1,105-file count, the Release Benchmarks build,
+      and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file
+      and no build beyond the Benchmarks check, test or lint scope applies beyond the lander's
+      gate. (w1)
 
 - **P2.7-W2b The algorithm retarget selection — SPECIFIED (2026-12-04; second of P2.7-W2's four
   passes; runs after P2.7-M1b).** The seven classes P2.7-M1b times are the algorithm retargets
@@ -13450,6 +13481,25 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   7), the byte-identical restore (`git diff` empty, `git ls-files --eol` `i/lf w/lf`), the rerun
   (15/15) and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file
   and no build, test or lint scope applies beyond the lander's gate. (w2)
+- 2026-12-04 — P2.7-W2a's record holds when re-read against HEAD, with a count re-scoped from
+  classes to arms and a test list corrected. The landing `c411824af` is docs-only; the nine
+  classes' `git diff 514c86d5 HEAD` is six one-line P2.1 namespace moves plus three untouched
+  files; the nine M1a records quote every row cited; the catalog holds 1,105; and both moved
+  entry points hand `graph.Successors` to `DagFold.Fold`. The correction that matters is
+  interpretive, not numerical: "in five classes the baseline arm is itself a P2.2-W1 retarget"
+  counts five distinct arm names (`TreeTier`, `Recursive`, `BreadthFirst`, `Unguarded`,
+  `DepthFirst`), and they span seven classes because two baselines are shared; the sentence now
+  says so, so a later reader does not look for two missing classes. The second correction names
+  `WaysSuccessorsTests`: the five classes in the two solution folders hold 18 tests and the four
+  the record listed hold 15. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-3` by w3, `records-p0.6-w2-audit` by w5) or waits on the phase-2 measurement's
+  remaining sub-passes (P2.7-W2b to W2d), the owner queue (P2.8b), P3.4 (P3.3-W2) or phase 3's
+  audit (phase 4), and P2.7-W2a's record had not been re-read. It claims
+  `records-p2.7-w2a-audit`. Checked: the landing's stat, the nine-file diff, the nine M1a records,
+  the two entry points and their `DagFold.Fold` delegations, the four named test classes (15) and
+  the five-class run (18 pass, 0 fail), the 1,105-file count, the Release Benchmarks build (0
+  warnings), and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
+  file. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
