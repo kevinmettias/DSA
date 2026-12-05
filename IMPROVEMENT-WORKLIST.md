@@ -8544,6 +8544,33 @@ the deferred list rather than another run.
     inserts agree with a reference set; 500 reverse-sorted inserts keep the bound; a duplicate insert
     is ignored; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,339
     of 5,339 and `DSAExperimentation.Learning.Tests` passed 205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its two passing counts
+    marked as the landing's. `b943f0c1d` is an ancestor of HEAD and its five files are the item's
+    Change and Territory - the new `LeftLeaningRedBlackTree`, its test, the generated index's one
+    `implements` row, `ARCHITECTURE.md`'s tree row and this item - none a LeetCode, benchmark,
+    solution or timed file; the diff since it over both `Graph/Dags/Trees/` folders is only P2.6-W1b's
+    audit comment fix in `Arrays/HeapArraySlots.cs`, so the tree and its test are byte-identical at
+    HEAD. At HEAD `LeftLeaningRedBlackTree<TValue>` is a comparer-ordered BST whose `Insert` walks the
+    comparer order and calls `FixUp` on the way back up; `FixUp` leans a right red link left when the
+    left child is not red (`LeftLeaningRedBlackTree.cs:113-116`), rotates a left-left red pair right
+    (`:118-121`) and flips a node with two red children (`:123-126`), with both rotations delegating
+    to `BinaryTreeRotations` and giving the pivot the old root's color while the old root turns red;
+    `Insert` recolors the root black after every call (`:50`), the type states insert-only with no
+    delete member, and `Height` is the recursive maximum depth (`:75-76`). The generated index carries
+    the nested node's `implements IBinaryChildLinks` row (`relationships.tsv:2782`) and §13's tree row
+    names the type (`ARCHITECTURE.md:940`). The proof reran: the four focused facts pass - the 1,000
+    sorted inserts stay within 2 ceil(log2(1,001)) with every value present, the 500 random inserts
+    agree with the reference set, the 500 reverse-sorted inserts stay within their bound, and the
+    duplicate is ignored. Changing the lean's guard from `!IsRed(node.Left)` to `IsRed(node.Left)`
+    failed exactly `SortedInput_KeepsTheHeightLogarithmic` (1 failed, 3 passed), showing the lean
+    carries the sorted order's bound; the reverse Edit left `git status` and `git diff` empty with
+    SHA-256 `405b2211...` unchanged and the four facts green. At HEAD the Release library builds with
+    0 warnings, `DSAExperimentation.Tests` passes 5,456 of 5,456 and
+    `DSAExperimentation.Learning.Tests` 226 of 226, so the record's 5,339 and 205 are the landing's
+    counts. Observation, no item opened: the suite observes membership and the height bound, not the
+    coloring itself - no fact asserts "no two red links in a row" or an equal black height on every
+    path - which is what the done-when asks for, the bound being the invariant's observable
+    consequence. No timed file changed, so the phase's measurement list gains nothing.
 
 - **P2.51 The mergeable leftist-heap configuration — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -11779,6 +11806,36 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-05 — P2.50's left-leaning red-black record holds when re-read against HEAD, with its two
+  passing counts marked as the landing's and its coloring held by the code read, not by a test.
+  `b943f0c1d` is an ancestor of HEAD and touched five files - the new `LeftLeaningRedBlackTree`, its
+  test, the generated index's one `implements` row (`relationships.tsv:2782`), `ARCHITECTURE.md`'s
+  tree row and this item - none a LeetCode, benchmark, solution or timed file; the diff since it over
+  both `Graph/Dags/Trees/` folders is P2.6-W1b's audit comment in `Arrays/HeapArraySlots.cs` alone,
+  so the tree and its test are byte-identical at HEAD. There the type inserts by the comparer order,
+  `FixUp` applies the three moves in order - lean a right red link left, rotate a left-left red pair
+  right, flip two red children - through `BinaryTreeRotations` with the pivot taking the old root's
+  color, and the root is recolored black after the call; it is insert-only, `Height` is the recursive
+  maximum depth, and §13's row and the index row state it. The proof reran: the four focused facts
+  pass; changing the lean's guard from `!IsRed(node.Left)` to `IsRed(node.Left)` failed exactly
+  `SortedInput_KeepsTheHeightLogarithmic` (1 failed, 3 passed); the reverse Edit left `git status`
+  and `git diff` empty and SHA-256 `405b2211...` unchanged, 4 of 4 green; the Release library builds
+  with 0 warnings, `DSAExperimentation.Tests` passes 5,456 of 5,456 and
+  `DSAExperimentation.Learning.Tests` 226 of 226, so 5,339 and 205 are the landing's counts. The
+  tests hold membership and the bound, not the coloring, which is recorded as an observation since
+  the done-when asks for the observable consequence. This is the pass's unit because every
+  implementable item is claimed (`measure-phase-2` and `records-p1.5-w2-audit` by claim directories
+  with no owner file, and `records-p2.44-audit`, `records-p2.47-audit`, `records-p2.48-audit`,
+  `records-p2.49-audit` and the landed `records-p2.45-audit` by w1, w5, w4, w3 and w2) or deferred
+  by the owner's 2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2 and P3.4,
+  and phase 4's items), and P2.50 is the next phase-2 library item no records claim had covered. It
+  claims `records-p2.50-audit`. Checked: the ancestry, the landing's stat and message, the diff since
+  it over both tree folders, the class and its three `FixUp` moves at HEAD, the four-fact test file,
+  the index row, §13's row, the Release builds, the focused run before, under and after the mutation,
+  the full library and Learning suites, and `git status`/`git diff` empty after the restore.
+  Docs-only, so the ledger is the only changed file and no build, test or lint scope applies beyond
+  the lander's gate. (w2)
 
 - 2026-12-05 — P2.45's sparse-table record holds when re-read against HEAD, with its two passing
   counts marked as the landing's, its ARCHITECTURE pointer corrected to §13.3, and the must-not's
