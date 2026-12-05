@@ -8122,6 +8122,31 @@ the deferred list rather than another run.
     node; a missing child throws; the existing binary-node laws pass unchanged;
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,303 of 5,303 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its two passing counts
+    marked as the landing's and the proof's in-order half stated as the assertions that actually
+    carry it. `ed035c2b0` is an ancestor of HEAD and touched exactly the seven files of the Change
+    and Territory - `IBinaryChildLinks.cs`, `BinaryTreeRotations.cs`, `BinaryTreeNode.cs`,
+    `BinaryTreeRotationsGeneralityTests.cs`, the generated index, `ARCHITECTURE.md` and this item -
+    none a LeetCode, benchmark or solution file; `git diff ed035c2b0 HEAD` over those five code files
+    is empty, and every later change under the tree folder is additive (`Treap`,
+    `OrderStatisticTreap`, `AvlTree`, `IntervalSearchTree`, `LeftLeaningRedBlackTree` with their test
+    files, `TrieTransitionStore`, and the phase-2 audit's `HeapArraySlots` comment). At HEAD
+    `IBinaryChildLinks<TNode>` states only the `Left`/`Right` get-and-set pair, both rotations are
+    generic over it on `TNode : class`, `BinaryTreeNode<TValue>` implements it with no member gained,
+    and the generality file's probe node rotates through the same primitive; the generated index
+    carries the `BinaryTreeNode` implements row and the `BinaryTreeRotations` generic-constraint row,
+    and §13's tree row states the genericity. The proof reran: the nine focused facts pass; replacing
+    `pivot.Left = root;` with `pivot.Left = null;` failed four facts including
+    `RotateLeft_OverAProbeNodeClass_AnswersTheSameShape`, and the byte-identical restore (`git diff`
+    empty) passed 9 of 9. The in-order half is held by the probe facts' shape assertions, which fix
+    the whole three-node tree, and directly by the binary node's `InOrder` comparisons on the
+    three-node, wider and round-trip facts, so this note records that division. At HEAD the full
+    library suite passes 5,433 of 5,433 and the Learning suite 224 of 224, so the record's 5,303 and
+    205 are the landing's counts. The must-not holds: no parent link, no `BinaryTreeNode` member
+    change, both in-order laws intact, and no balancing policy stated. Worth recording: the probe's
+    claim is now met by real configuration nodes too - the treap, AVL, left-leaning red-black and
+    interval-tree nodes all implement `IBinaryChildLinks` and rotate through this primitive (index
+    rows 2745 and 2768 to 2774), which is material for a later record, not a change to this one.
 
 - **P2.42 The treap, the rotations' first consumer — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -18792,6 +18817,31 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the focused run before, under and after the mutation, the full library and Learning suites, and
   `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w4)
+- 2026-12-05 — P2.41's rotation record holds when re-read against HEAD, with its two passing counts
+  marked as the landing's and its proof's in-order half stated as the assertions that carry it.
+  `ed035c2b0` is an ancestor of HEAD and touched seven files - the contract, both rotation sources,
+  `BinaryTreeNode.cs`, the generality test, the generated index, `ARCHITECTURE.md` and this item -
+  none a LeetCode, benchmark or solution file; the diff since it over those five code files is empty,
+  and the later changes under the tree folder are additive files plus the audit's `HeapArraySlots`
+  comment. At HEAD the contract is two positional links, both rotations are generic over it, the
+  plain node implements it with no member gained, and the probe node rotates through the same
+  primitive; the index's implements and generic-constraint rows and §13's tree row are as recorded.
+  The proof reran: the nine focused facts pass, the `pivot.Left = root;`-to-null mutation fails four
+  including `RotateLeft_OverAProbeNodeClass_AnswersTheSameShape`, and the byte-identical restore
+  (`git diff` empty) passes 9 of 9; the full suite passes 5,433 of 5,433 and the Learning suite 224
+  of 224, so the record's 5,303 and 205 are the landing's counts. The in-order half is held by the
+  probe facts' shape assertions and directly by the binary node's `InOrder` comparisons, which this
+  pass states. This is the pass's unit because every implementable item is claimed (`measure-phase-2`
+  and `records-p1.5-w2-audit` by claim directories with no owner file, and `records-p2.36-audit`,
+  `records-p2.38-audit`, `records-p2.39-audit` and `records-p2.40-audit` by w3, w5, w4 and w1) or
+  deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2
+  and P3.4, and phase 4's items), and P2.41 is the next phase-2 library item no records claim had
+  covered. It claims `records-p2.41-audit`. Checked: `git merge-base --is-ancestor ed035c2b0 HEAD`,
+  the landing's stat and message, the empty diff since it over the five files, the contract, both
+  rotations and both test files at HEAD, the two index rows and §13's tree row, the Release build,
+  the focused facts before, under and after the mutation, the full library and Learning suites, and
+  `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
