@@ -52,6 +52,12 @@ public sealed class IdleCache<TKey, TValue>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="now"/> is earlier than a time named before.</exception>
     public int Count(int now) => _entries.Count(now);
 
+    /// <summary>Forgets every lapsed entry now, without waiting for a read or a set to purge them.</summary>
+    /// <param name="now">The current time, no earlier than any time named before.</param>
+    /// <returns>How many entries were forgotten.</returns>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="now"/> is earlier than a time named before.</exception>
+    public int Purge(int now) => _entries.PurgeNow(now);
+
     /// <summary>Forgets a key before its life would end, leaving its queued life to be skipped at purge.</summary>
     /// <param name="key">The key to forget.</param>
     /// <returns>true when the key was present; false when it was unknown.</returns>

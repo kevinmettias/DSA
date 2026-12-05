@@ -62,6 +62,10 @@ internal sealed class TimedEntries<TKey, TValue>
         return _values.Count;
     }
 
+    // Forgets every lapsed entry now, the explicit-cleanup form of the eviction-timing axis, and
+    // reports how many entries it forgot.
+    internal int PurgeNow(int now) => Purge(now);
+
     // Forgets a key before its life would end, leaving its queued life to be skipped at purge.
     internal bool Remove(TKey key)
     {
@@ -80,17 +84,23 @@ internal sealed class TimedEntries<TKey, TValue>
     }
 
     // Takes every life whose expiry has arrived and forgets its key, unless a later renewal replaced
-    // that life - the recorded expiry no longer matching is exactly the renewal case.
-    private void Purge(int now)
+    // that life - the recorded expiry no longer matching is exactly the renewal case. Returns how many
+    // entries it forgot.
+    private int Purge(int now)
     {
+        var forgotten = 0;
+
         while (_lives.TryTake(now, out var life))
         {
             if (_expiryByKey.TryGetValue(life.Key, out var expiry) && expiry == life.Expiry)
             {
                 _expiryByKey.TryRemove(life.Key);
                 _values.TryRemove(life.Key);
+                forgotten++;
             }
         }
+
+        return forgotten;
     }
 
     // An expiry saturates rather than wrapping: a time so close to the int's end that the life would

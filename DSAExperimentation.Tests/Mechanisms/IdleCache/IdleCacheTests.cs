@@ -97,4 +97,37 @@ public sealed partial class IdleCacheTests
 
         Assert.Throws<ArgumentOutOfRangeException>(() => cache.TryGetValue("a", now: 4, out _));
     }
+
+    [Fact]
+    public void Purge_AReadRefreshedEntry_LivesToTheRefreshedExpiry()
+    {
+        var cache = new IdleCache<string, int>(5);
+        cache.Set("a", 1, now: 0);
+        Assert.True(cache.TryGetValue("a", now: 4, out _));
+
+        Assert.Equal(0, cache.Purge(now: 8));
+        Assert.Equal(1, cache.Purge(now: 9));
+    }
+
+    [Fact]
+    public void Purge_WithNothingLapsed_ForgetsNothing()
+    {
+        var cache = new IdleCache<string, int>(5);
+
+        Assert.Equal(0, cache.Purge(now: 0));
+
+        cache.Set("a", 1, now: 0);
+
+        Assert.Equal(0, cache.Purge(now: 4));
+        Assert.Equal(1, cache.Count(now: 4));
+    }
+
+    [Fact]
+    public void Purge_BackwardTime_Throws()
+    {
+        var cache = new IdleCache<string, int>(5);
+        cache.Set("a", 1, now: 5);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => cache.Purge(now: 4));
+    }
 }

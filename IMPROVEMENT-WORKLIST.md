@@ -8674,6 +8674,33 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,419 of 5,419 and `DSAExperimentation.Learning.Tests` passed
     222 of 222.
 
+- **P2.85 Explicit cleanup for the timed caches — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's cache axes name eviction timing - eager, deferred, explicit cleanup - and the
+    timed caches purged only as a side effect of an operation, so a caller that wanted the lapsed
+    entries gone before the next read had to make one (or count, which conflates counting with
+    cleanup). Explicit cleanup was the axis's one operation the caches lacked.
+  - Change:
+    - The shared `TimedEntries` purge reports how many entries it forgot, and `TtlCache` and
+      `IdleCache` expose it as `Purge(int now)`: every lapsed entry is forgotten on demand, live
+      entries stay, and the count says how many went. Time is passed in and must not run backwards,
+      the same law the deadline queue enforces for every other operation; existing operations still
+      purge eagerly as before.
+  - Territory: `Mechanisms/TimedEntries/`, `Mechanisms/TtlCache/`, `Mechanisms/IdleCache/`;
+    `DSAExperimentation.Tests/Mechanisms/` (both cache suites); `ARCHITECTURE.md` §13's three
+    mechanism rows; this item.
+  - Done when: the library builds clean, both cache suites pass with the explicit purges and the
+    unchanged eager behaviour, and the learning tests pass; no LeetCode, benchmark or solution file
+    change.
+  - Must not: change an existing operation's semantics, expose the store itself, or let a purge
+    forget a live entry or accept backward time.
+  - Proof: a TTL cache with entries set at 0 and 4 under a timeout of 5 purges at 5 and reports one
+    forgotten, keeping the later entry; an idle cache's read at 4 refreshes the life so the purge at
+    8 forgets nothing and at 9 forgets one; an empty or unexpired cache purges zero; backward time
+    throws in both; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,425 of 5,425 and `DSAExperimentation.Learning.Tests` passed
+    222 of 222.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
