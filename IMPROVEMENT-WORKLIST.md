@@ -5837,9 +5837,11 @@ P2.3's universes and dense guard, P2.4's child slots and P2.5's tier suites. P3.
 witnesses that read D35's settled shape (W2), so the owner's decision held only W2; it was answered
 on 2026-12-04, and P3.2's in-order slots order reads the same settled shape. P3.3-W1 is split on
 2026-12-04 into its two experiments, one benchmark class to a pass: the four derivations' controlled
-substitution (W1a) and D10's five fold forms (W1b). The two classes share no fixture, no arm and no
-test, and P3.4 already times each in a sub-pass of its own, so each half is a pass of its own size
-and P3.3-W1b runs after W1a.
+substitution (W1a) and D10's five fold forms (W1b). The two classes share no arm and no test - the
+fold experiment builds its tree with the representation experiment's
+`BinaryTreeRepresentationForms.Build` at the same shapes and sizes, so the two classes' rows read
+against each other - and P3.4 already times each in a sub-pass of its own, so each half is a pass of
+its own size and P3.3-W1b runs after W1a.
 
 An item that changes timed code adds its benchmark classes to "Measurement pending (phase 3)" at the
 end of this section; P3.4, the phase's measurement pass, measures them in two HEAD-only `-aa` passes,
@@ -6100,11 +6102,13 @@ measured.
     materializes two arrays at every node it combines, and the five ways of running the product fold
     must be compared with the product algebra kept. A normal pass may not run BenchmarkDotNet, so the
     arms are built here as additive benchmark-tier code and the phase's measurement pass times them.
-  - Why the split: the two experiments share no fixture, no arm and no test - one walks the four
-    derivations through the tier matrix, the other runs five fold forms over the dedicated tree - and
-    P3.4 already measures each in a sub-pass of its own, so neither waits on the other's design. Each
-    class is a pass of the size phase 2's arm passes landed one class at a time (P2.7-W1g to W1i),
-    while one pass could not design, build and test both.
+  - Why the split: the two experiments share no arm and no test - one walks the four derivations
+    through the tier matrix, the other runs five fold forms over the dedicated tree, building its
+    tree with W1a's `BinaryTreeRepresentationForms.Build` at W1a's shapes and sizes so the two
+    classes' rows read against each other - and P3.4 already measures each in a sub-pass of its
+    own, so the split adds no measurement and W1b's fixture waits only on W1a's, which the order
+    gives it; each class is a pass of the size phase 2's arm passes landed one class at a time
+    (P2.7-W1g to W1i), while one pass could not design, build and test both.
 
 - **P3.3-W1a The representation experiment — DONE (2026-12-04, the owner's session, by the owner's
   exception in "L12 loop decisions"; first of P3.3-W1's two passes, runs after P3.2; `d08da8c9`).**
@@ -9994,9 +9998,11 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-04 — P3.3-W1 is split into P3.3-W1a (the representation experiment) and P3.3-W1b (the
   fold-form experiment), one benchmark class to a pass. The item asked one pass to design, build and
   test two independent experiments: `BinaryTreeRepresentationBenchmarks` over P3.2's matrix and
-  `BinaryTreeFoldFormBenchmarks` over D10's five forms. They share no fixture, arm or test, and
-  P3.4 already times each in a sub-pass of its own (P3.4-1 and P3.4-2), so the split changes no
-  measurement: each part names its own class in "Measurement pending (phase 3)", and P3.4's two
+  `BinaryTreeFoldFormBenchmarks` over D10's five forms. They share no arm or test - the fold
+  experiment's tree comes from the representation experiment's `BinaryTreeRepresentationForms.Build`,
+  at the same shapes and sizes, so the two classes' rows read against each other - and P3.4 already
+  times each in a sub-pass of its own (P3.4-1 and P3.4-2), so the split changes no measurement: each
+  part names its own class in "Measurement pending (phase 3)", and P3.4's two
   sub-passes now follow the passes that build them. Each pass is the size of phase 2's one-class arm
   passes (P2.7-W1g to W1i). The parent keeps its Why and gains a "Why the split"; W1a runs after
   P3.2 and W1b after W1a inside the same start condition phase 3 already states. Phase 3's preamble
@@ -11823,6 +11829,42 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the arm's paths, the pending list's line, the 1,105-question count, the 20-test runs before,
   during and after both mutations, and `git diff` showing only this ledger. Docs-only, so the ledger
   is the only changed file and no build, test or lint scope applies beyond the lander's gate. (w5)
+
+- 2026-12-04 — P3.3-W1's record is re-read against HEAD and one statement corrected in three
+  places. What holds: both children are DONE with their landings in history (`BinaryTreeRepresentationBenchmarks`
+  as `d08da8c9`, `BinaryTreeFoldFormBenchmarks` as `dcb167ea`), the two classes are at HEAD in
+  `DSAExperimentation.Benchmarks/StrategySwaps/` with eleven and six `[Benchmark]` methods, and
+  no commit since `dcb167ea` touches either class or any of the ten helper, fixture and test
+  files (`git log` empty over them). The representation class's eleven arms are exactly P3.2's compatible matrix
+  cells in ARCHITECTURE §13.7 (`:1518-1523`): the general graph's one, the DAG's two, the n-ary
+  tree's three and the dedicated tree's four, plus the form's own binary-tier arm through
+  `BinaryTreeFormSlots` - so its "eleven arms, one per compatible cell" holds; the fold class has
+  its five forms plus the hand-written reference, and its tests hold both shapes at both sizes to
+  the reference. The 29 scoped tests the four test classes hold pass at HEAD
+  (`dotnet test -c Release --no-build --filter` over the four classes, 29 passed), the catalog
+  still holds its 1,105 `[LeetCodeQuestion]` solution classes, "Measurement pending (phase 3)"
+  names both classes under `StrategySwaps`, and P3.4 still names each in its own sub-pass. The two
+  readings W1a's record cites and the one W1b's cites are in "L12 loop decisions", and D10's
+  premise holds:
+  `ZipFoldAlgebra.Combine` allocates `new TResultA[children.Length]` and
+  `new TResultB[children.Length]` at every node (`ZipFoldAlgebra.cs:29-30`). The correction:
+  "the two experiments share no fixture" is false at HEAD - `BinaryTreeFoldFormBenchmarks.Setup`
+  builds its tree with W1a's `BinaryTreeRepresentationForms.Build` (`BinaryTreeFoldFormBenchmarks.cs:30`),
+  at W1a's `BinaryTreeShape` and `NodeCount` values, deliberately, so the two classes' rows read
+  against each other (the W1b decision records it). The phase-3 preamble, the parent's "Why the
+  split" and the 2026-12-04 split decision now say the classes share no arm and no test, name the
+  shared fixture builder, and keep the split's reason - P3.4 times each separately and W1b's
+  fixture follows W1a's, which the order gives it. No status, Change bullet, done-when, test, code
+  or pending-list entry changes. This is the pass's unit because every implementable item is
+  claimed (`measure-phase-3` by w3, `records-p3.1-w2-audit` by w4 and `records-p3.2-audit` by w2)
+  or waits: P2.7-M's sub-passes need `F:/build/bdn-ab.lock`, which w3's live phase-3 measurement
+  holds (M1a-9's record), so no measurement pass can start; P2.7-W2a to W2d wait on those
+  sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4 on phase 3's audit. It claims
+  `records-p3.3-w1-audit`. Checked: both classes and their helpers, the four test files, the 29-test
+  run, `ZipFoldAlgebra.cs`, ARCHITECTURE §13.7's matrix, the phase-3 preamble, P3.4, the pending
+  list, `git log` over the eight files and both landing commits, and `git diff` showing only this
+  ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
+  applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
