@@ -7532,6 +7532,28 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     holds nothing; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed
     5,324 of 5,324 and `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.46 The expiring-set capability and its two configurations — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's expiration family names expiring sets, and the library had one concrete
+    mechanism with no stated relation, so a deadline-queue configuration could not stand beside the
+    FIFO of lives or be compared with it on one script.
+  - Change:
+    - `IExpiringSet<TKey>` states set, renewal and count-at-a-moment.
+    - `ExpiringSet` implements it unchanged (FIFO of lives); `TtlSet` implements it over `TtlCache`
+    (deadline queue) - same relation, different machinery.
+  - Territory: `Mechanisms/ExpiringSet/`; `DSAExperimentation.Tests/Mechanisms/ExpiringSet/`; the
+    generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's ExpiringSet row; this
+    item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with one script over both
+    configurations, and `DSAExperimentation.Learning.Tests` passes against the regenerated index;
+    `ExpiringSet`'s behaviour is unchanged; no LeetCode, benchmark or solution file change.
+  - Must not: change `ExpiringSet` or `TtlCache`, read a clock inside either configuration, or let a
+    lapsed key renew.
+  - Proof: the identical edit script answers the same on both configurations, including renewal
+    moving the lapse and two keys lapsed together; renewal restarts the life on both; backward time
+    throws on both; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed
+    5,327 of 5,327 and `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

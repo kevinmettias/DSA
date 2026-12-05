@@ -11,7 +11,7 @@ namespace DSAExperimentation.Mechanisms.ExpiringSet;
 // allocation, where reading every key's expiry costs O(n). A key is alive while its expiry is later
 // than now, so a life ending at t is over for any call at t.
 /// <summary>A set of keys that each lapse a fixed time after their life last started.</summary>
-public sealed class ExpiringSet<TKey>
+public sealed class ExpiringSet<TKey> : IExpiringSet<TKey>
     where TKey : notnull
 {
     private const string TimeRunsBackwardsMessage = "Time must not run backwards.";

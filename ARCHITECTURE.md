@@ -998,7 +998,7 @@ specifically:
 | Folder | Holds |
 | --- | --- |
 | `Cache/` | `ICache`, `CacheConstants`, `LruCache/LruCache`, `LfuCache/LfuCache`, `IEvictionPolicy`, `FifoEvictionPolicy`, `RandomEvictionPolicy`, `PolicyCache` (§13.7) |
-| `ExpiringSet/` | `ExpiringSet` — keys that lapse a fixed time after their life last started, counted at a moment the caller names; LC 1797's authentication manager |
+| `ExpiringSet/` | `IExpiringSet`, `ExpiringSet`, `TtlSet` — the expiration family's set relation and its two configurations: the FIFO of lives (LC 1797's authentication manager) and the deadline-queue TTL map over the cache's machinery |
 | `DeadlineQueue/` | `IDeadlineQueue`, `DeadlineQueue`, `BucketedDeadlineQueue`, `DeadlineEntry`, `DeadlineOrder` — the deadline family's two configurations: arbitrary per-item deadlines on a priority queue, earliest due first with the scheduling sequence breaking ties, and a bounded-horizon ring of buckets with amortized constant-time scheduling and taking, beside `ExpiringSet`'s FIFO form |
 | `TtlCache/` | `TtlCache` — a key-value map whose entries lapse a fixed time after they were last set, composing the hash map with the deadline queue; an entry lapsing forgets its key, `Remove` forgets one early, and setting a key again restarts its life (the architecture review of 2026-12-04, its Mechanisms family) |
 | `RateLimiter/` | `SlidingWindowLimiter` — at most a fixed number of admissions in any window of a fixed length, counted at the caller's moment: a ring of one slot per moment, O(window) per decision and no allocation (the architecture review of 2026-12-04, its Mechanisms family) |
