@@ -11492,6 +11492,27 @@ Reconciliation:
   - Proof: both facts pass; the main test project passes 5,583 of 5,583 and the learning suite 256 of
     256; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.144 The permutation equivalences are held to the relation laws — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's symmetry capabilities name equivalence relations and canonical forms, and the
+    existing tests were examples of agreeing and differing pairs; a relation that failed symmetry or
+    transitivity, or a canonical form that disagreed with the conjugate relation for some class,
+    would pass them.
+  - Change:
+    - A seeded sample of twenty-one permutations of degree five (identity included) now exercises
+      the three relation laws for both the exact and the conjugate relation, and the conjugate
+      relation is checked against both canonical-form strategies: each form's representative is
+      equivalent to its input, and two permutations are conjugate exactly when their representatives
+      are equal. The sample is stated as a sample, not a proof over all permutations.
+  - Territory: `DSAExperimentation.Tests/Domain/Mathematics/Symmetry/EquivalenceRelationLawTests.cs`;
+    this item.
+  - Done when: the main test project passes with the two facts, the learning suite is unchanged, and
+    the gate reports no finding on the new file.
+  - Must not: claim the exact relation is bridged by a canonical form (only the conjugate one is),
+    or read the seeded sample as a universal proof.
+  - Proof: both facts pass; the main test project passes 5,585 of 5,585 and the learning suite 256 of
+    256; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
