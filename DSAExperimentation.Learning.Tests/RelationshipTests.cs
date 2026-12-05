@@ -146,6 +146,14 @@ public sealed partial class RelationshipTests
     }
 
     [Fact]
+    public void TheIndex_RecordsTheLowerBoundAsASpecializationOfMonotoneBoundarySearch() =>
+        Assert.Contains(
+            CuratedRelationships.All,
+            relationship => relationship.Kind == RelationshipKind.Refines
+                && relationship.From.Type == typeof(LowerBoundSearch)
+                && relationship.To.Type == typeof(MonotoneBoundarySearch));
+
+    [Fact]
     public void TheIndex_RecordsTheLowerBoundAsEquivalentToMonotoneBoundarySearch() =>
         Assert.Contains(
             CuratedRelationships.All,

@@ -11290,6 +11290,29 @@ Reconciliation:
   - Proof: each index page ends with the home line; the suite passes 254 of 254; the gate reports 0
     findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.135 The lower bound states its refinement beside its equivalence — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the specialization record, both concept documents and the review's boundary-search
+    hierarchy all make the lower bound a specialization of monotone boundary search, while P2.114
+    curated only the equivalence the architecture names; the lower bound's page therefore showed an
+    equivalence and no refinement, contradicting the record and the hierarchy.
+  - Change:
+    - The boundary family also curates `LowerBoundSearch` refines `MonotoneBoundarySearch`, sourced
+      where the fixed predicate and both forms are stated; the refinement fixes the domain and
+      predicate, while the equivalence records the identical computation over that fixed predicate.
+      A fact pins the refinement, and the slice-concept expectation includes the lower bound as the
+      slice's sixth tier. Both concept pages and the concept graph were regenerated.
+  - Territory: `DSAExperimentation.Learning/Relationships/BoundaryMaintenance.cs`;
+    `DSAExperimentation.Learning.Tests/RelationshipTests.cs`, `SliceConceptSectionsTests.cs`; the
+    regenerated `LowerBoundSearch.md`, `MonotoneBoundarySearch.md` and graph page; this item.
+  - Done when: the learning suite passes with the fact and the regenerated pages, freshness and link
+    integrity hold, and the gate reports no finding on the changed files.
+  - Must not: withdraw the equivalence in favour of the refinement, or claim the refinement adds a
+    guarantee beyond fixing the domain and predicate.
+  - Proof: the lower bound's page lists both "refines" and "equivalent to"; the graph lists both
+    edges; the suite passes 255 of 255; the gate reports 0 findings; `DSA.slnx` builds with 0
+    warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

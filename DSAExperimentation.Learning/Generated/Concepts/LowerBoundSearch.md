@@ -109,6 +109,10 @@ those two sentences are the interview's argument.
 
 ## Related concepts
 
+### refines
+
+- Declared: [Lower bound over a sorted array](LowerBoundSearch.md) refines [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs
+
 ### equivalent to
 
 - Declared: [Lower bound over a sorted array](LowerBoundSearch.md) equivalent to [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs

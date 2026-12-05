@@ -14,6 +14,7 @@ with no edge is absent.
 - [DAG fold](../Concepts/DagFold.md) refines [Graph fold](../Concepts/GraphFold.md) — `DSAExperimentation/DataStructures/Graph/Dags/IDagTopology.cs`
 - [Exact cover search](../Concepts/ExactCoverSearch.md) refines [Backtracking search](../Concepts/BacktrackingSearch.md) — `DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs`
 - [Impartial game value](../Concepts/ImpartialGameValue.md) refines [Adversarial search](../Concepts/AdversarialSearch.md) — `DSAExperimentation/Algorithms/GameSearch/SpragueGrundy.cs`
+- [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) refines [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs`
 - [Prefix difference](../Concepts/PrefixDifference.md) refines [Range aggregation](../Concepts/RangeAggregation.md) — `DSAExperimentation/DataStructures/PrefixSums/PrefixSums.cs`
 - [Retrograde analysis](../Concepts/RetrogradeAnalysis.md) refines [Adversarial search](../Concepts/AdversarialSearch.md) — `DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs`
 - [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) refines [Frontier exploration](../Concepts/FrontierExploration.md) — `DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs`

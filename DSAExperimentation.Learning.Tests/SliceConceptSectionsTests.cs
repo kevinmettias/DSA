@@ -17,6 +17,7 @@ public sealed partial class SliceConceptSectionsTests
                 "Binary-tree fold",
                 "DAG fold",
                 "Graph fold",
+                "Lower bound over a sorted array",
                 "Monotone boundary search",
                 "Tree fold",
             ],

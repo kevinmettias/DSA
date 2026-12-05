@@ -49,8 +49,12 @@ internal static class BoundaryMaintenanceRelationships
         Relationship.EquivalentTo(
             typeof(LowerBoundSearch), typeof(MonotoneBoundarySearch), MonotonePredicateSearchSource),
 
-        // The answer search is the same boundary computation once the domain is an integer interval and
-        // the rule a feasibility test computed per candidate, as the file's FirstTrue states.
+        // The two stored-sequence refinements: each fixes one axis the general concept leaves to the
+        // caller - the lower bound the predicate to a comparison over a sorted sequence, the answer
+        // search the domain to an integer interval - so the review's hierarchy of boundary search holds
+        // in the graph beside the equivalence of their computations.
+        Relationship.Refines(
+            typeof(LowerBoundSearch), typeof(MonotoneBoundarySearch), MonotonePredicateSearchSource),
         Relationship.Refines(
             typeof(AnswerSearch), typeof(MonotoneBoundarySearch), MonotonePredicateSearchSource),
         Relationship.ReducesTo(
