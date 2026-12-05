@@ -148,6 +148,8 @@ machinery that specializes the loop to the topology.
 
 - Declared: [Shortest-path relaxation](ShortestPathRelaxation.md) refines [Frontier exploration](FrontierExploration.md) — DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 - none

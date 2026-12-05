@@ -131,6 +131,8 @@ serves the weaker contract.
 
 - Declared: [Range aggregation](RangeAggregation.md) requires [Algebraic law](AlgebraicLaw.md) — DSAExperimentation/Domain/Mathematics/Algebra/Addition.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 - none

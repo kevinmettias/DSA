@@ -129,6 +129,8 @@ the steps bundle.
 
 - Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Bounded optimization](BoundedOptimization.md) — DSAExperimentation/Algorithms/BranchAndBound/BranchAndBound.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 - none

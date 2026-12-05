@@ -133,6 +133,8 @@ any window's state.
 
 - none
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 - none

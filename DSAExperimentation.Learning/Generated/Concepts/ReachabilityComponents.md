@@ -127,6 +127,8 @@ lets the same body serve any topology and vertex kind.
 
 - Declared: [Connected components](ReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Connectivity/ConnectedComponents.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 - none

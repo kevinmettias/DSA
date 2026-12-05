@@ -146,6 +146,8 @@ only the run type that hands the memo to the recurrence and the dense cache's ar
 - Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Bounded optimization](BoundedOptimization.md) — DSAExperimentation/Algorithms/BranchAndBound/BranchAndBound.cs
 - Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Shortest-path relaxation](ShortestPathRelaxation.md) — DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 - none

@@ -122,6 +122,8 @@ the memoized mex and the struct parameter that compiles each game into its own s
 
 - Declared: [Impartial game value](ImpartialGameValue.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Algorithms/GameSearch/SpragueGrundy.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 - none

@@ -120,6 +120,8 @@ all-different's place as the limit-one case follows.
 
 - none
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 - none

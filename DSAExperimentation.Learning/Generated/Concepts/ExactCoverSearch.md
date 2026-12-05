@@ -135,6 +135,8 @@ the type-parameter machinery that compiles a problem's rows into its own search.
 
 - Declared: [Exact cover search](ExactCoverSearch.md) refines [Backtracking search](BacktrackingSearch.md) — DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 - none

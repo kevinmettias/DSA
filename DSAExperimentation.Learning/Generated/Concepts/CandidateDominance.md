@@ -142,6 +142,8 @@ machinery that inlines the comparison; a minimal solution keeps the same deque.
 
 - none
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 - none

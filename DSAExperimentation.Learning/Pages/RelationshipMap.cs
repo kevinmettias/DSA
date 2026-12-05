@@ -17,6 +17,9 @@ internal static class RelationshipMap
 
     internal const string LinkFromGeneratedRoot = "Relationships/README.md";
 
+    // The link from a concept page, which sits under Concepts, to the graph beside that folder.
+    internal const string LinkFromConcepts = $"../{LinkFromGeneratedRoot}";
+
     private const string UnstatesPhraseMessage = "A concept-to-concept relationship states the kind's phrase.";
 
     internal static string RelativePath =>

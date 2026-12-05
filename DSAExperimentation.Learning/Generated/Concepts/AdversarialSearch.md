@@ -142,6 +142,8 @@ the struct parameters that compile each game, evaluation and ordering into its o
 
 - Declared: [Adversarial search](AdversarialSearch.md) composes [Memoized recurrence](MemoizedRecurrence.md) — DSAExperimentation/Algorithms/GameSearch/Negamax.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 - none

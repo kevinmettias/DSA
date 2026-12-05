@@ -50,6 +50,12 @@ internal static class ConceptPageRenderer
     {
         text.Append("## Related concepts").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
+        AppendRelatedEdges(text, related);
+        AppendGraphPointer(text);
+    }
+
+    private static void AppendRelatedEdges(StringBuilder text, IReadOnlyList<RelatedConcept> related)
+    {
         if (related.Count == 0)
         {
             AppendNone(text);
@@ -75,6 +81,13 @@ internal static class ConceptPageRenderer
             text.Append(LearningConstants.LineFeed);
         }
     }
+
+    // The graph is one hop from every concept page, even one whose related section is empty: the
+    // edges the index records may be stated from another concept's page.
+    private static void AppendGraphPointer(StringBuilder text) =>
+        text.Append("Every edge between concepts: [the concept graph](")
+            .Append(RelationshipMap.LinkFromConcepts).Append(").")
+            .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
     private static void AppendSpecializations(StringBuilder text, IReadOnlyList<SpecializationView> specializations)
     {

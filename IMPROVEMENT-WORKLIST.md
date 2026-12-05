@@ -10898,6 +10898,27 @@ Reconciliation:
     and each family heading names its `path-*.md`; the suite passes 238 of 238; the gate reports 0
     findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.117 Every concept page is complete and reaches the whole graph — DONE (2026-12-05;
+  the owner's architectural-stabilization round; no timed code changes).**
+  - Why: two holes remained the other concept pages hid - only the slice concepts' documents were
+    checked for the twelve authored sections the page renders, so a concept added without one would
+    render placeholders nothing caught; and a concept page whose related section said "none" gave a
+    reader no route to the graph, where the edges may be stated from another concept's page.
+  - Change:
+    - The related section ends on a pointer to the concept graph, stated once even when the section
+      is empty; and a test now checks all twelve authored sections in every concept's document, not
+      only the slices'.
+  - Territory: `DSAExperimentation.Learning/Pages/RelationshipMap.cs`,
+    `Pages/ConceptPageRenderer.cs`; `DSAExperimentation.Learning.Tests/ConceptTests.cs`; the
+    regenerated concept pages (`Generated/Concepts/C*.md` and the rest); this item.
+  - Done when: the learning suite passes with the completeness test and the regenerated pages, link
+    integrity resolves the new pointer, and the gate reports no finding on the changed files.
+  - Must not: write a section, change a page's authored text, or render the pointer anywhere that
+    cannot resolve `../Relationships/README.md`.
+  - Proof: `AnswerSearch.md` and `TreeFold.md` end their related sections with "Every edge between
+    concepts: [the concept graph](../Relationships/README.md)."; the suite passes 239 of 239; the
+    gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

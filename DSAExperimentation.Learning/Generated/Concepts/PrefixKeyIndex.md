@@ -133,6 +133,8 @@ library adds only the injected store and key types that compile each configurati
 
 - Declared: [Suffix text index](SuffixTextIndex.md) refines [Prefix key index](PrefixKeyIndex.md) — DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/SuffixTree.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 - none

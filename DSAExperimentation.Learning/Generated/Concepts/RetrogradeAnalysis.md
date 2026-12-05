@@ -125,6 +125,8 @@ interviewer is asking for.
 
 - Declared: [Retrograde analysis](RetrogradeAnalysis.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 - none

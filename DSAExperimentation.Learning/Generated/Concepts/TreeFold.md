@@ -145,6 +145,8 @@ drops the generic algebra for a function returning the report directly.
 - Declared: [Binary-tree fold](BinaryTreeFold.md) refines [Tree fold](TreeFold.md) — DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs
 - Declared: [Tree fold](TreeFold.md) refines [DAG fold](DagFold.md) — DSAExperimentation/DataStructures/Graph/Dags/Trees/ITreeTopology.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 ### Specialization: DAG fold to Tree fold

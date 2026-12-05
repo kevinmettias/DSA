@@ -85,6 +85,24 @@ public sealed partial class ConceptTests
             ],
             Enum.GetNames<ConceptFamily>());
 
+    // The page's authored skeleton is the same for every concept, not only the slices': each of the
+    // twelve sections is present in every concept's document, so no page renders the placeholder.
+    [Fact]
+    public void EveryConceptDocument_CarriesAllTwelveAuthoredSections() =>
+        AssertNoFindings(
+            ConceptSet.TypesIn(typeof(Concept).Assembly)
+                .SelectMany(MissingSectionsOf)
+                .ToList());
+
+    private static IEnumerable<string> MissingSectionsOf(Type conceptType)
+    {
+        var document = File.ReadAllText(ConceptDocuments.PathOf(conceptType, LearningConceptsFolder()));
+
+        return ConceptSections.BodiesOf(document)
+            .Where(section => section.Body is null)
+            .Select(section => $"{conceptType.Name} lacks the '{section.Title}' section.");
+    }
+
     private static string LearningConceptsFolder() => Path.Combine(TestRepository.FolderOf("DSAExperimentation.Learning"), "Concepts");
 
     // The learning project's concepts and the probe concept's assembly: the rules are stated over the

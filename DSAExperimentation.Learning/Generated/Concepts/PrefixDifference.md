@@ -113,6 +113,8 @@ boundary.
 
 - Declared: [Prefix difference](PrefixDifference.md) refines [Range aggregation](RangeAggregation.md) — DSAExperimentation/DataStructures/PrefixSums/PrefixSums.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 ### Specialization: Range aggregation to Prefix difference

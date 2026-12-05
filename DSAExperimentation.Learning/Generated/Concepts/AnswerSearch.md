@@ -112,6 +112,8 @@ boundary rather than a found element; those sentences are the interview's proof 
 
 - Declared: [Answer search over an integer range](AnswerSearch.md) refines [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 ### Specialization: Monotone boundary search to Answer search over an integer range

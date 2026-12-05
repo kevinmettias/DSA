@@ -135,6 +135,8 @@ type-parameter machinery that lets the same body serve any topology and vertex k
 
 - Declared: [Strongly connected components](MutualReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Connectivity/StronglyConnectedComponents.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 - none

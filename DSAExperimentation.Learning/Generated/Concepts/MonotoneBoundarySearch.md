@@ -165,6 +165,8 @@ machinery a compiler needs to inline the rule, which a minimal interview solutio
 
 - Declared: [Lower bound over a sorted array](LowerBoundSearch.md) equivalent to [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 ### Specialization: Monotone boundary search to Answer search over an integer range

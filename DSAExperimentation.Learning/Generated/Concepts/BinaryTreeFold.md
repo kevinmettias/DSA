@@ -139,6 +139,8 @@ per node correct, and the shape of the report decides whether the answer is at t
 
 - Declared: [Binary-tree fold](BinaryTreeFold.md) refines [Tree fold](TreeFold.md) — DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs
 
+Every edge between concepts: [the concept graph](../Relationships/README.md).
+
 ## Specialization records
 
 - none
