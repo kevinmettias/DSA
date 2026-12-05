@@ -8106,6 +8106,37 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests` passed
     210 of 210.
 
+- **P2.65 The Pareto frontier, the candidate-dominance family's partial-order member — DONE
+  (2026-12-05; the owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's candidate-dominance family names Pareto frontiers beside the monotone queue.
+    P2.57's concept stated honestly that the library does not realize the partial-order member; the
+    total-order rule (`MonotonicDeque`) cannot answer it, because under a partial order no single
+    candidate dominates a sequence and the frontier is a set. The concept's own deviations named
+    the missing structure, which is the gap this closes.
+  - Change:
+    - `IParetoOrder<TCandidate>` is the strict partial order dominance is decided by, a static
+      witness like `IWindowOrder`; transitivity is the caller's unchecked law, and it is what makes
+      a discarded candidate safely discarded. `ParetoFrontier<TCandidate, TOrder>` holds the
+      candidates no other dominates: `TryAdd` refuses a candidate a resident dominates or equals,
+      and otherwise removes every resident it dominates and admits it; `Contains` and `TryRemove`
+      compare by the candidate's own equality; removal does not resurrect, which is stated as the
+      structure's law rather than checked.
+  - Territory: `DataStructures/ParetoFrontier/`; `DSAExperimentation.Tests/DataStructures/ParetoFrontier/`;
+    the concept's prose and comment and its curated implementation in the Learning project; the
+    generated `Learning/Generated/` page and index; `ARCHITECTURE.md` §13's structure row; this item.
+  - Done when: `DSAExperimentation` builds clean, its tests pass with the frontier's laws and a
+    brute-force agreement check, and `DSAExperimentation.Learning.Tests` passes against the
+    regenerated page and index; `MonotonicDeque` and `IWindowOrder` are unchanged; no LeetCode,
+    benchmark or solution file change.
+  - Must not: change `MonotonicDeque`, `IWindowOrder` or a LeetCode tier, verify the witness's
+    partial-order laws at run time, or present the frontier as supporting deletion (removal leaves
+    a subset of the true frontier and never restores a discarded candidate).
+  - Proof: six hand cases pin admission, domination, a dominant candidate's sweep, equality,
+    removal-without-resurrection and an absent removal; 200 random insertions with coordinates 0 to
+    5 agree with the brute-force frontier over every candidate ever inserted; `DSA.slnx` built with
+    0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,365 of 5,365 and
+    `DSAExperimentation.Learning.Tests` passed 210 of 210.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

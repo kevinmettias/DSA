@@ -107,8 +107,10 @@ extremum from outside the window, which is the case the window's bound exists to
 The monotonic stack that solutions hand-write for next-greater-element is this concept with the
 eviction removed: no window bound, so the front's pop order records the dominators, and the stack
 holds the candidates until a larger one arrives. The Pareto frontier is the review's other family
-member and is a genuinely different rule: under a partial order there is no single front and no one
-dominating candidate, so dominance keeps a set rather than a sequence. A sliding maximum answered by
+member: under a partial order there is no single front and no one dominating candidate, so the
+library keeps a set instead of a sequence - `ParetoFrontier` over an `IParetoOrder` witness, where a
+candidate is refused when a resident dominates or equals it and, when admitted, removes every
+resident it dominates; removal does not resurrect, so it serves insertion streams and skylines. A sliding maximum answered by
 a heap is an alternative derivation - O(log n) per step instead of amortized O(1) - that avoids the
 monotone invariant but cannot answer the paired-extrema window as cheaply. `MinMaxWindow` reports
 keys alone because its callers only compare the two fronts; a caller that needs positions keeps a
@@ -148,6 +150,7 @@ machinery that inlines the comparison; a minimal solution keeps the same deque.
 
 - `DSAExperimentation.DataStructures.MonotonicDeque.MinMaxWindow`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/MonotonicDeque/MinMaxWindow.cs)
 - `DSAExperimentation.DataStructures.MonotonicDeque.MonotonicDeque`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/MonotonicDeque/MonotonicDeque.cs)
+- `DSAExperimentation.DataStructures.ParetoFrontier.ParetoFrontier`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/ParetoFrontier/ParetoFrontier.cs)
 
 ## Experiments
 

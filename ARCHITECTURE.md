@@ -951,6 +951,8 @@ Representations (§5 step 7, §13.5) co-locates with it:
 | `KeyedDisjointSet/` | `KeyedDisjointSet` — composes `DisjointSet` and `HashMap` (§10.4) |
 | `LinkedList/` | `LinkedNode` — the one linked node: a value and the forward link every list has, from which the singly, doubly and random-pointer nodes derive; `CycleDetection`, Floyd's walk over the forward link alone (§13.11); `LinkedSuccessors`, the forward path as a tree-tier successor topology, so graph, DAG and tree engines walk any linked configuration, and `DoublyLinkedPredecessors`, the doubly linked list's reverse path as its own tree-tier view, and `RandomPointerSuccessors`, the random-pointer list's path plus reference edges at the graph tier (§13.11) |
 | `MonotonicDeque/` | `IWindowOrder`, `MaxWindowOrder`, `MinWindowOrder`, `MonotonicDeque` — composes the unbounded `CircularBuffer` (§19.1, §20); `MinMaxWindow` — one `MonotonicDeque` per order (§19.1) |
+| `ParetoFrontier/` | `IParetoOrder`, `ParetoFrontier` — the candidate-dominance family's partial-order member: the set of candidates no other dominates, with the order as a static witness; equality refuses a candidate, removal does not resurrect, and transitivity is the caller's law (the architecture review of 2026-12-04, its candidate dominance) |
+
 | `PrefixSums/` | `PrefixSums`, `MatrixPrefixSums` — consume `Domain/Mathematics/Algebra`'s `IAbelianGroup` (§19.2); `PrefixSums` answers `IRangeQuery` as the family's prefix-interval decomposition |
 | `Queue/` | `Queue`, `BoundedQueue` — `CircularBuffer` unbounded and bounded, restricted to FIFO's ends (§20) |
 | `RollingHash/` | `RollingHash`, `RollingHashLane`, `RollingHashValue` |

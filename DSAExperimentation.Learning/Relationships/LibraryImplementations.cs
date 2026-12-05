@@ -10,6 +10,7 @@ using DSAExperimentation.DataStructures.DisjointSet;
 using DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 using DSAExperimentation.DataStructures.KeyedDisjointSet;
 using DSAExperimentation.DataStructures.MonotonicDeque;
+using DSAExperimentation.DataStructures.ParetoFrontier;
 using DSAExperimentation.DataStructures.SuffixArray;
 using DSAExperimentation.DataStructures.SuffixAutomaton;
 using DSAExperimentation.Learning.Concepts;
@@ -57,6 +58,10 @@ internal static class LibraryImplementations
             typeof(MinMaxWindow<>),
             typeof(CandidateDominance),
             "DSAExperimentation/DataStructures/MonotonicDeque/MinMaxWindow.cs"),
+        Relationship.Implements(
+            typeof(ParetoFrontier<,>),
+            typeof(CandidateDominance),
+            "DSAExperimentation/DataStructures/ParetoFrontier/ParetoFrontier.cs"),
 
         // Equivalence relations: the partition and its two graph computations.
         Relationship.Implements(

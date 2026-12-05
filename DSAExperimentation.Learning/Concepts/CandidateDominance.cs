@@ -6,8 +6,9 @@ namespace DSAExperimentation.Learning.Concepts;
 // among candidates in arrival order, one an arriving candidate dominates - no more extreme, and
 // younger - can never answer a later query, so it is dropped permanently and the front of what
 // remains is the extremum. The library states it as MonotonicDeque over an order witness, with
-// MaxWindowOrder and MinWindowOrder as the two witnesses the set closes over, and MinMaxWindow as
-// the pair kept together when a window is bounded by the distance between its extrema.
+// MaxWindowOrder and MinWindowOrder as the two witnesses the set closes over, MinMaxWindow as the
+// pair kept together when a window is bounded by the distance between its extrema, and ParetoFrontier
+// as the partial-order form, where the frontier is a set because no single candidate dominates.
 internal sealed record CandidateDominance : Concept
 {
     public override string Title => "Candidate dominance";
