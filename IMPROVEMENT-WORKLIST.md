@@ -11135,6 +11135,27 @@ Reconciliation:
     apply Memoized recurrence"; the suite passes 249 of 249; the gate reports 0 findings; `DSA.slnx`
     builds with 0 warnings and 0 errors.
 
+- **P2.128 The problem index names the proposed applications — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: P2.127 proposed six applications, but they appeared only on the concepts' pages; the problem
+    index - the page that answers "what does this problem take" - did not know the questions the index
+    proposes a concept for, so the problem-to-concept direction stopped at the slice's twelve.
+  - Change:
+    - The problem index ends with a Proposed applications section, one entry per question: its
+      catalog title and URL, the slug, "not implemented", and each concept that could answer it
+      linked. A test pins one entry per proposed question and every concept link; ARCHITECTURE 21.4
+      now says the index lists the proposed questions.
+  - Territory: `DSAExperimentation.Learning/Pages/ProblemPages.cs`;
+    `DSAExperimentation.Learning.Tests/ProblemPagesTests.cs`; `ARCHITECTURE.md`; the regenerated
+    `Generated/Problems/README.md`; this item.
+  - Done when: the learning suite passes with the new test, the index is fresh, link integrity and
+    reachability hold, and the gate reports no finding on the changed files.
+  - Must not: present a proposed question as implemented, give it a problem page, or change the
+    slice entries.
+  - Proof: the index lists Beautiful Arrangement, Climbing Stairs, Coin Change, Implement Trie and
+    Number of Islands (with both of its concepts); the suite passes 250 of 250; the gate reports 0
+    findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

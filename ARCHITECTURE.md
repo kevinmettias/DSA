@@ -5145,7 +5145,8 @@ relationship and evidence class with a pointer to the concept graph, specializat
 implementations, experiments, and the problems that apply the concept, grouped by the variation each
 takes of it. The index's other direction is generated beside them: a page per problem lists its
 strategies and, for each, the concept and variation it applies, the problem index names on each entry
-the concepts and variations that problem takes, and the two page kinds link to each other. The
+the concepts and variations that problem takes and lists the questions it proposes a concept for,
+saying each is not implemented, and the two page kinds link to each other. The
 generated README lists every family's concepts in the order the family's definition studies them and
 links the problem index, the study views and the concept graph; the study paths link every concept to
 its page and end in a link to the family's blind list and key; and every key entry links its family,

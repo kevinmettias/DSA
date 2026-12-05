@@ -155,6 +155,8 @@ internal static class ProblemPages
             text.Append(LearningConstants.LineFeed);
         }
 
+        AppendProposed(text);
+
         return text.ToString();
     }
 
@@ -179,6 +181,43 @@ internal static class ProblemPages
             $"[{concept.Title}]({LinkFromProblems(concept.Type)}) / {concept.Variation}"));
     }
 
+
+    // The questions the index proposes a concept for and no strategy answers, one entry per question,
+    // so the problem side discovers them too: each says it is not implemented and links the concepts
+    // that could answer it.
+    private static void AppendProposed(StringBuilder text)
+    {
+        var proposed = CuratedRelationships.All
+            .Where(relationship => relationship.Kind == RelationshipKind.ReducesTo
+                && relationship.Evidence == EvidenceClass.Proposed
+                && relationship.From.Kind == RelationshipEndKind.Question)
+            .GroupBy(relationship => relationship.From.Type)
+            .OrderBy(group => ConceptApplications.SlugOf(group.Key), StringComparer.Ordinal)
+            .ToList();
+
+        if (proposed.Count == 0)
+        {
+            return;
+        }
+
+        text.Append("## Proposed applications").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+
+        foreach (var question in proposed)
+        {
+            var slug = ConceptApplications.SlugOf(question.Key);
+            var catalogEntry = LeetCodeCatalog.Question(slug);
+
+            text.Append("- [").Append(catalogEntry.Title).Append("](").Append(catalogEntry.Url.AbsoluteUri)
+                .Append(") (`").Append(slug).Append("`) — not implemented; could apply ")
+                .AppendJoin(", ", question
+                    .OrderBy(relationship => ConceptSet.InstanceOf(relationship.To.Type).Title, StringComparer.Ordinal)
+                    .Select(relationship => $"[{ConceptSet.InstanceOf(relationship.To.Type).Title}]"
+                        + $"({LinkFromProblems(relationship.To.Type)})"))
+                .Append(LearningConstants.LineFeed);
+        }
+
+        text.Append(LearningConstants.LineFeed);
+    }
 
     internal static void Write(string root, IReadOnlyList<GeneratedPage> pages)
     {

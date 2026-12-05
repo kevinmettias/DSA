@@ -1,3 +1,4 @@
+using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
 
@@ -105,6 +106,40 @@ public sealed partial class ProblemPagesTests
                     StringComparison.Ordinal);
             }
         }
+    }
+
+    // The problem index's direction for questions the slice does not carry: every proposed application
+    // appears once per question, says it is not implemented, and links each concept that could apply.
+    [Fact]
+    public void TheProblemReadme_ListsEveryProposedApplication()
+    {
+        var content = Pages.Value.Single(page => page.RelativePath == ProblemPages.ReadmePath).Content;
+        var proposed = CuratedRelationships.All
+            .Where(relationship => relationship.Kind == RelationshipKind.ReducesTo
+                && relationship.Evidence == EvidenceClass.Proposed)
+            .GroupBy(relationship => relationship.From.Type)
+            .ToList();
+
+        foreach (var question in proposed)
+        {
+            var slug = ConceptApplications.SlugOf(question.Key);
+
+            Assert.Contains($"(`{slug}`) — not implemented; could apply", content, StringComparison.Ordinal);
+
+            foreach (var relationship in question)
+            {
+                var concept = ConceptSet.InstanceOf(relationship.To.Type);
+
+                Assert.Contains(
+                    $"[{concept.Title}](../Concepts/{relationship.To.Type.Name}.md)",
+                    content,
+                    StringComparison.Ordinal);
+            }
+        }
+
+        Assert.Equal(
+            proposed.Count,
+            content.Split('\n').Count(line => line.Contains("— not implemented; could apply", StringComparison.Ordinal)));
     }
 
     private static string Committed(string relativePath)
