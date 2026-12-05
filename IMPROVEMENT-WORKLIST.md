@@ -10773,6 +10773,41 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `git diff -U0 514c86d5 HEAD` over the five files, and `git diff` showing only this ledger.
   Docs-only, so the ledger is the only changed file and no build, test or lint scope applies beyond
   the lander's gate. (w2)
+- 2026-12-04 — P2.6-W1a's record holds when re-read against HEAD. The five witnesses and their
+  universes exist where the item says — `OffsetChildren` in `Graph/Contracts/Ordering/`, and
+  `HeapArraySuccessors`/`HeapArrayVertices`, `ParentArraySuccessors`/`ParentArrayVertices`,
+  `SegmentTreeSuccessors`/`SegmentTreeVertices`, `FenwickUpdateTreeSuccessors`/
+  `FenwickQueryTreeSuccessors`/`FenwickVertices` in `Graph/Dags/Trees/Arrays/` — the two internal
+  ones as internal (`HeapArraySuccessors.cs:18`, `HeapArrayVertices.cs:11`), `RangeFenwickTree` with
+  no witness of its own, and each done-when line has its evidence: the four public witnesses inherit
+  P2.5's `TreeSuccessorsContractTests` (`ArrayTreeSuccessorContractTests.cs:17-55`) and the internal
+  heap witness composes `SuccessorLaws.TreeViolations` (`HeapArraySuccessorsTests.cs:20`); the
+  universes are held to P2.3's bijection (`SegmentTreeVerticesTests`, `FenwickVerticesTests`,
+  `HeapArrayVerticesTests`, `ParentArrayVerticesTests`); `Fold_EveryLiveNode_MatchesTheBuiltArena`
+  matches `SegmentTreeBuild`'s arena with a non-commutative monoid
+  (`SegmentTreeSuccessorsTests.cs:36`);
+  `ParentArraySuccessorsTests.Successors_AgreeWithTheBuiltTreeAndItsTopology` matches
+  `ParentArrayTree.Build` and `RootedTreeTopology` (`:30`) and `InvalidParentArrays` pins the
+  construction refusal (`:21`); the Fenwick walks are held to `FenwickIndex.UpdateTreeParent`/
+  `QueryTreeParent` (`FenwickForestSuccessorsTests.cs:17-46`); `ArrayTreeWalkBenchmarks` is under
+  `StrategySwaps` and named in "Measurement pending (phase 2)" (line 4963); ARCHITECTURE §13.7
+  (`:1110-1121`, `:1142-1143`), §13.9 (`:1445-1450`), §13.10 (`:1686`), §13.13 (`:1913-1917`) and
+  §13.3's folder row (`:903`) name the mechanism. The item's proof was rerun as stated, all three
+  mutations restored byte for byte (`git diff` empty): swapping the arena's two child slots fails
+  `Fold_EveryLiveNode_MatchesTheBuiltArena` at leaf counts 2, 5 and 6 (3 of 9
+  `SegmentTreeSuccessorsTests`); giving unused arena slot 9 a rank fails
+  `IndexOf_UnusedArenaSlot_IsNotAVertex` (1 of 14 `SegmentTreeVerticesTests`); accepting a query
+  step landing at 0 as a child fails `QueryTree_WalkFromItsRoots_ReachesEveryPositionExactlyOnce`
+  and `QueryTree_Children_AreThePositionsWhoseStepReachesThePosition` (2 of 4
+  `FenwickForestSuccessorsTests`); with everything restored, all 77
+  `DataStructures.Graph.Dags.Trees.Arrays` tests pass. No item status, done-when, must-not or other
+  record changes. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` by w5, `measure-phase-3` by w4, `records-p2.4-w2-audit` by w2) or waits
+  (P2.7-W2a to W2d on the measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on
+  P3.4, and phase 4 on the phase-2 audit). It claims `records-p2.6-w1a-audit`. Checked: the source
+  and test files named above at HEAD, ARCHITECTURE's sections above, and `git diff` showing only
+  this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
+  applies beyond the lander's gate. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
