@@ -8280,8 +8280,8 @@ the deferred list rather than another run.
       which idempotence licenses - and implements `IRangeQuery`.
   - Territory: `Domain/Mathematics/Algebra/`, `DataStructures/SparseTable/`;
     `DSAExperimentation.Tests/DataStructures/SparseTable/`; the generated
-    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §11.4's algebra chain and §13's
-    range-query rows; this item.
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §11.4's algebra chain and §13.3's
+    range-query row; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the sparse table held
     to brute force, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no
     existing structure changes; no LeetCode, benchmark or solution file change.
@@ -8291,6 +8291,41 @@ the deferred list rather than another run.
     element and the whole sequence answer; a reversed or out-of-range query throws; an empty table
     holds nothing; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed
     5,324 of 5,324 and `DSAExperimentation.Learning.Tests` passed 205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its two passing counts
+    marked as the landing's and its ARCHITECTURE pointer corrected to §13.3. `a77021ff5` is an
+    ancestor of HEAD and its eight files are the item's Change and Territory - the new algebra
+    contract, `Minimum`, `Maximum`, `SparseTable`, its test, the generated index, `ARCHITECTURE.md`
+    and this item - none a LeetCode, benchmark, solution or timed file; the diff since it over
+    `Domain/Mathematics/Algebra/`, `DataStructures/SparseTable/` and `DataStructures/RangeQuery/` is
+    empty, so the four sources, the test and the contract are byte-identical at HEAD. At HEAD
+    `IIdempotentMonoid<Element>` adds no member to `IMonoid` (`IIdempotentMonoid.cs:11`), `Minimum`
+    and `Maximum` declare it beside `ICommutativeMonoid` with their combine and identity unchanged
+    (`Minimum.cs:11-19`, `Maximum.cs:10-18`), and `SparseTable` requires
+    `struct, IIdempotentMonoid<Element>` (`SparseTable.cs:19`), builds every power-of-two block in
+    the `BuildBlocks` level loop (`:46-81`), and answers a range as
+    `Combine(_blocks[block][left], _blocks[block][right - width + 1])` from
+    `block = _logs[right - left + 1]` (`:38-41`) through `IRangeQuery<Element>` (`:18`); it states
+    no update and holds no mutable member. The generated index carries the landing's five rows -
+    `SparseTable`'s `IRangeQuery` implementation and its `IIdempotentMonoid` constraint, the
+    contract's `IMonoid` implementation, and `Minimum`'s and `Maximum`'s `IIdempotentMonoid` rows
+    (`relationships.tsv:2974-2975, 3129, 3135, 3138`) - and §11.4's chain (`:713`) and §13.3's
+    range-query row (`:934`) state them. One record tension is recorded here rather than rewritten:
+    the Change has `Minimum` and `Maximum` implement the new law while the must-not says "change
+    `Minimum`, `Maximum` or the other range structures"; the landing's only edit to them is that
+    one-line declaration each, with neither combine nor identity touched, so the must-not reads as
+    their algebra's behaviour and the other structures' membership, and the Change governs the
+    declaration. The proof reran on the two laws the record names: the five focused facts pass at
+    HEAD; removing `, IIdempotentMonoid<Element>` from `Minimum` fails the tests' build with CS0315
+    at `SparseTableTests.cs:17`, `:59`, `:69` and `:78`, showing the table refuses a non-idempotent
+    operation; and changing the end-anchored block index `right - width + 1` to `right - width`
+    failed 3 of 5 (`Query_RandomRanges_MatchTheBruteForceMinimum`,
+    `Query_RandomRanges_MatchTheBruteForceMaximum` and
+    `Query_SingleElementAndWholeSequence_Answer`), showing the two end-anchored blocks carry the
+    answer. Each restore left `git diff` empty and the file byte-identical to HEAD's blob
+    (`cmp`); at HEAD the Release library builds with 0 warnings, `DSAExperimentation.Tests` passes
+    5,433 of 5,433 and `DSAExperimentation.Learning.Tests` 224 of 224, so the record's 5,324 and
+    205 are the landing's counts. No timed file changed, so the phase's measurement list gains
+    nothing.
 
 - **P2.46 The expiring-set capability and its two configurations — DONE (2026-12-05; the
   owner's architectural-stabilization round; no timed code changes).**
@@ -11656,6 +11691,37 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-05 — P2.45's sparse-table record holds when re-read against HEAD, with its two passing
+  counts marked as the landing's, its ARCHITECTURE pointer corrected to §13.3, and the must-not's
+  literal tension recorded rather than rewritten. `a77021ff5` is an ancestor of HEAD and its eight
+  files are the item's Change and Territory; no commit since touches the algebra, sparse-table or
+  range-query folders, so the contracts, the two extremum structs, the table and its test are
+  byte-identical at HEAD. There `IIdempotentMonoid` adds only the law, `Minimum` and `Maximum`
+  declare it with their combine and identity unchanged, and `SparseTable` requires it, builds the
+  power-of-two blocks in O(n log n) and answers an inclusive range from the two end-anchored blocks
+  through `IRangeQuery`; the generated index carries the landing's five rows and §11.4's chain and
+  §13.3's row state them. The record tension: the Change gives `Minimum` and `Maximum` the new law
+  while the must-not says not to change them; the landing edits one declaration line in each and
+  touches neither behaviour, so the Change governs the declaration and the must-not reads as the
+  algebra's behaviour and the other structures' membership. The proof reran: the five focused facts
+  pass; removing `Minimum`'s `IIdempotentMonoid` fails the tests' build with CS0315 at four
+  `SparseTable<int, Minimum<int>>` sites; changing the end-anchored block index fails 3 of 5; both
+  restores are byte-identical to HEAD's blob (`git diff` empty, `cmp` identical). At HEAD the
+  Release library builds with 0 warnings, `DSAExperimentation.Tests` passes 5,433 of 5,433 and
+  `DSAExperimentation.Learning.Tests` 224 of 224, so the record's 5,324 and 205 are the landing's.
+  No timed file changed, so the phase's measurement list gains nothing. This is the pass's unit
+  because every implementable item is claimed (`measure-phase-2` and `records-p1.5-w2-audit` by
+  claim directories with no owner file, and `records-p2.38-audit`, `records-p2.42-audit`,
+  `records-p2.43-audit` and `records-p2.44-audit` by w5, w3, w4 and w1) or deferred by the owner's
+  2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's
+  items), and P2.45 is the next phase-2 library item no records claim had covered. It claims
+  `records-p2.45-audit`. Checked: `git merge-base --is-ancestor a77021ff5 HEAD`, the landing's
+  stat and message, the empty diff since it over the three folders, the contract, the two
+  extremum structs, the table and its test at HEAD, the five generated rows, §11.4 and §13.3, the
+  Release library build, the focused facts before, under and after both mutations, the full library
+  and Learning suites, and `cmp`/`git diff` after each restore. Docs-only, so the ledger is the
+  only committed file and no build, test or lint scope applies beyond the lander's gate. (w2)
 
 - 2026-12-05 — P2.40's canonical-form record holds when re-read against HEAD, with its Proof's
   strategy attribution made literal and its two passing counts marked as the landing's. `71827f106`
