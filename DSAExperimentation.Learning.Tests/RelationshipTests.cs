@@ -146,6 +146,17 @@ public sealed partial class RelationshipTests
     }
 
     [Fact]
+    public void ImplementsDomain_ADomainModelAndAConcept_StatesTheModelAsFrom()
+    {
+        var relationship = Relationship.ImplementsDomain(
+            typeof(DSAExperimentation.Domain.Mathematics.Algebra.Minimum<int>), typeof(TreeFold), Source);
+
+        Assert.Equal(RelationshipEndKind.DomainModel, relationship.From.Kind);
+        Assert.Equal(typeof(TreeFold), relationship.To.Type);
+        Assert.Equal(RelationshipKind.Implements, relationship.Kind);
+    }
+
+    [Fact]
     public void ProposedReduction_AQuestionAndAConcept_IsProposedAndNamesTheQuestionAsFrom()
     {
         var (solution, _) = TestStrategies.Any();

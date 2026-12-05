@@ -10600,6 +10600,35 @@ Reconciliation:
     above; the three gate runs printed 7, 0 and 2 findings; the mid-tick failure's file
     (`HashedAllDifferent.cs`) compiles at HEAD after the peer's commit `a6be8516d`.
 
+- **P2.107 The constraint rule and its strategies in the index — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the peers' a6be8516d stated all-different and the multiplicity limit over equality alone and
+    added the hashed strategy to each, giving six strategy structs and a clean rule-versus-capability
+    story - and the index's constraint-satisfaction family still held only the search concepts, so
+    the rules a completed run is checked against had no page. The review's Domain passage names
+    exactly these constraints, and the family should state what its searches check.
+  - Change:
+    - `ConstraintRule` states a rule over a run, checked by a strategy: all-different and the
+      multiplicity limit that contains it, with the variations PairwiseChecking (equality alone),
+      SortedChecking (an ordering consistent with equality) and HashedChecking (a hash consistent
+      with it). The family's study order gains it after the exact-cover search and its prose states
+      the rule layer. A curated implementation end can now name a Domain model: a new
+      `Relationship.ImplementsDomain` and the page builder accepting `DomainModel` ends, so the six
+      strategy structs render in the page's implementations section from their own files.
+  - Territory: `DSAExperimentation.Learning/Concepts/`, `Families/constraint-satisfaction.*`,
+    `Relationships/ConstraintSatisfaction.cs`, `Model/Relationship.cs`, `Pages/ConceptPageBuilder.cs`;
+    the relationship and builder tests; the regenerated concept page, README, study path and
+    progress; this item.
+  - Done when: the learning suite passes with the factory and builder facts and the generated pages
+    are fresh; the library, its tests and the LeetCode tiers are unchanged.
+  - Must not: change a Domain constraint type or its contract (the peers own that family this
+    round), curate a Domain type under a kind other than Implements, or claim a strategy expresses a
+    law the rule itself requires.
+  - Proof: the page's implementations section names all six strategies from their own files with
+    their sources; the family and document rules pass over the three concepts; the two new facts pin
+    the Domain-model factory and the builder's acceptance; the suite passes 228 of 228; the gate is
+    clean on the six files; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

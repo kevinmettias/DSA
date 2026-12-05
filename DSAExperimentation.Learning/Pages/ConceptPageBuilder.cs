@@ -96,7 +96,7 @@ internal static class ConceptPageBuilder
         // record's entry and the curated source only strengthens the same line.
         var curated = CuratedRelationships.All
             .Where(relationship => relationship.Kind == RelationshipKind.Implements
-                && relationship.From.Kind == RelationshipEndKind.LibraryType
+                && relationship.From.Kind is RelationshipEndKind.LibraryType or RelationshipEndKind.DomainModel
                 && relationship.To.Type == conceptType)
             .GroupBy(relationship => relationship.From.Identity, StringComparer.Ordinal)
             .ToDictionary(group => group.Key, group => group.First().Source, StringComparer.Ordinal);

@@ -72,6 +72,22 @@ public sealed partial class ConceptPageBuilderTests
         Assert.Null(proposed.Variation);
     }
 
+    [Fact]
+    public void Build_AddsTheDomainModelsTheCurationNames()
+    {
+        var page = ConceptPageBuilder.Build(
+            typeof(ConstraintRule),
+            Path.Combine(TestRepository.FolderOf("DSAExperimentation.Learning"), "Concepts"),
+            [],
+            BaselineMeasurements.Read(GeneratedIndex.BaselinePathIn(TestRepository.Root())));
+
+        var entry = Assert.Single(
+            page.Implementations,
+            implementation => implementation.Identity.Contains("PairwiseAllDifferent", StringComparison.Ordinal));
+
+        Assert.NotNull(entry.CuratedSource);
+    }
+
     private static ConceptPage BuildMonotonePage() =>
         ConceptPageBuilder.Build(
             typeof(MonotoneBoundarySearch),

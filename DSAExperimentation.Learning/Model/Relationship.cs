@@ -114,6 +114,18 @@ internal readonly record struct Relationship
             EvidenceClass.Declared,
             source);
 
+    // A curated implementation whose type is a Domain model: the constraint capabilities live in
+    // Domain/Mathematics/Constraints rather than a library tier, and a concept page's implementations
+    // section states them the same way.
+    internal static Relationship ImplementsDomain(Type domainType, Type concept, string source) =>
+        new(
+            new RelationshipStatement(
+                RelationshipEnd.DomainModel(domainType),
+                RelationshipKind.Implements,
+                RelationshipEnd.Concept(concept)),
+            EvidenceClass.Declared,
+            source);
+
 
     private static void RequireVariation(RelationshipStatement statement, Variation? variation)
     {

@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Mathematics.Constraints;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -11,8 +12,25 @@ internal static class ConstraintSatisfactionRelationships
     private const string ExactCoverSource =
         "DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs";
 
+    private const string AllDifferentFolder = "DSAExperimentation/Domain/Mathematics/Constraints/";
+    private const string PairwiseAllDifferentSource = $"{AllDifferentFolder}PairwiseAllDifferent.cs";
+    private const string SortedAllDifferentSource = $"{AllDifferentFolder}SortedAllDifferent.cs";
+    private const string HashedAllDifferentSource = $"{AllDifferentFolder}HashedAllDifferent.cs";
+    private const string PairwiseMaximumMultiplicitySource = $"{AllDifferentFolder}PairwiseMaximumMultiplicity.cs";
+    private const string SortedMaximumMultiplicitySource = $"{AllDifferentFolder}SortedMaximumMultiplicity.cs";
+    private const string HashedMaximumMultiplicitySource = $"{AllDifferentFolder}HashedMaximumMultiplicity.cs";
+
     internal static IReadOnlyList<Relationship> All { get; } =
     [
         Relationship.Refines(typeof(ExactCoverSearch), typeof(BacktrackingSearch), ExactCoverSource),
+
+        // The constraint rules' strategies, all in Domain/Mathematics/Constraints.
+        Relationship.ImplementsDomain(typeof(PairwiseAllDifferent<>), typeof(ConstraintRule), PairwiseAllDifferentSource),
+        Relationship.ImplementsDomain(typeof(SortedAllDifferent<>), typeof(ConstraintRule), SortedAllDifferentSource),
+        Relationship.ImplementsDomain(typeof(HashedAllDifferent<>), typeof(ConstraintRule), HashedAllDifferentSource),
+        Relationship.ImplementsDomain(
+            typeof(PairwiseMaximumMultiplicity<>), typeof(ConstraintRule), PairwiseMaximumMultiplicitySource),
+        Relationship.ImplementsDomain(typeof(SortedMaximumMultiplicity<>), typeof(ConstraintRule), SortedMaximumMultiplicitySource),
+        Relationship.ImplementsDomain(typeof(HashedMaximumMultiplicity<>), typeof(ConstraintRule), HashedMaximumMultiplicitySource),
     ];
 }

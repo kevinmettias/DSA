@@ -98,6 +98,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
+### Constraint rule
+
+- attempts: 0
+- no attempts recorded
+
 ### DAG fold
 
 - attempts: 0
