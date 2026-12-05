@@ -7385,6 +7385,30 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,294 of 5,294 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.40 The permutation canonical form under relabelling — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's Domain passage names canonical forms beside equivalence and parity. P2.32
+    states the conjugation relation; a consumer that wants to key or compare by shape still had to
+    enumerate conjugates or re-derive the cycle type itself.
+  - Change:
+    - `IPermutationCanonicalForm` states the representative under relabelling.
+    - `CycleRelabellingCanonicalForm` relabels the input's cycles in canonical order;
+      `CycleTypeCanonicalForm` builds the representative from the sorted cycle lengths alone - two
+      independent strategies that must agree.
+  - Territory: `Domain/Mathematics/Symmetry/`;
+    `DSAExperimentation.Tests/Domain/Mathematics/Symmetry/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's Symmetry row; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the canonical-form
+    laws, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no
+    permutation type changes; no LeetCode, benchmark or solution file change.
+  - Must not: change `Permutation`, its cycles or its equivalence types, or return a representative
+    outside the input's conjugacy class.
+  - Proof: conjugates share the representative; different classes differ; the representative is
+    conjugate-equivalent to its input on 100 random permutations; both strategies agree on 100 more;
+    the form is idempotent; the identity is its own representative; `DSAExperimentation` built with
+    0 warnings, `DSAExperimentation.Tests` passed 5,300 of 5,300 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
