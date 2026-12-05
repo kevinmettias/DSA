@@ -9709,7 +9709,7 @@ measured.
 
 - **P3.1-W2 The form's slot view and its three successor witnesses — DONE (2026-12-04, the owner's
   session, by the owner's exception in "L12 loop decisions"; second of P3.1's two passes; D35 settled
-  as presence beside the read, and runs after P3.1-W1).** Verified: the four-derivation agreement
+  as presence beside the read, and runs after P3.1-W1; `22f40f2af`).** Verified: the four-derivation agreement
   test, the DAG suite over `BinaryTreeFormDagSuccessors`, P2.5's tree suite over
   `BinaryTreeFormTreeSuccessors`, and the proof (reading the form's slot view right before left fails
   the agreement test).
@@ -9758,7 +9758,7 @@ measured.
     the agreement test stays green.
 
 - **P3.2 The binary-tree tier and its laws — DONE (2026-12-04, the owner's session, by the owner's
-  exception in "L12 loop decisions"; runs after P3.1-W2).** Verified: the suite holds the dedicated
+  exception in "L12 loop decisions"; runs after P3.1-W2; `dbe8bc6af`).** Verified: the suite holds the dedicated
   tree's slots and the form's slots to every law; the right-before-left and right-dropping witnesses
   fail the search-order and permutation laws; every compatible matrix cell answers as the dedicated
   tree; the four proofs held (in-order reading right before left fails the order laws, dropping the
@@ -9809,7 +9809,7 @@ measured.
       maps in-order to the reverse sequence, and is an involution. Two negative fixtures - a
       test-only slots witness returning the right slot before the left, and one dropping a subtree -
       must fail the order laws, so the suite is proved against the defects it exists to catch.
-    - The tier-compatibility matrix, in ARCHITECTURE §13.7 beside P2.5's per-witness paragraph: one
+    - The tier-compatibility matrix, in ARCHITECTURE §13.9 after P3.1's witness paragraph: one
       row per derivation (graph, DAG, tree, dedicated) and one column per algorithm tier, each cell
       naming the machinery that tier removes or keeps - the graph tier's cycle-and-sharing defense
       (P2.2's guard, P2.3's dense guard where a universe exists), the DAG tier's memo for shared
@@ -9823,7 +9823,7 @@ measured.
     `DSAExperimentation.Tests/Algorithms/Reducing/**`,
     `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/**` and
     `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/**` for the suite, its
-    fixtures and the matrix tests; `ARCHITECTURE.md` §13.3's row for `Reducing/`, §13.7's paragraph
+    fixtures and the matrix tests; `ARCHITECTURE.md` §13.3's row for `Reducing/`, §13.9's paragraph
     and matrix, §21.6 if a detail changes; this item. Nothing in `DataStructures/` changes.
   - Done when:
     - the order contract, the in-order slots order and `Reduce.Binary` exist, and the existing
@@ -9833,7 +9833,7 @@ measured.
     - every compatible cell of the matrix answers exactly what the dedicated reference answers on
       the fixture, and an incompatible cell does not compile - the tier gate proved by a mutation,
       not asserted;
-    - the matrix is in ARCHITECTURE §13.7 with each cell's machinery;
+    - the matrix is in ARCHITECTURE §13.9 with each cell's machinery;
     - every existing test passes unchanged; gate PASS; lint clean.
   - Must not:
     - change `InOrderTraversal`, `InOrderReduceOrder`, `BinarySearchTree`, `BinaryTreeChildren`,
@@ -10175,6 +10175,98 @@ Measurement pending (phase 3): `BinaryTreeRepresentationBenchmarks` and
 each); the representation class also times P3.1's four derivations and P3.2's in-order order and
 `Reduce.Binary`; every other class an experiment arm adds is named here by the P3.3-W1 part that
 builds its arms.
+
+### L12 phase 3 audit (2026-12-05)
+
+Run by the loop's audit pass at `5b6b3946a`, under the owner's 2026-12-04
+architectural-stabilization directive: no BenchmarkDotNet run of any kind, the LeetCode tiers
+deferred, and the library with the projects that test it as the acceptance gate. Phase 3's five
+landed items were built in the owner's session under the directive's exception and re-read against
+HEAD by the records passes `0e22248b1` (P3.1-W1), `1eeb5c6a3` (P3.1-W2), `1a296e0f8` (P3.2),
+`3bf5a793e` (P3.1's parent) and `8f43ea4ad` (P3.3-W1); this pass re-reads them as a phase, reruns
+its own proofs and judges the phase as a whole. Its
+measurement items - P3.4 (`P3.4-1` unmeasured, `P3.4-2` recorded) and P3.3-W2 - are deferred, not
+gaps.
+
+The library gate, in Release at `5b6b3946a`:
+
+- `dotnet build DSAExperimentation/DSAExperimentation.csproj` succeeded with 0 warnings and 0
+  errors.
+- `dotnet test DSAExperimentation.Tests/DSAExperimentation.Tests.csproj` passed 5,432 of 5,432
+  (5,428 was the phase-2 audit's count at its base; the growth is the round's later items).
+- `dotnet test DSAExperimentation.Learning.Tests/DSAExperimentation.Learning.Tests.csproj` passed
+  224 of 224.
+- `DSAExperimentation.Benchmarks` and `DSAExperimentation.Benchmarks.Tests` build Release with 0
+  warnings; the phase's 63 `BinaryTree` benchmark-tier tests pass; and the two-process
+  `WorkloadFingerprintTests` pass 3 of 3 in 55 s, so both experiment classes' prepared workloads are
+  process-independent at HEAD.
+
+- P3.1-W1 — HELD. The form, `BinaryTreeFormVertices`, `SlotTreeSuccessors` and
+  `ToBinaryTreeNode` are at HEAD in the shapes the item states; the form refuses its seven malformed
+  fixtures over five rules, each by its own message; the dense-guard walk, the no-boxing probe and
+  the dedicated-tree agreement pass; and the five files are unchanged since `0f9ee6207`. Proof
+  rerun: removing `IDenseVertices<int>` from `BinaryTreeFormVertices` failed the Tests build with
+  CS0315 at `BinaryTreeFormVerticesTests.cs:40`, the dense-guard `Reduce.Graph` call, so the walk
+  uses the dense overload; the file was restored byte for byte (`git status` clean).
+- P3.1-W2 — HELD. `BinaryTreeFormSlots` and the three witnesses are at HEAD, each witness returns
+  the slots through `ChildSlotsChildren`, the four-derivation agreement test and the DAG and tree
+  suites pass, and the four files are unchanged since `22f40f2af`. Proof rerun: swapping
+  `BinaryTreeFormSlots.ChildIn`'s two slots failed 9 of the 53 focused tests - the agreement test,
+  the three matrix cells, both in-order suite configurations, the right-before-left negative fixture
+  and the right-only slot fact - and the restore returned the tree clean.
+- P3.2 — HELD, with the item's section pointers corrected in this commit. `IBinaryOrderStrategy`,
+  `InOrderSlotReduceOrder` and `Reduce.Binary`/`Reduce.BinaryFromAll` are at HEAD; the contract
+  suite runs over the dedicated tree's slots and the form's (ten law facts each) and both negative
+  fixtures fail it; `BinaryTreeTierMatrixTests` holds every compatible cell to the dedicated
+  reference and pins that reference on all four tiers; `dbe8bc6af` touched no file under
+  `DataStructures/` and only made `Reduce` partial, and the existing in-order types last changed at
+  P2.2-W1. Proof rerun: declaring `BinaryTreeFormTreeSuccessors` as only `ISuccessors` failed the
+  Tests build with CS0315 at `BinaryTreeFormTreeSuccessorsTests.cs:25` (P2.5's tree suite), the
+  tier gate the done-when requires be proved by a mutation; restored byte for byte. Correction: the
+  item's Change, Territory and done-when pointed at "§13.7's paragraph and matrix", but §13.7 is
+  the per-witness mechanism list and neither the matrix nor the binary-tier paragraph is there;
+  both live in §13.9, and §13.3's `Reducing/` row carried the same wrong cross-reference. All four
+  now say §13.9, as P3.1-W1's records pass corrected its own pointer. The content was present at
+  the landing, so no done-when's substance changed.
+- P3.3-W1a — HELD. The class's eleven arms are one per compatible cell of the matrix, each answers
+  the dedicated reference on both shapes at both sizes, the binary tier's two representations walk
+  the same in-order sequence, the class and its tests are unchanged since `d08da8c9e`, the catalog
+  still holds 1,105 solution classes, and "Measurement pending (phase 3)" names the class. The
+  two-process fingerprint test above is the done-when's evidence.
+- P3.3-W1b — HELD. The class has the five fold forms and the hand-written reference, each form
+  answers the reference on both shapes at both sizes, the class and its tests are unchanged since
+  `dcb167eae`, the catalog still holds 1,105, and the pending list names the class. Proof rerun:
+  renaming `HandWrittenRecursion` failed the Benchmarks.Tests build with CS1061 at
+  `BinaryTreeFoldFormBenchmarksTests.cs:21` and `:28`, so the tests hold every form to that arm;
+  restored byte for byte.
+- P3.4 — DEFERRED, not a gap. `P3.4-2`'s record stands (its rows were re-read by `c795e3618`);
+  `P3.4-1` is unmeasured because `F:/build/bdn-ab.lock` was held at its only attempt and the
+  directive bars any BenchmarkDotNet run this round. No run started in this pass.
+- P3.3-W2 — DEFERRED, not a gap: it reads P3.4's rows, and both its measurement and its records wait
+  on the owner reopening the round.
+
+Observations recorded, no item opened:
+
+- The matrix's binary column says "no slot view" for the three derived rows while
+  `BinaryTreeTierMatrixTests.FormSlots_BinaryTier_AnswersAsTheDedicatedTree` passes: the cell is
+  about the derived successor value, which carries none, and the paragraph after the matrix says
+  the form reaches the binary tier through its own `BinaryTreeFormSlots`. The two statements are
+  about different values and do not conflict.
+- `P3.4-1`'s unmeasured record and the lock's recurrence are the owner queue's lock entry, not this
+  audit's finding; the phase-3 measurement stays owed to whoever reopens the round.
+- The phase-3 preamble's "P3.3's W2 follows P3.4 and precedes the audit" is what defers the phase's
+  second half: this audit judges the library side and does not judge the unmeasured experiment rows,
+  so no selection, specialization record or D10 outcome is recorded here.
+
+Reconciliation:
+
+- Phase 3 stays open on its measurement side, because the directive defers `P3.4-1` and P3.3-W2; no
+  phase-3 item is reopened and no new item is specified, since what the audit found was a section
+  reference, corrected in this commit.
+- Recording this audit opens phase 4 in §21.6's order, but phase 4's items stay specified and
+  unclaimed this round: the owner's directive defers the LeetCode tiers they change.
+- "Measurement pending (phase 3)" is unchanged and no row is recorded by this pass; this commit is
+  docs-only and leaves no scratch, log or lock.
 
 ### L12 phase 4: work items (written 2026-12-04; authorized once phase 3's audit is recorded)
 
@@ -17638,6 +17730,26 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   entries, `DenseDistanceMatrix`'s universe seeding and `ToDistances`, the focused and full runs,
   the mutation and its clean restore, and `git diff` showing only this ledger. Docs-only, so the
   ledger is the only changed file and no build or lint scope applies beyond the lander's gate.
+- 2026-12-05 — The phase-3 audit is recorded before P3.4-1's measurement, and the phase stays open on
+  its measurement side. The owner's 2026-12-04 directive bars every BenchmarkDotNet run this round,
+  so P3.4-1 and P3.3-W2 cannot close; phase 2's audit set the precedent by recording with its
+  measurement parts deferred, and the loop's records decisions name "phase 3's audit on phase 2's"
+  as the wait that now clears. It judges the five landed library items (P3.1-W1, P3.1-W2, P3.2,
+  P3.3-W1a, P3.3-W1b) as HELD and records P3.4 and P3.3-W2 as deferred, not gaps; it selects
+  nothing and records no row. The only correction is P3.2's section pointers: the matrix and the
+  binary-tier paragraph live in ARCHITECTURE §13.9, not §13.7, and §13.3's `Reducing/` row carried
+  the same wrong cross-reference; the item's Change, Territory, done-when and that row now say
+  §13.9. This is the pass's unit because every implementable item is claimed or deferred: P2.7-W2b
+  to W2d and P3.3-W2 wait on measurement the directive bars, P2.8b and the lock recurrence sit in
+  the owner queue, phase 4's items are deferred by the same directive, and the remaining phase-2
+  records are claimed by other passes. It claims `audit-phase-3`. Checked: the library build (0
+  warnings), `DSAExperimentation.Tests` (5,432 of 5,432), `Learning.Tests` (224 of 224), the 85
+  focused phase-3 library tests, the 63 `BinaryTree` benchmark-tier tests, the two-process
+  `WorkloadFingerprintTests` (3 of 3), the five landings' file sets and ancestry, `git log` over the
+  phase-3 types since their landings, the catalog's 1,105 classes, four mutation proofs with
+  byte-identical restores (the slot swap, the tier-gate declaration, the dense universe and the
+  fold reference-arm rename), and `git diff` showing only this ledger and ARCHITECTURE's one
+  cross-reference. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
