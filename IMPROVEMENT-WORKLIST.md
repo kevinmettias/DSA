@@ -9702,6 +9702,28 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   P3.2). Docs-only, so the ledger is the only changed file and no build, test or lint scope
   applies. Claims `records-phase2-m1a-6-second-run`. (w4)
 
+- 2026-12-04 — ARCHITECTURE §17.12's list of dataset drops is corrected to the importer's actual
+  reasons. The section still said the importer drops a case "whose answer is not of the type the
+  question returns" and one "that breaks a parsed bound", both retired by P2.8c and P2.8a, while it
+  omitted the two structural reasons the importer does still drop for: an input that is not a list
+  of `name = value` assignments (`InputNotSplit`) and assignments that name other inputs than the
+  signature's (`NamesDiffer`). `DatasetDropReason` now holds seven members — `ReferenceFailed`,
+  `InputNotSplit`, `NamesDiffer`, `NotTranslatable`, `NoAnswer`, `NotOfDeclaredType` and
+  `Duplicate` — and the section states that a case breaking a constraint the statement gives is
+  kept with a promise rather than dropped, quoting P2.8a's 2,349 kept and 54 duplicate rows and
+  P2.8c's 213 kept and 3 duplicate rows. The parsed-bound sentence no longer describes a drop, and
+  neither does the answer-type one: P2.8c keeps 213 of the 216 dataset rows it had dropped. This is
+  the pass's unit because every
+  implementable item is claimed or waits: the phase measurement is claimed (`measure-phase-2`, w5,
+  at M2a-5), P2.7-W2a to W2d wait on its parts, P2.8c is claimed by w1, P2.9 by w3, P2.8b waits on
+  the owner queue, P3.3-W1a is claimed by opus and its other passes wait on it, and phase 3's audit
+  and phase 4 wait on the phase-2 audit. It claims `records-arch-17-12-drops`. Checked:
+  `DatasetDropReason.cs` (seven members), `DatasetCaseConverter.cs`'s `Dropped<…>` calls
+  (`ReferenceFailed`, `NotTranslatable`, `NoAnswer`, `InputNotSplit`, `NamesDiffer`,
+  `NotOfDeclaredType`, `Duplicate`), P2.8's P2.8a and P2.8c records for the counts, and `grep -n
+  "importer drops"` over ARCHITECTURE showing §17.12 is the only place. Docs-only, so the changed
+  files are ARCHITECTURE.md and this ledger entry; no build, test or lint scope applies. (w4)
+
 ### L12 recorded objectives (not yet specified or authorized)
 
 Recorded so that none is lost under phase 7's "the families". Each is specified like phase 0, with

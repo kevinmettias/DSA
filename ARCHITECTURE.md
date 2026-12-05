@@ -3516,19 +3516,25 @@ here is one of its hidden tests. Each case carries its source:
   recorded as `" T"`, and Regions Cut by Slashes' second grid, `[" /","  "]`, had not matched its
   stored input, which left all three of its examples unpaired, until 2026-11-04.
 - **Dataset** cases come from LeetCodeDataset (Apache-2.0). Their inputs were generated and their
-  outputs printed by a reference Python solution. The importer drops a case:
+  outputs printed by a reference Python solution. The importer drops a case only where it cannot be
+  expressed as the question's input at all:
   - whose reference failed;
+  - whose input is not a list of `name = value` assignments, or names inputs other than the
+    signature's;
   - that it cannot translate;
   - where the reference returned None for an answer that cannot be empty;
   - with an input not of its declared type, such as a 1.5 in an integer tree (80 such cases, in 33
     questions, were in the snapshot until 2026-11-03);
-  - whose answer is not of the type the question returns, such as an integer past 2^31 - 1. The
-    reference computed with Python's unbounded integers an answer its statement promises will fit,
-    so the input broke that promise (179 such cases, in 10 questions, were in the snapshot until
-    2026-11-04). A whole-number answer the reference printed as a float, The Number of Good Subsets'
-    `31.0`, is written as LeetCode writes it, `31`;
-  - that breaks a parsed bound;
   - that repeats another case.
+
+  A case that breaks a constraint the statement states is kept, and the harness asks that constraint
+  as a promise instead: the question's own parsed bounds where it gives numeric ranges, and a
+  `<Question>Promise` where the guarantee is prose. The same holds for an answer outside the
+  declared return type when the inputs broke the guarantee that produced it — the reference computes
+  with Python's unbounded integers — and the affected question carries a promise stating that
+  guarantee. P2.8a and P2.8c retired those two drops, keeping 2,349 and 213 cases; 54 and 3 of the
+  rows repeated an earlier case and stayed dropped. A whole-number answer the reference printed as a
+  float, The Number of Good Subsets' `31.0`, is written as LeetCode writes it, `31`.
 - **LeetCodeRun** cases, outputs from LeetCode's own Run button, have a folder reserved and no
   importer yet. That endpoint needs a signed-in session.
 
