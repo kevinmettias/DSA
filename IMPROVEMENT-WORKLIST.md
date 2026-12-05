@@ -11156,6 +11156,25 @@ Reconciliation:
     Number of Islands (with both of its concepts); the suite passes 250 of 250; the gate reports 0
     findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.129 Propose the weighted-search questions — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the frontier-exploration family had no problems at all - no slice strategy reduces to the
+    weighted search - although the catalog holds several shortest-path questions the concept answers
+    directly. Both directions of the index showed the family as empty.
+  - Change:
+    - Four proposed applications now name them: Design Graph With Shortest Path Calculator, Find
+      Edges in Shortest Paths, and Find Minimum Time to Reach Last Room I and II, each to
+      shortest-path relaxation and each sourced to its solution's file. The concept page and the
+      problem index's proposed section were regenerated; the P2.127 invariants still hold.
+  - Territory: `DSAExperimentation.Learning/Relationships/ProposedApplications.cs`; the regenerated
+    `ShortestPathRelaxation.md` and `Generated/Problems/README.md`; this item.
+  - Done when: the learning suite passes, freshness holds on both regenerated pages, and the gate
+    reports no finding on the changed file.
+  - Must not: enroll a strategy, change the catalog, or mark a proposed application implemented.
+  - Proof: the concept page and the problem index both list the four questions as "not implemented;
+    would apply Shortest-path relaxation"; the suite passes 250 of 250; the gate reports 0 findings;
+    `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

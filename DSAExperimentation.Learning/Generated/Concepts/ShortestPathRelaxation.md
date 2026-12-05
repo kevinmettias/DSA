@@ -173,5 +173,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Proposed applications
 
-- none
+- **[Design Graph With Shortest Path Calculator](https://leetcode.com/problems/design-graph-with-shortest-path-calculator/)** (`design-graph-with-shortest-path-calculator`) — not implemented; would apply Shortest-path relaxation
+- **[Find Edges in Shortest Paths](https://leetcode.com/problems/find-edges-in-shortest-paths/)** (`find-edges-in-shortest-paths`) — not implemented; would apply Shortest-path relaxation
+- **[Find Minimum Time to Reach Last Room I](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-i/)** (`find-minimum-time-to-reach-last-room-i`) — not implemented; would apply Shortest-path relaxation
+- **[Find Minimum Time to Reach Last Room II](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-ii/)** (`find-minimum-time-to-reach-last-room-ii`) — not implemented; would apply Shortest-path relaxation
 

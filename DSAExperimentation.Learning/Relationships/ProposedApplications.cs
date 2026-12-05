@@ -1,6 +1,10 @@
 using DSAExperimentation.LeetCode.Solutions.BeautifulArrangement;
 using DSAExperimentation.LeetCode.Solutions.ClimbingStairs;
 using DSAExperimentation.LeetCode.Solutions.CoinChange;
+using DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator;
+using DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomII;
 using DSAExperimentation.LeetCode.Solutions.ImplementTrie;
 using DSAExperimentation.LeetCode.Solutions.NumberOfIslands;
 using DSAExperimentation.Learning.Concepts;
@@ -29,6 +33,19 @@ internal static class ProposedApplications
 
     private const string TrieSource =
         "DSAExperimentation.LeetCode.Solutions/ImplementTrie/ImplementTrieSolution.cs";
+
+    private const string ShortestPathCalculatorSource =
+        "DSAExperimentation.LeetCode.Solutions/DesignGraphWithShortestPathCalculator/"
+        + "DesignGraphWithShortestPathCalculatorSolution.cs";
+
+    private const string MinimumTimeToReachSource =
+        "DSAExperimentation.LeetCode.Solutions/FindMinimumTimeToReachLastRoomI/FindMinimumTimeToReachLastRoomISolution.cs";
+
+    private const string MinimumTimeToReachIIsource =
+        "DSAExperimentation.LeetCode.Solutions/FindMinimumTimeToReachLastRoomII/FindMinimumTimeToReachLastRoomIISolution.cs";
+
+    private const string EdgesInShortestPathsSource =
+        "DSAExperimentation.LeetCode.Solutions/FindEdgesInShortestPaths/FindEdgesInShortestPathsSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -68,5 +85,28 @@ internal static class ProposedApplications
             typeof(PrefixKeyIndex),
             variation: null,
             TrieSource),
+
+        // The weighted-search questions the slice did not enroll: each is a shortest-path computation
+        // the frontier-exploration family names, and none has a strategy here.
+        Relationship.ProposedReduction(
+            typeof(DesignGraphWithShortestPathCalculatorSolution),
+            typeof(ShortestPathRelaxation),
+            variation: null,
+            ShortestPathCalculatorSource),
+        Relationship.ProposedReduction(
+            typeof(FindMinimumTimeToReachLastRoomISolution),
+            typeof(ShortestPathRelaxation),
+            variation: null,
+            MinimumTimeToReachSource),
+        Relationship.ProposedReduction(
+            typeof(FindMinimumTimeToReachLastRoomIISolution),
+            typeof(ShortestPathRelaxation),
+            variation: null,
+            MinimumTimeToReachIIsource),
+        Relationship.ProposedReduction(
+            typeof(FindEdgesInShortestPathsSolution),
+            typeof(ShortestPathRelaxation),
+            variation: null,
+            EdgesInShortestPathsSource),
     ];
 }
