@@ -6853,6 +6853,25 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
   - Proof: an interior node's view names its `Next` by identity; the last node's view is empty and
     its rank-0 read throws; a rank the path lacks throws; `DSAExperimentation` built with 0 warnings
     and `DSAExperimentation.Tests` passed 5,148 of 5,148.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its passing count marked
+    as the landing's. The landing `364a992b4` is an ancestor of HEAD and touched only the two
+    classes, their test, `ARCHITECTURE.md` and this ledger; `git diff 364a992b4 HEAD` over the three
+    files is empty, so P2.28's and P2.29's later linked-list additions changed neither the forward
+    view nor its laws. `LinkedSuccessors<TNode,TValue>` declares
+    `ITreeSuccessors<TNode, LinkedSuccessorsChildren<TNode,TValue>>` (`LinkedSuccessors.cs:17-18`),
+    and `LinkedSuccessorsChildren` holds a `TNode? next` whose `Count` is 1 or 0 and whose `Get(0)`
+    returns that node or throws `ArgumentOutOfRangeException`
+    (`LinkedSuccessorsChildren.cs:14-27`); `ITreeSuccessors` adds no member over `IDagSuccessors`
+    and `ISuccessors`, restating unique ancestry alone (`ITreeSuccessors.cs:13-17`), which is what
+    lets a tree walk skip the visited set. `LinkedNode<TNode,TValue>` at HEAD carries only `Value`
+    and the settable `Next` (`LinkedNode.cs:20`, `:23`), so no node's shape changed and the forward
+    view names no `Previous` or `Random`. The §13.11 paragraph (`:1763-1771`) and the `LinkedList/`
+    row (`:952`) name the tree-tier forward view, the row now beside P2.28's
+    `DoublyLinkedPredecessors` and P2.29's `RandomPointerSuccessors` as the separate relations the
+    Change says they stay. The proof's three facts are `LinkedSuccessorsTests`' (`:11-50`) and pass
+    3 of 3 at HEAD; the full `DSAExperimentation.Tests` suite passes 5,428 of 5,428 and
+    `DSAExperimentation` builds with 0 warnings and 0 errors, so the record's 5,148 is the landing's
+    count. No status, done-when, must-not, node, code, test, row or pending-list entry changes.
 
 - **P2.15 The shared binary-tree rotations — DONE (2026-12-04; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -16887,6 +16906,23 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `git merge-base --is-ancestor af02e730 HEAD`, the filtered runs at HEAD (10 of 10, and 9 of 10
   under the mutation), the Learning.Tests `GeneratedIndexTests` run (9 of 9), the mutation and its
   clean restore, and `git diff` showing only the test comment and this ledger. (w2)
+- 2026-12-05 — P2.14's record holds when re-read against HEAD, with its passing count marked as the
+  landing's. The three files the item added are byte-identical since `364a992b4`, and P2.28's and
+  P2.29's later linked-list additions are separate views beside the forward one; the tree-tier
+  declaration, the one-successor children view, the untouched `LinkedNode` and the §13/§13.11 text
+  are as recorded; the three forward-path facts pass 3 of 3 and the suite 5,428 of 5,428, so only
+  the landing's 5,148 is annotated. This is the pass's unit because every implementable item is
+  claimed (`audit-phase-2` by w4, `measure-phase-2` and `records-p1.5-w2-audit` by claim
+  directories with no owner file, `spec-phase2` and `records-p2.79-audit` by w1,
+  `records-p0.1-w4b-audit` by w2 and `records-p2.13-audit` by w3) or deferred by the owner's
+  2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's
+  items), and P2.14 is a phase-2 library item no records claim had covered. It claims
+  `records-p2.14-audit`. Checked: `git merge-base --is-ancestor 364a992b4 HEAD`, the landing's
+  `git show --stat`, the three-file diff since the landing, the two classes, their test, the
+  `ITreeSuccessors`/`IDagSuccessors`/`ISuccessors` declarations, `LinkedNode`, ARCHITECTURE §13's
+  row and §13.11's paragraph, the filtered 3-of-3 and full 5,428-of-5,428 runs, and `git diff`
+  showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
+  lint scope applies beyond the lander's gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
