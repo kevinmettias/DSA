@@ -10573,6 +10573,33 @@ Reconciliation:
     and the like for all eleven; the suite passes 226 of 226; the gate is clean; `DSA.slnx` builds
     with 0 warnings and 0 errors.
 
+- **P2.106 The acceptance state re-measured at a5381b606 — DONE (2026-12-05; the owner's
+  architectural-stabilization round; verification and records only).**
+  - Why: P2.91 measured one HEAD, and the lane has since landed nineteen more items while peers
+    landed their own work in the same tree. The snapshot the driver's audit reads should be the
+    current one, taken after the last lane landing, not a historical count; this item supersedes
+    P2.91's numbers, which remain true of P2.91's HEAD.
+  - Change:
+    - Records only. At `a5381b606`, the four generated outputs regenerate with zero content
+      differences; `DSA.slnx` builds with no warnings or errors; `DSAExperimentation.Tests` passes
+      5,459 of 5,459 and `DSAExperimentation.Learning.Tests` 226 of 226. The changed-file gate over
+      the lane's round files reports the same accepted set as before - 7 library findings (the
+      `TtlCache` abbreviation three times, the caches' boolean `Remove` three times,
+      `MruEvictionPolicy`'s value sharing), 0 Learning findings, 2 test findings (the
+      `TtlCacheTests` abbreviation twice). A mid-tick build failure was observed while a peer edited
+      the constraints family; the peer's `a6be8516d` completed that change and HEAD builds clean,
+      which is why the snapshot is taken here rather than in that window. The lane's own commits
+      touch no `DSAExperimentation.LeetCode*` or `DSAExperimentation.Benchmarks*` file; peer commits
+      in the shared history do, which is theirs.
+  - Territory: this item.
+  - Done when: the measurements are recorded at the HEAD they were taken at, and the accepted
+    findings match the conformance items' own lists.
+  - Must not: re-run a benchmark, repair a LeetCode tier, change code, or attribute a peer's
+    in-flight state to this lane.
+  - Proof: the four commands regenerated zero content differences; the two suites printed the counts
+    above; the three gate runs printed 7, 0 and 2 findings; the mid-tick failure's file
+    (`HashedAllDifferent.cs`) compiles at HEAD after the peer's commit `a6be8516d`.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
