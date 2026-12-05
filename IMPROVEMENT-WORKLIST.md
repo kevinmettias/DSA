@@ -6817,6 +6817,31 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     game answers its move count and its moved positions through a generic transition walk;
     `DSAExperimentation` built with 0 warnings and `DSAExperimentation.Tests` passed 5,218 of 5,218.
 
+- **P2.22 State the rotation canonical-form capability — DONE (2026-12-04; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's Domain passage names symmetry capabilities - "equivalence, canonical forms,
+    orbits, invariants, parity" - beside the permutation groups. The groups' parity and cycles exist;
+    the cyclic action on a sequence had no canonical form, so two sequences equivalent under
+    rotation could not be compared as one.
+  - Change:
+    - `IRotationCanonicalForm<TElement>` states the least rotation's start, in the element's own
+      comparison order, as a static witness.
+    - `NaiveRotationCanonicalForm<TElement>` compares every rotation; `BoothRotationCanonicalForm<TElement>`
+      answers the same start in linear comparisons - the general and dedicated strategies the
+      review's specialization frontier asks for, agreeing on the canonical choice on ties.
+  - Territory: `Domain/Mathematics/Symmetry/`;
+    `DSAExperimentation.Tests/Domain/Mathematics/Symmetry/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's Mathematics rows; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with both strategies held
+    to a brute-force reference, and `DSAExperimentation.Learning.Tests` passes against the
+    regenerated index; no existing type changes; no LeetCode, benchmark or solution file change.
+  - Must not: allocate in either strategy, change a permutation type, or let the two strategies
+    disagree on a tie.
+  - Proof: hand cases answer the least rotation (empty, single, periodic, increasing, decreasing);
+    both strategies match a brute-force reference on 200 random sequences of length 0 to 8 over four
+    values; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,221 of
+    5,221 and `DSAExperimentation.Learning.Tests` passed its generated-index law.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
