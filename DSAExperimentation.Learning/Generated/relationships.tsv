@@ -2635,6 +2635,8 @@ DSAExperimentation.Benchmarks.StrategySwaps.VisitGuardBenchmarks.Tracked	benchma
 DSAExperimentation.Benchmarks.StrategySwaps.VisitGuardBenchmarks.Tracked	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.VisitGuardBenchmarks.Unguarded	Measured	baseline.tsv (2026-10-03)
 DSAExperimentation.Benchmarks.StrategySwaps.XorMultisetBenchmarks.LinkedNodes	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.XorMultisetBenchmarks.PooledArrays	Declared	declaration: Benchmark baseline
 DSAExperimentation.DataStructures.AhoCorasick.AhoCorasickTransitionLookup	implements	DSAExperimentation.DataStructures.LabeledTransitions.ILabeledTransitionLookup`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.AhoCorasick.AhoCorasickTransitionStore	implements	DSAExperimentation.DataStructures.LabeledTransitions.ILabeledTransitionLookup`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.AhoCorasick.AhoCorasickTransitionStore	implements	DSAExperimentation.DataStructures.LabeledTransitions.ILabeledTransitionStore`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Alphabets.ILetterSet`1	requires	DSAExperimentation.DataStructures.Alphabets.IAlphabet	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Alphabets.LetterSet`2	requires	DSAExperimentation.DataStructures.Alphabets.IAlphabet	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Alphabets.LetterSet`2	requires	DSAExperimentation.DataStructures.Alphabets.ILetterSet`1	Declared	declaration: generic constraint
@@ -2844,6 +2846,9 @@ DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieTopology`2	implemen
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieTopology`2	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.IEnumeratedTrieChildStore`2	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieTransitionLookup`2	implements	DSAExperimentation.DataStructures.LabeledTransitions.ILabeledTransitionLookup`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieTransitionLookup`2	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ILetteredTrieChildStore`3	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieTransitionStore`2	implements	DSAExperimentation.DataStructures.LabeledTransitions.ILabeledTransitionLookup`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieTransitionStore`2	implements	DSAExperimentation.DataStructures.LabeledTransitions.ILabeledTransitionStore`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieTransitionStore`2	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ILetteredTrieChildStore`3	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieWalk`3	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ILetteredTrieChildStore`3	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieWalk`3	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieEdgeLabels`2	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieWalk`3	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieKey`1	Declared	declaration: generic constraint
@@ -2902,6 +2907,7 @@ DSAExperimentation.DataStructures.Heap.IPriorityQueue`2	requires	DSAExperimentat
 DSAExperimentation.DataStructures.Heap.MaxHeapOrder`1	implements	DSAExperimentation.DataStructures.Heap.IHeapOrder`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Heap.MinHeapOrder`1	implements	DSAExperimentation.DataStructures.Heap.IHeapOrder`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.IntervalSet.IntervalSet`1+IntervalEndsView	implements	DSAExperimentation.DataStructures.Sequence.IRandomAccessSequence`1	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.LabeledTransitions.ILabeledTransitionStore`2	implements	DSAExperimentation.DataStructures.LabeledTransitions.ILabeledTransitionLookup`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.LinkedList.CycleDetection	requires	DSAExperimentation.DataStructures.LinkedList.LinkedNode`2	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.LinkedList.DoublyLinkedPredecessors`1	implements	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IDagSuccessors`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.LinkedList.DoublyLinkedPredecessors`1	implements	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.ISuccessors`2	Declared	declaration: implemented interface

@@ -7578,6 +7578,32 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     with 0 warnings, `DSAExperimentation.Tests` passed 5,327 of 5,327 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.48 The labeled-transition store capability — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's automata discussion asks the structures to share "transition-store
+    capabilities" while keeping their node layouts. P2.31 stated the lookup half; construction - the
+    target created when a label leads nowhere - was still each structure's own loop.
+  - Change:
+    - `ILabeledTransitionStore<TState,TLabel>` refines the lookup with get-or-add.
+    - `TrieTransitionStore<TStore,TValue>` reads and grows through a trie node's child store; the
+      internal `AhoCorasickTransitionStore` does both through the automaton's child map. One loop
+      builds a path in either layout.
+  - Territory: `DataStructures/LabeledTransitions/`,
+    `DataStructures/Graph/Dags/Trees/Tries/`, `DataStructures/AhoCorasick/`;
+    `DSAExperimentation.Tests/DataStructures/LabeledTransitions/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's LabeledTransitions row; this
+    item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the builder over both
+    layouts, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no trie or
+    automaton behaviour changes; no LeetCode, benchmark or solution file change.
+  - Must not: expose the automaton's node class, add failure-link semantics to the contract, or
+    change either structure's construction.
+  - Proof: get-or-add over a trie answers the same child twice and null for an absent label; the same
+    over the automaton; a generic builder over the contract grows a three-letter path whose lookups
+    answer through the interface; `DSAExperimentation` built with 0 warnings,
+    `DSAExperimentation.Tests` passed 5,330 of 5,330 and `DSAExperimentation.Learning.Tests` passed
+    205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
