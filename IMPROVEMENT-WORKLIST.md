@@ -8808,6 +8808,35 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,428 of 5,428 and
     `DSAExperimentation.Learning.Tests` passed 222 of 222.
 
+- **P2.90 The round's tests through the changed-file lint gate — DONE (2026-12-05; the owner's
+  architectural-stabilization round; conformance fixes in tests only).**
+  - Why: P2.88 and P2.89 took the round's library and Learning sources through the changed-file
+    check, and the wrapper includes tests; the round's test files had not been through it, so their
+    shape was unverified. The first run reported twenty-eight findings across fourteen files.
+  - Change:
+    - Adopted: setup extracted into helpers in the cache and frontier tests (one expression building
+      each state under test); three over-packed assertions split into one fact each; the A* frontier
+      witness test split into two single-assertion facts over a generic distance helper; the two
+      null-refusal tests pass a plain nullable and silence the conversion warning with a reason on
+      the pragma's own line; the single-statement throw tests made expression-bodied; the Pareto
+      order helper renamed with the interface method; the frontier tests made partial; the study README's per-family link assertion collapsed into one
+      `Assert.All`.
+    - Accepted, with reasons: the `TtlCacheTests` abbreviation (the shipped type's name); five test
+      classes still reported for class size, where the check's offered `responsibility: allow`
+      waiver was verified to have no effect under four marker spellings and two placements,
+      including the standard's own example - splitting one landing's tests across types would
+      weaken their names, so the finding is left for a tool-side fix or a dedicated organization
+      pass; and one structural-duplication finding over three sibling path-helper calls after two
+      encapsulation attempts, which further factoring would only obscure.
+  - Territory: the fourteen test files named by the first run; this item.
+  - Done when: every non-heuristic finding is fixed, the accepted ones are recorded with their
+    evidence, and both suites pass with the split facts.
+  - Must not: change a library type or a generated view, drop an assertion to silence a check, or
+    suppress a diagnostic without its reason on the line.
+  - Proof: twenty-eight findings fell to eight, all accepted above; the tests gain four split facts
+    (5,432 total) and every assertion remains; the suites pass; `DSA.slnx` built with 0 warnings
+    and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

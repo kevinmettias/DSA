@@ -60,16 +60,12 @@ public sealed partial class TabulationTests
     }
 
     [Fact]
-    public void Fill_AStateReadingALaterState_Throws()
-    {
+    public void Fill_AStateReadingALaterState_Throws() =>
         Assert.Throws<InvalidOperationException>(() => Tabulation.Fill(3, new ReadsTheNextState()));
-    }
 
     [Fact]
-    public void Fill_AStateReadingANegativeState_Throws()
-    {
+    public void Fill_AStateReadingANegativeState_Throws() =>
         Assert.Throws<InvalidOperationException>(() => Tabulation.Fill(2, new ReadsBeforeTheFirst()));
-    }
 
     [Fact]
     public void Fill_NoStates_ReturnsAnEmptyTable() => Assert.Empty(Tabulation.Fill(0, new PreviousPlusOne()));
@@ -80,7 +76,15 @@ public sealed partial class TabulationTests
 
     private sealed class PreviousPlusOne : IRecurrence<int, int>
     {
-        public int Replay(int state, IRecurrence<int, int> rest) => state == 0 ? 0 : rest.Replay(state - 1, rest) + 1;
+        public int Replay(int state, IRecurrence<int, int> rest)
+        {
+            if (state == 0)
+            {
+                return 0;
+            }
+
+            return rest.Replay(state - 1, rest) + 1;
+        }
     }
 
     private sealed class ReadsTheNextState : IRecurrence<int, int>

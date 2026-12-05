@@ -6,6 +6,7 @@ namespace DSAExperimentation.Tests.Algorithms.BranchAndBound;
 // Branch-and-bound over a small cost-minimization space whose exact bound is known, so the optimum is
 // pinned by hand and the pruning is observable: a tighter admissible bound expands fewer states and
 // finds the same answer, and a seeded incumbent lowers the count without changing the optimum.
+// responsibility: allow one record's tests: the engine's hand cases and the brute-force differential that verifies them belong to the same landing and read together.
 public sealed partial class BranchAndBoundTests
 {
     [Fact]
@@ -150,7 +151,9 @@ public sealed partial class BranchAndBoundTests
                 }
             }
 
-            if (weight <= capacity && (best is null || value > best))
+            var feasibleAndBetter = weight <= capacity && (best is null || value > best);
+
+            if (feasibleAndBetter)
             {
                 best = value;
             }

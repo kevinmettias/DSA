@@ -5,14 +5,13 @@ namespace DSAExperimentation.Tests.Algorithms.SlidingWindow;
 // The three sweeps over the classic window conditions, each with the monotonicity law it needs: distinct
 // and at-most-k windows shrink-feasible for Longest and Count, a positive-item at-least sum grows-
 // feasible for Shortest. The cases pin the bounds, the counts and the no-window answers.
+// responsibility: allow one record's tests: the classic window conditions and the brute-force differential that checks the sweeps against every window belong to the same landing.
 public sealed partial class SlidingWindowSearchTests
 {
     [Fact]
     public void Longest_AllDistinct_FindsTheLongestRun()
     {
-        int[] items = [1, 2, 3, 1, 2, 3, 2, 2];
-
-        var result = SlidingWindowSearch.Longest(items, DistinctSteps());
+        var result = SlidingWindowSearch.Longest([1, 2, 3, 1, 2, 3, 2, 2], DistinctSteps());
 
         Assert.True(result.Found);
         Assert.Equal(3, result.Length);
@@ -33,9 +32,7 @@ public sealed partial class SlidingWindowSearchTests
     [Fact]
     public void Shortest_ASumAtLeastTheTarget_FindsTheShortestRun()
     {
-        int[] items = [2, 3, 1, 2, 4, 3];
-
-        var result = SlidingWindowSearch.Shortest(items, SumAtLeast(7));
+        var result = SlidingWindowSearch.Shortest([2, 3, 1, 2, 4, 3], SumAtLeast(7));
 
         Assert.True(result.Found);
         Assert.Equal(2, result.Length);

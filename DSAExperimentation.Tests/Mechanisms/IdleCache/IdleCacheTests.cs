@@ -62,9 +62,7 @@ public sealed partial class IdleCacheTests
     [Fact]
     public void Count_LetsLapsedEntriesGo()
     {
-        var cache = new IdleCache<string, int>(IdleTimeout);
-        cache.Set("a", 1, now: 0);
-        cache.Set("b", 2, now: 0);
+        var cache = CacheWithTwoEntries();
 
         Assert.Equal(2, cache.Count(now: IdleTimeout - 1));
         Assert.Equal(0, cache.Count(now: IdleTimeout));
@@ -129,5 +127,13 @@ public sealed partial class IdleCacheTests
         cache.Set("a", 1, now: 5);
 
         Assert.Throws<ArgumentOutOfRangeException>(() => cache.Purge(now: 4));
+    }
+
+    private static IdleCache<string, int> CacheWithTwoEntries()
+    {
+        var cache = new IdleCache<string, int>(IdleTimeout);
+        cache.Set("a", 1, now: 0);
+        cache.Set("b", 2, now: 0);
+        return cache;
     }
 }

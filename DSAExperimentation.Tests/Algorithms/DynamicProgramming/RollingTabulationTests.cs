@@ -25,11 +25,9 @@ public sealed partial class RollingTabulationTests
     }
 
     [Fact]
-    public void Fill_AReadReachingOutsideTheWindow_Throws()
-    {
+    public void Fill_AReadReachingOutsideTheWindow_Throws() =>
         Assert.Throws<InvalidOperationException>(
             () => RollingTabulation.Fill(3, window: 1, new WaysFromPreviousTwoSteps()));
-    }
 
     [Fact]
     public void Fill_AReadOfTheCurrentState_Throws() =>
@@ -66,7 +64,15 @@ public sealed partial class RollingTabulationTests
 
     private sealed class PreviousPlusOne : IRecurrence<int, int>
     {
-        public int Replay(int state, IRecurrence<int, int> rest) => state == 0 ? 0 : rest.Replay(state - 1, rest) + 1;
+        public int Replay(int state, IRecurrence<int, int> rest)
+        {
+            if (state == 0)
+            {
+                return 0;
+            }
+
+            return rest.Replay(state - 1, rest) + 1;
+        }
     }
 
     private sealed class ReadsItself : IRecurrence<int, int>

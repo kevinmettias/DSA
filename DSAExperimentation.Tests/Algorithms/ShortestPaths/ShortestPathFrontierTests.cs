@@ -24,7 +24,7 @@ namespace DSAExperimentation.Tests.Algorithms.ShortestPaths;
 // lowest-priority candidate, so every witness of IPriorityQueue must give the same distances. A
 // random graph with duplicate pushes (many relaxations per vertex) exercises the stale-entry skip
 // under each store; the binary heap the frontier-free overload uses is the reference.
-public sealed class ShortestPathFrontierTests
+public sealed partial class ShortestPathFrontierTests
 {
     private const int VertexCount = 60;
     private const int EdgeCount = 400;
@@ -58,26 +58,31 @@ public sealed class ShortestPathFrontierTests
     }
 
     // The frontier is the same axis for A*: its window is the heuristic, not the store, so every
-    // witness of IPriorityQueue must answer the binary heap's distance.
+    // witness of IPriorityQueue must answer the binary heap's distance. Each witness is its own fact,
+    // computed over a fresh graph of the same seed.
     [Fact]
-    public void AStar_EveryFrontierWitness_GivesTheBinaryHeapsDistance()
+    public void AStar_BinaryHeapFrontier_GivesTheBinaryHeapsDistance() =>
+        Assert.Equal(AStarDistanceThrough(new Heap<Candidate, Order>()), AStarDistanceThroughDefaultHeap());
+
+    [Fact]
+    public void AStar_DaryHeapFrontier_GivesTheBinaryHeapsDistance() =>
+        Assert.Equal(
+            AStarDistanceThroughDefaultHeap(),
+            AStarDistanceThrough(new DaryHeap<Candidate, Order, DaryHeapIndex>(new DaryHeapIndex(QuaternaryArity))));
+
+    private static int? AStarDistanceThroughDefaultHeap() =>
+        AStarDistanceThrough(new Heap<Candidate, Order>());
+
+    private static int? AStarDistanceThrough<TFrontier>(TFrontier frontier)
+        where TFrontier : class, IPriorityQueue<Candidate, Order>
     {
         var (source, weighted) = RandomGraph();
         var distances = ShortestPath.Dijkstra<Weighted, WeightedNode, Edges, int>(weighted, source);
         var target = distances.Keys.First(node => !ReferenceEquals(node, source));
-        var expected = ShortestPath.AStar<
-            Weighted, WeightedNode, Edges, int, ZeroHeuristic<WeightedNode, int>>(weighted, source, target);
 
-        Assert.Equal(
-            expected,
-            ShortestPath.AStar<Weighted, WeightedNode, Edges, int, ZeroHeuristic<WeightedNode, int>, Heap<Candidate, Order>>(
-                weighted, source, target, new Heap<Candidate, Order>()));
-        Assert.Equal(
-            expected,
-            ShortestPath.AStar<
-                Weighted, WeightedNode, Edges, int, ZeroHeuristic<WeightedNode, int>,
-                DaryHeap<Candidate, Order, DaryHeapIndex>>(
-                weighted, source, target, new DaryHeap<Candidate, Order, DaryHeapIndex>(new DaryHeapIndex(QuaternaryArity))));
+        return ShortestPath.AStar<
+            Weighted, WeightedNode, Edges, int, ZeroHeuristic<WeightedNode, int>, TFrontier>(
+            weighted, source, target, frontier);
     }
 
     [Fact]

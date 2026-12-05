@@ -229,14 +229,16 @@ public sealed partial class ShortestPathTests
     {
         var (a, _, _, d) = WeightedGraphs.SampleGraph();
 
+#pragma warning disable CS8625 // the null is the argument under test: the overload must refuse it.
         Assert.Throws<ArgumentNullException>(() =>
             ShortestPath.Dijkstra<
                 StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
-                WeightedNode, ListEdges<WeightedNode, int>, int>(default, a, predecessors: null!));
+                WeightedNode, ListEdges<WeightedNode, int>, int>(default, a, predecessors: null));
         Assert.Throws<ArgumentNullException>(() =>
             ShortestPath.AStar<
                 StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
                 WeightedNode, ListEdges<WeightedNode, int>, int, ZeroHeuristic<WeightedNode, int>>(
-                default, a, d, predecessors: null!));
+                default, a, d, predecessors: null));
+#pragma warning restore CS8625
     }
 }
