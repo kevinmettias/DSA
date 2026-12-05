@@ -4940,6 +4940,51 @@ fixed workload.
       `w4.pass2.ref` written at 20:16 — so the sub-pass stays unmeasured with this reason, and a
       later pass runs it from a clear lock. No row, verdict, class, candidate, pending entry or
       shipped file changes.
+    - **Record — M1a-9 `NumberOfWaysToArriveAtDestinationBenchmarks` (2026-12-04).**
+      Environment: .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11
+      (10.0.26300.10075); the BenchmarkDotNet header named no CPU. Two A/B passes, the phase base
+      `514c86d5` (`F:/build/loop/scratch/phase2-base`) against `658cf018f`, and one A/A of the
+      base, all with `-lock F:/build/bdn-ab.lock`; each run was built Release by the `-build` the
+      sub-pass names, so `--no-build` read built output and no build's CPU sat in a measurement.
+      The class is byte-identical at the phase base and HEAD (`git diff 514c86d5 HEAD` over its
+      file is empty). The candidate is `DagFoldMemoized`, P2.5-W2's retarget: at the base it folded
+      over `WaysChildTopology`, whose `GetChildren` filtered every `node.Edges` entry by the mutable
+      `Dist` and allocated a fresh `List` per call; at HEAD it folds over `WaysSuccessors`, the
+      value `WaysGraph.Build` freezes once after the shared Dijkstra run, whose `Successors` reads a
+      stored `ImmutableArray` slot; the frozen relation is built in `[GlobalSetup]`, so its cost is
+      setup's. Its control is the class baseline `NaiveDfs`, whose `CountWaysFrom` body and
+      `WaysNode` fields are identical at both sides (only comments changed), so the row reads the
+      fold arm's retarget. Rows (before -> after, pass 1 / pass 2, each judged against the A/A;
+      candidate ratio and change, the baseline's own move, the candidate's allocation):
+      StepCount=20 `DagFoldMemoized` 1.595 -> 0.997 us, ratio 0.0115 -> 0.0115, -0% within error
+      (baseline -37% `noisy?`), inconclusive, 3960 -> 2168 B / 1.615 -> 0.975 us, 0.0142 -> 0.0108,
+      -24% within error (baseline -20% `noisy?`), inconclusive, 3960 -> 2168 B; StepCount=30
+      2.035 -> 1.310 us, 0.000171 -> 0.000122, -29% conclusive (baseline -10%), 4840 -> 2168 B /
+      2.293 -> 1.521 us, 0.000178 -> 0.000138, -23% conclusive (baseline -14% `noisy?`), 4840 ->
+      2168 B. The A/A (identical base code on both sides) read the 20 row 1.321 -> 1.487 us, +26%
+      within error (baseline -11% `noisy?`) and the 30 row 1.912 -> 2.008 us, +16% within error
+      (baseline -9%), so its widths are 26% and 16%. Verdict: `DagFoldMemoized` is **moved** — at
+      StepCount=30 both passes are conclusive in the same direction and its allocation also falls
+      4840 -> 2168 B; at StepCount=20 the time row lies inside the A/A's 26% variability, but its
+      allocation falls 3960 -> 2168 B (45%) identically in both passes, deterministic beside the
+      A/A's flat 3960 -> 3960 B, which is the "or allocation" half of the item's strict-gain test,
+      so the move rests on the 30 row's time and the allocation both rows show. The class's own
+      Scope is Execution+Output, unchanged: the saved cost is the per-call filter and its fresh
+      `List`, now computed once in `WaysGraph.Build` and charged to setup, so the gain is
+      representational and preparational, not algorithmic — the fold, the recurrence and the
+      answers are unchanged. The shipped entry point the rows measured is
+      `NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold(WaysGraph)`, which hands
+      `graph.Successors` to `DagFold.Fold`; no call site is rewired, so this pass changes no
+      shipped file. The Workload column reads `StepCount=20; const TwoStepOffset=2; fingerprint
+      5bd8143033ba7b89` before and `...a717908573b48be0` after in both passes (`StepCount=30`:
+      `df8d639bbcac596c` / `9059c16c1852cda5`), while the A/A reproduces the base fingerprint on
+      both of its sides: the difference is the `Successors` field P2.5-W2 added to `WaysGraph`,
+      which `FingerprintWalk` hashes among the prepared graph's declared instance fields although
+      it is derived from the same input, so it records the representation the phase added, not a
+      different draw. Flagged for the phase-2 audit, as M1a-7's `Grid._rankTables` and M1a-8's
+      `RestrictedPathGraph` were. Logs: `F:/build/loop/scratch/w1/M1a-9/pass1/`, `.../pass2/` and
+      `.../aa/`. M1a's nine sub-passes are now all recorded (M1a-1 to M1a-8 earlier; M1a-9 here),
+      so the M1a part is complete and P2.7-W2a has the nine classes' rows it reads.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/`, and the owner's `F:/build/loop/scratch/phase2-base` before
     checkout, which a sub-pass reads and `-build` compiles but never creates, removes or moves. A
