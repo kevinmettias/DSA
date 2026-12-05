@@ -8,7 +8,7 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra;
 // rather than wrapping into a value that reads as a real (very wrong) distance.
 /// <summary>The min-plus semiring: Add is the minimum, Multiply is addition saturating at the type's maximum.</summary>
 /// <typeparam name="Element">A numeric type whose maximum value stands for an unreachable distance.</typeparam>
-public readonly struct MinPlus<Element> : ISemiring<Element>
+public readonly struct MinPlus<Element> : ISelectiveSemiring<Element>
     where Element : INumber<Element>, IMinMaxValue<Element>
 {
     /// <summary>The type's maximum value, standing for an unreachable distance.</summary>

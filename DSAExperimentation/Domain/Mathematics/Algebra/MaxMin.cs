@@ -8,7 +8,7 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra;
 // path. Both operations are idempotent and a cycle can never widen a path, so the closure is exact.
 /// <summary>The max-min semiring: Add is the maximum, Multiply is the minimum; capacities of the widest path.</summary>
 /// <typeparam name="Element">An ordered type whose minimum stands for "no capacity" and maximum for "unlimited".</typeparam>
-public readonly struct MaxMin<Element> : ISemiring<Element>
+public readonly struct MaxMin<Element> : ISelectiveSemiring<Element>
     where Element : INumber<Element>, IMinMaxValue<Element>
 {
     /// <summary>The type's minimum value: no capacity, no path.</summary>
