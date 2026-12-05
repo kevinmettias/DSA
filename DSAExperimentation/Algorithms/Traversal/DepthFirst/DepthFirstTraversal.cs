@@ -2,6 +2,7 @@ using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.Algorithms.Reducing;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Algorithms.Traversal.DepthFirst;
 
@@ -193,7 +194,8 @@ public static class DepthFirstTraversal
         where THooks : struct, IDepthFirstHooks<TNode>
         => Reduce.Graph<
             TNode, TTopology, TChildren, TOrder, TOrderedChildren,
-            DepthFirstReduceOrder<TNode>, HooksStep<TNode, THooks>, THooks>(root, hooks, visited);
+            DepthFirstReduceOrder<TNode>, HooksStep<TNode, THooks>, THooks, HashVertexSet<TNode>>(
+            root, hooks, new HashVertexSet<TNode>(visited));
 
     // In the topology's own child order.
     /// <summary>

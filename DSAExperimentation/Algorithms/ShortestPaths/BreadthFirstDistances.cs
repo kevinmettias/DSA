@@ -1,6 +1,7 @@
 using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Algorithms.ShortestPaths;
 
@@ -78,7 +79,8 @@ public static class BreadthFirstDistances
         => Reduce.Graph<
             TNode, TTopology, TChildren,
             BreadthFirstReduceOrder<TNode>,
-            DistanceToTarget<TNode>, TargetSearch<TNode>>(root, new TargetSearch<TNode>(target, Distance: null), []).Distance;
+            DistanceToTarget<TNode>, TargetSearch<TNode>, HashVertexSet<TNode>>(
+            root, new TargetSearch<TNode>(target, Distance: null), new HashVertexSet<TNode>()).Distance;
 
     // The same stopping search over a dense universe: the guard is a bool array keyed by the vertex's
     // rank rather than a visited set of hashed vertices. The root must be a vertex of the universe.

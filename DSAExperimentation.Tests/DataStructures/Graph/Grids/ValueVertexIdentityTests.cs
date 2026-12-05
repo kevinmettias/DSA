@@ -3,6 +3,7 @@ using DSAExperimentation.Algorithms.Folding.Dags.Trees;
 using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Tests.DataStructures.Graph.Grids;
 
@@ -22,8 +23,8 @@ public sealed partial class ValueVertexIdentityTests
 
         var count = Reduce.Graph<
             ProbeTreeSuccessors, ProbeVertex, ProbeChildren,
-            DepthFirstReduceOrder<ProbeVertex>, CountNodesReduceAlgebra, int>(
-            new ProbeTreeSuccessors(watch), new ProbeVertex(0, watch), 0, visited);
+            DepthFirstReduceOrder<ProbeVertex>, CountNodesReduceAlgebra, int, HashVertexSet<ProbeVertex>>(
+            new ProbeTreeSuccessors(watch), new ProbeVertex(0, watch), 0, new HashVertexSet<ProbeVertex>(visited));
 
         Assert.Equal(ProbeVertexCount, count);
         Assert.NotEqual(0, watch.TypedCalls);

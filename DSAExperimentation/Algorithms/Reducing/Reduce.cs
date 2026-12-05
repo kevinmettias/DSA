@@ -149,8 +149,8 @@ public static partial class Reduce
         where TOrderedChildren : struct, IChildren<TNode>
         where TOrderStrategy : struct, IReduceOrderStrategy<TNode>
         where TAlgebra : struct, IReduceAlgebra<TNode, TState>
-        => Graph<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TOrderStrategy, TAlgebra, TState>(
-            root, TAlgebra.Seed, []);
+        => Graph<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TOrderStrategy, TAlgebra, TState, HashVertexSet<TNode>>(
+            root, TAlgebra.Seed, new HashVertexSet<TNode>());
 
     // In the topology's own child order.
     /// <summary>
@@ -257,22 +257,27 @@ public static partial class Reduce
             TOrderStrategy, TAlgebra, TState>(successors, roots, seed);
 
     // visited always comes last and never without a seed. A (root, visited) overload
-    // beside a (root, seed) one would let C#'s tie-break bind a HashSet<TNode> seed as
-    // the visited set - silently, not as an ambiguity error - so neither shape exists.
+    // beside a (root, seed) one would let C#'s tie-break bind a set-typed seed as the
+    // visited set - silently, not as an ambiguity error - so neither shape exists.
+    //
+    // The visited set is a vertex property map (TVisited): a HashVertexSet over the
+    // caller's HashSet for any vertex type, or a DenseVertexSet over a dense universe,
+    // so a caller sharing one set across several walks chooses its storage too.
     /// <summary>
     /// Reduces each node a root reaches, in the given child order, sharing a visited set across calls.
     /// </summary>
     /// <param name="root">The node to start from, or null for an empty walk.</param>
     /// <param name="seed">The state the walk starts from.</param>
     /// <param name="visited">
-    /// Nodes walked by earlier calls, which this walk will not enter again; it adds each node it visits.
+    /// Nodes walked by earlier calls, which this walk will not enter again; it adds each node it visits. Any vertex
+    /// set: hashed, or dense over a universe.
     /// </param>
     /// <returns>
     /// The state after each newly reached node has been visited once; <paramref name="seed"/> when root is
     /// null or already in <paramref name="visited"/>.
     /// </returns>
-    public static TState Graph<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TOrderStrategy, TAlgebra, TState>(
-        TNode? root, TState seed, HashSet<TNode> visited)
+    public static TState Graph<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TOrderStrategy, TAlgebra, TState, TVisited>(
+        TNode? root, TState seed, TVisited visited)
         where TNode : class
         where TTopology : struct, IGraphTopology<TNode, TChildren>
         where TChildren : struct, IChildren<TNode>
@@ -280,12 +285,13 @@ public static partial class Reduce
         where TOrderedChildren : struct, IChildren<TNode>
         where TOrderStrategy : struct, IReduceOrderStrategy<TNode>
         where TAlgebra : struct, IReduceAlgebra<TNode, TState>
+        where TVisited : struct, IVertexSet<TNode>
         => root is null || !visited.Add(root)
             ? seed
             : TOrderStrategy.Evaluate<
                 StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
-                SetVisitGuard<TNode, HashVertexSet<TNode>>, TAlgebra, TState>(
-                root, seed, default, new SetVisitGuard<TNode, HashVertexSet<TNode>>(new HashVertexSet<TNode>(visited)));
+                SetVisitGuard<TNode, TVisited>, TAlgebra, TState>(
+                root, seed, default, new SetVisitGuard<TNode, TVisited>(visited));
 
     // In the topology's own child order.
     /// <summary>
@@ -294,22 +300,24 @@ public static partial class Reduce
     /// <param name="root">The node to start from, or null for an empty walk.</param>
     /// <param name="seed">The state the walk starts from.</param>
     /// <param name="visited">
-    /// Nodes walked by earlier calls, which this walk will not enter again; it adds each node it visits.
+    /// Nodes walked by earlier calls, which this walk will not enter again; it adds each node it visits. Any vertex
+    /// set: hashed, or dense over a universe.
     /// </param>
     /// <returns>
     /// The state after each newly reached node has been visited once; <paramref name="seed"/> when root is
     /// null or already in <paramref name="visited"/>.
     /// </returns>
-    public static TState Graph<TNode, TTopology, TChildren, TOrderStrategy, TAlgebra, TState>(
-        TNode? root, TState seed, HashSet<TNode> visited)
+    public static TState Graph<TNode, TTopology, TChildren, TOrderStrategy, TAlgebra, TState, TVisited>(
+        TNode? root, TState seed, TVisited visited)
         where TNode : class
         where TTopology : struct, IGraphTopology<TNode, TChildren>
         where TChildren : struct, IChildren<TNode>
         where TOrderStrategy : struct, IReduceOrderStrategy<TNode>
         where TAlgebra : struct, IReduceAlgebra<TNode, TState>
+        where TVisited : struct, IVertexSet<TNode>
         => Graph<
             TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren,
-            TOrderStrategy, TAlgebra, TState>(
+            TOrderStrategy, TAlgebra, TState, TVisited>(
             root, seed, visited);
 
     /// <summary>
@@ -319,11 +327,12 @@ public static partial class Reduce
     /// <param name="root">The vertex to start from, which is always visited unless already in <paramref name="visited"/>.</param>
     /// <param name="seed">The state the walk starts from.</param>
     /// <param name="visited">
-    /// Vertices walked by earlier calls, which this walk will not enter again; it adds each vertex it visits.
+    /// Vertices walked by earlier calls, which this walk will not enter again; it adds each vertex it visits. Any
+    /// vertex set: hashed, or dense over a universe.
     /// </param>
     /// <returns>The state after each newly reached vertex has been visited once.</returns>
-    public static TState Graph<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren, TOrderStrategy, TAlgebra, TState>(
-        TSuccessors successors, TVertex root, TState seed, HashSet<TVertex> visited)
+    public static TState Graph<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren, TOrderStrategy, TAlgebra, TState, TVisited>(
+        TSuccessors successors, TVertex root, TState seed, TVisited visited)
         where TSuccessors : struct, ISuccessors<TVertex, TChildren>
         where TVertex : notnull
         where TChildren : struct, IChildren<TVertex>
@@ -331,11 +340,12 @@ public static partial class Reduce
         where TOrderedChildren : struct, IChildren<TVertex>
         where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
+        where TVisited : struct, IVertexSet<TVertex>
         => !visited.Add(root)
             ? seed
             : TOrderStrategy.Evaluate<
-                TSuccessors, TChildren, TOrder, TOrderedChildren, SetVisitGuard<TVertex, HashVertexSet<TVertex>>, TAlgebra, TState>(
-                root, seed, successors, new SetVisitGuard<TVertex, HashVertexSet<TVertex>>(new HashVertexSet<TVertex>(visited)));
+                TSuccessors, TChildren, TOrder, TOrderedChildren, SetVisitGuard<TVertex, TVisited>, TAlgebra, TState>(
+                root, seed, successors, new SetVisitGuard<TVertex, TVisited>(visited));
 
     // In the topology's own child order.
     /// <summary>
@@ -345,19 +355,21 @@ public static partial class Reduce
     /// <param name="root">The vertex to start from, which is always visited unless already in <paramref name="visited"/>.</param>
     /// <param name="seed">The state the walk starts from.</param>
     /// <param name="visited">
-    /// Vertices walked by earlier calls, which this walk will not enter again; it adds each vertex it visits.
+    /// Vertices walked by earlier calls, which this walk will not enter again; it adds each vertex it visits. Any
+    /// vertex set: hashed, or dense over a universe.
     /// </param>
     /// <returns>The state after each newly reached vertex has been visited once.</returns>
-    public static TState Graph<TSuccessors, TVertex, TChildren, TOrderStrategy, TAlgebra, TState>(
-        TSuccessors successors, TVertex root, TState seed, HashSet<TVertex> visited)
+    public static TState Graph<TSuccessors, TVertex, TChildren, TOrderStrategy, TAlgebra, TState, TVisited>(
+        TSuccessors successors, TVertex root, TState seed, TVisited visited)
         where TSuccessors : struct, ISuccessors<TVertex, TChildren>
         where TVertex : notnull
         where TChildren : struct, IChildren<TVertex>
         where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
+        where TVisited : struct, IVertexSet<TVertex>
         => Graph<
             TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
-            TOrderStrategy, TAlgebra, TState>(successors, root, seed, visited);
+            TOrderStrategy, TAlgebra, TState, TVisited>(successors, root, seed, visited);
 
     /// <summary>
     /// Reduces each vertex a root reaches, in the given child order, knowing every vertex's own index.

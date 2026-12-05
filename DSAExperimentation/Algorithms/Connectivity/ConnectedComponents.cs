@@ -2,6 +2,7 @@ using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.Algorithms.Walking;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Algorithms.Connectivity;
 
@@ -132,7 +133,7 @@ public static class ConnectedComponents
         where TOrderedChildren : struct, IChildren<TVertex>
         where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
     {
-        var visited = new HashSet<TVertex>();
+        var visited = new HashVertexSet<TVertex>();
         var count = 0;
 
         foreach (var node in nodes)
@@ -144,7 +145,7 @@ public static class ConnectedComponents
 
             Reduce.Graph<
                 TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren,
-                TOrderStrategy, NoOpReduceAlgebra<TVertex>, Unit>(successors, node, default, visited);
+                TOrderStrategy, NoOpReduceAlgebra<TVertex>, Unit, HashVertexSet<TVertex>>(successors, node, default, visited);
 
             count++;
         }
@@ -160,14 +161,14 @@ public static class ConnectedComponents
         where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
     {
-        var visited = new HashSet<TVertex>();
+        var visited = new HashVertexSet<TVertex>();
         var states = new List<TState>();
 
         foreach (var node in nodes)
         {
             if (!visited.Contains(node))
             {
-                var component = Reduce.Graph<TSuccessors, TVertex, TChildren, TOrderStrategy, TAlgebra, TState>(
+                var component = Reduce.Graph<TSuccessors, TVertex, TChildren, TOrderStrategy, TAlgebra, TState, HashVertexSet<TVertex>>(
                     successors, node, seed, visited);
                 states.Add(component);
             }

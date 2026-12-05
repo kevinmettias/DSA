@@ -2,6 +2,7 @@ using DSAExperimentation.Algorithms.Folding;
 using DSAExperimentation.Algorithms.Folding.Dags;
 using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.Tests.Algorithms.Reducing.Fixtures;
@@ -89,8 +90,8 @@ public sealed partial class BinaryTreeTierMatrixTests
         where TSuccessors : struct, ISuccessors<TVertex, TChildren>
         where TVertex : notnull
         where TChildren : struct, IChildren<TVertex> =>
-        [.. Reduce.Graph<TSuccessors, TVertex, TChildren, DepthFirstReduceOrder<TVertex>, EnteredListReduceAlgebra<TVertex>, List<TVertex>>(
-            successors, root, [], []).Select(value)];
+        [.. Reduce.Graph<TSuccessors, TVertex, TChildren, DepthFirstReduceOrder<TVertex>, EnteredListReduceAlgebra<TVertex>, List<TVertex>, HashVertexSet<TVertex>>(
+            successors, root, [], new HashVertexSet<TVertex>()).Select(value)];
 
     private static SubtreeSummary DagAnswer<TSuccessors, TVertex, TChildren>(TSuccessors successors, TVertex root, Func<TVertex, int> value)
         where TSuccessors : struct, IDagSuccessors<TVertex, TChildren>

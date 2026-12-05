@@ -4,6 +4,7 @@ using DSAExperimentation.DataStructures.Graph.Grids;
 using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.Tests.Algorithms.Reducing.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Tests.Algorithms.Reducing;
 
@@ -233,7 +234,7 @@ public sealed partial class ReduceTests
         var walk = Reduce.Graph<
             TestNode, TestTopology, ListChildren<TestNode>,
             DepthFirstReduceOrder<TestNode>,
-            NestingReduceAlgebra, string>(root, NestingReduceAlgebra.Seed, visited);
+            NestingReduceAlgebra, string, HashVertexSet<TestNode>>(root, NestingReduceAlgebra.Seed, new HashVertexSet<TestNode>(visited));
 
         Assert.Equal(NestingReduceAlgebra.Seed, walk);
         Assert.Single(visited);
@@ -251,11 +252,11 @@ public sealed partial class ReduceTests
         var first = Reduce.Graph<
             TestNode, TestTopology, ListChildren<TestNode>,
             DepthFirstReduceOrder<TestNode>,
-            NestingReduceAlgebra, string>(cycle, NestingReduceAlgebra.Seed, visited);
+            NestingReduceAlgebra, string, HashVertexSet<TestNode>>(cycle, NestingReduceAlgebra.Seed, new HashVertexSet<TestNode>(visited));
         var second = Reduce.Graph<
             TestNode, TestTopology, ListChildren<TestNode>,
             DepthFirstReduceOrder<TestNode>,
-            NestingReduceAlgebra, string>(x, NestingReduceAlgebra.Seed, visited);
+            NestingReduceAlgebra, string, HashVertexSet<TestNode>>(x, NestingReduceAlgebra.Seed, new HashVertexSet<TestNode>(visited));
 
         Assert.Equal("*(A0(B1(C2))(D1))", first);
         Assert.Equal("*(X0)", second);
@@ -295,7 +296,7 @@ public sealed partial class ReduceTests
         var walk = Reduce.Graph<
             TestNode, TestTopology, ListChildren<TestNode>,
             DepthFirstReduceOrder<TestNode>,
-            NestingReduceAlgebra, string>(root, ExplicitSeed, [root]);
+            NestingReduceAlgebra, string, HashVertexSet<TestNode>>(root, ExplicitSeed, new HashVertexSet<TestNode>([root]));
 
         Assert.Equal(ExplicitSeed, walk);
     }
@@ -312,7 +313,7 @@ public sealed partial class ReduceTests
         var viaList = Reduce.Graph<
             GridSuccessors, GridCell, CellChildren,
             DepthFirstReduceOrder<GridCell>,
-            CollectCellsAlgebra, List<GridCell>>(successors, start, [], []);
+            CollectCellsAlgebra, List<GridCell>, HashVertexSet<GridCell>>(successors, start, [], new HashVertexSet<GridCell>());
 
         var viaUniverse = Reduce.Graph<
             GridSuccessors, GridVertices, GridCell, CellChildren,
@@ -320,6 +321,31 @@ public sealed partial class ReduceTests
             CollectCellsAlgebra, List<GridCell>>(successors, new GridVertices(grid), start);
 
         Assert.Equal(viaList, viaUniverse);
+    }
+
+    // A dense visited set shared across calls: the second walk starts inside what the first reached,
+    // so it enters nothing, exactly as a shared hash set behaves - only the storage differs.
+    [Fact]
+    public void Graph_DenseVisitedSet_CarriesAcrossCalls()
+    {
+        var grid = new Grid(3, 3);
+        var successors = new GridSuccessors(grid);
+        var visited = new DenseVertexSet<GridCell, GridVertices>(new GridVertices(grid));
+
+        var first = Reduce.Graph<
+            GridSuccessors, GridCell, CellChildren,
+            DepthFirstReduceOrder<GridCell>,
+            CollectCellsAlgebra, List<GridCell>, DenseVertexSet<GridCell, GridVertices>>(
+            successors, new GridCell(0, 0), [], visited);
+        var second = Reduce.Graph<
+            GridSuccessors, GridCell, CellChildren,
+            DepthFirstReduceOrder<GridCell>,
+            CollectCellsAlgebra, List<GridCell>, DenseVertexSet<GridCell, GridVertices>>(
+            successors, new GridCell(2, 2), [], visited);
+
+        Assert.Equal(grid.Rows * grid.Cols, first.Count);
+        Assert.Empty(second);
+        Assert.True(visited.Contains(new GridCell(1, 1)));
     }
 
     // The visited set is a bool array keyed by the vertex's own index, so no vertex is ever hashed.

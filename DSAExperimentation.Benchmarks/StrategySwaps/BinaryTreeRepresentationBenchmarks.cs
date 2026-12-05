@@ -2,6 +2,7 @@ using DSAExperimentation.Algorithms.Folding;
 using DSAExperimentation.Algorithms.Folding.Dags;
 using DSAExperimentation.Algorithms.Metrics;
 using DSAExperimentation.Algorithms.Reducing;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using Dedicated = DSAExperimentation.DataStructures.Graph.Contracts.Topologies.SlotTreeSuccessors<
@@ -83,8 +84,9 @@ public class BinaryTreeRepresentationBenchmarks
     public (int Height, int Size) GraphTierOverDedicatedTree() =>
         Reduce.Graph<
             Dedicated, BinaryTreeNode<int>, DedicatedChildren,
-            DepthFirstReduceOrder<BinaryTreeNode<int>>, HeightAndSizeReduceAlgebra<BinaryTreeNode<int>>, (int Height, int Size)>(
-            default, _dedicated, HeightAndSizeReduceAlgebra<BinaryTreeNode<int>>.Seed, []);
+            DepthFirstReduceOrder<BinaryTreeNode<int>>, HeightAndSizeReduceAlgebra<BinaryTreeNode<int>>, (int Height, int Size),
+            HashVertexSet<BinaryTreeNode<int>>>(
+            default, _dedicated, HeightAndSizeReduceAlgebra<BinaryTreeNode<int>>.Seed, new HashVertexSet<BinaryTreeNode<int>>());
 
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]

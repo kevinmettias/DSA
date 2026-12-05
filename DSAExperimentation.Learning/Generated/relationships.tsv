@@ -195,6 +195,7 @@ DSAExperimentation.Algorithms.Reducing.Reduce	requires	DSAExperimentation.Algori
 DSAExperimentation.Algorithms.Reducing.Reduce	requires	DSAExperimentation.Algorithms.Reducing.IReduceOrderStrategy`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Reducing.Reduce	requires	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildOrder`3	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Reducing.Reduce	requires	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildren`1	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.Reducing.Reduce	requires	DSAExperimentation.DataStructures.Graph.Contracts.Properties.IVertexSet`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Reducing.Reduce	requires	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IChildSlotsSource`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Reducing.Reduce	requires	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IChildSlots`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Reducing.Reduce	requires	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IDenseVertices`1	Declared	declaration: generic constraint
