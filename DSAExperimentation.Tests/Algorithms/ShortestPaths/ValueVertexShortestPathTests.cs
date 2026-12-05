@@ -45,6 +45,30 @@ public sealed class ValueVertexShortestPathTests
         }
     }
 
+    // The decrease-key strategy against the same reference: each vertex held once in an indexed heap and
+    // lowered in place must give the lazy core's distances, reached and unreached alike.
+    [Fact]
+    public void DijkstraByDecreaseKey_IntVertices_MatchesTheRelaxationReference()
+    {
+        var random = new Random(Seed);
+
+        for (var graph = 0; graph < GraphCount; graph++)
+        {
+            var adjacency = RandomGraph(random);
+            var source = random.Next(VertexCount);
+            var reference = RelaxationReference(adjacency, source);
+
+            var distances = ShortestPath.DijkstraByDecreaseKey<IntGraph, ArrayVertices<int>, int, IntEdges, int>(
+                new IntGraph(adjacency), Universe, source);
+
+            for (var vertex = 0; vertex < VertexCount; vertex++)
+            {
+                Assert.Equal(reference[vertex] is not null, distances.TryGetValue(vertex, out var distance));
+                Assert.Equal(reference[vertex] ?? 0, distance);
+            }
+        }
+    }
+
     [Fact]
     public void AStar_TowardVertexZero_FindsItRatherThanReadingItAsNoTarget()
     {
