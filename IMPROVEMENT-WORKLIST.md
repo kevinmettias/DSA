@@ -8837,6 +8837,34 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     (5,432 total) and every assertion remains; the suites pass; `DSA.slnx` built with 0 warnings
     and 0 errors.
 
+- **P2.91 The round's acceptance state, measured — DONE (2026-12-05; the owner's
+  architectural-stabilization round; verification and records only).**
+  - Why: the round's items each recorded their landing's proof, but the directive's acceptance is
+    the library and the projects that test the DSA, and no pass had measured the whole round's
+    state at one HEAD: every generated output regenerated, both suites run, the conformance state
+    counted, and the deferred tiers checked untouched. The driver's phase-2 audit needs that
+    measurement rather than forty-five landing records to re-read.
+  - Change:
+    - Records only. At HEAD, all four generated outputs (index, concept pages, problem pages,
+      study views) regenerate with zero content differences; `DSA.slnx` builds with no warnings or
+      errors; `DSAExperimentation.Tests` passes 5,432 of 5,432 and `DSAExperimentation.Learning.Tests`
+      222 of 222. The changed-file gate, run over the round's files, reports 7 library findings (the
+      accepted `TtlCache` abbreviation three times, the caches' boolean `Remove` three times and
+      `MruEvictionPolicy`'s value sharing), 0 Learning findings and 8 test findings (the two
+      `TtlCacheTests` abbreviations, five class-size reports whose offered waiver this check version
+      does not honour, and one structural-duplication report) - exactly P2.88 to P2.90's accepted
+      list. The range P2.54 to P2.90 is 45 commits and touches no file under
+      `DSAExperimentation.LeetCode*` or `DSAExperimentation.Benchmarks*`, so the deferred tiers and
+      the measurement pass stay unstarted.
+  - Territory: this item.
+  - Done when: the measurements are recorded at the HEAD they were taken at, and the accepted
+    findings match the conformance items' own lists.
+  - Must not: re-run a benchmark, repair a LeetCode tier, change code, or claim a count the run did
+    not print.
+  - Proof: the four commands regenerated zero content differences (`git diff` empty); the two
+    suites printed the counts above; the three gate runs printed 7, 0 and 8 findings; the commit
+    range listing contained no LeetCode or Benchmarks path.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
