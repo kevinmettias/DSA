@@ -3581,14 +3581,18 @@ fixed workload.
   `1b6576be` was not reapplied; `219b8cc2` records why), W1i as `003349a2`, W1b as `3a2eab03`
   with its arm form repaired against the code by `d9de4ad9`, W1d as `da391dc5`, W1e as
   `637bd130`, and W1f as `52453c17`, a docs-only pass that recorded its eight drops; the
-  grouping item W1c closed as `bd178080`. Checked at HEAD `e1ffa151`: the library witnesses
-  (`BreadthFirstDistances`' three universe overloads, the Hamming value types, the state-space
-  successors and vertices), the arms' solution strategies and the benchmark classes the
-  pending list names are present; the 164 scoped library tests and the 99 tests of the twelve
-  touched solution folders pass; `CatalogCaseTests` passes all 2,252 case runs; and the catalog
-  holds its 1,105 classes. W1a and W1c are the grouping items their splits replaced; no arm moved
-  a shipped consumer's default path, its tests or its answers, and each waits in "Measurement
-  pending (phase 2)". P2.7-W2 awaits the phase's measurement pass, so the parent closes here with
+  grouping item W1c closed as `bd178080`. Checked at HEAD `e1ffa151`, and its test evidence
+  re-run at HEAD: the library witnesses (`BreadthFirstDistances`' three universe overloads, the
+  Hamming value types, the state-space successors and vertices), the arms' solution strategies and
+  the benchmark classes the pending list names are present; the scoped library tests pass, by
+  scope rather than as the earlier unverifiable aggregate, 20/20 (`GridShortestPathTests` with
+  `BreadthFirstDistancesTests`), 68/68 (the Hamming tests) and 78/78 (the
+  `DataStructures.Graph.States`, `Domain.Devices.Locks` and `Domain.Games.SlidingPuzzle`
+  namespaces), and the twelve touched solution folders pass 99/99; `CatalogCaseTests` still holds
+  its 2,252 tests, all of which passed at `e1ffa151`; and the catalog holds its 1,105 classes.
+  W1a and W1c are the grouping items their splits replaced; no arm moved a shipped consumer's
+  default path, its tests or its answers, and each waits in "Measurement pending (phase 2)".
+  P2.7-W2 awaits the phase's measurement pass, so the parent closes here with
   the arms built, not with a selection.
   - Why: P2.4 gave the instance, weighted, universe and predecessor capabilities and P2.3 the dense
     identity, but no consumer has moved, because §21.5's rule is that a move follows evidence: a
@@ -11968,6 +11972,33 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   130/130, and the C# lint sweep over the Sync project's 16 phases reports 0 of 27 findings on
   lines changed since HEAD. The claim is a records pass, so the ledger and one code comment
   changed; no timed code.
+- 2026-12-04 — P2.7-W1's parent record holds when re-read against HEAD, with its test evidence
+  restated to named HEAD scopes. The split narrative, the run order and the landings are as
+  recorded: W1g `77730dd7`, W1h `49ecf346` (the stale-base copy `1b6576be` is not an ancestor of
+  HEAD; `219b8cc2` records why), W1i `003349a2`, W1b `3a2eab03` with its arm form repaired by
+  `d9de4ad9`, W1d `da391dc5`, W1e `637bd130`, W1f `52453c17` (docs-only, as the record says) and
+  W1c `bd178080`, every one an ancestor of HEAD; P2.6-W2 (`b8c5a3e6`) precedes W1g, and W1g
+  precedes W1h and W1i; W1a has no heading because its split replaced it; the six
+  `*ByCellVertices` and four `*ByValueGrid*` solution strategies and the two predecessor
+  strategies sit in their twelve folders; the pending list names every benchmark class the arms
+  add or extend; and `[LeetCodeQuestion` matches 1,105 files. The correction: the record's "the
+  164 scoped library tests" named no scope and no filter reproduces it at HEAD, while P2.9
+  (`4a9760e72`, landed after `e1ffa151`) added one Hamming and two state tests to files those
+  runs cover; the sentence now states the three re-run scopes — 20 grid (`GridShortestPathTests`
+  with `BreadthFirstDistancesTests`), 68 Hamming and 78 state, lock and sliding-puzzle, all
+  green — beside the twelve solution folders' 99 tests, also green (their files are unchanged
+  since `e1ffa151`). `CatalogCaseTests` still discovers its 2,252 tests at HEAD; the record's
+  "passed all 2,252 at `e1ffa151`" stands as the dated claim it is. No status, done-when,
+  must-not, arm, code, test, benchmark or pending-list entry changes. This is the pass's unit
+  because every implementable item is claimed (`measure-phase-3` by w3 and the P2.8a, P2.8c and
+  P2.8d records passes by w1, w2 and w5) or waits (P2.7-W2a to W2d on the phase-2 measurement's
+  remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4 and P3.4 on the phase-2
+  measurement's lock, and phase 4 on the phase-3 audit). It claims
+  `records-p2.7-w1-parent-audit`. Checked: the item's text, the nine landings' existence, ancestry
+  and file lists, `b8c5a3e6`'s and W1g's precedence, the twelve folders' strategies, the pending
+  list, the 1,105-file count, the 20/68/78 and 99 test runs at HEAD, the 2,252-row test discovery,
+  and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
