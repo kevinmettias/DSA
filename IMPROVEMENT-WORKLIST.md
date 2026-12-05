@@ -1003,6 +1003,26 @@ Rules for every item:
     `MoveZeroesDisagreeingProbeSolution.MoveByWrongOnOne` answers `[2]` on the unrecorded `[1]`
     case, and the test finds that case failed for both groups. §17.13 and §18.5 state the verdicts
     and the judged-evidence rule.
+    **Re-read 2026-12-04 (records pass):** the verdict model holds at HEAD, and P1.8-W2 added a sixth
+    class without changing these five. `CatalogVerdictKind` now carries `NotApplicable`
+    (`CatalogVerdict.cs:26`) beside `Skipped`: a case a restricted strategy's declared domain refuses
+    is neither judged, executed nor compared, and eligibility is read promise, then domain, then reach
+    (`CatalogVerification.cs:132-155`, `CatalogStrategy.IsEligibleFor`), so the Change's "eligible ...
+    within its own reach (P0.1) and keeps the question's promise" and the Outcome's "each ineligible
+    case is skipped with its reason (the promise or the strategy's own reach)" describe the landing
+    only; P1.8-W2's own record (`0b48baa1`) states the extension. The corpus totals were the landing's:
+    at HEAD `Corpus_EveryCaseLandsInOneClass` sums **Judged 146,819; Differential 1,470;
+    ExecutionOnly 275; NotApplicable 58; Skipped 16,139; Failed 0**, 164,761 strategy-cases (1 m 32 s
+    in Release), the growth over the landing's 158,703 being P1.8-W2's not-applicable class,
+    P2.8a/P2.8c's imported cases and P2.7-W1d/W1e's enrolled strategies. The 163 harness tests and
+    12,134 Solutions.Tests were the landing's too; at HEAD `CatalogVerificationTests` holds fourteen
+    verdict tests, P0.3's seven and P1.8-W2's seven domain ones, and Harness.Tests passes 181 of 181,
+    while Solutions.Tests passes 12,242 of 12,242 (55 s in Release). The proof and the coverage rule
+    still hold at HEAD: `MoveZeroesDisagreeingProbeSolution.MoveByWrongOnOne` answers `[2]` on the
+    unrecorded `[1]` case and `DisagreementOnAnUnrecordedCase_FailsEveryGroup` finds both groups failed,
+    `LeetCodeStrategyCoverageTests` still excuses a strategy only through `HasJudged`, and DesignSQL's
+    `CreateByListScan`/`CreateByHashMapTables` and DesignHashSet's
+    `CreateByListScan`/`CreateBySetBacked` named tests still exist.
 
 - **P0.4 Baselines per comparison — DONE.** A generated class makes the solution's first-declared strategy
   its baseline, so reordering two methods changes every ratio its benchmark reports.
@@ -12936,6 +12956,34 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   Learning.Tests (205) runs, the retained comparison and proof tests (23 of 23 and 1 of 1), and
   `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build or lint scope applies beyond the lander's gate. (w2)
+- 2026-12-04 — P0.3's record is re-read against HEAD, and P1.8-W2's sixth verdict class is recorded
+  beside P0.3's five. `CatalogVerdictKind` holds `NotApplicable` (`CatalogVerdict.cs:26`) beside
+  `Skipped` and gives it before the reach check (`CatalogVerification.cs:132-155`), so a case a
+  restricted strategy's declared domain refuses is neither judged, executed nor compared,
+  `IsEligibleFor` reads promise, domain, reach (`CatalogStrategy.cs:91`), and the Outcome's "each
+  ineligible case is skipped with its reason (the promise or the strategy's own reach)" and the
+  Change's two-part eligibility describe the landing only; P1.8-W2's own record (`0b48baa1`) states
+  the extension. The Outcome's corpus totals — 146,266 judged, 1,407 differential, 275 execution-only,
+  10,755 skipped and 0 failed over 158,703 strategy-cases — and its 163 harness and 12,134
+  Solutions.Tests counts are marked the landing's, and the note now gives HEAD's: the corpus fact
+  sums 146,819, 1,470, 275, 58 not applicable, 16,139 and 0 over 164,761 strategy-cases in 1 m 32 s,
+  `CatalogVerificationTests` holds fourteen verdict tests, Harness.Tests passes 181 of 181 and
+  Solutions.Tests 12,242 of 12,242 in 55 s, all in Release. The proof and the coverage rule hold at
+  HEAD: `MoveZeroesDisagreeingProbeSolution.MoveByWrongOnOne` answers `[2]` on the unrecorded `[1]`
+  case and `DisagreementOnAnUnrecordedCase_FailsEveryGroup` fails both groups (754 ms), only
+  `HasJudged` excuses a strategy, DesignSQL's `CreateByListScan`/`CreateByHashMapTables` and
+  DesignHashSet's `CreateByListScan`/`CreateBySetBacked` tests exist, and §17.13 and §18.5 state the
+  six classes. No item status, done-when, must-not, code, test or benchmark changes. This is the
+  pass's unit because every implementable item is claimed (`measure-phase-2` by w1, `measure-phase-3`
+  by w3, and the P1.5-W2 and P1.8-W2 record audits by other passes) or waits (P2.7-W2a to W2d on the
+  phase-2 measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 4 on
+  the phase-2 and phase-3 audits), and no records pass had re-read a phase-0 item after the phase-0
+  audit. It claims `records-p0.3-audit`. Checked: `CatalogVerdict.cs`, `CatalogVerification.cs`,
+  `CatalogStrategy.cs`, `CatalogVerificationTests`, `CatalogCaseTests`' corpus fact and the proof
+  test, `LeetCodeStrategyCoverageTests`, the two named-test classes, §17.13 and §18.5, the two
+  Release suite runs and the corpus totals run, and `git diff` showing only this ledger. Docs-only,
+  so the ledger is the only changed file and no build, test or lint scope applies beyond the lander's
+  gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
