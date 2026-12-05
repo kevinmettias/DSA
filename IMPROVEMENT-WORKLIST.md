@@ -4604,6 +4604,46 @@ fixed workload.
       different draw. Flagged for the phase-2 audit: a field added to a nested object of a
       hand-written class's prepared state changes that class's fingerprint with no change to the
       logical input. Logs: `F:/build/loop/scratch/w5/M1a-7/pass1/`, `.../pass2/` and `.../aa/`.
+    - **Record — M1a-8 `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` (2026-12-04).**
+      Environment: .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11
+      (10.0.26300.10075). Two A/B passes, phase base `514c86d5`
+      (`F:/build/loop/scratch/phase2-base`) against `92420b3b`, and one A/A of the base, all with
+      `-lock F:/build/bdn-ab.lock`; both sides were built Release with `dotnet build -c Release
+      DSAExperimentation.Benchmarks` (the command `-build` issues) before the runs, so each
+      `bdn-ab run` read `--no-build` output and no build's CPU sat in a measurement. The class is
+      byte-identical at the phase base and HEAD (`git diff 514c86d5 HEAD` over its file is empty).
+      The candidate is `DagFoldMemoized`, P2.5-W2's retarget: at the base it folded over
+      `RestrictedPathChildTopology`, whose `GetChildren` filtered every `node.Edges` entry by the
+      mutable `Dist` and allocated a fresh `List` per call; at HEAD it folds over
+      `RestrictedPathSuccessors`, the value `RestrictedPathGraph.Build` freezes once after the shared
+      Dijkstra run, whose `Successors` reads a stored `ImmutableArray` slot; the frozen relation is
+      built in `[GlobalSetup]`, so its cost is setup's. Its control is the class baseline `NaiveDfs`,
+      whose `CountPathsFrom` body and `RestrictedPathNode` fields are identical at both sides (only
+      comments changed), so the row reads the fold arm's retarget. Rows (before -> after, pass 1 /
+      pass 2, each judged against the A/A; candidate ratio and change, the baseline's own move, the
+      candidate's allocation): StepCount=20 `DagFoldMemoized` 1403.0 -> 924.9 ns, ratio 0.0149 ->
+      0.0098, -34% conclusive (baseline +0%), 3960 -> 2168 B / 1591.0 -> 904.9 ns, 0.0204 -> 0.0119,
+      -41% conclusive (baseline -3%), 3960 -> 2168 B; StepCount=30 2266.0 -> 1331.7 ns, 0.000185 ->
+      0.00014, -25% conclusive (baseline -22% `noisy?`), 4840 -> 2168 B / 1788.0 -> 1622.3 ns,
+      0.000186 -> 0.000174, -6% within error, inconclusive (baseline -3%), 4840 -> 2168 B. The A/A
+      (identical base code on both sides) read the 20 row +4% within error (baseline -7%) and the 30
+      row +15% (baseline -27% `noisy?`), so its widths are 4% and 15%. Verdict: `DagFoldMemoized` is
+      **moved** — at StepCount=20 both passes are conclusive in the same direction and its allocation
+      falls 45% (3960 -> 2168 B, deterministic beside the A/A's flat 3960 -> 3960 B); at StepCount=30
+      no strict gain is established, because pass 2 is within error and pass 1's baseline moved -22%
+      (`noisy?`), which is recorded rather than claimed, so the move rests on the 20 row. The shipped
+      entry point the row measured is
+      `NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold(RestrictedPathGraph)`,
+      which hands `graph.Successors` to `DagFold.Fold`; no call site is rewired. The Workload column
+      reads `StepCount=20; fingerprint ee810c77f26c346d` before and `...6b0d78d54c1c8e08` after in
+      both passes (`StepCount=30`: `fcff1e33d2cbd041` / `ce8c71cec10ed2e8`), while the A/A reproduces
+      the base fingerprint on both of its sides: the difference is the `Successors` field P2.5-W2
+      added to `RestrictedPathGraph`, which `FingerprintWalk` hashes among the prepared graph's
+      declared instance fields although it is derived from the same input, so it records the
+      representation the phase added, not a different draw. Flagged for the phase-2 audit, as M1a-7's
+      `Grid._rankTables` was: a field added to a nested object of a hand-written class's prepared
+      state changes that class's fingerprint with no change to the logical input. Logs:
+      `F:/build/loop/scratch/w5/M1a-8/pass1/`, `.../pass2/` and `.../aa/`.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
