@@ -7229,6 +7229,27 @@ the deferred list rather than another run.
     duplicate that is not adjacent; the two strategies agree on 200 random runs of length 0 to 8 over
     five values; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,223
     of 5,223 and `DSAExperimentation.Learning.Tests` passed its generated-index law.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its landing counts marked
+    as the landing's. `08d07459f` is an ancestor of HEAD and touched only the three constraint
+    files, their test, `ARCHITECTURE.md`, the generated `relationships.tsv` and this ledger; `git
+    diff 08d07459f HEAD` over the four C# files is empty, so P2.54's later cardinality addition
+    (`172fe1e94`) put its MaximumMultiplicity files beside them without changing the all-different
+    contract or either strategy. `IAllDifferent<TElement>` still states one static abstract
+    `Holds(ReadOnlySpan<TElement>)` over `IComparable<TElement>` with equality read from its own
+    comparison (`IAllDifferent.cs:13-20`); `PairwiseAllDifferent` keeps the allocation-free nested
+    pair loop (`PairwiseAllDifferent.cs:13-27`) and `SortedAllDifferent` the copy-sort-neighbours
+    form with one array (`SortedAllDifferent.cs:14-33`). The generated index carries both
+    `implements` rows (`relationships.tsv:3142`, `:3144`), and §13's `Mathematics/Constraints/`
+    row states the rule and its two strategies (`ARCHITECTURE.md:1052`). The proof's facts are
+    `AllDifferentTests`' two tests (`:9-37`): the hand cases ([], [7], [3,1,2], [3,1,3] and the
+    non-adjacent duplicate [1,2,3,1]) and the 200 random runs of length 0 to 8 over five values
+    where both strategies agree. At HEAD the focused tests pass 2 of 2 and the full
+    `DSAExperimentation.Tests` suite 5,432 of 5,432 with a 0-warning build, so the record's 5,223
+    of 5,223 and its Learning run's 205 of 205 are the landing's counts. Proof rerun: starting the
+    inner loop at `first + 2` (skipping adjacent pairs) failed
+    `BothStrategies_AgreeOnRandomRuns` (1 of 2) while the hand cases stayed green, so the
+    agreement law is what holds the sort strategy to the direct one; the file was restored to its
+    original bytes and `git status` and `git diff` are empty.
 
 - **P2.24 The TTL cache, composing the map with the deadline queue — DONE (2026-12-05; the
   owner's architectural-stabilization round; no timed code changes).**
@@ -17830,6 +17851,25 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   paragraph, the Release library and tests builds (0 warnings), the filtered 12-of-12 and full
   5,432-of-5,432 runs, and `git diff` showing only this ledger. Docs-only, so the ledger is the
   only changed file and no build, test or lint scope applies beyond the lander's gate. (w3)
+- 2026-12-05 — P2.23's record holds when re-read against HEAD, with its landing counts marked as the
+  landing's. `08d07459f` is an ancestor of HEAD and touched only the three constraint files, their
+  test, `ARCHITECTURE.md`, the generated `relationships.tsv` and this ledger; `git diff 08d07459f
+  HEAD` over the four C# files is empty, and P2.54's `172fe1e94` only added the MaximumMultiplicity
+  files beside them. The one static-abstract `Holds`, the allocation-free pairwise loop, the
+  copy-sort-neighbours strategy, both `implements` rows, §13's row and the two proof facts are as
+  recorded; the focused tests pass 2 of 2 and the suite 5,432 of 5,432 with a 0-warning build, so
+  only the landing's 5,223 and 205 are annotated. This is the pass's unit because every
+  implementable item is claimed (`measure-phase-2` and `records-p1.5-w2-audit` by claim directories
+  with no owner file, `records-p2.19-audit` by w1, `records-p2.20-audit` by w3,
+  `records-p2.21-audit` by w5 and `records-p2.22-audit` by w2) or deferred by the owner's
+  2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's
+  items), and P2.23 is a phase-2 library item no records claim had covered. It claims
+  `records-p2.23-audit`. Checked: `git merge-base --is-ancestor 08d07459f HEAD`, the landing's
+  `git show --stat`, the empty four-file diff since it, the contract and both strategies, the test,
+  the two generated rows, ARCHITECTURE §13's row, the filtered 2-of-2 and full 5,432-of-5,432 runs,
+  the mutation and its byte-identical restore, and `git diff` showing only this ledger. Docs-only,
+  so the ledger is the only changed file and no build, test or lint scope applies beyond the
+  lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
