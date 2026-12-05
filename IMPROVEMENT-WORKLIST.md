@@ -6987,6 +6987,23 @@ the deferred list rather than another run.
     for FIFO; rewriting an existing key replaces without evicting; a missing lookup answers false and
     evicts nothing; a capacity below 1 throws; `DSAExperimentation` built with 0 warnings and
     `DSAExperimentation.Tests` passed 5,164 of 5,164.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with the policy's composition
+    signature marked as the landing's own follow-up. `409725e6f` is an ancestor of HEAD and six
+    files (the four cache files, ARCHITECTURE and this item), none a LeetCode, benchmark or solution
+    file, and the specialized `LruCache`/`LfuCache` and `ICache` have no commit since it, so they
+    are unchanged. The next commit, `e6768586c` twelve minutes later, took the policy from an
+    injected `IEvictionPolicy` field to the struct type parameter
+    `TPolicy : struct, IEvictionPolicy<TKey>` held in a non-readonly field, so
+    `PolicyCache<TKey,TValue,TPolicy>` and `FifoEvictionPolicy` as a `readonly struct` supersede the
+    Change's two-parameter signature; P2.38 and P2.67 later compose `RandomEvictionPolicy` and
+    `MruEvictionPolicy` through the same contract, which ARCHITECTURE §13.7 and §17.6b now name as
+    three policies (P2.88's lint pass touched only `MruEvictionPolicy`'s note). The five facts still
+    hold: `PolicyCacheTests` passes 5 of 5 at HEAD, the library builds with 0 warnings and
+    `DSAExperimentation.Tests` passes 5,417 of 5,417. Proof reran: removing
+    `FifoEvictionPolicy.OnInsert`'s `_present.Add(key)` failed exactly
+    `Set_BeyondCapacity_EvictsTheEarliestInsertedKey` and `TryGetValue_DoesNotChangeFifoOrder`
+    (2 failed, 3 passed), and the byte-identical restore (`git status` clean) passes 5 of 5. The
+    record's 5,164 of 5,164 is the landing's suite count.
 
 - **P2.18 The deadline family's heap configuration — DONE (2026-12-04; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -10739,6 +10756,36 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   test run, the mutation and its restore, and `git diff` showing only this ledger. Docs-only, so the
   ledger is the only changed file; the build and focused tests rerun the item's proof and scope no
   code change. (w2)
+- 2026-12-05 — P2.17's record holds when re-read against HEAD, with its Change's policy signature
+  marked superseded by the landing's own follow-up and its passing count marked as the landing's.
+  `409725e6f` is an ancestor of HEAD and six files, none a LeetCode, benchmark or solution file;
+  `PolicyCache` owns the hash map and the capacity invariant over `ICache`, `IEvictionPolicy` states
+  `OnAccess`/`OnInsert`/`SelectVictim`, and `FifoEvictionPolicy` ignores accesses and gives up the
+  earliest insertion still present, all as the Change states, and `LruCache`, `LfuCache` and
+  `ICache` have no commit since the landing, so they are unchanged. The refinement is
+  `e6768586c`: the policy became the struct type parameter
+  `TPolicy : struct, IEvictionPolicy<TKey>` in a non-readonly field, so
+  `PolicyCache<TKey,TValue,TPolicy>` and a `readonly struct` `FifoEvictionPolicy` supersede the
+  Change's two-parameter form, and P2.38's and P2.67's `RandomEvictionPolicy` and
+  `MruEvictionPolicy` now compose through the same contract, which ARCHITECTURE §13.7 and §17.6b
+  name as three. The five proof facts hold: `PolicyCacheTests` passes 5 of 5 at HEAD, the library
+  builds with 0 warnings and `DSAExperimentation.Tests` passes 5,417 of 5,417; removing
+  `FifoEvictionPolicy.OnInsert`'s `_present.Add(key)` failed exactly
+  `Set_BeyondCapacity_EvictsTheEarliestInsertedKey` and `TryGetValue_DoesNotChangeFifoOrder`
+  (2 failed, 3 passed), and the byte-identical restore (`git status` clean) passes 5 of 5. The
+  record's 5,164 of 5,164 is the landing's suite count. This is the pass's unit because every
+  implementable item is claimed (`audit-phase-2` by w4, `measure-phase-2` and
+  `records-p1.5-w2-audit` by claim directories with no owner file, `records-p2.14-audit` by w5,
+  `records-p2.16-audit` by w2, `records-p2.79-audit` by w1 and `spec-phase2` by w1) or waits
+  (P2.7-W2b to W2d on the measurement the owner's 2026-12-04 directive defers, P2.8's remaining
+  parts on that directive and the owner queue, P3.3-W2 on P3.4 and phase 4 on phase 3's audit),
+  and P2.17 is a phase-2 library item no records claim had covered. It claims
+  `records-p2.17-audit`. Checked: `git merge-base --is-ancestor 409725e6f HEAD`, the landing's
+  `git show --stat`, `e6768586c`'s diff, the three cache files and `ICache` at HEAD, the later cache
+  commits' files, ARCHITECTURE §13.7 and §17.6b, the Release build (0 warnings), the 5,417-test
+  suite, the five `PolicyCacheTests` before, under and after the mutation, `git status` clean after
+  the restore, and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
+  file and no build or lint scope applies beyond the lander's gate. (w3)
 
 - 2026-12-05 — The phase-3 and phase-4 items that still read as live now carry the owner's deferral
   in their own headings, and P3.4-1's 02:51 attempt is corrected as one that should not have
