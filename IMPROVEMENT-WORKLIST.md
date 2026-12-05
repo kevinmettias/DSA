@@ -1905,7 +1905,23 @@ for this line.**
     `check-duplicate-constant` over the whole tree reports only pre-existing findings outside the
     changed files. The change is docs plus one test file, so this pass ran the touched project's
     build and tests rather than the full gate; the loop's lander gates the whole repository on
-    every landing.
+    every landing. **Re-read 2026-12-04 (records pass):** 140 is the landing's count; the learning
+    project holds 205 of 205 at HEAD (`dotnet test DSAExperimentation.Learning.Tests`). Every
+    stated fact holds: the five slice concepts carry all twelve `ConceptSections` titles with
+    non-empty bodies; `DagFold.md` and `TreeFold.md` keep `## Specialization: Graph fold to DAG
+    fold` and `## Specialization: DAG fold to Tree fold`, each with its eight `###` subsections;
+    the five generated pages render no "not written yet" while `AnswerSearch.md` and
+    `LowerBoundSearch.md` keep all twelve placeholders; and `SliceConceptSectionsTests` still
+    derives the five from `CuratedRelationships` (the `ReducesTo` strategy ends, then the
+    `Refines` closure) and pins them. The proof reran at HEAD: deleting `BinaryTreeFold.md`'s
+    `## Interview derivation` section failed
+    `EverySliceConcept_CarriesAllTwelveAuthoredSections` (1 of 2 in the filtered class), and
+    restoring the file byte-identically (`git status` clean) passed 2 of 2, after which `pages`
+    left `git diff` empty. The phase-1 audit amended the landing prose after `b6aec552` —
+    `798619204` corrected `MonotoneBoundarySearch.md`'s LC 34 bound and `b220a06f4` corrected
+    four fold claims in `GraphFold.md`, `DagFold.md` and `TreeFold.md` — and no claim in this
+    record contradicts the corrected text. No status, done-when, must-not, territory, code or
+    pending-list entry changes.
 
 - **P1.6 Study views — DONE (2026-12-03; `f0336635`, `bf5a2e25`).** The `study` command writes the concept-first paths, the
   blind practice lists with their keys, and the progress summary; three families carry a
@@ -12788,6 +12804,35 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `CatalogVerdictKind` and `0b48baa1`, the four `suppressions.json` entries, the mutation and its
   restore, and the project's 205 of 205. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w4)
+
+- 2026-12-04 — P1.5-W2's record holds when re-read against HEAD, with its test count marked as the
+  landing's. The five slice concepts (`MonotoneBoundarySearch`, `GraphFold`, `DagFold`, `TreeFold`
+  and `BinaryTreeFold`) carry all twelve of `ConceptSections`' titles with non-empty bodies, and
+  `SliceConceptSectionsTests` still derives them from `CuratedRelationships` — every `ReducesTo`
+  relationship with a strategy `From` and a concept `To`, then the `Refines` closure around that
+  set — and pins exactly the five. `DagFold.md` and `TreeFold.md` keep their `## Specialization:
+  Graph fold to DAG fold` and `## Specialization: DAG fold to Tree fold` headings with the eight
+  `###` subsections each, and the pages under `Generated/Concepts/` for the five render no "not
+  written yet" while `AnswerSearch.md` and `LowerBoundSearch.md` keep all twelve placeholders, so
+  regenerating with `pages` leaves `git diff` empty. The count was the one stale fact: 140 was the
+  landing's, and at HEAD the project passes 205 of 205 (`dotnet test
+  DSAExperimentation.Learning.Tests`, 43 s). The landing prose was amended after `b6aec552` by
+  phase 1's two audit passes — `798619204` corrected `MonotoneBoundarySearch.md`'s LC 34 bound and
+  `b220a06f4` corrected the four fold claims (the graph result stack's O(V + E) bound, the
+  regroup-versus-reorder wording, the DAG fold's result stack and reverse topological order, and
+  the arbitrary n-ary tree's result-stack bound) — and none of the record's own claims contradicts
+  the corrected text. The proof reran at HEAD: deleting `BinaryTreeFold.md`'s `## Interview
+  derivation` section failed `EverySliceConcept_CarriesAllTwelveAuthoredSections` (1 failed of 2
+  in the filtered class), and the file restored byte-identically (`git status` clean) passed 2 of
+  2, with `pages` then leaving `git diff` empty. This is the pass's unit because every
+  implementable item is claimed (`measure-phase-3` by w3, and the P1.5-W1, P1.8-W1 and P1.8-W3
+  record audits by other workers) or waits (P2.7-W2a to W2d on the phase-2 measurement, P2.8b on
+  the owner queue, P3.3-W2 and phase 3's audit on P3.4, and phase 4 on phase 3's audit). It claims
+  `records-p1.5-w2`. Checked: the five concept `.md` files, `ConceptSections`, the eight generated
+  pages and their regeneration, `SliceConceptSectionsTests`, the two audit commits and the
+  landing's ancestry, the 205-test HEAD run and the mutation before and after its byte-identical
+  restore. Docs-only, so the ledger is the only committed file and no build, test or lint scope
+  applies beyond the lander's gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
