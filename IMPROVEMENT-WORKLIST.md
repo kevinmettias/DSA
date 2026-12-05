@@ -11865,6 +11865,36 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   list, `git log` over the eight files and both landing commits, and `git diff` showing only this
   ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
   applies beyond the lander's gate. (w1)
+- 2026-12-04 — P2.8e's record holds when re-read against HEAD, and both of its mutation proofs
+  rerun as stated. At HEAD `1a296e0f8` the two promises check `parent[0] == -1`, every entry in
+  `[0, n)`, and then walk each node's parent links to node 0, refusing a cycle
+  (`CountWaysToBuildRoomsInAnAntColonyPromise.cs:21-37,42-77`;
+  `LongestPathWithDifferentAdjacentCharactersPromise.cs:26-47,52-87`), exactly the law the record
+  names, and the length equality P2.8d added is still LC 2246's first guard (`:33-36`). `84dad124`
+  changed only the two promises and their two test classes, and its test diff leaves both
+  `DroppedCaseIndexes` arrays byte-identical, so the kept/dropped sets are unchanged: LC 1916 pins
+  its one dropped catalog index (57, dataset case 56) and LC 2246 pins 37 of its 47 dataset cases
+  (10 kept, the tree-break witness catalog index 7 among the 37 and also past the length equality,
+  `Snapshot/Cases/Dataset/longest-path-with-different-adjacent-characters.json` row 5 at `:30-36`),
+  so no newly kept case reaches a strategy. `git log 84dad124..HEAD` over the four files names no
+  commit, and the two promise classes pass 13 of 13 at HEAD. Both proofs rerun, each mutated file
+  restored byte for byte (`git status` clean, 13 of 13 pass again): restoring the per-index check
+  (`prevRoom[i] >= i` / `parent[i] >= i`) failed the unordered-tree fixture in both questions —
+  exactly 2 of 13, `IsKeptBy_ParentArray_HoldsWhenTheRoomsFormATreeRootedAtZero(prevRoom: [-1, 2,
+  0])` and its LC 2246 twin — and deleting the cycle refusal failed four fixtures (that question's
+  `[-1, 2, 1]` and `[-1, 0, 2]` cases in each class) plus LC 1916's
+  `IsKeptBy_CatalogCases_DropsOnlyTheSelfParentCase` — 5 of 13 — with LC 2246's pinned list still
+  passing, as the record says. The earlier decisions that state the same law (`:9747`, `:11200`)
+  agree; nothing in the record or the item text needed correction. This is the pass's unit because
+  every implementable item is claimed (`measure-phase-3` by w3, `records-p3.1-w2-audit` by w4,
+  `records-p3.3-w1-audit` by w1 and `records-p2.7-w1g-audit`) or waits (P2.7-W2a to W2d on the
+  phase-2 measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 and phase 3's audit
+  on P3.4, and phase 4 on phase 3's audit). It claims `records-p2.8e-audit`. Checked: the two
+  promises and their two test classes, both pinned lists, `git show 84dad124 --stat` and its test
+  diff, `git log 84dad124..HEAD` over the four files, the LC 2246 snapshot rows, the 13-test runs
+  before, during and after each mutation, the two byte-identical restores, and `git diff` showing
+  only this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint
+  scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
