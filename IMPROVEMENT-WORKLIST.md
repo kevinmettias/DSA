@@ -1355,6 +1355,25 @@ Rules for every item:
     - change any benchmark's workload.
   - Proof: an A/A directory whose recorded change is shrunk below a row's change must flip that row
     from inconclusive to conclusive.
+    **Re-read 2026-12-04 (records pass):** the record holds against the tool as it stands, with one
+    wording correction. `bdn-ab report`'s `-aa <dir>` flag exists (`report.go:77`), and `aaRun.judge`
+    returns `inconclusive` when `|change| <= limit` (`:205-211`), appends `class-wide A/A` where only
+    the class's widest change measured the arm (`:196-198`), and returns `unjudged` where the class
+    did not (`:200`). `printEnvironment` prints runtime, SDK, OS and CPU once from the first before
+    log that carries BenchmarkDotNet's header (`:406-426`), and a `Scope` column is passed through
+    and kept out of the parameters (`:108-110`, `:213-221`, `:291-304`, `:560-571`). The tests the
+    done-when names are present: `TestReportJudgesRowsAgainstTheAARun` covers inconclusive,
+    conclusive, class-wide and unjudged (`report_test.go:287-306`), `TestReportPrintsTheEnvironmentOnce`
+    (`:309-323`), `TestReportPassesTheScopeColumnThrough` (`:336-360`), and the flip proof
+    `TestReportFlipProof` shrinks an A/A from +10% to +0.5% and reads the +5% row as conclusive
+    (`:364-381`). The phase-0 A/A the done-when cites is recorded at `169dec3cd`: five
+    arm-and-parameter rows, all `inconclusive`, none class-wide and none unjudged. The correction:
+    the exe is not "committed beside its source" - the tool has no repository (`.git` is absent) - so
+    the evidence is that `bdn-ab.exe` (11:19:45) is newer than its last-edited source (`main.go`
+    11:19:41), as the README's "nothing here catches a stale binary" asks, and the landing
+    `d4a75e92e`, an ancestor of HEAD, is the only record. `go vet` and `go test` are the landing's: a
+    `go` invocation outside the repository is refused in this session, as the phase-0 audit found,
+    so they were not re-run. No status, done-when, must-not, code, test or territory changes.
 
 - **P0.6-W2 The Workload column: the specification — DONE (2026-12-03, landed as `a5654718b`).**
   - Change: what builds the workload, in a `Workload` column in the Benchmarks project. A generated
@@ -14134,6 +14153,30 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   mutations with their nine failures and byte-identical restores, and `git diff` showing only this
   ledger. Docs-only, so the ledger is the only committed file and no build, test or lint scope
   applies beyond the lander's gate. (w1)
+- 2026-12-04 — P0.6-W1's record holds when re-read against `~/.claude/tools/bdn-ab` as it stands,
+  with one wording correction. The report has the `-aa` flag and the four verdicts - `inconclusive` when the
+  row's change is within the A/A's own, `class-wide A/A` for an arm only the class's widest change
+  measured, `unjudged` for a class the A/A did not measure - prints the environment block once, and
+  passes a `Scope` column through without reading it as a parameter; the done-when's tests are
+  `TestReportJudgesRowsAgainstTheAARun`, `TestReportPrintsTheEnvironmentOnce`,
+  `TestReportPassesTheScopeColumnThrough` and the `TestReportFlipProof` flip, and the phase-0
+  measurement at `169dec3cd` records the five all-`inconclusive` rows the done-when cites. The
+  correction: "the rebuilt `bdn-ab.exe` is committed beside its source" cannot hold, because the tool
+  is not a repository (`.git` is absent); what holds is the exe's presence and its mtime being newer
+  than its sources' (11:19:45 against `main.go`'s 11:19:41), which is what the README's
+  stale-binary note asks for, and `d4a75e92e`, an ancestor of HEAD, is the landing's only record.
+  `go vet` and `go test` are the landing's and were not re-run: a `go` invocation outside the
+  repository is refused in this session, as the phase-0 audit also found. This is the pass's unit
+  because every implementable item is claimed (`measure-phase-2` by w4, `measure-phase-3` by w3,
+  `records-p0.1-w4b-audit` by w2 and `records-p1.5-w2-audit` by a claim directory with no owner
+  file) or waits (P2.7-W2b to W2d on the phase-2 measurement's remaining sub-passes, P2.8b on the
+  owner queue, P3.3-W2 on P3.4, phase 3's audit on the phase-2 audit and phase 4 on phase 3's), and
+  P0.6-W1's record was the phase-0 item record no records claim had covered. It claims
+  `records-p0.6-w1-audit`. Checked: `report.go`, `report_test.go`, the README and the exe and
+  sources' timestamps, the phase-0 measurement section, `git log -1 d4a75e92e` and
+  `git merge-base --is-ancestor d4a75e92e HEAD`, and `git diff` showing only this ledger. Docs-only,
+  so the ledger is the only changed file and no build, test or lint scope applies beyond the
+  lander's gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
