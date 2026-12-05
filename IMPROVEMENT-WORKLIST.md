@@ -8043,7 +8043,7 @@ the deferred list rather than another run.
     entry changes. (w4)
 
 - **P2.40 The permutation canonical form under relabelling — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes).**
+  architectural-stabilization round; no timed code changes; landed as `71827f106`).**
   - Why: the review's Domain passage names canonical forms beside equivalence and parity. P2.32
     states the conjugation relation; a consumer that wants to key or compare by shape still had to
     enumerate conjugates or re-derive the cycle type itself.
@@ -8060,11 +8060,45 @@ the deferred list rather than another run.
     permutation type changes; no LeetCode, benchmark or solution file change.
   - Must not: change `Permutation`, its cycles or its equivalence types, or return a representative
     outside the input's conjugacy class.
-  - Proof: conjugates share the representative; different classes differ; the representative is
-    conjugate-equivalent to its input on 100 random permutations; both strategies agree on 100 more;
-    the form is idempotent; the identity is its own representative; `DSAExperimentation` built with
+  - Proof: the relabelling strategy's conjugates share the representative and its representative is
+    conjugate-equivalent to its input on 100 random permutations; different classes differ under the
+    cycle-type strategy; both strategies agree on 100 more; the relabelling strategy's form is
+    idempotent; the identity is its own representative under both; `DSAExperimentation` built with
     0 warnings, `DSAExperimentation.Tests` passed 5,300 of 5,300 and
-    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+    `DSAExperimentation.Learning.Tests` passed 205 of 205 (the landing's counts; at HEAD the suites
+    pass 5,433 and 224).
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its Proof's strategy
+    attribution made literal and its two passing counts marked as the landing's. `71827f106` is an
+    ancestor of HEAD and touched only the three `Domain/Mathematics/Symmetry/` sources, their test,
+    the generated index, `ARCHITECTURE.md` and this item; no commit since touches
+    `DSAExperimentation/Domain/Mathematics/Symmetry/` or `Groups/`, and P2.40's test file has no later
+    commit (P2.32's pass and the phase-2 audit changed only the equivalence and rotation tests in
+    that test folder), so the sources and the test are byte-identical at HEAD. What holds:
+    `IPermutationCanonicalForm.Canonical` states the representative, conjugate-equivalent to the
+    input and equal for every conjugate (`IPermutationCanonicalForm.cs:15-21`);
+    `CycleRelabellingCanonicalForm` orders the cycles by length and then by their smallest point -
+    the first point `PermutationCycles.Of` yields for each cycle
+    (`Groups/PermutationCycles.cs:89-111`) -
+    and writes a ring block per cycle (`CycleRelabellingCanonicalForm.cs:15-36`);
+    `CycleTypeCanonicalForm` sorts the bare lengths and writes the same blocks
+    (`CycleTypeCanonicalForm.cs:15-34`); the generated index carries both `implements` rows
+    (`Learning/Generated/relationships.tsv:3207`, `:3208`); and §13.3's Symmetry row names both
+    strategies and the shared representative (`ARCHITECTURE.md:1053`). The tests assert the shared
+    representative (10-19), the conjugacy over 100 random permutations (32-47), the agreement over
+    100 more (49-64) and the idempotence (66-75) on the relabelling strategy, the class separation
+    on the cycle-type strategy (21-30), and the identity's self-representation under both (77-84),
+    so the Proof now names that division. Observation: the relabelling strategy never writes the
+    input's actual points - each block is the ring on its new labels - so its output is a function of
+    the sorted cycle lengths alone, as the cycle-type strategy's is; the agreement holds by
+    construction and `ThenBy(cycle => cycle[0])` does not affect the result. No done-when, must-not
+    or pending-list entry changes and no item is opened. The must-not holds: no permutation type
+    changes, and every representative is conjugate-equivalent to its input (the relabelling one by
+    the test, the cycle-type one through the agreement). Proof rerun: the six focused facts pass 6 of
+    6; flipping the cycle-type sort to `OrderByDescending` failed exactly
+    `BothStrategies_AgreeOnRandomPermutations` (1 failed, 5 passed); the reverse Edit left
+    `git status` and `git diff` empty and the file's SHA-256 back at `9e73655a...`; the library
+    builds with 0 warnings and the suites pass 5,433 of 5,433 and 224 of 224 at HEAD, so 5,300 and
+    205 are the landing's counts.
 
 - **P2.41 Generalize the rotations over the binary-link contract — DONE (2026-12-05; the
   owner's architectural-stabilization round; no timed code changes).**
@@ -11311,6 +11345,40 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-05 — P2.40's canonical-form record holds when re-read against HEAD, with its Proof's
+  strategy attribution made literal and its two passing counts marked as the landing's. `71827f106`
+  is an ancestor of HEAD and touched only the three `Domain/Mathematics/Symmetry/` sources, their
+  test, the generated index's two `implements` rows (3207, 3208), §13.3's Symmetry row (1053) and this
+  item - no LeetCode, benchmark or solution file. No commit since touches the Symmetry or Groups
+  source folders, and P2.40's test has no later commit (P2.32's records pass and the phase-2 audit
+  changed only `PermutationEquivalenceTests` and `RotationCanonicalFormTests` in that test folder), so
+  the three sources and the test are byte-identical at HEAD. At HEAD the interface states the
+  representative and its two laws; the relabelling strategy orders the cycles by length then by their
+  smallest point (the first point `PermutationCycles.Of` yields) and writes a ring block per cycle;
+  the cycle-type strategy sorts the bare lengths and writes the same blocks. The tests put the shared
+  representative, conjugacy (100 random permutations) and idempotence on the relabelling strategy,
+  class separation on the cycle-type strategy, their agreement on 100 more, and the identity's
+  self-representation on both, which the Proof now states. The must-not holds: no permutation type
+  changes, and every representative is conjugate-equivalent (the relabelling one asserted, the
+  cycle-type one through the agreement). Observation recorded, no item opened: the relabelling
+  strategy never writes the input's actual points, so its output depends only on the sorted cycle
+  lengths exactly as the cycle-type strategy's does - the agreement holds by construction and
+  `ThenBy(cycle => cycle[0])` is inert for the result. Proof rerun: the six focused facts pass;
+  flipping the cycle-type sort to `OrderByDescending` failed exactly
+  `BothStrategies_AgreeOnRandomPermutations` (1 failed, 5 passed); the reverse Edit left `git status`
+  and `git diff` empty and the SHA-256 identical; the library builds with 0 warnings and the suites
+  pass 5,433 of 5,433 and 224 of 224 at HEAD, so 5,300 and 205 are the landing's counts. This is the
+  pass's unit because every implementable item is claimed (`measure-phase-2`,
+  `records-p1.5-w2-audit` and `records-p2.36-audit` to `records-p2.39-audit` by other workers) or
+  waits (P2.7-W2b to W2d, P2.8b, P3.3-W2, P3.4 and phase 4 on the owner's 2026-12-04 directive), and
+  P2.40 is a phase-2 item no records claim had covered. It claims `records-p2.40-audit`. Checked:
+  `git merge-base --is-ancestor 71827f106 HEAD`, the landing's name list, the history over the
+  Symmetry and Groups folders and the test file since, the three sources, the test, `PermutationCycles.Of`,
+  the generated rows, §13.3's row, the Release build, the focused facts before, under and after the
+  mutation, the 5,433- and 224-test suites, and `git status`/`git diff` empty after the restore.
+  Docs-only, so the ledger is the only changed file and no build or lint scope applies beyond the
+  lander's gate. (w1)
 
 - 2026-12-05 — P2.35's permutation-parity record holds when re-read against HEAD, with its proof's
   known-case half corrected and its two passing counts marked as the landing's. `696bdfb8a` is an
