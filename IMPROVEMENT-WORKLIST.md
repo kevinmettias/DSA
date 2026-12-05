@@ -7728,6 +7728,30 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,349 of 5,349 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.53 The token-bucket rate limiter — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's expiration family names rate limiters; P2.25 built the sliding window, whose
+    per-moment ring forgets an event exactly one window later. The token bucket is the configuration
+    with the opposite memory - a burst admitted at once and an average rate held - so the family has
+    two rules the same script tells apart.
+  - Change:
+    - `TokenBucketLimiter(burst, unitsPerToken)` spends a token per event and refills whole tokens
+      with elapsed time, capped at the burst, carrying the fractional remainder so a caller polling
+      faster than a refill still earns one on schedule. Time is passed in and must not run backwards.
+  - Territory: `Mechanisms/RateLimiter/`; `DSAExperimentation.Tests/Mechanisms/RateLimiter/`; the
+    generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's RateLimiter row; this
+    item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the bucket's laws,
+    and `DSAExperimentation.Learning.Tests` passes against the regenerated index;
+    `SlidingWindowLimiter` is unchanged; no LeetCode, benchmark or solution file change.
+  - Must not: change `SlidingWindowLimiter`, read a clock inside the bucket, lose the fractional
+    progress, or exceed the burst.
+  - Proof: a burst of two is admitted at once, a third event at two units is refused and one at three
+    admitted; a large jump refills only to the burst; polling faster than a refill still earns the
+    token on schedule; backward time throws; a non-positive configuration throws;
+    `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,354 of 5,354 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
