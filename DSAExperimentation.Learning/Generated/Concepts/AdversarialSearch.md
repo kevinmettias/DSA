@@ -148,7 +148,8 @@ the struct parameters that compile each game, evaluation and ordering into its o
 
 ## Implementations
 
-- none recorded for this concept
+- `DSAExperimentation.Algorithms.GameSearch.AlphaBeta` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/AlphaBeta.cs)
+- `DSAExperimentation.Algorithms.GameSearch.Negamax` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/Negamax.cs)
 
 ## Experiments
 

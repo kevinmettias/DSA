@@ -154,7 +154,9 @@ machinery that specializes the loop to the topology.
 
 ## Implementations
 
-- none recorded for this concept
+- `DSAExperimentation.Algorithms.Traversal.BreadthFirst.BreadthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Traversal/BreadthFirst/BreadthFirstTraversal.cs)
+- `DSAExperimentation.Algorithms.Traversal.DepthFirst.DepthFirstSearch` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Traversal/DepthFirst/DepthFirstSearch.cs)
+- `DSAExperimentation.Algorithms.Traversal.DepthFirst.DepthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Traversal/DepthFirst/DepthFirstTraversal.cs)
 
 ## Experiments
 

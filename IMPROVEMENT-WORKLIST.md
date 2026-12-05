@@ -8073,6 +8073,39 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     errors, `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests`
     passed 207 of 207.
 
+- **P2.64 The implementations a concept page names — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the directive keeps the concept index's library-focused work eligible (ARCHITECTURE §21.4,
+    §21.7). The concept page's implementations section was derived only from specialization records
+    and enrolled-strategy reach, so every concept curated this round without a record showed "none
+    recorded" - the page could not say which library types realize the concept, though the curation
+    knows them.
+  - Change:
+    - `Relationship.Implements` states a library type realizing a concept, with the type's own file
+      as its source; a curated row is declared evidence and the type and concept are compile-time
+      checked. The page builder unions the curated types with the record-named ones into an
+      `ImplementationView` - the derived reach count for a record's entry, the curated source for a
+      curated one, the curated source winning when both name a type - and the renderer writes either
+      line. One new relationships file curates the fourteen record-less concepts: the traversal and
+      shortest-path engines, the monotone deque and window, the partition, both component engines,
+      the backtracking and exact-cover engines, the trie and three text indexes, the two memoizers,
+      and the game-search engines.
+  - Territory: `DSAExperimentation.Learning/Model/Relationship.cs`, `Pages/` (the new
+    `ImplementationView`, the builder, the page model and the renderer), the new
+    `Relationships/LibraryImplementations.cs`; `DSAExperimentation.Learning.Tests/` (the relationship,
+    builder and renderer fixtures); the regenerated `Learning/Generated/Concepts/` pages; this item.
+  - Done when: the learning tests pass with the factory, the builder's union and the renderer's two
+    lines, and the generated pages show real implementations where they showed none; the library, its
+    tests and the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, name a type the concept's record already
+    names, or keep an implementation list outside the curated relationships.
+  - Proof: three fixture tests assert the factory's ends and kind, the builder's curated entry with
+    its source and absent reach count, and the renderer's curated line; the fourteen concepts' pages
+    replace "none recorded for this concept" with their curated types; `relationships.tsv` is
+    byte-identical when regenerated; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests` passed
+    210 of 210.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

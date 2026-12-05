@@ -92,6 +92,10 @@ public sealed partial class ConceptPageRendererTests
     public void AnImplementation_NamesTheStrategiesTheIndexReachesItFrom() =>
         AssertRendered("`Example.Type` — reached by 5 enrolled strategies (derived)");
 
+    [Fact]
+    public void ACuratedImplementation_NamesItsRelationshipSource() =>
+        AssertRendered("`Curated.Type` — named by the curated implementation relationship (curated source)");
+
     private static void AssertRendered(string fragment) =>
         Assert.Contains(fragment, Rendered.Value, StringComparison.Ordinal);
 
@@ -118,7 +122,11 @@ public sealed partial class ConceptPageRendererTests
                     Heading(),
                     ConceptSections.BodyUnder(SpecializedProbeDocument(), Heading())),
             ],
-            Implementations = [("Example.Type", 5)],
+            Implementations =
+            [
+                new ImplementationView("Example.Type", 5, null),
+                new ImplementationView("Curated.Type", null, "curated source"),
+            ],
             Experiments =
             [
                 ("Arm.Measured", "Base.Measured", new DateOnly(2026, 1, 2)),

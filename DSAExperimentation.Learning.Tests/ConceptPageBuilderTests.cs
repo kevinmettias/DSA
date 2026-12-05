@@ -39,6 +39,24 @@ public sealed partial class ConceptPageBuilderTests
     [Fact]
     public void Build_CarriesTheProblemsGroupedByVariation() => Assert.Equal(4, Page.Value.Applications.Count);
 
+    [Fact]
+    public void Build_AddsTheLibraryTypesTheCurationNames()
+    {
+        var page = ConceptPageBuilder.Build(
+            typeof(FrontierExploration),
+            Path.Combine(TestRepository.FolderOf("DSAExperimentation.Learning"), "Concepts"),
+            [],
+            BaselineMeasurements.Read(GeneratedIndex.BaselinePathIn(TestRepository.Root())));
+
+        var entry = Assert.Single(
+            page.Implementations,
+            implementation => implementation.Identity
+                == "DSAExperimentation.Algorithms.Traversal.BreadthFirst.BreadthFirstTraversal");
+
+        Assert.NotNull(entry.CuratedSource);
+        Assert.Null(entry.ReachingStrategies);
+    }
+
     private static ConceptPage BuildMonotonePage() =>
         ConceptPageBuilder.Build(
             typeof(MonotoneBoundarySearch),

@@ -155,7 +155,7 @@ that specializes the loop to the topology and inlines the weight operations.
 
 ## Implementations
 
-- none recorded for this concept
+- `DSAExperimentation.Algorithms.ShortestPaths.ShortestPath` — named by the curated implementation relationship (DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs)
 
 ## Experiments
 

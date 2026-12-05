@@ -128,7 +128,7 @@ the memoized mex and the struct parameter that compiles each game into its own s
 
 ## Implementations
 
-- none recorded for this concept
+- `DSAExperimentation.Algorithms.GameSearch.SpragueGrundy` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/SpragueGrundy.cs)
 
 ## Experiments
 

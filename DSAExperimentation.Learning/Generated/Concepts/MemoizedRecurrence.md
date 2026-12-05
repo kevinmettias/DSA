@@ -145,7 +145,8 @@ only the run type that hands the memo to the recurrence and the dense cache's ar
 
 ## Implementations
 
-- none recorded for this concept
+- `DSAExperimentation.Algorithms.DynamicProgramming.DenseMemoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/DenseMemoizer.cs)
+- `DSAExperimentation.Algorithms.DynamicProgramming.Memoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs)
 
 ## Experiments
 

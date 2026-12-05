@@ -86,6 +86,19 @@ internal readonly record struct Relationship
     internal static Relationship Composes(Type whole, Type part, string source) =>
         ConceptPair(whole, RelationshipKind.Composes, part, source);
 
+    // A curated implementation: a library type realizes a concept. It is the one relationship a
+    // concept page's implementations section can show for a concept no specialization record names,
+    // and its evidence is declared - the type and the concept are both checked at compile time, the
+    // claim that the type realizes the concept is the curation's. The source is the type's own file.
+    internal static Relationship Implements(Type libraryType, Type concept, string source) =>
+        new(
+            new RelationshipStatement(
+                RelationshipEnd.LibraryType(libraryType),
+                RelationshipKind.Implements,
+                RelationshipEnd.Concept(concept)),
+            EvidenceClass.Declared,
+            source);
+
     private static Relationship ConceptPair(Type from, RelationshipKind kind, Type to, string source) =>
         new(
             new RelationshipStatement(

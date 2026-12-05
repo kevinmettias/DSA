@@ -17,7 +17,7 @@ internal sealed record ConceptPage
 
     public required IReadOnlyList<SpecializationView> Specializations { get; init; }
 
-    public required IReadOnlyList<(string Identity, int ReachingStrategies)> Implementations { get; init; }
+    public required IReadOnlyList<ImplementationView> Implementations { get; init; }
 
     public required IReadOnlyList<(string Arm, string Baseline, DateOnly? Measured)> Experiments { get; init; }
 

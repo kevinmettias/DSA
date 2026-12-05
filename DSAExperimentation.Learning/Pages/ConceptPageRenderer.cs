@@ -102,7 +102,7 @@ internal static class ConceptPageRenderer
     private static string IdentitiesOf(IReadOnlyList<RelationshipEnd> ends) =>
         ends.Count == 0 ? "none stated" : string.Join(", ", ends.Select(end => $"`{end.Identity}`"));
 
-    private static void AppendImplementations(StringBuilder text, IReadOnlyList<(string Identity, int ReachingStrategies)> implementations)
+    private static void AppendImplementations(StringBuilder text, IReadOnlyList<ImplementationView> implementations)
     {
         text.Append("## Implementations").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
@@ -112,10 +112,15 @@ internal static class ConceptPageRenderer
             return;
         }
 
-        foreach (var (identity, reachingStrategies) in implementations)
+        foreach (var implementation in implementations)
         {
-            text.Append("- `").Append(identity).Append("` — reached by ").Append(reachingStrategies)
-                .Append(" enrolled strategies (derived)").Append(LearningConstants.LineFeed);
+            text.Append("- `").Append(implementation.Identity).Append("` — ");
+
+            text.Append(implementation.CuratedSource is { } source
+                ? $"named by the curated implementation relationship ({source})"
+                : $"reached by {implementation.ReachingStrategies} enrolled strategies (derived)");
+
+            text.Append(LearningConstants.LineFeed);
         }
 
         text.Append(LearningConstants.LineFeed);

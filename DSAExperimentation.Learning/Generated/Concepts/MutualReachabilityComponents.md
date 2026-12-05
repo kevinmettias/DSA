@@ -141,7 +141,7 @@ type-parameter machinery that lets the same body serve any topology and vertex k
 
 ## Implementations
 
-- none recorded for this concept
+- `DSAExperimentation.Algorithms.Connectivity.StronglyConnectedComponents` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Connectivity/StronglyConnectedComponents.cs)
 
 ## Experiments
 

@@ -142,7 +142,7 @@ class constraint that turns the aliasing law into a compile-time one.
 
 ## Implementations
 
-- none recorded for this concept
+- `DSAExperimentation.Algorithms.Backtracking.Backtrack` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Backtracking/Backtrack.cs)
 
 ## Experiments
 

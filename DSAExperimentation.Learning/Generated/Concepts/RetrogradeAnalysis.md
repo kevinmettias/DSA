@@ -131,7 +131,7 @@ interviewer is asking for.
 
 ## Implementations
 
-- none recorded for this concept
+- `DSAExperimentation.Algorithms.GameSearch.RetrogradeAnalysis` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs)
 
 ## Experiments
 

@@ -141,7 +141,7 @@ the type-parameter machinery that compiles a problem's rows into its own search.
 
 ## Implementations
 
-- none recorded for this concept
+- `DSAExperimentation.Algorithms.ExactCover.AlgorithmX` — named by the curated implementation relationship (DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs)
 
 ## Experiments
 

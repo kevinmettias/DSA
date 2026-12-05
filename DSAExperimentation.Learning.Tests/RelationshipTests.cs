@@ -146,6 +146,18 @@ public sealed partial class RelationshipTests
     }
 
     [Fact]
+    public void Implements_ALibraryTypeAndAConcept_StatesTheTypeAsFrom()
+    {
+        var relationship = Relationship.Implements(typeof(Reduce), typeof(TreeFold), Source);
+
+        Assert.Equal(typeof(Reduce), relationship.From.Type);
+        Assert.Equal(RelationshipEndKind.LibraryType, relationship.From.Kind);
+        Assert.Equal(typeof(TreeFold), relationship.To.Type);
+        Assert.Equal(RelationshipEndKind.Concept, relationship.To.Kind);
+        Assert.Equal(RelationshipKind.Implements, relationship.Kind);
+    }
+
+    [Fact]
     public void RelationshipKinds_AreExactlySectionsTwelve() =>
         Assert.Equal(
             [

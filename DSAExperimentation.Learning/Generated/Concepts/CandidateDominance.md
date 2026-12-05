@@ -146,7 +146,8 @@ machinery that inlines the comparison; a minimal solution keeps the same deque.
 
 ## Implementations
 
-- none recorded for this concept
+- `DSAExperimentation.DataStructures.MonotonicDeque.MinMaxWindow`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/MonotonicDeque/MinMaxWindow.cs)
+- `DSAExperimentation.DataStructures.MonotonicDeque.MonotonicDeque`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/MonotonicDeque/MonotonicDeque.cs)
 
 ## Experiments
 

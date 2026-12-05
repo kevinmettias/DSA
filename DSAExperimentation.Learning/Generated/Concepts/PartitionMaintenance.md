@@ -141,7 +141,8 @@ array access a compiler can specialize; a minimal solution keeps the same forest
 
 ## Implementations
 
-- none recorded for this concept
+- `DSAExperimentation.DataStructures.DisjointSet.DisjointSet` — named by the curated implementation relationship (DSAExperimentation/DataStructures/DisjointSet/DisjointSet.cs)
+- `DSAExperimentation.DataStructures.KeyedDisjointSet.KeyedDisjointSet`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/KeyedDisjointSet/KeyedDisjointSet.cs)
 
 ## Experiments
 

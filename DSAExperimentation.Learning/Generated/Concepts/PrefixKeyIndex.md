@@ -139,7 +139,8 @@ library adds only the injected store and key types that compile each configurati
 
 ## Implementations
 
-- none recorded for this concept
+- `DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PrefixSet`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/PrefixSet.cs)
+- `DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.Trie`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/Trie.cs)
 
 ## Experiments
 

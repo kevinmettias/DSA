@@ -6,9 +6,10 @@ namespace DSAExperimentation.Learning.Pages;
 // Gathers everything a concept page states from the code and the derived index (ARCHITECTURE 21.4):
 // the authored prose from the concept's Markdown, the related concepts the curated relationships
 // state, the specialization records declared on or at the concept, the implementations those records
-// name (with how many enrolled strategies the index shows reaching each), the experiments the
-// records' evidence classes declare (with the date the baseline table holds, or none), and the
-// problems that apply the concept grouped by the variation they take. Nothing is listed by hand.
+// name and the library types the curation names for the concept (with how many enrolled strategies
+// the index shows reaching each), the experiments the records' evidence classes declare (with the
+// date the baseline table holds, or none), and the problems that apply the concept grouped by the
+// variation they take. Nothing is listed by hand.
 internal static class ConceptPageBuilder
 {
     internal static ConceptPage Build(
@@ -67,7 +68,7 @@ internal static class ConceptPageBuilder
 
     private static string TitleOf(Type conceptType) => ConceptSet.InstanceOf(conceptType).Title;
 
-    private static IReadOnlyList<(string Identity, int ReachingStrategies)> ImplementationsOf(
+    private static IReadOnlyList<ImplementationView> ImplementationsOf(
         Type conceptType,
         IReadOnlyList<SpecializationView> specializations,
         IReadOnlyList<IndexRow> index)
@@ -86,10 +87,27 @@ internal static class ConceptPageBuilder
             }
         }
 
+        // The curation's implementations, by identity, so a type a record already names keeps that
+        // record's entry and the curated source only strengthens the same line.
+        var curated = CuratedRelationships.All
+            .Where(relationship => relationship.Kind == RelationshipKind.Implements
+                && relationship.From.Kind == RelationshipEndKind.LibraryType
+                && relationship.To.Type == conceptType)
+            .GroupBy(relationship => relationship.From.Identity, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First().Source, StringComparer.Ordinal);
+
+        foreach (var identity in curated.Keys)
+        {
+            identities.Add(identity);
+        }
+
         return
         [
-            .. identities.Select(identity => (Identity: identity, ReachingStrategies: index.Count(
-                row => row.Kind == RelationshipKind.Uses && row.To == identity))),
+            .. identities.Select(identity => new ImplementationView(
+                identity,
+                curated.ContainsKey(identity) ? null : index.Count(
+                    row => row.Kind == RelationshipKind.Uses && row.To == identity),
+                curated.GetValueOrDefault(identity))),
         ];
     }
 

@@ -133,7 +133,7 @@ lets the same body serve any topology and vertex kind.
 
 ## Implementations
 
-- none recorded for this concept
+- `DSAExperimentation.Algorithms.Connectivity.ConnectedComponents` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Connectivity/ConnectedComponents.cs)
 
 ## Experiments
 

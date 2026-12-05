@@ -145,7 +145,9 @@ batch constructions and the interfaces each configuration states.
 
 ## Implementations
 
-- none recorded for this concept
+- `DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.SuffixTree` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/SuffixTree.cs)
+- `DSAExperimentation.DataStructures.SuffixArray.SuffixArrayIndex` — named by the curated implementation relationship (DSAExperimentation/DataStructures/SuffixArray/SuffixArrayIndex.cs)
+- `DSAExperimentation.DataStructures.SuffixAutomaton.SuffixAutomaton` — named by the curated implementation relationship (DSAExperimentation/DataStructures/SuffixAutomaton/SuffixAutomaton.cs)
 
 ## Experiments
 
