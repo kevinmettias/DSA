@@ -13464,7 +13464,9 @@ DSAExperimentation.LeetCode.Solutions.ZumaGame.ZumaGameSolution.FindMinStepByQue
 DSAExperimentation.LeetCode.Solutions.ZumaGame.ZumaGameSolution.FindMinStepByQueueBfsDedup	uses	DSAExperimentation.Domain.Games.Zuma.ClassicZuma	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.ZumaGame.ZumaGameSolution.FindMinStepByQueueBfsDedup	uses	DSAExperimentation.Domain.Games.Zuma.IZumaRule	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.ZumaGame.ZumaGameSolution.FindMinStepByQueueBfsDedup	uses	DSAExperimentation.Domain.Games.Zuma.ZumaRow`1	Derived	IL reach through the solution tier
+DSAExperimentation.Mechanisms.Allocation.BestFitContiguousAllocator	implements	DSAExperimentation.Mechanisms.Allocation.IContiguousAllocator	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Allocation.BoundedAllocator	implements	DSAExperimentation.Mechanisms.Allocation.IAllocator`1	Declared	declaration: implemented interface
+DSAExperimentation.Mechanisms.Allocation.FirstFitContiguousAllocator	implements	DSAExperimentation.Mechanisms.Allocation.IContiguousAllocator	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Cache.FifoEvictionPolicy`1	implements	DSAExperimentation.Mechanisms.Cache.IEvictionPolicy`1	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Cache.LfuCache.LfuCache`2	implements	DSAExperimentation.Mechanisms.Cache.ICache`2	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Cache.LruCache.LruCache`2	implements	DSAExperimentation.Mechanisms.Cache.ICache`2	Declared	declaration: implemented interface

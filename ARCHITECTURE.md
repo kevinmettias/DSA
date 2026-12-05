@@ -1001,7 +1001,7 @@ specifically:
 | `RateLimiter/` | `SlidingWindowLimiter` — at most a fixed number of admissions in any window of a fixed length, counted at the caller's moment: a ring of one slot per moment, O(window) per decision and no allocation (the architecture review of 2026-12-04, its Mechanisms family) |
 | `Leases/` | `LeaseSet` — one holder per key for a fixed lease length, renewable while held and releasable early, composed over the TTL cache (the architecture review of 2026-12-04, its Mechanisms family) |
 | `SmallestFreeAllocator/` | `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set; implements `Allocation/IAllocator` for a growable universe |
-| `Allocation/` | `IAllocator`, `BoundedAllocator` — the allocation family's relation and its bounded-universe configuration: the smallest free identity of a fixed pool, refusing once every identity is held (the architecture review of 2026-12-04) |
+| `Allocation/` | `IAllocator`, `BoundedAllocator`, `IContiguousAllocator`, `FirstFitContiguousAllocator`, `BestFitContiguousAllocator` — the allocation family's relations: the smallest free identity of a fixed pool, refusing once every identity is held; and runs of consecutive identities with exact release and neighbour coalescing, the two selection strategies taking different runs for one call sequence (the architecture review of 2026-12-04) |
 
 **`Domain/`** is organized by subject, and holds what problems say about their world (§17.6):
 

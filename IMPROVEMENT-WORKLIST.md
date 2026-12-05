@@ -7161,6 +7161,32 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,265 of 5,265 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.34 The contiguous-allocation contract — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's allocation family calls contiguous allocation "a stronger contract" than the
+    identity allocators: a request names a length, the identities handed out are consecutive, and a
+    release names the whole run back. Nothing in the library allocated a run.
+  - Change:
+    - `IContiguousAllocator` states capacity, free count, run allocation and exact run release, with
+      release merging a freed run with free neighbours.
+    - `FirstFitContiguousAllocator` and `BestFitContiguousAllocator` implement it over one shared
+      free-run bookkeeping; the selection rule is the strategy axis and the two differ observably -
+      first-fit takes the earliest sufficient run, best-fit the smallest.
+  - Territory: `Mechanisms/Allocation/`; `DSAExperimentation.Tests/Mechanisms/Allocation/`; the
+    generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's Allocation row; this
+    item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the allocator's laws,
+    and `DSAExperimentation.Learning.Tests` passes against the regenerated index; the identity
+    allocators are unchanged; no LeetCode, benchmark or solution file change.
+  - Must not: change `IAllocator` or its witnesses, drop or overlap a free run, accept a release of
+    a run never handed out or at another length, or claim a cost the strategy does not pay.
+  - Proof: consecutive runs are handed out from the front and exhaustion refuses; a released run
+    merges with its neighbours and is allocatable again as the whole; an unknown start, a wrong
+    length and a double release answer false; first-fit returns 0 and best-fit returns 3 on one
+    prepared state; a non-positive capacity or length throws; `DSAExperimentation` built with 0
+    warnings, `DSAExperimentation.Tests` passed 5,271 of 5,271 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
