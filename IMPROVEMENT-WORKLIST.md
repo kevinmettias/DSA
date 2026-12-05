@@ -7705,6 +7705,29 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,344 of 5,344 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
 
+- **P2.52 The second mergeable configuration, the skew heap — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: P2.51 stated the mergeable axis with one configuration. The review's specialization
+    philosophy asks for alternatives a caller can weigh, and the skew heap is the classic second
+    mergeable rule: no stored rank, the unconditional child swap as the balance.
+  - Change:
+    - `SkewHeap<Element, TOrder>` implements `IPriorityQueue<Element, TOrder>` over linked nodes;
+      push, pop and `MergeWith` are one `Merge` whose swap keeps the amortized cost logarithmic, a
+      potential argument rather than a stored invariant.
+  - Territory: `DataStructures/Heap/`; `DSAExperimentation.Tests/DataStructures/Heap/`; the
+    generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §4's heap table; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the heap laws and
+    the merge, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no
+    other type changes; no LeetCode, benchmark or solution file change.
+  - Must not: change `LeftistHeap`, `Heap`, `DaryHeap`, `IPriorityQueue` or an order witness, or
+    leave the merged heap holding elements.
+  - Proof: the merge initially recursed on the wrong child and self-cycled; the corrected merge
+    (recurse on the right spine, then swap) passes; min and max configurations pop their full
+    sequences in order; merging two three-element heaps answers the six in order and empties the
+    other; an empty heap refuses the Try forms; the heap answers through `IPriorityQueue`;
+    `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,349 of 5,349 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

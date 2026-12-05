@@ -230,6 +230,7 @@ the element type alone — no representation parameter at all, a strictly simple
 | `DataStructures/Heap/BinaryHeapIndex.cs`, `DaryHeapIndex.cs` | Topology | The binary and general d-ary witnesses of the shape contract |
 | `DataStructures/Heap/DaryHeap.cs` | Operations | The same sift walk over any complete-tree shape; `Heap` is its binary configuration, and both satisfy `IPriorityQueue<T, TOrder>` |
 | `DataStructures/Heap/LeftistHeap.cs` | Operations | The mergeable configuration: a static ordering over null-path-ranked linked nodes whose push, pop and meld are one merge, satisfying `IPriorityQueue<T, TOrder>` (§13.7) |
+| `DataStructures/Heap/SkewHeap.cs` | Operations | The second mergeable configuration: no stored rank, the merge swaps children unconditionally, balanced amortized - the pair the mergeable axis is compared on (§13.7) |
 
 Representation contracts here are **domain-local**, not shared with `Graph.Contracts.Ordering`.
 `IChildren`'s own doc comment already explains why: it exists as an interface only because Graph
