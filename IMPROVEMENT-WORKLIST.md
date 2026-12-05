@@ -8210,21 +8210,25 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
       with the one rule changed: a successful `TryGetValue` renews the key's life before returning,
       and the renewal is the same saturated expiry, stale-life skip and purge the TTL form uses. A
       lapsed entry is forgotten, not hidden; a set also restarts the life; time is passed in and must
-      not run backwards.
+      not run backwards. (Landing-time wording: P2.78 later moved both caches onto a shared internal
+      `TimedEntries`, so the rule difference is now one call site while each cache's contract is
+      unchanged.)
   - Territory: `Mechanisms/IdleCache/`; `DSAExperimentation.Tests/Mechanisms/IdleCache/`;
     `ARCHITECTURE.md` §13's mechanism row and the expiration passage; this item.
   - Done when: `DSAExperimentation` builds clean, its tests pass with the idle rule - renewal on
     read, lapse on schedule without one, purge, removal, refused configuration and backward time -
     and `DSAExperimentation.Learning.Tests` passes; `TtlCache`, `ExpiringSet` and the deadline queue
-    are unchanged; no LeetCode, benchmark or solution file change.
+    are unchanged (the landing's state: P2.78 later reworked `TtlCache` internally without changing
+    its contract or its tests); no LeetCode, benchmark or solution file change.
   - Must not: change `TtlCache` or share its private machinery by reopening it (the rule differs, so
-    the configuration stands beside it), read a clock inside the cache, or leave a lapsed key in the
-    map.
+    the configuration stands beside it - superseded by P2.78, which shared the machinery through a
+    new internal store instead of duplicating it or reopening `TtlCache`'s private members), read a
+    clock inside the cache, or leave a lapsed key in the map.
   - Proof: with a timeout of 5, an entry set at 0 lapses at 5; read at 4 it lives to 9 and lapses at
     14; a set also restarts it; an unknown key is refused; `Count` purges; `Remove` forgets early; a
     zero timeout is refused and backward time throws; `DSA.slnx` built with 0 warnings and 0 errors,
     `DSAExperimentation.Tests` passed 5,388 of 5,388 and `DSAExperimentation.Learning.Tests` passed
-    210 of 210.
+    210 of 210 (the landing's counts; the suites have grown since).
 
 - **P2.69 The problem index, the bidirectional index's other side — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -8596,6 +8600,29 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     specialization headings the record pairing checks read are unchanged;
     `DSAExperimentation.Learning.Tests` passed 220 of 220 and `DSA.slnx` built with 0 warnings and 0
     errors.
+
+- **P2.82 A records pass over the round's items P2.65 to P2.81 — DONE (2026-12-05; the owner's
+  architectural-stabilization round; records only).**
+  - Why: the round's items were written as landing records, and later items within the round changed
+    what earlier ones stated. P2.78's internal refactor is the case: P2.68 said `IdleCache` composed
+    the two mechanisms directly and its must-not forbade sharing `TtlCache`'s machinery, which at
+    HEAD is exactly what the shared `TimedEntries` store does differently. The ledger must state
+    what each landing did without contradicting what the code became.
+  - Change:
+    - Re-read P2.65 to P2.81 against HEAD. Territory claims check out - the paths that do not exist
+      are templates (`Generated/Problems/<slug>.md`), relative links (`../Concepts/<Name>.md`) or
+      folder globs, not territory. One record was contradicted: P2.68's composition wording and
+      must-not, now marked landing-time and superseded by P2.78; its proof counts are marked as the
+      landing's. No other item's claims failed at HEAD.
+  - Territory: this item and P2.68's record in `IMPROVEMENT-WORKLIST.md`.
+  - Done when: the corrections are recorded and every round item reads truthfully at HEAD; no code,
+    generated output or architecture file changes beyond the two worklist edits.
+  - Must not: rewrite a landing's history, change a done_when, or claim a verification this pass did
+    not run.
+  - Proof: P2.68's three sentences gained the superseded markers and its counts the landing-time
+    note; P2.65 to P2.81's territory paths were checked against the tree, with only templates and
+    links unmatched; the rest of the round's records re-read clean; the learning and library suites
+    were not re-run for this records-only pass, since no code changed.
 
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
