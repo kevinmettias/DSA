@@ -3920,7 +3920,10 @@ fixed workload.
   whole words, and the substring `GridNode` matches 102 lines across 27 files, the six extra files
   being those of `MinimumCostPathWithAlternatingDirectionsIII` and
   `MinimumNumberOfVisitedCellsInAGrid`, whose own `AlternatingGridNode` and `JumpGridNode` carry the
-  name (re-measured at HEAD `d9de4ad9`, 2026-12-04: both figures reproduce). Read by
+  name (re-measured at HEAD `d9de4ad9`, 2026-12-04: both figures reproduce). At the 2026-12-04
+  re-read (HEAD `c9b883586`) the same 21 and 27 files hold `85` whole-word and `109` substring
+  lines, the seven extra lines being comments that W1d's and W1e's arms added, so the file sets and
+  the inventory are unchanged. Read by
   the item's own criterion, a solution that builds a node per cell or per state over a graph, the
   candidates divide by the mechanism an arm needs, and each of the three parts carries its own
   list:
@@ -3940,8 +3943,11 @@ fixed workload.
     `FindWinnerOnATicTacToeGame` and `MinimumTimeVisitingAllPoints`), the other four each declaring
     a per-cell node type of its own (`AlternatingGridNode`, `JumpGridNode`, `PositionNode` and
     `EdgeWeightNode`).
-  The three lists are disjoint and their union is the eighteen folders that build a node per cell
-  or per state over a graph. Two grid consumers the token count misses are not candidates:
+  The three lists are disjoint and their union is the eighteen grid folders that build a node per
+  cell or per state; folders that build a per-state node over a general graph outside the grid
+  inventory (such as `ShortestPathVisitingAllNodes`'s `VisitStateNode` or
+  `MinimumCostToReachDestinationInTime`'s `TimeCityNode`) are not among them. Two grid consumers the
+  token count misses are not candidates:
   `ShortestPathInBinaryMatrix` reaches `GridNode` only through `Grid.NodeAt`/`GridShortestPath`,
   whose library consumer is P2.7-W1g's grid-search arm, and `CatAndMouseII` builds a `Grid` but
   searches variable-length jumps without a per-cell node. The arm's form is the harness's own: a
@@ -11442,6 +11448,37 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   precedes and of `50310264` against `49ecf346`, and `git diff` showing only this ledger. Docs-only, so the
   ledger is the only changed file and no build, test or lint scope applies beyond the lander's gate.
   (w2)
+- 2026-12-04 — P2.7-W1c's record holds when re-read against HEAD, with two corrections. The three
+  lists are the six W1d, four W1e and eight W1f folders; all eighteen exist under
+  `DSAExperimentation.LeetCode.Solutions`, the two substring-only folders are the six files of
+  `MinimumCostPathWithAlternatingDirectionsIII` and `MinimumNumberOfVisitedCellsInAGrid`, the four
+  W1f folders that declare a per-state node declare `AlternatingGridNode`
+  (`AlternatingGridNode.cs:13`), `JumpGridNode` (`JumpGridNode.cs:8`), `PositionNode`
+  (`PositionNode.cs:16`) and `EdgeWeightNode` (`EdgeWeightNode.cs:9`), the other four name the
+  library identifiers only in comments or as coordinate pairs, `ShortestPathInBinaryMatrix`
+  reaches them only through `board.NodeAt` and `GridShortestPath.Distance<NodePerCell>`
+  (`ShortestPathInBinaryMatrixSolution.cs:125-129`), and `CatAndMouseII` builds a `Grid`
+  (`:261-273`) but searches variable-length jumps with no node type. The catalog holds its 1,105
+  problem folders (1,107 entries under the Solutions project less `bin`/`obj`). Two corrections:
+  the record's 78 and 102 lines were the counts at `d9de4ad9`, and at HEAD the same 21 and 27
+  files hold 85 and 109 because W1d's and W1e's arms added seven comment lines since; and the
+  union sentence said "the eighteen folders that build a node per cell or per state over a
+  graph", which is over-broad — `ShortestPathVisitingAllNodes`'s `VisitStateNode` and
+  `MinimumCostToReachDestinationInTime`'s `TimeCityNode` build per-state nodes over general graphs
+  outside this grid inventory, so it now says "the eighteen grid folders". No status, done-when,
+  arm, code, test or pending-list entry changes. This is the pass's unit because every
+  implementable item is claimed (`measure-phase-2` by w5, `records-p2.7-w1b-audit` by w3,
+  `records-p2.7-w1d-audit` by w2 and `records-p2.7-w1e-audit` by w1) or waits (P2.7-W2a to W2d on
+  the phase-2 measurement, P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4 on phase 3's
+  audit); P3.4 was claimed and attempted, but its remaining `-aa` run (about 29 minutes for the
+  class's two sides) could not take `F:/build/bdn-ab.lock` while the phase-2 measurement pass held
+  it through the pass, so the claim was released with P3.4 still open — its first `-aa` run is
+  complete at `F:/build/loop/scratch/w4/P3.4-1/pass1` and only the second remains. It claims
+  `records-p2.7-w1c-audit`. Checked: the eighteen folders, the four node declarations, the four
+  comment/pair folders, the two non-candidates, the whole-word and substring counts and file sets
+  at HEAD, their seven-line difference in `git diff d9de4ad9 HEAD`, the 1,105 folder count, and
+  `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
