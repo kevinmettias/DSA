@@ -5,6 +5,7 @@ using DSAExperimentation.Algorithms.DynamicProgramming;
 using DSAExperimentation.Algorithms.ExactCover;
 using DSAExperimentation.Algorithms.GameSearch;
 using DSAExperimentation.Algorithms.ShortestPaths;
+using DSAExperimentation.Algorithms.SlidingWindow;
 using DSAExperimentation.Algorithms.Traversal.BreadthFirst;
 using DSAExperimentation.Algorithms.Traversal.DepthFirst;
 using DSAExperimentation.DataStructures.DisjointSet;
@@ -49,6 +50,10 @@ internal static class LibraryImplementations
             typeof(ShortestPath),
             typeof(ShortestPathRelaxation),
             "DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs"),
+        Relationship.Implements(
+            typeof(SlidingWindowSearch),
+            typeof(SlidingWindowMaintenance),
+            "DSAExperimentation/Algorithms/SlidingWindow/SlidingWindowSearch.cs"),
 
         // Candidate dominance: the monotone deque and the paired-extrema window.
         Relationship.Implements(

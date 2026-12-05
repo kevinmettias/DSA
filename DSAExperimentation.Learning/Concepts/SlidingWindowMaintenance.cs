@@ -1,0 +1,43 @@
+using DSAExperimentation.Learning.Model;
+
+namespace DSAExperimentation.Learning.Concepts;
+
+// The boundary-maintenance family's window concept (ARCHITECTURE 21.4, the review's boundary
+// maintenance table): one sequence swept with two edges, the left one advanced only when the window's
+// condition forces it, and the window the sweep settles on answering the question - the longest, the
+// shortest, or the count. The library states the three sweeps as SlidingWindowSearch over a caller's
+// mutable window state; each sweep's monotonicity law - which change preserves feasibility - is the
+// variation's own.
+internal sealed record SlidingWindowMaintenance : Concept
+{
+    public override string Title => "Sliding-window maintenance";
+
+    public override IReadOnlyList<ConceptFamily> Families => [ConceptFamily.BoundaryMaintenance];
+
+    // The right edge always advances, the left advances while the window is infeasible, and the
+    // longest feasible window seen wins; needs shrinking to preserve feasibility.
+    public static Variation LongestWindow { get; } = new()
+    {
+        Concept = typeof(SlidingWindowMaintenance),
+        Title = "Longest window",
+        Change = "the left edge advances while the window is infeasible, and the longest feasible window seen wins",
+    };
+
+    // The right edge always advances, the left advances while the window is feasible, and the shortest
+    // feasible window seen wins; needs growing to preserve feasibility - the opposite law.
+    public static Variation ShortestWindow { get; } = new()
+    {
+        Concept = typeof(SlidingWindowMaintenance),
+        Title = "Shortest window",
+        Change = "the left edge advances while the window is feasible, and the shortest feasible window seen wins",
+    };
+
+    // The longest window's loop, adding the run of feasible lefts at each right: every feasible window
+    // counted once, under the same shrinking-preserves law.
+    public static Variation CountingWindows { get; } = new()
+    {
+        Concept = typeof(SlidingWindowMaintenance),
+        Title = "Counting windows",
+        Change = "each right adds the run of feasible lefts before it, counting every feasible window once",
+    };
+}

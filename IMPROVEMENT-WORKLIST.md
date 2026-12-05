@@ -8403,6 +8403,33 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,413 of 5,413
     and `DSAExperimentation.Learning.Tests` passed 216 of 216.
 
+- **P2.75 The sliding-window concept's curation — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: P2.74 landed the sweeps but left the boundary-maintenance family naming only the bisection
+    concepts, so the review's table row - binary search, two pointers and sliding windows - was
+    stated in the library and not in the index. The concept index's library-focused work stays
+    eligible (§21.4, §21.7).
+  - Change:
+    - `SlidingWindowMaintenance` states the two-edge sweep over a caller's window state, with the
+      variations LongestWindow, ShortestWindow and CountingWindows, each naming the monotonicity law
+      its sweep needs. The family's study order gains it after the bisection ladder, its prose
+      describes the family's two kinds of boundary, and its implementation names `SlidingWindowSearch`.
+  - Territory: `DSAExperimentation.Learning/Concepts/`, `Families/boundary-maintenance.*`,
+    `Relationships/LibraryImplementations.cs`; the regenerated `Learning/Generated/` page, README,
+    study path and progress; this item.
+  - Done when: `DSAExperimentation.Learning.Tests` passes with the family's rules (four concepts in
+    the order) and the generated pages are fresh; the library, its tests and the LeetCode tiers are
+    unchanged.
+  - Must not: change a library type or a LeetCode tier, keep a registry list by hand, or claim the
+    three sweeps share one monotonicity law (the concept's failure conditions state the difference).
+  - Proof: the family and document rules pass over the four concepts and the page renders all twelve
+    sections; the family prose keeps its opening definition (the study-path fixture asserts it) and
+    gains the window passage; the page's implementations section names the engine;
+    `relationships.tsv` is byte-identical when regenerated; the generated README names the concept
+    under the family and the study path lists four concepts with the three variations;
+    `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,413 of 5,413
+    and `DSAExperimentation.Learning.Tests` passed 216 of 216.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

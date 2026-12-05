@@ -168,6 +168,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
+### Sliding-window maintenance
+
+- attempts: 0
+- no attempts recorded
+
 ### Strongly connected components
 
 - attempts: 0
