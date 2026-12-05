@@ -11175,6 +11175,27 @@ Reconciliation:
     would apply Shortest-path relaxation"; the suite passes 250 of 250; the gate reports 0 findings;
     `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.130 Propose the canonical combinations and DP questions — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the proposed applications stopped at one question per family pattern, while the catalog
+    holds the canonical enumeration and recurrence questions that make each concept recognizable;
+    the concepts' pages showed one or two examples where the family's standard questions exist.
+  - Change:
+    - Six more proposed applications: Combination Sum and Combination Sum II to backtracking search;
+      Combination Sum IV, Edit Distance and Decode Ways to the memoized recurrence; and Find Minimum
+      Time to Finish All Jobs to bounded optimization, each sourced to its solution's file. The
+      three concept pages and the problem index were regenerated; the proposed-application
+      invariants still hold.
+  - Territory: `DSAExperimentation.Learning/Relationships/ProposedApplications.cs`; the regenerated
+    `BacktrackingSearch.md`, `BoundedOptimization.md`, `MemoizedRecurrence.md` and
+    `Generated/Problems/README.md`; this item.
+  - Done when: the learning suite passes, freshness holds on every regenerated page, and the gate
+    reports no finding on the changed file.
+  - Must not: enroll a strategy, change the catalog, or mark a proposed application implemented.
+  - Proof: the three concept pages list the six questions as "not implemented"; the problem index's
+    proposed section names them; the suite passes 250 of 250; the gate reports 0 findings; `DSA.slnx`
+    builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

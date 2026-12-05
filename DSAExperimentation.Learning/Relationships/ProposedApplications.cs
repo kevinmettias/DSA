@@ -1,8 +1,14 @@
 using DSAExperimentation.LeetCode.Solutions.BeautifulArrangement;
 using DSAExperimentation.LeetCode.Solutions.ClimbingStairs;
 using DSAExperimentation.LeetCode.Solutions.CoinChange;
+using DSAExperimentation.LeetCode.Solutions.CombinationSum;
+using DSAExperimentation.LeetCode.Solutions.CombinationSumII;
+using DSAExperimentation.LeetCode.Solutions.CombinationSumIV;
+using DSAExperimentation.LeetCode.Solutions.DecodeWays;
 using DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator;
+using DSAExperimentation.LeetCode.Solutions.EditDistance;
 using DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToFinishAllJobs;
 using DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomI;
 using DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomII;
 using DSAExperimentation.LeetCode.Solutions.ImplementTrie;
@@ -46,6 +52,24 @@ internal static class ProposedApplications
 
     private const string EdgesInShortestPathsSource =
         "DSAExperimentation.LeetCode.Solutions/FindEdgesInShortestPaths/FindEdgesInShortestPathsSolution.cs";
+
+    private const string CombinationSumSource =
+        "DSAExperimentation.LeetCode.Solutions/CombinationSum/CombinationSumSolution.cs";
+
+    private const string CombinationSumIISource =
+        "DSAExperimentation.LeetCode.Solutions/CombinationSumII/CombinationSumIISolution.cs";
+
+    private const string CombinationSumIVSource =
+        "DSAExperimentation.LeetCode.Solutions/CombinationSumIV/CombinationSumIVSolution.cs";
+
+    private const string EditDistanceSource =
+        "DSAExperimentation.LeetCode.Solutions/EditDistance/EditDistanceSolution.cs";
+
+    private const string DecodeWaysSource =
+        "DSAExperimentation.LeetCode.Solutions/DecodeWays/DecodeWaysSolution.cs";
+
+    private const string MinimumTimeToFinishJobsSource =
+        "DSAExperimentation.LeetCode.Solutions/FindMinimumTimeToFinishAllJobs/FindMinimumTimeToFinishAllJobsSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -108,5 +132,38 @@ internal static class ProposedApplications
             typeof(ShortestPathRelaxation),
             variation: null,
             EdgesInShortestPathsSource),
+
+        // The canonical combinations and DP questions: enumeration by constrained choice, or one
+        // optimum summed over a dependency order, and one that prunes by bound.
+        Relationship.ProposedReduction(
+            typeof(CombinationSumSolution),
+            typeof(BacktrackingSearch),
+            variation: null,
+            CombinationSumSource),
+        Relationship.ProposedReduction(
+            typeof(CombinationSumIISolution),
+            typeof(BacktrackingSearch),
+            variation: null,
+            CombinationSumIISource),
+        Relationship.ProposedReduction(
+            typeof(CombinationSumIVSolution),
+            typeof(MemoizedRecurrence),
+            variation: null,
+            CombinationSumIVSource),
+        Relationship.ProposedReduction(
+            typeof(EditDistanceSolution),
+            typeof(MemoizedRecurrence),
+            variation: null,
+            EditDistanceSource),
+        Relationship.ProposedReduction(
+            typeof(DecodeWaysSolution),
+            typeof(MemoizedRecurrence),
+            variation: null,
+            DecodeWaysSource),
+        Relationship.ProposedReduction(
+            typeof(FindMinimumTimeToFinishAllJobsSolution),
+            typeof(BoundedOptimization),
+            variation: null,
+            MinimumTimeToFinishJobsSource),
     ];
 }

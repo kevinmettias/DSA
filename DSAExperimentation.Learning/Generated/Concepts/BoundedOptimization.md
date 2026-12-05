@@ -151,5 +151,5 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Proposed applications
 
-- none
+- **[Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/)** (`find-minimum-time-to-finish-all-jobs`) — not implemented; would apply Bounded optimization
 

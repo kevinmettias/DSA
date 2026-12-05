@@ -174,4 +174,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - **[Climbing Stairs](https://leetcode.com/problems/climbing-stairs/)** (`climbing-stairs`) — not implemented; would apply Memoized recurrence
 - **[Coin Change](https://leetcode.com/problems/coin-change/)** (`coin-change`) — not implemented; would apply Memoized recurrence
+- **[Combination Sum IV](https://leetcode.com/problems/combination-sum-iv/)** (`combination-sum-iv`) — not implemented; would apply Memoized recurrence
+- **[Decode Ways](https://leetcode.com/problems/decode-ways/)** (`decode-ways`) — not implemented; would apply Memoized recurrence
+- **[Edit Distance](https://leetcode.com/problems/edit-distance/)** (`edit-distance`) — not implemented; would apply Memoized recurrence
 

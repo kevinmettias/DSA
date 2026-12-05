@@ -159,4 +159,6 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 ## Proposed applications
 
 - **[Beautiful Arrangement](https://leetcode.com/problems/beautiful-arrangement/)** (`beautiful-arrangement`) — not implemented; would apply Backtracking search
+- **[Combination Sum](https://leetcode.com/problems/combination-sum/)** (`combination-sum`) — not implemented; would apply Backtracking search
+- **[Combination Sum II](https://leetcode.com/problems/combination-sum-ii/)** (`combination-sum-ii`) — not implemented; would apply Backtracking search
 
