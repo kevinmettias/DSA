@@ -6,9 +6,9 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.CountWaysToBuildRoomsInAnA
 // The promise's catalog cases, pinned by index: LeetCodeCatalog.Cases is the examples, then the dataset.
 public sealed partial class CountWaysToBuildRoomsInAnAntColonyPromiseTests
 {
-    // Dataset case 55 (catalog index 57, after the two examples) has self-parent entries from 11
-    // onward, so rooms 11-19 are unreachable from room 0 - past "Every room is reachable from room
-    // 0 once all the rooms are built".
+    // Dataset case 55 (catalog index 57, after the two examples) has self-parent entries for rooms
+    // 11-14 and 16-19, so those 8 rooms are unreachable from room 0 - past "Every room is reachable
+    // from room 0 once all the rooms are built".
     private static readonly int[] DroppedCaseIndexes = [57];
 
     // A valid tree need not list every room's previous room below its own id, so the second valid

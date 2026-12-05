@@ -3332,7 +3332,8 @@ fixed workload.
       `LongestPathWithDifferentAdjacentCharactersPromise`, each an `IsKeptBy` over its parent array
       stating the problem's tree constraint (`parent[0] == -1`, every other entry a valid id, every
       node reaching the root), attached with `Promise = typeof(...)` on the problem's
-      `[LeetCodeQuestion]`. The two cases stay in the snapshot unchanged.
+      `[LeetCodeQuestion]`; at this item's landing each stated the tree half alone, and P2.8d added
+      LC 2246's length half (the heading above). The two cases stay in the snapshot unchanged.
   - Territory: `DSAExperimentation/DataStructures/Graph/Dags/Trees/ParentArrayTree.cs`;
     `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/**` for its validation tests;
     `ARCHITECTURE.md` §13.7's `RootedTreeTopology` row; the two problems' solution folders (a promise
@@ -3349,10 +3350,11 @@ fixed workload.
     - change a problem's semantics, a catalog case or a recorded output, or remove a strategy;
     - drop a catalog case or add a `DatasetDropReason`;
     - add a runtime invariant check to a topology, walk or fold.
-  - Proof: make `ParentArrayTree.Build` skip the reachability check and its unreachable-node test
-    must fail; give it a two-node cycle and its cycle test must fail; remove one problem's promise and
-    its invalid case must fail `CatalogCaseTests` with the `ArgumentException`. Restore each byte for
-    byte.
+  - Proof: make `ParentArrayTree.Build` skip the reachability pass and
+    `ParentArrayTreeTests.Build_ACycle_Throws` (the one negative fixture whose nodes reach no root)
+    must fail; weaken the on-path test so its two-node cycle is accepted and that test must fail
+    again; remove one problem's promise and its invalid case must fail `CatalogCaseTests` with the
+    `ArgumentException` its `Build` raises. Restore each byte for byte.
 
 - **P2.6 Array-and-index tree witnesses — DONE (2026-12-04; split 2026-12-04 into P2.6-W1 and
   P2.6-W2, and its W1 into P2.6-W1a and P2.6-W1b; ran after P2.5-W2).** The item held three
@@ -11132,6 +11134,41 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   above at HEAD, `77730dd75`'s message and file list, the filtered 20-test run before and after both
   mutations, and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
   file and no build, test or lint scope applies beyond the lander's gate. (w1)
+- 2026-12-04 — P2.5-W3's record holds against HEAD except for its proof's test name and one Change
+  sentence, and a promise-test comment the item wrote about the invalid LC 1916 case misstated which
+  rooms are unreachable. At HEAD `ParentArrayTree.Build` validates before linking (`Validate`: one
+  negative entry, every parent id below `parent.Length`, then a linear reachability walk that throws
+  `ArgumentException` on a second root, an out-of-range id, a cycle or an unreachable node);
+  `ParentArrayTreeTests`' four negative and seven positive tests exercise it, and
+  `RootedTreeTopologyTests` builds through it. Both problems carry `Promise = typeof(...)`:
+  `CountWaysToBuildRoomsInAnAntColonyPromise` checks LC 1916's tree law, and
+  `LongestPathWithDifferentAdjacentCharactersPromise` checks LC 2246's tree law plus the length half
+  P2.8d added (`efc1c0e5c`, an ancestor of HEAD); P2.8e's correction (`84dad1242`) gave both the tree
+  law the record describes. The snapshots hold 87 LC 1916 and 47 LC 2246 dataset cases, and the
+  invalid LC 1916 case is catalog index 57, dataset case 56, the input
+  `[-1,0,1,2,3,0,5,6,7,8,4,11,12,13,14,10,16,17,18,19]`: rooms 11-14 and 16-19 carry self-parent
+  entries, 8 rooms with the first at `prevRoom[11]` as the record says, while room 15's parent 10
+  chains to room 0. The promise-test comment said "rooms 11-19 are unreachable", which room 15
+  contradicts; it now names the 8 rooms. The item's Proof named an "unreachable-node test" that does
+  not exist and a "two-node cycle" mutation already present in the fixture; both rerun mutations
+  fail `ParentArrayTreeTests.Build_ACycle_Throws` (the one negative fixture whose nodes reach no
+  root), and the Proof now says so. The Change's claim that each promise stated the tree constraint
+  now says it held at this item's landing, with P2.8d's extension named (the heading already
+  recorded it). Proof rerun at HEAD: skipping the reachability pass failed 1 of 11
+  `ParentArrayTreeTests`; weakening the on-path test to accept the two-node cycle failed the same 1
+  of 11; deleting LC 1916's `Promise = typeof(...)` failed all 3 of its `CatalogCaseTests` rows with
+  "threw ArgumentException: A parent array's parent links must reach the root; this one closes a
+  cycle" (Judged 88, Failed 1). Both mutated files were restored byte for byte (`git status` clean).
+  This is the pass's unit because every implementable item is claimed (`measure-phase-2` by w5,
+  `measure-phase-3` by w4, `records-p2.1-audit` by w1 and `records-p2.2-w1-audit` by w2) or waits
+  (P2.7-W2a to W2d on the phase-2 measurement, P2.8b on the owner queue, P3.3-W2 on P3.4, and phase
+  4 on phase 3's audit). It claims `records-p2.5-w3-audit`. Checked: the `Build` and both promise
+  sources and their tests at HEAD, `RootedTreeTopologyTests`, ARCHITECTURE §13.7's
+  `RootedTreeTopology` row, the two dataset snapshots' case counts, `git log --follow` of the two
+  promise files, the 13 promise tests, 13 tree and topology tests, the two 11-test mutation runs,
+  and the 5 catalog rows. Not docs-only: one test comment changes and it touches no assertion, so the
+  test scope is the runs above and no build or lint scope applies beyond the lander's gate; `git
+  diff` shows only this ledger and that comment. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
