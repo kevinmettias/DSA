@@ -4514,6 +4514,51 @@ fixed workload.
       removed body: the retargeted bodies are the only ones at HEAD. The `-aa pass1 pass2` judgment
       is conclusive on both 10,000 rows and inconclusive on both 200,000 rows. Logs:
       `F:/build/loop/scratch/w4/M1a-6/pass1/`, `.../pass2/` and `.../aa/`.
+    - **Record — M2a-5 `CountVisitedNodesInADirectedGraphCatalogBenchmarks` and
+      `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` (2026-12-04).** Environment: .NET
+      10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11 (10.0.26300.10075). Two
+      independent `-aa` passes at `d24badfb`, both with `-lock F:/build/bdn-ab.lock`; each run is its
+      own A/A, so its change column is that arm's A/A width, and a candidate's ratio to its control
+      is its baseline ratio divided by the control's ratio in the same pass. In the catalog class
+      the baseline is `CountVisitedNodesByPerStartWalk` (its `CatalogBaseline`), so its candidate
+      `CountVisitedNodesByReversedSuccessors` is read against the control
+      `CountVisitedNodesBySccAndReverseBfs`; in the hand-written class the baseline is
+      `PerNodePointToPointSearch`, so its candidate `ReversedSuccessorsDijkstra` is read against
+      `ReverseGraphDijkstra`. The Workload column reads `catalog count-visited-nodes-in-a-directed-graph
+      (91 cases); fingerprint 27dcf66bb2d76e12` in all four catalog logs and
+      `NodeCount=30; ...; fingerprint 1ae376ebc8d30fec` / `NodeCount=150; ...; fingerprint
+      166b6036ce66144c` in all four LC 2203 logs, identical before and after in each pass. Rows (pass
+      1 / pass 2; candidate ratio before -> after, change and within-error mark, the control's row
+      and move, then the derived candidate/control ratio of the two sides): `CountVisitedNodes`
+      `ReversedSuccessors` 0.533 -> 0.400, -25% (control `SccAndReverseBfs` 307.6 -> 321.6 us, +1%
+      within error), 1.083 -> 0.805 / 0.501 -> 0.456, -9% within error (control 335.5 -> 326.7 us,
+      -6% within error), 1.080 -> 1.041. `MinimumWeightedSubgraph` 30 `ReversedSuccessorsDijkstra`
+      0.585 -> 0.304, -48% within error (control `ReverseGraphDijkstra` 13.90 -> 11.10 us, -59%
+      within error; baseline +93% `noisy?`), 1.229 -> 1.543 / 0.369 -> 0.294, -20% (control 15.25 ->
+      14.84 us, +13% within error; baseline -14% `noisy?`), 1.323 -> 0.933. 150
+      `ReversedSuccessorsDijkstra` 0.0747 -> 0.101, +35% within error (control 89.56 -> 93.09 us,
+      +17% within error; baseline -11% `noisy?`), 1.281 -> 1.474 / 0.0955 -> 0.0831, -13% (control
+      107.4 -> 74.81 us, -24%; baseline -9%), 1.277 -> 1.458. `ReversedSuccessors` allocates 704,225
+      B against the control's 685,005 B in every log (+2.8%); `ReversedSuccessorsDijkstra` allocates
+      18,473 B at 30 and 84,808 B at 150 against the control's 14,387 B and 65,556 B (+28% and
+      +29%). Verdicts: both candidates are **kept**. `ReversedSuccessors`'s derived ratio lands on
+      both sides of 1 inside each pass (1.083 -> 0.805 / 1.080 -> 1.041), so no direction survives
+      the two rows' summed A/A widths (1.26 and 1.15), and its allocation exceeds the control's in
+      every log, which forbids a strict gain. `ReversedSuccessorsDijkstra` flips the same way at 30
+      (1.229 -> 1.543 / 1.323 -> 0.933); at 150 it reads 1.28-1.47x its control on all four sides,
+      but its +35% / -13% rows clear no summed A/A width (1.52 and 1.37), so neither pass shows a
+      strict gain, and its allocation exceeds the control's in every log. Recorded as a phase-2
+      audit finding, not acted on: `ReversedSuccessorsDijkstra` reads 1.28-1.47x
+      `ReverseGraphDijkstra` at 150 on every side of both passes with +29% the bytes, and the LC 2203
+      class's baseline moved +93% / -11% (pass 1) and -14% / -9% (pass 2), so those rows are `noisy?`
+      rather than a verdict. The `-aa pass1 pass2` judgment is conclusive on the catalog
+      `SccAndReverseBfs` row and the 150 `ReverseGraphDijkstra` row and inconclusive on the other
+      four. An earlier attempt at 16:55 ran both classes but passed `-lock` after the class names,
+      where the flag parser read it as a third class argument: the run held the default lock instead
+      of the required one, exited 4 on the empty filter and was discarded, its `-lock-before.log`
+      removed; the two passes above are the first runs of the sub-pass with the required lock, and
+      the sub-pass spent about 24 minutes of BenchmarkDotNet time. Logs:
+      `F:/build/loop/scratch/w5/M2a-5/pass1/` and `.../pass2/`.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
