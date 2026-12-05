@@ -57,6 +57,42 @@ public sealed class ShortestPathFrontierTests
                 weighted, source, frontier));
     }
 
+    // The frontier is the same axis for A*: its window is the heuristic, not the store, so every
+    // witness of IPriorityQueue must answer the binary heap's distance.
+    [Fact]
+    public void AStar_EveryFrontierWitness_GivesTheBinaryHeapsDistance()
+    {
+        var (source, weighted) = RandomGraph();
+        var distances = ShortestPath.Dijkstra<Weighted, WeightedNode, Edges, int>(weighted, source);
+        var target = distances.Keys.First(node => !ReferenceEquals(node, source));
+        var expected = ShortestPath.AStar<
+            Weighted, WeightedNode, Edges, int, ZeroHeuristic<WeightedNode, int>>(weighted, source, target);
+
+        Assert.Equal(
+            expected,
+            ShortestPath.AStar<Weighted, WeightedNode, Edges, int, ZeroHeuristic<WeightedNode, int>, Heap<Candidate, Order>>(
+                weighted, source, target, new Heap<Candidate, Order>()));
+        Assert.Equal(
+            expected,
+            ShortestPath.AStar<
+                Weighted, WeightedNode, Edges, int, ZeroHeuristic<WeightedNode, int>,
+                DaryHeap<Candidate, Order, DaryHeapIndex>>(
+                weighted, source, target, new DaryHeap<Candidate, Order, DaryHeapIndex>(new DaryHeapIndex(QuaternaryArity))));
+    }
+
+    [Fact]
+    public void AStar_FrontierAlreadyHoldingCandidates_Throws()
+    {
+        var (source, weighted) = RandomGraph();
+        var frontier = new Heap<Candidate, Order>();
+        frontier.Push((source, 0));
+
+        Assert.Throws<ArgumentException>(
+            () => ShortestPath.AStar<
+                Weighted, WeightedNode, Edges, int, ZeroHeuristic<WeightedNode, int>, Heap<Candidate, Order>>(
+                weighted, source, source, frontier));
+    }
+
     private static void AssertAgrees<TFrontier>(
         Dictionary<WeightedNode, int> expected, Weighted weighted, WeightedNode source, TFrontier frontier)
         where TFrontier : class, IPriorityQueue<Candidate, Order>

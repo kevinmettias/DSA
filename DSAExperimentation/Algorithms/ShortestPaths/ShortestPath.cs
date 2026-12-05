@@ -295,6 +295,42 @@ public static class ShortestPath
         return distances.TryGetValue(target, out var distance) ? distance : null;
     }
 
+    /// <summary>
+    /// Finds the shortest distance from the source to the target with A*, drawing candidates from a
+    /// caller-chosen priority queue.
+    /// </summary>
+    /// <param name="weighted">The graph's weighted adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="source">The vertex the path starts at.</param>
+    /// <param name="target">The vertex the path ends at; the search stops once its distance is settled.</param>
+    /// <param name="frontier">
+    /// An empty priority queue the search fills with candidate (vertex, priority) pairs and drains lowest
+    /// priority first; any witness of the contract gives the same distance.
+    /// </param>
+    /// <returns>
+    /// The shortest distance, zero when the two vertices are the same, or <c>null</c> when <paramref
+    /// name="target"/> cannot be reached.
+    /// </returns>
+    /// <exception cref="ArgumentException"><paramref name="frontier"/> already holds candidates.</exception>
+    public static TWeight? AStar<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
+        TWeighted weighted, TVertex source, TVertex target, TFrontier frontier)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertex : class
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : struct, INumber<TWeight>, IMinMaxValue<TWeight>
+        where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
+        where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
+    {
+        if (frontier.Count != 0)
+        {
+            throw new ArgumentException("The frontier must start empty.", nameof(frontier));
+        }
+
+        var distances = Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
+            weighted, source, target, frontier);
+
+        return distances.TryGetValue(target, out var distance) ? distance : null;
+    }
+
     private static Dictionary<TVertex, TWeight> Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
         TWeighted weighted, TVertex source, TVertex? target, TFrontier frontier,
         Dictionary<TVertex, TVertex>? predecessors = null)
