@@ -995,8 +995,9 @@ specifically:
 | `Cache/` | `ICache`, `CacheConstants`, `LruCache/LruCache`, `LfuCache/LfuCache`, `IEvictionPolicy`, `FifoEvictionPolicy`, `PolicyCache` (§13.7) |
 | `ExpiringSet/` | `ExpiringSet` — keys that lapse a fixed time after their life last started, counted at a moment the caller names; LC 1797's authentication manager |
 | `DeadlineQueue/` | `IDeadlineQueue`, `DeadlineQueue`, `BucketedDeadlineQueue`, `DeadlineEntry`, `DeadlineOrder` — the deadline family's two configurations: arbitrary per-item deadlines on a priority queue, earliest due first with the scheduling sequence breaking ties, and a bounded-horizon ring of buckets with amortized constant-time scheduling and taking, beside `ExpiringSet`'s FIFO form |
-| `TtlCache/` | `TtlCache` — a key-value map whose entries lapse a fixed time after they were last set, composing the hash map with the deadline queue; an entry lapsing forgets its key, and setting a key again restarts its life (the architecture review of 2026-12-04, its Mechanisms family) |
+| `TtlCache/` | `TtlCache` — a key-value map whose entries lapse a fixed time after they were last set, composing the hash map with the deadline queue; an entry lapsing forgets its key, `Remove` forgets one early, and setting a key again restarts its life (the architecture review of 2026-12-04, its Mechanisms family) |
 | `RateLimiter/` | `SlidingWindowLimiter` — at most a fixed number of admissions in any window of a fixed length, counted at the caller's moment: a ring of one slot per moment, O(window) per decision and no allocation (the architecture review of 2026-12-04, its Mechanisms family) |
+| `Leases/` | `LeaseSet` — one holder per key for a fixed lease length, renewable while held and releasable early, composed over the TTL cache (the architecture review of 2026-12-04, its Mechanisms family) |
 | `SmallestFreeAllocator/` | `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set; implements `Allocation/IAllocator` for a growable universe |
 | `Allocation/` | `IAllocator`, `BoundedAllocator` — the allocation family's relation and its bounded-universe configuration: the smallest free identity of a fixed pool, refusing once every identity is held (the architecture review of 2026-12-04) |
 
@@ -2716,7 +2717,8 @@ is O(log n); both implement `IDeadlineQueue`, so an algorithm written against th
 either. `TtlCache` composes the map with the deadline queue: an entry
 lapsing forgets its key, and setting a key again restarts its life. `SlidingWindowLimiter` is the rate limiter's sliding-window
 configuration: at most a fixed number of admissions in any window of a fixed length, counted at the
-caller's moment. `SmallestFreeAllocator` is
+caller's moment. `LeaseSet` grants one holder per key: acquiring is a presence
+check followed by a TTL cache set, renewing restarts the life, and releasing frees the key early. `SmallestFreeAllocator` is
 the line's other side: `Allocate` hands out the smallest number not
 currently held, a value the caller never stored, and `TryRelease` takes back only a number it holds.
 A counter stands for every number never issued, so only released numbers take space: a min-heap

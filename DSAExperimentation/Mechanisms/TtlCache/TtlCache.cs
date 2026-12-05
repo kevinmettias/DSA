@@ -70,6 +70,16 @@ public sealed class TtlCache<TKey, TValue>
         return _values.Count;
     }
 
+    /// <summary>Forgets a key before its life would end, leaving its queued life to be skipped at purge.</summary>
+    /// <param name="key">The key to forget.</param>
+    /// <returns>true when the key was present; false when it was unknown.</returns>
+    public bool Remove(TKey key)
+    {
+        var removed = _values.TryRemove(key);
+        _expiryByKey.TryRemove(key);
+        return removed;
+    }
+
     // Takes every life whose expiry has arrived and forgets its key, unless a later Set replaced that
     // life - the recorded expiry no longer matching is exactly the renewal case.
     private void Purge(int now)

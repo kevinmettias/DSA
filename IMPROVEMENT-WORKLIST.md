@@ -6970,6 +6970,31 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,234 of 5,234 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
 
+- **P2.26 The lease set — DONE (2026-12-05; the owner's architectural-stabilization round; no timed
+  code changes).**
+  - Why: the review's expiration family names "leases and rate limiters". The library had the limiter,
+    but no lease: a key granted to one holder for a fixed time, renewable while held and releasable
+    early, so a caller had to assemble that from the expiring set and its own exclusivity check.
+  - Change:
+    - `LeaseSet<TKey>` holds at most one lease per key for a fixed lease length: acquiring refuses
+      while a live lease holds the key, renewing restarts a live lease, releasing frees it early,
+      and a lease lapses one lease length after it was acquired or renewed.
+    - It composes `TtlCache`, which gained `Remove` to forget an entry before its life ends.
+  - Territory: `Mechanisms/Leases/`, `Mechanisms/TtlCache/`;
+    `DSAExperimentation.Tests/Mechanisms/Leases/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's mechanism rows and §17.6b's
+    mechanism paragraph; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the lease laws, and
+    `DSAExperimentation.Learning.Tests` passes against the regenerated index; no other mechanism
+    changes; no LeetCode, benchmark or solution file change.
+  - Must not: read a clock inside the set, grant two live leases on one key, extend a lease without
+    naming a renewal, or change the TTL cache's existing members.
+  - Proof: one holder at a time; a lease lapses exactly one lease length after acquisition and can be
+    acquired again; renewal restarts only a live lease; release frees the key early and a second
+    release answers false; backward time throws; a lease length below 1 throws;
+    `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,240 of 5,240 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
