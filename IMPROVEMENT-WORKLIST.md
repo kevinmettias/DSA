@@ -6078,14 +6078,18 @@ measured.
   - Change:
     - `BinaryTreeRepresentationBenchmarks` in `DSAExperimentation.Benchmarks/StrategySwaps/`: the
       controlled-substitution experiment over P3.1's four derivations, one arm per compatible cell of
-      P3.2's matrix - graph tier `Reduce.Graph` and the depth-first walk with
-      `BinaryTreeFormVertices`' dense guard, DAG tier `DagFold.Fold`, tree tier `TreeFold.Fold` and
-      the `TreeMetrics` that run it, binary tier `Reduce.Binary` in-order - on a balanced and a
-      skewed form at two sizes, every arm answering the same size, height and in-order sequence. The
-      dedicated tree P3.1-W1 builds is the baseline of every cell it shares. The forms and the
-      dedicated tree are built in the setup, outside the timed region; each arm states its scope from
-      what its code calls (§21.5, P0.5) and names its workload's specification and realized
-      fingerprint (P0.6, P0.6-W3).
+      P3.2's matrix - graph tier `Reduce.Graph` in `DepthFirstReduceOrder`, guarded by the
+      representation (`BinaryTreeFormVertices`' dense guard over the forms, the tracked guard over a
+      hash set over the dedicated tree); DAG tier `DagFold.Fold`; tree tier `TreeFold.Fold` and the
+      `TreeMetrics` that run it; binary tier `Reduce.Binary` in-order - on a balanced and a skewed
+      form at two sizes, every arm answering the same height and size, and the binary tier's two
+      representations walking the same in-order sequence in a test that runs the order with its own
+      `EnteredValues` algebra, since an in-order arm returning a list would time allocation no other
+      cell does. The dedicated tree's tree-tier arm is the class's one benchmark baseline, and the
+      measurement reads each tier's dedicated-tree arm as that tier's reference, from the rows. Both
+      are the readings recorded in "L12 loop decisions". The forms and the dedicated tree are built
+      in the setup, outside the timed region; each arm states its scope from what its code calls
+      (§21.5, P0.5) and names its workload's specification and realized fingerprint (P0.6, P0.6-W3).
     - The class is named in "Measurement pending (phase 3)" under `StrategySwaps`. The arm types that
       exist only for the experiment are benchmark-tier types, not public library API, so P3.3-W2's
       selection changes no public surface.
@@ -11169,6 +11173,43 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   and the 5 catalog rows. Not docs-only: one test comment changes and it touches no assertion, so the
   test scope is the runs above and no build or lint scope applies beyond the lander's gate; `git
   diff` shows only this ledger and that comment. (w3)
+- 2026-12-04 — P3.3-W1a's record holds when re-read against HEAD, with two sentences corrected to
+  the readings the owner's session recorded for it and one sharpened to the code. At HEAD
+  `BinaryTreeRepresentationBenchmarks`
+  (`DSAExperimentation.Benchmarks/StrategySwaps/BinaryTreeRepresentationBenchmarks.cs:34`) holds
+  eleven arms - four graph-tier, three DAG-tier, two tree-tier and two binary-tier - and exactly one
+  `[Benchmark(Baseline = true)]`, `TreeTierOverDedicatedTree` (`:114-116`); the site landed as
+  `d08da8c9e`, an ancestor of HEAD, and neither it nor its test file has changed since. The class's
+  tests pass at HEAD (12 = 3 theories over the 4 shape/size workloads), its fingerprint is judged
+  by `WorkloadFingerprintTests` like every other class (no `KnownProcessDependent` or
+  `KnownUnwalkable` entry), and the item is named in "Measurement pending (phase 3)" (`:6263-6271`).
+  P3.2's matrix as its test holds it (`BinaryTreeTierMatrixTests.cs:30-70`) is eleven cells, and
+  ARCHITECTURE §13.7's table (`:1518-1523`) states ten of them with the form's own binary-tier slot
+  view in the paragraph after it (`:1525-1526`), so the record's "one per compatible cell" is read
+  as that test's eleven. The proof reran: renaming the baseline arm fails the tests' build with
+  CS1061 at `BinaryTreeRepresentationBenchmarksTests.cs:24` and `:31`, and the restored file left
+  `git status` clean. Two corrections. The record said "every arm answering the same size, height
+  and in-order sequence", but the arms answer height and size only and the in-order sequence is a
+  test that runs the order with its own `EnteredValues` algebra - an in-order arm returning a list
+  would time allocation no other cell does - as the reading of 2026-12-04 already states. It said
+  the dedicated tree "is the baseline of every cell it shares", but the class has one benchmark
+  baseline, the dedicated tree's tree-tier arm, and each tier's dedicated-tree arm is that tier's
+  reference read from the rows, also as that reading states. The sharpening: the graph tier is not
+  a reduce "and the depth-first walk" beside it - `Reduce.Graph` is walked in
+  `DepthFirstReduceOrder`, and its guard is the representation's pick, the forms' dense
+  `BinaryTreeFormVertices` guard (`Reduce.cs:369-411`) or, for the dedicated tree with no universe,
+  the tracked guard over a hash set (`:324-359`). No status, done-when, must-not, code, test,
+  benchmark or pending-list entry changes. This is the pass's unit because every implementable item
+  is claimed (`measure-phase-2` by w5, `measure-phase-3` by w4, `records-p2.5-w3-audit` by w3 and
+  `records-p2.7-w1g-audit` by w1) or waits (P2.7-W2a to W2d on the phase-2 measurement's remaining
+  sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3 on the phase-2 audit and phase 4
+  on phase 3's). It claims `records-p3.3-w1a-audit`. Checked: the class and its tests at HEAD,
+  `BinaryTreeTierMatrixTests.cs`, `BinaryTreeRepresentationForms.cs`, `BinaryTreeFormSlotsSource.cs`,
+  `HeightAndSizeReduceAlgebra.cs`, `BinaryTreeShape.cs`, `Reduce.cs`, `TreeMetrics.cs`,
+  `WorkloadColumn.cs`, `WorkloadFingerprintTests.cs`, ARCHITECTURE §13.7, `git show --stat
+  d08da8c9e`, the 12-test run, the mutation and its byte-identical restore, and `git diff` showing
+  only this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint
+  scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
