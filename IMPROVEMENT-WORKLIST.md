@@ -9026,10 +9026,10 @@ recommendation. The loop works on other items meanwhile.
   outstanding. Recommendation: (a), with the item's three-hour figure named as the pass budget so the
   two rules are not read as one. Until answered the loop reads the rule per pass, and every sub-pass
   it runs stays under an hour.
-- **P1.7 landed two walk tests; should one be retired?** What:
+- **Two walk tests for the vertical slices: should one be retired?** What:
   `DSAExperimentation.Learning.Tests` carries both
   `VerticalSliceWalkTests.TheTwoSlices_WalkFromTheCodeToThePagesAndBack` (`ae5011c85`) and
-  `SliceWalkTests.TheTwoSlices_AgreeEndToEnd` (`9cd41ffc6`), two implementations of one item. They
+  `SliceWalkTests.TheTwoSlices_AgreeEndToEnd` (`9cd41ffc6`), two implementations of P1.7. They
   overlap on most facts — LC 875's derived reach and curated reduction with the seven problems under
   their four variations, LC 104's reach and reduction through the fold tiers, the two specialization
   records and their evidence, and every blind list against its key — and each builds the full
@@ -9051,6 +9051,28 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-05 — The owner-queue question on P1.7's two walk tests is reworded so its heading no
+  longer begins with the item id. `P1.7` is a real item id (DONE at ledger line 2643), so the brief
+  generated at 00:38 on 2026-12-05 parsed this owner-queue entry as a second item row and listed
+  the DONE item again as `open` at ledger line 8346, with the title "landed two walk tests; should
+  one be retired? What:"; the driver's landing check reads a duplicated id as one item listed
+  twice, and a pass choosing from the table could mistrust P1.7's DONE status or re-take the item.
+  This is the parser defect the earlier `records-owner-queue-p25w3` pass fixed for an answered
+  entry, and this unanswered entry was its remaining occurrence in the queue. The heading now asks
+  the same question without a leading id, and the body names P1.7 where it said "one item"; the
+  question, its What, Why, Options and Recommendation, and P1.7's own item are unchanged. This is
+  the pass's unit because every implementable item is claimed or waits: `measure-phase-2` is held
+  by a claim directory with no owner file (created 00:37:02) so no second measurement pass can
+  claim it, `audit-phase-2` by w4, `records-p0.1-w4b-audit` by w2 and `records-p1.5-w2-audit` by
+  another pass; P2.7-W2b waits on M1b (M1b-1 is recorded unmeasured twice on the held lock and no
+  other M1b sub-pass is recorded), W2c on M2a-6 and M2a-7 to M2a-9, W2d on M2b, P2.8b on the owner
+  queue, P3.3-W2 on P3.4 and phase 4 on phase 3's audit. Checked: the brief's two P1.7 rows and
+  their line numbers, P1.7's item heading at 2643, every `- **` heading between the owner-queue
+  header (8065) and the loop-decisions header (8368) — the only id-like leading tokens are `D15`,
+  `D35`, `P2.8a's` and `P2.8b's`, which are not item ids — and `git diff` showing only this ledger.
+  It claims `records-owner-queue-p17`. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies.
 
 - 2026-12-04 — P2.12's record is re-read against HEAD and its Change corrected to the contract's
   two-parameter form; the priority-direction fix that changed it (`5f65a8c84`) had updated
