@@ -1,9 +1,14 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Deque;
+using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
+using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 using DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures;
 
 using Edges = DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<
     DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedNode, int>;
+using IntEdges = DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<int, int>;
 using Entry = (DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedNode Vertex, int Distance);
 using Weighted = DSAExperimentation.DataStructures.Graph.Contracts.Topologies.StaticWeightedSuccessors<
     DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedTopology,
@@ -76,6 +81,32 @@ public sealed class ZeroOneBreadthFirstDistancesTests
         Assert.Equal(1, distances[t]);
     }
 
+    // Integer vertices over a dense universe: the distances fill a DenseVertexMap, one array slot per
+    // vertex, and must answer exactly as the dictionary overload does - including leaving a vertex the
+    // source cannot reach unset rather than at the default zero.
+    [Fact]
+    public void From_IntoADenseMap_AnswersAsTheDictionaryOverload()
+    {
+        var random = new Random(Seed);
+        var universe = new ArrayVertices<int>([.. Enumerable.Range(0, VertexCount)]);
+
+        for (var graph = 0; graph < GraphCount; graph++)
+        {
+            var adjacency = RandomIntZeroOneGraph(random);
+            var expected = ZeroOneBreadthFirstDistances.From<IntGraph, int, IntEdges>(adjacency, 0);
+            var distances = new DenseVertexMap<int, int, ArrayVertices<int>>(universe);
+
+            ZeroOneBreadthFirstDistances.From<IntGraph, int, IntEdges, Deque<(int Vertex, int Distance)>, DenseVertexMap<int, int, ArrayVertices<int>>>(
+                adjacency, 0, new Deque<(int Vertex, int Distance)>(), distances);
+
+            for (var vertex = 0; vertex < VertexCount; vertex++)
+            {
+                Assert.Equal(expected.TryGetValue(vertex, out var want), distances.TryGetValue(vertex, out var got));
+                Assert.Equal(want, got);
+            }
+        }
+    }
+
     [Fact]
     public void From_EdgeHeavierThanOne_Throws()
     {
@@ -106,6 +137,24 @@ public sealed class ZeroOneBreadthFirstDistancesTests
 
     private static void AssertSame(Dictionary<WeightedNode, int> expected, Dictionary<WeightedNode, int> actual)
         => Assert.Equal(expected.OrderBy(pair => pair.Key.Name), actual.OrderBy(pair => pair.Key.Name));
+
+    // Sparse enough (one edge per vertex on average) that some vertices stay unreached.
+    private static IntGraph RandomIntZeroOneGraph(Random random)
+    {
+        var adjacency = Enumerable.Range(0, VertexCount).Select(_ => new List<(int Weight, int Target)>()).ToArray();
+
+        for (var edge = 0; edge < VertexCount; edge++)
+        {
+            adjacency[random.Next(VertexCount)].Add((random.Next(HeavierThanUnit), random.Next(VertexCount)));
+        }
+
+        return new IntGraph(adjacency);
+    }
+
+    private readonly struct IntGraph(List<(int Weight, int Target)>[] adjacency) : IWeightedSuccessors<int, IntEdges, int>
+    {
+        public IntEdges Successors(int vertex) => new(adjacency[vertex]);
+    }
 
     private static WeightedNode RandomZeroOneGraph(Random random)
     {

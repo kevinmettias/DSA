@@ -247,6 +247,7 @@ DSAExperimentation.Algorithms.ShortestPaths.ShortestPath+SearchState`3	requires	
 DSAExperimentation.Algorithms.ShortestPaths.ZeroHeuristic`2	implements	DSAExperimentation.Algorithms.ShortestPaths.IPathHeuristic`2	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.ShortestPaths.ZeroOneBreadthFirstDistances	requires	DSAExperimentation.DataStructures.Deque.IDeque`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.ShortestPaths.ZeroOneBreadthFirstDistances	requires	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IEdges`2	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.ShortestPaths.ZeroOneBreadthFirstDistances	requires	DSAExperimentation.DataStructures.Graph.Contracts.Properties.IVertexMap`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.ShortestPaths.ZeroOneBreadthFirstDistances	requires	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IWeightedSuccessors`3	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Sifting.HeapByTopology`2	implements	DSAExperimentation.DataStructures.Heap.IPriorityQueue`2	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Sifting.HeapByTopology`2	requires	DSAExperimentation.DataStructures.Heap.IHeapOrder`1	Declared	declaration: generic constraint

@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Deque;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 
@@ -14,6 +15,10 @@ namespace DSAExperimentation.Algorithms.ShortestPaths;
 // IDeque says exactly "insert and remove at both ends", which is all the search asks for, and any
 // witness (the circular-buffer Deque, the doubly linked LinkedDeque) gives the same distances. The
 // overload without a frontier composes the circular-buffer Deque.
+//
+// The distances are a vertex property map (IVertexMap): the overloads that return a dictionary keep
+// them in a HashVertexMap, and the map overload fills whichever map the caller supplies - a
+// DenseVertexMap over a dense universe keeps one array slot per vertex and pays no hash.
 //
 // A vertex can be pushed more than once (once per improvement, as in Dijkstra without decrease-key);
 // each entry carries the distance it was pushed at, so a stale entry is skipped when popped.
@@ -34,7 +39,8 @@ public static class ZeroOneBreadthFirstDistances
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, int>
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, int>
-        => Search<TWeighted, TVertex, TEdges, Deque<(TVertex Vertex, int Distance)>>(weighted, source, new());
+        => Search<TWeighted, TVertex, TEdges, Deque<(TVertex Vertex, int Distance)>, HashVertexMap<TVertex, int>>(
+            weighted, source, new(), new()).Values;
 
     /// <summary>
     /// Finds the shortest distance from the source to every vertex it reaches over 0- and 1-weighted edges, keeping
@@ -63,36 +69,68 @@ public static class ZeroOneBreadthFirstDistances
             throw new ArgumentException("The frontier must start empty.", nameof(frontier));
         }
 
-        return Search<TWeighted, TVertex, TEdges, TDeque>(weighted, source, frontier);
+        return Search<TWeighted, TVertex, TEdges, TDeque, HashVertexMap<TVertex, int>>(
+            weighted, source, frontier, new()).Values;
     }
 
-    private static Dictionary<TVertex, int> Search<TWeighted, TVertex, TEdges, TDeque>(
-        TWeighted weighted, TVertex source, TDeque frontier)
+    /// <summary>
+    /// Fills a caller-supplied distance map with the shortest distance from the source to every vertex it reaches
+    /// over 0- and 1-weighted edges, keeping the frontier in a caller-chosen double-ended queue.
+    /// </summary>
+    /// <param name="weighted">The graph's weighted adjacency, every edge weighing 0 or 1.</param>
+    /// <param name="source">The vertex every distance is measured from.</param>
+    /// <param name="frontier">An empty double-ended queue the search fills and drains from the front.</param>
+    /// <param name="distances">
+    /// A map with no value set, which the search fills: each vertex reachable from <paramref name="source"/>, the
+    /// source itself at zero, gets its shortest distance, and an unreached vertex stays unset.
+    /// </param>
+    /// <exception cref="ArgumentException"><paramref name="frontier"/> already holds entries.</exception>
+    /// <exception cref="InvalidOperationException">An edge the search reaches weighs neither 0 nor 1.</exception>
+    public static void From<TWeighted, TVertex, TEdges, TDeque, TDistances>(
+        TWeighted weighted, TVertex source, TDeque frontier, TDistances distances)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, int>
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, int>
         where TDeque : class, IDeque<(TVertex Vertex, int Distance)>
+        where TDistances : struct, IVertexMap<TVertex, int>
     {
-        var distances = new Dictionary<TVertex, int> { [source] = 0 };
+        if (frontier.Count != 0)
+        {
+            throw new ArgumentException("The frontier must start empty.", nameof(frontier));
+        }
+
+        _ = Search<TWeighted, TVertex, TEdges, TDeque, TDistances>(weighted, source, frontier, distances);
+    }
+
+    private static TDistances Search<TWeighted, TVertex, TEdges, TDeque, TDistances>(
+        TWeighted weighted, TVertex source, TDeque frontier, TDistances distances)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, int>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, int>
+        where TDeque : class, IDeque<(TVertex Vertex, int Distance)>
+        where TDistances : struct, IVertexMap<TVertex, int>
+    {
+        distances.Set(source, 0);
         frontier.PushFront((source, 0));
 
         while (frontier.TryPopFront(out var entry))
         {
-            if (entry.Distance == distances[entry.Vertex])
+            if (distances.TryGetValue(entry.Vertex, out var settled) && entry.Distance == settled)
             {
-                Relax<TWeighted, TVertex, TEdges, TDeque>(weighted, entry, distances, frontier);
+                Relax<TWeighted, TVertex, TEdges, TDeque, TDistances>(weighted, entry, distances, frontier);
             }
         }
 
         return distances;
     }
 
-    private static void Relax<TWeighted, TVertex, TEdges, TDeque>(
-        TWeighted weighted, (TVertex Vertex, int Distance) entry, Dictionary<TVertex, int> distances, TDeque frontier)
+    private static void Relax<TWeighted, TVertex, TEdges, TDeque, TDistances>(
+        TWeighted weighted, (TVertex Vertex, int Distance) entry, TDistances distances, TDeque frontier)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, int>
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, int>
         where TDeque : class, IDeque<(TVertex Vertex, int Distance)>
+        where TDistances : struct, IVertexMap<TVertex, int>
     {
         var edges = weighted.Successors(entry.Vertex);
 
@@ -106,7 +144,7 @@ public static class ZeroOneBreadthFirstDistances
                 continue;
             }
 
-            distances[neighbor] = candidate;
+            distances.Set(neighbor, candidate);
 
             if (weight == FreeStep)
             {
