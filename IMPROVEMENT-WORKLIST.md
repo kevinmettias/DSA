@@ -1715,6 +1715,29 @@ for this line.**
     cannot read - `MultilevelListNotation.cs` and `ParseLispExpressionPromise.cs` - were set aside
     for that measurement and restored byte-identically). `suppressions.json` added one
     `check-literals` glob for the tests, classified by line. Gate PASS.
+    **Re-read 2026-12-04 (records pass):** the record holds at HEAD, with its 39 marked as the
+    landing's. `Learning/Concepts/` holds the same seven concept types, each a sealed `record`
+    deriving `Concept` with its `<Name>.md` beside it, so P1.3's five and P1.4-W2's `AnswerSearch`
+    and `LowerBoundSearch` are accounted for. The model facts are unsplit: twelve
+    `RelationshipKind`s and five `EvidenceClass`es (`RelationshipKind.cs`, `EvidenceClass.cs`),
+    pinned by `RelationshipTests.RelationshipKinds_AreExactlySectionsTwelve` and
+    `EvidenceClasses_AreExactlySectionsFive`, which also construct every kind and evidence class
+    over the probe concept; five `RelationshipEndKind`s, each factory refusing a type outside its
+    tier (`RelationshipEnd.cs:45-120`, `RelationshipEndKind.cs`); and variations discovered from
+    static properties rather than a hand list (`ConceptSet.VariationsOf`, `ConceptSet.cs:34-41`),
+    with `MonotoneBoundarySearch.ComputedFeasibility` still declared
+    (`MonotoneBoundarySearch.cs:58`). The two projects are still in `DSA.slnx` and both the solutions
+    and benchmarks projects still grant the learning project `InternalsVisibleTo`
+    (`DSAExperimentation.LeetCode.Solutions.csproj:8`, `DSAExperimentation.Benchmarks.csproj:10`);
+    `Program.cs` carries the three verbs the Outcome describes (`index`, `pages`, `study`,
+    `:14-16`), and an unknown command is still refused (`:76-81`). The 39 is the landing's count -
+    P1.3's record states 39 before its 12, reaching 51 - and 205 is HEAD's: `dotnet test
+    DSAExperimentation.Learning.Tests -c Release` passes 205 of 205. The proof reran: moving
+    `ProbeConcept.md` aside failed
+    `WithoutDocument_AConceptWithItsMarkdown_IsNotReported` and
+    `EveryConceptUnderTest_HasAuthoredMarkdownBesideIt` (2 of 2), and restoring the original
+    394-byte file byte-identically (`git status` clean, `git diff` empty) returned both to green.
+    No status, done-when, must-not, code, test or benchmark changes.
 
 - **P1.2 The derived index — DONE (2026-12-03).** The facts the code already states, gathered for the whole corpus.
   - Change: `dotnet run --project DSAExperimentation.Learning -- index` writes
@@ -14177,6 +14200,26 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `git merge-base --is-ancestor d4a75e92e HEAD`, and `git diff` showing only this ledger. Docs-only,
   so the ledger is the only changed file and no build, test or lint scope applies beyond the
   lander's gate. (w5)
+- 2026-12-04 — P1.1's record holds when re-read against HEAD, with its 39 marked as the landing's
+  and its proof rerun. At HEAD `Learning/Concepts/` holds the same seven concepts and documents,
+  the model keeps its twelve relationship kinds, five evidence classes, five end kinds and
+  discovered variations, both the solutions and benchmarks projects still grant the learning
+  project `InternalsVisibleTo`, and Learning.Tests passes 205 of 205 in Release. The proof reran:
+  removing `ProbeConcept.md` failed its two document tests (2 of 2), and the original 394-byte
+  file restored byte-identically (`git status` clean, `git diff` empty) returned both to green.
+  Nothing is corrected: the record's only count that needed its provenance stated is the 39, which
+  P1.3's "39 before" confirms as the landing's. This is the pass's unit because every implementable
+  item is claimed (`measure-phase-2` by w4, `measure-phase-3` by w3, and
+  `records-p0.1-w4b-audit` and `records-p0.6-w1-audit` by w2 and w5) or waits (P2.7-W2b to W2d on
+  the phase-2 measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase
+  3's audit on the phase-2 audit and phase 4 on phase 3's), and P1.1 is one phase-1 record no
+  records claim had covered. It claims `records-p1.1-audit`. Checked: the seven concept types and
+  their documents, `Concept`, `ConceptSet`, `RelationshipEnd`, `RelationshipKind`, `EvidenceClass`,
+  `Variation`, `RelationshipTests`, `ConceptDocumentsTests`, `DSA.slnx`, both projects'
+  `InternalsVisibleTo`, `Program.cs`, P1.3's "39 before" sentence, the Release Learning.Tests run
+  (205 passed, 0 failed), the proof's two failing tests and their green rerun after a
+  byte-identical restore, and `git diff` showing only this ledger. Docs-only, so the ledger is the
+  only changed file and no build, test or lint scope applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
