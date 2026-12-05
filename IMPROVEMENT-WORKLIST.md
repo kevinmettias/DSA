@@ -6746,6 +6746,29 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     throws; `DSAExperimentation` built with 0 warnings and `DSAExperimentation.Tests` passed 5,169
     of 5,169.
 
+- **P2.19 The deadline family's bucketed configuration — DONE (2026-12-04; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's Mechanisms family names a third deadline configuration, "buckets for a bounded
+    horizon", beside the heap form P2.18 built and `ExpiringSet`'s FIFO form.
+  - Change:
+    - `IDeadlineQueue<TItem>` states the family's relation (schedule at a deadline, take earliest
+      due, caller-named time); `DeadlineQueue` implements it unchanged.
+    - `BucketedDeadlineQueue<TItem>` implements it over a ring of horizon-plus-one buckets: a deadline
+      must lie inside the horizon, scheduling and taking are amortized O(1), and a sweep processes at
+      most one full ring per call however far the caller jumps.
+  - Territory: `Mechanisms/DeadlineQueue/`; `DSAExperimentation.Tests/Mechanisms/DeadlineQueue/`;
+    `ARCHITECTURE.md` §13's deadline row and §17.6b's mechanism paragraph; this item.
+  - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the bucketed
+    queue's laws; `DeadlineQueue`'s behaviour is unchanged apart from the added interface; no
+    LeetCode, benchmark or solution file change.
+  - Must not: change `DeadlineQueue` or `ExpiringSet`, accept a deadline outside the horizon or before
+    now, or let equal deadlines leave in bucket order rather than scheduling order.
+  - Proof: items are taken only once due and in deadline order; a deadline beyond the horizon or
+    before now throws; an item due at the current moment is taken by that call; a large time jump
+    takes every overdue item in deadline order; equal deadlines leave in scheduling order; both
+    implementations answer through `IDeadlineQueue`; `DSAExperimentation` built with 0 warnings and
+    `DSAExperimentation.Tests` passed 5,210 of 5,210.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

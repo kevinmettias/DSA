@@ -14,7 +14,7 @@ namespace DSAExperimentation.Mechanisms.DeadlineQueue;
 // deadline earlier than now schedules an already-due item rather than being refused.
 /// <summary>A schedule of items with arbitrary deadlines, from which the earliest due item is taken first.</summary>
 /// <typeparam name="TItem">The scheduled item's type.</typeparam>
-public sealed class DeadlineQueue<TItem>
+public sealed class DeadlineQueue<TItem> : IDeadlineQueue<TItem>
 {
     private const string TimeRunsBackwardsMessage = "Time must not run backwards.";
 

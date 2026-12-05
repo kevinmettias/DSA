@@ -993,7 +993,7 @@ specifically:
 | --- | --- |
 | `Cache/` | `ICache`, `CacheConstants`, `LruCache/LruCache`, `LfuCache/LfuCache`, `IEvictionPolicy`, `FifoEvictionPolicy`, `PolicyCache` (§13.7) |
 | `ExpiringSet/` | `ExpiringSet` — keys that lapse a fixed time after their life last started, counted at a moment the caller names; LC 1797's authentication manager |
-| `DeadlineQueue/` | `DeadlineQueue`, `DeadlineEntry`, `DeadlineOrder` — arbitrary per-item deadlines on a priority queue, earliest due first with scheduling order breaking ties: the deadline family's heap configuration beside `ExpiringSet`'s FIFO form |
+| `DeadlineQueue/` | `IDeadlineQueue`, `DeadlineQueue`, `BucketedDeadlineQueue`, `DeadlineEntry`, `DeadlineOrder` — the deadline family's two configurations: arbitrary per-item deadlines on a priority queue, earliest due first with the scheduling sequence breaking ties, and a bounded-horizon ring of buckets with amortized constant-time scheduling and taking, beside `ExpiringSet`'s FIFO form |
 | `SmallestFreeAllocator/` | `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set |
 
 **`Domain/`** is organized by subject, and holds what problems say about their world (§17.6):
@@ -2704,7 +2704,10 @@ names that. Time is passed in rather than read (§17.6c), and with a fixed time-
 lives start in is the order they end in, so a queue in that order lets lapsed keys go in amortized
 O(1). `DeadlineQueue` is the family's heap configuration: arbitrary per-item deadlines, the earliest
 due item taken first in O(log n), with the scheduling sequence breaking deadline ties and time still
-passed in (the architecture review of 2026-12-04, its Mechanisms family). `SmallestFreeAllocator` is
+passed in (the architecture review of 2026-12-04, its Mechanisms family). `BucketedDeadlineQueue` is its third configuration: a bounded horizon
+and one bucket per moment, sweeping at most one full ring per call, O(1) amortized where the heap form
+is O(log n); both implement `IDeadlineQueue`, so an algorithm written against the relation works over
+either. `SmallestFreeAllocator` is
 the line's other side: `Allocate` hands out the smallest number not
 currently held, a value the caller never stored, and `TryRelease` takes back only a number it holds.
 A counter stands for every number never issued, so only released numbers take space: a min-heap
