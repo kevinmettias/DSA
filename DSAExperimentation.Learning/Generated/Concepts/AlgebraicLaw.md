@@ -127,7 +127,9 @@ serves the weaker contract.
 
 ## Related concepts
 
-- none
+### requires
+
+- Declared: [Range aggregation](RangeAggregation.md) requires [Algebraic law](AlgebraicLaw.md) — DSAExperimentation/Domain/Mathematics/Algebra/Addition.cs
 
 ## Specialization records
 

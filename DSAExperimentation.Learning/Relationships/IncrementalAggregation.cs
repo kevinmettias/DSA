@@ -24,6 +24,7 @@ internal static class IncrementalAggregationRelationships
     internal static IReadOnlyList<Relationship> All { get; } =
     [
         Relationship.Refines(typeof(PrefixDifference), typeof(RangeAggregation), PrefixTotalsSource),
+        Relationship.Requires(typeof(RangeAggregation), typeof(AlgebraicLaw), AdditionSource),
 
         // The family's law and its witnesses, all in Domain/Mathematics/Algebra.
         Relationship.ImplementsDomain(typeof(Addition<>), typeof(AlgebraicLaw), AdditionSource),

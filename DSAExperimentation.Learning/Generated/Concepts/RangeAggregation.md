@@ -142,6 +142,10 @@ drops them and keeps the shape.
 
 - Declared: [Prefix difference](PrefixDifference.md) refines [Range aggregation](RangeAggregation.md) — DSAExperimentation/DataStructures/PrefixSums/PrefixSums.cs
 
+### requires
+
+- Declared: [Range aggregation](RangeAggregation.md) requires [Algebraic law](AlgebraicLaw.md) — DSAExperimentation/Domain/Mathematics/Algebra/Addition.cs
+
 ## Specialization records
 
 ### Specialization: Range aggregation to Prefix difference

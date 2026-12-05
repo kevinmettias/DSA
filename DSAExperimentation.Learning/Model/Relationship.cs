@@ -101,6 +101,11 @@ internal readonly record struct Relationship
     internal static Relationship Composes(Type whole, Type part, string source) =>
         ConceptPair(whole, RelationshipKind.Composes, part, source);
 
+    // A curated requirement: the first concept's computation depends on the second's law or
+    // capability, which a reader meets first. The source is where the dependency is stated.
+    internal static Relationship Requires(Type dependent, Type required, string source) =>
+        ConceptPair(dependent, RelationshipKind.Requires, required, source);
+
     // A curated implementation: a library type realizes a concept. It is the one relationship a
     // concept page's implementations section can show for a concept no specialization record names,
     // and its evidence is declared - the type and the concept are both checked at compile time, the

@@ -146,6 +146,16 @@ public sealed partial class RelationshipTests
     }
 
     [Fact]
+    public void Requires_ADependentConceptAndItsRequirement_StatesTheDependentAsFrom()
+    {
+        var relationship = Relationship.Requires(typeof(TreeFold), typeof(DagFold), Source);
+
+        Assert.Equal(typeof(TreeFold), relationship.From.Type);
+        Assert.Equal(typeof(DagFold), relationship.To.Type);
+        Assert.Equal(RelationshipKind.Requires, relationship.Kind);
+    }
+
+    [Fact]
     public void ImplementsDomain_ADomainModelAndAConcept_StatesTheModelAsFrom()
     {
         var relationship = Relationship.ImplementsDomain(

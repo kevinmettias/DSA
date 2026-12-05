@@ -10655,6 +10655,29 @@ Reconciliation:
     family and document rules pass; the suite passes 228 of 228; the changed-file gate is clean on
     the two source files; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.109 The concept-level requirement, and the aggregation's law — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the relationship model has carried the `requires` kind since P1.1, and the page builder
+    renders it, but only strategy-to-concept requirements were ever curated; the rule concepts of
+    P2.107 and P2.108 are exactly what other concepts depend on, and the index could not say so.
+    Range aggregation's page states in prose that its algebra must be a monoid; the law it rests on
+    now has a page of its own, unreachable from that page.
+  - Change:
+    - `Relationship.Requires` joins the concept-pair factories (dependent first, requirement
+      second), and one requirement is curated: `RangeAggregation` requires `AlgebraicLaw`, sourced
+      where the law's chain is stated (`Addition.cs`). Both pages' related sections render it under
+      "requires", and a factory fact pins its direction.
+  - Territory: `DSAExperimentation.Learning/Model/Relationship.cs`,
+    `Relationships/IncrementalAggregation.cs`; `DSAExperimentation.Learning.Tests/RelationshipTests.cs`;
+    the two regenerated concept pages; this item.
+  - Done when: the learning suite passes with the fact and the regenerated pages, and the gate is
+    clean on the three source files.
+  - Must not: change a concept, its family order or a law's text, or curate a requirement whose
+    source does not state it.
+  - Proof: the range-aggregation page reads "Range aggregation requires Algebraic law"; the law's
+    page shows the same statement under its related concepts; the suite grows from 228 to 229 and
+    passes; the gate is clean; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
