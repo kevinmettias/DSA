@@ -8641,6 +8641,35 @@ the deferred list rather than another run.
     the heap answers through `IPriorityQueue`; `DSAExperimentation` built with 0 warnings,
     `DSAExperimentation.Tests` passed 5,344 of 5,344 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its two passing counts
+    marked as the landing's and its Why read as the landing's state. `4c0b4e0bc` is an ancestor of
+    HEAD and its five files are the item's Change and Territory - the new `LeftistHeap`, its test,
+    the generated index's three rows, `ARCHITECTURE.md`'s heap-table row and this item - none a
+    LeetCode, benchmark, solution or timed file; the diff since it over both `DataStructures/Heap/`
+    folders is empty, so the type and its test are byte-identical at HEAD. There
+    `LeftistHeap<Element, TOrder>` keeps a linked `_root` and `Count`; `Push` merges a new node into
+    the root (`LeftistHeap.cs:25-29`), `TryPop` merges the root's two children after peeking
+    (`:51-61`), and `MergeWith` merges the other's root and then clears the other's root and count
+    (`:66-74`); the private `Merge` puts the higher-priority root above by `TOrder.HasPriority`,
+    recurses down that node's right spine (`:90-95`), swaps the children when the left rank is
+    smaller (`:97-100`) and sets the rank to the right child's plus one (`:102`), a null child
+    ranking 0. The five facts cover both configurations' drain order, the six-element merge with the
+    sibling emptied, both empty Try forms and the contract read. The generated index carries the
+    type's `implements` and `requires` rows and the nested node's `requires` row
+    (`relationships.tsv:2924-2926`), and §4's heap table names it (`ARCHITECTURE.md:232`). The proof
+    reran: the five facts pass; changing the merge's priority test from
+    `HasPriority(right.Value, left.Value)` to `HasPriority(left.Value, right.Value)` failed 4 of the
+    5 (`Empty_TryFormsAnswerFalse` alone passing), showing the tests carry the ordering; the file
+    was restored byte-identically from its HEAD blob (SHA-256 `17eb2e56...`), leaving `git status`
+    and `git diff` empty, and the five are green again. At HEAD the Release library builds with 0
+    warnings, `DSAExperimentation.Tests` passes 5,456 of 5,456 and
+    `DSAExperimentation.Learning.Tests` 226 of 226, so the record's 5,344 and 205 are the landing's
+    counts. Observation, no item opened: no fact observes the rank discipline itself - `Rank` is
+    private and the tests assert only the order, the emptied sibling, the empty Try forms and the
+    contract - so the left-spine balance is held by the code read, not by a test; the done-when
+    asks for the heap laws and the merge, which the five facts cover. P2.52's `SkewHeap` has since
+    added the second meldable witness, so the Why's "had no meldable form" is the landing-time state.
+    No timed file changed, so the phase's measurement list gains nothing.
 
 - **P2.52 The second mergeable configuration, the skew heap — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -12093,6 +12122,37 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-05 — P2.51's mergeable leftist-heap record holds when re-read against HEAD, with its two
+  passing counts marked as the landing's and its Why read as the landing's state. `4c0b4e0bc` is
+  an ancestor of HEAD and touched five files - the new `LeftistHeap`, its test, the generated
+  index's three rows (`relationships.tsv:2924-2926`), `ARCHITECTURE.md`'s heap row
+  (`ARCHITECTURE.md:232`) and this item - none a LeetCode, benchmark, solution or timed file, and
+  the diff since over both heap folders is empty, so the type and test are byte-identical at HEAD.
+  There the type keeps a linked root and count; `Push`, `TryPop` and `MergeWith` all call the one
+  private `Merge`, which puts the higher-priority root above by `TOrder.HasPriority`, recurses down
+  its right spine, swaps children when the left rank is smaller, sets the rank to the right child's
+  plus one, and `MergeWith` then clears the other heap's root and count. The five facts cover both
+  configurations' drain order, the six-element merge with the sibling emptied, both empty Try forms
+  and the contract read. The proof reran: five of five green; changing the priority test to
+  `HasPriority(left.Value, right.Value)` failed 4 of 5 (`Empty_TryFormsAnswerFalse` alone passing);
+  the file was restored byte-identically from its HEAD blob (SHA-256 `17eb2e56...`), `git status`
+  and `git diff` empty, and five of five green. At HEAD the Release library builds with 0 warnings,
+  `DSAExperimentation.Tests` passes 5,456 of 5,456 and `DSAExperimentation.Learning.Tests` 226 of
+  226, so 5,344 and 205 are the landing's counts. The tests do not observe the private rank
+  discipline, which is the implementation's mechanism and not a done-when fact, and P2.52 has since
+  added the second meldable witness, so the Why's "had no meldable form" is the landing-time state;
+  recorded as observations, no item opened. This is the pass's unit because every implementable
+  item is claimed (`measure-phase-2` and `records-p1.5-w2-audit` by claim directories with no owner
+  file, and `records-p2.48-audit` and `records-p2.52-audit` by w4 and w3) or deferred by the
+  owner's 2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2 and P3.4, and
+  phase 4's items), and P2.51 is the next phase-2 library item no records claim had covered. It
+  claims `records-p2.51-audit`. Checked: the ancestry, the landing's stat and message, the diff
+  since it over both heap folders, the class and its `Merge` at HEAD, the five-fact test file, the
+  index rows, §4's row, the Release build, the focused run before, under and after the mutation,
+  the full library and Learning suites, and `git status`/`git diff` empty after the restore.
+  Docs-only, so the ledger is the only changed file and no build, test or lint scope applies
+  beyond the lander's gate. (w2)
 
 - 2026-12-05 — P2.50's left-leaning red-black record holds when re-read against HEAD, with its two
   passing counts marked as the landing's and its coloring held by the code read, not by a test.
