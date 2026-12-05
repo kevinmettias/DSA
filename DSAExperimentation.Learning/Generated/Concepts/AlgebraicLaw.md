@@ -141,6 +141,9 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
+A type's line names the curation that claims it, the derived count of enrolled
+strategies whose code reaches it, or both.
+
 - `DSAExperimentation.Domain.Mathematics.Algebra.Addition`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/Addition.cs); reached by 48 enrolled strategies (derived)
 - `DSAExperimentation.Domain.Mathematics.Algebra.BitwiseXor`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/BitwiseXor.cs); reached by 2 enrolled strategies (derived)
 - `DSAExperimentation.Domain.Mathematics.Algebra.DirectProduct`4` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/DirectProduct.cs); reached by 4 enrolled strategies (derived)

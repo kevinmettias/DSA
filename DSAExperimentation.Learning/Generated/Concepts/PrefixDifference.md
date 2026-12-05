@@ -180,6 +180,9 @@ array, and the two indexes a range names.
 
 ## Implementations
 
+A type's line names the curation that claims it, the derived count of enrolled
+strategies whose code reaches it, or both.
+
 - `DSAExperimentation.DataStructures.PrefixSums.PrefixSums`2` — reached by 9 enrolled strategies (derived)
 
 ## Experiments

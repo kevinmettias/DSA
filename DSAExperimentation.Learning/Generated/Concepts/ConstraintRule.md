@@ -130,6 +130,9 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
+A type's line names the curation that claims it, the derived count of enrolled
+strategies whose code reaches it, or both.
+
 - `DSAExperimentation.Domain.Mathematics.Constraints.HashedAllDifferent`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Constraints/HashedAllDifferent.cs)
 - `DSAExperimentation.Domain.Mathematics.Constraints.HashedMaximumMultiplicity`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Constraints/HashedMaximumMultiplicity.cs)
 - `DSAExperimentation.Domain.Mathematics.Constraints.PairwiseAllDifferent`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Constraints/PairwiseAllDifferent.cs)

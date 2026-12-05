@@ -276,6 +276,9 @@ random-access sequence witness and a comparer.
 
 ## Implementations
 
+A type's line names the curation that claims it, the derived count of enrolled
+strategies whose code reaches it, or both.
+
 - `DSAExperimentation.Algorithms.Searching.BinarySearch` — reached by 81 enrolled strategies (derived)
 - `DSAExperimentation.Algorithms.Searching.MonotonePredicateSearch` — reached by 33 enrolled strategies (derived)
 

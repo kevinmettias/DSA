@@ -149,6 +149,9 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
+A type's line names the curation that claims it, the derived count of enrolled
+strategies whose code reaches it, or both.
+
 - `DSAExperimentation.Algorithms.Metrics.TreeMetrics` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Metrics/TreeMetrics.cs); reached by 2 enrolled strategies (derived)
 - `DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeChildren.cs); reached by 16 enrolled strategies (derived)
 - `DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs); reached by 16 enrolled strategies (derived)

@@ -152,6 +152,9 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
+A type's line names the curation that claims it, the derived count of enrolled
+strategies whose code reaches it, or both.
+
 - `DSAExperimentation.DataStructures.MonotonicDeque.MinMaxWindow`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/MonotonicDeque/MinMaxWindow.cs); reached by 6 enrolled strategies (derived)
 - `DSAExperimentation.DataStructures.MonotonicDeque.MonotonicDeque`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/MonotonicDeque/MonotonicDeque.cs); reached by 14 enrolled strategies (derived)
 - `DSAExperimentation.DataStructures.ParetoFrontier.ParetoFrontier`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/ParetoFrontier/ParetoFrontier.cs)

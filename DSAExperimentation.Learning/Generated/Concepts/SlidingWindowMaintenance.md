@@ -143,6 +143,9 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
+A type's line names the curation that claims it, the derived count of enrolled
+strategies whose code reaches it, or both.
+
 - `DSAExperimentation.Algorithms.SlidingWindow.SlidingWindowSearch` — named by the curated implementation relationship (DSAExperimentation/Algorithms/SlidingWindow/SlidingWindowSearch.cs)
 
 ## Experiments

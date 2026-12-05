@@ -157,6 +157,9 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
+A type's line names the curation that claims it, the derived count of enrolled
+strategies whose code reaches it, or both.
+
 - `DSAExperimentation.Algorithms.DynamicProgramming.DenseMemoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/DenseMemoizer.cs); reached by 1 enrolled strategies (derived)
 - `DSAExperimentation.Algorithms.DynamicProgramming.Memoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs); reached by 146 enrolled strategies (derived)
 - `DSAExperimentation.Algorithms.DynamicProgramming.RollingTabulation` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/RollingTabulation.cs)

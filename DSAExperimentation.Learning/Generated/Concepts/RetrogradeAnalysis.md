@@ -135,6 +135,9 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
+A type's line names the curation that claims it, the derived count of enrolled
+strategies whose code reaches it, or both.
+
 - `DSAExperimentation.Algorithms.GameSearch.RetrogradeAnalysis` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs); reached by 1 enrolled strategies (derived)
 
 ## Experiments

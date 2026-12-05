@@ -246,6 +246,9 @@ success-or-failure result channel.
 
 ## Implementations
 
+A type's line names the curation that claims it, the derived count of enrolled
+strategies whose code reaches it, or both.
+
 - `DSAExperimentation.Algorithms.Folding.Dags.DagFold` — reached by 2 enrolled strategies (derived)
 
 ## Experiments

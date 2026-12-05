@@ -206,6 +206,9 @@ stack, nothing retained per node.
 
 ## Implementations
 
+A type's line names the curation that claims it, the derived count of enrolled
+strategies whose code reaches it, or both.
+
 - `DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold` — reached by 12 enrolled strategies (derived)
 
 ## Experiments

@@ -5151,8 +5151,9 @@ implementation, specialization axes, failure conditions, deviations (where an ap
 from the general structure, and whether the limit is mathematical or the library's), complexity and
 interview derivation. The generated sections follow: related concepts by
 relationship and evidence class with a pointer to the concept graph, specialization records,
-implementations, experiments, and the problems that apply the concept, grouped by the variation each
-takes of it. The index's other direction is generated beside them: a page per problem lists its
+implementations - each line naming the curation's source, the derived count of enrolled strategies
+whose code reaches the type, or both - experiments, and the problems that apply the concept,
+grouped by the variation each takes of it. The index's other direction is generated beside them: a page per problem lists its
 strategies and, for each, the concept and variation it applies, the problem index names on each entry
 the concepts and variations that problem takes and lists the questions it proposes a concept for,
 saying each is not implemented, and the two page kinds link to each other. The

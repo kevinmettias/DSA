@@ -11248,6 +11248,29 @@ Reconciliation:
     states only its source; the suite passes 252 of 252; the gate reports 0 findings; `DSA.slnx`
     builds with 0 warnings and 0 errors.
 
+- **P2.133 The implementation evidence is explained where it is shown — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: P2.132 made an implementation line carry the curation's source, the derived count of
+    strategies reaching the type, or both, but the section gave no key to the two forms, and
+    ARCHITECTURE 21.4 did not record the derived-reach form either; a reader could not tell why one
+    line names a file and another a number.
+  - Change:
+    - The Implementations section opens with one sentence naming its two evidence forms whenever it
+      lists a type, pinned by a renderer test; ARCHITECTURE 21.4 states each line names the
+      curation's source, the derived count, or both. The twenty concept pages with implementations
+      were regenerated.
+  - Territory: `DSAExperimentation.Learning/Pages/ConceptPageRenderer.cs`;
+    `DSAExperimentation.Learning.Tests/ConceptPageRendererTests.cs`; `ARCHITECTURE.md`; the
+    regenerated concept pages; this item.
+  - Done when: the learning suite passes with the pinned sentence, freshness holds on the
+    regenerated pages, and the gate reports no finding on the changed files.
+  - Must not: explain an empty implementations section, or present the derived count as a library
+    measurement rather than the catalog's IL reach.
+  - Proof: the Memoized recurrence page opens its Implementations section with "A type's line names
+    the curation that claims it, the derived count of enrolled strategies whose code reaches it, or
+    both."; the suite passes 253 of 253; the gate reports 0 findings; `DSA.slnx` builds with 0
+    warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

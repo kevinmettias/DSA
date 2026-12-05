@@ -102,6 +102,10 @@ public sealed partial class ConceptPageRendererTests
             "**[Proposed problem](https://example.test/problems/proposed-problem/)** (`proposed-problem`) — not implemented; would apply Page fixture concept / First variation");
 
     [Fact]
+    public void TheImplementationsSection_ExplainsItsTwoEvidenceForms() =>
+        AssertRendered("A type's line names the curation that claims it, the derived count of enrolled");
+
+    [Fact]
     public void ACuratedImplementation_NamesItsRelationshipSourceAndDerivedReach() =>
         AssertRendered(
             "`Curated.Type` — named by the curated implementation relationship (curated source)"

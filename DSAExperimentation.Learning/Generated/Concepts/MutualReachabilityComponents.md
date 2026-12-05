@@ -145,6 +145,9 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
+A type's line names the curation that claims it, the derived count of enrolled
+strategies whose code reaches it, or both.
+
 - `DSAExperimentation.Algorithms.Connectivity.StronglyConnectedComponents` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Connectivity/StronglyConnectedComponents.cs); reached by 4 enrolled strategies (derived)
 
 ## Experiments

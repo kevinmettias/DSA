@@ -213,6 +213,9 @@ array, and the two indexes a range names.
 
 ## Implementations
 
+A type's line names the curation that claims it, the derived count of enrolled
+strategies whose code reaches it, or both.
+
 - `DSAExperimentation.DataStructures.FenwickTree.FenwickTree`2` — reached by 38 enrolled strategies (derived)
 - `DSAExperimentation.DataStructures.SegmentTree.SegmentTree`2` — reached by 23 enrolled strategies (derived)
 - `DSAExperimentation.DataStructures.SparseTable.SparseTable`2` — reached by 0 enrolled strategies (derived)

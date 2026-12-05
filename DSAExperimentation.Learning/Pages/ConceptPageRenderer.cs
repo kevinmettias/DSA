@@ -143,6 +143,10 @@ internal static class ConceptPageRenderer
             return;
         }
 
+        text.Append("A type's line names the curation that claims it, the derived count of enrolled")
+            .Append(LearningConstants.LineFeed);
+        text.Append("strategies whose code reaches it, or both.").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+
         foreach (var implementation in implementations)
         {
             text.Append("- `").Append(implementation.Identity).Append("` — ")

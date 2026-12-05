@@ -173,6 +173,9 @@ two integer bounds and a rule.
 
 ## Implementations
 
+A type's line names the curation that claims it, the derived count of enrolled
+strategies whose code reaches it, or both.
+
 - `DSAExperimentation.Algorithms.Searching.MonotonePredicateSearch` — reached by 33 enrolled strategies (derived)
 
 ## Experiments
