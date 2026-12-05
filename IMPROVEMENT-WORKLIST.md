@@ -7041,6 +7041,30 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     warnings, `DSAExperimentation.Tests` passed 5,247 of 5,247 and `DSAExperimentation.Learning.Tests`
     passed 205 of 205.
 
+- **P2.29 The random-pointer list's reference edges as a graph-tier topology — DONE (2026-12-05;
+  the owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's linked-structure table names the random-pointer list as "path augmented with
+    arbitrary reference edges". P2.14 and P2.28 expose the path and the back link; the reference
+    edges - LC 138's shape - had no relation any engine could walk.
+  - Change:
+    - `RandomPointerChildren<TValue>` exposes a node's forward link and its reference, forward
+      first, compacted over absence.
+    - `RandomPointerSuccessors<TValue>` declares the graph tier over them, never a stronger one:
+      references may share a node or close a cycle.
+  - Territory: `DataStructures/LinkedList/`; `DSAExperimentation.Tests/DataStructures/LinkedList/`;
+    the generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's linked-list row
+    and forward-link paragraph; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the relation's laws,
+    and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no node shape or
+    other relation changes; no LeetCode, benchmark or solution file change.
+  - Must not: claim a DAG or tree tier, mix the forward path's tree witness into this relation, or
+    drop one of two edges naming the same node.
+  - Proof: a node with both edges reports its next then its reference; a reference alone compacts to
+    rank 0; no edges empties the view and rank 0 throws; a reference naming the next node reports
+    both edges; a rank past the count throws; `DSAExperimentation` built with 0 warnings,
+    `DSAExperimentation.Tests` passed 5,252 of 5,252 and `DSAExperimentation.Learning.Tests` passed
+    205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
