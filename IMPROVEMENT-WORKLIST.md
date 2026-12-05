@@ -3139,10 +3139,12 @@ fixed workload.
     `BinaryTreeTopology` declares `ITreeTopology`. `RootedTreeNode.Children` is a mutable `List`, and
     `ParentArrayTree.Build` accepted a cyclic or multi-root parent array without checking until
     P2.5-W3 added the check (`7eb6e2e1`).
-    `RestrictedPathChildTopology` and `WaysChildTopology` decide every edge by reading a node's
-    mutable `Dist` at call time, so the acyclicity a fold relies on is a property of a field the walk
-    does not own. D15 records the first two; §21.5 requires a law to be checked rather than assumed
-    from agreement, and §21.9's tree tier is worth nothing if the promise is merely declared.
+    `RestrictedPathChildTopology` and `WaysChildTopology` decided every edge by reading a node's
+    mutable `Dist` at call time, so the acyclicity a fold relies on was a property of a field the
+    walk does not own; P2.5-W2 (`cdfbafea`) replaced them with `RestrictedPathSuccessors` and
+    `WaysSuccessors`, each frozen once inside its graph's `Build` after the shared Dijkstra run.
+    D15 records the first two; §21.5 requires a law to be checked rather than assumed from
+    agreement, and §21.9's tree tier is worth nothing if the promise is merely declared.
 
 - **P2.5-W1 The contract suites and the existing witnesses' assurance — DONE (2026-12-04; first of
   P2.5's passes; runs after P2.4-W2 and P2.4-W3; split 2026-12-04, its array-validation half moving
@@ -12082,6 +12084,34 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `cdfbafea3`, their replacements, ARCHITECTURE §21.9, the earlier figure entry, and `git diff`
   showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test
   or lint scope applies beyond the lander's gate. (w5)
+- 2026-12-04 — P2.5's parent record holds when re-read against HEAD, with one sentence in its Why
+  corrected from a present-tense account of witnesses HEAD no longer has. What holds: the heading's
+  DONE, the split into W1 and W2 with W1's array validation split out as W3, and the three landings
+  `41e3c4b5` (W1), `cdfbafea` (W2) and `7eb6e2e1` (W3) are ancestors of HEAD in the stated order —
+  W1 after P2.4-W2 (`d4d2cfa7`) and P2.4-W3 (`42504110`), W2 after W1, W3 after W2 and gating
+  nothing; `TreeSuccessorsContractTests`, `DagSuccessorsContractTests` and `SuccessorLaws` sit in
+  `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/`; `BinaryTreeNode.Left` and
+  `.Right` are public get/set (`BinaryTreeNode.cs:19,22`) and `RootedTreeNode.Children` is a
+  `List` (`RootedTreeNode.cs:17`), which is D15's two residuals; `ParentArrayTree.Build` validates
+  one root, in-range ids and root reachability (`ParentArrayTree.cs:33-121`), and
+  `ParentArrayTreeTests` holds the four rejections (`Build_TwoRoots_Throws`, `Build_NoRoot_Throws`,
+  `Build_AParentIdOutsideTheArray_Throws`, `Build_ACycle_Throws`); `RestrictedPathNode.Dist` and
+  `WaysNode.Dist` stay settable (`RestrictedPathNode.cs:19`), and `RestrictedPathSuccessors` and
+  `WaysSuccessors` freeze the filtered relation once inside `Build`
+  (`RestrictedPathSuccessors.cs:12-37`, `WaysSuccessors.cs:12-37`). The correction: the Why said
+  `RestrictedPathChildTopology` and `WaysChildTopology` "decide every edge by reading a node's
+  mutable `Dist` at call time" in the present tense, but `cdfbafea` deleted both files and no `.cs`
+  file names either at HEAD; the sentence now reads in the past tense and names their replacements.
+  No status, done-when, must-not, order, part or candidate changes. This is the pass's unit because
+  every implementable item is claimed (`measure-phase-3` by w3, `records-p2.2-parent-audit` by w5
+  and `records-p2.4-parent-audit` by w1) or waits (P2.7-W2a to W2d on the phase-2 measurement's
+  remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4 and P3.4 on the phase-2
+  measurement's lock, and phase 4 on the phase-3 audit). It claims `records-p2.5-parent-audit`.
+  Checked: the parent, W1/W2/W3's headings and `git show --stat` over their landings, the six
+  ancestry pairs, the two suite files, the node types' mutability, `Build`'s validation and its four
+  tests, the two frozen successors, D15's entry, `grep` for the two retired names (ledger only), and
+  `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
