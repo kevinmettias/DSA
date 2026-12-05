@@ -3072,9 +3072,10 @@ fixed workload.
     reference identity from the default comparer, so no existing answer changes.
   - Change:
     - `ConnectedComponents.Count` and `ReduceEach` gain instance overloads taking the successor
-      value and the universe (and the caller's seed for `ReduceEach`), with the full form and the
-      natural-order convenience. Their bodies call `Reduce.Graph`'s P2.2 instance overload, and the
-      existing static overloads delegate through `StaticGraphSuccessors`.
+      value and the universe (and the caller's seed for `ReduceEach`); `Count` gains the full form
+      and the natural-order convenience, while `ReduceEach` has no child-order parameter, so its one
+      instance overload is its full form. Their bodies call `Reduce.Graph`'s P2.2 instance overload,
+      and the existing static overloads delegate through `StaticGraphSuccessors`.
     - `StronglyConnectedComponents.Tarjan` and `BridgesAndArticulationPoints.Find` gain instance
       overloads taking the successor value, the universe and the child order, with the full form and
       the natural-order convenience. Their low-link recursions move onto the instance shape; the
@@ -10678,6 +10679,39 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   named above at HEAD, D35's Answered paragraph and the decision entry recording `a04924a7`, and
   `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w2)
+- 2026-12-04 — P2.4-W3's record holds when re-read against HEAD, with one wording correction in its
+  Change. At HEAD the three files carry the instance overloads its done-when names —
+  `ConnectedComponents.Count`'s full and natural-order forms (`ConnectedComponents.cs:62`, `:79`),
+  `ReduceEach`'s one instance form (`:115`), `StronglyConnectedComponents.Tarjan`'s two (`:79`,
+  `:97`) and `BridgesAndArticulationPoints.Find`'s two (`:77`, `:94`) — each delegating to one Core
+  body (`CountCore` `:126`, `ReduceEachCore` `:155`, `TarjanCore` `:107`, `FindCore` `:105`) that
+  the existing static overloads reach through `default(StaticGraphSuccessors<…>)`, so no algorithm
+  keeps two bodies; the pre-change signatures at `42504110d^` are the static ones still public
+  (the landing diff removes none). Identity is the contract's: `BridgesAndArticulationPoints.cs:180`
+  skips the parent edge and `StronglyConnectedComponents.cs:167` ends the component drain with
+  `EqualityComparer<TVertex>.Default`, and the two dictionaries and the `OnStack` set key on the
+  default comparer. The value-vertex fixtures answer what the reference-node fixtures answer
+  (`Find_ValueVerticesAndReferenceNodes_AgreeOnTheChain`,
+  `Tarjan_ValueVertexUniverse_FindsWhatTheReferenceNodesFind`,
+  `Count_ValueVertexUniverse_CountsWhatTheReferenceNodesCount`), the parallel-edge and root cases
+  are present (`Find_ParallelEdgeBetweenSamePair_*`, `Find_StarGraph_*`), all 33
+  `Algorithms.Connectivity` tests pass at HEAD, and "Measurement pending (phase 2)" names every
+  class the item's closing bullet requires. The one correction: its Change said `Count` and
+  `ReduceEach` gained instance overloads "with the full form and the natural-order convenience",
+  but `ReduceEach` has no child-order parameter and one instance overload — its full form — so the
+  clause now says `Count` gains both forms and `ReduceEach` its full form. The proof was rerun as
+  stated: `ReferenceEquals(child, parent)` in the parent skip fails exactly the two chain
+  value-vertex bridge tests (13 of 15 `BridgesAndArticulationPointsTests` pass, the cycle fixture
+  still passing because a cycle has no bridges either way), and the file was restored byte for
+  byte (`git diff` empty). This is the pass's unit because every open item is claimed
+  (`measure-phase-2` by w5, `measure-phase-3` by w4, `records-p2.4-w1-shape` elsewhere) or waits
+  (P2.7-W2a to W2d on the measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2
+  on P3.4, and phase 4 on the phase-2 audit), and the phase-2 audit reads this item. It claims
+  `records-p2.4-w3-audit`. Checked: the three source files and their tests at HEAD, `git show
+  42504110d --stat` and its diff over the three files, `git show 42504110d^:<file>` over the
+  pre-change signatures, `dotnet test --filter FullyQualifiedName~Algorithms.Connectivity` (33/33),
+  and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
