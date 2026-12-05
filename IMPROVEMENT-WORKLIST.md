@@ -2875,26 +2875,29 @@ fixed workload.
   W1 runs after P2.3; W2 and W3 run after W1. Its why is unchanged:
   - Why: P2.2's successor capability is the one every walk, fold and reduce needs, and P2.3 gave the
     vertex set. Four further capabilities are each a promise a topology may or may not keep, and
-    each is asked for today by code that has no contract to call:
+    each was asked for at this item's specification by code that had no contract to call:
     - **incoming edges.** `RetrogradeAnalysis` lays out every game's predecessor runs in two flat
       arrays before it can work back; LC 2203's `RequiredPathsGraph` builds its whole graph twice,
       once inverted; LC 2876's `FunctionalGraph` keeps the raw edge array beside its nodes because
-      its reverse walk reads it. `Graph/Contracts` states nothing about the edges into a vertex, so
-      each consumer rebuilds them.
+      its reverse walk reads it. `Graph/Contracts` stated nothing about the edges into a vertex
+      until W1 added `IPredecessors` (`562d6741`), so each consumer rebuilt them when this item was
+      specified; W1's must-not kept the three as the recorded evidence of need.
     - **weighted successors.** `IEdgeTopology` is static-only, so an algorithm needing an edge's
-      weight and a topology that carries context cannot meet through the instance shape
-      `ISuccessors` now has.
+      weight and a topology that carries context could not meet through the instance shape
+      `ISuccessors` has until W1 added `IWeightedSuccessors` (`562d6741`) beside it, which W2 moved
+      the algorithms onto.
     - **binary child slots.** `BinaryTreeChildren` compacts a missing `Left` away, which §13.9's
       in-order discussion says loses the slot identity an in-order walk needs; the binary trie's
       `BinarySlots` keeps the same two slots by digit; and a heap array's two children are the same
       relation at `2i+1` and `2i+2`. §21.9 permits one shared representation where the laws are
-      shared, and none exists.
+      shared, and none existed until W1 added `IChildSlots` (`562d6741`) with `BinaryTreeSlots` and
+      `BinaryTrieSlots` as its two witnesses.
     - **the read/mutate split.** `BinaryTreeNode`'s public `Left`/`Right` setters and
       `RootedTreeNode.Children` offer mutation on the surface a reader uses, so a consumer that only
       reads cannot say it does not depend on a structure's mutability. A write-shaped member can sit
       in a contract without the structure being mutable — `IStateSpace`'s write-into-a-caller-buffer
-      form is the existing precedent — but no contract yet separates reading a child from setting
-      one.
+      form is the existing precedent — but no contract yet separated reading a child from setting
+      one until W1 added `IMutableChildSlots` beside `IChildSlots` (`562d6741`).
 
 - **P2.4-W1 The capability contracts and their witnesses — DONE (2026-12-04; first of P2.4's
   three passes; runs after P2.3).**
@@ -12112,6 +12115,45 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   tests, the two frozen successors, D15's entry, `grep` for the two retired names (ledger only), and
   `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w4)
+
+- 2026-12-04 — P2.4's record is re-read against HEAD, and its why's four present-tense claims about
+  the pre-item state are marked with the contract W1 landed. What holds: the three landings are
+  ancestors of HEAD and `562d6741`, `d4d2cfa7` and `42504110` are the W1, W2 and W3 commits by
+  message, in that order, with P2.3's `bc403b79f` an ancestor of W1's; the four contracts are at
+  HEAD under `DataStructures/Graph/Contracts/Topologies/` (`IPredecessors`, `IWeightedSuccessors`,
+  `IChildSlots`, `IMutableChildSlots`), with W1's witness, projection, adapter and bridge
+  (`ReversedSuccessors`, `WeightedSuccessorsAsSuccessors`, `StaticWeightedSuccessors`,
+  `ChildSlotsChildren`) and its two slot views (`BinaryTreeSlots`, `BinaryTrieSlots`); W2's
+  instance overloads exist for `ShortestPath.Dijkstra` (`ShortestPath.cs:64`), `AStar` (`:111`),
+  `BellmanFord.TryComputeDistances` (`BellmanFord.cs:90`),
+  `AllPairsShortestPaths.TryComputeDistances` (`AllPairsShortestPaths.cs:102`) and
+  `MinimumSpanningTree.Kruskal` (`MinimumSpanningTree.cs:81`); W3's exist for
+  `ConnectedComponents.Count` (`ConnectedComponents.cs:62`, `:79`) and `ReduceEach` (`:115`),
+  `StronglyConnectedComponents.Tarjan` (`StronglyConnectedComponents.cs:79`, `:97`) and
+  `BridgesAndArticulationPoints.Find` (`BridgesAndArticulationPoints.cs:77`, `:94`); and the three
+  recorded consumers still show the need the why names: `RetrogradeAnalysis`'s `BackwardInduction`
+  lays its predecessors out in runs starting at `_firstPredecessor`, from the game's moves, LC
+  2203's `RequiredPathsGraph.Build` still constructs the forward and reverse orientations, and LC
+  2876's `FunctionalGraph` still carries `int[] Edges` beside its nodes. Four corrections, one per why
+  bullet and each naming `562d6741`: "states nothing about the edges into a vertex", "none exists"
+  and "no contract yet separates" were true only at specification, so they now say "stated nothing
+  ... until W1 added `IPredecessors`", "none existed until W1 added `IChildSlots`" (with
+  `BinaryTreeSlots` and `BinaryTrieSlots` its two witnesses) and "no contract yet separated ...
+  until W1 added `IMutableChildSlots` beside `IChildSlots`"; the weighted bullet's "cannot meet
+  ... the instance shape `ISuccessors` now has" becomes "could not meet ... until W1 added
+  `IWeightedSuccessors` beside it, which W2 moved the algorithms onto"; and the lead-in's "asked
+  for today" becomes "was asked for at this item's specification". The rationale, the three passes,
+  the heading's landings and its order sentence are unchanged. This is the pass's unit because
+  every implementable item is claimed or waits: `measure-phase-2` cannot run while w3's
+  `measure-phase-3` holds `F:/build/bdn-ab.lock` for its live P3.4-1 fold runs (scratch
+  `F:/build/loop/scratch/w3/P3.4/fold-run1/BinaryTreeFoldForm-before.log` was written at 21:10),
+  P2.7-W2a to W2d wait on P2.7-M's parts, P2.8b's `NotOfDeclaredType` question is open on the
+  owner queue, P3.3-W2 waits on P3.4, the phase-3 audit on phase 2's and phase 4 on phase 3's, and
+  other passes claim `records-p2.5-parent-audit` by w4 and `records-p3.1-parent-audit` by w2. It
+  claims `records-p2.4-parent-audit`. Checked: the three commits' messages, ancestry and stats, the
+  four contracts and six W1 files, the twelve instance overload signatures, the three consumers,
+  and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
