@@ -8011,6 +8011,36 @@ the deferred list rather than another run.
     every step; moves clamp at both ends identically; negative steps throw on both;
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,294 of 5,294 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its passing counts marked
+    as the landing's and the index-backed strategy's unguarded read recorded as an observation.
+    `09b544f0a` is an ancestor of HEAD and its seven files are the Change's and Territory's (the
+    contract, both strategies, their contract test, `ARCHITECTURE.md`, the generated index and this
+    item); `git log 09b544f0a..HEAD` and `git diff 09b544f0a HEAD` over both cursor-sequence folders
+    are empty, so the code and test are byte-identical at HEAD, and the landing's one-line edit to
+    `CursorSequence` is its declaration of `ICursorSequence<Element>` alone. What holds:
+    `ICursorSequence` states `CountBeforeCursor`, `CountAfterCursor`, `InsertBeforeCursor`,
+    `RemoveBeforeCursor`, `MoveLeft`, `MoveRight`, `ClearAfterCursor` and `GetBeforeCursor`
+    (`ICursorSequence.cs:11-48`); `CursorSequence` answers it over its two `DynamicArray`s with a
+    per-crossing transfer and an O(1) indexed read (`CursorSequence.cs:16-93`); `ArrayCursorSequence`
+    keeps one `List` and an integer cursor, moving in O(1) and shifting on insert and remove
+    (`ArrayCursorSequence.cs:10-81`); both clamp every move to the bounds and throw
+    `ArgumentOutOfRangeException` on a negative step. The contract test runs one edit script over
+    both strategies and compares every observable after every step
+    (`CursorSequenceContractTests.cs:10-39`), holds both to the same clamps (`:41-57`) and the same
+    negative-step throws (`:59-70`). The generated index still carries both declared rows
+    (`Learning/Generated/relationships.tsv:2648-2649`) and §13's CursorSequence row names the
+    capability and the index-backed mirror (`ARCHITECTURE.md:928`). Proof rerun: dropping the start
+    clamp from `ArrayCursorSequence.MoveLeft` (`Math.Min(maxSteps, _cursor)` to `maxSteps`) failed
+    exactly `Moves_ClampAtTheEndsOnBothStrategies` (1 failed, 2 passed), and a byte-identical
+    restore left `git status` and `git diff` empty and the focused tests passing 3 of 3. At HEAD the
+    library builds with 0 warnings, `DSAExperimentation.Tests` passes 5,433 of 5,433 and
+    `DSAExperimentation.Learning.Tests` passes 224 of 224, so the record's 5,294 and 205 are the
+    landing's counts. Observation: `GetBeforeCursor`'s parameter is documented as below
+    `CountBeforeCursor`, but `ArrayCursorSequence` returns `_items[index]` without comparing it with
+    the cursor, so an index between the cursor and the sequence's end reads an element after the
+    cursor where the two-stack form throws; no done-when or must-not names that out-of-range read,
+    so it is an observation, not a gap. No status, requirement, done-when, must-not or pending-list
+    entry changes. (w4)
 
 - **P2.40 The permutation canonical form under relabelling — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -18665,6 +18695,35 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   5,433-of-5,433 and Learning 224-of-224 runs, the mutation and its byte-identical restore, and
   `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w3)
+- 2026-12-05 — P2.39's cursor-access record holds when re-read against HEAD, with its passing counts
+  marked as the landing's and the index-backed strategy's unguarded read recorded as an observation.
+  `09b544f0a` is an ancestor of HEAD and its seven files are the item's Change and Territory;
+  `git log 09b544f0a..HEAD` and `git diff 09b544f0a HEAD` over both cursor-sequence folders are
+  empty, so the contract, `CursorSequence`, `ArrayCursorSequence` and their contract test are
+  byte-identical at HEAD, and the landing touched `CursorSequence` only to declare
+  `ICursorSequence<Element>`, leaving its two-stack behaviour as it was. The contract states the two
+  counts, insert and remove at the cursor, the two bounded moves, the clear and the indexed read;
+  the two-stack form transfers one element per crossed step and reads by index in O(1); the
+  index-backed form moves in O(1) and shifts on insert and remove; both clamp at both ends and throw
+  on a negative step, and the three contract tests hold the two strategies to one edit script, the
+  same clamps and the same throws. Both declared rows are in the generated index and §13's row names
+  the capability and the mirror. The proof reran: dropping `ArrayCursorSequence.MoveLeft`'s start
+  clamp failed exactly `Moves_ClampAtTheEndsOnBothStrategies` (1 failed, 2 passed), and a
+  byte-identical restore left `git status` and `git diff` empty with the focused 3 of 3 green; at
+  HEAD the Release library builds with 0 warnings, `DSAExperimentation.Tests` passes 5,433 of 5,433
+  and `DSAExperimentation.Learning.Tests` 224 of 224, so the record's 5,294 and 205 are the landing's
+  counts. `GetBeforeCursor`'s parameter is a precondition (below `CountBeforeCursor`), so the
+  array-backed strategy's unguarded read is an observation, not a done-when gap. This is the pass's
+  unit because every implementable item is claimed (`measure-phase-2` and `records-p1.5-w2-audit` by
+  claim directories with no owner file, and `records-p2.35-audit` to `records-p2.38-audit` by w1,
+  w3, w2 and w5) or deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the
+  owner queue, P3.3-W2 and P3.4, and phase 4's items), and P2.39 is the next phase-2 library item no
+  records claim had covered. It claims `records-p2.39-audit`. Checked: the ancestry, the landing's
+  `git show --stat`, the empty file history and diff since it over both folders, the contract, both
+  strategies and the three-test file at HEAD, the two index rows and §13's row, the Release build,
+  the focused run before, under and after the mutation, the full library and Learning suites, and
+  `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
