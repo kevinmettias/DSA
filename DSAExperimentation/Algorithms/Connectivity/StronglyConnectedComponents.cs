@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 
 namespace DSAExperimentation.Algorithms.Connectivity;
@@ -54,8 +55,9 @@ public static class StronglyConnectedComponents
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
-        => TarjanCore<TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren>(
-            default, nodes);
+        => TarjanCore<TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
+            HashVertexMap<TNode, int>, HashVertexMap<TNode, int>, HashVertexSet<TNode>>(
+            default, nodes, new(new(), new(), new(), new(), new()));
 
     // In the topology's own child order.
     /// <summary>Finds the nodes' strongly connected components, in the topology's own child order.</summary>
@@ -84,8 +86,9 @@ public static class StronglyConnectedComponents
         where TChildren : struct, IChildren<TVertex>
         where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TVertex>
-        => TarjanCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(
-            successors, Enumerate<TVertex, TVertices>(vertices));
+        => TarjanCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren,
+            HashVertexMap<TVertex, int>, HashVertexMap<TVertex, int>, HashVertexSet<TVertex>>(
+            successors, Enumerate<TVertex, TVertices>(vertices), new(new(), new(), new(), new(), new()));
 
     // In the topology's own child order.
     /// <summary>Finds a graph universe's strongly connected components, in the topology's own child order.</summary>
@@ -104,57 +107,100 @@ public static class StronglyConnectedComponents
             TSuccessors, TVertices, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren>(
             successors, vertices);
 
-    private static List<List<TVertex>> TarjanCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(
-        TSuccessors successors, IEnumerable<TVertex> nodes)
+    // Over a dense universe the three pieces of per-vertex state - discovery index, low-link, on-stack -
+    // are DenseVertexMaps and a DenseVertexSet, one array slot each per vertex, so the search hashes
+    // nothing. A separate name, not an overload: the IVertices universe overload already takes the same
+    // arguments and keeps its weaker requirement.
+    /// <summary>
+    /// Finds every strongly connected component by Tarjan's algorithm over a dense universe, keeping the
+    /// search's per-vertex state in arrays, in the topology's own child order.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency.</param>
+    /// <param name="vertices">Every vertex, as a universe whose index is each vertex's identity.</param>
+    /// <returns>The components, each in the order Tarjan drains it, in reverse topological order of the condensation.</returns>
+    public static List<List<TVertex>> TarjanDense<TSuccessors, TVertices, TVertex, TChildren>(
+        TSuccessors successors, TVertices vertices)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        => TarjanCore<TVertex, TSuccessors, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
+            DenseVertexMap<TVertex, int, TVertices>, DenseVertexMap<TVertex, int, TVertices>, DenseVertexSet<TVertex, TVertices>>(
+            successors, Enumerate<TVertex, TVertices>(vertices),
+            new(new(vertices), new(vertices), new(vertices), new(), new()));
+
+    // The discovery index, low-link and on-stack state are vertex property maps (TIndex, TLow, TOnStack):
+    // hashed for the general overloads, dense for TarjanDense.
+    private static List<List<TVertex>> TarjanCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow, TOnStack>(
+        TSuccessors successors, IEnumerable<TVertex> nodes, TarjanState<TVertex, TIndex, TLow, TOnStack> state)
         where TVertex : notnull
         where TSuccessors : struct, ISuccessors<TVertex, TChildren>
         where TChildren : struct, IChildren<TVertex>
         where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TVertex>
+        where TIndex : struct, IVertexMap<TVertex, int>
+        where TLow : struct, IVertexMap<TVertex, int>
+        where TOnStack : struct, IVertexSet<TVertex>
     {
-        var state = new TarjanState<TVertex>(new(), new(), new(), new(), new());
-
         foreach (var node in nodes)
         {
-            if (!state.DiscoveryIndex.ContainsKey(node))
+            if (!state.DiscoveryIndex.TryGetValue(node, out _))
             {
-                StrongConnect<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(successors, node, state);
+                StrongConnect<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow, TOnStack>(successors, node, state);
             }
         }
 
         return state.Components;
     }
 
-    private static void StrongConnect<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(
-        TSuccessors successors, TVertex node, TarjanState<TVertex> state)
+    private static void StrongConnect<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow, TOnStack>(
+        TSuccessors successors, TVertex node, TarjanState<TVertex, TIndex, TLow, TOnStack> state)
         where TVertex : notnull
         where TSuccessors : struct, ISuccessors<TVertex, TChildren>
         where TChildren : struct, IChildren<TVertex>
         where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TVertex>
+        where TIndex : struct, IVertexMap<TVertex, int>
+        where TLow : struct, IVertexMap<TVertex, int>
+        where TOnStack : struct, IVertexSet<TVertex>
     {
         Initialize(node, state);
-        VisitChildren<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(successors, node, state);
+        VisitChildren<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow, TOnStack>(successors, node, state);
 
-        if (state.LowLink[node] == state.DiscoveryIndex[node])
+        if (Read(state.LowLink, node) == Read(state.DiscoveryIndex, node))
         {
             var component = DrainComponent(node, state);
             state.Components.Add(component);
         }
     }
 
-    private static void Initialize<TVertex>(TVertex node, TarjanState<TVertex> state)
+    private static void Initialize<TVertex, TIndex, TLow, TOnStack>(TVertex node, TarjanState<TVertex, TIndex, TLow, TOnStack> state)
         where TVertex : notnull
+        where TIndex : struct, IVertexMap<TVertex, int>
+        where TLow : struct, IVertexMap<TVertex, int>
+        where TOnStack : struct, IVertexSet<TVertex>
     {
-        var index = state.DiscoveryIndex.Count;
-        state.DiscoveryIndex[node] = index;
-        state.LowLink[node] = index;
+        var index = state.NextIndex++;
+        state.DiscoveryIndex.Set(node, index);
+        state.LowLink.Set(node, index);
         state.CallStack.Push(node);
         state.OnStack.Add(node);
     }
 
-    private static List<TVertex> DrainComponent<TVertex>(TVertex root, TarjanState<TVertex> state)
+    // A vertex's index or low-link, which the search has always set before it reads one.
+    private static int Read<TVertex, TMap>(TMap map, TVertex vertex)
         where TVertex : notnull
+        where TMap : struct, IVertexMap<TVertex, int>
+    {
+        _ = map.TryGetValue(vertex, out var value);
+        return value;
+    }
+
+    private static List<TVertex> DrainComponent<TVertex, TIndex, TLow, TOnStack>(TVertex root, TarjanState<TVertex, TIndex, TLow, TOnStack> state)
+        where TVertex : notnull
+        where TIndex : struct, IVertexMap<TVertex, int>
+        where TLow : struct, IVertexMap<TVertex, int>
+        where TOnStack : struct, IVertexSet<TVertex>
     {
         var component = new List<TVertex>();
         TVertex member;
@@ -169,13 +215,16 @@ public static class StronglyConnectedComponents
         return component;
     }
 
-    private static void VisitChildren<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(
-        TSuccessors successors, TVertex node, TarjanState<TVertex> state)
+    private static void VisitChildren<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow, TOnStack>(
+        TSuccessors successors, TVertex node, TarjanState<TVertex, TIndex, TLow, TOnStack> state)
         where TVertex : notnull
         where TSuccessors : struct, ISuccessors<TVertex, TChildren>
         where TChildren : struct, IChildren<TVertex>
         where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TVertex>
+        where TIndex : struct, IVertexMap<TVertex, int>
+        where TLow : struct, IVertexMap<TVertex, int>
+        where TOnStack : struct, IVertexSet<TVertex>
     {
         var children = TOrder.Apply(successors.Successors(node));
 
@@ -185,12 +234,12 @@ public static class StronglyConnectedComponents
 
             if (!state.DiscoveryIndex.TryGetValue(child, out var childDiscoveryIndex))
             {
-                StrongConnect<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(successors, child, state);
-                state.LowLink[node] = Math.Min(state.LowLink[node], state.LowLink[child]);
+                StrongConnect<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow, TOnStack>(successors, child, state);
+                state.LowLink.Set(node, Math.Min(Read(state.LowLink, node), Read(state.LowLink, child)));
             }
             else if (state.OnStack.Contains(child))
             {
-                state.LowLink[node] = Math.Min(state.LowLink[node], childDiscoveryIndex);
+                state.LowLink.Set(node, Math.Min(Read(state.LowLink, node), childDiscoveryIndex));
             }
         }
     }
@@ -206,11 +255,18 @@ public static class StronglyConnectedComponents
         }
     }
 
-    private sealed record TarjanState<TVertex>(
-        Dictionary<TVertex, int> DiscoveryIndex,
-        Dictionary<TVertex, int> LowLink,
-        HashSet<TVertex> OnStack,
+    private sealed record TarjanState<TVertex, TIndex, TLow, TOnStack>(
+        TIndex DiscoveryIndex,
+        TLow LowLink,
+        TOnStack OnStack,
         Stack<TVertex> CallStack,
         List<List<TVertex>> Components)
-        where TVertex : notnull;
+        where TVertex : notnull
+        where TIndex : struct, IVertexMap<TVertex, int>
+        where TLow : struct, IVertexMap<TVertex, int>
+        where TOnStack : struct, IVertexSet<TVertex>
+    {
+        // The next discovery index: how many vertices the search has entered so far.
+        public int NextIndex { get; set; }
+    }
 }
