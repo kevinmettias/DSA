@@ -4440,6 +4440,28 @@ fixed workload.
       The `-aa pass1 pass2` judgment is conclusive on the 200 control and candidate and the 2,000
       control and inconclusive on the 2,000 candidate; no candidate moves. Logs:
       `F:/build/loop/scratch/w4/M2a-4/run/pass1/` and `.../pass2/`.
+    - **Record — M1a-6 `VisitGuardBenchmarks` (2026-12-04).** Environment: .NET 10.0.13
+      (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11 (10.0.26300.10075). Two A/B
+      passes, phase base `514c86d5` (`F:/build/loop/scratch/phase2-base`) against `b3abbfeb`, and one
+      A/A of the base, all with `-lock F:/build/bdn-ab.lock`; no other `bdn-ab` run held the lock
+      meanwhile (w4's M2a-4 sub-pass ended at 16:02 and this sub-pass took the lock at 16:03). The
+      class is byte-identical at the phase base and HEAD except P2.1's namespace move (`git diff
+      514c86d5..HEAD` shows one line in the file), so both sides measured the same arms, parameters
+      and baseline. Both arms call the phase's retargeted `Reduce.Tree` and `Reduce.Graph` engine
+      bodies; `Tracked` is the candidate row and `Unguarded` its control. Rows (before -> after, pass
+      1 / pass 2, each judged against the A/A; candidate ratio, change, the baseline's own move):
+      10,000 `Tracked` 1.36 -> 1.68, +23% within error, conclusive against the A/A (baseline -9%) /
+      1.42 -> 1.44, +1% within error, inconclusive (baseline -1%); 200,000 `Tracked` 1.59 -> 1.62,
+      +2% within error, inconclusive (baseline -10%) / 1.82 -> 1.71, -6% within error, inconclusive
+      (baseline +23%, `noisy?`). The A/A read 10,000 1.45 -> 1.6, +10% within error (baseline -18%,
+      `noisy?`) and 200,000 1.61 -> 1.9, +18% within error (baseline +7%). `Tracked` allocates
+      1,615,165 B at 10,000 and 30,064,056 -> 30,064,087 B at 200,000 (flat). Verdict: **kept** — the
+      only conclusive row (10,000, pass 1) points slower (+23%) and pass 2's 10,000 row moves +1%,
+      while both 200,000 rows are inconclusive and disagree in direction, so no size shows a strict
+      gain in both passes; the baseline `Unguarded`'s own move is -9% / -1% at 10,000 and -10% / +23%
+      (`noisy?`) at 200,000, no consistent direction either. Allocation is flat, so nothing here reads
+      as a cost the phase base's body did not have; the shipped retarget stands and no consumer moves
+      on this row. Logs: `F:/build/loop/scratch/w2/M1a-6/pass1/`, `.../pass2/` and `.../aa/`.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
@@ -9164,6 +9186,21 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   their recorded notes), the P2.8 heading and split paragraph at HEAD, and `git log -S
   "Recorded 2026-12-04 (P2.8d)"` / `-S "Recorded 2026-12-04 (P2.8e)"` for those two commits. A
   `git diff` shows only this ledger, docs-only, so no build, test or lint scope applies. (w5)
+- 2026-12-04 — M1a-6 measures `VisitGuardBenchmarks` and keeps its `Tracked` row. The sub-pass is
+  the next unrecorded one in P2.7-M's M1a order after M1a-5, taken once the lock freed: a
+  concurrent M2a-4 run (w4's tree, logs under `F:/build/loop/scratch/w4/M2a-4/run/`) held
+  `F:/build/bdn-ab.lock` from 15:42 to 16:02, so this pass could not build or measure alongside it,
+  and it measured M1a rather than M2a-5 because the M2a-4 run's session may record that part's
+  classes itself. The row's two arms are the phase's retargeted `Reduce.Tree` (`Unguarded`, the
+  baseline) and `Reduce.Graph` (`Tracked`, the candidate); the class differs from the phase base
+  only by P2.1's namespace move, so the ratio change is the bodies'. Pass 1's 10,000 row is
+  conclusive against the A/A (+23%, slower) but BenchmarkDotNet marks it within error, and pass 2's
+  10,000 row moves +1%; both 200,000 rows are inconclusive and disagree in direction, so the row is
+  kept rather than moved under P2.7-W2a's "a strict gain in both passes". The A/A itself read +10%
+  and +18% on identical code (its baseline moved -18% `noisy?` and +7%), so the widths are the
+  machine's. Recorded in P2.7-M; the logs stay at `F:/build/loop/scratch/w2/M1a-6/` as the item's
+  evidence. No repository file other than this ledger changed, so no build, test or lint scope
+  applies beyond the lander's gate; the measurement claim is released after the commit. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
