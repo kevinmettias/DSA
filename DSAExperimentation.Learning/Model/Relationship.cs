@@ -96,6 +96,12 @@ internal readonly record struct Relationship
     internal static Relationship AlternativeTo(Type first, Type second, string source) =>
         ConceptPair(first, RelationshipKind.AlternativeTo, second, source);
 
+    // A curated equivalence: two concepts are two formulations of one computation, neither derived
+    // from the other. The relationship is symmetric; the ends keep the order the source states, so a
+    // page reads the same every run.
+    internal static Relationship EquivalentTo(Type first, Type second, string source) =>
+        ConceptPair(first, RelationshipKind.EquivalentTo, second, source);
+
     // A curated composition: the first concept's computation uses the second's as a sub-computation,
     // so the whole is the first and the part the second.
     internal static Relationship Composes(Type whole, Type part, string source) =>

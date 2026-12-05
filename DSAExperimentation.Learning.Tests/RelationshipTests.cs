@@ -135,6 +135,25 @@ public sealed partial class RelationshipTests
     }
 
     [Fact]
+    public void EquivalentTo_TwoFormulationsOfOneComputation_StatesTheFirstAsFrom()
+    {
+        var relationship = Relationship.EquivalentTo(typeof(TreeFold), typeof(DagFold), Source);
+
+        Assert.Equal(typeof(TreeFold), relationship.From.Type);
+        Assert.Equal(typeof(DagFold), relationship.To.Type);
+        Assert.Equal(RelationshipKind.EquivalentTo, relationship.Kind);
+        Assert.Null(relationship.Variation);
+    }
+
+    [Fact]
+    public void TheIndex_RecordsTheLowerBoundAsEquivalentToMonotoneBoundarySearch() =>
+        Assert.Contains(
+            CuratedRelationships.All,
+            relationship => relationship.Kind == RelationshipKind.EquivalentTo
+                && relationship.From.Type == typeof(LowerBoundSearch)
+                && relationship.To.Type == typeof(MonotoneBoundarySearch));
+
+    [Fact]
     public void Composes_WholeAndPart_StatesTheWholeAsFrom()
     {
         var relationship = Relationship.Composes(typeof(TreeFold), typeof(DagFold), Source);

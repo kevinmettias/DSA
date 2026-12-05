@@ -38,8 +38,16 @@ internal static class BoundaryMaintenanceRelationships
     private const string SplitArraySource =
         "DSAExperimentation.LeetCode.Solutions/SplitArrayLargestSum/SplitArrayLargestSumSolution.cs";
 
+    private const string MonotonePredicateSearchSource =
+        "DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs";
+
     internal static IReadOnlyList<Relationship> All { get; } =
     [
+        // ARCHITECTURE 21.4's equivalence: the lower bound over a stored sequence and the first true
+        // of a monotone predicate are two formulations of one computation, stated where the second is
+        // written beside the first.
+        Relationship.EquivalentTo(
+            typeof(LowerBoundSearch), typeof(MonotoneBoundarySearch), MonotonePredicateSearchSource),
         Relationship.ReducesTo(
             (typeof(SearchInsertPositionSolution), nameof(SearchInsertPositionSolution.SearchInsertByLinearScan)),
             typeof(MonotoneBoundarySearch),

@@ -47,6 +47,7 @@ public sealed partial class RelationshipMapTests
         Assert.Contains("## Composes", content, StringComparison.Ordinal);
         Assert.Contains("## Requires", content, StringComparison.Ordinal);
         Assert.Contains("## Alternatives", content, StringComparison.Ordinal);
+        Assert.Contains("## Equivalences", content, StringComparison.Ordinal);
     }
 
     private static IReadOnlyList<Relationship> ConceptPairs() =>

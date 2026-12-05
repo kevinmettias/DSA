@@ -69,6 +69,7 @@ internal static class RelationshipMap
     private static string LabelOf(RelationshipKind kind) => kind switch
     {
         RelationshipKind.AlternativeTo => "Alternatives",
+        RelationshipKind.EquivalentTo => "Equivalences",
         _ => kind.ToString(),
     };
 
@@ -86,6 +87,7 @@ internal static class RelationshipMap
         RelationshipKind.Composes => "composes",
         RelationshipKind.Requires => "requires",
         RelationshipKind.AlternativeTo => "is an alternative to",
+        RelationshipKind.EquivalentTo => "is equivalent to",
         _ => throw new InvalidOperationException(UnstatesPhraseMessage),
     };
 }

@@ -157,7 +157,9 @@ machinery a compiler needs to inline the rule, which a minimal interview solutio
 
 ## Related concepts
 
-- none
+### equivalent to
+
+- Declared: [Lower bound over a sorted array](LowerBoundSearch.md) equivalent to [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs
 
 ## Specialization records
 

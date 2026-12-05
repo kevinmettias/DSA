@@ -10765,6 +10765,30 @@ Reconciliation:
     Diameter measure; [Tree fold](../Concepts/TreeFold.md) / Diameter measure"; the suite passes 234
     of 234; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.114 The equivalence the index names but never stated — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: ARCHITECTURE 21.4 spells out the equivalent-to kind with one example, the lower bound over
+    a sorted array and the first true of a monotone predicate, and the monotone concept's page
+    repeats the claim - yet the two concepts every other kind curates were never connected by it,
+    so the related sections and the concept graph could not state the index's own example.
+  - Change:
+    - `Relationship.EquivalentTo` joins the concept-pair factories, and the boundary family curates
+      the pair from the file that states it (`MonotonePredicateSearch.cs`: FirstTrue reads exactly
+      like LowerBound and answers the same). Both concept pages render it under "equivalent to", and
+      the concept graph gains its Equivalences group. A factory fact and a curation fact pin the
+      direction and the pair.
+  - Territory: `DSAExperimentation.Learning/Model/Relationship.cs`;
+    `Relationships/BoundaryMaintenance.cs`; `Pages/RelationshipMap.cs`;
+    `DSAExperimentation.Learning.Tests/RelationshipTests.cs`, `RelationshipMapTests.cs`; the two
+    regenerated concept pages and the map; this item.
+  - Done when: the learning suite passes with the facts and the regenerated pages, the graph states
+    the equivalence, and the gate reports no finding on the changed files.
+  - Must not: curate an equivalence in one direction only as though it were a refinement, claim a
+    pair the source does not state, or alter either concept's prose.
+  - Proof: `LowerBoundSearch.md` and `MonotoneBoundarySearch.md` each read "Lower bound over a sorted
+    array equivalent to Monotone boundary search"; the map lists it under Equivalences; the suite
+    passes 236 of 236; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

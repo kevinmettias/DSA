@@ -32,3 +32,7 @@ with no edge is absent.
 
 - [Memoized recurrence](../Concepts/MemoizedRecurrence.md) is an alternative to [Bounded optimization](../Concepts/BoundedOptimization.md) — `DSAExperimentation/Algorithms/BranchAndBound/BranchAndBound.cs`
 - [Memoized recurrence](../Concepts/MemoizedRecurrence.md) is an alternative to [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) — `DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs`
+
+## Equivalences
+
+- [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) is equivalent to [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs`
