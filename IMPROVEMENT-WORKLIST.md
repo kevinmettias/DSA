@@ -8216,6 +8216,30 @@ the deferred list rather than another run.
     Select and RankOf at every step; duplicates keep the sizes; an out-of-range rank throws;
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,315 of 5,315 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its passing counts marked
+    as the landing's and `TryDelete`'s boolean return recorded as an observation. `92f02ce0a` is an
+    ancestor of HEAD and its five files are the Change's and Territory's (`OrderStatisticTreap.cs`,
+    its test, `ARCHITECTURE.md`, the generated `relationships.tsv` and this item);
+    `git diff 92f02ce0a HEAD` over both `Graph/Dags/Trees` folders is empty, so the treap, the
+    rotations, `BinarySearchTree` and the test are byte-identical at HEAD. `OrderStatisticTreap<TValue>`
+    keeps one `Size` per `TreapNode` (`OrderStatisticTreap.cs:231-242`); it refreshes on the way back
+    from insert (`:177`), delete (`:203`) and merge (`:222`, `:227`), and refreshes the two nodes a
+    rotation rewired, child before parent, immediately after each (`:156-174`); `Select` walks the
+    sizes in O(log n) expected (`:80-107`) and `RankOf` adds each left size and node on the
+    strictly-smaller path (`:112-132`). The tests hold selection to every rank in order
+    (`OrderStatisticTreapTests.cs:10-22`), rank at both ends, between stored values and for an absent
+    value (`:24-39`), 300 random insert/delete steps against a sorted reference on `Count`, `Select`
+    and `RankOf` (`:51-91`), duplicates' sizes (`:93-102`) and the out-of-range throw (`:41-49`). The
+    generated index carries the nested node's `IBinaryChildLinks` row at `relationships.tsv:2770`, and
+    `ARCHITECTURE.md:940` names the type in §13's tree row. The proof reran: deleting the
+    `Refresh(node)` after the right rotation left the rotated node's size stale and failed exactly
+    `RandomOperations_AgreeWithASortedReference` (1 failed, 4 passed), and a byte-identical restore
+    (`git status` and `git diff` empty) passed the focused 5 of 5; at HEAD the Release library builds
+    with 0 warnings, `DSAExperimentation.Tests` passes 5,433 of 5,433 and
+    `DSAExperimentation.Learning.Tests` 224 of 224, so the record's 5,315 and 205 are the landing's
+    counts. `TryDelete`'s return is not asserted directly: the random test steers its reference by
+    the true return and catches a wrong false only through `Count`, while the true-on-absent case has
+    no assertion; no done-when names the return, so it is an observation.
 
 - **P2.44 The AVL configuration of the search tree — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -19111,6 +19135,32 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the Release builds, the focused, full and Learning runs, both mutations and the byte-identical
   restore, and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
   file and no build, test or lint scope applies beyond the lander's gate. (w3)
+- 2026-12-05 — P2.43's order-statistic-treap record holds when re-read against HEAD, with its
+  passing counts marked as the landing's and `TryDelete`'s boolean return recorded as an
+  observation. `92f02ce0a` is an ancestor of HEAD and its five files are the item's Change and
+  Territory; `git diff 92f02ce0a HEAD` over both `Graph/Dags/Trees` folders is empty, so the treap,
+  `BinaryTreeRotations`, `BinarySearchTree` and the test are byte-identical at HEAD. The node keeps
+  one `Size`, refreshed after each rotation's two rewired nodes and on the way back from insert,
+  delete and merge; `Select` and `RankOf` walk the
+  sizes; the five tests hold selection to every rank, rank at both ends and between values, 300
+  random steps against a sorted reference, duplicates and the throw; the generated index carries the
+  nested node's `IBinaryChildLinks` row (`relationships.tsv:2770`) and `ARCHITECTURE.md:940` names
+  the type. The proof reran: deleting the `Refresh(node)` after the right rotation failed exactly
+  `RandomOperations_AgreeWithASortedReference` (1 failed, 4 passed), a byte-identical restore left
+  `git status` and `git diff` empty, the focused run passed 5 of 5, the Release library built with 0
+  warnings, `DSAExperimentation.Tests` passed 5,433 of 5,433 and `DSAExperimentation.Learning.Tests`
+  224 of 224 at HEAD, so the record's 5,315 and 205 are the landing's. This is the pass's unit because
+  every implementable item is claimed (`measure-phase-2` and `records-p1.5-w2-audit` by claim
+  directories with no owner file, `records-p2.38-audit` by w5, and `records-p2.42-audit`,
+  `records-p2.44-audit` and `records-p2.45-audit` by peers) or
+  deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2
+  and P3.4, and phase 4's items), and P2.43 is the next phase-2 library item no records claim had
+  covered. It claims `records-p2.43-audit`. Checked: the ancestry, the landing's `git show --stat`,
+  the empty file history and diff since it over both folders, the class, its two walks and its three
+  refresh sites at HEAD, the five-test file, the index row, §13's row, the Release build, the focused
+  runs before, under and after the mutation, the full library and Learning suites, and `git diff`
+  showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
+  lint scope applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
