@@ -75,6 +75,26 @@ internal readonly record struct Relationship
             EvidenceClass.Declared,
             source);
 
+    // A curated alternative: two concepts answer one question by different mechanisms, and a caller
+    // weighs them. The first is the one the source's structure states; the relationship itself is
+    // symmetric, but the ends keep a stable order so a page reads the same every run.
+    internal static Relationship AlternativeTo(Type first, Type second, string source) =>
+        ConceptPair(first, RelationshipKind.AlternativeTo, second, source);
+
+    // A curated composition: the first concept's computation uses the second's as a sub-computation,
+    // so the whole is the first and the part the second.
+    internal static Relationship Composes(Type whole, Type part, string source) =>
+        ConceptPair(whole, RelationshipKind.Composes, part, source);
+
+    private static Relationship ConceptPair(Type from, RelationshipKind kind, Type to, string source) =>
+        new(
+            new RelationshipStatement(
+                RelationshipEnd.Concept(from),
+                kind,
+                RelationshipEnd.Concept(to)),
+            EvidenceClass.Declared,
+            source);
+
     private static void RequireVariation(RelationshipStatement statement, Variation? variation)
     {
         var variationAccompaniesAReduction = variation is null

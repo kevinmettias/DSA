@@ -8044,6 +8044,35 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
 
+- **P2.63 The concept graph's alternative and composition relationships — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the directive keeps the concept index's library-focused work eligible (ARCHITECTURE §21.4,
+    §21.7). The model has always carried twelve relationship kinds, but the curated factories only
+    stated refinements and strategy reductions, so every concept-to-concept relation in the index
+    was a refinement; the review's "alternative to" and "composes" kinds were constructible and
+    rendered but had no honest way to be curated.
+  - Change:
+    - `Relationship.AlternativeTo` and `Relationship.Composes` join `Refines` as concept-to-concept
+      factories over one private constructor path: declared evidence, a source, no variation. Two
+      relationships are curated on them - `AdversarialSearch` composes `MemoizedRecurrence` (Negamax
+      recurs through the memoizer) and `MemoizedRecurrence` is an alternative to
+      `ShortestPathRelaxation` (one optimization, two reductions) - and the concept pages' related
+      sections render both kinds beside the refinements.
+  - Territory: `DSAExperimentation.Learning/Model/Relationship.cs`, `Relationships/`
+    (`AdversarialSearch.cs`, the new `StateSpaceOptimization.cs`); `DSAExperimentation.Learning.Tests/RelationshipTests.cs`;
+    the regenerated `Learning/Generated/Concepts/` pages; this item.
+  - Done when: the learning tests pass with the two factories' direction and kind, the concept
+    pages render the new relations, and the derived index is unchanged; the library, its tests and
+    the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, add a variation to a non-reduction, or claim
+    a relation the source does not state.
+  - Proof: two fixture tests assert each factory's From, To, kind and absent variation;
+    `relationships.tsv` is byte-identical when regenerated (curated rows feed the pages and the
+    study model, not the derived index); the three touched concept pages' related sections show the
+    composition and the alternative with their sources; `DSA.slnx` built with 0 warnings and 0
+    errors, `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests`
+    passed 207 of 207.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

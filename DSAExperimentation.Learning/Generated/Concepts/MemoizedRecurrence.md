@@ -131,7 +131,13 @@ only the run type that hands the memo to the recurrence and the dense cache's ar
 
 ## Related concepts
 
-- none
+### composes
+
+- Declared: Adversarial search composes Memoized recurrence — DSAExperimentation/Algorithms/GameSearch/Negamax.cs
+
+### alternative to
+
+- Declared: Memoized recurrence alternative to Shortest-path relaxation — DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs
 
 ## Specialization records
 

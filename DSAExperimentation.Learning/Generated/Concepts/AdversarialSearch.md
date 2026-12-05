@@ -138,6 +138,10 @@ the struct parameters that compile each game, evaluation and ordering into its o
 - Declared: Impartial game value refines Adversarial search — DSAExperimentation/Algorithms/GameSearch/SpragueGrundy.cs
 - Declared: Retrograde analysis refines Adversarial search — DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs
 
+### composes
+
+- Declared: Adversarial search composes Memoized recurrence — DSAExperimentation/Algorithms/GameSearch/Negamax.cs
+
 ## Specialization records
 
 - none

@@ -124,6 +124,28 @@ public sealed partial class RelationshipTests
     }
 
     [Fact]
+    public void AlternativeTo_TwoConcepts_StatesTheFirstAsFrom()
+    {
+        var relationship = Relationship.AlternativeTo(typeof(TreeFold), typeof(DagFold), Source);
+
+        Assert.Equal(typeof(TreeFold), relationship.From.Type);
+        Assert.Equal(typeof(DagFold), relationship.To.Type);
+        Assert.Equal(RelationshipKind.AlternativeTo, relationship.Kind);
+        Assert.Null(relationship.Variation);
+    }
+
+    [Fact]
+    public void Composes_WholeAndPart_StatesTheWholeAsFrom()
+    {
+        var relationship = Relationship.Composes(typeof(TreeFold), typeof(DagFold), Source);
+
+        Assert.Equal(typeof(TreeFold), relationship.From.Type);
+        Assert.Equal(typeof(DagFold), relationship.To.Type);
+        Assert.Equal(RelationshipKind.Composes, relationship.Kind);
+        Assert.Null(relationship.Variation);
+    }
+
+    [Fact]
     public void RelationshipKinds_AreExactlySectionsTwelve() =>
         Assert.Equal(
             [
