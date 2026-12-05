@@ -1,3 +1,4 @@
+using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -13,8 +14,22 @@ internal static class IncrementalAggregationRelationships
     private const string PrefixTotalsSource =
         "DSAExperimentation/DataStructures/PrefixSums/PrefixSums.cs";
 
+    private const string AlgebraFolder = "DSAExperimentation/Domain/Mathematics/Algebra/";
+    private const string AdditionSource = $"{AlgebraFolder}Addition.cs";
+    private const string BitwiseXorSource = $"{AlgebraFolder}BitwiseXor.cs";
+    private const string MinimumSource = $"{AlgebraFolder}Minimum.cs";
+    private const string MaximumSource = $"{AlgebraFolder}Maximum.cs";
+    private const string DirectProductSource = $"{AlgebraFolder}DirectProduct.cs";
+
     internal static IReadOnlyList<Relationship> All { get; } =
     [
         Relationship.Refines(typeof(PrefixDifference), typeof(RangeAggregation), PrefixTotalsSource),
+
+        // The family's law and its witnesses, all in Domain/Mathematics/Algebra.
+        Relationship.ImplementsDomain(typeof(Addition<>), typeof(AlgebraicLaw), AdditionSource),
+        Relationship.ImplementsDomain(typeof(BitwiseXor<>), typeof(AlgebraicLaw), BitwiseXorSource),
+        Relationship.ImplementsDomain(typeof(Minimum<>), typeof(AlgebraicLaw), MinimumSource),
+        Relationship.ImplementsDomain(typeof(Maximum<>), typeof(AlgebraicLaw), MaximumSource),
+        Relationship.ImplementsDomain(typeof(DirectProduct<,,,>), typeof(AlgebraicLaw), DirectProductSource),
     ];
 }

@@ -68,6 +68,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
+### Algebraic law
+
+- attempts: 0
+- no attempts recorded
+
 ### Answer search over an integer range
 
 - attempts: 0

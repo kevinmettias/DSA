@@ -10629,6 +10629,32 @@ Reconciliation:
     the Domain-model factory and the builder's acceptance; the suite passes 228 of 228; the gate is
     clean on the six files; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.108 The algebraic law and its witnesses in the index — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's algebraic-generalization table asks the chain of laws to be taught and used to
+    derive which structures compose; the library states the chain richly in
+    `Domain/Mathematics/Algebra`, and the index's aggregation pages refer to algebra strength
+    without a page that states the laws themselves. It is the same rule-layer gap P2.107 closed for
+    constraints, on the laws the whole range family derives from.
+  - Change:
+    - `AlgebraicLaw` states the laws - an associative combine with an identity, then an inverse, a
+      commuting order, an idempotent repeat or a distributive action - with no variations, because
+      a law is not a computation a problem varies; the twelve sections carry each law's
+      computational consequence and which structure demands it. The incremental-aggregation family
+      studies it first, before range aggregation, and its prose opens with the law it rests on. The
+      five witnesses `Addition`, `BitwiseXor`, `Minimum`, `Maximum` and `DirectProduct` are curated
+      as Domain implementations.
+  - Territory: `DSAExperimentation.Learning/Concepts/`,
+    `Families/incremental-aggregation.*`, `Relationships/IncrementalAggregation.cs`; the regenerated
+    concept page, README, study path and progress; this item.
+  - Done when: the learning suite passes with the family's rules (the study order of three
+    concepts) and the generated pages are fresh; no library or LeetCode change.
+  - Must not: change an algebra type or its law, alter the range pages' prose, or give the concept
+    variations where the laws are the prose and the structures choose.
+  - Proof: the page's implementations section names the five witnesses from their own files; the
+    family and document rules pass; the suite passes 228 of 228; the changed-file gate is clean on
+    the two source files; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
