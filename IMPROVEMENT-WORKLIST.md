@@ -8159,7 +8159,8 @@ the deferred list rather than another run.
       deleting by priority merge. Priorities are drawn from a caller-supplied `Random` (§17.6c).
   - Territory: `DataStructures/Graph/Dags/Trees/`;
     `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/`; the generated
-    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's tree row; this item.
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13.3's `DataStructures/` layout
+    table's `Graph/Dags/Trees/` row; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the treap's laws,
     and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no other type
     changes; no LeetCode, benchmark or solution file change.
@@ -8170,6 +8171,25 @@ the deferred list rather than another run.
     deletes agree with a reference `HashSet`; 500 sorted inserts leave every value present;
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,308 of 5,308 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its ARCHITECTURE pointer
+    corrected to §13.3 and its passing counts marked as the landing's. The landing `c9b1b1eca` and
+    its index follow-up `0dcdc3267` are ancestors of HEAD and touch five distinct files - the new
+    `Treap.cs` and `TreapTests.cs`, the generated index, `ARCHITECTURE.md` and this item - none a
+    LeetCode, benchmark, solution or timed file, and no commit since touches `Treap.cs`,
+    `TreapTests.cs`, `BinarySearchTree.cs` or `BinaryTreeRotations.cs`. At HEAD `Treap<TValue>` is a
+    comparer-ordered search tree whose node carries a `_random.Next()` priority from the
+    constructor's `Random` (§17.6c), inserts by the BST order and rotates an outranking child up
+    through `BinaryTreeRotations`, deletes by priority `Merge`, and ignores a comparer-equal insert;
+    the generated index carries the node's `implements IBinaryChildLinks` row and §13.3's
+    `Graph/Dags/Trees/` row names `Treap`. The proof reran: the five `TreapTests` facts pass;
+    reversing both heap-order comparisons still passes all five, so the suite holds the membership,
+    duplicate and deletion laws while no test observes the heap order or that `Insert` rotates - the
+    rotations' own suite holds their laws and the call sites are held by the code - which is an
+    observation, not a gap; making `Has` answer false at the comparer-equal branch failed 4 of the 5,
+    and a byte-identical restore left `git status` and `git diff` empty and the five green. At HEAD
+    the Release library builds with 0 warnings, `DSAExperimentation.Tests` passes 5,433 of 5,433 and
+    `DSAExperimentation.Learning.Tests` 224 of 224, so the record's 5,308 and 205 are the landing's
+    counts. No status, done-when, must-not, code or test changes.
 
 - **P2.43 The order-statistic treap — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -18842,6 +18862,36 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the focused facts before, under and after the mutation, the full library and Learning suites, and
   `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w2)
+- 2026-12-05 — P2.42's treap record holds when re-read against HEAD, with its ARCHITECTURE pointer
+  corrected to §13.3 and its passing counts marked as the landing's; the suite pins the map laws but
+  no test observes the heap order, which is recorded as an observation, not a gap. `c9b1b1eca` and
+  its index follow-up `0dcdc3267` are ancestors of HEAD and touch five distinct files - the new
+  `Treap.cs` and `TreapTests.cs`, the generated index, `ARCHITECTURE.md` and this item - none a
+  LeetCode, benchmark, solution or timed file, and no commit since touches `Treap.cs`,
+  `TreapTests.cs`, `BinarySearchTree.cs` or `BinaryTreeRotations.cs`. At HEAD `Treap<TValue>` is a
+  comparer-ordered search tree whose node carries a `_random.Next()` priority from the
+  constructor's `Random` (§17.6c), inserts by the BST order and rotates an outranking child up
+  through `BinaryTreeRotations`, deletes by priority `Merge`, and ignores a comparer-equal insert;
+  the generated index carries the node's `implements IBinaryChildLinks` row and §13.3's
+  `Graph/Dags/Trees/` row names `Treap`. The proof reran: the five `TreapTests` facts pass;
+  reversing both heap-order comparisons still passes all five, so the suite holds the membership,
+  duplicate and deletion laws while no test observes the heap order or that `Insert` rotates - the
+  rotations' own suite holds their laws and the call sites are held by the code - which is an
+  observation, not a gap; making `Has` answer false at the comparer-equal branch failed 4 of the 5,
+  and a byte-identical restore left `git status` and `git diff` empty and the five green. At HEAD
+  the Release library builds with 0 warnings, `DSAExperimentation.Tests` passes 5,433 of 5,433 and
+  `DSAExperimentation.Learning.Tests` 224 of 224, so the record's 5,308 and 205 are the landing's
+  counts. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` and `records-p1.5-w2-audit` by claim directories with no owner file, and
+  `records-p2.38-audit`, `records-p2.39-audit`, `records-p2.40-audit` and `records-p2.41-audit` by
+  w5, w4, w1 and w2) or deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the
+  owner queue, P3.3-W2 and P3.4, and phase 4's items), and P2.42 is the next phase-2 library item no
+  records claim had covered. It claims `records-p2.42-audit`. Checked:
+  `git merge-base --is-ancestor` for both landings, their stats, the file history since, the treap,
+  its test file, `BinarySearchTree` and `BinaryTreeRotations` at HEAD, the index row, §13.3's row,
+  the Release builds, the focused, full and Learning runs, both mutations and the byte-identical
+  restore, and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
+  file and no build, test or lint scope applies beyond the lander's gate. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
