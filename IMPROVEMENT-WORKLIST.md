@@ -5947,8 +5947,8 @@ measured.
   session, by the owner's exception in "L12 loop decisions"; second of P3.1's two passes; D35 settled
   as presence beside the read, and runs after P3.1-W1).** Verified: the four-derivation agreement
   test, the DAG suite over `BinaryTreeFormDagSuccessors`, P2.5's tree suite over
-  `BinaryTreeFormTreeSuccessors`, and the proof (the tree witness reading right before left fails the
-  agreement test).
+  `BinaryTreeFormTreeSuccessors`, and the proof (reading the form's slot view right before left fails
+  the agreement test).
   - Why: the form is comparable at the graph, DAG and tree tiers only once its slots value and the
     three witnesses over it exist, each declaring exactly one tier so the compiler, not the caller,
     chooses what each tier may skip; their absence test is the compacting bridge's, which for the
@@ -5986,8 +5986,12 @@ measured.
       tree, but each declares only its own tier - or add a `class` constraint to a value-vertex path;
     - box a vertex, a children view or a universe, or claim a cost no benchmark measured;
     - change a solution, a benchmark's problem arms, the catalog or the harness.
-  - Proof: make `BinaryTreeFormTreeSuccessors` return the slots right before left and the agreement
-    test must fail.
+  - Proof: make `BinaryTreeFormSlots.ChildIn` answer slot 1's child for slot 0 and slot 0's for slot
+    1 - the view all three derived witnesses share, since each returns it through the fixed
+    `ChildSlotsChildren<int, BinaryTreeFormSlots<TValue>>` and no witness can be reordered alone -
+    and the agreement test must fail. Reversing `ChildSlotsChildren` instead reorders the dedicated
+    derivation with the three form ones, because `SlotTreeSuccessors` returns the same bridge, and
+    the agreement test stays green.
 
 - **P3.2 The binary-tree tier and its laws — DONE (2026-12-04, the owner's session, by the owner's
   exception in "L12 loop decisions"; runs after P3.1-W2).** Verified: the suite holds the dedicated
@@ -11735,6 +11739,45 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   three-class 56-test run, the mutation's six failures and its byte-identical restore, and the
   CS0315 probe. Docs-only, so the ledger is the only changed file and no build, test or lint scope
   applies beyond the lander's gate. (w2)
+- 2026-12-04 — P3.1-W2's record holds when re-read against HEAD, and the proof's mutation locus is
+  corrected. The shape is as recorded: `BinaryTreeFormSlots<TValue>` is a `readonly struct`
+  implementing `IChildSlots<int>` over a form node, slot 0 `LeftSlotOf` and slot 1 `RightSlotOf`, with
+  `HasChildIn` answering `ChildIn(slot) != BinaryTreeForm<TValue>.Absent`; the three witnesses are
+  `readonly struct`s in the same folder, `BinaryTreeFormSuccessors` implementing
+  `ISuccessors<int, ChildSlotsChildren<int, BinaryTreeFormSlots<TValue>>>`,
+  `BinaryTreeFormDagSuccessors` `IDagSuccessors<...>` and `BinaryTreeFormTreeSuccessors`
+  `ITreeSuccessors<...>`, each returning that one compacting view; and `ChildSlotsChildren.Get` asks
+  `HasChildIn` before `Present`, so the `int` vertex's absent slot is never followed. Every done-when
+  test is at HEAD: `BinaryTreeFormSuccessorsTests.Successors_FourDerivations_AnswerTheSameTree`
+  compares the three form derivations against the dedicated tree's `SlotTreeSuccessors` on the node
+  count (:44), the value set (:45), each slot's presence and value (:50-64) and each child in order
+  (:30-41); `BinaryTreeFormDagSuccessorsTests.FormAsDag` inherits the DAG suite's
+  `DagLaw_APathNeverReEntersAVertexItHolds`; `BinaryTreeFormTreeSuccessorsTests.FormAsTree` inherits
+  P2.5's tree suite's `TreeLaw_EveryNonRootHasOneParentAndEveryVertexIsReachedOnce` and the same DAG
+  law; and `BinaryTreeFormSlotsTests`' three pin the right-only slot and the out-of-range throw.
+  ARCHITECTURE §13.7 (:1501-1507) states the view and the three witnesses as recorded, and
+  `22f40f2af` is the item's only landing commit for the four library files and the four test files
+  (`git log` over the eight lists nothing after it), so no citation moved. One correction. The Proof
+  said "make `BinaryTreeFormTreeSuccessors` return the slots right before left", but the tree
+  witness's return type is fixed to `ChildSlotsChildren<int, BinaryTreeFormSlots<TValue>>`, so no
+  witness can be reordered alone: the mutation has to be in `BinaryTreeFormSlots`, the view all three
+  derived witnesses share. The proof now says that, and records the other half: reversing
+  `ChildSlotsChildren` instead
+  reorders the dedicated derivation too, because `SlotTreeSuccessors` returns the same bridge, and
+  the agreement test stays green. Rerun: swapping `BinaryTreeFormSlots.ChildIn`'s two slots failed
+  `Successors_FourDerivations_AnswerTheSameTree` in `AssertSameSlots` (expected 3, actual 2); the
+  byte-identical restore (`git status` clean) returns the four classes' 9 tests green; reversing
+  `ChildSlotsChildren.Get` alone left the agreement test green. No status, done-when, must-not, code,
+  test, benchmark or pending-list entry changes. This is the pass's unit because every implementable
+  item is claimed (`measure-phase-3` by w3, `records-p3.1-w1-audit` by w1 and `records-p3.2-audit`
+  by w2) or waits (P2.7-W2a to W2d on the phase-2 measurement's remaining sub-passes, P2.8b on the
+  owner queue, P3.3-W2 on P3.4, P3.4 on the phase-2 measurement's lock, the phase-2 audit on P2.7-W2
+  and P2.8, and phase 4 on the phase-3 audit). It claims `records-p3.1-w2-audit`. Checked: the four
+  library files and four test files at HEAD, the fixture, `ChildSlotsChildren`, `SlotTreeSuccessors`,
+  `IChildSlots` and `BinaryTreeForm.Absent`, `git log` and `git show --stat` of `22f40f2af`,
+  ARCHITECTURE §13.7, the 9 filtered tests, the two mutations and their byte-identical restores, and
+  `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no build
+  or lint scope applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
