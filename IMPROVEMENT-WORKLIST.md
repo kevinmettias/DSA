@@ -6769,6 +6769,32 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     implementations answer through `IDeadlineQueue`; `DSAExperimentation` built with 0 warnings and
     `DSAExperimentation.Tests` passed 5,210 of 5,210.
 
+- **P2.20 State the allocation relation and its bounded universe — DONE (2026-12-04; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's Mechanisms family separates an allocator's universe (bounded or growable),
+    identity, selection, availability representation and unit; only the growable-universe
+    configuration existed, and no contract stated the shared relation.
+  - Change:
+    - `IAllocator<TNumber>` states allocation and release over a universe, with a Try for
+      allocation so a bounded universe can refuse.
+    - `SmallestFreeAllocator` implements it for its growable universe, where allocation always
+      succeeds.
+    - `BoundedAllocator` implements it for a fixed pooled universe of 0 through capacity - 1: the
+      same smallest-free selection and heap-plus-flags availability, refusing once every identity is
+      held.
+  - Territory: `Mechanisms/Allocation/`, `Mechanisms/SmallestFreeAllocator/`;
+    `DSAExperimentation.Tests/Mechanisms/Allocation/`; `ARCHITECTURE.md` §13's mechanism rows and
+    §17.6b's mechanism paragraph; this item.
+  - Done when: the library builds clean and `DSAExperimentation.Tests` passes with both allocators
+    through the contract; `SmallestFreeAllocator`'s existing members and behaviour are unchanged;
+    no LeetCode, benchmark or solution file change.
+  - Must not: change `SmallestFreeAllocator.Allocate`/`TryRelease`, grow a bounded universe, or hand
+    out an identity that is currently held.
+  - Proof: the bounded allocator hands out the smallest free identity, reuses a released one, refuses
+    when exhausted without changing state, and refuses an identity never issued or already released;
+    a capacity below 1 throws; both allocators answer the same contract test;
+    `DSAExperimentation` built with 0 warnings and `DSAExperimentation.Tests` passed 5,215 of 5,215.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

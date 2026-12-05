@@ -994,7 +994,8 @@ specifically:
 | `Cache/` | `ICache`, `CacheConstants`, `LruCache/LruCache`, `LfuCache/LfuCache`, `IEvictionPolicy`, `FifoEvictionPolicy`, `PolicyCache` (§13.7) |
 | `ExpiringSet/` | `ExpiringSet` — keys that lapse a fixed time after their life last started, counted at a moment the caller names; LC 1797's authentication manager |
 | `DeadlineQueue/` | `IDeadlineQueue`, `DeadlineQueue`, `BucketedDeadlineQueue`, `DeadlineEntry`, `DeadlineOrder` — the deadline family's two configurations: arbitrary per-item deadlines on a priority queue, earliest due first with the scheduling sequence breaking ties, and a bounded-horizon ring of buckets with amortized constant-time scheduling and taking, beside `ExpiringSet`'s FIFO form |
-| `SmallestFreeAllocator/` | `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set |
+| `SmallestFreeAllocator/` | `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set; implements `Allocation/IAllocator` for a growable universe |
+| `Allocation/` | `IAllocator`, `BoundedAllocator` — the allocation family's relation and its bounded-universe configuration: the smallest free identity of a fixed pool, refusing once every identity is held (the architecture review of 2026-12-04) |
 
 **`Domain/`** is organized by subject, and holds what problems say about their world (§17.6):
 
@@ -2712,7 +2713,9 @@ the line's other side: `Allocate` hands out the smallest number not
 currently held, a value the caller never stored, and `TryRelease` takes back only a number it holds.
 A counter stands for every number never issued, so only released numbers take space: a min-heap
 below the counter, and a flag per number up to the largest released, which turns away a number not
-held. LC 1845's seats and LC 2336's popped numbers are both this allocator from 1.
+held. `BoundedAllocator` is its bounded-universe configuration: the same `IAllocator` relation and
+the same smallest-free selection over a fixed pool, refusing once every identity is held.
+LC 1845's seats and LC 2336's popped numbers are both this allocator from 1.
 
 Deciding is not enough. A heap's order decides which value a pop returns, and `Heap` is a data
 structure. Nor is growth: a `DynamicArray`, `HashMap` or `Deque` that grows changes only what an

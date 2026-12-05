@@ -1,0 +1,23 @@
+namespace DSAExperimentation.Mechanisms.Allocation;
+
+// The review's allocation family (the architecture review of 2026-12-04, its Mechanisms family)
+// separates a resource allocator's axes: the universe it draws from (bounded or growable), the
+// identity it hands out, the selection rule, the availability representation and the allocation unit.
+// This contract states the relation those axes share: hand out an identity that is not currently
+// held, and take a held one back. A growable universe never refuses an allocation; a bounded one
+// refuses once every identity is held, so allocation is a Try for both.
+/// <summary>Hands out identities not currently held and takes held ones back.</summary>
+/// <typeparam name="TNumber">The identity an allocation hands out.</typeparam>
+public interface IAllocator<TNumber>
+    where TNumber : notnull
+{
+    /// <summary>Hands out an identity not currently held, which is then held.</summary>
+    /// <param name="number">The identity handed out when one is available; otherwise <c>default</c>.</param>
+    /// <returns>true when an identity was handed out; false, changing nothing, when the universe is exhausted.</returns>
+    bool TryAllocate(out TNumber number);
+
+    /// <summary>Takes back a held identity, so a later allocation can hand it out again.</summary>
+    /// <param name="number">The identity to take back.</param>
+    /// <returns>true when the identity was held; false when it was released already or never handed out.</returns>
+    bool TryRelease(TNumber number);
+}

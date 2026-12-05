@@ -1,5 +1,6 @@
 using DSAExperimentation.DataStructures;
 using DSAExperimentation.DataStructures.Heap;
+using DSAExperimentation.Mechanisms.Allocation;
 
 namespace DSAExperimentation.Mechanisms.SmallestFreeAllocator;
 
@@ -17,7 +18,7 @@ namespace DSAExperimentation.Mechanisms.SmallestFreeAllocator;
 // and 5-11 times its allocation, and a DynamicArray grown one flag at a time 25-39%.
 /// <summary>Hands out the smallest whole number not currently held, from a first number upward.</summary>
 /// <param name="first">The smallest number it hands out.</param>
-public sealed class SmallestFreeAllocator(int first)
+public sealed class SmallestFreeAllocator(int first) : IAllocator<int>
 {
     private readonly Heap<int, MinHeapOrder<int>> _releasedInOrder = new();
     private readonly int _first = first;
@@ -35,6 +36,15 @@ public sealed class SmallestFreeAllocator(int first)
         }
 
         return _nextFresh++;
+    }
+
+    /// <summary>Hands out the smallest number not currently held, always succeeding because its universe grows.</summary>
+    /// <param name="number">The number handed out.</param>
+    /// <returns>Always true: a growable universe is never exhausted.</returns>
+    public bool TryAllocate(out int number)
+    {
+        number = Allocate();
+        return true;
     }
 
     /// <summary>Takes back a held number, so that a later <see cref="Allocate"/> can hand it out again.</summary>
