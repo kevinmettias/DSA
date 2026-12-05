@@ -7455,6 +7455,32 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,308 of 5,308 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.43 The order-statistic treap — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's search-tree family lists the order-statistic tree beside the treap, and P2.42
+    had just built the treap consuming the shared rotations. The augmentation - one size per node -
+    is the cross-family technique the review names, and it makes the rotations' bookkeeping the
+    thing that must stay exact.
+  - Change:
+    - `OrderStatisticTreap<TValue>` inserts and deletes as the treap does and keeps each node's
+      subtree size refreshed across insert, delete and merge; after a rotation it refreshes the two
+      nodes the rotation rewired.
+    - It answers `Select(rank)` (the k-th smallest) and `RankOf(value)` (how many stored values
+      precede it) in O(log n) expected.
+  - Territory: `DataStructures/Graph/Dags/Trees/`;
+    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's tree row; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the rank and
+    selection laws, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no
+    other type changes; no LeetCode, benchmark or solution file change.
+  - Must not: change `Treap`, a rotation, or `BinarySearchTree`, read randomness from a hidden
+    source, or let a rotation's two nodes keep stale sizes.
+  - Proof: selection answers every rank in order; rank counts the smaller values at both ends and
+    between stored values; 300 random inserts and deletes agree with a sorted reference on Count,
+    Select and RankOf at every step; duplicates keep the sizes; an out-of-range rank throws;
+    `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,315 of 5,315 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
