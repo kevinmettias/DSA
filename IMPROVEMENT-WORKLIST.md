@@ -6665,8 +6665,9 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     (its own class surface), so nothing states the priority-queue contract and no second arity
     exists.
   - Change:
-    - `IPriorityQueue<Element>` states the relation (insert, read and remove the highest-priority
-      element); `Heap` and the new `DaryHeap` implement it.
+    - `IPriorityQueue<Element, TOrder>` states the relation (insert, read and remove the
+      highest-priority element) with the priority direction part of the type; `Heap` and the new
+      `DaryHeap` implement it.
     - `ICompleteTreeIndex` states the complete tree's shape as parent/first-child positions over a
       flat array; `BinaryHeapIndex` is the d = 2 witness and `DaryHeapIndex` carries any arity of at
       least two.
@@ -6683,6 +6684,34 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     element; ternary and quaternary configurations answer ascending and descending orders; an
     arity below two throws; `DSAExperimentation` built with 0 warnings and
     `DSAExperimentation.Tests` passed 5,142 of 5,142.
+    **Re-read 2026-12-04 (records pass):** the record holds at HEAD, with its Change corrected to
+    the contract's later two-parameter form and its 5,142 marked as the landing's count.
+    `fd7960c02` is an ancestor of HEAD and its landing is 9 files: the five heap-source files
+    (`IPriorityQueue`, `ICompleteTreeIndex`, `BinaryHeapIndex`, `DaryHeapIndex`, `DaryHeap`),
+    `Heap.cs`'s base list, `DaryHeapTests`, `ARCHITECTURE.md` and this item. What holds: `ICompleteTreeIndex`
+    states the parent and first-child positions with the branching factor
+    (`ICompleteTreeIndex.cs:11-26`), `BinaryHeapIndex` is the d = 2 witness
+    (`BinaryHeapIndex.cs:9-23`) and `DaryHeapIndex` refuses a factor below two
+    (`DaryHeapIndex.cs:9-25`); `DaryHeap<Element, TOrder, TTree>` runs one sift-up/sift-down walk
+    over the shape witness keeping the static `TOrder` (`DaryHeap.cs:17-131`), and the binary shape
+    answering exactly what `Heap` answers element for element is `DaryHeapTests`'
+    `BinaryShape_PopsInAscendingOrder_AgreeingWithTheBinaryHeap` (`DaryHeapTests.cs:15-31`), with
+    the ternary, quaternary, empty, arity-below-two and contract facts beside it (`:33-101`). The
+    correction: `5f65a8c84` ("Fix the priority direction on the priority-queue contract"), a later
+    change to this item's territory that `ARCHITECTURE.md` §4 records but this item did not, made
+    the direction part of the contract's type - `IPriorityQueue<Element, TOrder>` with
+    `TOrder : struct, IHeapOrder<Element>` (`IPriorityQueue.cs:21-22`), because two queues are one
+    priority queue only when they rank by the same order, so the compiler refuses a max-heap where
+    a min-queue is declared - and `Heap`, `DaryHeap` and `HeapByTopology` implement that form
+    (`Heap.cs:12`, `DaryHeap.cs:17`, `HeapByTopology.cs:34`), so the Change now names the form.
+    "`Heap` and the new `DaryHeap` implement it" still holds, and `Heap`'s public surface is
+    unchanged apart from its base list, as the Done-when requires. Rerun at HEAD:
+    `DSAExperimentation` builds with 0 warnings and `DSAExperimentation.Tests` passes 5,223 of
+    5,223 - the 5,142 is the landing's count, the +81 the later items' - and the
+    `DataStructures.Heap` namespace passes 75 of 75, the six facts `DaryHeapTests` landed among
+    them. The proof's configurations hold: the binary shape answers `[1, 3, 5, 7, 8, 9]` exactly as
+    `Heap`, the ternary min heap and quaternary max heap answer ascending and descending, and
+    `new DaryHeapIndex(1)` throws `ArgumentOutOfRangeException`.
 
 - **P2.13 Separate trie child enumeration from alphabetic ordering — DONE (2026-12-04; the
   owner's architectural-stabilization round; no timed code changes).**
@@ -8321,6 +8350,20 @@ recommendation. The loop works on other items meanwhile.
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
 
+- 2026-12-04 — P2.12's record is re-read against HEAD and its Change corrected to the contract's
+  two-parameter form; the priority-direction fix that changed it (`5f65a8c84`) had updated
+  `ARCHITECTURE.md` §4 but left this item stating `IPriorityQueue<Element>`. At HEAD the contract
+  is `IPriorityQueue<Element, TOrder>` with `TOrder : struct, IHeapOrder<Element>`, and `Heap`,
+  `DaryHeap` and `HeapByTopology` implement it. The item's Change, proof rerun and a re-read note
+  now say so; no status, requirement, code, test or pending-list entry changes. This is the
+  pass's unit because every implementable item is claimed or waits: the phase-2 measurement is
+  claimed (`measure-phase-2`, w3) and `F:/build/bdn-ab.lock` is present, P2.7-W2b waits on M1b
+  (whose first sub-pass is recorded unmeasured on that lock), W2c on M2a's post-P2.9 runs and W2d
+  on M2b, P2.8b on the owner queue, P3.3-W2 on P3.4-1 (a measurement that needs the lock) and
+  phase 4 on phase 3's audit. It claims `records-p2.12-audit`. Checked: `5f65a8c84`'s stat and
+  message, the heap files' declarations and line ranges, `DaryHeapTests`, the 0-warning build, the
+  5,223-of-5,223 suite run and the 75-of-75 heap-family run; docs-only, so the ledger is the only
+  changed file and those runs rerun the item's proof rather than scope a code change.
 - 2026-12-04 (owner) — Phase 3's additive library items may start before phase 2's audit, in the
   owner's own session: phase 2's library work is done and what remains is measurement and selection,
   and an item that adds types and changes nothing existing cannot move a phase-2 row. Phase 2's audit
