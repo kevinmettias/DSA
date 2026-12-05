@@ -4830,6 +4830,48 @@ hand-written problem arms whose composed strategies call the other two —
       (refused); restoring the per-index check fails the unordered fixture in both questions, and
       accepting a cycle fails four fixtures and LC 1916's pinned catalog list, with byte-identical
       restores passing.
+      **Corrected 2026-12-04 (P2.8c):** the lander's gate pass did not reflect a stale `Catalog.Tests`
+      assertion. A fresh build at that landing's HEAD fails
+      `Cases_EveryGeneratedCase_StaysInsideTheQuestionsStatedBounds`: it asserts every dataset row
+      lies inside its question's parsed bounds, the invariant P2.8a retires when it imports
+      out-of-bounds rows as promised cases (`3sum-closest`'s imported row carries 1100 against
+      `-1000 <= nums[i] <= 1000`). P2.8c's pass repaired the assertion to the surviving law — every
+      case that is not a dataset row stays inside its question's bounds — so the branch gates again
+      (details in "L12 loop decisions").
+      **P2.8c's `AnswerNotOfDeclaredType` half is DONE (2026-12-04).** The reason's drop is removed
+      from `DatasetCaseConverter` together with its declared-type check and its
+      `DatasetDropReason` member, and a `dataset` rerun on top of P2.8a's landing imported every row
+      that then survived the remaining checks: the report's 216 rows over 16 questions became 213
+      kept and 3 `Duplicate` (3,727 → 3,730), so the catalog's kept cases rose 78,539 → 78,752 and
+      no other reason's count changed (after both parts: `Duplicate` 3,730, `ReferenceFailed` 3,592,
+      `NotOfDeclaredType` 309, `NoAnswer` 31, `NamesDiffer` 17 and `NotTranslatable` 17, with no
+      `OutOfBounds` or `AnswerNotOfDeclaredType` reason left to drop). Seven questions got a new
+      promise stating the guarantee their cases break: `BaseballGamePromise` (the answer and every
+      score fit an int), `CoinChangeIIPromise`, `CombinationSumIVPromise`, `DecodeWaysPromise` and
+      `DistinctSubsequencesPromise` (the statement's answer-fits-a-32-bit-integer guarantee, counted
+      with a saturating DP), `ReplaceNonCoprimeNumbersInArrayPromise` (the statement's `10^8`
+      final-array bound) and `ReverseBitsPromise` (the statement's even input at most `2^31 - 2`, an
+      odd `n` reversing past a signed int). Three questions already stated the promise their rows
+      need — `ConvertBinaryNumberInALinkedListToIntegerPromise`, `ProductOfArrayExceptSelfPromise`
+      and `UniquePathsPromise` — so their 61 imported rows are excluded by promises already in
+      place. Six more questions whose rows P2.8a's retired `OutOfBounds` drop now imports
+      (`burst-balloons`, `different-ways-to-add-parentheses`,
+      `maximum-product-difference-between-two-pairs`, `maximum-product-subarray`,
+      `minimum-score-triangulation-of-polygon` and `number-of-digit-one`, 11 rows together) need no
+      promise of their own: their inputs lie outside the statement's bounds, which the harness
+      already asks as a promise. The imported rows the seven promises exclude are 3 baseball, 53
+      coin-change-ii, 42 combination-sum-iv, 36 decode-ways, 4 distinct-subsequences, 16
+      replace-non-coprime-numbers-in-array and 1 reverse-bits. Because P2.8a imports cases whose
+      inputs leave the statement's bounds as well, the promise tests' shared assertion now reads a
+      case's whole stated guarantee — the statement's input bounds and the answer its inputs
+      produce — not the answer alone. `ReplaceNonCoprimeNumbersInArrayPromise` also excludes three
+      cases the catalog already held: their final values fit an int, so the importer kept them, but
+      they are past the statement's `10^8` bound. Proof: with `DecodeWaysPromise` removed from the
+      attribute, both strategies fail `CatalogCaseTests`; restored byte for byte they pass.
+      **The `NoAnswer` half remains.** It is a second reason (31 cases over 5 questions) and its
+      proof cannot be the one this item states: `CatalogJudge` never judges a case with no recorded
+      output, so removing a promise that excludes such a case would not fail `CatalogCaseTests`.
+      Its load-bearing proof is its promise test pinning the excluded catalog cases.
     - For every reason whose cases break a stated constraint, import the cases instead, and give each
       affected question a promise (`<Question>Promise.IsKeptBy`) stating that constraint, as P0.1
       did for Ugly Number III. The recorded outputs stay as the dataset gives them.
@@ -9301,6 +9343,49 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   proof against P3.4-1/P3.4-2's two classes; the phase-3 preamble's pass count and both items'
   "runs after" lines; `git diff` showing only this ledger file, docs-only, so no build, test or
   lint scope applies. (w5)
+- 2026-12-04 — P2.8c's `AnswerNotOfDeclaredType` half is migrated as one batch, and its reason is
+  retired rather than left as an unused drop. The drop is global for the reason, so all sixteen
+  questions needed their promise before an import could keep any row; sixteen is under the split's
+  twenty-question batch. Redone on P2.8a's landing: after removing the check the report still drops
+  3 of the 216 rows as `Duplicate` and imports 213, so kept cases rise 78,539 → 78,752 and
+  `Duplicate` 3,727 → 3,730. P2.8a's import keeps cases whose inputs leave the statement's bounds,
+  so the seven promise tests' shared assertion now reads the statement's whole guarantee — its
+  input bounds and the answer its inputs produce — not the answer alone, and four excluded counts
+  grow with the rows P2.8a imported (coin-change-ii 37 → 53, combination-sum-iv 39 → 42,
+  distinct-subsequences 1 → 4, replace-non-coprime-numbers-in-array 13 → 16).
+  `ReplaceNonCoprimeNumbersInArrayPromise` states the statement's `10^8` final-value bound, which
+  newly excludes three cases the catalog already held (their final values fit an int, so the
+  importer kept them); the item's must-not forbids a promise wider than the statement, and a bound
+  at `int.MaxValue` would admit inputs the statement rules out. The proof is the item's: removing
+  the decode-ways promise makes both strategies fail `CatalogCaseTests`, and the restored attribute
+  passes. It claims `p2.8c`. Checked: the `dataset` tally with the change (78,752 kept;
+  `Duplicate` 3,730, `NotOfDeclaredType` 309, `NoAnswer` 31, `ReferenceFailed` 3,592,
+  `NamesDiffer` 17, `NotTranslatable` 17), each question's promise test over its whole catalog
+  list, `CatalogCaseTests` for the ten affected solutions and the six questions whose rows P2.8a
+  enables, the Catalog and Sync test projects, and the removal/restore of the decode-ways
+  attribute. (w1)
+- 2026-12-04 — P2.8c's `NoAnswer` half needs a proof other than the item's. `CatalogJudge` never
+  judges a case with no recorded output — it is executed or differentially compared, never held to
+  an answer — so removing the promise that excludes such a case cannot fail `CatalogCaseTests`, and
+  the item's "re-import with one promise removed: its newly kept cases must fail" proves nothing
+  for this reason. Its load-bearing proof is the promise test pinning the excluded catalog cases,
+  which is what the next pass should record. The half stays open; no behavior changed for it.
+  Checked: `CatalogJudge.RecordedOutputOf`/`WrongAnswers`, `CatalogVerification`'s
+  differential/execution-only verdicts, and the imported rows' promise exclusion (a no-answer case's
+  promise rejection is what makes it `Skipped` rather than `Differential`). (w1)
+- 2026-12-04 — P2.8a's landing left `Catalog.Tests`'
+  `Cases_EveryGeneratedCase_StaysInsideTheQuestionsStatedBounds` asserting the invariant P2.8a
+  retires: every dataset row lies inside its question's parsed bounds. It fails at the landing's own
+  HEAD once the snapshot is rebuilt (`3sum-closest`'s imported row carries 1100 against
+  `-1000 <= nums[i] <= 1000`), so no landing could gate. Repairing it is P2.8a's completion, fixed
+  forward here rather than parked: the owner's ruling is that such a row stays in the catalog and
+  the harness asks the declared bounds as a promise, so the assertion was false by design, and
+  deleting the test would retire snapshot coverage this pass may not remove. The test now asserts
+  the surviving law — every case that is not a `Dataset` row (LeetCode's published examples and any
+  Run-button case) stays inside its question's stated bounds — keeping the whole-snapshot check
+  while admitting the rows P2.8a keeps. The other two snapshot checks still cover every dataset row's
+  shape and notation; no assertion was dropped without a replacement. Checked: the failure at HEAD
+  before this pass's change and after it, and the repaired test over all 78,752 kept cases. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

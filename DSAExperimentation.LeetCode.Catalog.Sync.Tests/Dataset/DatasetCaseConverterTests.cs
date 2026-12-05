@@ -22,7 +22,6 @@ public sealed partial class DatasetCaseConverterTests
             { "nums = {3, 3}, target = 6", "[0, 1]", nameof(DatasetDropReason.NotTranslatable) },
             { "nums = [-1,-2], target = 5", "None", nameof(DatasetDropReason.NoAnswer) },
             { "nums = [3, 1.5], target = 6", "[0, 1]", nameof(DatasetDropReason.NotOfDeclaredType) },
-            { "nums = [3, 4], target = 7", "[0, 2147483648]", nameof(DatasetDropReason.AnswerNotOfDeclaredType) },
             { "nums = [2, 7, 11, 15], target = 9", "[0, 1]", nameof(DatasetDropReason.Duplicate) },
         };
 
@@ -70,6 +69,14 @@ public sealed partial class DatasetCaseConverterTests
         Assert.Equal(["[3,3]", "6"], kept.Inputs);
         Assert.Equal("[0,1]", kept.ExpectedOutput);
         Assert.Equal(LeetCodeCaseSource.Dataset, kept.Source);
+    }
+
+    [Fact]
+    public void Convert_AnswerPastTheDeclaredType_KeepsIt()
+    {
+        var conversion = new DatasetCaseConverter(TwoSum).Convert([new DatasetCaseDto { Input = "nums = [3, 4], target = 7", Output = "[0, 2147483648]" }]);
+
+        Assert.Equal("[0,2147483648]", Assert.Single(conversion.Cases).ExpectedOutput);
     }
 
     [Fact]

@@ -109,6 +109,12 @@
   },
   {
     "Inputs": [
+      "2147483647"
+    ],
+    "ExpectedOutput": "2971027783"
+  },
+  {
+    "Inputs": [
       "909090909"
     ],
     "ExpectedOutput": "826446281"
@@ -136,6 +142,12 @@
       "111000111"
     ],
     "ExpectedOutput": "99600372"
+  },
+  {
+    "Inputs": [
+      "2000000000"
+    ],
+    "ExpectedOutput": "2800000000"
   },
   {
     "Inputs": [
@@ -376,6 +388,12 @@
       "123456789"
     ],
     "ExpectedOutput": "130589849"
+  },
+  {
+    "Inputs": [
+      "1999999999"
+    ],
+    "ExpectedOutput": "2800000000"
   },
   {
     "Inputs": [

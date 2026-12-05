@@ -33,6 +33,14 @@ public sealed partial class SharedValueCopyTests
             "LC 3115's largest value of nums[i], which bounds its sieve, not the parts a whole holds per cent.",
         ["DSAExperimentation.LeetCode.Solutions.CountNumberOfRectanglesContainingEachPoint.CountNumberOfRectanglesContainingEachPointPromise.MostHeight"] =
             "LC 2250's tallest rectangle or point, the bound its promise checks, not the parts a whole holds per cent.",
+        ["DSAExperimentation.LeetCode.Solutions.CombinationSumIV.CombinationSumIVPromise.LargestNumber"] =
+            "LC 377's largest nums[i], the bound its promise checks, not the parts a whole holds per mille.",
+        ["DSAExperimentation.LeetCode.Solutions.CombinationSumIV.CombinationSumIVPromise.LargestTarget"] =
+            "LC 377's largest target, the bound its promise checks, not the parts a whole holds per mille.",
+        ["DSAExperimentation.LeetCode.Solutions.DecodeWays.DecodeWaysPromise.LongestDigits"] =
+            "LC 91's longest digit string, the bound its promise checks, not a calendar century's span nor the parts a whole holds per cent.",
+        ["DSAExperimentation.LeetCode.Solutions.DistinctSubsequences.DistinctSubsequencesPromise.LongestText"] =
+            "LC 115's longest source or target, the bound its promise checks, not the parts a whole holds per mille.",
         ["DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockWithTransactionFee.BestTimeToBuyAndSellStockWithTransactionFeeReach.LargestFee"] =
             "The largest fee whose cases every strategy of LC 714 finishes in time, its reach, not the parts a whole holds per cent.",
         ["DSAExperimentation.LeetCode.Solutions.KthSmallestInLexicographicalOrder.KthSmallestInLexicographicalOrderReach.LargestUpperBound"] =

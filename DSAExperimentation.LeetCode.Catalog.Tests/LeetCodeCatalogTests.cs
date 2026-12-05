@@ -67,10 +67,15 @@ public sealed partial class LeetCodeCatalogTests
         Assert.Empty(unreadable);
     }
 
+    // A dataset row may lie outside the bounds its statement gives: P2.8a keeps such a row and the
+    // harness asks the question's declared bounds as a promise, dropping the row from every strategy's
+    // run. Every other case is LeetCode's own - a published example or an input its Run button
+    // answered - so it must pose an input the statement admits.
     [Fact]
-    public void Cases_EveryGeneratedCase_StaysInsideTheQuestionsStatedBounds()
+    public void Cases_EveryCaseThatIsNotADatasetRow_StaysInsideTheQuestionsStatedBounds()
     {
-        var outOfBounds = GeneratedCases()
+        var outOfBounds = AllCases()
+            .Where(entry => entry.Case.Source != LeetCodeCaseSource.Dataset)
             .Where(entry => IsOutOfBounds(entry.Question, entry.Case))
             .Select(entry => entry.Question.TitleSlug)
             .Distinct();
@@ -117,12 +122,14 @@ public sealed partial class LeetCodeCatalogTests
         Assert.Contains("questions no-such-question", exception.Message);
     }
 
-    private static IEnumerable<(LeetCodeQuestion Question, LeetCodeCase Case)> GeneratedCases()
+    private static IEnumerable<(LeetCodeQuestion Question, LeetCodeCase Case)> AllCases()
         => LeetCodeCatalog.TitleSlugs()
             .Select(LeetCodeCatalog.Question)
             .SelectMany(question => LeetCodeCatalog.Cases(question.TitleSlug)
-                .Where(testCase => testCase.Source != LeetCodeCaseSource.Example)
                 .Select(testCase => (question, testCase)));
+
+    private static IEnumerable<(LeetCodeQuestion Question, LeetCodeCase Case)> GeneratedCases()
+        => AllCases().Where(entry => entry.Case.Source != LeetCodeCaseSource.Example);
 
     private static bool IsNotation(LeetCodeCase testCase)
     {

@@ -15,8 +15,6 @@ namespace DSAExperimentation.LeetCode.Catalog.Sync.Dataset;
 // - the reference solution failed on it, so the "output" is an error message;
 // - its inputs cannot be matched to the signature's by name, or read as literals;
 // - an input is not of the type its parameter declares (DeclaredType);
-// - the answer is not of the type the question returns, such as an integer past 2^31 - 1, which a
-//   statement that returns an integer promises cannot happen;
 // - the reference returned None where the question's answer cannot be empty - it fell off the end,
 //   which happens when the input breaks a promise (Two Sum's "exactly one solution") that no
 //   parsed constraint states;
@@ -224,11 +222,6 @@ internal sealed class DatasetCaseConverter
             return Dropped<bool>(DatasetDropReason.NotOfDeclaredType);
         }
 
-        if (!IsAnswerOfDeclaredType(testCase))
-        {
-            return Dropped<bool>(DatasetDropReason.AnswerNotOfDeclaredType);
-        }
-
         if (KeyOf(testCase) is not { } key || !_seenInputs.Add(key))
         {
             return Dropped<bool>(DatasetDropReason.Duplicate);
@@ -239,10 +232,6 @@ internal sealed class DatasetCaseConverter
 
     private bool IsOfDeclaredTypes(LeetCodeCase testCase)
         => testCase.Inputs.Zip(_signature.Parameters).All(input => DeclaredType.IsOf(JsonNode.Parse(input.First), input.Second.Type));
-
-    // A question that answers through its input has no answer recorded to check.
-    private bool IsAnswerOfDeclaredType(LeetCodeCase testCase)
-        => testCase.ExpectedOutput is not { } answer || _signature.ReturnType is not { } returnType || DeclaredType.IsOf(JsonNode.Parse(answer), returnType);
 
     // Two cases are the same case when their inputs are the same values, however each source
     // spaced or escaped them; null when an input is not JSON at all, which only an example can be.
