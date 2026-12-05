@@ -9196,7 +9196,7 @@ measured.
     in two processes and it must be identical; remove the hand-written reference arm and the tests
     holding the other arms to it no longer compile, which the test project catches.
 
-- **P3.3-W2 The measured records and D10's outcome — SPECIFIED (2026-12-03; third of P3.3's three passes, runs after P3.4, the phase's measurement pass).**
+- **P3.3-W2 The measured records and D10's outcome — SPECIFIED (2026-12-03; third of P3.3's three passes, runs after P3.4, the phase's measurement pass). Deferred this round by the owner's 2026-12-04 directive (the phase-2 preamble): it reads P3.4's rows and no BenchmarkDotNet run may start, so it stays specified and unclaimed until the owner reopens the round.**
   - Why: §21.5 requires two passes and an A/A before a performance claim, and phase 3 exists to
     answer the specialization frontier with measured rows rather than design preference. §21.4
     requires a specialization record per derivation path; §21.2 requires the experiments to establish
@@ -9246,7 +9246,9 @@ measured.
 
 - **P3.4 The phase-3 measurement — SPECIFIED (2026-12-04; the phase's measurement pass, in two
   sub-passes of one class each; runs after P3.3-W1b and before P3.3-W2; P3.4-2 recorded 2026-12-04,
-  P3.4-1 pending).** P3.3-W2's records, D10's
+  P3.4-1 unmeasured). Deferred this round by the owner's 2026-12-04 directive (the phase-2
+  preamble): no BenchmarkDotNet run of any kind, so no sub-pass runs and no pass claims
+  `measure-phase-3` until the owner reopens the round.** P3.3-W2's records, D10's
   outcome and the specialization frontier all rest on the rows this pass produces, and the phase's
   items cannot supply them: a normal pass may not run BenchmarkDotNet, and P3.3-W2 waits on this
   pass, so without an item of its own phase 3 deadlocks at P3.3-W1.
@@ -9381,8 +9383,24 @@ measured.
     row, verdict, class, candidate, pending entry or shipped file changes. The sub-pass stays
     unmeasured with this reason; the class's file is unchanged since
     `d08da8c9e` (P3.3-W1a), an ancestor of HEAD, so the arm set the record will read is the one
-    that commit built. The run owed is unchanged: two `bdn-ab run -aa -build` passes over the class
-    at HEAD, each with `-lock F:/build/bdn-ab.lock`, judged and recorded as its Change states.
+    that commit built. The run the Change states is unchanged - two `bdn-ab run -aa -build` passes
+    over the class at HEAD, each with `-lock F:/build/bdn-ab.lock` - but it is owed only once the
+    owner reopens the round (the correction below).
+    **Corrected 2026-12-05 (records pass):** the 02:51 attempt should not have started. The owner's
+    2026-12-04 directive (`b3c11395a`, landed 22:57) allows no BenchmarkDotNet run of any kind this
+    round and defers phase 3's experiments; the attempt came about 3 h 54 m after that landing, so
+    it was a new measurement pass under the deferral, not one in flight when the directive was
+    written (P3.4-2's record, `4e38824d7`, landed at 21:50, before it). Because the run exited 3 on
+    the lock before `buildSides`, it built nothing, started no class, wrote no log and spent no
+    BenchmarkDotNet time, so no row, verdict or requirement was produced or missed by it; what
+    stands wrong is the pass's choice of unit, and that only. P3.4-1 remains unmeasured and P3.4
+    remains SPECIFIED and deferred; the item's heading and the phase-3 pending list now state the
+    deferral where this record did not.
+
+**Deferred this round: the owner's 2026-12-04 directive (the phase-2 preamble) allows no
+BenchmarkDotNet run of any kind, so neither class below is measured and no measurement pass is
+claimed until the owner reopens the round; the list is kept so the classes it names are not lost,
+not as a live to-do.**
 
 Measurement pending (phase 3): `BinaryTreeRepresentationBenchmarks` and
 `BinaryTreeFoldFormBenchmarks`, added under `StrategySwaps` (P3.3-W1a and P3.3-W1b, one class
@@ -9413,7 +9431,9 @@ end of this section; the phase's measurement pass is specified beside them once 
 P3.4 was specified when phase 3's arms did, and it runs before the phase-4 audit (§21.5, §21.6).
 
 - **P4.1 The neutral tree case and the representation registry — SPECIFIED (2026-12-04; first of
-  phase 4's three passes).**
+  phase 4's three passes). Deferred this round by the owner's 2026-12-04 directive (the phase-2
+  preamble): the LeetCode tiers are not corrected this round, so it stays specified and
+  unclaimed.**
   - Why: §21.2 says "a catalog case is read once into a neutral logical form", each strategy's
     physical representation is "built from it by an adapter outside the timed code", and "the parser
     never chooses a strategy's representation". Today `LeetCodeWireFormat.ToBinaryTree`
@@ -9490,7 +9510,9 @@ P3.4 was specified when phase 3's arms did, and it runs before the phase-4 audit
     and LC 104's recorded outputs fail.
 
 - **P4.2 LC 104's four derivations and the direct solution — SPECIFIED (2026-12-04; second of
-  phase 4's three passes; runs after P4.1).**
+  phase 4's three passes; runs after P4.1). Deferred this round by the owner's 2026-12-04
+  directive (the phase-2 preamble): the LeetCode tiers are not corrected this round, so it stays
+  specified and unclaimed.**
   - Why: §21.6 phase 4 is "LC 104 on those: reusable composition, the direct solution, shared tests
     and generated bindings, every representation built from one catalog case". Today LC 104 has two
     strategies, both over the dedicated node: `MaxDepthByTreeMetrics` composes
@@ -9548,7 +9570,9 @@ P3.4 was specified when phase 3's arms did, and it runs before the phase-4 audit
     reason is the matrix's, and asking the tree-tier composition for that cell does not compile.
 
 - **P4.3 The registration law and its proof — SPECIFIED (2026-12-04; third of phase 4's three
-  passes; runs after P4.2).**
+  passes; runs after P4.2). Deferred this round by the owner's 2026-12-04 directive (the phase-2
+  preamble): the LeetCode tiers are not corrected this round, so it stays specified and
+  unclaimed.**
   - Why: §21.2's done-when for phase 4, repeated in L12's phase notes, is that "a new representation
     [is] admitted by registering it alone, with no other test or benchmark edited". P4.1 gives the
     registry and P4.2 the four derivations, but neither proves the law: the generator reads parameter
@@ -9958,6 +9982,29 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-05 — The phase-3 and phase-4 items that still read as live now carry the owner's deferral
+  in their own headings, and P3.4-1's 02:51 attempt is corrected as one that should not have
+  started. The 2026-12-04 architectural-stabilization directive (`b3c11395a`, landed 22:57) says
+  "No BenchmarkDotNet run of any kind this round" and defers phase 3's experiments, but P3.4's
+  heading said only that it "runs after P3.3-W1b and before P3.3-W2", so the 02:51 pass read it as
+  the next ready item and started a measurement run; the run exited 3 on `F:/build/bdn-ab.lock`
+  before `buildSides`, so nothing was built, measured or recorded, but the pass spent its unit on
+  a run the owner forbade. P3.4 and P3.3-W2 now state the deferral in their headings, the phase-3
+  pending list opens with the same deferred paragraph phase 2's does, and P4.1 to P4.3 state
+  theirs; P3.4-1's record gains the correction and no longer reads its run as owed now. No status,
+  requirement, done-when, must-not, row, verdict, class or pending-list entry changes; P3.4 stays
+  SPECIFIED and unmeasured, and the `measure-phase-3` claim is released (the 02:51 claim was gone
+  when this pass began, though the 04:03 brief still listed it; this pass released the one it made
+  to establish that). This is the pass's unit because every implementable item is deferred or
+  waits: `measure-phase-2` is held by a claim directory with no owner file, `audit-phase-2` by w4,
+  `spec-phase2` by w1, `records-p0.1-w4b-audit` by w2 and `records-p2.47-audit` by w3; P2.7-W2b to
+  W2d, P2.8b, P3.3-W2, P3.4 and phase 4 are deferred by the directive. It claims
+  `records-deferred-phase3`. Checked: the directive's text and landing time, the phase-2 P2.7-M
+  heading and pending-list precedents, P3.3-W2's and P3.4's headings and records, P4.1 to P4.3's
+  headings, `bdn-ab`'s `run.go:62-75` lock ordering, P3.4-2's record commit time (21:50), and
+  `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies. (w5)
 
 - 2026-12-05 — P3.4-1's measurement was attempted and recorded as not measured rather than left
   unattempted. The pass claimed `measure-phase-3` (it was unclaimed and P3.4 is the next ready
