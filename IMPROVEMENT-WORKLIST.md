@@ -8812,6 +8812,25 @@ measured.
     reduction of 0.062), so the sentence now states the largest reduction on either side, and the
     verdict is unchanged because 0.062 is still below 0.10. No status, done-when, must-not, arm,
     class, verdict or pending-list entry changes.
+  - **Record — P3.4-1 `BinaryTreeRepresentationBenchmarks` not measured (2026-12-05).** This pass
+    claimed `measure-phase-3` at 02:52 and attempted the sub-pass's first `bdn-ab run -aa -build`
+    at 02:53:11 over the class at HEAD `b7b4e4cae`. The run exited 3 ("another A/B run holds
+    F:/build/bdn-ab.lock") before `buildSides` (`run.go:69`), so it built nothing, started no
+    class and wrote no log: `F:/build/loop/scratch/w5/P3.4/` was not created (`MkdirAll` of `-out`
+    runs after the lock). No measurement claim was live besides this pass's own `measure-phase-3`:
+    `F:/build/loop/shared/claims/` held `audit-phase-2` (w4), `measure-phase-2` (empty owner),
+    `records-deferred-phase2` (w1), `records-p0.1-w4b-audit` (w2), `records-p1.5-w2-audit` and
+    `records-p2.15-audit` (w3), none a measurement pass, and no file under `F:/build/loop/scratch`
+    was written after 23:00 on 2026-12-04 except w4's `audit-prev.diff` at 02:50, so no measurement
+    was writing into loop scratch. The holder is therefore either a run writing outside loop
+    scratch, or a stale directory that the driver's `stale_locks` keeps because a surviving
+    BenchmarkDotNet child still appears live; a worker cannot list processes or `rmdir` the lock,
+    so it can neither tell the cases apart nor clear the directory. No P3.4-1 log exists and no
+    row, verdict, class, candidate, pending entry or shipped file changes. The sub-pass stays
+    unmeasured with this reason; the class's file is unchanged since
+    `d08da8c9e` (P3.3-W1a), an ancestor of HEAD, so the arm set the record will read is the one
+    that commit built. The run owed is unchanged: two `bdn-ab run -aa -build` passes over the class
+    at HEAD, each with `-lock F:/build/bdn-ab.lock`, judged and recorded as its Change states.
 
 Measurement pending (phase 3): `BinaryTreeRepresentationBenchmarks` and
 `BinaryTreeFoldFormBenchmarks`, added under `StrategySwaps` (P3.3-W1a and P3.3-W1b, one class
@@ -9285,6 +9304,14 @@ recommendation. The loop works on other items meanwhile.
   risk of colliding with a live benchmark; (c) leave it and let each measurement pass report.
   Recommendation: (a) now, then (b) as the durable fix. The sub-pass's record states the evidence
   (P2.7-M, "Record — M1b-1 ... not measured", 2026-12-05).
+  **Recurred 2026-12-05, across a second round boundary:** a pass that claimed `measure-phase-3`
+  to run P3.4-1 found the lock held at 02:53:11 (its `bdn-ab run -aa -build` exited 3 before
+  `buildSides`; `F:/build/loop/scratch/w5/P3.4/` was not created), with no measurement claim live
+  (the dir held `audit-phase-2`, an empty-owner `measure-phase-2`, four records passes and its own
+  `measure-phase-3`) and no scratch file written after 23:00 except w4's `audit-prev.diff` at
+  02:50. P3.4-1's record states the evidence. So the directory now spans two inter-pass windows
+  with no measurement writing into loop scratch, and phase 3's measurement is blocked as phase 2's
+  is; the recommendation above is unchanged and now recovers both phases.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
@@ -9379,6 +9406,21 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-05 — P3.4-1's measurement was attempted and recorded as not measured rather than left
+  unattempted. The pass claimed `measure-phase-3` (it was unclaimed and P3.4 is the next ready
+  item: it runs after P3.3-W1b and before P3.3-W2, and both its classes are named in "Measurement
+  pending (phase 3)") and its first `bdn-ab run -aa -build` exited 3 on
+  `F:/build/bdn-ab.lock` at 02:53:11, before building or starting a class. No measurement claim
+  was live and nothing under loop scratch was written after 23:00 except w4's `audit-prev.diff`,
+  so the pass could not tell a live outside run from a stale directory and cannot clear it; the
+  owner queue's lock entry gains the recurrence and P3.4 gains the record, as P2.7-M's M1b-1
+  records do. Nothing else was implementable: `measure-phase-2` is held by a claim directory with
+  no owner, `audit-phase-2` by w4, P2.7-W2b to W2d wait on the phase-2 measurement, P2.8b on the
+  owner queue, P3.3-W2 on P3.4 and phase 4 on phase 3's audit. Checked: the claim directory and
+  its owner file, the scratch tree's newest files, the class's single-commit history
+  (`d08da8c9e`), and `git diff` showing only this ledger. Docs-only, so the ledger is the only
+  changed file and no build, test or lint scope applies. (w5)
 
 - 2026-12-05 — The owner-queue question on P1.7's two walk tests is reworded so its heading no
   longer begins with the item id. `P1.7` is a real item id (DONE at ledger line 2643), so the brief
