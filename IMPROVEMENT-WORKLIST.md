@@ -6946,6 +6946,30 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,229 of 5,229 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.25 The sliding-window rate limiter — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's expiration family names "sliding-window counters, leases and rate limiters".
+    The library had the deadline managers and the TTL cache, but no limiter, so a caller enforcing a
+    rate had to write the window arithmetic itself.
+  - Change:
+    - `SlidingWindowLimiter(limit, windowLength)` admits at most a fixed number of events in any
+      window of a fixed length, counted at a moment the caller names.
+    - A ring of one slot per moment in the window holds each moment's admissions; a slot is reused
+      only once its moment is a whole window old, so resetting it never discards a live admission.
+  - Territory: `Mechanisms/RateLimiter/`; `DSAExperimentation.Tests/Mechanisms/RateLimiter/`; the
+    generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's mechanism rows and
+    §17.6b's mechanism paragraph; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the limiter's laws,
+    and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no existing
+    mechanism changes; no LeetCode, benchmark or solution file change.
+  - Must not: read a clock inside the limiter, drop a live admission when reusing a slot, or state a
+    cost the decision does not pay.
+  - Proof: a window admits exactly its limit at one moment and refuses the next; an event expires
+    exactly one window later; admissions spread over the window are all counted; backward time
+    throws; a non-positive limit or window throws; `DSAExperimentation` built with 0 warnings,
+    `DSAExperimentation.Tests` passed 5,234 of 5,234 and `DSAExperimentation.Learning.Tests` passed
+    205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
