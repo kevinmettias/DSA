@@ -5986,6 +5986,210 @@ each); the representation class also times P3.1's four derivations and P3.2's in
 `Reduce.Binary`; every other class an experiment arm adds is named here by the P3.3-W1 part that
 builds its arms.
 
+### L12 phase 4: work items (written 2026-12-04; authorized once phase 3's audit is recorded)
+
+Three passes, in this order, take LC 104 through the four derivations phase 3 builds (§21.6 phase 4,
+and L12's phase notes): the one neutral reading of a catalog tree case and the representation
+registry that materializes each strategy's representation from it (P4.1), the problem's composed
+strategies on every compatible derivation beside its direct solution, sharing the catalog's tests
+and the generator's arms (P4.2), and the registration law that admits a new representation without
+editing a test or a benchmark, proved on a fifth representation (P4.3). They run only after phase 3's
+audit is recorded and its findings reconciled with them; phase 3 finishing does not start phase 4.
+They build on P3.1's form, its universe, its witnesses and its dedicated-tree adapter, and on P3.2's
+tier matrix; they change the catalog tier (`DSAExperimentation.LeetCode.Harness`), the solutions
+tier, the benchmark generator, the tests and generators that already generalize over enrolled
+strategies, and ARCHITECTURE §21.2's case-reading paragraph; no problem's semantics, recorded output
+or public library contract changes.
+
+An item that changes timed code adds its benchmark classes to "Measurement pending (phase 4)" at the
+end of this section; the phase's measurement pass is specified beside them once the classes exist, as
+P3.4 was specified when phase 3's arms did, and it runs before the phase-4 audit (§21.5, §21.6).
+
+- **P4.1 The neutral tree case and the representation registry — SPECIFIED (2026-12-04; first of
+  phase 4's three passes).**
+  - Why: §21.2 says "a catalog case is read once into a neutral logical form", each strategy's
+    physical representation is "built from it by an adapter outside the timed code", and "the parser
+    never chooses a strategy's representation". Today `LeetCodeWireFormat.ToBinaryTree`
+    (`DSAExperimentation.LeetCode/LeetCodeWireFormat.cs:17`) reads LeetCode's level-order array
+    straight into `BinaryTreeNode<int>`, chosen by the strategy's declared parameter type through
+    `NotationReader` (`DSAExperimentation.LeetCode.Harness/NotationReader.cs`) and its compile-time
+    twin `NotationTypes.IsReadable` (`DSAExperimentation.Benchmarks.Generators/NotationTypes.cs`):
+    the parser chooses the representation, and there is exactly one representation to choose, so LC
+    104 cannot run on a derived form at all. P3.1-W1's `BinaryTreeForm<TValue>` is the neutral form,
+    and its must-not reserved the level-order reader to phase 4, "beside the catalog harness".
+  - Change:
+    - A level-order reader beside the catalog harness, not in the library (P3.1-W1's must-not, and
+      the form is already the neutral shape): LeetCode's array with `null` for an absent child and
+      the children of an absent node omitted rather than padded, read once per case into a
+      `BinaryTreeForm<int>`. It states the same trimming and null rules
+      `LeetCodeWireFormat.ToBinaryTree` states, and the form's own constructor is the only
+      validator, so a malformed case stops the read by the form's rule rather than being padded.
+    - A representation registry in `DSAExperimentation.LeetCode.Harness`: for one closed tree
+      representation type, an adapter from the neutral `BinaryTreeForm<int>` to that type, registered
+      by an attribute on the adapter so the run-time harness and the Roslyn generator read one
+      declaration rather than two lists, the attribute naming the representation type as its
+      argument. A registered representation is a type whose value identifies its root - the form's
+      `Root`, the dedicated tree's returned node, or a member the adapter's type states - so a
+      strategy taking that one parameter is walkable; an adapter that needs a wrapper builds it
+      outside the timed code.
+    - `NotationReader` and `CatalogColumns` consult the registry for a parameter of a registered tree
+      type: the case's one input is read into the form once per solution's cases and shared across
+      the strategies' columns, since the form is immutable, and the registered adapter then
+      materializes that strategy's representation. A tree type no entry names keeps today's rule
+      (LeetCode's notation read through `LeetCodeWireFormat`), so a type outside the registry is read
+      exactly as today and one readable by neither is refused by name, as now.
+    - The empty tree: an empty level-order array reads to no form, and the reader yields null for it,
+      so a strategy taking the form declares it nullable (`BinaryTreeForm<int>?`), exactly as a
+      strategy taking `BinaryTreeNode<int>?` does today. LC 104's dataset holds such a case
+      (`maximum-depth-of-binary-tree.json`), so this is the problem's path, not a hypothetical; a
+      strategy declaring the non-nullable form is refused by name on that case rather than handed a
+      phantom root.
+    - The registry's first two entries are P3.1's: `BinaryTreeForm<int>` itself (the adapter returns
+      the form, `Root` its root, or null for no tree) and `BinaryTreeNode<int>` (the adapter is
+      `ToBinaryTreeNode`, the returned node its root, or null). Registering the dedicated node means
+      every catalog tree case is now read once into the form and its dedicated tree is built from it
+      by the adapter; no question's declared shape, answer or recorded output changes, and the
+      hand-written `LeetCodeWireFormat.ToBinaryTree` keeps serving tests and callers outside the
+      catalog.
+  - Territory: `DSAExperimentation.LeetCode.Harness/` for the reader, the registry and the two
+    consult sites; `DSAExperimentation.LeetCode.Harness.Tests/`; `ARCHITECTURE.md` §21.2's
+    case-reading paragraph; this item. Nothing in `DSAExperimentation.LeetCode.Solutions/` and
+    nothing under `DSAExperimentation/` changes.
+  - Done when:
+    - LC 104's dataset cases are read into one `BinaryTreeForm<int>` per case, its empty case reads
+      to no form, and each registered representation is materialized from a form by its adapter,
+      outside any timed region;
+    - the form registered for a strategy's parameter answers LC 104's recorded outputs wherever a
+      strategy declares it, including 0 for the empty case, and `BinaryTreeNode<int>`'s inputs are
+      the same nodes LeetCode's notation names, node for node, as the existing solution's answers
+      hold;
+    - a parameter of an unregistered, non-notation tree type is refused by name, and removing a
+      registration makes its strategies unreadable by name rather than silently skipped;
+    - every existing test project builds and passes unchanged; the catalog is still 1,105; gate
+      PASS; lint clean.
+  - Must not:
+    - put LeetCode's notation or its level-order reader in the library, or make the form mutable;
+    - change another question's declared shapes, answers or recorded outputs, a benchmark's arms, or
+      a problem's semantics;
+    - let the parser consult more than the registry and the representation type's declaration - no
+      per-question branch and no second list;
+    - bypass the form for a case it refuses: a snapshot case the form's validation rejects is a
+      finding for the phase, recorded with the case, not a reason to read that case another way;
+    - choose which representation a strategy uses, decide D15's mutability question, or widen the
+      form to represent an empty tree (a null stands for it outside the form).
+  - Proof: read the same case twice and the form's arrays, count and root are identical; read `[]`
+    and the reader yields null; remove the `BinaryTreeForm<int>` registration and a form-taking
+    strategy becomes unreadable by name; point the reader's level-order walk at the wrong child slot
+    and LC 104's recorded outputs fail.
+
+- **P4.2 LC 104's four derivations and the direct solution — SPECIFIED (2026-12-04; second of
+  phase 4's three passes; runs after P4.1).**
+  - Why: §21.6 phase 4 is "LC 104 on those: reusable composition, the direct solution, shared tests
+    and generated bindings, every representation built from one catalog case". Today LC 104 has two
+    strategies, both over the dedicated node: `MaxDepthByTreeMetrics` composes
+    `TreeMetrics.Height<BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>>` and
+    `MaxDepthByRecursion` is the direct solution, so no catalog row or benchmark arm exercises a
+    derived form. `CatalogCaseTests` and `CatalogBenchmarkGenerator` already generalize over whatever
+    a solution enrolls, which is what makes the four derivations a composition change rather than a
+    harness change.
+  - Change:
+    - LC 104's solution gains one composed strategy per derivation P3.2's matrix marks compatible
+      with a height: the graph tier from `Reduce.Graph` over `BinaryTreeFormSuccessors<int>` with
+      `BinaryTreeFormVertices<int>` and the dense guard; the DAG tier from `DagFold.Fold` over
+      `BinaryTreeFormDagSuccessors<int>` with `HeightAlgebra<int>`; the tree tier from
+      `TreeMetrics.Height` over `BinaryTreeFormTreeSuccessors<int>`; and the dedicated tree from
+      `TreeMetrics.Height` over `SlotTreeSuccessors<BinaryTreeNode<int>, BinaryTreeSlots<int>,
+      BinaryTreeSlotsSource<int>>`. Each form-taking strategy declares `BinaryTreeForm<int>?`, as
+      P4.1's empty-tree rule requires, and answers 0 for null exactly as `MaxDepthByRecursion` does.
+      The binary tier declares a slot order the tree tier's compacted children cannot express, and a
+      height reads no order, so the matrix records that cell incompatible and no strategy claims it.
+    - A graph-tier reduce algebra answering the deepest node's depth plus one, in
+      `Algorithms/Reducing/` beside the order strategies, because the graph tier's entry point threads
+      a reduce algebra through Enter and Exit while `HeightAlgebra` is a fold algebra; the DAG tier
+      reuses `HeightAlgebra` unchanged.
+    - The two existing strategies stay: `MaxDepthByRecursion` is the direct solution, and
+      `MaxDepthByTreeMetrics` stays as the dedicated tree's topology path unless a measured selection
+      moves it (P2.7-W2's rule); this item claims no cost.
+    - No problem-specific test file and no hand-written benchmark file is added: each strategy enrols
+      by its `LeetCodeQuestion` attribute, `CatalogCaseTests` runs it over LC 104's catalog cases, and
+      `CatalogBenchmarkGenerator` writes its arm.
+  - Territory: `DSAExperimentation.LeetCode.Solutions/MaximumDepthOfBinaryTree/`;
+    `DSAExperimentation/Algorithms/Reducing/` for the graph-tier algebra only;
+    `DSAExperimentation.Tests/Algorithms/Reducing/**` for its contract;
+    `DSAExperimentation.LeetCode.Solutions.Tests/MaximumDepthOfBinaryTree/**` only to retire what the
+    catalog now proves; `ARCHITECTURE.md` §13.7's tier matrix and §13.3's row for `Reducing/`; this
+    item.
+  - Done when:
+    - every compatible cell of P3.2's matrix answers LC 104's recorded output on every catalog case,
+      and the incompatible binary-tier cell is recorded in the matrix with its reason rather than
+      implemented;
+    - the catalog harness judges every LC 104 strategy on every case with unchanged answers, and a
+      hand-written LC 104 test file survives only for what the catalog cannot state;
+    - the generated `MaximumDepthOfBinaryTreeCatalogBenchmarks` builds with one arm per enrolled
+      strategy, and each arm's preparation is outside the timed method;
+    - the catalog is still 1,105, every existing test passes unchanged, gate PASS; lint clean.
+  - Must not:
+    - remove `MaxDepthByRecursion` or `MaxDepthByTreeMetrics`, or change the question's declared
+      shapes or recorded outputs;
+    - hand-write a benchmark class for LC 104, edit a generated class, or add a per-problem harness
+      branch;
+    - build a representation inside a timed method, or let a composed strategy consume the
+      abstractions it exists to compare (§21.2);
+    - claim a cost no benchmark measured, or run BenchmarkDotNet outside a phase measurement pass.
+  - Proof: every arm's answer is the direct solution's on the same form; delete one derived strategy
+    and the catalog's coverage of it disappears while the others stay green; the binary-tier cell's
+    reason is the matrix's, and asking the tree-tier composition for that cell does not compile.
+
+- **P4.3 The registration law and its proof — SPECIFIED (2026-12-04; third of phase 4's three
+  passes; runs after P4.2).**
+  - Why: §21.2's done-when for phase 4, repeated in L12's phase notes, is that "a new representation
+    [is] admitted by registering it alone, with no other test or benchmark edited". P4.1 gives the
+    registry and P4.2 the four derivations, but neither proves the law: the generator reads parameter
+    types at compile time through `NotationTypes.IsReadable`, so a registration only the run-time
+    harness knew would make the generated arm refuse a strategy the catalog test runs - the two
+    would disagree about which strategies exist, which `CatalogStrategy`'s own comment forbids.
+  - Change:
+    - `NotationTypes.IsReadable` accepts a type the same attribute registers, read from the
+      compilation's referenced assemblies, so the generator's acceptance rule is the registry's
+      declaration rather than a second list; a strategy taking a registered type is a bound arm, and
+      the generated `[GlobalSetup]` materializes its inputs through the registered adapter, outside
+      the timed loop.
+    - A fifth representation, chosen from P2.6-W1a's array-and-index witnesses (a parent-array or a
+      child-array tree), registered as one adapter type: one declaration, no edit to a test, a
+      benchmark or the harness. It carries a strategy (LC 104's, or a contract suite's where a height
+      is not what it expresses) and the proof is that registration alone enrols it.
+    - The registration's declaration states what a representation must satisfy (one input from the
+      form, a root, an adapter outside the timed code), so a second new representation repeats it
+      rather than rediscovering it.
+  - Territory: `DSAExperimentation.LeetCode.Harness/` for the registry's shape if the fifth
+    representation needs it; `DSAExperimentation.Benchmarks.Generators/NotationTypes.cs` and the
+    writer's setup emission for a registered type; `DSAExperimentation.Benchmarks.Tests/`;
+    `DSAExperimentation.LeetCode.Solutions.Tests/CatalogCaseTests.cs` only if the law's proof lives
+    there; `ARCHITECTURE.md` §21.2's registration paragraph and §13.7's witness paragraph; this
+    item.
+  - Done when:
+    - a fifth representation is admitted by its registration alone, and both the catalog test and
+      the generated benchmark class run it with no other test or benchmark file edited;
+    - removing its registration refuses it by name in both the harness and the generator, with the
+      same message text, and restoring the registration restores the row and the arm;
+    - the generator and the harness accept exactly the same strategy parameters, proved by a test
+      over the registered set;
+    - every existing test passes unchanged; the catalog is still 1,105; gate PASS; lint clean.
+  - Must not:
+    - keep a hand-written list of representations beside the registrations, or make the generator
+      execute harness code to learn them;
+    - change a problem's semantics, a recorded output, a public library contract or an existing
+      representation's adapter;
+    - admit the fifth representation by editing any test or benchmark file, or by adding a
+      per-problem branch;
+    - remove the fourth derivation or change P3.1's form.
+  - Proof: `git diff` for the admitting commit names the registration and nothing under a test or
+    benchmark folder except the record of the proof; unregister and the harness's refusal and the
+    generator's diagnostic both name the representation type; register again and both return.
+
+Measurement pending (phase 4): empty until P4.2 builds LC 104's derived strategies and their
+generated class; P4.2 names `MaximumDepthOfBinaryTreeCatalogBenchmarks` here when its arms exist.
+
 ### L12 continuous operation (owner, 2026-12-03)
 
 The owner asked for development to run continuously for days at a time, like the mod manager's
@@ -9361,6 +9565,37 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   M1a-6 records in P2.7-M and their commits (`96f7dc33`, `4a99ee4d`, `8f93afd5`, `55a12194`), the
   M2a-1 to M2a-4 records beside them, and the entry's per-sub-pass figures in P2.7-M's preamble.
   Docs-only, so the ledger is the only changed file and no build, test or lint scope applies. (w2)
+- 2026-12-04 — Phase 4 is specified as three passes, and that specification is this pass's unit
+  because every implementable item is claimed or waits: `measure-phase-2` (w4), `p2.8c` (w1),
+  `p2.9` (w3), `P3.2` (opus) and `spec-phase-3` (w5) are claimed; P2.7-W2a to W2d wait on the
+  measurement's unrecorded parts, P2.8b waits on the owner queue, and P3.3-W1, P3.3-W2 and P3.4
+  wait on P3.2. Phase 3 is the phase being executed — P3.1 and both its passes are DONE at HEAD and
+  P3.2 is claimed — so phase 4 is "the next one" the pass instructions let a specification pass
+  write (§21.6's fourth step: LC 104 on the four derivations, with the phase notes' registration
+  done-when). It claims `spec-phase-4`. The items are P4.1 the neutral tree case and the
+  representation registry, P4.2 LC 104's four derivations and the direct solution, and P4.3 the
+  registration law and its proof, each in phase 0's format; the phase's measurement pass is left to
+  the pass that builds the arms, as P3.4 was specified after phase 3's arms were named. Checked: the
+  phase-3 preamble's "authorized once phase 3's audit is recorded", §21.6's phase-4 sentence and the
+  phase notes' "phase 4 builds each representation from one catalog case ... admitted by
+  registering it", `LeetCodeWireFormat.ToBinaryTree`, `NotationReader`/`NotationTypes.IsReadable`,
+  `CatalogColumns.ForStrategy`, `CatalogStrategy`, `CatalogCaseTests`, `CatalogBenchmarkWriter`,
+  P3.1's form, its two representations (`BinaryTreeForm<int>`, `BinaryTreeNode<int>`) and the three
+  witnesses and `SlotTreeSuccessors`, P2.6-W1a's `ParentArraySuccessors`, the two
+  `Reduce.Graph`/`Reduce.Tree` entry points over `ISuccessors`/`ITreeSuccessors`, `DagFold.Fold` and
+  the public `HeightAlgebra<TNode>`, LC 104's solution, its two hand-written harnesses, its question
+  signature and its dataset cases. Six decisions are recorded: the registry is declared by an
+  attribute on the adapter so the run-time harness and the Roslyn generator read one declaration
+  rather than a second list; a registered representation must identify its root, because a catalog
+  case binds one input and a strategy taking that input must be walkable; the level-order reader
+  stays beside the harness, since P3.1-W1 reserved it there and the library's form is already the
+  neutral shape; `BinaryTreeNode<int>` is registered too, so every catalog tree case is read once
+  into the form and its dedicated tree is built from it, while no answer, shape or recorded output
+  changes; the empty level-order array reads to null rather than forcing the form to represent an
+  empty tree, and a form-taking strategy declares the form nullable, since LC 104's dataset holds
+  such a case; and the binary tier is recorded incompatible with a height rather than given a
+  strategy, since its slot order is what height does not read. Docs-only, so the ledger is the only
+  changed file and no build, test or lint scope applies. (w2)
 
 - 2026-12-04 — P3.3-W1 is split into P3.3-W1a (the representation experiment) and P3.3-W1b (the
   fold-form experiment), one benchmark class to a pass. The item asked one pass to design, build and
