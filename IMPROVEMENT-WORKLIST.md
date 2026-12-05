@@ -4955,7 +4955,9 @@ hand-written problem arms whose composed strategies call the other two —
       out-of-bounds rows as promised cases (`3sum-closest`'s imported row carries 1100 against
       `-1000 <= nums[i] <= 1000`). P2.8c's pass repaired the assertion to the surviving law — every
       case that is not a dataset row stays inside its question's bounds — so the branch gates again
-      (details in "L12 loop decisions").
+      (details in "L12 loop decisions"). The repaired test is
+      `Cases_EveryCaseThatIsNotADatasetRow_StaysInsideTheQuestionsStatedBounds`
+      (`LeetCodeCatalogTests.cs:75`); the name quoted above is the one it held before `d24badfb`.
       **P2.8c's `AnswerNotOfDeclaredType` half is DONE (2026-12-04).** The reason's drop is removed
       from `DatasetCaseConverter` together with its declared-type check and its
       `DatasetDropReason` member, and a `dataset` rerun on top of P2.8a's landing imported every row
@@ -9757,8 +9759,11 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the surviving law — every case that is not a `Dataset` row (LeetCode's published examples and any
   Run-button case) stays inside its question's stated bounds — keeping the whole-snapshot check
   while admitting the rows P2.8a keeps. The other two snapshot checks still cover every dataset row's
-  shape and notation; no assertion was dropped without a replacement. Checked: the failure at HEAD
-  before this pass's change and after it, and the repaired test over all 78,752 kept cases. (w1)
+  shape and notation; no assertion was dropped without a replacement. (`d24badfb` renamed the
+  repaired test `Cases_EveryCaseThatIsNotADatasetRow_StaysInsideTheQuestionsStatedBounds`,
+  `LeetCodeCatalogTests.cs:75`; the name above is the one it held before that commit.) Checked: the
+  failure at HEAD before this pass's change and after it, and the repaired test over all 78,752
+  kept cases. (w1)
 - 2026-12-04 — M1a-6's second run is kept as its own record and labelled, not merged into the
   first. Two passes measured `VisitGuardBenchmarks` before either record landed: w2's against
   `b3abbfeb` (logs `F:/build/loop/scratch/w2/M1a-6/`) and w4's against `56ffc8e2` (logs
@@ -9889,6 +9894,24 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   deleted line is the stray fragment, not either added sentence), P2.7-W2c's Why, Change, done-when
   and must-nots read in full after the deletion, and `git diff` showing only this ledger. Docs-only,
   so no build, test or lint scope applies beyond the lander's gate. (w4)
+
+- 2026-12-04 — The two ledger mentions of the P2.8c test repair now name the test that exists at
+  HEAD. P2.8's "Corrected 2026-12-04 (P2.8c)" note and the decision above on P2.8a's landing quote
+  `Cases_EveryGeneratedCase_StaysInsideTheQuestionsStatedBounds`, the name the test held before
+  `d24badfb`; that commit repaired the assertion and renamed it
+  `Cases_EveryCaseThatIsNotADatasetRow_StaysInsideTheQuestionsStatedBounds`
+  (`DSAExperimentation.LeetCode.Catalog.Tests/LeetCodeCatalogTests.cs:75`), so a reader at HEAD
+  searching the record's name finds no test. The historical failure statement and the repair are
+  unchanged; only the name at HEAD is added to each. This is the pass's unit because every
+  implementable item is claimed or waits: `measure-phase-2` by w5 (at M2a-5), `p2.8c` by w1, `p2.9`
+  by w3 and `P3.3-W1a` by opus are claimed; P2.7-W2a to W2d wait on the measurement's unrecorded
+  parts and, for W2c, on P2.9; P2.8b waits on the owner queue; P3.3-W1b waits on P3.3-W1a; and
+  phase 3's audit and phase 4 wait on the phase-2 audit. It claims `records-p2.8c-test-name`. Checked:
+  `git log -S` over both names in `LeetCodeCatalogTests.cs` (the new name at HEAD, the old one only
+  before `d24badfb`), the test's body and its comment at HEAD (dataset rows are filtered out before
+  the bounds assertion, so the renamed test still asserts the documented surviving law), and
+  `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
