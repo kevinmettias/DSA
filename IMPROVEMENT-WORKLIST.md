@@ -4969,9 +4969,9 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
 `HammingValueDistance` rows, taken before the fix, are recorded superseded.
 
 - **P2.8 Dataset drops back as promised cases — SPECIFIED (2026-12-04, owner; independent of the
-  other phase-2 items; split the same day into P2.8a to P2.8e, each part its own claim — P2.8a,
-  P2.8c, P2.8d and P2.8e are DONE (2026-12-04, `61c45fb1`, `d24badfb`, `efc1c0e5`, `84dad124`),
-  and P2.8b waits on the owner queue).**
+  other phase-2 items; split the same day into P2.8a to P2.8e, each part its own claim — P2.8a
+  (`61c45fb1`), P2.8c (`d24badfb` and `d2862194f`), P2.8d (`efc1c0e5`) and P2.8e (`84dad124`) are
+  DONE (2026-12-04), and P2.8b waits on the owner queue).**
   - Why: the owner ruled on 2026-12-04 that a `DatasetDropReason` should almost never be used:
     dropping a case hides it, where a promise keeps it visible and says why it does not test the
     question as LeetCode poses it. Several of the importer's reasons drop cases that break a
@@ -5805,12 +5805,13 @@ measured.
     - `BinaryTreeFormVertices<TValue>`: the form's `IDenseVertices<int>` (and so `IVertices<int>`) -
       `Count` the nodes, `VertexAt(i) = i`, `IndexOf(v) = v` - so P2.3's universe overloads and
       `DenseVisitGuard` run the derived form with an array visited set and no vertex map.
-    - `SlotTreeSuccessors<TVertex, TSlots>` in `DataStructures/Graph/Contracts/Topologies/`: the
-      bridge from a slots witness to the tree tier, an `ITreeSuccessors<TVertex,
-      ChildSlotsChildren<TVertex, TSlots>>` returning P2.4's compacting view. It is how the dedicated
-      representation - P2.4's `BinaryTreeSlots<TValue>` over `BinaryTreeNode<TValue>` - reaches the
-      graph, DAG and tree algorithms through one adapter, and it is the fourth derivation's successor
-      value.
+    - `SlotTreeSuccessors<TVertex, TSlots, TSource>` in
+      `DataStructures/Graph/Contracts/Topologies/`: the bridge from a slots witness to the tree tier,
+      an `ITreeSuccessors<TVertex, ChildSlotsChildren<TVertex, TSlots>>` returning P2.4's compacting
+      view, over a `TSource : struct, IChildSlotsSource<TVertex, TSlots>` that makes each vertex's
+      slot view. It is how the dedicated representation - P2.4's `BinaryTreeSlots<TValue>` over
+      `BinaryTreeNode<TValue>`, with `BinaryTreeSlotsSource<TValue>` - reaches the graph, DAG and
+      tree algorithms through one adapter, and it is the fourth derivation's successor value.
     - `BinaryTreeForm<TValue>.ToBinaryTreeNode()`: the adapter that builds the dedicated
       representation from the form - one `BinaryTreeNode<TValue>` per node with the slots wired left
       and right - so all four derivations are built from the one form, outside the timed code
@@ -5918,9 +5919,10 @@ measured.
     to the same orders, and nothing states the metamorphic properties the orders obey.
   - Change:
     - `IBinaryOrderStrategy<TVertex, TSlots>` in `Algorithms/Reducing/`: the binary tier's order
-      axis, whose `Evaluate` receives the slots value, because the orders that need position are
-      stated over a slots witness rather than over a successor value. `IReduceOrderStrategy` is left
-      as P2.2 shapes it.
+      axis, whose `Evaluate` receives a `TSource : struct, IChildSlotsSource<TVertex, TSlots>` - the
+      value that makes each vertex's slot view - because the orders that need position are stated
+      over a slots witness rather than over a successor value. `IReduceOrderStrategy` is left as
+      P2.2 shapes it.
     - `InOrderSlotReduceOrder<TVertex, TSlots>` beside it: the in-order order over P2.4's
       `IChildSlots` - the left slot's subtree, the node, the right slot's subtree - firing `Enter`
       between the subtrees and never `Exit`, with the algebra's stop check chosen as
@@ -5930,9 +5932,11 @@ measured.
       settled shape: over the form's `int` vertex the absence test is the contract's presence member
       (`HasChildIn`), not a null, so this order and P3.1-W2's slots view read the same settled shape
       and the suite below is configured over it.
-    - `Reduce.Binary` in `Algorithms/Reducing/`: the binary tier's entry points, `(TSlots slots,
-      TVertex root)` and `(TSlots slots, IEnumerable<TVertex> roots)`, each with an order strategy
-      and an algebra, in the full form and the natural convenience P2.2's entry points use.
+    - `Reduce.Binary` and `Reduce.BinaryFromAll` in `Algorithms/Reducing/`: the binary tier's entry
+      points, `(TSource source, TVertex root)` and
+      `(TSource source, IEnumerable<TVertex> roots)`, each with an order strategy and an algebra, in
+      the full form (a caller-supplied seed) and the natural convenience (the algebra's seed) P2.2's
+      entry points use.
       Pre-order and post-order need no new entry point: they are `Reduce.Tree` over
       `SlotTreeSuccessors` with the depth-first order, whose `Enter` is the pre-order moment and
       whose `Exit` the post-order one. The slot order is what the tree tier cannot express.
@@ -6632,9 +6636,10 @@ recommendation. The loop works on other items meanwhile.
   consistent; the five ends are the part to watch, since P1.2 or P1.3 should use a question or
   Domain end only where its item records the relationship that needs it.
 - **The loop brief's item table omits P2.7-M.** What: the brief generated at 08:38 on 2026-12-04
-  lists every phase-2 item but `P2.7-M`, though the ledger holds it at line 4027 as the phase's
-  measurement and P2.7-W2 waits on it; it is the only item whose identifier ends in a letter with
-  no number (`-M`), while every id the table carries matches `P<n>.<n>` or `P<n>.<n>-W<n>[a-z]`.
+  lists every phase-2 item but `P2.7-M`, though the ledger holds it in the phase-2 section as the
+  phase's measurement and P2.7-W2 waits on it; it is the only item whose identifier ends in a
+  letter with no number (`-M`), while every id the table carries matches `P<n>.<n>` or
+  `P<n>.<n>-W<n>[a-z]`.
   Why: a pass that picks its unit from the table cannot see the gating measurement, so the item is
   discoverable only from this queue or by reading the ledger section in full — a pass that trusts
   the table will pick a later item or idle. The same parser also reads an owner-queue heading's
@@ -10318,6 +10323,32 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `comparisonCells` baseline-moved column and `noisy?` marker, the README's `noisy?` rule, M1a-2's
   record, and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file
   and no build, test or lint scope applies beyond the lander's gate. (w2)
+
+- 2026-12-04 — P3.1-W1's and P3.2's item text still states the API shapes the owner's session changed,
+  and P2.8's heading cites only half of P2.8c. `SlotTreeSuccessors` gained its third type parameter, a
+  `TSource : struct, IChildSlotsSource<TVertex, TSlots>` that makes each vertex's slot view (the
+  owner's session's recorded decision), but P3.1-W1's Change still named
+  `SlotTreeSuccessors<TVertex, TSlots>`; `IBinaryOrderStrategy.Evaluate` and `Reduce.Binary` take that
+  source rather than a slots value, and the several-roots entry point is `BinaryFromAll`, but P3.2's
+  Change still named `(TSlots slots, TVertex root)` and `(TSlots slots, IEnumerable<TVertex> roots)`,
+  its own decision recording that "the item's 'slots value' predates W1's source". Why: the phase-3
+  items are DONE and are the phase-3 audit's checklist, so a reader following P3.1-W1's text would
+  look for a two-parameter type that does not exist and P3.2's for entry points with no such
+  overloads. P2.8's heading also cited `d24badfb` as P2.8c's landing while the item body records its
+  `NoAnswer` half completing at `d2862194f`. The text now names the shipped shapes, with
+  `BinaryTreeSlotsSource<TValue>` for the dedicated tree, and P2.8's heading pairs each part with its
+  commit or commits. The owner-queue entry on the brief's omitted `P2.7-M` row now names the phase-2
+  section instead of a line number that drifts. Nothing else changes: no item status, boundary,
+  record, verdict or pending entry moves, and the decisions recording the owner's session's shapes
+  stand. This is the pass's unit because every implementable item is claimed (`measure-phase-2` by
+  w5, `measure-phase-3` by w4, `records-m1a-1-baseline` by w2) or waits (P2.7-W2a to W2d on the
+  measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4 on the
+  phase-2 audit). It claims `records-phase3-api-shapes`. Checked: the declarations at HEAD
+  (`SlotTreeSuccessors.cs:16`, `IChildSlotsSource.cs:10`, `Reduce.Binary.cs:16,29,43,56`,
+  `IBinaryOrderStrategy.cs:27`) and `BinaryTreeSlotsSource.cs:9`; the owner's-session decisions of
+  2026-12-04; `git show -s d24badfb` and `d2862194f` against P2.8c's two halves as the item body
+  records them; and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
+  file and no build, test or lint scope applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
