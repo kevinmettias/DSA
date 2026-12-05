@@ -5848,6 +5848,11 @@ after it: `WordLadderBenchmarks`, `WordLadderIIBenchmarks` and
 `HammingMutationSearchBenchmarks` and `StateSpaceWalkBenchmarks`, already named above, join them;
 the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
 `HammingValueDistance` rows, taken before the fix, are recorded superseded.
+P2.79's predecessor map adds a nullable field to the search state and one test per successful
+relaxation in the shared relaxation body (2026-12-05), so `ShortestPathHeuristicBenchmarks`
+(`Dijkstra` and `AStar`) and `ShortestPathAlgorithmBenchmarks`'s `Dijkstra` arm are named for that
+change too; the first two are the classes P2.4-W2 already names, so this adds P2.79's provenance to
+the deferred list rather than another run.
 
 - **P2.8 Dataset drops back as promised cases — SPECIFIED (2026-12-04, owner; independent of the
   other phase-2 items; split the same day into P2.8a to P2.8e, each part its own claim — P2.8a
@@ -8589,7 +8594,10 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     and `DSAExperimentation.Learning.Tests` passed 216 of 216.
 
 - **P2.79 Predecessors beside the distances, the exploration matrix's state row — DONE
-  (2026-12-05; the owner's architectural-stabilization round; no timed code changes).**
+  (2026-12-05; the owner's architectural-stabilization round; the shared relaxation body gained a
+  nullable search-state field and one test per successful relaxation, so its timing classes are
+  pending below; P2.84 and P2.86 later split the overloads into `ShortestPath.Dijkstra.cs` and
+  `ShortestPath.AStar.cs` and added two more predecessor tests).**
   - Why: the review's exploration table lists the search's state among its configurable components -
     distance, predecessor, accumulated result - and `ShortestPath` returned only distances, so a
     caller who needed the path had to re-derive it or run the search again. The predecessor was the
@@ -8597,10 +8605,11 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
   - Change:
     - `ShortestPath.Dijkstra` and `ShortestPath.AStar` gain weighted overloads that take a caller's
       predecessor dictionary and fill it on each successful relaxation - the vertex the improving
-      candidate came from - beside the distances they already return. The engine threads an optional
-      map through the one Explore/Traverse/RelaxNeighbors body; every existing overload passes
-      nothing, so their behaviour is unchanged. The map is written rather than cleared, the source
-      has no entry, and an A* search that stops at its target leaves the path to it complete.
+      candidate came from - beside the distances Dijkstra returns and the target distance A*
+      returns. The engine threads an optional map through the one Explore/Traverse/RelaxNeighbors
+      body; every existing overload passes nothing, so their behaviour is unchanged. The map is
+      written rather than cleared, the source has no entry, and an A* search that stops at its
+      target leaves the path to it complete.
   - Territory: `Algorithms/ShortestPaths/ShortestPath.cs`; `DSAExperimentation.Tests/Algorithms/ShortestPaths/`;
     the Learning concept's computational-model sentence and its regenerated page; `ARCHITECTURE.md`
     §13's ShortestPaths row; this item.
@@ -8614,6 +8623,47 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     vertex stays absent; a null map is refused by both overloads; `DSA.slnx` built with 0 warnings
     and 0 errors, `DSAExperimentation.Tests` passed 5,417 of 5,417 and
     `DSAExperimentation.Learning.Tests` passed 216 of 216.
+
+  **Re-read 2026-12-05 (records pass):** the record holds against HEAD with five corrections. What
+  holds: the landing `6d89962d4` is an ancestor of HEAD and touches only `ShortestPath.cs`,
+  `ShortestPathTests.cs`, the concept and its generated page, ARCHITECTURE §13 and this ledger; the
+  engine still threads one optional map through `Explore`/`Traverse`/`RelaxNeighbors`, and
+  `RelaxNeighbors` writes `predecessors[neighbor] = node` only inside its successful-relaxation
+  branch (`ShortestPath.cs:115-118`), so the map is written rather than cleared and the source
+  never gets an entry; every pre-existing overload calls `Explore` with no map; and the four tests
+  the landing added hold as recorded - Dijkstra's b<-a, c<-b, d<-c chain with the source absent,
+  A*'s same chain to d, a never-relaxed node absent, and both null refusals. The corrections: (1)
+  the status said "no timed code changes", but the item edits the timed body - `SearchState` carries
+  one more reference field and `RelaxNeighbors` tests it once per successful relaxation - so
+  `ShortestPathHeuristicBenchmarks` (`Dijkstra` and `AStar`) and
+  `ShortestPathAlgorithmBenchmarks`'s `Dijkstra` arm are named in "Measurement pending (phase 2)"
+  as pending for this change (the same classes P2.4-W2 already names, so this adds P2.79's
+  provenance, not another run); (2) the Change's "beside the distances they already return" read as
+  if A* returned a map, and now says "the distances Dijkstra returns and the target distance A*
+  returns"; (3) A*'s `predecessors` param docs read "each vertex it relaxed from", and now carry
+  Dijkstra's wording, "each reached vertex's predecessor" - P2.86 added a second, weighted-instance
+  overload with the same wording, corrected in the same edit; (4) ARCHITECTURE §13's `ShortestPaths/`
+  row lost its sentence boundary after the Hamming parenthetical ("§3.2) the Dijkstra"), and now
+  reads "§3.2). The Dijkstra"; (5) the code the record describes has moved: P2.84 and P2.86 split
+  the overloads out of `ShortestPath.cs`, so Dijkstra's predecessor overloads are
+  `ShortestPath.Dijkstra.cs:49-62` (topology) and `:99-112` (weighted instance), A*'s are
+  `ShortestPath.AStar.cs:57-73` and `:119-135`, the engine stays in `ShortestPath.cs:44-124`, and
+  `SearchState` is at `:128-136`; the landing's four tests joined P2.84's two static-overload tests
+  (`Dijkstra_StaticOverload_WithPredecessors_RecordsThePath`,
+  `AStar_StaticOverload_WithPredecessors_RecordsThePathToTheTarget`), so six predecessor tests
+  stand at HEAD (`ShortestPathTests.cs:148`, `:165`, `:184`, `:199`, `:215`, `:228`) and all hold.
+  The third fact's witness is a node absent from the graph rather than a vertex of it unreachable
+  from the source; the statement still holds because `RelaxNeighbors` is the only writer. The
+  record's 5,417 and 216 are the landing's counts; at HEAD `DSAExperimentation.Tests` passes 5,432
+  of 5,432 and `DSAExperimentation.Learning.Tests` passes 224 of 224, later items' tests and pages.
+  Checked: the landing's stat and ancestry, the four predecessor overloads, `Explore`, `Traverse`,
+  `RelaxNeighbors` and `SearchState` at HEAD, the six tests, the Release builds of both test
+  projects (0 warnings), the 5,432 and 224 runs, the generated page's freshness through the
+  Learning suite, every applicable C# phase swept over `Algorithms/ShortestPaths` (clean-file,
+  decompose-file, declare-types, placement, semantic, testing, naming and observability; the only
+  live rows are pre-existing test-coverage rows), the diff-scoped report (0 of 46 findings on a
+  changed line), and `git diff` naming only ARCHITECTURE's row, the two doc comments and this
+  ledger. (w1)
 
 - **P2.80 Proposed applications, the index's fifth evidence class — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -17421,6 +17471,35 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   row and §13.11's paragraph, the filtered 3-of-3 and full 5,428-of-5,428 runs, and `git diff`
   showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
   lint scope applies beyond the lander's gate. (w5)
+- 2026-12-05 — P2.79's record is re-read against HEAD, and its "no timed code changes" claim is
+  corrected: the item edits the shared relaxation body. At HEAD `SearchState` carries the optional
+  predecessor map as one more reference field and `RelaxNeighbors` tests it once per successful
+  relaxation (`ShortestPath.cs:115-118`), while the four tests the landing added and the documented
+  behaviour hold - the map is written not cleared, the source has no entry, A*'s path to a settled
+  target is complete, a never-relaxed node is absent, and both overloads refuse a null map. The
+  Change's "beside the distances they already return" is corrected for A*'s single target distance,
+  A*'s `predecessors` param docs are restored to Dijkstra's wording ("each reached vertex's
+  predecessor"), and ARCHITECTURE §13's `ShortestPaths/` row regains the sentence boundary the
+  landing dropped ("§3.2). The Dijkstra"). `ShortestPathHeuristicBenchmarks` (`Dijkstra` and
+  `AStar`) and `ShortestPathAlgorithmBenchmarks`'s `Dijkstra` arm are named in "Measurement pending
+  (phase 2)" for this change; the owner's 2026-12-04 directive still defers the run. The record's
+  code references are refreshed for P2.84's and P2.86's split into `ShortestPath.Dijkstra.cs` and
+  `ShortestPath.AStar.cs`, and P2.84's two static-overload predecessor tests are noted beside the
+  landing's four, so six predecessor tests stand at HEAD. This is the pass's unit because every
+  implementable item is claimed (`audit-phase-2` by w4, `measure-phase-2` and `spec-phase2` by
+  claim directories, the other `records-*` claims by w2, w3 and w5) or waits (P2.7-W2b to W2d on the
+  deferred measurement, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3 and phase 4 on the
+  phase-2 audit and the directive), and P2.79 was a fresh landing no records claim had covered.
+  This redoes the item on HEAD after the first commit `c90e8bc1` conflicted on ARCHITECTURE.md and
+  `ShortestPath.cs` (P2.84 and P2.86 had rewritten both), keeping `records-p2.79-audit`. Checked:
+  `git merge-base --is-ancestor 6d89962d4 HEAD` and the landing's stat, the four predecessor
+  overloads, `Explore`, `Traverse`, `RelaxNeighbors` and `SearchState` at HEAD, the six tests, the
+  Release builds of both test projects (0 warnings), `DSAExperimentation.Tests` 5,432 of 5,432 and
+  `DSAExperimentation.Learning.Tests` 224 of 224 at HEAD, the generated page's freshness through
+  the Learning suite, the eight applicable C# phases swept over `Algorithms/ShortestPaths` with
+  diff-scoped findings (0 of 46 on a changed line), and `git diff` naming only ARCHITECTURE's row,
+  two doc comments and this ledger. The C# change is comments only, so the library's IL is
+  unchanged. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

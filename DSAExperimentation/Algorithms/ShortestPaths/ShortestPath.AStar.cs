@@ -44,7 +44,7 @@ public static partial class ShortestPath
     /// <param name="source">The node the path starts at.</param>
     /// <param name="target">The node the path ends at; the search stops once its distance is settled.</param>
     /// <param name="predecessors">
-    /// The map the search fills: each node it relaxed from, the node it was last relaxed from. The path
+    /// The map the search fills: each reached node's predecessor, the node it was last relaxed from. The path
     /// from <paramref name="target"/> back to <paramref name="source"/> is complete when a distance is
     /// returned; other nodes the search did not reach before settling the target are absent. The map is
     /// written rather than cleared.
@@ -106,7 +106,7 @@ public static partial class ShortestPath
     /// <param name="source">The vertex the path starts at.</param>
     /// <param name="target">The vertex the path ends at; the search stops once its distance is settled.</param>
     /// <param name="predecessors">
-    /// The map the search fills: each vertex it relaxed from, the vertex it was last relaxed from. The path
+    /// The map the search fills: each reached vertex's predecessor, the vertex it was last relaxed from. The path
     /// from <paramref name="target"/> back to <paramref name="source"/> is complete when a distance is
     /// returned; other vertices the search did not reach before settling the target are absent. The map is
     /// written rather than cleared.
