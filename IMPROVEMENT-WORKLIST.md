@@ -4721,6 +4721,19 @@ fixed workload.
       `Grid._rankTables` was: a field added to a nested object of a hand-written class's prepared
       state changes that class's fingerprint with no change to the logical input. Logs:
       `F:/build/loop/scratch/w5/M1a-8/pass1/`, `.../pass2/` and `.../aa/`.
+    - **Record — M1a-9 `NumberOfWaysToArriveAtDestinationBenchmarks` not measured (2026-12-04).**
+      The pass that claimed `measure-phase-2` found `F:/build/bdn-ab.lock` present at every check
+      from 20:19:49 to 20:24:52, and a peer's live measurement holding it: `measure-phase-3` was
+      claimed at 20:20, and w4's `F:/build/loop/scratch/w4/P3.4-1/` wrote the before/after pairs
+      `a-*` at 20:24:22/20:24:29, `b0-*` at 20:24:24/20:24:31, `b-*` at 20:24:25/20:24:33 and
+      `report1/`'s at 20:24:28/20:24:35 while the lock was present, so the directory is a live
+      holder, not the stale one earlier passes recorded. The pass did not start a run: `bdn-ab`'s
+      `runCommand` takes the lock before `buildSides` (`run.go:69`), so an attempt would have exited
+      3 without building or starting a class, and a run taken between a peer's runs is what the lock
+      exists to prevent. No M1a-9 log exists — `F:/build/loop/scratch/w5/M1a-9/` holds only an empty
+      `w4.pass2.ref` written at 20:16 — so the sub-pass stays unmeasured with this reason, and a
+      later pass runs it from a clear lock. No row, verdict, class, candidate, pending entry or
+      shipped file changes.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/`, and the owner's `F:/build/loop/scratch/phase2-base` before
     checkout, which a sub-pass reads and `-build` compiles but never creates, removes or moves. A
@@ -6699,6 +6712,26 @@ recommendation. The loop works on other items meanwhile.
   measured" states the evidence. The entry stays for the remaining P2.7-M parts, whose sub-passes
   take the same lock. **Resolved 2026-12-04:** the driver cleared it, and M2a-4's record shows both
   of its passes ran from a clear lock; the remaining parts take the same lock.
+  **Recurred 2026-12-04, held by the phase-3 measurement (not stale):** a pass that claimed
+  `measure-phase-2` found the lock present at every check from 20:19:49 to 20:24:52 while the
+  phase-3 measurement was live: `measure-phase-3` was claimed at 20:20, w4's
+  `F:/build/loop/scratch/w4/P3.4-1/` wrote `a-*`, `b0-*`, `b-*` and `report1/` before/after log
+  pairs between 20:24:22 and 20:24:35, and its `bdn-ab` runs held the lock. So it was doing its
+  job — it serialized the peer's runs — and no pass could clear
+  it; the phase-2 sub-pass M1a-9 stayed unmeasured and its record states that reason (P2.7-M's
+  "Record — M1a-9 ... not measured"). The scheduling question this raises is not the stale-lock one:
+  both `measure-phase-2` and `measure-phase-3` were claimed at 20:20, and one lock cannot give two
+  measurement passes a window each while both are live, so the later pass either burns its window
+  reporting or collides with the peer's next run. Phase 2's selection gates the phase-2 audit, which
+  gates phase 3's audit, so phase 2's remaining sub-passes are the ones that unblock the loop. What:
+  should the driver grant only one measurement claim at a time, and which measurement goes first?
+  Options: (a) the driver starts a second measurement claim only after the first is released and
+  gives phase 2's measurement priority until P2.7-M's parts are recorded (recommended: the two
+  phases' rows are independent, but their runs cannot be concurrent and phase 2's audit is the
+  earlier gate); (b) the loop orders measurements by phase and a worker defers a later phase's
+  measurement while an earlier phase's is unrecorded (the order is already §21.6's, but nothing
+  enforces it across workers); (c) leave it to the lock and accept passes that report rather than
+  measure, as M1a-9's record now does. Recommendation: (a), with (c) meanwhile.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
@@ -11570,6 +11603,28 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the filtered `HeapByTopologyTests` run at HEAD (8 of 8 pass), and `git diff` showing only
   `ARCHITECTURE.md` and this ledger. Docs-only, so no build, test or lint scope applies to the
   change beyond the lander's gate.
+- 2026-12-04 — M1a-9 stays unmeasured because a live phase-3 measurement holds
+  `F:/build/bdn-ab.lock`, and the pass records that instead of competing. The pass claimed
+  `measure-phase-2`, found the lock present from its first check at 20:19:49 through 20:24:52, and
+  then found the evidence that it is held, not stale: `measure-phase-3` was claimed at 20:20 and
+  w4's `F:/build/loop/scratch/w4/P3.4-1/` wrote `a-*` (20:24:22/20:24:29), `b0-*` (20:24:24/20:24:31),
+  `b-*` (20:24:25/20:24:33) and `report1/`'s pair (20:24:28/20:24:35) beside the lock. `bdn-ab run`
+  takes the lock before it builds (`run.go:69`), so an M1a-9 attempt would have exited 3 with no
+  class measured, and a run slipped between the peer's runs would take the lock from the next one —
+  the collision the lock exists to prevent. Why this is the pass's unit and not an attempt: every
+  implementable item is claimed (`measure-phase-2` by this pass, `measure-phase-3`, and the
+  `records-p2.7-w1b`, `records-p2.7-w1d` and `records-p2.7-w1e` audits) or waits (P2.7-W2a to W2d
+  on the phase-2 measurement, P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4 on the phase-2
+  audit). It claims `records-p2.7m-m1a-9-lock`. Checked: `bdn-ab`'s `runCommand` lock order
+  (`run.go:62-73`), the lock's presence at each check listed, the two claims' timestamps, w4's log
+  pairs' mtimes, the absence of any M1a-9 log (`F:/build/loop/scratch/w5/M1a-9/` holds only an empty
+  `w4.pass2.ref`), the full `F:/build/loop/scratch` log listing (its newest logs are w4's `P3.4-1`
+  files, none under `w5`), and `git diff` showing only this ledger. The pass prebuilt both sides in
+  Release (the `dotnet build -c Release DSAExperimentation.Benchmarks` command `-build` issues, in
+  `phase2-base` and in this tree) and ran the 13 `NumberOfWaysToArriveAtDestination` solution tests,
+  all passing; the tree's build ended at 20:24:24, about two seconds after w4's first
+  `a-before.log` write, so its CPU did not sit in any later side. Docs-only, so the ledger is the
+  only changed file and no build or lint scope applies beyond the lander's gate.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
