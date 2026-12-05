@@ -7426,6 +7426,27 @@ the deferred list rather than another run.
     layouts; a binary store names 0 then 1, and digit 1 alone at rank 0; a rank at or past the count
     throws; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,244 of
     5,244 and `DSAExperimentation.Learning.Tests` passed 205 of 205.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its two passing counts
+    marked as the landing's. What holds: `717d586a4` is an ancestor of HEAD and its seven files are
+    the Change's and Territory's (the contract, the two stores, their test, the generated index,
+    `ARCHITECTURE.md` and this item), and no trie source, trie test or generated-index file has a
+    commit since it, so the store, test and index bytes are the landing's. At HEAD
+    `ISortedTrieChildStore<TSelf,TNode,TLetter>` refines `IEnumeratedTrieChildStore` with
+    `LetterOfRank` and the rank precondition (`ISortedTrieChildStore.cs:13-21`); only `AlphabetSlots`
+    (over either `ITrieLayout`, reading `TAlphabet.LetterAt` of the rank's set-bit letter,
+    `AlphabetSlots.cs:93-108`) and `BinarySlots` (digit `rank + (1 - SlotCount(0))`, so 0 before 1,
+    with `ChildOfRank` reading the same `LetterOfRank`, `BinarySlots.cs:54-70`) implement it, and
+    `HashedChildren`/`HashedNodeChildren` do not, so their order is still the map's; the generated
+    `relationships.tsv` names both implementers and the refining relation (lines 2779, 2785,
+    2814-2816); and §13.8's trie row and witness paragraph state the third capability (lines 942,
+    1333). The landing's `BinarySlots` diff only extracts `ChildOfRank`'s digit into `LetterOfRank`
+    with the same arithmetic, and touches no other store, so no key walk or child order changes.
+    Proof rerun: the four `SortedTrieChildStoreTests` pass 4 of 4; replacing `BinarySlots.LetterOfRank`'s
+    `rank + (OneDigit - SlotCount(ZeroDigit))` with `rank` failed exactly
+    `BinarySlots_OnlyTheOneChild_NamesDigitOneAtRankZero` (1 failed, 3 passed), and the Edit's reverse
+    restored the file (`git diff` empty); the rebuilt library has 0 warnings and the suites pass
+    5,432 of 5,432 and 224 of 224 at HEAD, so the record's 5,244 and 205 are the landing's counts.
+    No status, requirement, done-when, must-not or pending-list entry changes.
 
 - **P2.28 The doubly linked list's reverse path as its own topology — DONE (2026-12-05; the
   owner's architectural-stabilization round; no timed code changes).**
@@ -11011,6 +11032,29 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   under and after the mutation, the full library and Learning suites, and `git diff` showing only
   this ledger. Docs-only, so the ledger is the only changed file and no build or lint scope applies
   beyond the lander's gate. (w1)
+- 2026-12-05 — P2.27's sorted-trie record holds when re-read against HEAD, with its two passing
+  counts marked as the landing's. `717d586a4` is an ancestor of HEAD and touched only the contract,
+  `AlphabetSlots`, `BinarySlots`, their test, the generated index, `ARCHITECTURE.md` §13.8 and this
+  ledger; no trie source, trie test or generated-index file has a commit since it. At HEAD
+  `ISortedTrieChildStore` refines `IEnumeratedTrieChildStore` with `LetterOfRank`, `AlphabetSlots`
+  answers it under both layouts by letter and `BinarySlots` names 0 before 1 via the digit
+  `ChildOfRank` shares, only those two implement it (the hashed stores stay enumeration-only), the
+  generated index names both and the refining relation, and §13.8's row and paragraph state the
+  third capability. The proof reran: the four focused tests pass, mutating `BinarySlots.LetterOfRank`
+  to `rank` failed exactly the digit-1-alone-at-rank-0 test (1 failed, 3 passed), the reverse Edit
+  left `git diff` empty, the rebuilt library has 0 warnings and the suites pass 5,432 of 5,432 and
+  224 of 224, so the record's 5,244 and 205 are the landing's counts. This is the pass's unit because
+  every implementable item is claimed or waits: `measure-phase-2` is a claim directory with no owner
+  file, `audit-phase-2` is recorded and the phase's P2.7-W2b to W2d wait on the measurement the
+  owner's 2026-12-04 directive defers, P2.8b waits on the owner queue, P3.3-W2 on P3.4, phase 4 is
+  deferred by the same directive, and P2.21, P2.24, P2.25 and P2.26 are other passes' records claims
+  and P1.5-W2's is another's. It claims `records-p2.27-audit`. Checked:
+  `git merge-base --is-ancestor 717d586a4 HEAD`, the landing's stat and store diffs, the contract,
+  both stores, the test, the generated-index rows and both §13.8 passages at HEAD, the trie folders'
+  and index's commit history since the landing, the Release build, the focused tests under and after
+  the mutation, `git status`/`git diff` empty after the restore, and `git diff` showing only this
+  ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope applies
+  beyond the lander's gate. (w2)
 
 - 2026-12-05 — P2.16's record is re-read against HEAD: it holds, and its 5,159 is marked as the
   landing's count rather than HEAD's. The landing `18c58f160` is an ancestor of HEAD and touched only
