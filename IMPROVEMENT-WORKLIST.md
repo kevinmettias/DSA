@@ -6939,6 +6939,23 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     prefix; a maximum prefix combines the larger values (the capability the abelian-group contract
     refused); out-of-range combine and prefix reads throw; `DSAExperimentation` built with 0 warnings
     and `DSAExperimentation.Tests` passed 5,159 of 5,159.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its 5,159 marked as the
+    landing's count. `18c58f160` is an ancestor of HEAD and touched only the two algebra contracts,
+    `Minimum`, `Maximum`, `PrefixFenwickTree` and its test, `ARCHITECTURE.md` §11.4 and §13.13 and
+    this ledger - no LeetCode, benchmark or solution file. At HEAD `ICommutativeMonoid<Element>` adds
+    no member to `IMonoid` and `IAbelianGroup<Element>` derives from it and `IGroup`
+    (`IAbelianGroup.cs:20`), while `FenwickTree` still requires the abelian group
+    (`FenwickTree.cs:28`); `PrefixFenwickTree` requires only `ICommutativeMonoid` and walks the
+    shared `FenwickIndex`/`FenwickArray` (`PrefixFenwickTree.cs:17-18, 62-88`); §11.4's chain and
+    §13.13's `FenwickTree/` row state the prefix tree over a commutative monoid
+    (`ARCHITECTURE.md:718-720, 935`). P2.45 (`a77021ff5`) later gave `Minimum` and `Maximum`
+    `IIdempotentMonoid` as well, so the Change's "implement the commutative monoid" still holds. The
+    proof reran: the five facts the Proof names are `PrefixFenwickTreeTests`' five tests, passing 5
+    of 5 at HEAD (28 ms); changing `Maximum`'s contract to `IMonoid` failed the build with CS0315 at
+    `PrefixFenwickTreeTests.cs:39` - the maximum arm cannot back a prefix tree without the
+    commutative monoid - and restoring the line byte-identically (`git status` clean) left the build
+    at 0 warnings and the five tests green. The 5,159 is the landing's `DSAExperimentation.Tests`
+    count, not HEAD's. No status, done-when, must-not, code or test changes.
 
 - **P2.17 Compose a cache's eviction policy instead of hardwiring it — DONE (2026-12-04; the
   owner's architectural-stabilization round; no timed code changes).**
@@ -10629,6 +10646,25 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-05 — P2.16's record is re-read against HEAD: it holds, and its 5,159 is marked as the
+  landing's count rather than HEAD's. The landing `18c58f160` is an ancestor of HEAD and touched only
+  the two algebra contracts, `Minimum`, `Maximum`, `PrefixFenwickTree` and its test, `ARCHITECTURE.md`
+  §11.4/§13.13 and this ledger; `ICommutativeMonoid` still adds only the law, `IAbelianGroup` derives
+  from it and `IGroup`, `FenwickTree` still requires the abelian group, and `PrefixFenwickTree`
+  requires only the commutative monoid over the shared `FenwickIndex`/`FenwickArray` walks; P2.45's
+  `IIdempotentMonoid` addition leaves the Change's "implement the commutative monoid" true. The proof
+  reran: the five focused tests pass 5 of 5, changing `Maximum`'s contract to `IMonoid` fails the
+  build with CS0315 at `PrefixFenwickTreeTests.cs:39`, and a byte-identical restore leaves the build
+  at 0 warnings and the tests green. This is the pass's unit because every implementable item is
+  claimed or deferred: `audit-phase-2` is w4's, `measure-phase-2` is a claim directory with no owner,
+  the P1.5-W2, P2.13, P2.14 and P2.79 records audits are other passes', `spec-phase2` is w1's,
+  P2.7-W2b to W2d and P2.8b wait on phases the owner deferred, and P3.3-W2, P3.4 and phase 4 are
+  deferred by the 2026-12-04 directive. It claims `records-p2.16-audit`. Checked: `18c58f160`'s stat
+  and message, the algebra contracts and `PrefixFenwickTree` at HEAD, §11.4 and §13.13, the focused
+  test run, the mutation and its restore, and `git diff` showing only this ledger. Docs-only, so the
+  ledger is the only changed file; the build and focused tests rerun the item's proof and scope no
+  code change. (w2)
 
 - 2026-12-05 — The phase-3 and phase-4 items that still read as live now carry the owner's deferral
   in their own headings, and P3.4-1's 02:51 attempt is corrected as one that should not have
