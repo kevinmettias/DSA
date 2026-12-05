@@ -40,6 +40,49 @@ namespace DSAExperimentation.Algorithms.ShortestPaths;
 public static partial class ShortestPath
 {
     private const string FrontierNotEmptyMessage = "The frontier must start empty.";
+    private const string NoPredecessorChainMessage = "The predecessor map holds no chain from the target back to the source.";
+
+    /// <summary>
+    /// Walks a predecessor map back from a target to its source, recovering the path a search recorded.
+    /// </summary>
+    /// <typeparam name="TNode">The node type, which is also the map's key.</typeparam>
+    /// <param name="predecessors">
+    /// The map a search filled: each reached node's predecessor. The source has no entry.
+    /// </param>
+    /// <param name="source">The node the path starts at.</param>
+    /// <param name="target">The node the path ends at.</param>
+    /// <returns>
+    /// The path's nodes from <paramref name="source"/> to <paramref name="target"/> inclusive - the single
+    /// source when they are the same node.
+    /// </returns>
+    /// <exception cref="ArgumentNullException"><paramref name="predecessors"/> is null.</exception>
+    /// <exception cref="ArgumentException">
+    /// The map holds no chain from <paramref name="target"/> back to <paramref name="source"/> - an
+    /// unreachable target, or a map filled by a search that did not reach it.
+    /// </exception>
+    public static IReadOnlyList<TNode> Path<TNode>(
+        Dictionary<TNode, TNode> predecessors, TNode source, TNode target)
+        where TNode : class
+    {
+        ArgumentNullException.ThrowIfNull(predecessors);
+
+        var path = new List<TNode> { target };
+        var node = target;
+
+        while (!node.Equals(source))
+        {
+            if (!predecessors.TryGetValue(node, out var predecessor))
+            {
+                throw new ArgumentException(NoPredecessorChainMessage, nameof(predecessors));
+            }
+
+            path.Add(predecessor);
+            node = predecessor;
+        }
+
+        path.Reverse();
+        return path;
+    }
 
     private static Dictionary<TVertex, TWeight> Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
         TWeighted weighted, TVertex source, TVertex? target, TFrontier frontier,

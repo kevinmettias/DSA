@@ -10284,6 +10284,31 @@ Reconciliation:
     (`balanced-binary-tree`)`; the suite grows from 225 to 226 and passes; the changed-file gate is
     clean on both files; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.103 Walking a recorded predecessor map into its path — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: P2.79 to P2.98 made the predecessor map available from every shape and axis the search
+    states, but nothing consumed it: a caller recovered the path by writing the same walk by hand,
+    though the review's state component exists precisely so the search's answer includes where it
+    came from. The capability was recorded and unusable without the walk.
+  - Change:
+    - `ShortestPath.Path(predecessors, source, target)` walks the map from the target back to the
+      source and returns the chain from source to target inclusive - the single source when they are
+      the same node - refusing a null map and a chain the map does not hold (an unreachable target,
+      or one a search did not reach). It is the first public member in the engine file, beside the
+      private loop it serves.
+  - Territory: `Algorithms/ShortestPaths/ShortestPath.cs`;
+    `DSAExperimentation.Tests/Algorithms/ShortestPaths/ShortestPathTests.cs`; `ARCHITECTURE.md` §13's
+    ShortestPaths row; this item.
+  - Done when: `DSAExperimentation` builds clean, the tests pass with the recovered sample path, the
+    single-node answer and the two refusals, and the learning tests pass; no LeetCode, benchmark or
+    solution file change.
+  - Must not: change a search overload, reverse the path's direction, or return a partial chain
+    silently when the map lacks one.
+  - Proof: the sample graph's predecessor map walks to [a, b, c, d]; source to itself answers [a]
+    from an empty map; an absent chain and a null map each throw; `DSA.slnx` built with 0 warnings
+    and 0 errors, `DSAExperimentation.Tests` passed 5,456 of 5,456 and
+    `DSAExperimentation.Learning.Tests` passed 226 of 226.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

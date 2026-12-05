@@ -211,6 +211,48 @@ public sealed partial class ShortestPathTests
         Assert.Equal(a, predecessors[b]);
     }
 
+    // The predecessor map consumable: the search records, this walks the chain back into the path.
+    [Fact]
+    public void Path_WalksTheRecordedChainFromSourceToTarget()
+    {
+        var (a, b, c, d) = WeightedGraphs.SampleGraph();
+        var predecessors = new Dictionary<WeightedNode, WeightedNode>();
+
+        ShortestPath.Dijkstra<
+            StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
+            WeightedNode, ListEdges<WeightedNode, int>, int>(default, a, predecessors);
+
+        Assert.Equal([a, b, c, d], ShortestPath.Path(predecessors, a, d));
+    }
+
+    [Fact]
+    public void Path_FromTheSourceToItself_IsTheSourceAlone()
+    {
+        var (a, _, _, _) = WeightedGraphs.SampleGraph();
+
+        Assert.Equal([a], ShortestPath.Path(new Dictionary<WeightedNode, WeightedNode>(), a, a));
+    }
+
+    [Fact]
+    public void Path_AChainTheMapDoesNotHold_Throws()
+    {
+        var (a, _, _, _) = WeightedGraphs.SampleGraph();
+        var predecessors = new Dictionary<WeightedNode, WeightedNode>();
+
+        Assert.Throws<ArgumentException>(
+            () => ShortestPath.Path(predecessors, a, new WeightedNode("Z")));
+    }
+
+    [Fact]
+    public void Path_ANullMap_IsRefused()
+    {
+        var (a, _, _, _) = WeightedGraphs.SampleGraph();
+
+#pragma warning disable CS8625 // the null is the argument under test: the method must refuse it.
+        Assert.Throws<ArgumentNullException>(() => ShortestPath.Path<WeightedNode>(predecessors: null, a, a));
+#pragma warning restore CS8625
+    }
+
     [Fact]
     public void Dijkstra_WithPredecessors_LeavesUnreachableVerticesAbsent()
     {
