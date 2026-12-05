@@ -6528,14 +6528,17 @@ recommendation. The loop works on other items meanwhile.
   `SkewedFoldTierBenchmarks`, M1a-3 `BalancedTreeFoldBenchmarks` and M1a-4
   `SkewedTreeFoldBenchmarks` (M1a-2 to M1a-4 by the owner's session), M1a-5
   `ReduceOrderBenchmarks` and M1a-6 `VisitGuardBenchmarks` (recorded twice, by w2 and by w4), each
-  run with its two A/B passes and one A/A of the phase base — and four of M2a's nine: M2a-1
+  run with its two A/B passes and one A/A of the phase base — and five of M2a's nine: M2a-1
   `HeapSiftBenchmarks` and `ArrayTreeWalkBenchmarks`, M2a-2 `GridShortestPathBenchmarks` and
   `HammingValueDistanceBenchmarks`, M2a-3 `HammingMutationSearchBenchmarks` and
-  `StateSpaceWalkBenchmarks`, and M2a-4 `RetrogradeAnalysisBenchmarks` and
+  `StateSpaceWalkBenchmarks`, M2a-4 `RetrogradeAnalysisBenchmarks` and
   `CountVisitedNodesInADirectedGraphBenchmarks` after the driver cleared the lock the 12:30 attempt
-  left (each a recorded two-pass sub-pass); M1b and M2b have none. By the item's own per-sub-pass
-  figures those runs come to about 169 m — seven retarget sub-pass runs at about 13 m 36 s,
-  M1a-6's second run counted, and four added-arm sub-passes, M2a-4's two passes at about 19 m — so
+  left, and M2a-5 `CountVisitedNodesInADirectedGraphCatalogBenchmarks` and
+  `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` (each a recorded two-pass sub-pass); M1b
+  and M2b have none. By the item's own per-sub-pass
+  figures those runs come to about 193 m — seven retarget sub-pass runs at about 13 m 36 s,
+  M1a-6's second run counted, and five added-arm sub-passes, M2a-4's two passes at about 19 m and
+  M2a-5's two at about 24 m — so
   M1a's own total is already past one hour if the rule counts a part, as option (b) asks. The
   attempts the stale lock stopped produced
   no row and are recorded above. Options: (a) the one-hour rule counts one pass's work — the unit the
@@ -9912,6 +9915,23 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the bounds assertion, so the renamed test still asserts the documented surviving law), and
   `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w2)
+- 2026-12-04 — The owner-queue measurement-time entry's "what has run so far" tally is brought up to
+  date: it reads five of M2a's nine sub-passes, not four, and about 193 m, not 169 m, after M2a-5
+  (`CountVisitedNodesInADirectedGraphCatalogBenchmarks` and
+  `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks`) was recorded at `aa555a88` as a two-pass
+  sub-pass that spent about 24 minutes. Why: the entry is the owner's evidence for the one-hour
+  versus three-hours question and the loop's running bookkeeping, so leaving M2a-5 out understated
+  what has been measured by one sub-pass and read as if M2a-5 were still unmeasured. Nothing else
+  changes: the six-of-nine M1a count, the seven retarget runs (M1a-6 recorded twice), the options
+  and the recommendation stand, and no item, class, verdict or pending entry moves. This is the
+  pass's unit because every implementable item is claimed (`measure-phase-2` by w5, `p2.8c` by a
+  pass, `p2.9` by w3, `P3.3-W1a` by opus) or waits (P2.7-W2a to W2d on the measurement's unrecorded
+  parts and, for W2c, on P2.9; P2.8b on the owner queue; P3.3-W1b on P3.3-W1a; and phase 3's audit
+  and phase 4 on the phase-2 audit). It claims `records-owner-queue-measurement-tally`. Checked:
+  M2a-5's record (its two-`-aa`-pass method, its verdict paragraph and "the sub-pass spent about 24
+  minutes of BenchmarkDotNet time") against P2.7-M's M2a-5 bullet and `git log -S "Record — M2a-5"`
+  (`aa555a88`), and `git diff` showing only this ledger. Docs-only, so no build, test or lint scope
+  applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
