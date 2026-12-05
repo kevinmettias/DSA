@@ -3308,6 +3308,37 @@ fixed workload.
     `TopDownTraversal.cs:43`, `LevelGroupedBreadthFirstTraversal.cs:36`), so the compile-time tier
     gate holds; the restore left `git status` and `git diff` empty. No status, done-when, must-not,
     code or test changes.
+    **Re-read 2026-12-05 (records pass, second):** the record holds at HEAD, with its concrete guard
+    and memo names marked as the landing's state. The first re-read (`4dbf8c2f9`, 08:36) found the
+    territory additive; since it, the owner's architectural-stabilization round landed six commits in
+    it: `89e622fe7` (10:32, the zipped fold's buffers), `69db3bc9c` (12:07) and `702317b2e` (12:10)
+    replaced the two internal visit guards with one `SetVisitGuard<TNode, TSet>` over the new
+    `IVertexSet`, `90c9de424` (12:13) moved the fold memos onto `IVertexMap`/`IVertexSet`, and
+    `b15cb139c` (12:43), `12af3d37f` (12:48) and `59b917b64` (12:59) gave `CheckedFold`, `Reduce` and
+    the two traversals dense-universe and any-vertex-set forms. What still holds: `ISuccessors` is
+    one `Successors` member over `TVertex : notnull`, `IDagSuccessors` and `ITreeSuccessors` refine
+    it without members, the three stateless adapters (`StaticGraphSuccessors`,
+    `StaticDagSuccessors`, `StaticTreeSuccessors`) forward to the static witnesses and are what the
+    public entry points pass (`Reduce.cs:81`, `:204` and `:292`, `CheckedFold.cs:92`,
+    `DagFold.cs:61`, `RecursiveFoldEvaluation.cs:31`, `IterativeFoldEvaluation.cs:32`,
+    `LowestCommonAncestor.cs:47`, `TopDownTraversal.cs:45` and `:91`,
+    `LevelGroupedBreadthFirstTraversal.cs:37`), the public tree and graph signatures keep
+    `TNode : class`, no `typeof(TVertex)` or `IsValueType` branch exists under `Algorithms/`, and
+    W2's `GridCell`, `CellChildren` and `GridSuccessors` are unchanged since `3a0ba6532`. The
+    record's file list is the landing's state: `TrackedVisitGuard` and `DenseVisitGuard` are gone,
+    replaced by the one guard over the set contract (`IVisitGuard`'s single member unchanged and
+    still internal), and the fold memos are property maps with hashed and dense witnesses. Both
+    proofs reran at HEAD: removing `: ITreeSuccessors<TVertex, TChildren>` from
+    `StaticTreeSuccessors` failed the library build with six CS0315 errors at
+    `LowestCommonAncestor.cs:46`, `RecursiveFoldEvaluation.cs:30`, `IterativeFoldEvaluation.cs:32`,
+    `Reduce.cs:80`, `TopDownTraversal.cs:44` and `LevelGroupedBreadthFirstTraversal.cs:36`, and W2's
+    passability mutation failed 7 of the 133 focused grid and topology facts, including both
+    `GridSuccessorsTests` agreement facts and `Count_ImpassableNeighboursAreExcluded`, while the
+    restore passes 133 of 133. Both mutated files are restored content-identically (`git diff`
+    empty; the worktree holds LF where the checkout form is CRLF, an EOL-only artifact the commit
+    does not carry). At HEAD the Release library builds with 0 warnings and
+    `DSAExperimentation.Tests` passes 5,500 of 5,500, so 5,432 is the first re-read's count. No
+    status, done-when, must-not, code or test change.
 
 - **P2.3 The vertex universe and dense identity — DONE (2026-12-04, landed as `bc403b79f`; runs
   after P2.2-W2).**
@@ -13083,6 +13114,30 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-05 — P2.2-W1's record holds at HEAD after the owner round rewrote its territory, with its
+  concrete guard and memo names marked as the landing's state and both proofs rerun. The first
+  re-read (`4dbf8c2f9`, 08:36) said "No W1 body changed"; since then `69db3bc9c` and `702317b2e`
+  replaced the internal `TrackedVisitGuard` and `DenseVisitGuard` with one
+  `SetVisitGuard<TNode, TSet>` over `IVertexSet`, `90c9de424` moved the fold memos onto
+  `IVertexMap`/`IVertexSet`, and `b15cb139c`, `12af3d37f` and `59b917b64` added the dense-universe
+  and any-vertex-set entry points, so the record's file list and its "each guard kept its own
+  storage" account are the landing's state, not HEAD's. What holds: the contract's one-member shape,
+  the two refining contracts with no members, the three adapters and the public entry points that
+  pass their defaults, the `TNode : class` public signatures, no `typeof`/`IsValueType` branch, and
+  W2's witness unchanged since `3a0ba6532`. The proofs reran: the tier-gate mutation fails the
+  build with the same six CS0315 sites (line numbers drifted with the later edits) and the
+  passability mutation fails 7 of 133 focused facts, both restores content-identical (`git diff`
+  empty; an EOL-only worktree artifact). At HEAD the Release library builds with 0 warnings and
+  `DSAExperimentation.Tests` passes 5,500 of 5,500, so 5,432 is the first re-read's count. This is
+  the pass's unit because the driver's redo notice names w2's abandoned P2.44 fix, but P2.44 is now
+  claimed by w5, the other records claims are held (`records-p2.38-audit` by w4,
+  `records-p2.53-audit` by w3), the measurement items stay deferred by the owner's 2026-12-04
+  directive, and this territory changed after its only re-read. It claims `records-p2.2-w1-audit`.
+  Checked: the six commits' file lists and dates, the contracts and adapters at HEAD, the guard and
+  memo replacements, the entry-point call sites, the proofs before, under and after each mutation,
+  the Release build, the 5,500 suite, and the restores. Docs-only, so the ledger is the only
+  committed file. (w2)
 
 - 2026-12-05 — P2.51's mergeable leftist-heap record holds when re-read against HEAD, with its two
   passing counts marked as the landing's and its Why read as the landing's state. `4c0b4e0bc` is
