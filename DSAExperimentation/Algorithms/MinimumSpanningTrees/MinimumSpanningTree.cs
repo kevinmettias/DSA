@@ -1,5 +1,6 @@
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
+using DSAExperimentation.DataStructures.DisjointSet;
 using DSAExperimentation.DataStructures.Heap;
 using DSAExperimentation.DataStructures.KeyedDisjointSet;
 
@@ -87,6 +88,45 @@ public static class MinimumSpanningTree
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : IComparable<TWeight>
         => KruskalCore<TWeighted, TVertex, TEdges, TWeight>(weighted, Enumerate<TVertex, TVertices>(vertices));
+
+    // Kruskal over a dense universe: the components are the array DisjointSet indexed by each vertex's own
+    // universe index, where the general form keys a KeyedDisjointSet by the vertex and hashes every
+    // lookup. Same candidate edges in the same sorted order, so the same forest; a separate name because
+    // the IVertices universe overload already takes these arguments and keeps its weaker requirement.
+    /// <summary>
+    /// Finds a minimum spanning forest by Kruskal'''s algorithm over a dense universe, tracking components in an
+    /// index-keyed disjoint set.
+    /// </summary>
+    /// <param name="weighted">The graph'''s weighted adjacency, symmetric for an undirected graph.</param>
+    /// <param name="vertices">Every vertex, as a universe whose index is each vertex'''s identity.</param>
+    /// <returns>The forest'''s edges, in the order Kruskal accepts them.</returns>
+    public static List<(TVertex A, TVertex B, TWeight Weight)> KruskalDense<TWeighted, TVertices, TVertex, TEdges, TWeight>(
+        TWeighted weighted, TVertices vertices)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : IComparable<TWeight>
+    {
+        var candidates = CollectEdges<TWeighted, TVertex, TEdges, TWeight>(weighted, [.. Enumerate<TVertex, TVertices>(vertices)]);
+        candidates.Sort((left, right) => left.Weight.CompareTo(right.Weight));
+
+        var components = new DisjointSet(vertices.Count);
+        var spanningEdges = new List<(TVertex A, TVertex B, TWeight Weight)>();
+
+        foreach (var edge in candidates)
+        {
+            var (a, b) = (vertices.IndexOf(edge.A), vertices.IndexOf(edge.B));
+
+            if (!components.IsConnected(a, b))
+            {
+                components.Union(a, b);
+                spanningEdges.Add(edge);
+            }
+        }
+
+        return spanningEdges;
+    }
 
     private static List<(TVertex A, TVertex B, TWeight Weight)> KruskalCore<TWeighted, TVertex, TEdges, TWeight>(
         TWeighted weighted, IEnumerable<TVertex> vertices)

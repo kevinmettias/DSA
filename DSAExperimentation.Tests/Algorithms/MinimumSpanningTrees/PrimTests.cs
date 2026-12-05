@@ -39,6 +39,24 @@ public sealed class PrimTests
         }
     }
 
+    // Kruskal over a dense universe unions by index in an array disjoint set; it sorts the same candidates
+    // the same way as the keyed form, so it must accept exactly the same edges in the same order.
+    [Fact]
+    public void KruskalDense_RandomUndirectedGraphs_AcceptsTheKeyedFormsEdges()
+    {
+        var random = new Random(Seed);
+        var universe = new ArrayVertices<int>([.. Enumerable.Range(0, VertexCount)]);
+
+        for (var graph = 0; graph < GraphCount; graph++)
+        {
+            var weighted = new IntGraph(RandomUndirected(random));
+
+            Assert.Equal(
+                MinimumSpanningTree.Kruskal<IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, universe),
+                MinimumSpanningTree.KruskalDense<IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, universe));
+        }
+    }
+
     [Fact]
     public void Prim_EmptyAndEdgelessGraphs_SpanWithNoEdges()
     {
