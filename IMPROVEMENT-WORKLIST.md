@@ -3651,8 +3651,10 @@ fixed workload.
       and the value-vertex `Distance(Grid, GridCell, GridCell)` on the same boards, each built
       outside the timed region, and is named in "Measurement pending (phase 2)" by this pass, which
       changes no shipped consumer's default path.
-    - The reference-node witness `GridNode`/`GridTopology` and its consumer are not candidates and
-      do not move in any pass.
+    - The reference-node witness `GridNode`/`GridTopology` and the `Distance<TNodes>` method that
+      consumes it are not candidates and do not move; the solutions now calling `Distance<TNodes>`
+      are P2.7-W2c's candidates, which moves a shipped call site only on its measured row (M2a-2
+      records the grid's `ValueVertex` moved).
   - Territory: `Algorithms/ShortestPaths/Grids/**` and
     `Algorithms/ShortestPaths/BreadthFirstDistances.cs` (the arm only), `DataStructures/Graph/Grids/**`
     only where the arm needs the existing value types' call shape, the grid tests and
@@ -11778,6 +11780,49 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   ARCHITECTURE §13.7, the 9 filtered tests, the two mutations and their byte-identical restores, and
   `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no build
   or lint scope applies beyond the lander's gate. (w4)
+- 2026-12-04 — P2.7-W1g's record holds when re-read against its done-when at HEAD, its proof reruns,
+  and one sentence is corrected: the reference-node witness's consumer is stated as the
+  `Distance<TNodes>` method, and the solutions still calling it are left as P2.7-W2c's candidates.
+  At HEAD `b69abefdc` the arm is the recorded shape: `BreadthFirstDistances` has the
+  `From<TSuccessors, TVertices, TVertex, TChildren>`, `To<...>` and `FromAll<...>` universe
+  overloads beside the reference forms (`BreadthFirstDistances.cs:52-61`, `:98-109`, `:137-146`),
+  each one body through `Reduce.Graph`/`GraphFromAll`'s universe overloads, and
+  `GridShortestPath.Distance(Grid, GridCell, GridCell)` (`GridShortestPath.cs:36-47`) forwards to
+  the universe `To` and answers an unranked start as 0 when it is also the target and null
+  otherwise; the tests are `GridShortestPathTests`' four value-vertex cases on the same two boards
+  and `BreadthFirstDistancesTests`' three grid agreement cases (`:107-148`);
+  `GridShortestPathBenchmarks` (`:11-43`) times `ReferenceNode` and `ValueVertex` on one board built
+  in `GlobalSetup`, and "Measurement pending (phase 2)" names it (`:5008`); no solution is in
+  `77730dd75`'s stat, LC 1091's `ShortestPathBinaryMatrixByGridShortestPath` still calls
+  `Distance<NodePerStep>` (`ShortestPathInBinaryMatrixSolution.cs:129`), the catalog holds 1,105,
+  and no commit since the arm landed changed a grid-arm file (only `49ecf346f` touched a file under
+  the cited paths, its own Hamming type). What was untrue was "The reference-node witness
+  `GridNode`/`GridTopology` and its consumer are not candidates and do not move in any pass": the
+  witness and its `Distance<TNodes>` consumer do stay, but the solutions calling `Distance<TNodes>`
+  are the consumers P2.7-W2c's Done-when moves on a measured row ("its shipped call site names the
+  measured arm"), and M2a-2 records the grid's `ValueVertex` moved with "P2.7-W2c moves the
+  consumers now on the reference-node `Distance<TNodes>` to it", so "in any pass" could hold a later
+  pass back from what W2c requires. The sentence now names the method as the witness's consumer and
+  leaves the calling solutions as W2c's candidates; W1h's and W1i's parallel sentences are their own
+  audits'. The proof reran: with `CellChildren.OpenStepsOf` reading `grid.Size.HasCell` instead of
+  `grid.IsPassable` — the arm's successor view left the centre wall passable — 5 of the 20 scoped
+  tests failed (the three grid agreement tests and `Distance_ValueVertex_RoutesAroundAWall` and
+  `Distance_ValueVertex_UnreachableTarget_ReturnsNull`), and with `GridVertices.IndexOf` answering
+  rank 1 for (0,2) beside (0,1) — two cells ranked the same — 2 failed
+  (`From_GridUniverse_AgreesWithTheReferenceNodeWalk` and its `FromAll` sibling); both files were
+  restored byte for byte from HEAD's filtered blob (`git cat-file --filters`, `git status` clean)
+  and 20 of 20 pass again. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` cannot start while `measure-phase-3`'s live run holds
+  `F:/build/bdn-ab.lock` — `bdn-ab` exited 3 at 20:36, and w3's
+  `P3.4/rep-pass1/BinaryTreeRepresentation-before.log` was still being written at 20:39 — and
+  `records-p2.4-w1-audit`,
+  `records-p3.1-w1-audit`, `records-p3.1-w2-audit` and `records-p3.2-audit` are other passes') or
+  waits (P2.7-W2a to W2d on the phase-2 measurement, P2.8b on the owner queue, P3.3-W2 and P3.4 on
+  the phase-2 audit, and phase 4 on phase 3's). It claims `records-p2.7-w1g-audit`. Checked: the
+  files and lines above at HEAD, `77730dd75`'s stat and ancestry, `git log 77730dd75..HEAD` over
+  the arm's paths, the pending list's line, the 1,105-question count, the 20-test runs before,
+  during and after both mutations, and `git diff` showing only this ledger. Docs-only, so the ledger
+  is the only changed file and no build, test or lint scope applies beyond the lander's gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
