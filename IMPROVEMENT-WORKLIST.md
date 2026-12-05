@@ -6656,6 +6656,25 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     same laws the array-backed and circular-buffer witnesses answer (drain order, empty Try forms,
     interleaved push/pop and the tail realignment after a drain); `DSAExperimentation` built with 0
     warnings and `DSAExperimentation.Tests` passed 5,136 of 5,136.
+    **Re-read 2026-12-04 (records pass):** the record holds at HEAD, and its passing count is the
+    landing's. `LinkedStack<Element>` (`DataStructures/Stack/LinkedStack.cs:11`) implements
+    `IStack<Element>` over `SinglyLinkedListNode<Element>` with a head pointer: `Push` allocates one
+    node and moves the head (`:20-24`), `TryPeek` reads the head, and `TryPop` advances
+    `_head = _head.Next` (`:46-56`), so growth copies no element and the non-growing operations
+    allocate none. `LinkedQueue<Element>` (`DataStructures/Queue/LinkedQueue.cs:11`) implements
+    `IQueue<Element>` over the same node with `_head` and `_tail`: `Enqueue` links at the tail
+    (`:22-37`), and `TryDequeue` advances the head and clears `_tail` when the last node leaves
+    (`:66-70`), which is the tail realignment the proof names. The two capability tests drive each
+    witness through its own interface (`StackCapability`/`QueueCapability`, the `IStack<int>`/
+    `IQueue<int>` aliases) and answer the item's laws — stack LIFO drain, empty Try forms,
+    interleaved push/pop; queue FIFO drain, empty Try forms, drain-to-empty-then-enqueue alignment —
+    6 of 6 at HEAD. The landing `9ee1ad675` changes only `ARCHITECTURE.md`, the two witnesses, their
+    two tests and this ledger, so no facade, representation, contract, LeetCode, benchmark or
+    solution file changed; §4's stack and queue rows (`:264`, `:267`) and its capability paragraph
+    (`:280-285`) name the two witnesses as the relations' second representations. The proof's
+    5,136 is the landing's `DSAExperimentation.Tests` count; at HEAD the same suite passes 5,223 of
+    5,223 (the growth is later items' tests), and `DSAExperimentation` builds with 0 warnings and 0
+    errors. No item text, status, done-when, must-not, code or test changes.
 
 - **P2.12 The priority-queue capability and the d-ary heap — DONE (2026-12-04; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -14871,6 +14890,30 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   build (0 warnings) and the full `DSAExperimentation.Tests` run (5,154 passed), and `git diff`
   showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
   lint scope applies beyond the lander's gate. (w1)
+- 2026-12-04 — P2.11's record holds when re-read against HEAD, and its proof's passing count is
+  marked as the landing's. The two witnesses ship as the item states: `LinkedStack<Element>`
+  (`DataStructures/Stack/LinkedStack.cs:11`) is `IStack<Element>` over
+  `SinglyLinkedListNode<Element>` with a head pointer and constant-time `Push`/`TryPeek`/`TryPop`,
+  and `LinkedQueue<Element>` (`DataStructures/Queue/LinkedQueue.cs:11`) is `IQueue<Element>` over
+  the same node with `_head` and `_tail`, its `TryDequeue` clearing `_tail` when the last node
+  leaves (`:66-70`); the two capability tests drive each through its interface (the `IStack<int>`/
+  `IQueue<int>` aliases) and answer the stack and queue laws 6 of 6 at HEAD. The landing
+  `9ee1ad675` touches only `ARCHITECTURE.md`, the two witnesses, their two tests and this ledger,
+  and §4's stack and queue rows (`:264`, `:267`) and its capability paragraph (`:280-285`) name the
+  second representations, so no facade, representation, contract, solution or benchmark file is
+  touched. The proof's "5,136 of 5,136" is the landing's `DSAExperimentation.Tests` count; at HEAD
+  the suite passes 5,223 of 5,223 and `DSAExperimentation` builds with 0 warnings and 0 errors, so
+  only that provenance is annotated and no other fact changes. This is the pass's unit because the
+  owner's 2026-12-04 stabilization directive (`b3c11395a`) defers every measurement and
+  LeetCode-tier pass and leaves the phase-2 audit and the library-side reconciliation as the work:
+  `audit-phase-2` is claimed by w4, `measure-phase-2` by w3, and `records-p0.1-w4b-audit`,
+  `records-p1.5-w2-audit` and `records-p2.10-audit` by other passes; P2.11 is a phase-2 library
+  item no records claim had covered. It claims `records-p2.11`. Checked: the two witnesses and
+  their two tests at HEAD, the landing's `git show --stat`, ARCHITECTURE §4's rows and capability
+  paragraph, `dotnet build DSAExperimentation` (0 warnings, 0 errors), the filtered capability
+  tests (6 of 6) and the full `DSAExperimentation.Tests` run (5,223 of 5,223), and `git diff`
+  showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
+  lint scope applies beyond the lander's gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
