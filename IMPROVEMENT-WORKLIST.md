@@ -11210,6 +11210,42 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   d08da8c9e`, the 12-test run, the mutation and its byte-identical restore, and `git diff` showing
   only this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint
   scope applies beyond the lander's gate. (w2)
+- 2026-12-04 — P2.7-W1i's record holds when re-read against HEAD, and its proof reruns. At HEAD the
+  arm is the record's shape: `StateSpaceSuccessors<TState, TSpace, TFilter>`
+  (`StateSpaceSuccessors.cs:18`) is an `ISuccessors<TState, StateChildren<TState>>` that writes one
+  state's moves into the single buffer its constructor sizes from `space.MaxSuccessors` and keeps
+  only the successors the filter keeps, in the space's order (`:41-55`); `StateSpaceVertices<TState,
+  TSpace, TFilter>` (`StateSpaceVertices.cs:15`) is an `IDenseVertices<TState>` that numbers every
+  kept state once in the space's own `StateAt` order (`:48-59`) and answers -1 for a state the
+  filter left out (`:67`); `StateChildren` (`StateChildren.cs:13`) is the children view over that
+  buffer. Its comparer constructor (`StateSpaceVertices.cs:41`) is P2.9's, and both it and
+  `StateGraph.Build`'s (`StateGraph.cs:46`) are added beside the existing overloads, which delegate
+  with `EqualityComparer<T>.Default` (`:30-33` and `:28-31`), so no caller or timed call site moved.
+  The tests are the consumers' own files: `StateGraphTests.cs:77`, `:99`, `:105`, `:113` and the two
+  shared-answer agreements at `:124`/`:127`, `StateTopologyTests.cs:24`, and the Domain consumers at
+  `LockTurnsTests.cs:48` and `SlidingPuzzleTests.cs:144`; the comparer rank fixture at
+  `StateGraphTests.cs:88` is P2.9's. Every one of the 78 state, lock and sliding-puzzle tests passes
+  at HEAD. The pending list names `StateSpaceWalkBenchmarks` (`IMPROVEMENT-WORKLIST.md:4985`), the
+  catalog holds its 1,105 problem folders, and the landing commit `003349a2d` (an ancestor of HEAD)
+  touched no shipped consumer, solution or public contract: its thirteen files are the three witness
+  types, the four consumer test files, the benchmark class, the fingerprint test, ARCHITECTURE
+  §13.3 and §13.7, the derived relationships, suppressions and this ledger. The proof reruns as
+  recorded with the landing's mutation, ranking every kept state 0 in the universe's table: it fails
+  six of the 78 — both rank tests, both shared-answer agreements (`StateSpaceFrom` and
+  `StateSpaceTo`) and both Domain arms — and restoring the line byte-identically (CRLF;
+  `git status` clean) returns all 78 to green. The landing message's "the two shared-answer
+  agreements and the rank test" is now two rank tests because P2.9 added the comparer fixture; the
+  item text itself claims nothing stale, so no status, done-when, must-not, code, test or
+  pending-list entry changes. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` by w5, `records-p2.5-w3-audit` by w3, `records-p2.7-w1g-audit` by w1 and
+  `records-p3.3-w1a-audit` by w2) or waits (P2.7-W2a to W2d on the phase-2 measurement's remaining
+  sub-passes — M1a-9, M1b, M2a-6 to M2a-9 and M2b — P2.8b on the owner queue, P3.3-W2 on P3.4, and
+  phase 4 on the phase-2 audit). It claims `records-p2.7-w1i-audit`. Checked: the witness types,
+  contracts and consumers at HEAD; the four test files; the landing commit `003349a2d` and its file
+  list; P2.9's two comparer overloads; the pending-list line; the 1,105 folder count; the mutation
+  and its byte-identical restore; the 78-test run; and `git diff` showing only this ledger.
+  Docs-only, so the ledger is the only changed file and no build, test or lint scope applies beyond
+  the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
