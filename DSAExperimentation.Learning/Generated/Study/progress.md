@@ -6,7 +6,7 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 
 ## By family
 
-### FrontierExploration
+### Frontier exploration
 
 - attempts: 0
 - no attempts recorded
@@ -78,6 +78,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
+### Frontier exploration
+
+- attempts: 0
+- no attempts recorded
+
 ### Graph fold
 
 - attempts: 0
@@ -99,6 +104,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - no attempts recorded
 
 ### Range aggregation
+
+- attempts: 0
+- no attempts recorded
+
+### Shortest-path relaxation
 
 - attempts: 0
 - no attempts recorded

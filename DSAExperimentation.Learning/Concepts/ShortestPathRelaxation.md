@@ -1,0 +1,138 @@
+# Shortest-path relaxation
+
+## Definition
+
+Frontier exploration over edges that carry a cost, where each state carries the least cost found to
+it so far and an expansion tightens its successors' costs whenever a cheaper approach is found. The
+frontier is a priority queue whose key is that cost - or, for A*, the cost plus an estimate of what
+remains - so the state expanded next is the cheapest. The first time a state leaves the frontier,
+its cost is final when every edge weight is non-negative and the estimate is consistent. The
+library's engine is `ShortestPath`: `Dijkstra` is the zero-heuristic configuration and `AStar` takes
+a heuristic and an optional target.
+
+## Mathematical foundations
+
+Let `d(v)` be the least cost of a path from the source to `v`, and let `dist(v)` be the least cost
+found so far. A relaxation of edge `(u, w, v)` sets `dist(v)` to `min(dist(v), dist(u) + w)`, so
+`dist(v)` is always the cost of some real path - an upper bound on `d(v)`. Dijkstra's correctness
+rests on non-negative weights: suppose `u` is the unsettled state with the least key. Every path to
+`u` goes through some unsettled state `x` first, with `dist(x) >= key(u)`; the prefix to `x` already
+costs at least `d(x)`, and the remaining edge weights are non-negative, so no such path is cheaper
+than `key(u)`. Hence `key(u) == d(u)` and settling it is safe. A* replaces the key with `f(v) = g(v)
++ h(v)` where `g` is the accumulated cost and `h` estimates the rest; a consistent heuristic -
+`h(u) <= w + h(v)` on every edge and `h(target) = 0` - makes `f` non-decreasing along any path, so
+the same settle-once argument holds without reopening settled states. ZeroHeuristic is the special
+case whose keys are real distances, which is exactly Dijkstra.
+
+## Computational model
+
+The objective is to minimize - to find the least cost from the source to every reachable state, or
+to one target. The state is a distance map, a settled set, and a priority frontier of candidates.
+The transition pops the least key; if the state is settled the entry is stale and is skipped,
+otherwise the state is settled and each outgoing edge is relaxed, inserting a candidate whenever it
+improves a known cost. The evaluation policy is the edge weight added to the popped state's cost,
+plus the heuristic's estimate for A*'s key. Termination is an empty frontier when exploring
+everything, or the target's settlement when a target is named. The priority queue has no
+decrease-key, so a relaxed state is pushed again and its stale entries are skipped on pop.
+
+## Preconditions
+
+Every edge weight must be non-negative. The engine does not check it: with a negative edge, a state
+already settled can still have a cheaper path through the edge, and the search returns a confidently
+wrong distance. A* additionally needs its heuristic consistent - not merely admissible - because the
+engine settles a state once and never reopens it; the library's `IPathHeuristic` states consistency,
+and every heuristic in the codebase is consistent. The weight type must be a numeric type that
+supports comparison and addition without overflow, and the topology must be able to enumerate each
+state's outgoing edges with their weights. A named target must be a state of the space; a target
+never reached leaves the exploration completing every reachable state instead.
+
+## Invariants
+
+`dist(v)` for every reachable state is the cost of an actual path, so it is never below the true
+distance, and each relaxation only ever lowers it to another path's cost. The settled set holds
+exactly the states whose cost is final, and a settled state is never relaxed again to a lower cost
+when the weights are non-negative. The frontier holds candidates, possibly several per state; only
+the least key is popped, and a stale entry is recognized by its state already being settled. When a
+permissive-weight configuration is composed, the frontier's order is the only thing that changes -
+the relaxation invariant is the same.
+
+## Derivation
+
+Unit-weight frontier exploration computes least edge counts because a queue expands states in
+non-decreasing distance. Give edges costs and a queue no longer orders states by distance; the fix is
+to let the frontier be ordered by the accumulated cost itself, which is a priority queue. A state's
+first discovery is then not necessarily its cheapest, so discovery alone cannot mark it settled:
+the state must be allowed back into the frontier when a cheaper approach is found, which is the
+relaxation. With non-negative weights, a state popped at the least key cannot be improved later, so
+settling once is safe and the duplicate frontier entries are harmless. A* is the same derivation with
+one more observation: the order that matters is the order of complete-path estimates, so adding a
+consistent estimate to every key preserves the settle-once argument while directing the search
+toward the target.
+
+## General implementation
+
+`ShortestPath` is one `Explore` core: it seeds the frontier with the source at cost zero, then
+repeats - pop the least entry, settle the state, relax its outgoing edges - until the frontier is
+empty or the target settles. `Traverse` and `RelaxNeighbors` carry the loop; `SearchState` bundles
+the queue, the distance map and the settled set. The heuristic is a struct type parameter with a
+`ZeroHeuristic` configuration, so Dijkstra is the same code with a different instantiation, not a
+separate algorithm. The frontier is any `IPriorityQueue` ordered by `ByPriorityOrder`, so the
+binary `Heap` is the default and a d-ary heap or another witness composes in unchanged. The
+weighted adjacency arrives as an `IEdgeTopology` value, so a weighted topology that carries its
+context reaches the same body, and grid searches with per-cell mechanics use
+`GridEarliestArrival` instead.
+
+## Specialization axes
+
+Three axes vary. The heuristic: zero for Dijkstra, a geometric estimate - Manhattan for a grid,
+Chebyshev for eight-way movement, Hamming for a letter space - for A*. The target: none, exploring
+every reachable state's distance, or one state to stop at, which turns the full distance map into a
+single answer. The frontier's representation: the binary heap, a d-ary heap with fewer levels and
+more comparisons per sift, or any other priority-queue witness. What stays fixed is the relaxation,
+the settle-once rule and the non-negativity precondition; the variations change how much of the space
+is opened before the answer is known, never which answer is correct.
+
+## Failure conditions
+
+A negative edge weight returns a wrong distance silently; a graph with negative edges and no
+negative cycle needs an iterative alternative, not this engine. An inconsistent heuristic - one whose
+estimate can overstep the edge weight plus the next estimate - can make a state settle at a
+non-optimal distance; an admissible but inconsistent heuristic is not enough, because the engine
+never reopens a settled state. A weight type that overflows turns a larger cost into a smaller one
+and silently reorders the frontier. A distance map read after the search contains only reachable
+states; a caller that treats an absent entry as zero reads a different question's answer. A target
+that is never reached leaves the search exploring everything - correct, but not what a caller
+asking only about the target intended to pay.
+
+## Deviations
+
+`GridEarliestArrival` computes cell arrival as a function of the step and the clock rather than of a
+static edge weight, so it performs its own relaxation instead of calling `ShortestPath`.
+`BellmanFord` is the alternative for graphs with negative edges: it relaxes every edge in passes
+rather than expanding a frontier in key order, which is why it needs no non-negativity and pays a
+worse bound. `AllPairsShortestPaths` runs the search from every source when the graph is sparse, or
+a dense distance matrix algorithm when it is not, so the frontier's cost is multiplied by the number
+of sources. The zero-heuristic configuration is not a departure: it is the specialization record's
+base case.
+
+## Complexity
+
+With `V` reachable states and `E` outgoing edges, the binary-heap configuration costs
+O((V + E) log V) time - one push per relaxation and one pop per frontier entry - and O(V + E) memory
+in the worst case, since a state may sit in the frontier more than once. A d-ary heap keeps the same
+bound with a different constant. A* never exceeds that bound and explores fewer states when the
+estimate is informative, but its worst case is the same. The distance addition costs one numeric
+operation per relaxation; the heuristic one estimate per push. The returned-map configurations pay
+O(V) memory for the map regardless of the frontier.
+
+## Interview derivation
+
+The path from a statement to the concept is four questions. Do the edges carry a cost, or is every
+step equal? Are the costs non-negative? Is one target asked for, or every state's distance? Is a
+lower-bound estimate of what remains available - and is it consistent? The answers fix the loop:
+priority frontier keyed by accumulated cost (or cost plus estimate), relaxation on each expanded
+state's edges, settle-once with stale entries skipped, and a target to stop at when one is asked
+for. State the precondition - non-negative weights, and consistency when a heuristic directs the
+search - and the exchange argument for why the first pop is final; those two statements are the
+proof an interviewer is listening for. The library's engine adds only the type-parameter machinery
+that specializes the loop to the topology and inlines the weight operations.

@@ -7813,6 +7813,36 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
 
+- **P2.56 The frontier-exploration family's first curation — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the directive keeps the concept index's library-focused work eligible (ARCHITECTURE §21.4,
+    §21.7), and the review's own family list leads with ordered frontier exploration - BFS, DFS,
+    Dijkstra and A* as one loop over three frontier orders. The library states it that way
+    (`BreadthFirstTraversal`, `DepthFirstTraversal`, `ShortestPath`), so the family has a second
+    vertical slice over the traversal walkers and the weighted search.
+  - Change:
+    - `FrontierExploration` states the general loop - frontier, visited guard, expand one state -
+      with the variations LevelOrder (queue), DepthOrder (stack) and PriorityOrder (priority
+      frontier); `ShortestPathRelaxation` is its specialization once edges carry costs: relaxation,
+      the non-negativity precondition and A*'s consistency requirement. One family definition and
+      its prose, with the study order from the general concept to the specialization, and a curated
+      refinement between the two concepts.
+  - Territory: `DSAExperimentation.Learning/Concepts/`, `Families/`, `Relationships/`; the regenerated
+    `Learning/Generated/` pages, study views and README; this item.
+  - Done when: `DSAExperimentation.Learning.Tests` passes with the family's rules and the generated
+    pages are fresh; the library, its tests and the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, keep a registry list by hand (the concepts
+    name no implementation list; the generated index reads them), or claim a specialization record
+    whose evidence class does not exercise both sides.
+  - Proof: the family and document rules pass over the new definition, and the concept page renders
+    all twelve sections; the family carries a refinement but deliberately no specialization record,
+    since no benchmark class exercises the traversal walkers and the weighted search together;
+    `relationships.tsv` is byte-identical when regenerated, so the derived index did not move; the
+    generated README names the two concepts under the family and the study views add the family's
+    path beside the existing four; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests` passed
+    205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
