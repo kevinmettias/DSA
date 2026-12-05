@@ -96,6 +96,14 @@ public sealed partial class PriorityQueueCapabilityTests
         protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() => new PairingHeap<int, MaxHeapOrder<int>>();
     }
 
+    // Filed by the integer itself, which agrees with the minimum-first order; every value the suite
+    // pushes is non-negative, as a bucket key must be.
+    public sealed class BucketQueueByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MinHeapOrder<int>> Create() =>
+            new BucketQueue<int, MinHeapOrder<int>, IdentityBucketKey>();
+    }
+
     public sealed class BinaryDaryHeapByMaximum : PriorityQueueContractTests<MaxHeapOrder<int>>
     {
         protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() =>

@@ -42,6 +42,7 @@ public sealed partial class ShortestPathFrontierTests
         AssertAgrees(expected, weighted, source, new Heap<Candidate, Order>());
         AssertAgrees(expected, weighted, source, new HeapByTopology<Candidate, Order>());
         AssertAgrees(expected, weighted, source, new PairingHeap<Candidate, Order>());
+        AssertAgrees(expected, weighted, source, new BucketQueue<Candidate, Order, PriorityBucketKey<WeightedNode>>());
         AssertAgrees(expected, weighted, source, new DaryHeap<Candidate, Order, BinaryHeapIndex, GrowableIndexedBuffer<Candidate>>(new BinaryHeapIndex(), new()));
         AssertAgrees(
             expected, weighted, source, new DaryHeap<Candidate, Order, DaryHeapIndex, GrowableIndexedBuffer<Candidate>>(new DaryHeapIndex(QuaternaryArity), new()));
