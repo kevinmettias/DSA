@@ -6699,6 +6699,31 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     refused); out-of-range combine and prefix reads throw; `DSAExperimentation` built with 0 warnings
     and `DSAExperimentation.Tests` passed 5,159 of 5,159.
 
+- **P2.17 Compose a cache's eviction policy instead of hardwiring it — DONE (2026-12-04; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's Mechanisms family keeps "policies apart from implementations", with the
+    specialized linked LRU and bucketed LFU kept beside any policy-composed form. The library had
+    `ICache` with two hardwired implementations and no way to compose a third eviction rule without
+    writing a new cache type.
+  - Change:
+    - `IEvictionPolicy<TKey>` states what a cache asks of a policy: note an access, note an
+      insertion, and name the entry to give up.
+    - `PolicyCache<TKey,TValue>` implements `ICache` over a hash map and an injected policy, owning
+      storage and the capacity invariant; `FifoEvictionPolicy<TKey>` ships as a policy whose
+      observable behavior no LeetCode cache problem asks for.
+  - Territory: `Mechanisms/Cache/`; `DSAExperimentation.Tests/Mechanisms/Cache/`;
+    `ARCHITECTURE.md` §13's cache row, §13.7's cache paragraph and §17.6b's mechanism paragraph;
+    this item.
+  - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the composed
+    cache's laws; the specialized caches and `ICache` are unchanged; no LeetCode, benchmark or
+    solution file changes.
+  - Must not: change `LruCache`/`LfuCache`, reduce either to this interface, or add a member to
+    `ICache`.
+  - Proof: a FIFO-policy cache evicts the earliest inserted key on overflow; a hit changes nothing
+    for FIFO; rewriting an existing key replaces without evicting; a missing lookup answers false and
+    evicts nothing; a capacity below 1 throws; `DSAExperimentation` built with 0 warnings and
+    `DSAExperimentation.Tests` passed 5,164 of 5,164.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

@@ -1,0 +1,28 @@
+namespace DSAExperimentation.Mechanisms.Cache;
+
+// The review's mechanisms discussion (the architecture review of 2026-12-04, its Mechanisms family)
+// keeps eviction policies apart from cache implementations: a policy is told about a key's access and
+// insertion and names the entry to give up when room is needed, while the cache owns the storage and
+// the capacity invariant. The specialized linked LRU and bucketed LFU stay beside this composed form
+// - they are the measured fast paths, not expressions of this interface - which the review states
+// explicitly: "never reduced to comparators over one priority queue".
+//
+// A policy is a stateful object because it accumulates history (an order, counts), unlike the static
+// algebra witnesses a range structure takes; a policy-composed cache pays one virtual call per
+// operation, the cost that keeps it beside the specialized forms rather than replacing them.
+/// <summary>Chooses which cached key to give up when a fixed-capacity cache must make room.</summary>
+/// <typeparam name="TKey">The key type the cache is keyed by.</typeparam>
+public interface IEvictionPolicy<TKey>
+{
+    /// <summary>Records that a key was read or rewritten, a use of that entry.</summary>
+    /// <param name="key">The key that was used.</param>
+    void OnAccess(TKey key);
+
+    /// <summary>Records that a key entered the cache for the first time.</summary>
+    /// <param name="key">The key that was inserted.</param>
+    void OnInsert(TKey key);
+
+    /// <summary>Names the key to evict, forgetting it so the next choice starts from the remaining entries.</summary>
+    /// <returns>The key whose entry makes room for a new one.</returns>
+    TKey SelectVictim();
+}
