@@ -6347,7 +6347,8 @@ measured.
     catch; every existing test answers what it answered before.
 
 - **P3.4 The phase-3 measurement — SPECIFIED (2026-12-04; the phase's measurement pass, in two
-  sub-passes of one class each; runs after P3.3-W1b and before P3.3-W2).** P3.3-W2's records, D10's
+  sub-passes of one class each; runs after P3.3-W1b and before P3.3-W2; P3.4-2 recorded 2026-12-04,
+  P3.4-1 pending).** P3.3-W2's records, D10's
   outcome and the specialization frontier all rest on the rows this pass produces, and the phase's
   items cannot supply them: a normal pass may not run BenchmarkDotNet, and P3.3-W2 waits on this
   pass, so without an item of its own phase 3 deadlocks at P3.3-W1.
@@ -6403,6 +6404,47 @@ measured.
     rerunning the A/A on the same HEAD reproduces its own change for every judged row; every class
     in "Measurement pending (phase 3)" is named by exactly one sub-pass; `git diff` shows only this
     ledger file.
+  - **Record — P3.4-2 `BinaryTreeFoldFormBenchmarks` (2026-12-04).** Environment: .NET 10.0.13
+    (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11 (10.0.26300.10075); the pinned
+    `Job(IterationCount=15, LaunchCount=1, WarmupCount=6)`; scope Execution+Output on every row. Two
+    independent `bdn-ab run -aa -build` passes at HEAD `1e2aabce5`, both with `-lock
+    F:/build/bdn-ab.lock`; each run is its own A/A (identical code on both sides), so a row's change
+    is that arm's A/A width and its ratio is its cost against the class baseline, `HandWrittenRecursion`
+    - the control - in the run's before and after sides. The control allocates no memory at any size
+    and reads 992.0 -> 1,010.4 ns / 1,158.6 -> 1,174.6 ns at Balanced / Skewed 500 and 1,182.0 ->
+    1,090.8 ns / 2,576.6 -> 3,348.1 ns at 1,000 in pass 1, and 1.088 -> 1.253 us / 1.123 -> 1.530 us
+    and 1.584 -> 1.759 us / 2.588 -> 2.599 us in pass 2. Workload column, identical in all four logs:
+    `Shape=Balanced, NodeCount=500; fingerprint 87a97b9b2c6ac458`, `Shape=Balanced, NodeCount=1000;
+    fingerprint 3d251f4e5f6305ed`, `Shape=Skewed, NodeCount=500; fingerprint 830dee8af80f076b` and
+    `Shape=Skewed, NodeCount=1000; fingerprint 8c34c2e813f9114a`. Rows (pass 1 / pass 2; ratio
+    before -> after side, its change, allocated): Balanced 500 `MaterializedProjections` 10.49 -> 12.3,
+    +17% within error / 12 -> 10, -16% within error, 28,176 B; `ProjectedChildViews` 7.26 -> 7.72, +6%
+    / 8.61 -> 7.55, -12% within error, 176 B; `IncrementalCombination` 11.76 -> 11.4, -3% within error
+    / 12.4 -> 10.5, -15% within error, 176 B; `BinaryFoldOverSlots` 0.993 -> 0.938, -6% within error /
+    0.995 -> 0.955, -4% within error, 0 B; `HandFusedProduct` 5.69 -> 4.92, -13% / 5.41 -> 4.83, -11%
+    within error, 176 B. Balanced 1,000 `MaterializedProjections` 21.24 -> 18.5, -12% / 15 -> 14.9,
+    -1% within error, 56,328 B; `ProjectedChildViews` 15.75 -> 13.4, -14% / 10.1 -> 9.89, -2% within
+    error, 328 B; `IncrementalCombination` 22.37 -> 19.8, -11% / 16.5 -> 14.5, -12% within error, 328 B;
+    `BinaryFoldOverSlots` 1.29 -> 1.76, +38% / 1.01 -> 1.35, +33%, 0 B; `HandFusedProduct` 9.95 -> 9.41,
+    -5% within error / 7.96 -> 6.83, -14% within error, 328 B. Skewed 500 `MaterializedProjections`
+    9.21 -> 9.51, +3% within error / 8.51 -> 8.02, -6%, 32,072 B; `ProjectedChildViews` 6.39 -> 6.87,
+    +8% / 6.98 -> 4.83, -31% within error, 88 B; `IncrementalCombination` 9.89 -> 9.34, -5% within error
+    / 11.1 -> 7.59, -31%, 88 B; `BinaryFoldOverSlots` 1.21 -> 1.4, +16% / 1.54 -> 0.969, -37%, 0 B;
+    `HandFusedProduct` 3.47 -> 4.68, +35% / 4.6 -> 2.69, -41%, 88 B. Skewed 1,000
+    `MaterializedProjections` 7.33 -> 7.1, -3% / 10.3 -> 8.21, -20%, 64,072 B; `ProjectedChildViews`
+    5.26 -> 4.64, -12% within error / 5.91 -> 6.18, +5% within error, 88 B; `IncrementalCombination`
+    8.13 -> 7.1, -13% within error / 9.25 -> 8.71, -6% within error, 88 B; `BinaryFoldOverSlots`
+    1.16 -> 1.13, -3% / 1.21 -> 1.35, +12%, 0 B; `HandFusedProduct` 3.3 -> 3.63, +10% / 3.65 -> 3.96,
+    +8% within error, 88 B. The A/A's width is each row's own change column; the control moved +2% /
+    +15% (`noisy?`) at Balanced 500, -8% / +11% (`noisy?`) at Balanced 1,000, +1% / +36% (`noisy?`) at
+    Skewed 500 and +30% (`noisy?`) / +0% at Skewed 1,000. Verdicts: no arm is a strict gain at any
+    parameter set - every reduction from 1 is at most 0.007 (`BinaryFoldOverSlots` at Balanced 500)
+    against the two rows' summed A/A widths of 0.10, and the other four arms allocate 88 B to 64,072 B
+    against a control that allocates nothing, so their allocated bytes exceed the control's; every row
+    is recorded as measured and not a strict gain, and this pass selects nothing (P3.3-W2's). The rows
+    are not the shipped path's answer by themselves: `MaterializedProjections` is D10's current form
+    through `ZipFoldAlgebra`, and the fold's hand-written recursion is what the class already holds as
+    its reference. Logs: `F:/build/loop/scratch/w3/P3.4/fold-run1/` and `.../fold-run2/`.
 
 Measurement pending (phase 3): `BinaryTreeRepresentationBenchmarks` and
 `BinaryTreeFoldFormBenchmarks`, added under `StrategySwaps` (P3.3-W1a and P3.3-W1b, one class
@@ -12681,6 +12723,19 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `[LeetCodeReach]`, P0.1-W6a's row counts, the HEAD Solutions.Tests (12,242) and Learning.Tests
   (205) runs, and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
   file and no build or lint scope applies beyond the lander's gate. (w2)
+- 2026-12-04 — P3.4's fold sub-pass runs both its `-aa` passes in one pass at one HEAD, and the
+  representation sub-pass's killed first run is not an A/A. Two independent `bdn-ab run -aa -build`
+  passes over `BinaryTreeFoldFormBenchmarks` ran back to back at `1e2aabce5`, both under `-lock
+  F:/build/bdn-ab.lock`, into `F:/build/loop/scratch/w3/P3.4/fold-run1/` and `fold-run2/`; each run
+  is its own A/A, and P3.4-2's record is appended to the item. The representation class was attempted
+  in the pass before this one: its first side completed (14:11) but the second was cut 12 minutes in
+  with no summary table, so that run records no row (§21.5 - a killed `-aa` run is no A/A) and
+  P3.4-1 stays open to run both of its passes together at one HEAD in a later pass. The lock was
+  free at 21:03:37 (a probe run exited 4, not 3), so the previous pass's killed run had left it and
+  nothing measured on it afterwards. No decision about a form is made here; the record selects
+  nothing. Checked: both runs exited 0, all four logs carry `BenchmarkRunner: End`, the Workload
+  column's four fingerprints appear 24 times each across the four logs, and `bdn-ab report` on each
+  run gave the rows quoted in the item. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
