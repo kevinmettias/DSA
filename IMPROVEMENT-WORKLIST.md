@@ -5450,8 +5450,9 @@ hand-written problem arms whose composed strategies call the other two —
 
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
-Four items, P3.1 and P3.3 each in two passes and P3.4 the phase's measurement pass between P3.3-W1
-and P3.3-W2, in this order, the binary-tree specialization
+Four items - P3.1 in two passes, P3.2 in one, P3.3's arms in two passes and its records in a third
+(W1a and W1b, then W2), and P3.4 the phase's measurement pass between P3.3-W1b and P3.3-W2 - in
+this order, the binary-tree specialization
 experiments of §21.6 phase 3 and of the Graphs and Computation rows of "L12 recorded objectives": one
 binary tree derived four ways, the binary-tree algorithm tier with the law and metamorphic suites
 that hold the representations to the same tree, and the specialization-frontier experiment that
@@ -5463,7 +5464,11 @@ phase 2's final paths (`Graph/Dags/Trees/` after P2.1), and they build on P2.2's
 P2.3's universes and dense guard, P2.4's child slots and P2.5's tier suites. P3.1 is split on
 2026-12-04 into the form, its universe and the adapters (W1) and the slot view and successor
 witnesses that read D35's settled shape (W2), so the owner's decision held only W2; it was answered
-on 2026-12-04, and P3.2's in-order slots order reads the same settled shape.
+on 2026-12-04, and P3.2's in-order slots order reads the same settled shape. P3.3-W1 is split on
+2026-12-04 into its two experiments, one benchmark class to a pass: the four derivations' controlled
+substitution (W1a) and D10's five fold forms (W1b). The two classes share no fixture, no arm and no
+test, and P3.4 already times each in a sub-pass of its own, so each half is a pass of its own size
+and P3.3-W1b runs after W1a.
 
 An item that changes timed code adds its benchmark classes to "Measurement pending (phase 3)" at the
 end of this section; P3.4, the phase's measurement pass, measures them in two HEAD-only `-aa` passes,
@@ -5682,14 +5687,18 @@ measured.
     - add a visit guard to the binary tier, or let a DAG or tree tier take a weaker witness;
     - state agreement as correctness: the suite's laws stand on their own, and the cross-derivation
       comparison is a separate check;
-    - add a benchmark class: P3.3's representation experiment times the order, and P3.3-W1 names that
-      class in the pending list; nor run BenchmarkDotNet or claim a cost.
+    - add a benchmark class: P3.3's representation experiment times the order, and P3.3-W1a names
+      that class in the pending list; nor run BenchmarkDotNet or claim a cost.
   - Proof: return the right slot before the left in `InOrderSlotReduceOrder` and the order laws must
     fail; drop the right subtree and the permutation law must fail; declare a graph-only witness
     where `DagFold` is constrained and the call must not compile; make the dedicated reference's
     in-order sequence differ from the form's and the matrix test must fail.
 
-- **P3.3-W1 The experiment arms — SPECIFIED (2026-12-03; first of P3.3's two passes, runs after P3.2).**
+- **P3.3-W1 The experiment arms — SPECIFIED (2026-12-03; split 2026-12-04 into P3.3-W1a and
+  P3.3-W1b, one benchmark class to a pass; P3.3's two arm passes, which run after P3.2).** The
+  item holds two independent experiments: W1a builds the four derivations' controlled substitution
+  and W1b builds D10's five fold forms. W1a runs first and W1b after it, and P3.4 times each in its
+  own sub-pass. Its why is unchanged:
   - Why: §21.6 phase 3 requires the four derivations compared, §21.2's specialization frontier asks
     how much generality an implementation keeps before it costs something measurable, and §21.2
     leaves the exact format of a library experiment declaration open until the binary-tree
@@ -5697,6 +5706,17 @@ measured.
     materializes two arrays at every node it combines, and the five ways of running the product fold
     must be compared with the product algebra kept. A normal pass may not run BenchmarkDotNet, so the
     arms are built here as additive benchmark-tier code and the phase's measurement pass times them.
+  - Why the split: the two experiments share no fixture, no arm and no test - one walks the four
+    derivations through the tier matrix, the other runs five fold forms over the dedicated tree - and
+    P3.4 already measures each in a sub-pass of its own, so neither waits on the other's design. Each
+    class is a pass of the size phase 2's arm passes landed one class at a time (P2.7-W1g to W1i),
+    while one pass could not design, build and test both.
+
+- **P3.3-W1a The representation experiment — SPECIFIED (2026-12-04; first of P3.3-W1's two passes,
+  runs after P3.2).**
+  - Why: §21.6 phase 3 compares one binary tree derived four ways, and §21.2 asks what each added
+    guarantee costs; the controlled substitution over P3.2's tier matrix is the experiment that
+    answers it, and its arms are the rows P3.4-1 times.
   - Change:
     - `BinaryTreeRepresentationBenchmarks` in `DSAExperimentation.Benchmarks/StrategySwaps/`: the
       controlled-substitution experiment over P3.1's four derivations, one arm per compatible cell of
@@ -5708,38 +5728,73 @@ measured.
       dedicated tree are built in the setup, outside the timed region; each arm states its scope from
       what its code calls (§21.5, P0.5) and names its workload's specification and realized
       fingerprint (P0.6, P0.6-W3).
-    - `BinaryTreeFoldFormBenchmarks` in the same folder: D10's five ways of running the height-and-
-      size product fold on the dedicated tree - today's materialized projections, projected child
-      views read without copying, incremental combination, a binary fold combining two child results
-      directly over P2.4's slots, and a hand-fused product algebra - on balanced and skewed trees at
-      two sizes, with the dedicated tree's hand-written recursion as the reference arm.
-    - Every class both experiments add or extend is named in "Measurement pending (phase 3)". The
-      arm types that exist only for the experiment are benchmark-tier types, not public library API,
-      so P3.3-W2's selection changes no public surface.
-  - Territory: `DSAExperimentation.Benchmarks/StrategySwaps/` for the two classes and their arm
-    helpers; `DSAExperimentation.Benchmarks.Tests/` for the tests that hold each arm to its
-    reference answer; this item. A library type is touched only where an arm needs an instance
-    overload P2 or P3 did not add, and then only by adding that overload with the existing body.
+    - The class is named in "Measurement pending (phase 3)" under `StrategySwaps`. The arm types that
+      exist only for the experiment are benchmark-tier types, not public library API, so P3.3-W2's
+      selection changes no public surface.
+  - Territory: `DSAExperimentation.Benchmarks/StrategySwaps/` for the class and its arm helpers;
+    `DSAExperimentation.Benchmarks.Tests/` for the tests that hold each arm to its reference
+    answer; this item. A library type is touched only where an arm needs an instance overload P2 or
+    P3 did not add, and then only by adding that overload with the existing body.
   - Done when:
-    - both classes exist, every compatible cell of P3.2's matrix has its arm, and each arm returns
+    - the class exists, every compatible cell of P3.2's matrix has its arm, and each arm returns
       what the dedicated reference returns on the fixture;
     - each arm's workload fingerprint is identical in two separate processes, or the class is listed
       as a known case with its reason (§21.5);
-    - the pending list names every class the experiments add or extend;
+    - the pending list names the class;
     - no shipped consumer, solution or catalog path changes, and the catalog still holds its 1,105;
     - gate PASS; lint clean.
   - Must not:
     - run BenchmarkDotNet, or claim a cost the measurement pass has not produced;
-    - vary more than one choice per comparison (§21.2's controlled substitution): a representation
-      arm changes only the representation, a fold-form arm only the fold form;
+    - vary more than one choice per comparison (§21.2's controlled substitution): an arm changes
+      only the representation, every other dimension held constant;
     - change a problem's semantics or recorded output, a strategy, a public type or a test;
     - make an experiment arm a shipped path, or hand-edit a generated benchmark class;
-    - hide the preparation - building a form or a dedicated tree - inside the timed region.
+    - hide the preparation - building a form or the dedicated tree - inside the timed region;
+    - build the fold-form experiment, its arms or its tests: those are P3.3-W1b's.
   - Proof: every arm answers its reference on the fixture; build the same fingerprint in two
     processes and it must be identical; remove the dedicated reference arm and the matrix's shared
     answers are no longer checked, which the class's tests catch.
 
-- **P3.3-W2 The measured records and D10's outcome — SPECIFIED (2026-12-03; second of P3.3's two passes, runs after P3.4, the phase's measurement pass).**
+- **P3.3-W1b The fold-form experiment — SPECIFIED (2026-12-04; second of P3.3-W1's two passes,
+  runs after P3.3-W1a).**
+  - Why: D10 needs the five ways of running the product fold compared before its outcome is decided
+    (P3.3-W2), and §21.2's specialization frontier asks whether the form that eliminates the
+    per-node allocation earns its place; the five arms are the rows P3.4-2 times.
+  - Change:
+    - `BinaryTreeFoldFormBenchmarks` in `DSAExperimentation.Benchmarks/StrategySwaps/`: D10's five
+      ways of running the height-and-size product fold on the dedicated tree - today's materialized
+      projections, projected child views read without copying, incremental combination, a binary
+      fold combining two child results directly over P2.4's slots, and a hand-fused product algebra
+      - on balanced and skewed trees at two sizes, with the dedicated tree's hand-written recursion
+      as the reference arm.
+    - The class is named in "Measurement pending (phase 3)" under `StrategySwaps`. The arm types
+      that exist only for the experiment are benchmark-tier types, not public library API, so
+      P3.3-W2's selection changes no public surface.
+  - Territory: `DSAExperimentation.Benchmarks/StrategySwaps/` for the class and its arm helpers;
+    `DSAExperimentation.Benchmarks.Tests/` for the tests that hold each arm to its reference
+    answer; this item. A library type is touched only where an arm needs an instance overload P2 or
+    P3 did not add, and then only by adding that overload with the existing body.
+  - Done when:
+    - the class exists, all five fold forms have their arm, and each arm returns what the
+      hand-written recursion returns on the fixture;
+    - each arm's workload fingerprint is identical in two separate processes, or the class is listed
+      as a known case with its reason (§21.5);
+    - the pending list names the class;
+    - no shipped consumer, solution or catalog path changes, and the catalog still holds its 1,105;
+    - gate PASS; lint clean.
+  - Must not:
+    - run BenchmarkDotNet, or claim a cost the measurement pass has not produced;
+    - vary more than one choice per comparison (§21.2's controlled substitution): an arm changes
+      only the fold form, with the product algebra and its laws held constant;
+    - change a problem's semantics or recorded output, a strategy, a public type or a test;
+    - make an experiment arm a shipped path, or hand-edit a generated benchmark class;
+    - hide the preparation - building the dedicated tree - inside the timed region;
+    - build the representation experiment, its arms or its tests: those are P3.3-W1a's.
+  - Proof: every arm answers the hand-written recursion on the fixture; build the same fingerprint
+    in two processes and it must be identical; remove the hand-written reference arm and the tests
+    holding the other arms to it no longer compile, which the test project catches.
+
+- **P3.3-W2 The measured records and D10's outcome — SPECIFIED (2026-12-03; third of P3.3's three passes, runs after P3.4, the phase's measurement pass).**
   - Why: §21.5 requires two passes and an A/A before a performance claim, and phase 3 exists to
     answer the specialization frontier with measured rows rather than design preference. §21.4
     requires a specialization record per derivation path; §21.2 requires the experiments to establish
@@ -5788,12 +5843,12 @@ measured.
     catch; every existing test answers what it answered before.
 
 - **P3.4 The phase-3 measurement — SPECIFIED (2026-12-04; the phase's measurement pass, in two
-  sub-passes of one class each; runs after P3.3-W1 and before P3.3-W2).** P3.3-W2's records, D10's
+  sub-passes of one class each; runs after P3.3-W1b and before P3.3-W2).** P3.3-W2's records, D10's
   outcome and the specialization frontier all rest on the rows this pass produces, and the phase's
   items cannot supply them: a normal pass may not run BenchmarkDotNet, and P3.3-W2 waits on this
   pass, so without an item of its own phase 3 deadlocks at P3.3-W1.
-  - Why: §21.5 requires two passes and an A/A before a performance claim. Both classes P3.3-W1
-    builds are additive - the phase base carries neither the class nor any of its arms - so a
+  - Why: §21.5 requires two passes and an A/A before a performance claim. Both classes P3.3-W1a and
+    P3.3-W1b build are additive - the phase base carries neither the class nor any of its arms - so a
     phase-base A/B would pair nothing; the question the experiment asks is a controlled substitution
     inside one class run, each derivation or fold form against the dedicated-tree arm the class
     holds as its control. P2.7-M's M2a and M2b already settled that an added arm's gain is a ratio
@@ -5846,9 +5901,10 @@ measured.
     ledger file.
 
 Measurement pending (phase 3): `BinaryTreeRepresentationBenchmarks` and
-`BinaryTreeFoldFormBenchmarks`, added under `StrategySwaps` (P3.3-W1); the representation class also
-times P3.1's four derivations and P3.2's in-order order and `Reduce.Binary`; every other class an
-experiment arm adds is named here by P3.3-W1 when it builds the arms.
+`BinaryTreeFoldFormBenchmarks`, added under `StrategySwaps` (P3.3-W1a and P3.3-W1b, one class
+each); the representation class also times P3.1's four derivations and P3.2's in-order order and
+`Reduce.Binary`; every other class an experiment arm adds is named here by the P3.3-W1 part that
+builds its arms.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
@@ -9225,6 +9281,26 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   M1a-6 records in P2.7-M and their commits (`96f7dc33`, `4a99ee4d`, `8f93afd5`, `55a12194`), the
   M2a-1 to M2a-4 records beside them, and the entry's per-sub-pass figures in P2.7-M's preamble.
   Docs-only, so the ledger is the only changed file and no build, test or lint scope applies. (w2)
+
+- 2026-12-04 — P3.3-W1 is split into P3.3-W1a (the representation experiment) and P3.3-W1b (the
+  fold-form experiment), one benchmark class to a pass. The item asked one pass to design, build and
+  test two independent experiments: `BinaryTreeRepresentationBenchmarks` over P3.2's matrix and
+  `BinaryTreeFoldFormBenchmarks` over D10's five forms. They share no fixture, arm or test, and
+  P3.4 already times each in a sub-pass of its own (P3.4-1 and P3.4-2), so the split changes no
+  measurement: each part names its own class in "Measurement pending (phase 3)", and P3.4's two
+  sub-passes now follow the passes that build them. Each pass is the size of phase 2's one-class arm
+  passes (P2.7-W1g to W1i). The parent keeps its Why and gains a "Why the split"; W1a runs after
+  P3.2 and W1b after W1a inside the same start condition phase 3 already states. Phase 3's preamble
+  now counts P3.1 in two passes, P3.2 in one and P3.3 in three (W1a, W1b, W2), still four items, and
+  P3.4's and P3.3-W2's "runs after" lines name W1b and the third pass respectively. No requirement,
+  arm, tier, law, matrix cell, proof or pending class changes, and no item status changes.
+  This is the pass's unit because every implementable item is claimed or waits: `measure-phase-2`
+  (w4), `p2.8c` (w1), `p2.9` (w3) and `P3.1`/`P3.1-W2` (opus) are claimed; P2.7-W2a to W2d wait on the
+  measurement's unrecorded parts, P2.8b waits on the owner queue, P3.2 waits on P3.1-W2, and phase
+  3's other items wait on P3.2. It claims `spec-phase-3`. Checked: P3.3-W1's Change, done-when and
+  proof against P3.4-1/P3.4-2's two classes; the phase-3 preamble's pass count and both items'
+  "runs after" lines; `git diff` showing only this ledger file, docs-only, so no build, test or
+  lint scope applies. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
