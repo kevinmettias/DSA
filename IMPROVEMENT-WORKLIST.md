@@ -7318,6 +7318,20 @@ the deferred list rather than another run.
     stays; an unknown key answers false; backward time throws; a TTL below 1 throws;
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,229 of 5,229 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its Change's structure
+    superseded by P2.78's shared `TimedEntries` store and its API extended by P2.85's `Purge`, and
+    its passing counts marked as the landing's. `6722c1e7f` is an ancestor of HEAD and five files,
+    none a LeetCode, benchmark or solution file; the landing's `TtlCache` held the hash map, the
+    expiry map and the deadline queue itself, and at HEAD `TtlCache` is a thin wrapper over the
+    internal `TimedEntries`, which carries that machinery: a lapsed life forgets its key, a stale
+    life whose key a later set renewed is skipped by the recorded-expiry comparison, the expiry
+    saturates at the integer's end, time is passed in and must not run backwards, and a set restarts
+    the life. P2.85 added `TtlCache.Purge(now)`, which returns `TimedEntries.PurgeNow`'s count;
+    `TtlCache`'s own behaviour and docs are P2.78's as they were the landing's. The proof reran:
+    `TtlCacheTests` passes 12 of 12 at HEAD, dropping the purge's `expiry == life.Expiry` comparison
+    failed exactly `Set_Again_RestartsTheLife` (1 failed, 11 passed), and a byte-identical restore
+    left the tree clean and the 12 green; the full `DSAExperimentation.Tests` suite passes 5,432 of
+    5,432 and `DSAExperimentation.Learning.Tests` 224 of 224 (5,229 and 205 are the landing's).
 
 - **P2.25 The sliding-window rate limiter — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -10953,6 +10967,29 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-05 — P2.24's record holds when re-read against HEAD, with its Change's structure marked
+  superseded by P2.78's shared `TimedEntries` store and its API extended by P2.85's `Purge`, and its
+  passing counts marked as the landing's. `6722c1e7f` is an ancestor of HEAD and five files, none a
+  LeetCode, benchmark or solution file; the landing's `TtlCache` held the hash map, the expiry map
+  and the deadline queue, and at HEAD `TtlCache` is a thin wrapper over the internal `TimedEntries`,
+  where the lapsed-life forget, the stale-life skip, the saturated expiry, the passed-in monotone
+  time and the set's restart all still hold, with P2.85 adding only `Purge(now)` over
+  `TimedEntries.PurgeNow`. The proof reran: the 12 `TtlCacheTests` pass at HEAD, dropping the
+  purge's expired-life comparison failed exactly `Set_Again_RestartsTheLife` (1 failed, 11 passed)
+  and a byte-identical restore (`git status` clean) passed 12 of 12; `DSAExperimentation.Tests`
+  passes 5,432 of 5,432 and `DSAExperimentation.Learning.Tests` 224 of 224, so 5,229 and 205 are the
+  landing's counts. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` by a claim directory with no owner file, and `records-p1.5-w2-audit` and the
+  `records-p2.2x-audit` passes by other workers) or waits (P2.7-W2b to W2d on the measurement the
+  2026-12-04 directive defers, P2.8b on the owner queue, and P3.3-W2, P3.4 and phase 4 on that
+  directive), and P2.24 is a phase-2 mechanism no records claim had covered. It claims
+  `records-p2.24-audit`. Checked: `git merge-base --is-ancestor 6722c1e7f HEAD`,
+  `git show --stat 6722c1e7f` and the landing's `TtlCache.cs`, the files at HEAD, ARCHITECTURE
+  §13's `TtlCache` and `TimedEntries` rows and §17.6b's mechanism paragraph, the 12-test run before,
+  under and after the mutation, the full library and Learning suites, and `git diff` showing only
+  this ledger. Docs-only, so the ledger is the only changed file and no build or lint scope applies
+  beyond the lander's gate. (w1)
 
 - 2026-12-05 — P2.16's record is re-read against HEAD: it holds, and its 5,159 is marked as the
   landing's count rather than HEAD's. The landing `18c58f160` is an ancestor of HEAD and touched only
