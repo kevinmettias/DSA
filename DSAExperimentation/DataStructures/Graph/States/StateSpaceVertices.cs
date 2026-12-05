@@ -28,8 +28,21 @@ public readonly struct StateSpaceVertices<TState, TSpace, TFilter> : IDenseVerti
     /// <param name="space">The states and their moves.</param>
     /// <param name="filter">Which states become vertices.</param>
     public StateSpaceVertices(TSpace space, TFilter filter)
+        : this(space, filter, EqualityComparer<TState>.Default)
     {
-        _ranks = new HashMap<TState, int>();
+    }
+
+    /// <summary>
+    /// Numbers the states of a space that a filter keeps, filing them under a caller-chosen state identity.
+    /// </summary>
+    /// <param name="space">The states and their moves.</param>
+    /// <param name="filter">Which states become vertices.</param>
+    /// <param name="comparer">The state identity the rank table files states under.</param>
+    public StateSpaceVertices(TSpace space, TFilter filter, IEqualityComparer<TState> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+
+        _ranks = new HashMap<TState, int>(comparer);
         var states = new List<TState>();
 
         for (var index = 0; index < space.StateCount; index++)

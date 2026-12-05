@@ -25,7 +25,15 @@ public sealed class Set<Element>
     // Bulk-seed from an existing sequence, the way a caller holding a plain list
     // of candidates gets a membership set without writing the loop themselves.
     public Set(IEnumerable<Element> items)
-        : this()
+        : this(items, EqualityComparer<Element>.Default)
+    {
+    }
+
+    /// <summary>Seeds a set from a sequence, judging each element by a caller-chosen identity.</summary>
+    /// <param name="items">The elements to add; a repeated element is kept once.</param>
+    /// <param name="comparer">The equality comparer every membership test and add uses.</param>
+    public Set(IEnumerable<Element> items, IEqualityComparer<Element> comparer)
+        : this(comparer)
     {
         foreach (var item in items)
         {

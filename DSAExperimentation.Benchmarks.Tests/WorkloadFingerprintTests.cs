@@ -36,7 +36,6 @@ public sealed partial class WorkloadFingerprintTests
             ["DSAExperimentation.Benchmarks.ProblemSolutions.EncodeAndDecodeTinyURLBenchmarks"] = "D18: a HashMap-backed codec",
             ["DSAExperimentation.Benchmarks.ProblemSolutions.EscapeALargeMazeBenchmarks"] = "D19: a HashSet<(int, int)>'s bucket layout",
             ["DSAExperimentation.Benchmarks.ProblemSolutions.MaximumAreaRectangleWithPointConstraintsIBenchmarks"] = "D20: a Set<(int, int)>'s bucket layout",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.MinimumGeneticMutationBenchmarks"] = "D21: a HashMap-backed Hamming graph",
             ["DSAExperimentation.Benchmarks.ProblemSolutions.OpenTheLockBenchmarks"] = "D22: a HashMap-backed lock graph",
             ["DSAExperimentation.Benchmarks.ProblemSolutions.PrefixAndSuffixSearchBenchmarks"] = "D23: a HashMap-built prefix/suffix index",
             ["DSAExperimentation.Benchmarks.ProblemSolutions.RaceCarBenchmarks"] = "D24: a HashMap-backed state graph",
@@ -44,12 +43,7 @@ public sealed partial class WorkloadFingerprintTests
             ["DSAExperimentation.Benchmarks.ProblemSolutions.SlidingPuzzleBenchmarks"] = "D26: a HashMap-backed state graph",
             ["DSAExperimentation.Benchmarks.ProblemSolutions.TimeBasedKeyValueStoreBenchmarks"] = "D27: a design system over a HashMap",
             ["DSAExperimentation.Benchmarks.ProblemSolutions.TweetCountsPerFrequencyBenchmarks"] = "D28: a design system over a HashMap",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.WalkingRobotSimulationBenchmarks"] = "D29: a HashMap-backed Hamming graph",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.WordLadderBenchmarks"] = "D30: a HashMap-backed Hamming graph",
-            ["DSAExperimentation.Benchmarks.ProblemSolutions.WordLadderIIBenchmarks"] = "D31: a HashMap-backed Hamming graph",
-            ["DSAExperimentation.Benchmarks.StrategySwaps.HammingValueDistanceBenchmarks"] = "D32: a HashMap-backed Hamming graph",
-            ["DSAExperimentation.Benchmarks.StrategySwaps.HammingMutationSearchBenchmarks"] = "D33: a Set<string>'s bucket layout",
-            ["DSAExperimentation.Benchmarks.StrategySwaps.StateSpaceWalkBenchmarks"] = "D34: a HashMap-backed state graph and a HashMap rank table",
+            ["DSAExperimentation.Benchmarks.ProblemSolutions.WalkingRobotSimulationBenchmarks"] = "D29: a Set<(int, int)>'s bucket layout",
         };
 
     // Classes whose prepared fields FingerprintWalk cannot read. Each is listed with the reason, so a

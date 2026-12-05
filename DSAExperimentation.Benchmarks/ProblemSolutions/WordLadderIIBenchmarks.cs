@@ -1,6 +1,7 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.DataStructures.Graph.Hamming;
 using DSAExperimentation.DataStructures.Set;
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.LeetCode.Solutions.WordLadderII;
 
@@ -34,8 +35,8 @@ public class WordLadderIIBenchmarks
 
         _beginWord = beginWord;
         _endWord = endWord;
-        _wordSet = new Set<string>(words);
-        _graph = HammingGraph.Build(beginWord, words);
+        _wordSet = new Set<string>(words, ProcessIndependentStringComparer.Instance);
+        _graph = HammingGraph.Build(beginWord, words, ProcessIndependentStringComparer.Instance);
     }
 
     [Benchmark(Baseline = true)]

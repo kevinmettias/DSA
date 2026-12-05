@@ -1,6 +1,7 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.DataStructures.Graph.Hamming;
 using DSAExperimentation.DataStructures.Set;
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Science.Dna;
 using DSAExperimentation.LeetCode.Solutions.MinimumGeneticMutation;
 
@@ -32,8 +33,8 @@ public class MinimumGeneticMutationBenchmarks
 
         _startGene = startGene;
         _endGene = endGene;
-        _bank = new Set<string>(genes);
-        _graph = HammingGraph.Build(startGene, genes);
+        _bank = new Set<string>(genes, ProcessIndependentStringComparer.Instance);
+        _graph = HammingGraph.Build(startGene, genes, ProcessIndependentStringComparer.Instance);
     }
 
     [Benchmark(Baseline = true)]

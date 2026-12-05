@@ -2,6 +2,7 @@ using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.States;
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Devices.Locks;
 using DSAExperimentation.Domain.Mathematics.Numerals;
 using DSAExperimentation.LeetCode.Solutions.OpenTheLock;
@@ -32,12 +33,13 @@ public class StateSpaceWalkBenchmarks
     {
         var space = new LockTurns<FourDigitLock, DecimalDigits>();
         var filter = new EveryState<string>();
-        var graph = StateGraph<string>.Build(space, filter);
+        var graph = StateGraph<string>.Build(space, filter, ProcessIndependentStringComparer.Instance);
 
         _start = NodeOf(graph, LockStart.Combination);
         _target = NodeOf(graph, LockScenario.FarthestTarget);
         _successors = new StateSpaceSuccessors<string, LockTurns<FourDigitLock, DecimalDigits>, EveryState<string>>(space, filter);
-        _vertices = new StateSpaceVertices<string, LockTurns<FourDigitLock, DecimalDigits>, EveryState<string>>(space, filter);
+        _vertices = new StateSpaceVertices<string, LockTurns<FourDigitLock, DecimalDigits>, EveryState<string>>(
+            space, filter, ProcessIndependentStringComparer.Instance);
     }
 
     private static StateNode<string> NodeOf(StateGraph<string> graph, string state) =>

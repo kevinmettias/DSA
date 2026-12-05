@@ -47,6 +47,18 @@ public sealed partial class StateGraphTests
         Assert.Equal([1], two.Successors.Select(successor => successor.State));
     }
 
+    // The comparer a caller passes is the identity the map files states under; with an
+    // identity-equivalent comparer the graph answers what the default build answers.
+    [Fact]
+    public void Build_WithAComparer_AnswersWhatTheDefaultBuildAnswers()
+    {
+        var graph = StateGraph<int>.Build(new Ring(), new AllBut(LeftOut), EqualityComparer<int>.Default);
+
+        Assert.Equal(RingSize - 1, graph.Count);
+        Assert.True(graph.TryGetNode(0, out var zero));
+        Assert.Equal([1, 5], zero.Successors.Select(successor => successor.State));
+    }
+
     // Successors are nodes of the same graph, so a walk reaches the state it left from.
     [Fact]
     public void Build_JoinsNodesToEachOtherNotToCopies()
@@ -68,6 +80,17 @@ public sealed partial class StateGraphTests
 
         Assert.Equal(RingSize - 1, universe.Count);
         Assert.Equal([0, 1, 2, 4, 5], Enumerable.Range(0, universe.Count).Select(universe.VertexAt));
+        Assert.Equal(-1, universe.IndexOf(LeftOut));
+        Assert.All(Enumerable.Range(0, universe.Count), rank => Assert.Equal(rank, universe.IndexOf(universe.VertexAt(rank))));
+    }
+
+    [Fact]
+    public void StateSpaceVertices_WithAComparer_RanksEveryKeptState()
+    {
+        var universe = new StateSpaceVertices<int, Ring, AllBut>(
+            new Ring(), new AllBut(LeftOut), EqualityComparer<int>.Default);
+
+        Assert.Equal(RingSize - 1, universe.Count);
         Assert.Equal(-1, universe.IndexOf(LeftOut));
         Assert.All(Enumerable.Range(0, universe.Count), rank => Assert.Equal(rank, universe.IndexOf(universe.VertexAt(rank))));
     }

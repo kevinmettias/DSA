@@ -2382,6 +2382,13 @@
       "expires": "2027-05-01"
     },
     {
+      "check": "check-presumption",
+      "path": "DSAExperimentation.Tests/Domain/Computing/Hashing/ProcessIndependentStringComparerTests.cs",
+      "reason": "GetHashCode's null test passes a literal null on purpose: IEqualityComparer<string>.GetHashCode is required to throw ArgumentNullException for a null string, as StringComparer.Ordinal does, and a non-nullable parameter can only be handed one through the null-forgiving operator. The value is never dereferenced, so the test's own contract is the whole invariant. Named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
       "check": "check-folder-organization",
       "path": "BenchmarkDotNet.Artifacts/results",
       "reason": "BenchmarkDotNet's own report directory, not a source layer: the runner writes one -report.csv/-report.html/-report-github.md trio per benchmarked class here and lists the whole tree in .gitignore. Nothing at this level is authored or named by hand, so any grouping applied to it would be undone by the next `dotnet run -c Release` and would have to be re-decided against whatever set of classes that run happened to cover.",

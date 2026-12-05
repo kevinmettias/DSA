@@ -2,6 +2,7 @@ using DSAExperimentation.Algorithms.ShortestPaths.Hamming;
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.DataStructures.Graph.Hamming;
 using DSAExperimentation.DataStructures.Set;
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Language.English;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
@@ -35,7 +36,7 @@ public class HammingMutationSearchBenchmarks
         var (words, first, last) =
             HammingWorkloads.BuildChain<EnglishLowercase>(WordCount, WordLength, seed: RandomSeed);
 
-        _allowed = new Set<string>(words);
+        _allowed = new Set<string>(words, ProcessIndependentStringComparer.Instance);
         _start = new MutationStart(first);
         _target = new MutationTarget(last);
         _successors = new HammingMutationSuccessors<EnglishLowercase>(_allowed);

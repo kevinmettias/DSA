@@ -1,5 +1,6 @@
 using DSAExperimentation.DataStructures.Alphabets;
 using DSAExperimentation.DataStructures.Graph.Hamming;
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Science.Dna;
 
 namespace DSAExperimentation.Tests.DataStructures.Graph.Hamming;
@@ -54,6 +55,21 @@ public sealed partial class HammingGraphTests
 
         Assert.True(found);
         Assert.Single(node.Neighbors);
+    }
+
+    // The identity the map files values under changes only the node order Build wires over, never
+    // which values become nodes or which pairs are one apart.
+    [Fact]
+    public void Build_WithAComparer_AnswersWhatTheDefaultBuildAnswers()
+    {
+        var graph = HammingGraph.Build("hit", ["hot", "dot", "dog"], ProcessIndependentStringComparer.Instance);
+        var hotFound = graph.TryGetNode("hot", out var hot);
+        var rootFound = graph.TryGetNode("hit", out var root);
+
+        Assert.True(hotFound);
+        Assert.True(rootFound);
+        Assert.Same(root, graph.Root);
+        Assert.Equal(["dot", "hit"], hot.Neighbors.Select(neighbor => neighbor.Value).OrderBy(value => value));
     }
 
     [Fact]

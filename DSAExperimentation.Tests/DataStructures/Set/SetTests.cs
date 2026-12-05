@@ -1,9 +1,24 @@
 using DSAExperimentation.DataStructures.Set;
+using DSAExperimentation.Domain.Computing.Hashing;
 
 namespace DSAExperimentation.Tests.DataStructures.Set;
 
 public sealed partial class SetTests
 {
+    // The bulk seed can take the identity membership is judged by, so a caller whose hash must be
+    // the same in every process builds its set directly rather than repeating the add loop.
+    [Fact]
+    public void Construct_WithItemsAndComparer_KeepsOneOfEachUnderThatIdentity()
+    {
+        var set = new Set<string>(["a", "b", "a"], ProcessIndependentStringComparer.Instance);
+        var holdsA = set.Has("a");
+        var holdsB = set.Has("b");
+
+        Assert.Equal(2, set.Count);
+        Assert.True(holdsA);
+        Assert.True(holdsB);
+    }
+
     [Fact]
     public void TryAdd_NewItem_ReturnsTrueAndIncreasesCount()
     {

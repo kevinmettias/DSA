@@ -38,10 +38,28 @@ public sealed class HammingGraph
     /// <param name="root">The string that becomes <see cref="Root"/>, whether or not the values include it.</param>
     /// <param name="values">The strings to add, each as long as the root; a repeated string shares one node.</param>
     /// <returns>The graph, with one node per distinct string.</returns>
-    public static HammingGraph Build(string root, IEnumerable<string> values)
+    public static HammingGraph Build(string root, IEnumerable<string> values) =>
+        Build(root, values, EqualityComparer<string>.Default);
+
+    // The lookup map is the one place the graph's node order comes from: Values walks its bucket
+    // layout, and WireEdges wires the nodes in that order, so every node's Neighbors order follows it.
+    // A caller that needs the graph's neighbour order to be a function of the values alone passes a
+    // comparer whose hash is the same in every process; the default overload keeps the platform's.
+    /// <summary>
+    /// Builds the graph over a root and a set of values, filing them under a caller-chosen string identity.
+    /// </summary>
+    /// <param name="root">The string that becomes <see cref="Root"/>, whether or not the values include it.</param>
+    /// <param name="values">The strings to add, each as long as the root; a repeated string shares one node.</param>
+    /// <param name="comparer">
+    /// The string identity the lookup map files values under; its equality must agree with ordinal equality.
+    /// </param>
+    /// <returns>The graph, with one node per distinct string, wired in the order <paramref name="comparer"/> gives.</returns>
+    public static HammingGraph Build(string root, IEnumerable<string> values, IEqualityComparer<string> comparer)
     {
+        ArgumentNullException.ThrowIfNull(comparer);
+
         var rootNode = new HammingNode(root);
-        var nodesByValue = BuildNodes(rootNode, values);
+        var nodesByValue = BuildNodes(rootNode, values, comparer);
         var allNodes = nodesByValue.Values.ToList();
 
         WireEdges(allNodes);
@@ -49,9 +67,10 @@ public sealed class HammingGraph
         return new HammingGraph(nodesByValue, rootNode);
     }
 
-    private static HashMap<string, HammingNode> BuildNodes(HammingNode rootNode, IEnumerable<string> values)
+    private static HashMap<string, HammingNode> BuildNodes(
+        HammingNode rootNode, IEnumerable<string> values, IEqualityComparer<string> comparer)
     {
-        var nodesByValue = new HashMap<string, HammingNode>();
+        var nodesByValue = new HashMap<string, HammingNode>(comparer);
         nodesByValue.Set(rootNode.Value, rootNode);
 
         foreach (var value in values)

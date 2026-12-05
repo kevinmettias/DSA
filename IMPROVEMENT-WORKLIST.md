@@ -314,7 +314,8 @@ commit beside it, as the rest of this file does.
     (`MaximumAreaRectangleWithPointConstraintsIBenchmarks`), `GridSide` 2 and 3, from its
     `Set<(int X, int Y)>`.
   - **D21.** Minimum Genetic Mutation (`MinimumGeneticMutationBenchmarks`), `GeneCount` 3 and 10,
-    from its `HammingGraph`.
+    from its `HammingGraph` — **DONE** (P2.9: the `Set<string>` and the `HammingGraph` take
+    `ProcessIndependentStringComparer`).
   - **D22.** Open the Lock (`OpenTheLockBenchmarks`), `DeadendCount` 50 and 500, from its
     `StateGraph` lock graph.
   - **D23.** Prefix and Suffix Search (`PrefixAndSuffixSearchBenchmarks`), `WordCount` 200 and 2,000,
@@ -328,18 +329,28 @@ commit beside it, as the rest of this file does.
   - **D28.** Tweet Counts Per Frequency (`TweetCountsPerFrequencyBenchmarks`), `TweetCount` 2,000 and
     9,999, from the `HashMap`-grouped system.
   - **D29.** Walking Robot Simulation (`WalkingRobotSimulationBenchmarks`), `ObstacleCount` 50 and
-    2,000, from its `HammingGraph`.
-  - **D30.** Word Ladder (`WordLadderBenchmarks`), `WordCount` 200 and 2,000, from its `HammingGraph`.
+    2,000, from its `Set<(int X, int Y)>` (`WalkingRobotSimulationBenchmarks.cs:24`, built at
+    `:57-67`), not the Hamming graph an earlier record named. It stays in this block's remainder
+    with D16-D20 and D22-D28: its fix needs a process-independent tuple comparer, which P2.9 does
+    not add.
+  - **D30.** Word Ladder (`WordLadderBenchmarks`), `WordCount` 200 and 2,000, from its
+    `HammingGraph` — **DONE** (P2.9: the `Set<string>` and the `HammingGraph` take
+    `ProcessIndependentStringComparer`).
   - **D31.** Word Ladder II (`WordLadderIIBenchmarks`), `WordCount` 50 and 300, from its
-    `HammingGraph`.
+    `HammingGraph` — **DONE** (P2.9: the `Set<string>` and the `HammingGraph` take
+    `ProcessIndependentStringComparer`).
   - **D32.** Hamming value distance (`HammingValueDistanceBenchmarks`), the phase-2 Hamming arm's
     graph walk, `WordCount` 200 and 2,000, from its `HammingGraph` and the `HammingValueGraph` built
-    over its neighbour lists.
+    over its neighbour lists — **DONE** (P2.9: the `HammingGraph` takes
+    `ProcessIndependentStringComparer`, so its neighbour order, which the value graph is built
+    over, is a function of the values).
   - **D33.** Hamming mutation search (`HammingMutationSearchBenchmarks`), the phase-2 Hamming arm's
     generated-mutation search, `WordCount` 200 and 2,000, from its `Set<string>` of allowed words and
-    the `HammingValues` universe built over them.
+    the `HammingValues` universe built over them — **DONE** (P2.9: the `Set<string>` takes
+    `ProcessIndependentStringComparer`, and the universe ranks values in their given order).
   - **D34.** The state-space walk (`StateSpaceWalkBenchmarks`), no parameters, from its
-    `StateGraph` lock graph and `StateSpaceVertices` rank table.
+    `StateGraph` lock graph and `StateSpaceVertices` rank table — **DONE** (P2.9: the `StateGraph`
+    and the `StateSpaceVertices` take `ProcessIndependentStringComparer`).
 
 ### Waiting on the owner
 
@@ -4897,6 +4908,12 @@ hand-written problem arms whose composed strategies call the other two —
 `LongestCycleInAGraphBenchmarks` and `MaximumEmployeesToBeInvitedToAMeetingBenchmarks` (Tarjan) and
 `CriticalConnectionsInANetworkBenchmarks` (bridges and articulation points);
 `CountVisitedNodesInADirectedGraphBenchmarks`, named above for P2.7-W1b, times Tarjan as well.
+P2.9 makes six of these classes' prepared state process-independent (2026-12-04), so each is measured
+after it: `WordLadderBenchmarks`, `WordLadderIIBenchmarks` and
+`MinimumGeneticMutationBenchmarks` are added here, and `HammingValueDistanceBenchmarks`,
+`HammingMutationSearchBenchmarks` and `StateSpaceWalkBenchmarks`, already named above, join them;
+the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
+`HammingValueDistance` rows, taken before the fix, are recorded superseded.
 
 - **P2.8 Dataset drops back as promised cases — SPECIFIED (2026-12-04, owner; independent of the
   other phase-2 items; split the same day into P2.8a to P2.8e, each part its own claim — P2.8a,
@@ -5563,9 +5580,10 @@ hand-written problem arms whose composed strategies call the other two —
       which the existing promise already excludes — so its length half is a promise change, not a
       re-import.
 
-- **P2.9 The hash-backed workloads' process-independent identity — SPECIFIED (2026-12-04; the
-  first fix of the D16-D34 block and phase 2's own share of it; runs after the seven arm passes,
-  needs no measurement part, and precedes P2.7-W2c's Hamming selection and the phase-2 audit).** Six
+- **P2.9 The hash-backed workloads' process-independent identity — DONE (2026-12-04; specified the
+  same day; the first fix of the D16-D34 block and phase 2's own share of it; ran after the seven
+  arm passes, needed no measurement part, and precedes P2.7-W2c's Hamming selection and the
+  phase-2 audit).** Six
   hand-written benchmark classes build a different prepared state in every process: D21, D30 and D31
   from a `Set<string>` and a `HammingGraph`, D32 from a `HammingGraph`, D33 from a `Set<string>`, and
   D34 from a `StateGraph` and a rank table. Each is listed in
@@ -10071,6 +10089,49 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   sub-passes (M1a-3 and M1a-4 share one record, M1a-6 has two), and `git diff` showing only this
   ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope applies
   beyond the lander's gate. (w4)
+
+- 2026-12-04 — P2.9 ships as one `ProcessIndependentStringComparer` passed to the hash-backed
+  constructions, and D21, D30, D31, D32, D33 and D34 are DONE. The type is a sealed singleton in
+  `Domain/Computing/Hashing/` whose `Equals` is `StringComparer.Ordinal`'s exactly, null handling
+  included, and whose `GetHashCode` is 32-bit FNV-1a over the UTF-16 code units (`OffsetBasis`
+  2166136261, `Prime` 16777619), written out because the benchmark project's `WorkloadHash` is a
+  different FNV (64-bit, over a token stream) that the library must not reach. The three builders
+  gained an overload — `HammingGraph.Build` and `StateGraph<TState>.Build` take an
+  `IEqualityComparer`, `StateSpaceVertices` a third constructor parameter — and every existing
+  overload delegates with `EqualityComparer<T>.Default`, so no existing caller changes and no
+  solution's timed call site moves. `Set` gained `Set(IEnumerable<Element>, IEqualityComparer<Element>)`
+  because four setups bulk-seed, and its existing bulk constructor delegates to it. The added
+  `HammingGraph.Build` overload renumbers the compiler-generated iterator type the derived
+  relationship index records, so the index is regenerated with its own `index` command (only those
+  three rows move); that is a derived artifact following the code, not a semantic change, and
+  `GeneratedIndexTests` could not pass without it. D29's cause is corrected, in the registry and the
+  block, to a `Set<(int X, int Y)>`, and its fix stays deferred with D16-D20 and D22-D28: a tuple
+  comparer is a different identity this item does not authorize. The six classes remain in
+  "Measurement pending (phase 2)", M2a-2's `HammingValueDistance` rows are recorded superseded, and
+  each is measured after this item. This is the pass's unit because P2.9 was the next implementable
+  item: P2.7-W2a to W2d wait on measurement parts, P2.8a and P2.8b wait on the owner queue, P2.8c is
+  claimed by w1, and phase 3 waits on the phase-2 audit. The previous attempt (`025d42b5`) conflicted
+  with newer branch history only in `DSAExperimentation.LeetCode.Catalog.Tests/LeetCodeCatalogTests.cs`:
+  that test's repair of the P2.8a red test had already landed under w1 (`d24badfb`) before this redo,
+  so this pass drops the superseded repair and reapplies the same P2.9 change on the current HEAD,
+  keeping the `p2.9` claim. Checked: `WorkloadFingerprintTests.TwoProcesses_BuildTheSameFingerprints`
+  passes with the six entries removed and D29 still listed with its corrected reason; removing the
+  comparer from `HammingValueDistanceBenchmarks`' `[GlobalSetup]` makes it fail again, and restoring
+  the file byte for byte makes it pass; the comparer's tests pin `""`, `"a"` and `"abc"` to
+  -2128831035, -468965076 and 440920331 and show ordinal equality and the null throw; the Hamming,
+  state, set and comparer tests (238), the learning suite (205, with the regenerated index), the
+  catalog suite (104) and the affected solutions' tests (32) pass; `git diff` shows no file under
+  `DSAExperimentation.LeetCode.Solutions/` and no catalog case. Diff-scoped lint over the changed
+  lines reports the same three `test-coverage` rows as `025d42b5`, on the two new `HammingGraph.Build`
+  overloads and the new `StateGraph.Build` overload — the scope artifact P2.6-W2 recorded because
+  `check-test-coverage` attributes a member only when the production and test corpora are in one
+  scan; the beside-file tests `Build_WithAComparer_AnswersWhatTheDefaultBuildAnswers` in
+  `HammingGraphTests` and `StateGraphTests` name `Build` for every one of them. The unit-test,
+  benchmarks and benchmarks-test projects report no finding on a changed line, and the two new files
+  carry none. The full gate passes (eight test projects, 30,742 tests). The two-process test's
+  five-minute child-process bound was exceeded once when the gate ran three test projects at once on
+  the shared machine; alone it takes 2m05s in Debug and 1m23s in Release, and the serialized full
+  gate is green. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

@@ -1,6 +1,7 @@
 using DSAExperimentation.Algorithms.ShortestPaths.Hamming;
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.DataStructures.Graph.Hamming;
+using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Language.English;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
@@ -37,7 +38,7 @@ public class HammingValueDistanceBenchmarks
         var (words, first, last) =
             HammingWorkloads.BuildChain<EnglishLowercase>(WordCount, WordLength, seed: RandomSeed);
 
-        _graph = HammingGraph.Build(first, words);
+        _graph = HammingGraph.Build(first, words, ProcessIndependentStringComparer.Instance);
         _graph.TryGetNode(last, out _target);
 
         var values = HammingValues.Build(_graph, words);
