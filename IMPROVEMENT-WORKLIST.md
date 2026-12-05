@@ -7900,8 +7900,8 @@ the deferred list rather than another run.
       keeps its own decomposition and its own algebra requirement, and no member changes.
   - Territory: `DataStructures/RangeQuery/`, `DataStructures/SegmentTree/`,
     `DataStructures/FenwickTree/`; `DSAExperimentation.Tests/DataStructures/RangeQuery/`; the
-    generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13.13's Fenwick area; this
-    item.
+    generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13.3's `DataStructures/`
+    layout table; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with one consumer over all
     three structures, and `DSAExperimentation.Learning.Tests` passes against the regenerated index;
     no structure's behaviour or algebra requirement changes; no LeetCode, benchmark or solution file
@@ -7913,6 +7913,24 @@ the deferred list rather than another run.
     throws on every structure; `DSAExperimentation` built with 0 warnings,
     `DSAExperimentation.Tests` passed 5,282 of 5,282 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its ARCHITECTURE pointer
+    corrected to §13.3 and its passing counts marked as the landing's. The landing `c8733d779` is an
+    ancestor of HEAD and eight files, none a LeetCode, benchmark, solution or timed file; the diff
+    since it over the item's files is P2.47's three-line `PrefixSums` declaration, which makes the
+    prefix sums answer the contract, and the phase-2 audit's `5b6b3946a`, which adds them to the two
+    read-only consumers.
+    At HEAD `IRangeQuery<Element>` states `Count` and the inclusive `Query(int left, int right)` and
+    nothing else (`IRangeQuery.cs:12-23`); `SegmentTree` (all three arities), `FenwickTree` and
+    `RangeFenwickTree` declare it while keeping their own decompositions and algebra constraints,
+    and the generated index carries their five `implements` rows. P2.45's `SparseTable` and P2.47's
+    `PrefixSums` add two implementers later, the sparse table held by its own suite and the prefix
+    sums beside the other three in the consumer. The proof reran: dropping `: IRangeQuery<Element>`
+    from `FenwickTree` failed the consumer's build with CS0029 at `RangeQueryTests.cs:20`, `:40` and
+    `:56` and CS0030 at `:44`, and a byte-identical restore left `git status` empty; at HEAD the
+    focused `RangeQueryTests` pass 3 of 3, `DSAExperimentation.Tests` passes 5,433 of 5,433 and
+    `DSAExperimentation.Learning.Tests` passes 224 of 224 with a 0-warning Release build, so the
+    record's 5,282 and 205 are the landing's counts. No status, done-when, must-not, code, test, row
+    or pending-list entry changes.
 
 - **P2.37 The linked deque witness — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -18622,6 +18640,31 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   and after the mutation, the full library and Learning suites, and `git diff` showing only this
   ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope applies
   beyond the lander's gate. (w2)
+- 2026-12-05 — P2.36's record holds when re-read against HEAD, with its ARCHITECTURE pointer corrected
+  to §13.3 and its passing counts marked as the landing's. `c8733d779` is an ancestor of HEAD and
+  eight files, none a LeetCode, benchmark, solution or timed file; the diff since it over the item's
+  files is P2.47's three-line `PrefixSums` declaration and the phase-2 audit's `5b6b3946a`, which
+  adds the prefix sums to the two read-only consumers, so the contract, `SegmentTree`, `FenwickTree`
+  and `RangeFenwickTree` are unchanged. The contract is `Count` plus the inclusive `Query` and no
+  decomposition or algebra, the three structures declare it while keeping their own decompositions
+  and algebra constraints, the generated index carries their five `implements` rows, and §13.3's
+  `RangeQuery/` row names them. P2.45's `SparseTable` and P2.47's `PrefixSums` add two implementers
+  later, the sparse table held by its own suite. The proof reran: dropping `: IRangeQuery<Element>`
+  from `FenwickTree` failed the consumer's build with CS0029 at `RangeQueryTests.cs:20`, `:40` and
+  `:56` and CS0030 at `:44`, and a byte-identical restore (CRLF preserved, `git status` empty) passed
+  the focused 3 of 3; the full suite passes 5,433 of 5,433 and the learning suite 224 of 224 at HEAD,
+  so the record's 5,282 and 205 are the landing's. This is the pass's unit because every
+  implementable item is claimed (`records-p2.32-audit` by w5, `records-p2.33-audit` by w4,
+  `records-p2.34-audit` by w2 and `records-p2.35-audit` by w1, and `measure-phase-2` and
+  `records-p1.5-w2-audit` by claim directories with no owner file) or deferred by the owner's
+  2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's
+  items), and P2.36 is the next phase-2 library item no records claim had covered. It claims
+  `records-p2.36-audit`. Checked: `git merge-base --is-ancestor c8733d779 HEAD`, the landing's stat
+  and diff, the diff since it over the item's files, the contract and the three declarations at HEAD,
+  the consumer test, the generated index's five rows, §13.3's row, the focused 3-of-3, full
+  5,433-of-5,433 and Learning 224-of-224 runs, the mutation and its byte-identical restore, and
+  `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
