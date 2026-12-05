@@ -3459,7 +3459,9 @@ fixed workload.
   reproduced: answering the boundary position as present (`<= Count`) failed
   `HasChildIn_ALeaf_ReportsNoChild` and `ChildIn_ALeftOnlyNode_KeepsItsChildInSlotZero`, and the
   file was restored byte-identically. No benchmark class is added: the view reads only `Count`, so
-  it is not timed code, and its walk is `ArrayTreeWalkBenchmarks`', already pending.
+  it is not timed code, and no arm times it — `ArrayTreeWalkBenchmarks` walks
+  `ParentArraySuccessors` over a parent array, while the heap array's own sift, derived over the
+  sibling `HeapArraySuccessors`, is `HeapSiftBenchmarks`', both already pending.
   - Why: P2.4's decision names a second implementation of its child-slot contract, the heap array's
     slots, and P2.6-W1a's evidence is incomplete without it. D35 records that
     `IChildSlots<TVertex>` promises a missing child as null while `TVertex?` for a dense `int`
@@ -10916,6 +10918,40 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `TopDownTraversal.cs`, ARCHITECTURE's sections above, and `git diff` showing only this ledger and
   ARCHITECTURE §13.7. Docs-only, so the ledger and ARCHITECTURE are the only changed files, the
   8-test run above is the only test scope, and no lint scope applies beyond the lander's gate. (w3)
+- 2026-12-04 — P2.6-W1b's record holds when re-read against HEAD, with one benchmark reference
+  corrected. At HEAD the view is as the record states: `HeapArraySlots<Element>` (internal
+  `readonly struct`, `DataStructures/Graph/Dags/Trees/Arrays/HeapArraySlots.cs:19`) implements
+  `IChildSlots<int>` alone, `HasChildIn` answering `ChildIn(slot) < storage.Count` beside
+  `ChildIn`'s `HeapArrayIndex.LeftChild(index)` for slot 0 and `+ 1` for slot 1, so slot 0 is the
+  `2i + 1` position, slot 1 the `2i + 2`, presence is below `Count`, an absent slot answers its
+  arithmetic position, and `IMutableChildSlots`/`SetChildIn` are not implemented. D35's option (a)
+  (`a04924a7`) is an ancestor of the view's landing (`69d3473ba`, completed by `b27385ee5`), which
+  follows P2.6-W1a's `202b5090a` and P2.6-W2's `b8c5a3e62`, as the item's header says. The eight
+  `HeapArraySlotsTests` hold the slot law the record names — the root's two children by slot, a
+  left-only node keeping slot 0, a leaf reporting neither child and `ChildSlotsChildren` reporting
+  no phantom child, a branch compacting slots in order, and both members throwing outside the two
+  slots — and the 77 `DataStructures.Graph.Dags.Trees.Arrays` tests pass at HEAD; ARCHITECTURE
+  §13.7 (`:1201-1205`) states the mechanism. The proof reran as stated: changing `HasChildIn` to
+  `<= storage.Count` failed exactly `HasChildIn_ALeaf_ReportsNoChild` and
+  `ChildIn_ALeftOnlyNode_KeepsItsChildInSlotZero` (2 of 8), and restoring the line left `git diff`
+  empty. The one correction: the record said no benchmark class is added because "its walk is
+  `ArrayTreeWalkBenchmarks`', already pending", but `ArrayTreeWalkBenchmarks` walks
+  `ParentArraySuccessors` over a parent array, not this view or the heap array, and no arm times
+  `HeapArraySlots` at all — the heap array's sift, derived over its sibling `HeapArraySuccessors`,
+  is `HeapSiftBenchmarks`' (P2.6-W2), already pending. The sentence now says so; the view stays
+  untimed by design, reading only `Count` and holding no arm in P2.7-W2c's eleven classes, and no
+  pending-list entry changes. No status, done-when, must-not, code, test or benchmark changes. This
+  is the pass's unit because every implementable item is claimed (`measure-phase-2` by w5,
+  `measure-phase-3` by w4, `records-p2.5-w2-audit` by w1 and `records-p2.6-w2-audit` by w3) or
+  waits (P2.7-W2a to W2d on the measurement's remaining sub-passes — M1a-9, M1b, M2a-6 to M2a-9
+  and M2b — P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4 on the phase-2 audit). It
+  claims `records-p2.6-w1b-audit`. Checked: `HeapArraySlots.cs`, `HeapArraySlotsTests.cs`,
+  `IChildSlots.cs`, `IMutableChildSlots.cs`, `ChildSlotsChildren.cs`, `HeapArray.cs`,
+  `HeapArrayIndex.cs`, `ArrayTreeWalkBenchmarks.cs`, `HeapSiftBenchmarks.cs` and
+  `HeapByTopology.cs` at HEAD; ARCHITECTURE §13.7; the landing and ancestry commits; the 77-test
+  run; the mutation and its byte-identical restore; and `git diff` showing only this ledger after
+  the edit. Docs-only, so the ledger is the only changed file and no build, test or lint scope
+  applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
