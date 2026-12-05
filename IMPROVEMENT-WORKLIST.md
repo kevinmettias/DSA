@@ -7099,6 +7099,17 @@ the deferred list rather than another run.
     takes every overdue item in deadline order; equal deadlines leave in scheduling order; both
     implementations answer through `IDeadlineQueue`; `DSAExperimentation` built with 0 warnings and
     `DSAExperimentation.Tests` passed 5,210 of 5,210.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its passing count marked as
+    the landing's and one pronoun corrected in §17.6b. `IDeadlineQueue<TItem>` states the one
+    relation, `DeadlineQueue<TItem>` carries it with only its declaration changed by the landing,
+    and `BucketedDeadlineQueue<TItem>` is the `horizon + 1` ring with the before-now, beyond-horizon
+    and backwards-time refusals and the at-most-one-full-ring sweep as recorded; no later commit
+    touches either `DeadlineQueue/` folder, and the landing adds no LeetCode, benchmark or solution
+    file. The fourteen deadline-queue facts pass 14 of 14 and the suite passes 5,432 of 5,432 in
+    13 s at HEAD (5,210 is the landing's); `DSAExperimentation` builds with 0 warnings and 0
+    errors. The correction: §17.6b read "`BucketedDeadlineQueue` is its third configuration", where
+    "its" attached to `DeadlineQueue`; it now reads "the family's third configuration", the three
+    being `ExpiringSet`'s FIFO form, `DeadlineQueue`'s heap and this ring.
 
 - **P2.20 State the allocation relation and its bounded universe — DONE (2026-12-04; the
   owner's architectural-stabilization round; no timed code changes).**
@@ -17750,6 +17761,27 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   byte-identical restores (the slot swap, the tier-gate declaration, the dense universe and the
   fold reference-arm rename), and `git diff` showing only this ledger and ARCHITECTURE's one
   cross-reference. (w4)
+- 2026-12-05 — P2.19's record is re-read against HEAD: it holds, with its 5,210 count marked as the
+  landing's and one pronoun corrected in §17.6b. At HEAD `IDeadlineQueue<TItem>` states the one
+  relation, `DeadlineQueue<TItem>` carries it with only its declaration changed by `ac0ab98be`, and
+  `BucketedDeadlineQueue<TItem>` is the capacity-`horizon + 1` ring with the before-now,
+  beyond-horizon and backwards-time refusals and the at-most-one-full-ring sweep; no commit after
+  the landing touches either `DeadlineQueue/` folder, and the landing's five files carry no
+  LeetCode, benchmark or solution file. The fourteen deadline-queue facts pass 14 of 14 and the
+  suite 5,432 of 5,432 in 13 s at HEAD (5,210 is the landing's); `DSAExperimentation` builds with
+  0 warnings and 0 errors. The correction: §17.6b read "`BucketedDeadlineQueue` is its third
+  configuration", where "its" attached to `DeadlineQueue`; it now reads "the family's third
+  configuration", counting `ExpiringSet`'s FIFO form, the heap and the ring. This is the pass's
+  unit because every implementable item is claimed (`audit-phase-3` by w4, `records-p2.3-audit` by
+  w2, and the `records-p1.5-w2`, `records-p2.17` and `records-p2.18` directories carry no owner) or
+  is deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue,
+  P3.3-W2, P3.4 and phase 4's items), and P2.19 was a phase-2 library item no records claim had
+  covered. It claims `records-p2.19-audit`. Checked: `git merge-base --is-ancestor ac0ab98be
+  HEAD`, the landing's stat and diff, `git log ac0ab98be..HEAD` over both folders, the three types
+  and the two test classes at HEAD, ARCHITECTURE §13's deadline row and §17.6b's paragraph, the
+  filtered 14-of-14 and full 5,432-of-5,432 Release runs, and `git diff` naming only ARCHITECTURE's
+  one word and this ledger. Docs-only, so those two files and this ledger are the only changes and
+  no lint scope applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

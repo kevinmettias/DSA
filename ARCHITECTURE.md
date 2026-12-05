@@ -2728,7 +2728,7 @@ names that. Time is passed in rather than read (§17.6c), and with a fixed time-
 lives start in is the order they end in, so a queue in that order lets lapsed keys go in amortized
 O(1). `DeadlineQueue` is the family's heap configuration: arbitrary per-item deadlines, the earliest
 due item taken first in O(log n), with the scheduling sequence breaking deadline ties and time still
-passed in (the architecture review of 2026-12-04, its Mechanisms family). `BucketedDeadlineQueue` is its third configuration: a bounded horizon
+passed in (the architecture review of 2026-12-04, its Mechanisms family). `BucketedDeadlineQueue` is the family's third configuration: a bounded horizon
 and one bucket per moment, sweeping at most one full ring per call, O(1) amortized where the heap form
 is O(log n); both implement `IDeadlineQueue`, so an algorithm written against the relation works over
 either. `TtlCache` composes the map with the deadline queue: an entry
