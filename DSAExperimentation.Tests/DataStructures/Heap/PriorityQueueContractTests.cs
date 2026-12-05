@@ -102,7 +102,7 @@ public abstract class PriorityQueueContractTests<TOrder>
     }
 
     // A fresh, empty witness ranking by TOrder.
-    protected abstract IPriorityQueue<int> Create();
+    protected abstract IPriorityQueue<int, TOrder> Create();
 
     // The model's answer, found by brute force: the element no other element outranks.
     private static int ModelHighest(List<int> model)
@@ -120,7 +120,7 @@ public abstract class PriorityQueueContractTests<TOrder>
         return highest;
     }
 
-    private IPriorityQueue<int> Filled()
+    private IPriorityQueue<int, TOrder> Filled()
     {
         var queue = Create();
 
@@ -132,7 +132,7 @@ public abstract class PriorityQueueContractTests<TOrder>
         return queue;
     }
 
-    private static List<int> Drain(IPriorityQueue<int> queue)
+    private static List<int> Drain(IPriorityQueue<int, TOrder> queue)
     {
         var drained = new List<int>();
 

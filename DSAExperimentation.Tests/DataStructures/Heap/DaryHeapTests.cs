@@ -71,7 +71,7 @@ public sealed partial class DaryHeapTests
     [Fact]
     public void PriorityQueueContract_AcceptsTheBinaryHeapAndTheDaryHeap()
     {
-        IPriorityQueue<int>[] queues =
+        IPriorityQueue<int, MinHeapOrder<int>>[] queues =
         [
             new Heap<int, MinHeapOrder<int>>(),
             new BinaryMinHeap(new BinaryHeapIndex()),
@@ -88,7 +88,8 @@ public sealed partial class DaryHeapTests
         }
     }
 
-    private static List<int> Drain(IPriorityQueue<int> queue)
+    private static List<int> Drain<TOrder>(IPriorityQueue<int, TOrder> queue)
+        where TOrder : struct, IHeapOrder<int>
     {
         var drained = new List<int>();
         while (queue.TryPop(out var item))

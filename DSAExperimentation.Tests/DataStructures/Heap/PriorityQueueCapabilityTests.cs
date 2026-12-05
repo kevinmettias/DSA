@@ -30,7 +30,8 @@ public sealed partial class PriorityQueueCapabilityTests
         Assert.Equal(expected, Released(new DaryHeap<int, MaxHeapOrder<int>, BinaryHeapIndex>(new BinaryHeapIndex())));
     }
 
-    private static List<int> Released(IPriorityQueue<int> queue)
+    private static List<int> Released<TOrder>(IPriorityQueue<int, TOrder> queue)
+        where TOrder : struct, IHeapOrder<int>
     {
         foreach (var value in Pushes)
         {
@@ -49,33 +50,33 @@ public sealed partial class PriorityQueueCapabilityTests
 
     public sealed class HeapByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
     {
-        protected override IPriorityQueue<int> Create() => new Heap<int, MinHeapOrder<int>>();
+        protected override IPriorityQueue<int, MinHeapOrder<int>> Create() => new Heap<int, MinHeapOrder<int>>();
     }
 
     public sealed class HeapByMaximum : PriorityQueueContractTests<MaxHeapOrder<int>>
     {
-        protected override IPriorityQueue<int> Create() => new Heap<int, MaxHeapOrder<int>>();
+        protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() => new Heap<int, MaxHeapOrder<int>>();
     }
 
     public sealed class HeapByTopologyByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
     {
-        protected override IPriorityQueue<int> Create() => new HeapByTopology<int, MinHeapOrder<int>>();
+        protected override IPriorityQueue<int, MinHeapOrder<int>> Create() => new HeapByTopology<int, MinHeapOrder<int>>();
     }
 
     public sealed class HeapByTopologyByMaximum : PriorityQueueContractTests<MaxHeapOrder<int>>
     {
-        protected override IPriorityQueue<int> Create() => new HeapByTopology<int, MaxHeapOrder<int>>();
+        protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() => new HeapByTopology<int, MaxHeapOrder<int>>();
     }
 
     public sealed class TernaryDaryHeapByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
     {
-        protected override IPriorityQueue<int> Create() =>
+        protected override IPriorityQueue<int, MinHeapOrder<int>> Create() =>
             new DaryHeap<int, MinHeapOrder<int>, DaryHeapIndex>(new DaryHeapIndex(Ternary));
     }
 
     public sealed class BinaryDaryHeapByMaximum : PriorityQueueContractTests<MaxHeapOrder<int>>
     {
-        protected override IPriorityQueue<int> Create() =>
+        protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() =>
             new DaryHeap<int, MaxHeapOrder<int>, BinaryHeapIndex>(new BinaryHeapIndex());
     }
 }

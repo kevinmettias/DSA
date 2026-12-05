@@ -14,7 +14,7 @@ namespace DSAExperimentation.DataStructures.Heap;
 /// <typeparam name="TOrder">The static priority ordering: minimum-first or maximum-first.</typeparam>
 /// <typeparam name="TTree">The complete-tree shape: binary, ternary, or any wider arity.</typeparam>
 /// <param name="tree">The shape witness carrying the branching factor, for a wide tree.</param>
-public sealed class DaryHeap<Element, TOrder, TTree>(TTree tree) : IPriorityQueue<Element>
+public sealed class DaryHeap<Element, TOrder, TTree>(TTree tree) : IPriorityQueue<Element, TOrder>
     where TOrder : struct, IHeapOrder<Element>
     where TTree : struct, ICompleteTreeIndex
 {

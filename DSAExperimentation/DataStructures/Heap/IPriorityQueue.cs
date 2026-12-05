@@ -5,15 +5,26 @@ namespace DSAExperimentation.DataStructures.Heap;
 // say how that priority is maintained. The heap is one implementation of this relation; a second
 // representation can satisfy the same laws without the caller learning which store it got.
 //
+// The priority direction is part of the contract's type, not left to each implementation: the review
+// asks that "the comparison semantics … be fixed before two implementations can be considered
+// behaviorally equivalent", so two queues are the same priority queue only when they rank by the
+// same TOrder, and a min-queue cannot stand in for a max-queue - the compiler refuses it. Tie-breaking
+// is a separate dimension the contract does not fix: elements of equal priority leave in an order
+// each implementation chooses, so two witnesses agree on the priorities they release, not on which of
+// two equal elements leaves first.
+//
 // TryPeek/TryPop are the absence form for the same reason the endpoint capabilities use them: an
 // empty priority queue is state a caller cannot always know in advance.
-/// <summary>A container that inserts elements and yields its highest-priority element first.</summary>
-public interface IPriorityQueue<Element>
+/// <summary>A container that inserts elements and yields first the element <c>TOrder</c> ranks highest.</summary>
+/// <typeparam name="Element">The element type the queue holds.</typeparam>
+/// <typeparam name="TOrder">The priority rule that ranks the elements, part of the queue's identity.</typeparam>
+public interface IPriorityQueue<Element, TOrder>
+    where TOrder : struct, IHeapOrder<Element>
 {
     /// <summary>The number of elements in the queue.</summary>
     int Count { get; }
 
-    /// <summary>Adds an element, ranking it by the implementation's priority order.</summary>
+    /// <summary>Adds an element, ranking it by <c>TOrder</c>.</summary>
     /// <param name="item">The element to add.</param>
     void Push(Element item);
 

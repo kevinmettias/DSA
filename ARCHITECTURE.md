@@ -228,7 +228,7 @@ the element type alone — no representation parameter at all, a strictly simple
 | `DataStructures/Heap/IPriorityQueue.cs` | Operations | The priority-queue relation a consumer is written against: insert, read the highest-priority element, remove it |
 | `DataStructures/Heap/ICompleteTreeIndex.cs` | Topology | The complete tree's shape as positions over a flat array — the axis whose binary case is d = 2 |
 | `DataStructures/Heap/BinaryHeapIndex.cs`, `DaryHeapIndex.cs` | Topology | The binary and general d-ary witnesses of the shape contract |
-| `DataStructures/Heap/DaryHeap.cs` | Operations | The same sift walk over any complete-tree shape; `Heap` is its binary configuration, and both satisfy `IPriorityQueue<T>` |
+| `DataStructures/Heap/DaryHeap.cs` | Operations | The same sift walk over any complete-tree shape; `Heap` is its binary configuration, and both satisfy `IPriorityQueue<T, TOrder>` |
 
 Representation contracts here are **domain-local**, not shared with `Graph.Contracts.Ordering`.
 `IChildren`'s own doc comment already explains why: it exists as an interface only because Graph
@@ -236,12 +236,13 @@ needed two genuinely different shapes (`ListChildren`, `SparseArrayChildren`) fr
 `Heap` has exactly one storage representation, so it keeps a concrete class (`HeapArray<T>`)
 rather than a contract — see §5 step 3 for when that should change. The shape above the store does
 vary, though: the review's heap family supplies it as `ICompleteTreeIndex`, with `DaryHeap` running
-the same maintenance walk over a binary, ternary or wider tree, and `IPriorityQueue<T>` stating the
+the same maintenance walk over a binary, ternary or wider tree, and `IPriorityQueue<T, TOrder>` stating the
 relation both implementations satisfy (the architecture review of 2026-12-04, its heap discussion).
 `HeapByTopology`, the sift derived on the general walk (§13.7), is the relation's third witness, and
 one law suite holds all three to it under both orders, beside a list model that replays the same
-pushes and pops (P2.17). The contract leaves the order with the implementation, so a claim that two
-witnesses are the same queue names the order both rank by.
+pushes and pops (P2.17). The order is a type parameter of the contract, `IPriorityQueue<T, TOrder>`,
+so two witnesses are the same queue only when they rank by the same order and a min-queue cannot
+stand in for a max-queue; tie-breaking among equal priorities stays each implementation's choice.
 
 `Algorithms/ShortestPaths/ShortestPath.cs` is `Heap`'s consumer: Dijkstra/A*'s
 frontier is `Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode,TWeight>>`, where
