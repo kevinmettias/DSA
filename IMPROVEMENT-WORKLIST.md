@@ -11367,6 +11367,43 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   3a2eab03`, the relationships rows, the catalog count, the 17/3/5 runs with and without the
   mutation, and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
   file and no build, test or lint scope applies beyond the lander's gate. (w3)
+- 2026-12-04 — P2.7-W1e's record holds when re-read against HEAD, and its proof reruns. At HEAD the
+  four arms are the recorded shapes:
+  `MinimumObstacleRemovalToReachCornerSolution.MinimumObstaclesByValueGridBellmanFord` builds an
+  all-open `Grid` and answers
+  `BellmanFord.TryComputeDistances` over a private `CellCostSuccessors` (`:170-186`) whose
+  `Edges.Get` returns `cells[target.Row][target.Col]`;
+  `FindASafeWalkThroughAGridSolution.IsSafeByValueGridBellmanFord` is the same shape and adds the
+  source's own cost with `HasHealthToSpare(grid[0][0], ...)` exactly as its reference arm does;
+  `FindTheSafestPathInAGridSolution.MaximumSafenessFactorByValueGridBfs` keeps
+  `ComputeSafenessByRepoQueue`, runs the baseline's threshold binary search with
+  `Grid.Where(size, SafenessFloor)` and the `BreadthFirstDistances.To` guard on start and target;
+  `MaximumNumberOfPointsFromGridQueriesSolution.MaxPointsByValueGridFloodFill` runs
+  `Grid.Where(size, BelowQuery)` over `GridSize.Of(grid)` with `BreadthFirstDistances.From` and
+  answers 0 for a start the query refuses. `ShortestPath.Dijkstra`'s and `AStar`'s instance
+  overloads still keep `TVertex : class` (`ShortestPath.cs:64-71`, `:111-122`), so Bellman-Ford
+  remains the value path's engine (the 2026-12-04 decision above). The four catalog counts hold at
+  HEAD: the value arms judge 59, 81, 66 and 97 cases, and the shipped arms the same, with
+  `Skipped 6` on each MaximumNumberOfPoints arm; the four solutions' filtered run passes 33 of 33.
+  The proof reran as recorded: passing the vertex into `Edges` and reading
+  `cells[source.Row][source.Col]` failed exactly two catalog cases, each "the catalog records 6,
+  and it answered 5",
+  and the file was restored byte-identically (`git status` clean, `w/crlf` unchanged).
+  `637bd130` added no library file and no ARCHITECTURE row; its diff only moves `MaxSafeness`,
+  `ComputeSafenessByRepoQueue` and `SpreadSafenessByRepoQueue` down the file unchanged, and no
+  later commit touched the four solution folders or their tests. The derived index at HEAD holds
+  each arm's benchmarked-against row, its `implements` row and its `uses` rows, and the catalog
+  still holds 1,105 solution files. No statement of the item needed correction. This is the pass's
+  unit because every implementable item is claimed (`measure-phase-2` by w5, `measure-phase-3` by
+  w4, `records-p2.7-w1b-audit` by w3 and `records-p2.7-w1d-audit` by w2) or waits (P2.7-W2a to W2d
+  on the phase-2 measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4,
+  phase 3 on the phase-2 audit and phase 4 on phase 3's). It claims `records-p2.7-w1e-audit`.
+  Checked: the four solutions and their four test files at HEAD, `ShortestPath.cs`'s overload
+  constraints, `637bd130`'s full diff and file list, `git log 637bd130..HEAD` over the eight
+  folders, the four catalog rows' judged counts and the 33-test filtered run before and after the
+  mutation, the relationships.tsv rows, the 1,105 solution-file count, and `git diff` showing only
+  this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
+  applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
