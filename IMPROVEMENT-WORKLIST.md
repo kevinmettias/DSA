@@ -10449,6 +10449,25 @@ Reconciliation:
     sentence names `ShortestPath.Path`; the suite passes 226 of 226; the gate is clean on the engine
     file; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.105 The concept README names families by their titles — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: every generated view names a family by its definition's title - "Frontier exploration",
+    "Boundary maintenance" - except the concept index's front door, whose headings were the
+    `ConceptFamily` enum names ("FrontierExploration"), the one place the vocabulary the study pages
+    teach fell back to an identifier.
+  - Change:
+    - `ConceptPages` takes each heading from the family's definition (`FamilyTitle`), falling back to
+      the enum name only for a family no definition has; the link added by P2.101 stays. The
+      generated README regenerates with titles everywhere the index speaks.
+  - Territory: `DSAExperimentation.Learning/Pages/ConceptPages.cs`; the regenerated
+    `Learning/Generated/README.md`; this item.
+  - Done when: the learning suite passes with the regenerated README fresh and the link-integrity
+    check intact, and the gate is clean on the page file.
+  - Must not: change a family's title in its definition, an enum member, or the heading link target.
+  - Proof: the README's headings read "## [Frontier exploration](Study/path-frontier-exploration.md)"
+    and the like for all eleven; the suite passes 226 of 226; the gate is clean; `DSA.slnx` builds
+    with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

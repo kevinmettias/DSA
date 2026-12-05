@@ -71,7 +71,7 @@ internal static class ConceptPages
 
         foreach (var family in Enum.GetValues<ConceptFamily>())
         {
-            text.Append("## [").Append(family).Append("](").Append(StudyPages.LinkFromGeneratedRoot(family))
+            text.Append("## [").Append(FamilyTitle(family)).Append("](").Append(StudyPages.LinkFromGeneratedRoot(family))
                 .Append(')').Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
             AppendFamilyMembers(
                 text,
@@ -80,6 +80,11 @@ internal static class ConceptPages
 
         return text.ToString();
     }
+
+    // The family's title as its definition states it, so the front door names families the way every
+    // study page does; an enum name is the fallback for a family no definition has yet.
+    private static string FamilyTitle(ConceptFamily family) =>
+        FamilySet.All().FirstOrDefault(definition => definition.Family == family)?.Title ?? family.ToString();
 
     private static void AppendFamilyMembers(StringBuilder text, IEnumerable<Type> members)
     {
