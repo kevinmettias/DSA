@@ -8015,6 +8015,35 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,358 of 5,358
     and `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.62 The state-space-optimization family's curation — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the directive keeps the concept index's library-focused work eligible (ARCHITECTURE §21.4,
+    §21.7), and the review's last uncurated family - greedy algorithms, DP, branch-and-bound, shortest
+    paths - is realized by `Memoizer`/`DenseMemoizer` over `IRecurrence` and by the weighted search
+    already curated under frontier exploration. It is the eighth family curated this round, and with
+    it every one of the review's eleven family names has concepts and a definition.
+  - Change:
+    - `MemoizedRecurrence` states the recurrence evaluated once per state, with the variations
+      DictionaryStates (any state type, cache on reach) and DenseStates (an integer range, arrays
+      indexed by state); the study order pairs it with `ShortestPathRelaxation`, which now also
+      declares `StateSpaceOptimization` - the overlap ARCHITECTURE 21.4 names for Dijkstra by
+      example, and the first concept in the index to belong to two families outside the folds.
+  - Territory: `DSAExperimentation.Learning/Concepts/` (the new concept and the added family on
+    `ShortestPathRelaxation`), `Families/`; the regenerated `Learning/Generated/` pages, study views
+    and README; this item.
+  - Done when: `DSAExperimentation.Learning.Tests` passes with the family's rules - the shared
+    concept appears in both families' study orders - and the generated pages are fresh; the library,
+    its tests and the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, keep a registry list by hand, or claim a
+    greedy contract the library does not state (the concept's deviations say greedy has no compiled
+    shape here).
+  - Proof: the family and document rules pass over the definition and the shared concept, and each
+    page renders all twelve sections; `relationships.tsv` is byte-identical when regenerated; the
+    generated README replaces the family's "none" with its two concepts and the study views add the
+    family's path beside the existing ten; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests` passed
+    205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

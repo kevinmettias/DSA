@@ -7,10 +7,13 @@ namespace DSAExperimentation.Learning.Concepts;
 // is found. It adds the guarantee that the first time a state leaves the frontier its cost is final -
 // under non-negative weights - and fixes the priority frontier's key to accumulated cost, with
 // Dijkstra and A* as its two configurations. It declares no variations: the problems group under the
-// general concept's variations once they exist.
+// general concept's variations once they exist. It also belongs to state-space optimization: the
+// same settle-once evaluation of a state graph is DP's optimization stated as a search, the overlap
+// ARCHITECTURE 21.4 names for Dijkstra by example.
 internal sealed record ShortestPathRelaxation : Concept
 {
     public override string Title => "Shortest-path relaxation";
 
-    public override IReadOnlyList<ConceptFamily> Families => [ConceptFamily.FrontierExploration];
+    public override IReadOnlyList<ConceptFamily> Families =>
+        [ConceptFamily.FrontierExploration, ConceptFamily.StateSpaceOptimization];
 }

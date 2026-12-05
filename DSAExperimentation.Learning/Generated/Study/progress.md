@@ -51,7 +51,7 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
-### StateSpaceOptimization
+### State-space optimization
 
 - attempts: 0
 - no attempts recorded
@@ -124,6 +124,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - no attempts recorded
 
 ### Lower bound over a sorted array
+
+- attempts: 0
+- no attempts recorded
+
+### Memoized recurrence
 
 - attempts: 0
 - no attempts recorded
