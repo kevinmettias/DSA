@@ -7136,6 +7136,29 @@ the deferred list rather than another run.
     when exhausted without changing state, and refuses an identity never issued or already released;
     a capacity below 1 throws; both allocators answer the same contract test;
     `DSAExperimentation` built with 0 warnings and `DSAExperimentation.Tests` passed 5,215 of 5,215.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, and its passing count is
+    marked as the landing's. `471f3bd64` is an ancestor and touched only `IAllocator`,
+    `BoundedAllocator`, its test, eleven lines of `SmallestFreeAllocator` (the `IAllocator<int>`
+    declaration and `TryAllocate`), `ARCHITECTURE.md` and this ledger; the three allocator files and
+    `BoundedAllocatorTests` are byte-identical since, and the only later files under `Allocation/`
+    are P2.34's contiguous-allocation family beside them. At HEAD `IAllocator<int>` states
+    `TryAllocate(out int)` and `TryRelease(int)`; `BoundedAllocator` applies the smallest-free rule
+    over a `bool[capacity]` and a min-heap of released identities, refusing without mutating when
+    every identity is held; and `SmallestFreeAllocator`'s `Allocate`/`TryRelease` are unchanged.
+    The five `BoundedAllocatorTests` facts cover the five proof sentences and, with
+    `SmallestFreeAllocatorTests`, pass 12 of 12; the library builds with 0 warnings and the suite
+    passes 5,432 of 5,432 at HEAD, so only the landing's 5,215 is annotated. §13's `Allocation/` row
+    now also names P2.34's contiguous pair and still carries this item's two types, their
+    smallest-free selection and their refusal; §17.6b's paragraph is as recorded. The derived
+    index's two `IAllocator` `implements` rows were committed by P2.21's `a70c6d456`, not the
+    landing, and P2.20's territory excludes the generated index. Checked:
+    `git merge-base --is-ancestor 471f3bd64 HEAD`, the landing's stat and its
+    `SmallestFreeAllocator` and `ARCHITECTURE.md` diffs, the diff since the landing over the four
+    allocator directories, the two sources and the contract, `BoundedAllocatorTests`, the two index
+    rows' commit, ARCHITECTURE §13's row and §17.6b's paragraph, the Release library and tests
+    builds, the filtered 12-of-12 and full 5,432-of-5,432 runs, and `git diff` showing only this
+    ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
+    applies beyond the lander's gate.
 
 - **P2.21 State the transition capability the game contracts share — DONE (2026-12-04; the
   owner's architectural-stabilization round; no timed code changes).**
@@ -17782,6 +17805,31 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   filtered 14-of-14 and full 5,432-of-5,432 Release runs, and `git diff` naming only ARCHITECTURE's
   one word and this ledger. Docs-only, so those two files and this ledger are the only changes and
   no lint scope applies beyond the lander's gate. (w1)
+- 2026-12-05 — P2.20's record holds when re-read against HEAD, with its passing count marked as the
+  landing's. The landing `471f3bd64` is an ancestor and touches only the two new types and their
+  test, eleven lines of `SmallestFreeAllocator` (the `IAllocator<int>` declaration and
+  `TryAllocate`), `ARCHITECTURE.md` and this ledger; the three allocator files and
+  `BoundedAllocatorTests` are byte-identical since, and the only later additions under
+  `Allocation/` are P2.34's contiguous-allocation family, which extends §13's row without changing
+  the bounded allocator's entry. At HEAD `IAllocator<int>` states `TryAllocate(out int)` and
+  `TryRelease(int)`; `BoundedAllocator` applies the smallest-free rule over a `bool[capacity]` and
+  a min-heap of released identities and refuses without mutating when exhausted; and
+  `SmallestFreeAllocator`'s `Allocate`/`TryRelease` are unchanged. The five `BoundedAllocatorTests`
+  facts with `SmallestFreeAllocatorTests` pass 12 of 12, the library builds with 0 warnings and the
+  suite passes 5,432 of 5,432, so only the landing's 5,215 is annotated. The derived index's two
+  `IAllocator` `implements` rows arrive in P2.21's `a70c6d456`, and P2.20's territory excludes the
+  generated index, so no done-when depends on them. This is the pass's unit because every
+  implementable item is claimed (`audit-phase-3` by w4, `records-p2.3-audit` by w2 and
+  `records-p2.19-audit` by w1) or deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d,
+  P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's items), and P2.20 is a phase-2 library
+  item no records claim had covered. It claims `records-p2.20-audit`. Checked:
+  `git merge-base --is-ancestor 471f3bd64 HEAD`, the landing's `git show --stat` and its
+  `SmallestFreeAllocator` and `ARCHITECTURE.md` diffs, the diff since the landing over the four
+  allocator directories (only P2.34's six files), the two allocator sources and the contract,
+  `BoundedAllocatorTests`, the two index rows' commit, ARCHITECTURE §13's row and §17.6b's
+  paragraph, the Release library and tests builds (0 warnings), the filtered 12-of-12 and full
+  5,432-of-5,432 runs, and `git diff` showing only this ledger. Docs-only, so the ledger is the
+  only changed file and no build, test or lint scope applies beyond the lander's gate. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
