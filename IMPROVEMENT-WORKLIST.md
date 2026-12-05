@@ -6579,6 +6579,33 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `IDeque<int>`, `IBoundedQueue<int>`, `IMutableRandomAccessSequence<int>`); the library built
     with 0 warnings and `DSAExperimentation.Tests` passed 5,130 of 5,130; the citation test holds
     every new comment to a section `ARCHITECTURE.md` has.
+    **Re-read 2026-12-04 (records pass):** the record holds at HEAD, with its 5,130 marked as the
+    landing's count. `c51f059fb` is an ancestor of HEAD and its landing is 17 files: the five
+    contracts and their five test files, four facade base-list lines, `IIndexedSequence`,
+    `ARCHITECTURE.md` and this item. `IMutableRandomAccessSequence<Element> :
+    IRandomAccessSequence<Element>` adds only `Set` and states the aliasing law
+    (`IMutableRandomAccessSequence.cs:3-22`); `IIndexedSequence<Element> :
+    IMutableRandomAccessSequence<Element>` declares nothing of its own and keeps the sorting
+    domain's name (`IIndexedSequence.cs:21`, `:3-17`); `IStack` (`:9-27`), `IQueue` (`:9-27`),
+    `IDeque` (`:9-41`) and `IBoundedQueue` (`:10-32`) state the endpoint relations with their Try
+    forms, and `IBoundedQueue` stays its own capability because `TryEnqueue` can refuse
+    (`IBoundedQueue.cs:3-6`). Each facade's landing change is its base list alone - `Deque`
+    (`Deque.cs:11`), `Queue` (`Queue.cs:17`), `BoundedQueue` (`BoundedQueue.cs:10`) and `Stack`
+    (`Stack.cs:14`) - so no member was added or removed, and `Queue`'s `TryPeekRear` stays outside
+    `IQueue` (`Queue.cs:36`). The five capability test files state each law through the interface:
+    `StackCapabilityTests` (2 facts), `QueueCapabilityTests` (3), `BoundedQueueCapabilityTests`
+    (2), `DequeCapabilityTests` (4) and `MutableRandomAccessSequenceTests` (2), 13 facts passing 13
+    of 13 at HEAD. The library builds with 0 warnings and `DSAExperimentation.Tests` passes 5,154 of
+    5,154 at HEAD - the 5,130 is the landing's, the +24 being P2.11's and P2.12's six facts each
+    and P2.13's, P2.14's and P2.15's three, three and six - and `SectionCitationTests` passes 21 of
+    21. `ARCHITECTURE.md` still carries the landing's §4 capability paragraph (`:271-280`, P2.11
+    having extended it with the two representations), the §11 table row (`:647`) and §11.1 to §11.2
+    (`:660-671`). No P2.10 file has changed since the landing: the only later changes in its folders
+    are P2.11's new `LinkedStack`, `LinkedQueue` and their two test files, and no LeetCode,
+    benchmark, solution or timed file is among the landing's 17. The record's "public surfaces are
+    unchanged" holds at the member level; at the type level each facade now implements its
+    capability and `IIndexedSequence`'s three members are inherited from
+    `IMutableRandomAccessSequence`, both of which the Change authorizes.
 
 - **P2.11 The linked witnesses for the endpoint capabilities — DONE (2026-12-04; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -14478,6 +14505,37 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   released, and P3.4 stays SPECIFIED with P3.4-1 pending. The stopped wrapper left
   `F:/build/bdn-ab.lock` behind; the driver's stale-lock clear owns it. P3.4-2's record and its
   fold-run logs stand. (w3)
+- 2026-12-04 — P2.10's record holds when re-read against HEAD, with its passing count marked as the
+  landing's. At HEAD the two sequence contracts are a refinement:
+  `IMutableRandomAccessSequence<Element> : IRandomAccessSequence<Element>` adds only `Set` and
+  states the aliasing law, and `IIndexedSequence<Element> : IMutableRandomAccessSequence<Element>`
+  declares nothing of its own under the sorting domain's name; `IStack`, `IQueue`, `IDeque` and
+  `IBoundedQueue` state the endpoint relations, with `IBoundedQueue` its own capability because
+  `TryEnqueue` can refuse. Each facade's landing change is its base list alone - no member added or
+  removed, and `Queue`'s `TryPeekRear` stays outside `IQueue` - so "the facades' public surfaces are
+  unchanged" holds at the member level, while at the type level each facade now implements its
+  capability and `IIndexedSequence`'s three members are inherited from
+  `IMutableRandomAccessSequence`, both of which the Change authorizes. The landing `c51f059fb` is
+  an ancestor of HEAD and 17 files; the five capability files pass 13 of 13 at HEAD,
+  `SectionCitationTests` passes 21 of 21, the library builds with 0 warnings and
+  `DSAExperimentation.Tests` passes 5,154 of 5,154, the growth from the landing's 5,130 being
+  P2.11's and P2.12's six facts each and P2.13's, P2.14's and P2.15's three, three and six. No
+  P2.10 file changed since the landing except P2.11's new linked witnesses and their tests, and no
+  LeetCode, benchmark, solution or timed file is in the landing. This is the pass's unit because
+  every implementable item is claimed (`audit-phase-2` by w4, `measure-phase-2` by w5,
+  `records-p0.1-w4-audit` by w3, `records-p0.1-w4b-audit` by w2 and `records-p1.5-w2-audit` by a
+  claim directory with no owner file) or waits (P2.7-W2b to W2d on the measurement the owner's
+  2026-12-04 directive defers, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3's and phase 4's
+  items on the directive and the phase-2 audit), and P2.10 is one of the architectural-stabilization
+  round's records no records claim had covered. It claims `records-p2.10-audit`. Checked:
+  `git merge-base --is-ancestor c51f059fb HEAD`, `git show --stat c51f059fb`, the two sequence
+  contracts and four capability contracts at HEAD, the four facades' landing diffs and their
+  members, the five capability test files, ARCHITECTURE's §4, §11, §11.1 and §11.2 text,
+  `git diff c51f059fb HEAD` over the item's eight folders (only P2.11's four new files), the
+  filtered five-class run (13 passed, 0 failed), `SectionCitationTests` (21 passed), the Release
+  build (0 warnings) and the full `DSAExperimentation.Tests` run (5,154 passed), and `git diff`
+  showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
+  lint scope applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
