@@ -2584,8 +2584,9 @@ fixed workload.
     regenerated benchmark classes; `suppressions.json`; `ARCHITECTURE.md`; this item. Nothing under
     `Algorithms/` and nothing under `.claude/` is touched.
   - Done when:
-    - no file lies under either old path, and no C# file names either old namespace: a search for
-      `Engines.Dags` finds only `ARCHITECTURE-HISTORY.md` and the workflow prompt left as it is;
+    - no file lies under either old path, and no C# file names either old namespace: outside this
+      item's own quotation, the path `Graph/Engines/Dags` survives only in `ARCHITECTURE-HISTORY.md`
+      and the workflow prompt left as it is;
     - the moved file count is the 115 the two old paths held, and every `suppressions.json` entry
       under the new path names a file that exists;
     - a clean build regenerates the benchmark classes with a diff that is exactly the moved
@@ -11030,6 +11031,31 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   above, `git show --stat bc403b79f`, the baseline and mutation test runs, and `git diff` showing
   only this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint
   scope applies beyond the lander's gate. (w3)
+- 2026-12-04 — P2.1's record holds when re-read against HEAD, with its search sentence corrected
+  from the dotted namespace to the path the two surviving files actually hold. At HEAD no file lies
+  under `DSAExperimentation/DataStructures/Graph/Engines/` or its test mirror, no `.cs` file names
+  `Engines` at all, the new `…Graph.Dags` tree holds the moved files (the landing `6896090ad`
+  renames exactly 115: 64 library, 51 test), and the trie, the trees and `IDagTopology.cs` sit at
+  their final paths. `suppressions.json` changes 29 entries over 19 files in that commit — 18
+  library files under `Graph/Engines/Dags/Trees/` plus the test fixture `CountingInOrderHooks.cs` —
+  each on its `path` line alone, and every `Graph/Dags`-prefixed entry at HEAD names a file that
+  exists. `ARCHITECTURE.md`'s live references are the §3.2 contract links, §13.3's four
+  `Graph/Dags…` rows and §13.7's paths; `ARCHITECTURE-HISTORY.md` is unchanged by the landing and
+  keeps its three old-path mentions, as does `.claude/workflows/leetcode-coverage.js` (`:133`); the
+  generator's two files name the tree types by `Graph.Dags` (`NotationTypes.cs:27,44`) and no `.cs`
+  file carries `Engines`. The one correction: the first done-when said a search for `Engines.Dags`
+  finds only those two files, but that dotted string is a namespace and occurs nowhere; the two
+  files carry the path `Graph/Engines/Dags`, so the done-when now says the path survives only there,
+  outside this ledger's own quotation. No status, requirement, must-not, code, test, benchmark or
+  pending-list change. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` by w5, `measure-phase-3` by w4, `records-p2.2-w1-audit` by w2 and
+  `records-p2.3-audit` by w3) or waits (P2.7-W2a to W2d on the measurement's remaining sub-passes,
+  P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4 on the phase-2 audit). It claims
+  `records-p2.1-audit`. Checked: the two old paths' absence, the new path's contents, `6896090ad`'s
+  rename and suppression diffs, `suppressions.json` at HEAD, `ARCHITECTURE.md` §3.2/§13.3/§13.7,
+  the two surviving files, both generator files, and a repo search for `Engines`. Docs-only, so the
+  ledger is the only changed file and no build, test or lint scope applies beyond the lander's gate.
+  (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
