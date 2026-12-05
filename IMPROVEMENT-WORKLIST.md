@@ -8568,6 +8568,35 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     warnings and 0 errors, `DSAExperimentation.Tests` passed 5,417 of 5,417 and
     `DSAExperimentation.Learning.Tests` passed 220 of 220.
 
+- **P2.81 The three specialization pages' twelve authored sections — DONE (2026-12-05; the owner's
+  architectural-stabilization round; authored prose only).**
+  - Why: ARCHITECTURE §21.4 says a concept page puts its twelve authored sections first, and three
+    concept pages rendered all twelve as "not written yet" - `LowerBoundSearch` and `AnswerSearch`
+    from the boundary slice, and `PrefixDifference` from P2.55. Their documents carried only the
+    intro and the specialization heading, which pairs the record but leaves the concept itself
+    unstated; the index's newest pages (P2.55 onwards) all wrote the twelve, so the three oldest
+    specializations were the gap.
+  - Change:
+    - Each of the three documents gains all twelve sections, written as a specialization's own
+      teaching: definition, mathematical foundations (sortedness and the boundary predicate; the
+      monotone rule and its "one past the top" answer; the group's inverse and the prefix split),
+      computational model, preconditions (the unchecked monotonicity/sortedness/invertibility laws
+      and the representable range), invariants, derivation, general implementation naming the
+      library walk, specialization axes, failure conditions, deviations, complexity and interview
+      derivation. The existing intros and specialization headings are untouched, so the record
+      pairing is unchanged.
+  - Territory: `DSAExperimentation.Learning/Concepts/` (the three documents); the regenerated
+    `Learning/Generated/Concepts/` pages; this item.
+  - Done when: every concept page renders all twelve sections with no "not written yet", and the
+    learning tests pass with the regenerated pages fresh; no code changes.
+  - Must not: change a concept, variation, record or relationship, move a specialization heading,
+    or claim a law the linked engine does not state.
+  - Proof: the three documents gain 103 to 105 lines each and their pages lose all twelve "not
+    written yet" placeholders; every other concept page already rendered the twelve; the
+    specialization headings the record pairing checks read are unchanged;
+    `DSAExperimentation.Learning.Tests` passed 220 of 220 and `DSA.slnx` built with 0 warnings and 0
+    errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
