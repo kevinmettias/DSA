@@ -10743,6 +10743,28 @@ Reconciliation:
   - Proof: the map lists 11 refinements, 1 composition, 1 requirement and 2 alternatives; the suite
     passes 233 of 233; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.113 The problem index names what its problems take — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the bidirectional index reads problem-to-concept from a problem's own page, but the problem
+    index - the page a reader browsing problems actually lands on - listed only titles and slugs; a
+    reader had to open each page to learn which structures that problem takes. The review asks the
+    problem side to discover concepts, not only the reverse.
+  - Change:
+    - Each index entry now names the concepts and variations the problem's strategies take, each
+      concept linked, read from the same curated reductions the problem page uses. A test pins every
+      concept and variation named on the index.
+  - Territory: `DSAExperimentation.Learning/Pages/ProblemPages.cs`;
+    `DSAExperimentation.Learning.Tests/ProblemPagesTests.cs`; the regenerated
+    `Generated/Problems/README.md`; this item.
+  - Done when: the learning suite passes with the new test, the freshness check holds on the
+    regenerated index, link integrity resolves the concept links, and the gate reports no finding on
+    the changed files.
+  - Must not: list a concept by hand, change the entry's page link or slug, or add a concept a
+    curated reduction does not name.
+  - Proof: the Diameter entry reads "takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) /
+    Diameter measure; [Tree fold](../Concepts/TreeFold.md) / Diameter measure"; the suite passes 234
+    of 234; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

@@ -150,11 +150,33 @@ internal static class ProblemPages
             var slug = ConceptApplications.SlugOf(problem);
 
             text.Append("- [").Append(LeetCodeCatalog.Question(slug).Title).Append("](")
-                .Append(Path.GetFileName(RelativePathOf(problem))).Append(") (`").Append(slug).Append("`)")
-                .Append(LearningConstants.LineFeed);
+                .Append(Path.GetFileName(RelativePathOf(problem))).Append(") (`").Append(slug).Append("`)");
+            AppendConceptsTaken(text, problem);
+            text.Append(LearningConstants.LineFeed);
         }
 
         return text.ToString();
+    }
+
+    // The problem index's direction, stated on the index itself: the concepts and variations the
+    // problem's strategies take, each linked, so it answers "which structures does this problem use"
+    // without opening the problem's page.
+    private static void AppendConceptsTaken(StringBuilder text, Type problem)
+    {
+        var concepts = ProblemReductions.Of(problem)
+            .SelectMany(reduction => reduction.Concepts)
+            .Distinct()
+            .OrderBy(concept => concept.Title, StringComparer.Ordinal)
+            .ThenBy(concept => concept.Variation, StringComparer.Ordinal)
+            .ToList();
+
+        if (concepts.Count == 0)
+        {
+            return;
+        }
+
+        text.Append(" · takes ").AppendJoin("; ", concepts.Select(concept =>
+            $"[{concept.Title}]({LinkFromProblems(concept.Type)}) / {concept.Variation}"));
     }
 
 

@@ -88,6 +88,25 @@ public sealed partial class ProblemPagesTests
         }
     }
 
+    [Fact]
+    public void TheProblemReadme_NamesTheConceptsEachProblemTakes()
+    {
+        var content = Pages.Value.Single(page => page.RelativePath == ProblemPages.ReadmePath).Content;
+
+        foreach (var problem in SliceProblems.All)
+        {
+            var concepts = ProblemReductions.Of(problem).SelectMany(reduction => reduction.Concepts).Distinct();
+
+            foreach (var concept in concepts)
+            {
+                Assert.Contains(
+                    $"[{concept.Title}](../Concepts/{concept.Type.Name}.md) / {concept.Variation}",
+                    content,
+                    StringComparison.Ordinal);
+            }
+        }
+    }
+
     private static string Committed(string relativePath)
     {
         var path = Path.Combine(TestRepository.Root(), relativePath);
