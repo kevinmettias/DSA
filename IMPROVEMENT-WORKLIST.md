@@ -6599,6 +6599,7 @@ recommendation. The loop works on other items meanwhile.
   `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` (each a recorded two-pass sub-pass); M1b
   and M2b have none. By the item's own per-sub-pass
   figures those runs come to about 206 m — eight retarget sub-pass runs at about 13 m 36 s,
+  figures those runs come to about 207 m — eight retarget sub-pass runs at about 13 m 36 s,
   M1a-6's second run counted, and five added-arm sub-passes, M2a-4's two passes at about 19 m and
   M2a-5's two at about 24 m — so
   M1a's own total is already past one hour if the rule counts a part, as option (b) asks. The
@@ -10051,6 +10052,25 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   added-arm sub-passes is about 206 m), and `git diff` showing only this ledger. Docs-only, so the
   ledger is the only changed file and no build, test or lint scope applies beyond the lander's
   gate. (w2)
+
+- 2026-12-04 — The owner-queue measurement-time entry's "what has run so far" tally is brought up to
+  date for M1a-7: it reads seven of M1a's nine sub-passes, not six, and about 207 m, not 193 m, after
+  M1a-7 `ConnectedComponentsOrderBenchmarks` was recorded at `92420b3b` as a two-A/B-pass-plus-A/A
+  sub-pass of the phase base. Why: the entry is the owner's evidence for the one-hour versus
+  three-hours question and the loop's running bookkeeping, so leaving M1a-7 out understated what has
+  been measured by one sub-pass and read as if M1a-7 were still unmeasured; M1a-7 landed after
+  `593d9ee8`'s correction, whose entry says the then-six-of-nine count stood. Nothing else changes:
+  the five-of-nine M2a count, the other M1a sub-passes, the options and the recommendation stand, and
+  no item, class, verdict or pending entry moves. This is the pass's unit because every implementable
+  item is claimed or waits: `measure-phase-2` by w5, `p2.8c` by w1, `p2.9` by w3 and `P3.3-W1b` by
+  opus are claimed; P2.7-W2a to W2d wait on the measurement's unrecorded parts and, for W2c, on P2.9;
+  P2.8b waits on the owner queue; P3.3-W2 and P3.4 wait on P3.3-W1b; and phase 3's audit and phase 4
+  wait on the phase-2 audit. It claims `records-measurement-tally-m1a-7`. Checked: M1a-7's record in
+  P2.7-M (its two A/B passes and one A/A, its logs under `F:/build/loop/scratch/w5/M1a-7/`), `git
+  log --oneline -1` showing it landed at `92420b3b` after `593d9ee8`, the seven recorded M1a
+  sub-passes (M1a-3 and M1a-4 share one record, M1a-6 has two), and `git diff` showing only this
+  ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope applies
+  beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
