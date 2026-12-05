@@ -156,5 +156,5 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Proposed applications
 
-- **[Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/)** (`implement-trie-prefix-tree`) — not implemented; would apply Prefix key index
+- none
 

@@ -149,5 +149,5 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Proposed applications
 
-- **[Number of Islands](https://leetcode.com/problems/number-of-islands/)** (`number-of-islands`) — not implemented; would apply Connected components
+- none
 

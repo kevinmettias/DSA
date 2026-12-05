@@ -19,6 +19,62 @@ public sealed partial class GeneratedIndexTests
 
     // One computation of the whole index per test process: the catalog's verification runs every
     // strategy over every case, and the reach walks every strategy's IL.
+    // Potential applicability must be real: a proposed question's solution must not already reach a
+    // library type that realizes the concept, or the proposal presents existing work as missing.
+    [Fact]
+    public void EveryProposedApplication_NamesAConceptTheQuestionsSolutionDoesNotReach()
+    {
+        var findings = new List<string>();
+
+        foreach (var relationship in CuratedRelationships.All
+            .Where(relationship => relationship.Evidence == EvidenceClass.Proposed))
+        {
+            var implementations = ImplementationIdentitiesOf(relationship.To.Type);
+            var reached = Generated.Value
+                .Where(row => row.Kind == RelationshipKind.Uses
+                    && row.From.StartsWith($"{relationship.From.Type.FullName}.", StringComparison.Ordinal))
+                .Select(row => row.To)
+                .Where(implementations.Contains)
+                .Distinct(StringComparer.Ordinal)
+                .ToList();
+
+            if (reached.Count > 0)
+            {
+                findings.Add(
+                    $"{relationship.From.Identity} is proposed for {relationship.To.Identity}, but its solution reaches {string.Join(", ", reached)}.");
+            }
+        }
+
+        Assert.True(findings.Count == 0, string.Join(Environment.NewLine, findings));
+    }
+
+    // The library types that realize a concept: the curation's Implements rows, and the implementations
+    // each specialization record names on the concept's side.
+    private static HashSet<string> ImplementationIdentitiesOf(Type conceptType)
+    {
+        var identities = CuratedRelationships.All
+            .Where(relationship => relationship.Kind == RelationshipKind.Implements
+                && relationship.To.Type == conceptType)
+            .Select(relationship => relationship.From.Identity)
+            .ToHashSet(StringComparer.Ordinal);
+
+        foreach (var record in ConceptSet.TypesIn(typeof(Concept).Assembly)
+            .SelectMany(ConceptSet.SpecializationRecordsOf))
+        {
+            if (record.From.Type == conceptType)
+            {
+                identities.UnionWith(record.FromImplementations.Select(end => end.Identity));
+            }
+
+            if (record.To.Type == conceptType)
+            {
+                identities.UnionWith(record.ToImplementations.Select(end => end.Identity));
+            }
+        }
+
+        return identities;
+    }
+
     private static readonly Lazy<IReadOnlyList<IndexRow>> Generated = new(GeneratedIndex.Rows);
 
     private static readonly Lazy<IReadOnlyDictionary<string, Type>> KnownTypes = new(CollectKnownTypes);

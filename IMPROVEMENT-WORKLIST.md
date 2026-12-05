@@ -11196,6 +11196,32 @@ Reconciliation:
     proposed section names them; the suite passes 250 of 250; the gate reports 0 findings; `DSA.slnx`
     builds with 0 warnings and 0 errors.
 
+- **P2.131 Withdraw the proposed applications the code already implements — DONE (corrective;
+  2026-12-05; the owner's architectural-stabilization round; no timed code changes).**
+  - Why: P2.127, P2.129 and P2.130 curated proposals for questions whose solutions already call the
+    concept's library types - Climbing Stairs, Coin Change and the DP questions use
+    Algorithms.DynamicProgramming; the shortest-path questions use Algorithms.ShortestPaths; Implement
+    Trie uses the trie types; the combination questions use Algorithms.Backtracking; Number of
+    Islands reaches connected components - so "not implemented; would apply" presented existing work
+    as missing. The review's proposed relation means a concept the solution does not use, as Number
+    of Islands does not use a maintained partition.
+  - Change:
+    - Ten proposals are withdrawn; two remain: Number of Islands to equivalence partition (solved by
+      connected components) and Find Minimum Time to Finish All Jobs to bounded optimization (solved
+      by binary search over the makespan and a feasibility search). A new test joins every proposed
+      row to the derived index's Uses rows and fails when the question's strategies reach a library
+      type that realizes the proposed concept, so this mistake cannot recur.
+  - Territory: `DSAExperimentation.Learning/Relationships/ProposedApplications.cs`;
+    `DSAExperimentation.Learning.Tests/GeneratedIndexTests.cs`; the five regenerated concept pages
+    and `Generated/Problems/README.md`; this item.
+  - Done when: the learning suite passes with the new invariant, the pages are fresh, and the gate
+    reports no finding on the changed files.
+  - Must not: re-add a proposal without checking the solution tier's IL reach, or weaken the
+    invariant for a convenient pair.
+  - Proof: the problem index's proposed section names only the jobs and islands questions; the
+    IL-reach invariant passes over both; the suite passes 251 of 251; the gate reports 0 findings;
+    `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
