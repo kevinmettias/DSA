@@ -3635,14 +3635,14 @@ fixed workload.
       - `GridShortestPath.Distance(Grid grid, GridCell start, GridCell target)` — the grid's
         value-vertex specialization over `new GridSuccessors(grid)` and `new GridVertices(grid)`,
         forwarding to the universe `To` beside the reference-node `Distance<TNodes>`. A start the
-        universe does not rank — a wall or an off-board cell — is answered as the reference path
-        answers it, 0 when the two cells are equal and null otherwise, since the guard cannot be
-        entered at rank -1.
-    - The tests share the consumers' cases. `GridShortestPathTests` gains a partial part asserting
-      the same three answers over `GridCell` on the same two boards, and `BreadthFirstDistancesTests`
-      gains cases over a grid's value vertices for `From` and `To`. It holds no grid case today, so
-      the test set this item first named there did not exist; the existing methods of both classes
-      stay unchanged.
+        universe does not rank — a wall or an off-board cell — is answered without entering the
+        guard, which cannot be entered at rank -1: 0 when it is also the target, null otherwise. An
+        open start is searched exactly as the reference path searches it.
+    - The tests share the consumers' cases. `GridShortestPathTests` gains a part asserting the same
+      three answers over `GridCell` on the same two boards, and `BreadthFirstDistancesTests` gains
+      cases over a grid's value vertices for `From`, `To` and `FromAll`. It held no grid case before
+      the arm, so the test set this item first named there did not exist; the existing methods of
+      both classes stay unchanged.
     - `GridShortestPathBenchmarks` under `StrategySwaps` times the reference-node `Distance<TNodes>`
       and the value-vertex `Distance(Grid, GridCell, GridCell)` on the same boards, each built
       outside the timed region, and is named in "Measurement pending (phase 2)" by this pass, which
@@ -11094,6 +11094,44 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   mutation and its byte-identical restore; the 91-test run; and `git diff` showing only this ledger.
   Docs-only, so the ledger is the only changed file and no build, test or lint scope applies beyond
   the lander's gate. (w2)
+- 2026-12-04 — P2.7-W1g's record holds when re-read against HEAD, with its test coverage and its
+  wall-start sentence corrected. At HEAD `BreadthFirstDistances` holds the three universe-keyed
+  overloads beside the reference-node forms — `From` (:52), `To` (:98) and `FromAll` (:137), each one
+  body through `Reduce.Graph`/`Reduce.GraphFromAll`'s `IDenseVertices` overloads, so the walk's guard
+  is `DenseVisitGuard`'s `bool[]` keyed by the vertex's own rank — and
+  `GridShortestPath.Distance(Grid, GridCell, GridCell)` (:36) builds `new GridVertices(grid)`, answers
+  a start `IndexOf` does not rank as 0 when it is also the target and null otherwise, and forwards an
+  open start to the universe `To` over `new GridSuccessors(grid)`. `GridShortestPathTests` holds the
+  three value-vertex answers on the same two boards plus a walled-start case, and
+  `BreadthFirstDistancesTests` holds the three grid agreement cases (`From` :107, `To` :122,
+  `FromAll` :136); the filtered run passes 20/20. `GridShortestPathBenchmarks` under `StrategySwaps`
+  times the reference-node `Distance<TNodes>` as the baseline and the value-vertex
+  `Distance(Grid, GridCell, GridCell)` on a board built in `GlobalSetup` (:26-42), and the phase-2
+  measurement-pending list names the class. The catalog still holds 1,105 solution files carrying
+  `[LeetCodeQuestion`. The corrections: (1) the record said a start the universe does not rank "is
+  answered as the reference path answers it"; the reference node form enters a wall node
+  unconditionally and `GridChildren` lists that node's open neighbours, so it can answer a distance
+  from a wall, while the value form refuses before the walk. The sentence now says an unranked start
+  is answered without entering the guard (0 if it is also the target, null otherwise) and an open
+  start is searched exactly as the node form searches it. (2) The tests bullet named only `From` and
+  `To`; HEAD also holds `FromAll_GridUniverse_AgreesWithTheReferenceNodeWalk`. (3) "It holds no grid
+  case today" was true when the item was specified and is false at HEAD, so it now reads "held no
+  grid case before the arm", and "a partial part" is "a part": the class was already partial and the
+  cases were added to the same file. The proof was rerun as stated: making `CellChildren` treat the
+  centre wall as open failed exactly the value-vertex wall test and the three grid agreement cases
+  (4 of 20, the reference-only cases still passing, through `DenseVisitGuard`'s rank -1); ranking
+  the board's last cell 0 in `Grid.BuildRanks` made two cells one rank and failed the three grid
+  agreement cases (3 of 20), the guard skipping the twice-ranked cell — the wall test's route does
+  not use that cell, so it stayed green, and the item's proof asks the grid agreement test to fail.
+  Both files were restored, `git diff` is empty with each path's blob unchanged, and the 20 tests
+  pass again. No status, done-when, must-not, code, test, benchmark or pending-list change. This is
+  the pass's unit because every implementable item is claimed (`measure-phase-2` by w5,
+  `measure-phase-3` by w4, `records-p2.2-w1-audit` by w2 and `records-p2.5-w3-audit` by w3) or waits
+  (P2.7-W2a to W2d on the measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on
+  P3.4, and phase 4 on the phase-2 audit). It claims `records-p2.7-w1g-audit`. Checked: the files
+  above at HEAD, `77730dd75`'s message and file list, the filtered 20-test run before and after both
+  mutations, and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
+  file and no build, test or lint scope applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
