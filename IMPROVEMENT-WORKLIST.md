@@ -823,6 +823,34 @@ Rules for every item:
         identical-code spread was 0-1%. The other exact forms measured were worse: a `long` total
         read +57-64%, a sum of the sizes' remainders +88%, and a reduce-before-overflow hybrid
         +126-166%, so the residue is the cheapest exact accumulator.
+      **Re-read 2026-12-04 (records pass, redone):** the record holds at HEAD, with one stale claim in
+      the test's comment corrected. `CountHappy` is unchanged since `af02e730` (P0.1-W6b's `3214e8119`
+      only moved the question's `Reach` onto the strategies): it tracks
+      `residue = (residue + size) % batchSize`, so the residue stays below the batch size and
+      `residue + size` is at most 1,000,000,008 under LC 1815's `1 <= batchSize <= 9` and
+      `groups[i] <= 10^9`, and the count is exact for every permitted input. The memoized recurrence
+      still holds each size's remainder in an `int[batchSize]`, and its values and result are
+      happy-group counts of at most `groups.length <= 30`. The catalog has 120 cases at HEAD (2
+      examples and 118 dataset rows), and the ten-group row of 10^9s is the 55th dataset row (0-based
+      index 54), which the catalog's 0-based-over-examples-then-dataset numbering calls case 56, so
+      the regression test's reference holds; its four rows run through both strategies, and the class
+      passes 8 of 8 (the question's filter, with the reach tests, 10 of 10). The correction: the test
+      called ten groups "at the statement's largest length and size", where the statement's largest
+      length is 30; ten is the row's count and 10^9 its largest size, so the comment now says
+      "ten groups at the statement's largest size". The proof reran at HEAD: replacing the modulo
+      residue with an `int` running total answered 3 on the ten-group row (expected 10), failing
+      exactly that row and passing the other seven, and restoring the file byte-identically
+      (`git status` clean) returned all 10 of the filter's tests to green. The measurement is the
+      landing commit's own report (the serial residue about 40%, a `long` total +57-64%, a remainder
+      sum +88%, a hybrid +126-166%, A/A 0-1%); the benchmark class is unchanged since `af02e730` and
+      times the 6- and 9-group arms the record names, and no log under this pass's scratch names the
+      class. No status, done-when, must-not, strategy, benchmark or pending-list entry changes.
+      **Redone after the first attempt failed its landing gate:** that attempt also rewrote the
+      whole generated relationship index from an older base (13,417 rows), which replaced the newer
+      index the landing tip carried (13,452 rows); `GeneratedIndex_MatchesTheCode` is the one
+      Learning.Tests test such a replacement can break, and at this HEAD the committed index already
+      matches the code (`GeneratedIndexTests` passes 9 of 9). The redo therefore changes only the
+      test comment and this ledger and does not touch the index.
     - **P0.1-W5, restricted implementation domains — DONE** (`160cd8cc`). Rectangle Overlap's unit-grid scan overflows on valid coordinates up to 10^9. Count
       K-Reducible Numbers' brute force throws on 19 strings past 63 bits and silently reads 7 as
       negative numbers.
@@ -16791,6 +16819,39 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   before, under and after the mutation, `git status` clean after the restore, and `git diff` showing
   only this ledger. Docs-only, so the ledger is the only changed file and no build or lint scope
   applies beyond the lander's gate.
+- 2026-12-04 — P0.1-W4b's record holds when re-read against HEAD, with one stale claim in its
+  test's comment corrected. Redone after the first attempt's commit failed the landing gate on one
+  Learning.Tests test of 205; the driver's note directs that the same item be redone first, and
+  `records-p0.1-w4b-audit` was this pass's claim. The failing test is
+  `GeneratedIndex_MatchesTheCode`, the one Learning.Tests test such a replacement can break: the
+  first attempt had also regenerated the whole relationship index from its older base (13,417 rows)
+  and so replaced the newer index the landing tip carried (13,452 rows). At this HEAD the committed
+  index already matches the code (`GeneratedIndexTests` passes 9 of 9), so this redo changes only
+  the test comment and this ledger and does not rewrite the index; a full-file regeneration from an
+  older base is not a safe way to refresh it, because it overwrites every row a later commit
+  regenerated. `CountHappy` is
+  byte-identical since `af02e730` (P0.1-W6b's `3214e8119` only moved the question's `Reach` onto the
+  strategies) and tracks the running residue modulo the batch size, so `residue + size` stays at
+  most 1,000,000,008 under LC 1815's `batchSize <= 9` and `groups[i] <= 10^9`; the memoized
+  recurrence keeps an `int[batchSize]` of remainder counts whose values, and whose result, are at
+  most `groups.length <= 30`. The catalog has 120 cases at HEAD (2 examples, 118 dataset rows), and
+  the ten-group row of 10^9s is the 55th dataset row (0-based index 54), catalog case 56 under the
+  0-based-over-examples-then-dataset numbering; the solution test class runs its four rows through
+  both strategies and passes 8 of 8 (the question's filter with the reach tests, 10 of 10). The
+  correction: the test comment called ten groups "at the statement's largest length and size",
+  where the statement's largest length is 30 (`groups.length <= 30`); ten is the row's count and
+  10^9 its largest size, so it now reads "ten groups at the statement's largest size". The proof
+  reran at HEAD: an `int` running total in place of the modulo residue answered 3 on the ten-group
+  row (expected 10), failing that row alone of the eight, and the byte-identical restore (`git
+  status` clean) returned all 10 of the filter's tests to green. The measurement is the landing
+  commit's own report, no later commit changed the benchmark class or the timed loop, and no log
+  under this pass's scratch names the class. Checked: the solution's `CountHappy`, memoized
+  recurrence and class attributes at HEAD, the question's constraints and examples, the dataset's
+  118 rows and the ten-group row's position, the test's four rows and both theories, `git log
+  af02e730..HEAD` over the solution, test and benchmark files and `3214e8119`'s diff,
+  `git merge-base --is-ancestor af02e730 HEAD`, the filtered runs at HEAD (10 of 10, and 9 of 10
+  under the mutation), the Learning.Tests `GeneratedIndexTests` run (9 of 9), the mutation and its
+  clean restore, and `git diff` showing only the test comment and this ledger. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

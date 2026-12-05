@@ -22,8 +22,8 @@ public sealed partial class MaximumNumberOfGroupsGettingFreshDonutsSolutionTests
             // Every group is already a whole batch, so the running residue never
             // leaves zero.
             { 3, [3, 6, 9], 3 },
-            // LC 1815's catalog case 56, at the statement's largest length and size:
-            // ten groups of 10^9 with batchSize 5, so every running total (0, 10^9,
+            // LC 1815's catalog case 56, ten groups at the statement's largest size:
+            // batchSize 5 with every group 10^9, so every running total (0, 10^9,
             // 2 * 10^9, ...) is a multiple of 5 and all ten groups are happy. The
             // total reaches 10^10, past int, which wrapped the old accumulator.
             { 5, [1_000_000_000, 1_000_000_000, 1_000_000_000, 1_000_000_000, 1_000_000_000, 1_000_000_000, 1_000_000_000, 1_000_000_000, 1_000_000_000, 1_000_000_000], 10 },
