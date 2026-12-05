@@ -9,17 +9,21 @@ namespace DSAExperimentation.DataStructures.Graph.Dags.Trees;
 //
 // The node keeps no parent link, so a rotation is expressed as a pure function over the subtree and
 // returns the node that is now its root; a caller holding a parent slot assigns the result there.
-/// <summary>The left and right rotations shared by every balancing search-tree configuration.</summary>
+// It is generic over the binary-link contract, so any node class with left and right links rotates -
+// the plain binary node and a configuration's own node alike - which is the reuse level the review
+// asks for.
+/// <summary>The left and right rotations shared by every balancing binary-tree configuration.</summary>
 public static class BinaryTreeRotations
 {
     /// <summary>
     /// Rotates a subtree left: its right child becomes the subtree's root and the old root becomes that child's left child.
     /// </summary>
-    /// <typeparam name="TValue">The value the nodes hold.</typeparam>
+    /// <typeparam name="TNode">The node class, with left and right links.</typeparam>
     /// <param name="root">The subtree's root, which must have a right child.</param>
     /// <returns>The node that is now the subtree's root.</returns>
     /// <exception cref="ArgumentException"><paramref name="root"/> has no right child to rotate up.</exception>
-    public static BinaryTreeNode<TValue> RotateLeft<TValue>(BinaryTreeNode<TValue> root)
+    public static TNode RotateLeft<TNode>(TNode root)
+        where TNode : class, IBinaryChildLinks<TNode>
     {
         if (root.Right is not { } pivot)
         {
@@ -34,11 +38,12 @@ public static class BinaryTreeRotations
     /// <summary>
     /// Rotates a subtree right: its left child becomes the subtree's root and the old root becomes that child's right child.
     /// </summary>
-    /// <typeparam name="TValue">The value the nodes hold.</typeparam>
+    /// <typeparam name="TNode">The node class, with left and right links.</typeparam>
     /// <param name="root">The subtree's root, which must have a left child.</param>
     /// <returns>The node that is now the subtree's root.</returns>
     /// <exception cref="ArgumentException"><paramref name="root"/> has no left child to rotate up.</exception>
-    public static BinaryTreeNode<TValue> RotateRight<TValue>(BinaryTreeNode<TValue> root)
+    public static TNode RotateRight<TNode>(TNode root)
+        where TNode : class, IBinaryChildLinks<TNode>
     {
         if (root.Left is not { } pivot)
         {

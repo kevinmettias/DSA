@@ -10,7 +10,7 @@ namespace DSAExperimentation.DataStructures.Graph.Dags.Trees;
 // SinglyLinkedListNode already establish.
 /// <summary>A mutable binary tree node holding a value and an optional left and right child.</summary>
 /// <param name="value">The node's initial value.</param>
-public sealed class BinaryTreeNode<TValue>(TValue value)
+public sealed class BinaryTreeNode<TValue>(TValue value) : IBinaryChildLinks<BinaryTreeNode<TValue>>
 {
     /// <summary>The value this node holds.</summary>
     public TValue Value { get; set; } = value;

@@ -7409,6 +7409,29 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     0 warnings, `DSAExperimentation.Tests` passed 5,300 of 5,300 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.41 Generalize the rotations over the binary-link contract — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: P2.15 added rotations over `BinaryTreeNode` alone. The review's search-tree discussion wants
+    the shared rotation primitive a configuration's own node class can reuse - an AVL node with a
+    height, a treap node with a priority - which a hardwired node type cannot give.
+  - Change:
+    - `IBinaryChildLinks<TNode>` states the two positional links a rotation reads and rewires.
+    - `BinaryTreeRotations.RotateLeft`/`RotateRight` are generic over it; `BinaryTreeNode` implements
+      the contract, and a probe node class proves a configuration's own node rotates.
+  - Territory: `DataStructures/Graph/Dags/Trees/`;
+    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's tree row; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the existing rotation
+    laws and the new node class, and `DSAExperimentation.Learning.Tests` passes against the
+    regenerated index; no node class or tree changes otherwise; no LeetCode, benchmark or solution
+    file change.
+  - Must not: add a parent link, change `BinaryTreeNode`'s members, weaken either rotation's
+    in-order law, or state a balancing policy this item does not build.
+  - Proof: both rotations move the named child to the root and keep the in-order sequence on a probe
+    node; a missing child throws; the existing binary-node laws pass unchanged;
+    `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,303 of 5,303 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

@@ -2746,6 +2746,8 @@ DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeFormTreeSuccessors`
 DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeFormTreeSuccessors`1	implements	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.ITreeSuccessors`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeFormVertices`1	implements	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IDenseVertices`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeFormVertices`1	implements	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IVertices`1	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeNode`1	implements	DSAExperimentation.DataStructures.Graph.Dags.Trees.IBinaryChildLinks`1	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeRotations	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.IBinaryChildLinks`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeSlotsSource`1	implements	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IChildSlotsSource`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeSlots`1	implements	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IChildSlots`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeSlots`1	implements	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IMutableChildSlots`1	Declared	declaration: implemented interface
