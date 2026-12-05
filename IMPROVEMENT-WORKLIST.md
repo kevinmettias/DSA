@@ -7678,7 +7678,8 @@ the deferred list rather than another run.
   - Territory: `DataStructures/LabeledTransitions/`,
     `DataStructures/Graph/Dags/Trees/Tries/`, `DataStructures/AhoCorasick/`;
     `DSAExperimentation.Tests/DataStructures/LabeledTransitions/`; the generated
-    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13.8's trie area; this item.
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13.3's `DataStructures/` layout table;
+    this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the walker over both
     node layouts, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no
     trie or automaton behaviour changes; no LeetCode, benchmark or solution file change.
@@ -7688,6 +7689,28 @@ the deferred list rather than another run.
     the automaton's trie transition and refuses a missing one; `DSAExperimentation` built with 0
     warnings, `DSAExperimentation.Tests` passed 5,257 of 5,257 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its ARCHITECTURE pointer
+    corrected to §13.3 and its passing counts marked as the landing's. The landing `603488081` is an
+    ancestor of HEAD and seven files, none a LeetCode, benchmark, solution or timed file; `git diff
+    603488081 HEAD` over the contract, both witnesses and the test is empty, and P2.48's later
+    addition in the same folder (the store contract, its two witnesses and their test) adds the
+    construction half beside the lookup without changing either `TargetFrom`. At HEAD
+    `ILabeledTransitionLookup<TState,TLabel>` states `TargetFrom` and nothing else over
+    `TState : class` (`ILabeledTransitionLookup.cs:15-23`), promising no tree, ordering, fail link or
+    deeper determinism; `TrieTransitionLookup<TStore,TValue>` implements it over the node's
+    `ILetteredTrieChildStore` and reads `state.Children.ChildFor(label)`
+    (`TrieTransitionLookup.cs:12-20`), while the internal `AhoCorasickTransitionLookup` reads the
+    automaton's `HashMap` (`AhoCorasickTransitionLookup.cs:10-17`); the one generic `Reaches` walker
+    binds `TLookup : struct, ILabeledTransitionLookup<TState, char>` and steps both
+    (`LabeledTransitionLookupTests.cs:37-54`). The generated index carries both `implements` rows and
+    the `requires ILetteredTrieChildStore` constraint, and §13.3's `LabeledTransitions/` row names
+    both witnesses, with P2.48's store leaf sharing the row. The proof reran: making the trie's
+    `TargetFrom` return null failed exactly `Walk_OverATrie_StepsTheLettersPresent` (1 failed, 1
+    passed) while the automaton's fact stayed green, and the byte-identical restore passed 2 of 2
+    with `git status` empty; at HEAD `DSAExperimentation.Tests` passes 5,433 of 5,433 and
+    `DSAExperimentation.Learning.Tests` passes 224 of 224 with a 0-warning Release build, so the
+    record's 5,257 and 205 are the landing's counts. No status, done-when, must-not, code, test, row
+    or pending-list entry changes.
 
 - **P2.32 The permutation-equivalence relation — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -18355,6 +18378,29 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   and its byte-identical restore, and `git diff` showing only this ledger. The commit is docs-only -
   the ledger is its only file - so no changed-file lint scope applies; the builds and runs above are
   the audit's proof. (w4)
+- 2026-12-05 — P2.31's record holds when re-read against HEAD, with its ARCHITECTURE pointer
+  corrected to §13.3 and its passing counts marked as the landing's. `603488081` is an ancestor of
+  HEAD and seven files, none a LeetCode, benchmark, solution or timed file; `git diff 603488081
+  HEAD` over the contract, both witnesses and the test is empty, and P2.48's later four files in the
+  same folder add the store half without touching either lookup. The contract is one member over
+  `TState : class`, the trie reads its node's `ChildFor` through `ILetteredTrieChildStore`, the
+  internal automaton witness reads its `HashMap`, and the one `Reaches` walker binds
+  `struct, ILabeledTransitionLookup<TState, char>` and steps both; the index carries both
+  `implements` rows and the constraint, and §13.3's row names them. The proof reran: a trie
+  `TargetFrom` returning null failed exactly the trie walk fact (1 failed, 1 passed), the automaton's
+  fact staying green, and a byte-identical restore (`git status` empty) passed 2 of 2; the focused
+  2-of-2, full 5,433-of-5,433 and Learning 224-of-224 runs pass with a 0-warning Release build, so
+  the record's 5,257 and 205 are the landing's. This is the pass's unit because every implementable
+  item is claimed (`records-p2.2-audit` by w1, `records-p2.28-audit` by w5, `records-p2.29-audit` by
+  w4, `records-p2.30-audit` by w2, and `measure-phase-2` and `records-p1.5-w2-audit` by claim
+  directories with no owner file) or deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d,
+  P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4's items), and P2.31 is a phase-2 library
+  item no records claim had covered. It claims `records-p2.31-audit`. Checked:
+  `git merge-base --is-ancestor 603488081 HEAD`, the landing's stat and diff, the diff since it over
+  the four files and both folders, the contract, both witnesses and the test at HEAD, the generated
+  index's rows, §13.3's row, the focused 2-of-2, full 5,433-of-5,433 and Learning 224-of-224 runs,
+  the mutation and its byte-identical restore, and `git diff` showing only this ledger. Docs-only, so
+  the ledger is the only changed file and no build or lint scope applies beyond the lander's gate. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
