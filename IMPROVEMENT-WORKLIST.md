@@ -7655,6 +7655,32 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,335 of 5,335 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
 
+- **P2.50 The left-leaning red-black configuration — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's search-tree table lists the red-black configuration as a node color, the last
+    of the balancing strategies it names. The left-leaning form keeps insertion to the shared
+    rotations plus color flips, so the family gains its third balancing rule without a new rotation
+    implementation.
+  - Change:
+    - `LeftLeaningRedBlackTree<TValue>` inserts by the BST order and restores the left-leaning
+      invariant on the way up - lean a right red link left, rotate a left-left red pair, split a node
+      with two red children - through `BinaryTreeRotations` and color flips; the root is recolored
+      black after each insert.
+    - It is insert-only and says so; `Height` exposes the guarantee the invariant gives, checked on
+      sorted and reverse-sorted input.
+  - Territory: `DataStructures/Graph/Dags/Trees/`;
+    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's tree row; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the membership laws
+    and the height bound, and `DSAExperimentation.Learning.Tests` passes against the regenerated
+    index; no other type changes; no LeetCode, benchmark or solution file change.
+  - Must not: change `AvlTree`, `Treap`, the rotations or `BinarySearchTree`, claim deletion, or add
+    a balancing state the invariant does not keep.
+  - Proof: 1,000 sorted inserts stay within 2 ceil(log2(n + 1)) with every value present; 500 random
+    inserts agree with a reference set; 500 reverse-sorted inserts keep the bound; a duplicate insert
+    is ignored; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,339
+    of 5,339 and `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

@@ -2764,6 +2764,7 @@ DSAExperimentation.DataStructures.Graph.Dags.Trees.ITreeTopology`2	implements	DS
 DSAExperimentation.DataStructures.Graph.Dags.Trees.ITreeTopology`2	requires	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildren`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Dags.Trees.InOrderTraversal	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.IInOrderHooks`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Dags.Trees.IntervalSearchTree`1+IntervalNode	implements	DSAExperimentation.DataStructures.Graph.Dags.Trees.IBinaryChildLinks`1	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graph.Dags.Trees.LeftLeaningRedBlackTree`1+RedBlackNode	implements	DSAExperimentation.DataStructures.Graph.Dags.Trees.IBinaryChildLinks`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Dags.Trees.OrderStatisticTreap`1+TreapNode	implements	DSAExperimentation.DataStructures.Graph.Dags.Trees.IBinaryChildLinks`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Dags.Trees.RootedTreeTopology	implements	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IGraphTopology`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Dags.Trees.RootedTreeTopology	implements	DSAExperimentation.DataStructures.Graph.Dags.IDagTopology`2	Declared	declaration: implemented interface
