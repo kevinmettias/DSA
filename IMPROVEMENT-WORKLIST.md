@@ -7781,6 +7781,38 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,358 of 5,358 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.55 The incremental-aggregation family's first curation — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the directive keeps the concept index's library-focused work eligible (ARCHITECTURE §21.4,
+    §21.7), and the index was proved on two slices with curation growing family by family. The
+    review's incremental-aggregation family - prefix sums, Fenwick trees and segment trees - was the
+    library family with no concepts, though its `ConceptFamily` member existed; the range-query
+    contracts of this round (P2.36, P2.45, P2.47) give it a first vertical slice.
+  - Change:
+    - `RangeAggregation` states interval aggregation over a monoid by stored partials, with the
+      variations HierarchicalHalving (segment tree), LowBitBlocks (Fenwick) and OverlappingPowerBlocks
+      (sparse table); `PrefixDifference` is its group specialization, `PrefixSums` a range as two
+      totals. The family's first specialization record names each side's implementations (open
+      generic definitions, so the identities match the index's arity form) and the benchmark evidence;
+      a curated refinement states the concepts' relation. One family definition and its prose, with a
+      study order from the general concept to the specialization.
+  - Territory: `DSAExperimentation.Learning/Concepts/`, `Families/`, `Relationships/`; the regenerated
+    `Learning/Generated/` pages, study views and README; this item.
+  - Done when: `DSAExperimentation.Learning.Tests` passes with the family's rules - one definition
+    naming exactly its concepts once, both documents present, the specialization heading paired with
+    its record - and the generated pages are fresh; the library, its tests and the LeetCode tiers are
+    unchanged.
+  - Must not: change a library type or a LeetCode tier, keep a registry list by hand, or assert
+    anything the generated index cannot verify.
+  - Proof: the family, document and specialization pairing checks pass over the new definition;
+    `relationships.tsv` is byte-identical when regenerated (the curated refinement is a concept-to-
+    concept row and the derived index carries curated concept rows nowhere), so the derived index did
+    not move; the concept page renders the specialization with the implementations and the benchmark
+    evidence; the generated README names the two concepts under the family and the study views add the
+    family's path beside the existing three; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests` passed
+    205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

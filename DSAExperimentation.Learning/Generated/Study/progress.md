@@ -21,7 +21,7 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
-### IncrementalAggregation
+### Incremental aggregation
 
 - attempts: 0
 - no attempts recorded
@@ -89,6 +89,16 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - no attempts recorded
 
 ### Monotone boundary search
+
+- attempts: 0
+- no attempts recorded
+
+### Prefix difference
+
+- attempts: 0
+- no attempts recorded
+
+### Range aggregation
 
 - attempts: 0
 - no attempts recorded
