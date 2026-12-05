@@ -10193,6 +10193,32 @@ Reconciliation:
     `DSAExperimentation.Tests` passed 5,450 of 5,450 and `DSAExperimentation.Learning.Tests` passed
     224 of 224.
 
+- **P2.99 The blind key reaches the generated problem page, the blind list does not — DONE
+  (2026-12-05; the owner's architectural-stabilization round; no timed code changes).**
+  - Why: P2.94 gave the guided study path a link to each problem's generated page, but the key pages
+    - the guided half of blind practice, where the labels are shown after an attempt - still ended
+    at the external LeetCode URL and its concept names. The blind list beside a key must not link
+    the page (it would put every label one click away), so the two halves need different links from
+    one entry model.
+  - Change:
+    - `BlindList.RenderKey` appends `· [study page](../Problems/<slug>.md)` to each entry, from the
+      same `ProblemPages.LinkFromConcepts` the other guided views use; `Render` is untouched, so the
+      blind lists carry exactly the catalog's title and URL. The test that compares a blind list to
+      its key entry-for-entry takes the first link per line (its title group is now non-greedy), so
+      the comparison still holds; a new fact asserts the key links the problem page while the blind
+      line does not.
+  - Territory: `DSAExperimentation.Learning/Pages/BlindList.cs`;
+    `DSAExperimentation.Learning.Tests/BlindListTests.cs`; the three regenerated key pages that
+    carry problems (all-families, boundary maintenance, recursive decomposition); this item.
+  - Done when: the learning suite passes with the entry-for-entry comparison and the new fact, and
+    the link-integrity test resolves the key's new links; only the key pages regenerate.
+  - Must not: add the link to a blind list, change a blind line's exact title-and-URL form, or
+    change the order.
+  - Proof: the key entry for Maximum Depth of Binary Tree ends with its problem-page link while the
+    blind line carries none; the blind and key lists still compare entry for entry; the ordering
+    hash is untouched; the suite passes 225 of 225; the changed-file gate is clean on both files;
+    `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

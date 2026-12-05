@@ -115,6 +115,9 @@ internal sealed record BlindList(IReadOnlyList<BlindEntry> Entries)
                 text.Append(" — ").Append(applicationsText);
             }
 
+            // The key is the guided artefact, so it reaches the generated problem page; the blind list
+            // beside it must not, or the labels it hides would be one link away.
+            text.Append(" · [study page](").Append(ProblemPages.LinkFromConcepts(entry.TitleSlug)).Append(')');
             text.Append(LearningConstants.LineFeed);
         }
 

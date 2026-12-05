@@ -18,7 +18,7 @@ public sealed partial class BlindListTests
         RegexOptions.CultureInvariant);
 
     private static readonly Regex Link = new(
-        @"^- \[(?<title>.+)\]\((?<url>[^)]+)\)",
+        @"^- \[(?<title>.+?)\]\((?<url>[^)]+)\)",
         RegexOptions.CultureInvariant);
 
     [Fact]
@@ -153,6 +153,20 @@ public sealed partial class BlindListTests
 
         Assert.Equal(first, second);
         Assert.NotEqual(first, BlindList.HashOf("sqrtx"));
+    }
+
+    [Fact]
+    public void AKeyEntry_ReachesTheGeneratedProblemPage_TheBlindListDoesNot()
+    {
+        var keyLine = ContentOf(StudyPages.AllBlindKeyPath)
+            .Split('\n')
+            .Single(entry => entry.Contains("[Maximum Depth of Binary Tree]", StringComparison.Ordinal));
+        var blindLine = ContentOf(StudyPages.AllBlindPagePath)
+            .Split('\n')
+            .Single(entry => entry.Contains("[Maximum Depth of Binary Tree]", StringComparison.Ordinal));
+
+        Assert.Contains("(../Problems/maximum-depth-of-binary-tree.md)", keyLine, StringComparison.Ordinal);
+        Assert.DoesNotContain("study page", blindLine, StringComparison.Ordinal);
     }
 
     private static IEnumerable<string> BlindPagePaths() =>
