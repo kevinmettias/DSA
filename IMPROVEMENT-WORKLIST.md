@@ -6642,12 +6642,13 @@ recommendation. The loop works on other items meanwhile.
   Why: P2.7-M's four parts are each about 1 h 30 m to 2 h 45 m of BenchmarkDotNet
   (M1a's nine sub-passes at about 13 m 36 s each, M1b's seven, M2a's and M2b's nine and five at
   about 18 m), and the item as planned is about 9 h, so which unit the owner's one-hour rule counts
-  decides whether a part may run to completion or needs the owner's word first. What has run so far is seven
+  decides whether a part may run to completion or needs the owner's word first. What has run so far is eight
   of M1a's nine sub-passes — M1a-1 `FoldTierBenchmarks` (about 14 m), M1a-2
   `SkewedFoldTierBenchmarks`, M1a-3 `BalancedTreeFoldBenchmarks` and M1a-4
   `SkewedTreeFoldBenchmarks` (M1a-2 to M1a-4 by the owner's session), M1a-5
-  `ReduceOrderBenchmarks`, M1a-6 `VisitGuardBenchmarks` (recorded twice, by w2 and by w4) and
-  M1a-7 `ConnectedComponentsOrderBenchmarks`, each
+  `ReduceOrderBenchmarks`, M1a-6 `VisitGuardBenchmarks` (recorded twice, by w2 and by w4),
+  M1a-7 `ConnectedComponentsOrderBenchmarks` and M1a-8
+  `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks`, each
   run with its two A/B passes and one A/A of the phase base — and five of M2a's nine: M2a-1
   `HeapSiftBenchmarks` and `ArrayTreeWalkBenchmarks`, M2a-2 `GridShortestPathBenchmarks` and
   `HammingValueDistanceBenchmarks`, M2a-3 `HammingMutationSearchBenchmarks` and
@@ -6656,8 +6657,7 @@ recommendation. The loop works on other items meanwhile.
   left, and M2a-5 `CountVisitedNodesInADirectedGraphCatalogBenchmarks` and
   `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` (each a recorded two-pass sub-pass); M1b
   and M2b have none. By the item's own per-sub-pass
-  figures those runs come to about 206 m — eight retarget sub-pass runs at about 13 m 36 s,
-  figures those runs come to about 207 m — eight retarget sub-pass runs at about 13 m 36 s,
+  figures those runs come to about 219 m — nine retarget sub-pass runs at about 13 m 36 s,
   M1a-6's second run counted, and five added-arm sub-passes, M2a-4's two passes at about 19 m and
   M2a-5's two at about 24 m — so
   M1a's own total is already past one hour if the rule counts a part, as option (b) asks. The
@@ -10185,7 +10185,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   hashes were absent from the parts' lines because the owner's session landed them, and this pass
   touches those lines, so it records them. This is the pass's unit because every implementable item
   is claimed or waits: `measure-phase-2` (w5), `p2.9` (w3) and two records passes (w2, w4) are
-  claimed; P2.7-W2a to W2d wait on the measurement's unrecorded parts (M1a-8 and M1a-9, M1b, M2a and
+  claimed; P2.7-W2a to W2d wait on the measurement's unrecorded parts (M1a-9, M1b, M2a and
   M2b), P2.8b on the owner queue, and P3.4, P3.3-W2 and phase 4 on the phase-2 audit, which the
   owner's 2026-12-04 exception did not move for workers. It claims `records-p3.3-w1-parent`. Checked:
   the two classes and the six test files the two commits added at HEAD, `git show --stat` over `d08da8c9` and
@@ -10207,6 +10207,32 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the phase-2 measurement's remaining sub-passes, P2.8b on the owner queue, and P3.4, P3.3-W2 and
   phase 4 on those items and the phase-2 audit. Docs-only, so the ledger is the only changed file
   and no build, test or lint scope applies beyond the lander's gate. (w2)
+- 2026-12-04 — The owner-queue measurement-time entry's "what has run so far" tally is brought up to
+  date for M1a-8: it reads eight of M1a's nine sub-passes, not seven, and about 219 m, not 206 m,
+  after M1a-8 `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` was recorded at `6cea99d4`
+  as a three-pass sub-pass of the phase base (two A/B and an A/A). The same entry had also landed a
+  duplicated clause: `e30ffc83` wrote "about 206 m" for eight retarget sub-pass runs and
+  `cc7bd83c` added a second sentence reading "about 207 m" for the same eight runs instead of
+  editing it, so the total was stated twice and two different ways. The repair states it once with
+  the arithmetic the earlier corrections used: 9 x 13 m 36 s for the retarget runs (M1a-6's second
+  run counted) plus 97 m for the five added-arm sub-passes is about 219 m. Why: the entry is the
+  owner's evidence for the one-hour versus three-hours question and the loop's running bookkeeping,
+  so leaving M1a-8 out understated what has been measured by one sub-pass, and the duplicated clause
+  gave two totals for the same runs; M1a-8's record commit (`6cea99d4`) added its row and touched no
+  other line of this ledger. The previous pass's record (`420a4d54`) listed M1a-8 among the
+  measurement's unrecorded parts although it was that pass's own HEAD, so its parenthetical is
+  corrected to M1a-9. Nothing else changes: the five-of-nine M2a count, the added-arm figures, the
+  options and the recommendation stand, and no item, class, verdict, record or pending entry moves.
+  This is the pass's unit because every implementable item is claimed or waits: `measure-phase-2`
+  (w5), `measure-phase-3` (w4) and `p3.3-w1` (w2) are claimed; P2.7-W2a to W2d wait on the
+  measurement's unrecorded parts and, for W2c, on P2.9's post-fix rows; P2.8b waits on the owner
+  queue; P3.3-W2 waits on P3.4, whose measurement pass is claimed; and phase 3's audit and phase 4
+  wait on the phase-2 audit. It claims `records-owner-queue-measurement-tally-m1a-8`. Checked:
+  M1a-8's record (its two A/B passes, the A/A, its verdict and commit `6cea99d4`), the eight
+  recorded M1a sub-passes (M1a-3 and M1a-4 share one record, M1a-6 has two), `git show` of
+  `e30ffc83` and `cc7bd83c` over the entry, the tally before and after, and `git diff` showing only
+  this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
+  applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
