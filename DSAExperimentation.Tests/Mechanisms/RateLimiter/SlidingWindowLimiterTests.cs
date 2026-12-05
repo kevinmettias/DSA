@@ -52,6 +52,16 @@ public sealed partial class SlidingWindowLimiterTests
     }
 
     [Fact]
+    public void TryAdmit_AtTheSmallestMoment_CountsTheAdmission()
+    {
+        var limiter = new SlidingWindowLimiter(limit: 1, windowLength: 3);
+
+        Assert.True(limiter.TryAdmit(int.MinValue));
+        Assert.False(limiter.TryAdmit(int.MinValue));
+        Assert.Equal(1, limiter.Count(int.MinValue));
+    }
+
+    [Fact]
     public void Constructor_NonPositiveConfiguration_Throws()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => new SlidingWindowLimiter(0, 3));

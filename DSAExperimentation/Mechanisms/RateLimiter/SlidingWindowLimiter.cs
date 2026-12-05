@@ -31,7 +31,7 @@ public sealed class SlidingWindowLimiter(int limit, int windowLength)
     {
         if (now < _latest)
         {
-            throw new ArgumentOutOfRangeException(nameof(now), now, "Time must not run backwards.");
+            throw new ArgumentOutOfRangeException(nameof(now), now, RateLimiterMessages.TimeRunsBackwards);
         }
 
         _latest = now;
@@ -61,7 +61,8 @@ public sealed class SlidingWindowLimiter(int limit, int windowLength)
 
         for (var slot = 0; slot < _windowLength; slot++)
         {
-            if (_momentBySlot[slot] > now - _windowLength)
+            // The threshold is computed in long so the law holds at the int extremes too.
+            if (_momentBySlot[slot] > now - (long)_windowLength)
             {
                 total += _admissionsBySlot[slot];
             }

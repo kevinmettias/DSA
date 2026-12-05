@@ -18,7 +18,6 @@ public sealed class TokenBucketLimiter(int burst, int unitsPerToken)
 {
     private const string BurstMessage = "A bucket must hold at least one token.";
     private const string RefillMessage = "A token must take at least one time unit to refill.";
-    private const string TimeRunsBackwardsMessage = "Time must not run backwards.";
 
     private readonly int _burst = burst >= 1 ? burst : throw new ArgumentOutOfRangeException(nameof(burst), burst, BurstMessage);
     private readonly int _unitsPerToken = unitsPerToken >= 1
@@ -37,7 +36,7 @@ public sealed class TokenBucketLimiter(int burst, int unitsPerToken)
     {
         if (now < _latest)
         {
-            throw new ArgumentOutOfRangeException(nameof(now), now, TimeRunsBackwardsMessage);
+            throw new ArgumentOutOfRangeException(nameof(now), now, RateLimiterMessages.TimeRunsBackwards);
         }
 
         if (_latest != int.MinValue)

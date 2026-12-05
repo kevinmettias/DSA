@@ -7375,6 +7375,41 @@ the deferred list rather than another run.
     throws; a non-positive limit or window throws; `DSAExperimentation` built with 0 warnings,
     `DSAExperimentation.Tests` passed 5,234 of 5,234 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with one correction and one
+    lint-driven dedup. The landing `d7eda7dfd` is an ancestor and touches only the test, the source,
+    `ARCHITECTURE.md` and this ledger; the only later change under the two `RateLimiter/` folders is
+    P2.53's `fd67de6cd`, which adds `TokenBucketLimiter` beside the limiter. At HEAD
+    `SlidingWindowLimiter` carries the recorded ring - `SlotOf` indexes by the moment's remainder, a
+    slot is reset only when its stored moment differs (which is a whole window later), and that is
+    never a live admission - and decides by summing the live slots (`Count`: O(window), no
+    allocation), with time passed in and a backwards moment refused. `ARCHITECTURE.md` §13's
+    `RateLimiter/` row names both configurations (P2.53 extended the row) and §17.6b carries the
+    sliding-window sentence. The derived `relationships.tsv` holds no row for the limiter: a
+    standalone type with no dependency, constraint or sibling declares no relationship, so the
+    landing's "the index is regenerated" is a run that produced no diff, and `Learning.Tests`
+    passes 224 of 224 against the committed index. The correction: the law failed at the int
+    extremes. `Count` computed `now - _windowLength` in int, so at `int.MinValue` the subtraction
+    wrapped positive, a live admission counted as 0, and a limit-1 limiter admitted twice at the
+    same moment (a probe measured `second=True count=0`). `Count`'s threshold is now computed in
+    long (`:65`) and the class's sixth fact, `TryAdmit_AtTheSmallestMoment_CountsTheAdmission`,
+    pins it. The dedup: the backwards-time message was an inline literal that clean-file flagged;
+    naming it in the class made it a duplicate of `TokenBucketLimiter`'s private copy, so both now
+    read the one internal `RateLimiterMessages.TimeRunsBackwards`, TokenBucket's behaviour
+    unchanged (the same string, and its eight facts pass). The landing's 5,234-of-5,234 and
+    205-of-205 are the landing's counts: at HEAD `DSAExperimentation` builds with 0 warnings,
+    `DSAExperimentation.Tests` passes 5,433 of 5,433 (the limiter's six pass 6 of 6) and
+    `Learning.Tests` 224 of 224. Proof rerun: removing the long cast failed
+    `TryAdmit_AtTheSmallestMoment_CountsTheAdmission` (`second=True count=0`), and restoring it byte
+    for byte returned 6 of 6 with `git status` clean. Lint: sixteen C# phases swept over the two
+    `RateLimiter/` folders (clean-file, declare-types, decompose-file, code-shape, formatting,
+    naming, placement, testing, api-documentation, semantic, errors, numerics, resources,
+    attributes, concurrency and observability), 0 findings on a changed line; the six findings still
+    reported (the four constructor guard ternaries in the two limiters, `Count`'s helper order and
+    one test body's two clusters) are on unchanged lines and predate this pass. No timed code
+    changes, so no benchmark class joins "Measurement pending". Checked: the landing's ancestry and
+    stat, the two sources and the new message file, the test class, ARCHITECTURE's row and
+    paragraph, the generated index, the filtered, full and Learning runs, the mutation and its
+    restore, the sixteen sweeps, and `git diff` naming the four code files plus this ledger. (w3)
 
 - **P2.26 The lease set — DONE (2026-12-05; the owner's architectural-stabilization round; no timed
   code changes).**
@@ -18124,6 +18159,38 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   focused 6-of-6, full 5,432-of-5,432 and Learning 224-of-224 runs, the mutation and its
   byte-identical restore, and `git diff` showing only this ledger. Docs-only, so the ledger is the
   only changed file and no build, test or lint scope applies beyond the lander's gate. (w4)
+- 2026-12-05 — P2.25's record holds when re-read against HEAD, with one correctness correction and a
+  lint-driven dedup. The landing `d7eda7dfd` is an ancestor and touches only the test, the source,
+  `ARCHITECTURE.md` and this ledger; no later commit edits either source except P2.53's
+  `fd67de6cd`, which adds `TokenBucketLimiter` beside the limiter and extends §13's row without
+  changing the sliding-window entry. At HEAD the limiter is the recorded ring: one slot per moment,
+  a slot reset only once its moment is a whole window old, `Count` summing the live slots at
+  O(window) with no allocation, time passed in and a backwards moment refused; §17.6b's paragraph
+  and §13's row are as recorded. The derived index has no limiter row because the type declares no
+  relationship, and the Learning suite passes against the committed file. The correction: the
+  record's law "admits at most its limit in any window" failed at `int.MinValue` because `Count`
+  subtracted `_windowLength` in int, wrapping the threshold positive so a live admission counted as
+  0 and a limit-1 limiter admitted twice at one moment; the subtraction is now in long and
+  `TryAdmit_AtTheSmallestMoment_CountsTheAdmission` pins it (removing the cast fails it with
+  `second=True count=0`, the byte-identical restore passes 6 of 6). The dedup: naming the
+  backwards-time message as the class's own constant created a duplicate of `TokenBucketLimiter`'s,
+  so the family now reads one internal `RateLimiterMessages.TimeRunsBackwards`; TokenBucket's
+  behaviour is unchanged. Observation, no item opened: `TokenBucketLimiter.Refill` adds
+  `now - _latest` in int, so an elapsed span wider than `int.MaxValue` wraps negative and the
+  remainder stops earning tokens (reachable with moments at `int.MinValue`, a small value and
+  `int.MaxValue`); that is P2.53's law to fix forward, not this record's. This is the pass's unit
+  because every implementable item is claimed
+  (`measure-phase-2`, `records-p1.5-w2-audit`, `records-p2.1-audit`, `records-p2.27-audit`,
+  `records-p2.28-audit` and `records-p2.29-audit` by claim directories) or deferred by the owner's
+  2026-12-04 directive (P2.7-W2b to W2d on the deferred measurement, P2.8b on the owner queue,
+  P3.3-W2 on P3.4, and phase 4's items), and P2.25 is a phase-2 library item no records claim had
+  covered. It claims `records-p2.25-audit`. Checked: `git merge-base --is-ancestor d7eda7dfd HEAD`,
+  the landing's `git show --stat` and ARCHITECTURE diff, the log over both `RateLimiter/` folders
+  since the landing, the three sources and the test class, ARCHITECTURE §13's row and §17.6b's
+  paragraph, the generated index's absence of a limiter row, the Release builds, the filtered
+  6-of-6, full 5,433-of-5,433 and Learning 224-of-224 runs, the mutation and its restore, sixteen
+  C# phase sweeps with 0 findings on changed lines, and `git diff` naming the four code files and
+  this ledger. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
