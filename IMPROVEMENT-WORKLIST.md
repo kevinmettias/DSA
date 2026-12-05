@@ -5080,7 +5080,25 @@ fixed workload.
       different draw. Flagged for the phase-2 audit, as M1a-7's `Grid._rankTables` and M1a-8's
       `RestrictedPathGraph` were. Logs: `F:/build/loop/scratch/w1/M1a-9/pass1/`, `.../pass2/` and
       `.../aa/`. M1a's nine sub-passes are now all recorded (M1a-1 to M1a-8 earlier; M1a-9 here),
-      so the M1a part is complete and P2.7-W2a has the nine classes' rows it reads.
+      so the M1a part is complete and P2.7-W2a has the nine classes' rows it reads. **Re-read
+      2026-12-04 (records pass, against its logs):** the record holds. The three log sets under
+      `F:/build/loop/scratch/w1/M1a-9/` reproduce every row and fingerprint it quotes: pass 1's
+      `DagFoldMemoized` 1.595 -> 0.997 us with baselines 138.808 -> 86.784 us (ratio 0.0115 ->
+      0.0115) at 20 and 2.035 -> 1.310 us with 11,906.587 -> 10,735.085 us (0.000171 -> 0.000122)
+      at 30, 3960 -> 2168 B and 4840 -> 2168 B; pass 2's 1.615 -> 0.975 us (113.904 -> 90.569 us)
+      and 2.293 -> 1.521 us (12,885.171 -> 11,061.274 us); the A/A's 1.321 -> 1.487 us (97.407 ->
+      86.888 us) and 1.912 -> 2.008 us (11,314.541 -> 10,283.541 us) with a flat 3960 -> 3960 B
+      allocation; the four A/B Workload fingerprints `5bd8143033ba7b89`, `a717908573b48be0`,
+      `df8d639bbcac596c` and `9059c16c1852cda5`, and the A/A's reproduction of the two base ones.
+      The header reads `.NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2`, SDK 10.0.402, Windows 11
+      (10.0.26300.10075) and `Unknown processor` - the record's "named no CPU"; the pass ran at
+      `658cf018f` (2026-12-04 21:48), an ancestor of HEAD; and `git diff 514c86d5 HEAD` over
+      `DSAExperimentation.Benchmarks/ProblemSolutions/NumberOfWaysToArriveAtDestinationBenchmarks.cs`
+      is empty, so both sides measured the same arm. The shipped entry point the record names is
+      `NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold(WaysGraph)` (the solution file,
+      `:69-72`, hands `graph.Successors` to `DagFold.Fold`), and `[GlobalSetup]` builds the frozen
+      `WaysGraph` (`NumberOfWaysToArriveAtDestinationBenchmarks.cs:25`). No row, verdict, class or
+      pending entry changes; the owner queue's M1a tally is brought to HEAD in this commit.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/`, and the owner's `F:/build/loop/scratch/phase2-base` before
     checkout, which a sub-pass reads and `-build` compiles but never creates, removes or moves. A
@@ -7253,8 +7271,10 @@ recommendation. The loop works on other items meanwhile.
   `F:/build/loop/scratch/w4/P3.4-1/` wrote `a-*`, `b0-*`, `b-*` and `report1/` before/after log
   pairs between 20:24:22 and 20:24:35, and its `bdn-ab` runs held the lock. So it was doing its
   job — it serialized the peer's runs — and no pass could clear
-  it; the phase-2 sub-pass M1a-9 stayed unmeasured and its record states that reason (P2.7-M's
-  "Record — M1a-9 ... not measured"). The scheduling question this raises is not the stale-lock one:
+  it; the phase-2 sub-pass M1a-9 stayed unmeasured at that moment and its first record states that
+  reason (P2.7-M's "Record — M1a-9 ... not measured"). M1a-9 was measured afterwards from a clear
+  lock (P2.7-M's second M1a-9 record, whose rows this pass re-read against its logs), so M1a's nine
+  sub-passes are recorded. The scheduling question this raises is not the stale-lock one:
   both `measure-phase-2` and `measure-phase-3` were claimed at 20:20, and one lock cannot give two
   measurement passes a window each while both are live, so the later pass either burns its window
   reporting or collides with the peer's next run. Phase 2's selection gates the phase-2 audit, which
@@ -7266,7 +7286,7 @@ recommendation. The loop works on other items meanwhile.
   earlier gate); (b) the loop orders measurements by phase and a worker defers a later phase's
   measurement while an earlier phase's is unrecorded (the order is already §21.6's, but nothing
   enforces it across workers); (c) leave it to the lock and accept passes that report rather than
-  measure, as M1a-9's record now does. Recommendation: (a), with (c) meanwhile.
+  measure, as M1a-9's first record did. Recommendation: (a), with (c) meanwhile.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
@@ -7304,13 +7324,14 @@ recommendation. The loop works on other items meanwhile.
   Why: P2.7-M's four parts are each about 1 h 30 m to 2 h 45 m of BenchmarkDotNet
   (M1a's nine sub-passes at about 13 m 36 s each, M1b's seven, M2a's and M2b's nine and five at
   about 18 m), and the item as planned is about 9 h, so which unit the owner's one-hour rule counts
-  decides whether a part may run to completion or needs the owner's word first. What has run so far is eight
+  decides whether a part may run to completion or needs the owner's word first. What has run so far is nine
   of M1a's nine sub-passes — M1a-1 `FoldTierBenchmarks` (about 14 m), M1a-2
   `SkewedFoldTierBenchmarks`, M1a-3 `BalancedTreeFoldBenchmarks` and M1a-4
   `SkewedTreeFoldBenchmarks` (M1a-2 to M1a-4 by the owner's session), M1a-5
   `ReduceOrderBenchmarks`, M1a-6 `VisitGuardBenchmarks` (recorded twice, by w2 and by w4),
-  M1a-7 `ConnectedComponentsOrderBenchmarks` and M1a-8
-  `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks`, each
+  M1a-7 `ConnectedComponentsOrderBenchmarks`, M1a-8
+  `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` and M1a-9
+  `NumberOfWaysToArriveAtDestinationBenchmarks`, each
   run with its two A/B passes and one A/A of the phase base — and five of M2a's nine: M2a-1
   `HeapSiftBenchmarks` and `ArrayTreeWalkBenchmarks`, M2a-2 `GridShortestPathBenchmarks` and
   `HammingValueDistanceBenchmarks`, M2a-3 `HammingMutationSearchBenchmarks` and
@@ -7319,7 +7340,7 @@ recommendation. The loop works on other items meanwhile.
   left, and M2a-5 `CountVisitedNodesInADirectedGraphCatalogBenchmarks` and
   `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` (each a recorded two-pass sub-pass); M1b
   and M2b have none. By the item's own per-sub-pass
-  figures those runs come to about 219 m — nine retarget sub-pass runs at about 13 m 36 s,
+  figures those runs come to about 233 m — ten retarget sub-pass runs at about 13 m 36 s,
   M1a-6's second run counted, and five added-arm sub-passes, M2a-4's two passes at about 19 m and
   M2a-5's two at about 24 m — so
   M1a's own total is already past one hour if the rule counts a part, as option (b) asks. The
@@ -13500,6 +13521,29 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the five-class run (18 pass, 0 fail), the 1,105-file count, the Release Benchmarks build (0
   warnings), and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
   file. (w1)
+- 2026-12-04 — M1a-9's measured record holds when re-read against its three log sets, and the owner
+  queue's M1a status is brought to HEAD. Every row the record quotes reproduces from
+  `F:/build/loop/scratch/w1/M1a-9/`: pass 1's `DagFoldMemoized` 1.595 -> 0.997 us (baseline 138.808
+  -> 86.784 us) and 2.035 -> 1.310 us (11,906.587 -> 10,735.085 us), pass 2's 1.615 -> 0.975 us and
+  2.293 -> 1.521 us, the A/A's 1.321 -> 1.487 us and 1.912 -> 2.008 us with a flat 3960 -> 3960 B
+  allocation, the allocation pairs 3960 -> 2168 B and 4840 -> 2168 B, and the four Workload
+  fingerprints; the header reads .NET 10.0.13, SDK 10.0.402, Windows 11 and `Unknown processor` (the
+  record's "named no CPU"); `658cf018f` is the pass's HEAD and an ancestor of HEAD; and
+  `git diff 514c86d5 HEAD` over the benchmark class is empty, so both sides measured the same arm.
+  The two live owner-queue sentences that still said M1a-9 was unmeasured are corrected: the
+  scheduling entry now records that it was measured afterwards from a clear lock, and the
+  measurement-time entry's tally reads nine of M1a's nine sub-passes (M1a-9 added) and about 233 m
+  for ten retarget runs. No row, verdict, class or pending entry changes. This is the pass's unit
+  because every implementable item is claimed (`measure-phase-2` by w4, `measure-phase-3` by w3 and
+  `records-p1.5-w2-audit` elsewhere) or waits (P2.7-W2b to W2d on the measurement's remaining
+  sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3's audit on the phase-2 audit and
+  phase 4 on phase 3's), and M1a-9's measured record was the one phase-2 measurement record no
+  records claim covered. It claims `records-m1a-9-audit`. Checked: the six class logs (pass1,
+  pass2 and aa, before and after), the three build logs, the benchmark class and the solution's
+  `CountWaysByDagFold(WaysGraph)`, `FingerprintWalk`'s instance-field walk, `git diff 514c86d5 HEAD`
+  over the class, `git log -1 658cf018f`, `git merge-base --is-ancestor 658cf018f HEAD`, and
+  `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
