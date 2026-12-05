@@ -6842,6 +6842,29 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     values; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,221 of
     5,221 and `DSAExperimentation.Learning.Tests` passed its generated-index law.
 
+- **P2.23 State the all-different constraint capability — DONE (2026-12-04; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's Domain passage names all-different among the constraint capabilities stated at
+    the weakest meaningful contract, and nothing in the library states the rule: Sudoku's region check
+    is hand-written inside its own type and no other consumer can name the constraint.
+  - Change:
+    - `IAllDifferent<TElement>` states "no two values of a run are equal", with equality read from
+      the element's own comparison.
+    - `PairwiseAllDifferent<TElement>` checks every pair, allocation-free; `SortedAllDifferent<TElement>`
+      sorts a copy and compares neighbours - the strategy pair the contract is earned by.
+  - Territory: `Domain/Mathematics/Constraints/`;
+    `DSAExperimentation.Tests/Domain/Mathematics/Constraints/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's Mathematics rows; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with both strategies held
+    to each other, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no
+    existing type changes; no LeetCode, benchmark or solution file change.
+  - Must not: change a consumer's rule, hash a value without its comparison, or state a cost the
+    strategy does not pay.
+  - Proof: hand cases answer the rule for empty, single, distinct and duplicate runs, including a
+    duplicate that is not adjacent; the two strategies agree on 200 random runs of length 0 to 8 over
+    five values; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,223
+    of 5,223 and `DSAExperimentation.Learning.Tests` passed its generated-index law.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

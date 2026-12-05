@@ -1,0 +1,20 @@
+namespace DSAExperimentation.Domain.Mathematics.Constraints;
+
+// The review's constraint capabilities (the architecture review of 2026-12-04, its Domain passage) name
+// all-different among the rules stated at the weakest meaningful contract: no two values of a run are
+// equal, and nothing about how that is checked. Sudoku's regions, an n-queens row or column and a
+// permutation's windows are all this constraint, so the rule is stated once and its checking strategy
+// is chosen per workload.
+//
+// Equality is the element's own comparison returning zero, so a caller needs no comparer and no
+// hashing; a strategy may sort or hash internally and states the cost it pays.
+/// <summary>The constraint that no two values of a run are equal.</summary>
+/// <typeparam name="TElement">The element type, ordered by its own comparison.</typeparam>
+public interface IAllDifferent<TElement>
+    where TElement : IComparable<TElement>
+{
+    /// <summary>Tells whether every value of a run is different from every other.</summary>
+    /// <param name="values">The run to check; a run shorter than two always holds.</param>
+    /// <returns>true when no two values compare equal; false when any pair does.</returns>
+    static abstract bool Holds(ReadOnlySpan<TElement> values);
+}
