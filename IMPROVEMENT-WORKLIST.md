@@ -2746,8 +2746,8 @@ fixed workload.
     - box a vertex or a children view, or branch on `typeof(TVertex)` or `IsValueType`;
     - re-open W1's engine retarget, duplicate an engine body, or change a solution, the catalog or
       the harness.
-  - Proof: make `GridSuccessors` skip the passability test and the agreement test must fail;
-    restore it byte for byte and the test returns to green.
+  - Proof: make `CellChildren`'s `OpenStepsOf` skip the passability test and the agreement test
+    must fail; restore it byte for byte and the test returns to green.
 
 - **P2.3 The vertex universe and dense identity — DONE (2026-12-04; runs after P2.2-W2).**
   - Why: a whole-graph algorithm takes an `IEnumerable<TNode>` the caller must get right — every
@@ -10847,6 +10847,38 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   §13.7's paragraph, the 21-test run, both mutations with byte-identical restores, and `git diff`
   showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
   lint scope applies beyond the lander's gate. (w1)
+
+- 2026-12-04 — P2.2-W2's shipped state holds against its done-when at HEAD, with one proof
+  correction. `GridCell` (a `readonly record struct(int Row, int Col)`), `CellChildren` and
+  `GridSuccessors` exist in `DataStructures/Graph/Grids/` beside the reference-node `GridTopology`,
+  all added by the item's landing `3a0ba6532`; the two agreement facts hold the value path to
+  `GridTopology` cell for cell and in order on the walled fixture and on the octilinear board, and
+  the corner and blocked-neighbour facts are present. `ISuccessors.cs:13-16` states the value
+  vertex's identity as `EqualityComparer<TVertex>.Default`, and `ValueVertexIdentityTests` walks a
+  struct topology through `Reduce.Graph` (typed `IEquatable<ProbeVertex>.Equals` calls observed,
+  zero boxed calls) and `TreeFold.Fold` (no class node, zero boxed calls) over a seven-vertex tree.
+  `3a0ba6532` adds no benchmark class; `GridShortestPathBenchmarks` is P2.7-W1g's arm, which the
+  item's must-not names. ARCHITECTURE §3.2's successor chain (`:151-153`) and §13.3's
+  `Graph/Grids/` row (`:905`) name the three types, and the commit changed only those two
+  ARCHITECTURE passages. The correction: the Proof said "make `GridSuccessors` skip the passability
+  test", but `GridSuccessors` is one line constructing `CellChildren` and holds no passability
+  test; that test is `CellChildren.OpenStepsOf` (`CellChildren.cs:57-73`), and the landing commit's
+  own message records mutating `CellChildren`. The text now names `CellChildren`'s `OpenStepsOf`.
+  The proof was rerun: removing the `IsPassable` test failed 7 of the two classes' 9 tests — both
+  agreement facts, the corner and blocked-neighbour facts, and `CellChildrenTests`' corner,
+  impassable-neighbour and past-the-end facts — and the source was restored from the saved copy
+  (its content equals the HEAD blob: `git diff` empty, 2,271 bytes). The 94
+  `DataStructures.Graph.Grids` tests pass at HEAD. No status, done-when requirement, must-not,
+  code, test or pending-list membership changes. This is the pass's unit because every
+  implementable item is claimed (`measure-phase-2` by w5, `measure-phase-3` by w4 and
+  `records-p2.6-w2-audit` elsewhere) or waits (P2.7-W2a to W2d on the measurement's remaining
+  sub-passes — M1a-9, M1b, M2a-6 to M2a-9 and M2b — P2.8b on the owner queue, P3.3-W2 on P3.4, and
+  phase 4 on the phase-2 audit). It claims `records-p2.2-w2-audit`. Checked: the six files
+  `3a0ba6532` added and the three test classes at HEAD, `ISuccessors.cs`, the relationship index's
+  two implementation rows, the benchmark folder for any class of this item's, `git show --stat` and
+  `git show 3a0ba6532 -- ARCHITECTURE.md`, `dotnet test` over the Grids namespace (94/94) and over
+  the mutated build (7 failures), and `git diff` showing only this ledger. Docs-only, so the ledger
+  is the only changed file and no build, test or lint scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
