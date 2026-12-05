@@ -178,6 +178,39 @@ public sealed partial class ShortestPathTests
         Assert.Equal(a, predecessors[b]);
     }
 
+    // The topology-shaped overloads mirror the weighted ones: the same map, through the static
+    // weighted-successor adapter.
+    [Fact]
+    public void Dijkstra_StaticOverload_WithPredecessors_RecordsThePath()
+    {
+        var (a, b, c, d) = WeightedGraphs.SampleGraph();
+        var predecessors = new Dictionary<WeightedNode, WeightedNode>();
+
+        var distances = ShortestPath.Dijkstra<WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(
+            a, predecessors);
+
+        Assert.Equal(4, distances[d]);
+        Assert.Equal(b, predecessors[c]);
+        Assert.Equal(c, predecessors[d]);
+        Assert.Equal(a, predecessors[b]);
+    }
+
+    [Fact]
+    public void AStar_StaticOverload_WithPredecessors_RecordsThePathToTheTarget()
+    {
+        var (a, b, c, d) = WeightedGraphs.SampleGraph();
+        var predecessors = new Dictionary<WeightedNode, WeightedNode>();
+
+        var distance = ShortestPath.AStar<
+            WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int, ZeroHeuristic<WeightedNode, int>>(
+            a, d, predecessors);
+
+        Assert.Equal(4, distance);
+        Assert.Equal(c, predecessors[d]);
+        Assert.Equal(b, predecessors[c]);
+        Assert.Equal(a, predecessors[b]);
+    }
+
     [Fact]
     public void Dijkstra_WithPredecessors_LeavesUnreachableVerticesAbsent()
     {

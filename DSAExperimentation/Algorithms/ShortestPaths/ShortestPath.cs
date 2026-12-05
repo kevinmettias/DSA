@@ -59,6 +59,35 @@ public static class ShortestPath
             default, source, target: null, new());
 
     /// <summary>
+    /// Finds the shortest distance from the source to every node it reaches, recording each node's
+    /// predecessor on the shortest path.
+    /// </summary>
+    /// <param name="source">The node every distance is measured from.</param>
+    /// <param name="predecessors">
+    /// The map the search fills: each reached node's predecessor, the node it was last relaxed from. The
+    /// source has none, and the map is written rather than cleared.
+    /// </param>
+    /// <returns>
+    /// Each node reachable from <paramref name="source"/>, the source itself at zero, mapped to its shortest
+    /// distance.
+    /// </returns>
+    /// <exception cref="ArgumentNullException"><paramref name="predecessors"/> is null.</exception>
+    public static Dictionary<TNode, TWeight> Dijkstra<TNode, TTopology, TEdges, TWeight>(
+        TNode source, Dictionary<TNode, TNode> predecessors)
+        where TNode : class
+        where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
+        where TEdges : struct, IEdges<TNode, TWeight>
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+    {
+        ArgumentNullException.ThrowIfNull(predecessors);
+
+        return Explore<
+            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight,
+            ZeroHeuristic<TNode, TWeight>, Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>>(
+            default, source, target: null, new(), predecessors);
+    }
+
+    /// <summary>
     /// Finds the shortest distance from the source to every vertex it reaches, given the weighted successor value.
     /// </summary>
     /// <param name="weighted">The graph's weighted adjacency, as a value carrying whatever context it needs.</param>
@@ -165,6 +194,41 @@ public static class ShortestPath
             StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, THeuristic,
             Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>>(
             default, source, target, new());
+
+        return distances.TryGetValue(target, out var distance) ? distance : null;
+    }
+
+    /// <summary>
+    /// Finds the shortest distance from the source to the target with A*, recording each node's
+    /// predecessor on the shortest path.
+    /// </summary>
+    /// <param name="source">The node the path starts at.</param>
+    /// <param name="target">The node the path ends at; the search stops once its distance is settled.</param>
+    /// <param name="predecessors">
+    /// The map the search fills: each node it relaxed from, the node it was last relaxed from. The path
+    /// from <paramref name="target"/> back to <paramref name="source"/> is complete when a distance is
+    /// returned; other nodes the search did not reach before settling the target are absent. The map is
+    /// written rather than cleared.
+    /// </param>
+    /// <returns>
+    /// The shortest distance, zero when the two nodes are the same, or <c>null</c> when <paramref
+    /// name="target"/> cannot be reached.
+    /// </returns>
+    /// <exception cref="ArgumentNullException"><paramref name="predecessors"/> is null.</exception>
+    public static TWeight? AStar<TNode, TTopology, TEdges, TWeight, THeuristic>(
+        TNode source, TNode target, Dictionary<TNode, TNode> predecessors)
+        where TNode : class
+        where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
+        where TEdges : struct, IEdges<TNode, TWeight>
+        where TWeight : struct, INumber<TWeight>, IMinMaxValue<TWeight>
+        where THeuristic : struct, IPathHeuristic<TNode, TWeight>
+    {
+        ArgumentNullException.ThrowIfNull(predecessors);
+
+        var distances = Explore<
+            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, THeuristic,
+            Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>>(
+            default, source, target, new(), predecessors);
 
         return distances.TryGetValue(target, out var distance) ? distance : null;
     }

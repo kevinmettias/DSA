@@ -8649,6 +8649,31 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,417 of 5,417 and `DSAExperimentation.Learning.Tests` passed
     222 of 222.
 
+- **P2.84 The topology-shaped predecessor overloads — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: P2.79 added predecessor recording only to the weighted-instance overloads, but the
+    topology-shaped entry points are the common call sites - `Dijkstra<TNode, TTopology, TEdges,
+    TWeight>(source)` reads without spelling the static weighted-successor adapter - so a caller
+    using them still could not get the path P2.79 made available. The feature was asymmetric across
+    the two shapes of the same engine.
+  - Change:
+    - `ShortestPath.Dijkstra` and `AStar` gain topology-shaped overloads taking a predecessor
+      dictionary, mirroring P2.79's weighted ones through `StaticWeightedSuccessors`; the same map,
+      the same relaxation writes, the same null refusal. Existing overloads are untouched, and the
+      architecture row now says both shapes carry the map.
+  - Territory: `Algorithms/ShortestPaths/ShortestPath.cs`;
+    `DSAExperimentation.Tests/Algorithms/ShortestPaths/`; `ARCHITECTURE.md` §13's ShortestPaths row;
+    this item.
+  - Done when: `DSAExperimentation` builds clean, its tests pass with both shapes' recorded paths,
+    and the learning tests pass; no LeetCode, benchmark or solution file change.
+  - Must not: change an existing overload, clear a caller's map, or let the two shapes diverge in
+    behaviour (both delegate to one Explore body).
+  - Proof: the sample graph's topology-shaped Dijkstra records b's predecessor as a, c's as b and
+    d's as c with the same distances; the topology-shaped A* to d records the same chain; the suite
+    passes unchanged elsewhere; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,419 of 5,419 and `DSAExperimentation.Learning.Tests` passed
+    222 of 222.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
