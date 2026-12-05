@@ -7507,6 +7507,31 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,319 of 5,319 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
 
+- **P2.45 The sparse table and the idempotent-monoid law — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's range-query table lists the sparse table's decomposition (power-of-two
+    intervals) and its algebra (associative, idempotent), and §11.4's algebra chain had no contract
+    for idempotence, so the structure had no lawful home.
+  - Change:
+    - `IIdempotentMonoid<Element>` adds only x * x = x to the monoid; `Minimum` and `Maximum`
+      implement it beside their commutative monoid.
+    - `SparseTable<Element, TOperation>` builds every power-of-two block in O(n log n) and answers an
+      inclusive range as the combine of the two blocks covering it from each end - they may overlap,
+      which idempotence licenses - and implements `IRangeQuery`.
+  - Territory: `Domain/Mathematics/Algebra/`, `DataStructures/SparseTable/`;
+    `DSAExperimentation.Tests/DataStructures/SparseTable/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §11.4's algebra chain and §13's
+    range-query rows; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the sparse table held
+    to brute force, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no
+    existing structure changes; no LeetCode, benchmark or solution file change.
+  - Must not: change `Minimum`, `Maximum` or the other range structures, accept a non-idempotent
+    operation, or support an update the structure does not have.
+  - Proof: 200 random ranges match a brute-force minimum and 200 a brute-force maximum; a single
+    element and the whole sequence answer; a reversed or out-of-range query throws; an empty table
+    holds nothing; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed
+    5,324 of 5,324 and `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
