@@ -28,4 +28,9 @@ public readonly struct DiscardingVertexMap<TVertex, TValue> : IVertexMap<TVertex
     public void Set(TVertex vertex, TValue value)
     {
     }
+
+    /// <summary>Does nothing: there is nothing kept to clear.</summary>
+    public void Clear()
+    {
+    }
 }

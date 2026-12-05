@@ -1228,7 +1228,10 @@ how it is stored. `HashVertexSet`/`HashVertexMap` serve any vertex type; `DenseV
 witness is a struct whose storage is behind a reference, so copies threaded through a recursion share
 one state and every call is a constrained call. The walks' graph-safe guard is one `SetVisitGuard`
 over the set contract - the hashed and dense guards that each kept their own storage are gone - and
-`VertexPropertyMapContractTests` holds both witnesses of each contract to a list or dictionary model.
+`VertexPropertyMapContractTests` holds every witness of each contract to a list or dictionary model. Both contracts
+have `Clear`, so one map serves many runs of an algorithm: `StampedDenseVertexSet`/`StampedDenseVertexMap` clear in
+O(1) by advancing a generation stamp, which is how `GraphEccentricity` runs a breadth-first search from every vertex
+with one reused workspace and no per-search reset.
 
 The two tier contracts are laws, not labels: `TreeSuccessorsContractTests` and
 `DagSuccessorsContractTests` hold every library witness to them over a whole graph. The DAG law is

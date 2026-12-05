@@ -25,4 +25,7 @@ public interface IVertexMap<TVertex, TValue>
     /// <param name="vertex">The vertex whose value is set.</param>
     /// <param name="value">The value to keep for the vertex.</param>
     void Set(TVertex vertex, TValue value);
+
+    /// <summary>Unsets every vertex, so the map can be reused by a later run of an algorithm without reallocating.</summary>
+    void Clear();
 }

@@ -30,4 +30,7 @@ public readonly struct HashVertexSet<TVertex> : IVertexSet<TVertex>
     /// <param name="vertex">The vertex to remove.</param>
     /// <returns>true when the vertex was removed; false when it was not in the set.</returns>
     public bool Remove(TVertex vertex) => _members.Remove(vertex);
+
+    /// <summary>Empties the set, keeping its capacity.</summary>
+    public void Clear() => _members.Clear();
 }

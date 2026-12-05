@@ -32,4 +32,7 @@ public readonly struct HashVertexMap<TVertex, TValue> : IVertexMap<TVertex, TVal
     /// <param name="vertex">The vertex whose value is set.</param>
     /// <param name="value">The value to keep for the vertex.</param>
     public void Set(TVertex vertex, TValue value) => _values[vertex] = value;
+
+    /// <summary>Unsets every vertex, keeping the dictionary's capacity.</summary>
+    public void Clear() => _values.Clear();
 }

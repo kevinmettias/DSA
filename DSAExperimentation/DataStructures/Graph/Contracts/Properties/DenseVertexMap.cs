@@ -49,4 +49,11 @@ public readonly struct DenseVertexMap<TVertex, TValue, TVertices> : IVertexMap<T
         _values[index] = value;
         _present[index] = true;
     }
+
+    /// <summary>Unsets every vertex in O(n) over the universe; StampedDenseVertexMap clears in O(1).</summary>
+    public void Clear()
+    {
+        Array.Clear(_present);
+        Array.Clear(_values);
+    }
 }

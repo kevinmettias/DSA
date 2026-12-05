@@ -13,6 +13,7 @@ public sealed class VertexPropertyMapContractTests
     private const int Operations = 500;
     private const int Seed = 2026;
     private const int OperationKinds = 3;
+    private const int ClearOneIn = 40;
 
     private static readonly ArrayVertices<int> Universe = new([.. Enumerable.Range(100, VertexCount)]);
 
@@ -21,6 +22,7 @@ public sealed class VertexPropertyMapContractTests
     {
         AssertSetModel(new HashVertexSet<int>());
         AssertSetModel(new DenseVertexSet<int, ArrayVertices<int>>(Universe));
+        AssertSetModel(new StampedDenseVertexSet<int, ArrayVertices<int>>(Universe));
     }
 
     [Fact]
@@ -28,6 +30,7 @@ public sealed class VertexPropertyMapContractTests
     {
         AssertMapModel(new HashVertexMap<int, int>());
         AssertMapModel(new DenseVertexMap<int, int, ArrayVertices<int>>(Universe));
+        AssertMapModel(new StampedDenseVertexMap<int, int, ArrayVertices<int>>(Universe));
     }
 
     [Fact]
@@ -86,6 +89,13 @@ public sealed class VertexPropertyMapContractTests
         {
             var vertex = Vertex(random.Next(VertexCount));
 
+            if (random.Next(ClearOneIn) == 0)
+            {
+                model.Clear();
+                set.Clear();
+                continue;
+            }
+
             switch (random.Next(OperationKinds))
             {
                 case 0:
@@ -111,7 +121,12 @@ public sealed class VertexPropertyMapContractTests
         {
             var vertex = Vertex(random.Next(VertexCount));
 
-            if (random.Next(2) == 0)
+            if (random.Next(ClearOneIn) == 0)
+            {
+                model.Clear();
+                map.Clear();
+            }
+            else if (random.Next(2) == 0)
             {
                 var value = random.Next(-3, 3);
                 model[vertex] = value;

@@ -29,4 +29,7 @@ public interface IVertexSet<TVertex>
     /// <param name="vertex">The vertex to remove.</param>
     /// <returns>true when the vertex was removed; false when it was not in the set.</returns>
     bool Remove(TVertex vertex);
+
+    /// <summary>Empties the set, so it can be reused by a later run of an algorithm without reallocating.</summary>
+    void Clear();
 }

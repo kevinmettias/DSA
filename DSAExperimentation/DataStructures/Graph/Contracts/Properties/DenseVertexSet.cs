@@ -60,4 +60,7 @@ public readonly struct DenseVertexSet<TVertex, TVertices> : IVertexSet<TVertex>
         _members[index] = false;
         return true;
     }
+
+    /// <summary>Empties the set in O(n) over the universe; StampedDenseVertexSet clears in O(1).</summary>
+    public void Clear() => Array.Clear(_members);
 }

@@ -137,6 +137,9 @@ DSAExperimentation.Algorithms.GameSearch.SpragueGrundy+ExcludedOptions`2	impleme
 DSAExperimentation.Algorithms.GameSearch.SpragueGrundy+ExcludedOptions`2	requires	DSAExperimentation.Domain.Mathematics.GameTheory.IImpartialGame`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.GameSearch.TranspositionTable`2	implements	DSAExperimentation.Algorithms.GameSearch.ITranspositionTable`2	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Metrics.DiameterAlgebra`1	implements	DSAExperimentation.Algorithms.Folding.IFoldAlgebra`2	Declared	declaration: implemented interface
+DSAExperimentation.Algorithms.Metrics.GraphEccentricity	requires	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildren`1	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.Metrics.GraphEccentricity	requires	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IDenseVertices`1	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.Metrics.GraphEccentricity	requires	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.ISuccessors`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Metrics.HeightAlgebra`1	implements	DSAExperimentation.Algorithms.Folding.IFoldAlgebra`2	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Metrics.SizeAlgebra`1	implements	DSAExperimentation.Algorithms.Folding.IFoldAlgebra`2	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Metrics.TreeMetrics	requires	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildOrder`3	Declared	declaration: generic constraint
@@ -2714,6 +2717,10 @@ DSAExperimentation.DataStructures.Graph.Contracts.Properties.DenseVertexSet`2	re
 DSAExperimentation.DataStructures.Graph.Contracts.Properties.DiscardingVertexMap`2	implements	DSAExperimentation.DataStructures.Graph.Contracts.Properties.IVertexMap`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Contracts.Properties.HashVertexMap`2	implements	DSAExperimentation.DataStructures.Graph.Contracts.Properties.IVertexMap`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Contracts.Properties.HashVertexSet`1	implements	DSAExperimentation.DataStructures.Graph.Contracts.Properties.IVertexSet`1	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graph.Contracts.Properties.StampedDenseVertexMap`3	implements	DSAExperimentation.DataStructures.Graph.Contracts.Properties.IVertexMap`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graph.Contracts.Properties.StampedDenseVertexMap`3	requires	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IDenseVertices`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graph.Contracts.Properties.StampedDenseVertexSet`2	implements	DSAExperimentation.DataStructures.Graph.Contracts.Properties.IVertexSet`1	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graph.Contracts.Properties.StampedDenseVertexSet`2	requires	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IDenseVertices`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Contracts.Topologies.ChildSlotsChildren`2	implements	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildren`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Contracts.Topologies.ChildSlotsChildren`2	requires	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IChildSlots`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Contracts.Topologies.EdgeTopologyAsGraphTopology`4	implements	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IGraphTopology`2	Declared	declaration: implemented interface
