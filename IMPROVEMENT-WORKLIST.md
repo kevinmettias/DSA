@@ -10137,6 +10137,33 @@ Reconciliation:
     `DSAExperimentation.Tests` passed 5,436 of 5,436 and `DSAExperimentation.Learning.Tests` passed
     224 of 224.
 
+- **P2.97 The combined search setting, within the parameter limit — DONE (2026-12-05; the owner's
+  architectural-stabilization round; API shape only).**
+  - Why: P2.96's combined A* overload took five parameters, and the changed-file gate's parameter
+    check refuses more than four - the same gate that made StronglyConnectedComponents bundle its
+    per-call state. The two axes still composed, but the composed call read as five adjacent
+    arguments at every site.
+  - Change:
+    - A new `FrontierAndPredecessors<TVertex, TWeight, TFrontier>` names the pair - the priority
+      queue and the predecessor map - as one setting; the combined Dijkstra and A* overloads take it
+      (three and four parameters), refuse a null setting or a preloaded frontier, and hand its two
+      members to the one Explore body. A class, not a struct, because both members are references
+      and a copied struct would share them silently. The architecture row and the tests name the
+      setting.
+  - Territory: `Algorithms/ShortestPaths/FrontierAndPredecessors.cs` (new), the two overload files;
+    `DSAExperimentation.Tests/Algorithms/ShortestPaths/ShortestPathFrontierTests.cs`;
+    `ARCHITECTURE.md` §13's ShortestPaths row; the regenerated `Learning/Generated/relationships.tsv`;
+    this item.
+  - Done when: the changed-file gate is clean on the four files, both suites pass, and the index is
+    regenerated for the new public type.
+  - Must not: change any existing overload or behaviour, make the setting a mutable struct, or let
+    the bundle reach the engine as anything but its two members.
+  - Proof: the gate reports no findings on the four files; Dijkstra and A* through the bundled
+    setting record the sample graph's chain and refuse a preloaded frontier; the index grows by the
+    new type's declared rows (13,547 to 13,551); `DSA.slnx` builds with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,436 of 5,436 and `DSAExperimentation.Learning.Tests` passed
+    224 of 224.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

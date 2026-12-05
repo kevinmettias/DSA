@@ -107,7 +107,8 @@ public sealed partial class ShortestPathFrontierTests
         var predecessors = new Dictionary<WeightedNode, WeightedNode>();
 
         var distances = ShortestPath.Dijkstra<Weighted, WeightedNode, Edges, int, Heap<Candidate, Order>>(
-            default, a, new Heap<Candidate, Order>(), predecessors);
+            default, a, new FrontierAndPredecessors<WeightedNode, int, Heap<Candidate, Order>>(
+                new Heap<Candidate, Order>(), predecessors));
 
         Assert.Equal(4, distances[d]);
         Assert.Equal(b, predecessors[c]);
@@ -123,7 +124,8 @@ public sealed partial class ShortestPathFrontierTests
 
         var distance = ShortestPath.AStar<
             Weighted, WeightedNode, Edges, int, ZeroHeuristic<WeightedNode, int>, Heap<Candidate, Order>>(
-            default, a, d, new Heap<Candidate, Order>(), predecessors);
+            default, a, d, new FrontierAndPredecessors<WeightedNode, int, Heap<Candidate, Order>>(
+                new Heap<Candidate, Order>(), predecessors));
 
         Assert.Equal(4, distance);
         Assert.Equal(c, predecessors[d]);
@@ -139,13 +141,15 @@ public sealed partial class ShortestPathFrontierTests
         frontier.Push((a, 0));
         var predecessors = new Dictionary<WeightedNode, WeightedNode>();
 
+        var search = new FrontierAndPredecessors<WeightedNode, int, Heap<Candidate, Order>>(frontier, predecessors);
+
         Assert.Throws<ArgumentException>(
             () => ShortestPath.Dijkstra<Weighted, WeightedNode, Edges, int, Heap<Candidate, Order>>(
-                default, a, frontier, predecessors));
+                default, a, search));
         Assert.Throws<ArgumentException>(
             () => ShortestPath.AStar<
                 Weighted, WeightedNode, Edges, int, ZeroHeuristic<WeightedNode, int>, Heap<Candidate, Order>>(
-                default, a, d, frontier, predecessors));
+                default, a, d, search));
     }
 
     private static void AssertAgrees<TFrontier>(

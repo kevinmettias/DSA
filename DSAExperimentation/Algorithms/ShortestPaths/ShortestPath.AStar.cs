@@ -177,24 +177,20 @@ public static partial class ShortestPath
     /// <param name="weighted">The graph's weighted adjacency, as a value carrying whatever context it needs.</param>
     /// <param name="source">The vertex the path starts at.</param>
     /// <param name="target">The vertex the path ends at; the search stops once its distance is settled.</param>
-    /// <param name="frontier">
-    /// An empty priority queue the search fills with candidate (vertex, priority) pairs and drains lowest
-    /// priority first; any witness of the contract gives the same distance.
-    /// </param>
-    /// <param name="predecessors">
-    /// The map the search fills: each vertex it relaxed from, the vertex it was last relaxed from. The path
-    /// from <paramref name="target"/> back to <paramref name="source"/> is complete when a distance is
-    /// returned. The map is written rather than cleared.
+    /// <param name="search">
+    /// The frontier store and the predecessor map: an empty queue draining lowest priority first, and a map
+    /// the search fills with each relaxed vertex's predecessor. The path from <paramref name="target"/> back
+    /// to <paramref name="source"/> is complete when a distance is returned.
     /// </param>
     /// <returns>
     /// The shortest distance, zero when the two vertices are the same, or <c>null</c> when <paramref
     /// name="target"/> cannot be reached.
     /// </returns>
-    /// <exception cref="ArgumentNullException"><paramref name="predecessors"/> is null.</exception>
-    /// <exception cref="ArgumentException"><paramref name="frontier"/> already holds candidates.</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="search"/> or its predecessor map is null.</exception>
+    /// <exception cref="ArgumentException">The search's frontier already holds candidates.</exception>
     public static TWeight? AStar<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
-        TWeighted weighted, TVertex source, TVertex target, TFrontier frontier,
-        Dictionary<TVertex, TVertex> predecessors)
+        TWeighted weighted, TVertex source, TVertex target,
+        FrontierAndPredecessors<TVertex, TWeight, TFrontier> search)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
         where TVertex : class
         where TEdges : struct, IEdges<TVertex, TWeight>
@@ -202,15 +198,15 @@ public static partial class ShortestPath
         where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
     {
-        ArgumentNullException.ThrowIfNull(predecessors);
+        ArgumentNullException.ThrowIfNull(search);
 
-        if (frontier.Count != 0)
+        if (search.Frontier.Count != 0)
         {
-            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
+            throw new ArgumentException(FrontierNotEmptyMessage, nameof(search));
         }
 
         var distances = Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
-            weighted, source, target, frontier, predecessors);
+            weighted, source, target, search.Frontier, search.Predecessors);
 
         return distances.TryGetValue(target, out var distance) ? distance : null;
     }
