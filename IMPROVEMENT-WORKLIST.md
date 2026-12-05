@@ -4462,6 +4462,44 @@ fixed workload.
       (`noisy?`) at 200,000, no consistent direction either. Allocation is flat, so nothing here reads
       as a cost the phase base's body did not have; the shipped retarget stands and no consumer moves
       on this row. Logs: `F:/build/loop/scratch/w2/M1a-6/pass1/`, `.../pass2/` and `.../aa/`.
+      (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11 (10.0.26300.10075); a pinned
+      `Job(IterationCount=15, LaunchCount=1, WarmupCount=6)`. Two A/B passes, phase base `514c86d5`
+      (`F:/build/loop/scratch/phase2-base`) against `56ffc8e2`, and one A/A of the base, all with
+      `-lock F:/build/bdn-ab.lock`; the machine ran no gate or other benchmark meanwhile. The class
+      is byte-identical at the phase base and HEAD except P2.1's namespace move
+      (`git diff 514c86d5 HEAD` shows only `Graph.Engines.Dags.Trees` becoming `Graph.Dags.Trees`),
+      so both sides measured the same arms, parameters and baseline, and the workload is
+      process-independent: its fingerprint reads `f0cb38509c93f851` at 10,000 and `5221232fdd52ab80`
+      at 200,000 in all six logs. Both arms are P2.2-W1 retargets — `Reduce.Tree` in `Unguarded`
+      (the baseline) and `Reduce.Graph` in `Tracked` — so the ratio reads two body changes together.
+      Rows (before -> after, pass 1 / pass 2, each judged against the A/A): `Tracked` 10,000
+      1,001,500 -> 944,500 ns, ratio 1.61 -> 1.37, -15% within error, conclusive / 816,800 ->
+      854,400 ns, ratio 1.45 -> 1.34, -7% within error, conclusive; 200,000 29,698,500 ->
+      35,290,100 ns, ratio 1.66 -> 2.00, +20% within error, inconclusive / 30,524,100 -> 31,112,000
+      ns, ratio 2.15 -> 2.33, +8% within error, inconclusive. The baseline `Unguarded`'s own move:
+      at 10,000 623,000 -> 690,500 ns (+11%, `noisy?`) / 564,500 -> 635,700 ns (+13%, `noisy?`); at
+      200,000 17,845,000 -> 17,653,100 ns (-1%) / 14,189,000 -> 13,379,600 ns (-6%). The A/A
+      (identical base code on both sides) read `Tracked` 10,000 1,015,100 -> 836,000 ns, ratio
+      1.54 -> 1.45, -6% (its baseline -13% and its arm -18%, both `noisy?`) and 200,000 30,362,900 ->
+      37,072,200 ns, ratio 1.73 -> 2.59, +49% (its baseline -18%, `noisy?`), so at 200,000 identical
+      code read 49% apart. Allocation is flat: 1,615,493 -> 1,615,268 B (pass 1) and 1,615,165 ->
+      1,615,165 B (pass 2) at 10,000; 30,064,087 -> 30,064,835 B and 30,064,609 -> 30,064,251 B at
+      200,000 (at most +0.002%).
+      Verdicts: `Unguarded` (`Reduce.Tree`) **kept** — bdn-ab judges only ratios and its arm is the
+      baseline, so its absolute move is not A/A-judged: +11% / +13% at 10,000 and -1% / -6% at
+      200,000, while the base A/A's own baseline moved -13% / -18% (`noisy?`), so no conclusive
+      direction. Its 10,000 reading agrees in sign with M1a-2, M1a-3 and M1a-4's tree-side slowdown
+      and is flagged to the phase-2 audit with that evidence, as those records already flag it;
+      confirming it needs an A/A on absolute times or a class whose baseline the phase did not
+      change. `Tracked` (`Reduce.Graph`) **kept** — at 10,000 its ratio fell conclusively in both
+      passes, but the baseline arm is flagged `noisy?` in both (+11% / +13%), the arm's own absolute
+      time moved -6% then +5% (opposite directions, and the base A/A's own `Tracked` arm moved -18%
+      on identical code), so the ratio's fall is the baseline's move, not evidence the retargeted
+      graph body got faster — bdn-ab's rule is "Treat a `noisy?` row as unmeasured"; at 200,000 both
+      rows are inconclusive against a +49% A/A. No candidate moves, and no consumer is left on a
+      removed body: the retargeted bodies are the only ones at HEAD. The `-aa pass1 pass2` judgment
+      is conclusive on both 10,000 rows and inconclusive on both 200,000 rows. Logs:
+      `F:/build/loop/scratch/w4/M1a-6/pass1/`, `.../pass2/` and `.../aa/`.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
