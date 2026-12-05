@@ -249,10 +249,10 @@ independently-pluggable Topology witness, because none needed one:
 | Structure | Representation | Operations | Notes |
 | --- | --- | --- | --- |
 | `DataStructures/DynamicArray/` | itself (a manually-doubled `T[]`, held by `DynamicArrayStorage`, §14.3) | `Add`/`Insert`/`RemoveAt`/`Get`/`Set`, each with a `Try` form | No Topology axis at all — the only invariant is "how it's stored," which §5 step 2 classifies as Representation, not Topology |
-| `DataStructures/Stack/` | `DynamicArray<T>` (composed, not duplicated) | `Push`/`TryPop`/`TryPeek` | A stack is a sequence plus a LIFO *access constraint* — an Operations-level restriction over an existing Representation, not a new physical layout |
+| `DataStructures/Stack/` | `DynamicArray<T>` (composed, not duplicated), or a singly linked store (`LinkedStack`) | `Push`/`TryPop`/`TryPeek` | A stack is a sequence plus a LIFO *access constraint* — an Operations-level restriction over an existing Representation, not a new physical layout. `LinkedStack` is the capability's second witness, proving the relation is representation-independent |
 | `DataStructures/CircularBuffer/` (`CircularBuffer` + capacity witnesses) | a wraparound array (`_head`/`Count` masked by a power-of-two length, §20) | `TryPushFront`/`TryPushBack`, `TryPopFront`/`TryPopBack`, `TryPeekFront`/`TryPeekBack`, `IsFull` | A second, distinct Representation (wraparound, not flat) — earned by needing O(1) at *both* ends, which `DynamicArray`'s flat layout can't give the front. Its capacity is an injected invariant, unbounded or bounded at k (§20) |
 | `DataStructures/Deque/` (`Deque` + `BoundedDeque`) | `CircularBuffer<T, …>` (derived, its capacity fixed) | `PushFront`/`PushBack` (`TryPush*` when bounded), `TryPopFront`/`TryPopBack`, `TryPeekFront`/`TryPeekBack` | Both ends of the buffer, unbounded or bounded: the configurations of §20 that keep every operation, so each is the buffer itself |
-| `DataStructures/Queue/` (`Queue` + `BoundedQueue`) | `CircularBuffer<T, …>` (composed) | `Enqueue` (`TryEnqueue` when bounded), `TryDequeue`, `TryPeek`/`TryPeekRear` | FIFO is the buffer restricted to one end each — the same "sequence + constraint" relationship Stack has with `DynamicArray`, just against the wraparound Representation |
+| `DataStructures/Queue/` (`Queue` + `BoundedQueue` + `LinkedQueue`) | `CircularBuffer<T, …>` (composed), or a singly linked store (`LinkedQueue`) | `Enqueue` (`TryEnqueue` when bounded), `TryDequeue`, `TryPeek`/`TryPeekRear` | FIFO is the buffer restricted to one end each — the same "sequence + constraint" relationship Stack has with `DynamicArray`, just against the wraparound Representation. `LinkedQueue` is the relation's second witness |
 | `DataStructures/HashMap/` (`HashMap` + `HashMapEntry` + `HashMapStorage`) | bucket array + separate-chaining entries array with a free list | `Set`/`TryGetValue`/`TryRemove`/`HasKey` | The associative primitive from §2 in code: no Topology witness, because "at most one value per key" is what a map *is*, not a variable choice the way min-vs-max-heap is |
 | `DataStructures/Set/` | `HashMap<T,bool>` (composed) | `TryAdd`/`Has`/`TryRemove` | Backed by `HashMap` the way `java.util.HashSet` is backed by `HashMap<E,Object>` — membership is "is this key present," so the value is an unused placeholder |
 
@@ -267,7 +267,10 @@ relation whose capacity refuses the next enqueue) and `IDeque<T>` (insert, read 
 end). An algorithm written against the relation therefore works over any representation that
 satisfies it, while each facade keeps the surface a caller of that structure should see — the
 facades do not widen into a deque, and the bounded queue is its own capability because its insertion
-can refuse (the architecture review of 2026-12-04, its sequences discussion).
+can refuse (the architecture review of 2026-12-04, its sequences discussion). Two representations
+now witness both endpoint relations — the array-backed `Stack` and `LinkedStack`, the
+circular-buffer `Queue` and `LinkedQueue` — so each contract is proved
+representation-independent rather than asserted.
 
 ## 5. How to add anything here — a capability-first checklist
 

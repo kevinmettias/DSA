@@ -6509,6 +6509,30 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     with 0 warnings and `DSAExperimentation.Tests` passed 5,130 of 5,130; the citation test holds
     every new comment to a section `ARCHITECTURE.md` has.
 
+- **P2.11 The linked witnesses for the endpoint capabilities — DONE (2026-12-04; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: P2.10 stated the endpoint relations as contracts with one witness each, so nothing in the
+    library proved the relations are representation-independent. The review's sequences discussion
+    asks for array, circular-buffer and linked representations to satisfy the same endpoint
+    contracts.
+  - Change:
+    - `LinkedStack<Element>` implements `IStack<Element>` over a singly linked list: constant-time
+      push, peek and pop, with growth copying no elements.
+    - `LinkedQueue<Element>` implements `IQueue<Element>` over the same node with head and tail
+      pointers: constant-time enqueue, peek and dequeue.
+  - Territory: `DataStructures/Stack/`, `DataStructures/Queue/`;
+    `DSAExperimentation.Tests/DataStructures/{Stack,Queue}/`; `ARCHITECTURE.md` §4's stack and queue
+    table rows and its capability paragraph; this item.
+  - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the two
+    witnesses' capability tests; no facade, representation or contract changes; no LeetCode,
+    benchmark or solution file changes.
+  - Must not: change a facade, a representation or a contract; make a witness expose an operation
+    outside its capability; add an allocation to a non-growing operation.
+  - Proof: each witness is driven through its interface by its own capability test, answering the
+    same laws the array-backed and circular-buffer witnesses answer (drain order, empty Try forms,
+    interleaved push/pop and the tail realignment after a drain); `DSAExperimentation` built with 0
+    warnings and `DSAExperimentation.Tests` passed 5,136 of 5,136.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
