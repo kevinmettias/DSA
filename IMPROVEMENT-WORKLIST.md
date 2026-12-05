@@ -7857,10 +7857,35 @@ the deferred list rather than another run.
   - Must not: change `PermutationCycles`, its sign or its constants, or let the interface promise a
     cost.
   - Proof: both strategies agree on six hand permutations and 100 random ones over degrees 1 to 8;
-    both answer the identity even, a transposition odd and a three-cycle even; every answer is one
+    the inversion strategy answers the degree-4 identity even, a transposition odd and a three-cycle
+    even, and the cycle strategy is held to it by the agreement cases; every answer is one
     of `PermutationCycles`' two constants; `DSAExperimentation` built with 0 warnings,
     `DSAExperimentation.Tests` passed 5,279 of 5,279 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its proof's known-case
+    half corrected as above and its two passing counts marked as the landing's. `696bdfb8a` is an
+    ancestor of HEAD and touched only the three library files, their test, the generated index,
+    `ARCHITECTURE.md` and this item; `git diff 696bdfb8a HEAD` over the Symmetry folders shows only
+    P2.40's new canonical-form files, and `Permutation.cs` and `PermutationCycles.cs` have no commit
+    since, so the two theorems and the sign constants are the landing's. At HEAD
+    `IPermutationParity.Sign` answers +1/-1 and names them as `PermutationCycles`'
+    (`IPermutationParity.cs:12-17`); `CycleCountParity.Sign` delegates to `PermutationCycles.Sign`
+    (`CycleCountParity.cs:14`), which answers from `Degree - Count` in O(n)
+    (`PermutationCycles.cs:51-61`, the constants at `:22` and `:25`); `InversionCountParity.Sign`
+    counts the image pairs out of order in an n² double loop with no extra storage
+    (`InversionCountParity.cs:15-32`); the generated index names both implementers
+    (`relationships.tsv:3206`, `:3210`); and §13's Symmetry row carries the two-theorem sentence
+    (`ARCHITECTURE.md:1051`). The interface's XML docs state no cost - the file-level comment that
+    describes the two theorems' costs is commentary - so the must-not holds. The six `SignCases` and
+    the 100 random samples at degrees 1-8 assert the strategies equal and each cycle answer one of
+    the two constants (`PermutationParityTests.cs:20-47`), while `Sign_IdentifiesTheKnownCases`
+    asserts only `InversionCountParity` on the degree-4 identity, transposition and three-cycle
+    (`:49-59`); the agreement theory's six cases do include a degree-3 identity, transposition and
+    three-cycle, so the Proof now states the division of evidence rather than claiming both were
+    asserted on those three. Proof rerun: the eight focused facts pass 8 of 8; replacing
+    `images[first] > images[second]` with `<` failed 5 of 8 (3 passed), and restoring the comparison
+    left `git status` and `git diff` empty and the 8 facts green; the suites pass 5,433 of 5,433 and
+    224 of 224 at HEAD, so 5,279 and 205 are the landing's counts.
 
 - **P2.36 The range-query contract — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -11229,6 +11254,36 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-05 — P2.35's permutation-parity record holds when re-read against HEAD, with its proof's
+  known-case half corrected and its two passing counts marked as the landing's. `696bdfb8a` is an
+  ancestor of HEAD and touched only `IPermutationParity`, `CycleCountParity`,
+  `InversionCountParity`, `PermutationParityTests`, the generated index, `ARCHITECTURE.md` and this
+  item; since it, the only commits under the Symmetry folders are P2.40's additive canonical-form
+  files, and `Permutation.cs`/`PermutationCycles.cs` have none, so the two theorems, the +1/-1
+  constants and the test bytes are the landing's. At HEAD the interface answers the sign in
+  `PermutationCycles`' terms, the cycle strategy delegates to the O(n) `Degree - Count` sign, and
+  the inversion strategy counts the disagreeing image pairs in O(n²) with no extra storage; the
+  generated index names both implementers (3206, 3210) and §13's Symmetry row carries the
+  two-theorem sentence (1051). The must-not holds: the interface's XML docs promise no cost, and
+  `PermutationCycles`, its sign and its constants are unchanged. The proof's literal test split is
+  narrower than it claimed - only `InversionCountParity` is asserted on the degree-4 known cases,
+  while the cycle strategy is held to it through the six-case agreement theory and 100 random
+  samples - so the Proof now states that division; this pass reran it: the 8 focused facts pass,
+  flipping the inversion comparison to `<` fails 5 of 8, and the restored file leaves `git status`
+  and `git diff` empty and the 8 facts green. The suites pass 5,433 of 5,433 and 224 of 224 at
+  HEAD, so the record's 5,279 and 205 are the landing's counts. This is the pass's unit because
+  every implementable item is claimed (`measure-phase-2` and `records-p1.5-w2-audit` by claim
+  directories with no owner file, and `records-p2.32-audit`, `records-p2.33-audit` and
+  `records-p2.36-audit` by w5, w4 and w3) or waits (P2.7-W2b to W2d on the measurement the
+  2026-12-04 directive defers, P2.8's remainder on the owner queue, and P3.3-W2, P3.4 and phase 4
+  on that directive), and P2.35 is a phase-2 item no records claim had covered. It claims
+  `records-p2.35-audit`. Checked: `git merge-base --is-ancestor 696bdfb8a HEAD`, the landing's stat
+  and name list, the diff over the Symmetry folders and tests since, the three library files, the
+  test file, `PermutationCycles`, the generated rows, §13's Symmetry row, the Release build, the
+  5,433- and 224-test suites, the focused facts before, under and after the mutation, and
+  `git status`/`git diff` empty after the restore. Docs-only, so the ledger is the only changed
+  file and no build or lint scope applies beyond the lander's gate. (w1)
 
 - 2026-12-05 — P2.2's record (both passes, W1 and W2) holds when re-read against HEAD. `a402eebf`
   and `3a0ba653` are ancestors; the only later commits in the territory are additive (P2.3's
