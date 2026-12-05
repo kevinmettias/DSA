@@ -4559,6 +4559,40 @@ fixed workload.
       removed; the two passes above are the first runs of the sub-pass with the required lock, and
       the sub-pass spent about 24 minutes of BenchmarkDotNet time. Logs:
       `F:/build/loop/scratch/w5/M2a-5/pass1/` and `.../pass2/`.
+    - **Record — M1a-7 `ConnectedComponentsOrderBenchmarks` (2026-12-04).** Environment: .NET 10.0.13
+      (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11 (10.0.26300.10075). Two A/B
+      passes, phase base `514c86d5` (`F:/build/loop/scratch/phase2-base`) against `aa555a88`, and one
+      A/A of the base, all with `-lock F:/build/bdn-ab.lock` and `-build`. The class is byte-identical
+      at the phase base and HEAD (`git diff 514c86d5 HEAD` over its file is empty), so both sides
+      measured the same arms, parameters and baseline, and the rows read P2.2-W1's engine retarget and
+      P2.4-W3's `Count` body, which both arms call. The candidate is `BreadthFirst`; its control is
+      the class baseline `DepthFirst`, which runs the same retargeted bodies. Rows (before -> after,
+      pass 1 / pass 2, each judged against the A/A; candidate ratio and change, the baseline's own
+      move): Side=100 `BreadthFirst` 468.7 -> 434.3 us, ratio 1.15 -> 1.13, -2% within error (baseline
+      408.0 -> 385.8 us, -5%), inconclusive / 570.3 -> 371.6 us, 1.35 -> 1.28, -5% (baseline 422.2 ->
+      291.1 us, -31% `noisy?`), inconclusive; Side=400 10,835.0 -> 12,984.9 us, 1.78 -> 2.40, +34%
+      within error (baseline 6,080.2 -> 5,417.8 us, -11% `noisy?`), conclusive / 11,137.8 -> 9,175.4
+      us, 1.93 -> 1.77, -8% (baseline 5,762.8 -> 5,180.9 us, -10% `noisy?`), inconclusive. The A/A
+      (identical base code on both sides) read the 100 row -34% within error (554.8 -> 549.3 us,
+      baseline +50% `noisy?`) and the 400 row -9% (14,876.1 -> 11,603.5 us, ratio 2.19 -> 1.98,
+      baseline -14% `noisy?`), so this class's noise is wide. Verdicts: `BreadthFirst` is **kept** —
+      no row is a strict gain in both passes, and the only conclusive row (400, pass 1) points 34%
+      slower; `DepthFirst` (the baseline and BreadthFirst's control) is **kept** as well — its
+      absolute time fell in every reading (-5% / -31% at 100 and -11% / -10% at 400), but bdn-ab
+      judges ratios and this arm is the denominator, so that move is not A/A-judged, and the A/A's own
+      baseline moved +50% / -14% on identical code. Allocation is flat between sides: `BreadthFirst`
+      616.33 KB at 100 and 7,587.43 -> 7,587.44 KB (pass 1), 7,587.38 -> 7,587.4 KB (pass 2) at 400,
+      against `DepthFirst`'s 315.11 KB and 2,840.85 KB (alloc ratios 1.96 and 2.67). The Workload
+      column reads `Side=100; const LanePeriod=3, WaterOffset=2; fingerprint 7d1a962ac0c3b015` before
+      and `...3e8a79f6a97dd988` after in pass 1 (`Side=400`: `77d06d1a57b3fbbc` /
+      `3cee40c4bece3f29`), the same pair in pass 2, while the A/A reproduces the base fingerprint on
+      both of its sides (`7d1a962ac0c3b015` and `77d06d1a57b3fbbc`): the difference is P2.3's
+      `Grid._rankTables` field (`bc403b79`), which `FingerprintWalk` hashes among the prepared
+      `Grid`'s declared instance fields although it is null after setup and the passable map, node
+      list and constants are unchanged, so it records the representation the phase added, not a
+      different draw. Flagged for the phase-2 audit: a field added to a nested object of a
+      hand-written class's prepared state changes that class's fingerprint with no change to the
+      logical input. Logs: `F:/build/loop/scratch/w5/M1a-7/pass1/`, `.../pass2/` and `.../aa/`.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
