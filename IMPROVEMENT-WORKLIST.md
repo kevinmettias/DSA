@@ -2619,11 +2619,11 @@ fixed workload.
     files, and `GridNode.cs` says in its own comment that it is a reference type only because the
     contracts require one;
   - adjacency that depends on context has no channel, so every node carries its context
-    (`GridNode.Grid`, `JumpGridNode.JumpGrid`, `PositionNode.ReversalBoard`,
-    `AlternatingGridNode.Penalty`), and a rule that depends on runtime state is pushed into
-    mutable node fields: the two solution `IDagTopology` witnesses
-    (`RestrictedPathChildTopology`, `WaysChildTopology`) filter each node's edges by that node's
-    mutable `Dist` at call time;
+    (`GridNode.Grid`, `JumpGridNode.Grid` of type `JumpGrid`, `PositionNode.Board` of type
+    `ReversalBoard`, `AlternatingGridNode.Penalty`), and a rule that depends on runtime
+    state was pushed into mutable node fields: the two solution `IDagTopology` witnesses
+    (`RestrictedPathChildTopology`, `WaysChildTopology`, deleted by P2.5-W2 for
+    `RestrictedPathSuccessors`/`WaysSuccessors`) filtered each node's edges by its mutable `Dist`.
   - an index cannot be a vertex, so the array-and-index trees fail §13.9's first test, which
     §21.9 revised to pass once a topology carries its storage and the index is an identity
     distinct from it (§13.7).
@@ -12048,6 +12048,40 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   list, the 1,105-file count, the 20/68/78 and 99 test runs at HEAD, the 2,252-row test discovery,
   and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w4)
+- 2026-12-04 — P2.2's parent record holds when re-read against HEAD, with its two mutable-witness
+  statements corrected. The heading's landings resolve and run in order: `a402eebf` (W1) is an
+  ancestor of `3a0ba6532` (W2), which is an ancestor of P2.3's `bc403b79f`, and P2.1's
+  `6896090ad` precedes W1; W1's stat carries `ISuccessors.cs`, the engines and the three static
+  adapters, and the new public overloads that take a `TSuccessors : struct, ISuccessors<...>`
+  (`Reduce.cs:228`, `:247`, `:324`, `:350`), while W2's carries `GridCell`, `GridSuccessors`,
+  `CellChildren` and `ValueVertexIdentityTests`, so the two-pass summary is exact. The Why's first
+  and third costs hold: `Grid.NodeAt` caches a `GridNode?[]` sized `Rows * Cols`
+  (`Grid.cs:38`, `:91-93`), `WeightedGrid.BuildNodes` creates one `WeightedGridNode` per open cell
+  (`WeightedGrid.cs:42-56`), `GridNode.cs:3-8` gives its reference-type reason, `IGraphTopology`
+  and `IEdgeTopology` still constrain `TNode : class` (so the DAG and tree contracts inherit it),
+  and ARCHITECTURE §21.9's interface-before-second-implementation bullet (`:5360-5365`) and
+  index-as-identity revision (`:5372-5381`) say what the parent cites. What was untrue was the
+  second cost's present tense and its member names: `RestrictedPathChildTopology` and
+  `WaysChildTopology` were deleted by P2.5-W2 (`cdfbafea3`), which took the Dijkstra run's
+  children into `RestrictedPathSuccessors` and `WaysSuccessors`
+  (`RestrictedPathSuccessors.cs:12`, `WaysSuccessors.cs:12`), so no code filters edges by a
+  mutable `Dist` at call time; and the nodes' context members are `JumpGridNode.Grid` (a
+  `JumpGrid`) and `PositionNode.Board` (a `ReversalBoard`), not the types' names
+  (`JumpGridNode.cs:8`, `PositionNode.cs:16`). The sentence now states the cost in the past
+  tense, names the replacement, and gives the member names. The 108-references-in-28-files
+  figure is left as written: the 2026-12-04 drops pass (`:9056`) already found it does not
+  reproduce as a solution-only count but is consistent with the catalog-wide one it took. No
+  status, done-when, must-not, code, test, benchmark or pending-list entry changes. This is the
+  pass's unit because every implementable item is claimed (`measure-phase-3` by w3,
+  `records-p2.7-w1-parent-audit` by w4, `records-p2.8a-audit` by w1 and `records-p2.8c-audit`
+  by w2) or waits (P2.7-W2a to W2d on the phase-2 measurement's remaining sub-passes, P2.8b on
+  the owner queue, P3.3-W2 and phase 3's audit on P3.4, and phase 4 on phase 3's audit). It
+  claims `records-p2.2-parent-audit`. Checked: the two commits' stats and ancestry, P2.1's and
+  P2.3's landings, `ISuccessors.cs` and the four `Reduce` overloads, `Grid.cs`, `WeightedGrid.cs`,
+  `GridNode.cs`, the three context node declarations, the deleted-witness history in
+  `cdfbafea3`, their replacements, ARCHITECTURE §21.9, the earlier figure entry, and `git diff`
+  showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test
+  or lint scope applies beyond the lander's gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
