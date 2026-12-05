@@ -4462,7 +4462,8 @@ fixed workload.
       (`noisy?`) at 200,000, no consistent direction either. Allocation is flat, so nothing here reads
       as a cost the phase base's body did not have; the shipped retarget stands and no consumer moves
       on this row. Logs: `F:/build/loop/scratch/w2/M1a-6/pass1/`, `.../pass2/` and `.../aa/`.
-      (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11 (10.0.26300.10075); a pinned
+    - **Record — M1a-6 `VisitGuardBenchmarks`, second run (2026-12-04, w4).** Environment:
+      .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11 (10.0.26300.10075); a pinned
       `Job(IterationCount=15, LaunchCount=1, WarmupCount=6)`. Two A/B passes, phase base `514c86d5`
       (`F:/build/loop/scratch/phase2-base`) against `56ffc8e2`, and one A/A of the base, all with
       `-lock F:/build/bdn-ab.lock`; the machine ran no gate or other benchmark meanwhile. The class
@@ -9659,6 +9660,29 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   while admitting the rows P2.8a keeps. The other two snapshot checks still cover every dataset row's
   shape and notation; no assertion was dropped without a replacement. Checked: the failure at HEAD
   before this pass's change and after it, and the repaired test over all 78,752 kept cases. (w1)
+- 2026-12-04 — M1a-6's second run is kept as its own record and labelled, not merged into the
+  first. Two passes measured `VisitGuardBenchmarks` before either record landed: w2's against
+  `b3abbfeb` (logs `F:/build/loop/scratch/w2/M1a-6/`) and w4's against `56ffc8e2` (logs
+  `F:/build/loop/scratch/w4/M1a-6/`), so neither read the other's ledger edit. w4's commit
+  `e9fcdc63` added its record without the heading, so the ledger ran w2's record straight into a
+  block beginning "(10.0.1326.50504), X64 RyuJIT AVX2", and a reader could not tell which
+  sub-pass or class it recorded. The block now begins "- **Record — M1a-6
+  `VisitGuardBenchmarks`, second run (2026-12-04, w4).** Environment: .NET 10.0.13", matching its
+  commit message, its log directory and the other records' shape; no row, verdict, log or HEAD
+  changes. M1a-6 remains one sub-pass with two runs, so P2.7-M's "every class ... belongs to
+  exactly one part and one sub-pass" still holds (the class is M1a-6's), and the phase-2 audit can
+  read each run for what it is. The duplicate is recorded as a cost: two concurrent passes spent
+  two measurement windows on one sub-pass because each read a HEAD without the other's unlanded
+  record; its two runs agree (`Tracked` and `Unguarded` kept), so nothing is re-measured. Checked:
+  `git show e9fcdc63 -- IMPROVEMENT-WORKLIST.md` (its added block starts mid-sentence), the two
+  records' HEADs and ancestry (each measured HEAD is an ancestor of the commit that recorded it),
+  the same-day records' `Environment: .NET 10.0.13 (10.0.1326.50504)` line, and every other
+  P2.7-M record's `- **Record — M` heading (none other is missing). This is the pass's unit
+  because every implementable item is claimed (`measure-phase-2` by w5, `p2.8c` by a pass,
+  `p2.9` by w3, `P3.2` by opus, `spec-phase-4` by w2) or waits (P2.7-W2a to W2d on the
+  measurement's unrecorded parts, P2.8b on the owner queue, P3.3-W1a and the rest of phase 3 on
+  P3.2). Docs-only, so the ledger is the only changed file and no build, test or lint scope
+  applies. Claims `records-phase2-m1a-6-second-run`. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
