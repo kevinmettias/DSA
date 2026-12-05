@@ -10349,6 +10349,46 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   2026-12-04; `git show -s d24badfb` and `d2862194f` against P2.8c's two halves as the item body
   records them; and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
   file and no build, test or lint scope applies beyond the lander's gate. (w1)
+- 2026-12-04 — M1a-7's and M1a-8's records hold when re-read against their logs, so the two
+  verdicts P2.7-W2a reads stand unchanged. Every row was re-derived with `bdn-ab report -aa` over
+  each pass and its class's A/A and checked against the raw tables: M1a-7's pass 1 reads
+  `BreadthFirst` Side=100 -2% (inconclusive) and Side=400 +34% (conclusive), pass 2 -5% and -8%
+  (both inconclusive), the A/A -34% and -9%, the baseline's own moves -5% / -11% (`noisy?`) and
+  -31% (`noisy?`) / -10% (`noisy?`), the A/A baseline's +50% (`noisy?`) and -14% (`noisy?`),
+  allocation 631,122 B on every side at 100 and 7,769,539 -> 7,769,528 B then 7,769,477 ->
+  7,769,498 B at 400, and the Workload fingerprints `7d1a962ac0c3b015` / `77d06d1a57b3fbbc`
+  before and `3e8a79f6a97dd988` / `3cee40c4bece3f29` after in both passes, the A/A reproducing
+  the base pair on both sides. M1a-8's `DagFoldMemoized` reads StepCount=20 -34% (conclusive)
+  and -41% (conclusive), 30 -25% (conclusive) and -6% (within error, inconclusive), the
+  baseline's moves +0% / -3% and -22% (`noisy?`) / -3%, the A/A's arm changes +4% / +15%
+  (baseline -7% / -27% `noisy?`), allocation 3,960 -> 2,168 B against the A/A's flat 3,960 ->
+  3,960 B, and fingerprints `ee810c77f26c346d` / `fcff1e33d2cbd041` before and
+  `6b0d78d54c1c8e08` / `ce8c71cec10ed2e8` after, the A/A again reproducing the base pair. So
+  M1a-7's every-row "kept" (both arms call the retargeted bodies; no consumer moves on the row)
+  and M1a-8's "moved" at 20 with 30 recorded rather than claimed follow P2.7-M's rule — a row
+  decides only where both passes are conclusive in the same direction. The two flagged
+  fingerprint differences are representation-only, and the mechanism is checked at source:
+  `FingerprintWalk.PushFields` hashes every declared instance field by name, a private nullable
+  one included (`FingerprintWalk.cs:169-183`), over the benchmark instance after setup
+  (`WorkloadFingerprint.cs:17,46`); `Grid._rankTables` (`Grid.cs:43`) is null because
+  `ConnectedComponentsOrderBenchmarks.Setup` builds `new GridNode(row, col, grid)` itself
+  (`ConnectedComponentsOrderBenchmarks.cs:28-45`) and never builds ranks, and
+  `RestrictedPathGraph.Successors` (`RestrictedPathGraph.cs:26`) is frozen by `Build` from the
+  same nodes and distances (`RestrictedPathGraph.cs:28-35`). Each adds field tokens and a value
+  to the hash, so the sides differ with no change to the logical input; both findings stand for
+  the phase-2 audit, as the records flag them, and nothing here moves a consumer. Verified at
+  HEAD: the two benchmark classes are byte-identical to `514c86d5` (empty `git diff`), and
+  M1a-8's named entry point
+  `NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold(RestrictedPathGraph)`
+  hands `graph.Successors` to `DagFold.Fold` (`...Solution.cs:68-71`). This is the pass's unit
+  because every implementable item is claimed (`measure-phase-2` by w5, `measure-phase-3` by w4
+  and `records-phase3-api-shapes` by w1) or waits (P2.7-W2a to W2d on the phase-2 measurement's
+  remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4 on the phase-2
+  audit). It claims `records-m1a-7-m1a-8-audit`. Checked: the six M1a-7 and six M1a-8 class logs
+  and their A/A directories, `bdn-ab report` over each pass and each A/A, the two classes'
+  `git diff 514c86d5 HEAD`, the fingerprint, grid and restricted-path sources above, and `git
+  diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no build,
+  test or lint scope applies beyond the lander's gate. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
