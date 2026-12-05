@@ -6921,6 +6921,31 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     five values; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,223
     of 5,223 and `DSAExperimentation.Learning.Tests` passed its generated-index law.
 
+- **P2.24 The TTL cache, composing the map with the deadline queue — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's expiration family names "expiring sets and maps, TTL caches". The library had
+    an expiring set and both deadline configurations, but no map whose entries lapse, and no mechanism
+    composing the two families the review says mechanisms should compose.
+  - Change:
+    - `TtlCache<TKey,TValue>` holds values in a hash map and one life per entry in the deadline
+      queue; purging takes every lapsed life and forgets its key, skipping a stale life whose entry a
+      later set replaced.
+    - Setting a key again restarts its life; reads and counts purge first; time is passed in and
+      must not run backwards; an expiry saturates at the int's end rather than wrapping.
+  - Territory: `Mechanisms/TtlCache/`; `DSAExperimentation.Tests/Mechanisms/TtlCache/`; the
+    generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's mechanism rows and
+    §17.6b's mechanism paragraph; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the cache's laws, and
+    `DSAExperimentation.Learning.Tests` passes against the regenerated index; no existing mechanism
+    changes; no LeetCode, benchmark or solution file change.
+  - Must not: hide a lapsed entry instead of forgetting it, read a clock inside the cache, scan the
+    map to purge, or change `ExpiringSet` or the deadline queues.
+  - Proof: a value reads until its life ends and then answers false; setting again restarts the life
+    and the old value is gone; a count at one moment lets one lapsed entry go while the living one
+    stays; an unknown key answers false; backward time throws; a TTL below 1 throws;
+    `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,229 of 5,229 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
