@@ -11092,6 +11092,27 @@ Reconciliation:
     fold — evidence: SkewedFoldTierBenchmarks"; the suite passes 247 of 247; the gate reports 0
     findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.126 The specialization index states what it pairs, and the records keep their headings — DONE
+  (2026-12-05; the owner's architectural-stabilization round; no timed code changes).**
+  - Why: the index P2.125 added named each record's ends and evidence but not the implementations the
+    record pairs on each side, which is the record's actual content; and the heading-pairing check
+    that makes a record's eight aspects findable was proved only over probe fixtures, never over the
+    learning project's own five records, so a heading drifted from its record could render without
+    its prose and no test would say so.
+  - Change:
+    - Each index line now reads "From specializes to To - `fromImplementation` to `toImplementation`;
+      evidence: `type`", and the index test pins both identities. A test applies
+      `SpecializationFindings` to the learning project's records and documents and finds none.
+  - Territory: `DSAExperimentation.Learning/Pages/SpecializationIndex.cs`;
+    `DSAExperimentation.Learning.Tests/SpecializationIndexTests.cs`, `ConceptTests.cs`; the
+    regenerated `Generated/Specializations/README.md`; this item.
+  - Done when: the learning suite passes with the new assertions and the real-set check, the page is
+    fresh, and the gate reports no finding on the changed files.
+  - Must not: copy a record's eight-aspect prose onto the index, or weaken the probe's pairing rule.
+  - Proof: the DAG fold's line reads "DagFold to TreeFold; evidence: SkewedFoldTierBenchmarks"; the
+    real-set pairing check reports nothing; the suite passes 248 of 248; the gate reports 0 findings;
+    `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

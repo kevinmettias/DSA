@@ -23,7 +23,9 @@ public sealed partial class SpecializationIndexTests
                 entries,
                 line => line.Contains($"../Concepts/{record.From.Type.Name}.md", StringComparison.Ordinal)
                     && line.Contains($"../Concepts/{record.To.Type.Name}.md", StringComparison.Ordinal)
-                    && line.Contains(EvidenceName(record), StringComparison.Ordinal));
+                    && line.Contains(EvidenceName(record), StringComparison.Ordinal)
+                    && line.Contains(record.FromImplementations[0].Identity, StringComparison.Ordinal)
+                    && line.Contains(record.ToImplementations[0].Identity, StringComparison.Ordinal));
         }
     }
 

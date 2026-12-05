@@ -85,6 +85,18 @@ public sealed partial class ConceptTests
             ],
             Enum.GetNames<ConceptFamily>());
 
+    // A record whose heading the specialized concept's document lacks would render without its prose;
+    // the pairing check the probe proves is applied to the learning project's own records here.
+    [Fact]
+    public void EveryLearningRecord_PairsWithItsSpecializedDocumentsHeading()
+    {
+        var findings = ConceptDocuments.SpecializationFindings(
+            ConceptSet.TypesIn(typeof(Concept).Assembly),
+            LearningConceptsFolder());
+
+        Assert.True(findings.Count == 0, string.Join(Environment.NewLine, findings));
+    }
+
     // The page's authored skeleton is the same for every concept, not only the slices': each of the
     // twelve sections is present in every concept's document, so no page renders the placeholder.
     [Fact]

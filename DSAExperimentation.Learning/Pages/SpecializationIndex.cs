@@ -51,12 +51,19 @@ internal static class SpecializationIndex
             .OrderBy(record => TitleOf(record.From.Type), StringComparer.Ordinal)
             .ThenBy(record => TitleOf(record.To.Type), StringComparer.Ordinal)];
 
+    // One line per record: the two concepts linked, the implementations each side names, and the
+    // evidence the record rests on, so the index states what the specialization actually pairs.
     private static void AppendRecord(StringBuilder text, SpecializationRecord record) =>
         text.Append("- [").Append(TitleOf(record.From.Type)).Append("](")
             .Append(ConceptPages.LinkFromGenerated(record.From.Type)).Append(") specializes to [")
             .Append(TitleOf(record.To.Type)).Append("](")
-            .Append(ConceptPages.LinkFromGenerated(record.To.Type)).Append(") — evidence: `")
+            .Append(ConceptPages.LinkFromGenerated(record.To.Type)).Append(") — ")
+            .Append(IdentitiesOf(record.FromImplementations)).Append(" to ")
+            .Append(IdentitiesOf(record.ToImplementations)).Append("; evidence: `")
             .Append(record.Evidence.FullName).Append('`').Append(LearningConstants.LineFeed);
+
+    private static string IdentitiesOf(IReadOnlyList<RelationshipEnd> implementations) =>
+        string.Join(", ", implementations.Select(end => $"`{end.Identity}`"));
 
     private static string TitleOf(Type conceptType) => ConceptSet.InstanceOf(conceptType).Title;
 }
