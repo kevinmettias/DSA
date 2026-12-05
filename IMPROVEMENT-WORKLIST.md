@@ -5870,7 +5870,15 @@ measured.
     answered on 2026-12-04 (presence beside the read), so both passes build in that shape.
 
 - **P3.1-W1 The form, its universe and the adapters — DONE (2026-12-04, the owner's session, before phase 2's audit by the owner's exception in "L12 loop decisions"; first of P3.1's two
-  passes; runs first in phase 3).**
+  passes; runs first in phase 3; `0f9ee6207`).** Verified at HEAD `84d24569d`: the form refuses
+  its seven malformed fixtures over five rules, each by its own message; its dense universe walks a
+  form through `Reduce.Graph`'s dense guard visiting every node once with no hash set; a value
+  vertex probe observes that no boxed equality call is made; the dedicated tree
+  `ToBinaryTreeNode` builds agrees with its form node for node through `SlotTreeSuccessors`; and
+  P2.5's tree suite passes over that successor value — 20 tests. Proofs rerun: a slot-0-only view
+  fails the agreement and right-only tests, removing `IDenseVertices` stops the dense-guard
+  overload compiling (CS0315), and dropping the reachability check fails the suite's two
+  unreachable rows, each file restored byte for byte (20 of 20 pass again).
   - Why: the neutral logical form is the one input all four derivations are built from, and its
     validated construction is what makes a derived witness's tree promise hold by construction; the
     dense universe and the adapters are what let P2.3's universe overloads walk it and what build the
@@ -5905,7 +5913,7 @@ measured.
     `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/**` and
     `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/**` for the new tests and
     fixtures; `ARCHITECTURE.md` §3.2's contract list, §13.3's rows for `Graph/Dags/Trees/` and
-    `Graph/Contracts/Topologies/` and §13.7's witness paragraph where the bridge is stated; §21.6 if
+    `Graph/Contracts/Topologies/` and §13.9's slots paragraph where the bridge is stated; §21.6 if
     a detail changes; this item. Nothing under `Algorithms/` is touched.
   - Done when:
     - the form, the universe, the bridge and the adapter exist, and every existing test project
@@ -11662,6 +11670,36 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   §3.2's rows, §13.3's three folder rows, §13.7's `HeapArraySlots` paragraph, §21.9, and `git diff`
   showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
   lint scope applies beyond the lander's gate. (w4)
+- 2026-12-04 — P3.1-W1's record is re-read against HEAD and its proofs rerun. The form, its dense
+  universe, the slots-to-tree bridge and the adapter are the recorded shapes at HEAD
+  (`BinaryTreeForm.cs`, `BinaryTreeFormVertices.cs`, `SlotTreeSuccessors.cs`,
+  `BinaryTreeSlotsSource.cs`), no later commit touched the five types or the four test and fixture
+  files (`git log 0f9ee6207..HEAD` empty over them), and the 20 scoped tests pass. Three proofs
+  rerun, each file restored byte for byte from HEAD (tree clean, 20 of 20 pass again):
+  `BinaryTreeSlots.ChildIn(1)` answering null — a slot-0-only view — fails
+  `DedicatedTreeFromAForm_AgreesWithTheForm_NodeForNode` and
+  `Successors_RightOnlyChild_KeepsItsRightSlotInTheView` (2 of 20 fail); dropping
+  `IDenseVertices<int>` from `BinaryTreeFormVertices` fails the Tests build with CS0315 at
+  `BinaryTreeFormVerticesTests.cs:40`, the dense-guard `Reduce.Graph` call, so the dense-guard
+  overload is what the walk uses; and the reachability test changed to `> left.Length` fails the two
+  malformed rows that name `UnreachableMessage` (2 of 11 fail). Two record corrections: the heading
+  now names its landing commit `0f9ee6207` and a Verified summary, as its siblings P3.1-W2 and P3.2
+  do and as the ledger (unlike the commit message) is what later passes read; and the Territory's
+  "§13.7's witness paragraph where the bridge is stated" now names §13.9's slots paragraph, where
+  the bridge sentence actually is (`ARCHITECTURE.md:1498-1500`) — §13.7's witness rows never
+  mention `SlotTreeSuccessors`, and P3.2's item carries the same §13.7 pointer for the tier matrix,
+  which is also in §13.9 (`:1518-1523`) and is left to P3.2's own audit. No item status, Change
+  bullet, done-when, test, code or pending-list entry changes. This is the pass's unit because
+  every implementable item is claimed (`measure-phase-2` and `records-p2.7m-m1a-9-lock` by w5,
+  `records-p2.4-w1-audit` by w4, `records-p2.6-w2-audit` by w2 and `records-p3.3-w1b-audit` by w3)
+  or waits (P2.7-W2a to W2d on the phase-2 measurement's remaining sub-passes, P2.8b on the owner
+  queue, P3.3-W2 on P3.4, and phase 4 on the phase-2 audit). It claims `records-p3.1-w1-audit`.
+  Checked: the four types, the four test and fixture files, `IChildSlotsSource.cs` and
+  `IDenseVertices.cs:10`, ARCHITECTURE §3.2's contract list, §13.3's two rows and §13.9's slots
+  paragraph, the generated relationships rows (`:2679-2683`, `:2736-2738`), `0f9ee6207`'s stat and
+  ancestry, and the 20-test runs before, during (2 of 20 failing) and after each mutation, with
+  `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
