@@ -7785,6 +7785,35 @@ the deferred list rather than another run.
     prepared state; a non-positive capacity or length throws; `DSAExperimentation` built with 0
     warnings, `DSAExperimentation.Tests` passed 5,271 of 5,271 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its passing counts marked
+    as the landing's. `e02744e7c` is an ancestor of HEAD and its nine files are the Change's and
+    Territory's (the contract, `AllocationFit`, the two witnesses, `ContiguousFreeRuns`, their test,
+    `ARCHITECTURE.md`, the generated index and this item); `git log e02744e7c..HEAD` over both
+    allocation folders is empty, so the code and test are byte-identical at HEAD. What holds:
+    `IContiguousAllocator` states `Capacity`, `FreeCount`, `TryAllocate(int, out int start)` and
+    `TryRelease(int start, int length)` with the exact-release and merge notes
+    (`IContiguousAllocator.cs:14-35`); `FirstFitContiguousAllocator` and
+    `BestFitContiguousAllocator` each hold one internal `ContiguousFreeRuns` and forward both members,
+    differing only in the `AllocationFit` argument (`FirstFitContiguousAllocator.cs:23`,
+    `BestFitContiguousAllocator.cs:24`); the shared bookkeeping keeps the free runs in start order,
+    keys held runs by start, refuses an unknown start or a wrong length
+    (`ContiguousFreeRuns.cs:77-80`) and merges a released run with either free neighbour
+    (`:101-115`); `IAllocator` and `BoundedAllocator` are not among the landing's files. The tests
+    cover the consecutive front allocation and the exhausted refusal (`ContiguousAllocatorTests.cs:
+    10-21`), the rejoin and whole-run reallocation (`:24-34`), the unknown-start, wrong-length and
+    double-release false answers (`:37-46`), first-fit 0 versus best-fit 3 on the prepared state
+    (`:49-70`) and the non-positive capacity and length throws (`:73-83`). The generated index still
+    carries both declared rows (`Learning/Generated/relationships.tsv:13537`, `:13539`) and §13's
+    Allocation row names the contract and both strategies with the rule (`ARCHITECTURE.md:1015`).
+    Proof rerun: removing the right-neighbour merge from `InsertFree` failed exactly
+    `TryRelease_RejoinsNeighboursAndTheRunIsAllocatableAgain` (1 failed, 5 passed); the reverse Edit
+    left `git status` and `git diff` empty and the focused tests pass 6 of 6. At HEAD the library
+    builds with 0 warnings, `DSAExperimentation.Tests` passes 5,433 of 5,433 and
+    `DSAExperimentation.Learning.Tests` passes 224 of 224, so the record's 5,271 and 205 are the
+    landing's counts. Observation: the coalescing test exercises the right neighbour (release at 0
+    with `[1, 4)` free); the left-neighbour merge is held by inspection of `InsertFree`'s first
+    block, and no done-when is affected. No status, requirement, done-when, must-not or pending-list
+    entry changes. (w2)
 
 - **P2.35 The permutation-parity capability — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -18401,6 +18430,32 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   index's rows, §13.3's row, the focused 2-of-2, full 5,433-of-5,433 and Learning 224-of-224 runs,
   the mutation and its byte-identical restore, and `git diff` showing only this ledger. Docs-only, so
   the ledger is the only changed file and no build or lint scope applies beyond the lander's gate. (w3)
+- 2026-12-05 — P2.34's contiguous-allocation record holds when re-read against HEAD, with its
+  passing counts marked as the landing's and the coalescing test's one-sided coverage recorded as an
+  observation. `e02744e7c` is an ancestor of HEAD and its nine files are the item's Change and
+  Territory; no commit since touches either allocation folder, so the contract, `AllocationFit`, the
+  two witnesses, `ContiguousFreeRuns` and their test are byte-identical at HEAD, `IAllocator` and
+  `BoundedAllocator` are untouched, both witnesses still share the one free-run bookkeeping with the
+  selection rule as the only axis, and §13's row and the generated index's two declared rows still
+  name them. The proof reran: the six focused tests pass, removing the right-neighbour merge from
+  `InsertFree` failed exactly `TryRelease_RejoinsNeighboursAndTheRunIsAllocatableAgain` (1 failed, 5
+  passed), the reverse Edit left `git status` and `git diff` empty, and at HEAD the Release library
+  builds with 0 warnings, `DSAExperimentation.Tests` passes 5,433 of 5,433 and
+  `DSAExperimentation.Learning.Tests` 224 of 224, so the record's 5,271 and 205 are the landing's
+  counts. The coalescing fact is tested on the right neighbour alone; the left-neighbour merge is
+  held by inspection of the same `InsertFree` block and no done-when is affected, so it is an
+  observation, not a gap. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` and `records-p1.5-w2-audit` by claim directories with no owner file,
+  `records-p2.2-audit` by w1, and `records-p2.31-audit`, `records-p2.32-audit` and
+  `records-p2.33-audit` by w3, w5 and w4) or deferred by the owner's 2026-12-04 directive (P2.7-W2b
+  to W2d, P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's items), and P2.34 is the next
+  phase-2 library item no records claim had covered. It claims `records-p2.34-audit`. Checked: the
+  ancestry, the landing's `git show --stat`, the empty file history since it over both allocation
+  folders, the contract and both witnesses at HEAD, `ContiguousFreeRuns`' release and coalescing,
+  the six-test file, the two index rows and §13's row, the Release build, the focused before, under
+  and after the mutation, the full library and Learning suites, and `git diff` showing only this
+  ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope applies
+  beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
