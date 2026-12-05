@@ -7314,6 +7314,27 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,282 of 5,282 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
 
+- **P2.37 The linked deque witness — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: P2.10 stated `IDeque` and P2.11 gave `IStack` and `IQueue` second, linked witnesses, but the
+    both-ended relation had only the circular-buffer facade, so representation independence was
+    unproved for the widest endpoint contract.
+  - Change:
+    - `LinkedDeque<Element>` implements `IDeque` over doubly linked nodes: constant-time pushes and
+      pops at either end by pointer splicing, no wraparound array and no copying on growth.
+  - Territory: `DataStructures/Deque/`; `DSAExperimentation.Tests/DataStructures/Deque/`; the
+    generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §4's deque row; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the capability laws
+    over the linked witness, and `DSAExperimentation.Learning.Tests` passes against the regenerated
+    index; `Deque`, `BoundedDeque` and the contract are unchanged; no LeetCode, benchmark or solution
+    file change.
+  - Must not: change `IDeque` or the circular-buffer witnesses, expose an operation the relation
+    lacks, or drop a node's back link so a bug survives only as a leak.
+  - Proof: FIFO and LIFO drains through the contract; both ends peeked without removal; interleaved
+    ends answer in order; the empty Try forms refuse; `DSAExperimentation` built with 0 warnings,
+    `DSAExperimentation.Tests` passed 5,287 of 5,287 and `DSAExperimentation.Learning.Tests` passed
+    205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
