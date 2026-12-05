@@ -8,7 +8,7 @@ using DSAExperimentation.DataStructures.Graph.ShortestPaths;
 namespace DSAExperimentation.Algorithms.ShortestPaths;
 
 // The topology-shaped A* overloads (ARCHITECTURE §13.1): the same engine with a caller's consistent
-// heuristic and an optional target to stop at, over a static edge topology, with the optional frontier
+// heuristic and a target to stop at, over a static edge topology, with the optional frontier
 // and predecessor map the shape can carry. The weighted-instance shape is in the sibling file, and the
 // engine itself is in ShortestPath.cs.
 public static partial class ShortestPath
@@ -33,9 +33,9 @@ public static partial class ShortestPath
         where THeuristic : struct, IPathHeuristic<TNode, TWeight>
     {
         var distances = Explore<
-            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, THeuristic,
+            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, TargetGoal<TNode, TWeight, THeuristic>,
             Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>>(
-            default, source, target, new());
+            default, source, new TargetGoal<TNode, TWeight, THeuristic>(target), new());
 
         return distances.TryGetValue(target, out var distance) ? distance : null;
     }
@@ -68,9 +68,9 @@ public static partial class ShortestPath
         ArgumentNullException.ThrowIfNull(predecessors);
 
         var distances = Explore<
-            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, THeuristic,
+            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, TargetGoal<TNode, TWeight, THeuristic>,
             Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>>(
-            default, source, target, new(), predecessors);
+            default, source, new TargetGoal<TNode, TWeight, THeuristic>(target), new(), predecessors);
 
         return distances.TryGetValue(target, out var distance) ? distance : null;
     }
@@ -105,8 +105,8 @@ public static partial class ShortestPath
         }
 
         var distances = Explore<
-            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, THeuristic,
-            TFrontier>(default, source, target, frontier);
+            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, TargetGoal<TNode, TWeight, THeuristic>,
+            TFrontier>(default, source, new TargetGoal<TNode, TWeight, THeuristic>(target), frontier);
 
         return distances.TryGetValue(target, out var distance) ? distance : null;
     }
@@ -145,8 +145,8 @@ public static partial class ShortestPath
         }
 
         var distances = Explore<
-            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, THeuristic,
-            TFrontier>(default, source, target, search.Frontier, search.Predecessors);
+            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, TargetGoal<TNode, TWeight, THeuristic>,
+            TFrontier>(default, source, new TargetGoal<TNode, TWeight, THeuristic>(target), search.Frontier, search.Predecessors);
 
         return distances.TryGetValue(target, out var distance) ? distance : null;
     }

@@ -1,5 +1,6 @@
 using System.Numerics;
 
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 using DSAExperimentation.DataStructures.Heap;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
@@ -8,7 +9,7 @@ using DSAExperimentation.DataStructures.Graph.ShortestPaths;
 namespace DSAExperimentation.Algorithms.ShortestPaths;
 
 // The weighted-instance-shaped Dijkstra overloads (ARCHITECTURE §13.1): the family's single engine,
-// entered with the zero heuristic and no target over a weighted-successor value carrying its own
+// entered with the exhaustive goal (no target, priority the distance alone) over a weighted-successor value carrying its own
 // context, with the optional frontier and predecessor map the shape can carry. The topology shape is
 // in the sibling file, and the engine itself is in ShortestPath.cs.
 public static partial class ShortestPath
@@ -27,13 +28,13 @@ public static partial class ShortestPath
     public static Dictionary<TVertex, TWeight> Dijkstra<TWeighted, TVertex, TEdges, TWeight>(
         TWeighted weighted, TVertex source)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : class
+        where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
         => Explore<
-            TWeighted, TVertex, TEdges, TWeight, ZeroHeuristic<TVertex, TWeight>,
+            TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>,
             Heap<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>>(
-            weighted, source, target: null, new());
+            weighted, source, default, new());
 
     /// <summary>
     /// Finds the shortest distance from the source to every vertex it reaches, recording each vertex's
@@ -53,16 +54,16 @@ public static partial class ShortestPath
     public static Dictionary<TVertex, TWeight> Dijkstra<TWeighted, TVertex, TEdges, TWeight>(
         TWeighted weighted, TVertex source, Dictionary<TVertex, TVertex> predecessors)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : class
+        where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
     {
         ArgumentNullException.ThrowIfNull(predecessors);
 
         return Explore<
-            TWeighted, TVertex, TEdges, TWeight, ZeroHeuristic<TVertex, TWeight>,
+            TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>,
             Heap<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>>(
-            weighted, source, target: null, new(), predecessors);
+            weighted, source, default, new(), predecessors);
     }
 
     /// <summary>
@@ -83,7 +84,7 @@ public static partial class ShortestPath
     public static Dictionary<TVertex, TWeight> Dijkstra<TWeighted, TVertex, TEdges, TWeight, TFrontier>(
         TWeighted weighted, TVertex source, TFrontier frontier)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : class
+        where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
@@ -93,8 +94,8 @@ public static partial class ShortestPath
             throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
         }
 
-        return Explore<TWeighted, TVertex, TEdges, TWeight, ZeroHeuristic<TVertex, TWeight>, TFrontier>(
-            weighted, source, target: null, frontier);
+        return Explore<TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>, TFrontier>(
+            weighted, source, default, frontier);
     }
 
     // Only sound when THeuristic is consistent (see IPathHeuristic) - that's exactly
@@ -121,7 +122,7 @@ public static partial class ShortestPath
     public static Dictionary<TVertex, TWeight> Dijkstra<TWeighted, TVertex, TEdges, TWeight, TFrontier>(
         TWeighted weighted, TVertex source, FrontierAndPredecessors<TVertex, TWeight, TFrontier> search)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : class
+        where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
@@ -133,7 +134,36 @@ public static partial class ShortestPath
             throw new ArgumentException(FrontierNotEmptyMessage, nameof(search));
         }
 
-        return Explore<TWeighted, TVertex, TEdges, TWeight, ZeroHeuristic<TVertex, TWeight>, TFrontier>(
-            weighted, source, target: null, search.Frontier, search.Predecessors);
+        return Explore<TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>, TFrontier>(
+            weighted, source, default, search.Frontier, search.Predecessors);
     }
+
+    // Over a dense universe the search's distances and settled set are a DenseVertexMap and a
+    // DenseVertexSet - one array slot per vertex and no hash - and no predecessors are kept. The
+    // vertex is any notnull type, so an int-indexed graph runs with no boxing and no dictionary.
+    /// <summary>
+    /// Finds the shortest distance from the source to every vertex it reaches, keeping the search's state in
+    /// arrays indexed by a dense universe, correct only when no edge weight is negative.
+    /// </summary>
+    /// <param name="weighted">The graph's weighted adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">The universe that numbers every vertex the search can reach.</param>
+    /// <param name="source">The vertex every distance is measured from.</param>
+    /// <returns>
+    /// A map giving each vertex reachable from <paramref name="source"/>, the source itself at zero, its shortest
+    /// distance; a vertex the source does not reach has no value.
+    /// </returns>
+    public static DenseVertexMap<TVertex, TWeight, TVertices> Dijkstra<TWeighted, TVertices, TVertex, TEdges, TWeight>(
+        TWeighted weighted, TVertices vertices, TVertex source)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        => Explore<
+            TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>,
+            Heap<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>,
+            DenseVertexMap<TVertex, TWeight, TVertices>, DenseVertexSet<TVertex, TVertices>, DiscardingVertexMap<TVertex, TVertex>>(
+            weighted, source, default, new(),
+            new SearchMaps<DenseVertexMap<TVertex, TWeight, TVertices>, DenseVertexSet<TVertex, TVertices>, DiscardingVertexMap<TVertex, TVertex>>(
+                new(vertices), new(vertices), default));
 }

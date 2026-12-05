@@ -16,17 +16,9 @@ public sealed partial class ZeroHeuristicTests
     }
 
     [Fact]
-    public void Estimate_NullTarget_IsAlsoZero()
-    {
-        var estimate = ZeroHeuristic<WeightedGridNode, int>.Estimate(new WeightedGridNode(1, 1), null);
-
-        Assert.Equal(0, estimate);
-    }
-
-    [Fact]
     public void Estimate_IsZeroForEveryWeightType()
     {
-        var estimate = ZeroHeuristic<WeightedGridNode, double>.Estimate(new WeightedGridNode(2, 2), null);
+        var estimate = ZeroHeuristic<WeightedGridNode, double>.Estimate(new WeightedGridNode(2, 2), new WeightedGridNode(4, 1));
 
         Assert.Equal(0d, estimate, Tolerance);
     }

@@ -28,9 +28,9 @@ public sealed partial class ManhattanHeuristicTests
     }
 
     [Fact]
-    public void Estimate_NullTarget_ReturnsZeroSoAStarDegradesToDijkstra()
+    public void Estimate_AtTheTarget_ReturnsZero()
     {
-        var distance = ManhattanHeuristic.Estimate(new WeightedGridNode(5, 5), null);
+        var distance = ManhattanHeuristic.Estimate(new WeightedGridNode(5, 5), new WeightedGridNode(5, 5));
 
         Assert.Equal(0, distance);
     }

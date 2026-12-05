@@ -16,9 +16,6 @@ namespace DSAExperimentation.Algorithms.ShortestPaths;
 /// </summary>
 public readonly struct ManhattanHeuristic : IPathHeuristic<WeightedGridNode, int>
 {
-    public static int Estimate(WeightedGridNode node, WeightedGridNode? target)
-        => target is null ? 0 : ManhattanDistance(node, target);
-
-    private static int ManhattanDistance(WeightedGridNode node, WeightedGridNode target)
+    public static int Estimate(WeightedGridNode node, WeightedGridNode target)
         => Math.Abs(node.Row - target.Row) + Math.Abs(node.Col - target.Col);
 }

@@ -22,6 +22,6 @@ namespace DSAExperimentation.Algorithms.ShortestPaths;
 public sealed record FrontierAndPredecessors<TVertex, TWeight, TFrontier>(
     TFrontier Frontier,
     Dictionary<TVertex, TVertex> Predecessors)
-    where TVertex : class
+    where TVertex : notnull
     where TWeight : IComparable<TWeight>
     where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>;

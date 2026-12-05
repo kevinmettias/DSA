@@ -7,8 +7,8 @@ namespace DSAExperimentation.Algorithms.ShortestPaths;
 // not an approximation of it.
 /// <summary>A heuristic that estimates zero for every node, which makes A* exactly Dijkstra's algorithm.</summary>
 public readonly struct ZeroHeuristic<TNode, TWeight> : IPathHeuristic<TNode, TWeight>
-    where TNode : class
+    where TNode : notnull
     where TWeight : INumber<TWeight>
 {
-    public static TWeight Estimate(TNode node, TNode? target) => TWeight.Zero;
+    public static TWeight Estimate(TNode node, TNode target) => TWeight.Zero;
 }

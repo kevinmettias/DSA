@@ -11,10 +11,11 @@ namespace DSAExperimentation.Algorithms.ShortestPaths;
 // Dijkstra and A* are the same priority-queue relaxation loop; the only things that
 // vary between them are what a candidate's queue priority is (real distance alone,
 // vs real distance plus a heuristic estimate of what's left) and whether there's a
-// specific target to stop early at. Both are expressed here as THeuristic plus an
-// optional target on one shared Explore core, rather than as two parallel
-// implementations - see IPathHeuristic for why that's sound (ZeroHeuristic
-// degenerates to exactly Dijkstra's behavior).
+// specific target to stop early at. Both are expressed here as a search goal (TGoal,
+// ShortestPath.Goals.cs) on one shared Explore core, rather than as two parallel
+// implementations: Dijkstra's goal is exhaustive, A*'s is one target under a
+// consistent heuristic - see IPathHeuristic for why that's sound (A* under
+// ZeroHeuristic settles vertices in exactly Dijkstra's order).
 //
 // Requires every edge weight to be non-negative. Neither Dijkstra nor AStar is correct
 // otherwise - a settled node could still have a cheaper path through an edge this
@@ -22,9 +23,10 @@ namespace DSAExperimentation.Algorithms.ShortestPaths;
 //
 // The adjacency arrives as a TWeighted value, the instance shape of IEdgeTopology, so
 // a weighted topology that carries its context can reach the same body; the static
-// overloads hand the engines default(StaticWeightedSuccessors<...>). AStar and Dijkstra
-// keep TNode : class because IPathHeuristic states it, and widening that contract is
-// not this pass's to make.
+// overloads hand the engines default(StaticWeightedSuccessors<...>). The weighted
+// overloads take any notnull vertex - a value vertex, an int index - since "no target"
+// is a goal type rather than a null vertex; the static-topology overloads keep
+// TNode : class, which their topology contract states.
 //
 // TWeight uses .NET's generic math (INumber/IMinMaxValue) for +, <, Zero - the same
 // static-abstract-member dispatch used everywhere else in this library, just from
@@ -69,14 +71,14 @@ public static partial class ShortestPath
     /// </exception>
     public static IReadOnlyList<TNode> Path<TNode>(
         Dictionary<TNode, TNode> predecessors, TNode source, TNode target)
-        where TNode : class
+        where TNode : notnull
     {
         ArgumentNullException.ThrowIfNull(predecessors);
 
         var path = new List<TNode> { target };
         var node = target;
 
-        while (!node.Equals(source))
+        while (!EqualityComparer<TNode>.Default.Equals(node, source))
         {
             if (!predecessors.TryGetValue(node, out var predecessor))
             {
@@ -95,49 +97,49 @@ public static partial class ShortestPath
     // TPredecessors): the overloads here keep distances and the settled set hashed, and a search that
     // records no path passes a DiscardingVertexMap for its predecessors, so whether to record is the
     // type's decision at compile time, not a null check at every relaxation.
-    private static Dictionary<TVertex, TWeight> Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
-        TWeighted weighted, TVertex source, TVertex? target, TFrontier frontier)
+    private static Dictionary<TVertex, TWeight> Explore<TWeighted, TVertex, TEdges, TWeight, TGoal, TFrontier>(
+        TWeighted weighted, TVertex source, TGoal goal, TFrontier frontier)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : class
+        where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
+        where TGoal : struct, ISearchGoal<TVertex, TWeight>
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
         => Explore<
-            TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier,
+            TWeighted, TVertex, TEdges, TWeight, TGoal, TFrontier,
             HashVertexMap<TVertex, TWeight>, HashVertexSet<TVertex>, DiscardingVertexMap<TVertex, TVertex>>(
-            weighted, source, target, frontier, new SearchMaps<HashVertexMap<TVertex, TWeight>, HashVertexSet<TVertex>, DiscardingVertexMap<TVertex, TVertex>>(new(), new(), default))
+            weighted, source, goal, frontier, new SearchMaps<HashVertexMap<TVertex, TWeight>, HashVertexSet<TVertex>, DiscardingVertexMap<TVertex, TVertex>>(new(), new(), default))
             .Values;
 
-    private static Dictionary<TVertex, TWeight> Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
-        TWeighted weighted, TVertex source, TVertex? target, TFrontier frontier, Dictionary<TVertex, TVertex> predecessors)
+    private static Dictionary<TVertex, TWeight> Explore<TWeighted, TVertex, TEdges, TWeight, TGoal, TFrontier>(
+        TWeighted weighted, TVertex source, TGoal goal, TFrontier frontier, Dictionary<TVertex, TVertex> predecessors)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : class
+        where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
+        where TGoal : struct, ISearchGoal<TVertex, TWeight>
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
         => Explore<
-            TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier,
+            TWeighted, TVertex, TEdges, TWeight, TGoal, TFrontier,
             HashVertexMap<TVertex, TWeight>, HashVertexSet<TVertex>, HashVertexMap<TVertex, TVertex>>(
-            weighted, source, target, frontier, new SearchMaps<HashVertexMap<TVertex, TWeight>, HashVertexSet<TVertex>, HashVertexMap<TVertex, TVertex>>(new(), new(), new(predecessors)))
+            weighted, source, goal, frontier, new SearchMaps<HashVertexMap<TVertex, TWeight>, HashVertexSet<TVertex>, HashVertexMap<TVertex, TVertex>>(new(), new(), new(predecessors)))
             .Values;
 
-    private static TDistances Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier, TDistances, TSettled, TPredecessors>(
-        TWeighted weighted, TVertex source, TVertex? target, TFrontier frontier,
+    private static TDistances Explore<TWeighted, TVertex, TEdges, TWeight, TGoal, TFrontier, TDistances, TSettled, TPredecessors>(
+        TWeighted weighted, TVertex source, TGoal goal, TFrontier frontier,
         SearchMaps<TDistances, TSettled, TPredecessors> maps)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : class
+        where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
+        where TGoal : struct, ISearchGoal<TVertex, TWeight>
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
         where TDistances : struct, IVertexMap<TVertex, TWeight>
         where TSettled : struct, IVertexSet<TVertex>
         where TPredecessors : struct, IVertexMap<TVertex, TVertex>
     {
         maps.Distances.Set(source, TWeight.Zero);
-        frontier.Push((source, THeuristic.Estimate(source, target)));
+        frontier.Push((source, goal.Priority(source, TWeight.Zero)));
 
         while (frontier.TryPop(out var entry))
         {
@@ -151,7 +153,7 @@ public static partial class ShortestPath
                 continue;
             }
 
-            if (target is not null && node.Equals(target))
+            if (goal.IsReached(node))
             {
                 break;
             }
@@ -159,22 +161,22 @@ public static partial class ShortestPath
             // Every vertex pushed has a distance, so a settled one always answers here.
             if (maps.Distances.TryGetValue(node, out var distance))
             {
-                RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier, TDistances, TSettled, TPredecessors>(
-                    weighted, node, distance, target, frontier, maps);
+                RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, TGoal, TFrontier, TDistances, TSettled, TPredecessors>(
+                    weighted, node, distance, goal, frontier, maps);
             }
         }
 
         return maps.Distances;
     }
 
-    private static void RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier, TDistances, TSettled, TPredecessors>(
-        TWeighted weighted, TVertex node, TWeight distance, TVertex? target, TFrontier frontier,
+    private static void RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, TGoal, TFrontier, TDistances, TSettled, TPredecessors>(
+        TWeighted weighted, TVertex node, TWeight distance, TGoal goal, TFrontier frontier,
         SearchMaps<TDistances, TSettled, TPredecessors> maps)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : class
+        where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
+        where TGoal : struct, ISearchGoal<TVertex, TWeight>
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
         where TDistances : struct, IVertexMap<TVertex, TWeight>
         where TSettled : struct, IVertexSet<TVertex>
@@ -192,8 +194,7 @@ public static partial class ShortestPath
                 maps.Distances.Set(neighbor, candidate);
                 maps.Predecessors.Set(neighbor, node);
 
-                var priority = candidate + THeuristic.Estimate(neighbor, target);
-                frontier.Push((neighbor, priority));
+                frontier.Push((neighbor, goal.Priority(neighbor, candidate)));
             }
         }
     }

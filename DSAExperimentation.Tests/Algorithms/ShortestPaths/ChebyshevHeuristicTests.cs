@@ -28,9 +28,9 @@ public sealed partial class ChebyshevHeuristicTests
     }
 
     [Fact]
-    public void Estimate_NullTarget_ReturnsZero()
+    public void Estimate_AtTheTarget_ReturnsZero()
     {
-        var distance = ChebyshevHeuristic.Estimate(new WeightedGridNode(5, 5), null);
+        var distance = ChebyshevHeuristic.Estimate(new WeightedGridNode(5, 5), new WeightedGridNode(5, 5));
 
         Assert.Equal(0, distance);
     }

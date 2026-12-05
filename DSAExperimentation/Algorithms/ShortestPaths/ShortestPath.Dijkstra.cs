@@ -8,7 +8,7 @@ using DSAExperimentation.DataStructures.Graph.ShortestPaths;
 namespace DSAExperimentation.Algorithms.ShortestPaths;
 
 // The topology-shaped Dijkstra overloads (ARCHITECTURE §13.1): the family's single engine, entered with
-// the zero heuristic and no target over a static edge topology, with the optional frontier and
+// the exhaustive goal (no target, priority the distance alone) over a static edge topology, with the optional frontier and
 // predecessor map the shape can carry. The weighted-instance shape is in the sibling file, and the
 // engine itself - Explore, Traverse, RelaxNeighbors and the search state - in ShortestPath.cs.
 public static partial class ShortestPath
@@ -31,8 +31,8 @@ public static partial class ShortestPath
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
         => Explore<
             StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight,
-            ZeroHeuristic<TNode, TWeight>, Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>>(
-            default, source, target: null, new());
+            ExhaustiveGoal<TNode, TWeight>, Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>>(
+            default, source, default, new());
 
     /// <summary>
     /// Finds the shortest distance from the source to every node it reaches, recording each node's
@@ -59,8 +59,8 @@ public static partial class ShortestPath
 
         return Explore<
             StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight,
-            ZeroHeuristic<TNode, TWeight>, Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>>(
-            default, source, target: null, new(), predecessors);
+            ExhaustiveGoal<TNode, TWeight>, Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>>(
+            default, source, default, new(), predecessors);
     }
 
     /// <summary>
@@ -92,7 +92,7 @@ public static partial class ShortestPath
 
         return Explore<
             StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight,
-            ZeroHeuristic<TNode, TWeight>, TFrontier>(default, source, target: null, frontier);
+            ExhaustiveGoal<TNode, TWeight>, TFrontier>(default, source, default, frontier);
     }
 
     /// <summary>
@@ -127,7 +127,7 @@ public static partial class ShortestPath
 
         return Explore<
             StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight,
-            ZeroHeuristic<TNode, TWeight>, TFrontier>(
-            default, source, target: null, search.Frontier, search.Predecessors);
+            ExhaustiveGoal<TNode, TWeight>, TFrontier>(
+            default, source, default, search.Frontier, search.Predecessors);
     }
 }

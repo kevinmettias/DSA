@@ -8,7 +8,7 @@ using DSAExperimentation.DataStructures.Graph.ShortestPaths;
 namespace DSAExperimentation.Algorithms.ShortestPaths;
 
 // The weighted-instance-shaped A* overloads (ARCHITECTURE §13.1): the same engine with a caller's
-// consistent heuristic and an optional target to stop at, over a weighted-successor value carrying its
+// consistent heuristic and a target to stop at, over a weighted-successor value carrying its
 // own context, with the optional frontier and predecessor map the shape can carry. The topology shape
 // is in the sibling file, and the engine itself is in ShortestPath.cs.
 public static partial class ShortestPath
@@ -28,15 +28,15 @@ public static partial class ShortestPath
     public static TWeight? AStar<TWeighted, TVertex, TEdges, TWeight, THeuristic>(
         TWeighted weighted, TVertex source, TVertex target)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : class
+        where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : struct, INumber<TWeight>, IMinMaxValue<TWeight>
         where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
     {
         var distances = Explore<
-            TWeighted, TVertex, TEdges, TWeight, THeuristic,
+            TWeighted, TVertex, TEdges, TWeight, TargetGoal<TVertex, TWeight, THeuristic>,
             Heap<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>>(
-            weighted, source, target, new());
+            weighted, source, new TargetGoal<TVertex, TWeight, THeuristic>(target), new());
 
         return distances.TryGetValue(target, out var distance) ? distance : null;
     }
@@ -62,7 +62,7 @@ public static partial class ShortestPath
     public static TWeight? AStar<TWeighted, TVertex, TEdges, TWeight, THeuristic>(
         TWeighted weighted, TVertex source, TVertex target, Dictionary<TVertex, TVertex> predecessors)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : class
+        where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : struct, INumber<TWeight>, IMinMaxValue<TWeight>
         where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
@@ -70,9 +70,9 @@ public static partial class ShortestPath
         ArgumentNullException.ThrowIfNull(predecessors);
 
         var distances = Explore<
-            TWeighted, TVertex, TEdges, TWeight, THeuristic,
+            TWeighted, TVertex, TEdges, TWeight, TargetGoal<TVertex, TWeight, THeuristic>,
             Heap<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>>(
-            weighted, source, target, new(), predecessors);
+            weighted, source, new TargetGoal<TVertex, TWeight, THeuristic>(target), new(), predecessors);
 
         return distances.TryGetValue(target, out var distance) ? distance : null;
     }
@@ -96,7 +96,7 @@ public static partial class ShortestPath
     public static TWeight? AStar<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
         TWeighted weighted, TVertex source, TVertex target, TFrontier frontier)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : class
+        where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : struct, INumber<TWeight>, IMinMaxValue<TWeight>
         where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
@@ -107,8 +107,8 @@ public static partial class ShortestPath
             throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
         }
 
-        var distances = Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
-            weighted, source, target, frontier);
+        var distances = Explore<TWeighted, TVertex, TEdges, TWeight, TargetGoal<TVertex, TWeight, THeuristic>, TFrontier>(
+            weighted, source, new TargetGoal<TVertex, TWeight, THeuristic>(target), frontier);
 
         return distances.TryGetValue(target, out var distance) ? distance : null;
     }
@@ -135,7 +135,7 @@ public static partial class ShortestPath
         TWeighted weighted, TVertex source, TVertex target,
         FrontierAndPredecessors<TVertex, TWeight, TFrontier> search)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : class
+        where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : struct, INumber<TWeight>, IMinMaxValue<TWeight>
         where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
@@ -148,8 +148,8 @@ public static partial class ShortestPath
             throw new ArgumentException(FrontierNotEmptyMessage, nameof(search));
         }
 
-        var distances = Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
-            weighted, source, target, search.Frontier, search.Predecessors);
+        var distances = Explore<TWeighted, TVertex, TEdges, TWeight, TargetGoal<TVertex, TWeight, THeuristic>, TFrontier>(
+            weighted, source, new TargetGoal<TVertex, TWeight, THeuristic>(target), search.Frontier, search.Predecessors);
 
         return distances.TryGetValue(target, out var distance) ? distance : null;
     }

@@ -202,7 +202,10 @@ node/topology types (`Algorithms/{Ancestry,Connectivity,Metrics,Paths,ShortestPa
 
 [`IPathHeuristic.cs`](DSAExperimentation/Algorithms/ShortestPaths/IPathHeuristic.cs)/`ZeroHeuristic.cs`
 is the template for "one algorithm, one injected axis, not two parallel implementations" —
-`ShortestPath.Dijkstra` is `ShortestPath.AStar` closed over `ZeroHeuristic`. `DataStructures/Heap`'s
+`ShortestPath.Dijkstra` and `ShortestPath.AStar` are one relaxation core under two search goals
+(`ShortestPath.Goals.cs`): exhaustive, or one target under an `IPathHeuristic`, and A* under
+`ZeroHeuristic` settles vertices in Dijkstra's order. The goal is a type, not a null target, so the
+weighted overloads take any notnull vertex, an int index included. `DataStructures/Heap`'s
 `IHeapOrder` uses the same idiom (§4).
 
 ## 4. Worked example: `DataStructures/Heap`
