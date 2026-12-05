@@ -35,6 +35,13 @@ public sealed partial class PermutationEquivalenceTests
         var twoTwoCycles = Permutation.FromCycles(4, [0, 1], [2, 3]);
 
         Assert.False(new ConjugatePermutationEquivalence().AreEquivalent(oneTwoCycle, twoTwoCycles));
+
+        // Three cycles either way - 3+1+1 against 2+2+1 - so only the lengths separate them: the
+        // type is held apart from the cycle count, which a relation counting cycles would confuse.
+        var threeCycle = Permutation.FromCycles(5, [0, 1, 2]);
+        var twoTwoCyclesDegreeFive = Permutation.FromCycles(5, [0, 1], [2, 3]);
+
+        Assert.False(new ConjugatePermutationEquivalence().AreEquivalent(threeCycle, twoTwoCyclesDegreeFive));
     }
 
     [Fact]

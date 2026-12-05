@@ -7737,6 +7737,26 @@ the deferred list rather than another run.
     different degrees are separated; both relations agree on an equal permutation;
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,262 of 5,262 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its two passing counts
+    marked as the landing's and its separation test strengthened. `8c972b3f2` is an ancestor of HEAD
+    and touched only the three symmetry sources, their test, `ARCHITECTURE.md` §13.3's Symmetry row,
+    the generated `relationships.tsv` and this ledger, none a LeetCode, benchmark or solution file;
+    no file of the four, or of `Domain/Mathematics/Groups/`, changes between the landing and HEAD.
+    At HEAD `IPermutationEquivalence` states `AreEquivalent` alone, `ExactPermutationEquivalence`
+    answers `Permutation.Equals` (one-line images over the degree) and
+    `ConjugatePermutationEquivalence` counts `PermutationCycles.Of` by cycle length, fixed points
+    included, and compares the counts, so (1 2) and (3 4) are conjugate and not equal; the index
+    carries both `implements` rows and §13.3's row names all three types (P2.35 and P2.40 later
+    extend the row). The proof reran: the five focused tests pass; collapsing the conjugate relation
+    onto `left.Equals(right)` failed exactly `ConjugateRelation_HoldsForRelabelledPermutations`
+    (1 failed, 4 passed), a cycle-count-only relation passed all five, and a byte-identical restore
+    left the tree clean and the five green; the library builds with 0 warnings,
+    `DSAExperimentation.Tests` passes 5,433 of 5,433 and `DSAExperimentation.Learning.Tests` 224 of
+    224, so 5,262 and 205 are the landing's counts. Because the only pair the test held apart
+    differed in cycle count as well, this pass adds the same-count pair (3+1+1 against 2+2+1 at
+    degree 5) to `ConjugateRelation_SeparatesDifferentCycleTypes`; under the cycle-count-only
+    relation that test now fails (1 failed, 4 passed) and the restored code passes 5 of 5, so the
+    test holds the cycle type apart from the cycle count.
 
 - **P2.33 The bounded deque capability — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -11231,6 +11251,36 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   suite, and both mutations before, under and after their byte-identical restores. Docs-only, so
   the ledger is the only changed file and no build or lint scope applies beyond the lander's gate.
   (w1)
+- 2026-12-05 — P2.32's equivalence record holds when re-read against HEAD, with its two passing
+  counts marked as the landing's and its separation test strengthened to hold the cycle type apart
+  from the cycle count. `8c972b3f2` is an ancestor of HEAD and touched only the three symmetry
+  sources, their test, `ARCHITECTURE.md` §13.3's Symmetry row, the generated
+  `Learning/Generated/relationships.tsv` (both `implements` rows) and this ledger, none a LeetCode,
+  benchmark or solution file; no file of the four, of `Domain/Mathematics/Groups/` or of a solution
+  changes between the landing and HEAD. At HEAD `ExactPermutationEquivalence` answers
+  `Permutation.Equals` and `ConjugatePermutationEquivalence` compares the per-length cycle counts
+  with fixed points included, so (1 2) and (3 4) are equivalent under the second and not the first,
+  and §13.3's row names all three types (P2.35 and P2.40 later extend it). The proof reran: the five
+  focused tests pass; collapsing the conjugate relation onto `left.Equals(right)` failed exactly
+  `ConjugateRelation_HoldsForRelabelledPermutations`; a cycle-count-only relation passed all five,
+  so this pass adds the degree-5 pair 3+1+1 against 2+2+1 to
+  `ConjugateRelation_SeparatesDifferentCycleTypes`, under which the cycle-count-only relation now
+  fails that one test (1 failed, 4 passed) and the restored code passes 5 of 5; each mutation left
+  `git status`/`git diff` clean after the byte-identical restore; the library builds with 0 warnings,
+  `DSAExperimentation.Tests` passes 5,433 of 5,433 and `DSAExperimentation.Learning.Tests` 224 of
+  224, so 5,262 and 205 are the landing's counts. Lint: all 15 applicable C# phases over the changed
+  test folder report 0 live findings; the checks that report SUSPECT or ERROR carry no finding (the
+  zero-versus-silence caveat), so no diff-scoped finding exists. This is the pass's unit because
+  every implementable item is claimed (`measure-phase-2` by a claim directory with no owner file,
+  and `records-p1.5-w2-audit`, `records-p2.2-audit`, `records-p2.29-audit`, `records-p2.30-audit`
+  and `records-p2.31-audit` by other workers) or waits (P2.7-W2b to W2d and P2.8b on the measurement
+  the 2026-12-04 directive defers, P3.3-W2 on P3.4, and P3.4 and phase 4 on that directive), and
+  P2.32 is a phase-2 item no records claim had covered. It claims `records-p2.32-audit`. Checked:
+  `git merge-base --is-ancestor 8c972b3f2 HEAD`, the landing's name-status and diff, the four
+  files' and `Groups/`'s history since, the contracts, both strategies, `Permutation.Equals`, the
+  test file, the ARCHITECTURE row and the index rows at HEAD, the focused runs before, under both
+  mutations and after each restore, the Release build, both suites, and the 15 lint phases. The
+  commit changes the test and this ledger; no source, index or architecture file changes. (w5)
 
 - 2026-12-05 — P2.1's record holds when re-read against HEAD, with the Change's ARCHITECTURE
   sentence corrected to name §13.7 and §13.8 (the one-trie path is §13.8's) and its suppression
