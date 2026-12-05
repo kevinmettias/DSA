@@ -4282,7 +4282,9 @@ fixed workload.
       `F:/build/loop/scratch/w4/M2a-1/pass1/` and `.../pass2/`.
     - **Record — M2a-2 `GridShortestPathBenchmarks` and `HammingValueDistanceBenchmarks`
       (2026-12-04).** Environment: .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402;
-      Windows 11 (10.0.26300.10075); `Job-RQDBTL(IterationCount=15, LaunchCount=1, WarmupCount=6)`.
+      Windows 11 (10.0.26300.10075); a pinned `Job(IterationCount=15, LaunchCount=1,
+      WarmupCount=6)`, its four class-runs' before/after logs carrying `Job-VRZIPO`/`Job-ZHNHBB`,
+      `Job-ISCIYL`/`Job-SLAJYN`, `Job-ZKDNBQ`/`Job-CTIOUS` and `Job-UPOIAX`/`Job-QSRDDY`.
       Two independent `-aa` passes at `f9be4cec`, both with `-lock F:/build/bdn-ab.lock`; each run
       is its own A/A, so its change column is that arm's A/A width and its ratio is the candidate's
       cost against its control, which in both classes is the class baseline `ReferenceNode`.
@@ -4326,6 +4328,9 @@ fixed workload.
       they were taken, P2.9 gives its `HammingGraph` the `ProcessIndependentStringComparer`, and
       M2a-8's rows, taken after it, are the ones P2.7-W2c reads. The `GridShortestPath` rows are
       unaffected - the grid holds no string hash - and still stand.
+      both grid rows and on `HammingValueDistance` 200, and inconclusive on `HammingValueDistance`
+      2,000. Logs:
+      `F:/build/loop/scratch/w4/M2a-2/pass1/` and `.../pass2/`.
     - **Record — M2a-3 `HammingMutationSearchBenchmarks` and `StateSpaceWalkBenchmarks`
       (2026-12-04).** Environment: .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402;
       Windows 11 (10.0.26300.10075); `Job-GTSYOE(IterationCount=15, LaunchCount=1, WarmupCount=6)`.
@@ -4372,14 +4377,17 @@ fixed workload.
       against `59a2216e`, and one A/A of the base, all with `-lock F:/build/bdn-ab.lock`; the
       machine ran no gate or other benchmark meanwhile. The class's baseline arm is `TreeTier`, the
       tree fold, which phase 2 also retargeted, so bdn-ab's ratios mix two changes: the baseline
-      itself moved +27% (pass 1) and +60% (pass 2) between sides, flagged noisy. By ratio, against
+      itself moved +27% (pass 1) and +60% (pass 2) between sides at `NodeCount=1,000`, and +18% /
+      +28% at 3,000, all flagged noisy. By ratio, against
       the A/A, `DagTier` 1000 reads -19% / -32% and `DagTier` 3000 -11% / -22% (conclusive in both
       passes), `GraphTier` 3000 -9% / -31% (conclusive in both), and `GraphTier` 1000 -6% / -30%
       (inconclusive, then conclusive). In absolute time no arm fell in both passes: `DagTier` 1000
       31,208 -> 31,939 ns / 30,760 -> 33,651 ns, `DagTier` 3000 125,320 -> 131,603 ns / 133,670 ->
       133,716 ns, `GraphTier` 1000 52,362 -> 62,691 ns / 48,906 -> 54,822 ns, `GraphTier` 3000
-      186,369 -> 199,859 ns / 204,968 -> 180,163 ns. The ratio gains are the baseline's slowdown, not
-      the arms' speed, so every row is **kept**: none is evidence that a retargeted tier got faster.
+      186,369 -> 199,859 ns / 204,968 -> 180,163 ns. The ratio gains are the baseline's slowdown
+      rather than the arms' speed, the one exception being `GraphTier` 3000 in pass 2, where the arm
+      itself fell 12% while its baseline rose 28% (it rose 7% in pass 1, so it did not fall in both
+      passes); every row is **kept**: none is evidence that a retargeted tier got faster.
       Flagged for M1a-3 and M1a-4, which time the tree tier directly: `TreeTier` 3000 read 19,395 ->
       22,885 ns in pass 1 (+18%), a possible cost of the tree fold's retarget that this class cannot
       judge, because its own baseline is that arm. Logs: `F:/build/p27m/M1a-2r/pass1/`, `.../pass2/`
@@ -4435,9 +4443,10 @@ fixed workload.
       candidate's change. Verdict: **kept** — no row is conclusive in the same direction in both
       passes (10,000 is conclusive up then inconclusive down, 200,000 inconclusive then conclusive
       up), and the 200,000 A/A moved +26% on identical code; the baseline's own body is retargeted
-      and moved +21%, +8%, +3% and -16% between sides across the two passes and the A/A, so the
-      ratio mixes two changes, M1a-2's finding. Allocation is flat (942,080 -> 942,080 B at 10,000;
-      17,537,546 -> 17,537,853 B at 200,000, 0.002%). Logs:
+      and moved +21% and +8% (pass 1), +2% and -16% (pass 2) and +3% and +35% (the A/A)
+      between sides, so the ratio mixes two changes, M1a-2's finding. Allocation is flat (pass 1:
+      942,080 -> 942,080 B at 10,000 and 17,537,546 -> 17,537,853 B at 200,000, 0.002%; pass 2:
+      942,080 -> 942,070 B and 17,538,058 -> 17,537,741 B). Logs:
       `F:/build/loop/scratch/w4/M1a-5/pass1/`, `.../pass2/` and `.../aa/`.
     - **Record — M2a-4 `RetrogradeAnalysisBenchmarks` and
       `CountVisitedNodesInADirectedGraphBenchmarks` (2026-12-04).** Environment: .NET 10.0.13
@@ -4487,6 +4496,7 @@ fixed workload.
       allocation also exceeds the control's in every run, which the item's rule forbids a strict gain.
       The `-aa pass1 pass2` judgment is conclusive on the 200 control and candidate and the 2,000
       control and inconclusive on the 2,000 candidate and on both `RetrogradeAnalysis` rows; no
+      control, and inconclusive on the 2,000 candidate and on both `ReversedSuccessors` rows; no
       candidate moves. Logs:
       `F:/build/loop/scratch/w4/M2a-4/run/pass1/` and `.../pass2/`.
     - **Record — M1a-6 `VisitGuardBenchmarks` (2026-12-04).** Environment: .NET 10.0.13
@@ -4504,7 +4514,8 @@ fixed workload.
       +2% within error, inconclusive (baseline -10%) / 1.82 -> 1.71, -6% within error, inconclusive
       (baseline +23%, `noisy?`). The A/A read 10,000 1.45 -> 1.6, +10% within error (baseline -18%,
       `noisy?`) and 200,000 1.61 -> 1.9, +18% within error (baseline +7%). `Tracked` allocates
-      1,615,165 B at 10,000 and 30,064,056 -> 30,064,087 B at 200,000 (flat). Verdict: **kept** — the
+      1,615,165 B at 10,000 and 30,064,056 -> 30,064,087 B then 30,064,097 -> 30,064,077 B at
+      200,000 (flat). Verdict: **kept** — the
       only conclusive row (10,000, pass 1) points slower (+23%) and pass 2's 10,000 row moves +1%,
       while both 200,000 rows are inconclusive and disagree in direction, so no size shows a strict
       gain in both passes; the baseline `Unguarded`'s own move is -9% / -1% at 10,000 and -10% / +23%
@@ -4530,11 +4541,11 @@ fixed workload.
       at 10,000 623,000 -> 690,500 ns (+11%, `noisy?`) / 564,500 -> 635,700 ns (+13%, `noisy?`); at
       200,000 17,845,000 -> 17,653,100 ns (-1%) / 14,189,000 -> 13,379,600 ns (-6%). The A/A
       (identical base code on both sides) read `Tracked` 10,000 1,015,100 -> 836,000 ns, ratio
-      1.54 -> 1.45, -6% (its baseline -13% and its arm -18%, both `noisy?`) and 200,000 30,362,900 ->
-      37,072,200 ns, ratio 1.73 -> 2.59, +49% (its baseline -18%, `noisy?`), so at 200,000 identical
-      code read 49% apart. Allocation is flat: 1,615,493 -> 1,615,268 B (pass 1) and 1,615,165 ->
-      1,615,165 B (pass 2) at 10,000; 30,064,087 -> 30,064,835 B and 30,064,609 -> 30,064,251 B at
-      200,000 (at most +0.002%).
+      1.54 -> 1.45, -6% (its baseline -13%, `noisy?`, and its arm's own time -18%) and 200,000
+      30,362,900 -> 37,072,200 ns, ratio 1.73 -> 2.59, +49% within error (its baseline -18%,
+      `noisy?`), so at 200,000 identical code read 49% apart. Allocation is flat: 1,615,493 ->
+      1,615,268 B (pass 1) and 1,615,165 -> 1,615,165 B (pass 2) at 10,000; 30,064,087 ->
+      30,064,835 B and 30,064,609 -> 30,064,251 B at 200,000 (at most +0.002%).
       Verdicts: `Unguarded` (`Reduce.Tree`) **kept** — bdn-ab judges only ratios and its arm is the
       baseline, so its absolute move is not A/A-judged: +11% / +13% at 10,000 and -1% / -6% at
       200,000, while the base A/A's own baseline moved -13% / -18% (`noisy?`), so no conclusive
@@ -4542,13 +4553,15 @@ fixed workload.
       and is flagged to the phase-2 audit with that evidence, as those records already flag it;
       confirming it needs an A/A on absolute times or a class whose baseline the phase did not
       change. `Tracked` (`Reduce.Graph`) **kept** — at 10,000 its ratio fell conclusively in both
-      passes, but the baseline arm is flagged `noisy?` in both (+11% / +13%), the arm's own absolute
+      passes, but both of those rows are themselves `within error` (no change the intervals can see),
+      the baseline arm is flagged `noisy?` in both (+11% / +13%), the arm's own absolute
       time moved -6% then +5% (opposite directions, and the base A/A's own `Tracked` arm moved -18%
       on identical code), so the ratio's fall is the baseline's move, not evidence the retargeted
       graph body got faster — bdn-ab's rule is "Treat a `noisy?` row as unmeasured"; at 200,000 both
-      rows are inconclusive against a +49% A/A. No candidate moves, and no consumer is left on a
-      removed body: the retargeted bodies are the only ones at HEAD. The `-aa pass1 pass2` judgment
-      is conclusive on both 10,000 rows and inconclusive on both 200,000 rows. Logs:
+      rows are inconclusive against an A/A that itself read +49% (`within error`). No candidate
+      moves, and no consumer is left on a removed body: the retargeted bodies are the only ones at
+      HEAD. The `-aa pass1 pass2` judgment is conclusive on both 10,000 rows and inconclusive on
+      both 200,000 rows. Logs:
       `F:/build/loop/scratch/w4/M1a-6/pass1/`, `.../pass2/` and `.../aa/`.
     - **Record — M2a-5 `CountVisitedNodesInADirectedGraphCatalogBenchmarks` and
       `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` (2026-12-04).** Environment: .NET
@@ -4577,17 +4590,18 @@ fixed workload.
       107.4 -> 74.81 us, -24%; baseline -9%), 1.277 -> 1.458. `ReversedSuccessors` allocates 704,225
       B against the control's 685,005 B in every log (+2.8%); `ReversedSuccessorsDijkstra` allocates
       18,473 B at 30 and 84,808 B at 150 against the control's 14,387 B and 65,556 B (+28% and
-      +29%). Verdicts: both candidates are **kept**. `ReversedSuccessors`'s derived ratio lands on
-      both sides of 1 inside each pass (1.083 -> 0.805 / 1.080 -> 1.041), so no direction survives
-      the two rows' summed A/A widths (1.26 and 1.15), and its allocation exceeds the control's in
-      every log, which forbids a strict gain. `ReversedSuccessorsDijkstra` flips the same way at 30
-      (1.229 -> 1.543 / 1.323 -> 0.933); at 150 it reads 1.28-1.47x its control on all four sides,
-      but its +35% / -13% rows clear no summed A/A width (1.52 and 1.37), so neither pass shows a
-      strict gain, and its allocation exceeds the control's in every log. Recorded as a phase-2
-      audit finding, not acted on: `ReversedSuccessorsDijkstra` reads 1.28-1.47x
+      +29%). Verdicts: both candidates are **kept**. `ReversedSuccessors`'s derived ratio crosses 1
+      in pass 1 (1.083 -> 0.805) and stays above it on both sides in pass 2 (1.080 -> 1.041), so no
+      direction survives the two rows' summed A/A widths (0.26 and 0.15), and its allocation exceeds
+      the control's in every log, which forbids a strict gain. `ReversedSuccessorsDijkstra` flips the
+      same way at 30 (1.229 -> 1.543 / 1.323 -> 0.933); at 150 it reads 1.28-1.47x its control on all
+      four sides, but its +35% / -13% rows clear no summed A/A width (0.52 and 0.37), so neither pass
+      shows a strict gain, and its allocation exceeds the control's in every log. Recorded as a
+      phase-2 audit finding, not acted on: `ReversedSuccessorsDijkstra` reads 1.28-1.47x
       `ReverseGraphDijkstra` at 150 on every side of both passes with +29% the bytes, and the LC 2203
-      class's baseline moved +93% / -11% (pass 1) and -14% / -9% (pass 2), so those rows are `noisy?`
-      rather than a verdict. The `-aa pass1 pass2` judgment is conclusive on the catalog
+      class's baseline moved +93% / -11% (pass 1), -14% and -9% (pass 2), so the rows whose baseline
+      cleared bdn-ab's 10% mark are `noisy?` rather than a verdict (the pass-2 150 rows' -9% stays
+      under it). The `-aa pass1 pass2` judgment is conclusive on the catalog
       `SccAndReverseBfs` row and the 150 `ReverseGraphDijkstra` row and inconclusive on the other
       four. An earlier attempt at 16:55 ran both classes but passed `-lock` after the class names,
       where the flag parser read it as a third class argument: the run held the default lock instead
@@ -10539,6 +10553,46 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   two classes at HEAD, `git log --oneline 4c762ed9..HEAD` over their two files, and `git diff`
   showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
   lint scope applies beyond the lander's gate. (w1)
+- 2026-12-04 — The phase-2 measurement records that P2.7-W2a and W2c read hold when re-read
+  against their logs, with seven wording or factual corrections and no measurement or verdict
+  changed. Every recorded M1a and M2a sub-pass's record is now re-read: M1a-2, M1a-3/M1a-4,
+  M1a-5, M1a-6's two runs and M2a-1 to M2a-5 by this pass, after the two preceding passes
+  re-read M1a-1, M1a-7 and M1a-8; M1a-9, M1b, M2a-6 to M2a-9 and M2b remain unmeasured. Each
+  record was re-derived with `bdn-ab report` and `report -aa` over its class logs and their A/A:
+  every quoted before/after time, ratio, change and its `within error`/`noisy?` mark, A/A
+  judgment, allocation and Workload fingerprint matches the logs, and every kept/moved verdict
+  follows P2.7-M's two-pass rule. Corrected: M1a-2's baseline move (+27%/+60% is
+  `NodeCount=1,000`'s; 3,000 read +18%/+28%) and its "baseline's slowdown, not the arms' speed"
+  sentence, which `GraphTier` 3000 pass 2 contradicts (the arm itself fell 12%, though it rose 7%
+  in pass 1); M1a-5's baseline-movement inventory (six values — +21% and +8%, +2% and -16%, +3%
+  and +35% — where four were quoted) and its allocation pair, which was pass 1's only; M1a-6's
+  first record's 200,000 allocation, likewise pass 1 only; M1a-6's second record's `noisy?`
+  attribution (the A/A arm's own -18% carries no such mark), its A/A 200,000 change (+49%
+  `within error`) and its verdict, which now also notes both 10,000 A/B rows are `within error`;
+  M2a-2's environment job (`Job-RQDBTL` belongs to an M2a-1 log, not any M2a-2 log; its
+  class-runs' own jobs are named) and its `-aa` sentence (`HammingValueDistance` 200 is conclusive
+  too); M2a-4's `-aa` sentence, which omitted both `ReversedSuccessors` rows being inconclusive;
+  and M2a-5's summed-A/A widths (0.26/0.15 and 0.52/0.37, not 1.26/1.15 and 1.52/1.37), its
+  "both sides of 1 inside each pass" sentence (only pass 1 crosses 1) and its `noisy?` statement
+  (the pass-2 150 rows' baseline is -9%, under bdn-ab's 10% mark). M2a-1 and M2a-3 hold with
+  only rounding-level differences (M2a-1's 85.7 is the log summary's 85.74 against bdn-ab's
+  85.6; M2a-3's `Job-GTSYOE` is one of its logs' per-benchmark jobs). The measured commits
+  (`59a2216e`, `917ca92a`, `b3abbfeb`, `56ffc8e2`, `83352cc6`, `f9be4cec`, `4c762ed9`,
+  `8f93afd5`, `d24badfb`) exist at HEAD, and each of the five engine-retarget benchmark files
+  differs from `514c86d5` only by P2.1's namespace move; M1a-6's file is the same blob at both
+  of its after-commits, so both runs measured the same arms. Nothing here moves a consumer: W2a
+  still waits on M1a-9, W2c on M2a-6 to M2a-9's and P2.9's post-fix rows, and the
+  tree-fold-slowdown finding M1a-2 to M1a-6 flag stands for the phase-2 audit. This is the
+  pass's unit because every implementable item is claimed (`measure-phase-2` by w5,
+  `measure-phase-3` by w4 and `records-p2.9-supersession-notes` by w2) or waits (P2.7-W2a to W2d
+  on the measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, and
+  phase 4 on the phase-2 audit). It claims `records-m1a-2-m1a-6-audit`. Checked: the class logs
+  and A/A directories of the ten sub-passes under `F:/build/p27m/M1a-2r`,
+  `.../M1a-BalancedTreeFold`, `.../M1a-SkewedTreeFold` and `F:/build/loop/scratch/{w2,w4,w5}/`,
+  `bdn-ab report` and `report -aa` over each, `git cat-file -e` on the nine commits, `git diff
+  514c86d5 HEAD` over the five benchmark files, and `git diff` showing only this ledger.
+  Docs-only, so the ledger is the only changed file and no build, test or lint scope applies
+  beyond the lander's gate. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
