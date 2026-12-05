@@ -6,6 +6,7 @@ using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 
 using BoolEdges = DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<int, bool>;
+using PairEdges = DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<int, (int First, int Second)>;
 using IntEdges = DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<int, int>;
 
 namespace DSAExperimentation.Tests.Algorithms.Paths;
@@ -86,6 +87,35 @@ public sealed class SemiringPathSearchTests
         }
     }
 
+    // Shortest distance, then fewest edges among the shortest: edge values (weight, 1) under the
+    // lexicographic product of min-plus with itself, against Bellman-Ford relaxing the same pairs in
+    // lexicographic order. Weights repeat, so ties in distance - where the hop count decides - are common.
+    [Fact]
+    public void FromSource_OverALexicographicPair_IsShortestThenFewestEdges()
+    {
+        var random = new Random(Seed);
+
+        for (var graph = 0; graph < GraphCount; graph++)
+        {
+            var (adjacency, source) = (RandomGraph(random), random.Next(VertexCount));
+            var pairs = adjacency.Select(edges => edges.Select(edge => ((edge.Weight, 1), edge.Target)).ToList()).ToArray();
+            var reference = LexicographicBellmanFord(adjacency, source);
+
+            var search = SemiringPathSearch.FromSource<
+                LexicographicProduct<MinPlus<int>, MinPlus<int>, int, int>, PairGraph, ArrayVertices<int>, int, PairEdges, (int First, int Second)>(
+                new PairGraph(pairs), Universe, source);
+
+            for (var vertex = 0; vertex < VertexCount; vertex++)
+            {
+                Assert.Equal(reference[vertex] is not null, search.TryGetValue(vertex, out var found));
+                if (reference[vertex] is { } expected)
+                {
+                    Assert.Equal(expected, found);
+                }
+            }
+        }
+    }
+
     [Fact]
     public void SemiringOrder_OverMinPlus_IsTheMinimumFirstOrder()
     {
@@ -98,6 +128,34 @@ public sealed class SemiringPathSearchTests
                 Assert.Equal(MinHeapOrder<int>.HasPriority(a, b), SemiringOrder<MinPlus<int>, int>.HasPriority(a, b));
             }
         }
+    }
+
+    private static (int Distance, int Hops)?[] LexicographicBellmanFord(List<(int Weight, int Target)>[] adjacency, int source)
+    {
+        var best = new (int Distance, int Hops)?[VertexCount];
+        best[source] = (0, 0);
+
+        for (var round = 0; round < VertexCount; round++)
+        {
+            for (var from = 0; from < VertexCount; from++)
+            {
+                if (best[from] is not { } reached)
+                {
+                    continue;
+                }
+
+                foreach (var (weight, to) in adjacency[from])
+                {
+                    var candidate = (reached.Distance + weight, reached.Hops + 1);
+                    if (best[to] is not { } known || candidate.CompareTo(known) < 0)
+                    {
+                        best[to] = candidate;
+                    }
+                }
+            }
+        }
+
+        return best;
     }
 
     private static int[,] ClosureOf<TSemiring>(List<(int Weight, int Target)>[] adjacency)
@@ -137,6 +195,11 @@ public sealed class SemiringPathSearchTests
     private readonly struct IntGraph(List<(int Weight, int Target)>[] adjacency) : IWeightedSuccessors<int, IntEdges, int>
     {
         public IntEdges Successors(int vertex) => new(adjacency[vertex]);
+    }
+
+    private readonly struct PairGraph(List<((int First, int Second) Value, int Target)>[] adjacency) : IWeightedSuccessors<int, PairEdges, (int First, int Second)>
+    {
+        public PairEdges Successors(int vertex) => new(adjacency[vertex]);
     }
 
     private readonly struct BoolGraph(List<(bool Value, int Target)>[] adjacency) : IWeightedSuccessors<int, BoolEdges, bool>

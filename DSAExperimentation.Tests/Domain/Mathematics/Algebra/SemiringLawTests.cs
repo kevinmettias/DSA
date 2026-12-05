@@ -20,6 +20,18 @@ public sealed class SemiringLawTests
     [Fact]
     public void BooleanSemiring_SatisfiesTheSemiringLaws() => AssertLaws<BooleanSemiring, bool>(BoolValues);
 
+    // Distance-then-hops pairs over the product's carrier: both components finite, or the pair Zero. A
+    // pair with exactly one Zero component is not an element - Multiply collapses it and never makes one.
+    [Fact]
+    public void LexicographicMinPlusPair_SatisfiesTheSemiringLaws()
+    {
+        int[] finite = [0, 1, 3, 7];
+        (int First, int Second)[] pairs =
+            [.. finite.SelectMany(first => finite.Select(second => (first, second))), (int.MaxValue, int.MaxValue)];
+
+        AssertLaws<LexicographicProduct<MinPlus<int>, MinPlus<int>, int, int>, (int First, int Second)>(pairs);
+    }
+
     [Fact]
     public void MinPlus_Multiply_SaturatesInsteadOfOverflowing()
     {
