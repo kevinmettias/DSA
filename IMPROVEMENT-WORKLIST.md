@@ -7481,6 +7481,32 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,315 of 5,315 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.44 The AVL configuration of the search tree — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's search-tree table lists AVL beside the treap, and P2.41-P2.43 built the
+    rotations and their first consumers. The deterministic counterpart to the treap's random
+    priorities - one height per node and the classic double rotation - completes the pair the
+    review contrasts, with the same shared primitive doing the rewiring.
+  - Change:
+    - `AvlTree<TValue>` keeps a height per node, refreshes the nodes it touches on insert, delete and
+      successor removal, and rebalances with the shared rotations, taking the double rotation when
+      the inner grandchild is taller.
+    - It exposes `Height`, so the balance the type guarantees is observable and testable on the
+      sorted input a plain BST degrades to a path on.
+  - Territory: `DataStructures/Graph/Dags/Trees/`;
+    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's tree row; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the map laws and
+    the height bound, and `DSAExperimentation.Learning.Tests` passes against the regenerated index;
+    no other type changes; no LeetCode, benchmark or solution file change.
+  - Must not: change `Treap`, `OrderStatisticTreap`, a rotation or `BinarySearchTree`, expose the
+    node class, or claim a bound the rebalancing does not keep.
+  - Proof: 1,000 sorted inserts leave every value present with height within 2 ceil(log2(n + 1));
+    delete keeps membership exact and reports a repeat deletion false; 500 random operations agree
+    with a reference set; a duplicate insert is ignored; `DSAExperimentation` built with 0 warnings,
+    `DSAExperimentation.Tests` passed 5,319 of 5,319 and `DSAExperimentation.Learning.Tests` passed
+    205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
