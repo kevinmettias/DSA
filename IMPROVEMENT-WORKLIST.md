@@ -4118,12 +4118,13 @@ fixed workload.
   pass over `RetrogradeAnalysisBenchmarks` and `CountVisitedNodesInADirectedGraphBenchmarks`; the
   pass harness's ten-minute background-command limit ended it at about 12:30, mid-way through
   `CountVisitedNodesInADirectedGraph`'s after side, and the ended run left `F:/build/bdn-ab.lock`
-  behind, so M2a-4 stays unmeasured with that reason and no row is recorded. An `-aa` run stopped
+  behind, so that attempt left no row. An `-aa` run stopped
   mid-class is not an A/A: its `RetrogradeAnalysis` sides measured identical code and its
   `CountVisitedNodesInADirectedGraph` after side has no summary table. The attempt's four logs (one
   truncated) are under `F:/build/loop/scratch/w4/M2a-4/pass1/`; its `RetrogradeAnalysis` sides read
   the candidate 1.7-2.7x its control with 2.9-3.2x the allocation, which is consistent with the
-  strict regression a later sub-pass must confirm, never a verdict. M2a-4 re-runs from a clear lock.
+  strict regression a later sub-pass must confirm, never a verdict. M2a-4 re-ran from the clear
+  lock the driver restored and is recorded below.
   - Why: the rows these passes produce are the only authority under §21.5 for which consumer
     P2.7-W2 moves and which it keeps, and a measurement that cannot pair an arm measures nothing.
     The 16 retarget classes are the engine, tier, P2.5 and P2.4 entry points whose bodies the phase
@@ -4369,7 +4370,8 @@ fixed workload.
       not, and no worker's scratch holds a benchmark log newer than 12:30, so the run that left the
       directory is not still writing. The sub-pass stays unmeasured with that reason until the lock
       is removed; this pass made no second attempt because the item's and the shared rule's
-      `-lock F:/build/bdn-ab.lock` is the only lock a sub-pass may take.
+      `-lock F:/build/bdn-ab.lock` is the only lock a sub-pass may take. The driver cleared the
+      lock, and a later pass measured the sub-pass at `8f93afd5` (the record below).
     - **Record — M1a-5 `ReduceOrderBenchmarks` (2026-12-04).** Environment: .NET 10.0.13
       (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11 (10.0.26300.10075). Two A/B
       passes, phase base `514c86d5` (`F:/build/loop/scratch/phase2-base`) against `917ca92a`, and
@@ -4391,6 +4393,53 @@ fixed workload.
       ratio mixes two changes, M1a-2's finding. Allocation is flat (942,080 -> 942,080 B at 10,000;
       17,537,546 -> 17,537,853 B at 200,000, 0.002%). Logs:
       `F:/build/loop/scratch/w4/M1a-5/pass1/`, `.../pass2/` and `.../aa/`.
+    - **Record — M2a-4 `RetrogradeAnalysisBenchmarks` and
+      `CountVisitedNodesInADirectedGraphBenchmarks` (2026-12-04).** Environment: .NET 10.0.13
+      (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11 (10.0.26300.10075);
+      `Job-GDPMIQ(IterationCount=15, LaunchCount=1, WarmupCount=6)` for `RetrogradeAnalysis` and
+      `Job-LCTYNT(IterationCount=15, LaunchCount=1, WarmupCount=6)` for
+      `CountVisitedNodesInADirectedGraph`. Two independent `-aa` passes at `8f93afd5` (the pass tree
+      served as its own before side), both with `-lock F:/build/bdn-ab.lock`, after the driver
+      cleared the lock the 12:30 attempt left. Each class ran as its own `-aa -build` invocation in
+      the sub-pass's pass directory, because one invocation over both classes had run past the
+      harness's ten-minute command limit; the two logs a class leaves still pair arm by arm and the
+      `-aa` judgment reads them the same way. The Workload column reads `LargestPile=64; const
+      MostPerTurn=3; fingerprint 5fed9ee1f31239ef` and `LargestPile=512; const MostPerTurn=3;
+      fingerprint 639faa2a2312b78f` in all four Retrograde logs, and `NodeCount=200; fingerprint
+      52248400f2a85598` and `NodeCount=2000; fingerprint aa19d9f1f6d2312e` in all four CountVisited
+      logs. The candidate `ReversedSuccessors` retargets `HandLaidPredecessors`, which is also the
+      class baseline, so its ratio is directly its cost against its control;
+      `SccPlusReversedSuccessors` retargets `SccPlusReverseBfs`, and its cost against that control is
+      its ratio to the `PerStartWalk` baseline divided by the control's in the same pass. Rows (pass
+      1 / pass 2; candidate ratio before -> after, change, control's move): `RetrogradeAnalysis` 64
+      candidate 1,255.6 -> 1,360.7 ns, 1.39 -> 1.70, +22% within error (control `HandLaidPredecessors`
+      901.4 ns, -11%, `noisy?`) / 1,430.0 -> 1,634.0 ns, 1.89 -> 2.01, +6% within error (control
+      755.2 ns, +8%); 512 candidate 9,969.5 -> 11,000.4 ns, 2.00 -> 1.96, -2% within error (control
+      4,973.3 ns, +13%, `noisy?`) / 11,892.8 -> 12,150.3 ns, 1.80 -> 1.78, -1% within error (control
+      6,606.4 ns, +3%). `ReversedSuccessors` allocates 6,144 B / 47,811 B against the control's
+      2.05 KB / 14.74 KB, 2.92x / 3.17x, in every pass. `CountVisitedNodesInADirectedGraph` 200: pass
+      1 control `SccPlusReverseBfs` 32.00 -> 29.09 us, 0.0821 -> 0.076, -7% within error (baseline
+      -2%) / candidate `SccPlusReversedSuccessors` 29.73 -> 35.18 us, 0.0763 -> 0.0919, +20% within
+      error, so 0.93 -> 1.21 of the control; pass 2 control 36.45 -> 36.39 us, 0.0831 -> 0.0678, -18%
+      within error (baseline +22%, `noisy?`) / candidate 39.71 -> 31.75 us, 0.0906 -> 0.0591, -35%,
+      so 1.09 -> 0.87. 2,000: pass 1 control 1,090.15 -> 1,446.65 us, 0.0313 -> 0.032, +2% (baseline
+      +30%, `noisy?`) / candidate 581.66 -> 1,105.17 us, 0.0167 -> 0.0244, +46%, so 0.53 -> 0.76; pass
+      2 control 667.41 -> 428.52 us, 0.0143 -> 0.011, -23% (baseline -17%, `noisy?`) / candidate
+      736.23 -> 490.49 us, 0.0157 -> 0.0126, -20%, so 1.10 -> 1.15.
+      `SccPlusReversedSuccessors` allocates 91,924 B against the control's 88,719 B (+3.6%) at 200 and
+      870,431 B against 838,420 B / 838,431 B (+3.8%) at 2,000 in every pass. Verdicts:
+      `ReversedSuccessors` at both sizes is **kept**: it costs 39% and 100% more than its control in
+      pass 1 and 89% and 80% more in pass 2, each reduction from 1 larger than the two rows' summed
+      A/A changes (0.39, 1.00, 0.89 and 0.80 against 0.33, 0.15, 0.14 and 0.04), so it is a strict
+      regression, and its allocation is 2.92x / 3.17x the control's. `SccPlusReversedSuccessors` at
+      both sizes is **kept**: at 200 its derived ratio flips sides inside each run (0.93 then 1.21;
+      1.09 then 0.87) and never clears the rows' 27% and 53% summed A/A changes; at 2,000 pass 1's
+      reduction of 0.47 and 0.24 is inside its own +46% / +2% A/A (with the baseline's +30% `noisy?`
+      move), and pass 2 reads it 10-15% above the control, so no direction holds in both passes; its
+      allocation also exceeds the control's in every run, which the item's rule forbids a strict gain.
+      The `-aa pass1 pass2` judgment is conclusive on the 200 control and candidate and the 2,000
+      control and inconclusive on the 2,000 candidate; no candidate moves. Logs:
+      `F:/build/loop/scratch/w4/M2a-4/run/pass1/` and `.../pass2/`.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
     repository file, so nothing it ships moves.
@@ -5980,7 +6029,8 @@ recommendation. The loop works on other items meanwhile.
   held a benchmark log written after 12:30, so the lock's holder is not still writing. Option (a)
   therefore has to fire again before P2.7-M can resume, at M2a-4; P2.7-M's "Record — M2a-4 not
   measured" states the evidence. The entry stays for the remaining P2.7-M parts, whose sub-passes
-  take the same lock.
+  take the same lock. **Resolved 2026-12-04:** the driver cleared it, and M2a-4's record shows both
+  of its passes ran from a clear lock; the remaining parts take the same lock.
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
@@ -6020,11 +6070,12 @@ recommendation. The loop works on other items meanwhile.
   whether a part may run to completion or needs the owner's word first. What has run so far is
   M1a-1's one class (about 14 m, recorded), M2a-1's `HeapSiftBenchmarks` and
   `ArrayTreeWalkBenchmarks`, M2a-2's `GridShortestPathBenchmarks` and
-  `HammingValueDistanceBenchmarks`, and M2a-3's `HammingMutationSearchBenchmarks` and
-  `StateSpaceWalkBenchmarks` (each a recorded two-pass sub-pass), so three of M2a's six
-  sub-passes are done, and the lock blocked a pass again from 12:30 on 2026-12-04 (P2.7-M's
-  "Record — M2a-4 not measured" states it); by the item's own per-sub-pass
-  figures those runs come to about 68 m. The attempts the stale lock stopped produced no row and
+  `HammingValueDistanceBenchmarks`, M2a-3's `HammingMutationSearchBenchmarks` and
+  `StateSpaceWalkBenchmarks`, and M2a-4's `RetrogradeAnalysisBenchmarks` and
+  `CountVisitedNodesInADirectedGraphBenchmarks` after the driver cleared the lock the 12:30 attempt
+  left (each a recorded two-pass sub-pass), so four of M2a's six
+  sub-passes are done; by the item's own per-sub-pass figures those runs come to about 87 m (M2a-4's
+  two passes ran about 19 m). The attempts the stale lock stopped produced no row and
   are recorded above. Options: (a) the one-hour rule counts one pass's work — the unit the
   owner's continuous operation actually spends, and the one the harness already thresholds at
   three hours — so every sub-pass is well inside it and the parts run as planned (recommended:
@@ -9064,6 +9115,14 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   -- IMPROVEMENT-WORKLIST.md` (the inserted fragment), and `git diff 48f4ed6e -- IMPROVEMENT-WORKLIST.md`,
   which now shows only the decision entry `214a480a` added (and this one); docs-only, so the ledger
   is the only changed file and no build, test or lint scope applies. (w2)
+- 2026-12-04 — M2a-4 measured its two classes as four `-aa -build` invocations (pass 1 and pass 2,
+  one class each) rather than two invocations over both classes, because one invocation over both
+  had been ended by the harness's ten-minute command limit. Each class still leaves the two side
+  logs an `-aa` pass needs, the two passes stay independent, and `bdn-ab report -aa pass1 pass2`
+  reads the same per-arm comparison; the split changes no arm, parameter set, baseline or judgment.
+  Checked: the four run commands' log directories (`F:/build/loop/scratch/w4/M2a-4/run/pass1/` and
+  `.../pass2/`), each class's two side logs with summary tables, and the `-aa pass1 pass2` report;
+  docs-only, so the ledger is the only changed file and no build, test or lint scope applies. (w4)
 
 - 2026-12-04 — P2.8a is recorded DONE with the split's `dataset-report` rerun. Its owner question
   was answered 2026-12-04 with one harness-applied bounds promise and its implementation landed as
