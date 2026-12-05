@@ -7335,6 +7335,32 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,287 of 5,287 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
 
+- **P2.38 The random eviction policy — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's Mechanisms family keeps eviction policies apart from implementations and asks
+    for the policy seam to admit rules the specialized caches do not carry. FIFO alone did not
+    show a rule needing its own state and injected randomness.
+  - Change:
+    - `RandomEvictionPolicy<TKey>` draws the victim uniformly from the entries held, keeping its own
+      presence list and index map with a swap-remove; the `Random` stream is injected by the caller
+      (§17.6c), never read from a hidden generator.
+    - It composes with the compile-time `PolicyCache<TKey,TValue,TPolicy>` as a struct policy whose
+      state lives behind the references it holds.
+  - Territory: `Mechanisms/Cache/`; `DSAExperimentation.Tests/Mechanisms/Cache/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's Cache row and the two policy
+    paragraphs; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the policy's laws,
+    and `DSAExperimentation.Learning.Tests` passes against the regenerated index; `PolicyCache`,
+    `FifoEvictionPolicy` and the specialized caches are unchanged; no LeetCode, benchmark or
+    solution file change.
+  - Must not: read randomness from a hidden source, change the policy contract or the cache, or let
+    the victim be a key the cache does not hold.
+  - Proof: composing it evicts exactly one of the two keys the cache held and keeps the new one; the
+    policy forgets only the victim it returns, and repeated draws exhaust its keys exactly once;
+    drawing from an empty policy throws; 20 inserts into a capacity-3 cache keep the count at 3;
+    `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,291 of 5,291 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

@@ -13480,6 +13480,7 @@ DSAExperimentation.Mechanisms.Cache.LfuCache.LfuCache`2	implements	DSAExperiment
 DSAExperimentation.Mechanisms.Cache.LruCache.LruCache`2	implements	DSAExperimentation.Mechanisms.Cache.ICache`2	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Cache.PolicyCache`3	implements	DSAExperimentation.Mechanisms.Cache.ICache`2	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Cache.PolicyCache`3	requires	DSAExperimentation.Mechanisms.Cache.IEvictionPolicy`1	Declared	declaration: generic constraint
+DSAExperimentation.Mechanisms.Cache.RandomEvictionPolicy`1	implements	DSAExperimentation.Mechanisms.Cache.IEvictionPolicy`1	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.DeadlineQueue.BucketedDeadlineQueue`1	implements	DSAExperimentation.Mechanisms.DeadlineQueue.IDeadlineQueue`1	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.DeadlineQueue.DeadlineOrder`1	implements	DSAExperimentation.DataStructures.Heap.IHeapOrder`1	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.DeadlineQueue.DeadlineQueue`1	implements	DSAExperimentation.Mechanisms.DeadlineQueue.IDeadlineQueue`1	Declared	declaration: implemented interface
