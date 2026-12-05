@@ -13696,6 +13696,60 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   diffs, the two reach files' bounds, `git merge-base --is-ancestor a252d999 HEAD`, and `git diff`
   showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
   lint scope applies beyond the lander's gate. (w1)
+- 2026-12-04 — The phase-2 and phase-3 measurement pending lists are audited against HEAD's code,
+  and the measurement's structural premises no records pass had checked hold, including the seven
+  M1b classes' identity with the phase base before any M1b row is taken. The phase base worktree
+  `F:/build/loop/scratch/phase2-base/.git` names
+  `F:/repos/DSA/.git/worktrees/phase2-base`, whose `HEAD` file reads
+  `514c86d5898f0dec5f45c10eb27b8836ac18caf0`, the commit P2.7-M names; its worktree contents could
+  not be compared with `git status` because a worker pass may not run git in another directory, so
+  its cleanliness rests on the owner's creation and is not claimed here. The seven M1b
+  `StrategySwaps` classes — `ShortestPathHeuristicBenchmarks`, `ShortestPathAlgorithmBenchmarks`,
+  `MinCostToConnectAllPointsBenchmarks`, `MinimizeMaximumComponentCostBenchmarks`,
+  `LongestCycleInAGraphBenchmarks`, `MaximumEmployeesToBeInvitedToAMeetingBenchmarks` and
+  `CriticalConnectionsInANetworkBenchmarks` — appear in no `git diff 514c86d5 HEAD` under the
+  benchmark project, so each is byte-identical at both sides and P2.7-W2b's premise holds; the nine
+  M1a classes read again as W2a's record says: six one-line P2.1 `using` moves
+  (`FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBenchmarks`,
+  `SkewedTreeFoldBenchmarks`, `ReduceOrderBenchmarks`, `VisitGuardBenchmarks`) and three untouched
+  (`ConnectedComponentsOrderBenchmarks`, `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks`,
+  `NumberOfWaysToArriveAtDestinationBenchmarks`). All 40 names in the phase-2 list resolve at HEAD:
+  28 are hand-written class declarations (15 under `StrategySwaps/`, 13 under `ProblemSolutions/`),
+  and the twelve `<Problem>CatalogBenchmarks` are the generated classes of twelve enrolled
+  solutions that exist and carry `[LeetCodeQuestion(`; `CatalogBenchmarkGenerator.NameFor` strips
+  the `Solution` suffix and appends `CatalogBenchmarks`
+  (`CatalogBenchmarkGenerator.cs:492-500`, with the suffix at `:29` and `:40`), so each name is
+  exactly its solution's generated class. The partition sums as the item states: M1a's 9 plus
+  M1b's 7 are the 16 retarget classes, M2a's 11 plus M2b's 10 the 21 added-arm classes, 37 in all,
+  and P2.9's three (`WordLadderBenchmarks`, `WordLadderIIBenchmarks`,
+  `MinimumGeneticMutationBenchmarks`) bring HEAD to 40. No benchmark file outside the list carries
+  a timed change: every `ProblemSolutions` file that differs in more than one line is either a
+  P2.1 alias/`using` move (the four 3/3 files — `ConcatenatedWordsBenchmarks`,
+  `FindTheLengthOfTheLongestCommonPrefixBenchmarks`,
+  `LongestCommonPrefixOfKStringsAfterRemovalBenchmarks`, `LongestCommonSuffixQueriesBenchmarks`),
+  P2.9's comparer (3/2 in its three classes), or P2.7-W1b's added arms (4/0 in
+  `CountVisitedNodesInADirectedGraphBenchmarks` and 9/0 in
+  `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks`), all named, and every other
+  `ProblemSolutions` and `Fixtures` file differs by one line; the six `StrategySwaps`
+  files outside the list that differ (`MaxXorSetInsertBenchmarks`, `MaxXorSetQueryBenchmarks`,
+  `SubstringIndexBenchmarks`, `XorMultisetBenchmarks`, `FoldTierBenchmarkFixtures`,
+  `TreeFoldBenchmarkHelpers`) are each a single P2.1 `using`, and every new timed class is pending
+  or one of phase 3's two. Phase 3's line names `BinaryTreeRepresentationBenchmarks` and
+  `BinaryTreeFoldFormBenchmarks`, both declared at HEAD, and phase 3's library work adds files
+  (P3.1's two passes) or changes `Reduce.cs` only by `static` -> `static partial`
+  (`dbe8bc6af`'s 1/1) beside the new `Reduce.Binary.cs`, so no existing timed body moved. The
+  catalog holds 1,105 `[LeetCodeQuestion(` solution classes. No item, status, requirement, pending
+  entry or benchmark changes. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` by w4, `measure-phase-3` by w3, `records-p1.5-w2-audit` and
+  `records-p3.4-2-audit`) or waits (P2.7-W2b to W2d on the measurement's remaining sub-passes,
+  P2.8b on the owner queue, P3.3-W2 on P3.4 and phase 4 on phase 3's audit), and the pending
+  lists' completeness and the M1b phase-base identity were the remaining unchecked premises before
+  M1b's first run. It claims `records-measurement-basis-audit`. Checked: the phase base's `.git`
+  and `HEAD` files, `git diff`/`--numstat` over the benchmark project, the seven M1b and nine M1a
+  classes, the 40 pending names by class declaration and `[LeetCodeQuestion(` grep, the
+  generator's `NameFor`, `git grep -l` over the 1,105 solution files, and `git diff` showing only
+  this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
+  applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
