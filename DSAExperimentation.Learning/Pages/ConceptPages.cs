@@ -77,9 +77,7 @@ internal static class ConceptPages
         {
             text.Append("## [").Append(FamilyTitle(family)).Append("](").Append(StudyPages.LinkFromGeneratedRoot(family))
                 .Append(')').Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
-            AppendFamilyMembers(
-                text,
-                conceptTypes.Where(type => ConceptSet.InstanceOf(type).Families.Contains(family)));
+            AppendFamilyMembers(text, family, conceptTypes);
         }
 
         return text.ToString();
@@ -90,10 +88,19 @@ internal static class ConceptPages
     private static string FamilyTitle(ConceptFamily family) =>
         FamilySet.All().FirstOrDefault(definition => definition.Family == family)?.Title ?? family.ToString();
 
-    private static void AppendFamilyMembers(StringBuilder text, IEnumerable<Type> members)
+    // The family's concepts in the order its definition studies them, so the front door reads the
+    // progression the family's study path teaches; a concept the order does not name follows by title.
+    private static void AppendFamilyMembers(
+        StringBuilder text,
+        ConceptFamily family,
+        IReadOnlyList<Type> conceptTypes)
     {
-        var ordered = members
-            .OrderBy(type => ConceptSet.InstanceOf(type).Title, StringComparer.Ordinal)
+        var order = FamilySet.All().FirstOrDefault(definition => definition.Family == family)?.StudyOrder
+            ?? (IReadOnlyList<Type>)[];
+        var ordered = conceptTypes
+            .Where(type => ConceptSet.InstanceOf(type).Families.Contains(family))
+            .OrderBy(type => PositionIn(order, type))
+            .ThenBy(type => ConceptSet.InstanceOf(type).Title, StringComparer.Ordinal)
             .ToList();
 
         if (ordered.Count == 0)
@@ -109,6 +116,19 @@ internal static class ConceptPages
         }
 
         text.Append(LearningConstants.LineFeed);
+    }
+
+    private static int PositionIn(IReadOnlyList<Type> order, Type conceptType)
+    {
+        for (var index = 0; index < order.Count; index++)
+        {
+            if (order[index] == conceptType)
+            {
+                return index;
+            }
+        }
+
+        return int.MaxValue;
     }
 
     internal static void Write(string root, IReadOnlyList<GeneratedPage> pages)

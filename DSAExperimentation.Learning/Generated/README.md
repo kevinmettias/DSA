@@ -11,21 +11,21 @@ Every curated relationship between concepts, grouped by kind: [the concept graph
 
 ## [Dependency evaluation](Study/path-dependency-evaluation.md)
 
-- [DAG fold](Concepts/DagFold.md)
 - [Graph fold](Concepts/GraphFold.md)
+- [DAG fold](Concepts/DagFold.md)
 
 ## [Boundary maintenance](Study/path-boundary-maintenance.md)
 
-- [Answer search over an integer range](Concepts/AnswerSearch.md)
-- [Lower bound over a sorted array](Concepts/LowerBoundSearch.md)
 - [Monotone boundary search](Concepts/MonotoneBoundarySearch.md)
+- [Lower bound over a sorted array](Concepts/LowerBoundSearch.md)
+- [Answer search over an integer range](Concepts/AnswerSearch.md)
 - [Sliding-window maintenance](Concepts/SlidingWindowMaintenance.md)
 
 ## [Incremental aggregation](Study/path-incremental-aggregation.md)
 
 - [Algebraic law](Concepts/AlgebraicLaw.md)
-- [Prefix difference](Concepts/PrefixDifference.md)
 - [Range aggregation](Concepts/RangeAggregation.md)
+- [Prefix difference](Concepts/PrefixDifference.md)
 
 ## [Candidate dominance](Study/path-candidate-dominance.md)
 
@@ -33,15 +33,15 @@ Every curated relationship between concepts, grouped by kind: [the concept graph
 
 ## [Equivalence relations](Study/path-equivalence-relations.md)
 
-- [Connected components](Concepts/ReachabilityComponents.md)
 - [Equivalence partition](Concepts/PartitionMaintenance.md)
+- [Connected components](Concepts/ReachabilityComponents.md)
 - [Strongly connected components](Concepts/MutualReachabilityComponents.md)
 
 ## [Constraint satisfaction](Study/path-constraint-satisfaction.md)
 
 - [Backtracking search](Concepts/BacktrackingSearch.md)
-- [Constraint rule](Concepts/ConstraintRule.md)
 - [Exact cover search](Concepts/ExactCoverSearch.md)
+- [Constraint rule](Concepts/ConstraintRule.md)
 
 ## [Prefix and suffix indexing](Study/path-prefix-and-suffix-indexing.md)
 
@@ -50,20 +50,20 @@ Every curated relationship between concepts, grouped by kind: [the concept graph
 
 ## [Recursive decomposition](Study/path-recursive-decomposition.md)
 
-- [Binary-tree fold](Concepts/BinaryTreeFold.md)
-- [DAG fold](Concepts/DagFold.md)
 - [Graph fold](Concepts/GraphFold.md)
+- [DAG fold](Concepts/DagFold.md)
 - [Tree fold](Concepts/TreeFold.md)
+- [Binary-tree fold](Concepts/BinaryTreeFold.md)
 
 ## [State-space optimization](Study/path-state-space-optimization.md)
 
-- [Bounded optimization](Concepts/BoundedOptimization.md)
 - [Memoized recurrence](Concepts/MemoizedRecurrence.md)
 - [Shortest-path relaxation](Concepts/ShortestPathRelaxation.md)
+- [Bounded optimization](Concepts/BoundedOptimization.md)
 
 ## [Adversarial search](Study/path-adversarial-search.md)
 
 - [Adversarial search](Concepts/AdversarialSearch.md)
-- [Impartial game value](Concepts/ImpartialGameValue.md)
 - [Retrograde analysis](Concepts/RetrogradeAnalysis.md)
+- [Impartial game value](Concepts/ImpartialGameValue.md)
 

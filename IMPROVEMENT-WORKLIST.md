@@ -10919,6 +10919,25 @@ Reconciliation:
     concepts: [the concept graph](../Relationships/README.md)."; the suite passes 239 of 239; the
     gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.118 The concept index reads in the studied order — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the concept index is the guided front door, yet each family listed its concepts
+    alphabetically while the family's path and study order taught a deliberate progression; a reader
+    entering from the index met the same concepts in a different order than every guided page uses.
+  - Change:
+    - Each family's section now follows its definition's study order, with any concept the order does
+      not name sorted by title after it. A test compares every family's index entries with its
+      StudyOrder, so the front door cannot drift from the path.
+  - Territory: `DSAExperimentation.Learning/Pages/ConceptPages.cs`;
+    `DSAExperimentation.Learning.Tests/ConceptPagesTests.cs`; the regenerated `Generated/README.md`;
+    this item.
+  - Done when: the learning suite passes with the ordering test, the freshness check holds on the
+    regenerated index, and the gate reports no finding on the changed files.
+  - Must not: change a concept's family membership, reorder a definition's StudyOrder, or add a
+    concept the family does not declare.
+  - Proof: Dependency evaluation reads "Graph fold" then "DAG fold", matching its path; the suite
+    passes 240 of 240; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

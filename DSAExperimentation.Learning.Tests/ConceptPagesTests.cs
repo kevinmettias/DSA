@@ -66,6 +66,33 @@ public sealed partial class ConceptPagesTests
             Path.Combine("DSAExperimentation.Learning", "Generated", "README.md"),
             ConceptPages.ReadmePath);
 
+    // The concept index is the guided front door, so each family lists its concepts in the order the
+    // family's definition studies them rather than alphabetically, the same order its path teaches.
+    [Fact]
+    public void TheReadme_ListsEachFamilysConceptsInItsStudyOrder()
+    {
+        var lines = Pages.Value.Single(page => page.RelativePath == ConceptPages.ReadmePath).Content
+            .Replace("\r\n", "\n", StringComparison.Ordinal)
+            .Split('\n');
+
+        foreach (var definition in FamilySet.All())
+        {
+            var heading = $"## [{definition.Title}]({StudyPages.LinkFromGeneratedRoot(definition.Family)})";
+            var start = Array.IndexOf(lines, heading);
+
+            Assert.True(start >= 0, $"The index has no {definition.Title} section.");
+            var actual = lines[(start + 1)..]
+                .TakeWhile(line => line.Length == 0 || line.StartsWith("- ", StringComparison.Ordinal))
+                .Where(line => line.StartsWith("- ", StringComparison.Ordinal))
+                .ToList();
+            var expected = definition.StudyOrder
+                .Select(type => $"- [{ConceptSet.InstanceOf(type).Title}]({ConceptPages.ReadmeLinkOf(type)})")
+                .ToList();
+
+            Assert.Equal(expected, actual);
+        }
+    }
+
     private static string Committed(string relativePath)
     {
         var path = Path.Combine(TestRepository.Root(), relativePath);
