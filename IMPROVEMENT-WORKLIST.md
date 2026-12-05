@@ -8624,6 +8624,31 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     links unmatched; the rest of the round's records re-read clean; the learning and library suites
     were not re-run for this records-only pass, since no code changed.
 
+- **P2.83 The study views' own index — DONE (2026-12-05; the owner's architectural-stabilization
+  round; no timed code changes).**
+  - Why: ARCHITECTURE §21.7 names eight study modes and the `study` command generates a path, a
+    blind list and a key for every family plus the all-lists and the progress summary, but the
+    folder had no index saying which artifact serves which mode - a reader had to know the naming
+    scheme. The concept and problem folders each got a generated README; Study did not.
+  - Change:
+    - `StudyPages` writes `Generated/Study/README.md`: the eight modes, each pointed at the artifact
+      that serves it (the concept index, the specialization sections, the problem index, the
+      all-families key and list, the practice log and progress page), then every family's path,
+      blind list and key linked. The links come from the same path helpers the pages are written
+      through, so a renamed page cannot leave a dead link.
+  - Territory: `DSAExperimentation.Learning/Pages/StudyPages.cs`;
+    `DSAExperimentation.Learning.Tests/StudyPagesTests.cs`; the generated
+    `Learning/Generated/Study/README.md`; this item.
+  - Done when: the study tests pass with the new page, the count and the links, and the committed
+    README is fresh; the library, its tests and the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, spell a path the page writers do not use,
+    or list a mode's artifact by hand where the generator has the path.
+  - Proof: the render count grows by the README; the freshness check covers it; the modes test
+    names all eight and the two index links; the families test finds each definition's path, blind
+    list and key linked; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,417 of 5,417 and `DSAExperimentation.Learning.Tests` passed
+    222 of 222.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

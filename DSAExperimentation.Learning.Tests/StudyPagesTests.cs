@@ -28,13 +28,44 @@ public sealed partial class StudyPagesTests
     {
         var definitions = FamilySet.All();
 
-        Assert.Equal(definitions.Count * 3 + 3, StudyPageSet.Pages.Count);
+        Assert.Equal(definitions.Count * 3 + 4, StudyPageSet.Pages.Count);
         Assert.All(definitions, definition =>
         {
             Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.PathPagePath(definition.Family));
             Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.BlindPagePath(definition.Family));
             Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.BlindKeyPath(definition.Family));
         });
+    }
+
+    [Fact]
+    public void Render_WritesTheStudyReadme()
+    {
+        Assert.Contains(StudyPageSet.Pages, page => page.RelativePath == StudyPages.ReadmePath);
+
+        var content = StudyPageSet.At(StudyPages.ReadmePath).Content;
+
+        Assert.Contains("## Modes", content, StringComparison.Ordinal);
+        Assert.Contains("Concept study", content, StringComparison.Ordinal);
+        Assert.Contains("Specialization study", content, StringComparison.Ordinal);
+        Assert.Contains("Comparative study", content, StringComparison.Ordinal);
+        Assert.Contains("Guided derivation", content, StringComparison.Ordinal);
+        Assert.Contains("Blind problem solving", content, StringComparison.Ordinal);
+        Assert.Contains("Standalone reconstruction", content, StringComparison.Ordinal);
+        Assert.Contains("(../README.md)", content, StringComparison.Ordinal);
+        Assert.Contains("(../Problems/README.md)", content, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TheStudyReadme_LinksEveryFamilysPathBlindListAndKey()
+    {
+        var content = StudyPageSet.At(StudyPages.ReadmePath).Content;
+
+        foreach (var definition in FamilySet.All())
+        {
+            Assert.Contains($"({Path.GetFileName(StudyPages.PathPagePath(definition.Family))})", content, StringComparison.Ordinal);
+            Assert.Contains($"({Path.GetFileName(StudyPages.BlindPagePath(definition.Family))})", content, StringComparison.Ordinal);
+            Assert.Contains($"({Path.GetFileName(StudyPages.BlindKeyPath(definition.Family))})", content, StringComparison.Ordinal);
+        }
     }
 
     [Fact]
