@@ -1,3 +1,4 @@
+using DSAExperimentation.DataStructures.RangeQuery;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 
 namespace DSAExperimentation.DataStructures.FenwickTree;
@@ -22,7 +23,7 @@ namespace DSAExperimentation.DataStructures.FenwickTree;
 // Range updates only, deliberately: no point Add. A point update is RangeAdd(i, i, delta). A point
 // query is just Query(i, i) - no separate method needed.
 /// <summary>A fixed-length sequence with range-add updates and range queries, each in O(log n).</summary>
-public sealed class RangeFenwickTree<Element, TOperation>
+public sealed class RangeFenwickTree<Element, TOperation> : IRangeQuery<Element>
     where TOperation : struct, IIntegerModule<Element>
 {
     private const string RangeOutOfBoundsMessage = "Range was outside the bounds of the range Fenwick tree, or left exceeded right.";

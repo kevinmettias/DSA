@@ -7287,6 +7287,33 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,279 of 5,279 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
 
+- **P2.36 The range-query contract — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's range-query section says the family's best common abstraction "is not
+    necessarily a tree" but a sequence with a decomposable aggregate and a query workload, organized
+    around workload, decomposition and algebra. The three structures had no query relation a consumer
+    could name; each had to be chosen by its type.
+  - Change:
+    - `IRangeQuery<Element>` states Count and the inclusive-range Query, promising no decomposition
+      and no algebra.
+    - `SegmentTree` (both configurations), `FenwickTree` and `RangeFenwickTree` implement it; each
+      keeps its own decomposition and its own algebra requirement, and no member changes.
+  - Territory: `DataStructures/RangeQuery/`, `DataStructures/SegmentTree/`,
+    `DataStructures/FenwickTree/`; `DSAExperimentation.Tests/DataStructures/RangeQuery/`; the
+    generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13.13's Fenwick area; this
+    item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with one consumer over all
+    three structures, and `DSAExperimentation.Learning.Tests` passes against the regenerated index;
+    no structure's behaviour or algebra requirement changes; no LeetCode, benchmark or solution file
+    change.
+  - Must not: weaken `FenwickTree`'s abelian-group requirement or `SegmentTree`'s monoid one, change
+    a decomposition, or accept an out-of-range query.
+  - Proof: all three answer 5 over [1, 2] and 10 over [0, 3] on [1, 2, 3, 4]; after an update the
+    segment tree and the Fenwick tree both answer 13 over [1, 2]; a reversed or out-of-range query
+    throws on every structure; `DSAExperimentation` built with 0 warnings,
+    `DSAExperimentation.Tests` passed 5,282 of 5,282 and `DSAExperimentation.Learning.Tests` passed
+    205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

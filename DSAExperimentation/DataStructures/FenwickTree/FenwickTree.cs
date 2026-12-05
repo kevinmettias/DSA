@@ -1,3 +1,4 @@
+using DSAExperimentation.DataStructures.RangeQuery;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 
 namespace DSAExperimentation.DataStructures.FenwickTree;
@@ -23,7 +24,7 @@ namespace DSAExperimentation.DataStructures.FenwickTree;
 /// <summary>
 /// A Fenwick tree over an abelian group operation that adds to one element or combines a range in O(log n).
 /// </summary>
-public sealed class FenwickTree<Element, TOperation>
+public sealed class FenwickTree<Element, TOperation> : IRangeQuery<Element>
     where TOperation : struct, IAbelianGroup<Element>
 {
     private const string IndexOutOfBoundsMessage = "Index was outside the bounds of the Fenwick tree.";

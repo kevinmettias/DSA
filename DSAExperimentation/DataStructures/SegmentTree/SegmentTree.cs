@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using DSAExperimentation.DataStructures.RangeQuery;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 
 namespace DSAExperimentation.DataStructures.SegmentTree;
@@ -43,7 +44,7 @@ namespace DSAExperimentation.DataStructures.SegmentTree;
 /// </typeparam>
 /// <typeparam name="TOperation">The monoid every node combines its children with.</typeparam>
 /// <typeparam name="TAction">How a range update acts on combined values.</typeparam>
-public abstract class SegmentTree<Element, TUpdate, TOperation, TAction>
+public abstract class SegmentTree<Element, TUpdate, TOperation, TAction> : IRangeQuery<Element>
     where TOperation : struct, IMonoid<Element>
     where TAction : struct, IRangeAction<Element, TUpdate>
 {
