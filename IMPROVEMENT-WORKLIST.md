@@ -11676,6 +11676,25 @@ Reconciliation:
     5,596 of 5,596 and the learning suite 256 of 256; the gate reports 0 findings; `DSA.slnx` builds
     with 0 warnings and 0 errors.
 
+- **P2.153 The bounded allocator agrees with a model of its rule — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the bounded pool is the smallest-free rule over a fixed universe - refusing once every
+    identity is held instead of growing - and its tests are examples; the exhaustion boundary, a
+    release of an identity issued after earlier releases and a repeated release needed a stream.
+  - Change:
+    - A differential test runs 300 seeded allocations and releases, releasing issued,
+      already-released and never-issued identities, and compares every answer and handed number with
+      a counter-and-sorted-set model of the rule.
+  - Territory: `DSAExperimentation.Tests/Mechanisms/Allocation/BoundedAllocatorModelTests.cs`; this
+    item.
+  - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
+    gate reports no finding on the new file.
+  - Must not: write the model from the flag array or heap's internals, or read one seed as
+    exhaustive.
+  - Proof: the differential fact passes over its 300 operations; the main test project passes 5,597
+    of 5,597 and the learning suite 256 of 256; the gate reports 0 findings; `DSA.slnx` builds with
+    0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
