@@ -1815,7 +1815,8 @@ for this line.**
     the 138 above is the landing's count, and P1.5-W2's, P1.6's, P1.7's and P1.8-W3's tests supply
     the rest — and a problem's strategies now carry six verdict counts rather than five: P1.8-W2
     (`0b48baa1`) added `CatalogVerdictKind.NotApplicable`, which `ConceptPageRendererTests`' fixture
-    and every generated page now render ("not applicable 0" beside the five the landing named).
+    and the three pages carrying problem applications (`BinaryTreeFold`, `MonotoneBoundarySearch`,
+    `TreeFold`) now render ("not applicable 0" beside the five the landing named).
     Everything else holds as recorded: the seven pages `ConceptSet` discovers and the README naming
     the eleven families; `ConceptSections`' one declaration of the twelve titles and the `##`
     marker with `BodyUnder` reading a section's and a record's prose; `PageFixtureConcept`'s two
@@ -12771,7 +12772,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `check-tree-legibility` entries) are still present. Two counts were the landing's: 138 of 138 is
   now 205 of 205 (P1.5-W2's, P1.6's, P1.7's and P1.8-W3's tests), and "five verdict counts" is now
   six, P1.8-W2 (`0b48baa1`) having added `CatalogVerdictKind.NotApplicable`, which the fixture and
-  every generated page render. The proof reran: changing
+  the three pages carrying problem applications render. The proof reran: changing
   `SearchInsertByBinarySearchLowerBound`'s role from Composed to Interview failed
   `GeneratedPages_MatchTheCode` on `MonotoneBoundarySearch.md`, and restoring the file to its
   recorded content (`git diff` empty) and rebuilding passed that test and the project's 205 of 205.
