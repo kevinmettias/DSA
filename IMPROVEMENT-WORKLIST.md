@@ -6089,16 +6089,21 @@ recommendation. The loop works on other items meanwhile.
   Why: P2.7-M's four parts are each about 1 h 30 m to 2 h of BenchmarkDotNet
   (M1a's nine sub-passes at about 13 m 36 s each, M1b's seven, M2a's and M2b's six and five at about
   18 m), and the item as planned is about 8 h, so which unit the owner's one-hour rule counts decides
-  whether a part may run to completion or needs the owner's word first. What has run so far is
-  M1a-1's one class (about 14 m, recorded), M2a-1's `HeapSiftBenchmarks` and
-  `ArrayTreeWalkBenchmarks`, M2a-2's `GridShortestPathBenchmarks` and
-  `HammingValueDistanceBenchmarks`, M2a-3's `HammingMutationSearchBenchmarks` and
-  `StateSpaceWalkBenchmarks`, and M2a-4's `RetrogradeAnalysisBenchmarks` and
+  whether a part may run to completion or needs the owner's word first. What has run so far is six
+  of M1a's nine sub-passes — M1a-1 `FoldTierBenchmarks` (about 14 m), M1a-2
+  `SkewedFoldTierBenchmarks`, M1a-3 `BalancedTreeFoldBenchmarks` and M1a-4
+  `SkewedTreeFoldBenchmarks` (M1a-2 to M1a-4 by the owner's session), M1a-5
+  `ReduceOrderBenchmarks` and M1a-6 `VisitGuardBenchmarks`, each recorded with its two A/B passes
+  and one A/A of the phase base — and four of M2a's six: M2a-1 `HeapSiftBenchmarks` and
+  `ArrayTreeWalkBenchmarks`, M2a-2 `GridShortestPathBenchmarks` and
+  `HammingValueDistanceBenchmarks`, M2a-3 `HammingMutationSearchBenchmarks` and
+  `StateSpaceWalkBenchmarks`, and M2a-4 `RetrogradeAnalysisBenchmarks` and
   `CountVisitedNodesInADirectedGraphBenchmarks` after the driver cleared the lock the 12:30 attempt
-  left (each a recorded two-pass sub-pass), so four of M2a's six
-  sub-passes are done; by the item's own per-sub-pass figures those runs come to about 87 m (M2a-4's
-  two passes ran about 19 m). The attempts the stale lock stopped produced no row and
-  are recorded above. Options: (a) the one-hour rule counts one pass's work — the unit the
+  left (each a recorded two-pass sub-pass); M1b and M2b have none. By the item's own per-sub-pass
+  figures those runs come to about 155 m — six retarget sub-passes at about 13 m 36 s and four
+  added-arm sub-passes, M2a-4's two passes at about 19 m — so M1a's own total is already past one
+  hour if the rule counts a part, as option (b) asks. The attempts the stale lock stopped produced
+  no row and are recorded above. Options: (a) the one-hour rule counts one pass's work — the unit the
   owner's continuous operation actually spends, and the one the harness already thresholds at
   three hours — so every sub-pass is well inside it and the parts run as planned (recommended:
   the 2026-12-03 ruling that benchmarks come at each phase's end already authorizes the measurement, and a part's
@@ -9201,6 +9206,21 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   machine's. Recorded in P2.7-M; the logs stay at `F:/build/loop/scratch/w2/M1a-6/` as the item's
   evidence. No repository file other than this ledger changed, so no build, test or lint scope
   applies beyond the lander's gate; the measurement claim is released after the commit. (w2)
+- 2026-12-04 — The owner queue's measurement-time entry's "What has run so far" named only M1a-1 and
+  M2a-1 to M2a-4, though five further M1a sub-passes had recorded their rows since the sentence was
+  last edited (M1a-2 to M1a-4 by the owner's session, M1a-5 and M1a-6 by the loop), so it read
+  87 m for work that the item's own per-sub-pass figures put at about 155 m and understated what the
+  owner's one-hour rule would count. The sentence now names all ten recorded sub-passes, says M1a
+  has six of its nine and M2a four of its six with M1b and M2b none, and keeps the added-arm
+  sub-passes' two-pass form apart from the retarget sub-passes' two A/B passes and one A/A; no
+  option, recommendation, item status, requirement, candidate or pending entry changes. This is the
+  pass's unit because every implementable item is claimed or waits: `measure-phase-2` (w4),
+  `p2.8c` (w1), `p2.9` (w3) and `P3.1`/`P3.1-W2` (opus) are claimed; P2.7-W2a to W2d wait on the
+  measurement's unrecorded parts, P2.8b waits on the owner queue, P3.2 waits on P3.1-W2, and phase
+  3's other items wait on P3.2. It claims `records-phase2-tally-m1a-2-6`. Checked: the M1a-2 to
+  M1a-6 records in P2.7-M and their commits (`96f7dc33`, `4a99ee4d`, `8f93afd5`, `55a12194`), the
+  M2a-1 to M2a-4 records beside them, and the entry's per-sub-pass figures in P2.7-M's preamble.
+  Docs-only, so the ledger is the only changed file and no build, test or lint scope applies. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
