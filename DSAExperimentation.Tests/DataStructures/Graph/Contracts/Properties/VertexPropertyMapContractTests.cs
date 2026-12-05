@@ -23,6 +23,39 @@ public sealed class VertexPropertyMapContractTests
         AssertSetModel(new HashVertexSet<int>());
         AssertSetModel(new DenseVertexSet<int, ArrayVertices<int>>(Universe));
         AssertSetModel(new StampedDenseVertexSet<int, ArrayVertices<int>>(Universe));
+        AssertSetModel(new PackedDenseVertexSet<int, ArrayVertices<int>>(Universe));
+    }
+
+    // The packed set over a universe spanning several 64-bit words, so the word index and the bit within
+    // it are both exercised - including the last, partly used word.
+    [Fact]
+    public void PackedDenseVertexSet_AcrossWordBoundaries_AnswersAsASetModel()
+    {
+        const int WideCount = 200;
+        var wide = new ArrayVertices<int>([.. Enumerable.Range(0, WideCount)]);
+        var set = new PackedDenseVertexSet<int, ArrayVertices<int>>(wide);
+        var model = new HashSet<int>();
+        var random = new Random(Seed);
+
+        for (var operation = 0; operation < Operations * 4; operation++)
+        {
+            var vertex = random.Next(WideCount);
+
+            switch (random.Next(OperationKinds))
+            {
+                case 0:
+                    Assert.Equal(model.Add(vertex), set.Add(vertex));
+                    break;
+                case 1:
+                    Assert.Equal(model.Remove(vertex), set.Remove(vertex));
+                    break;
+                default:
+                    Assert.Equal(model.Contains(vertex), set.Contains(vertex));
+                    break;
+            }
+        }
+
+        Assert.All(Enumerable.Range(0, WideCount), vertex => Assert.Equal(model.Contains(vertex), set.Contains(vertex)));
     }
 
     [Fact]

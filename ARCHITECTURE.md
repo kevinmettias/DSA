@@ -1233,7 +1233,7 @@ over the set contract - the hashed and dense guards that each kept their own sto
 `VertexPropertyMapContractTests` holds every witness of each contract to a list or dictionary model. Both contracts
 have `Clear`, so one map serves many runs of an algorithm: `StampedDenseVertexSet`/`StampedDenseVertexMap` clear in
 O(1) by advancing a generation stamp, which is how `GraphEccentricity` runs a breadth-first search from every vertex
-with one reused workspace and no per-search reset.
+with one reused workspace and no per-search reset. `PackedDenseVertexSet` is the packed representation of the dense set, one bit per vertex in 64-bit words where `DenseVertexSet` spends a byte: the same contract over another layout, chosen by naming a different type argument.
 
 The two tier contracts are laws, not labels: `TreeSuccessorsContractTests` and
 `DagSuccessorsContractTests` hold every library witness to them over a whole graph. The DAG law is
