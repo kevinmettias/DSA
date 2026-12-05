@@ -7088,6 +7088,31 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     storages; a replace through the contract is visible at the index; `DSAExperimentation` built
     with 0 warnings and `DSAExperimentation.Tests` passed 5,255 of 5,255.
 
+- **P2.31 The shared labeled-transition lookup — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's automata discussion says a trie, a radix tree, Aho-Corasick, a suffix automaton
+    and a DFA share labeled-transition capabilities while imposing different structural constraints,
+    and asks for the capability rather than a shared node layout. No such capability existed.
+  - Change:
+    - `ILabeledTransitionLookup<TState,TLabel>` states the weakest step - the state a label leads to,
+      or none - promising no tree, ordering, fail link or deeper determinism.
+    - `TrieTransitionLookup<TStore,TValue>` answers it through the node's child store; the internal
+      `AhoCorasickTransitionLookup` answers it through the automaton's child map. One generic walker
+      is tested over both.
+  - Territory: `DataStructures/LabeledTransitions/`,
+    `DataStructures/Graph/Dags/Trees/Tries/`, `DataStructures/AhoCorasick/`;
+    `DSAExperimentation.Tests/DataStructures/LabeledTransitions/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13.8's trie area; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the walker over both
+    node layouts, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no
+    trie or automaton behaviour changes; no LeetCode, benchmark or solution file change.
+  - Must not: expose the automaton's node class, add failure-link semantics to the contract, or
+    change either structure's lookup.
+  - Proof: a generic walk reaches a trie's two-letter path and refuses a missing label; it reaches
+    the automaton's trie transition and refuses a missing one; `DSAExperimentation` built with 0
+    warnings, `DSAExperimentation.Tests` passed 5,257 of 5,257 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
