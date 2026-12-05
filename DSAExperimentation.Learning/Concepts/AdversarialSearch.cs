@@ -1,0 +1,43 @@
+using DSAExperimentation.Learning.Model;
+
+namespace DSAExperimentation.Learning.Concepts;
+
+// The adversarial-search family's general concept (ARCHITECTURE 21.4, the review's adversarial
+// search): valuing a position of a two-player alternating game as the most the mover can force,
+// by one recursion that maximizes over the mover's moves and negates the opponent's result - so both
+// players share the loop because every value is the mover's. The library states it as Negamax over
+// Memoizer, AlphaBeta with a depth limit and a static evaluation, and the contracts the search reads:
+// IAlternatingGame, IStaticEvaluation, IMoveOrdering, ICutoffRule and a transposition table.
+internal sealed record AdversarialSearch : Concept
+{
+    public override string Title => "Adversarial search";
+
+    public override IReadOnlyList<ConceptFamily> Families => [ConceptFamily.AdversarialSearch];
+
+    // Values terminal positions by the rules alone, memoizing every position so a position reached
+    // by two move orders is valued once: exact, and bounded by the game's position count.
+    public static Variation ExhaustiveValue { get; } = new()
+    {
+        Concept = typeof(AdversarialSearch),
+        Title = "Exhaustive value",
+        Change = "terminal positions alone are valued by the rules, and each position is memoized so it is valued once",
+    };
+
+    // Searches to a fixed depth and replaces the value at the limit with a static evaluation, the
+    // search a game too large to value every position needs.
+    public static Variation DepthLimitedEvaluation { get; } = new()
+    {
+        Concept = typeof(AdversarialSearch),
+        Title = "Depth-limited evaluation",
+        Change = "the search stops at a fixed depth and a static evaluation stands in for the value at the limit",
+    };
+
+    // Tracks the window a position's value must lie in and skips every move whose result cannot
+    // leave it: the same value from fewer positions, when the moves are tried best first.
+    public static Variation WindowPruning { get; } = new()
+    {
+        Concept = typeof(AdversarialSearch),
+        Title = "Window pruning",
+        Change = "a value's window prunes every remaining move whose result cannot change the answer",
+    };
+}

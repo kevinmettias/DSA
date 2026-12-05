@@ -56,12 +56,17 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
-### AdversarialSearch
+### Adversarial search
 
 - attempts: 0
 - no attempts recorded
 
 ## By concept
+
+### Adversarial search
+
+- attempts: 0
+- no attempts recorded
 
 ### Answer search over an integer range
 
@@ -113,6 +118,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
+### Impartial game value
+
+- attempts: 0
+- no attempts recorded
+
 ### Lower bound over a sorted array
 
 - attempts: 0
@@ -134,6 +144,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - no attempts recorded
 
 ### Range aggregation
+
+- attempts: 0
+- no attempts recorded
+
+### Retrograde analysis
 
 - attempts: 0
 - no attempts recorded

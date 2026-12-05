@@ -7987,6 +7987,34 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,358 of 5,358
     and `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.61 The adversarial-search family's curation — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the directive keeps the concept index's library-focused work eligible (ARCHITECTURE §21.4,
+    §21.7), and the review's adversarial-search family - minimax, negamax, alpha-beta, retrograde
+    analysis - is realized by `Negamax`, `AlphaBeta`, `RetrogradeAnalysis` and `SpragueGrundy` over
+    the GameTheory contracts with no concept. It is the seventh family curated, and the last of the
+    review's eleven family names to be covered.
+  - Change:
+    - `AdversarialSearch` states the mover-valued negamax recurrence with the variations
+      ExhaustiveValue, DepthLimitedEvaluation and WindowPruning; `RetrogradeAnalysis` is its finite-
+      graph specialization (full table, backward saturation, draws and best-play lengths), and
+      `ImpartialGameValue` its impartial specialization (Grundy numbers via mex, composed by
+      exclusive or). One family definition and its prose, and the two refinements stated as curated
+      relationships.
+  - Territory: `DSAExperimentation.Learning/Concepts/`, `Families/`, `Relationships/`; the
+    regenerated `Learning/Generated/` pages, study views and README; this item.
+  - Done when: `DSAExperimentation.Learning.Tests` passes with the family's rules and the generated
+    pages are fresh; the library, its tests and the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, keep a registry list by hand, or state that
+    the forward recursion values a game with a zero-sum cycle (the concept's failure conditions say
+    it overflows and point at retrograde analysis).
+  - Proof: the family and document rules pass over the three concepts, and each page renders all
+    twelve sections; the two refinements name their concept pairs and engine sources;
+    `relationships.tsv` is byte-identical when regenerated; the generated README names the three
+    concepts under the family and the study views add the family's path beside the existing nine;
+    `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,358 of 5,358
+    and `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
