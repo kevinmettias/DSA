@@ -8482,6 +8482,32 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     links; `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,413 of
     5,413 and `DSAExperimentation.Learning.Tests` passed 216 of 216.
 
+- **P2.78 One timed-entry store behind the TTL and idle caches — DONE (2026-12-05; the owner's
+  architectural-stabilization round; internal refactor only).**
+  - Why: P2.68 stood `IdleCache` beside `TtlCache` with one rule changed - a read renews the life -
+    but both carried the same hash map, deadline queue, saturated expiry, stale-life skip, purge,
+    count and removal, roughly forty duplicated lines apiece. That is not the review's deliberate
+    "conceptual unification without implementation unification" (different algorithms for
+    performance); it is one mechanism written twice.
+  - Change:
+    - A new internal `TimedEntries<TKey, TValue>` holds the values, the expiries and the lives, with
+      one set, one counting read, one renewing read, count and removal; it states both reads so each
+      cache's rule picks one. `TtlCache` and `IdleCache` become thin wrappers over it, their public
+      API and XML docs unchanged and their difference now a single call site. ARCHITECTURE §13 gains
+      the internal row and its two cache rows name the shared store.
+  - Territory: `Mechanisms/TimedEntries/`, `Mechanisms/TtlCache/`, `Mechanisms/IdleCache/`;
+    `ARCHITECTURE.md` §13's mechanism rows; this item.
+  - Done when: both caches' suites and the whole library pass unchanged, and the learning tests pass
+    (the internal type adds no index row); no public type changes; no LeetCode, benchmark or
+    solution file change.
+  - Must not: change a public signature or a behaviour, expose the store publicly, or fold the two
+    caches into one type (their rules are the family's stated configurations).
+  - Proof: `TtlCacheTests` and `IdleCacheTests` pass unmodified, pinning lapse-on-set, lapse-on-idle,
+    renewal by set and by read, purge through count, early removal, refused configurations and
+    backward time; the derived index is byte-identical (internal types are not indexed);
+    `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,413 of 5,413
+    and `DSAExperimentation.Learning.Tests` passed 216 of 216.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
