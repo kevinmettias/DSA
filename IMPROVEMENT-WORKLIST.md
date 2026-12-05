@@ -11541,6 +11541,35 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   catalog count, the 14-test run, the mutation's CS1061 and the byte-identical restore. Docs-only,
   so the ledger is the only changed file and no build, test or lint scope applies beyond the
   lander's gate. (w3)
+- 2026-12-04 — P2.6-W2's record holds when re-read against its done-when at HEAD, and the two
+  ARCHITECTURE statements of its mechanism are corrected: only the down-sift reads the heap witness.
+  The item's Change, Why and Proof are accurate — `HeapByTopology<Element, TOrder>` is a public
+  sealed class in `Algorithms/Sifting/` with `Heap`'s public surface (`Count`, `Push`, `TryPeek`,
+  `TryPop`; `HeapByTopology.cs:34-92`), `Push` sifts up over a one-step path whose successor is
+  `HeapArrayIndex.Parent` while the moved element outranks it (`:97-129`), `TryPop` sifts down over
+  one whose successor is the highest-priority child `HeapArraySuccessors` reports (`:134-174`), and
+  both share `SiftHooks`' swapping `Descend` (`:178-192`); `Heap` keeps its hand-written `SiftUp`
+  and `SiftDown` unchanged (`Heap.cs:28-104`); the randomized agreement test holds both after every
+  operation and on the final array (`HeapByTopologyTests.cs:117-145`); the specialization record
+  stands at §13.7 (`:1927-1938`); and `HeapSiftBenchmarks` is under `StrategySwaps` with
+  `HandWritten` as the baseline arm and `GeneralWalk` beside it, named in "Measurement pending
+  (phase 2)". What was untrue was §13.7's array-tree answer and §13.3's `Sifting/` row: each said
+  the sift derives over a path successor built from `HeapArraySuccessors` for both operations,
+  where `Push` builds its successor from `HeapArrayIndex.Parent` and never reads the witness, so a
+  reader took the child table's cost for a cost `Push` pays. Both statements now name the up path's
+  parent step and the down path's witness, and §13.7 says explicitly that the up path needs no child
+  table and the down path's is rebuilt once per removal. Nothing else changes: no item status,
+  done-when, must-not, code, test, benchmark or pending-list entry moves; `b8c5a3e6` is P2.6-W2's
+  landing and `202b5090` and `69d3473b` are W1a's and W1b's as the parent heading records. This is
+  the pass's unit because every implementable item is claimed (`measure-phase-2` by w5,
+  `records-p2.2-w2-audit` by w1, `records-p2.7-w1c-audit` by w4,
+  `records-p2.7m-m1a-9-lock` by w5 and `records-p3.3-w1b-audit` by w3) or waits (P2.7-W2a to W2d
+  on the phase-2 measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4,
+  phase 3 on the phase-2 audit and phase 4 on phase 3's). It claims `records-p2.6-w2-audit`.
+  Checked: the files and lines above at HEAD, the three landing commits against the parent heading,
+  the filtered `HeapByTopologyTests` run at HEAD (8 of 8 pass), and `git diff` showing only
+  `ARCHITECTURE.md` and this ledger. Docs-only, so no build, test or lint scope applies to the
+  change beyond the lander's gate.
 
 ### L12 recorded objectives (not yet specified or authorized)
 

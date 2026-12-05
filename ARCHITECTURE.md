@@ -949,7 +949,7 @@ specifically:
 | `Sampling/` | `PrefixSumSampler`, `AliasSampler` | flat — an index drawn with probability proportional to its weight, from a ticket the caller draws: prefix sums and a binary search, O(log n) per draw, or Vose's alias table, O(1); both exact, so a test enumerates every ticket |
 | `Searching/` | `BinarySearch`, `SearchRange`, `NearestBoundary` (§19.7), `MonotonePredicateSearch`, `IMonotonePredicate` (§9.6), `CompressedCoordinates` (§19.3) | flat — no topology axis at all; `BinarySearch` is generic over `Sequence.IRandomAccessSequence<T>` (§13.6), `MonotonePredicateSearch` over a rule on an integer interval (§9.6) |
 | `ShortestPaths/` | `IPathHeuristic`, `ZeroHeuristic`, `ManhattanHeuristic`, `ChebyshevHeuristic`, `ShortestPath`, `BellmanFord`, `AllPairsShortestPaths`, `DenseDistanceMatrix` (general edge-weighted tier, §16; `ShortestPath`, `BellmanFord` and `AllPairsShortestPaths` each carry universe and weighted-successor instance overloads beside the static ones, which delegate through `StaticWeightedSuccessors`) + `BreadthFirstDistances` (unweighted, §19.4) + `Grids/{GridShortestPath,GridEarliestArrival,IArrivalRule,WaitInPlaceArrival,ParityBounceArrival}` (grid tier; `GridEarliestArrival` is the time-dependent search, where a move's cost depends on the second it leaves at and a static-abstract `IArrivalRule` prices it) + `Hamming/{HammingDistances,HammingValueDistances}` (Hamming tier, §17.6; the value form answers the same breadth-first distances through `HammingSuccessors`/`HammingVertices` and the generated mutations, §3.2) | structure-specific tiers nested beside the general one (§13.1) |
-| `Sifting/` | `HeapByTopology` | flat — the heap array's sift derived on `Traversal/TopDown`'s walk over `Graph/Dags/Trees/Arrays/`' heap witness; filed here rather than in `DataStructures/Heap/` because it composes an `Algorithms/` engine (§13.5's tier override), beside `Heap`'s hand-written sift (§13.7) |
+| `Sifting/` | `HeapByTopology` | flat — the heap array's sift derived on `Traversal/TopDown`'s walk, sifting up over the parent step `HeapArrayIndex` names and sifting down over `Graph/Dags/Trees/Arrays/`' heap witness; filed here rather than in `DataStructures/Heap/` because it composes an `Algorithms/` engine (§13.5's tier override), beside `Heap`'s hand-written sift (§13.7) |
 | `Sorting/` | `MergeSort`, `SortBounds` | flat — no topology axis at all, generic over `Sequence.IIndexedSequence<T>` instead (§13.6) |
 | `StringMatching/` | `PrefixFunctionSearch`, `ZFunction`, `RollingHashSearch`, `Manacher` | flat — over a `ReadOnlySpan<char>` with an optional `IEqualityComparer<char>`, no topology axis and no Representation of this repo's own |
 | `TopologicalSort/` | `TopologicalSort`, with a vertex-universe overload beside its `IEnumerable` one | flat — only one tier exists (§15) |
@@ -1113,9 +1113,9 @@ indices are identities under, in `Graph/Dags/Trees/Arrays/`:
   implicit tree's children; `FenwickVertices` numbers the 1-based positions.
 - `HeapArraySuccessors` and `HeapArrayVertices` read a `HeapArray`: the successor's complete tree is
   read once from the storage at construction, and the universe follows its `Count`; both are
-  internal, as the storage is. `HeapByTopology` derives `Heap`'s sift on the general walk over the
-  successor witness (§13.7's array-tree answer); the universe numbers the same slots, and the walk,
-  rooted at slot 0, never reads it.
+  internal, as the storage is. `HeapByTopology` derives `Heap`'s sift on the general walk (§13.7's
+  array-tree answer), its down-sift over the successor witness; the universe numbers the same
+  slots, and the walk, rooted at slot 0, never reads it.
 - `ParentArraySuccessors` and `ParentArrayVertices` carry a parent array, validated at construction,
   and a node id is its own index.
 
@@ -1926,14 +1926,16 @@ its steps (§4), and `Heap`'s own sift is unchanged.
 
 **The sift, derived.** `HeapByTopology<Element, TOrder>`, filed in `Algorithms/Sifting/` because it
 composes an engine (§13.5), has `Heap`'s public surface, and its `Push` and `TryPop` sift on
-`TopDownTraversal.Walk` over a path successor built from
-`HeapArraySuccessors`, the child chosen before the walk enters it and each step's `Descend` swapping
-the two positions, so the path's vertices are exactly `SiftUp`'s and `SiftDown`'s. Its
-specialization record reads the other way round: the general top-down rule is specialized to the
-array's arithmetic in `Heap`, whose hand-written sift stays beside it. The derived form reads the
-witness's child table, which is built from `Count`, so it rebuilds that table once per removal and
-pays O(n) where the specialization pays O(log n); the phase measurement records the difference and
-the A/B decides nothing about which form exists.
+`TopDownTraversal.Walk` over a one-step path: sifting up, the successor is the parent
+`HeapArrayIndex.Parent` names while the moved element outranks it; sifting down, it is the
+highest-priority child `HeapArraySuccessors` reports while it outranks the moved element, the child
+chosen before the walk enters it. Each step's `Descend` swaps the two positions, so the path's
+vertices are exactly `SiftUp`'s and `SiftDown`'s. Its specialization record reads the other way
+round: the general top-down rule is specialized to the array's arithmetic in `Heap`, whose
+hand-written sift stays beside it. The up path needs no child table; the down path reads the
+witness's, which is built from `Count` at construction, so it is rebuilt once per removal and pays
+O(n) where the specialization pays O(log n); the phase measurement records the difference and the
+A/B decides nothing about which form exists.
 
 **What the JIT made of it.** Tier-1 code read with `DOTNET_JitDisasm` under the `inlining` verb
 (§19.8), 15 s an arm, twice a side with dynamic PGO and once without, against 6645be36:
