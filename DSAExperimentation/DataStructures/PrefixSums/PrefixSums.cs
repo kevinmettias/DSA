@@ -43,12 +43,7 @@ public sealed class PrefixSums<Element, TOperation> : IRangeQuery<Element>
     public PrefixSums(ReadOnlySpan<Element> values)
     {
         _totals = new Element[values.Length + 1];
-        _totals[0] = TOperation.Identity;
-
-        for (var index = 0; index < values.Length; index++)
-        {
-            _totals[index + 1] = TOperation.Combine(_totals[index], values[index]);
-        }
+        Scan.Exclusive<TOperation, Element>(values, _totals);
     }
 
     /// <summary>Combines every value before an exclusive end.</summary>
