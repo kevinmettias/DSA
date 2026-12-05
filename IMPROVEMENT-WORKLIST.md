@@ -3089,9 +3089,9 @@ fixed workload.
       stops waiving, so the finding it hides would be reported as new.
     - `ARCHITECTURE.md`'s live references move: the two contract links in §3.2, §13.3's rows for
       `Graph/Engines/Dags/`, `Graph/Engines/Dags/Trees/` and `Graph/Engines/Dags/Trees/Tries/` (and
-      the suffix-array row that names the trie's path), and §13.7's paths, including the one-trie
-      path. `ARCHITECTURE-HISTORY.md` keeps its text: it records what a path was, not where a file
-      is now. `.claude/workflows/leetcode-coverage.js` names the old path in one prompt; it is the
+      the suffix-array row that names the trie's path), and §13.7's and §13.8's paths, including
+      the one-trie path. `ARCHITECTURE-HISTORY.md` keeps its text: it records what a path was, not
+      where a file is now. `.claude/workflows/leetcode-coverage.js` names the old path in one prompt; it is the
       owner's tooling and is left untouched.
   - Territory: the 115 files under the two old paths (64 library, 51 test), by path and namespace;
     every `using` naming the two old namespaces across all projects (477 C# files named it when this
@@ -3121,6 +3121,25 @@ fixed workload.
   - Proof: after a build from clean, a second build leaves `git status` empty (the generator is
     deterministic and its output is committed); the moved count is 115 and the old namespace's C#
     matches are zero; `suppressions.json` is read entry by entry and every path resolves.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its ARCHITECTURE sentence
+    corrected to name §13.7 and §13.8 (the one-trie path is §13.8's) and its suppression count
+    marked as the landing's. `6896090ad` is an ancestor of HEAD and changed 488 files: the 115
+    renames the record claims (64 library, 51 test), 365 modified C# files whose added lines are
+    only a using, a namespace declaration, a fully-qualified type name or a path in prose, and the
+    two generator files' full-name strings, `suppressions.json`, `ARCHITECTURE.md`, the Learning
+    index and this ledger. At HEAD no file lies under either old path: `IDagTopology` is at
+    `Graph/Dags/` and the trees at `Graph/Dags/Trees/`, with the test mirror at
+    `DSAExperimentation.Tests/DataStructures/Graph/Dags/`; no C# file names either old namespace,
+    and the path survives only in `ARCHITECTURE-HISTORY.md`, the workflow prompt the item leaves
+    untouched, and later ledger records that quote it. §3.2's two contract links and §13.3's rows
+    name the new path, as do §13.7's `Graph/Dags/Trees/` paragraph and §13.8's one-trie path, and
+    `LeetCodeShape.cs:32`, `NotationTypes.cs:27` and `:44` carry the new full names.
+    `suppressions.json` has no entry under the old path, and every entry under the new path names a
+    tracked file (a comm against `git ls-files` is empty); 29 is the landing's entry count under
+    `Graph/Dags/Trees/`, two later items adding the 31 at HEAD, and the catalog still enrols the
+    same 1,105 solution classes. The proof's cheap half reran: `DSAExperimentation.Tests` builds
+    Release with 0 warnings and 0 errors, `git status` is empty after the build, and the suite
+    passes 5,432 of 5,432.
 
 - **P2.2 Value vertices and the successor capability — DONE (2026-12-04; split 2026-12-03 into
   P2.2-W1 and P2.2-W2, landed as `a402eebf` and `3a0ba653`; runs after P2.1).** The item holds two
@@ -11009,6 +11028,31 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-05 — P2.1's record holds when re-read against HEAD, with the Change's ARCHITECTURE
+  sentence corrected to name §13.7 and §13.8 (the one-trie path is §13.8's) and its suppression
+  count marked as the landing's. `6896090ad` is an ancestor of HEAD and changed 488 files: the 115
+  renames (64 library, 51 test) under the two old paths, 365 modified C# files whose added lines
+  are only a using, a namespace declaration, a fully-qualified type name or a path in prose, and the
+  two generator files' full-name strings, `suppressions.json`, `ARCHITECTURE.md`, the Learning
+  index and this ledger. At HEAD no file lies under either old path and no C# file names either old
+  namespace; the path survives only in `ARCHITECTURE-HISTORY.md`, the workflow prompt the item
+  leaves untouched and later ledger records. §3.2's links and §13.3's rows name the new path, no
+  suppression entry names the old path and every entry under the new path names a tracked file (29
+  is the landing's count; two later items add the 31 at HEAD), and the catalog still enrols 1,105
+  classes. The proof reran its cheap half: `DSAExperimentation.Tests` builds Release with 0
+  warnings and 0 errors, the build leaves `git status` empty, and the suite passes 5,432 of 5,432.
+  This is the pass's unit because every implementable item is claimed (`measure-phase-2` and
+  `records-p1.5-w2-audit` by claim directories with no owner file, and `records-p2.25-audit`,
+  `records-p2.27-audit` and `records-p2.28-audit` by w3, w2 and w5) or waits (P2.7-W2b to W2d and
+  P2.8b on the measurement the 2026-12-04 directive defers, and P3.3-W2, P3.4 and phase 4 on that
+  directive), and P2.1 is a phase-2 item no records claim had covered. It claims
+  `records-p2.1-audit`. Checked: `git merge-base --is-ancestor 6896090ad HEAD`, the landing's
+  name-status and numstat, its ARCHITECTURE section headings, the graph and test-mirror folders, a
+  repository-wide search for the old path and namespace, `suppressions.json` at the landing and
+  HEAD against `git ls-files`, the generator's full-name constants, the 1,105 enrolled classes, the
+  Release build, `git status` after it, and the 5,432-test suite. Docs-only, so the ledger is the
+  only changed file and no build or lint scope applies beyond the lander's gate. (w1)
 
 - 2026-12-05 — P2.24's record holds when re-read against HEAD, with its Change's structure marked
   superseded by P2.78's shared `TimedEntries` store and its API extended by P2.85's `Purge`, and its
