@@ -8347,6 +8347,32 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     errors, `DSAExperimentation.Tests` passed 5,402 of 5,402 and `DSAExperimentation.Learning.Tests`
     passed 216 of 216.
 
+- **P2.73 Differential proofs for the round's new engines — DONE (2026-12-05; the owner's
+  architectural-stabilization round; tests only, no timed code changes).**
+  - Why: P2.65 to P2.72's structures rest on hand cases plus, in two places, a brute-force agreement
+    check. Two of the round's load-bearing claims had no differential proof: branch-and-bound's
+    optimality rests entirely on the bound's admissibility argument, and rolling tabulation's
+    equivalence to tabulation rests on the ring arithmetic that the hand cases sample. A wrong prune
+    or a wrong slot mapping is exactly what a second, independent computation catches.
+  - Change:
+    - Tests only. A random-knapsack test compares `BranchAndBound` against subset enumeration over
+      fifty generated instances whose bound ignores the capacity - loose but admissible, the case
+      that makes a wrong prune observable. A windowed-versus-whole test compares
+      `RollingTabulation.Fill` with `Tabulation.Fill` on the same recurrence for every state count
+      from one to thirty.
+  - Territory: `DSAExperimentation.Tests/Algorithms/BranchAndBound/`,
+    `DSAExperimentation.Tests/Algorithms/DynamicProgramming/`; this item.
+  - Done when: both suites pass with the differential checks, and the library, its contracts and the
+    Learning outputs are unchanged.
+  - Must not: change a library type, weaken a hand case, or make the differential check share the
+    code it verifies (the knapsack optimum is enumerated from scratch, the tabulation result from
+    the other engine).
+  - Proof: fifty random knapsacks with capacities one to seven and up to five items agree with every
+    subset's best feasible value, found and objective both; the Fibonacci rule agrees with the
+    whole-table tabulation at every state count one to thirty with a window of two; `DSA.slnx` built
+    with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,404 of 5,404 and
+    `DSAExperimentation.Learning.Tests` passed 216 of 216.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

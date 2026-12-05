@@ -41,6 +41,19 @@ public sealed partial class RollingTabulationTests
         Assert.Throws<InvalidOperationException>(
             () => RollingTabulation.Fill(2, window: 2, new ReadsBeforeTheFirst()));
 
+    // The windowed engine against the whole-table one on the same recurrence: only the storage differs.
+    [Fact]
+    public void Fill_AgreesWithTabulation_OnTheSameRecurrence()
+    {
+        for (var stateCount = 1; stateCount <= 30; stateCount++)
+        {
+            var whole = Tabulation.Fill(stateCount, new WaysFromPreviousTwoSteps());
+            var windowed = RollingTabulation.Fill(stateCount, window: 2, new WaysFromPreviousTwoSteps());
+
+            Assert.Equal(whole[^1], windowed);
+        }
+    }
+
     [Fact]
     public void Fill_AWindowBelowOne_Throws() =>
         Assert.Throws<ArgumentOutOfRangeException>(
