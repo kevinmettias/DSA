@@ -4314,7 +4314,7 @@ fixed workload.
       column reads `WordCount=200; const WordLength=6, RandomSeed=127; fingerprint
       b5acf0c2181db6de` before and `...3b6cc787017d5717` after in pass 1, and four still different
       values across the two passes, because `HammingGraph.Build` wires its edges over
-      `HashMap.Values` (`HammingGraph.cs:45`), whose order follows
+      `HashMap.Values` (`HammingGraph.cs:45` when the rows were taken, now `:63`), whose order follows
       `EqualityComparer<string>.Default.GetHashCode` (`HashMap.cs:170-173`), a per-process
       randomized string hash, so each process orders every node's `Neighbors` differently. The
       value set, the edge relation and the answers are the same (the consumers' tests hold), but
@@ -5668,8 +5668,9 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
   phase-2 audit).** Six
   hand-written benchmark classes build a different prepared state in every process: D21, D30 and D31
   from a `Set<string>` and a `HammingGraph`, D32 from a `HammingGraph`, D33 from a `Set<string>`, and
-  D34 from a `StateGraph` and a rank table. Each is listed in
-  `WorkloadFingerprintTests.KnownProcessDependent`, and removing its entry is how a fix is proved.
+  D34 from a `StateGraph` and a rank table. Each was listed in
+  `WorkloadFingerprintTests.KnownProcessDependent` until this item removed its entry, and that
+  removal is how a fix is proved.
   - Why: §21.5 makes the realized fingerprint half of a workload's identity, because "equal
     specifications can produce different workloads", and states the rule this item exists to satisfy:
     "the same workload hashes the same everywhere", while a hand-written class whose fingerprints
@@ -5684,12 +5685,12 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     control's bytes, so it was kept on no evidence, and the record says "making the fixture
     deterministic is a later pass's fix" — a fix no item owned. The six classes split by what the
     table's order is for: `HammingGraph.Build` wires its edges over the order it reads the nodes in
-    (`HammingGraph.cs:45`), so the neighbour order, which is the timed workload, varies; in
-    `StateGraph.Build` the map is only looked up (`StateGraph.cs:35-46` writes each node's successors
-    in the space's own order), so only the fingerprint sees its layout; a `Set<string>` used for
-    membership and a rank table used for lookup are the same inert case. For every class here the
-    fix makes the table's order a function of its contents; none of them is excused by a known case
-    and none weakens what the fingerprint states.
+    (`HammingGraph.cs:63`), so the neighbour order, which is the timed workload, varies; in
+    `StateGraph.Build` the map is only looked up (`JoinSuccessors`, `StateGraph.cs:82-99`, writes each
+    node's successors in the space's own order), so only the fingerprint sees its layout; a
+    `Set<string>` used for membership and a rank table used for lookup are the same inert case. For
+    every class here the fix makes the table's order a function of its contents; none of them is
+    excused by a known case and none weakens what the fingerprint states.
   - Change:
     - Add one process-independent string comparer, in the family a general computing fact belongs to
       (`Domain/Computing/Hashing/`, the exact name the pass chooses): an `IEqualityComparer<string>`
@@ -10512,6 +10513,38 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `git log` over the four recorded commits; and `git diff` showing only this ledger. Docs-only, so
   the ledger is the only changed file and no build, test or lint scope applies beyond the lander's
   gate. (w2)
+- 2026-12-04 — P2.9's shipped state holds against its done-when at HEAD, and its Why's two line
+  citations and one register sentence are corrected. Re-read at HEAD: the comparer in
+  `Domain/Computing/Hashing/ProcessIndependentStringComparer.cs` is one stateless `Instance` with
+  ordinal equality and 32-bit FNV-1a over the UTF-16 code units, and its test pins the empty string
+  (-2128831035), `a` (-468965076) and `abc` (440920331); all six benchmark classes pass
+  `ProcessIndependentStringComparer.Instance` in `[GlobalSetup]` to every hash-backed construction
+  (`WordLadderBenchmarks.cs:36-37`, `WordLadderIIBenchmarks.cs:38-39`,
+  `MinimumGeneticMutationBenchmarks.cs:36-37`, `HammingValueDistanceBenchmarks.cs:41`,
+  `HammingMutationSearchBenchmarks.cs:39`, `StateSpaceWalkBenchmarks.cs:36` and `:41-42`);
+  `HammingGraph.Build`'s comparer overload is `:57-68` with the default overload delegating at
+  `:41-42`, `StateGraph<TState>.Build`'s is `:46-58` with the default at `:28-31`,
+  `StateSpaceVertices`' constructor is `:41` with the default at `:30-33`, and `Set`'s
+  items-and-comparer constructor is `Set.cs:35`; `WorkloadFingerprintTests.KnownProcessDependent`
+  holds exactly D16-D20 and D22-D29, D21 and D30 to D34 absent, with D29's corrected reason and its
+  cited `WalkingRobotSimulationBenchmarks.cs:24` and `:57-67` matching the class; the catalog still
+  holds 1,105 solution files. The corrections: P2.9's Why cited `HammingGraph.cs:45` and
+  `StateGraph.cs:35-46`, each correct at `4a9760e72^` (line 45 was the `Values.ToList()` and 35-46
+  the successor write) but shifted by P2.9's own change, so they now name `HammingGraph.cs:63` and
+  `JoinSuccessors` at `StateGraph.cs:82-99`; M2a-2's record's `HammingGraph.cs:45` now states that
+  it is where the rows were taken and gives HEAD's `:63`; and P2.9's Why's "Each is listed in
+  `KnownProcessDependent`" read as present tense after this item removed all six entries, so it now
+  says they were listed until it removed them and that the removal is the proof, the correction the
+  D block's opening received. The two loop-decision entries that cite the same old lines record what
+  those passes checked and are left as written. This is the pass's unit because every implementable
+  item is claimed (`measure-phase-2` by w5, `measure-phase-3` by w4, `records-m1a-2-m1a-6-audit` by
+  w3 and `records-m2a-3-audit` by w1) or waits (P2.7-W2a to W2d on the phase-2 measurement's
+  remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4 on the phase-2
+  audit). It claims `records-p2.9-code-audit`. Checked: the members and files above at HEAD, `git
+  show 4a9760e72^` over the two structures for the citations' old lines, the six classes'
+  `[GlobalSetup]` calls, the register and the comparer's test, `find` over the solution files, and
+  `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w2)
 
 - 2026-12-04 — M2a-3's record holds when re-read against its logs, and its supersession is exact
   rather than assumed. Every row, allocation figure and cross-pass judgment reproduces with
