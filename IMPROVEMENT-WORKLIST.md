@@ -10309,6 +10309,27 @@ Reconciliation:
     and 0 errors, `DSAExperimentation.Tests` passed 5,456 of 5,456 and
     `DSAExperimentation.Learning.Tests` passed 226 of 226.
 
+- **P2.104 The shortest-path documentation catches up with its surface — DONE (2026-12-05; the
+  owner's architectural-stabilization round; comments and one concept page only).**
+  - Why: P2.79 to P2.103 reshaped `ShortestPath` - four overload files by shape, the composed
+    frontier and predecessor axes, and the path walk - while its class comment still described the
+    pre-split surface and stopped at the frontier. The index's `ShortestPathRelaxation` page named
+    the predecessor map but not the helper that consumes it, so the two authoritative descriptions
+    of the same type lagged the code.
+  - Change:
+    - The class comment states the composed axes, the `FrontierAndPredecessors` setting, `Path`,
+      and the shape split with one Explore core; the concept page's computational-model sentence
+      adds that `ShortestPath.Path` walks the recorded map into the chain. The page regenerates.
+  - Territory: `Algorithms/ShortestPaths/ShortestPath.cs` (comment only);
+    `DSAExperimentation.Learning/Concepts/ShortestPathRelaxation.md` and its regenerated page; this
+    item.
+  - Done when: the learning suite passes with the regenerated page fresh and the gate is clean on
+    the engine file; no behaviour changes.
+  - Must not: change a signature, a doc-tooled member or a generated view beyond the one page.
+  - Proof: the comment names the four overload files, the setting and the walk; the page's model
+    sentence names `ShortestPath.Path`; the suite passes 226 of 226; the gate is clean on the engine
+    file; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

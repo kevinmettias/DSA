@@ -29,7 +29,7 @@ case whose keys are real distances, which is exactly Dijkstra.
 The objective is to minimize - to find the least cost from the source to every reachable state, or
 to one target. The state is a distance map, a settled set, and a priority frontier of candidates; a caller that
 needs the path rather than its length asks for a predecessor map, the vertex each state was last
-relaxed from.
+relaxed from, and `ShortestPath.Path` walks that map back into the chain from source to target.
 The transition pops the least key; if the state is settled the entry is stale and is skipped,
 otherwise the state is settled and each outgoing edge is relaxed, inserting a candidate whenever it
 improves a known cost. The evaluation policy is the edge weight added to the popped state's cost,

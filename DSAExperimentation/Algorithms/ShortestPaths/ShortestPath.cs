@@ -30,10 +30,16 @@ namespace DSAExperimentation.Algorithms.ShortestPaths;
 // the BCL instead of a hand-rolled interface. The frontier is any IPriorityQueue ordered by
 // ByPriorityOrder, so only .Priority is ever compared: the relaxation loop asks the abstract
 // type for "the lowest-priority candidate" and never learns which store answers. The overloads
-// without a frontier argument hand it the binary Heap; the frontier overload is where a d-ary
-// heap or any other witness of the contract is composed in (the review's heap discussion:
-// a wider heap trades more comparisons per sift-down for fewer levels, which is the tradeoff a
-// decrease-key-free Dijkstra, pushing once per relaxation, is the textbook case for).
+// without a frontier argument hand it the binary Heap; the overloads taking one compose a d-ary
+// heap or any other witness in (the review's heap discussion: a wider heap trades more
+// comparisons per sift-down for fewer levels, which is the tradeoff a decrease-key-free Dijkstra,
+// pushing once per relaxation, is the textbook case for).
+//
+// The two state axes compose over both shapes: every search can fill a caller's predecessor
+// map, take a caller-chosen frontier, or both through FrontierAndPredecessors, and Path walks
+// a recorded map back into the path it encodes. The overload files split by shape - the
+// topology-shaped ones here beside the weighted instance's in the sibling .Weighted files, and
+// the Dijkstra and A* families apart - each delegating to this one Explore.
 /// <summary>
 /// Single-source shortest paths over non-negative edge weights, by Dijkstra's algorithm or by A* toward one target.
 /// </summary>
