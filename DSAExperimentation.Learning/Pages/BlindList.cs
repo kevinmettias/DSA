@@ -48,7 +48,7 @@ internal sealed record BlindList(IReadOnlyList<BlindEntry> Entries)
             foreach (var problem in variation.Problems)
             {
                 problems[problem.TitleSlug] = problem;
-                Add(applications, problem.TitleSlug, new BlindApplication(familyTitle, concept.Title, variation.Variation.Title));
+                Add(applications, problem.TitleSlug, new BlindApplication(familyTitle, conceptType, concept.Title, variation.Variation.Title));
             }
         }
     }
@@ -124,8 +124,11 @@ internal sealed record BlindList(IReadOnlyList<BlindEntry> Entries)
         return text.ToString();
     }
 
+    // The key is the guided artefact, so the concept it names links its page; the blind list beside it
+    // carries no applications at all.
     private static string ApplicationText(BlindApplication application) =>
-        $"{application.Family} / {application.Concept} / {application.Variation}";
+        $"{application.Family} / [{application.Concept}]({ConceptPages.LinkFromGenerated(application.ConceptType)})"
+        + $" / {application.Variation}";
 
     private static void Add(
         Dictionary<string, List<BlindApplication>> applications,
@@ -157,4 +160,4 @@ internal sealed record BlindEntry(
     IReadOnlyList<BlindApplication> Applications);
 
 // One (family, concept, variation) a problem takes in the list's scope, named by title.
-internal sealed record BlindApplication(string Family, string Concept, string Variation);
+internal sealed record BlindApplication(string Family, Type ConceptType, string Concept, string Variation);

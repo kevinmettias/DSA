@@ -10678,6 +10678,27 @@ Reconciliation:
     page shows the same statement under its related concepts; the suite grows from 228 to 229 and
     passes; the gate is clean; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.110 The guided key's concepts, linked — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the blind keys name, for every problem, the family, the concept and the variation it takes,
+    and every other generated page links what it names; the concept is the bridge from a problem to
+    its study page, and it was the one name a reader could not follow.
+  - Change:
+    - `BlindApplication` carries the concept's type, and the key entry renders the concept as a link
+      to its own page (`../Concepts/<Name>.md`). Nothing else changes: the blind lists still carry no
+      applications at all, and an entry's title-and-url form and order are untouched.
+  - Territory: `DSAExperimentation.Learning/Pages/BlindList.cs`;
+    `DSAExperimentation.Learning.Tests/BlindListTests.cs`; the three regenerated key pages; this
+    item.
+  - Done when: the learning suite passes with the link assertions and the freshness check holds on
+    the regenerated keys, and the gate is clean on the changed files.
+  - Must not: add an application to a blind list, change an entry's ordering or its title-and-url
+    form, or link a name the concept set does not hold.
+  - Proof: `blind-all-key.md` reads "Recursive decomposition / [Tree fold](../Concepts/TreeFold.md) /
+    Height measure"; the blind page beside it is byte-identical to HEAD; the link-integrity test
+    resolves the new links and the suite passes 229 of 229; the gate reports no finding; `DSA.slnx`
+    builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

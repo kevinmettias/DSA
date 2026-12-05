@@ -81,8 +81,8 @@ public sealed partial class BlindListTests
             .Split('\n')
             .Single(entry => entry.Contains("[Maximum Depth of Binary Tree]", StringComparison.Ordinal));
 
-        Assert.Contains("Recursive decomposition / Tree fold / Height measure", line);
-        Assert.Contains("Recursive decomposition / Binary-tree fold / Height measure", line);
+        Assert.Contains("Recursive decomposition / [Tree fold](../Concepts/TreeFold.md) / Height measure", line);
+        Assert.Contains("Recursive decomposition / [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Height measure", line);
     }
 
     [Fact]
@@ -142,7 +142,7 @@ public sealed partial class BlindListTests
         var line = EntryLines(list.RenderKey("study"))
             .Single(entry => entry.Contains("[Maximum Depth of Binary Tree]", StringComparison.Ordinal));
 
-        Assert.Contains("Recursive decomposition / Tree fold / Height measure", line);
+        Assert.Contains("Recursive decomposition / [Tree fold](../Concepts/TreeFold.md) / Height measure", line);
     }
 
     [Fact]
