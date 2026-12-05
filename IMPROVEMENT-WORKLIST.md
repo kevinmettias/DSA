@@ -7261,6 +7261,32 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     warnings, `DSAExperimentation.Tests` passed 5,271 of 5,271 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.35 The permutation-parity capability — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's Domain passage names parity among the symmetry capabilities. The library states
+    a permutation's sign on `PermutationCycles`, but the question was not a capability, so the
+    independent inversion theorem had no home and nothing checked the cycle theorem against it.
+  - Change:
+    - `IPermutationParity` states the sign question, naming the +1/-1 values `PermutationCycles`
+      uses.
+    - `CycleCountParity` answers it in O(n) from the cycles; `InversionCountParity` answers it
+      independently from the inversion count in O(n^2) with no extra storage - two theorems, two
+      costs, one answer.
+  - Territory: `Domain/Mathematics/Symmetry/`;
+    `DSAExperimentation.Tests/Domain/Mathematics/Symmetry/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's Symmetry row; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with both strategies
+    agreeing on every input, and `DSAExperimentation.Learning.Tests` passes against the regenerated
+    index; `Permutation` and its cycles are unchanged; no LeetCode, benchmark or solution file
+    change.
+  - Must not: change `PermutationCycles`, its sign or its constants, or let the interface promise a
+    cost.
+  - Proof: both strategies agree on six hand permutations and 100 random ones over degrees 1 to 8;
+    both answer the identity even, a transposition odd and a three-cycle even; every answer is one
+    of `PermutationCycles`' two constants; `DSAExperimentation` built with 0 warnings,
+    `DSAExperimentation.Tests` passed 5,279 of 5,279 and `DSAExperimentation.Learning.Tests` passed
+    205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
