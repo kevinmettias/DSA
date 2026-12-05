@@ -4088,7 +4088,8 @@ fixed workload.
   times 37 classes three ways — two A/B
   passes and an A/A — and a measured class-run here averages 2 m 16 s (four class-runs of
   `FoldTierBenchmarks` and `BalancedTreeFoldBenchmarks` in 9 m 03 s, 2026-12-04), so 37 classes on
-  two sides are about 2 h 48 m and the two passes and the A/A about 8 h, far past the three hours
+  two sides are about 2 h 48 m and the two passes and the A/A about 8 h (P2.9's three added
+  classes, in M2a-7 to M2a-9, bring it to about 9 h), far past the three hours
   one measurement pass may spend before the owner must decide (the threshold the loop's pass
   instructions state; the owner queue's measurement-time entry asks how it relates to the owner's
   one-hour-per-item rule). The
@@ -4098,11 +4099,12 @@ fixed workload.
   than a change between sides. The pass window is shorter than that budget: w4's 2026-12-04
   attempt was ended mid-class after 26 minutes (its `RetrogradeAnalysisBenchmarks` before-side log
   stops without a summary table), and its twelve finished logs put a class side at 80-152 s, so
-  M2a's eleven classes are about 40 minutes per `-aa` pass. M2a and M2b therefore run two classes
-  to a sub-pass (one for M2a-6), each sub-pass its own two `-aa` passes over its own classes. A
-  retarget sub-pass runs three passes — two A/B and the A/A — so at 2 m 16 s a class-run one class
-  costs about 13 m 36 s and two would be about 27 minutes plus builds: M1a and M1b therefore run
-  one class to a sub-pass; an added-arm sub-pass costs about 18 minutes.
+  M2a's eleven classes are about 40 minutes per `-aa` pass. M2a-7 to M2a-9 add three further
+  sub-passes after P2.9, about 54 minutes at an added-arm sub-pass's 18. M2a and M2b therefore run
+  two classes to a sub-pass (one for M2a-6), each sub-pass its own two `-aa` passes over its own
+  classes. A retarget sub-pass runs three passes — two A/B and the A/A — so at 2 m 16 s a class-run
+  one class costs about 13 m 36 s and two would be about 27 minutes plus builds: M1a and M1b
+  therefore run one class to a sub-pass; an added-arm sub-pass costs about 18 minutes.
   M2a-1's first attempt on 2026-12-04 could not start: the ended attempt's `F:/build/bdn-ab.lock`
   directory was still there, `bdn-ab` exits 3 on it, and a worker session's permission layer refuses
   `rmdir` on `F:/build`; the owner-queue entry on that stale lock carries the diagnosis and the
@@ -4170,7 +4172,7 @@ fixed workload.
       `MaximumEmployeesToBeInvitedToAMeetingBenchmarks`; M1b-7
       `CriticalConnectionsInANetworkBenchmarks`. Each sub-pass runs the same two A/B passes and
       A/A as M1a, over its own class.
-    - **M2a — the added library arms at HEAD, in six sub-passes.** Two independent
+    - **M2a — the added library arms at HEAD, in nine sub-passes.** Two independent
       `bdn-ab run -aa -build` passes over the eleven classes whose candidate arms P2.6-W1a,
       P2.6-W2, P2.7-W1g, W1h, W1i and W1b added, two classes to a sub-pass (the tree serves as
       its own before side, and `-build` gives its one side the Release output `--no-build`
@@ -4181,7 +4183,18 @@ fixed workload.
       `CountVisitedNodesInADirectedGraphBenchmarks`; M2a-5
       `CountVisitedNodesInADirectedGraphCatalogBenchmarks` and
       `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks`; M2a-6
-      `MinimumWeightedSubgraphWithTheRequiredPathsCatalogBenchmarks` alone. In every sub-pass
+      `MinimumWeightedSubgraphWithTheRequiredPathsCatalogBenchmarks` alone. M2a-7 to M2a-9 take
+      P2.9's six process-independent workloads in the same two-pass `-aa` method, once P2.9 has
+      landed and its three added classes are named in the pending list: M2a-7 `WordLadderBenchmarks`
+      and `WordLadderIIBenchmarks`; M2a-8 `MinimumGeneticMutationBenchmarks` and
+      `HammingValueDistanceBenchmarks`; M2a-9 `HammingMutationSearchBenchmarks` and
+      `StateSpaceWalkBenchmarks`. P2.9's comparer changes the hash every one of those classes'
+      timed lookups uses, so a row taken before it does not judge the shipped workload: M2a-2's
+      `HammingValueDistance` row and M2a-3's `HammingMutationSearch` and `StateSpaceWalk` rows are
+      recorded superseded by M2a-8's and M2a-9's, and a selection reads only the superseding row.
+      `WordLadder`, `WordLadderII` and `MinimumGeneticMutation` carry no phase candidate, so their
+      rows are recorded for the fixed workload's fingerprint and cost, with no moved-or-kept
+      verdict. In every sub-pass
       `bdn-ab report <pass one>` and `bdn-ab report <pass two>` give each arm's ratio to the class
       baseline and its own change in that run — each run is itself an A/A, so its change is that
       arm's A/A width — and `bdn-ab report -aa <pass one> <pass two>` judges the second run's rows
@@ -4507,9 +4520,12 @@ fixed workload.
   - Done when:
     - each of the four parts has its record, with its environment, its rows and an A/A judgment for
       every candidate arm; a part's record is complete when every one of its sub-passes is;
-    - every class in the pending list belongs to exactly one part and one sub-pass, and every
-      candidate row has a moved-or-kept verdict with its own row and its control's row, which
-      together decide it, or is recorded as unmeasured with the reason;
+    - every class in the pending list belongs to exactly one part and one sub-pass, except the
+      three P2.9 re-measures (`HammingValueDistance`, `HammingMutationSearch` and
+      `StateSpaceWalk`), which belong to their M2a-2/M2a-3 sub-pass and to M2a-8/M2a-9, whose rows
+      supersede the earlier ones and are the ones a selection reads; and every candidate row has a
+      moved-or-kept verdict with its own row and its control's row, which together decide it, or is
+      recorded as unmeasured with the reason;
     - no part spends more than three hours of BenchmarkDotNet (the owner queue's measurement-time
       entry asks whether the owner's one-hour rule counts a part instead), and no shipped file changed;
     - gate PASS; lint clean (docs-only).
@@ -4524,7 +4540,9 @@ fixed workload.
   - Proof: a kept candidate's record quotes the candidate and control rows that kept it and a
     moved one's the pair that moved it; each sub-pass's log directory shows its two passes and the
     A/A; rerunning the A/A on the same HEAD reproduces its own change for every judged row; every
-    class in "Measurement pending (phase 2)" is named by exactly one sub-pass.
+    class in "Measurement pending (phase 2)" is named by exactly one sub-pass, except the three
+    P2.9 re-measures, which its recording sub-pass and its superseding sub-pass both name and whose
+    superseding row is the one that stands.
 
 - **P2.7-W2 The consumer selection — SPECIFIED (2026-12-03; split 2026-12-04 into P2.7-W2a to
   P2.7-W2d, one per P2.7-M part; P2.7's selection, after its seven arm passes).** The item held
@@ -4658,7 +4676,9 @@ fixed workload.
     - For each added arm in those eleven classes, move the consumer to it where its ratio to its
       control shows a strict gain under §21.5's judgment, with its allocated bytes not exceeding
       the control's, and leave every other candidate on its old contract, listing it with the
-      ratio that kept it.
+      ratio that kept it. For `HammingValueDistance`, `HammingMutationSearch` and
+      `StateSpaceWalk`, the rows to read are M2a-8's and M2a-9's: P2.9 changed each class's timed
+      hash, so M2a-2's and M2a-3's rows for those three are superseded and decide nothing.
     - The measured code is what ships: rewire the shipped call site and remove the losing arm,
       never rewrite the winning arm's body.
     - The commit lists every candidate in these eleven classes as moved or kept with its own row
@@ -6439,23 +6459,24 @@ recommendation. The loop works on other items meanwhile.
   of BenchmarkDotNet time on one item" an owner decision, while P2.7-M cited "the loop's three-hour
   cap" — the threshold the loop's pass instructions state for one measurement pass — and its
   done-when let a part spend three hours. No ledger entry, §21.5 or §21.6 records three hours.
-  Why: P2.7-M's four parts are each about 1 h 30 m to 2 h of BenchmarkDotNet
-  (M1a's nine sub-passes at about 13 m 36 s each, M1b's seven, M2a's and M2b's six and five at about
-  18 m), and the item as planned is about 8 h, so which unit the owner's one-hour rule counts decides
-  whether a part may run to completion or needs the owner's word first. What has run so far is six
+  Why: P2.7-M's four parts are each about 1 h 30 m to 2 h 45 m of BenchmarkDotNet
+  (M1a's nine sub-passes at about 13 m 36 s each, M1b's seven, M2a's and M2b's nine and five at
+  about 18 m), and the item as planned is about 9 h, so which unit the owner's one-hour rule counts
+  decides whether a part may run to completion or needs the owner's word first. What has run so far is six
   of M1a's nine sub-passes — M1a-1 `FoldTierBenchmarks` (about 14 m), M1a-2
   `SkewedFoldTierBenchmarks`, M1a-3 `BalancedTreeFoldBenchmarks` and M1a-4
   `SkewedTreeFoldBenchmarks` (M1a-2 to M1a-4 by the owner's session), M1a-5
-  `ReduceOrderBenchmarks` and M1a-6 `VisitGuardBenchmarks`, each recorded with its two A/B passes
-  and one A/A of the phase base — and four of M2a's six: M2a-1 `HeapSiftBenchmarks` and
-  `ArrayTreeWalkBenchmarks`, M2a-2 `GridShortestPathBenchmarks` and
+  `ReduceOrderBenchmarks` and M1a-6 `VisitGuardBenchmarks` (recorded twice, by w2 and by w4), each
+  run with its two A/B passes and one A/A of the phase base — and four of M2a's nine: M2a-1
+  `HeapSiftBenchmarks` and `ArrayTreeWalkBenchmarks`, M2a-2 `GridShortestPathBenchmarks` and
   `HammingValueDistanceBenchmarks`, M2a-3 `HammingMutationSearchBenchmarks` and
   `StateSpaceWalkBenchmarks`, and M2a-4 `RetrogradeAnalysisBenchmarks` and
   `CountVisitedNodesInADirectedGraphBenchmarks` after the driver cleared the lock the 12:30 attempt
   left (each a recorded two-pass sub-pass); M1b and M2b have none. By the item's own per-sub-pass
-  figures those runs come to about 155 m — six retarget sub-passes at about 13 m 36 s and four
-  added-arm sub-passes, M2a-4's two passes at about 19 m — so M1a's own total is already past one
-  hour if the rule counts a part, as option (b) asks. The attempts the stale lock stopped produced
+  figures those runs come to about 169 m — seven retarget sub-pass runs at about 13 m 36 s,
+  M1a-6's second run counted, and four added-arm sub-passes, M2a-4's two passes at about 19 m — so
+  M1a's own total is already past one hour if the rule counts a part, as option (b) asks. The
+  attempts the stale lock stopped produced
   no row and are recorded above. Options: (a) the one-hour rule counts one pass's work — the unit the
   owner's continuous operation actually spends, and the one the harness already thresholds at
   three hours — so every sub-pass is well inside it and the parts run as planned (recommended:
@@ -9744,6 +9765,33 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   (`measure-phase-2` by w5, `p2.8c` by a pass, `p2.9` by w3, `P3.3-W1a` by opus) or waits (P2.7-W2a to W2d on the
   measurement's unrecorded parts, P2.8b on the owner queue, P3.3-W1b on P3.3-W1a, and phase 3's
   audit and phase 4 on the phase-2 audit), so this record is the pass's unit. (w4)
+- 2026-12-04 — P2.9's post-fix rows get a home, as P2.7-M's M2a-7 to M2a-9. P2.9 changes the hash
+  function each of six benchmark classes' timed lookups uses, requires every one of them measured
+  after it, records M2a-2's `HammingValueDistance` row and M2a-3's `HammingMutationSearch` and
+  `StateSpaceWalk` rows superseded, and adds `WordLadderBenchmarks`, `WordLadderIIBenchmarks` and
+  `MinimumGeneticMutationBenchmarks` to the pending list. But P2.7-M's sub-passes named 37 classes
+  and its done-when requires every class in the pending list to belong to exactly one part and one
+  sub-pass, so the three added classes belonged to no sub-pass and the superseded rows had no
+  superseding rows, while P2.7-W2c — which P2.9's heading says it precedes — would otherwise have
+  read the superseded Hamming rows. M2a therefore gains three sub-passes in the method M2a-1 to
+  M2a-6 use, run once P2.9 has landed: M2a-7 `WordLadderBenchmarks` and `WordLadderIIBenchmarks`,
+  M2a-8 `MinimumGeneticMutationBenchmarks` and `HammingValueDistanceBenchmarks`, M2a-9
+  `HammingMutationSearchBenchmarks` and `StateSpaceWalkBenchmarks`. The three classes P2.9 alone
+  fixes carry no phase candidate, so their rows are recorded for the fixed workload's fingerprint
+  and cost; the three re-measured candidates' rows supersede M2a-2's and M2a-3's, which the
+  done-when now says a selection does not read and W2c now says the same. M2a stays one part, so
+  W2c's "runs after P2.7-M2a" and its eleven-candidate list are unchanged. The owner queue's
+  measurement-time entry follows: M2a is nine sub-passes (the planned total about 9 h), and its
+  tally now counts M1a-6's two recorded runs, which understated the time by one retarget sub-pass
+  (155 m to about 169 m). This is the pass's unit because every implementable item is claimed or
+  waits: the phase measurement is claimed (`measure-phase-2`, w5, at M2a-5), P2.7-W2a to W2d wait
+  on its parts, P2.8c is claimed by w1, P2.9 by w3, P2.8b waits on the owner queue, P3.3-W1a is
+  claimed by opus and its other passes wait on it, and phase 3's audit and phase 4 wait on the
+  phase-2 audit. It claims `records-p2.7-m-post-p2.9-rows`. Checked: P2.9's Change and done-when,
+  P2.7-M's six sub-passes and its done-when, P2.7-W2c's eleven-candidate list and its "after
+  P2.7-M2a", M2a-2's and M2a-3's records' fingerprint lines, the six benchmark class files under
+  `DSAExperimentation.Benchmarks/ProblemSolutions/` and `StrategySwaps/`, and `git diff` showing
+  only this ledger. Docs-only, so no build, test or lint scope applies. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
