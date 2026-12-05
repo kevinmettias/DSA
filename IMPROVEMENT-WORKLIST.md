@@ -700,6 +700,26 @@ Rules for every item:
         beside rectangularity, its test pins cases 5, 12, 14, 29, 31, 45, 46 and 51 as dropped, and
         the explanation is in ARCHITECTURE §17.10. P0.1-F2, whose premise was that the grid is
         valid, is corrected below.
+      - **Re-read 2026-12-04 (records pass):** the record holds at HEAD. `b6e4a49a8` is an
+        ancestor, and `CatAndMouseIIPromise` and its test are unchanged since it (`git log` over the
+        two files names only the landing); the one later commit over the solution, P0.1-W6b's
+        `3214e8119`, puts a `[LeetCodeReach]` on each of the three strategies and removes the
+        question-level `Reach`, changing no rule. `CatAndMouseIIPromise.IsKeptBy` still states
+        rectangularity and one each of `C`, `M` and `F` (`CatAndMouseIIPromise.cs:15-20`, `CountOf`
+        at `:22`), and the test pins exactly `[5, 12, 14, 29, 31, 45, 46, 51]` as the refused
+        catalog indices (`CatAndMouseIIPromiseTests.cs:13,24`), with case 31's own grid as the
+        missing-`C` fixture (`:33-34`). Both recursions read a missing mark as `Locate`'s default
+        (`ParsePlainGrid` `:92-95`, `ReadGame` `:343-345`, and `Locate`'s `return default` at
+        `:290`), and the retrograde numbering the record describes is `FloorCells` in row order
+        (`:354-368`) with `NumbersOf` (`:375-`), leaving a wall 0 — so the absent `C`'s (0, 0) and
+        (1, 1), the first floor cell and Mouse's own, both number 0, which is the record's
+        "starting with Cat on Mouse". The explanation is in ARCHITECTURE §17.10 (the section spans
+        `:2924-3446`; the passage is `:3307-3321`) and states the six constraint-breaking cases and
+        the eight dropped; F2's correction (`:555-566`) still says the grid is not valid. The proof
+        reran: replacing `CountOf(grid, 'C') == 1` with `true` failed both promise tests (2 of 2),
+        and restoring the 1,491-byte file byte-identically (`git status` clean, `git diff` empty)
+        returned them and the whole `CatAndMouseII` filter to green (35 of 35). No status,
+        done-when, must-not, code, test or pending-list entry changes.
     - **P0.1-W4, two investigations — DONE** (`5f003e39`, `af02e730`). Ugly Number III's
       `NthUglyNumberByBinarySearch` on cases 12 and 124, and Fresh Donuts'
       `MaxHappyGroupsByAllPermutations` on case 56. Each may be a defect, an invalid input or an
@@ -13750,6 +13770,34 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   generator's `NameFor`, `git grep -l` over the 1,105 solution files, and `git diff` showing only
   this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
   applies beyond the lander's gate. (w2)
+- 2026-12-04 — P0.1-W3's record holds when re-read against HEAD, and its proof reruns. The landing
+  `b6e4a49a8` is an ancestor, and no commit since it touches `CatAndMouseIIPromise` or its test; the
+  only later change to the solution (P0.1-W6b's `3214e8119`) moves the question's reach onto the
+  three strategies as `[LeetCodeReach]` and changes no rule. `IsKeptBy` still states rectangularity
+  and the statement's "only one of each character 'C', 'M', and 'F'"
+  (`CatAndMouseIIPromise.cs:15-20`, `CountOf` at `:22`); the test pins exactly
+  `[5, 12, 14, 29, 31, 45, 46, 51]` as the refused catalog indices
+  (`CatAndMouseIIPromiseTests.cs:13,24`) and carries case 31's own grid as the missing-`C` fixture
+  (`:33-34`); both recursions read a missing mark as `Locate`'s default (`ParsePlainGrid` `:92-95`,
+  `ReadGame` `:343-345`, `Locate`'s `return default` at `:290`); and the retrograde numbering the
+  record describes is `FloorCells` in row order (`:354-368`) with `NumbersOf` (`:375-`), leaving a
+  wall 0, so the absent `C`'s (0, 0) and (1, 1), the first floor cell and Mouse's own, both number
+  0 — the record's "starting with Cat on Mouse" is exact. The explanation is in ARCHITECTURE
+  §17.10's passage (`:3307-3321`), F2's correction (`:555-566`) states the grid is not valid, and
+  the two promise tests pass. The proof reran: replacing `CountOf(grid, 'C') == 1` with `true`
+  failed both promise tests (2 of 2), and restoring the 1,491-byte file byte-identically (`git
+  status` clean, `git diff` empty) returned them to green and the `CatAndMouseII` filter to 35 of
+  35. No status, done-when, must-not, code, test, benchmark or pending-list entry changes. This is
+  the pass's unit because every implementable item is claimed (`measure-phase-2` by w4,
+  `measure-phase-3` by w3, and `records-measurement-basis-audit` and `records-p1.5-w2-audit` by
+  other passes) or waits (P2.7-W2b to W2d on the phase-2 measurement, P2.8b on the owner queue,
+  P3.3-W2 on P3.4, and phase 4 on the phase-3 audit), and P0.1-W3's record is one phase-0 record no
+  records claim had covered. It claims `records-p0.1-w3-audit`. Checked: the promise, its test and
+  the solution's `Locate` and numbering at HEAD, `git log b6e4a49a8..HEAD` over the two promise
+  files, `git merge-base --is-ancestor b6e4a49a8 HEAD`, ARCHITECTURE §17.10 and F2, the 35-case
+  filtered run, the mutation and its byte-identical restore, and `git diff` showing only this
+  ledger. Docs-only, so the ledger is the only committed file and no build, test or lint scope
+  applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
