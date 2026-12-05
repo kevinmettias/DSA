@@ -3384,6 +3384,32 @@ fixed workload.
     the compile-time gate selects the array store; a vertex whose `GetHashCode` throws walks the
     dense overload without throwing; an existing arm run through a universe overload returns what
     its list overload returned.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD. `bc403b79f` is an ancestor and
+    the four files it added - `IVertices.cs`, `IDenseVertices.cs`, `DenseVisitGuard.cs` and
+    `GridVertices.cs` - are byte-identical since (`git log bc403b79f..HEAD` over them is empty and
+    their diff is empty). `IVertices<TVertex>` states `Count` and `VertexAt` with the enumeration
+    laws in its comment, `IDenseVertices<TVertex>` adds only `IndexOf` and the two-way bijection,
+    and `DenseVisitGuard<TVertex,TVertices>` is the internal `readonly struct` over a `bool[]` sized
+    by `Count` whose `ShouldVisit` reads and sets `IndexOf(vertex)`'s slot. `Reduce.Graph` and
+    `Reduce.GraphFromAll` each carry the full and the natural-order universe form
+    (`Reduce.cs:369`, `:413`, `:433`, `:455`), the four are the only constructors of the guard, and
+    every list form keeps `TrackedVisitGuard`; `Reduce.Binary`'s later partial split
+    (`dbe8bc6af`) adds a sibling and changes none of these. `GridVertices` is the `readonly struct`
+    over `Grid`'s cached rank tables, one index per open cell in row-major order, a blocked or
+    off-board cell answering `-1` (`Grid.cs:97-118`, `:174-198`). At HEAD `TopologicalSort.TrySort`
+    (`:102`, `:122`), `BellmanFord.TryComputeDistances` (`:68`, `:90`) and
+    `MinimumSpanningTree.Kruskal` (`:67`, `:81`) take `IVertices` and `AllPairsShortestPaths`
+    (`:74`, `:102`) takes `IDenseVertices`, whose `DenseDistanceMatrix.BuildInitialMatrix` and
+    `ToDistances` universe forms key by the universe's own index and build no vertex map. The
+    territory's later commits (P2.4-W2's retarget, D35's presence answer, P3.1-W1's form, P3.2's
+    `Reduce.Binary`, P2.79's, P2.84's and P2.86's overloads, P2.88's lint pass) add overloads or move
+    bodies beside these and leave the two contracts, the guard, the universe and the universe entry
+    points as recorded. Proof reran at HEAD: `GridVerticesTests` 6 of 6, `ReduceTests` 28 of 28 (the
+    universe-versus-list order, the `GetHashCode`-throwing vertex and the one-`IndexOf`-per-`ShouldVisit`
+    facts included), the focused P2.3 classes 99 of 99 and `DSAExperimentation.Tests` 5,432 of 5,432
+    in Release with 0 build warnings. A `GridVertices.IndexOf` returning a constant rank failed
+    exactly the blocked-cell, off-the-board and bijection laws (3 failed, 3 passed of 6), and the
+    byte-identical restore left `git status` empty and passed 6 of 6. No correction is needed.
 
 - **P2.4 The optional capabilities — DONE (2026-12-04; split 2026-12-04 into P2.4-W1, P2.4-W2
   and P2.4-W3, landed as `562d6741`, `d4d2cfa7` and `42504110`; runs after P2.3).** The item holds
@@ -17593,6 +17619,25 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   ARCHITECTURE §13's row and §17.6b's paragraph, the filtered 5-of-5 and full 5,432-of-5,432 runs,
   and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w5)
+- 2026-12-05 — P2.3's record holds when re-read against HEAD, with no correction. Its four new
+  files are byte-identical since `bc403b79f`, the two contracts, the dense guard, `GridVertices`
+  and the four algorithms' universe entries are as recorded, and the territory's later commits add
+  overloads or move bodies beside them. The proof reran: `GridVerticesTests` 6 of 6, `ReduceTests`
+  28 of 28, the focused P2.3 classes 99 of 99 and `DSAExperimentation.Tests` 5,432 of 5,432 in
+  Release; a constant-rank `GridVertices.IndexOf` failed the blocked-cell, off-the-board and
+  bijection laws (3 of 6) and the byte-identical restore passed 6 of 6 with `git status` empty. This
+  is the pass's unit because every implementable item is claimed (`audit-phase-3` by w4,
+  `measure-phase-2` and `records-p1.5-w2-audit` by claim directories with no owner file,
+  `spec-phase2` and `records-p2.79-audit` by w1, `records-p2.17-audit` by w3 and
+  `records-p2.18-audit` by w5) or deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d,
+  P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's items), and P2.3 is a phase-2 library
+  item no records claim had covered. It claims `records-p2.3-audit`. Checked: `git merge-base
+  --is-ancestor bc403b79f HEAD`, the landing's `git show --stat` and suppressions diff, the
+  four-file log and diff since the landing, the contracts, the guard, `Reduce`'s four universe forms
+  and its `TrackedVisitGuard` list forms, `Grid`'s rank tables, the four algorithms' universe
+  entries, `DenseDistanceMatrix`'s universe seeding and `ToDistances`, the focused and full runs,
+  the mutation and its clean restore, and `git diff` showing only this ledger. Docs-only, so the
+  ledger is the only changed file and no build or lint scope applies beyond the lander's gate.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
