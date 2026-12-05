@@ -1113,8 +1113,9 @@ indices are identities under, in `Graph/Dags/Trees/Arrays/`:
   implicit tree's children; `FenwickVertices` numbers the 1-based positions.
 - `HeapArraySuccessors` and `HeapArrayVertices` read a `HeapArray`: the successor's complete tree is
   read once from the storage at construction, and the universe follows its `Count`; both are
-  internal, as the storage is. `HeapByTopology` derives `Heap`'s sift on the general walk over them
-  (§13.7's array-tree answer).
+  internal, as the storage is. `HeapByTopology` derives `Heap`'s sift on the general walk over the
+  successor witness (§13.7's array-tree answer); the universe numbers the same slots, and the walk,
+  rooted at slot 0, never reads it.
 - `ParentArraySuccessors` and `ParentArrayVertices` carry a parent array, validated at construction,
   and a node id is its own index.
 

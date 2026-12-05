@@ -3509,8 +3509,10 @@ fixed workload.
       an `Algorithms/` engine up to `Algorithms/`; filed the same way as `HammingDistances` and
       `CompressedCoordinates`): a public sealed class with
       `Heap`'s public surface (`Count`, `Push`, `TryPeek`, `TryPop`) whose sift is the general
-      engine's, derived over W1a's `HeapArraySuccessors`/`HeapArrayVertices` for the child relation
-      (so removing the witness's `ITreeSuccessors` stops it compiling). `Push` appends and sifts up
+      engine's, derived over W1a's `HeapArraySuccessors` for the child relation (its universe
+      `HeapArrayVertices` numbers the same slots, but the walk needs no universe, so the sift never
+      reads it; removing the successor witness's `ITreeSuccessors` stops it compiling). `Push`
+      appends and sifts up
       as a `TopDownWalk` from the new index over a path topology whose successor is the parent while
       the node outranks it; `TryPop` swaps the root with the last element, removes it, and sifts
       down as a `TopDownWalk` over a path topology whose successor is the highest-priority child
@@ -10879,6 +10881,41 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `git show 3a0ba6532 -- ARCHITECTURE.md`, `dotnet test` over the Grids namespace (94/94) and over
   the mutated build (7 failures), and `git diff` showing only this ledger. Docs-only, so the ledger
   is the only changed file and no build, test or lint scope applies beyond the lander's gate. (w2)
+- 2026-12-04 — P2.6-W2's record holds against HEAD except for one statement about what the sift
+  consumes. `HeapByTopology<Element, TOrder>` is at `Algorithms/Sifting/HeapByTopology.cs` as a
+  public sealed class with `Heap`'s surface (`Count`, `Push`, `TryPeek`, `TryPop`); `Push` appends
+  and walks `SiftUpPath` from the new slot (successor the parent while the element outranks it), and
+  `TryPop` swaps the root with the last element, removes it, and walks `SiftDownPath` from slot 0
+  over `HeapArraySuccessors` (successor the highest-priority child while it outranks the slot), each
+  step's `SiftHooks.Descend` swapping the two positions; `TopDownWalk` computes a vertex's
+  successors before entering any child, so the path's vertices are exactly `Heap.cs`'s
+  `SiftUp`/`SiftDown` positions, and `b8c5a3e62` changes neither `Heap.cs` nor `HeapArray.cs` nor
+  `HeapArrayIndex.cs`. The specialization record is ARCHITECTURE §13.7's array-tree answer
+  (`:1926-1935`, "the general top-down rule is specialized to the array's arithmetic"), the witness
+  paragraph and the kept-by-construction row name the mechanism (`:1114-1120`, `:1197-1200`),
+  §13.9's first-test paragraph and §13.3's folder row carry it (`:1445-1450`, `:952`), and §21.9
+  records the derived sift (`:5369-5378`); `HeapSiftBenchmarks` is under `StrategySwaps` with
+  `HandWritten` as its baseline and `GeneralWalk` its added arm, and is named in
+  "Measurement pending (phase 2)". The randomized agreement test asserts equal counts, peeks, pop
+  results and backing arrays after every operation and on the final array
+  (`HeapByTopologyTests.cs:117-145`), and all 8 `HeapByTopology` tests pass at HEAD. The correction:
+  the item said the sift is "derived over W1a's `HeapArraySuccessors`/`HeapArrayVertices` for the
+  child relation", but only the successor witness is consumed — `HeapArrayVertices` numbers the same
+  slots and the walk needs no universe — so the item now names `HeapArraySuccessors` alone and says
+  the universe is not read, and ARCHITECTURE §13.7 (`:1114-1120`) says the same. The item's proof
+  was rerun as stated: removing `ITreeSuccessors` from `HeapArraySuccessors` fails the
+  `DSAExperimentation` build with CS0315 at `HeapByTopology.cs:84-86` (the `SiftDownPath<TSuccessors>`
+  constraint), and the file was restored byte-identically from its saved copy (git status clean,
+  the checked-out 2,953-byte form). No item status, done-when, must-not, verdict, code, test or
+  pending-list membership changes. This is the pass's unit because every implementable item is
+  claimed (`measure-phase-2` by w5, `measure-phase-3` by w4, `records-p2.2-w2-audit` by w2 and
+  `records-p2.5-w1-audit` by w1) or waits (P2.7-W2a to W2d on the phase-2 measurement's remaining
+  sub-passes — M1a-9, M1b, M2a-6 to M2a-9 and M2b — P2.8b on the owner queue, P3.3-W2 on P3.4, and
+  phase 4 on the phase-2 audit). It claims `records-p2.6-w2-audit`. Checked: the source, test and
+  benchmark files above at HEAD, `Heap.cs`, `HeapArrayIndex.cs`, `TopDownWalk.cs` and
+  `TopDownTraversal.cs`, ARCHITECTURE's sections above, and `git diff` showing only this ledger and
+  ARCHITECTURE §13.7. Docs-only, so the ledger and ARCHITECTURE are the only changed files, the
+  8-test run above is the only test scope, and no lint scope applies beyond the lander's gate. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
