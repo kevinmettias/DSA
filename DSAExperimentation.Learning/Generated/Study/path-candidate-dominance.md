@@ -14,7 +14,7 @@ permanently - the amortized cost argument rests on every candidate entering and 
 the three variations as the three things a window question can ask of it. The family's applications
 group under the concept's variations, each named for the order it keeps.
 
-## Candidate dominance
+## [Candidate dominance](../Concepts/CandidateDominance.md)
 
 ### Paired extrema
 

@@ -16,7 +16,7 @@ reconsidered is the concept's core, differing between the longest, shortest and 
 The family's problems group under each concept's variations, so a reader meets each variation beside
 the rule or the sweep it names.
 
-## Monotone boundary search
+## [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md)
 
 ### Composed feasibility
 
@@ -37,15 +37,15 @@ the rule or the sweep it names.
 - [First Bad Version](https://leetcode.com/problems/first-bad-version/)
 - [Sqrt(x)](https://leetcode.com/problems/sqrtx/)
 
-## Lower bound over a sorted array
+## [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md)
 
 - no variations declared
 
-## Answer search over an integer range
+## [Answer search over an integer range](../Concepts/AnswerSearch.md)
 
 - no variations declared
 
-## Sliding-window maintenance
+## [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md)
 
 ### Counting windows
 

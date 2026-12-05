@@ -14,7 +14,7 @@ relaxation and the guarantee the non-negative weights buy, that a state's first 
 final cost. The family's applications group under the general concept's variations, each named for
 the frontier it keeps.
 
-## Frontier exploration
+## [Frontier exploration](../Concepts/FrontierExploration.md)
 
 ### Depth order
 
@@ -28,7 +28,7 @@ the frontier it keeps.
 
 - none
 
-## Shortest-path relaxation
+## [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md)
 
 - no variations declared
 

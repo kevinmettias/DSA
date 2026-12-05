@@ -16,7 +16,7 @@ the branch bound, and names the reductions that reach it. The family's applicati
 concept's variations, each named for the computation - the first solution or every one, the first
 cover or every one.
 
-## Backtracking search
+## [Backtracking search](../Concepts/BacktrackingSearch.md)
 
 ### Every solution
 
@@ -26,7 +26,7 @@ cover or every one.
 
 - none
 
-## Exact cover search
+## [Exact cover search](../Concepts/ExactCoverSearch.md)
 
 ### Every cover
 

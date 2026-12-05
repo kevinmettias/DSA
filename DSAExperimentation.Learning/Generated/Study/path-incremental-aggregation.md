@@ -14,7 +14,7 @@ survives once inverses exist - the tree leaves, and a range becomes one combinat
 The family's applications group under the general concept's variations, each named for the shape of
 the partials it stores.
 
-## Range aggregation
+## [Range aggregation](../Concepts/RangeAggregation.md)
 
 ### Hierarchical halving
 
@@ -28,7 +28,7 @@ the partials it stores.
 
 - none
 
-## Prefix difference
+## [Prefix difference](../Concepts/PrefixDifference.md)
 
 - no variations declared
 

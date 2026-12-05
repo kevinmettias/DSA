@@ -8457,6 +8457,31 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,413 of 5,413 and `DSAExperimentation.Learning.Tests` passed
     216 of 216.
 
+- **P2.77 Navigation from the README and study paths, and the index's shape in ARCHITECTURE — DONE
+  (2026-12-05; the owner's architectural-stabilization round; no timed code changes).**
+  - Why: P2.76 linked the concept and problem pages to each other, but the generated README and the
+    study path pages still named concepts as dead text, and ARCHITECTURE §21.4 described the concept
+    pages' generated sections without the problem pages or the links - the index's shape in prose was
+    one revision behind its shape in files.
+  - Change:
+    - `ConceptPages` owns the two remaining link shapes - `ReadmeLinkOf` for the README beside the
+      Concepts folder and `LinkFromGenerated` for pages one folder away - and lists each family's
+      concepts as links. `StudyPages` writes each concept heading as a link to its page, so a family
+      path is a walk through pages rather than a list of names. ARCHITECTURE §21.4 gains the
+      paragraph naming the problem pages, the mutual links and the README/study-path links.
+  - Territory: `DSAExperimentation.Learning/Pages/` (`ConceptPages`, `StudyPages`),
+    `DSAExperimentation.Learning.Tests/StudyPathsTests.cs`, `ARCHITECTURE.md` §21.4; the regenerated
+    `Learning/Generated/` README and study paths; this item.
+  - Done when: the learning tests pass with the linked headings and the regenerated pages are fresh;
+    the library, its tests and the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, hand-write a link the generation cannot
+    derive, or let a page spell a link shape another page kind owns.
+  - Proof: the README's family lists link `Concepts/<Name>.md`; every study path's concept heading
+    links `../Concepts/<Name>.md`, and the study-path test compares the headings against exactly that
+    form from the definition's StudyOrder; ARCHITECTURE §21.4 names the two page kinds and their
+    links; `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,413 of
+    5,413 and `DSAExperimentation.Learning.Tests` passed 216 of 216.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

@@ -15,7 +15,7 @@ recursion for a full table and handles cycles the recursion cannot; the impartia
 what the value is - a nimber rather than a score - and what a sum of games asks of it. The family's
 applications group under each concept's variations, named for the search each pays for.
 
-## Adversarial search
+## [Adversarial search](../Concepts/AdversarialSearch.md)
 
 ### Depth-limited evaluation
 
@@ -29,11 +29,11 @@ applications group under each concept's variations, named for the search each pa
 
 - none
 
-## Retrograde analysis
+## [Retrograde analysis](../Concepts/RetrogradeAnalysis.md)
 
 - no variations declared
 
-## Impartial game value
+## [Impartial game value](../Concepts/ImpartialGameValue.md)
 
 - no variations declared
 

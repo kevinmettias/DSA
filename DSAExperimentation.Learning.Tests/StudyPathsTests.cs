@@ -14,7 +14,8 @@ public sealed partial class StudyPathsTests
     {
         foreach (var definition in FamilySet.All())
         {
-            var expected = definition.StudyOrder.Select(type => ConceptSet.InstanceOf(type).Title);
+            var expected = definition.StudyOrder
+                .Select(type => $"[{ConceptSet.InstanceOf(type).Title}](../Concepts/{type.Name}.md)");
             var actual = Headings(ContentOf(definition), "## ");
 
             Assert.Equal(expected, actual);

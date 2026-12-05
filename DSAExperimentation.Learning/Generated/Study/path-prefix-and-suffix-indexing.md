@@ -17,7 +17,7 @@ pattern's matches a contiguous run, and names each configuration's extra guarant
 family's applications group under each concept's variations, each named for the store or the
 structure it uses.
 
-## Prefix key index
+## [Prefix key index](../Concepts/PrefixKeyIndex.md)
 
 ### Dense slots
 
@@ -31,7 +31,7 @@ structure it uses.
 
 - none
 
-## Suffix text index
+## [Suffix text index](../Concepts/SuffixTextIndex.md)
 
 ### Compressed suffix trie
 

@@ -15,7 +15,7 @@ traversal, and a directed graph's cycles, found by one low-link traversal - and 
 what each guarantee adds. The family's applications group under the general concept's variations,
 each named for the identities its elements carry.
 
-## Equivalence partition
+## [Equivalence partition](../Concepts/PartitionMaintenance.md)
 
 ### Dense identities
 
@@ -25,11 +25,11 @@ each named for the identities its elements carry.
 
 - none
 
-## Connected components
+## [Connected components](../Concepts/ReachabilityComponents.md)
 
 - no variations declared
 
-## Strongly connected components
+## [Strongly connected components](../Concepts/MutualReachabilityComponents.md)
 
 - no variations declared
 

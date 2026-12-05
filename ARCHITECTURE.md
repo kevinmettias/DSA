@@ -5123,7 +5123,10 @@ implementation, specialization axes, failure conditions, deviations (where an ap
 from the general structure, and whether the limit is mathematical or the library's), complexity and
 interview derivation. The generated sections follow: related concepts by
 relationship and evidence class, specialization records, implementations, experiments, and the
-problems that apply the concept, grouped by the variation each takes of it. Monotone boundary search,
+problems that apply the concept, grouped by the variation each takes of it. The index's other
+direction is generated beside them: a page per problem lists its strategies and, for each, the
+concept and variation it applies, and the two page kinds link to each other; the generated README
+and the study paths link every concept to its page. Monotone boundary search,
 for instance, runs over an explicit sorted sequence (LC 35, LC 34), an implicit numeric range (LC 69,
 LC 278), a computed feasibility test (LC 875, LC 1011) or a feasibility test that is itself an
 algorithm (LC 410). Each problem lists its constraints and its complexity under them, its

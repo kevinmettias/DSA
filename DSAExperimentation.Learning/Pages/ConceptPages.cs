@@ -22,6 +22,12 @@ internal static class ConceptPages
     internal static string ReadmePath =>
         Path.Combine(LearningConstants.LearningFolder, LearningConstants.GeneratedFolder, ReadmeFileName);
 
+    // The relative link from another generated page (a study path, say) to a concept's page.
+    internal static string LinkFromGenerated(Type conceptType) => $"../{ConceptsFolder}/{conceptType.Name}.md";
+
+    // The link from the generated README, which sits beside the Concepts folder.
+    internal static string ReadmeLinkOf(Type conceptType) => $"{ConceptsFolder}/{conceptType.Name}.md";
+
     internal static string RelativePathOf(Type conceptType) =>
         Path.Combine(
             LearningConstants.LearningFolder,
@@ -54,7 +60,6 @@ internal static class ConceptPages
 
     private static string RenderReadme(IReadOnlyList<Type> conceptTypes)
     {
-        var concepts = conceptTypes.Select(ConceptSet.InstanceOf).ToList();
         var text = new StringBuilder();
 
         text.Append("# Concept index").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
@@ -64,15 +69,19 @@ internal static class ConceptPages
         foreach (var family in Enum.GetValues<ConceptFamily>())
         {
             text.Append("## ").Append(family).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
-            AppendFamilyMembers(text, concepts.Where(concept => concept.Families.Contains(family)));
+            AppendFamilyMembers(
+                text,
+                conceptTypes.Where(type => ConceptSet.InstanceOf(type).Families.Contains(family)));
         }
 
         return text.ToString();
     }
 
-    private static void AppendFamilyMembers(StringBuilder text, IEnumerable<Concept> members)
+    private static void AppendFamilyMembers(StringBuilder text, IEnumerable<Type> members)
     {
-        var ordered = members.OrderBy(concept => concept.Title, StringComparer.Ordinal).ToList();
+        var ordered = members
+            .OrderBy(type => ConceptSet.InstanceOf(type).Title, StringComparer.Ordinal)
+            .ToList();
 
         if (ordered.Count == 0)
         {
@@ -80,9 +89,10 @@ internal static class ConceptPages
             return;
         }
 
-        foreach (var concept in ordered)
+        foreach (var type in ordered)
         {
-            text.Append("- ").Append(concept.Title).Append(LearningConstants.LineFeed);
+            text.Append("- [").Append(ConceptSet.InstanceOf(type).Title).Append("](")
+                .Append(ReadmeLinkOf(type)).Append(')').Append(LearningConstants.LineFeed);
         }
 
         text.Append(LearningConstants.LineFeed);

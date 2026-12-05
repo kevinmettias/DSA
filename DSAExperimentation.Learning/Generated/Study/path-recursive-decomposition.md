@@ -14,15 +14,15 @@ invariant every application keeps, and each later page removes one thing the ear
 do. The family's problems group under the variations of the two tiers that have them, so the same
 problem is met twice from a recursion written by hand and a call into the library's fold.
 
-## Graph fold
+## [Graph fold](../Concepts/GraphFold.md)
 
 - no variations declared
 
-## DAG fold
+## [DAG fold](../Concepts/DagFold.md)
 
 - no variations declared
 
-## Tree fold
+## [Tree fold](../Concepts/TreeFold.md)
 
 ### Diameter measure
 
@@ -36,7 +36,7 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/)
 
-## Binary-tree fold
+## [Binary-tree fold](../Concepts/BinaryTreeFold.md)
 
 ### Balanced verdict
 

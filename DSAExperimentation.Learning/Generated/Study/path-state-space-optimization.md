@@ -17,7 +17,7 @@ optimization to a search over the state graph; the bounded search shows the alte
 needs no recurrence at all, only an estimate and a threshold. The family shares the weighted concept
 with frontier exploration, as the architecture's overlapping families intend.
 
-## Memoized recurrence
+## [Memoized recurrence](../Concepts/MemoizedRecurrence.md)
 
 ### Ascending tabulation
 
@@ -35,11 +35,11 @@ with frontier exploration, as the architecture's overlapping families intend.
 
 - none
 
-## Shortest-path relaxation
+## [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md)
 
 - no variations declared
 
-## Bounded optimization
+## [Bounded optimization](../Concepts/BoundedOptimization.md)
 
 ### First completion sets the incumbent
 

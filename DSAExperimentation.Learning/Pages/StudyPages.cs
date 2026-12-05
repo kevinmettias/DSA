@@ -80,7 +80,8 @@ internal static class StudyPages
         var variations = ConceptSet.VariationsOf(conceptType);
         var applications = ConceptApplications.Of(conceptType);
 
-        text.Append("## ").Append(concept.Title).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        text.Append("## [").Append(concept.Title).Append("](").Append(ConceptPages.LinkFromGenerated(conceptType))
+            .Append(')').Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
         if (variations.Count == 0)
         {

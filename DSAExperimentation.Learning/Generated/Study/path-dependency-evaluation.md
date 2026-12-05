@@ -12,11 +12,11 @@ reader should carry away is which guarantee each tier leans on and what it lets 
 cycle check leaves when the topology promises acyclicity, and nothing else changes until a later tier
 also promises unique ancestry.
 
-## Graph fold
+## [Graph fold](../Concepts/GraphFold.md)
 
 - no variations declared
 
-## DAG fold
+## [DAG fold](../Concepts/DagFold.md)
 
 - no variations declared
 
