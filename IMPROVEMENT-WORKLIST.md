@@ -297,8 +297,9 @@ commit beside it, as the rest of this file does.
   the timed code never sees the layout, so the difference is inert; for a graph built by iterating
   `HashMap.Values` (HammingGraph, StateGraph, the lock, race-car and sliding-puzzle graphs) the
   vertex and neighbour order is the workload itself, and two runs of the same arm then traverse
-  different orders. Each class is listed in `WorkloadFingerprintTests.KnownProcessDependent` and is
-  removed from it by a fix. The fix direction is per class: order the build (a sorted or
+  different orders. Each class is listed in `WorkloadFingerprintTests.KnownProcessDependent` until a
+  fix removes it: an entry below marked DONE records that removal, and the register at HEAD holds
+  the rest. The fix direction is per class: order the build (a sorted or
   insertion-ordered walk) so the workload is process-independent, or decide that an inert table's
   layout is outside the workload's identity and stop walking it. The parameter sets measured to
   differ:
@@ -4319,7 +4320,12 @@ fixed workload.
       consumer on this evidence; making the fixture deterministic is a later pass's fix, since
       P2.7-M must not change a benchmark's arms. The `-aa pass1 pass2` judgment is conclusive on
       the grid's four rows and inconclusive on `HammingValueDistance` 2,000. Logs:
-      `F:/build/loop/scratch/w4/M2a-2/pass1/` and `.../pass2/`.
+      `F:/build/loop/scratch/w4/M2a-2/pass1/` and `.../pass2/`. **Superseded 2026-12-04 (P2.9):**
+      the two `HammingValueDistance` rows above measured the process-dependent prepared state this
+      record describes, so no candidate is decided by them; the class was §21.5's known case when
+      they were taken, P2.9 gives its `HammingGraph` the `ProcessIndependentStringComparer`, and
+      M2a-8's rows, taken after it, are the ones P2.7-W2c reads. The `GridShortestPath` rows are
+      unaffected - the grid holds no string hash - and still stand.
     - **Record — M2a-3 `HammingMutationSearchBenchmarks` and `StateSpaceWalkBenchmarks`
       (2026-12-04).** Environment: .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402;
       Windows 11 (10.0.26300.10075); `Job-GTSYOE(IterationCount=15, LaunchCount=1, WarmupCount=6)`.
@@ -4353,7 +4359,13 @@ fixed workload.
       allocation, beyond any A/A width. The `-aa pass1 pass2` judgment is conclusive on
       `HammingMutationSearch` 2,000, `ValueMap` and `ReferenceSearch` and inconclusive on
       `HammingMutationSearch` 200 and `ValueSearch`; no candidate moves. Logs:
-      `F:/build/loop/scratch/w4/M2a-3/pass1/` and `.../pass2/`.
+      `F:/build/loop/scratch/w4/M2a-3/pass1/` and `.../pass2/`. **Superseded 2026-12-04 (P2.9):**
+      every row above measured the process-dependent prepared state this record describes - both
+      classes were §21.5's known cases when they were taken, and every Workload fingerprint
+      differed between the two sides of each run - so none decides a candidate. P2.9 gives
+      `HammingMutationSearch`'s `Set<string>` and `StateSpaceWalk`'s `StateGraph` and rank table the
+      `ProcessIndependentStringComparer`, and M2a-9's rows, taken after it, are the ones
+      P2.7-W2c reads.
     - **Record — M1a-2 `SkewedFoldTierBenchmarks` (2026-12-04, the owner's session).** Environment:
       .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11 (10.0.26300.10075);
       BenchmarkDotNet 0.14.0. Two A/B passes, phase base `514c86d5` (`F:/build/loop/scratch/phase2-base`)
@@ -10389,6 +10401,34 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `git diff 514c86d5 HEAD`, the fingerprint, grid and restricted-path sources above, and `git
   diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no build,
   test or lint scope applies beyond the lander's gate. (w3)
+- 2026-12-04 — P2.9's supersession is recorded on the two records it applies to, and the D16-D34
+  block's opening states the register rule as it holds at HEAD. P2.9, its done-when and P2.7-M's
+  M2a rule all say M2a-2's `HammingValueDistance` rows and M2a-3's `HammingMutationSearch` and
+  `StateSpaceWalk` rows "are recorded superseded", but neither record carried the note: M2a-2
+  (`4c762ed9`, 11:59) and M2a-3 (`02ef9a8e`, 12:18) were taken before P2.9 (`4a9760e72`, 18:04),
+  and their records only describe the process-dependent prepared state they measured (their
+  Workload fingerprints differ between the sides of every run), so a reader of either record, or a
+  selection pass opening it directly, could still treat its verdicts as authority. Both records now
+  carry a dated "Superseded 2026-12-04 (P2.9)" note naming the comparer, the class or classes P2.9
+  fixes and the superseding sub-pass — M2a-8 for `HammingValueDistance`, M2a-9 for the other two —
+  because each record's "this class is §21.5's known case" / "both classes are §21.5's known
+  process-dependent workloads" is a past fact at HEAD. M2a-2's `GridShortestPath` half holds no
+  string hash, so its note states that half unaffected and its `ValueVertex` **moved** verdict
+  still stands. No verdict, class, ratio, part, pending entry or item status changes: every
+  superseded row was kept, and the superseding rows are the ones P2.7-W2c already reads. The
+  D16-D34 block's "Each class is listed in `WorkloadFingerprintTests.KnownProcessDependent` and is
+  removed from it by a fix" read as present tense after P2.9 removed six entries, so it now says a
+  class is listed until a fix removes it, that an entry marked DONE records the removal, and that
+  the register at HEAD holds the rest. This is the pass's unit because every implementable item is
+  claimed (`measure-phase-2` by w5 and `measure-phase-3` by w4) or waits (P2.7-W2a to W2d on the
+  phase-2 measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, and
+  phase 4 on the phase-2 audit). It claims `records-p2.9-supersession-notes`. Checked: P2.9's
+  Change and done-when, P2.7-M's M2a supersession sentence, the M2a-2 and M2a-3 records at HEAD
+  (neither carried the note before this pass), both records' commits against P2.9's (each an
+  ancestor of `4a9760e72`), `WorkloadFingerprintTests.KnownProcessDependent` at HEAD holding
+  exactly D16-D20 and D22-D29 with D21 and D30 to D34 absent, and `git diff` showing only this
+  ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
+  applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
