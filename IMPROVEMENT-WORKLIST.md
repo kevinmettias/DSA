@@ -6584,11 +6584,12 @@ recommendation. The loop works on other items meanwhile.
   Why: P2.7-M's four parts are each about 1 h 30 m to 2 h 45 m of BenchmarkDotNet
   (M1a's nine sub-passes at about 13 m 36 s each, M1b's seven, M2a's and M2b's nine and five at
   about 18 m), and the item as planned is about 9 h, so which unit the owner's one-hour rule counts
-  decides whether a part may run to completion or needs the owner's word first. What has run so far is six
+  decides whether a part may run to completion or needs the owner's word first. What has run so far is seven
   of M1a's nine sub-passes — M1a-1 `FoldTierBenchmarks` (about 14 m), M1a-2
   `SkewedFoldTierBenchmarks`, M1a-3 `BalancedTreeFoldBenchmarks` and M1a-4
   `SkewedTreeFoldBenchmarks` (M1a-2 to M1a-4 by the owner's session), M1a-5
-  `ReduceOrderBenchmarks` and M1a-6 `VisitGuardBenchmarks` (recorded twice, by w2 and by w4), each
+  `ReduceOrderBenchmarks`, M1a-6 `VisitGuardBenchmarks` (recorded twice, by w2 and by w4) and
+  M1a-7 `ConnectedComponentsOrderBenchmarks`, each
   run with its two A/B passes and one A/A of the phase base — and five of M2a's nine: M2a-1
   `HeapSiftBenchmarks` and `ArrayTreeWalkBenchmarks`, M2a-2 `GridShortestPathBenchmarks` and
   `HammingValueDistanceBenchmarks`, M2a-3 `HammingMutationSearchBenchmarks` and
@@ -6597,7 +6598,7 @@ recommendation. The loop works on other items meanwhile.
   left, and M2a-5 `CountVisitedNodesInADirectedGraphCatalogBenchmarks` and
   `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` (each a recorded two-pass sub-pass); M1b
   and M2b have none. By the item's own per-sub-pass
-  figures those runs come to about 193 m — seven retarget sub-pass runs at about 13 m 36 s,
+  figures those runs come to about 206 m — eight retarget sub-pass runs at about 13 m 36 s,
   M1a-6's second run counted, and five added-arm sub-passes, M2a-4's two passes at about 19 m and
   M2a-5's two at about 24 m — so
   M1a's own total is already past one hour if the rule counts a part, as option (b) asks. The
@@ -10030,6 +10031,26 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `dataset` and `dataset-report` tallies (78,782 kept; `Duplicate` 3,730, `ReferenceFailed` 3,592,
   `NotOfDeclaredType` 310, `NamesDiffer` 17, `NotTranslatable` 17, no `NoAnswer`), the Catalog,
   Sync and Solutions test projects, and the promise tests' mutation proof. (w1)
+- 2026-12-04 — The owner-queue measurement-time entry's "what has run so far" tally now counts M1a-7:
+  seven of M1a's nine sub-passes, eight retarget sub-pass runs and about 206 m, after M1a-7
+  (`ConnectedComponentsOrderBenchmarks`) was recorded at `92420b3b` as a three-pass sub-pass (two
+  A/B and an A/A). Why: the previous correction (`593d9ee8`) brought M2a-5 into the same tally, and
+  the entry is the owner's evidence for the one-hour-versus-three-hours question and the loop's
+  running bookkeeping; the M1a-7 commit added its record but left the tally at six of nine and
+  193 m, which understated what has been measured by one retarget sub-pass and read as if M1a-7
+  were still unmeasured. Nothing else changes: the five-of-nine M2a count, the added-arm figures
+  (M2a-4 about 19 m, M2a-5 about 24 m), the options and the recommendation stand, and no item,
+  class, verdict, record or pending entry moves. This is the pass's unit because every
+  implementable item is claimed or waits: `measure-phase-2` by w5, `P2.7-W2a` by w4, `p2.8c` by
+  w1, `p2.9` by w3 and `P3.3-W1b` by opus are claimed; P2.7-W2b to W2d wait on the measurement's
+  unrecorded parts and, for W2c, on P2.9; P2.8b waits on the owner queue; P3.3-W2 waits on P3.4;
+  P3.4 waits on P3.3-W1b; and phase 3's audit and phase 4 wait on the phase-2 audit. It claims
+  `records-owner-queue-measurement-tally-m1a-7`. Checked: M1a-7's record (its three-pass method, its
+  two-arm verdicts and its commit `92420b3b`), the tally's text before and after (`six of M1a's
+  nine` and `about 193 m` becoming `seven` and `about 206 m`; 8 x 13 m 36 s plus 97 m for the five
+  added-arm sub-passes is about 206 m), and `git diff` showing only this ledger. Docs-only, so the
+  ledger is the only changed file and no build, test or lint scope applies beyond the lander's
+  gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
