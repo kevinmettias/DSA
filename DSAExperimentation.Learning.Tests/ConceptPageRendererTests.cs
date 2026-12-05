@@ -93,6 +93,11 @@ public sealed partial class ConceptPageRendererTests
         AssertRendered("`Example.Type` — reached by 5 enrolled strategies (derived)");
 
     [Fact]
+    public void AProposedApplication_IsRenderedApartAndSaysItIsNotImplemented() =>
+        AssertRendered(
+            "**Proposed problem** (`proposed-problem`) — not implemented; would apply Page fixture concept / First variation");
+
+    [Fact]
     public void ACuratedImplementation_NamesItsRelationshipSource() =>
         AssertRendered("`Curated.Type` — named by the curated implementation relationship (curated source)");
 
@@ -132,6 +137,7 @@ public sealed partial class ConceptPageRendererTests
                 ("Arm.Measured", "Base.Measured", new DateOnly(2026, 1, 2)),
                 ("Arm.Unmeasured", "Base.Unmeasured", null),
             ],
+            Proposed = [new ProposedApplication("Proposed problem", "proposed-problem", "First variation")],
             Applications =
             [
                 new(

@@ -118,3 +118,7 @@ random-access sequence witness and a comparer.
 
 - none
 
+## Proposed applications
+
+- none
+

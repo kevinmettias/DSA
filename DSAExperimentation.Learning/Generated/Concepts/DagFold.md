@@ -251,3 +251,7 @@ success-or-failure result channel.
 
 - none
 
+## Proposed applications
+
+- none
+

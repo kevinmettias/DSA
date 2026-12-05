@@ -152,3 +152,7 @@ class constraint that turns the aliasing law into a compile-time one.
 
 - none
 
+## Proposed applications
+
+- none
+

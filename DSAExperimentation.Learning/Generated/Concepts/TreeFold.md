@@ -229,3 +229,7 @@ stack, nothing retained per node.
   - constraints: The number of nodes in the tree is in the range [0, 10^5].; -1000 <= Node.val <= 1000
   - `MinDepthByBreadthFirstReduce` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+## Proposed applications
+
+- none
+

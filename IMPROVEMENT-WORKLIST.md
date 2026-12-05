@@ -8535,6 +8535,39 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     and 0 errors, `DSAExperimentation.Tests` passed 5,417 of 5,417 and
     `DSAExperimentation.Learning.Tests` passed 216 of 216.
 
+- **P2.80 Proposed applications, the index's fifth evidence class — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: ARCHITECTURE §21.4 and the review's reduction discussion define a Proposed relationship -
+    potential applicability, the review's own example being Number of Islands solvable by
+    union-find where no strategy uses it - and forbid presenting it as an implemented solution. The
+    model could construct one, but no factory stated the question-ended shape, nothing curated an
+    example, and no page had anywhere to show one, so the fifth evidence class existed only in
+    theory.
+  - Change:
+    - `Relationship.ProposedReduction` states a question-ended reduction to a concept with the
+      Proposed class and an optional variation; the question end names the problem because there is
+      no strategy method to name. `ConceptPageBuilder` collects the proposals curated for a concept,
+      and the page renders a `## Proposed applications` section after the problems, saying "not
+      implemented" and which concept and variation the application would take. The review's
+      Number of Islands example is curated for `PartitionMaintenance`, and ARCHITECTURE §21.4 states
+      the shape.
+  - Territory: `DSAExperimentation.Learning/Model/Relationship.cs`, `Pages/` (the new
+    `ProposedApplication`, the builder, the model, the renderer), `Relationships/` (the new proposal
+    curation); the four page and relationship tests; the regenerated concept pages;
+    `ARCHITECTURE.md` §21.4; this item.
+  - Done when: the learning tests pass with the factory, the curated shape check, the builder's
+    proposal and the rendered section, and every generated page is fresh; the library, its tests
+    and the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, curate a proposal as a strategy reduction,
+    or let a proposed application appear in the problems section.
+  - Proof: the factory test pins the question end, concept end, kind and Proposed class with the
+    variation kept; the curation test refuses any Proposed row that is not a question-ended
+    reduction to a concept; the builder test finds Number of Islands proposed for equivalence
+    partition with no variation; the renderer test pins the "not implemented" line; every concept
+    page regenerates with the section (none where no proposal is curated); `DSA.slnx` built with 0
+    warnings and 0 errors, `DSAExperimentation.Tests` passed 5,417 of 5,417 and
+    `DSAExperimentation.Learning.Tests` passed 220 of 220.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

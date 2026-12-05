@@ -75,6 +75,21 @@ internal readonly record struct Relationship
             EvidenceClass.Declared,
             source);
 
+    // A curated proposed reduction: a question the library could answer through a concept, where no
+    // strategy does it yet. It is never an implemented reduction - the evidence class is Proposed and
+    // the page separates it from the problems the code answers - and the question end names the
+    // problem, since there is no strategy method to name.
+    internal static Relationship ProposedReduction(
+        Type question, Type concept, Variation? variation, string source) =>
+        new(
+            new RelationshipStatement(
+                RelationshipEnd.Question(question),
+                RelationshipKind.ReducesTo,
+                RelationshipEnd.Concept(concept)),
+            EvidenceClass.Proposed,
+            source,
+            variation);
+
     // A curated alternative: two concepts answer one question by different mechanisms, and a caller
     // weighs them. The first is the one the source's structure states; the relationship itself is
     // symmetric, but the ends keep a stable order so a page reads the same every run.

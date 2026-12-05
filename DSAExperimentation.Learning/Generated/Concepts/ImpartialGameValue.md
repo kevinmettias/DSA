@@ -138,3 +138,7 @@ the memoized mex and the struct parameter that compiles each game into its own s
 
 - none
 
+## Proposed applications
+
+- none
+

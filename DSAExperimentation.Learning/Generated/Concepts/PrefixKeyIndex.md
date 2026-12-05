@@ -150,3 +150,7 @@ library adds only the injected store and key types that compile each configurati
 
 - none
 
+## Proposed applications
+
+- none
+

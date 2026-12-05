@@ -152,3 +152,7 @@ array access a compiler can specialize; a minimal solution keeps the same forest
 
 - none
 
+## Proposed applications
+
+- **Number of Islands** (`number-of-islands`) — not implemented; would apply Equivalence partition
+

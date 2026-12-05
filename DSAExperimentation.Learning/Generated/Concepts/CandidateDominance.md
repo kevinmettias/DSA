@@ -160,3 +160,7 @@ machinery that inlines the comparison; a minimal solution keeps the same deque.
 
 - none
 
+## Proposed applications
+
+- none
+

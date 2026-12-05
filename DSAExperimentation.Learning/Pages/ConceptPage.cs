@@ -22,4 +22,6 @@ internal sealed record ConceptPage
     public required IReadOnlyList<(string Arm, string Baseline, DateOnly? Measured)> Experiments { get; init; }
 
     public required IReadOnlyList<VariationApplications> Applications { get; init; }
+
+    public required IReadOnlyList<ProposedApplication> Proposed { get; init; }
 }

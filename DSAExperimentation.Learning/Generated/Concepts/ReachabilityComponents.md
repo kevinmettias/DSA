@@ -143,3 +143,7 @@ lets the same body serve any topology and vertex kind.
 
 - none
 
+## Proposed applications
+
+- none
+

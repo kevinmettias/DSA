@@ -151,3 +151,7 @@ the type-parameter machinery that compiles a problem's rows into its own search.
 
 - none
 
+## Proposed applications
+
+- none
+

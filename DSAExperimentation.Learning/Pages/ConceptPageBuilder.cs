@@ -1,3 +1,4 @@
+using DSAExperimentation.LeetCode.Catalog;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
 
@@ -31,6 +32,7 @@ internal static class ConceptPageBuilder
             Implementations = ImplementationsOf(conceptType, specializations, index),
             Experiments = ExperimentsOf(specializations, index, measurements),
             Applications = ConceptApplications.Of(conceptType),
+            Proposed = ProposedOf(conceptType),
         };
     }
 
@@ -67,6 +69,21 @@ internal static class ConceptPageBuilder
             .ThenBy(related => related.Statement, StringComparer.Ordinal)];
 
     private static string TitleOf(Type conceptType) => ConceptSet.InstanceOf(conceptType).Title;
+
+    // The question-end reductions curated as proposals for this concept: applicability the code does
+    // not implement, kept apart from the strategy reductions the problems section lists.
+    private static IReadOnlyList<ProposedApplication> ProposedOf(Type conceptType) =>
+        [.. CuratedRelationships.All
+            .Where(relationship => relationship.Kind == RelationshipKind.ReducesTo
+                && relationship.Evidence == EvidenceClass.Proposed
+                && relationship.From.Kind == RelationshipEndKind.Question
+                && relationship.To.Type == conceptType)
+            .Select(relationship => new ProposedApplication(
+                LeetCodeCatalog.Question(ConceptApplications.SlugOf(relationship.From.Type)).Title,
+                ConceptApplications.SlugOf(relationship.From.Type),
+                relationship.Variation?.Title))
+            .Distinct()
+            .OrderBy(application => application.Title, StringComparer.Ordinal)];
 
     private static IReadOnlyList<ImplementationView> ImplementationsOf(
         Type conceptType,

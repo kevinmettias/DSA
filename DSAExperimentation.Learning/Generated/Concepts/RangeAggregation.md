@@ -218,3 +218,7 @@ array, and the two indexes a range names.
 
 - none
 
+## Proposed applications
+
+- none
+

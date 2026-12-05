@@ -5108,7 +5108,9 @@ class of its evidence:
 A type implementing `ITreeTopology` declares a tree guarantee; it does not prove the implementation
 keeps acyclicity and unique ancestry, which only a contract test verifies. Potential applicability,
 such as Number of Islands being solvable by union-find where no strategy uses it, is a proposed
-relationship and is never presented as an implemented solution. Curated relationships name their
+relationship and is never presented as an implemented solution: it is curated from the question's
+end, since there is no strategy to name, and the concept page renders it under proposed
+applications, apart from the problems the strategies answer. Curated relationships name their
 ends with `typeof` or `nameof`, so a rename breaks the build; that guards against reference drift,
 not against a relationship that has become wrong, and a generated page's freshness is checked
 separately from its correctness.

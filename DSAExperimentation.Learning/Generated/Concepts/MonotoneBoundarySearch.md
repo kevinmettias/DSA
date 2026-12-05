@@ -319,3 +319,7 @@ random-access sequence witness and a comparer.
   - `RootByBinarySearch` [Composed] — judged 56, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `RootByNewtonIteration` [Interview] — judged 56, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+## Proposed applications
+
+- none
+

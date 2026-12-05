@@ -110,6 +110,17 @@ public sealed partial class CuratedRelationshipsTests
         Assert.Contains((From: typeof(BinaryTreeFold), To: typeof(TreeFold)), refinements);
     }
 
+    [Fact]
+    public void EveryProposedRelationship_IsAQuestionEndedReductionToAConcept() =>
+        AssertNoFindings(
+            CuratedRelationships.All
+                .Where(relationship => relationship.Evidence == EvidenceClass.Proposed)
+                .Where(relationship => relationship.Kind != RelationshipKind.ReducesTo
+                    || relationship.From.Kind != RelationshipEndKind.Question
+                    || relationship.To.Kind != RelationshipEndKind.Concept)
+                .Select(relationship => $"{relationship.From.Identity} is Proposed but is not a question-ended reduction to a concept.")
+                .ToList());
+
     private static void AssertNoFindings(IReadOnlyCollection<string> findings)
     {
         var report = string.Join(Environment.NewLine, findings);

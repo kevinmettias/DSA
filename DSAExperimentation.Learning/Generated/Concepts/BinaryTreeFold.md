@@ -184,3 +184,7 @@ per node correct, and the shape of the report decides whether the answer is at t
   - constraints: The number of nodes in the tree is in the range [0, 10^5].; -1000 <= Node.val <= 1000
   - `MinDepthByRecursion` [Interview] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+## Proposed applications
+
+- none
+

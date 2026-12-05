@@ -166,3 +166,7 @@ machinery that specializes the loop to the topology.
 
 - none
 
+## Proposed applications
+
+- none
+

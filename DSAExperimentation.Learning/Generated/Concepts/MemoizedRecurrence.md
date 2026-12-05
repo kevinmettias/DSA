@@ -165,3 +165,7 @@ only the run type that hands the memo to the recurrence and the dense cache's ar
 
 - none
 
+## Proposed applications
+
+- none
+

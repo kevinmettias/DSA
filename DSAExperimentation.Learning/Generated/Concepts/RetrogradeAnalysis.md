@@ -141,3 +141,7 @@ interviewer is asking for.
 
 - none
 
+## Proposed applications
+
+- none
+

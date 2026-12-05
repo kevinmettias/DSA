@@ -167,3 +167,7 @@ that specializes the loop to the topology and inlines the weight operations.
 
 - none
 
+## Proposed applications
+
+- none
+

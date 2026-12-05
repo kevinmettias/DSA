@@ -151,3 +151,7 @@ type-parameter machinery that lets the same body serve any topology and vertex k
 
 - none
 
+## Proposed applications
+
+- none
+

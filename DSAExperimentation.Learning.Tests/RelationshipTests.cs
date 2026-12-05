@@ -146,6 +146,20 @@ public sealed partial class RelationshipTests
     }
 
     [Fact]
+    public void ProposedReduction_AQuestionAndAConcept_IsProposedAndNamesTheQuestionAsFrom()
+    {
+        var (solution, _) = TestStrategies.Any();
+
+        var relationship = Relationship.ProposedReduction(solution, typeof(TreeFold), TreeFold.HeightMeasure, Source);
+
+        Assert.Equal(RelationshipEndKind.Question, relationship.From.Kind);
+        Assert.Equal(typeof(TreeFold), relationship.To.Type);
+        Assert.Equal(RelationshipKind.ReducesTo, relationship.Kind);
+        Assert.Equal(EvidenceClass.Proposed, relationship.Evidence);
+        Assert.Same(TreeFold.HeightMeasure, relationship.Variation);
+    }
+
+    [Fact]
     public void Implements_ALibraryTypeAndAConcept_StatesTheTypeAsFrom()
     {
         var relationship = Relationship.Implements(typeof(Reduce), typeof(TreeFold), Source);

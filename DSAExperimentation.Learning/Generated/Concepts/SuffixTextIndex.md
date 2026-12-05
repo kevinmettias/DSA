@@ -157,3 +157,7 @@ batch constructions and the interfaces each configuration states.
 
 - none
 
+## Proposed applications
+
+- none
+

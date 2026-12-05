@@ -121,3 +121,7 @@ two integer bounds and a rule.
 
 - none
 
+## Proposed applications
+
+- none
+

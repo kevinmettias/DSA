@@ -57,6 +57,21 @@ public sealed partial class ConceptPageBuilderTests
         Assert.Null(entry.ReachingStrategies);
     }
 
+    [Fact]
+    public void Build_CarriesTheCuratedProposalsForTheConcept()
+    {
+        var page = ConceptPageBuilder.Build(
+            typeof(PartitionMaintenance),
+            Path.Combine(TestRepository.FolderOf("DSAExperimentation.Learning"), "Concepts"),
+            [],
+            BaselineMeasurements.Read(GeneratedIndex.BaselinePathIn(TestRepository.Root())));
+
+        var proposed = Assert.Single(page.Proposed);
+
+        Assert.Equal("Number of Islands", proposed.Title);
+        Assert.Null(proposed.Variation);
+    }
+
     private static ConceptPage BuildMonotonePage() =>
         ConceptPageBuilder.Build(
             typeof(MonotoneBoundarySearch),

@@ -159,3 +159,7 @@ the struct parameters that compile each game, evaluation and ordering into its o
 
 - none
 
+## Proposed applications
+
+- none
+

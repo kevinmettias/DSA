@@ -149,3 +149,7 @@ any window's state.
 
 - none
 
+## Proposed applications
+
+- none
+
