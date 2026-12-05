@@ -11271,6 +11271,25 @@ Reconciliation:
     both."; the suite passes 253 of 253; the gate reports 0 findings; `DSA.slnx` builds with 0
     warnings and 0 errors.
 
+- **P2.134 Every index page reaches the front door — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the concept index linked the problem index, the concept graph and the specialization index,
+    but none of them linked back; a reader who arrived at one by a deep link had no route home
+    except knowing the path, so navigability was one-way.
+  - Change:
+    - The three index pages end with "The concept index: [the concept index](../README.md).", and a
+      test pins the line on each; ARCHITECTURE 21.4 states the index pages link the concept index in
+      turn.
+  - Territory: `DSAExperimentation.Learning/Pages/ProblemPages.cs`, `RelationshipMap.cs`,
+    `SpecializationIndex.cs`; `DSAExperimentation.Learning.Tests/GeneratedReachabilityTests.cs`;
+    `ARCHITECTURE.md`; the three regenerated index pages; this item.
+  - Done when: the learning suite passes with the new test, freshness holds on the three pages, and
+    the gate reports no finding on the changed files.
+  - Must not: add a home link to a blind list or a concept page's authored text, or change an index
+    entry.
+  - Proof: each index page ends with the home line; the suite passes 254 of 254; the gate reports 0
+    findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

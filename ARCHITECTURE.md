@@ -5159,7 +5159,8 @@ strategies and, for each, the concept and variation it applies, the problem inde
 the concepts and variations that problem takes and lists the questions it proposes a concept for,
 saying each is not implemented, and the two page kinds link to each other. The
 generated README lists every family's concepts in the order the family's definition studies them and
-links the problem index, the study views and the concept graph; the study paths link every concept to
+links the problem index, the study views and the concept graph, and each of those index pages links
+the concept index in turn; the study paths link every concept to
 its page and end in a link to the family's blind list and key; and every key entry links its family,
 its concept and the problem's study page. The concept graph restates the curated relationships whose
 two ends are concepts, grouped by kind, so the edges the pages state one at a time can be read whole.

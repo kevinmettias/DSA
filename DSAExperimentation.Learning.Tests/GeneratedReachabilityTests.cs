@@ -47,6 +47,19 @@ public sealed partial class GeneratedReachabilityTests
             $"Unreachable from {entrance}: {string.Join(", ", unreachable)}.");
     }
 
+    // The index pages a reader can land on directly - the problem index, the concept graph and the
+    // specialization index - each link the front door, so a deep entry has a way home.
+    [Fact]
+    public void EveryIndexPage_ReachesTheFrontDoor()
+    {
+        foreach (var indexPage in new[] { ProblemPages.ReadmePath, RelationshipMap.RelativePath, SpecializationIndex.RelativePath })
+        {
+            var page = Pages.Value.Single(candidate => candidate.RelativePath == indexPage);
+
+            Assert.Contains("The concept index: [the concept index](../README.md).", page.Content, StringComparison.Ordinal);
+        }
+    }
+
     // The repository-relative path a link from the page names, or the empty string for a link that
     // leaves the generated pages (an external address, an anchor, or an authored file beside them).
     private static string Resolve(string pagePath, string href)

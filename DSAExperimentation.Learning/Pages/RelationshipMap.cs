@@ -66,6 +66,9 @@ internal static class RelationshipMap
             }
         }
 
+        text.Append(LearningConstants.LineFeed).Append("The concept index: [the concept index](../README.md).")
+            .Append(LearningConstants.LineFeed);
+
         return text.ToString();
     }
 

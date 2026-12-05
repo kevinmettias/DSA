@@ -42,6 +42,9 @@ internal static class SpecializationIndex
             AppendRecord(text, record);
         }
 
+        text.Append(LearningConstants.LineFeed).Append("The concept index: [the concept index](../README.md).")
+            .Append(LearningConstants.LineFeed);
+
         return text.ToString();
     }
 

@@ -38,3 +38,5 @@ with no edge is absent.
 ## Equivalences
 
 - [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) is equivalent to [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs`
+
+The concept index: [the concept index](../README.md).
