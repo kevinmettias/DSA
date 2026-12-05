@@ -40,7 +40,7 @@ public static class ConnectedComponents
         where TOrderStrategy : struct, IReduceOrderStrategy<TNode>
         => CountCore<
             TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
-            TOrderStrategy>(default, nodes);
+            TOrderStrategy, HashVertexSet<TNode>>(default, nodes, new HashVertexSet<TNode>());
 
     // In the topology's own child order.
     /// <summary>Counts the components holding the nodes, in the topology's own child order.</summary>
@@ -69,8 +69,8 @@ public static class ConnectedComponents
         where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TVertex>
         where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
-        => CountCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TOrderStrategy>(
-            successors, Enumerate<TVertex, TVertices>(vertices));
+        => CountCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TOrderStrategy, HashVertexSet<TVertex>>(
+            successors, Enumerate<TVertex, TVertices>(vertices), new HashVertexSet<TVertex>());
 
     // In the topology's own child order.
     /// <summary>Counts the components of a graph's universe, in the topology's own child order.</summary>
@@ -124,16 +124,40 @@ public static class ConnectedComponents
         => ReduceEachCore<TVertex, TSuccessors, TChildren, TOrderStrategy, TAlgebra, TState>(
             successors, Enumerate<TVertex, TVertices>(vertices), seed);
 
-    private static int CountCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TOrderStrategy>(
-        TSuccessors successors, IEnumerable<TVertex> nodes)
+    // Over a dense universe the visited set shared by every walk is a PackedDenseVertexSet, one bit per
+    // vertex, so counting the components of a large graph touches an eighth of the memory a bool per vertex
+    // would and hashes nothing. A separate name: the IVertices universe overload already takes the same
+    // arguments and keeps its weaker requirement.
+    /// <summary>
+    /// Counts the components of a graph's dense universe, sharing one bit-packed visited set across the walks,
+    /// in <c>TOrder</c>'s child order.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency.</param>
+    /// <param name="vertices">Every vertex, as a universe whose index is each vertex's identity.</param>
+    /// <returns>How many components the universe falls into.</returns>
+    public static int CountDense<TSuccessors, TVertices, TVertex, TChildren, TOrderStrategy>(
+        TSuccessors successors, TVertices vertices)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        => CountCore<TVertex, TSuccessors, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, TOrderStrategy,
+            PackedDenseVertexSet<TVertex, TVertices>>(
+            successors, Enumerate<TVertex, TVertices>(vertices), new PackedDenseVertexSet<TVertex, TVertices>(vertices));
+
+    // The visited set shared by every walk is a vertex property map (TVisited): hashed for the general
+    // overloads, bit-packed for CountDense.
+    private static int CountCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TOrderStrategy, TVisited>(
+        TSuccessors successors, IEnumerable<TVertex> nodes, TVisited visited)
         where TVertex : notnull
         where TSuccessors : struct, ISuccessors<TVertex, TChildren>
         where TChildren : struct, IChildren<TVertex>
         where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TVertex>
         where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        where TVisited : struct, IVertexSet<TVertex>
     {
-        var visited = new HashVertexSet<TVertex>();
         var count = 0;
 
         foreach (var node in nodes)
@@ -145,7 +169,7 @@ public static class ConnectedComponents
 
             Reduce.Graph<
                 TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren,
-                TOrderStrategy, NoOpReduceAlgebra<TVertex>, Unit, HashVertexSet<TVertex>>(successors, node, default, visited);
+                TOrderStrategy, NoOpReduceAlgebra<TVertex>, Unit, TVisited>(successors, node, default, visited);
 
             count++;
         }
