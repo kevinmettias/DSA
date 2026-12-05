@@ -7567,6 +7567,35 @@ the deferred list rather than another run.
     both edges; a rank past the count throws; `DSAExperimentation` built with 0 warnings,
     `DSAExperimentation.Tests` passed 5,252 of 5,252 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its landing counts marked
+    as the landing's. `191e2d2b0` is an ancestor of HEAD and touched six files - the two new types,
+    their test, `ARCHITECTURE.md`, the generated index and this ledger - none a LeetCode, benchmark
+    or solution file; `git diff 191e2d2b0 HEAD` over `DataStructures/LinkedList/` and the linked-list
+    tests is empty, so the round's later passes left the relation as the landing wrote it.
+    `RandomPointerChildren<TValue>` still reports its next node then its reference, compacted over
+    absence (`RandomPointerChildren.cs:22-35`: `Count` is the sum of the two present edges and
+    `Get`'s rank 0 is the forward link when it exists and the reference otherwise, rank 1 the
+    reference), and `RandomPointerSuccessors<TValue>` still implements only
+    `ISuccessors<RandomLinkedListNode<TValue>, RandomPointerChildren<TValue>>` - the graph tier,
+    never a DAG or tree tier - over `new(vertex.Next, vertex.Random)`
+    (`RandomPointerSuccessors.cs:15-21`); the node shape is untouched, so `LinkedSuccessors` and
+    `DoublyLinkedPredecessors` stay the two earlier relations and only the third was added.
+    `ARCHITECTURE.md:952`'s `LinkedList/` row still names the random-pointer list's path plus
+    reference edges "at the graph tier (§13.11)", and §13.11's forward-link paragraph still states
+    the third relation and that it claims no stronger tier because a reference may share a node or
+    close a cycle (`:1769-1771`). The regenerated index still carries both declared rows
+    (`relationships.tsv:2932-2933`), and the five `RandomPointerSuccessorsTests` hold as recorded:
+    forward then reference, a lone reference at rank 0, an empty view with rank 0 throwing, a
+    reference naming the next node reported twice, and a rank past the count throwing. Proof rerun:
+    the five focused tests pass, the full suite 5,432 of 5,432 and `DSAExperimentation.Learning.Tests`
+    224 of 224 with a 0-warning build, so the record's 5,252 of 5,252 and 205 of 205 are the
+    landing's counts. Returning the forward link at rank 1 in place of the reference failed exactly
+    `Successors_ExposesTheForwardLinkThenTheReference` and nothing else (1 failed, 4 passed), and an
+    earlier attempt to prefer the reference at rank 0 was refused at compile time as an unreachable
+    arm (CS8510), so the forward-then-reference order is what the arms enforce; a reverse edit
+    restored the file and `git status` and `git diff` are empty. The landing added no benchmark class
+    and touched no timed body, so the status's "no timed code changes" holds and no measurement
+    entry is owed.
 
 - **P2.30 Extract the neutral growable-buffer storage contract — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -18237,6 +18266,28 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   5,432-of-5,432 and learning 224-of-224 runs, the `Next` mutation and its byte-identical restore,
   and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w5)
+- 2026-12-05 — P2.29's record holds when re-read against HEAD, with its landing counts marked as
+  the landing's. `191e2d2b0` is an ancestor of HEAD and six files, none a LeetCode, benchmark or
+  solution file; the diff since it over both linked-list directories is empty, the node shape and
+  the two earlier relations are unchanged, `RandomPointerSuccessors` still declares only the graph
+  tier over forward-then-reference with absence compaction, §13's row and §13.11's paragraph still
+  state it, and the regenerated index still carries both declared rows. The five focused tests pass
+  and the full suite 5,432 of 5,432 with a Learning run of 224 of 224 after the proof, so only the
+  landing's 5,252 and 205 are annotated; the rank-1 mutation failed exactly
+  `Successors_ExposesTheForwardLinkThenTheReference`, and an earlier rank-0 mutation was refused at
+  compile time as unreachable (CS8510), after which a byte-identical restore left `git status` and
+  `git diff` empty. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` and `records-p1.5-w2-audit` by claim directories with no owner file,
+  `records-p2.1-audit` by w1, `records-p2.25-audit` by w3 and `records-p2.28-audit` by w5) or
+  deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2
+  and P3.4, and phase 4's items), and P2.29 is the next phase-2 library item no records claim had
+  covered. It claims `records-p2.29-audit`. Checked: the ancestry, the landing's `git show --stat`,
+  the empty diff since it over both linked-list directories, the two types and their tests at HEAD,
+  ARCHITECTURE §13's row and §13.11's paragraph, the index rows at HEAD, the Release builds
+  (0 warnings), the focused 5-of-5, full 5,432-of-5,432 and Learning 224-of-224 runs, the mutation
+  and its byte-identical restore, and `git diff` showing only this ledger. The commit is docs-only -
+  the ledger is its only file - so no changed-file lint scope applies; the builds and runs above are
+  the audit's proof. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
