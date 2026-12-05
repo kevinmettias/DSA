@@ -11335,6 +11335,29 @@ Reconciliation:
     test project passes 5,567 of 5,567 and the learning suite 255 of 255; the gate reports 0
     findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.137 The range actions are held to their laws — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's contract-testing passage asks for law-based tests over the range action as
+    well as the algebra, and both shipped operations - range-add/range-sum and
+    range-assign/range-max - were covered only by worked examples, so a ComposeUpdate that disagreed
+    with applying the two updates in turn, or an ApplyUpdate that disagreed with combining the
+    per-element results, could pass the examples.
+  - Change:
+    - A new `RangeActionLawTests` holds both witnesses to the laws the contract states over fixed
+      samples: a no-update leaves an aggregate unchanged, a new update composed onto NoUpdate is
+      itself, a real arriving update composed onto any pending one applies exactly as the two applied
+      in turn, and applying one update to a range's aggregate equals combining the update applied to
+      each element, for ranges of one to three elements. The helpers are generic over the contract.
+  - Territory: `DSAExperimentation.Tests/DataStructures/SegmentTree/RangeActionLawTests.cs`; this
+    item.
+  - Done when: the main test project passes with the new tests, the learning suite is unchanged, and
+    the gate reports no finding on the new file.
+  - Must not: read NoUpdate as an arriving update in the composition law - an assigning operation
+    keeps only its outer update, so the law's arrival is a real one - or test an empty range, where
+    assignment's identity is not the composed no-update.
+  - Proof: the two facts pass; the main test project passes 5,569 of 5,569 and the learning suite 255
+    of 255; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
