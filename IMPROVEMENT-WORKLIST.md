@@ -1467,6 +1467,20 @@ for this line.**
     namespace), each with its measured reason.
     The full Benchmarks.Tests (12,717) and Learning.Tests (77) suites pass on the pass's own tree;
     the landing gate runs every project in full.
+    **Superseded 2026-12-04 (records pass):** the counts above are the landing's. The file is derived
+    text, and every later pass whose code the generator reads regenerated it with the `index`
+    command — P2.1's `Engines` move, the P2.2 to P2.7 contract and arm passes, the P3.1, P3.2 and
+    P3.3 experiments, and P2.9 last (its three iterator rows). At HEAD it holds 13,318 rows under the
+    five header lines: uses/derived 7,967, implements/verified 2,241, implements/declared 383,
+    benchmarked-against/declared 2,323, benchmarked-against/measured 8 and requires/declared 396,
+    which sum to the 13,318; and its 2,249 distinct `uses`-carrying strategies are the landing's
+    2,237 plus P2.7-W1's twelve arm strategies. The tests the done-when names still exist at HEAD —
+    `GeneratedIndex_MatchesTheCode`, `EveryEnrolledStrategy_AppearsWithWhatItReaches`,
+    `EveryRow_NamesItsEndsByIdentityThatResolves` and both spot checks, which hold
+    (`MinEatingSpeedByPredicateSearch` uses `MonotonePredicateSearch`, `MaxDepthByTreeMetrics` uses
+    `TreeFold`) — and the learning suite has grown from the landing's 77 tests to 205 (P2.9's
+    record), while the freshness comparison is what made each regenerating pass refresh the file
+    rather than edit it by hand. No commit after P2.9 changes a file the generator reads.
 
 - **P1.3 Curated relationships and strategy roles, for the two slices — DONE (2026-12-03).**
   - Change:
@@ -12115,6 +12129,33 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   tests, the two frozen successors, D15's entry, `grep` for the two retired names (ledger only), and
   `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w4)
+- 2026-12-04 — P1.2's record is re-read against HEAD and its index counts are marked superseded,
+  because the file it records is derived text that every later code-changing pass regenerates. At
+  HEAD `DSAExperimentation.Learning/Generated/relationships.tsv` holds 13,318 rows under five header
+  lines — uses/derived 7,967, implements/verified 2,241, implements/declared 383,
+  benchmarked-against/declared 2,323, benchmarked-against/measured 8 and requires/declared 396, which
+  sum to the 13,318 — and 2,249 distinct strategies carry a `uses` row, the landing's 2,237 plus
+  P2.7-W1's twelve arm strategies, where the Outcome gives the landing's 12,643 rows and 2,237
+  strategies. The landing's figures stay and a dated "Superseded 2026-12-04" note states HEAD's,
+  names P2.9's last regeneration, and records that the four tests the done-when names still exist
+  and both spot checks still hold (`MinEatingSpeedByPredicateSearch` to `MonotonePredicateSearch`,
+  `MaxDepthByTreeMetrics` to `TreeFold`). What else holds: the `index` command and the
+  `RelativePath`/`RefreshCommand` constants are `GeneratedIndex.cs:16-18`, the five header lines
+  render from four constants with `HeaderEnds` carrying the embedded newline (`:28-39`, `:84-97`),
+  the freshness test compares a regeneration at `GeneratedIndexTests.cs:27-37`, the one-uses-row law
+  is tested at `:40`, the ends-resolve law at `:64`, and the two spot checks at `:57` and `:61`.
+  The file's 24 commits are P1.2's landing `e3ee06239` and every phase-2 and phase-3 code pass from
+  P2.1 (`6896090ad`) to P2.9 (`4a9760e72`), its last; the two later commits that touch a `.cs` file
+  are a catalog-sync comment's `using` removal and a test comment's correction, neither of which the
+  generator reads. No item status, done-when, must-not, code or pending-list entry changes. This is
+  the pass's unit because every implementable item is claimed (`measure-phase-3` by w3,
+  `records-p2.6-parent-audit` by w5 and `records-p3.1-parent-audit` by w2) or waits (P2.7-W2a to W2d
+  on the phase-2 measurement's sub-passes, P2.8b on the owner queue, P3.3-W2 and phase 3's audit on
+  P3.4, and phase 4 on phase 3's audit). It claims `records-p1.2-audit`. Checked: the file's line,
+  header and per-kind counts at HEAD, the 2,249 distinct `uses`-carrying strategies, both spot-check
+  rows, the generator and test lines above, `git log` over the file's 24 commits, the two post-P2.9
+  `.cs` commits, and `git diff` showing only this ledger. Docs-only, so the ledger is the only
+  changed file and no build, test or lint scope applies beyond the lander's gate. (w4)
 
 - 2026-12-04 — P2.4's record is re-read against HEAD, and its why's four present-tense claims about
   the pre-item state are marked with the contract W1 landed. What holds: the three landings are
