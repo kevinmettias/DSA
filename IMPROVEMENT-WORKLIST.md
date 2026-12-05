@@ -11404,6 +11404,44 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   mutation, the relationships.tsv rows, the 1,105 solution-file count, and `git diff` showing only
   this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
   applies beyond the lander's gate. (w1)
+- 2026-12-04 — P2.7-W1f's record holds when re-read against HEAD, and nothing in it is corrected. The
+  drops were last re-read and three of them corrected by the `records-p2.7-w1f-drops` pass at HEAD
+  `fca52f74` (`:9132`), and `git log 50310264..HEAD` over the eight folders is empty, so no cited
+  line has moved since the drop pass and every citation still names its declaration:
+  `AvailableCapturesForRookSolution.cs:13` disclaims `Grid`/`GridNode`/`GridChildren` and the ray
+  walks `ChessPiece.RookRide.Steps` (`:72`) while the square is empty (`:77`);
+  `ElevatorRequestsISolution.cs:46` and `:51` build `WeightedGridNode` only for
+  `ManhattanHeuristic.Estimate` (`:52`); `FindWinnerOnATicTacToeGameSolution.cs:12` disclaims the
+  grid primitives and its three strategies sit at `:27`, `:124` and `:172`; `AlternatingGridNode`'s
+  four fields are at `AlternatingGridNode.cs:13`, the baseline's three-field tuple at
+  `MinimumCostPathWithAlternatingDirectionsIIISolution.cs:32-34`, the move table read at `:82` and
+  costed at `:92-94`, and the node arm's edge cost at `AlternatingGridTopology.cs:58-59`;
+  `JumpGridNode.cs:8` carries `JumpGrid` whose `JumpDistance` is `JumpGrid.cs:21`, with
+  `JumpGridChildren.cs:12-29` bounding successors and
+  `MinimumNumberOfVisitedCellsInAGridSolution.cs:93-94` the brute-force filter; `PositionNode.cs:16`
+  carries `ReversalBoard` (`ReversalBoard.cs:13`), whose mirrors are enumerated at
+  `ReversalChildren.cs:57-73` beside the brute-force predicate at
+  `MinimumReverseOperationsSolution.cs:80-94`; `MinimumTimeVisitingAllPointsSolution.cs:38-39` build
+  `WeightedGridNode` only for `ChebyshevHeuristic.Estimate` (`:41`); and `EdgeWeightNode.cs:9`
+  carries the probe's `MaxWeight`, both feasibility answers at
+  `MinimizeTheMaximumEdgeWeightOfGraphSolution.cs:33` and `:71`. The capability claim also holds:
+  `GridCell` (`GridCell.cs:13`) carries only `Row`/`Col` and `GridSuccessors` yields `CellChildren`
+  over a `Grid` (`GridSuccessors.cs:11-20`), so neither the alternating-directions parity nor its
+  penalty board can ride in the value capability. The catalog holds its 1,105 `[LeetCodeQuestion]`
+  solution classes, "Measurement pending (phase 2)" names none of the eight folders, and the
+  heading's run-order claim is consistent with the history: the pass's base `50310264` precedes
+  W1h's landing `49ecf346`, and `52453c17` precedes the W1i, W1b, W1d and W1e landings. No status,
+  done-when, must-not, code, test, benchmark or pending-list entry changes. This is the pass's unit
+  because every implementable item is claimed (the phase-2 measurement and records passes on
+  P2.7-W1c, P3.3-W1b and the measurement's M1a-9 lock) or waits (P2.7-W2a to W2d on the phase-2
+  measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3 on the
+  phase-2 audit and phase 4 on phase 3's). It claims `records-p2.7-w1f-audit`. Checked: the eight
+  solution files and their nine helper files at HEAD, the empty `git log 50310264..HEAD` over the
+  eight folders, the `records-p2.7-w1f-drops` entry, `GridCell` and `GridSuccessors`, the 1,105
+  attribute-bearing solution files, the ancestry of `52453c17` against the four landings it
+  precedes and of `50310264` against `49ecf346`, and `git diff` showing only this ledger. Docs-only, so the
+  ledger is the only changed file and no build, test or lint scope applies beyond the lander's gate.
+  (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
