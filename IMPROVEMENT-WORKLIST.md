@@ -2563,14 +2563,15 @@ the arm passes and before P2.7-W2c's Hamming selection and the audit, and the cl
 state it made process-independent are measured after it, so a row taken before it does not judge the
 fixed workload.
 
-- **P2.1 Take `Engines` out of the graph tree path — DONE (2026-12-03).**
-  - Why: `DataStructures/Graph/Engines/Dags/Trees/` holds the tree structures and their topology
-    witnesses, not engines. §17.2 puts operations in `Algorithms/` — the traversal, reduce and fold
-    engines are `Algorithms/Walking`, `Traversal`, `Reducing` and `Folding` — and §13.7 says a
-    structure sits beside the contract it witnesses. The word names a tier the folder is not in and
-    reads as if the engines lived under `Graph/`, which is the one thing §13.1 and §13.2 keep apart.
-    The review of 2026-12-02 accepted the rename (recorded in the Graphs row). It is mechanical and
-    changes no behavior, so it runs first and every later phase-2 file lands at its final path.
+- **P2.1 Take `Engines` out of the graph tree path — DONE (2026-12-03, landed as `6896090ad`).**
+  - Why: At this item's specification, `DataStructures/Graph/Engines/Dags/Trees/` held the tree
+    structures and their topology witnesses, not engines. §17.2 puts operations in `Algorithms/` —
+    the traversal, reduce and fold engines are `Algorithms/Walking`, `Traversal`, `Reducing` and
+    `Folding` — and §13.7 says a structure sits beside the contract it witnesses. The word named a
+    tier the folder was not in and read as if the engines lived under `Graph/`, which is the one
+    thing §13.1 and §13.2 keep apart. The review of 2026-12-02 accepted the rename (recorded in the
+    Graphs row). It was mechanical and changed no behavior, so it ran first and every later
+    phase-2 file landed at its final path.
   - Change:
     - Move `DSAExperimentation/DataStructures/Graph/Engines/Dags/` to
       `DSAExperimentation/DataStructures/Graph/Dags/`: `IDagTopology.cs` at `Graph/Dags/`, the trees
@@ -2593,14 +2594,17 @@ fixed workload.
       is now. `.claude/workflows/leetcode-coverage.js` names the old path in one prompt; it is the
       owner's tooling and is left untouched.
   - Territory: the 115 files under the two old paths (64 library, 51 test), by path and namespace;
-    every `using` naming the two old namespaces across all projects (477 C# files name it today);
+    every `using` naming the two old namespaces across all projects (477 C# files named it when this
+    item was specified, 478 at its landing);
     `DSAExperimentation.Benchmarks.Generators/LeetCodeShape.cs` and `NotationTypes.cs`; the
-    regenerated benchmark classes; `suppressions.json`; `ARCHITECTURE.md`; this item. Nothing under
-    `Algorithms/` and nothing under `.claude/` is touched.
+    regenerated benchmark classes; `suppressions.json`; `ARCHITECTURE.md`; this item. No file under
+    `Algorithms/` moved — 22 of them (14 library, 8 test) changed only a `using` line — and nothing
+    under `.claude/` is touched.
   - Done when:
     - no file lies under either old path, and no C# file names either old namespace: outside this
       item's own quotation, the path `Graph/Engines/Dags` survives only in `ARCHITECTURE-HISTORY.md`
-      and the workflow prompt left as it is;
+      and the workflow prompt left as it is, and in later ledger records that quote it as the diff
+      fact they record;
     - the moved file count is the 115 the two old paths held, and every `suppressions.json` entry
       under the new path names a file that exists;
     - a clean build regenerates the benchmark classes with a diff that is exactly the moved
@@ -12259,6 +12263,41 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   findings, the 8 `HeapArraySlotsTests` at HEAD (8 of 8 pass), and `git diff` showing only this
   ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
   applies beyond the lander's gate. (w5)
+- 2026-12-04 — P2.1's parent record holds when re-read against HEAD, with four corrections: the
+  landing hash, the Why's pre-item tense, the specification-time file count, and what the move
+  touched under `Algorithms/`. What holds: the heading's DONE and the landing `6896090ad`
+  (2026-12-03 23:27), after the specification `4a89de86f` (13:21 the same day) and before P2.2-W1
+  `a402eebf`; `git show --name-status` reads 115 renames (64 library, 51 test) and 365 modified C#
+  files among 488 changed; no file lies under `DataStructures/Graph/Engines/` and no `.cs` file
+  names either old namespace; `IDagTopology` is at `Graph/Dags/`, the trees at `Graph/Dags/Trees/`,
+  the test mirror at `DSAExperimentation.Tests/DataStructures/Graph/Dags/` (75 files);
+  `suppressions.json` moved exactly 29 entries over 18 library files plus the one test fixture (19
+  files at the landing; 31 entries over 21 files at HEAD after P2.6's two added witnesses), and
+  all 21 files resolve; §3.2's two contract links (`ARCHITECTURE.md:108`, `:112`), §13.3's three
+  Dags rows (`:901-904`) and §13.7's paths (`:1099`, `:1108`, `:1244`, `:1449`, `:5379`) name the
+  new path; `LeetCodeShape.cs:32` and `NotationTypes.cs:27,44` hold the new full names;
+  `git show --name-only` has no `.claude/` file and no `ARCHITECTURE-HISTORY.md` change, and
+  `.claude/workflows/leetcode-coverage.js:133` still names the old path as the record says; the
+  Solutions tree holds 1,105 `[LeetCodeQuestion]` classes. The four corrections: the heading gains
+  "landed as `6896090ad`"; the Why's "holds ... not engines" and "names ... reads" become "at this
+  item's specification ... held ... named ... read"; the Territory's "477 C# files name it today"
+  becomes 477 at specification and 478 at the landing (verified: `git grep -l 'Graph\.Engines\.Dags'
+  4a89de86f -- '*.cs'` is 477, at `6896090ad^` is 478); and "Nothing under `Algorithms/` ... is
+  touched" becomes "No file under `Algorithms/` moved — 22 of them (14 library, 8 test) changed
+  only a `using` line", the diff showing 1-2 lines each, with `.claude/` untouched. The done-when's
+  "survives only in" gains "and in later ledger records that quote it as the diff fact they
+  record", since P2.7-M's M1a records at `:4490` and `:4586` quote the namespace change. No status,
+  order, candidate, code, test, benchmark or pending-list entry changes. This is the pass's unit
+  because every implementable item is claimed (`measure-phase-3` by w3 and
+  `records-p2.8-parent-audit` by w1) or waits (P2.7-W2a to W2d on the phase-2 measurement's
+  remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4 and P3.4 on the phase-2
+  measurement's lock, and phase 4 on the phase-3 audit). It claims `records-p2.1-parent-audit`.
+  Checked: the two commits' dates, stats and ancestry, the rename and modified counts, the old
+  namespace's absence by `git grep`, the new paths' files, the suppressions entries at the landing
+  and at HEAD, ARCHITECTURE's links and rows, the generator strings, the untouched history and
+  workflow files, the 1,105 solution classes, and `git diff` showing only this ledger. Docs-only,
+  so the ledger is the only changed file and no build, test or lint scope applies beyond the
+  lander's gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
