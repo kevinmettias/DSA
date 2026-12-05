@@ -3286,6 +3286,28 @@ fixed workload.
       the harness.
   - Proof: make `CellChildren`'s `OpenStepsOf` skip the passability test and the agreement test
     must fail; restore it byte for byte and the test returns to green.
+    **Re-read 2026-12-05 (records pass):** both passes hold at HEAD. `a402eebf` (W1) and
+    `3a0ba653` (W2) are ancestors, and the later commits in their territory are additive: P2.3
+    (`bc403b79f`) appended the universe overloads to `Reduce.cs` and added `DenseVisitGuard.cs`,
+    and P3.2 (`dbe8bc6af`) made `Reduce` partial and added `Reduce.Binary.cs` beside it. No W1 body
+    changed. At HEAD `ISuccessors` has its one `Successors` member over `TVertex : notnull`, and
+    `IDagSuccessors`/`ITreeSuccessors` refine it without members; the three stateless adapters
+    forward to the static witnesses; `GridCell` is a `readonly record struct`, `CellChildren` reads
+    the open-step mask once from `grid.IsPassable`, and `GridSuccessors` holds the board beside the
+    reference-node `GridTopology`. `ARCHITECTURE.md` §3.2 states the chain and the witness
+    (124-153), and §13.3's grid row names `GridCell` (944). The landing's message records the JIT
+    half of W1's proof (the static tree-fold at 498 bytes and the adapter path at 530, with the
+    adapter's 60-byte method a tail jump), which this pass does not rerun. The record states no
+    passing count to re-mark; at HEAD `DSAExperimentation.Tests` passes 5,432 of 5,432. Both proofs
+    reran. W2's: removing the passability test from `OpenStepsOf` failed 7 of the 9 grid facts,
+    including both `GridSuccessorsTests` agreement tests and `Count_ImpassableNeighboursAreExcluded`,
+    and the byte-identical restore (`git status` and `git diff` empty) passes the 17 focused facts.
+    W1's: removing `ITreeSuccessors` from `StaticTreeSuccessors` failed the library build with six
+    CS0315 errors at the tree-only entry points (`LowestCommonAncestor.cs:46`,
+    `RecursiveFoldEvaluation.cs:30`, `IterativeFoldEvaluation.cs:32`, `Reduce.cs:79`,
+    `TopDownTraversal.cs:43`, `LevelGroupedBreadthFirstTraversal.cs:36`), so the compile-time tier
+    gate holds; the restore left `git status` and `git diff` empty. No status, done-when, must-not,
+    code or test changes.
 
 - **P2.3 The vertex universe and dense identity — DONE (2026-12-04, landed as `bc403b79f`; runs
   after P2.2-W2).**
@@ -11134,6 +11156,29 @@ recommendation. The loop works on other items meanwhile.
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
+
+- 2026-12-05 — P2.2's record (both passes, W1 and W2) holds when re-read against HEAD. `a402eebf`
+  and `3a0ba653` are ancestors; the only later commits in the territory are additive (P2.3's
+  universe overloads on `Reduce.cs` plus `DenseVisitGuard.cs`, P3.2's `partial` split plus
+  `Reduce.Binary.cs`), so no engine body changed; the contracts, the three adapters and the grid
+  witness are as the Change states, and §3.2 and §13.3 state them. The record states no passing
+  count; HEAD's `DSAExperimentation.Tests` passes 5,432 of 5,432. Both proofs reran: removing
+  `ITreeSuccessors` from `StaticTreeSuccessors` fails the library build with six CS0315 errors at
+  the tree-only entry points, and removing the passability test from `CellChildren.OpenStepsOf`
+  fails 7 of 9 grid facts; each restore left `git status` and `git diff` empty and the 17 focused
+  facts green. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` and `records-p1.5-w2-audit` by claim directories with no owner file, and
+  `records-p2.25-audit`, `records-p2.28-audit`, `records-p2.29-audit` and `records-p2.30-audit` by
+  w3, w5, w4 and w2) or waits (P2.7-W2b to W2d on the measurement the 2026-12-04 directive defers,
+  P2.8b on the owner queue, and P3.3-W2, P3.4 and phase 4 on that directive), and P2.2 is a
+  phase-2 item no records claim had covered. It claims `records-p2.2-audit`. Checked:
+  `git merge-base --is-ancestor` for both landings, the landings' stats and messages, the commit
+  history over the contract, engine and grid folders since the landing, the three contracts, the
+  three adapters, the three grid-witness files and the four test classes at HEAD, ARCHITECTURE
+  §3.2 and §13.3, the generated relationships index, the Release build (0 warnings), the 5,432-test
+  suite, and both mutations before, under and after their byte-identical restores. Docs-only, so
+  the ledger is the only changed file and no build or lint scope applies beyond the lander's gate.
+  (w1)
 
 - 2026-12-05 — P2.1's record holds when re-read against HEAD, with the Change's ARCHITECTURE
   sentence corrected to name §13.7 and §13.8 (the one-trie path is §13.8's) and its suppression
