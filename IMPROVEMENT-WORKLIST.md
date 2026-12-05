@@ -6501,17 +6501,21 @@ recommendation. The loop works on other items meanwhile.
   importer's `OutOfBounds` drop and `DatasetDropReason.OutOfBounds` are gone, and P2.8a's rows are
   imported in one pass.
 - **P2.8b's `NotOfDeclaredType` cases cannot be carried by a typed promise — drop them, or widen
-  the promise mechanism?** What: 309 dataset cases across 78 questions whose input is not of the
+  the promise mechanism?** What: 310 dataset cases across 78 questions whose input is not of the
   parameter's declared type — integers past Int32 (add-digits' 38 cases among them), fractional
-  values in integer arrays and trees, a negative entry in a `string[]`. `NotationReader.Read`
+  values in integer arrays and trees, a negative entry in a `string[]`. The 309 P2.8 was specified
+  with became 310 when P2.8c's `NoAnswer` re-import moved Two Sum's array of values past int into
+  this reason (P2.8's `NoAnswer` record states the 309 → 310 change); Two Sum already carried a
+  `NotOfDeclaredType` row, so the question count is unchanged. `NotationReader.Read`
   throws on every one, and a promise's `IsKeptBy` takes the strategy's parameter types, so a value
   with no such typed representation reaches neither a strategy nor a promise; one of the 78,
   `minimum-distance-between-bst-nodes`, also has no solution file to carry an attribute. Why:
-  P2.8's Why names NotOfDeclaredType among the reasons to keep, but its own keep-only clause keeps
-  a drop where the case cannot be expressed at all, and with the prescribed mechanism this is that
-  case. Options: (a) keep dropping NotOfDeclaredType and let the reason's comment state that the
-  case has no value in the question's declared types (recommended — such a case can test no
-  strategy, and a promise it can never reach would only restate that); (b) add a notation-level
+  P2.8's Why names NotOfDeclaredType among the reasons that drop a case breaking a constraint the
+  statement states, while its Change keeps a drop only where the case cannot be expressed at all —
+  with the prescribed mechanism this is that case. Options: (a) keep dropping NotOfDeclaredType
+  and let the reason's comment state that the case has no value in the question's declared types
+  (recommended — such a case can test no strategy, and a promise it can never reach would only
+  restate that); (b) add a notation-level
   promise whose predicate takes the raw input strings and is evaluated before the harness reads
   them — outside P2.8's territory, it makes the cases visible but still unrun, and
   `minimum-distance-between-bst-nodes` stays dropped for want of a solution; (c) widen the
@@ -10429,6 +10433,26 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   exactly D16-D20 and D22-D29 with D21 and D30 to D34 absent, and `git diff` showing only this
   ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
   applies beyond the lander's gate. (w2)
+
+- 2026-12-04 — P2.8b's owner-queue entry states its reason's current count and the clause that
+  keeps it. The entry said 309 `NotOfDeclaredType` cases, the number P2.8 was specified with,
+  while P2.8's own `NoAnswer` record says removing that reason's drop moved one Two Sum row into
+  `NotOfDeclaredType` (309 → 310 across the same 78 questions — Two Sum already carried such a
+  row), so the live question contradicted the item body it asks the owner to settle. The entry
+  also said P2.8's *Why* names the reason among those to keep, where the Why names it among the
+  reasons that drop constraint-breaking cases and the keep-only clause is in Change. Why: the
+  owner answers this question from the entry, so the count it weighs and the clause it answers
+  have to be the ledger's current ones. Nothing else changes: no item status, record, verdict,
+  pending entry or option moves. This is the pass's unit because every implementable item is
+  claimed (`measure-phase-2` by w5, `measure-phase-3` by w4 and `records-m1a-7-m1a-8-audit` by w3)
+  or waits (P2.7-W2a to W2d on the measurement's remaining sub-passes — M1a-9, M1b, M2a-6 to
+  M2a-9 and M2b — P2.8b on the owner queue, and P3.3-W2 and phase 4 on P3.4 and the phase-2
+  audit). It claims `records-p28b-count`. Checked: P2.8's `NoAnswer` record (78,752 → 78,782 kept
+  cases, `NotOfDeclaredType` 309 → 310, and the thirty-first row it names), the entry's
+  78-question parenthetical against the item's per-case list (`two-sum`, case 32, is one of the
+  78), P2.8's Why and Change clauses, and `git diff` showing only this ledger. Docs-only, so the
+  ledger is the only changed file and no build, test or lint scope applies beyond the lander's
+  gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
