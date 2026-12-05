@@ -2917,6 +2917,29 @@ Phase 1 closes; phase 2 opens (§21.6), its items already specified.
 
 ### L12 phase 2: work items (written 2026-12-03; authorized once phase 1's audit is recorded)
 
+> **Owner directive, 2026-12-04: the architectural stabilization round.** Stop spending passes
+> on benchmarks and measurement, and stop correcting the LeetCode tiers. The architecture is not
+> yet stabilized, so a measurement of it measures a moving target; the LeetCode crates
+> (catalog, solutions, harness, sync) are repaired after the architecture this round settles is
+> in place. This round's acceptance is the library and the projects that test the DSA itself:
+> `DSAExperimentation` builds clean and `DSAExperimentation.Tests` passes, with the
+> architecture items' done-whens met on the library side.
+>
+> - **No BenchmarkDotNet run of any kind this round.** `P2.7-M` and `P2.7-W2b` to `P2.7-W2d`
+>   are deferred, not done: their items stay specified and are left unclaimed. Phase 3's
+>   binary-tree experiments are deferred the same way. A pass whose unit would need a
+>   measurement takes the next architectural unit instead, or writes one.
+> - **The LeetCode tiers are deferred for correctness work.** P2.8's remaining parts wait;
+>   its completed parts (`P2.8a`, `P2.8d`, `P2.8e`) stand as landed. Phases 4 and 6 are
+>   deferred. A LeetCode tier is touched only where a library change cannot land without it,
+>   and then by the smallest change.
+> - **What a pass takes instead:** the phase-2 audit and its reconciliation, the library's own
+>   tests (`DSAExperimentation.Tests`, and the library build) as the acceptance gate, and, when
+>   the audit names a gap, the architectural item that closes it, written in phase 0's format.
+>   The concept index's library-focused work (§21.4, §21.7) stays eligible.
+> - Items in flight when this directive was written finish or stop without penalty; no new
+>   measurement or dataset pass starts.
+
 Twenty-seven passes, in this order, redesign the graph contracts additively (§21.6 phase 2
 and the Graphs row of "L12 recorded objectives"): value vertices and context-bearing topologies,
 separate capabilities, explicit invariant assurance, the array-and-index witnesses and consumers
@@ -6458,6 +6481,9 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
 
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
+**DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
+benchmark or measurement pass starts, and its items stay specified and unclaimed.**
+
 Four items - P3.1 in two passes, P3.2 in one, P3.3's arms in two passes and its records in a third
 (W1a and W1b, then W2), and P3.4 the phase's measurement pass between P3.3-W1b and P3.3-W2 - in
 this order, the binary-tree specialization
@@ -7017,6 +7043,9 @@ each); the representation class also times P3.1's four derivations and P3.2's in
 builds its arms.
 
 ### L12 phase 4: work items (written 2026-12-04; authorized once phase 3's audit is recorded)
+
+**DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): the
+LeetCode tiers are not corrected this round, so its items stay specified and unclaimed.**
 
 Three passes, in this order, take LC 104 through the four derivations phase 3 builds (§21.6 phase 4,
 and L12's phase notes): the one neutral reading of a catalog tree case and the representation
