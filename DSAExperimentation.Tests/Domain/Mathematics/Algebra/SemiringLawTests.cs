@@ -17,6 +17,10 @@ public sealed class SemiringLawTests
     [Fact]
     public void MaxMin_SatisfiesTheSemiringLaws() => AssertLaws<MaxMin<int>, int>(CapacityValues);
 
+    // Dyadic probabilities, so every product is exact and associativity holds bit for bit.
+    [Fact]
+    public void MaxTimes_SatisfiesTheSemiringLaws() => AssertLaws<MaxTimes<double>, double>([0, 0.25, 0.5, 0.75, 1]);
+
     [Fact]
     public void BooleanSemiring_SatisfiesTheSemiringLaws() => AssertLaws<BooleanSemiring, bool>(BoolValues);
 

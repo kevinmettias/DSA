@@ -7,6 +7,7 @@ using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
 
 using BoolEdges = DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<int, bool>;
 using PairEdges = DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<int, (int First, int Second)>;
+using ProbabilityEdges = DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<int, double>;
 using IntEdges = DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<int, int>;
 
 namespace DSAExperimentation.Tests.Algorithms.Paths;
@@ -116,6 +117,37 @@ public sealed class SemiringPathSearchTests
         }
     }
 
+    // The most reliable path: dyadic edge probabilities under max-times, against the likeliest of every
+    // simple path, enumerated, on small graphs. Products are formed in path order on both sides and are
+    // exact, so the values compare equal, not merely close.
+    [Fact]
+    public void FromSource_OverMaxTimes_IsTheMostReliablePath()
+    {
+        const int Small = 7;
+        double[] probabilities = [0.25, 0.5, 0.75, 1];
+        var random = new Random(Seed);
+        var universe = new ArrayVertices<int>([.. Enumerable.Range(0, Small)]);
+
+        for (var graph = 0; graph < GraphCount; graph++)
+        {
+            var adjacency = Enumerable.Range(0, Small).Select(_ => new List<(double Value, int Target)>()).ToArray();
+            for (var edge = 0; edge < Small * 2; edge++)
+            {
+                adjacency[random.Next(Small)].Add((probabilities[random.Next(probabilities.Length)], random.Next(Small)));
+            }
+
+            var search = SemiringPathSearch.FromSource<MaxTimes<double>, ProbabilityGraph, ArrayVertices<int>, int, ProbabilityEdges, double>(
+                new ProbabilityGraph(adjacency), universe, 0);
+
+            for (var target = 0; target < Small; target++)
+            {
+                var likeliest = LikeliestSimplePath(adjacency, 0, target);
+                Assert.Equal(likeliest > 0, search.TryGetValue(target, out var found));
+                Assert.Equal(likeliest, found);
+            }
+        }
+    }
+
     [Fact]
     public void SemiringOrder_OverMinPlus_IsTheMinimumFirstOrder()
     {
@@ -155,6 +187,42 @@ public sealed class SemiringPathSearchTests
             }
         }
 
+        return best;
+    }
+
+    private static double LikeliestSimplePath(List<(double Value, int Target)>[] adjacency, int from, int to)
+    {
+        if (from == to)
+        {
+            return 1;
+        }
+
+        var best = 0.0;
+        var onPath = new HashSet<int> { from };
+
+        void Extend(int vertex, double probability)
+        {
+            foreach (var (value, target) in adjacency[vertex])
+            {
+                if (onPath.Contains(target))
+                {
+                    continue;
+                }
+
+                var through = probability * value;
+                if (target == to)
+                {
+                    best = Math.Max(best, through);
+                    continue;
+                }
+
+                onPath.Add(target);
+                Extend(target, through);
+                onPath.Remove(target);
+            }
+        }
+
+        Extend(from, 1);
         return best;
     }
 
@@ -200,6 +268,11 @@ public sealed class SemiringPathSearchTests
     private readonly struct PairGraph(List<((int First, int Second) Value, int Target)>[] adjacency) : IWeightedSuccessors<int, PairEdges, (int First, int Second)>
     {
         public PairEdges Successors(int vertex) => new(adjacency[vertex]);
+    }
+
+    private readonly struct ProbabilityGraph(List<(double Value, int Target)>[] adjacency) : IWeightedSuccessors<int, ProbabilityEdges, double>
+    {
+        public ProbabilityEdges Successors(int vertex) => new(adjacency[vertex]);
     }
 
     private readonly struct BoolGraph(List<(bool Value, int Target)>[] adjacency) : IWeightedSuccessors<int, BoolEdges, bool>

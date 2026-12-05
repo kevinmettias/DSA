@@ -3223,6 +3223,8 @@ DSAExperimentation.Domain.Mathematics.Algebra.LexicographicProduct`4	implements	
 DSAExperimentation.Domain.Mathematics.Algebra.LexicographicProduct`4	requires	DSAExperimentation.Domain.Mathematics.Algebra.ISelectiveSemiring`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Algebra.MaxMin`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.ISelectiveSemiring`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.MaxMin`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.ISemiring`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.MaxTimes`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.ISelectiveSemiring`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.MaxTimes`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.ISemiring`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Maximum`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.ICommutativeMonoid`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Maximum`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.IIdempotentMonoid`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Maximum`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.IMonoid`1	Declared	declaration: implemented interface
