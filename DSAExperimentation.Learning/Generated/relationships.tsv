@@ -2919,6 +2919,7 @@ DSAExperimentation.DataStructures.MonotonicDeque.MaxWindowOrder`1	implements	DSA
 DSAExperimentation.DataStructures.MonotonicDeque.MinWindowOrder`1	implements	DSAExperimentation.DataStructures.MonotonicDeque.IWindowOrder`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.MonotonicDeque.MonotonicDeque`2	requires	DSAExperimentation.DataStructures.MonotonicDeque.IWindowOrder`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.PrefixSums.MatrixPrefixSums`2	requires	DSAExperimentation.Domain.Mathematics.Algebra.IAbelianGroup`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.PrefixSums.PrefixSums`2	implements	DSAExperimentation.DataStructures.RangeQuery.IRangeQuery`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.PrefixSums.PrefixSums`2	requires	DSAExperimentation.Domain.Mathematics.Algebra.IAbelianGroup`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Queue.BoundedQueue`1	implements	DSAExperimentation.DataStructures.Queue.IBoundedQueue`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Queue.LinkedQueue`1	implements	DSAExperimentation.DataStructures.Queue.IQueue`1	Declared	declaration: implemented interface

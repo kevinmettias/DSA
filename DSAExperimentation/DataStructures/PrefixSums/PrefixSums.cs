@@ -1,5 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.DataStructures.Sequence;
+using DSAExperimentation.DataStructures.RangeQuery;
 
 namespace DSAExperimentation.DataStructures.PrefixSums;
 
@@ -24,7 +25,7 @@ namespace DSAExperimentation.DataStructures.PrefixSums;
 // Addition, never in general under BitwiseXor - a precondition that is the caller's, as
 // BinarySearch's sortedness always is.
 /// <summary>Running totals of a fixed sequence under a group operation, for O(1) range queries.</summary>
-public sealed class PrefixSums<Element, TOperation>
+public sealed class PrefixSums<Element, TOperation> : IRangeQuery<Element>
     where TOperation : struct, IAbelianGroup<Element>
 {
     private const string EndOutOfBoundsMessage = "end was outside [0, Count] for these prefix sums.";

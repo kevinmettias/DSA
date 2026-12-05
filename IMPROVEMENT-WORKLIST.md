@@ -7554,6 +7554,30 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     throws on both; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed
     5,327 of 5,327 and `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.47 Prefix sums as the range-query family's prefix-interval decomposition — DONE (2026-12-05;
+  the owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's range-query table lists prefix sums among the decompositions, and P2.36's
+    `IRangeQuery` family omitted it - the cheapest configuration (O(1) query after O(n) preparation,
+    no update) had no seat at the contract.
+  - Change:
+    - `PrefixSums<Element, TOperation>` implements `IRangeQuery<Element>`; no member changes, since
+      its `Count` and inclusive `Query` already answered.
+    - The range-query contract tests now hold it beside the segment tree, the Fenwick tree and the
+      range Fenwick tree.
+  - Territory: `DataStructures/PrefixSums/`, `DSAExperimentation.Tests/DataStructures/RangeQuery/`;
+    the generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §19.2's PrefixSums row;
+    this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with all four
+    decompositions on one consumer, and `DSAExperimentation.Learning.Tests` passes against the
+    regenerated index; `PrefixSums`' behaviour is unchanged; no LeetCode, benchmark or solution file
+    change.
+  - Must not: change `PrefixSums`, its algebra requirement or `MatrixPrefixSums`, or add an update the
+    structure does not have.
+  - Proof: the prefix sums answer 5 over [1, 2] and 10 over [0, 3] on [1, 2, 3, 4] beside the other
+    three decompositions, and a reversed or out-of-range query throws; `DSAExperimentation` built
+    with 0 warnings, `DSAExperimentation.Tests` passed 5,327 of 5,327 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

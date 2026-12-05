@@ -1,5 +1,6 @@
 using DSAExperimentation.DataStructures.FenwickTree;
 using DSAExperimentation.DataStructures.RangeQuery;
+using DSAExperimentation.DataStructures.PrefixSums;
 using DSAExperimentation.DataStructures.SegmentTree;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 
