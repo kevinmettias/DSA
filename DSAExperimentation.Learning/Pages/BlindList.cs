@@ -28,7 +28,7 @@ internal sealed record BlindList(IReadOnlyList<BlindEntry> Entries)
         {
             foreach (var conceptType in definition.StudyOrder)
             {
-                Collect(definition.Title, conceptType, problems, applications);
+                Collect(definition, conceptType, problems, applications);
             }
         }
 
@@ -36,19 +36,25 @@ internal sealed record BlindList(IReadOnlyList<BlindEntry> Entries)
     }
 
     private static void Collect(
-        string familyTitle,
+        FamilyDefinition definition,
         Type conceptType,
         Dictionary<string, ProblemApplication> problems,
         Dictionary<string, List<BlindApplication>> applications)
     {
         var concept = ConceptSet.InstanceOf(conceptType);
+        var familyPath = Path.GetFileName(StudyPages.PathPagePath(definition.Family));
 
         foreach (var variation in ConceptApplications.Of(conceptType))
         {
             foreach (var problem in variation.Problems)
             {
                 problems[problem.TitleSlug] = problem;
-                Add(applications, problem.TitleSlug, new BlindApplication(familyTitle, conceptType, concept.Title, variation.Variation.Title));
+                Add(applications, problem.TitleSlug, new BlindApplication(
+                    definition.Title,
+                    familyPath,
+                    conceptType,
+                    concept.Title,
+                    variation.Variation.Title));
             }
         }
     }
@@ -124,10 +130,11 @@ internal sealed record BlindList(IReadOnlyList<BlindEntry> Entries)
         return text.ToString();
     }
 
-    // The key is the guided artefact, so the concept it names links its page; the blind list beside it
-    // carries no applications at all.
+    // The key is the guided artefact, so the family and the concept it names link their pages; the
+    // blind list beside it carries no applications at all.
     private static string ApplicationText(BlindApplication application) =>
-        $"{application.Family} / [{application.Concept}]({ConceptPages.LinkFromGenerated(application.ConceptType)})"
+        $"[{application.Family}]({application.FamilyPath})"
+        + $" / [{application.Concept}]({ConceptPages.LinkFromGenerated(application.ConceptType)})"
         + $" / {application.Variation}";
 
     private static void Add(
@@ -160,4 +167,9 @@ internal sealed record BlindEntry(
     IReadOnlyList<BlindApplication> Applications);
 
 // One (family, concept, variation) a problem takes in the list's scope, named by title.
-internal sealed record BlindApplication(string Family, Type ConceptType, string Concept, string Variation);
+internal sealed record BlindApplication(
+    string Family,
+    string FamilyPath,
+    Type ConceptType,
+    string Concept,
+    string Variation);

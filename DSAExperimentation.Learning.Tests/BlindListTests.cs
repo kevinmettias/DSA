@@ -81,8 +81,8 @@ public sealed partial class BlindListTests
             .Split('\n')
             .Single(entry => entry.Contains("[Maximum Depth of Binary Tree]", StringComparison.Ordinal));
 
-        Assert.Contains("Recursive decomposition / [Tree fold](../Concepts/TreeFold.md) / Height measure", line);
-        Assert.Contains("Recursive decomposition / [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Height measure", line);
+        Assert.Contains("[Recursive decomposition](path-recursive-decomposition.md) / [Tree fold](../Concepts/TreeFold.md) / Height measure", line);
+        Assert.Contains("[Recursive decomposition](path-recursive-decomposition.md) / [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Height measure", line);
     }
 
     [Fact]
@@ -142,7 +142,7 @@ public sealed partial class BlindListTests
         var line = EntryLines(list.RenderKey("study"))
             .Single(entry => entry.Contains("[Maximum Depth of Binary Tree]", StringComparison.Ordinal));
 
-        Assert.Contains("Recursive decomposition / [Tree fold](../Concepts/TreeFold.md) / Height measure", line);
+        Assert.Contains("[Recursive decomposition](path-recursive-decomposition.md) / [Tree fold](../Concepts/TreeFold.md) / Height measure", line);
     }
 
     [Fact]
@@ -153,6 +153,32 @@ public sealed partial class BlindListTests
 
         Assert.Equal(first, second);
         Assert.NotEqual(first, BlindList.HashOf("sqrtx"));
+    }
+
+    // A key entry is navigable whole: its family link names the family's path and its concept link the
+    // concept's page, and a family's key names only that family.
+    [Fact]
+    public void EveryKeyApplication_LinksTheFamiliesPath()
+    {
+        var familyLink = new Regex(@"\]\((?<path>path-[a-z-]+\.md)\) / \[", RegexOptions.CultureInvariant);
+        var paths = FamilySet.All()
+            .Select(definition => Path.GetFileName(StudyPages.PathPagePath(definition.Family)))
+            .ToList();
+
+        foreach (var definition in FamilySet.All())
+        {
+            var expected = Path.GetFileName(StudyPages.PathPagePath(definition.Family));
+
+            foreach (var line in EntryLines(ContentOf(StudyPages.BlindKeyPath(definition.Family))))
+            {
+                Assert.All(familyLink.Matches(line), match => Assert.Equal(expected, match.Groups["path"].Value));
+            }
+        }
+
+        foreach (var line in EntryLines(ContentOf(StudyPages.AllBlindKeyPath)))
+        {
+            Assert.All(familyLink.Matches(line), match => Assert.Contains(match.Groups["path"].Value, paths));
+        }
     }
 
     [Fact]

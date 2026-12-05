@@ -10938,6 +10938,27 @@ Reconciliation:
   - Proof: Dependency evaluation reads "Graph fold" then "DAG fold", matching its path; the suite
     passes 240 of 240; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.119 The guided key's family reaches its path — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: P2.110 made a key entry's concept name a link to its page, but the family it names - the
+    first thing a guided reader reads - stayed plain text, so the key could reach the concept and the
+    problem but not the family's study path, the page that explains the order the key assumes.
+  - Change:
+    - `BlindApplication` carries the family's path file beside its title, and the key renders the
+      family as a link there; the blind list beside it is untouched. A test asserts every key
+      application's family link names its own family's path (and, in the all key, a known path).
+  - Territory: `DSAExperimentation.Learning/Pages/BlindList.cs`;
+    `DSAExperimentation.Learning.Tests/BlindListTests.cs`; the three regenerated key pages; this
+    item.
+  - Done when: the learning suite passes with the link assertions, freshness holds on the
+    regenerated keys, link integrity resolves the family links, and the gate reports no finding on
+    the changed files.
+  - Must not: add an application to a blind list, change an entry's order or its title-and-url form,
+    or link a family path that does not exist.
+  - Proof: `blind-all-key.md` reads "— [Recursive decomposition](path-recursive-decomposition.md) /
+    [Tree fold](../Concepts/TreeFold.md) / Height measure"; the suite passes 241 of 241; the gate
+    reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
