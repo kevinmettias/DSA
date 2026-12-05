@@ -3904,10 +3904,10 @@ fixed workload.
     - run BenchmarkDotNet or claim a cost: the phase's measurement pass alone measures.
   - Proof: each arm answers what its solution answered on the catalog cases before the arm
     existed; make an arm's `Grid` leave one wall open in its passability and its shared case must
-    fail — on the two all-open boards, `MatrixCellsInDistanceOrder`'s and
-    `MaximumNumberOfMovesToKillAllPawns`'s, the mutation is the reverse, blocking an open cell, and
-    for the knight board it is giving the square lattice's orthogonal steps in place of
-    `GridDirections.LShaped`, since that board has no wall to open.
+    fail — on the all-open `MatrixCellsInDistanceOrder` board the mutation is the reverse, blocking
+    an open cell, and for the knight board, `MaximumNumberOfMovesToKillAllPawns`'s, it is giving the
+    square lattice's orthogonal steps in place of `GridDirections.LShaped`, since that board has no
+    wall to open.
 
 - **P2.7-W1c The node-per-cell solution arms — DONE (2026-12-04; split the same day into
   P2.7-W1d, P2.7-W1e and P2.7-W1f, which carry the arms; this item records the measured candidate
@@ -11294,6 +11294,43 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   test-project build, the Release benchmarks build, the 68-test run before and after the mutation,
   and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w1)
+- 2026-12-04 — P2.7-W1d's record holds when re-read against HEAD, with one sentence in its Proof
+  corrected to the proof the landing actually recorded. At HEAD each of the six folders carries one
+  added strategy that builds its board as a `Grid` and walks `GridSuccessors`/`GridVertices` over
+  `GridCell`: `NumberOfIslandsSolution.CountIslandsByCellVertices` (`:116`),
+  `SurroundedRegionsSolution.SolveByCellVertices` (`:94`),
+  `CountIslandsWithTotalValueDivisibleByKSolution.CountByCellVertices` (`:98`),
+  `MatrixCellsInDistanceOrderSolution.AllCellsDistOrderByCellVertices` (`:64`),
+  `LastDayWhereYouCanStillCrossSolution.LatestDayToCrossByCellVertices` (`:153`) and
+  `MaximumNumberOfMovesToKillAllPawnsSolution.MaxMovesByCellVertices` (`:254`), each after every
+  existing strategy, so no default path or baseline moved; the landing commit `5b70ede9`
+  (cherry-picked `75f36d48`, completed by `da391dc5`) deletes only comment lines from the six
+  files. The six `CatalogCaseTests` theories pass at HEAD (6/6), so every arm answers its
+  solution's catalog cases; the proof reran on `NumberOfIslands`: `LandCell.CanEnter` answering
+  `true` fails exactly 56 catalog cases, the number the landing's message records, and the file
+  was restored byte for byte (`git diff` empty). The catalog still holds its 1,105 solution
+  classes, "Measurement pending (phase 2)" names the six generated
+  `*CatalogBenchmarks` classes the arms enrol in, all six have baseline rows in
+  `relationships.tsv`, and `AnswerSearch.md` and `MonotoneBoundarySearch.md` read 33, as the
+  landing's redo records. The correction: the Proof called `MatrixCellsInDistanceOrder` and
+  `MaximumNumberOfMovesToKillAllPawns` "the two all-open boards" and gave both the reverse
+  mutation of blocking an open cell, but the knight board is
+  `MaximumNumberOfMovesToKillAllPawns`'s board and the landing recorded the step-swap mutation for
+  it (orthogonal steps in place of `GridDirections.LShaped`, failing 89), blocking a cell being
+  recorded only for `MatrixCellsInDistanceOrder` (73); the sentence now names the one reverse-form
+  board and the knight board's step swap, and the 2026-12-04 decision that added the reverse form
+  (`:8322`) is read the same way. No status, done-when, must-not, code, test, benchmark or
+  pending-list entry changes. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` by w5, `measure-phase-3` by w4, `records-p2.7-w1b-audit` by w3 and
+  `records-p2.7-w1e-audit` by w1) or waits (P2.7-W2a to W2d on the phase-2 measurement's remaining
+  sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3 on the phase-2 audit and phase 4
+  on phase 3's). It claims `records-p2.7-w1d-audit`. Checked: the six solution files and their
+  arms at HEAD, `CellChildren.cs`'s and `GridChildren.cs`'s `Grid.Steps` read, `git show
+  5b70ede9` and `git diff --stat 75f36d48 da391dc5 -- DSAExperimentation.LeetCode.Solutions`, the
+  six-test `CatalogCaseTests` run, the mutation and its byte-identical restore, the 1,105 solution
+  classes, the six `relationships.tsv` rows, the two concept pages, and `git diff` showing only
+  this ledger. The tree was built (0 warnings) and its six arm tests pass; the ledger is the only
+  changed file. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
