@@ -1171,6 +1171,32 @@ Rules for every item:
     static class whose clusters share no field only because it has none), `check-function-size` on `Classify`
     (its four early returns are one rule), and `check-test-data` on the placement theory (a closed
     enumeration read by one assertion). Gate PASS; lint clean on changed lines.
+    **Re-read 2026-12-04 (records pass):** the mechanism holds at HEAD, and the counts above are the
+    landing's. `BenchmarkScope` still carries the four flags, `[BenchmarkScope]` still states one on an
+    arm, and `ScopeColumn` is still registered in `BenchmarkConfig` beside the Workload column
+    (`BenchmarkConfig.cs:46-47`); `BenchmarkScopeGenerator` still writes `BenchmarkScopes.g.cs` from
+    `BenchmarkScopeClassifier.Of`, which reads only the arm's syntax - its invocations, its own methods
+    called with the arguments the arm passes, and the provenance of the arguments whose types LeetCode's
+    notation cannot fill (`BenchmarkScopeClassifier.cs:34-55`, `:180-335`) - never a name; and
+    `CatalogBenchmarkWriter` and `CatalogScriptWriter` still put `GeneratorText.ScopeMark` on every
+    generated catalog arm (`CatalogBenchmarkWriter.cs:137`, `CatalogScriptWriter.cs:216`). A stated
+    scope still wins over the table (`ScopeColumn.ScopeOf`), and `BenchmarkScopeTests` still holds its
+    three checks: no unstated arm, one arm of each of the classifier's four placeable kinds, and the
+    flags' vocabulary order.
+    §17.7's "What a benchmark times", §17.13's generated-class sentence and §21.5's "Every benchmark
+    states its scope" still state the rule. At HEAD the assembly holds **2,235 classes and 4,558 arms,
+    all reporting a scope (0 unstated)**: the 2,249 arms of the 1,105 generated catalog classes state
+    preparation, execution and output; the classifier places 2,216 (1,982 preparation, execution and
+    output; 234 execution and output); and 93 arms state their own: 25 strategy-swap classes' 70 arms
+    (59 execution and output, 11 preparation, execution and output) and the 23 problem arms (22
+    preparation, execution and output; still `MaximumGoodSubtreeScoreBenchmarks.BitmaskTreeFold`
+    execution and output). The growth over the landing's 4,511 arms is the nine strategy-swap classes
+    and the 12 catalog arms later phases added. The proof reran at HEAD: re-pointing
+    `OpenTheLockBenchmarks.MutationQueueBfs` at the LeetCode-shaped `IEnumerable<string>` overload with
+    its `string[]` held from `[GlobalSetup]` changed its table entry from 12 (execution and output) to
+    13 (preparation, execution and output) and shifted the classifier's totals by one; the file
+    restored byte for byte (`git status` clean, `git diff` empty) and the entry reads 12 again. The
+    five `suppressions.json` waivers remain.
 
 - **P0.6 What a measurement records — DONE (split 2026-12-03 into P0.6-W1, P0.6-W2 and
   P0.6-W3).** §21.5 asks every performance claim for workload identity, runtime and machine,
@@ -13215,6 +13241,34 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   rerun: the sandbox refuses executing Go outside the repository, as the phase-0 audit recorded.
   Docs-only, so the ledger is the only changed file and no build, test or lint scope applies beyond
   the lander's gate. (w2)
+- 2026-12-04 — P0.5's record holds when re-read against HEAD, with its arm counts marked as the
+  landing's and HEAD's measured beside them. The mechanism is unchanged: the four flags,
+  `[BenchmarkScope]`, `ScopeColumn` registered in `BenchmarkConfig`, `BenchmarkScopeGenerator`'s
+  `BenchmarkScopes.g.cs` from `BenchmarkScopeClassifier`'s syntax-only reading, `GeneratorText.ScopeMark`
+  in both generated writers, the stated-scope precedence over the table, the three
+  `BenchmarkScopeTests` checks, and §17.7's, §17.13's and §21.5's statements of the rule. The
+  landing's counts - 4,511 arms, 2,237 catalog arms over 1,105 classes, 2,214 classifier-placed
+  (1,982 + 232) and 60 hand-stated (16 strategy-swap classes' 37 arms and 23 problem arms) - are the
+  landing's; a temporary probe over `BenchmarkClass.All` at HEAD measured 2,235 classes and 4,558
+  arms with 0 unstated, 2,249 catalog arms, 2,216 placed (1,982 + 234) and 93 hand-stated (25
+  strategy-swap classes' 70 arms and the same 23 problem arms, still
+  `MaximumGoodSubtreeScoreBenchmarks.BitmaskTreeFold` execution and output), the growth being nine
+  later strategy-swap classes and 12 catalog arms. The proof reran: re-pointing
+  `OpenTheLockBenchmarks.MutationQueueBfs` at the `IEnumerable<string>` overload with its `string[]`
+  held from `[GlobalSetup]` moved its table entry from 12 to 13, and the file restored byte for byte
+  (`git status` clean, `git diff` empty) returned it to 12. The five `suppressions.json` waivers
+  remain. No status, done-when, must-not, code, test, benchmark or pending-list entry changes. This
+  is the pass's unit because every implementable item is claimed (`measure-phase-2` by w1,
+  `measure-phase-3` by w3, `p2.7-w2a`, and the P0.6-W1, P0.6-W3 and P1.5-W2 record audits by other
+  passes) or waits (P2.7-W2b to W2d on the phase-2 measurement's remaining parts, P2.8b on the owner
+  queue, P3.3-W2 and phase 3's audit on P3.4, and phase 4 on the phase-3 audit). It claims
+  `records-p0.5-audit`. Checked: `BenchmarkScope.cs`, `ScopeColumn.cs`, `BenchmarkConfig.cs`,
+  `BenchmarkScopeGenerator.cs`, `BenchmarkScopeClassifier.cs` (`Of`, `Classify`,
+  `ClassifyStaticCall`, `HeldOf`), `NotationTypes`, both generated writers' `ScopeMark`,
+  `BenchmarkScopeTests`, §17.7, §17.13, §21.5, the five `suppressions.json` entries, the 23 problem
+  and 70 strategy-swap attributes by `grep`, two temporary probe runs (deleted before the commit),
+  and `git status`/`git diff` showing only this ledger. Docs-only, so the ledger is the only changed
+  file and no build, test or lint scope applies beyond the lander's gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
