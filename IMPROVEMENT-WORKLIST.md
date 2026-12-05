@@ -11402,6 +11402,26 @@ Reconciliation:
     restored filters pass 4 of 4; the learning suite passes 255 of 255 on a clean worktree; the gate
     reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.140 The product monoid and the min-max duality are held to their laws — DONE (2026-12-05;
+  the owner's architectural-stabilization round; no timed code changes).**
+  - Why: the contract-testing passage names the monoid laws and, in the concept graph, the min-heap
+    and max-heap as the dual-of example; the shipped multiplication witness and the duality between
+    the minimum and maximum witnesses had no law test, so a wrong product identity or a disagreement
+    between the two orders would pass only the structures that happen to exercise them.
+  - Change:
+    - `AlgebraLawTests` now holds `Multiplication<int>` to the monoid and commutative laws over a
+      signed sample, and holds minimum and maximum to the duality min(x, y) = -max(-x, -y) over the
+      integer sample. Multiplication claims no idempotence, so none is asserted; the duality sample
+      stays away from int's extremes, where negation overflows.
+  - Territory: `DSAExperimentation.Tests/Domain/Mathematics/Algebra/AlgebraLawTests.cs`; this item.
+  - Done when: the main test project passes with the two facts, the learning suite is unchanged, and
+    the gate reports no finding on the changed file.
+  - Must not: assert idempotence for multiplication, or include values whose negation overflows in
+    the duality fact.
+  - Proof: the seven algebra facts pass; the main test project passes 5,581 of 5,581 and the
+    learning suite 255 of 255; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0
+    errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

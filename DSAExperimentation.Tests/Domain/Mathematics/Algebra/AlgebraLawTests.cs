@@ -48,6 +48,31 @@ public sealed partial class AlgebraLawTests
     }
 
     [Fact]
+    public void Multiplication_HoldsTheCommutativeMonoidLaws()
+    {
+        var factors = new[] { -3, -1, 1, 2, 4 };
+
+        AssertMonoidLaws<int, Multiplication<int>>(factors);
+        AssertCommutativeLaws<int, Multiplication<int>>(factors);
+    }
+
+    // The review's dual-of example: the minimum and the maximum are one order seen from two sides,
+    // min(x, y) = -max(-x, -y). The sample stays away from int's extremes, where negation overflows.
+    [Fact]
+    public void MinimumAndMaximum_AreDualUnderNegation()
+    {
+        foreach (var left in Integers)
+        {
+            foreach (var right in Integers)
+            {
+                Assert.Equal(
+                    Minimum<int>.Combine(left, right),
+                    -Maximum<int>.Combine(-left, -right));
+            }
+        }
+    }
+
+    [Fact]
     public void DirectProduct_HoldsTheAbelianGroupLaws()
     {
         var pairs = Integers
