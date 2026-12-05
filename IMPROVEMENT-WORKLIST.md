@@ -11313,6 +11313,28 @@ Reconciliation:
     edges; the suite passes 255 of 255; the gate reports 0 findings; `DSA.slnx` builds with 0
     warnings and 0 errors.
 
+- **P2.136 The shipped algebras are held to their laws — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's contract-testing passage asks for reusable law-based tests over the algebra
+    contracts, and the shipped witnesses - addition, bitwise-xor, minimum, maximum and the direct
+    product - were only exercised indirectly through the structures that consume them, so an
+    operation that was not associative or an inverse that did not undo could pass every structure
+    test and silently return wrong combined values.
+  - Change:
+    - A new `AlgebraLawTests` holds each witness to the laws its contract states, over fixed
+      samples: associativity and both identities for every monoid, an inverse on both sides for
+      every group, a commuting combine where the contract claims one, an idempotent repeat where it
+      claims that, and the integer module's `Scale` equal to the same count of repeated combines.
+      The helpers are generic over the contracts, so a new witness is tested by naming it here.
+  - Territory: `DSAExperimentation.Tests/Domain/Mathematics/Algebra/AlgebraLawTests.cs`; this item.
+  - Done when: the main test project passes with the new tests, the learning suite is unchanged, and
+    the gate reports no finding on the new file.
+  - Must not: assert a law a contract does not claim (for instance commutativity on a plain group),
+    or weaken a sample to make a witness pass.
+  - Proof: the five facts pass, including the direct product over addition and bitwise-xor; the main
+    test project passes 5,567 of 5,567 and the learning suite 255 of 255; the gate reports 0
+    findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
