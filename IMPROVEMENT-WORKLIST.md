@@ -11938,6 +11938,55 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   before, during and after each mutation, the two byte-identical restores, and `git diff` showing
   only this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint
   scope applies beyond the lander's gate. (w2)
+- 2026-12-04 — P2.8c's record holds when re-read against HEAD, both halves' proofs rerun, and no
+  correction to the record was needed. At HEAD `411c88e63`
+  `DatasetCaseConverter` drops only `NotOfDeclaredType` and `Duplicate` (`:211-227`), keeps a `None`
+  answer as a null recorded answer (`:128-140`), and `DatasetDropReason` holds six members with no
+  `AnswerNotOfDeclaredType`, `NoAnswer` or `OutOfBounds` (`:6-25`); the only remaining occurrences of
+  the retired reason names are this ledger's history. The two landings are `d24badfb` (the
+  answer-type drop and the test rename; 44 files) and `d2862194f` (the `NoAnswer` drop; 18 files),
+  and no later commit touches the converter, the enum, the repaired test, the seven promises, the
+  five `NoAnswer` promises or the snapshot. The snapshot holds 78,782 kept cases in 863 Dataset files,
+  exactly the record's post-`NoAnswer` count and `d2862194f`'s +30 over 78,752; the per-reason tallies
+  are external-dataset measurements, but 78,782 + 7,666 (3,730 + 3,592 + 310 + 17 + 17) and
+  78,752 + 7,696 (that plus `NoAnswer` 31 and one fewer `NotOfDeclaredType`) both equal the recorded
+  86,448. The seven promises implement the guarantees the record names, the three
+  pre-existing promises exist attached, and the shared assertion
+  (`CatalogPromiseAssertions.cs:15-26`) checks the excluded count, that every excluded case fails the
+  stated guarantee and every kept case meets it — the record's "whole stated guarantee" claim. The
+  record's "61 imported rows" is exact: the landing added 1 + 29 + 31 cases to the three questions'
+  snapshot files (174 = 29 six-line cases in product-of-array-except-self, i.e. its 31 report rows
+  less the 2 of the 3 `Duplicate` rows that fell there; 217 = 31 seven-line unique-paths cases; 6 =
+  1 convert-binary case), and the further 9 rows those promises reject were already in the catalog.
+  The five `NoAnswer` promise tests pin excluded counts 42, 62, 36, 3 and 88, as recorded; their 30
+  imported rows (7 two-sum, 6 two-sum-ii, 13 kth-smallest, 3 maximum-prime, 1 n-repeated) are the
+  null-output dataset rows and each is outside its question's promise, while the 31st two-sum row is
+  absent as `NotOfDeclaredType`. Of Kth Smallest's 36 excluded rows, 13 are rank-past-size (each
+  verified `rank > node count`) and the other 23 are previously-kept non-search-tree rows — the
+  record's "23" is that scope, and three of the 13 are also non-search-tree, which the proof's
+  measured 26 (= 23 + 3) reconciles; the repaired test is `Cases_EveryCaseThatIsNotADatasetRow_StaysInsideTheQuestionsStatedBounds`
+  at the recorded `LeetCodeCatalogTests.cs:75` (the old name survives only in this ledger's history),
+  and the catalog still holds 1,105 `[LeetCodeQuestion]` classes. All three proofs rerun, each mutated
+  file restored byte for byte (`git status` clean after each): removing DecodeWays' promise from its
+  attribute failed `CatalogCaseTests` for both strategies with `Judged 140, Failed 36` each and
+  passed 2 of 2 restored; deleting Kth Smallest's rank check failed 3 of 6 — its rank-0 and rank-5
+  fixtures and the pinned count (expected 36, actual 26, the 23 plus 3 of the 13) — and the restored
+  class passes; deleting Maximum Prime Difference's prime check failed 3 of 6 — its two prime-free
+  fixtures and the pinned count (expected 3, actual 0) — and the restored classes pass 16 of 16.
+  One stale comment outside the record is noted for a P2.8 follow-up, not fixed here:
+  `DatasetCaseConverter`'s header still lists an input-outside-a-bound drop that P2.8a retired and no
+  `DatasetDropReason` holds; a records pass judges the record, and the fix is a code comment in
+  P2.8a's scope.
+  This is the pass's unit because every implementable item is claimed (`measure-phase-3` by w3,
+  `records-p2.7-w1-parent-audit` by w4, `records-p2.8a-audit` by w1 and `records-p2.8d-audit` by w5)
+  or waits (P2.7-W2a to W2d on the phase-2 measurement, P2.8b on the owner queue, P3.3-W2 and phase
+  3's audit on P3.4, and phase 4 on phase 3's audit). It claims `records-p2.8c-audit`. Checked: the
+  converter, the enum, both landings' stats, `git log` over every named file and the snapshot, the
+  78,782-case count, the seven and five promise files and their tests, the shared assertion, the
+  Kth Smallest null rows, the catalog count, the three test runs before, during and after each
+  mutation, the three byte-identical restores, and `git diff` showing only this ledger. Docs-only,
+  so the ledger is the only changed file and no build, test or lint scope applies beyond the
+  lander's gate. (w2)
 
 - 2026-12-04 — P2.8a's record is re-read against HEAD, one sentence corrected, and the converter
   header it left stale corrected with it. What holds: `CatalogColumns.IsPromiseKept` asks
