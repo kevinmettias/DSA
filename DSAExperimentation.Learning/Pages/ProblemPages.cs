@@ -14,12 +14,20 @@ internal static class ProblemPages
 {
     internal const string RefreshCommand = "dotnet run --project DSAExperimentation.Learning -- problems";
 
-    private const string ProblemsFolder = "Problems";
+    internal const string ProblemsFolder = "Problems";
+
+    internal const string ConceptsFolder = "Concepts";
 
     private const string ReadmeFileName = "README.md";
 
     internal static string ReadmePath =>
         Path.Combine(LearningConstants.LearningFolder, LearningConstants.GeneratedFolder, ProblemsFolder, ReadmeFileName);
+
+    // The relative link from a concept page to a problem's page, and the reverse; both pages own their
+    // folder names here, so neither renderer spells the other's layout.
+    internal static string LinkFromConcepts(string slug) => $"../{ProblemsFolder}/{slug}.md";
+
+    internal static string LinkFromProblems(Type conceptType) => $"../{ConceptsFolder}/{conceptType.Name}.md";
 
     internal static string RelativePathOf(Type solutionType) =>
         Path.Combine(
@@ -83,9 +91,10 @@ internal static class ProblemPages
                 text.Append("- applies no curated concept").Append(LearningConstants.LineFeed);
             }
 
-            foreach (var (concept, variation) in reduction.Concepts)
+            foreach (var concept in reduction.Concepts)
             {
-                text.Append("- applies ").Append(concept).Append(" / ").Append(variation)
+                text.Append("- applies [").Append(concept.Title).Append("](")
+                    .Append(LinkFromProblems(concept.Type)).Append(") / ").Append(concept.Variation)
                     .Append(LearningConstants.LineFeed);
             }
 

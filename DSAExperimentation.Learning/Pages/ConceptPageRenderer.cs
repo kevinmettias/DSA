@@ -171,7 +171,8 @@ internal static class ConceptPageRenderer
 
     private static void AppendProblem(StringBuilder text, ProblemApplication problem)
     {
-        text.Append("- **").Append(problem.Title).Append("** (`").Append(problem.TitleSlug).Append("`)").Append(LearningConstants.LineFeed);
+        text.Append("- **[").Append(problem.Title).Append("](").Append(ProblemPages.LinkFromConcepts(problem.TitleSlug))
+            .Append(")** (`").Append(problem.TitleSlug).Append("`)").Append(LearningConstants.LineFeed);
         text.Append("  - constraints: ").Append(ConstraintsText(problem.Constraints)).Append(LearningConstants.LineFeed);
 
         foreach (var strategy in problem.Strategies)

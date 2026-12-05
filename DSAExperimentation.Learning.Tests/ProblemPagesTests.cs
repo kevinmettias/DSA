@@ -46,7 +46,7 @@ public sealed partial class ProblemPagesTests
 
         Assert.Contains("### SearchInsertByBinarySearchLowerBound", page.Content, StringComparison.Ordinal);
         Assert.Contains("### SearchInsertByLinearScan", page.Content, StringComparison.Ordinal);
-        Assert.Contains("applies Monotone boundary search / Explicit sorted sequence", page.Content, StringComparison.Ordinal);
+        Assert.Contains("applies [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence", page.Content, StringComparison.Ordinal);
         Assert.Contains("roles: Reference", page.Content, StringComparison.Ordinal);
     }
 

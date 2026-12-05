@@ -213,19 +213,19 @@ stack, nothing retained per node.
 
 ### Diameter measure
 
-- **Diameter of Binary Tree** (`diameter-of-binary-tree`)
+- **[Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)** (`diameter-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [1, 10^4].; -100 <= Node.val <= 100
   - `DiameterByTreeMetricsFold` [Composed] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Height measure
 
-- **Maximum Depth of Binary Tree** (`maximum-depth-of-binary-tree`)
+- **[Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)** (`maximum-depth-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 10^4].; -100 <= Node.val <= 100
   - `MaxDepthByTreeMetrics` [Composed] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Level-order first leaf
 
-- **Minimum Depth of Binary Tree** (`minimum-depth-of-binary-tree`)
+- **[Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)** (`minimum-depth-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 10^5].; -1000 <= Node.val <= 1000
   - `MinDepthByBreadthFirstReduce` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 

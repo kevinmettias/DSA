@@ -155,32 +155,32 @@ per node correct, and the shape of the report decides whether the answer is at t
 
 ### Balanced verdict
 
-- **Balanced Binary Tree** (`balanced-binary-tree`)
+- **[Balanced Binary Tree](../Problems/balanced-binary-tree.md)** (`balanced-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 5000].; -10^4 <= Node.val <= 10^4
   - `IsBalancedByHeightRecursion` [Interview] — judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `IsBalancedByTopDownHeightCheck` [Reference] — judged 105, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Bent path extremum
 
-- **Binary Tree Maximum Path Sum** (`binary-tree-maximum-path-sum`)
+- **[Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)** (`binary-tree-maximum-path-sum`)
   - constraints: The number of nodes in the tree is in the range [1, 3 * 10^4].; -1000 <= Node.val <= 1000
   - `MaxPathSumByGainRecursion` [Interview] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Diameter measure
 
-- **Diameter of Binary Tree** (`diameter-of-binary-tree`)
+- **[Diameter of Binary Tree](../Problems/diameter-of-binary-tree.md)** (`diameter-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [1, 10^4].; -100 <= Node.val <= 100
   - `DiameterByRecomputedHeightPerNode` [Reference] — judged 93, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Height measure
 
-- **Maximum Depth of Binary Tree** (`maximum-depth-of-binary-tree`)
+- **[Maximum Depth of Binary Tree](../Problems/maximum-depth-of-binary-tree.md)** (`maximum-depth-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 10^4].; -100 <= Node.val <= 100
   - `MaxDepthByRecursion` [Reference] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Shortest leaf
 
-- **Minimum Depth of Binary Tree** (`minimum-depth-of-binary-tree`)
+- **[Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)** (`minimum-depth-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 10^5].; -1000 <= Node.val <= 1000
   - `MinDepthByRecursion` [Interview] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 

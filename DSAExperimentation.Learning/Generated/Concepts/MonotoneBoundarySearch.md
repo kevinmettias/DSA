@@ -278,43 +278,43 @@ random-access sequence witness and a comparer.
 
 ### Composed feasibility
 
-- **Split Array Largest Sum** (`split-array-largest-sum`)
+- **[Split Array Largest Sum](../Problems/split-array-largest-sum.md)** (`split-array-largest-sum`)
   - constraints: 1 <= nums.length <= 1000; 0 <= nums[i] <= 10^6; 1 <= k <= min(50, nums.length)
   - `MinimizedLargestSumByManualBinarySearch` [Interview] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `MinimizedLargestSumByPredicateSearch` [Composed] — judged 75, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Computed feasibility
 
-- **Capacity To Ship Packages Within D Days** (`capacity-to-ship-packages-within-d-days`)
+- **[Capacity To Ship Packages Within D Days](../Problems/capacity-to-ship-packages-within-d-days.md)** (`capacity-to-ship-packages-within-d-days`)
   - constraints: 1 <= days <= weights.length <= 5 * 10^4; 1 <= weights[i] <= 500
   - `ShipWithinDaysByManualBisection` [Interview] — judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
   - `ShipWithinDaysByPredicateSearch` [Composed] — judged 73, differential 0, execution only 0, not applicable 0, skipped 5, failed 0
 
-- **Koko Eating Bananas** (`koko-eating-bananas`)
+- **[Koko Eating Bananas](../Problems/koko-eating-bananas.md)** (`koko-eating-bananas`)
   - constraints: 1 <= piles.length <= 10^4; piles.length <= h <= 10^9; 1 <= piles[i] <= 10^9
   - `MinEatingSpeedByManualBisection` [Interview] — judged 95, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
   - `MinEatingSpeedByPredicateSearch` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 20, failed 0
 
 ### Explicit sorted sequence
 
-- **Find First and Last Position of Element in Sorted Array** (`find-first-and-last-position-of-element-in-sorted-array`)
+- **[Find First and Last Position of Element in Sorted Array](../Problems/find-first-and-last-position-of-element-in-sorted-array.md)** (`find-first-and-last-position-of-element-in-sorted-array`)
   - constraints: 0 <= nums.length <= 10^5; -10^9 <= nums[i] <= 10^9; nums is a non-decreasing array.; -10^9 <= target <= 10^9
   - `SearchRangeByBinarySearchBounds` [Composed] — judged 130, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `SearchRangeByLinearScan` [Reference] — judged 130, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
-- **Search Insert Position** (`search-insert-position`)
+- **[Search Insert Position](../Problems/search-insert-position.md)** (`search-insert-position`)
   - constraints: 1 <= nums.length <= 10^4; -10^4 <= nums[i] <= 10^4; nums contains distinct values sorted in ascending order.; -10^4 <= target <= 10^4
   - `SearchInsertByBinarySearchLowerBound` [Composed] — judged 113, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
   - `SearchInsertByLinearScan` [Reference] — judged 113, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 ### Implicit numeric range
 
-- **First Bad Version** (`first-bad-version`)
+- **[First Bad Version](../Problems/first-bad-version.md)** (`first-bad-version`)
   - constraints: 1 <= bad <= n <= 2^31 - 1
   - `FirstBadVersionByLinearScan` [Reference] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `FirstBadVersionByPredicateSearch` [Composed] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
-- **Sqrt(x)** (`sqrtx`)
+- **[Sqrt(x)](../Problems/sqrtx.md)** (`sqrtx`)
   - constraints: 0 <= x <= 2^31 - 1
   - `RootByBinarySearch` [Composed] — judged 56, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `RootByNewtonIteration` [Interview] — judged 56, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

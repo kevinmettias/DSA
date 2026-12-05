@@ -63,7 +63,7 @@ public sealed partial class ConceptPageRendererTests
     [Fact]
     public void AProblemApplication_NamesItsStrategyRolesVerdictsAndConstraints()
     {
-        AssertRendered("**Fixture problem** (`fixture-problem`)");
+        AssertRendered("**[Fixture problem](../Problems/fixture-problem.md)** (`fixture-problem`)");
         AssertRendered("constraints: 1 <= n <= 10");
         AssertRendered("`FixtureStrategy` [Reference, Interview]");
         AssertRendered("judged 3");

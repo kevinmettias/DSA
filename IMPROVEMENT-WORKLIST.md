@@ -8430,6 +8430,33 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,413 of 5,413
     and `DSAExperimentation.Learning.Tests` passed 216 of 216.
 
+- **P2.76 Navigation between the index's two directions — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: ARCHITECTURE §21.4 and the review's "making the existing knowledge navigable" ask the index
+    to answer both directions; P2.69 generated the problem pages, but neither direction linked to
+    the other, so a reader at a concept's problems could not open a problem and a reader at a
+    problem's strategies could not open a concept. The pages were two disconnected halves of one
+    index.
+  - Change:
+    - `ProblemReductions` carries each reduction's concept type, and `ProblemPages` owns both link
+      shapes - `LinkFromConcepts(slug)` and `LinkFromProblems(conceptType)` - so neither renderer
+      spells the other's folder layout. Concept pages write their problem titles as links to
+      `../Problems/<slug>.md`; problem pages write each applied concept as a link to
+      `../Concepts/<TypeName>.md` with the variation beside it.
+  - Territory: `DSAExperimentation.Learning/Pages/` (`ProblemPages`, `ConceptPageRenderer`),
+    `Model/ProblemReductions.cs`, the two page tests; the regenerated `Learning/Generated/`
+    concept and problem pages; this item.
+  - Done when: the learning tests pass with the linked fragments and the regenerated pages are
+    fresh; the library, its tests and the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, hand-write a link the model does not
+    derive, or let one renderer spell the other page kind's relative path.
+  - Proof: the Search Insert Position problem page links `../Concepts/MonotoneBoundarySearch.md`
+    beside "Explicit sorted sequence"; the monotone and fold concept pages link their problems to
+    `../Problems/<slug>.md`; the fixture test pins the problem-title link and the problem-page test
+    pins the concept link; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,413 of 5,413 and `DSAExperimentation.Learning.Tests` passed
+    216 of 216.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
