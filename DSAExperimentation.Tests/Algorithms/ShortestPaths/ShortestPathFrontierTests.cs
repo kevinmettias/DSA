@@ -5,6 +5,7 @@ using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.DataStructures.Graph.ShortestPaths;
 using DSAExperimentation.DataStructures.Heap;
 using DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures;
+using DSAExperimentation.DataStructures.Storage;
 
 using Candidate = (DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedNode Node, int Priority);
 using Edges = DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<
@@ -40,9 +41,24 @@ public sealed partial class ShortestPathFrontierTests
 
         AssertAgrees(expected, weighted, source, new Heap<Candidate, Order>());
         AssertAgrees(expected, weighted, source, new HeapByTopology<Candidate, Order>());
-        AssertAgrees(expected, weighted, source, new DaryHeap<Candidate, Order, BinaryHeapIndex>(new BinaryHeapIndex()));
+        AssertAgrees(expected, weighted, source, new DaryHeap<Candidate, Order, BinaryHeapIndex, GrowableIndexedBuffer<Candidate>>(new BinaryHeapIndex(), new()));
         AssertAgrees(
-            expected, weighted, source, new DaryHeap<Candidate, Order, DaryHeapIndex>(new DaryHeapIndex(QuaternaryArity)));
+            expected, weighted, source, new DaryHeap<Candidate, Order, DaryHeapIndex, GrowableIndexedBuffer<Candidate>>(new DaryHeapIndex(QuaternaryArity), new()));
+    }
+
+    // A heap over a caller-provided array is a reusable workspace: one run drains it, so the next run
+    // starts from the same empty frontier and the same array, and allocates no frontier storage. A run
+    // pushes at most once for the source and once per relaxation, so one slot per edge plus one suffices.
+    [Fact]
+    public void Dijkstra_FixedBufferFrontier_IsReusableAcrossRuns()
+    {
+        var (source, weighted) = RandomGraph();
+        var expected = ShortestPath.Dijkstra<Weighted, WeightedNode, Edges, int>(weighted, source);
+        var frontier = new DaryHeap<Candidate, Order, DaryHeapIndex, FixedIndexedBuffer<Candidate>>(
+            new DaryHeapIndex(QuaternaryArity), new FixedIndexedBuffer<Candidate>(new Candidate[EdgeCount + 1]));
+
+        AssertAgrees(expected, weighted, source, frontier);
+        AssertAgrees(expected, weighted, source, frontier);
     }
 
     [Fact]
@@ -68,7 +84,7 @@ public sealed partial class ShortestPathFrontierTests
     public void AStar_DaryHeapFrontier_GivesTheBinaryHeapsDistance() =>
         Assert.Equal(
             AStarDistanceThroughDefaultHeap(),
-            AStarDistanceThrough(new DaryHeap<Candidate, Order, DaryHeapIndex>(new DaryHeapIndex(QuaternaryArity))));
+            AStarDistanceThrough(new DaryHeap<Candidate, Order, DaryHeapIndex, GrowableIndexedBuffer<Candidate>>(new DaryHeapIndex(QuaternaryArity), new())));
 
     private static int? AStarDistanceThroughDefaultHeap() =>
         AStarDistanceThrough(new Heap<Candidate, Order>());

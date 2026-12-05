@@ -2,6 +2,7 @@ using BranchAndBoundSearch = DSAExperimentation.Algorithms.BranchAndBound.Branch
 using DSAExperimentation.Algorithms.BranchAndBound;
 using DSAExperimentation.DataStructures.Graph.ShortestPaths;
 using DSAExperimentation.DataStructures.Heap;
+using DSAExperimentation.DataStructures.Storage;
 
 namespace DSAExperimentation.Tests.Algorithms.BranchAndBound;
 
@@ -93,7 +94,7 @@ public sealed partial class BranchAndBoundTests
         var result = BranchAndBoundSearch.Search(
             (Remaining: 10, Cost: 0),
             Steps(new ExpansionCounter()),
-            new DaryHeap<((int Remaining, int Cost) State, int Bound), ByPriorityOrder<(int Remaining, int Cost), int>, DaryHeapIndex>(new DaryHeapIndex(4)));
+            new DaryHeap<((int Remaining, int Cost) State, int Bound), ByPriorityOrder<(int Remaining, int Cost), int>, DaryHeapIndex, GrowableIndexedBuffer<((int Remaining, int Cost) State, int Bound)>>(new DaryHeapIndex(4), new()));
 
         Assert.True(result.Found);
         Assert.Equal(5, result.Objective);
@@ -102,7 +103,7 @@ public sealed partial class BranchAndBoundTests
     [Fact]
     public void Search_WithAPreloadedFrontier_Throws()
     {
-        var frontier = new DaryHeap<((int Remaining, int Cost) State, int Bound), ByPriorityOrder<(int Remaining, int Cost), int>, DaryHeapIndex>(new DaryHeapIndex(4));
+        var frontier = new DaryHeap<((int Remaining, int Cost) State, int Bound), ByPriorityOrder<(int Remaining, int Cost), int>, DaryHeapIndex, GrowableIndexedBuffer<((int Remaining, int Cost) State, int Bound)>>(new DaryHeapIndex(4), new());
         frontier.Push((State: (Remaining: 10, Cost: 0), Bound: 0));
 
         Assert.Throws<ArgumentException>(() =>

@@ -1,7 +1,7 @@
 using DSAExperimentation.DataStructures.Heap;
-using BinaryMinHeap = DSAExperimentation.DataStructures.Heap.DaryHeap<int, DSAExperimentation.DataStructures.Heap.MinHeapOrder<int>, DSAExperimentation.DataStructures.Heap.BinaryHeapIndex>;
-using QuaternaryMaxHeap = DSAExperimentation.DataStructures.Heap.DaryHeap<int, DSAExperimentation.DataStructures.Heap.MaxHeapOrder<int>, DSAExperimentation.DataStructures.Heap.DaryHeapIndex>;
-using TernaryMinHeap = DSAExperimentation.DataStructures.Heap.DaryHeap<int, DSAExperimentation.DataStructures.Heap.MinHeapOrder<int>, DSAExperimentation.DataStructures.Heap.DaryHeapIndex>;
+using BinaryMinHeap = DSAExperimentation.DataStructures.Heap.DaryHeap<int, DSAExperimentation.DataStructures.Heap.MinHeapOrder<int>, DSAExperimentation.DataStructures.Heap.BinaryHeapIndex, DSAExperimentation.DataStructures.Storage.GrowableIndexedBuffer<int>>;
+using QuaternaryMaxHeap = DSAExperimentation.DataStructures.Heap.DaryHeap<int, DSAExperimentation.DataStructures.Heap.MaxHeapOrder<int>, DSAExperimentation.DataStructures.Heap.DaryHeapIndex, DSAExperimentation.DataStructures.Storage.GrowableIndexedBuffer<int>>;
+using TernaryMinHeap = DSAExperimentation.DataStructures.Heap.DaryHeap<int, DSAExperimentation.DataStructures.Heap.MinHeapOrder<int>, DSAExperimentation.DataStructures.Heap.DaryHeapIndex, DSAExperimentation.DataStructures.Storage.GrowableIndexedBuffer<int>>;
 
 namespace DSAExperimentation.Tests.DataStructures.Heap;
 
@@ -15,7 +15,7 @@ public sealed partial class DaryHeapTests
     [Fact]
     public void BinaryShape_PopsInAscendingOrder_AgreeingWithTheBinaryHeap()
     {
-        var dary = new BinaryMinHeap(new BinaryHeapIndex());
+        var dary = new BinaryMinHeap(new BinaryHeapIndex(), new());
         var binary = new Heap<int, MinHeapOrder<int>>();
         foreach (var value in Values)
         {
@@ -33,7 +33,7 @@ public sealed partial class DaryHeapTests
     [Fact]
     public void TernaryShape_PopsInAscendingOrder()
     {
-        var heap = new TernaryMinHeap(new DaryHeapIndex(3));
+        var heap = new TernaryMinHeap(new DaryHeapIndex(3), new());
         foreach (var value in Values)
         {
             heap.Push(value);
@@ -45,7 +45,7 @@ public sealed partial class DaryHeapTests
     [Fact]
     public void QuaternaryShape_MaxOrder_PopsInDescendingOrder()
     {
-        var heap = new QuaternaryMaxHeap(new DaryHeapIndex(4));
+        var heap = new QuaternaryMaxHeap(new DaryHeapIndex(4), new());
         foreach (var value in Values)
         {
             heap.Push(value);
@@ -57,7 +57,7 @@ public sealed partial class DaryHeapTests
     [Fact]
     public void Empty_TryFormsAnswerFalseAndChangeNothing()
     {
-        var heap = new TernaryMinHeap(new DaryHeapIndex(3));
+        var heap = new TernaryMinHeap(new DaryHeapIndex(3), new());
 
         Assert.False(heap.TryPeek(out _));
         Assert.False(heap.TryPop(out _));
@@ -74,7 +74,7 @@ public sealed partial class DaryHeapTests
         IPriorityQueue<int, MinHeapOrder<int>>[] queues =
         [
             new Heap<int, MinHeapOrder<int>>(),
-            new BinaryMinHeap(new BinaryHeapIndex()),
+            new BinaryMinHeap(new BinaryHeapIndex(), new()),
         ];
 
         foreach (var queue in queues)

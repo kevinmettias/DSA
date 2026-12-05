@@ -1,5 +1,6 @@
 using DSAExperimentation.Algorithms.Sifting;
 using DSAExperimentation.DataStructures.Heap;
+using DSAExperimentation.DataStructures.Storage;
 
 namespace DSAExperimentation.Tests.DataStructures.Heap;
 
@@ -18,7 +19,7 @@ public sealed partial class PriorityQueueCapabilityTests
         var expected = Released(new Heap<int, MinHeapOrder<int>>());
 
         Assert.Equal(expected, Released(new HeapByTopology<int, MinHeapOrder<int>>()));
-        Assert.Equal(expected, Released(new DaryHeap<int, MinHeapOrder<int>, DaryHeapIndex>(new DaryHeapIndex(Ternary))));
+        Assert.Equal(expected, Released(new DaryHeap<int, MinHeapOrder<int>, DaryHeapIndex, GrowableIndexedBuffer<int>>(new DaryHeapIndex(Ternary), new())));
     }
 
     [Fact]
@@ -27,7 +28,7 @@ public sealed partial class PriorityQueueCapabilityTests
         var expected = Released(new Heap<int, MaxHeapOrder<int>>());
 
         Assert.Equal(expected, Released(new HeapByTopology<int, MaxHeapOrder<int>>()));
-        Assert.Equal(expected, Released(new DaryHeap<int, MaxHeapOrder<int>, BinaryHeapIndex>(new BinaryHeapIndex())));
+        Assert.Equal(expected, Released(new DaryHeap<int, MaxHeapOrder<int>, BinaryHeapIndex, GrowableIndexedBuffer<int>>(new BinaryHeapIndex(), new())));
     }
 
     private static List<int> Released<TOrder>(IPriorityQueue<int, TOrder> queue)
@@ -71,12 +72,23 @@ public sealed partial class PriorityQueueCapabilityTests
     public sealed class TernaryDaryHeapByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
     {
         protected override IPriorityQueue<int, MinHeapOrder<int>> Create() =>
-            new DaryHeap<int, MinHeapOrder<int>, DaryHeapIndex>(new DaryHeapIndex(Ternary));
+            new DaryHeap<int, MinHeapOrder<int>, DaryHeapIndex, GrowableIndexedBuffer<int>>(new DaryHeapIndex(Ternary), new());
+    }
+
+    // Over a caller-provided array: the buffer is the only difference, so the same laws hold, and the
+    // model replay's 400 operations never hold more elements than the array's length.
+    public sealed class FixedBufferTernaryDaryHeapByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
+    {
+        private const int Capacity = 400;
+
+        protected override IPriorityQueue<int, MinHeapOrder<int>> Create() =>
+            new DaryHeap<int, MinHeapOrder<int>, DaryHeapIndex, FixedIndexedBuffer<int>>(
+                new DaryHeapIndex(Ternary), new FixedIndexedBuffer<int>(new int[Capacity]));
     }
 
     public sealed class BinaryDaryHeapByMaximum : PriorityQueueContractTests<MaxHeapOrder<int>>
     {
         protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() =>
-            new DaryHeap<int, MaxHeapOrder<int>, BinaryHeapIndex>(new BinaryHeapIndex());
+            new DaryHeap<int, MaxHeapOrder<int>, BinaryHeapIndex, GrowableIndexedBuffer<int>>(new BinaryHeapIndex(), new());
     }
 }

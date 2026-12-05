@@ -238,8 +238,10 @@ the element type alone — no representation parameter at all, a strictly simple
 Representation contracts here are **domain-local**, not shared with `Graph.Contracts.Ordering`.
 `IChildren`'s own doc comment already explains why: it exists as an interface only because Graph
 needed two genuinely different shapes (`ListChildren`, `SparseArrayChildren`) from day one.
-`Heap` has exactly one storage representation, so it keeps a concrete class (`HeapArray<T>`)
-rather than a contract — see §5 step 3 for when that should change. The shape above the store does
+`Heap` keeps a concrete class (`HeapArray<T>`) rather than a contract. `DaryHeap` takes its
+buffer as a type argument (`IIndexedBuffer`): growable, or a `FixedIndexedBuffer` over an array the
+caller owns, which bounds the heap and lets it be a reusable workspace - a search frontier one run
+drains is empty for the next and allocates nothing. The shape above the store does
 vary, though: the review's heap family supplies it as `ICompleteTreeIndex`, with `DaryHeap` running
 the same maintenance walk over a binary, ternary or wider tree, and `IPriorityQueue<T, TOrder>` stating the
 relation both implementations satisfy (the architecture review of 2026-12-04, its heap discussion).
@@ -266,7 +268,7 @@ independently-pluggable Topology witness, because none needed one:
 | Structure | Representation | Operations | Notes |
 | --- | --- | --- | --- |
 | `DataStructures/DynamicArray/` | itself (a manually-doubled `T[]`, held by `DynamicArrayStorage`, §14.3) | `Add`/`Insert`/`RemoveAt`/`Get`/`Set`, each with a `Try` form | No Topology axis at all — the only invariant is "how it's stored," which §5 step 2 classifies as Representation, not Topology |
-| `DataStructures/Storage/` (internal) | `IGrowableIndexedStorage<Element>` — the neutral growable-buffer vocabulary `DynamicArrayStorage` and `HeapArray` both meet: append, and read or replace at a validated index, with no bounds checking (the architecture review of 2026-12-04, its storage discussion) |
+| `DataStructures/Storage/` | `IIndexedBuffer<Element>` — the neutral indexed-buffer vocabulary `DynamicArrayStorage` and `HeapArray` both meet: read or replace at a validated index, append, remove the last, with no bounds checking (the architecture review of 2026-12-04, its storage discussion); public, with `GrowableIndexedBuffer` and the caller-provided, non-growing `FixedIndexedBuffer` as struct witnesses a structure takes as a type argument |
 | `DataStructures/Stack/` | `DynamicArray<T>` (composed, not duplicated), or a singly linked store (`LinkedStack`) | `Push`/`TryPop`/`TryPeek` | A stack is a sequence plus a LIFO *access constraint* — an Operations-level restriction over an existing Representation, not a new physical layout. `LinkedStack` is the capability's second witness, proving the relation is representation-independent |
 | `DataStructures/CircularBuffer/` (`CircularBuffer` + capacity witnesses) | a wraparound array (`_head`/`Count` masked by a power-of-two length, §20) | `TryPushFront`/`TryPushBack`, `TryPopFront`/`TryPopBack`, `TryPeekFront`/`TryPeekBack`, `IsFull` | A second, distinct Representation (wraparound, not flat) — earned by needing O(1) at *both* ends, which `DynamicArray`'s flat layout can't give the front. Its capacity is an injected invariant, unbounded or bounded at k (§20) |
 | `DataStructures/Deque/` (`Deque` + `BoundedDeque` meeting `IDeque` and `IBoundedDeque`, and `LinkedDeque`, `IDeque`'s linked witness) | `CircularBuffer<T, …>` (derived, its capacity fixed) | `PushFront`/`PushBack` (`TryPush*` when bounded), `TryPopFront`/`TryPopBack`, `TryPeekFront`/`TryPeekBack` | Both ends of the buffer, unbounded or bounded: the configurations of §20 that keep every operation, so each is the buffer itself |

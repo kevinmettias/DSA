@@ -6,13 +6,13 @@ namespace DSAExperimentation.DataStructures.Heap;
 // today. See ARCHITECTURE.md §5: a heap-representation interface here would be the same
 // speculative abstraction IChildren's own doc comment warns against, since no second
 // implementation exists yet to justify one. It does meet the storage tier's neutral growable-buffer
-// vocabulary (IGrowableIndexedStorage), which DynamicArrayStorage meets too (P2.30).
+// vocabulary (IIndexedBuffer), which DynamicArrayStorage meets too (P2.30).
 //
 // Get/Set/Swap are O(1) by construction (List<Element>'s indexer) - Heap<Element,TOrder>'s O(log n) push/pop
 // claim depends on this. See ARCHITECTURE.md §8: swapping this backing store for anything with
 // O(n) indexed access would silently degrade that claim to O(n log n) with no compiler error and
 // no failing test to catch it.
-internal sealed class HeapArray<Element> : IGrowableIndexedStorage<Element>
+internal sealed class HeapArray<Element> : IIndexedBuffer<Element>
 {
     private readonly List<Element> _items = [];
 

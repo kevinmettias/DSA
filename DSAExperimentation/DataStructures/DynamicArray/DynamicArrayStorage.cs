@@ -7,7 +7,7 @@ namespace DSAExperimentation.DataStructures.DynamicArray;
 // manually-doubled Element[] buffer, not a List<Element> wrapper - this is the array
 // Representation primitive itself, not a reach for the BCL's own. It meets the storage tier's
 // growable-buffer contract, which HeapArray meets too (P2.30).
-internal sealed class DynamicArrayStorage<Element> : IGrowableIndexedStorage<Element>
+internal sealed class DynamicArrayStorage<Element> : IIndexedBuffer<Element>
 {
     private Element[] _items = new Element[ArrayGrowth.InitialCapacity];
 
@@ -51,6 +51,9 @@ internal sealed class DynamicArrayStorage<Element> : IGrowableIndexedStorage<Ele
         // past it; this only drops a stale reference for the GC, not a correctness need.
         _items[Count] = default!;
     }
+
+    // The contract's end removal: the general removal at the last index, which shifts nothing.
+    public void RemoveLast() => RemoveAt(Count - 1);
 
     private void EnsureCapacity(int required)
     {
