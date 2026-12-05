@@ -103,8 +103,9 @@ returns whatever the default of its result type is, silently.
 Bottom-up tabulation - filling the table in ascending order instead of recursing from the asked-for
 state - is stated as `Tabulation.Fill`: the same recurrence with no call frame however deep its
 dependency chain, every state in the range computed, and a forward read reported rather than answered.
-A rolling-array realization, which discards a result after its last use, is a space choice a caller
-makes over the table it returns. Greedy algorithms are the other answer to an optimization: they take the locally best
+Rolling tabulation states the rolling-array strategy: `RollingTabulation.Fill` keeps only the last
+window of results and reports a read that reaches outside it, so memory is the window's rather than
+the range's. Greedy algorithms are the other answer to an optimization: they take the locally best
 choice and never look back, correct only when an exchange argument proves the choice safe, and the
 library states no greedy contract because there is no one shape to compile. Shortest-path relaxation
 is the state-space optimization seen as a weighted search - the states are positions, the transitions
@@ -153,6 +154,7 @@ only the run type that hands the memo to the recurrence and the dense cache's ar
 
 - `DSAExperimentation.Algorithms.DynamicProgramming.DenseMemoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/DenseMemoizer.cs)
 - `DSAExperimentation.Algorithms.DynamicProgramming.Memoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs)
+- `DSAExperimentation.Algorithms.DynamicProgramming.RollingTabulation` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/RollingTabulation.cs)
 - `DSAExperimentation.Algorithms.DynamicProgramming.Tabulation` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/Tabulation.cs)
 
 ## Experiments

@@ -8315,6 +8315,38 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,395 of 5,395 and `DSAExperimentation.Learning.Tests` passed
     216 of 216.
 
+- **P2.72 Rolling tabulation, the recurrence's windowed storage — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: P2.66 stated tabulation, and the review's evaluation-strategy table names rolling-array DP
+    beside it - the same ascending order with only the last window of results kept, which P2.66's
+    concept described as a space choice over its returned table rather than as an engine. A
+    recurrence whose dependencies reach back a fixed distance should not pay the range's memory.
+  - Change:
+    - `RollingTabulation.Fill(stateCount, window, recurrence)` runs the same `IRecurrence<int,
+      TResult>` the other engines run, in ascending order, keeping only the last `window` results in
+      a ring and returning the last state's. The dependency law is checked more sharply than
+      tabulation's: a read must lie in the still-kept window below the current state, so a read
+      older than the window (its slot overwritten) or forward reports rather than returning a stale
+      or default value. The window is the caller's knowledge of the recurrence - the furthest a read
+      reaches back - and the check catches only a read outside it.
+  - Territory: `Algorithms/DynamicProgramming/`; `DSAExperimentation.Tests/Algorithms/DynamicProgramming/`;
+    the Learning concept's fourth variation and its prose, the curated implementation; the
+    regenerated `Learning/Generated/` page, study path and index; `ARCHITECTURE.md` §13's
+    DynamicProgramming row; this item.
+  - Done when: `DSAExperimentation` builds clean, its tests pass with the windowed answers and the
+    reported reads, and `DSAExperimentation.Learning.Tests` passes against the regenerated page and
+    index; `IRecurrence`, `Tabulation` and the memoizers are unchanged; no LeetCode, benchmark or
+    solution file change.
+  - Must not: change a library type or a LeetCode tier; verify the window fits the recurrence (the
+    check is per-read, not a static proof); or return a stale slot value instead of reporting a read
+    outside the window.
+  - Proof: the fibonacci fixture answers 55 at eleven states with a window of two; a 100,000-state
+    chain answers with two slots; a recurrence reading state - 2 with a window of one, a self-read
+    and a negative read each throw; a window below one and zero states are refused; the concept page
+    lists the rolling-window variation and names the engine; `DSA.slnx` built with 0 warnings and 0
+    errors, `DSAExperimentation.Tests` passed 5,402 of 5,402 and `DSAExperimentation.Learning.Tests`
+    passed 216 of 216.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

@@ -31,6 +31,10 @@ with frontier exploration, as the architecture's overlapping families intend.
 
 - none
 
+### Rolling window
+
+- none
+
 ## Shortest-path relaxation
 
 - no variations declared

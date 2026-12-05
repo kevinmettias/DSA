@@ -6,8 +6,9 @@ namespace DSAExperimentation.Learning.Concepts;
 // optimization): an optimum over a space of states, stated as a recurrence - a state's result from
 // its sub-states' results - and evaluated once per state by remembering what has been computed.
 // The library's engines are Memoizer over IRecurrence for arbitrary states, DenseMemoizer for the
-// states a dense integer range enumerates, and Tabulation for the ascending explicit order with no
-// recursion; the cache's representation and the evaluation order are the variations.
+// states a dense integer range enumerates, Tabulation for the ascending explicit order with no
+// recursion, and RollingTabulation for the same order keeping only the last window of results; the
+// cache's representation and the evaluation order are the variations.
 internal sealed record MemoizedRecurrence : Concept
 {
     public override string Title => "Memoized recurrence";
@@ -39,5 +40,14 @@ internal sealed record MemoizedRecurrence : Concept
         Concept = typeof(MemoizedRecurrence),
         Title = "Ascending tabulation",
         Change = "every state of the range is filled in ascending order, so the evaluation recurses nowhere and a forward dependency is reported",
+    };
+
+    // The ascending order with only the last window of results kept: memory is the window's rather
+    // than the range's, and a read that reaches outside the window is reported.
+    public static Variation RollingWindow { get; } = new()
+    {
+        Concept = typeof(MemoizedRecurrence),
+        Title = "Rolling window",
+        Change = "only the last window of results is kept, so memory is the window's rather than the range's and a read outside it is reported",
     };
 }

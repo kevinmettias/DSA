@@ -128,6 +128,10 @@ internal static class LibraryImplementations
             typeof(MemoizedRecurrence),
             "DSAExperimentation/Algorithms/DynamicProgramming/Tabulation.cs"),
         Relationship.Implements(
+            typeof(RollingTabulation),
+            typeof(MemoizedRecurrence),
+            "DSAExperimentation/Algorithms/DynamicProgramming/RollingTabulation.cs"),
+        Relationship.Implements(
             typeof(BranchAndBoundSearch),
             typeof(BoundedOptimization),
             "DSAExperimentation/Algorithms/BranchAndBound/BranchAndBound.cs"),
