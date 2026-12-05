@@ -7752,6 +7752,35 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,354 of 5,354 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.54 The cardinality constraint, of which all-different is the limit-one case — DONE
+  (2026-12-05; the owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's Domain passage names all-different, cardinality and exact cover. P2.23 stated
+    the one; the review's constraints are rules a solution satisfies, so the general rule - no value
+    of a run occurs more often than a limit - is the capacity constraint all-different specializes,
+    and it is checked by the same two strategies the one is.
+  - Change:
+    - `IMaximumMultiplicity<TElement>` states the rule; `PairwiseMaximumMultiplicity` counts
+      occurrences by comparing every pair, O(n²) with no allocation, and
+      `SortedMaximumMultiplicity` sorts a copy and measures each equal run, O(n log n) with one
+      array. Equality is the element's own comparison returning zero; a negative limit throws; a
+      limit of zero admits only the empty run.
+  - Territory: `Domain/Mathematics/Constraints/`; `DSAExperimentation.Tests/Domain/Mathematics/Constraints/`;
+    the generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's Constraints row;
+    this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the constraint's
+    laws and the strategies' agreement, and `DSAExperimentation.Learning.Tests` passes against the
+    regenerated index; `IAllDifferent` and its strategies are unchanged; no LeetCode, benchmark or
+    solution file change.
+  - Must not: change `IAllDifferent`, `PairwiseAllDifferent` or `SortedAllDifferent`, or let the two
+    strategies disagree on any run and limit.
+  - Proof: the hand cases cover the empty run, an exact fit, a violation at the limit, a fit at the
+    limit and a zero limit; a limit of one agrees with all-different on 100 random runs; the two
+    strategies agree on 200 random runs with limits 0 to 3; a negative limit throws in both; the
+    sorted strategy first answered true at a zero limit for all-distinct values, because a lone
+    value's run never reached the comparison, and the explicit zero-limit rule corrected it -
+    `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,358 of 5,358 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
