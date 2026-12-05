@@ -8,7 +8,7 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra;
 /// <summary>
 /// Combines elements by keeping the smaller, or the left one on a tie, with <c>Element.MaxValue</c> as the identity.
 /// </summary>
-public readonly struct Minimum<Element> : IMonoid<Element>
+public readonly struct Minimum<Element> : ICommutativeMonoid<Element>
     where Element : IComparable<Element>, IMinMaxValue<Element>
 {
     public static Element Identity => Element.MaxValue;

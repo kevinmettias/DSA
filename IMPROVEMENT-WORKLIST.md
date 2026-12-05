@@ -6673,6 +6673,32 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     sequence; `DSAExperimentation` built with 0 warnings and `DSAExperimentation.Tests` passed
     5,154 of 5,154.
 
+- **P2.16 Separate the commutative monoid from the abelian group — DONE (2026-12-04; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's range-query discussion separates the available operations "according to their
+    algebraic requirements" and observes that conventional Fenwick point-combine and prefix query
+    need only a commutative monoid, while arbitrary-range queries need the inverse an abelian group
+    supplies. The library had no contract between `IMonoid` and `IGroup`, so a min/max-style prefix
+    structure had no algebra to name.
+  - Change:
+    - `ICommutativeMonoid<Element>` adds only the commutative law to `IMonoid`, and
+      `IAbelianGroup<Element>` now derives from it (plus `IGroup`); `Minimum` and `Maximum`
+      implement the commutative monoid.
+    - `PrefixFenwickTree<Element, TOperation>` takes the commutative monoid and keeps the shared
+      `FenwickIndex` walks: point-combine and prefix query, with no inverse and no arbitrary range.
+  - Territory: `Domain/Mathematics/Algebra/`, `DataStructures/FenwickTree/`;
+    `DSAExperimentation.Tests/DataStructures/FenwickTree/`; `ARCHITECTURE.md` §11.4's algebra chain
+    and §13.13's Fenwick row; this item.
+  - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the prefix tree's
+    laws; every existing witness and structure is unchanged in behaviour; no LeetCode, benchmark or
+    solution file changes.
+  - Must not: weaken `FenwickTree`'s abelian-group requirement, give `PrefixFenwickTree` an
+    arbitrary-range query, or change a structure's decomposition.
+  - Proof: sum prefixes match the running totals and the initial-list constructor answers its whole
+    prefix; a maximum prefix combines the larger values (the capability the abelian-group contract
+    refused); out-of-range combine and prefix reads throw; `DSAExperimentation` built with 0 warnings
+    and `DSAExperimentation.Tests` passed 5,159 of 5,159.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

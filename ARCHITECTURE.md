@@ -699,12 +699,16 @@ thirty solutions' composed arms wrote by hand, six of them as a helper of their 
 
 ### 11.4 Element algebras: one chain across three structures, and why §11.1 does not split it
 
-`SegmentTree` (in both its configurations, §13.10), `FenwickTree` and `RangeFenwickTree` (one tree in two configurations, §13.13) each need an algebra over
+`SegmentTree` (in both its configurations, §13.10), `FenwickTree`, `RangeFenwickTree` and
+`PrefixFenwickTree` (one tree in three configurations, §13.13) each need an algebra over
 their elements, and they share one chain in `Domain/Mathematics/Algebra/` — `IMonoid`
-(monoid) ← `IGroup` (+ `Invert`) ← `IAbelianGroup` (+ commutativity, a law with no member) ←
+(monoid) ← `ICommutativeMonoid` (+ commutativity, a law with no member) and ← `IGroup`
+(+ `Invert`), with `IAbelianGroup` deriving from both (+ the inverse with commutativity) ←
 `IIntegerModule` (+ `Scale`) — with `Addition` at the
 deepest position its arithmetic reaches, plus `Minimum`, `Maximum` and `BitwiseXor`. `DirectProduct` makes one abelian group of two, which is how the range Fenwick tree keeps two values in a node (§13.13). `IRangeUpdateOperation` refines `IMonoid` with a range action, `IRangeAction`, but stays in
-`SegmentTree/`.
+`SegmentTree/`. `PrefixFenwickTree` takes `ICommutativeMonoid`, the weaker contract its
+point-combine/prefix-query pair actually uses, so `Minimum` and `Maximum` back it without an inverse
+(the architecture review of 2026-12-04, its range-query discussion).
 
 **A group that does not commute (F4).** `IGroup` is the link between the monoid and the abelian
 group: an inverse for every element, with no promise that `Combine` commutes. No range structure
@@ -917,7 +921,7 @@ Representations (§5 step 7, §13.5) co-locates with it:
 | `DisjointSet/` | `DisjointSetForest`, `DisjointSet` (§10) |
 | `DoublyLinkedList/` | `DoublyLinkedList`, `DoublyLinkedListNode`, the one linked node with `Previous` added (§13.7, §13.11) |
 | `DynamicArray/` | `DynamicArrayStorage`, `DynamicArray` (§14.3) |
-| `FenwickTree/` | `FenwickArray`, `FenwickIndex`, `FenwickTree` and `RangeFenwickTree` — the one Fenwick tree and its range configuration, the tree over the direct product of its group with itself; `FenwickIndex` steps through the two trees the array holds implicitly (§13.13), each walkable through `Graph/Dags/Trees/Arrays/` |
+| `FenwickTree/` | `FenwickArray`, `FenwickIndex`, `FenwickTree`, `RangeFenwickTree` and `PrefixFenwickTree` — the one Fenwick tree, its range configuration and its prefix-only configuration over a commutative monoid, the tree over the direct product of its group with itself; `FenwickIndex` steps through the two trees the array holds implicitly (§13.13), each walkable through `Graph/Dags/Trees/Arrays/` |
 | `Graph/Adjacency/` | `AdjacencyNode`, `AdjacencyTopology`, `WeightedAdjacencyNode`, `WeightedAdjacencyTopology` — the general-graph sibling of `RootedTreeNode`/`RootedTreeTopology`, graph tier only: an adjacency list promises no acyclicity, so a DAG or tree witness over it is written by the caller who can vouch for one. A LeetCode problem whose node is exactly this shape uses it through a per-file `using` alias that keeps the problem's own name (`using CourseNode = …AdjacencyNode;`), and the file that wires the edges says what an edge means there, since that is the caller's reading of the list, not a property of the node |
 | `Graph/Contracts/Ordering/` | `IChildren`, `IEdges`, `IChildOrder` and their witnesses (§3.1), and `OffsetChildren`, the slice-of-a-flat-table children view the array-and-index witnesses return (§13.7) |
 | `Graph/Contracts/Topologies/` | `IGraphTopology`, `IEdgeTopology`, `EdgeTopologyAsGraphTopology`, the successor contracts `ISuccessors`/`IDagSuccessors`/`ITreeSuccessors` with their static adapters, the vertex universe's `IVertices`/`IDenseVertices`, and the capabilities beside the chain — `IPredecessors` with `ReversedSuccessors`, `IWeightedSuccessors` with its projection and static adapter, and `IChildSlots`/`IMutableChildSlots` with `ChildSlotsChildren`, and the slots-to-tree bridge `SlotTreeSuccessors` with `IChildSlotsSource` (§3.2) |
