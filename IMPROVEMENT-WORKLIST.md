@@ -3246,8 +3246,11 @@ fixed workload.
     - Acyclicity follows from the strictly decreasing distance every accepted edge records: a test
       asserts that strict decrease over the stored edges and that a topological order exists.
     - The solution's `DagFold.Fold` call passes the value through P2.2's instance overload. The two
-      old static child topologies are retired as the item authorizes, their configurations in W1's
-      DAG suite replaced by the two new witnesses' and their two rows added to §13.7.
+      old static child topologies are retired as the item authorizes. Like the new witnesses they
+      are internal solution types, which a public test class cannot name in a base list, so neither
+      the old nor the new ones are configured in W1's DAG suite: each of the new witnesses' own test
+      classes composes `SuccessorLaws.DagViolations` over the built graph and passes the same law the
+      suite holds, and the two are recorded in one §13.7 mechanisms bullet.
     - The counting algorithms and their direct adjacency walk stay untouched as the arm the fold is
       measured against; only the fold arm's topology changes.
   - Territory: `DSAExperimentation.LeetCode.Solutions/NumberOfRestrictedPathsFromFirstToLastNode/`
@@ -3258,8 +3261,9 @@ fixed workload.
     pending (phase 2)" for the two classes that already time these algorithms, if a name changes;
     this item.
   - Done when:
-    - each solution witness stores its relation once, is configured in P2.5-W1's DAG suite and
-      passes it, and its solution's tests pass with unchanged answers;
+    - each solution witness stores its relation once, passes the DAG law P2.5-W1's suite holds
+      through `SuccessorLaws.DagViolations` in its own test class (the internal witness cannot be a
+      public suite's type argument), and its solution's tests pass with unchanged answers;
     - the stored relation's edges all strictly decrease `Dist`, and a topological order exists over
       the stored relation;
     - the fold arm keeps one body and hands its witness through `DagFold`'s instance overload;
@@ -10851,6 +10855,41 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   §13.7's paragraph, the 21-test run, both mutations with byte-identical restores, and `git diff`
   showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
   lint scope applies beyond the lander's gate. (w1)
+- 2026-12-04 — P2.5-W2's record holds when re-read at HEAD, with its suite sentence and its §13.7
+  count corrected to the shipped form. At HEAD `RestrictedPathSuccessors` and `WaysSuccessors` are
+  `internal readonly struct`s implementing `IDagSuccessors<RestrictedPathNode,
+  ListChildren<RestrictedPathNode>>` and `IDagSuccessors<WaysNode, ListChildren<WaysNode>>`, built
+  once inside `RestrictedPathGraph.Build` (`:28-35`) and `WaysGraph.Build` (`:26-33`) after the
+  single Dijkstra run and stored by the node's own id (LC 1786's 1-based ids index `node.Id - 1`,
+  LC 1976's 0-based ids index `node.Id`); each graph exposes the value beside `First`/`Start`, both
+  fold arms hand it to `DagFold.Fold`'s instance overload
+  (`NumberOfRestrictedPathsFromFirstToLastNodeSolution.cs:68-72`,
+  `NumberOfWaysToArriveAtDestinationSolution.cs:69-72`), and the naive DFS arms read the adjacency
+  directly and are unchanged. The old `RestrictedPathChildTopology.cs` and `WaysChildTopology.cs`
+  are deleted and no `.cs` file names them. `RestrictedPathSuccessorsTests` and
+  `WaysSuccessorsTests` compose `SuccessorLaws.DagViolations`, assert every stored edge strictly
+  decreases `Dist`, and assert ordering by decreasing `Dist` is a topological order; "Measurement
+  pending (phase 2)" names both benchmark classes under P2.5. The filter
+  `FullyQualifiedName~NumberOfRestrictedPathsFromFirstToLastNode|FullyQualifiedName~NumberOfWaysToArriveAtDestination`
+  passes 18/18. Both proofs reproduce: changing `RestrictedPathSuccessors.Build`'s strict
+  comparison to `<=` and `WaysSuccessors.Build`'s equality to `<=` each fail all three witness
+  tests, and removing `IDagSuccessors` from `RestrictedPathSuccessors` fails the Solutions build
+  with CS0315 at the fold call; each file was restored with its `md5sum` equal to HEAD's blob, so
+  `git diff` is empty. The corrections: the Change's "their configurations in W1's DAG suite
+  replaced by the two new witnesses' and their two rows added to §13.7" was never true — the
+  witnesses are internal solution types, which a public test class cannot name in a base list, so
+  neither they nor the old static topologies are configured in the suite (the loop decision at
+  landing records the composition instead), and §13.7 holds one mechanisms bullet naming both —
+  and the first done-when's "is configured in P2.5-W1's DAG suite and passes it" now states that
+  composition. No code, test, verdict, item status or pending entry changes. This is the pass's
+  unit because every implementable item is claimed (`measure-phase-2` by w5, `measure-phase-3` by
+  w4, `records-p2.2-w2-audit` by w2 and `records-p2.6-w2-audit` by w3) or waits (P2.7-W2a to W2d
+  on the measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4
+  on the phase-2 audit). It claims `records-p2.5-w2-audit`. Checked: the witness, graph, node and
+  solution files and the two test files at HEAD, ARCHITECTURE §13.7's bullet, "Measurement pending
+  (phase 2)", the 18-test run, both witness mutations and the interface-removal build with
+  byte-identical restores, and `git diff` showing only this ledger. Docs-only, so the ledger is the
+  only changed file and no build, test or lint scope applies beyond the lander's gate. (w1)
 
 - 2026-12-04 — P2.2-W2's shipped state holds against its done-when at HEAD, with one proof
   correction. `GridCell` (a `readonly record struct(int Row, int Col)`), `CellChildren` and
