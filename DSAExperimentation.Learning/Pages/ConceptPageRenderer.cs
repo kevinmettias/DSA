@@ -149,34 +149,6 @@ internal static class ConceptPageRenderer
         text.Append(LearningConstants.LineFeed);
     }
 
-    // Applications the curation proposes and the code does not answer: never mixed with the problems
-    // section, which lists strategy reductions, so potential applicability reads as what it is.
-    private static void AppendProposed(StringBuilder text, IReadOnlyList<ProposedApplication> proposed, string conceptTitle)
-    {
-        text.Append("## Proposed applications").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
-
-        if (proposed.Count == 0)
-        {
-            AppendNone(text);
-            return;
-        }
-
-        foreach (var application in proposed)
-        {
-            text.Append("- **").Append(application.Title).Append("** (`").Append(application.Slug).Append("`) — not implemented; ")
-                .Append("would apply ").Append(conceptTitle);
-
-            if (application.Variation is { } variation)
-            {
-                text.Append(" / ").Append(variation);
-            }
-
-            text.Append(LearningConstants.LineFeed);
-        }
-
-        text.Append(LearningConstants.LineFeed);
-    }
-
     private static void AppendApplications(StringBuilder text, IReadOnlyList<VariationApplications> applications)
     {
         text.Append("## Problems").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
@@ -241,6 +213,35 @@ internal static class ConceptPageRenderer
     // for it, read from the verdict counts the line already carries rather than a second fact.
     private static int NotApplicableCount(StrategyApplication strategy) =>
         strategy.VerdictCounts.FirstOrDefault(count => count.Kind == ConceptApplications.NotApplicableWord).Count;
+
+    // Applications the curation proposes and the code does not answer: never mixed with the problems
+    // section, which lists strategy reductions, so potential applicability reads as what it is.
+    private static void AppendProposed(StringBuilder text, IReadOnlyList<ProposedApplication> proposed, string conceptTitle)
+    {
+        text.Append("## Proposed applications").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+
+        if (proposed.Count == 0)
+        {
+            AppendNone(text);
+            return;
+        }
+
+        foreach (var application in proposed)
+        {
+            text.Append("- **").Append(application.Title).Append("** (`").Append(application.Slug).Append("`) — not implemented; ")
+                .Append("would apply ").Append(conceptTitle);
+
+            if (application.Variation is { } variation)
+            {
+                text.Append(" / ").Append(variation);
+            }
+
+            text.Append(LearningConstants.LineFeed);
+        }
+
+        text.Append(LearningConstants.LineFeed);
+    }
+
 
     private static void AppendNone(StringBuilder text) => text.Append("- none").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 }

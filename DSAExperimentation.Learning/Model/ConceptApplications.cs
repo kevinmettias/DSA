@@ -98,6 +98,22 @@ internal static class ConceptApplications
                 RequiredConceptsOf(solution, method),
                 DomainIdentityOf(solution, method)))];
 
+    // A problem's LeetCode slug, the identity every generated view names it by.
+    internal static string SlugOf(Type solution) => CatalogColumns.QuestionOf(solution).TitleSlug;
+
+
+    // One strategy of a problem as the pages see it, exposed so the problem index - which reads the
+    // curated reductions from the other side - states the same roles, verdicts, required concepts and
+    // declared domain instead of deriving them a second time.
+    internal static StrategyApplication StrategyOf(Type solution, string method) =>
+        new(
+            method,
+            StrategySet.RolesOf(solution, method),
+            VerdictCountsOf(solution, method),
+            RequiredConceptsOf(solution, method),
+            DomainIdentityOf(solution, method));
+
+
     private static IReadOnlyList<(string Kind, int Count)> VerdictCountsOf(Type solution, string method)
     {
         var counts = CatalogVerification.For(solution).CountsOf(method);
@@ -120,18 +136,4 @@ internal static class ConceptApplications
     // other type; null when the strategy declares none and answers the problem's every input.
     private static string? DomainIdentityOf(Type solution, string method) =>
         StrategySet.DomainOf(solution, method) is { } domain ? TypeIdentity.Of(domain) : null;
-
-    // A problem's LeetCode slug, the identity every generated view names it by.
-    internal static string SlugOf(Type solution) => CatalogColumns.QuestionOf(solution).TitleSlug;
-
-    // One strategy of a problem as the pages see it, exposed so the problem index - which reads the
-    // curated reductions from the other side - states the same roles, verdicts, required concepts and
-    // declared domain instead of deriving them a second time.
-    internal static StrategyApplication StrategyOf(Type solution, string method) =>
-        new(
-            method,
-            StrategySet.RolesOf(solution, method),
-            VerdictCountsOf(solution, method),
-            RequiredConceptsOf(solution, method),
-            DomainIdentityOf(solution, method));
 }

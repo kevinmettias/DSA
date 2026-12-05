@@ -70,21 +70,6 @@ internal static class ConceptPageBuilder
 
     private static string TitleOf(Type conceptType) => ConceptSet.InstanceOf(conceptType).Title;
 
-    // The question-end reductions curated as proposals for this concept: applicability the code does
-    // not implement, kept apart from the strategy reductions the problems section lists.
-    private static IReadOnlyList<ProposedApplication> ProposedOf(Type conceptType) =>
-        [.. CuratedRelationships.All
-            .Where(relationship => relationship.Kind == RelationshipKind.ReducesTo
-                && relationship.Evidence == EvidenceClass.Proposed
-                && relationship.From.Kind == RelationshipEndKind.Question
-                && relationship.To.Type == conceptType)
-            .Select(relationship => new ProposedApplication(
-                LeetCodeCatalog.Question(ConceptApplications.SlugOf(relationship.From.Type)).Title,
-                ConceptApplications.SlugOf(relationship.From.Type),
-                relationship.Variation?.Title))
-            .Distinct()
-            .OrderBy(application => application.Title, StringComparer.Ordinal)];
-
     private static IReadOnlyList<ImplementationView> ImplementationsOf(
         Type conceptType,
         IReadOnlyList<SpecializationView> specializations,
@@ -157,8 +142,25 @@ internal static class ConceptPageBuilder
     // containing class is what a specialization record's evidence names.
     private static string ClassOf(string armIdentity) => armIdentity[..armIdentity.LastIndexOf('.')];
 
+
     private static DateOnly? MeasuredOf(IndexRow row, BaselineMeasurements measurements) =>
         measurements.ArmIdentities.Contains(row.From) && measurements.ArmIdentities.Contains(row.To)
             ? measurements.Captured
             : null;
+
+
+    // The question-end reductions curated as proposals for this concept: applicability the code does
+    // not implement, kept apart from the strategy reductions the problems section lists.
+    private static IReadOnlyList<ProposedApplication> ProposedOf(Type conceptType) =>
+        [.. CuratedRelationships.All
+            .Where(relationship => relationship.Kind == RelationshipKind.ReducesTo
+                && relationship.Evidence == EvidenceClass.Proposed
+                && relationship.From.Kind == RelationshipEndKind.Question
+                && relationship.To.Type == conceptType)
+            .Select(relationship => new ProposedApplication(
+                LeetCodeCatalog.Question(ConceptApplications.SlugOf(relationship.From.Type)).Title,
+                ConceptApplications.SlugOf(relationship.From.Type),
+                relationship.Variation?.Title))
+            .Distinct()
+            .OrderBy(application => application.Title, StringComparer.Ordinal)];
 }

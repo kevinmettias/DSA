@@ -24,19 +24,33 @@ internal static class ProblemReductions
                 ConceptApplications.StrategyOf(solutionType, method),
                 ReductionsOf(solutionType, method)))];
 
-    private static IReadOnlyList<ProblemConcept> ReductionsOf(Type solutionType, string method) =>
-        [.. CuratedRelationships.All
-            .Where(relationship => relationship.Kind == RelationshipKind.ReducesTo
+    private static IReadOnlyList<ProblemConcept> ReductionsOf(Type solutionType, string method)
+    {
+        var reductions = new List<ProblemConcept>();
+
+        foreach (var relationship in CuratedRelationships.All)
+        {
+            var reducesThisStrategyToAConcept = relationship.Kind == RelationshipKind.ReducesTo
                 && relationship.From.Kind == RelationshipEndKind.Strategy
                 && relationship.From.Type == solutionType
                 && relationship.From.Member == method
-                && relationship.To.Kind == RelationshipEndKind.Concept
-                && relationship.Variation is not null)
-            .Select(relationship => new ProblemConcept(
-                relationship.To.Type,
-                ConceptSet.InstanceOf(relationship.To.Type).Title,
-                relationship.Variation!.Title))
-            .Distinct()
-            .OrderBy(reduction => reduction.Title, StringComparer.Ordinal)
-            .ThenBy(reduction => reduction.Variation, StringComparer.Ordinal)];
+                && relationship.To.Kind == RelationshipEndKind.Concept;
+
+            if (reducesThisStrategyToAConcept && relationship.Variation is { } variation)
+            {
+                reductions.Add(new ProblemConcept(
+                    relationship.To.Type,
+                    ConceptSet.InstanceOf(relationship.To.Type).Title,
+                    variation.Title));
+            }
+        }
+
+        return
+        [
+            .. reductions
+                .Distinct()
+                .OrderBy(reduction => reduction.Title, StringComparer.Ordinal)
+                .ThenBy(reduction => reduction.Variation, StringComparer.Ordinal),
+        ];
+    }
 }

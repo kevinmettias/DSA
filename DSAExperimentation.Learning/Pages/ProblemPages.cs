@@ -51,19 +51,6 @@ internal static class ProblemPages
         return pages;
     }
 
-    internal static void Write(string root, IReadOnlyList<GeneratedPage> pages)
-    {
-        foreach (var page in pages)
-        {
-            var path = Path.Combine(root, page.RelativePath);
-            var directory = Path.GetDirectoryName(path)
-                ?? throw new InvalidOperationException($"The generated page path {path} names no directory.");
-
-            Directory.CreateDirectory(directory);
-            File.WriteAllText(path, page.Content, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
-        }
-    }
-
     private static string RenderProblem(Type solutionType)
     {
         var slug = ConceptApplications.SlugOf(solutionType);
@@ -126,14 +113,6 @@ internal static class ProblemPages
         return text.ToString();
     }
 
-    private static void AppendStrategyLine(StringBuilder text, string name, IReadOnlyList<string> values)
-    {
-        if (values.Count > 0)
-        {
-            text.Append("- ").Append(name).Append(": ").AppendJoin(", ", values).Append(LearningConstants.LineFeed);
-        }
-    }
-
     private static void AppendList(StringBuilder text, IReadOnlyList<string> values, string empty = "(none stated)")
     {
         if (values.Count == 0)
@@ -147,6 +126,16 @@ internal static class ProblemPages
             text.Append("- ").Append(value).Append(LearningConstants.LineFeed);
         }
     }
+
+
+    private static void AppendStrategyLine(StringBuilder text, string name, IReadOnlyList<string> values)
+    {
+        if (values.Count > 0)
+        {
+            text.Append("- ").Append(name).Append(": ").AppendJoin(", ", values).Append(LearningConstants.LineFeed);
+        }
+    }
+
 
     private static string RenderReadme(IReadOnlyList<Type> problems)
     {
@@ -165,5 +154,19 @@ internal static class ProblemPages
         }
 
         return text.ToString();
+    }
+
+
+    internal static void Write(string root, IReadOnlyList<GeneratedPage> pages)
+    {
+        foreach (var page in pages)
+        {
+            var path = Path.Combine(root, page.RelativePath);
+            var directory = Path.GetDirectoryName(path)
+                ?? throw new InvalidOperationException($"The generated page path {path} names no directory.");
+
+            Directory.CreateDirectory(directory);
+            File.WriteAllText(path, page.Content, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+        }
     }
 }

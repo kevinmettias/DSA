@@ -8784,6 +8784,30 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     warnings and 0 errors, `DSAExperimentation.Tests` passed 5,428 of 5,428 and
     `DSAExperimentation.Learning.Tests` passed 222 of 222.
 
+- **P2.89 The Learning project through the changed-file lint gate — DONE (2026-12-05; the owner's
+  architectural-stabilization round; conformance fixes, no output change).**
+  - Why: P2.88 took the round's library files through the repository's changed-file check; the
+    Learning project's sources, which the round rewrote heavily (the relationship factories, the
+    page builders and renderers, the problem index), had never been through it. The first run
+    reported eight findings across six files.
+  - Change:
+    - `ProblemReductions` replaced its LINQ pipeline's null-forgiven variation and its six-clause
+      filter with a named local and a pattern, so the relation is readable and the compiler's
+      certainty is the pattern's. Six files' members were reordered into their callers' order - the
+      factories in `Relationship`, the helpers in `ConceptApplications`, `ConceptPageBuilder`,
+      `ConceptPageRenderer`, `ProblemPages` and `StudyPages` - and `StudyPages`' README file-name
+      constant moved with the other constants. No method changed behaviour; regeneration produced
+      byte-identical pages, study views and index.
+  - Territory: `DSAExperimentation.Learning/Model/` and `Pages/` (the seven files above); this item.
+  - Done when: the changed-file lint over the Learning sources reports nothing, the suites pass, and
+    every generated view is byte-identical.
+  - Must not: change a generated page, a concept's prose or a curated relationship, or move a public
+    surface member where the checker did not ask.
+  - Proof: the re-run over every Learning source file reports no findings; the regenerated index,
+    concept pages, problem pages and study views are byte-identical to HEAD; `DSA.slnx` built with
+    0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,428 of 5,428 and
+    `DSAExperimentation.Learning.Tests` passed 222 of 222.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

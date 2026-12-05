@@ -114,14 +114,6 @@ internal readonly record struct Relationship
             EvidenceClass.Declared,
             source);
 
-    private static Relationship ConceptPair(Type from, RelationshipKind kind, Type to, string source) =>
-        new(
-            new RelationshipStatement(
-                RelationshipEnd.Concept(from),
-                kind,
-                RelationshipEnd.Concept(to)),
-            EvidenceClass.Declared,
-            source);
 
     private static void RequireVariation(RelationshipStatement statement, Variation? variation)
     {
@@ -179,4 +171,14 @@ internal readonly record struct Relationship
             throw new ArgumentException(NoSourceMessage, nameof(source));
         }
     }
+
+
+    private static Relationship ConceptPair(Type from, RelationshipKind kind, Type to, string source) =>
+        new(
+            new RelationshipStatement(
+                RelationshipEnd.Concept(from),
+                kind,
+                RelationshipEnd.Concept(to)),
+            EvidenceClass.Declared,
+            source);
 }

@@ -17,6 +17,8 @@ internal static class StudyPages
 
     private const string StudyFolder = "Study";
 
+    private const string ReadmeFileName = "README.md";
+
     private const string NoDirectoryMessage = "A generated study page's path under the repository root names no directory.";
 
     internal static string StudyDirectory =>
@@ -26,7 +28,6 @@ internal static class StudyPages
 
     internal static string ReadmePath => Path.Combine(StudyDirectory, ReadmeFileName);
 
-    private const string ReadmeFileName = "README.md";
 
     internal static string AllBlindPagePath => Path.Combine(StudyDirectory, $"blind-{AllLabel}.md");
 
@@ -56,48 +57,6 @@ internal static class StudyPages
 
         return pages;
     }
-
-    // The study views' own index: the eight modes ARCHITECTURE 21.7 names, each pointed at the artifact
-    // that serves it, and every family's path, blind list and key linked. Generated like the pages, so a
-    // renamed page or family cannot leave a dead link here.
-    private static string RenderReadme(IReadOnlyList<FamilyDefinition> definitions)
-    {
-        var text = new StringBuilder();
-
-        text.Append("# Study views").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
-        GeneratedNote.Append(text, RefreshCommand);
-        text.Append("The study views support the eight modes ARCHITECTURE 21.7 names. Each line below points")
-            .Append(LearningConstants.LineFeed);
-        text.Append("at the generated artifact that serves it; the concept and problem indexes are one folder")
-            .Append(LearningConstants.LineFeed);
-        text.Append("up.").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
-
-        text.Append("## Modes").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
-        AppendMode(text, "Concept study", "a concept's twelve authored sections and generated facts: [the concept index](../README.md).");
-        AppendMode(text, "Specialization study", "each concept page's specialization records, whose prose is the To concept's document.");
-        AppendMode(text, "Comparative study", "a concept page's related concepts, and a problem page's strategies with their roles: [the problem index](../Problems/README.md).");
-        AppendMode(text, "Guided derivation", "a problem listed with its family, concept and variation: [the all-families key](blind-all-key.md).");
-        AppendMode(text, "Blind problem solving", "the problems without their labels: [the all-families list](blind-all.md), and each family's list below.");
-        AppendMode(text, "Standalone reconstruction, generalization exercise and transfer assessment", "recorded in the owner's practice log and summarized on [the progress page](progress.md).");
-        text.Append(LearningConstants.LineFeed);
-
-        text.Append("## Families").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
-
-        foreach (var definition in definitions)
-        {
-            text.Append("- [").Append(definition.Title).Append("](").Append(FileName(PathPagePath(definition.Family)))
-                .Append(") - [blind](").Append(FileName(BlindPagePath(definition.Family))).Append("), [key](")
-                .Append(FileName(BlindKeyPath(definition.Family))).Append(')')
-                .Append(LearningConstants.LineFeed);
-        }
-
-        return text.ToString();
-    }
-
-    private static void AppendMode(StringBuilder text, string mode, string artifact) =>
-        text.Append("- ").Append(mode).Append(" - ").Append(artifact).Append(LearningConstants.LineFeed);
-
-    private static string FileName(string relativePath) => Path.GetFileName(relativePath);
 
     // A family's study path: its authored definition, then its concepts in StudyOrder, each with the
     // variations ConceptSet declares and the problems the page model already groups by variation.
@@ -169,6 +128,49 @@ internal static class StudyPages
     }
 
     private static string UrlOf(string titleSlug) => LeetCodeCatalog.Question(titleSlug).Url.AbsoluteUri;
+
+
+    // The study views' own index: the eight modes ARCHITECTURE 21.7 names, each pointed at the artifact
+    // that serves it, and every family's path, blind list and key linked. Generated like the pages, so a
+    // renamed page or family cannot leave a dead link here.
+    private static string RenderReadme(IReadOnlyList<FamilyDefinition> definitions)
+    {
+        var text = new StringBuilder();
+
+        text.Append("# Study views").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        GeneratedNote.Append(text, RefreshCommand);
+        text.Append("The study views support the eight modes ARCHITECTURE 21.7 names. Each line below points")
+            .Append(LearningConstants.LineFeed);
+        text.Append("at the generated artifact that serves it; the concept and problem indexes are one folder")
+            .Append(LearningConstants.LineFeed);
+        text.Append("up.").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+
+        text.Append("## Modes").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        AppendMode(text, "Concept study", "a concept's twelve authored sections and generated facts: [the concept index](../README.md).");
+        AppendMode(text, "Specialization study", "each concept page's specialization records, whose prose is the To concept's document.");
+        AppendMode(text, "Comparative study", "a concept page's related concepts, and a problem page's strategies with their roles: [the problem index](../Problems/README.md).");
+        AppendMode(text, "Guided derivation", "a problem listed with its family, concept and variation: [the all-families key](blind-all-key.md).");
+        AppendMode(text, "Blind problem solving", "the problems without their labels: [the all-families list](blind-all.md), and each family's list below.");
+        AppendMode(text, "Standalone reconstruction, generalization exercise and transfer assessment", "recorded in the owner's practice log and summarized on [the progress page](progress.md).");
+        text.Append(LearningConstants.LineFeed);
+
+        text.Append("## Families").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+
+        foreach (var definition in definitions)
+        {
+            text.Append("- [").Append(definition.Title).Append("](").Append(FileName(PathPagePath(definition.Family)))
+                .Append(") - [blind](").Append(FileName(BlindPagePath(definition.Family))).Append("), [key](")
+                .Append(FileName(BlindKeyPath(definition.Family))).Append(')')
+                .Append(LearningConstants.LineFeed);
+        }
+
+        return text.ToString();
+    }
+
+    private static void AppendMode(StringBuilder text, string mode, string artifact) =>
+        text.Append("- ").Append(mode).Append(" - ").Append(artifact).Append(LearningConstants.LineFeed);
+
+    private static string FileName(string relativePath) => Path.GetFileName(relativePath);
 
     internal static string PathPagePath(ConceptFamily family) =>
         Path.Combine(StudyDirectory, $"path-{FamilyNames.KebabCase(family)}.md");
