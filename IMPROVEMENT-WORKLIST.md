@@ -1884,7 +1884,10 @@ for this line.**
   `FamilyDefinition` with its authored prose; `Practice/log.tsv` is added with its header row only.
   The family-definition, blind-entry, key-order and progress-summarizer tests hold the rules, and the
   freshness test covers every study page but `progress.md`. Re-verified at HEAD on 2026-12-03:
-  `DSAExperimentation.Learning.Tests` builds and passes 198 of 198.
+  `DSAExperimentation.Learning.Tests` builds and passes 198 of 198; re-read at HEAD on 2026-12-04,
+  the project passes 205 of 205 (the seven more are P1.7's and P1.8-W3's tests added to
+  `ConceptPageRendererTests`, `SliceWalkTests`, `StrategySetTests` and `VerticalSliceWalkTests`),
+  and regenerating the pages with `study` leaves `git diff` empty.
   - Why: the concept index answers "what serves this problem" only for a reader who already knows
     which concept to look up. §21.7's study views turn the index outward: a concept-first path
     orders a family's concepts for study, a blind list withholds every label so recognition is
@@ -12453,6 +12456,35 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   both proofs before and after their byte-identical restores, and `git diff` showing only this
   ledger. Docs-only, so the ledger is the only changed file and no build or lint scope applies
   beyond the lander's gate. (w1)
+
+- 2026-12-04 — P1.6's record holds when re-read against HEAD, with its test count refreshed. The
+  `study` command (`Program.cs:60-74`) writes twelve pages — a path, a blind list and a key for each
+  of the three family definitions, the two all-family lists and their keys, and the progress
+  summary — and regenerating them at HEAD leaves `git diff` empty, so the generator and the
+  committed pages agree. The three family records under `Families/` each carry a sealed
+  `FamilyDefinition` with its authored `.md` beside it, discovered by reflection in
+  `FamilySet.All()`; `Practice/log.tsv` holds its header row alone; and
+  `StudyPagesTests.GeneratedStudyPages_MatchTheCode` exempts only `ProgressPath`, naming `study` as
+  the refresh command. The one stale fact was the count: 198 of 198 was the project at the
+  2026-12-03 re-read, and at HEAD it is 205 of 205, the seven more being `[Fact]`s added to
+  `ConceptPageRendererTests` (2), `SliceWalkTests` (1), `StrategySetTests` (3) and
+  `VerticalSliceWalkTests` (1) by P1.7 and P1.8-W3 — `git diff f0336635 HEAD` over the test project
+  adds seven test attributes and removes none. Both record proofs were rerun: appending a variation
+  label to one blind entry fails `BlindListTests.EveryBlindEntry_IsExactlyTheCatalogsTitleAndUrl`
+  (1 failed), and removing `LowerBoundSearch` from `BoundaryMaintenanceFamily.StudyOrder` fails
+  `FamilyDefinitionRulesTests.Findings_TheLearningProjectsDefinitions_NameExactlyTheirConcepts`
+  (1 failed); both files were restored and the full project then passed 205 of 205. This is the
+  pass's unit because every implementable item is claimed (`measure-phase-3` by w3, and the P1.7,
+  P2.1 and P2.8 parent-record audits by peers) or waits (P2.7-W2a to W2d on the phase-2
+  measurement's remaining sub-passes, whose next class could not be run while w3's phase-3
+  measurement was writing class output at 21:19 under the same `F:/build/bdn-ab.lock`; P2.8b on the
+  owner queue; P3.3-W2 and phase 3's audit on P3.4; and phase 4 on phase 3's audit). It claims
+  `records-p1.6`. Checked: the twelve committed pages and their regeneration, `Program.cs`,
+  `StudyPages.cs`, `FamilySet.cs`, `FamilyNames.cs`, `FamilyDocuments.cs`, the three
+  `Families/*.cs`/`.md` pairs, `Practice/log.tsv`, `StudyPagesTests`, `FamilyDefinitionRulesTests`,
+  `BlindListTests`, `ProgressSummaryTests`, the two mutation runs, the restored suite's 205 of 205,
+  and `git diff` showing only this ledger. Docs-only, so the ledger is the only committed file and
+  no build, test or lint scope applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
