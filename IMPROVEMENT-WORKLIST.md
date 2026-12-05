@@ -4242,8 +4242,13 @@ fixed workload.
       passes (phase base `514c86d5` vs `69d3473b`) and one A/A, all with `-lock F:/build/bdn-ab.lock`.
       Rows (before -> after, pass 1 / pass 2, each judged against the A/A): `DagTier` 10,000
       655,950 -> 596,200 ns (-27%) / 555,520 -> 681,000 ns (-13%), conclusive in both and the
-      same direction -> **moved, faster**; `GraphTier` 10,000 810,700 -> 715,200 ns (-29%) /
-      1,083,770 -> 1,064,900 ns (-30%), inconclusive in both -> **kept**; `DagTier` 200,000
+      same direction -> **kept**; the -27%/-13% are ratio changes, and the row's own times put the
+      `TreeTier` baseline about +24% / +41% between sides - its `GraphTier` row agreeing at about
+      +24% / +40% - past bdn-ab's 10% `noisy?` mark, which the README and M1a-2's record treat as
+      unmeasured, while the arm fell 9% then rose 23% in absolute time, so the ratio gain is the
+      baseline's slowdown, not the arm's speed ("L12 loop decisions", 2026-12-04); `GraphTier` 10,000
+      810,700 -> 715,200 ns (-29%) / 1,083,770 -> 1,064,900 ns (-30%), inconclusive in both ->
+      **kept**; `DagTier` 200,000
       15,840,530 -> 11,967,500 ns (-18%) / 18,784,770 -> 18,758,400 ns (-21%), inconclusive in
       both -> **kept**; `GraphTier` 200,000 18,885,960 -> 15,096,600 ns (-13%) / 25,068,950 ->
       24,144,400 ns (-24%), inconclusive then conclusive, so one pass alone -> **kept**. The
@@ -10289,6 +10294,30 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   dated decision entries that quote the old invocation stand as history), and `git diff` showing
   only this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint
   scope applies beyond the lander's gate. (w1)
+- 2026-12-04 — P2.7-M's M1a-1 record is re-read: its `DagTier` 10,000 row is a kept candidate, not
+  a moved one. The record quoted bdn-ab's `change` column (a ratio change) and the A/A judgment,
+  but not the report's baseline-moved column or its `noisy?` mark, so the row read as the arm's
+  speedup. The row's own times fix the `TreeTier` baseline's move between sides at about +24%
+  (pass 1) and +41% (pass 2) at 10,000, the class's `GraphTier` row agreeing, and at about -8% /
+  +26% at 200,000, so every 10,000 row and the 200,000 pass-2 rows lie past the report's 10%
+  `noisy?` threshold. The README says to treat a `noisy?` row as
+  unmeasured, and M1a-2's record applied exactly that rule to the same class family (its baseline
+  moved +27% / +60% and every row was kept: "the ratio gains are the baseline's slowdown, not the
+  arms' speed"). In absolute time `DagTier` 10,000 fell 9% then rose 23%, so no reading makes it a
+  strict gain; P2.7-W2a records it kept. The derived `TreeTier` moves also join M1a-2 to M1a-6's
+  flagged finding that the retargeted tree fold is slower, which the phase-2 audit reads. This
+  supersedes only the parenthetical in the 2026-12-04 decision on W2a/W2b's retarget verdicts that
+  cited M1a-1's "moved, faster" as the precedent; that decision's verdict definitions and every
+  other change stand. The record is annotated in place and this entry records the re-reading; the
+  row is not re-measured (the logs lie outside a worker's writable paths) and no item status,
+  class, part, candidate or pending entry changes. This is the pass's unit because every
+  implementable item is claimed (`measure-phase-2` by w5 and `measure-phase-3` by w4) or waits
+  (P2.7-W2a to W2d on the phase-2 measurement's remaining sub-passes, P2.8b on the owner queue,
+  P3.3-W2 on P3.4, and phase 4 on the phase-2 audit). It claims `records-m1a-1-baseline`. Checked:
+  M1a-1's before/after times against bdn-ab `report.go`'s `comparison.change()` and its
+  `comparisonCells` baseline-moved column and `noisy?` marker, the README's `noisy?` rule, M1a-2's
+  record, and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file
+  and no build, test or lint scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
