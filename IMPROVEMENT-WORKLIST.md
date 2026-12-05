@@ -6835,13 +6835,34 @@ measured.
     +8% within error, 88 B. The A/A's width is each row's own change column; the control moved +2% /
     +15% (`noisy?`) at Balanced 500, -8% / +11% (`noisy?`) at Balanced 1,000, +1% / +36% (`noisy?`) at
     Skewed 500 and +30% (`noisy?`) / +0% at Skewed 1,000. Verdicts: no arm is a strict gain at any
-    parameter set - every reduction from 1 is at most 0.007 (`BinaryFoldOverSlots` at Balanced 500)
-    against the two rows' summed A/A widths of 0.10, and the other four arms allocate 88 B to 64,072 B
-    against a control that allocates nothing, so their allocated bytes exceed the control's; every row
+    parameter set - the largest reduction from 1 on either side is 0.062 (`BinaryFoldOverSlots` at
+    Balanced 500: after-side ratio 0.938, before side 0.993; 0.955 / 0.995 in pass 2) against the two
+    rows' summed A/A widths of 0.10, and the other four arms allocate 88 B to 64,072 B against a
+    control that allocates nothing, so their allocated bytes exceed the control's; every row
     is recorded as measured and not a strict gain, and this pass selects nothing (P3.3-W2's). The rows
     are not the shipped path's answer by themselves: `MaterializedProjections` is D10's current form
     through `ZipFoldAlgebra`, and the fold's hand-written recursion is what the class already holds as
     its reference. Logs: `F:/build/loop/scratch/w3/P3.4/fold-run1/` and `.../fold-run2/`.
+    **Re-read 2026-12-04 (records pass):** the record holds at HEAD, with one sentence corrected.
+    What holds: the class is byte-identical at `1e2aabce5` and HEAD - the only commit over its file
+    is `dcb167eae`, an ancestor of `1e2aabce5` - and its arms (the `HandWrittenRecursion` baseline
+    and the five forms), `Shape`/`NodeCount` parameters and `Execution+Output` scopes are as recorded
+    (`BinaryTreeFoldFormBenchmarks.cs:21-69`); the pinned job is `BenchmarkConfig`'s
+    (`IterationCount=15, LaunchCount=1, WarmupCount=6`, `BenchmarkConfig.cs:35-37`); the landing
+    `4e38824d7` is docs-only and an ancestor of HEAD; both log directories exist, all four logs print
+    `BenchmarkRunner: End`, and `bdn-ab report` over each run reproduces every quoted ratio and
+    change, the control's absolute readings (992.0 -> 1,010.4 ns / 1,158.6 -> 1,174.6 ns at 500 and
+    1,182.0 -> 1,090.8 ns / 2,576.6 -> 3,348.1 ns at 1,000 in pass 1; 1.088 -> 1.253 us / 1.123 ->
+    1.530 us and 1.584 -> 1.759 us / 2.588 -> 2.599 us in pass 2), the allocations and the four
+    workload fingerprints, each read six times in each of the four logs; and the verdict holds - no
+    arm is a strict gain, the four non-binary arms reading 2.7x to 22x the control and allocating
+    88 B to 64,072 B against its nothing, and `BinaryFoldOverSlots`' largest reduction from 1 being
+    0.062 against the two rows' summed A/A widths of 0.10. The correction: the verdict sentence read
+    "every reduction from 1 is at most 0.007", which is the before side's ratio (0.993, a reduction
+    of 0.007; 0.995 in pass 2); the arm's measured ratio at HEAD is the after side (0.938, a
+    reduction of 0.062), so the sentence now states the largest reduction on either side, and the
+    verdict is unchanged because 0.062 is still below 0.10. No status, done-when, must-not, arm,
+    class, verdict or pending-list entry changes.
 
 Measurement pending (phase 3): `BinaryTreeRepresentationBenchmarks` and
 `BinaryTreeFoldFormBenchmarks`, added under `StrategySwaps` (P3.3-W1a and P3.3-W1b, one class
@@ -13544,6 +13565,27 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   over the class, `git log -1 658cf018f`, `git merge-base --is-ancestor 658cf018f HEAD`, and
   `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w2)
+- 2026-12-04 — P3.4-2's record holds when re-read against HEAD, with one sentence corrected. The
+  class is byte-identical at `1e2aabce5` and HEAD (`dcb167eae` is its only history and an ancestor of
+  `1e2aabce5`; `git diff --stat 1e2aabce5 HEAD` names no benchmark file), and its six arms,
+  parameters and `Execution+Output` scopes, the pinned `BenchmarkConfig` job, the landing
+  `4e38824d7`'s docs-only stat and ancestry, both log directories, all four logs' `BenchmarkRunner:
+  End`, every quoted ratio and change read back with `bdn-ab report` over both runs, the control's
+  absolute readings, the allocations and the four workload fingerprints (each six times in each of
+  the four logs) all hold. The correction is interpretive: "every reduction from 1 is at most 0.007"
+  used the before-side ratio (0.993), while the arm's measured ratio is the after side (0.938, a
+  reduction of 0.062); the sentence now states the largest reduction on either side, and the verdict
+  is unchanged because 0.062 is still below the two rows' summed A/A widths of 0.10. This is the
+  pass's unit because every implementable item is claimed (`measure-phase-2` by w4, `measure-phase-3`
+  by w3 and `records-m1a-9-audit` by w2) or waits (P2.7-W2b to W2d on the phase-2 measurement's
+  remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4's remaining sub-pass, and phase 3's
+  audit on the phase-2 audit), and P3.4-2's record had not been re-read. It claims
+  `records-p3.4-2-audit`. Checked: `BinaryTreeFoldFormBenchmarks.cs`, the class's and test file's
+  history, `BenchmarkConfig.cs:35-37`, `4e38824d7`'s stat and ancestry, `dcb167eae` against
+  `1e2aabce5`, `git diff --stat 1e2aabce5 HEAD`, the four log files' environment header, summary
+  tables, `BenchmarkRunner: End` and fingerprints, `bdn-ab report` over `fold-run1` and `fold-run2`,
+  the verdict arithmetic, and `git diff` showing only this ledger. Docs-only, so the ledger is the
+  only committed file and no build, test or lint scope applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
