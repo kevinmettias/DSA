@@ -10193,6 +10193,21 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   only this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint
   scope applies beyond the lander's gate. (w1)
 
+- 2026-12-04 — The w2 conflict on `4d5bcdbf` needed no redo: P3.3-W1 is DONE at HEAD, landed as
+  `420a4d545` by w1's records pass, and both parts' commits (`d08da8c9` for P3.3-W1a and
+  `dcb167ea` for P3.3-W1b) are ancestors of HEAD. `4d5bcdbf` changed only
+  IMPROVEMENT-WORKLIST.md — the parent-close wording and a loop decision — and HEAD carries the
+  same closure with the parts' hashes on their own lines, so re-applying it would change no
+  content and would list P3.3-W1 a second time, which the driver refuses. Re-verified at HEAD:
+  `BinaryTreeRepresentationBenchmarks` and `BinaryTreeFoldFormBenchmarks` exist under
+  `DSAExperimentation.Benchmarks/StrategySwaps/` with their `…Forms` helpers,
+  `WorkloadFingerprintTests` names neither class in `KnownProcessDependent`, the phase-3 pending
+  list names both, and both part commits are ancestors of HEAD. No unclaimed ready item
+  remained: `measure-phase-2` (w5) and `measure-phase-3` (w4) are claimed; P2.7-W2a to W2d wait on
+  the phase-2 measurement's remaining sub-passes, P2.8b on the owner queue, and P3.4, P3.3-W2 and
+  phase 4 on those items and the phase-2 audit. Docs-only, so the ledger is the only changed file
+  and no build, test or lint scope applies beyond the lander's gate. (w2)
+
 ### L12 recorded objectives (not yet specified or authorized)
 
 Recorded so that none is lost under phase 7's "the families". Each is specified like phase 0, with
