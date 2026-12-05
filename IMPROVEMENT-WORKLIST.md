@@ -8137,6 +8137,42 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,365 of 5,365 and
     `DSAExperimentation.Learning.Tests` passed 210 of 210.
 
+- **P2.66 Tabulation, the recurrence's explicit evaluation order — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's graph-evaluation passage distinguishes the evaluation strategies beside the
+    recurrence - recursive tree evaluation, memoization, tabulation, rolling-array, sparse and dense
+    results - and the library stated only the demand-driven pair (`Memoizer`, `DenseMemoizer`), both
+    of which recurse from the asked-for state. Tabulation is the other stated strategy, and it
+    carries a guarantee the memoizers cannot: no recursion, so a dependency chain deeper than any
+    call stack still evaluates. P2.62's concept said the library offered tabulation only in the dense
+    form, which this closes.
+  - Change:
+    - `Tabulation.Fill(stateCount, recurrence)` runs the same `IRecurrence<int, TResult>` the
+      memoizers run, filling states 0 to stateCount - 1 in ascending order and handing the recurrence
+      a run that reads the already-filled table instead of recursing. The dependency law - a read
+      points to a lower state - is the one precondition the library checks in this family, because
+      the fill order makes a forward read observable: the run throws `InvalidOperationException`
+      rather than returning a default. The whole table is returned, so a rolling-array realization is
+      the caller's space choice over it.
+  - Territory: `Algorithms/DynamicProgramming/`; `DSAExperimentation.Tests/Algorithms/DynamicProgramming/`;
+    the Learning concept (a third variation and its prose) and its curated implementation; the
+    regenerated `Learning/Generated/` page, study path and index; `ARCHITECTURE.md` §13's
+    DynamicProgramming row; this item.
+  - Done when: `DSAExperimentation` builds clean, its tests pass with the fill order, the constant
+    stack and the reported forward read, and `DSAExperimentation.Learning.Tests` passes against the
+    regenerated page and index; `Memoizer`/`DenseMemoizer`/`IRecurrence` are unchanged; no LeetCode,
+    benchmark or solution file change.
+  - Must not: change `IRecurrence`, `Memoizer`, `DenseMemoizer` or a LeetCode tier; add an engine for
+    rolling-array DP (it is a space choice over the returned table, not a fourth evaluation order);
+    accept a forward or negative read silently.
+  - Proof: the fibonacci fixture fills to [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]; a counted recurrence
+    is called once per state; a 200,000-state chain fills with no call frame, where the memoizers
+    would recurse to its depth; a forward read and a negative read each throw; an empty range returns
+    an empty table and a negative count is refused; the concept's study path lists the new variation
+    and its page names the type; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,372 of 5,372 and `DSAExperimentation.Learning.Tests` passed
+    210 of 210.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

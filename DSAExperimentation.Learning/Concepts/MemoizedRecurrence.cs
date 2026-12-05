@@ -5,8 +5,9 @@ namespace DSAExperimentation.Learning.Concepts;
 // The state-space-optimization family's concept (ARCHITECTURE 21.4, the review's state-space
 // optimization): an optimum over a space of states, stated as a recurrence - a state's result from
 // its sub-states' results - and evaluated once per state by remembering what has been computed.
-// The library's engine is Memoizer over IRecurrence for arbitrary states, and DenseMemoizer for the
-// states a dense integer range enumerates; the cache's representation is the variation.
+// The library's engines are Memoizer over IRecurrence for arbitrary states, DenseMemoizer for the
+// states a dense integer range enumerates, and Tabulation for the ascending explicit order with no
+// recursion; the cache's representation and the evaluation order are the variations.
 internal sealed record MemoizedRecurrence : Concept
 {
     public override string Title => "Memoized recurrence";
@@ -29,5 +30,14 @@ internal sealed record MemoizedRecurrence : Concept
         Concept = typeof(MemoizedRecurrence),
         Title = "Dense states",
         Change = "states are the integers of a declared range, and the cache is an array indexed by state",
+    };
+
+    // The states are filled in ascending order instead of being recursed from the asked-for one:
+    // every state computed once with no call frame, and a dependency on a higher state reported.
+    public static Variation AscendingTabulation { get; } = new()
+    {
+        Concept = typeof(MemoizedRecurrence),
+        Title = "Ascending tabulation",
+        Change = "every state of the range is filled in ascending order, so the evaluation recurses nowhere and a forward dependency is reported",
     };
 }

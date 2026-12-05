@@ -122,6 +122,10 @@ internal static class LibraryImplementations
             typeof(DenseMemoizer),
             typeof(MemoizedRecurrence),
             "DSAExperimentation/Algorithms/DynamicProgramming/DenseMemoizer.cs"),
+        Relationship.Implements(
+            typeof(Tabulation),
+            typeof(MemoizedRecurrence),
+            "DSAExperimentation/Algorithms/DynamicProgramming/Tabulation.cs"),
 
         // Adversarial search: the forward engine, its window-pruned configuration, and the two
         // specialized values.

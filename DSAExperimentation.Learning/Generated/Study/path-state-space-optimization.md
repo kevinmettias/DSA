@@ -18,6 +18,10 @@ shares that concept with frontier exploration, as the architecture's overlapping
 
 ## Memoized recurrence
 
+### Ascending tabulation
+
+- none
+
 ### Dense states
 
 - none

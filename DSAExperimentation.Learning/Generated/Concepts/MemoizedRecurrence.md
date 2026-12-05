@@ -39,7 +39,9 @@ are never checked. The recurrence must be total over the reachable states, since
 recurrence reaches without a base or a decomposition has no value. `DenseMemoizer` additionally
 requires its states to lie in 0 to stateCount - 1: a state outside the range throws
 `IndexOutOfRangeException` on the array access, and the caller declares the range as part of the
-contract. The state must be a complete key for its result - two states that compare equal must have
+contract. `Tabulation` requires a dependency to point to a lower integer state, and checks it: the
+fill order makes a forward read observable, so the run throws instead of returning a default a
+demand-driven cache would never have reached. The state must be a complete key for its result - two states that compare equal must have
 equal results, and a state mutated after being keyed breaks the cache.
 
 ## Invariants
@@ -72,7 +74,9 @@ itself, which is how a sub-state's result is obtained - through the same memo - 
 written as a recurrence and not as a traversal. `DenseMemoizer.Memoize` runs the same interface over
 `int` states with two arrays, one of results and one of computed flags, and the run hands itself down
 exactly as `MemoRun` does, so a recurrence written for the dictionary cache runs on the dense cache
-unchanged.
+unchanged. `Tabulation.Fill` runs it over an integer range in ascending order, handing the recurrence a run
+that reads the filled table instead of recursing, so the same recurrence is evaluated with a constant
+stack.
 
 ## Specialization axes
 
@@ -96,10 +100,11 @@ returns whatever the default of its result type is, silently.
 
 ## Deviations
 
-Bottom-up tabulation - filling the table in dependency order instead of recursing from the start -
-is the same computation without the recursion's depth; the library offers it only in the dense form,
-where the integer range gives an order to fill, and a caller that wants an explicit fill order writes
-it itself. Greedy algorithms are the other answer to an optimization: they take the locally best
+Bottom-up tabulation - filling the table in ascending order instead of recursing from the asked-for
+state - is stated as `Tabulation.Fill`: the same recurrence with no call frame however deep its
+dependency chain, every state in the range computed, and a forward read reported rather than answered.
+A rolling-array realization, which discards a result after its last use, is a space choice a caller
+makes over the table it returns. Greedy algorithms are the other answer to an optimization: they take the locally best
 choice and never look back, correct only when an exchange argument proves the choice safe, and the
 library states no greedy contract because there is no one shape to compile. Shortest-path relaxation
 is the state-space optimization seen as a weighted search - the states are positions, the transitions
@@ -147,6 +152,7 @@ only the run type that hands the memo to the recurrence and the dense cache's ar
 
 - `DSAExperimentation.Algorithms.DynamicProgramming.DenseMemoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/DenseMemoizer.cs)
 - `DSAExperimentation.Algorithms.DynamicProgramming.Memoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs)
+- `DSAExperimentation.Algorithms.DynamicProgramming.Tabulation` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/Tabulation.cs)
 
 ## Experiments
 
