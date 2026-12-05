@@ -8490,6 +8490,29 @@ the deferred list rather than another run.
     answer through the interface; `DSAExperimentation` built with 0 warnings,
     `DSAExperimentation.Tests` passed 5,330 of 5,330 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its passing counts marked
+    as the landing's and the §13 row's witness sentence recorded as an observation. `c817214bd` is
+    an ancestor of HEAD and its seven files are the item's Change, Territory and the regenerated
+    index; the diff since it over `DataStructures/LabeledTransitions`,
+    `DataStructures/Graph/Dags/Trees/Tries` and `DataStructures/AhoCorasick` is empty, so the
+    contract, both stores and the test are byte-identical at HEAD. At HEAD
+    `ILabeledTransitionStore<TState,TLabel>` refines `ILabeledTransitionLookup` with the one
+    `GetOrAddTargetFrom` member over `TState : class`; `TrieTransitionStore<TStore,TValue>` reads
+    `ChildFor` and grows `GetOrAddChildFor` through the node's lettered child store, and the
+    internal `AhoCorasickTransitionStore` reads its map's `TryGetValue` and adds through `Set`,
+    creating the node with the comparer it carries; the generated index carries the six rows (each
+    store's two `implements` rows, the trie store's `ILetteredTrieChildStore` constraint and the
+    contract's lookup refinement). The proof reran: the three focused facts pass; making the
+    automaton's get-or-add always create a node failed exactly
+    `Build_OverAnAutomaton_GrowsThePathOnce` (1 failed, 2 passed), and the content restore left
+    `git diff` empty and the three green. The restored file's working copy carries LF line endings
+    where the checkout writes CRLF, so `git status` reports it changed while its blob
+    (`5d51ecd6`) is unchanged and no content differs; the next checkout clears it. The Release
+    library builds with 0 warnings, `DSAExperimentation.Tests` passes 5,456 of 5,456 and
+    `DSAExperimentation.Learning.Tests` 226 of 226 at HEAD, so the record's 5,330 and 205 are the
+    landing's counts. Observation, not a gap: `ARCHITECTURE.md:943` names the contract and the two
+    lookup-only witnesses, so the two store witnesses appear in the index and the code but not in
+    that row's sentence; no done-when requires it.
 
 - **P2.49 The interval search tree — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -19545,6 +19568,33 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   focused facts before, under and after the mutation, the full library and Learning suites, and
   `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w3)
+- 2026-12-05 — P2.48's labeled-transition-store record holds when re-read against HEAD, with its
+  passing counts marked as the landing's and the §13 row's witness sentence recorded as an
+  observation. `c817214bd` is an ancestor of HEAD and its seven files are the item's Change,
+  Territory and the regenerated index; the diff since it over the three code folders is empty, so
+  the contract, the trie store, the internal automaton store and their test are byte-identical at
+  HEAD. At HEAD the contract refines the lookup with the one get-or-add member, the trie store reads
+  `ChildFor` and grows `GetOrAddChildFor`, the automaton store reads its map's `TryGetValue` and adds
+  through `Set` with the comparer, the automaton's node class and the store both stay internal, and
+  the six index rows are present. The proof reran: the three focused facts pass; always creating in
+  the automaton's get-or-add failed exactly `Build_OverAnAutomaton_GrowsThePathOnce` (1 failed, 2
+  passed), and the content restore left `git diff` empty and the three green - the working copy's LF
+  line endings where the checkout writes CRLF leave `git status` reporting the file while its blob
+  is unchanged, and no content differs. The Release library builds with 0 warnings,
+  `DSAExperimentation.Tests` passes 5,456 of 5,456 and `DSAExperimentation.Learning.Tests` 226 of
+  226 at HEAD, so the record's 5,330 and 205 are the landing's. Observation, not a gap: §13's row
+  names the contract and the lookup-only witnesses but not the two store witnesses; no done-when
+  requires it. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` and `records-p1.5-w2-audit` by claim directories with no owner file, and
+  `records-p2.44-audit` to `records-p2.47-audit` by peers) or deferred by the owner's 2026-12-04
+  directive (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's items), and
+  P2.48 is the next phase-2 library item no records claim had covered. It claims
+  `records-p2.48-audit`. Checked: the ancestry, the landing's `git show --stat` and per-file names,
+  the empty diff since it over the three code folders, the contract, both stores and their test at
+  HEAD, the lettered child store's two members, the six index rows, §13's row, the Release build,
+  the focused run before, under and after the mutation, the full library and Learning suites, and
+  `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
