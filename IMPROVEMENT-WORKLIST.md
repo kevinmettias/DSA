@@ -7992,8 +7992,8 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
   - Why: the directive keeps the concept index's library-focused work eligible (ARCHITECTURE §21.4,
     §21.7), and the review's adversarial-search family - minimax, negamax, alpha-beta, retrograde
     analysis - is realized by `Negamax`, `AlphaBeta`, `RetrogradeAnalysis` and `SpragueGrundy` over
-    the GameTheory contracts with no concept. It is the seventh family curated, and the last of the
-    review's eleven family names to be covered.
+    the GameTheory contracts with no concept. It is the seventh family curated this round; state-space
+    optimization is the one family name of the review's eleven still without concepts.
   - Change:
     - `AdversarialSearch` states the mover-valued negamax recurrence with the variations
       ExhaustiveValue, DepthLimitedEvaluation and WindowPruning; `RetrogradeAnalysis` is its finite-
