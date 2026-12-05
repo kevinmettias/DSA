@@ -25,7 +25,7 @@ namespace DSAExperimentation.Algorithms.Reducing;
 // here (unlike TreeFold.Fold's recursive default), since order can change a
 // reduce's result and callers must choose deliberately.
 /// <summary>Threads one state through every node of a tree or graph walk, in a caller-chosen order.</summary>
-public static class Reduce
+public static partial class Reduce
 {
     /// <summary>Reduces a tree in the given child order, from the algebra's seed.</summary>
     /// <param name="root">The tree's root, or null for an empty tree.</param>

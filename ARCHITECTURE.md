@@ -945,7 +945,7 @@ specifically:
 | `MinimumSpanningTrees/` | `MinimumSpanningTree`, with a vertex-universe overload and a weighted-successor instance overload beside its `IEnumerable` one | flat — `Kruskal` over `IWeightedSuccessors`, composing `KeyedDisjointSet` (§10.4) |
 | `NumberTheory/` | `GreatestCommonDivisor`, `GcdOperation`, `LeastCommonMultiple`, `Primality`, `PrimeFactorization`, `PrimeSieve`, `ModularPower`, `ModularInverse`, `FactorialTable<TModulus>`, `IntegerSquareRoot`, `SquareExceeds`, `PascalTriangle` | flat — no topology axis; the integer algorithms are generic over `IBinaryInteger<T>` (int and long each JIT-specialized), except `ModularPower`, which is `long`-only because squaring a residue must stay inside the type. `ModularInverse` and `FactorialTable<TModulus>` take their modulus as a struct witness (`Domain/Mathematics/Modular`'s `IPrimeModulus`), LeetCode's being `LeetCodeModulus` (§17.6) |
 | `Paths/` | `AllRootToLeafPaths` | flat — only one tier exists |
-| `Reducing/` | `BreadthFirstReduceOrder`, `DepthFirstReduceOrder`, `InOrderReduceOrder`, `DistanceMapReduceAlgebra`, `IReduceAlgebra`, `IReduceOrderStrategy`, `NodeCountReduceAlgebra`, `Reduce`, `ZipReduceAlgebra` | flat — order strategy (BFS/DFS) is a separate axis from topology tier |
+| `Reducing/` | `BreadthFirstReduceOrder`, `DepthFirstReduceOrder`, `InOrderReduceOrder`, `DistanceMapReduceAlgebra`, `IReduceAlgebra`, `IReduceOrderStrategy`, `NodeCountReduceAlgebra`, `Reduce` (its binary tier in `Reduce.Binary.cs`), `ZipReduceAlgebra`; the binary tier's `IBinaryOrderStrategy` and `InOrderSlotReduceOrder`, which read slots rather than compacted children (§13.7) | flat — order strategy (BFS/DFS) is a separate axis from topology tier |
 | `Sampling/` | `PrefixSumSampler`, `AliasSampler` | flat — an index drawn with probability proportional to its weight, from a ticket the caller draws: prefix sums and a binary search, O(log n) per draw, or Vose's alias table, O(1); both exact, so a test enumerates every ticket |
 | `Searching/` | `BinarySearch`, `SearchRange`, `NearestBoundary` (§19.7), `MonotonePredicateSearch`, `IMonotonePredicate` (§9.6), `CompressedCoordinates` (§19.3) | flat — no topology axis at all; `BinarySearch` is generic over `Sequence.IRandomAccessSequence<T>` (§13.6), `MonotonePredicateSearch` over a rule on an integer interval (§9.6) |
 | `ShortestPaths/` | `IPathHeuristic`, `ZeroHeuristic`, `ManhattanHeuristic`, `ChebyshevHeuristic`, `ShortestPath`, `BellmanFord`, `AllPairsShortestPaths`, `DenseDistanceMatrix` (general edge-weighted tier, §16; `ShortestPath`, `BellmanFord` and `AllPairsShortestPaths` each carry universe and weighted-successor instance overloads beside the static ones, which delegate through `StaticWeightedSuccessors`) + `BreadthFirstDistances` (unweighted, §19.4) + `Grids/{GridShortestPath,GridEarliestArrival,IArrivalRule,WaitInPlaceArrival,ParityBounceArrival}` (grid tier; `GridEarliestArrival` is the time-dependent search, where a move's cost depends on the second it leaves at and a static-abstract `IArrivalRule` prices it) + `Hamming/{HammingDistances,HammingValueDistances}` (Hamming tier, §17.6; the value form answers the same breadth-first distances through `HammingSuccessors`/`HammingVertices` and the generated mutations, §3.2) | structure-specific tiers nested beside the general one (§13.1) |
@@ -1504,6 +1504,29 @@ follows, and `BinaryTreeFormSuccessors`, `BinaryTreeFormDagSuccessors` and
 They are one relation declared at the graph, DAG and tree tiers, so the general-graph, DAG and n-ary
 tree derivations of phase 3 differ only in what each declared promise lets an algorithm skip, and
 the dedicated tree's `SlotTreeSuccessors` is the fourth (§21.6, P3.1-W2).
+
+The binary tier is the one order the tree tier cannot state: in-order needs a child's slot, which
+the compacted children drop. `IBinaryOrderStrategy` is that tier's order axis and
+`InOrderSlotReduceOrder` its in-order, both reading each node's slots from the same
+`IChildSlotsSource` that `SlotTreeSuccessors` holds, and `Reduce.Binary`/`Reduce.BinaryFromAll` are
+its entry points. It adds no visit guard: the source must present a tree. Pre-order and post-order
+stay the tree tier's depth-first `Enter` and `Exit` over `SlotTreeSuccessors`. Each phase-3
+derivation reaches the algorithm tiers its witness declares, and the compiler refuses the rest
+(P3.2):
+
+| Derivation | Graph tier (`Reduce.Graph`) | DAG tier (`DagFold`) | Tree tier (`Reduce.Tree`, `TreeFold`) | Binary tier (`Reduce.Binary`) |
+| --- | --- | --- | --- | --- |
+| General graph (`BinaryTreeFormSuccessors`) | yes: keeps the guard against cycles and sharing (P2.2's tracked guard, P2.3's dense guard over `BinaryTreeFormVertices`) | refused at compile time | refused at compile time | no slot view: a successor value has none |
+| DAG (`BinaryTreeFormDagSuccessors`) | yes, guarded | yes: keeps the memo a shared descendant needs, skips the cycle check | refused at compile time | no slot view |
+| N-ary tree (`BinaryTreeFormTreeSuccessors`) | yes, guarded | yes, memoized | yes: neither guard nor memo | no slot view |
+| Dedicated (`SlotTreeSuccessors` over `BinaryTreeSlotsSource`) | yes, guarded | yes, memoized | yes, neither | yes: slot identity through `BinaryTreeSlots` |
+
+The form reaches the binary tier through its own slot view, `BinaryTreeFormSlots`, which all three
+derived witnesses compact. `BinaryTreeTierMatrixTests` holds every compatible cell to the dedicated
+tree's answers on one search tree, and `BinaryTreeOrderContractTests` states the orders' laws over
+the dedicated tree's slots and the form's: each order visits every node once and places each node
+against its two slot subtrees, in-order reads a search tree non-decreasing, and the mirror keeps
+size, height and diameter, reverses in-order and is an involution.
 
 `TwoFieldBitTrie` is the hand-specialized strategy for exactly one layer, the maximum-XOR set,
 `IMaxXorSet`, under §17.5's rule (the owner's ruling of 2026-11-06). The contract states that

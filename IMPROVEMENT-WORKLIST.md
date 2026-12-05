@@ -5692,7 +5692,14 @@ measured.
   - Proof: make `BinaryTreeFormTreeSuccessors` return the slots right before left and the agreement
     test must fail.
 
-- **P3.2 The binary-tree tier and its laws — SPECIFIED (2026-12-03; runs after P3.1-W2).**
+- **P3.2 The binary-tree tier and its laws — DONE (2026-12-04, the owner's session, by the owner's
+  exception in "L12 loop decisions"; runs after P3.1-W2).** Verified: the suite holds the dedicated
+  tree's slots and the form's slots to every law; the right-before-left and right-dropping witnesses
+  fail the search-order and permutation laws; every compatible matrix cell answers as the dedicated
+  tree; the four proofs held (in-order reading right before left fails the order laws, dropping the
+  right subtree fails the permutation law, a graph-only witness at the DAG fold is CS0315, and a
+  diverged dedicated in-order fails the matrix test). Three readings are recorded in "L12 loop
+  decisions".
   - Why: the four derivations are comparable only once the binary-tree algorithms exist over their
     contracts, and the tier they add is slot order. §21.6 phase 3 compares them "under the graph, DAG,
     tree and binary-tree algorithms wherever compatible", and §21.5 requires contract suites that
@@ -6477,6 +6484,17 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `internal`, so each malformed-form test names the rule that refuses it: a second root is also
   unreachable from the first, so a test expecting only some `ArgumentException` passed with the
   root rule removed (the item's first proof failed until the rows named their rule).
+- 2026-12-04 (owner's session, P3.2) — `IBinaryOrderStrategy.Evaluate` and `Reduce.Binary` take an
+  `IChildSlotsSource<TVertex, TSlots>`, not a slots value: a slot view is one node's (P3.1-W1's
+  `BinaryTreeSlots` wraps one node, P3.1-W2's `BinaryTreeFormSlots` one index), so a walk needs the
+  value that makes each node's view, which is the one `SlotTreeSuccessors` already holds for the same
+  tree. The item's "slots value" predates W1's source; `TSlots` still types the view the order reads.
+- 2026-12-04 (owner's session, P3.2) — the several-roots entry point is `Reduce.BinaryFromAll`, after
+  `GraphFromAll`, and the binary tier lives in `Reduce.Binary.cs` with `Reduce` made `partial`, since
+  `Reduce.cs` would pass the 500-line review trigger. The `partial` modifier changes no member.
+- 2026-12-04 (owner's session, P3.2) — the form's slot source (`FormSlotsSource`) is a test fixture,
+  because P3.2 changes nothing under `DataStructures/`. P3.3-W1a's benchmark needs the same source
+  and adds it beside its arms, or a later item lifts it beside `BinaryTreeFormSlots`.
 
 - 2026-12-04 — Phase 3's measurement pass is specified as P3.4, because the phase named the pass in
   prose but gave it no item: P3.3-W2 "runs after the phase's measurement pass", while the pass rule
