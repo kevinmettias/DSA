@@ -1566,7 +1566,8 @@ for this line.**
     (byte-identical, `git diff` empty) returned its five tests to green.
 
 - **P1.4 Specialization records, for the two slices — DONE (split 2026-12-03 into P1.4-W1 and
-  P1.4-W2).** The item holds two things that land in different places and are proved apart: the
+  P1.4-W2; W1 landed as `0a340017b` and W2 as `8eb19026d`).** The item holds two things that land in
+  different places and are proved apart: the
   model's record of a specialization with the rule pairing it to its heading, and the two slices'
   records with their prose. The first needs only P1.1's concepts; the second needs the slice
   concepts P1.3 creates, which do not exist until P1.3 lands. Its scope is carried unchanged by the
@@ -1628,7 +1629,13 @@ for this line.**
     them. 54 tests pass (15 new). The proof held: deleting the `## Specialization:` line of
     `SpecializedProbeConcept.md` failed
     `SpecializationFindings_TheProbeRecordsHeadingPairsWithItsDocument`, and writing the file back
-    returned all 54 to green, byte-identical (`cmp`). Lint: the C# phases' checks, swept over the
+    returned all 54 to green, byte-identical (`cmp`). **Re-read 2026-12-04 (records pass):** 54 is the
+    landing's count; the learning project holds 205 tests at HEAD (P1.5's page generator and slice
+    prose, P1.6's study views and P1.7's walk grew the suite), and the proof reran at HEAD — deleting
+    the heading failed the same test and the restored file passed with `git status` clean. Every shape
+    and refusal the Outcome names still holds, and P1.5's `ConceptPageBuilder` reads the one heading
+    format through `ConceptDocuments.SpecializationHeading` (`ConceptPageBuilder.cs:45`). Lint: the
+    C# phases' checks, swept over the
     whole worktree, report no live finding on a changed line (`diff-scoped-findings`: 0 of 1207);
     `check-test-coverage` is configuration-blind over one folder, which is why the sweep targets
     the worktree that holds both learning projects. No timed code changed, so nothing joins phase
@@ -1697,7 +1704,17 @@ for this line.**
     tests pass (2 new). The proof held: deleting `TreeFold.md`'s
     `## Specialization: DAG fold to Tree fold` heading failed
     `SpecializationFindings_TheLearningProjectsRecordsPairWithTheirDocuments`, and writing the heading
-    back returned all 106 to green. This re-commits the item on the current tip after the landing
+    back returned all 106 to green. **Re-read 2026-12-04 (records pass):** 106 is the landing's
+    count; the learning project holds 205 tests at HEAD. The proof reran at HEAD — deleting the
+    heading failed the same test and the restored file passed with `git status` clean — and the four
+    records, their four headings, their eight subsections and their evidence classes all still hold,
+    while `BinaryTreeFold` still has no record because no dedicated binary-tree fold implementation
+    exists (it is reached through `TreeFold` with `BinaryTreeTopology`). One clarification: neither
+    monotone evidence class holds both library implementations as arms —
+    `SearchInsertPositionBenchmarks` times a hand-written first-true scan against
+    `BinarySearch.LowerBound`, and `KokoEatingBananasBenchmarks` a hand-rolled bisection against
+    `MonotonePredicateSearch.FirstTrue` — which still meets the done-when's "each piece of evidence
+    names an existing class". This re-commits the item on the current tip after the landing
     gate reported a conflict; the code is the same tree. No timed code changed, so nothing joins
     phase 1's measurement list.
 
@@ -12396,6 +12413,46 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   and the DecodeWays run before, during and after the mutation with the byte-identical restore.
   Docs-only, so the ledger is the only changed file and no build, test or lint scope applies beyond
   the lander's gate. (w1)
+
+- 2026-12-04 — P1.4's parent record and both children hold when re-read against HEAD, with the
+  test counts marked as the landing's, the parent heading naming its landings, and one clarification
+  of what the monotone evidence classes time. The split and order are as recorded: `5c907de82` split
+  the item, P1.1 (`f8c744fb9`) precedes W1 (`0a340017b`), W1 precedes P1.3 (`94a18c530`), which
+  precedes W2 (`8eb19026d`), and the phase-1 audit already holds both children at those hashes. What
+  holds: `SpecializationRecord` keeps its four constructor parameters over
+  `SpecializationImplementations`, refuses a non-concept `From`/`To`, an implementation that is
+  neither a library type nor a strategy, an empty side and evidence that is not a class
+  (`SpecializationRecordTests`, 8 of 8 pass); `ConceptSet.SpecializationRecordsOf` discovers the
+  static properties by reflection; `ConceptDocuments.SpecializationHeading` is the one format the
+  check and P1.5's writer read (`ConceptPageBuilder.cs:45`); `SpecializationFindings` reports both a
+  missing heading and an orphan one; and `SpecializedProbeConcept.md` carries the probe heading.
+  W2's four records exist as recorded — `GraphFold.ToDagFold` (CheckedFold to DagFold,
+  `FoldTierBenchmarks`), `DagFold.ToTreeFold` (DagFold to TreeFold, `SkewedFoldTierBenchmarks`),
+  `MonotoneBoundarySearch.ToLowerBoundSearch` (MonotonePredicateSearch to BinarySearch,
+  `SearchInsertPositionBenchmarks`) and `.ToAnswerSearch` (BinarySearch to MonotonePredicateSearch,
+  `KokoEatingBananasBenchmarks`) — with `LowerBoundSearch` and `AnswerSearch` sealed
+  `BoundaryMaintenance` concepts and no variations, their headings and eight subsections in the four
+  to-documents, and no tree-fold-to-binary-tree-fold record because no dedicated implementation
+  exists. Both landing counts re-derive from the tree's test attributes: 50 facts plus the two
+  member-data theories' four rows at W1 (54), and 102 plus four at W2 (106), while the learning
+  project holds 205 tests at HEAD (201 facts plus four). Both proofs reran: deleting
+  `SpecializedProbeConcept.md`'s heading failed
+  `SpecializationFindings_TheProbeRecordsHeadingPairsWithItsDocument`, and deleting `TreeFold.md`'s
+  failed `SpecializationFindings_TheLearningProjectsRecordsPairWithTheirDocuments`, each restored
+  byte for byte (`git status` clean) and passing again. The clarification: the two monotone evidence
+  classes each time one library end against a hand-written control, so the record's "compares its
+  implementations" is not literal for both library types; the note states what each times. No status,
+  done-when, must-not, code, test, benchmark or pending-list entry changes. This is the pass's unit
+  because every implementable item is claimed (`measure-phase-3` by w3, `records-p1.3-audit` by w5,
+  `records-p1.6` by w4 and `records-p1.7-audit` elsewhere) or waits (P2.7-W2a to W2d on the phase-2
+  measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3's audit on
+  phase 2's and phase 4 on phase 3's). It claims `records-p1.4-parent-audit`. Checked: the split and
+  each landing's ancestry and timestamps, the record model, discovery, heading rule and
+  `SpecializationFindings`, the four records, their documents and evidence classes, the
+  eight-aspects and pairing tests, the 205-test HEAD run and the attribute counts at each landing,
+  both proofs before and after their byte-identical restores, and `git diff` showing only this
+  ledger. Docs-only, so the ledger is the only changed file and no build or lint scope applies
+  beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
