@@ -1,0 +1,43 @@
+using DSAExperimentation.Learning.Model;
+
+namespace DSAExperimentation.Learning.Concepts;
+
+// The prefix-and-suffix-indexing family's general concept (ARCHITECTURE 21.4, the review's prefix
+// and suffix indexing): a key is a sequence of letters read as a path from a root, one edge per
+// letter, with a node for every prefix; a lookup walks the key and a prefix query enumerates the
+// subtree under the prefix's node. The library states one trie over three injected choices - the key
+// and its letter order, the store each node keeps its children in, and the node's payload - with
+// TrieWalk as the one walk.
+internal sealed record PrefixKeyIndex : Concept
+{
+    public override string Title => "Prefix key index";
+
+    public override IReadOnlyList<ConceptFamily> Families => [ConceptFamily.PrefixAndSuffixIndexing];
+
+    // A slot per letter of a small alphabet: the children are an array indexed by the letter itself,
+    // so a step is an indexed access and the children are in letter order.
+    public static Variation DenseSlots { get; } = new()
+    {
+        Concept = typeof(PrefixKeyIndex),
+        Title = "Dense slots",
+        Change = "each node keeps a slot per letter of a small alphabet, so a step is an array index and the children are ordered",
+    };
+
+    // The same small alphabet with its slots packed in letter order, for nodes that are mostly
+    // empty: a step searches the packed letters, and the order the tree's walks need stays.
+    public static Variation PackedSlots { get; } = new()
+    {
+        Concept = typeof(PrefixKeyIndex),
+        Title = "Packed slots",
+        Change = "each node packs its alphabet's slots in letter order, so a sparse node stores only its present children",
+    };
+
+    // Any character at all, in a hash map: no alphabet bound, no child order, and therefore no
+    // tree-topology witness to read the keys' order from.
+    public static Variation HashedChildren { get; } = new()
+    {
+        Concept = typeof(PrefixKeyIndex),
+        Title = "Hashed children",
+        Change = "each node keys its children by any character in a hash map, so the alphabet is unbounded and the children have no order",
+    };
+}

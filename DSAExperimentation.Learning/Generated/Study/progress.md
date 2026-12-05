@@ -41,7 +41,7 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
-### PrefixAndSuffixIndexing
+### Prefix and suffix indexing
 
 - attempts: 0
 - no attempts recorded
@@ -128,6 +128,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
+### Prefix key index
+
+- attempts: 0
+- no attempts recorded
+
 ### Range aggregation
 
 - attempts: 0
@@ -139,6 +144,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - no attempts recorded
 
 ### Strongly connected components
+
+- attempts: 0
+- no attempts recorded
+
+### Suffix text index
 
 - attempts: 0
 - no attempts recorded

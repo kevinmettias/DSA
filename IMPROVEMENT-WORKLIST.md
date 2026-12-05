@@ -7959,6 +7959,34 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,358 of 5,358
     and `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.60 The prefix-and-suffix-indexing family's curation — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the directive keeps the concept index's library-focused work eligible (ARCHITECTURE §21.4,
+    §21.7), and the review's prefix and suffix indexing family - tries, radix trees, suffix arrays,
+    suffix trees, suffix automata - is realized by the trie family, `SuffixArray` with
+    `SuffixArrayIndex`, `SuffixTree` and `SuffixAutomaton`, with no concept. It is the sixth family
+    curated and the first whose two concepts index different universes (keys versus one text's
+    suffixes).
+  - Change:
+    - `PrefixKeyIndex` states the path-of-letters trie with the variations DenseSlots, PackedSlots
+      and HashedChildren, the three stores the library injects; `SuffixTextIndex` is its suffix
+      specialization - one fixed text, pattern-time queries - with the variations SortedSuffixes,
+      CompressedSuffixTrie and MinimalAutomaton. One family definition and its prose, and the
+      refinement stated as a curated relationship.
+  - Territory: `DSAExperimentation.Learning/Concepts/`, `Families/`, `Relationships/`; the
+    regenerated `Learning/Generated/` pages, study views and README; this item.
+  - Done when: `DSAExperimentation.Learning.Tests` passes with the family's rules and the generated
+    pages are fresh; the library, its tests and the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, keep a registry list by hand, or claim the
+    automaton locates occurrences (its contract answers presence, counting and the longest repeat
+    only, which the concept's deviations state).
+  - Proof: the family and document rules pass over the two concepts, and each page renders all
+    twelve sections; the refinement names the concept pair and the suffix tree source;
+    `relationships.tsv` is byte-identical when regenerated; the generated README names the two
+    concepts under the family and the study views add the family's path beside the existing eight;
+    `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,358 of 5,358
+    and `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
