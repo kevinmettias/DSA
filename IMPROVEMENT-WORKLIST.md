@@ -7181,6 +7181,25 @@ the deferred list rather than another run.
   - Proof: the three game contracts are assignable to `ITransition<int>`; a test-local impartial
     game answers its move count and its moved positions through a generic transition walk;
     `DSAExperimentation` built with 0 warnings and `DSAExperimentation.Tests` passed 5,218 of 5,218.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its passing count marked
+    as the landing's. The landing `86092c96d` is an ancestor of HEAD and touched only
+    `ITransition.cs`, the three contracts that refine it, `TransitionTests.cs`, `ARCHITECTURE.md`
+    and this ledger; no implementer changed. `ITransition<TState>` declares `MoveCount` and `Next`
+    (`ITransition.cs:19`, `:25`); `IImpartialGame<TState> : ITransition<TState>` adds no member
+    (`IImpartialGame.cs:11`); `IAlternatingGame<TState,TScore> : ITransition<TState>` adds `Gain`
+    and `ValueWhenOver` (`IAlternatingGame.cs:20-33`); `IGameGraph<TPosition> :
+    ITransition<TPosition>` adds `PositionCount`, `PositionAt`, `IndexOf` and `OutcomeWhenOver`
+    (`IGameGraph.cs:23-44`). `TransitionTests`' three tests pass 3 of 3: the three contracts are
+    assignable to `ITransition<int>` (`:11-16`), and the test-local `Countdown : IImpartialGame<int>`
+    answers its move count and moved positions through `CountMoves`/`SumSuccessors`, which walk it
+    as a `struct, ITransition<int>` (`:18-54`). The proof reran: removing `: ITransition<TState>`
+    from `IImpartialGame` fails the library build with CS1061 at `SpragueGrundy.cs:33` and `:38`,
+    where the solver reads `MoveCount` and `Next` through the weakest contract, and restoring the
+    line left `git diff` and `git status` empty. `ARCHITECTURE.md`'s §13.3 row (`:1048`) and §17.6
+    Domain row (`:2614`) both name `ITransition` and state numbered moves and the position each
+    leaves beside the three contracts' additions. The full `DSAExperimentation.Tests` suite passes
+    5,432 of 5,432, 0 failed and 0 skipped, at this HEAD, so the record's 5,218 is the landing's
+    count. No status, done-when, must-not, code, test, row or pending-list entry changes.
 
 - **P2.22 State the rotation canonical-form capability — DONE (2026-12-04; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -17913,6 +17932,28 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the generated rows and §13's row, the focused, full and learning runs, the tie mutation and its
   restore, and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
   file and no build, test or lint scope applies beyond the lander's gate. (w2)
+- 2026-12-05 — P2.21's record holds when re-read against HEAD, with its passing count marked as the
+  landing's. `86092c96d` is an ancestor and touched only `ITransition.cs`, the three contracts that
+  now refine it, `TransitionTests.cs`, `ARCHITECTURE.md` and this ledger, so no implementer changed.
+  `ITransition<TState>` declares `MoveCount` and `Next` and nothing else; `IImpartialGame` adds no
+  member; `IAlternatingGame` adds `Gain` and `ValueWhenOver`; `IGameGraph` adds `PositionCount`,
+  `PositionAt`, `IndexOf` and `OutcomeWhenOver`. The three `TransitionTests` pass 3 of 3
+  (assignability of the three contracts to `ITransition<int>`, and a test-local `Countdown :
+  IImpartialGame<int>` walked through a `struct, ITransition<int>` constraint), and the full
+  `DSAExperimentation.Tests` suite passes 5,432 of 5,432 at this HEAD, so only the landing's 5,218
+  is annotated. The proof reran: removing `: ITransition<TState>` from `IImpartialGame` fails the
+  library build with CS1061 at `SpragueGrundy.cs:33` and `:38`; the file was restored byte for byte
+  and `git diff` and `git status` are empty. This is the pass's unit because every implementable
+  item is claimed (`audit-phase-3` by w4, `measure-phase-2` by a claim directory with no owner file,
+  `records-p1.5-w2-audit`, `records-p2.3-audit`, `records-p2.19-audit` and `records-p2.20-audit` by
+  other passes) or deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the
+  owner queue, P3.3-W2 and P3.4, and phase 4's items), and P2.21 is a phase-2 library item no
+  records claim had covered. It claims `records-p2.21-audit`. Checked:
+  `git merge-base --is-ancestor 86092c96d HEAD`, the landing's `git show --stat`, the empty diff
+  since the landing over the game-theory folder, the four interface files, `TransitionTests`, the
+  ARCHITECTURE rows at `:1048` and `:2614`, the filtered 3-of-3, 9-of-9 game-theory and full
+  5,432-of-5,432 runs, and `git diff` showing only this ledger. Docs-only, so the ledger is the only
+  changed file and no build, test or lint scope applies beyond the lander's gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
