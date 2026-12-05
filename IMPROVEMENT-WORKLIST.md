@@ -11381,6 +11381,27 @@ Reconciliation:
     the learning suite 255 of 255 on a clean worktree; the gate reports 0 findings; `DSA.slnx` builds
     with 0 warnings and 0 errors.
 
+- **P2.139 The learning index's new guards are load-bearing — mutation-proved — DONE (2026-12-05;
+  the owner's architectural-stabilization round; no timed code changes; proof only).**
+  - Why: the document-consistency guard (P2.115) and the proposed-application IL-reach guard
+    (P2.131) were added in response to real drift, but a guard can pass vacuously; like P2.138's
+    algebra laws, each was owed a deliberate breakage that it must catch.
+  - Change:
+    - Two mutations were run and restored byte-identically, with no production change: re-adding the
+      withdrawn proposal (Climbing Stairs to the memoized recurrence) failed
+      `EveryProposedApplication_NamesAConceptTheQuestionsSolutionDoesNotReach`, and removing the
+      curated answer-search refinement while its document still states it failed
+      `EveryStatedSpecialization_IsCuratedAsARefinementOrAnEquivalence`. After restoring, the four
+      matching facts pass.
+  - Territory: this item only.
+  - Done when: each mutation fails the named fact, the restored tree passes, and the gate reports no
+    finding.
+  - Must not: leave a mutation in place, or claim a mutation caught by a different fact than the
+    named one.
+  - Proof: the first mutation failed one of the three matching facts, the second its one; the
+    restored filters pass 4 of 4; the learning suite passes 255 of 255 on a clean worktree; the gate
+    reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
