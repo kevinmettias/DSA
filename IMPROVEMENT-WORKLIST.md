@@ -2905,7 +2905,8 @@ fixed workload.
     already named in the code: `BinaryTreeChildren` compacts a missing slot away (its own comment
     says in-order needs the position), and `WeightedAdjacencyTopology` is the existing weighted
     witness the static adapter must carry unchanged; the binary trie's `BinarySlots` keeps the same
-    two slots by digit and is read-only, which is the read/mutate split's second surface.
+    two slots by digit, and a child is made through the store's `GetOrAddChildFor` rather than set
+    in a slot, which is the read/mutate split's second surface.
   - Change:
     - `IPredecessors<TVertex, TParents>` in `Contracts/Topologies/`: `TParents
       Predecessors(TVertex vertex)`, `where TVertex : notnull` and `where TParents : struct,
@@ -2944,8 +2945,9 @@ fixed workload.
       `ChildSlotsChildren<TVertex, TSlots>` is the compacting `IChildren<TVertex>` view over slots —
       slot 0 before slot 1, absent slots skipped — that asks `HasChildIn` before it reads `ChildIn`,
       so it serves a reference vertex and a dense value vertex alike and the n-ary engines consume a
-      slots witness through the one bridge. The heap array's slots are P2.6's, where `HeapArray`
-      becomes a tree witness and carries the mutable view's second implementation; the two class
+      slots witness through the one bridge. The heap array's slots are P2.6's: P2.6-W1b's
+      `HeapArraySlots` is the read contract's own view over an implicit array tree whose slots cannot
+      be emptied, so `IMutableChildSlots`' second implementation still waits (§13.7); the two class
       witnesses here are the contract's two implementations this pass adds, and
       `IMutableChildSlots` names the writer's capability a builder requires, which §21.9 permits
       before its second implementation.
@@ -11625,6 +11627,41 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   all passing; the tree's build ended at 20:24:24, about two seconds after w4's first
   `a-before.log` write, so its CPU did not sit in any later side. Docs-only, so the ledger is the
   only changed file and no build or lint scope applies beyond the lander's gate.
+- 2026-12-04 — P2.4-W1's record holds when re-read against HEAD, with two wording corrections. The
+  four contracts have the recorded shapes: `IPredecessors.Predecessors`,
+  `IWeightedSuccessors.Successors`, `IChildSlots.HasChildIn`/`ChildIn` and
+  `IMutableChildSlots.SetChildIn`, and every witness, projection, adapter and bridge is there:
+  `ReversedSuccessors` over `IDenseVertices` returns `ListChildren`, `WeightedSuccessorsAsSuccessors` projects through `EdgeTargets`,
+  `StaticWeightedSuccessors` carries an `IEdgeTopology` witness, `BinaryTreeSlots` implements both
+  slot contracts over `Left`/`Right`, `BinaryTrieSlots` implements the read contract alone, and
+  `ChildSlotsChildren` asks `HasChildIn` before `ChildIn` and compacts slot 0 before slot 1. Every
+  done-when law has its test: `ReversedSuccessorsTests`' three,
+  `WeightedSuccessorsAsSuccessorsTests.Successors_KeepsEachTargetInTheEdgesOrderAndDropsItsData`,
+  `StaticWeightedSuccessorsTests.Successors_AnExistingWeightedWitness_CarriesItsEdgesUnchanged`,
+  `BinaryTreeSlotsTests.ChildIn_ARightOnlyNode_KeepsItsChildInSlotOne` and
+  `BinaryTreeSlotsTests.SetChildIn_AWrite_ReadsBackThroughTheReadContract`,
+  `BinaryTrieSlotsTests.ChildIn_AReaderConstrainedOnTheReadContract_TakesTheTrieView`,
+  and `ChildSlotsChildrenTests`' six. `562d6741` added every library file and test, and no commit
+  after `a04924a7` touches the four contracts, the two slot views or their six test files, so every
+  citation still names its declaration. Two corrections. First, the why's "the binary trie's
+  `BinarySlots` ... is read-only" misstates the store: `BinarySlots.GetOrAddChildFor` creates a
+  child, and it is the view that is read-only; the sentence now states the store's add. Second, the
+  Change's "the heap array's slots are P2.6's, where `HeapArray` becomes a tree witness and carries
+  the mutable view's second implementation" no longer matches P2.6-W1b (`69d3473b`):
+  `HeapArraySlots` implements `IChildSlots<int>` alone, because an implicit array tree's slots are
+  arithmetic and cannot be emptied, so `IMutableChildSlots`' second implementation still waits
+  (§13.7); the sentence now says that. No status, done-when, witness, test or code changes. This is
+  the pass's unit because every implementable item is claimed (`measure-phase-2` and
+  `records-p2.7m-m1a-9-lock` by w5, `records-p2.2-w2-audit` by w1, `records-p2.6-w2-audit` by w2,
+  `records-p3.3-w1b-audit` by w3) or waits (P2.7-W2a to W2d on the phase-2 measurement's remaining
+  sub-passes — M1a-9, M1b, M2a-6 to M2a-9 and M2b — P2.8b on the owner queue, P3.3-W2 on P3.4,
+  P3.4 on the phase-2 measurement's lock and the phase-2 audit, and phase 4 on phase 3's audit).
+  It claims `records-p2.4-w1-audit`. Checked: the four contracts, the six witnesses and views and
+  their constraints at HEAD, those six test files and their assertions, `git log` over the ten
+  files and over `HeapArraySlots.cs`, `git show --stat` of `562d6741` and `a04924a7`, `69d3473b`,
+  §3.2's rows, §13.3's three folder rows, §13.7's `HeapArraySlots` paragraph, §21.9, and `git diff`
+  showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
+  lint scope applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
