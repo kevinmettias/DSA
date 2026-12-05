@@ -158,5 +158,5 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Proposed applications
 
-- none
+- **[Beautiful Arrangement](https://leetcode.com/problems/beautiful-arrangement/)** (`beautiful-arrangement`) — not implemented; would apply Backtracking search
 

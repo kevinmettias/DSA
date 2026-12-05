@@ -195,6 +195,35 @@ public sealed partial class CuratedRelationshipsTests
             .Select(match => ConceptSet.TypesIn(typeof(Concept).Assembly)
                 .Single(type => type.Name == match.Groups["file"].Value))];
 
+    // The review's potential applicability (ARCHITECTURE 21.4): a proposed application names a question
+    // a concept could answer where no strategy does, and the question sits outside the slices - a
+    // proposed edge over an implemented pair would present code the repository already has as missing.
+    [Fact]
+    public void EveryProposedApplication_NamesAQuestionNoStrategyImplementsAndOutsideTheSlices()
+    {
+        var implemented = CuratedRelationships.All
+            .Where(relationship => relationship.Kind == RelationshipKind.ReducesTo
+                && relationship.From.Kind == RelationshipEndKind.Strategy)
+            .Select(relationship => (relationship.From.Type, relationship.To.Type))
+            .ToHashSet();
+        var slices = SliceProblems.All.ToHashSet();
+        var findings = CuratedRelationships.All
+            .Where(relationship => relationship.Evidence == EvidenceClass.Proposed)
+            .SelectMany(relationship => new[]
+            {
+                implemented.Contains((relationship.From.Type, relationship.To.Type))
+                    ? $"{relationship.From.Identity} is proposed for {relationship.To.Identity}, but a strategy implements that reduction."
+                    : null,
+                slices.Contains(relationship.From.Type)
+                    ? $"{relationship.From.Identity} is proposed but belongs to the slices."
+                    : null,
+            })
+            .OfType<string>()
+            .ToList();
+
+        AssertNoFindings(findings);
+    }
+
     private static void AssertNoFindings(IReadOnlyCollection<string> findings)
     {
         var report = string.Join(Environment.NewLine, findings);

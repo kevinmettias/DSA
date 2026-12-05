@@ -1,3 +1,7 @@
+using DSAExperimentation.LeetCode.Solutions.BeautifulArrangement;
+using DSAExperimentation.LeetCode.Solutions.ClimbingStairs;
+using DSAExperimentation.LeetCode.Solutions.CoinChange;
+using DSAExperimentation.LeetCode.Solutions.ImplementTrie;
 using DSAExperimentation.LeetCode.Solutions.NumberOfIslands;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
@@ -14,6 +18,18 @@ internal static class ProposedApplications
     private const string IslandsSource =
         "DSAExperimentation.LeetCode.Solutions/NumberOfIslands/NumberOfIslandsSolution.cs";
 
+    private const string BeautifulArrangementSource =
+        "DSAExperimentation.LeetCode.Solutions/BeautifulArrangement/BeautifulArrangementSolution.cs";
+
+    private const string ClimbingStairsSource =
+        "DSAExperimentation.LeetCode.Solutions/ClimbingStairs/ClimbingStairsSolution.cs";
+
+    private const string CoinChangeSource =
+        "DSAExperimentation.LeetCode.Solutions/CoinChange/CoinChangeSolution.cs";
+
+    private const string TrieSource =
+        "DSAExperimentation.LeetCode.Solutions/ImplementTrie/ImplementTrieSolution.cs";
+
     internal static IReadOnlyList<Relationship> All { get; } =
     [
         Relationship.ProposedReduction(
@@ -21,5 +37,36 @@ internal static class ProposedApplications
             typeof(PartitionMaintenance),
             variation: null,
             IslandsSource),
+
+        // The same question by direct traversal: every land cell of a component is reachable from the
+        // next, so the count is the number of reachability components.
+        Relationship.ProposedReduction(
+            typeof(NumberOfIslandsSolution),
+            typeof(ReachabilityComponents),
+            variation: null,
+            IslandsSource),
+
+        // The canonical library questions the slice did not enroll: each is answerable by one of the
+        // concepts, and no slice strategy uses it, so each is proposed rather than implemented.
+        Relationship.ProposedReduction(
+            typeof(BeautifulArrangementSolution),
+            typeof(BacktrackingSearch),
+            variation: null,
+            BeautifulArrangementSource),
+        Relationship.ProposedReduction(
+            typeof(ClimbingStairsSolution),
+            typeof(MemoizedRecurrence),
+            variation: null,
+            ClimbingStairsSource),
+        Relationship.ProposedReduction(
+            typeof(CoinChangeSolution),
+            typeof(MemoizedRecurrence),
+            variation: null,
+            CoinChangeSource),
+        Relationship.ProposedReduction(
+            typeof(ImplementTrieSolution),
+            typeof(PrefixKeyIndex),
+            variation: null,
+            TrieSource),
     ];
 }

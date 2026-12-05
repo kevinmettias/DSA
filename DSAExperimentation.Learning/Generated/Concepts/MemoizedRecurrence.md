@@ -172,5 +172,6 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Proposed applications
 
-- none
+- **[Climbing Stairs](https://leetcode.com/problems/climbing-stairs/)** (`climbing-stairs`) — not implemented; would apply Memoized recurrence
+- **[Coin Change](https://leetcode.com/problems/coin-change/)** (`coin-change`) — not implemented; would apply Memoized recurrence
 

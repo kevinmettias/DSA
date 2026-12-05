@@ -11113,6 +11113,28 @@ Reconciliation:
     real-set pairing check reports nothing; the suite passes 248 of 248; the gate reports 0 findings;
     `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.127 Propose the canonical applications the slice left out — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: every concept page but one showed no problems at all, and the bidirectional index's
+    concept-to-problem direction was therefore empty for most concepts. The review asks a concept to
+    show the problems it could answer even where no strategy uses it, and only Number of Islands was
+    curated as a proposed application.
+  - Change:
+    - Six proposed applications now name canonical questions the slice did not enroll - Beautiful
+      Arrangement to backtracking search, Climbing Stairs and Coin Change to the memoized recurrence,
+      Implement Trie to the prefix key index, and Number of Islands also to reachability components -
+      each sourced to its solution's own file. A test refuses a proposed application whose reduction
+      a strategy already implements, or whose question belongs to the slices.
+  - Territory: `DSAExperimentation.Learning/Relationships/ProposedApplications.cs`;
+    `DSAExperimentation.Learning.Tests/CuratedRelationshipsTests.cs`; the four regenerated concept
+    pages; this item.
+  - Done when: the learning suite passes with the new test and regenerated pages, the pages are
+    fresh, link integrity holds, and the gate reports no finding on the changed files.
+  - Must not: enroll a strategy, change the catalog, or mark a proposed application implemented.
+  - Proof: `MemoizedRecurrence.md` lists Climbing Stairs and Coin Change as "not implemented; would
+    apply Memoized recurrence"; the suite passes 249 of 249; the gate reports 0 findings; `DSA.slnx`
+    builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
