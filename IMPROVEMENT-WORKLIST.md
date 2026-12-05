@@ -6821,6 +6821,16 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     hashed trie's `TrieChildren` sweeps every child once (set equality); `TrieTopology` over a
     hashed store answers the same node count; `DSAExperimentation` built with 0 warnings and
     `DSAExperimentation.Tests` passed 5,145 of 5,145.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD. `02a4b235d` is an ancestor and
+    14 files, none a LeetCode, benchmark or solution file; `IEnumeratedTrieChildStore` is still the
+    enumeration contract `TrieTopology`, `TrieChildren`, `TrieNodeTopology` and `TrieNodeChildren`
+    require, and `HashedChildren`/`HashedNodeChildren` are unchanged since the landing, so a hashed
+    rank fetch still walks the map. The alphabetical-order promise the Why leaves to the consumer is
+    P2.27's `ISortedTrieChildStore`, answered by `AlphabetSlots` and `BinarySlots`; the landing's
+    5,145 of 5,145 is the suite's count then. Proof reran at HEAD: the trie namespace passes 436 of
+    436, and removing `HashedChildren.ChildOfRank`'s out-of-range throw failed exactly
+    `HashedChildren_EnumeratesEveryChildByRank` (1 failed, 2 passed of 3), with the byte-identical
+    restore passing 3 of 3.
 
 - **P2.14 Expose a linked list's forward path as a tree topology — DONE (2026-12-04; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -10192,6 +10202,31 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies. (w5)
 
+- 2026-12-05 — P2.13's record holds when re-read against HEAD, with the alphabetical-order half
+  marked as P2.27's completion and the passing count marked as the landing's. At HEAD
+  `IEnumeratedTrieChildStore` is the enumeration contract and `TrieTopology`, `TrieChildren`,
+  `TrieNodeTopology` and `TrieNodeChildren` require only it; the Why's "only a consumer that needs
+  alphabetical order should require it" is `ISortedTrieChildStore`, which P2.27 added and
+  `AlphabetSlots` and `BinarySlots` answer, while the hashed stores stay enumeration-only. The
+  landing `02a4b235d` is an ancestor of HEAD and 14 files, none a LeetCode, benchmark or solution
+  file; `git diff 02a4b235d HEAD` over the trie folders shows only P2.27's `LetterOfRank` and
+  contract additions (and P2.31's transition-lookup files), and `HashedChildren`/`HashedNodeChildren`
+  are unchanged, so the slot order and the hashed stores' behaviour are the landing's. The proof
+  reran: the trie namespace passes 436 of 436 at HEAD, the three `HashedTrieChildrenTests` pass, and
+  removing `HashedChildren.ChildOfRank`'s out-of-range throw failed exactly
+  `HashedChildren_EnumeratesEveryChildByRank` (1 failed, 2 passed of 3) with the byte-identical
+  restore (`git diff` empty) passing 3 of 3; the record's "5,145 of 5,145" is the landing's suite
+  count. This is the pass's unit because every implementable item is claimed (`audit-phase-2` by w4,
+  `records-deferred-phase3` by w5, `records-p0.1-w4b-audit` by w2, `spec-phase2` by w1 and two
+  claim directories with no owner file) or waits (P2.7-W2b to W2d on the measurement the owner's
+  2026-12-04 directive defers, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 4 on phase 3's
+  audit), and P2.13 is a phase-2 library item no records claim had covered. It claims
+  `records-p2.13-audit`. Checked: `git merge-base --is-ancestor 02a4b235d HEAD`,
+  `git show --stat 02a4b235d`, the six contract and store files at HEAD, the trie-folder diff since
+  the landing, ARCHITECTURE §13's trie row and §13.8's witness paragraph, the Release build
+  (0 warnings), the 436-test trie run and the three-test proof before, under and after the mutation,
+  and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build or lint scope applies beyond the lander's gate. (w3)
 - 2026-12-05 — P3.4-1's measurement was attempted and recorded as not measured rather than left
   unattempted. The pass claimed `measure-phase-3` (it was unclaimed and P3.4 is the next ready
   item: it runs after P3.3-W1b and before P3.3-W2, and both its classes are named in "Measurement
