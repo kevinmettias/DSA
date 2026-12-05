@@ -4666,12 +4666,18 @@ fixed workload.
     only the body change; no shipped call site is rewired, so there is no losing arm to revert.
 
 - **P2.7-W2c The library-arm selection — SPECIFIED (2026-12-04; third of P2.7-W2's four passes;
-  runs after P2.7-M2a).** The eleven classes P2.7-M2a times carry the added library arms P2.6-W1a,
+  runs after P2.7-M2a and after the post-P2.9 measurement of the workloads P2.9 fixes).** The eleven
+  classes P2.7-M2a times carry the added library arms P2.6-W1a,
   P2.6-W2, P2.7-W1g, P2.7-W1h, P2.7-W1i and P2.7-W1b added; each arm's reference path is the arm
   it retargets, which P2.7-M's record names as its control — the class baseline only where the
   class holds the pair alone.
   - Why: an added arm's gain is a ratio inside one class run, which M2a measures without a phase
     base; the selection must read that ratio rather than wait for a part that cannot see the arm.
+    Three of the eleven classes — `HammingValueDistanceBenchmarks`, `HammingMutationSearchBenchmarks`
+    and `StateSpaceWalkBenchmarks` — time workloads P2.9 makes process-independent, so for them only
+    the runs taken after P2.9 judge an arm: a workload whose prepared state changed is a different
+    workload, and the phase-2 preamble and P2.9's done-when both say a row taken before it is
+    superseded and judges nothing.
   - Change:
     - For each added arm in those eleven classes, move the consumer to it where its ratio to its
       control shows a strict gain under §21.5's judgment, with its allocated bytes not exceeding
@@ -4679,6 +4685,12 @@ fixed workload.
       ratio that kept it. For `HammingValueDistance`, `HammingMutationSearch` and
       `StateSpaceWalk`, the rows to read are M2a-8's and M2a-9's: P2.9 changed each class's timed
       hash, so M2a-2's and M2a-3's rows for those three are superseded and decide nothing.
+      ratio that kept it.
+    - In `HammingValueDistanceBenchmarks`, `HammingMutationSearchBenchmarks` and
+      `StateSpaceWalkBenchmarks`, read the rows of the runs taken after P2.9 — the post-fix runs
+      P2.9's Change has the measurement pass take — and treat
+      M2a-2's and M2a-3's pre-fix rows as superseded: they measure a different prepared state and
+      decide no candidate.
     - The measured code is what ships: rewire the shipped call site and remove the losing arm,
       never rewrite the winning arm's body.
     - The commit lists every candidate in these eleven classes as moved or kept with its own row
@@ -4694,7 +4706,9 @@ fixed workload.
       `CountVisitedNodesInADirectedGraphCatalogBenchmarks`,
       `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` and
       `MinimumWeightedSubgraphWithTheRequiredPathsCatalogBenchmarks` has a moved or kept record
-      citing its own row and its control's, and naming that control;
+      citing its own row and its control's, and naming that control, and a candidate in
+      `HammingValueDistanceBenchmarks`, `HammingMutationSearchBenchmarks` or
+      `StateSpaceWalkBenchmarks` cites a row taken after P2.9;
     - each moved consumer's existing tests pass with unchanged answers, and its shipped call site
       names the measured arm;
     - the reference-node witness and its consumer are untouched, the catalog is still 1,105, and
@@ -4709,7 +4723,8 @@ fixed workload.
       on it — or change a problem's semantics or a recorded output;
     - measure anything outside P2.7-M, or claim a cost a row did not measure.
   - Proof: the commit quotes, for every kept consumer, the candidate and control rows that kept it
-    and, for every moved one, the pair that moved it; revert a moved call site to the old arm and
+    and, for every moved one, the pair that moved it, and a candidate in the three classes P2.9
+    fixes quotes a post-P2.9 run; revert a moved call site to the old arm and
     the shipped code is no longer the measured arm, which the commit's table must catch.
 
 - **P2.7-W2d The solution-arm selection — SPECIFIED (2026-12-04; fourth of P2.7-W2's four passes;
@@ -9792,6 +9807,28 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   P2.7-M2a", M2a-2's and M2a-3's records' fingerprint lines, the six benchmark class files under
   `DSAExperimentation.Benchmarks/ProblemSolutions/` and `StrategySwaps/`, and `git diff` showing
   only this ledger. Docs-only, so no build, test or lint scope applies. (w2)
+
+- 2026-12-04 — P2.7-W2c is recorded as running after P2.9 and after the workloads P2.9 fixes are
+  measured again, not merely after P2.7-M2a. The phase-2 preamble and P2.9 both say P2.9 precedes
+  "P2.7-W2c's Hamming selection" and that the six classes it fixes are measured after it, with a row
+  taken before it recorded superseded, while W2c's heading named only P2.7-M2a as its predecessor
+  and its Why, Change, done-when and Proof never mentioned P2.9 or supersession. Three of W2c's
+  eleven classes — `HammingValueDistanceBenchmarks`, `HammingMutationSearchBenchmarks` and
+  `StateSpaceWalkBenchmarks` — are among the six, so a pass placing W2c after P2.7-M2a alone could
+  select on M2a-2's and M2a-3's pre-fix rows, which measure a different prepared state. W2c now
+  runs after the post-P2.9 measurement; its Change reads only the post-fix runs and records the
+  pre-fix rows superseded; its done-when and Proof require a post-P2.9 row for those three classes.
+  Nothing else changes: the eleven classes, candidates, controls, ratios, must-nots and the other
+  three W2 passes are as they were, and P2.9's own landing keeps P2.9's done-when's duty to name the
+  six classes in "Measurement pending (phase 2)" and to record the supersession. This is the pass's
+  unit because every implementable item is claimed (`measure-phase-2` by w5, `p2.8c` by a pass,
+  `p2.9` by w3, `P3.3-W1a` by opus) or waits (P2.7-W2a to W2d on the measurement's unrecorded parts
+  and, for W2c, on P2.9; P2.8b on the owner queue; P3.3-W1b on P3.3-W1a; and phase 3's audit and
+  phase 4 on the phase-2 audit). It claims `records-p2.7-w2c-p2.9-order`. Checked: the phase-2
+  preamble's P2.9 sentences, P2.9's heading, Why, Change and done-when, P2.7-M's M2a-2 and M2a-3
+  records (whose rows P2.9 calls superseded), P2.7-W2c's whole item before and after, and `git diff`
+  showing only this ledger. Docs-only, so no build, test or lint scope applies beyond the lander's
+  gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
