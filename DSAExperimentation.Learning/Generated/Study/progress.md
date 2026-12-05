@@ -26,7 +26,7 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
-### CandidateDominance
+### Candidate dominance
 
 - attempts: 0
 - no attempts recorded
@@ -69,6 +69,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - no attempts recorded
 
 ### Binary-tree fold
+
+- attempts: 0
+- no attempts recorded
+
+### Candidate dominance
 
 - attempts: 0
 - no attempts recorded

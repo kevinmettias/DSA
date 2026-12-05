@@ -7843,6 +7843,34 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
 
+- **P2.57 The candidate-dominance family's curation — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the directive keeps the concept index's library-focused work eligible (ARCHITECTURE §21.4,
+    §21.7); the review's candidate-dominance family - monotonic stacks, monotonic queues and Pareto
+    frontiers - has its monotone-deque half realized as `MonotonicDeque` over two order witnesses,
+    with `MinMaxWindow` pairing them, and had no concepts. It is the third library family with a
+    complete implementation and no page.
+  - Change:
+    - `CandidateDominance` states the rule - a candidate dominated by a younger, at-least-as-extreme
+      arrival can never answer again, so it is dropped and the front is the extremum - with the
+      variations WindowMaximum, WindowMinimum and PairedExtrema (both fronts for a window bounded by
+      the distance between its extrema). One family definition and its prose, with the one-concept
+      study order.
+  - Territory: `DSAExperimentation.Learning/Concepts/`, `Families/`; the regenerated
+    `Learning/Generated/` pages, study views and README; this item.
+  - Done when: `DSAExperimentation.Learning.Tests` passes with the family's rules and the generated
+    pages are fresh; the library, its tests and the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, keep a registry list by hand, or claim the
+    Pareto frontier is implemented (it is named in the concept's deviations as a partial-order rule
+    the library does not state).
+  - Proof: the family and document rules pass over the definition and the concept page renders all
+    twelve sections; the family declares no specialization record or refinement, because its one
+    concept has no second concept to relate; `relationships.tsv` is byte-identical when regenerated;
+    the generated README names the concept under the family and the study views add the family's
+    path beside the existing five; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests` passed
+    205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
