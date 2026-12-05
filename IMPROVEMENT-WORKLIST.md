@@ -7432,6 +7432,29 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,303 of 5,303 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.42 The treap, the rotations' first consumer — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's search-tree discussion predicts that a shared rotation primitive is the right
+    reuse level and lists a treap among the balancing configurations. P2.41 generalized the
+    rotations; nothing consumed them yet, so the claim was untested in code.
+  - Change:
+    - `Treap<TValue>` is a comparer-ordered search tree with a random priority per node and the heap
+      order, inserting by the BST order and rotating a child above its parent when it outranks it,
+      deleting by priority merge. Priorities are drawn from a caller-supplied `Random` (§17.6c).
+  - Territory: `DataStructures/Graph/Dags/Trees/`;
+    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's tree row; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the treap's laws,
+    and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no other type
+    changes; no LeetCode, benchmark or solution file change.
+  - Must not: read randomness from a hidden source, duplicate a key, change `BinarySearchTree` or a
+    rotation, or state a balancing guarantee the priorities only make expected.
+  - Proof: membership tracks seven inserted values and refuses absent ones; a duplicate is ignored;
+    delete removes only the asked value and reports absence twice; 200 interleaved inserts and
+    deletes agree with a reference `HashSet`; 500 sorted inserts leave every value present;
+    `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,308 of 5,308 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
