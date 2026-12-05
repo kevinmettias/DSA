@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 
 namespace DSAExperimentation.Algorithms.TopologicalSort;
@@ -51,8 +52,8 @@ public static class TopologicalSort
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
         => Sort<TNode, TTopology, TChildren, TOrder, TOrderedChildren,
-            QueueReadyFrontier<TNode, DataStructures.Queue.Queue<TNode>>>(
-            nodes, new(new DataStructures.Queue.Queue<TNode>()), out ordering);
+            QueueReadyFrontier<TNode, DataStructures.Queue.Queue<TNode>>, HashVertexMap<TNode, int>>(
+            nodes, new(new DataStructures.Queue.Queue<TNode>()), new HashVertexMap<TNode, int>(), out ordering);
 
     /// <summary>
     /// Orders the nodes so each precedes all of its children, taking the next node from the ready ones in the
@@ -85,7 +86,8 @@ public static class TopologicalSort
             throw new ArgumentException("The frontier must start empty.", nameof(frontier));
         }
 
-        return Sort<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier>(nodes, frontier, out ordering);
+        return Sort<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier, HashVertexMap<TNode, int>>(
+            nodes, frontier, new HashVertexMap<TNode, int>(), out ordering);
     }
 
     // In the topology's own child order.
@@ -145,6 +147,29 @@ public static class TopologicalSort
         => TrySort<TVertices, TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren>(
             vertices, out ordering);
 
+    // The in-degree counts in a caller-supplied property map: over a dense universe a DenseVertexMap
+    // keeps one count per vertex in an array, so the sort hashes nothing.
+    /// <summary>
+    /// Orders the vertices so each precedes all of its children, keeping the in-degree counts in a
+    /// caller-supplied vertex map and releasing nodes first-ready, first-out.
+    /// </summary>
+    /// <param name="vertices">Every vertex of the graph, as its own universe.</param>
+    /// <param name="inDegree">A map with no value set, which the sort fills with in-degree counts and drains.</param>
+    /// <param name="ordering">
+    /// The vertices with each before all of its children; when the sort fails, only those no cycle blocked.
+    /// </param>
+    /// <returns><c>true</c> when every vertex was ordered; <c>false</c> when a cycle left some unordered.</returns>
+    public static bool TrySort<TVertices, TNode, TTopology, TChildren, TInDegree>(
+        TVertices vertices, TInDegree inDegree, out List<TNode> ordering)
+        where TVertices : struct, IVertices<TNode>
+        where TNode : class
+        where TTopology : struct, IGraphTopology<TNode, TChildren>
+        where TChildren : struct, IChildren<TNode>
+        where TInDegree : struct, IVertexMap<TNode, int>
+        => Sort<TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren,
+            QueueReadyFrontier<TNode, DataStructures.Queue.Queue<TNode>>, TInDegree>(
+            Enumerate<TNode, TVertices>(vertices), new(new DataStructures.Queue.Queue<TNode>()), inDegree, out ordering);
+
     // A universe's indices are its enumeration: one vertex per index below Count, in its order.
     private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)
         where TVertex : notnull
@@ -156,14 +181,18 @@ public static class TopologicalSort
         }
     }
 
-    private static bool Sort<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier>(
-        IEnumerable<TNode> nodes, TFrontier frontier, out List<TNode> ordering)
+    // The in-degree counts are a vertex property map (TInDegree): hashed for the node-list overloads, any
+    // map the caller supplies for the universe one. An unset vertex reads as in-degree 0, which is what
+    // lets a child reached only through an omitted vertex degrade to an incomplete result, not throw.
+    private static bool Sort<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier, TInDegree>(
+        IEnumerable<TNode> nodes, TFrontier frontier, TInDegree inDegree, out List<TNode> ordering)
         where TNode : class
         where TTopology : struct, IGraphTopology<TNode, TChildren>
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
         where TFrontier : struct, IReadyFrontier<TNode>
+        where TInDegree : struct, IVertexMap<TNode, int>
     {
         // Distinct() guards more than a frontier double-release: without it, a repeated
         // input node inflates every child's in-degree once per occurrence in the pass
@@ -171,11 +200,11 @@ public static class TopologicalSort
         // decrement per occurrence during the walk - producing a silently duplicated
         // ordering, not a caught failure.
         var vertices = nodes.Distinct().ToList();
-        var inDegree = BuildInDegree<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(vertices);
+        BuildInDegree<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TInDegree>(vertices, inDegree);
 
         foreach (var vertex in vertices)
         {
-            if (inDegree[vertex] == 0)
+            if (inDegree.TryGetValue(vertex, out var degree) && degree == 0)
             {
                 frontier.Release(vertex);
             }
@@ -187,58 +216,61 @@ public static class TopologicalSort
         {
             sorted.Add(node);
 
-            ReleaseChildren<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier>(node, inDegree, frontier);
+            ReleaseChildren<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier, TInDegree>(node, inDegree, frontier);
         }
 
         ordering = sorted;
         return sorted.Count == vertices.Count;
     }
 
-    private static Dictionary<TNode, int> BuildInDegree<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(
-        List<TNode> vertices)
+    private static void BuildInDegree<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TInDegree>(
+        List<TNode> vertices, TInDegree inDegree)
         where TNode : class
         where TTopology : struct, IGraphTopology<TNode, TChildren>
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
+        where TInDegree : struct, IVertexMap<TNode, int>
     {
-        var inDegree = new Dictionary<TNode, int>();
-
         foreach (var vertex in vertices)
         {
-            inDegree.TryAdd(vertex, 0);
+            if (!inDegree.TryGetValue(vertex, out _))
+            {
+                inDegree.Set(vertex, 0);
+            }
 
             var children = TOrder.Apply(TTopology.GetChildren(vertex));
             for (var i = 0; i < children.Count; i++)
             {
                 var child = children.Get(i);
-                inDegree[child] = inDegree.GetValueOrDefault(child) + 1;
+                _ = inDegree.TryGetValue(child, out var count);
+                inDegree.Set(child, count + 1);
             }
         }
-
-        return inDegree;
     }
 
-    // GetValueOrDefault, not the raw indexer: a child reachable only through a vertex
-    // the caller omitted from `nodes` never got a dictionary entry from BuildInDegree,
+    // An unset count reads as 0, not an error: a child reachable only through a vertex
+    // the caller omitted from `nodes` never got an entry from BuildInDegree,
     // and this still has to degrade to an incomplete result rather than throw - the
     // same "wrong answer, never an exception" shape every other unenforced precondition
     // in this repo has.
-    private static void ReleaseChildren<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier>(
-        TNode node, Dictionary<TNode, int> inDegree, TFrontier frontier)
+    private static void ReleaseChildren<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier, TInDegree>(
+        TNode node, TInDegree inDegree, TFrontier frontier)
         where TNode : class
         where TTopology : struct, IGraphTopology<TNode, TChildren>
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
         where TFrontier : struct, IReadyFrontier<TNode>
+        where TInDegree : struct, IVertexMap<TNode, int>
     {
         var children = TOrder.Apply(TTopology.GetChildren(node));
         for (var i = 0; i < children.Count; i++)
         {
             var child = children.Get(i);
-            var remaining = inDegree.GetValueOrDefault(child) - 1;
-            inDegree[child] = remaining;
+            _ = inDegree.TryGetValue(child, out var count);
+            var remaining = count - 1;
+            inDegree.Set(child, remaining);
 
             if (remaining == 0)
             {
