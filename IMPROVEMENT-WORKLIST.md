@@ -5974,7 +5974,7 @@ measured.
     where `DagFold` is constrained and the call must not compile; make the dedicated reference's
     in-order sequence differ from the form's and the matrix test must fail.
 
-- **P3.3-W1 The experiment arms — SPECIFIED (2026-12-03; split 2026-12-04 into P3.3-W1a and
+- **P3.3-W1 The experiment arms — DONE (2026-12-04, both passes; split 2026-12-04 into P3.3-W1a and
   P3.3-W1b, one benchmark class to a pass; P3.3's two arm passes, which run after P3.2).** The
   item holds two independent experiments: W1a builds the four derivations' controlled substitution
   and W1b builds D10's five fold forms. W1a runs first and W1b after it, and P3.4 times each in its
@@ -5993,11 +5993,11 @@ measured.
     while one pass could not design, build and test both.
 
 - **P3.3-W1a The representation experiment — DONE (2026-12-04, the owner's session, by the owner's
-  exception in "L12 loop decisions"; first of P3.3-W1's two passes, runs after P3.2).** Verified:
-  eleven arms, one per compatible cell of P3.2's matrix, each answering the dedicated reference on
-  both shapes at both sizes; the binary tier's two representations walk the same in-order sequence;
-  `WorkloadFingerprintTests` holds the class's fingerprint across two processes; no BenchmarkDotNet
-  run. Two readings are recorded in "L12 loop decisions".
+  exception in "L12 loop decisions"; first of P3.3-W1's two passes, runs after P3.2; `d08da8c9`).**
+  Verified: eleven arms, one per compatible cell of P3.2's matrix, each answering the dedicated
+  reference on both shapes at both sizes; the binary tier's two representations walk the same
+  in-order sequence; `WorkloadFingerprintTests` holds the class's fingerprint across two processes;
+  no BenchmarkDotNet run. Two readings are recorded in "L12 loop decisions".
   - Why: §21.6 phase 3 compares one binary tree derived four ways, and §21.2 asks what each added
     guarantee costs; the controlled substitution over P3.2's tier matrix is the experiment that
     answers it, and its arms are the rows P3.4-1 times.
@@ -6040,9 +6040,9 @@ measured.
     answers are no longer checked, which the class's tests catch.
 
 - **P3.3-W1b The fold-form experiment — DONE (2026-12-04, the owner's session, by the owner's
-  exception in "L12 loop decisions"; second of P3.3-W1's two passes, runs after P3.3-W1a).**
-  Verified: the five fold forms and the hand-written reference answer the same height and size on
-  both shapes at both sizes; removing the reference arm breaks the class's tests (CS1061);
+  exception in "L12 loop decisions"; second of P3.3-W1's two passes, runs after P3.3-W1a;
+  `dcb167ea`).** Verified: the five fold forms and the hand-written reference answer the same height
+  and size on both shapes at both sizes; removing the reference arm breaks the class's tests (CS1061);
   `WorkloadFingerprintTests` holds the class's fingerprint across two processes; no BenchmarkDotNet
   run. One reading is recorded in "L12 loop decisions".
   - Why: D10 needs the five ways of running the product fold compared before its outcome is decided
@@ -10172,6 +10172,26 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   five-minute child-process bound was exceeded once when the gate ran three test projects at once on
   the shared machine; alone it takes 2m05s in Debug and 1m23s in Release, and the serialized full
   gate is green. (w3)
+
+- 2026-12-04 — P3.3-W1 is marked DONE and both of its parts' landed commits are recorded on their
+  own lines (`d08da8c9` for P3.3-W1a, `dcb167ea` for P3.3-W1b). The parent held only the two
+  experiments, both parts were DONE before this pass, and the parent's body names no other
+  requirement: each part's done-when is met at HEAD — `BinaryTreeRepresentationBenchmarks` has its
+  eleven arms and `BinaryTreeFoldFormBenchmarks` its five forms plus the hand-written reference, the
+  two tests hold every arm to its reference on both shapes at both sizes, `WorkloadFingerprintTests`
+  names neither class in `KnownProcessDependent`, both classes are in "Measurement pending
+  (phase 3)", and the two commits touched only benchmark-tier files, their tests, the generated
+  relationships and this ledger, so no shipped consumer, catalog path or count moved. The commit
+  hashes were absent from the parts' lines because the owner's session landed them, and this pass
+  touches those lines, so it records them. This is the pass's unit because every implementable item
+  is claimed or waits: `measure-phase-2` (w5), `p2.9` (w3) and two records passes (w2, w4) are
+  claimed; P2.7-W2a to W2d wait on the measurement's unrecorded parts (M1a-8 and M1a-9, M1b, M2a and
+  M2b), P2.8b on the owner queue, and P3.4, P3.3-W2 and phase 4 on the phase-2 audit, which the
+  owner's 2026-12-04 exception did not move for workers. It claims `records-p3.3-w1-parent`. Checked:
+  the two classes and the six test files the two commits added at HEAD, `git show --stat` over `d08da8c9` and
+  `dcb167ea`, the "Measurement pending (phase 3)" line naming both classes, and `git diff` showing
+  only this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint
+  scope applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
