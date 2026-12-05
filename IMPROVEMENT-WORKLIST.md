@@ -626,6 +626,24 @@ Rules for every item:
       - Done when: each promise's test drops exactly its measured cases and keeps one valid case;
         no recorded output and no strategy changes; gate PASS; lint clean.
       - Proof: weakening any promise's condition must fail its own test.
+      - **Re-read 2026-12-04 (records pass):** the record holds, and its 43 is the landing's count.
+        At `8a19b675` the seven tests pin exactly 43 catalog positions - 2 Cat and Mouse II, 8 Find
+        All Good Strings, 8 Maximum And Sum Of Array, 6 Maximum Genetic Difference Query, 4 Minimum
+        Height Trees, 7 Open The Lock and 8 Ugly Number III - and the landing is an ancestor of
+        HEAD. At HEAD the same seven tests pin 54, because later passes widened or shifted what they
+        exclude: Cat and Mouse II's promise gained P0.1-W3's one-of-each rule (+6), Ugly Number
+        III's gained P0.1-W4a's result guarantee (+2), and P2.8a's import added one Maximum And Sum
+        Of Array row and two Ugly Number III rows (+3), so the test counts read 8, 8, 9, 6, 4, 7 and
+        12. The seven classes pass 8 of 8 at HEAD. Each promise still states its statement's
+        constraint (Cat and Mouse II now also one-of-each, Ugly Number III also the result
+        guarantee). The pinned lists are authoritative; the comments in `UglyNumberIIIPromise.cs`,
+        `UglyNumberIIIPromiseTests.cs`, `MaximumAndSumOfArrayPromise.cs`,
+        `MaximumAndSumOfArrayPromiseTests.cs`, `OpenTheLockPromise.cs` and
+        `OpenTheLockPromiseTests.cs` still enumerate the pre-P2.8a catalog positions
+        (79/111/57/67/97/118/124; 20/22/30/46/60/25/36/68; 35/36/51/88/97/98/99), so a later pass
+        should renumber them to the lists' current positions (3/31/47/58/68/80/81/99/113/120 plus
+        12/126; 21/24/32/41/50/65/27/39/80; 37/38/53/90/99/100/101). No behavior, case or output
+        changes.
     - **P0.1-W2, the subset-mask defect — DONE** (`a252d999`). The subset brute forces of Closest Subsequence Sum
       (P0.1-F3), Count the Number of Square-Free Subsets, Find Polygon with the Largest Perimeter,
       Longest Binary Subsequence Less Than or Equal to K and Chalkboard XOR Game enumerate with
@@ -13849,6 +13867,32 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the dataset file and the test, the three files' histories since `5f003e39`, the filtered promise
   run at HEAD (1 of 1), and `git diff` showing only this ledger. Docs-only, so the ledger is the
   only changed file and no build, test or lint scope applies beyond the lander's gate. (w2)
+- 2026-12-04 — P0.1-W1's record holds when re-read against HEAD, and its 43 excluded cases are the
+  landing's count. At `8a19b675`, an ancestor of HEAD, the seven promise tests pin 2, 8, 8, 6, 4, 7
+  and 8 catalog positions (43 together); at HEAD they pin 8, 8, 9, 6, 4, 7 and 12 (54). The growth
+  is accounted for: P0.1-W3's one-of-each Cat and Mouse II rule added 6, P0.1-W4a's Ugly Number III
+  result guarantee added 2, and P2.8a's imported rows added one Maximum And Sum Of Array case and
+  two Ugly Number III cases, while Open The Lock's count did not change and only its positions
+  shifted. The seven classes (`CatAndMouseIIPromiseTests`, `FindAllGoodStringsPromiseTests`,
+  `MaximumAndSumOfArrayPromiseTests`, `MaximumGeneticDifferenceQueryPromiseTests`,
+  `MinimumHeightTreesPromiseTests`, `OpenTheLockPromiseTests`, `UglyNumberIIIPromiseTests`) pass 8
+  of 8 at HEAD, and each promise still states its statement's constraint (Cat and Mouse II also
+  one-of-each, Ugly Number III also the result guarantee). The landing's 43 and the HEAD 54 are
+  recorded in the item. One finding is recorded rather than fixed: the comments in the Ugly Number
+  III promise and test, the Maximum And Sum Of Array promise and test, and the Open The Lock
+  promise and test still enumerate the pre-P2.8a catalog positions while their pinned lists hold
+  the shifted ones, so a later pass should renumber the comments; no constraint, case, output or
+  behavior changes. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` by w4, `measure-phase-3` by w3, `records-measurement-basis-audit` by w2 and
+  `records-p0.1-w2-audit` by w1) or waits (P2.7-W2b to W2d on the phase-2 measurement's remaining
+  sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3's audit on the phase-2 audit and
+  phase 4 on phase 3's), and P0.1-W1's record had not been re-read while its sibling W2's is a
+  live claim. It claims `records-p0.1-w1-audit`. Checked: the seven tests and their pinned arrays
+  at HEAD and at `8a19b675`, the seven promise files, their question snapshots' constraints, the
+  datasets' rows behind the Ugly Number III, Maximum And Sum Of Array and Open The Lock positions,
+  `git log 8a19b675..HEAD` over the seven test folders, `git merge-base --is-ancestor`, the seven
+  classes' run (8 passed, 0 failed), and `git diff` showing only this ledger. Docs-only, so the
+  ledger is the only changed file and no build or lint scope applies beyond the lander's gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
