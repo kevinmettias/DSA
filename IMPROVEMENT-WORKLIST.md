@@ -831,6 +831,31 @@ Rules for every item:
         (`0b48baa1b`) retired the 9,000,000-cell one when the declared domain took the six cases
         over, so only Count K-Reducible's length-8 budget reach remains at HEAD. Both strategies
         stay.
+      - **Re-read 2026-12-04 (records pass):** the record holds at HEAD. The landing `160cd8cc`
+        is an ancestor, and since it the two problems' solution and test folders changed only in
+        P1.8-W1's domain declarations (`a7638067`), P1.8-W2's harness domain read (`0b48baa1b`) and
+        P0.1-W6b's move of the reaches onto the strategies (`3214e811`). The unit-grid scan still
+        declares a positive-sided box of at most `int.MaxValue` cells
+        (`RectangleOverlapSolution.cs:118-123`), and `CellCount` refuses past it with
+        `ArgumentOutOfRangeException` carrying the domain's reason (`:103-114`); catalog case 35
+        (0-based over examples then dataset) is the 2 * 10^9-by-2 * 10^9 box,
+        `[-1000000000,-1000000000,1000000000,1000000000]` against `[0,0,1,1]`, and the scan refuses
+        it rather than index a wrapped grid. The brute force refuses past 63 binary digits through
+        `ParseBinaryDigits` (`CountKReducibleNumbersLessThanNSolution.cs:63-74`); the catalog's 37
+        cases hold exactly the 7 64-digit rows and the 19 longer ones the record names, leaving the
+        9 rows of length at most 8 that the length-8 reach keeps. At `160cd8cc` both budget reaches
+        existed — `RectangleOverlapReach` at 9,000,000 cells and
+        `CountKReducibleNumbersLessThanNReach` at length 8 — and `0b48baa1b` deleted the first with
+        its test, so at HEAD only the length-8 reach remains; both strategies still ship, the scan
+        carrying `[LeetCodeDomain]` and the brute force a domain and that reach. One refinement:
+        P2.8a's re-import (`61c45fb12`) added a rectangle-overlap row outside LC 836's stated
+        bounds, `[0,0,1000000000,1000000000]` against
+        `[500000000,500000000,1500000000,1500000000]`, a seventh large box (catalog index 83) that
+        the question's bounds promise refuses before its domain is asked. The six domain refusals
+        are unchanged at indices 20, 35, 65, 72, 82 and 93 (the evidence file's 92 shifted by the
+        insert), and the pinned `RestrictedStrategies_ReportTheirDomainRefusedCasesNotApplicable`
+        still reports the scan's 6 and the seven strategies' 58. No status, done-when, must-not,
+        code, test, benchmark or pending-list entry changes.
     - **P0.1-W6, P0.1 itself — DONE.** Once W1 to W5 are resolved, remeasure the affected strategies,
       then apply the saved draft, the migration, the evidence file and the comparison limits for the
       14 questions.
@@ -13893,6 +13918,41 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `git log 8a19b675..HEAD` over the seven test folders, `git merge-base --is-ancestor`, the seven
   classes' run (8 passed, 0 failed), and `git diff` showing only this ledger. Docs-only, so the
   ledger is the only changed file and no build or lint scope applies beyond the lander's gate. (w5)
+- 2026-12-04 — P0.1-W5's record holds when re-read against HEAD, its proof reruns, and P2.8a's
+  re-import is noted as one refinement. At HEAD `160cd8cc` is an ancestor and the two problems'
+  solution and test folders changed since only in `a7638067` (P1.8-W1's domain declarations),
+  `0b48baa1b` (P1.8-W2's harness domain read) and `3214e811` (P0.1-W6b's reach move). The scan's
+  domain is still a positive-sided box of at most `int.MaxValue` cells
+  (`RectangleOverlapSolution.cs:118-123`) refused by `CellCount` with
+  `ArgumentOutOfRangeException` (`:103-114`); catalog case 35 is the 2 * 10^9-by-2 * 10^9 box
+  (`[-1000000000,-1000000000,1000000000,1000000000]` against `[0,0,1,1]`, dataset case 33) and is
+  refused; the brute force still refuses past 63 binary digits
+  (`CountKReducibleNumbersLessThanNSolution.cs:63-74`). The record's 7 and 19 are exact: the
+  catalog's 34 dataset rows hold 7 of exactly 64 digits and 19 longer, and with the three examples
+  9 rows of length at most 8 are the length-8 reach's. At `160cd8cc` both reaches existed with the
+  recorded bounds; `0b48baa1b` deleted `RectangleOverlapReach` and its test, so only Count
+  K-Reducible's length-8 reach remains and both strategies ship. The refinement: P2.8a's re-import
+  (`61c45fb12`) added a rectangle-overlap row outside LC 836's stated bounds (catalog index 83), a
+  seventh large box that the question's bounds promise refuses before its domain is asked, so the
+  six domain refusals stand at indices 20, 35, 65, 72, 82 and 93 (the evidence file's 92 shifted by
+  the insert) and the pinned test still reports the scan's 6 and the seven strategies' 58. The
+  proof reruns: widening the box guard to `long.MaxValue` and the digit bound to 66 fails nine
+  tests over the two problems (five rectangle: `IsBoxRepresentable`, `CellCount` at 2 * 10^9,
+  `Refusal_RefusesPastTheBound`, `IsInDomain`, the scan; four count: `ParseBinaryDigits` at 64 and
+  65, the domain agreement, the brute force), and restoring both files byte-identically (`git diff`
+  empty) returns the 50-test filter green (41 passed under the mutation). This is the pass's unit
+  because every implementable item is claimed (`measure-phase-2` by w4, `measure-phase-3` by w3,
+  and `records-p0.1-w1-audit` and `records-p0.1-w4a-audit` by other passes) or waits (P2.7-W2b to
+  W2d on the phase-2 measurement's sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3's
+  audit on phase 2's and phase 4 on phase 3's), and P0.1-W5's record is one phase-0 record no
+  records claim had covered. It claims `records-p0.1-w5-audit`. Checked: `git merge-base
+  --is-ancestor 160cd8cc HEAD`, `git log 160cd8cc..HEAD` over the two problems' solution and test
+  folders, the domain, refusal and reach code at HEAD, the case-length counts by grep, the catalog
+  case counts, `git show 160cd8cc:` of both reach files, `0b48baa1b`'s deletion, the catalog's
+  case-35 input, the 51-test filtered run (including the pinned not-applicable count), the two
+  mutations with their nine failures and byte-identical restores, and `git diff` showing only this
+  ledger. Docs-only, so the ledger is the only committed file and no build, test or lint scope
+  applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
