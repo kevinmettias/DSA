@@ -3367,11 +3367,11 @@ fixed workload.
   P2.6-W2, and its W1 into P2.6-W1a and P2.6-W1b; ran after P2.5-W2).** The item held three
   passes of the size this phase has used: the children view and the five array-and-index witnesses
   with their universes and evidence (W1a, DONE as `202b5090`), the heap array's slot view in the
-  shape D35 settles (W1b, DONE as `69d3473b`), and the heap derived on the general walk, with its
-  randomized agreement, its specialization record and its A/B arm (W2, DONE as `b8c5a3e6`). W1a ran
-  after P2.5-W2; W2 ran after W1a, whose heap successor witness it walks over; W1b waited on D35 and
-  gated nothing, so it stayed in the order as its own item and its three passes are now complete. Its
-  why is unchanged:
+  shape D35 settles (W1b, DONE as `69d3473b`, completed by `b27385ee5`), and the heap derived on the
+  general walk, with its randomized agreement, its specialization record and its A/B arm (W2, DONE
+  as `b8c5a3e6`). W1a ran after P2.5-W2; W2 ran after W1a, whose heap successor witness its down-sift
+  walks over; W1b waited on D35 and gated nothing, so it stayed in the order as its own item and its
+  three passes are now complete. Its why is unchanged:
   - Why: §13.7 answers that `SegmentTree`, `FenwickTree`, `RangeFenwickTree` and `Heap` are array +
     index-arithmetic representations whose node is an index into their own storage, so none can
     carry a `TChildren` witness while the engines require `TNode : class`. P2.2 gave a topology a
@@ -12189,6 +12189,35 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   seven library types' shapes, D35's queue entry and answered decision, the split commit, the
   wire-format method, and the 29-test run; `git diff` shows only this ledger. Docs-only, so the
   ledger is the only changed file and no build or lint scope applies beyond the lander's gate. (w2)
+- 2026-12-04 — P2.6's parent record holds when re-read against HEAD, with two corrections: W1b's
+  second landing and the heap witness's consumer. The split and its order are as recorded —
+  `202b5090a` (W1a), `69d3473ba` (W1b's view) and `b8c5a3e62` (W2) are ancestors of HEAD and run
+  `cdfbafea3` (P2.5-W2) then W1a then W2 then W1b, and `b27385ee5` completed W1b by rewriting
+  `HeapArraySlotsTests` to the slot law and expanding its record, so the parent's "DONE as
+  `69d3473b`" named the view alone, not the commit that finished the item. What holds: `OffsetChildren` sits in
+  `Graph/Contracts/Ordering/`; `Graph/Dags/Trees/Arrays/` holds the five successor witnesses
+  (`HeapArraySuccessors`, `ParentArraySuccessors`, `SegmentTreeSuccessors`,
+  `FenwickUpdateTreeSuccessors` and `FenwickQueryTreeSuccessors`) with their four universes, the
+  internal `HeapArraySlots` and the layouts; the four public witnesses inherit
+  `TreeSuccessorsContractTests` and the internal one composes `SuccessorLaws`; the two benchmarks
+  sit under `StrategySwaps` and are named in "Measurement pending (phase 2)"; `HeapByTopology` is
+  in `Algorithms/Sifting/` with its specialization record at §13.7 (`:1927-1938`); and ARCHITECTURE
+  §13.7 (`:1101-1127`, `:1185-1206`), §13.9 (`:1446-1451`), §13.10 (`:1687`), §13.13
+  (`:1913-1924`) and §13.3's folder row (`:903`) state the mechanisms the parent summarizes. The
+  second correction: the parent said the derived heap walks the heap successor witness, where
+  `SiftUpPath` builds its one-step successor from `HeapArrayIndex.Parent` and only `SiftDownPath`
+  reads `HeapArraySuccessors` (`HeapByTopology.cs:97-135`), the distinction W2's own audit
+  corrected in §13.7 and §13.3; the sentence now says "its down-sift walks over". No item status,
+  done-when, must-not, code, test, benchmark or pending-list entry changes. This is the pass's
+  unit because every implementable item is claimed (`measure-phase-3` by w3 and the P2.4, P2.5 and
+  P3.1 parent-record audits by w1, w4 and w2) or waits (P2.7-W2a to W2d on the phase-2
+  measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 and phase 3's audit on
+  P3.4, and phase 4 on phase 3's audit). It claims `records-p2.6-parent-audit`. Checked: the four
+  landings' ancestry and stats, the W1b completion's diff, the witness, universe, layout, test,
+  benchmark and sift sources above, ARCHITECTURE's sections, the W1b and W2 record audits'
+  findings, the 8 `HeapArraySlotsTests` at HEAD (8 of 8 pass), and `git diff` showing only this
+  ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
+  applies beyond the lander's gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
