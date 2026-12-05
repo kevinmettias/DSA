@@ -5086,8 +5086,13 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
       owner's bounds-promise answer:
       `CatalogColumns.IsPromiseKept` asks the question's parsed bounds (cached per question), the
       importer's `OutOfBounds` drop and `DatasetDropReason.OutOfBounds` are gone, and the `dataset`
-      re-import kept 15,815 rows across 308 snapshot files (the other reasons unchanged). Harness
-      tests 21/21 and sync tests 131/131 pass, and the catalog-strategy suite passes 2,252/2,252.
+      re-import added 2,349 case rows, changing 301 files under `Snapshot/Cases/Dataset/`. The
+      landing message's "15,815 rows across 308 snapshot files" matches neither the diff's files
+      nor its case blocks: `61c45fb1` changes 312 files with 15,836 insertions, of which 2,349 are
+      added case blocks (2,348 closing `},` and 1 final `}`), the rest the harness, test and ledger
+      edits; the note below records the 2,349 kept and 54 duplicate rows and corrects the earlier
+      "other reasons unchanged". Harness tests 21/21 and sync tests 131/131 pass, and the
+      catalog-strategy suite passes 2,252/2,252.
       A full Solutions confirmation run's only failures were three promise tests whose pinned
       catalog positions the re-import shifted (Ugly Number III, Maximum and Sum of Array, Open the
       Lock); their lists are updated and they pass. The confirmation rerun itself was stopped by the
@@ -11929,6 +11934,40 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   before, during and after each mutation, the two byte-identical restores, and `git diff` showing
   only this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint
   scope applies beyond the lander's gate. (w2)
+
+- 2026-12-04 — P2.8a's record is re-read against HEAD, one sentence corrected, and the converter
+  header it left stale corrected with it. What holds: `CatalogColumns.IsPromiseKept` asks
+  `KeepsDeclaredBounds` before the declared promise (`CatalogColumns.cs:56-62`), and
+  `KeepsDeclaredBounds` parses `LeetCodeBounds.Of(catalogQuestion.Constraints)` through
+  `BoundsByQuestion.GetOrAdd`, keyed by title slug (`:67-78`), so the bounds are parsed once per
+  question; `DatasetDropReason` holds six reasons with no `OutOfBounds`, `AnswerNotOfDeclaredType`
+  or `NoAnswer`, and `DatasetCaseConverter` has no bounds check; `61c45fb1` is an ancestor of HEAD,
+  as are P2.8c's `d24badfb`/`d2862194f`, P2.8d's `efc1c0e5` and P2.8e's `84dad124` that the heading
+  records; the three promise tests the landing updated pin the shifted catalog indexes with a
+  "P2.8a's re-import kept the out-of-bounds dataset rows" comment, and the harness test file holds
+  21 `[Fact]`/`[Theory]`/`[InlineData]` occurrences; and the rerun record's arithmetic holds:
+  10,258 - 7,909 = 2,349 newly kept, `Duplicate` 3,673 + 54 = 3,727, kept 76,190 + 2,349 = 78,539,
+  and 78,539 + 7,909 = 86,448. The snapshot holds 78,782 `"Inputs"` rows at HEAD, which is 78,539
+  plus P2.8c's 213 `AnswerNotOfDeclaredType` and 30 `NoAnswer` rows. One correction: the landing
+  note said the re-import "kept 15,815 rows across 308 snapshot files"; at HEAD
+  `git show --name-only 61c45fb1` counts 301 changed files under `Snapshot/Cases/Dataset/`, the
+  diff adds 2,348 `+  },` case terminators and 1 `+  }`, exactly the 2,349 kept rows, and the
+  landing is 312 files with 15,836 insertions including the harness, test and ledger edits. The
+  sentence now states the 2,349 rows and 301 files and says the landing message's figure matches
+  neither. The audit also found the converter's header still listing "an input lies outside a
+  bound the statement's constraints state" among the drop reasons, and its `Catalog.Bounds` using
+  unreferenced, though P2.8a removed both the check and the enum member; the header now says the
+  harness asks those bounds as a promise (`CatalogColumns.KeepsDeclaredBounds`) and the using is
+  gone. This is the pass's unit because every implementable item is claimed (`measure-phase-3` by
+  w3, `records-p2.7-w1-parent-audit` by w4, `records-p2.8d-audit` by w5 and
+  `records-p2.8e-audit` by w2) or waits (P2.7-W2a to W2d on the phase-2 measurement, P2.8b on the
+  owner queue, P3.3-W2 on P3.4, the phase-3 audit on phase 2's and phase 4 on phase 3's). It claims
+  `records-p2.8a-audit`. Checked: the two source files, the harness test file, the three promise
+  tests, `61c45fb1`'s name-only, numstat and case-block counts, the four later commits' ancestry,
+  the before table's arithmetic and the snapshot's `"Inputs"` count; the Sync tests build and pass
+  130/130, and the C# lint sweep over the Sync project's 16 phases reports 0 of 27 findings on
+  lines changed since HEAD. The claim is a records pass, so the ledger and one code comment
+  changed; no timed code.
 
 ### L12 recorded objectives (not yet specified or authorized)
 

@@ -2,7 +2,6 @@ using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Json.Nodes;
 using System.Text.Json;
-using DSAExperimentation.LeetCode.Catalog.Bounds;
 using DSAExperimentation.LeetCode.Catalog.Questions;
 
 namespace DSAExperimentation.LeetCode.Catalog.Sync.Dataset;
@@ -15,8 +14,11 @@ namespace DSAExperimentation.LeetCode.Catalog.Sync.Dataset;
 // - the reference solution failed on it, so the "output" is an error message;
 // - its inputs cannot be matched to the signature's by name, or read as literals;
 // - an input is not of the type its parameter declares (DeclaredType);
-// - an input lies outside a bound the statement's constraints state;
 // - it repeats an example or an earlier case.
+//
+// A case whose input lies outside a bound the statement's constraints state is not dropped here:
+// the harness asks those parsed bounds as a promise (CatalogColumns.KeepsDeclaredBounds), so the
+// case stays in the catalog and its question's promise keeps it out of every correctness run.
 //
 // A reference that returned None for a question whose answer cannot be empty fell off the end,
 // which happens when the input breaks a promise (Two Sum's "exactly one solution") that no parsed
