@@ -7206,6 +7206,29 @@ the deferred list rather than another run.
     both strategies match a brute-force reference on 200 random sequences of length 0 to 8 over four
     values; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,221 of
     5,221 and `DSAExperimentation.Learning.Tests` passed its generated-index law.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its hand-case list now
+    carried in full and its passing count marked as the landing's. The landing `3aa466e6f` is an
+    ancestor of HEAD and added the contract, the two strategies, their test, two generated-index
+    rows, one `ARCHITECTURE.md` row and this ledger; the four item files are unchanged since, except
+    `RotationCanonicalFormTests.cs`, where the audit commit `5b6b3946a` added the decreasing hand
+    case `[3, 2, 1]` answering 2 that the record's Proof names. At HEAD
+    `IRotationCanonicalForm<TElement>` is a static-abstract capability over `IComparable<TElement>`
+    returning the least rotation's start (`IRotationCanonicalForm.cs:15-21`);
+    `NaiveRotationCanonicalForm` compares every rotation in O(n^2) and keeps the earlier start on a
+    tie (`NaiveRotationCanonicalForm.cs:14-31`, `:36-51`), and `BoothRotationCanonicalForm` answers
+    the same start in O(n) through its candidate-skip walk and `Math.Min(first, second)`
+    (`BoothRotationCanonicalForm.cs:16-63`); both are `readonly struct`s over
+    `ReadOnlySpan<TElement>` that allocate nothing. The generated index carries both `implements`
+    rows (`DSAExperimentation.Learning/Generated/relationships.tsv:3204`, `:3211`) and §13's
+    `Mathematics/Symmetry` row names the pair (`ARCHITECTURE.md:1051`). The proof reran:
+    `RotationCanonicalFormTests` passes 3 of 3 - the hand cases empty, single, the two periodic
+    forms, `[2, 2, 1]`, increasing and decreasing, and 200 random sequences of length 0 to 8 over
+    four values against the brute-force reference; loosening the naive strategy's tie rule from
+    `< 0` to `<= 0` failed all three tests (the `[2, 1, 2, 1]` hand case answering 3 where the
+    least earlier start is 1), and the restored file leaves `git diff` empty and the tests at 3 of
+    3. `DSAExperimentation.Tests` passes 5,432 of 5,432 and
+    `DSAExperimentation.Learning.Tests` 224 of 224 at HEAD, so the record's 5,221 is the landing's
+    count. No status, Change, done-when, must-not, type, test or row changes.
 
 - **P2.23 State the all-different constraint capability — DONE (2026-12-04; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -17870,6 +17893,26 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the mutation and its byte-identical restore, and `git diff` showing only this ledger. Docs-only,
   so the ledger is the only changed file and no build, test or lint scope applies beyond the
   lander's gate. (w4)
+- 2026-12-05 — P2.22's record holds when re-read against HEAD, with its hand-case list now carried
+  in full by the test and its passing count marked as the landing's. `3aa466e6f` is an ancestor and
+  added only new files, two generated-index rows, one `ARCHITECTURE.md` row and this ledger; the
+  contract and both strategy files are unchanged since, and the audit's `5b6b3946a` added the
+  decreasing hand case the Proof names. The contract is a static witness over `IComparable`, the
+  direct strategy keeps the earlier start on a tie, Booth's walk answers the same start in linear
+  comparisons, both allocate nothing, and §13's row and the generated `implements` rows name them.
+  The proof reran: 3 of 3 focused tests, all three failing under the `<= 0` tie mutation, and `git
+  diff` empty after the restore; the full suite passes 5,432 of 5,432 and the learning suite 224 of
+  224, so only the landing's 5,221 is annotated. This is the pass's unit because every implementable
+  item is claimed (`measure-phase-2` and `records-p1.5-w2-audit` by claim directories,
+  `records-p2.21-audit`, `records-p2.23-audit`, `records-p2.24-audit` and `records-p2.25-audit` by
+  other passes, `spec-phase2` by w1) or deferred by the owner's 2026-12-04 directive (P2.7-W2b to
+  W2d, P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's items), and P2.22 is a phase-2
+  library item no records claim had covered. It claims `records-p2.22-audit`. Checked: `git
+  merge-base --is-ancestor 3aa466e6f HEAD`, the landing's `git show --stat`, the diff since over
+  the four item files, the contract and both strategies at HEAD, the test's hand and random cases,
+  the generated rows and §13's row, the focused, full and learning runs, the tie mutation and its
+  restore, and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
+  file and no build, test or lint scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
