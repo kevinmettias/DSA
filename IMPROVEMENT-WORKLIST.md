@@ -4321,16 +4321,14 @@ fixed workload.
       traversal order and cache behaviour are not, so even a ratio under 1 could not move this
       consumer on this evidence; making the fixture deterministic is a later pass's fix, since
       P2.7-M must not change a benchmark's arms. The `-aa pass1 pass2` judgment is conclusive on
-      the grid's four rows and inconclusive on `HammingValueDistance` 2,000. Logs:
+      both grid rows and on `HammingValueDistance` 200, and inconclusive on `HammingValueDistance`
+      2,000. Logs:
       `F:/build/loop/scratch/w4/M2a-2/pass1/` and `.../pass2/`. **Superseded 2026-12-04 (P2.9):**
       the two `HammingValueDistance` rows above measured the process-dependent prepared state this
       record describes, so no candidate is decided by them; the class was §21.5's known case when
       they were taken, P2.9 gives its `HammingGraph` the `ProcessIndependentStringComparer`, and
       M2a-8's rows, taken after it, are the ones P2.7-W2c reads. The `GridShortestPath` rows are
       unaffected - the grid holds no string hash - and still stand.
-      both grid rows and on `HammingValueDistance` 200, and inconclusive on `HammingValueDistance`
-      2,000. Logs:
-      `F:/build/loop/scratch/w4/M2a-2/pass1/` and `.../pass2/`.
     - **Record — M2a-3 `HammingMutationSearchBenchmarks` and `StateSpaceWalkBenchmarks`
       (2026-12-04).** Environment: .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402;
       Windows 11 (10.0.26300.10075); `Job-GTSYOE(IterationCount=15, LaunchCount=1, WarmupCount=6)`.
@@ -4495,7 +4493,6 @@ fixed workload.
       move), and pass 2 reads it 10-15% above the control, so no direction holds in both passes; its
       allocation also exceeds the control's in every run, which the item's rule forbids a strict gain.
       The `-aa pass1 pass2` judgment is conclusive on the 200 control and candidate and the 2,000
-      control and inconclusive on the 2,000 candidate and on both `RetrogradeAnalysis` rows; no
       control, and inconclusive on the 2,000 candidate and on both `ReversedSuccessors` rows; no
       candidate moves. Logs:
       `F:/build/loop/scratch/w4/M2a-4/run/pass1/` and `.../pass2/`.
@@ -10626,6 +10623,32 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   514c86d5 HEAD` over the five benchmark files, and `git diff` showing only this ledger.
   Docs-only, so the ledger is the only changed file and no build, test or lint scope applies
   beyond the lander's gate. (w3)
+- 2026-12-04 — The two `-aa` sentence corrections `ed517b512` recorded were left in the records as
+  insertions rather than replacements, so each record held the true sentence and a garbled
+  duplicate; this pass completes the edits. In M2a-2 the old sentence's "conclusive on the grid's
+  four rows" survived (the class has two candidate rows, `ValueVertex` at sizes 8 and 32) and the
+  intended replacement was appended after the P2.9 supersession note as a dangling fragment
+  beginning "both grid rows"; the sentence now reads "conclusive on both grid rows and on
+  `HammingValueDistance` 200, and inconclusive on `HammingValueDistance` 2,000", and the fragment
+  is gone. In M2a-4 the inserted line split the sentence mid-clause ("... rows; no / control, and
+  inconclusive ..."), so it now reads "conclusive on the 200 control and candidate and the 2,000
+  control, and inconclusive on the 2,000 candidate and on both `ReversedSuccessors` rows; no
+  candidate moves". Both are what `ed517b512`'s own decision entry states that pass made, and
+  `bdn-ab report -aa` over each pair of pass directories confirms them: M2a-2's judgment column is
+  conclusive on both grid rows and on `HammingValueDistance` 200 and inconclusive on
+  `HammingValueDistance` 2,000, and M2a-4's is conclusive on the 200 control and candidate and the
+  2,000 control and inconclusive on the 2,000 candidate and both `ReversedSuccessors` rows. No
+  row, verdict, allocation, fingerprint, item, status or pending entry changes. This is the pass's
+  unit because every implementable item is claimed (`measure-phase-2` by w5 and `measure-phase-3`
+  by w4) or waits (P2.7-W2a to W2d on the measurement's remaining sub-passes, P2.8b on the owner
+  queue, P3.3-W2 on P3.4, and phase 4 on the phase-2 audit), and these two records are the text
+  P2.7-W2a and W2c will read. It claims `records-m2a-2-m2a-4-aa-splices`. Checked: `bdn-ab report
+  -aa F:/build/loop/scratch/w4/M2a-2/pass1 F:/build/loop/scratch/w4/M2a-2/pass2` and the same over
+  `.../M2a-4/run/pass1` and `.../pass2` (their judgment columns), the four M2a-2 class-run job
+  pairs the record names (13 occurrences each in the logs), the M2a-2 and M2a-4 records at HEAD
+  and `git show ed517b512 -- IMPROVEMENT-WORKLIST.md` (both corrections are insertion-only hunks),
+  and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and
+  no build, test or lint scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
