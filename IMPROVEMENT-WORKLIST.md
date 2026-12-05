@@ -7009,6 +7009,30 @@ the deferred list rather than another run.
     leave in scheduling order; a deadline already in the past is due immediately; backward time
     throws; `DSAExperimentation` built with 0 warnings and `DSAExperimentation.Tests` passed 5,169
     of 5,169.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its passing count marked
+    as the landing's. The landing `b06e11ecd` is an ancestor of HEAD and touched only the three new
+    classes, their test, `ARCHITECTURE.md` and this ledger; `DeadlineEntry.cs`, `DeadlineOrder.cs`
+    and `DeadlineQueueTests.cs` are byte-identical since the landing, and `DeadlineQueue.cs` differs
+    only in its declaration line, which P2.19's `ac0ab98be` changed to add
+    `: IDeadlineQueue<TItem>` (its message: "DeadlineQueue implements the same contract unchanged").
+    `DeadlineQueue<TItem>` still holds a
+    `Heap<DeadlineEntry<TItem>, DeadlineOrder<TItem>>` and a `long _nextSequence`;
+    `Schedule` advances the caller's clock and pushes
+    `new DeadlineEntry<TItem>(item, deadline, _nextSequence++)`, and `TryTake` advances, peeks,
+    answers false when the earliest deadline is past `now`, and otherwise pops; `Advance` throws
+    `ArgumentOutOfRangeException` when `now < _latest` (`DeadlineQueue.cs:17-69`). `Heap` implements
+    `IPriorityQueue<Element, TOrder>` (`Heap.cs:12`), the contract P2.12 stated, and
+    `DeadlineOrder.HasPriority` orders by deadline then sequence (`DeadlineOrder.cs:17-19`), so equal
+    deadlines leave in scheduling order on a `readonly record struct (Item, Deadline, Sequence)`
+    (`DeadlineEntry.cs:11`). The §13 `DeadlineQueue/` row (`ARCHITECTURE.md:1008`) and the §17.6b
+    paragraph (`:2729-2734`) still state the heap configuration's facts; P2.19 extended both, the row
+    to the family's two configurations with `IDeadlineQueue` and `BucketedDeadlineQueue`, the
+    paragraph with the buckets' amortized-constant-time contrast, and both keep the heap form's
+    deadline-tie sequence and passed-in time. The proof's four facts are `DeadlineQueueTests`'
+    (`:9-68`) and all five of that class's tests pass 5 of 5 at HEAD (the fifth is `Count`); the full
+    `DSAExperimentation.Tests` suite passes 5,432 of 5,432 and `DSAExperimentation` builds with 0
+    warnings and 0 errors, so the record's 5,169 is the landing's count. No status, done-when,
+    must-not, code, test, row or pending-list entry changes.
 
 - **P2.19 The deadline family's bucketed configuration — DONE (2026-12-04; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -17500,6 +17524,28 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   diff-scoped findings (0 of 46 on a changed line), and `git diff` naming only ARCHITECTURE's row,
   two doc comments and this ledger. The C# change is comments only, so the library's IL is
   unchanged. (w1)
+- 2026-12-05 — P2.18's record holds when re-read against HEAD, with its passing count marked as the
+  landing's and its later P2.19 declaration change named. `b06e11ecd` is an ancestor and touched
+  only the three new classes, their test, `ARCHITECTURE.md` and this ledger; `DeadlineEntry`,
+  `DeadlineOrder` and `DeadlineQueueTests` are byte-identical since, and `DeadlineQueue` differs only
+  in the `: IDeadlineQueue<TItem>` its own P2.19 item added (its message: "DeadlineQueue implements
+  the same contract unchanged"). The heap field, the scheduling sequence, the advance/peek/pop
+  `TryTake`, the throwing `Advance`, the deadline-then-sequence order and the §13 and §17.6b text
+  are as recorded, with P2.19's extension naming both configurations beside the heap facts. The
+  proof's four facts are among the class's five tests, which pass 5 of 5; the full
+  `DSAExperimentation.Tests` suite passes 5,432 of 5,432 at this HEAD (measured twice) and the
+  library builds with 0 warnings, so only the landing's 5,169 is annotated. This is the pass's unit
+  because every implementable item is claimed (`audit-phase-2` by w4, `measure-phase-2` and
+  `records-p1.5-w2-audit` by claim directories with no owner file, `spec-phase2` and
+  `records-p2.79-audit` by w1, `records-p2.16-audit` by w2, and `records-p2.17-audit` by w3) or
+  deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2
+  and P3.4, and phase 4's items), and P2.18 is a phase-2 library item no records claim had covered.
+  It claims `records-p2.18-audit`. Checked: `git merge-base --is-ancestor b06e11ecd HEAD`, the
+  landing's `git show --stat`, the diff since the landing over the four `DeadlineQueue/` files and
+  `ARCHITECTURE.md`, the three classes, the test class, `Heap`'s `IPriorityQueue` declaration,
+  ARCHITECTURE §13's row and §17.6b's paragraph, the filtered 5-of-5 and full 5,432-of-5,432 runs,
+  and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
