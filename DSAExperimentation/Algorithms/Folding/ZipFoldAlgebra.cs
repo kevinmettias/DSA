@@ -1,3 +1,6 @@
+using System.Buffers;
+using System.Runtime.CompilerServices;
+
 namespace DSAExperimentation.Algorithms.Folding;
 
 // Runs two fold algebras together in a single traversal instead of two separate
@@ -10,6 +13,13 @@ namespace DSAExperimentation.Algorithms.Folding;
 //
 // A plain struct, not a readonly one: calling an algebra's members through a readonly
 // field of a generic struct type makes a defensive copy on every Combine.
+//
+// Each algebra needs its own children as a contiguous span, and the pairs interleave them, so
+// Combine must unzip into two buffers. Those are rented from the shared array pool and handed
+// back after both Combines return - an algebra's Combine is pure and never keeps the span past
+// its call (the contract FoldStack already relies on) - so a zipped fold allocates no more per
+// node than its two algebras do. A leaf needs no buffer at all. A Combine that throws leaves its
+// buffers unreturned, which the pool tolerates, so there is no try/finally on the hot path.
 /// <summary>A fold algebra that runs two algebras in one traversal and pairs their results.</summary>
 /// <param name="first">The algebra whose result is each pair's <c>A</c>.</param>
 /// <param name="second">The algebra whose result is each pair's <c>B</c>.</param>
@@ -26,8 +36,13 @@ public struct ZipFoldAlgebra<TNode, TResultA, TResultB, TAlgebraA, TAlgebraB>(TA
 
     public (TResultA A, TResultB B) Combine(TNode node, ReadOnlySpan<(TResultA A, TResultB B)> children)
     {
-        var childrenA = new TResultA[children.Length];
-        var childrenB = new TResultB[children.Length];
+        if (children.IsEmpty)
+        {
+            return (_first.Combine(node, []), _second.Combine(node, []));
+        }
+
+        var childrenA = ArrayPool<TResultA>.Shared.Rent(children.Length);
+        var childrenB = ArrayPool<TResultB>.Shared.Rent(children.Length);
 
         for (var i = 0; i < children.Length; i++)
         {
@@ -35,6 +50,13 @@ public struct ZipFoldAlgebra<TNode, TResultA, TResultB, TAlgebraA, TAlgebraB>(TA
             childrenB[i] = children[i].B;
         }
 
-        return (_first.Combine(node, childrenA), _second.Combine(node, childrenB));
+        var result = (
+            _first.Combine(node, childrenA.AsSpan(0, children.Length)),
+            _second.Combine(node, childrenB.AsSpan(0, children.Length)));
+
+        // Cleared only when the results hold references, so the pool keeps no node or result alive.
+        ArrayPool<TResultA>.Shared.Return(childrenA, RuntimeHelpers.IsReferenceOrContainsReferences<TResultA>());
+        ArrayPool<TResultB>.Shared.Return(childrenB, RuntimeHelpers.IsReferenceOrContainsReferences<TResultB>());
+        return result;
     }
 }

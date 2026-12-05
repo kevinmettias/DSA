@@ -41,4 +41,34 @@ public sealed partial class ZipFoldAlgebraTests
         Assert.Equal(expectedSize, zipped.A);
         Assert.Equal(expectedHeight, zipped.B);
     }
+
+    // The unzip buffers are pooled, so a buffer handed back after a wide node is the one a narrower
+    // node gets next: each Combine must see exactly its own children, never a previous node's tail.
+    [Fact]
+    public void Combine_NarrowAfterWide_SeesOnlyItsOwnChildren()
+    {
+        _ = Combine([(5, 5), (7, 7), (9, 9)]);
+
+        Assert.Equal((3, 3), Combine([(2, 2)]));
+    }
+
+    // The old shape allocated two arrays per Combine (about 72 bytes for two int children here), so
+    // ten thousand calls cost hundreds of kilobytes; renting from the pool costs nothing once warm.
+    [Fact]
+    public void Combine_Repeated_AllocatesNothingOnceWarm()
+    {
+        (int, int)[] children = [(2, 2), (3, 3)];
+        _ = Combine(children);
+
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        for (var call = 0; call < RepeatedCalls; call++)
+        {
+            _ = Combine(children);
+        }
+
+        Assert.True(GC.GetAllocatedBytesForCurrentThread() - before < AllocationAllowanceBytes);
+    }
+
+    private const int RepeatedCalls = 10_000;
+    private const int AllocationAllowanceBytes = 1024;
 }
