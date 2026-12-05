@@ -7759,7 +7759,7 @@ the deferred list rather than another run.
     test holds the cycle type apart from the cycle count.
 
 - **P2.33 The bounded deque capability — DONE (2026-12-05; the owner's
-  architectural-stabilization round; no timed code changes).**
+  architectural-stabilization round; no timed code changes; landed as `d50b8854c`).**
   - Why: P2.10 stated `IDeque` for the unbounded both-ended relation and `IBoundedQueue` for the
     bounded FIFO, but a bounded deque - both ends with a capacity that refuses - had no capability,
     though `BoundedDeque` is a shipped configuration of §20.
@@ -7778,7 +7778,8 @@ the deferred list rather than another run.
   - Proof: a full bounded deque refuses either push and keeps both ends; a pop frees capacity for
     either end and the removed order holds; an empty deque's Try forms answer false;
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,265 of 5,265 and
-    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+    `DSAExperimentation.Learning.Tests` passed 205 of 205 (the landing's counts; at HEAD the suites
+    pass 5,433 and 224).
 
 - **P2.34 The contiguous-allocation contract — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -11281,6 +11282,33 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   test file, the ARCHITECTURE row and the index rows at HEAD, the focused runs before, under both
   mutations and after each restore, the Release build, both suites, and the 15 lint phases. The
   commit changes the test and this ledger; no source, index or architecture file changes. (w5)
+- 2026-12-05 — P2.33's bounded-deque record holds when re-read against HEAD, with its heading marked
+  with the landing `d50b8854c` and its two passing counts marked as the landing's. `d50b8854c` is an
+  ancestor of HEAD and six files — the contract `IBoundedDeque.cs`, the declaration line in
+  `BoundedDeque.cs`, `BoundedDequeCapabilityTests.cs`, the generated index, `ARCHITECTURE.md` and this
+  ledger — none a LeetCode, benchmark or solution file, and the class's declaration gained only the
+  interface list, so no deque behaviour changed. At HEAD `IBoundedDeque<Element>` states `Count`,
+  `IsFull` and the three `Try` pairs over both ends; `BoundedDeque` declares it with no member gained,
+  because `CircularBuffer`'s bounded surface already answers every member; `BoundedDequeCapabilityTests`
+  covers full refusal at either end, capacity recovered by a pop at either end with the removed order,
+  and the empty `Try` forms; §4.1's deque row names both capabilities; and the generated index's row
+  says ``BoundedDeque`1 implements IBoundedDeque`1``. P2.37's `LinkedDeque` implements `IDeque` only,
+  as the item states, and no later commit touched the deque sources. The proof reran: the library
+  builds with 0 warnings, the 10 `BoundedDeque`-named tests pass, mutating
+  `BoundedCapacity.IsFullAt` from `count >= Capacity` to `count > Capacity` failed exactly the three
+  full-refusal tests (3 failed, 7 passed), and restoring the saved copy left `git diff` empty; the
+  suites pass 5,433 of 5,433 and 224 of 224 at HEAD, so the record's 5,265 and 205 are the landing's
+  counts. This is the pass's unit because every implementable item is claimed (`measure-phase-2` and
+  `records-p1.5-w2-audit` by claim directories with no owner file, and `records-p2.2-audit`,
+  `records-p2.30-audit`, `records-p2.31-audit` and `records-p2.32-audit` by w1, w2, w3 and w5) or
+  waits (P2.7-W2b to W2d and P2.8 on the measurement the 2026-12-04 directive defers, and P3.3-W2,
+  P3.4 and phase 4 on that directive), and P2.33 is a phase-2 item no records claim had covered. It
+  claims `records-p2.33-audit`. Checked: `git merge-base --is-ancestor d50b8854c HEAD`, the landing's
+  name-status and the declaration diff, the contract, `BoundedDeque`, `CircularBuffer`,
+  `BoundedCapacity` and the capability tests at HEAD, the deque folders' commit history since the
+  landing, §4.1's row, the generated index's row, the focused tests before, under and after the
+  mutation, both suites, and `git diff` showing only this ledger. Docs-only, so the ledger is the only
+  changed file and no build or lint scope applies beyond the lander's gate. (w4)
 
 - 2026-12-05 — P2.1's record holds when re-read against HEAD, with the Change's ARCHITECTURE
   sentence corrected to name §13.7 and §13.8 (the one-trie path is §13.8's) and its suppression
