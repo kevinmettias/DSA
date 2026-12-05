@@ -73,6 +73,21 @@ public sealed partial class ProblemPagesTests
             Path.Combine("DSAExperimentation.Learning", "Generated", "Problems", "README.md"),
             ProblemPages.ReadmePath);
 
+    // The problem index's own entries link straight to their pages; the link-integrity test resolves
+    // them, and this fact pins the shape the README writes.
+    [Fact]
+    public void TheProblemReadme_LinksEveryProblemPage()
+    {
+        var content = Pages.Value.Single(page => page.RelativePath == ProblemPages.ReadmePath).Content;
+
+        foreach (var problem in SliceProblems.All)
+        {
+            var page = ProblemPages.RelativePathOf(problem);
+
+            Assert.Contains($"]({Path.GetFileName(page)})", content, StringComparison.Ordinal);
+        }
+    }
+
     private static string Committed(string relativePath)
     {
         var path = Path.Combine(TestRepository.Root(), relativePath);

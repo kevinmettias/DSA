@@ -10264,6 +10264,26 @@ Reconciliation:
     and the link-integrity test resolves all eleven; the suite passes 225 of 225; the changed-file
     gate is clean on both files; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.102 The problem index's entries link their pages — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: P2.101 linked the concept README's family headings forward, and the study and concept pages
+    link problems onward, but the problem index itself - the folder README P2.69 writes - listed
+    each problem as plain text and slug, the last generated index whose entries led nowhere.
+  - Change:
+    - Each entry in `Generated/Problems/README.md` becomes `- [Title](<slug>.md) (`slug`)`, the
+      relative link built from the same `RelativePathOf` the writer uses for the page itself. A new
+      fact pins that every slice problem's page is linked from the README; the link-integrity test
+      resolves them.
+  - Territory: `DSAExperimentation.Learning/Pages/ProblemPages.cs`;
+    `DSAExperimentation.Learning.Tests/ProblemPagesTests.cs`; the regenerated
+    `Learning/Generated/Problems/README.md`; this item.
+  - Done when: the learning suite passes with the new fact and the link-integrity check, and only
+    the problem README regenerates.
+  - Must not: change a problem page, the README's order, or the slug spelling.
+  - Proof: every README entry reads `- [Balanced Binary Tree](balanced-binary-tree.md)
+    (`balanced-binary-tree`)`; the suite grows from 225 to 226 and passes; the changed-file gate is
+    clean on both files; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

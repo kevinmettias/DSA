@@ -149,8 +149,9 @@ internal static class ProblemPages
         {
             var slug = ConceptApplications.SlugOf(problem);
 
-            text.Append("- ").Append(LeetCodeCatalog.Question(slug).Title)
-                .Append(" (`").Append(slug).Append("`)").Append(LearningConstants.LineFeed);
+            text.Append("- [").Append(LeetCodeCatalog.Question(slug).Title).Append("](")
+                .Append(Path.GetFileName(RelativePathOf(problem))).Append(") (`").Append(slug).Append("`)")
+                .Append(LearningConstants.LineFeed);
         }
 
         return text.ToString();
