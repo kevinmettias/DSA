@@ -750,6 +750,31 @@ Rules for every item:
         (its test reads all 131), and no recorded output, strategy or reach changes. The true
         answers 2,207,652,973 and 4,125,000,000 stay recorded as the clamp 2,000,000,000, since both
         lie outside the guarantee and outside LeetCode's `int` return.
+      **Re-read 2026-12-04 (records pass):** the record holds at HEAD, with its pinned indexes and
+      its catalog count marked as the landing's. The promise is byte-identical since `5f003e39`:
+      `UglyNumberIIIPromise.IsKeptBy` refuses a product below 1 or past `LargestFactorProduct`
+      (10^18) in `Int128`, then keeps the input only where
+      `MultiplesOfThreeFactors.CountUpTo(2 * 10^9) >= rank`; `MultiplesOfThreeFactors` computes each
+      pairwise LCM in `long` and clamps the three-way LCM past the window (`LcmCapped`), and
+      `CountUpTo`'s six terms sum in `long`. The test's claim holds in the same shape, on moved
+      positions: `LeetCodeCatalog.Cases` reads 133 at HEAD (3 examples + 130 dataset) rather than
+      the landing's 131, and `DroppedCaseIndexes` is
+      `[3, 12, 31, 47, 58, 68, 80, 81, 99, 113, 120, 126]` rather than the landing's
+      `[3, 12, 31, 57, 67, 79, 97, 111, 118, 124]`, because P2.8a's re-import (`61c45fb12`)
+      inserted two dataset rows the promise also drops - catalog 47
+      `[500000, 3, 1000000000, 1000000001]` and catalog 81
+      `[2000000, 123456789, 987654321, 1122334455]`, each with a factor past 10^9 and a product past
+      10^18 - and shifted later positions, so 124 is now 126. The result-bound pair is still case 12
+      (rank 100,000,000 over 41, 89 and 97) and case 126 (rank 1,000,000,000 over 10, 11 and 12),
+      both recorded at 2,000,000,000, and the other ten are past the product bound; all twelve are
+      what the test pins, and the test passes at HEAD (1 of 1). The record's "no recorded output,
+      strategy or reach changes" is the landing's: P2.8a added only the two rows, and P0.1-W6b later
+      moved the reach from the question onto `NthUglyNumberByCountScan`, while the promise, the
+      counting rule and both recorded outputs are unchanged. `UglyNumberIIIReach`'s "73 of the
+      catalog's 131 cases" is its 2026-11-05 measurement, taken before the re-import; the reach now
+      admits 74 of HEAD's 133 catalog cases, but the one added case it admits (catalog 47) is
+      promise-dropped, so the strategy still runs 73. No status, done-when, must-not, code, test or
+      strategy changes.
     - **P0.1-W4b, Fresh Donuts' accumulator — DONE** (`af02e730`). Make `CountHappy` exact for every valid
       input, by summing in `long` or keeping the sum modulo the batch size, and check the question's
       other strategies for the same wrap. Case 56 becomes a regression test. Its timed loop
@@ -13798,6 +13823,32 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   filtered run, the mutation and its byte-identical restore, and `git diff` showing only this
   ledger. Docs-only, so the ledger is the only committed file and no build, test or lint scope
   applies beyond the lander's gate. (w1)
+- 2026-12-04 — P0.1-W4a's record holds when re-read against HEAD, with its pinned case indexes and
+  its catalog count marked as the landing's. The promise and the counting rule have no commit since
+  `5f003e39`, and only P2.8a's index update touched the test: `UglyNumberIIIPromise.IsKeptBy`
+  refuses a product below 1 or past 10^18 in `Int128` and keeps the input only where
+  `MultiplesOfThreeFactors.CountUpTo(2 * 10^9) >= rank`, and that rule computes its pairwise LCMs in
+  `long` with the three-way LCM clamped past the window (`LcmCapped`); the test's assertion and the
+  two recorded outputs hold, and the test passes at HEAD (1 of 1). The corrections are counts
+  P2.8a's re-import moved: the test pins twelve indexes
+  `[3, 12, 31, 47, 58, 68, 80, 81, 99, 113, 120, 126]` over 133 catalog cases rather than the
+  landing's ten over 131, the result-bound pair is case 12 and now case 126 (was 124), the two
+  added rows are dataset 44 and 78 (catalog 47 and 81, `61c45fb12`'s insertions, each with a factor
+  past 10^9 and a product past 10^18 and so promise-dropped), and `UglyNumberIIIReach`'s "73 of the
+  catalog's 131 cases" is its 2026-11-05 measurement - 74 of HEAD's 133 cases now satisfy the reach,
+  but the one added case it admits is promise-dropped, so the strategy still runs 73. This is the
+  pass's unit because every implementable item is claimed (`measure-phase-2` by w4,
+  `measure-phase-3` by w3, `records-p0.1-w1-audit` by w5, `records-p0.1-w3-audit` by w1 and
+  `records-p1.5-w2-audit` by a claim directory with no owner file) or waits (P2.7-W2b to W2d on the
+  phase-2 measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3's
+  audit on the phase-2 audit and phase 4 on phase 3's), and P0.1-W4a's record was one phase-0 record
+  no records claim had covered. It claims `records-p0.1-w4a-audit`. Checked:
+  `UglyNumberIIIPromise.cs`, `MultiplesOfThreeFactors.cs`, `UglyNumberIIISolution.cs`,
+  `UglyNumberIIIReach.cs` and `UglyNumberIIIPromiseTests.cs`, the catalog's 3 examples and 130
+  dataset rows with each dropped row's inputs and recorded output, `61c45fb12`'s diff and stat for
+  the dataset file and the test, the three files' histories since `5f003e39`, the filtered promise
+  run at HEAD (1 of 1), and `git diff` showing only this ledger. Docs-only, so the ledger is the
+  only changed file and no build, test or lint scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
