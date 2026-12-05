@@ -6248,11 +6248,12 @@ recommendation. The loop works on other items meanwhile.
   checked builder plus an unsafe-by-omission read-only root type. Recommendation: (a) now — phase 2
   proceeds on it — and (b) when phase 7's search-tree family redesigns the node, where the rewriters
   are already being reworked.
-- **P2.5-W3's `ParentArrayTree.Build` validation versus two cyclic catalog cases — ANSWERED
-  2026-12-04.** The owner chose none of the options as written. The cases stay, and each problem
+- **The root-array validation: `ParentArrayTree.Build` versus two cyclic catalog cases — ANSWERED
+  2026-12-04.** (The answer's work is item P2.5-W3, DONE; its validated `Build` landed as
+  `7eb6e2e1`.) The owner chose none of the options as written. The cases stay, and each problem
   gets a promise stating its tree constraint (phase 0's rule for an invalid catalog input), so
   `Build`'s validation lands unchanged. Dropping a dataset case is almost never the answer, and P2.8
-  audits the existing drop reasons. P2.5-W3 carries the work.
+  audits the existing drop reasons. P2.5-W3 carried the work.
 - **P2.8a's `OutOfBounds` migration: 301 promise types, or one harness-applied bounds promise?**
   What: 2,403 dataset cases over 301 questions break a bound their statement states, which the
   importer currently drops (`OutOfBounds`). The owner's rule is a promise per affected question, but
@@ -9723,6 +9724,26 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `NotOfDeclaredType`, `Duplicate`), P2.8's P2.8a and P2.8c records for the counts, and `grep -n
   "importer drops"` over ARCHITECTURE showing §17.12 is the only place. Docs-only, so the changed
   files are ARCHITECTURE.md and this ledger entry; no build, test or lint scope applies. (w4)
+
+- 2026-12-04 — The answered owner-queue question on `ParentArrayTree.Build` is reworded so its
+  heading no longer begins with the item id `P2.5-W3`. Why: `P2.5-W3` is a real item id, so the
+  generated brief parsed the owner-queue entry as a second item row and listed the DONE item again
+  as `open` at ledger line 6251 (F:/build/loop/shared/brief.md's table holds rows for lines 3255
+  and 6251), where a pass looking for the next unclaimed item could mistrust or re-take it, and the
+  driver's landing check reads a duplicated id as one item listed twice. The owner queue already
+  records the brief parser's two symptoms (this one and the omitted `P2.7-M`) and recommends
+  widening the brief's id pattern — a change to the driver's tool, not this repository; the reword
+  neither makes nor pre-empts that decision, and the `P2.7-M` half still waits on it. The
+  question's text, the answer, the item and every hash are unchanged; only the heading's shape
+  changed and a pointer to the landed commit was added. Checked: the ledger holds one
+  `- **P2.5-W3 ` heading (line 3255) and the reworded entry keeps the id in its body; no other
+  answered owner-queue entry begins with a real item id (the adjacent `P2.8a` and `P2.8b` entries
+  are not item ids, and `D15`/`D35` are owner-queue numbers); the brief's item table lists every
+  other item id exactly once. Docs-only, so the changed file is this ledger and no build, test or
+  lint scope applies. It claims `records-owner-queue-p25w3`. Every implementable item is claimed
+  (`measure-phase-2` by w5, `p2.8c` by a pass, `p2.9` by w3, `P3.3-W1a` by opus) or waits (P2.7-W2a to W2d on the
+  measurement's unrecorded parts, P2.8b on the owner queue, P3.3-W1b on P3.3-W1a, and phase 3's
+  audit and phase 4 on the phase-2 audit), so this record is the pass's unit. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
