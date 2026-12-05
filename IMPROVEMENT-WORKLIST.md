@@ -8199,6 +8199,33 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     errors, `DSAExperimentation.Tests` passed 5,378 of 5,378 and
     `DSAExperimentation.Learning.Tests` passed 210 of 210.
 
+- **P2.68 The idle-expiration cache — DONE (2026-12-05; the owner's architectural-stabilization
+  round; no timed code changes).**
+  - Why: the review's expiration axis names none, TTL and idle expiration; `TtlCache` is the TTL
+    configuration, whose life is measured from the last set. Idle expiration was the axis's other
+    rule - a read restarts the life, so an entry lapses only after a full timeout without a use, the
+    configuration a session table or working set wants - and no mechanism stated it.
+  - Change:
+    - `IdleCache<TKey, TValue>` composes the hash map with the deadline queue as `TtlCache` does,
+      with the one rule changed: a successful `TryGetValue` renews the key's life before returning,
+      and the renewal is the same saturated expiry, stale-life skip and purge the TTL form uses. A
+      lapsed entry is forgotten, not hidden; a set also restarts the life; time is passed in and must
+      not run backwards.
+  - Territory: `Mechanisms/IdleCache/`; `DSAExperimentation.Tests/Mechanisms/IdleCache/`;
+    `ARCHITECTURE.md` §13's mechanism row and the expiration passage; this item.
+  - Done when: `DSAExperimentation` builds clean, its tests pass with the idle rule - renewal on
+    read, lapse on schedule without one, purge, removal, refused configuration and backward time -
+    and `DSAExperimentation.Learning.Tests` passes; `TtlCache`, `ExpiringSet` and the deadline queue
+    are unchanged; no LeetCode, benchmark or solution file change.
+  - Must not: change `TtlCache` or share its private machinery by reopening it (the rule differs, so
+    the configuration stands beside it), read a clock inside the cache, or leave a lapsed key in the
+    map.
+  - Proof: with a timeout of 5, an entry set at 0 lapses at 5; read at 4 it lives to 9 and lapses at
+    14; a set also restarts it; an unknown key is refused; `Count` purges; `Remove` forgets early; a
+    zero timeout is refused and backward time throws; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,388 of 5,388 and `DSAExperimentation.Learning.Tests` passed
+    210 of 210.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

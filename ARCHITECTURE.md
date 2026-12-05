@@ -1005,6 +1005,7 @@ specifically:
 | `ExpiringSet/` | `IExpiringSet`, `ExpiringSet`, `TtlSet` — the expiration family's set relation and its two configurations: the FIFO of lives (LC 1797's authentication manager) and the deadline-queue TTL map over the cache's machinery |
 | `DeadlineQueue/` | `IDeadlineQueue`, `DeadlineQueue`, `BucketedDeadlineQueue`, `DeadlineEntry`, `DeadlineOrder` — the deadline family's two configurations: arbitrary per-item deadlines on a priority queue, earliest due first with the scheduling sequence breaking ties, and a bounded-horizon ring of buckets with amortized constant-time scheduling and taking, beside `ExpiringSet`'s FIFO form |
 | `TtlCache/` | `TtlCache` — a key-value map whose entries lapse a fixed time after they were last set, composing the hash map with the deadline queue; an entry lapsing forgets its key, `Remove` forgets one early, and setting a key again restarts its life (the architecture review of 2026-12-04, its Mechanisms family) |
+| `IdleCache/` | `IdleCache` — the expiration family's idle configuration beside `TtlCache`: a key-value map whose entries lapse a fixed time after their last use or set, composing the hash map with the deadline queue; a read restarts the life, a lapsed entry forgets its key, and `Remove` forgets one early (the architecture review of 2026-12-04, its Mechanisms family) |
 | `RateLimiter/` | `SlidingWindowLimiter`, `TokenBucketLimiter` — the family's two configurations: at most a fixed number of admissions in any window of a fixed length (a ring of one slot per moment), and a token bucket refilled at a fixed rate with a burst capacity, its fractional progress carried - behavior the same admit script tells apart (the architecture review of 2026-12-04, its Mechanisms family) |
 | `Leases/` | `LeaseSet` — one holder per key for a fixed lease length, renewable while held and releasable early, composed over the TTL cache (the architecture review of 2026-12-04, its Mechanisms family) |
 | `SmallestFreeAllocator/` | `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set; implements `Allocation/IAllocator` for a growable universe |
@@ -2728,7 +2729,9 @@ passed in (the architecture review of 2026-12-04, its Mechanisms family). `Bucke
 and one bucket per moment, sweeping at most one full ring per call, O(1) amortized where the heap form
 is O(log n); both implement `IDeadlineQueue`, so an algorithm written against the relation works over
 either. `TtlCache` composes the map with the deadline queue: an entry
-lapsing forgets its key, and setting a key again restarts its life. `SlidingWindowLimiter` is the rate limiter's sliding-window
+lapsing forgets its key, and setting a key again restarts its life. `IdleCache` is the read-refreshed
+configuration beside it: a read restarts the life, so an entry lapses only after a full timeout
+without a use, a set restarts it too, and a lapsed entry is forgotten rather than hidden. `SlidingWindowLimiter` is the rate limiter's sliding-window
 configuration: at most a fixed number of admissions in any window of a fixed length, counted at the
 caller's moment. `LeaseSet` grants one holder per key: acquiring is a presence
 check followed by a TTL cache set, renewing restarts the life, and releasing frees the key early. `SmallestFreeAllocator` is
