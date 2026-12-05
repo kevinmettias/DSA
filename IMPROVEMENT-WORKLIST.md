@@ -6995,6 +6995,30 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,240 of 5,240 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.27 The sorted trie child capability — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's trie discussion separates three capabilities - child lookup by label, child
+    enumeration, and sorted enumeration. P2.13 built the first two; nothing let a traversal promise
+    alphabetic order without assuming a particular store.
+  - Change:
+    - `ISortedTrieChildStore<TSelf,TNode,TLetter>` refines enumeration with the letter of each rank.
+    - `AlphabetSlots` answers it under either layout, in alphabet order; `BinarySlots` answers 0
+      before 1, reusing the digit it already computed for `ChildOfRank`. The hashed stores stay
+      enumeration-only, their order the map's.
+  - Territory: `DataStructures/Graph/Dags/Trees/Tries/`;
+    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/Tries/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13.8's trie row and witness
+    paragraph; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the sorted
+    capability's laws, and `DSAExperimentation.Learning.Tests` passes against the regenerated
+    index; no key walk or child order changes; no LeetCode, benchmark or solution file change.
+  - Must not: give a hashed store a sorted claim, change a store's rank order, or let a rank past
+    the count answer a letter.
+  - Proof: an alphabet store with letters added out of order names them alphabetically under both
+    layouts; a binary store names 0 then 1, and digit 1 alone at rank 0; a rank at or past the count
+    throws; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,244 of
+    5,244 and `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

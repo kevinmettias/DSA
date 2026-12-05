@@ -21,7 +21,9 @@ namespace DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 /// <summary>A trie node's children keyed by a binary digit, a slot for each kept inline in the node.</summary>
 /// <typeparam name="TNode">The node class the children are.</typeparam>
 public struct BinarySlots<TNode>
-    : IEnumeratedTrieChildStore<BinarySlots<TNode>, TNode>, ILetteredTrieChildStore<BinarySlots<TNode>, TNode, int>
+    : IEnumeratedTrieChildStore<BinarySlots<TNode>, TNode>,
+        ILetteredTrieChildStore<BinarySlots<TNode>, TNode, int>,
+        ISortedTrieChildStore<BinarySlots<TNode>, TNode, int>
     where TNode : class, ITrieNode<TNode, BinarySlots<TNode>>
 {
     private const int ZeroDigit = 0;
@@ -51,16 +53,20 @@ public struct BinarySlots<TNode>
     /// <inheritdoc/>
     public readonly TNode ChildOfRank(int rank)
     {
+        // presumption: allow -- the rank is below the child count, and the digit it maps to is a
+        // slot the count counted, so the slot holds a child.
+        return _slots[LetterOfRank(rank)]!;
+    }
+
+    /// <inheritdoc/>
+    public readonly int LetterOfRank(int rank)
+    {
         if ((uint)rank >= (uint)Count)
         {
             TrieFailures.ThrowNotAChildRank(rank);
         }
 
-        var digit = rank + (OneDigit - SlotCount(ZeroDigit));
-
-        // presumption: allow -- the rank is below the child count, and the digit it maps to is a
-        // slot the count counted, so the slot holds a child.
-        return _slots[digit]!;
+        return rank + (OneDigit - SlotCount(ZeroDigit));
     }
 
     private readonly int SlotCount(int digit) => _slots[digit] is null ? 0 : 1;

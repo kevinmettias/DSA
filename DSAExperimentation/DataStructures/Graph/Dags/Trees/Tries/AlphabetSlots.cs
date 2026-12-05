@@ -21,7 +21,8 @@ namespace DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 /// <typeparam name="TValue">The value the trie stores under each key.</typeparam>
 public struct AlphabetSlots<TAlphabet, TLayout, TValue>
     : IEnumeratedTrieChildStore<AlphabetSlots<TAlphabet, TLayout, TValue>, TrieNode<AlphabetSlots<TAlphabet, TLayout, TValue>, TValue>>,
-        ILetteredTrieChildStore<AlphabetSlots<TAlphabet, TLayout, TValue>, TrieNode<AlphabetSlots<TAlphabet, TLayout, TValue>, TValue>, char>
+        ILetteredTrieChildStore<AlphabetSlots<TAlphabet, TLayout, TValue>, TrieNode<AlphabetSlots<TAlphabet, TLayout, TValue>, TValue>, char>,
+        ISortedTrieChildStore<AlphabetSlots<TAlphabet, TLayout, TValue>, TrieNode<AlphabetSlots<TAlphabet, TLayout, TValue>, TValue>, char>
     where TAlphabet : struct, IAlphabet
     where TLayout : struct, ITrieLayout
 {
@@ -86,6 +87,24 @@ public struct AlphabetSlots<TAlphabet, TLayout, TValue>
         // presumption: allow -- the rank is below the child count, and the layout stores every child
         // the mask counts, so the slot holds one.
         return _slots[TLayout.PositionOfRank(_present, rank)]!;
+    }
+
+    /// <inheritdoc/>
+    public readonly char LetterOfRank(int rank)
+    {
+        if ((uint)rank >= (uint)Count)
+        {
+            TrieFailures.ThrowNotAChildRank(rank);
+        }
+
+        var mask = _present;
+
+        for (var remaining = rank; remaining > 0; remaining--)
+        {
+            mask &= mask - 1;
+        }
+
+        return TAlphabet.LetterAt((int)BitOperations.TrailingZeroCount(mask));
     }
 
     /// <summary>Finds the child under a letter, adding a new one when there is none.</summary>

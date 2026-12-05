@@ -2755,11 +2755,13 @@ DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlotsEnumerator
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlotsEnumerator`3	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieLayout	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots`3	implements	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.IEnumeratedTrieChildStore`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots`3	implements	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ILetteredTrieChildStore`3	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots`3	implements	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ISortedTrieChildStore`3	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots`3	implements	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieChildStore`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots`3	requires	DSAExperimentation.DataStructures.Alphabets.IAlphabet	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots`3	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieLayout	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.BinarySlots`1	implements	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.IEnumeratedTrieChildStore`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.BinarySlots`1	implements	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ILetteredTrieChildStore`3	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.BinarySlots`1	implements	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ISortedTrieChildStore`3	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.BinarySlots`1	implements	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieChildStore`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.BinarySlots`1	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieNode`2	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.BinarySlots`1+DigitSlots	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieNode`2	Declared	declaration: generic constraint
@@ -2788,6 +2790,9 @@ DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.IEnumeratedTrieChildSto
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ILetteredTrieChildStore`3	implements	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieChildStore`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ILetteredTrieChildStore`3	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ILetteredTrieChildStore`3	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.IMaxXorSet`1	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.IMaxXorSet`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ISortedTrieChildStore`3	implements	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.IEnumeratedTrieChildStore`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ISortedTrieChildStore`3	implements	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieChildStore`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ISortedTrieChildStore`3	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ISortedTrieChildStore`3	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieChildStore`2	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieChildStore`2	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieNode`2	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieNode`2	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.IXorMultiset`1	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.IXorMultiset`1	Declared	declaration: generic constraint
