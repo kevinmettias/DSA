@@ -753,6 +753,19 @@ Rules for every item:
       - Fresh Donuts case 56 (batch size 5, ten groups of 10^9, valid) is a correctness defect. The
         all-permutations strategy's `CountHappy` sums into an `int`, which wraps after three groups,
         so it answers 3 where 10 is right and recorded.
+      **Re-read 2026-12-04 (records pass):** the report holds at HEAD, with its landing-time case
+      index and its pre-fix tense marked. Both outcomes are in history (`5f003e39` and `af02e730`,
+      both ancestors of HEAD). `UglyNumberIIIPromise.IsKeptBy` drops catalog 12 and, since P2.8a's
+      re-import (`61c45fb12`) shifted later positions, catalog 126 rather than the landing's 124;
+      W4a's re-read note states the moved pin list. `MaxHappyGroupsByAllPermutations` tracks the
+      running residue modulo the batch size (`(residue + size) % batchSize`), so the `int` wrap
+      W4b removed is the landing's defect, not HEAD's. The two true answers 2,207,652,973 and
+      4,125,000,000 and the recorded 2,000,000,000 clamp stand, and Fresh Donuts' case 56 is still
+      the ten-group row of 10^9s at batch size 5. `NthUglyNumberByBinarySearch` still exists and
+      still casts its `long` result to `int`; P0.1-W6b moved the reach to
+      `NthUglyNumberByCountScan`, and the promise stops both cases before either strategy runs, so
+      the cast is read from the code rather than exercised. No status, done-when, must-not, code,
+      test or child record changes.
     - **P0.1-W4a, Ugly Number III's result guarantee — DONE** (`5f003e39`). Extend `UglyNumberIIIPromise`
       with the guarantee, checked from the inputs: the count of ugly numbers up to 2·10^9 must reach
       n. Compute it without overflow. The promise's test pins cases 12 and 124 beside the eight
@@ -14412,6 +14425,34 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   (205 passed, 0 failed), the proof's two failing tests and their green rerun after a
   byte-identical restore, and `git diff` showing only this ledger. Docs-only, so the ledger is the
   only changed file and no build, test or lint scope applies beyond the lander's gate. (w1)
+- 2026-12-04 — P0.1-W4's parent report holds when re-read against HEAD, with its landing-time case
+  index and its pre-fix tense marked. Both landings are ancestors of HEAD (`5f003e39`, `af02e730`).
+  The promise drops Ugly Number III's catalog 12 and 124-at-landing, and P2.8a's re-import
+  (`61c45fb12`) moved 124 to catalog 126 - W4a's re-read records the twelve pinned indexes over 133
+  cases - while the recorded 2,000,000,000 clamp, the two true answers and the binary search's
+  `long`-then-`int` cast stand; Fresh Donuts' case 56 is still the ten-group row of 10^9s at batch
+  size 5, and the `int` accumulator wrap is the landing's defect, since `CountHappy` tracks
+  `(residue + size) % batchSize` at HEAD (W4b's re-read). Both children's records were re-read by
+  their own passes at the tip; this pass adds only the parent's supersession sentence, and it ran no
+  LeetCode-tier mutation, because the owner's 2026-12-04 directive defers those tiers. This is the
+  pass's unit because every implementable item is claimed (`audit-phase-2` by w4, `measure-phase-2`
+  by w1 and four `records-*` audits elsewhere) or deferred by the owner's directive (P2.7-W2b to
+  W2d, P2.8's remaining parts, phase 3's experiments and phases 4 and 6). It claims
+  `records-p0.1-w4-audit`. Checked: both landings' ancestry, `UglyNumberIIIPromise.IsKeptBy` and
+  `MultiplesOfThreeFactors`, `UglyNumberIIISolution`'s two strategies and the reach on the count
+  scan, the promise test's twelve pinned indexes, `MaxHappyGroupsByAllPermutations`'s residue
+  accumulator, the Fresh Donuts regression row, the tip's W4a and W4b re-read notes, and `git diff`
+  showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
+  lint scope applies beyond the lander's gate. (w3)
+- 2026-12-04 — The phase-3 representation measurement stops by the owner's directive (`b3c11395a`):
+  no BenchmarkDotNet run of any kind this round, and phase 3's experiments stay specified and
+  unclaimed. P3.4-1's first `-aa` pass over `BinaryTreeRepresentationBenchmarks` had completed both
+  sides at HEAD `4e38824d7` (22:06-22:34, 44 benchmarks a side) when the directive landed; its
+  second pass was stopped mid-run and records no row, and §21.5 does not let either pass stand
+  alone. No row, verdict or pending mark is recorded, its scratch is deleted, `measure-phase-3` is
+  released, and P3.4 stays SPECIFIED with P3.4-1 pending. The stopped wrapper left
+  `F:/build/bdn-ab.lock` behind; the driver's stale-lock clear owns it. P3.4-2's record and its
+  fold-run logs stand. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
