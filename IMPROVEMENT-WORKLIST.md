@@ -10074,8 +10074,6 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   minutes of BenchmarkDotNet time") against P2.7-M's M2a-5 bullet and `git log -S "Record — M2a-5"`
   (`aa555a88`), and `git diff` showing only this ledger. Docs-only, so no build, test or lint scope
   applies beyond the lander's gate. (w4)
-  shape and notation; no assertion was dropped without a replacement. Checked: the failure at HEAD
-  before this pass's change and after it, and the repaired test over all 78,752 kept cases. (w1)
 - 2026-12-04 — P2.8c's `NoAnswer` half is migrated: 30 of the 31 rows import and one is
   `NotOfDeclaredType`. The two new promises state the questions' own guarantees, and the Kth
   Smallest promise checks the tree law as well as the rank, which excludes 23 catalog rows the
@@ -10233,6 +10231,30 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `e30ffc83` and `cc7bd83c` over the entry, the tally before and after, and `git diff` showing only
   this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
   applies beyond the lander's gate. (w1)
+
+- 2026-12-04 — The decisions list's stranded duplicate fragment is removed from the end of w4's
+  owner-queue tally entry. The two lines "shape and notation; no assertion was dropped without a
+  replacement. Checked: the failure at HEAD before this pass's change and after it, and the
+  repaired test over all 78,752 kept cases. (w1)" carried no date or heading and repeated,
+  verbatim, the tail of the test-repair decision that already stands in full earlier in the list,
+  so the tally entry read as if that sentence belonged to it and one decision's tail appeared
+  twice. Why: the splice at `d2862194f` (P2.8c's `NoAnswer` landing) added the fragment ahead of its
+  own new entry, while the complete entry with its heading and the `d24badfb` renamed-test
+  parenthetical was already committed; nothing was lost by removing the copy, and a reader can no
+  longer mistrust whether the list holds two decisions or one. Nothing else changes: the full
+  entry, the `NoAnswer` entry, the tally and every other decision stand, and no item, record or
+  pending entry moves. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` by w5, `measure-phase-3` by w4 and
+  `records-owner-queue-measurement-tally-m1a-8` by w1) or waits (P2.7-W2a to W2d on the phase-2
+  measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4 on the
+  phase-2 audit). It claims `records-decisions-stranded-fragment`. Checked:
+  `git show d2862194f -- IMPROVEMENT-WORKLIST.md` (the fragment is added immediately before the
+  `NoAnswer` entry) and `git show d24badfb3 -- IMPROVEMENT-WORKLIST.md` (the same sentences, with
+  their heading and the renamed-test parenthetical, are that earlier commit's entry); a file-wide
+  search for a two-space continuation immediately after a `(w<n>)` closing line finds this pair
+  only; the full entry and the `NoAnswer` entry read intact after the deletion; and `git diff`
+  shows only this ledger. Docs-only, so no build, test or lint scope applies beyond the lander's
+  gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
