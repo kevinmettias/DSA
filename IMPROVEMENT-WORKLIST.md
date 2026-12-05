@@ -7901,6 +7901,33 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,358 of 5,358
     and `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.59 The constraint-satisfaction family's curation — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the directive keeps the concept index's library-focused work eligible (ARCHITECTURE §21.4,
+    §21.7), and the review's constraint-satisfaction family - backtracking, exact cover, propagation
+    - is realized by `Backtrack`/`BacktrackingSteps` and by `AlgorithmX` over `DancingLinks` with no
+    concept. It is the fifth family curated and the first to specialize a search primitive into a
+    matrix search.
+  - Change:
+    - `BacktrackingSearch` states the choose/explore/unchoose loop over one shared mutable state,
+      with the variations FirstSolution and EverySolution; `ExactCoverSearch` is its exact-cover
+      specialization - primary columns exactly once, secondary at most once, the sparsest uncovered
+      column as the branch choice - with the variations FirstCover and EveryCover. One family
+      definition and its prose, and the refinement stated as a curated relationship.
+  - Territory: `DSAExperimentation.Learning/Concepts/`, `Families/`, `Relationships/`; the
+    regenerated `Learning/Generated/` pages, study views and README; this item.
+  - Done when: `DSAExperimentation.Learning.Tests` passes with the family's rules and the generated
+    pages are fresh; the library, its tests and the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, keep a registry list by hand, or claim
+    propagation is a library contract - the concept's deviations state it as the caller's candidate
+    pruning.
+  - Proof: the family and document rules pass over the two concepts, and each page renders all
+    twelve sections; the refinement names the concept pair and the Algorithm X source;
+    `relationships.tsv` is byte-identical when regenerated; the generated README names the two
+    concepts under the family and the study views add the family's path beside the existing seven;
+    `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,358 of 5,358
+    and `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

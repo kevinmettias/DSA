@@ -36,7 +36,7 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
-### ConstraintSatisfaction
+### Constraint satisfaction
 
 - attempts: 0
 - no attempts recorded
@@ -68,6 +68,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
+### Backtracking search
+
+- attempts: 0
+- no attempts recorded
+
 ### Binary-tree fold
 
 - attempts: 0
@@ -89,6 +94,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - no attempts recorded
 
 ### Equivalence partition
+
+- attempts: 0
+- no attempts recorded
+
+### Exact cover search
 
 - attempts: 0
 - no attempts recorded
