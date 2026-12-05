@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 
 namespace DSAExperimentation.Algorithms.Connectivity;
@@ -56,8 +57,8 @@ public static class BridgesAndArticulationPoints
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
-        => FindCore<TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren>(
-            default, nodes);
+        => FindCore<TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
+            HashVertexMap<TNode, int>, HashVertexMap<TNode, int>>(default, nodes, new(new(), new(), new(), new()));
 
     // In the topology's own child order.
     /// <summary>Finds every bridge and articulation point, in the topology's own child order.</summary>
@@ -83,8 +84,9 @@ public static class BridgesAndArticulationPoints
         where TChildren : struct, IChildren<TVertex>
         where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TVertex>
-        => FindCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(
-            successors, Enumerate<TVertex, TVertices>(vertices));
+        => FindCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren,
+            HashVertexMap<TVertex, int>, HashVertexMap<TVertex, int>>(
+            successors, Enumerate<TVertex, TVertices>(vertices), new(new(), new(), new(), new()));
 
     // In the topology's own child order.
     /// <summary>Finds every bridge and articulation point of a graph universe, in the topology's own child order.</summary>
@@ -102,22 +104,44 @@ public static class BridgesAndArticulationPoints
             TSuccessors, TVertices, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren>(
             successors, vertices);
 
+    // Over a dense universe the discovery index and low-link are DenseVertexMaps, one array slot each per
+    // vertex, so the search hashes nothing. A separate name: the IVertices universe overload already takes
+    // the same arguments and keeps its weaker requirement.
+    /// <summary>
+    /// Finds every bridge and articulation point of an undirected graph over a dense universe, keeping the
+    /// search's per-vertex state in arrays, in the topology's own child order.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, symmetric for an undirected graph.</param>
+    /// <param name="vertices">Every vertex, as a universe whose index is each vertex's identity.</param>
+    /// <returns>The bridges as (DFS parent, child) pairs and the articulation points, each listed once.</returns>
+    public static (List<(TVertex A, TVertex B)> Bridges, List<TVertex> ArticulationPoints) FindDense<
+        TSuccessors, TVertices, TVertex, TChildren>(TSuccessors successors, TVertices vertices)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        => FindCore<TVertex, TSuccessors, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
+            DenseVertexMap<TVertex, int, TVertices>, DenseVertexMap<TVertex, int, TVertices>>(
+            successors, Enumerate<TVertex, TVertices>(vertices), new(new(vertices), new(vertices), new(), new()));
+
+    // The discovery index and low-link are vertex property maps (TIndex, TLow): hashed for the general
+    // overloads, dense for FindDense.
     private static (List<(TVertex A, TVertex B)> Bridges, List<TVertex> ArticulationPoints) FindCore<
-        TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(
-        TSuccessors successors, IEnumerable<TVertex> nodes)
+        TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow>(
+        TSuccessors successors, IEnumerable<TVertex> nodes, LowLinkState<TVertex, TIndex, TLow> state)
         where TVertex : notnull
         where TSuccessors : struct, ISuccessors<TVertex, TChildren>
         where TChildren : struct, IChildren<TVertex>
         where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TVertex>
+        where TIndex : struct, IVertexMap<TVertex, int>
+        where TLow : struct, IVertexMap<TVertex, int>
     {
-        var state = new LowLinkState<TVertex>(new(), new(), new(), new());
-
         foreach (var node in nodes)
         {
-            if (!state.DiscoveryIndex.ContainsKey(node))
+            if (!state.DiscoveryIndex.TryGetValue(node, out _))
             {
-                VisitRoot<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(successors, node, state);
+                VisitRoot<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow>(successors, node, state);
             }
         }
 
@@ -126,13 +150,15 @@ public static class BridgesAndArticulationPoints
 
     // A component's root: no parent edge to skip, and its own articulation test counts its
     // DFS-tree children instead of comparing a low-link with a parent's discovery index.
-    private static void VisitRoot<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(
-        TSuccessors successors, TVertex root, LowLinkState<TVertex> state)
+    private static void VisitRoot<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow>(
+        TSuccessors successors, TVertex root, LowLinkState<TVertex, TIndex, TLow> state)
         where TVertex : notnull
         where TSuccessors : struct, ISuccessors<TVertex, TChildren>
         where TChildren : struct, IChildren<TVertex>
         where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TVertex>
+        where TIndex : struct, IVertexMap<TVertex, int>
+        where TLow : struct, IVertexMap<TVertex, int>
     {
         Initialize(root, state);
 
@@ -148,7 +174,7 @@ public static class BridgesAndArticulationPoints
                 continue;
             }
 
-            VisitTreeEdge<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(successors, root, child, state);
+            VisitTreeEdge<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow>(successors, root, child, state);
             dfsTreeChildCount++;
         }
 
@@ -160,13 +186,15 @@ public static class BridgesAndArticulationPoints
 
     // A non-root vertex, whose one legitimate parent edge is skipped the first time it appears;
     // a second appearance is a parallel edge and is folded in as the back edge it is.
-    private static void VisitChild<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(
-        TSuccessors successors, TVertex node, TVertex parent, LowLinkState<TVertex> state)
+    private static void VisitChild<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow>(
+        TSuccessors successors, TVertex node, TVertex parent, LowLinkState<TVertex, TIndex, TLow> state)
         where TVertex : notnull
         where TSuccessors : struct, ISuccessors<TVertex, TChildren>
         where TChildren : struct, IChildren<TVertex>
         where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TVertex>
+        where TIndex : struct, IVertexMap<TVertex, int>
+        where TLow : struct, IVertexMap<TVertex, int>
     {
         Initialize(node, state);
 
@@ -188,9 +216,9 @@ public static class BridgesAndArticulationPoints
                 continue;
             }
 
-            VisitTreeEdge<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(successors, node, child, state);
+            VisitTreeEdge<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow>(successors, node, child, state);
 
-            if (state.LowLink[child] >= state.DiscoveryIndex[node])
+            if (Read(state.LowLink, child) >= Read(state.DiscoveryIndex, node))
             {
                 state.ArticulationPoints.Add(node);
             }
@@ -199,43 +227,58 @@ public static class BridgesAndArticulationPoints
 
     // A child already discovered is reached by a back edge: its discovery index can lower the
     // node's low-link. True means it was discovered and handled here.
-    private static bool TryFoldBackEdge<TVertex>(LowLinkState<TVertex> state, TVertex node, TVertex child)
+    private static bool TryFoldBackEdge<TVertex, TIndex, TLow>(LowLinkState<TVertex, TIndex, TLow> state, TVertex node, TVertex child)
         where TVertex : notnull
+        where TIndex : struct, IVertexMap<TVertex, int>
+        where TLow : struct, IVertexMap<TVertex, int>
     {
         if (!state.DiscoveryIndex.TryGetValue(child, out var childIndex))
         {
             return false;
         }
 
-        state.LowLink[node] = Math.Min(state.LowLink[node], childIndex);
+        state.LowLink.Set(node, Math.Min(Read(state.LowLink, node), childIndex));
         return true;
     }
 
     // An undiscovered child is a DFS-tree edge: recurse, fold its low-link in, and record the
     // edge as a bridge when nothing below the child reaches back to the node.
-    private static void VisitTreeEdge<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(
-        TSuccessors successors, TVertex node, TVertex child, LowLinkState<TVertex> state)
+    private static void VisitTreeEdge<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow>(
+        TSuccessors successors, TVertex node, TVertex child, LowLinkState<TVertex, TIndex, TLow> state)
         where TVertex : notnull
         where TSuccessors : struct, ISuccessors<TVertex, TChildren>
         where TChildren : struct, IChildren<TVertex>
         where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TVertex>
+        where TIndex : struct, IVertexMap<TVertex, int>
+        where TLow : struct, IVertexMap<TVertex, int>
     {
-        VisitChild<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(successors, child, node, state);
-        state.LowLink[node] = Math.Min(state.LowLink[node], state.LowLink[child]);
+        VisitChild<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow>(successors, child, node, state);
+        state.LowLink.Set(node, Math.Min(Read(state.LowLink, node), Read(state.LowLink, child)));
 
-        if (state.LowLink[child] > state.DiscoveryIndex[node])
+        if (Read(state.LowLink, child) > Read(state.DiscoveryIndex, node))
         {
             state.Bridges.Add((node, child));
         }
     }
 
-    private static void Initialize<TVertex>(TVertex node, LowLinkState<TVertex> state)
+    private static void Initialize<TVertex, TIndex, TLow>(TVertex node, LowLinkState<TVertex, TIndex, TLow> state)
         where TVertex : notnull
+        where TIndex : struct, IVertexMap<TVertex, int>
+        where TLow : struct, IVertexMap<TVertex, int>
     {
-        var index = state.DiscoveryIndex.Count;
-        state.DiscoveryIndex[node] = index;
-        state.LowLink[node] = index;
+        var index = state.NextIndex++;
+        state.DiscoveryIndex.Set(node, index);
+        state.LowLink.Set(node, index);
+    }
+
+    // A vertex's index or low-link, which the search has always set before it reads one.
+    private static int Read<TVertex, TMap>(TMap map, TVertex vertex)
+        where TVertex : notnull
+        where TMap : struct, IVertexMap<TVertex, int>
+    {
+        _ = map.TryGetValue(vertex, out var value);
+        return value;
     }
 
     // A universe's indices are its enumeration: one vertex per index below Count, in its order.
@@ -249,10 +292,16 @@ public static class BridgesAndArticulationPoints
         }
     }
 
-    private sealed record LowLinkState<TVertex>(
-        Dictionary<TVertex, int> DiscoveryIndex,
-        Dictionary<TVertex, int> LowLink,
+    private sealed record LowLinkState<TVertex, TIndex, TLow>(
+        TIndex DiscoveryIndex,
+        TLow LowLink,
         List<(TVertex A, TVertex B)> Bridges,
         HashSet<TVertex> ArticulationPoints)
-        where TVertex : notnull;
+        where TVertex : notnull
+        where TIndex : struct, IVertexMap<TVertex, int>
+        where TLow : struct, IVertexMap<TVertex, int>
+    {
+        // The next discovery index: how many vertices the search has entered so far.
+        public int NextIndex { get; set; }
+    }
 }
