@@ -6,194 +6,194 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 
 ## By family
 
-### Frontier exploration
+### [Frontier exploration](path-frontier-exploration.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Dependency evaluation
+### [Dependency evaluation](path-dependency-evaluation.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Boundary maintenance
+### [Boundary maintenance](path-boundary-maintenance.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Incremental aggregation
+### [Incremental aggregation](path-incremental-aggregation.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Candidate dominance
+### [Candidate dominance](path-candidate-dominance.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Equivalence relations
+### [Equivalence relations](path-equivalence-relations.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Constraint satisfaction
+### [Constraint satisfaction](path-constraint-satisfaction.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Prefix and suffix indexing
+### [Prefix and suffix indexing](path-prefix-and-suffix-indexing.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Recursive decomposition
+### [Recursive decomposition](path-recursive-decomposition.md)
 
 - attempts: 0
 - no attempts recorded
 
-### State-space optimization
+### [State-space optimization](path-state-space-optimization.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Adversarial search
+### [Adversarial search](path-adversarial-search.md)
 
 - attempts: 0
 - no attempts recorded
 
 ## By concept
 
-### Adversarial search
+### [Adversarial search](../Concepts/AdversarialSearch.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Algebraic law
+### [Algebraic law](../Concepts/AlgebraicLaw.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Answer search over an integer range
+### [Answer search over an integer range](../Concepts/AnswerSearch.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Backtracking search
+### [Backtracking search](../Concepts/BacktrackingSearch.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Binary-tree fold
+### [Binary-tree fold](../Concepts/BinaryTreeFold.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Bounded optimization
+### [Bounded optimization](../Concepts/BoundedOptimization.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Candidate dominance
+### [Candidate dominance](../Concepts/CandidateDominance.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Connected components
+### [Connected components](../Concepts/ReachabilityComponents.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Constraint rule
+### [Constraint rule](../Concepts/ConstraintRule.md)
 
 - attempts: 0
 - no attempts recorded
 
-### DAG fold
+### [DAG fold](../Concepts/DagFold.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Equivalence partition
+### [Equivalence partition](../Concepts/PartitionMaintenance.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Exact cover search
+### [Exact cover search](../Concepts/ExactCoverSearch.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Frontier exploration
+### [Frontier exploration](../Concepts/FrontierExploration.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Graph fold
+### [Graph fold](../Concepts/GraphFold.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Impartial game value
+### [Impartial game value](../Concepts/ImpartialGameValue.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Lower bound over a sorted array
+### [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Memoized recurrence
+### [Memoized recurrence](../Concepts/MemoizedRecurrence.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Monotone boundary search
+### [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Prefix difference
+### [Prefix difference](../Concepts/PrefixDifference.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Prefix key index
+### [Prefix key index](../Concepts/PrefixKeyIndex.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Range aggregation
+### [Range aggregation](../Concepts/RangeAggregation.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Retrograde analysis
+### [Retrograde analysis](../Concepts/RetrogradeAnalysis.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Shortest-path relaxation
+### [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Sliding-window maintenance
+### [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Strongly connected components
+### [Strongly connected components](../Concepts/MutualReachabilityComponents.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Suffix text index
+### [Suffix text index](../Concepts/SuffixTextIndex.md)
 
 - attempts: 0
 - no attempts recorded
 
-### Tree fold
+### [Tree fold](../Concepts/TreeFold.md)
 
 - attempts: 0
 - no attempts recorded

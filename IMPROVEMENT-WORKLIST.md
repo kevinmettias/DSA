@@ -10843,6 +10843,26 @@ Reconciliation:
     search"; the map's Refines group gains the edge; the suite passes 237 of 237; the gate reports 0
     findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.116 The practice summary reaches what it summarizes — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the progress page is the guided view of the practice log, and its family and concept
+    headings were plain text; a reader who saw a weak measure could not open the study path it
+    belongs to or the concept page that explains it without going back through the index.
+  - Change:
+    - Each family heading links its study path and each concept heading its concept page, so the
+      summary reaches the guided artifacts it summarizes. A test pins both headings for every
+      family and every concept, and the block helper reads the linked heading form.
+  - Territory: `DSAExperimentation.Learning/Pages/ProgressPage.cs`;
+    `DSAExperimentation.Learning.Tests/ProgressPageTests.cs`; the regenerated `Study/progress.md`;
+    this item.
+  - Done when: the learning suite passes with the new test, the freshness check holds on the
+    regenerated page, and the gate reports no finding on the changed files.
+  - Must not: change a measure, add a measure the log has no column for, or link a page that does
+    not exist.
+  - Proof: `progress.md` reads "### [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md)"
+    and each family heading names its `path-*.md`; the suite passes 238 of 238; the gate reports 0
+    findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

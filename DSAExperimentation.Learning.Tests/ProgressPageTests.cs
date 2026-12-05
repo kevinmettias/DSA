@@ -1,3 +1,5 @@
+using DSAExperimentation.Learning.Concepts;
+using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
 using DSAExperimentation.Learning.Practice;
 
@@ -40,6 +42,29 @@ public sealed partial class ProgressPageTests
         Assert.Contains("  - line 5: `NotAConcept`", text);
     }
 
+    // The practice summary reaches what it summarizes: each family heading links its study path,
+    // each concept heading its concept page, so a reader with attempts lands where the attempts lead.
+    [Fact]
+    public void Render_LinksEachFamilyAndConceptHeading()
+    {
+        var text = RenderWithLog(SampleLog());
+
+        foreach (var definition in FamilySet.All())
+        {
+            var path = Path.GetFileName(StudyPages.PathPagePath(definition.Family));
+
+            Assert.Contains($"### [{definition.Title}]({path})", text, StringComparison.Ordinal);
+        }
+
+        foreach (var conceptType in ConceptSet.TypesIn(typeof(Concept).Assembly))
+        {
+            Assert.Contains(
+                $"### [{ConceptSet.InstanceOf(conceptType).Title}](../Concepts/{conceptType.Name}.md)",
+                text,
+                StringComparison.Ordinal);
+        }
+    }
+
     private static string RenderWithLog(string log)
     {
         var root = Directory.CreateTempSubdirectory("dsa-progress-").FullName;
@@ -63,7 +88,7 @@ public sealed partial class ProgressPageTests
     private static string BlockFor(string text, string title)
     {
         var lines = text.Split('\n');
-        var start = Array.IndexOf(lines, $"### {title}");
+        var start = Array.FindIndex(lines, line => line.StartsWith($"### [{title}](", StringComparison.Ordinal));
 
         Assert.True(start >= 0, $"No block for {title}.");
 

@@ -77,7 +77,8 @@ internal static class ProgressPage
         foreach (var family in families)
         {
             var title = titles.GetValueOrDefault(family.Family, family.Family.ToString());
-            AppendMeasures(text, title, family.Measures);
+            var path = Path.GetFileName(StudyPages.PathPagePath(family.Family));
+            AppendMeasures(text, title, path, family.Measures);
         }
     }
 
@@ -88,7 +89,7 @@ internal static class ProgressPage
         foreach (var concept in concepts)
         {
             var title = ConceptSet.InstanceOf(concept.ConceptType).Title;
-            AppendMeasures(text, title, concept.Measures);
+            AppendMeasures(text, title, ConceptPages.LinkFromGenerated(concept.ConceptType), concept.Measures);
         }
     }
 
@@ -121,9 +122,10 @@ internal static class ProgressPage
         text.Append(LearningConstants.LineFeed);
     }
 
-    private static void AppendMeasures(StringBuilder text, string title, ProgressMeasures measures)
+    private static void AppendMeasures(StringBuilder text, string title, string link, ProgressMeasures measures)
     {
-        text.Append("### ").Append(title).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        text.Append("### [").Append(title).Append("](").Append(link).Append(')')
+            .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
         text.Append("- attempts: ").Append(measures.Attempts).Append(LearningConstants.LineFeed);
 
         if (measures.Attempts == 0)
