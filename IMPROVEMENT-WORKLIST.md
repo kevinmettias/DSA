@@ -1053,7 +1053,7 @@ Rules for every item:
     `CreateByListScan`/`CreateByHashMapTables` and DesignHashSet's
     `CreateByListScan`/`CreateBySetBacked` named tests still exist.
 
-- **P0.4 Baselines per comparison — DONE.** A generated class makes the solution's first-declared strategy
+- **P0.4 Baselines per comparison — DONE (`34b371c1a`).** A generated class makes the solution's first-declared strategy
   its baseline, so reordering two methods changes every ratio its benchmark reports.
   - Change: a `CatalogBaselineAttribute(Type solution, string strategy)` the Benchmarks project
     applies at assembly level, one per generated comparison of two or more arms, in
@@ -1085,14 +1085,33 @@ Rules for every item:
     so no baseline changed. A probe over all 1,105 generated classes at that commit found the baseline
     equal to the first-declared strategy in every one; the 17 one-arm classes need no entry, and their
     sole arm stays the baseline. The generator reads the table, marks the named arm, and reports
-    `DSACAT002` for a comparison of two or more arms with no entry, an entry naming no arm, or two
-    entries for one solution; both writers take the baseline's name instead of `arms[0]`. A source test
+    `DSACAT002` for a comparison of two or more arms with no entry, an entry naming no arm, two
+    entries for one solution, or an entry whose solution generates no comparison; both writers take
+    the baseline's name instead of `arms[0]`. A source test
     holds every entry to `nameof`, and the baseline's own tests sit in
     `CatalogBenchmarkGeneratorBaselineTests.cs`; the 1,120-line table (its 1,088 baselines and 14
     comparison reaches) is one document, so
     `suppressions.json` waives `check-file-size` for it rather than splitting one source of truth.
     §17.13 records the rule. Proof: deleting one entry failed the build with `DSACAT002`, then was
     restored byte for byte. Gate PASS; lint clean on changed lines.
+  - **Re-read 2026-12-04 (records pass):** everything holds at HEAD. The table is 1,120 lines with
+    1,088 `[assembly: CatalogBaseline(` entries and 14 `[assembly: CatalogComparisonReach(` ones; the
+    catalog carries 1,105 `[LeetCodeQuestion(` solutions at HEAD, as at `af02e730`, so the 1,088
+    entries leave exactly the 17 one-arm classes the record names, and a clean build refuses any
+    multi-arm comparison without an entry (`BaselineOf`, `CatalogBenchmarkGenerator.cs:454-459`), so
+    the remainder is exactly the one-arm set; `BaselineOf` returns that sole arm for them
+    (`:461`). Every entry names its strategy with `nameof`, and the seven tests of
+    `CatalogBenchmarkGeneratorBaselineTests` hold the first-declared seeding, the swapped
+    declaration order, the unstated entry, the wrong entry, the one-arm case and the `nameof` rule.
+    The two writers mark `baselineArm` rather than `arms[0]` (`CatalogBenchmarkWriter.cs:155-163`,
+    `CatalogScriptWriter.cs:244-252`), `CatalogBaselineAttribute` sits in its own file, §17.13's
+    generated-class bullet states the rule (`ARCHITECTURE.md:3654-3658`), and `suppressions.json`
+    waives `check-file-size` for the table. The proof reran: deleting AccountsMerge's entry failed
+    the Benchmarks build with `DSACAT002` ("AccountsMergeSolution's comparison of 2 arms states no
+    baseline in CatalogComparisons.cs") in 29 s, and restoring the line left `git diff` empty; the
+    seven tests pass. One correction: the record's enumeration of `DSACAT002` cases omitted the
+    generator's fourth — an entry whose solution generates no comparison
+    (`ReportUnusedTableEntries`, `CatalogBenchmarkGenerator.cs:369-375`) — and now names it.
 
 - **P0.5 Benchmark scopes — DONE.** Nothing states which costs a benchmark times. The difference decided the
   Online Stock Span regression of 2026-11-07, whose baseline silently began timing the streaming
@@ -13088,6 +13107,35 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   RotateList mutation, its five failing cases, its byte-identical restore (`cmp`), and the rebuilt
   3-of-3 filtered run. Docs-only, so the ledger is the only changed file and no build, test or lint
   scope applies beyond the lander's gate. (w4)
+- 2026-12-04 — P0.4's record holds when re-read against HEAD, with one omission in its `DSACAT002`
+  enumeration corrected. At HEAD the table is 1,120 lines: 1,088 `[assembly: CatalogBaseline(`
+  entries and 14 `[assembly: CatalogComparisonReach(` entries; the catalog carries 1,105
+  `[LeetCodeQuestion(` solutions, at HEAD as at `af02e730`, so the 1,088 entries leave exactly the
+  17 one-arm classes the record names, since a clean build refuses any multi-arm comparison with no
+  entry (`BaselineOf`, `CatalogBenchmarkGenerator.cs:454-459`) and `BaselineOf` returns the sole arm
+  for the rest (`:461`). Every entry names its strategy with `nameof`, and the seven tests of
+  `CatalogBenchmarkGeneratorBaselineTests` hold the first-declared seeding, the swapped
+  declaration order, the unstated entry, the wrong entry, the one-arm case and the `nameof` rule.
+  The two writers mark `baselineArm` rather than `arms[0]` (`CatalogBenchmarkWriter.cs:155-163`,
+  `CatalogScriptWriter.cs:244-252`), `CatalogBaselineAttribute` sits in its own file
+  (`Catalog/CatalogBaselineAttribute.cs`) beside the table, §17.13's generated-class bullet states
+  the rule (`ARCHITECTURE.md:3654-3658`) and `suppressions.json` waives `check-file-size` for the
+  table. The correction: the record named three `DSACAT002` cases but the generator reports a
+  fourth — an entry whose solution generates no comparison (`ReportUnusedTableEntries`,
+  `CatalogBenchmarkGenerator.cs:369-375`) — so the sentence now names it. The proof reran: deleting
+  AccountsMerge's entry (`CatalogComparisons.cs:18`) failed the Benchmarks build with `DSACAT002`
+  ("AccountsMergeSolution's comparison of 2 arms states no baseline in CatalogComparisons.cs") in
+  29 s, and restoring the line left `git diff` empty; the seven tests pass. This is the pass's unit
+  because every implementable item is claimed (`measure-phase-2` by w1, `measure-phase-3` by w3,
+  `records-p0.2-audit` by w4, `records-p0.3-audit` by w5) or waits (P2.7-W2a to W2d on the phase-2
+  measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4 on the
+  phase-2 audit). It claims `records-p0.4-audit`. Checked: `CatalogComparisons.cs`'s 1,120 lines
+  and entry counts, the 1,105 `[LeetCodeQuestion(` attributes at HEAD and at `af02e730`,
+  `CatalogBaselineAttribute.cs`, the generator's `AddBaselines`, `BaselineOf` and
+  `ReportUnusedTableEntries`, both writers, the seven-test baseline class, ARCHITECTURE §17.5 and
+  §17.13, `suppressions.json`, `34b371c1a`'s ancestry, the mutation and its byte-identical restore,
+  the seven-test run, and `git diff` showing only this ledger. Docs-only, so the ledger is the only
+  changed file and no build or lint scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
