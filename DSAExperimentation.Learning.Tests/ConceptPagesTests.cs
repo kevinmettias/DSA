@@ -94,6 +94,27 @@ public sealed partial class ConceptPagesTests
         }
     }
 
+    // Every curated concept-to-concept edge is stated on both of its pages: the relationship's
+    // related section filters either end, so a renderer change that dropped one side would leave the
+    // graph readable from one page only.
+    [Fact]
+    public void EveryConceptPair_IsLinkedOnBothOfItsPages()
+    {
+        var pairs = CuratedRelationships.All
+            .Where(relationship => relationship.From.Kind == RelationshipEndKind.Concept
+                && relationship.To.Kind == RelationshipEndKind.Concept)
+            .ToList();
+
+        foreach (var relationship in pairs)
+        {
+            var fromPage = Pages.Value.Single(page => page.RelativePath == ConceptPages.RelativePathOf(relationship.From.Type));
+            var toPage = Pages.Value.Single(page => page.RelativePath == ConceptPages.RelativePathOf(relationship.To.Type));
+
+            Assert.Contains(ConceptPages.ConceptLinkTo(relationship.To.Type), fromPage.Content, StringComparison.Ordinal);
+            Assert.Contains(ConceptPages.ConceptLinkTo(relationship.From.Type), toPage.Content, StringComparison.Ordinal);
+        }
+    }
+
     // The review's safeguard against abstraction hiding mechanics: every concept page names at least
     // one type that realizes it, so the index never offers a concept the code does not show.
     [Fact]

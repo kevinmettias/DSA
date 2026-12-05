@@ -11695,6 +11695,24 @@ Reconciliation:
     of 5,597 and the learning suite 256 of 256; the gate reports 0 findings; `DSA.slnx` builds with
     0 warnings and 0 errors.
 
+- **P2.154 Every curated concept edge is stated on both of its pages — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes; guard and its mutation proof).**
+  - Why: a related section collects the curated edges that touch its page from either end, and the
+    concept graph restates them - but nothing checked that each edge reaches both pages, so a
+    filter that dropped the incoming side would leave the graph navigable one way while every other
+    test passed.
+  - Change:
+    - A test walks every curated concept-to-concept relationship and asserts the other end's link is
+      on both pages. Deleting the incoming side of the builder's filter made it fail (1 of 1) and
+      the file was restored byte-identically, so the guard is load-bearing.
+  - Territory: `DSAExperimentation.Learning.Tests/ConceptPagesTests.cs`; this item.
+  - Done when: the learning suite passes both before and after the mutation proof, and the gate
+    reports no finding on the changed file.
+  - Must not: narrow the builder's filter to satisfy the test, or leave the mutation in place.
+  - Proof: the fact passes on the restored tree; its mutation failed it; the learning suite passes
+    257 of 257 and the main suite is unchanged at 5,597; the gate reports 0 findings; `DSA.slnx`
+    builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
