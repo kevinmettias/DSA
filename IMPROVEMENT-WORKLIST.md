@@ -8518,6 +8518,29 @@ the deferred list rather than another run.
     empty tree finds nothing; `DSAExperimentation` built with 0 warnings,
     `DSAExperimentation.Tests` passed 5,335 of 5,335 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its two passing counts
+    marked as the landing's. `740cd44c2` is an ancestor of HEAD and touched five files - the new
+    `IntervalSearchTree.cs` (157 lines) and `IntervalSearchTreeTests.cs` (87), one generated-index
+    row, `ARCHITECTURE.md` §13's `Graph/Dags/Trees/` row and this item - none a LeetCode, benchmark
+    or solution file, and no commit since touches either of its two files (the later phase-2 tree
+    items added their own types to that folder and their own rows to §13). At HEAD
+    `IntervalSearchTree<TValue>` is a sealed insert-only treap over closed intervals, ordered by
+    start with an equal start kept on the right, each node's priority drawn from the constructor's
+    `Random`; `MaxEnd` is refreshed after the recursive insert and again for both nodes after each of
+    the shared `BinaryTreeRotations`' two directions, and `TryFindOverlap` skips a left subtree whose
+    `MaxEnd` is below the query's start, matches a node when both bounds admit it, and descends right
+    only while the node starts no later than the query's end; a reversed interval and a reversed
+    query both throw. The generated index carries
+    `IntervalSearchTree\`1+IntervalNode  implements  IBinaryChildLinks\`1` and §13's row names the
+    type. The proof reran: the five `IntervalSearchTreeTests` facts pass; dropping the right child
+    from `Refresh`'s maximum failed exactly `TryFindOverlap_RandomQueries_MatchABruteForceScan` (1
+    failed, 4 passed), and the restored file (byte-identical to the HEAD blob by `cmp`, `git diff`
+    empty) rebuilt with the five green again. At HEAD the Release library builds with 0 warnings and
+    0 errors, `DSAExperimentation.Tests` passes 5,456 of 5,456 and the Learning suite 226 of 226, so
+    the record's 5,335 and 205 are the landing's counts. Observation recorded, no item opened: the
+    random workload draws 200 starts from 60 values, so duplicate starts (kept on the right by
+    `added.Start < node.Start`) are exercised, though no hand case pins that placement. No status,
+    done-when, must-not, code or test changes.
 
 - **P2.50 The left-leaning red-black configuration — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -19489,6 +19512,39 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   row and §13.3's row, the focused facts before, under both mutations and after each restore, the
   Release build, both suites, and `git status`/`git diff` empty after the restores. Docs-only, so the
   ledger is the only changed file and no lint scope applies beyond the lander's gate. (w5)
+- 2026-12-05 — P2.49's interval-search-tree record holds when re-read against HEAD, with its two
+  passing counts marked as the landing's. `740cd44c2` is an ancestor of HEAD and touched five files -
+  the new `IntervalSearchTree.cs` (157 lines) and `IntervalSearchTreeTests.cs` (87), one
+  generated-index row, `ARCHITECTURE.md` §13's `Graph/Dags/Trees/` row and this item - none a
+  LeetCode, benchmark or solution file, and no commit since touches either of its two files (the
+  later phase-2 tree items added their own types to that folder and their own §13 clauses). At HEAD
+  `IntervalSearchTree<TValue>` is a sealed insert-only treap over closed intervals, ordered by start
+  with an equal start kept on the right, each node's priority from the constructor's `Random`;
+  `MaxEnd` is refreshed after the recursive insert and again for both nodes after each of
+  `BinaryTreeRotations`' two directions, and `TryFindOverlap` skips a left subtree whose `MaxEnd` is
+  below the query's start, matches a node when both bounds admit it, and descends right only while
+  the node starts no later than the query's end; a reversed interval and a reversed query both
+  throw. The generated index carries
+  `IntervalSearchTree\`1+IntervalNode  implements  IBinaryChildLinks\`1` and §13's row names the
+  type. The proof reran: the five `IntervalSearchTreeTests` facts pass; dropping the right child from
+  `Refresh`'s maximum failed exactly `TryFindOverlap_RandomQueries_MatchABruteForceScan` (1 failed,
+  4 passed), and the restored file (byte-identical to the HEAD blob by `cmp`; `git diff` empty)
+  rebuilt with the five green again. At HEAD the Release library builds with 0 warnings and 0
+  errors, `DSAExperimentation.Tests` passes 5,456 of 5,456 and the Learning suite 226 of 226, so the
+  record's 5,335 and 205 are the landing's counts. Observation recorded, no item opened: the random
+  workload draws 200 starts from 60 values, so duplicate starts (kept right by
+  `added.Start < node.Start`) are exercised, though no hand case pins that placement. This is the
+  pass's unit because every implementable item is claimed (`measure-phase-2` and
+  `records-p1.5-w2-audit` by claim directories with no owner file, and `records-p2.44-audit`,
+  `records-p2.45-audit`, `records-p2.47-audit` and `records-p2.48-audit` by w1, w2, w5 and another
+  pass) or deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue,
+  P3.3-W2 and P3.4, and phase 4's items), and P2.49 is the next phase-2 library item no records claim
+  had covered. It claims `records-p2.49-audit`. Checked: `git merge-base --is-ancestor 740cd44c2
+  HEAD`, the landing's `git show --stat` and name list, the empty file history since over both of its
+  files, the class and its test at HEAD, the generated row and §13's row, the Release build, the
+  focused facts before, under and after the mutation, the full library and Learning suites, and
+  `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
