@@ -7195,9 +7195,10 @@ the deferred list rather than another run.
     as a `struct, ITransition<int>` (`:18-54`). The proof reran: removing `: ITransition<TState>`
     from `IImpartialGame` fails the library build with CS1061 at `SpragueGrundy.cs:33` and `:38`,
     where the solver reads `MoveCount` and `Next` through the weakest contract, and restoring the
-    line left `git diff` and `git status` empty. `ARCHITECTURE.md`'s §13.3 row (`:1048`) and §17.6
-    Domain row (`:2614`) both name `ITransition` and state numbered moves and the position each
-    leaves beside the three contracts' additions. The full `DSAExperimentation.Tests` suite passes
+    line left `git diff` and `git status` empty. `ARCHITECTURE.md`'s §13.3 row (`:1048`) names
+    `ITransition` among the folder's contracts, and §17.6's Domain row (`:2614`) states it as the
+    weakest contract - numbered moves and the position each leaves - that all three refine beside
+    their own additions. The full `DSAExperimentation.Tests` suite passes
     5,432 of 5,432, 0 failed and 0 skipped, at this HEAD, so the record's 5,218 is the landing's
     count. No status, done-when, must-not, code, test, row or pending-list entry changes.
 
