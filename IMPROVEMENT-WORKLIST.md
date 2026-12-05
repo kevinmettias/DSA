@@ -8420,8 +8420,8 @@ the deferred list rather than another run.
     - The range-query contract tests now hold it beside the segment tree, the Fenwick tree and the
       range Fenwick tree.
   - Territory: `DataStructures/PrefixSums/`, `DSAExperimentation.Tests/DataStructures/RangeQuery/`;
-    the generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §19.2's PrefixSums row;
-    this item.
+    the generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13.3's `DataStructures/`
+    layout table row for `PrefixSums/` (the one whose text cites §19.2); this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with all four
     decompositions on one consumer, and `DSAExperimentation.Learning.Tests` passes against the
     regenerated index; `PrefixSums`' behaviour is unchanged; no LeetCode, benchmark or solution file
@@ -8432,6 +8432,38 @@ the deferred list rather than another run.
     three decompositions, and a reversed or out-of-range query throws; `DSAExperimentation` built
     with 0 warnings, `DSAExperimentation.Tests` passed 5,327 of 5,327 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its ARCHITECTURE pointer
+    corrected to §13.3's `DataStructures/` layout table row, its two passing counts marked as the
+    landing's, and its Change's test claim marked as completed one commit later. `99dfc19e9` is an
+    ancestor of HEAD and touched five files - `PrefixSums.cs` (a using and the interface list), an
+    unused using in `RangeQueryTests.cs`, one generated index row, `ARCHITECTURE.md` and this item -
+    none a LeetCode, benchmark, solution or timed file. At the landing the contract test still held
+    only the three original decompositions and used none of the added using, so the Change's "now hold
+    it beside" was not yet true; the phase-2 audit `5b6b3946a` added `PrefixSums` to both consumers of
+    `RangeQueryTests` and updated its comment, and at HEAD the Done-when holds. `PrefixSums.cs` has no
+    commit after the landing and is byte-identical at HEAD. At HEAD `PrefixSums<Element, TOperation>`
+    declares `IRangeQuery<Element>` while keeping `IAbelianGroup`, `Count` returns the input's length,
+    `Query` answers the inclusive range as one combine and one invert in O(1), and the generated
+    index carries the `implements IRangeQuery` row (2952). The must-not holds: no member, algebra
+    requirement or update changed, and `MatrixPrefixSums`, `Totals`, `TotalBefore` and the constructor
+    are untouched. The Proof's throwing half is held by `PrefixSumsTests` at the landing and by the
+    contract test's second consumer after the audit. The proof reran: the three focused facts pass;
+    dropping `: IRangeQuery<Element>` failed the consumer build with CS0029 at `RangeQueryTests.cs:22`
+    and `:58`; changing `_totals[right + 1]` to `_totals[right]` failed exactly
+    `Query_OverEveryStructure_AnswersTheSameRangeSums` (expected 5, actual 2; 1 failed, 2 passed);
+    each restore left `git status` and `git diff` empty with the three facts green; at HEAD the
+    Release library builds with 0 warnings, `DSAExperimentation.Tests` passes 5,456 of 5,456 and
+    `DSAExperimentation.Learning.Tests` 226 of 226, so the record's 5,327 and 205 are the landing's
+    counts. This is the pass's unit because every implementable item is claimed (`measure-phase-2`,
+    `records-p1.5-w2-audit` and `records-p2.45-audit` by claim directories with no owner file, and
+    `records-p2.44-audit` by w1) or deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d,
+    P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's items), and P2.47 is the next phase-2
+    item no records claim had covered. It claims `records-p2.47-audit`. Checked: the ancestry, the
+    landing's stat and diff, the history and diff over the territory since, the declaration and its
+    members at HEAD, both contract-test consumers, the generated row and §13.3's row, the focused
+    facts before, under both mutations and after each restore, the Release build, both suites, and
+    `git status`/`git diff` empty after the restores. Docs-only, so the ledger is the only changed
+    file and no lint scope applies beyond the lander's gate. (w5)
 
 - **P2.48 The labeled-transition store capability — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -19368,6 +19400,38 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   after the mutation, the full library and Learning suites, and `git diff` showing only this ledger.
   Docs-only, so the ledger is the only changed file and no build, test or lint scope applies beyond
   the lander's gate. (w3)
+
+- 2026-12-05 — P2.47's record holds when re-read against HEAD, with its ARCHITECTURE pointer corrected
+  to §13.3's `DataStructures/` layout table row, its two passing counts marked as the landing's, and
+  its Change's test claim marked as completed one commit later. `99dfc19e9` is an ancestor of HEAD
+  and touched five files - `PrefixSums.cs` (a using and the interface list), an unused using in
+  `RangeQueryTests.cs`, one generated index row, `ARCHITECTURE.md` and this item - none a LeetCode,
+  benchmark, solution or timed file. At the landing the contract test still held only the three
+  original decompositions, so the Change's "now hold it beside" was not yet true; the phase-2 audit
+  `5b6b3946a` added `PrefixSums` to both consumers of `RangeQueryTests` and its comment, and at HEAD
+  the Done-when holds. `PrefixSums.cs` has no commit after the landing and is byte-identical at HEAD;
+  the class declares `IRangeQuery<Element>` while keeping `IAbelianGroup`, `Count` is the input's
+  length, `Query` answers the inclusive range as one combine and one invert in O(1), and the
+  generated index carries the implements row (2952). The must-not holds: no member, algebra
+  requirement or update changed, and `MatrixPrefixSums`, `Totals`, `TotalBefore` and the constructor
+  are untouched. The Proof's throwing half is held by `PrefixSumsTests` at the landing and by the
+  contract test's second consumer after the audit. The proof reran: the three focused facts pass;
+  dropping `: IRangeQuery<Element>` failed the consumer build with CS0029 at `RangeQueryTests.cs:22`
+  and `:58`; `_totals[right + 1]` to `_totals[right]` failed exactly
+  `Query_OverEveryStructure_AnswersTheSameRangeSums` (expected 5, actual 2; 1 failed, 2 passed); each
+  restore left `git status` and `git diff` empty with the three green. At HEAD the Release library
+  builds with 0 warnings, `DSAExperimentation.Tests` passes 5,456 of 5,456 and
+  `DSAExperimentation.Learning.Tests` 226 of 226, so the record's 5,327 and 205 are the landing's
+  counts. This is the pass's unit because every implementable item is claimed (`measure-phase-2`,
+  `records-p1.5-w2-audit` and `records-p2.45-audit` by claim directories with no owner file, and
+  `records-p2.44-audit` by w1) or deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d,
+  P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's items), and P2.47 is the next phase-2
+  item no records claim had covered. It claims `records-p2.47-audit`. Checked: the ancestry, the
+  landing's stat and diff, the history and diff over the territory since, the landing's and HEAD's
+  test files, the declaration and its members at HEAD, both contract-test consumers, the generated
+  row and §13.3's row, the focused facts before, under both mutations and after each restore, the
+  Release build, both suites, and `git status`/`git diff` empty after the restores. Docs-only, so the
+  ledger is the only changed file and no lint scope applies beyond the lander's gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
