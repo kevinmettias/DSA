@@ -1001,7 +1001,7 @@ specifically:
 
 | Folder | Holds |
 | --- | --- |
-| `Cache/` | `ICache`, `CacheConstants`, `LruCache/LruCache`, `LfuCache/LfuCache`, `IEvictionPolicy`, `FifoEvictionPolicy`, `RandomEvictionPolicy`, `PolicyCache` (§13.7) |
+| `Cache/` | `ICache`, `CacheConstants`, `LruCache/LruCache`, `LfuCache/LfuCache`, `IEvictionPolicy`, `FifoEvictionPolicy`, `RandomEvictionPolicy`, `MruEvictionPolicy`, `PolicyCache` (§13.7) |
 | `ExpiringSet/` | `IExpiringSet`, `ExpiringSet`, `TtlSet` — the expiration family's set relation and its two configurations: the FIFO of lives (LC 1797's authentication manager) and the deadline-queue TTL map over the cache's machinery |
 | `DeadlineQueue/` | `IDeadlineQueue`, `DeadlineQueue`, `BucketedDeadlineQueue`, `DeadlineEntry`, `DeadlineOrder` — the deadline family's two configurations: arbitrary per-item deadlines on a priority queue, earliest due first with the scheduling sequence breaking ties, and a bounded-horizon ring of buckets with amortized constant-time scheduling and taking, beside `ExpiringSet`'s FIFO form |
 | `TtlCache/` | `TtlCache` — a key-value map whose entries lapse a fixed time after they were last set, composing the hash map with the deadline queue; an entry lapsing forgets its key, `Remove` forgets one early, and setting a key again restarts its life (the architecture review of 2026-12-04, its Mechanisms family) |
@@ -1268,7 +1268,7 @@ one of these mechanisms:
 `Mechanisms/Cache/ICache.cs`, which both implement; §17.6b says why they are mechanisms rather than
 data structures. They are peer implementations of one public contract, and `ICache<TKey,TValue>`
 makes that contract real. `PolicyCache` is a third implementation that composes an
-`IEvictionPolicy` instead of hardwiring one, with `FifoEvictionPolicy` and `RandomEvictionPolicy` shipped as policies; the
+`IEvictionPolicy` instead of hardwiring one, with `FifoEvictionPolicy`, `RandomEvictionPolicy` and `MruEvictionPolicy` shipped as three; the
 specialized linked and bucketed forms stay beside it as the measured fast paths (the architecture
 review of 2026-12-04, its Mechanisms family). It is an interface, not a shared base class, per §6's
 composition-over-inheritance precedent (`IHeapOrder`, `IMonoid`, `IAbelianGroup` are
@@ -2717,7 +2717,7 @@ lapsed past a time-to-live — or it hands out a value the caller never put in.
 
 `LruCache` and `LfuCache` are mechanisms: `Set(k3)` names k3 and drops k1. With `ICache`, the
 contract LeetCode's two cache problems are driven through, they make up `Mechanisms/Cache`, and
-`PolicyCache` composes an `IEvictionPolicy` (`FifoEvictionPolicy` and `RandomEvictionPolicy` ship as two) where the two
+`PolicyCache` composes an `IEvictionPolicy` (`FifoEvictionPolicy`, `RandomEvictionPolicy` and `MruEvictionPolicy` ship as three) where the two
 specialized forms hardwire their rules.
 `ExpiringSet` is one too: a key lapses when its time-to-live runs out, and no caller operation
 names that. Time is passed in rather than read (§17.6c), and with a fixed time-to-live the order

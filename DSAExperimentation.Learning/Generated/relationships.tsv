@@ -13539,6 +13539,7 @@ DSAExperimentation.Mechanisms.Allocation.FirstFitContiguousAllocator	implements	
 DSAExperimentation.Mechanisms.Cache.FifoEvictionPolicy`1	implements	DSAExperimentation.Mechanisms.Cache.IEvictionPolicy`1	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Cache.LfuCache.LfuCache`2	implements	DSAExperimentation.Mechanisms.Cache.ICache`2	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Cache.LruCache.LruCache`2	implements	DSAExperimentation.Mechanisms.Cache.ICache`2	Declared	declaration: implemented interface
+DSAExperimentation.Mechanisms.Cache.MruEvictionPolicy`1	implements	DSAExperimentation.Mechanisms.Cache.IEvictionPolicy`1	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Cache.PolicyCache`3	implements	DSAExperimentation.Mechanisms.Cache.ICache`2	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Cache.PolicyCache`3	requires	DSAExperimentation.Mechanisms.Cache.IEvictionPolicy`1	Declared	declaration: generic constraint
 DSAExperimentation.Mechanisms.Cache.RandomEvictionPolicy`1	implements	DSAExperimentation.Mechanisms.Cache.IEvictionPolicy`1	Declared	declaration: implemented interface

@@ -8173,6 +8173,32 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,372 of 5,372 and `DSAExperimentation.Learning.Tests` passed
     210 of 210.
 
+- **P2.67 The most-recently-used eviction policy — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's eviction axis names LRU, LFU, FIFO, random and MRU. The specialized
+    `LruCache`/`LfuCache` are the two fast paths, and `PolicyCache` composes FIFO and random; MRU
+    was the one rule in the axis with no configuration, and it is FIFO's exact complement - the key
+    used most recently goes first, a rewrite counting as a use.
+  - Change:
+    - `MruEvictionPolicy<TKey>` keeps keys in use order, oldest first, with an index per key: a use
+      is one swap to the end, a victim is the end itself, and a key the policy never saw is ignored.
+      A struct whose state lives in the list and map it references, so `PolicyCache` takes it as a
+      type argument.
+  - Territory: `Mechanisms/Cache/`; `DSAExperimentation.Tests/Mechanisms/Cache/`; `ARCHITECTURE.md`
+    §13's Cache row and the two cache passages that named the shipped policies; the regenerated
+    `Learning/Generated/relationships.tsv`; this item.
+  - Done when: `DSAExperimentation` builds clean, the tests pass with the policy's order and with
+    `PolicyCache` composing it, and `DSAExperimentation.Learning.Tests` passes against the
+    regenerated index; `FifoEvictionPolicy`, `RandomEvictionPolicy` and `PolicyCache` are unchanged;
+    no LeetCode, benchmark or solution file change.
+  - Must not: change `PolicyCache` or the other policies, read a clock or a hidden random stream, or
+    give the policy a removal operation (the contract's victim is its only forgetting).
+  - Proof: an empty policy refuses a victim; with no uses the newest insert goes first; a used key
+    becomes the victim; an unseen key changes nothing; a `PolicyCache` of capacity two evicts the
+    most recently read entry and treats a rewrite as a use; `DSA.slnx` built with 0 warnings and 0
+    errors, `DSAExperimentation.Tests` passed 5,378 of 5,378 and
+    `DSAExperimentation.Learning.Tests` passed 210 of 210.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
