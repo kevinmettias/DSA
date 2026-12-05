@@ -110,6 +110,32 @@ public sealed partial class CuratedRelationshipsTests
         Assert.Contains((From: typeof(BinaryTreeFold), To: typeof(TreeFold)), refinements);
     }
 
+    // The sources are the evidence a curated relationship states: a source that names a repository file
+    // must still name one, so a moved or renamed file cannot leave a relationship resting on nothing.
+    [Fact]
+    public void EveryCuratedSource_ThatNamesARepositoryFile_Exists()
+    {
+        var findings = new List<string>();
+
+        foreach (var relationship in CuratedRelationships.All)
+        {
+            if (!relationship.Source.Contains('/', StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            var path = Path.Combine(TestRepository.Root(), relationship.Source);
+
+            if (!File.Exists(path))
+            {
+                findings.Add(
+                    $"{relationship.From.Identity} to {relationship.To.Identity} cites {relationship.Source}, which does not exist.");
+            }
+        }
+
+        AssertNoFindings(findings);
+    }
+
     [Fact]
     public void EveryProposedRelationship_IsAQuestionEndedReductionToAConcept() =>
         AssertNoFindings(

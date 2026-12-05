@@ -8891,6 +8891,30 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     pass 5,432 and 222 with the same totals as before the split; `DSA.slnx` builds with 0 warnings
     and 0 errors.
 
+- **P2.93 The index's own integrity checks — DONE (2026-12-05; the owner's
+  architectural-stabilization round; tests only).**
+  - Why: ARCHITECTURE §21.4 says a curated relationship's source is the evidence it rests on and
+    that `typeof` ends guard against reference drift - but a source that names a repository file
+    was never checked to still name one, so a moved file could leave a relationship resting on
+    nothing. The navigation P2.76, P2.77 and P2.83 added had the same exposure: a renamed page
+    would leave a dead relative link, and only the page's own freshness was checked, not its
+    targets.
+  - Change:
+    - Tests only. `CuratedRelationshipsTests` gains a check that every source naming a repository
+      file exists at HEAD. A new `LinkIntegrityTests` renders all three page kinds, collects their
+      relative paths, and asserts every relative link in every page - skipping external URLs and
+      in-page anchors - resolves to one of those pages, resolving `..` against the page's folder.
+  - Territory: `DSAExperimentation.Learning.Tests/CuratedRelationshipsTests.cs`, the new
+    `LinkIntegrityTests.cs`; this item.
+  - Done when: both checks pass over the whole curated set and the generated pages, and the learning
+    suite passes with them; no product or generated change.
+  - Must not: change a relationship, a page or a source; check external LeetCode URLs (not the
+    index's to answer for) or anchors.
+  - Proof: every curated source resolves to a file at HEAD; every relative link across 26 concept
+    pages, 13 problem pages and 37 study pages resolves to a generated page; the suite grows from
+    222 to 224 and passes; the two files are clean under the changed-file gate; `DSA.slnx` builds
+    with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
