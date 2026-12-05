@@ -2922,22 +2922,30 @@ fixed workload.
       adapter by which every existing weighted witness reaches the instance shape, as P2.2's
       `Static…Successors` adapters do for `IGraphTopology`. No tier refinement of the weighted
       capability is added until an algorithm requires one.
-    - `IChildSlots<TVertex>` in `Contracts/Topologies/`: `TVertex? ChildIn(int slot)`, with
-      `where TVertex : notnull`; slot 0 and slot 1 are the two positions and a missing child is
-      null, so positional identity survives where `BinaryTreeChildren`'s compaction loses it.
-      `IMutableChildSlots<TVertex> : IChildSlots<TVertex>` adds `void SetChildIn(int slot, TVertex?
-      child)` — mutation is its own promise, so a reader constrained on `IChildSlots` never depends
-      on a structure being writable. `BinaryTreeSlots<TValue>`, in `Graph/Dags/Trees/`, is a
-      readonly view over `BinaryTreeNode<TValue>` implementing both, reading and writing
-      `Left`/`Right`. `BinaryTrieSlots<TNode>`, in `Graph/Dags/Trees/Tries/`, is a readonly view
-      over an `ITrieNode<TNode, BinarySlots<TNode>>` implementing only the read contract, since a
-      trie's child is made through the store's `GetOrAddChildFor`, not set in a slot.
+    - `IChildSlots<TVertex>` in `Contracts/Topologies/`: `TVertex? ChildIn(int slot)` beside
+      `bool HasChildIn(int slot)`, with `where TVertex : notnull`; slot 0 and slot 1 are the two
+      positions, so positional identity survives where `BinaryTreeChildren`'s compaction loses it.
+      Presence is stated by `HasChildIn`, not by a null: an unconstrained `TVertex?` over a dense
+      value vertex (`TVertex = int`) is the value type itself, so a value slot cannot answer an
+      empty child with null, while a reference vertex still answers null and `ChildIn`'s value is
+      read only where `HasChildIn` is true (D35's answer, option (a), whose contract change and
+      witnesses landed after this item in `a04924a7`; this item's first landing had `ChildIn`
+      alone). `IMutableChildSlots<TVertex> : IChildSlots<TVertex>` adds `void SetChildIn(int slot,
+      TVertex? child)` — mutation is its own promise, so a reader constrained on `IChildSlots`
+      never depends on a structure being writable. `BinaryTreeSlots<TValue>`, in
+      `Graph/Dags/Trees/`, is a readonly view over `BinaryTreeNode<TValue>` implementing both,
+      reading and writing `Left`/`Right`, its `HasChildIn` answering `ChildIn(slot) is not null`.
+      `BinaryTrieSlots<TNode>`, in `Graph/Dags/Trees/Tries/`, is a readonly view over an
+      `ITrieNode<TNode, BinarySlots<TNode>>` implementing only the read contract, since a trie's
+      child is made through the store's `GetOrAddChildFor`, not set in a slot.
       `ChildSlotsChildren<TVertex, TSlots>` is the compacting `IChildren<TVertex>` view over slots —
-      slot 0 before slot 1, absent slots skipped — so the n-ary engines consume a slots witness
-      through the one bridge. The heap array's slots are P2.6's, where `HeapArray` becomes a tree
-      witness and carries the mutable view's second implementation; the two class witnesses here are
-      `IChildSlots`' two implementations, and `IMutableChildSlots` names the writer's capability a
-      builder requires, which §21.9 permits before its second implementation.
+      slot 0 before slot 1, absent slots skipped — that asks `HasChildIn` before it reads `ChildIn`,
+      so it serves a reference vertex and a dense value vertex alike and the n-ary engines consume a
+      slots witness through the one bridge. The heap array's slots are P2.6's, where `HeapArray`
+      becomes a tree witness and carries the mutable view's second implementation; the two class
+      witnesses here are the contract's two implementations this pass adds, and
+      `IMutableChildSlots` names the writer's capability a builder requires, which §21.9 permits
+      before its second implementation.
   - Territory: `DataStructures/Graph/Contracts/Topologies/` for the four contracts and their
     witness, projection, adapter and bridge; `DataStructures/Graph/Dags/Trees/BinaryTreeSlots.cs`
     and `DataStructures/Graph/Dags/Trees/Tries/BinaryTrieSlots.cs`;
@@ -10649,6 +10657,27 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   and `git show ed517b512 -- IMPROVEMENT-WORKLIST.md` (both corrections are insertion-only hunks),
   and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and
   no build, test or lint scope applies beyond the lander's gate. (w2)
+- 2026-12-04 — P2.4-W1's `IChildSlots` paragraph is corrected to the contract's shipped shape. The
+  item still described `IChildSlots<TVertex>` as `TVertex? ChildIn(int slot)` alone, "a missing
+  child is null"; D35 was answered after it (option (a)), and `a04924a7` added
+  `bool HasChildIn(int slot)` to the contract, made presence the law, and made `ChildSlotsChildren`
+  ask it before `ChildIn`. The D35-stale-references pass corrected P2.6's parent, the phase-3
+  preamble, P3.1-W2 and P3.2 but not this item, which is the phase-2 audit's checklist. The
+  paragraph now names both members, says why a dense value vertex cannot state absence with a null,
+  records that D35's answer landed after this item in `a04924a7`, and reads `BinaryTreeSlots`'
+  `HasChildIn` and the bridge's presence-first read. Re-read at HEAD: `IChildSlots.cs:15-27`,
+  `IMutableChildSlots.cs:9-16`, `ChildSlotsChildren.cs:13-47`, `BinaryTreeSlots.cs:11-42`,
+  `BinaryTrieSlots.cs:13-28`, `IPredecessors.cs:11-19`, `IWeightedSuccessors.cs:14-22`,
+  `ReversedSuccessors.cs:18-33`, `WeightedSuccessorsAsSuccessors.cs:13-27` and
+  `StaticWeightedSuccessors.cs:13-21` all match the item's other bullets, and the slot views' and
+  contracts' tests still exist. No item status, done-when, must-not, verdict or other record
+  changes. This is the pass's unit because every implementable item is claimed (`measure-phase-2`
+  by w5 and `measure-phase-3` by w4) or waits (P2.7-W2a to W2d on the phase-2 measurement's
+  remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4 on the phase-2
+  audit). It claims `records-p2.4-w1-shape`. Checked: the ten source files and the test directories
+  named above at HEAD, D35's Answered paragraph and the decision entry recording `a04924a7`, and
+  `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
