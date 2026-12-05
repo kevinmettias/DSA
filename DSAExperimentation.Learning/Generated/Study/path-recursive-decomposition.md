@@ -58,3 +58,6 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/) · [study page](../Problems/minimum-depth-of-binary-tree.md)
 
+## Practice
+
+Attempt the family's problems from their statements alone in [the blind list](blind-recursive-decomposition.md), then compare your answers with [the key](blind-recursive-decomposition-key.md), which names the family, concept and variation each problem takes.

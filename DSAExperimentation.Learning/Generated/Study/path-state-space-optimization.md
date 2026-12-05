@@ -49,3 +49,6 @@ with frontier exploration, as the architecture's overlapping families intend.
 
 - none
 
+## Practice
+
+Attempt the family's problems from their statements alone in [the blind list](blind-state-space-optimization.md), then compare your answers with [the key](blind-state-space-optimization-key.md), which names the family, concept and variation each problem takes.

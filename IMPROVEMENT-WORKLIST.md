@@ -10699,6 +10699,27 @@ Reconciliation:
     resolves the new links and the suite passes 229 of 229; the gate reports no finding; `DSA.slnx`
     builds with 0 warnings and 0 errors.
 
+- **P2.111 The study path's practice — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: every generated page links what it names except the family's study path; the path, the
+    family's guided artifact, stopped at its last concept, and the family's blind list and key were
+    reachable only from the study README one level up. The path never reached the practice the family
+    exists for.
+  - Change:
+    - Each family's path page ends with a Practice section that links its blind list and its key, in
+      one sentence naming what the key adds - the family, concept and variation each problem takes. A
+      path test asserts both links on every family's page.
+  - Territory: `DSAExperimentation.Learning/Pages/StudyPages.cs`;
+    `DSAExperimentation.Learning.Tests/StudyPathsTests.cs`; the eleven regenerated path pages; this
+    item.
+  - Done when: the learning suite passes with the new test and the regenerated paths, the freshness
+    check holds, and the gate reports no finding on the changed files.
+  - Must not: change a family's concept order, its variation grouping or its authored prose, or name
+    a practice file that does not exist.
+  - Proof: `path-incremental-aggregation.md` ends with "## Practice" and both relative links resolve;
+    the suite passes 230 of 230; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0
+    errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

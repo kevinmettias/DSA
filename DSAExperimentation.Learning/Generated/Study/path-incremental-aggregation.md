@@ -37,3 +37,6 @@ the partials it stores.
 
 - no variations declared
 
+## Practice
+
+Attempt the family's problems from their statements alone in [the blind list](blind-incremental-aggregation.md), then compare your answers with [the key](blind-incremental-aggregation-key.md), which names the family, concept and variation each problem takes.

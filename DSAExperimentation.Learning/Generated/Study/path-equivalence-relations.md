@@ -33,3 +33,6 @@ each named for the identities its elements carry.
 
 - no variations declared
 
+## Practice
+
+Attempt the family's problems from their statements alone in [the blind list](blind-equivalence-relations.md), then compare your answers with [the key](blind-equivalence-relations-key.md), which names the family, concept and variation each problem takes.

@@ -20,3 +20,6 @@ also promises unique ancestry.
 
 - no variations declared
 
+## Practice
+
+Attempt the family's problems from their statements alone in [the blind list](blind-dependency-evaluation.md), then compare your answers with [the key](blind-dependency-evaluation-key.md), which names the family, concept and variation each problem takes.

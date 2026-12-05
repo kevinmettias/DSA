@@ -77,6 +77,8 @@ internal static class StudyPages
             AppendConcept(text, conceptType);
         }
 
+        AppendPractice(text, definition);
+
         return text.ToString();
     }
 
@@ -129,6 +131,18 @@ internal static class StudyPages
     }
 
     private static string UrlOf(string titleSlug) => LeetCodeCatalog.Question(titleSlug).Url.AbsoluteUri;
+
+    // The path's last section reaches the family's practice views: the blind list to attempt the
+    // problems from their statements alone, and the key to compare what was taken with what each takes.
+    private static void AppendPractice(StringBuilder text, FamilyDefinition definition)
+    {
+        text.Append("## Practice").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        text.Append("Attempt the family's problems from their statements alone in [the blind list](")
+            .Append(FileName(BlindPagePath(definition.Family))).Append("), then compare your answers with [the key](")
+            .Append(FileName(BlindKeyPath(definition.Family)))
+            .Append("), which names the family, concept and variation each problem takes.")
+            .Append(LearningConstants.LineFeed);
+    }
 
 
     // The study views' own index: the eight modes ARCHITECTURE 21.7 names, each pointed at the artifact

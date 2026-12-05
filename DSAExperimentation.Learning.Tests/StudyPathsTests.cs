@@ -15,7 +15,8 @@ public sealed partial class StudyPathsTests
         foreach (var definition in FamilySet.All())
         {
             var expected = definition.StudyOrder
-                .Select(type => $"[{ConceptSet.InstanceOf(type).Title}](../Concepts/{type.Name}.md)");
+                .Select(type => $"[{ConceptSet.InstanceOf(type).Title}](../Concepts/{type.Name}.md)")
+                .Append("Practice");
             var actual = Headings(ContentOf(definition), "## ");
 
             Assert.Equal(expected, actual);
@@ -46,6 +47,20 @@ public sealed partial class StudyPathsTests
         Assert.Contains(
             "- [Split Array Largest Sum](https://leetcode.com/problems/split-array-largest-sum/) · [study page](../Problems/split-array-largest-sum.md)",
             lines[(heading + 1)..]);
+    }
+
+    [Fact]
+    public void EachPathPage_ReachesItsFamilysBlindListAndKey()
+    {
+        foreach (var definition in FamilySet.All())
+        {
+            var content = ContentOf(definition);
+            var blind = Path.GetFileName(StudyPages.BlindPagePath(definition.Family));
+            var key = Path.GetFileName(StudyPages.BlindKeyPath(definition.Family));
+
+            Assert.Contains($"[the blind list]({blind})", content);
+            Assert.Contains($"[the key]({key})", content);
+        }
     }
 
     [Fact]

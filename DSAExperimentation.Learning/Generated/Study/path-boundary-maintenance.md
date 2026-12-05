@@ -59,3 +59,6 @@ the rule or the sweep it names.
 
 - none
 
+## Practice
+
+Attempt the family's problems from their statements alone in [the blind list](blind-boundary-maintenance.md), then compare your answers with [the key](blind-boundary-maintenance-key.md), which names the family, concept and variation each problem takes.

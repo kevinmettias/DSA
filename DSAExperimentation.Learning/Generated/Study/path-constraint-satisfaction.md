@@ -52,3 +52,6 @@ it uses.
 
 - none
 
+## Practice
+
+Attempt the family's problems from their statements alone in [the blind list](blind-constraint-satisfaction.md), then compare your answers with [the key](blind-constraint-satisfaction-key.md), which names the family, concept and variation each problem takes.

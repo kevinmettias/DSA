@@ -37,3 +37,6 @@ applications group under each concept's variations, named for the search each pa
 
 - no variations declared
 
+## Practice
+
+Attempt the family's problems from their statements alone in [the blind list](blind-adversarial-search.md), then compare your answers with [the key](blind-adversarial-search-key.md), which names the family, concept and variation each problem takes.

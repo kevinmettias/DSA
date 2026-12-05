@@ -32,3 +32,6 @@ the frontier it keeps.
 
 - no variations declared
 
+## Practice
+
+Attempt the family's problems from their statements alone in [the blind list](blind-frontier-exploration.md), then compare your answers with [the key](blind-frontier-exploration-key.md), which names the family, concept and variation each problem takes.

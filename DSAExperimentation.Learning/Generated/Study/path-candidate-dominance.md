@@ -28,3 +28,6 @@ group under the concept's variations, each named for the order it keeps.
 
 - none
 
+## Practice
+
+Attempt the family's problems from their statements alone in [the blind list](blind-candidate-dominance.md), then compare your answers with [the key](blind-candidate-dominance-key.md), which names the family, concept and variation each problem takes.

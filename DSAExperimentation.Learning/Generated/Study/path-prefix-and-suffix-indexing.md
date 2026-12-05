@@ -45,3 +45,6 @@ structure it uses.
 
 - none
 
+## Practice
+
+Attempt the family's problems from their statements alone in [the blind list](blind-prefix-and-suffix-indexing.md), then compare your answers with [the key](blind-prefix-and-suffix-indexing-key.md), which names the family, concept and variation each problem takes.
