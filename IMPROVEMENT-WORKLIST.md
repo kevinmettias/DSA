@@ -2226,16 +2226,20 @@ for this line.**
     `StrategySet.DomainOf` returns the type a strategy's `LeetCodeDomainAttribute` names (null when
     it declares none), and `StrategyApplication` carries it as its index identity;
     `ConceptApplications` fills it from the code, so a curated page states it without new curation.
-    `ConceptPageRenderer` appends `— domain <type> (N not applicable)` to a restricted strategy's
-    entry only, the count read from the same verdict counts the line already states, so a
-    non-restricted entry names no domain; the prose explaining the limit stays the concept's
-    Markdown. Proved over the fixture page's `RestrictedFixtureStrategy` (domain
+    `ConceptPageRenderer` appends `— domain <type> (N not applicable)`, the type name in backticks,
+    to a restricted strategy's entry only, the count read from the same verdict counts the line
+    already states, so a non-restricted entry names no domain; the prose explaining the limit stays
+    the concept's Markdown. Proved over the fixture page's `RestrictedFixtureStrategy` (domain
     `Example.RestrictedDomain`, 4 not applicable) and a real restricted strategy, Rectangle Overlap's
     `IsOverlappingByUnitGridIntersectionScan`, whose domain `RectangleOverlapDomain` the model reads
     by test. None of the seven restricted strategies is curated, so every generated page stays
     byte-identical and the freshness test passes. `NoSliceStrategy_CarriesTheRestrictedRole` keeps its
     slice scope and now reports "no slice strategy may be restricted", without naming P1.8.
-    Learning.Tests 203 pass (198 before; +5). Proof: removing the renderer's domain block and its helper
+    Learning.Tests 203 pass (198 before; +5) at the landing. **Re-read 2026-12-04 (records pass):**
+    203 is the landing's count; HEAD holds 205, P1.7's two vertical-slice walk tests (`ae5011c85`
+    `VerticalSliceWalkTests`, `9cd41ffc6` `SliceWalkTests`) adding the two, and the rest of the
+    Outcome holds at HEAD against unchanged sources (see "L12 loop decisions", 2026-12-04). Proof:
+    removing the renderer's domain block and its helper
     failed `ARestrictedStrategy_NamesItsDomainTypeAndNotApplicableCount` on `Example.RestrictedDomain`;
     restoring both byte for byte returned the fixture and freshness tests to green. Gate PASS (eight
     test projects, 30,325 tests). Lint: 0 new findings on a changed line across the C# phases over the
@@ -12593,6 +12597,51 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `DSAExperimentation.Learning.Tests` report no live finding on a changed line (the one live
   finding, `SliceWalkTests.cs:103`'s function-cohesion, predates this pass and is untouched); the
   lander's gate remains the full check. (w5)
+- 2026-12-04 — P1.8-W3's record holds when re-read against HEAD, with its landing test count marked
+  and its page text stated exactly, and its proof reruns. At HEAD the model reads a restricted
+  strategy's domain beside its roles: `StrategySet.DomainOf` returns
+  `StrategyOf(...)?.GetCustomAttribute<LeetCodeDomainAttribute>()?.Domain` (`StrategySet.cs:45-48`,
+  null for a strategy that declares none), `StrategyApplication.Domain` is the record's fifth
+  component (`StrategyApplication.cs:14`), and `ConceptApplications.DomainIdentityOf` fills it from
+  the code as `TypeIdentity.Of(domain)` (`ConceptApplications.cs:121-122`), so no curation states
+  it. `ConceptPageRenderer.AppendProblem` appends the domain entry only when `strategy.Domain` is
+  non-null, reading the count from the same verdict counts the line states
+  (`ConceptPageRenderer.cs:184-188`, `NotApplicableCount` at `:205-208` over
+  `ConceptApplications.NotApplicableWord`, `ConceptApplications.cs:17,27`), and the page names the
+  type in backticks as it names every other type — the record's `— domain <type> (N not applicable)`
+  is that text with the type name in backticks, now stated so. The fixture holds:
+  `RestrictedFixtureStrategy` carries `Example.RestrictedDomain` and `("not applicable", 4)` and
+  `ARestrictedStrategy_NamesItsDomainTypeAndNotApplicableCount` asserts both
+  (`ConceptPageRendererTests.cs:75-81`, fixture at `:143-148`),
+  `ANonRestrictedStrategy_NamesNoDomain` asserts a non-restricted entry names none (`:84-89`), and
+  `DomainOf_ReadsARealRestrictedStrategysDeclaredDomain` reads Rectangle Overlap's
+  `RectangleOverlapDomain` through the solutions assembly
+  (`StrategySetTests.cs:44-52`). The seven `[LeetCodeDomain]` attributes still sit on the six
+  solution files, no generated page carries a `domain` entry, so none of the seven is curated and
+  every page stays byte-identical; `ConceptPagesTests.GeneratedPages_MatchTheCode` passes;
+  `NoSliceStrategy_CarriesTheRestrictedRole` keeps its slice scope with the message "carries the
+  restricted role; no slice strategy may be restricted." and names P1.8 nowhere
+  (`CuratedRelationshipsTests.cs:81-98`). Superseded: the Outcome's "Learning.Tests 203 pass" is the
+  landing's count; HEAD holds 205 (201 facts plus the four member-data rows), P1.7's two walk tests
+  adding the two. The proof reran: removing the renderer's domain block and its `NotApplicableCount`
+  helper failed `ARestrictedStrategy_NamesItsDomainTypeAndNotApplicableCount` on
+  `Example.RestrictedDomain` (11 of 12 passed), and writing the file back from its saved copy
+  (`cmp` identical, `git diff` empty) returned the class to 12 of 12 with
+  `ConceptPagesTests.GeneratedPages_MatchTheCode` still green. No status, done-when, must-not, code,
+  test, benchmark or pending-list entry changes. This is the pass's unit because every implementable
+  item is claimed (`measure-phase-3` by w3, `records-p1.1` by w5, `records-p1.6` by w4,
+  `records-p1.7-audit` by w2) or waits (P2.7-W2a to W2d on the phase-2 measurement's remaining
+  sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3's audit on phase 2's and phase 4 on
+  phase 3's); the phase-2 measurement could not start because `F:/build/bdn-ab.lock` was present at
+  21:35 while w3's live `measure-phase-3` wrote, and P2.7-M's remaining sub-passes take that lock. It
+  claims `records-p1.8-w3-audit`. Checked: the model, page and test sources above at HEAD,
+  `git log 620dc3e7a..HEAD` over the learning tests (only P1.7's two walk tests and P2.1's path
+  move), the 7 attribute occurrences over the six solution files, the absence of a domain entry in
+  the generated pages, Learning.Tests 205 of 205, ConceptPageRendererTests 12 of 12,
+  ConceptPagesTests 5 of 5, StrategySetTests 6 of 6 and CuratedRelationshipsTests 5 of 5, the
+  mutation and its byte-identical restore, and `git diff` showing only this ledger. Docs-only, so
+  the ledger is the only changed file and no build or lint scope applies beyond the lander's gate.
+  (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
