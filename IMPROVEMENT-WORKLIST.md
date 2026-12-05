@@ -3171,10 +3171,16 @@ fixed workload.
       that the law reports the defect, so the suite is proved against the defects it exists to
       catch. Vertex identity is `EqualityComparer<TVertex>.Default`, the identity P2.2 states on the
       contract.
-    - Every library witness of the two tier contracts is configured: the four static tree witnesses
-      through `StaticTreeSuccessors` (`BinaryTreeTopology`, `RootedTreeTopology`, `TrieTopology` and
-      `TrieNodeTopology`) and a DAG-tier fixture through `StaticDagSuccessors`. The two solution
-      witnesses are P2.5-W2's and join this suite there.
+    - Every library witness of the two tier contracts at this pass's landing is configured: the four
+      static tree witnesses through `StaticTreeSuccessors` (`BinaryTreeTopology`,
+      `RootedTreeTopology`, `TrieTopology` and `TrieNodeTopology`) and a DAG-tier fixture through
+      `StaticDagSuccessors`. The two solution witnesses are P2.5-W2's and join this suite there;
+      later passes configure their own witnesses in their own files, so at HEAD every library
+      witness is configured — P2.5-W2's two in `RestrictedPathSuccessorsTests` and
+      `WaysSuccessorsTests`, P2.6-W1a's array-and-index witnesses in
+      `ArrayTreeSuccessorContractTests` (the internal `HeapArraySuccessors` in
+      `HeapArraySuccessorsTests`) and P3.1-W2's derived form in `BinaryTreeFormDagSuccessorsTests`,
+      `BinaryTreeFormTreeSuccessorsTests` and `SlotTreeSuccessorsTests`.
     - One row per witness of `IDagSuccessors`/`ITreeSuccessors` and the mechanism keeping its
       promise, in a new paragraph of ARCHITECTURE §13.7, each mechanism exercised by a test.
       `StaticTreeSuccessors` and `StaticDagSuccessors` inherit the wrapped witness's row.
@@ -10808,6 +10814,39 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   and test files named above at HEAD, ARCHITECTURE's sections above, and `git diff` showing only
   this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
   applies beyond the lander's gate. (w3)
+- 2026-12-04 — P2.5-W1's record holds when re-read at HEAD, with one sentence corrected to name the
+  configurations later passes added. At HEAD the two suites exist — `DagSuccessorsContractTests`
+  (the current-path law) and `TreeSuccessorsContractTests` (the DAG law plus one incoming edge per
+  non-root, none per root, and one visit per reachable vertex) — their laws are functions in
+  `SuccessorLaws`, and `SuccessorContractTests` configures `BinaryTree`, `RootedTree` from
+  `ParentArrayTree.Build`, `BuilderBinarySearchTree` (the library builder the `BinaryTreeTopology`
+  row names), the `WordTrie`/`BitTrie` pair for `TrieTopology`/`TrieNodeTopology` and the
+  shared-diamond `SharedDiamondDag`; P2.5-W2's two solution witnesses are configured in
+  `RestrictedPathSuccessorsTests` and `WaysSuccessorsTests`, P2.6-W1a's array witnesses in
+  `ArrayTreeSuccessorContractTests` and `HeapArraySuccessorsTests`, and P3.1-W2's derived form and
+  the slot bridge in `BinaryTreeFormDagSuccessorsTests`, `BinaryTreeFormTreeSuccessorsTests` and
+  `SlotTreeSuccessorsTests`, so the done-when's "every library witness" holds at HEAD; ARCHITECTURE
+  §13.7's per-witness paragraph states each mechanism and names the test that exercises it. The
+  filter `FullyQualifiedName~SuccessorContractTests|FullyQualifiedName~SuccessorLawNegativeTests`
+  passes 21/21 (eleven from `SuccessorContractTests`, eight from
+  `ArrayTreeSuccessorContractTests`' four configurations and the two negative fixtures). Both proofs
+  reproduce: replacing the DAG walk's violation record with `_ = child;` fails
+  `DagLaw_TwoNodeCycle_ReportsTheCycle` (one of the two negative tests passes), and replacing the
+  tree law's incoming-edge count and exactly-once walk with `_ = rootsSet; _ = reachable;` fails
+  `TreeLaw_SharedDescendant_ReportsTheSharing` (one of two), each file restored with `git diff`
+  empty. The one correction: the Change said "Every library witness of the two tier contracts is
+  configured" and enumerated only the four static tree witnesses and the DAG fixture, true of this
+  pass's landing but not of HEAD, where three later passes' witnesses are configured in their own
+  files; the sentence now says "at this pass's landing" and names those configurations, so it reads
+  true at HEAD without changing the item's history or status. This is the pass's unit because every
+  implementable item is claimed or waits: `measure-phase-2` (w5) and `measure-phase-3` (w4) are
+  claimed; P2.7-W2a to W2d wait on the measurement's remaining sub-passes, P2.8b on the owner queue,
+  P3.3-W2 on P3.4, and phase 4 on the phase-2 audit. It claims `records-p2.5-w1-audit`. Checked: the
+  two suite files, `SuccessorContractTests`, `SuccessorLawNegativeTests`, `SlotTreeSuccessorsTests`,
+  `ArrayTreeSuccessorContractTests` and the two solution witnesses' test files at HEAD, ARCHITECTURE
+  §13.7's paragraph, the 21-test run, both mutations with byte-identical restores, and `git diff`
+  showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
+  lint scope applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
