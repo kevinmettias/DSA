@@ -2244,7 +2244,8 @@ for this line.**
     and pages, so a break anywhere in that chain fails one test. Nothing else in the phase checks
     that the slices compose.
   - Change: no new mechanism; one walk test in `DSAExperimentation.Learning.Tests`, reading the
-    model `index`, `pages` and `study` build and the pages they write.
+    model `index`, `pages` and `study` build and the pages they write. Two landed — one in
+    `ae5011c85`, one in `9cd41ffc6`; the two overlap and their redundancy is in the owner queue.
     - Monotone boundary search: from LC 875 Koko Eating Bananas' computed-feasibility strategy -
       its derived `uses` row naming `MonotonePredicateSearch` and its curated `reduces to` naming
       `MonotoneBoundarySearch` with the `ComputedFeasibility` variation - to the concept, and back
@@ -2282,8 +2283,9 @@ for this line.**
     `MonotoneBoundarySearch` under `ComputedFeasibility`; the page's model holds the seven slice
     problems exactly under the four variations. LC 104's `MaxDepthByTreeMetrics` reaches
     `TreeMetrics` and `TreeFold` by its IL and reduces to `TreeFold` under `HeightMeasure`; the
-    graph-to-DAG and DAG-to-tree records appear on the tree fold's page model with
-    `FoldTierBenchmarks` and `SkewedFoldTierBenchmarks`, and the five fold problems appear under
+    DAG-to-tree record appears on the tree fold's page model with `SkewedFoldTierBenchmarks`, the
+    graph-to-DAG record on the DAG fold's with `FoldTierBenchmarks` (`ConceptPageBuilder` lists a
+    record on each of its two concepts' pages), and the five fold problems appear under
     their variations on the tiers they reduce to. The walk covers all twelve slice problems.
     Proof: removing LC 875's curated reduction failed the walk test; restored byte for byte, it and
     the full suite pass (Learning.Tests 204, one more than 203 before the walk). Lint clean on
@@ -2318,7 +2320,9 @@ for this line.**
     LC 104, 110, 111, 124 and 543 under their variations. Every blind list's entries are its key's in
     the same order and carry only the title and URL; the boundary-maintenance list holds the seven
     monotone problems and the recursive-decomposition list the five fold problems. Learning.Tests
-    204 pass (203 before; +1). Proof: removing LC 875's two `reduces to` entries from
+    205 pass at HEAD (204 before this walk, as `58c4d7925` recorded after P1.8-W3's tests; this
+    pass's "203 before / 204" was one short). Proof rerun at HEAD 2026-12-04: removing LC 875's two
+    `reduces to` entries from
     `BoundaryMaintenanceRelationships` failed the walk at `SliceWalkTests.cs:76` (`Sequence contains
     no matching element`); restoring the file byte for byte (the worktree file's sha1 equals the HEAD
     blob's content) and rebuilding returned the walk to green. Lint: all C# checks over
@@ -6894,6 +6898,27 @@ recommendation. The loop works on other items meanwhile.
   outstanding. Recommendation: (a), with the item's three-hour figure named as the pass budget so the
   two rules are not read as one. Until answered the loop reads the rule per pass, and every sub-pass
   it runs stays under an hour.
+- **P1.7 landed two walk tests; should one be retired?** What:
+  `DSAExperimentation.Learning.Tests` carries both
+  `VerticalSliceWalkTests.TheTwoSlices_WalkFromTheCodeToThePagesAndBack` (`ae5011c85`) and
+  `SliceWalkTests.TheTwoSlices_AgreeEndToEnd` (`9cd41ffc6`), two implementations of one item. They
+  overlap on most facts — LC 875's derived reach and curated reduction with the seven problems under
+  their four variations, LC 104's reach and reduction through the fold tiers, the two specialization
+  records and their evidence, and every blind list against its key — and each builds the full
+  `GeneratedIndex` and the five concept pages, so the two are the suite's long pole (the filtered
+  two-test run and the full 205-test suite both take about 27 s). `SliceWalkTests` is the broader: it
+  adds the page-applications-versus-curation agreement, the all-blind list's union, `BinaryTreeFold`'s
+  applications, both records' benchmarked-against rows and the refines chain. `VerticalSliceWalkTests`
+  keeps checks `SliceWalkTests` lacks: the derived-evidence requirement on the reach rows, and the
+  record's heading paired with `ConceptDocuments.SpecializationHeading` from the
+  `ConceptSet.SpecializationRecordsOf` discovery. Why:
+  two tests for one proof pay the full index build twice and fail twice on a slice defect; retiring a
+  test is the owner's decision, not the loop's. Options: (a) keep both (no work; the cost is paid
+  twice); (b) port the two checks into `SliceWalkTests` and retire
+  `VerticalSliceWalkTests` (recommended — one walk states every fact the item names, one index
+  build); (c) retire `SliceWalkTests` and keep the narrower one (cheapest, but it loses the
+  page-versus-curation, all-list and `BinaryTreeFold` checks). Recommendation: (b), in a later pass
+  after the owner's word.
 
 ### L12 loop decisions
 
@@ -12416,6 +12441,42 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   and the DecodeWays run before, during and after the mutation with the byte-identical restore.
   Docs-only, so the ledger is the only changed file and no build, test or lint scope applies beyond
   the lander's gate. (w1)
+- 2026-12-04 — P1.7's record holds when re-read against HEAD, with three corrections. The first
+  Outcome said the graph-to-DAG and DAG-to-tree records both appear on the tree fold's page model;
+  `ConceptPageBuilder.SpecializationsOf` lists a record on the page of each concept it connects and
+  the generated `TreeFold.md` carries only the DAG-to-tree heading, so the graph-to-DAG record is on
+  the DAG (and graph) folds' pages: corrected. The second Outcome's "Learning.Tests 204 (203
+  before)" undercounted — its parent `58c4d7925` had already recorded 204 after P1.8-W3's tests and
+  HEAD passes 205 with both walks — so it now says 205 at HEAD. And the Change's "one walk test" is
+  marked with the two that landed (`ae5011c85`, `9cd41ffc6`), whose redundancy is in the owner
+  queue. What held: both walk tests pass (2 of 2; the suite 205), every stated fact (LC 875's
+  derived `uses` row and `ComputedFeasibility` reduction; the page's seven problems under four
+  variations; LC 104's derived reach to `TreeMetrics` and `TreeFold` and its `HeightMeasure`
+  reduction; the `SkewedFoldTierBenchmarks` and `FoldTierBenchmarks` records, their
+  implementations and the refines chain; the five fold problems under their variations; every blind
+  list against its key, title-and-URL-only, with the all-list the union), and every gap in both
+  "could not express" lists: `GeneratedIndex.Rows` still unions only declarations, benchmark
+  baselines, measurements, reach and verification; `IndexRow`'s ends are strings with no end kind,
+  no member end and no variation end (`RelationshipEndKind` is the curated model's, not the row's);
+  `SpecializationRecord` is not a row; the walk resolves a slug through `SliceProblems` and
+  `StrategySet`; the blind key states Family / Concept / Variation and families live on
+  `Concept.Families`; `FamilyDefinition.StudyOrder` is outside the index; the applications and their
+  verdict counts are composed by the catalog and harness rather than stated as rows; and the
+  dependency-evaluation list is empty because the graph and DAG folds serve no strategy (both
+  pages' applications are empty). Proof rerun at HEAD: removing LC 875's two `reduces to` entries
+  from `BoundaryMaintenanceRelationships` failed both walks, `SliceWalkTests` at line 76 with
+  "Sequence contains no matching element" exactly as recorded; the file restored byte for byte
+  (`git diff` empty) and both pass again. This pass reprises the one whose commit `0b457e1c`
+  conflicted with newer history, and its unit is this item because every implementable item is
+  claimed (`measure-phase-3` by w3, `records-p1.3-audit` by w5, `records-p1.6` by w4 and
+  `records-p2.8-parent-audit` by w1) or waits (P2.7-W2a to W2d on the phase-2 measurement, P2.8b
+  on the owner queue, P3.3-W2 and phase 3's audit on P3.4, and phase 4 on phase 3's audit). It
+  claims `records-p1.7-audit`. Checked: both walk test files, `ConceptPageBuilder`,
+  `ConceptSet`, `GeneratedIndex.Rows`, `IndexRow`, `RelationshipEndKind`, `FamilyDefinition`,
+  `BlindList`, the generated `TreeFold.md` and `DagFold.md`, the two P1.7 commits and their
+  parents, `58c4d7925`, the suite (205 pass; 2 of 2 filtered), and `git diff` showing only this
+  ledger. Docs-only, so the ledger is the only changed file and no build or lint scope applies
+  beyond the lander's gate. (w2)
 
 - 2026-12-04 — P1.4's parent record and both children hold when re-read against HEAD, with the
   test counts marked as the landing's, the parent heading naming its landings, and one clarification
