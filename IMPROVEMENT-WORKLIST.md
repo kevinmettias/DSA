@@ -4685,7 +4685,6 @@ fixed workload.
       ratio that kept it. For `HammingValueDistance`, `HammingMutationSearch` and
       `StateSpaceWalk`, the rows to read are M2a-8's and M2a-9's: P2.9 changed each class's timed
       hash, so M2a-2's and M2a-3's rows for those three are superseded and decide nothing.
-      ratio that kept it.
     - In `HammingValueDistanceBenchmarks`, `HammingMutationSearchBenchmarks` and
       `StateSpaceWalkBenchmarks`, read the rows of the runs taken after P2.9 — the post-fix runs
       P2.9's Change has the measurement pass take — and treat
@@ -9829,6 +9828,22 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   records (whose rows P2.9 calls superseded), P2.7-W2c's whole item before and after, and `git diff`
   showing only this ledger. Docs-only, so no build, test or lint scope applies beyond the lander's
   gate. (w4)
+
+- 2026-12-04 — P2.7-W2c's Change loses the stray fragment "ratio that kept it." that the preceding
+  record left after the sentence ending "...decide nothing." That pass added the supersession
+  sentence and a new bullet, and the fragment is the tail of the sentence it replaced: it states no
+  requirement, repeats the clause the same bullet already ends with ("listing it with the ratio
+  that kept it"), and the Change is what P2.7-W2c's future pass will follow literally. Removing it
+  changes no requirement: the first bullet still names M2a-8's and M2a-9's as the rows to read and
+  says the pre-fix rows decide nothing, and the second bullet still requires the post-fix runs and
+  the supersession. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` by w5, `p2.8c` by a pass, `p2.9` by w3, `P3.3-W1a` by opus) or waits (P2.7-W2a
+  to W2d on the measurement's unrecorded parts and, for W2c, on P2.9; P2.8b on the owner queue;
+  P3.3-W1b on P3.3-W1a; and phase 3's audit and phase 4 on the phase-2 audit). It claims
+  `records-p2.7-w2c-stray-fragment`. Checked: `git show cae81465 -- IMPROVEMENT-WORKLIST.md` (the
+  deleted line is the stray fragment, not either added sentence), P2.7-W2c's Why, Change, done-when
+  and must-nots read in full after the deletion, and `git diff` showing only this ledger. Docs-only,
+  so no build, test or lint scope applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
