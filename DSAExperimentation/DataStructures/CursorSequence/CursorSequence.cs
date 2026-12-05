@@ -13,7 +13,7 @@ namespace DSAExperimentation.DataStructures.CursorSequence;
 // InsertBeforeCursor and leaves only through RemoveBeforeCursor or ClearAfterCursor, each naming what
 // goes by its position. The cursor's bounds clamp a move, the way an empty stack refuses a pop.
 /// <summary>A sequence with a cursor between its elements, edited at the cursor and read to its left.</summary>
-public sealed class CursorSequence<Element>
+public sealed class CursorSequence<Element> : ICursorSequence<Element>
 {
     private readonly DynamicArray<Element> _before = new();
     private readonly DynamicArray<Element> _afterReversed = new();

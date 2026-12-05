@@ -7361,6 +7361,30 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,291 of 5,291 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.39 The cursor-access capability — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's sequences discussion names cursor access beside read/write and the endpoint
+    capabilities. `CursorSequence` was a concrete two-stack form only, and the repository's own
+    §13 row records that LC 1472's browser history declined it after measuring its O(k) jumps - the
+    complementary index-backed strategy had nowhere to live.
+  - Change:
+    - `ICursorSequence<Element>` states the cursor relation: counts on either side, insert and remove
+      at the cursor, bounded moves, clearing after it, and reading to its left.
+    - `CursorSequence` implements it unchanged; `ArrayCursorSequence` is the index-backed strategy
+      whose moves are O(1) and edits O(n) - the mirror image, and the configuration LC 1472 wanted.
+  - Territory: `DataStructures/CursorSequence/`;
+    `DSAExperimentation.Tests/DataStructures/CursorSequence/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's CursorSequence row; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with both strategies on
+    one edit script, and `DSAExperimentation.Learning.Tests` passes against the regenerated index;
+    `CursorSequence`'s behaviour is unchanged; no LeetCode, benchmark or solution file change.
+  - Must not: change `CursorSequence`'s results, state a cost the strategy does not pay, or accept a
+    negative step.
+  - Proof: the identical edit script leaves both strategies with the same observable sequence at
+    every step; moves clamp at both ends identically; negative steps throw on both;
+    `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,294 of 5,294 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
