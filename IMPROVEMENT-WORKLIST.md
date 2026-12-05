@@ -11700,6 +11700,41 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   ancestry, and the 20-test runs before, during (2 of 20 failing) and after each mutation, with
   `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w1)
+- 2026-12-04 — P3.2's record holds when re-read against its done-when at HEAD, and both proofs a
+  records pass can rerun do. The item's landing commit `dbe8bc6af` changed no file under
+  `DataStructures/`, so `InOrderTraversal`, `InOrderReduceOrder`, `BinarySearchTree`,
+  `BinaryTreeChildren` and `BinaryTreeTopology` are unchanged as the done-when requires; `Reduce` is
+  `partial` at `Reduce.cs:28`, and the rest of the commit is the order contract, the in-order slots
+  order, the entry points, the suite and the matrix. At HEAD `InOrderSlotReduceOrderTests` configures
+  `BinaryTreeOrderContractTests` over the dedicated `BinaryTreeSlots`/`BinaryTreeSlotsSource` and
+  over the form's `BinaryTreeFormSlots`/`FormSlotsSource`, ten law facts each (permutation,
+  placement and search order for the three orders, and the mirror's size, height, diameter,
+  reversal and involution), and its two negative fixtures assert a violation — the right-before-left
+  source fails the search-order law and the right-dropping source the permutation law.
+  `BinaryTreeTierMatrixTests` holds the graph witness's graph cell, the DAG witness's graph and DAG
+  cells, the tree witness's graph, DAG and tree cells and the form on the binary tier to the
+  dedicated tree's answers, and `DedicatedTree_EveryTier_AnswersTheSearchTreesKnownValues` pins the
+  dedicated reference on all four tiers. ARCHITECTURE §13.3's `Reducing/` row names
+  `IBinaryOrderStrategy`, `InOrderSlotReduceOrder` and `Reduce`'s binary tier, and §13.7's matrix
+  (`:1518-1530`) gives every cell its machinery. The three readings are the owner's-session
+  decisions at `:6788`, `:6793` and `:6796`. Proofs rerun: swapping `LeftSlot` and `RightSlot` in
+  `InOrderSlotReduceOrder` failed 6 of `InOrderSlotReduceOrderTests`' 23, among them
+  `InOrder_IsTheLeftSubtreeThenTheNodeThenTheRight` and
+  `InOrder_SearchTree_ReadsNonDecreasingValues`, and the file restored to its 4,876-byte blob
+  (`git status` clean) returned the three P3.2 classes' 56 tests to green; a temporary call to
+  `DagFold.Fold` with the graph-only `BinaryTreeFormSuccessors<int>` failed the test project's
+  compile with CS0315 on the successor's missing `IDagSuccessors`, and deleting the probe returned
+  the build to zero errors. `git log dbe8bc6af..HEAD` over the P3.2 sources and tests names no
+  commit, and nothing in the record or the item text needed correction. This is the pass's unit
+  because every implementable item is claimed (`measure-phase-3` by w3 and
+  `records-p3.1-w2-audit` by w1) or waits (P2.7-W2a to W2d on the phase-2 measurement's remaining
+  sub-passes, P2.8b on the owner queue, P3.3-W2 and phase 3's audit on P3.4, and phase 4 on phase
+  3's audit). It claims `records-p3.2-audit`. Checked: the order contract, the in-order slots order,
+  the entry points, the suite, its fixtures, the matrix tests, `Reduce.cs`, ARCHITECTURE §13.3 and
+  §13.7, the three decisions, `dbe8bc6af`'s stat, `git log dbe8bc6af..HEAD` over the files, the
+  three-class 56-test run, the mutation's six failures and its byte-identical restore, and the
+  CS0315 probe. Docs-only, so the ledger is the only changed file and no build, test or lint scope
+  applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
