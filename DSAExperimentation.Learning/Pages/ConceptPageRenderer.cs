@@ -64,8 +64,11 @@ internal static class ConceptPageRenderer
             {
                 foreach (var concept in evidence.OrderBy(entry => entry.Statement, StringComparer.Ordinal))
                 {
-                    text.Append("- ").Append(evidence.Key).Append(": ").Append(concept.Statement)
-                        .Append(" — ").Append(concept.Source).Append(LearningConstants.LineFeed);
+                    text.Append("- ").Append(evidence.Key).Append(": [").Append(concept.FromTitle).Append("](")
+                        .Append(ConceptPages.ConceptLinkTo(concept.FromType)).Append(") ")
+                        .Append(RelationshipKindText.Of(concept.Kind)).Append(" [").Append(concept.ToTitle)
+                        .Append("](").Append(ConceptPages.ConceptLinkTo(concept.ToType)).Append(") — ")
+                        .Append(concept.Source).Append(LearningConstants.LineFeed);
                 }
             }
 
@@ -228,8 +231,8 @@ internal static class ConceptPageRenderer
 
         foreach (var application in proposed)
         {
-            text.Append("- **").Append(application.Title).Append("** (`").Append(application.Slug).Append("`) — not implemented; ")
-                .Append("would apply ").Append(conceptTitle);
+            text.Append("- **[").Append(application.Title).Append("](").Append(application.Url).Append(")** (`")
+                .Append(application.Slug).Append("`) — not implemented; would apply ").Append(conceptTitle);
 
             if (application.Variation is { } variation)
             {

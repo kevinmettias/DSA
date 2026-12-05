@@ -22,6 +22,9 @@ internal static class ConceptPages
     internal static string ReadmePath =>
         Path.Combine(LearningConstants.LearningFolder, LearningConstants.GeneratedFolder, ReadmeFileName);
 
+    // The relative link between two concept pages, which share the Concepts folder.
+    internal static string ConceptLinkTo(Type conceptType) => $"{conceptType.Name}.md";
+
     // The relative link from another generated page (a study path, say) to a concept's page.
     internal static string LinkFromGenerated(Type conceptType) => $"../{ConceptsFolder}/{conceptType.Name}.md";
 

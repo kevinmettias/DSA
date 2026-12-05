@@ -125,7 +125,7 @@ lets the same body serve any topology and vertex kind.
 
 ### refines
 
-- Declared: Connected components refines Equivalence partition — DSAExperimentation/Algorithms/Connectivity/ConnectedComponents.cs
+- Declared: [Connected components](ReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Connectivity/ConnectedComponents.cs
 
 ## Specialization records
 

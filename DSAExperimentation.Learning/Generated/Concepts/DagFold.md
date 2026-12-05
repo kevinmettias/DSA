@@ -127,8 +127,8 @@ which guarantee it assumes and why the input supplies it.
 
 ### refines
 
-- Declared: DAG fold refines Graph fold — DSAExperimentation/DataStructures/Graph/Dags/IDagTopology.cs
-- Declared: Tree fold refines DAG fold — DSAExperimentation/DataStructures/Graph/Dags/Trees/ITreeTopology.cs
+- Declared: [DAG fold](DagFold.md) refines [Graph fold](GraphFold.md) — DSAExperimentation/DataStructures/Graph/Dags/IDagTopology.cs
+- Declared: [Tree fold](TreeFold.md) refines [DAG fold](DagFold.md) — DSAExperimentation/DataStructures/Graph/Dags/Trees/ITreeTopology.cs
 
 ## Specialization records
 

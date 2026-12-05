@@ -127,7 +127,7 @@ the steps bundle.
 
 ### alternative to
 
-- Declared: Memoized recurrence alternative to Bounded optimization — DSAExperimentation/Algorithms/BranchAndBound/BranchAndBound.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Bounded optimization](BoundedOptimization.md) — DSAExperimentation/Algorithms/BranchAndBound/BranchAndBound.cs
 
 ## Specialization records
 

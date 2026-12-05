@@ -133,7 +133,7 @@ the type-parameter machinery that compiles a problem's rows into its own search.
 
 ### refines
 
-- Declared: Exact cover search refines Backtracking search — DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs
+- Declared: [Exact cover search](ExactCoverSearch.md) refines [Backtracking search](BacktrackingSearch.md) — DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs
 
 ## Specialization records
 

@@ -132,8 +132,8 @@ array access a compiler can specialize; a minimal solution keeps the same forest
 
 ### refines
 
-- Declared: Connected components refines Equivalence partition — DSAExperimentation/Algorithms/Connectivity/ConnectedComponents.cs
-- Declared: Strongly connected components refines Equivalence partition — DSAExperimentation/Algorithms/Connectivity/StronglyConnectedComponents.cs
+- Declared: [Connected components](ReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Connectivity/ConnectedComponents.cs
+- Declared: [Strongly connected components](MutualReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Connectivity/StronglyConnectedComponents.cs
 
 ## Specialization records
 
@@ -154,5 +154,5 @@ array access a compiler can specialize; a minimal solution keeps the same forest
 
 ## Proposed applications
 
-- **Number of Islands** (`number-of-islands`) — not implemented; would apply Equivalence partition
+- **[Number of Islands](https://leetcode.com/problems/number-of-islands/)** (`number-of-islands`) — not implemented; would apply Equivalence partition
 

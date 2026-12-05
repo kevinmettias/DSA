@@ -60,7 +60,10 @@ internal static class ConceptPageBuilder
                 && relationship.To.Kind == RelationshipEndKind.Concept
                 && (relationship.From.Type == conceptType || relationship.To.Type == conceptType))
             .Select(relationship => new RelatedConcept(
-                $"{TitleOf(relationship.From.Type)} {RelationshipKindText.Of(relationship.Kind)} {TitleOf(relationship.To.Type)}",
+                relationship.From.Type,
+                TitleOf(relationship.From.Type),
+                relationship.To.Type,
+                TitleOf(relationship.To.Type),
                 relationship.Kind,
                 relationship.Evidence,
                 relationship.Source))
@@ -160,6 +163,7 @@ internal static class ConceptPageBuilder
             .Select(relationship => new ProposedApplication(
                 LeetCodeCatalog.Question(ConceptApplications.SlugOf(relationship.From.Type)).Title,
                 ConceptApplications.SlugOf(relationship.From.Type),
+                LeetCodeCatalog.Question(ConceptApplications.SlugOf(relationship.From.Type)).Url.AbsoluteUri,
                 relationship.Variation?.Title))
             .Distinct()
             .OrderBy(application => application.Title, StringComparer.Ordinal)];

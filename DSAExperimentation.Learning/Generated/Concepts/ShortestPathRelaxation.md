@@ -145,11 +145,11 @@ that specializes the loop to the topology and inlines the weight operations.
 
 ### refines
 
-- Declared: Shortest-path relaxation refines Frontier exploration — DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs
+- Declared: [Shortest-path relaxation](ShortestPathRelaxation.md) refines [Frontier exploration](FrontierExploration.md) — DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs
 
 ### alternative to
 
-- Declared: Memoized recurrence alternative to Shortest-path relaxation — DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Shortest-path relaxation](ShortestPathRelaxation.md) — DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs
 
 ## Specialization records
 

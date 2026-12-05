@@ -134,7 +134,7 @@ class constraint that turns the aliasing law into a compile-time one.
 
 ### refines
 
-- Declared: Exact cover search refines Backtracking search — DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs
+- Declared: [Exact cover search](ExactCoverSearch.md) refines [Backtracking search](BacktrackingSearch.md) — DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs
 
 ## Specialization records
 

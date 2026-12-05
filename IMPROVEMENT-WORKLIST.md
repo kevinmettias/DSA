@@ -8939,6 +8939,33 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     the exact new line; the suite passes 224 of 224; the changed-file gate is clean on both files;
     `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.95 The concept graph's own links, and the proposed problems' — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the navigation passes linked page kinds - problem titles, applied concepts, README entries,
+    study paths - but two dead ends remained inside the concept pages themselves: "Related concepts"
+    named the neighbouring concepts as plain text, and a proposed application named its problem
+    without a way to reach the statement. The review's graph is meant to be walked, not read as a
+    list of names.
+  - Change:
+    - `RelatedConcept` carries both ends by type as well as title, and the rendered statement links
+      each concept to its page (`[Tree fold](TreeFold.md)`) through a new
+      `ConceptPages.ConceptLinkTo`, its order still the plain `Statement`. `ProposedApplication`
+      carries the question's LeetCode URL (resolved by the builder from the catalog), so a proposed
+      problem renders as a link while remaining marked "not implemented". The renderer fixture
+      builds related concepts through one factory with the probe concepts.
+  - Territory: `DSAExperimentation.Learning/Pages/` (`RelatedConcept`, `ProposedApplication`,
+    `ConceptPageBuilder`, `ConceptPageRenderer`, `ConceptPages`);
+    `DSAExperimentation.Learning.Tests/ConceptPageRendererTests.cs`; the regenerated concept pages
+    whose related or proposed sections changed; this item.
+  - Done when: the learning suite passes with the linked statements and the suite's link-integrity
+    check resolves every new same-folder link, and the regenerated pages are fresh.
+  - Must not: change a relationship's ends, a concept's prose, or a blind view (nothing here touches
+    the blind lists).
+  - Proof: the fold pages read "Declared: [Binary-tree fold](BinaryTreeFold.md) refines [Tree
+    fold](TreeFold.md) — source"; the equivalence-partition page's proposal links LeetCode; the
+    link-integrity test covers the concept-link kind; the suite passes 224 of 224; the changed-file
+    gate is clean on the six touched files; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

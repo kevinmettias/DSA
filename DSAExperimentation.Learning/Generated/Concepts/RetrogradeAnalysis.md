@@ -123,7 +123,7 @@ interviewer is asking for.
 
 ### refines
 
-- Declared: Retrograde analysis refines Adversarial search — DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs
+- Declared: [Retrograde analysis](RetrogradeAnalysis.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs
 
 ## Specialization records
 

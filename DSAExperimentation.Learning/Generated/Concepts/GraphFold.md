@@ -151,7 +151,7 @@ form adds only the generic algebra and the shared recursion that keeps it alloca
 
 ### refines
 
-- Declared: DAG fold refines Graph fold — DSAExperimentation/DataStructures/Graph/Dags/IDagTopology.cs
+- Declared: [DAG fold](DagFold.md) refines [Graph fold](GraphFold.md) — DSAExperimentation/DataStructures/Graph/Dags/IDagTopology.cs
 
 ## Specialization records
 

@@ -133,7 +133,7 @@ type-parameter machinery that lets the same body serve any topology and vertex k
 
 ### refines
 
-- Declared: Strongly connected components refines Equivalence partition — DSAExperimentation/Algorithms/Connectivity/StronglyConnectedComponents.cs
+- Declared: [Strongly connected components](MutualReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Connectivity/StronglyConnectedComponents.cs
 
 ## Specialization records
 

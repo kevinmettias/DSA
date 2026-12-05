@@ -40,7 +40,7 @@ public sealed partial class ConceptPageRendererTests
     [Fact]
     public void AProposedRelationship_IsNamedProposed()
     {
-        var line = LineContaining("Probe concept refines the proposed concept");
+        var line = LineContaining("[the proposed concept](SpecializedProbeConcept.md)");
 
         Assert.Contains(nameof(EvidenceClass.Proposed), line, StringComparison.Ordinal);
     }
@@ -95,7 +95,7 @@ public sealed partial class ConceptPageRendererTests
     [Fact]
     public void AProposedApplication_IsRenderedApartAndSaysItIsNotImplemented() =>
         AssertRendered(
-            "**Proposed problem** (`proposed-problem`) — not implemented; would apply Page fixture concept / First variation");
+            "**[Proposed problem](https://example.test/problems/proposed-problem/)** (`proposed-problem`) — not implemented; would apply Page fixture concept / First variation");
 
     [Fact]
     public void ACuratedImplementation_NamesItsRelationshipSource() =>
@@ -107,6 +107,10 @@ public sealed partial class ConceptPageRendererTests
     private static string LineContaining(string fragment) =>
         Rendered.Value.Split('\n').Single(line => line.Contains(fragment, StringComparison.Ordinal));
 
+    private static RelatedConcept Related(EvidenceClass evidence, string source, string toTitle) =>
+        new(typeof(ProbeConcept), "Probe concept", typeof(SpecializedProbeConcept), $"the {toTitle} concept",
+            RelationshipKind.Refines, evidence, source);
+
     private static ConceptPage FixturePage() =>
         new()
         {
@@ -114,11 +118,11 @@ public sealed partial class ConceptPageRendererTests
             AuthoredSections = ConceptSections.BodiesOf(File.ReadAllText(FixtureDocumentPath())),
             Related =
             [
-                new("Probe concept refines the declared concept", RelationshipKind.Refines, EvidenceClass.Declared, "declared source"),
-                new("Probe concept refines the derived concept", RelationshipKind.Refines, EvidenceClass.Derived, "derived source"),
-                new("Probe concept refines the verified concept", RelationshipKind.Refines, EvidenceClass.Verified, "verified source"),
-                new("Probe concept refines the measured concept", RelationshipKind.Refines, EvidenceClass.Measured, "measured source"),
-                new("Probe concept refines the proposed concept", RelationshipKind.Refines, EvidenceClass.Proposed, "proposed source"),
+                Related(EvidenceClass.Declared, "declared source", "defined"),
+                Related(EvidenceClass.Derived, "derived source", "derived"),
+                Related(EvidenceClass.Verified, "verified source", "verified"),
+                Related(EvidenceClass.Measured, "measured source", "measured"),
+                Related(EvidenceClass.Proposed, "proposed source", "proposed"),
             ],
             Specializations =
             [
@@ -137,7 +141,7 @@ public sealed partial class ConceptPageRendererTests
                 ("Arm.Measured", "Base.Measured", new DateOnly(2026, 1, 2)),
                 ("Arm.Unmeasured", "Base.Unmeasured", null),
             ],
-            Proposed = [new ProposedApplication("Proposed problem", "proposed-problem", "First variation")],
+            Proposed = [new ProposedApplication("Proposed problem", "proposed-problem", "https://example.test/problems/proposed-problem/", "First variation")],
             Applications =
             [
                 new(

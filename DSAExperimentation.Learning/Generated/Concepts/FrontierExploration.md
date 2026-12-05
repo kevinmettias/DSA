@@ -146,7 +146,7 @@ machinery that specializes the loop to the topology.
 
 ### refines
 
-- Declared: Shortest-path relaxation refines Frontier exploration — DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs
+- Declared: [Shortest-path relaxation](ShortestPathRelaxation.md) refines [Frontier exploration](FrontierExploration.md) — DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs
 
 ## Specialization records
 

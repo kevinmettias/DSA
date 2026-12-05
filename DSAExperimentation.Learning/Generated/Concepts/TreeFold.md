@@ -142,8 +142,8 @@ drops the generic algebra for a function returning the report directly.
 
 ### refines
 
-- Declared: Binary-tree fold refines Tree fold — DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs
-- Declared: Tree fold refines DAG fold — DSAExperimentation/DataStructures/Graph/Dags/Trees/ITreeTopology.cs
+- Declared: [Binary-tree fold](BinaryTreeFold.md) refines [Tree fold](TreeFold.md) — DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs
+- Declared: [Tree fold](TreeFold.md) refines [DAG fold](DagFold.md) — DSAExperimentation/DataStructures/Graph/Dags/Trees/ITreeTopology.cs
 
 ## Specialization records
 

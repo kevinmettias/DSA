@@ -140,7 +140,7 @@ drops them and keeps the shape.
 
 ### refines
 
-- Declared: Prefix difference refines Range aggregation — DSAExperimentation/DataStructures/PrefixSums/PrefixSums.cs
+- Declared: [Prefix difference](PrefixDifference.md) refines [Range aggregation](RangeAggregation.md) — DSAExperimentation/DataStructures/PrefixSums/PrefixSums.cs
 
 ## Specialization records
 

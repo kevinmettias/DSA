@@ -131,7 +131,7 @@ library adds only the injected store and key types that compile each configurati
 
 ### refines
 
-- Declared: Suffix text index refines Prefix key index — DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/SuffixTree.cs
+- Declared: [Suffix text index](SuffixTextIndex.md) refines [Prefix key index](PrefixKeyIndex.md) — DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/SuffixTree.cs
 
 ## Specialization records
 
