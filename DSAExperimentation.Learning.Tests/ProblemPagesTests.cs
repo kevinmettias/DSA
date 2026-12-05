@@ -1,0 +1,84 @@
+using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Learning.Pages;
+
+namespace DSAExperimentation.Learning.Tests;
+
+// The generated problem pages (ARCHITECTURE 21.4): the index read from the problem's end - each
+// problem's strategies and the concepts each applies - regenerated from the code so a page that no
+// longer matches fails, and one page's content checked against the curated facts it must name.
+public sealed partial class ProblemPagesTests
+{
+    private static readonly Lazy<IReadOnlyList<GeneratedPage>> Pages = new(ProblemPages.Render);
+
+    private static Type SearchInsertProblem =>
+        SliceProblems.All.Single(problem => problem.Name.Contains("SearchInsertPosition", StringComparison.Ordinal));
+
+    [Fact]
+    public void GeneratedPages_MatchTheCode()
+    {
+        var stale = Pages.Value
+            .Where(page => Normalized(Committed(page.RelativePath)) != Normalized(page.Content))
+            .Select(page => page.RelativePath)
+            .ToList();
+
+        Assert.True(
+            stale.Count == 0,
+            $"These generated pages are stale: {string.Join(", ", stale)}. Refresh them with `{ProblemPages.RefreshCommand}`.");
+    }
+
+    [Fact]
+    public void Render_WritesAPageForEverySliceProblemAndTheReadme()
+    {
+        Assert.Equal(SliceProblems.All.Count + 1, Pages.Value.Count);
+        Assert.Contains(Pages.Value, page => page.RelativePath == ProblemPages.ReadmePath);
+    }
+
+    [Fact]
+    public void RelativePathOf_NamesThePageUnderGeneratedProblems() =>
+        Assert.Equal(
+            Path.Combine("DSAExperimentation.Learning", "Generated", "Problems", "search-insert-position.md"),
+            ProblemPages.RelativePathOf(SearchInsertProblem));
+
+    [Fact]
+    public void AProblemPage_NamesItsStrategiesAndTheConceptsTheyApply()
+    {
+        var page = Pages.Value.Single(page => page.RelativePath == ProblemPages.RelativePathOf(SearchInsertProblem));
+
+        Assert.Contains("### SearchInsertByBinarySearchLowerBound", page.Content, StringComparison.Ordinal);
+        Assert.Contains("### SearchInsertByLinearScan", page.Content, StringComparison.Ordinal);
+        Assert.Contains("applies Monotone boundary search / Explicit sorted sequence", page.Content, StringComparison.Ordinal);
+        Assert.Contains("roles: Reference", page.Content, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Write_PlacesEachPageUnderItsRelativePath()
+    {
+        var root = Directory.CreateTempSubdirectory("dsa-problem-pages-").FullName;
+
+        try
+        {
+            ProblemPages.Write(root, [new GeneratedPage(Path.Combine("Generated", "example.md"), "body")]);
+
+            Assert.Equal("body", File.ReadAllText(Path.Combine(root, "Generated", "example.md")));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void ReadmePath_NamesTheGeneratedReadme() =>
+        Assert.Equal(
+            Path.Combine("DSAExperimentation.Learning", "Generated", "Problems", "README.md"),
+            ProblemPages.ReadmePath);
+
+    private static string Committed(string relativePath)
+    {
+        var path = Path.Combine(TestRepository.Root(), relativePath);
+
+        return File.Exists(path) ? File.ReadAllText(path) : string.Empty;
+    }
+
+    private static string Normalized(string text) => text.Replace("\r\n", "\n", StringComparison.Ordinal);
+}

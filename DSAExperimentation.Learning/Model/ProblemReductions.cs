@@ -1,0 +1,39 @@
+namespace DSAExperimentation.Learning.Model;
+
+// One strategy of a problem and the concepts it applies, read from the curated reductions from the
+// strategy's end (ARCHITECTURE 21.4): the problem index's direction, where a problem's page lists the
+// structures under it instead of a concept's page listing the problems that use it. The strategy's
+// roles, verdicts, required concepts and domain are the same model the concept pages carry.
+internal sealed record ProblemReduction(
+    string Method,
+    StrategyApplication Strategy,
+    IReadOnlyList<(string Concept, string Variation)> Concepts);
+
+// The problem-centric half of the bidirectional index (ARCHITECTURE 21.4): for one solution type,
+// every strategy it declares and every curated reduction that strategy names, discovered from the
+// relationships rather than listed by hand.
+internal static class ProblemReductions
+{
+    internal static IReadOnlyList<ProblemReduction> Of(Type solutionType) =>
+        [.. StrategySet.NamesIn(solutionType)
+            .OrderBy(method => method, StringComparer.Ordinal)
+            .Select(method => new ProblemReduction(
+                method,
+                ConceptApplications.StrategyOf(solutionType, method),
+                ReductionsOf(solutionType, method)))];
+
+    private static IReadOnlyList<(string Concept, string Variation)> ReductionsOf(Type solutionType, string method) =>
+        [.. CuratedRelationships.All
+            .Where(relationship => relationship.Kind == RelationshipKind.ReducesTo
+                && relationship.From.Kind == RelationshipEndKind.Strategy
+                && relationship.From.Type == solutionType
+                && relationship.From.Member == method
+                && relationship.To.Kind == RelationshipEndKind.Concept
+                && relationship.Variation is not null)
+            .Select(relationship => (
+                ConceptSet.InstanceOf(relationship.To.Type).Title,
+                relationship.Variation!.Title))
+            .Distinct()
+            .OrderBy(reduction => reduction.Item1, StringComparer.Ordinal)
+            .ThenBy(reduction => reduction.Item2, StringComparer.Ordinal)];
+}

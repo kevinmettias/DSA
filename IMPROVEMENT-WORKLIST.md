@@ -8226,6 +8226,36 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,388 of 5,388 and `DSAExperimentation.Learning.Tests` passed
     210 of 210.
 
+- **P2.69 The problem index, the bidirectional index's other side — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the directive keeps the concept index's library-focused work eligible (ARCHITECTURE §21.4,
+    §21.7), and the index promised two directions - "show every problem a structure or technique
+    serves" and "show the structures under this problem". The concept pages give the first; the
+    second existed only as flat key lines in the study views, not as a page a reader can meet a
+    problem on.
+  - Change:
+    - `ProblemReductions.Of` reads one solution type's strategies and the curated reductions each
+      names, from the strategy's end, and reuses the concept pages' own strategy model (roles,
+      verdicts, required concepts, declared domain) through a newly exposed
+      `ConceptApplications.StrategyOf` and `SlugOf`. `ProblemPages` renders one page per slice problem
+      - its constraints, each strategy with the concept and variation it applies, and the required
+      concepts - plus a README, and the `problems` command writes them under
+      `Generated/Problems/<slug>.md`. Generation returns data; the freshness test compares the
+      committed files.
+  - Territory: `DSAExperimentation.Learning/Model/` (the new `ProblemReductions` and the two exposed
+    helpers), `Pages/` (the new `ProblemPages`), `Program.cs`; `DSAExperimentation.Learning.Tests/`
+    (the new page tests); the generated `Learning/Generated/Problems/`; this item.
+  - Done when: the learning tests pass with the freshness, count, path and content checks, and the
+    solution builds clean; the library, its tests and the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, list a strategy or a reduction by hand (the
+    page reads the same curated relationships the concept pages do), or duplicate the strategy model
+    its own way.
+  - Proof: thirteen pages are generated for the twelve slice problems and the README; the
+    Search Insert Position page names both its strategies, the concept and variation each applies,
+    and the Reference role; the freshness test compares every committed page with its rendering;
+    `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,388 of 5,388
+    and `DSAExperimentation.Learning.Tests` passed 216 of 216.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

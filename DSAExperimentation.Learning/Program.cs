@@ -13,6 +13,7 @@ using DSAExperimentation.Learning.Pages;
 const int NoCommandExitCode = 2;
 const string IndexCommand = "index";
 const string PagesCommand = "pages";
+const string ProblemsCommand = "problems";
 const string StudyCommand = "study";
 
 if (args is [IndexCommand])
@@ -48,6 +49,22 @@ if (args is [PagesCommand])
     ConceptPages.Write(Repository.Root(), pages);
 
     Console.WriteLine($"Wrote {pages.Count} concept pages to {LearningConstants.GeneratedFolder}.");
+
+    foreach (var page in pages)
+    {
+        Console.WriteLine($"  {page.RelativePath}");
+    }
+
+    return 0;
+}
+
+if (args is [ProblemsCommand])
+{
+    var pages = ProblemPages.Render();
+
+    ProblemPages.Write(Repository.Root(), pages);
+
+    Console.WriteLine($"Wrote {pages.Count} problem pages to {LearningConstants.GeneratedFolder}.");
 
     foreach (var page in pages)
     {

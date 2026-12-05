@@ -121,5 +121,17 @@ internal static class ConceptApplications
     private static string? DomainIdentityOf(Type solution, string method) =>
         StrategySet.DomainOf(solution, method) is { } domain ? TypeIdentity.Of(domain) : null;
 
-    private static string SlugOf(Type solution) => CatalogColumns.QuestionOf(solution).TitleSlug;
+    // A problem's LeetCode slug, the identity every generated view names it by.
+    internal static string SlugOf(Type solution) => CatalogColumns.QuestionOf(solution).TitleSlug;
+
+    // One strategy of a problem as the pages see it, exposed so the problem index - which reads the
+    // curated reductions from the other side - states the same roles, verdicts, required concepts and
+    // declared domain instead of deriving them a second time.
+    internal static StrategyApplication StrategyOf(Type solution, string method) =>
+        new(
+            method,
+            StrategySet.RolesOf(solution, method),
+            VerdictCountsOf(solution, method),
+            RequiredConceptsOf(solution, method),
+            DomainIdentityOf(solution, method));
 }
