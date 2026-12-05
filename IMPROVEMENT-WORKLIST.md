@@ -7381,6 +7381,27 @@ the deferred list rather than another run.
     release answers false; backward time throws; a lease length below 1 throws;
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,240 of 5,240 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its landing counts marked
+    as the landing's. `4e0699b5a` is an ancestor of HEAD and touched only `LeaseSet.cs`, its test,
+    `TtlCache.cs`, `ARCHITECTURE.md` and this ledger; `git diff 4e0699b5a HEAD` over the two lease
+    directories is empty, so the stabilization round's later passes left the set and its laws as
+    the landing wrote them. `LeaseSet<TKey>` still composes `TtlCache<TKey,bool>` (`LeaseSet.cs:21`):
+    `TryAcquire` is a `TryGetValue` presence check followed by `Set` (`:28-37`), `TryRenew` checks
+    liveness before restarting the life (`:44-53`), `Release` is `TtlCache.Remove` (`:58`) and
+    `IsHeld`/`CountHeld` read the cache (`:64-70`); no member reads a clock, the caller's `now`
+    reaching every read and write. `TtlCache` has since P2.78 composed the shared `TimedEntries`
+    store and P2.85's `Purge`, but `Remove` survives with the same "forget a key before its life
+    ends" contract (`TtlCache.cs:61-64`), which is all the Change's "gained `Remove`" claims; §13's
+    `Leases/` row still states the set composed over the TTL cache (`ARCHITECTURE.md:1013`) and
+    §17.6b's mechanism paragraph still describes acquiring as a presence check followed by a cache
+    set (`:2739-2740`). The generated index carries no `LeaseSet` row because it records declared
+    implementations and solution-tier reach, neither of which the set has, so the landing's
+    untouched `relationships.tsv` is consistent and `DSAExperimentation.Learning.Tests` still
+    passes 224 of 224 against it. Proof rerun: the six `LeaseSetTests` pass 6 of 6 and the full
+    suite 5,432 of 5,432 with a 0-warning build, so the record's 5,240 of 5,240 and 205 of 205 are
+    the landing's counts. Guarding `TryAcquire`'s presence check with `&& now < 0` failed exactly
+    `TryAcquire_OneHolderAtATime` (1 failed, 5 passed), so one-holder-at-a-time is what the check
+    earns; the file was restored to its original bytes and `git status` and `git diff` are empty.
 
 - **P2.27 The sorted trie child capability — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -17992,6 +18013,29 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   ARCHITECTURE rows at `:1048` and `:2614`, the filtered 3-of-3, 9-of-9 game-theory and full
   5,432-of-5,432 runs, and `git diff` showing only this ledger. Docs-only, so the ledger is the only
   changed file and no build, test or lint scope applies beyond the lander's gate. (w5)
+- 2026-12-05 — P2.26's record holds when re-read against HEAD, with its landing counts marked as the
+  landing's. `4e0699b5a` is an ancestor of HEAD and five files, none a LeetCode, benchmark or
+  solution file; the diff since it over `Mechanisms/Leases/` and the lease tests is empty, and
+  `TtlCache`'s later composition over `TimedEntries` (P2.78) and explicit `Purge` (P2.85) keep
+  `Remove` and the presence-check contract the record names. The set reads no clock, `TryAcquire`
+  refuses a live lease, `TryRenew` restarts only a live one, `Release` is `Remove`, §13's row and
+  §17.6b's paragraph are as recorded, and the index's lack of a `LeaseSet` row is consistent with
+  what it records. The six focused tests pass and the full suite 5,432 of 5,432 with a
+  Learning run of 224 of 224 after the proof, so only the landing's 5,240 and 205 are annotated;
+  the presence-check mutation failed exactly `TryAcquire_OneHolderAtATime` and a byte-identical
+  restore left `git status` and `git diff` empty. This is the pass's unit because every
+  implementable item is claimed (`measure-phase-2` and `records-p1.5-w2-audit` by claim directories
+  with no owner file, `records-p2.21-audit` by w5, `records-p2.22-audit` by w2,
+  `records-p2.24-audit` by w1 and `records-p2.25-audit` by w3) or deferred by the owner's
+  2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's
+  items), and P2.26 is the next phase-2 library item no records claim had covered. It claims
+  `records-p2.26-audit`. Checked: `git merge-base --is-ancestor 4e0699b5a HEAD`, the landing's
+  `git show --stat` and `TtlCache.Remove` diff, the empty diff since it over both lease directories,
+  `LeaseSet.cs` and `TtlCache.cs` at HEAD, `LeaseSetTests`, ARCHITECTURE §13's row and §17.6b's
+  paragraph, the generated index's absence of the type, the Release builds (0 warnings), the
+  focused 6-of-6, full 5,432-of-5,432 and Learning 224-of-224 runs, the mutation and its
+  byte-identical restore, and `git diff` showing only this ledger. Docs-only, so the ledger is the
+  only changed file and no build, test or lint scope applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
