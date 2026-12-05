@@ -8915,6 +8915,30 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     222 to 224 and passes; the two files are clean under the changed-file gate; `DSA.slnx` builds
     with 0 warnings and 0 errors.
 
+- **P2.94 The study paths reach the generated problem pages — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: ARCHITECTURE §21.7's guided-derivation mode reads a problem with its labels given, and the
+    path pages listed problems only as external LeetCode links - so a reader guided to a problem
+    could not step into its constraints, strategies, roles and required concepts, although P2.69
+    generates exactly that page and P2.93 now guards its links. The navigation was complete
+    everywhere except from the paths that guide the reader.
+  - Change:
+    - Each problem line on a family path now reads `- [Title](leetcode url) · [study page](../Problems/
+    <slug>.md)`, the second link from the same `ProblemPages.LinkFromConcepts` the concept pages
+    use, so the two page kinds cannot spell the link differently. Blind lists are untouched: a
+    label-hiding list must not link a page that shows everything, and only the path page is guided.
+  - Territory: `DSAExperimentation.Learning/Pages/StudyPages.cs`;
+    `DSAExperimentation.Learning.Tests/StudyPathsTests.cs`; the two regenerated path pages that
+    carry problems (boundary maintenance and recursive decomposition); this item.
+  - Done when: the learning suite passes with the updated problem-line assertion and the link
+    integrity check, and only the two path pages regenerate differently; no other view changes.
+  - Must not: add the link to a blind page or its key, change the external LeetCode link, or list a
+    problem page for a problem that has none.
+  - Proof: the boundary path's lines now carry the study page link beside the LeetCode URL; the
+    link-integrity test resolves all twelve new links to generated pages; the study-path test pins
+    the exact new line; the suite passes 224 of 224; the changed-file gate is clean on both files;
+    `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

@@ -120,7 +120,8 @@ internal static class StudyPages
         foreach (var problem in problems)
         {
             var url = UrlOf(problem.TitleSlug);
-            text.Append("- [").Append(problem.Title).Append("](").Append(url).Append(')')
+            text.Append("- [").Append(problem.Title).Append("](").Append(url).Append(") · [study page](")
+                .Append(ProblemPages.LinkFromConcepts(problem.TitleSlug)).Append(')')
                 .Append(LearningConstants.LineFeed);
         }
 

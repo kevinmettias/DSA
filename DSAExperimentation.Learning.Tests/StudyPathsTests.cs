@@ -44,7 +44,7 @@ public sealed partial class StudyPathsTests
 
         Assert.True(heading >= 0, "The composed-feasibility variation has no heading.");
         Assert.Contains(
-            "- [Split Array Largest Sum](https://leetcode.com/problems/split-array-largest-sum/)",
+            "- [Split Array Largest Sum](https://leetcode.com/problems/split-array-largest-sum/) · [study page](../Problems/split-array-largest-sum.md)",
             lines[(heading + 1)..]);
     }
 

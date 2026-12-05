@@ -26,35 +26,35 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 ### Diameter measure
 
-- [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/)
+- [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/) · [study page](../Problems/diameter-of-binary-tree.md)
 
 ### Height measure
 
-- [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
+- [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) · [study page](../Problems/maximum-depth-of-binary-tree.md)
 
 ### Level-order first leaf
 
-- [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/)
+- [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/) · [study page](../Problems/minimum-depth-of-binary-tree.md)
 
 ## [Binary-tree fold](../Concepts/BinaryTreeFold.md)
 
 ### Balanced verdict
 
-- [Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree/)
+- [Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree/) · [study page](../Problems/balanced-binary-tree.md)
 
 ### Bent path extremum
 
-- [Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/)
+- [Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/) · [study page](../Problems/binary-tree-maximum-path-sum.md)
 
 ### Diameter measure
 
-- [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/)
+- [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/) · [study page](../Problems/diameter-of-binary-tree.md)
 
 ### Height measure
 
-- [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
+- [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) · [study page](../Problems/maximum-depth-of-binary-tree.md)
 
 ### Shortest leaf
 
-- [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/)
+- [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/) · [study page](../Problems/minimum-depth-of-binary-tree.md)
 

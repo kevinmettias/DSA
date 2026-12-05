@@ -20,22 +20,22 @@ the rule or the sweep it names.
 
 ### Composed feasibility
 
-- [Split Array Largest Sum](https://leetcode.com/problems/split-array-largest-sum/)
+- [Split Array Largest Sum](https://leetcode.com/problems/split-array-largest-sum/) · [study page](../Problems/split-array-largest-sum.md)
 
 ### Computed feasibility
 
-- [Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/)
-- [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/)
+- [Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) · [study page](../Problems/capacity-to-ship-packages-within-d-days.md)
+- [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) · [study page](../Problems/koko-eating-bananas.md)
 
 ### Explicit sorted sequence
 
-- [Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/)
-- [Search Insert Position](https://leetcode.com/problems/search-insert-position/)
+- [Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) · [study page](../Problems/find-first-and-last-position-of-element-in-sorted-array.md)
+- [Search Insert Position](https://leetcode.com/problems/search-insert-position/) · [study page](../Problems/search-insert-position.md)
 
 ### Implicit numeric range
 
-- [First Bad Version](https://leetcode.com/problems/first-bad-version/)
-- [Sqrt(x)](https://leetcode.com/problems/sqrtx/)
+- [First Bad Version](https://leetcode.com/problems/first-bad-version/) · [study page](../Problems/first-bad-version.md)
+- [Sqrt(x)](https://leetcode.com/problems/sqrtx/) · [study page](../Problems/sqrtx.md)
 
 ## [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md)
 
