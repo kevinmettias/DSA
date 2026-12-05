@@ -1349,8 +1349,9 @@ the graph, DAG and tree folds, and grow family by family afterwards. **All twelv
 of 2026-12-03, P1.7 last; the phase-1 audit remains the loop's separate pass and does not stand in
 for this line.**
 
-- **P1.1 The relationship model — DONE (2026-12-03).** Nothing in the repository says what relates to what, beyond the
-  benchmark categories `LibraryCategoryDiscoverer` reads from the IL.
+- **P1.1 The relationship model — DONE (2026-12-03).** Before this item, nothing in the repository
+  said what related to what, beyond the benchmark categories `LibraryCategoryDiscoverer` reads from
+  the IL.
   - Change: the new projects, added to `DSA.slnx`. The solutions and benchmarks projects grant the
     learning project `InternalsVisibleTo`. Its model:
     - `Concept`: the base of a concept type. A concept is a sealed class in
@@ -1379,26 +1380,33 @@ for this line.**
     - write explanations in C# strings or attributes (prose lives in the `.md`);
     - keep a hand-written list of strategies, which are discovered (§21.2).
   - Proof: deleting a probe concept's `.md` must fail the test.
-  - Outcome: `DSAExperimentation.Learning` (a console program whose only verb, until P1.2, is to
-    refuse an unknown command) and `DSAExperimentation.Learning.Tests`, both in `DSA.slnx`; the
-    solutions and benchmarks projects grant the learning project their internals. The model sits in
-    `Learning/Model/`: `Concept` (an abstract record carrying an abstract title and families),
-    `ConceptFamily` (the eleven), `Variation`, `ConceptSet` (a concept is a sealed `Concept`, a
-    variation a static `Variation` property declared on it), `ConceptDocuments` (the `<Name>.md`
-    beside the class), `Relationship` (a statement, its evidence class and its source),
-    `RelationshipStatement` (from, kind, to), `RelationshipEnd` (the five kinds, each factory
-    refusing a type outside its tier), `RelationshipKind` (the twelve), `EvidenceClass` (the five)
-    and `RelationshipEndKind`. Concepts are sealed records so the repository's records-for-data
-    check is met with identity still the type; the probe concept in `Learning.Tests/Concepts/` is
-    what the rules are proved over until P1.3 adds the slices. 39 tests pass. The proof held:
-    moving `ProbeConcept.md` aside failed `EveryConceptUnderTest_HasAuthoredMarkdownBesideIt` and
-    `WithoutDocument_AConceptWithItsMarkdown_IsNotReported`, and restoring it by the same move
-    returned both to green. Lint: every C# phase over both new folders reports no live finding;
-    `check-test-coverage` needs a tree holding source and tests, and over one it reports zero for
-    both projects (the two solution files its C# front end cannot read - `MultilevelListNotation.cs`
-    and `ParseLispExpressionPromise.cs` - were set aside for that measurement and restored
-    byte-identically). `suppressions.json` gains one `check-literals` glob for the tests, classified
-    by line. Gate PASS.
+  - Outcome: `DSAExperimentation.Learning` (a console program whose only verb until P1.2 was to
+    refuse an unknown command; it now writes the index, the pages and the study views, P1.2, P1.5 and
+    P1.6) and `DSAExperimentation.Learning.Tests`, both in `DSA.slnx`; the solutions and benchmarks
+    projects grant the learning project their internals. The model sits in `Learning/Model/`:
+    `Concept` (an abstract record carrying an abstract title and families), `ConceptFamily` (the
+    eleven), `Variation`, `ConceptSet` (a concept is a sealed `Concept`, a variation a static
+    `Variation` property declared on it, and since P1.4-W1 a specialization record a static
+    `SpecializationRecord` property), `ConceptDocuments` (the `<Name>.md` beside the class, and
+    since P1.4-W1 the specialization heading's one format and its pairing check), `Relationship` (a
+    statement, its evidence class and its source, and since P1.3 the `Variation` a strategy's
+    reduction to a concept takes), `RelationshipStatement` (from, kind, to), `RelationshipEnd` (the
+    five kinds, each factory refusing a type outside its tier), `RelationshipKind` (the twelve),
+    `EvidenceClass` (the five) and `RelationshipEndKind`. Concepts are sealed records so the
+    repository's records-for-data check is met with identity still the type; the probe concepts in
+    `Learning.Tests/Concepts/` are what the rules are proved over, and since P1.3 the learning
+    project's own concepts are checked beside them (seven at HEAD: five from P1.3 and P1.4-W2's
+    `AnswerSearch` and `LowerBoundSearch`). 39 tests passed at the landing; the project runs 205 of
+    205 at HEAD after the later items' additions. The proof held at the landing and was rerun at
+    HEAD: moving `ProbeConcept.md` aside failed
+    `EveryConceptUnderTest_HasAuthoredMarkdownBesideIt` and
+    `WithoutDocument_AConceptWithItsMarkdown_IsNotReported` (2 of 2), and restoring it byte for byte
+    (394 bytes, `git diff` empty) returned both to green. Lint at the landing: every C# phase over
+    both new folders reported no live finding; `check-test-coverage` needs a tree holding source and
+    tests, and over one it reported zero for both projects (the two solution files its C# front end
+    cannot read - `MultilevelListNotation.cs` and `ParseLispExpressionPromise.cs` - were set aside
+    for that measurement and restored byte-identically). `suppressions.json` added one
+    `check-literals` glob for the tests, classified by line. Gate PASS.
 
 - **P1.2 The derived index — DONE (2026-12-03).** The facts the code already states, gathered for the whole corpus.
   - Change: `dotnet run --project DSAExperimentation.Learning -- index` writes
@@ -12546,6 +12554,45 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `BlindListTests`, `ProgressSummaryTests`, the two mutation runs, the restored suite's 205 of 205,
   and `git diff` showing only this ledger. Docs-only, so the ledger is the only committed file and
   no build, test or lint scope applies beyond the lander's gate. (w4)
+
+- 2026-12-04 — P1.1's record is re-read against HEAD: its landing's claims hold, the model's later
+  extensions and the project's growth are named where the Outcome stopped, and the proof reruns.
+  What holds: `DSA.slnx` carries both projects; `DSAExperimentation.LeetCode.Solutions.csproj:8` and
+  `DSAExperimentation.Benchmarks.csproj:10` grant `DSAExperimentation.Learning` their internals;
+  `Model/` holds `Concept`, `ConceptFamily` (eleven members), `Variation`, `ConceptSet`,
+  `ConceptDocuments`, `Relationship`, `RelationshipStatement`, `RelationshipEnd` (five factories,
+  each refusing a type outside its tier), `RelationshipKind` (twelve), `EvidenceClass` (five) and
+  `RelationshipEndKind`; ARCHITECTURE §21.4 still names the eleven families, twelve kinds and five
+  classes; `Relationship` refuses a `Proposed` `Uses`/`Implements`, and a strategy's reduction to a
+  concept must name a variation. What later items superseded: `ConceptSet` also discovers static
+  `SpecializationRecord` properties and `ConceptDocuments` also holds the specialization heading and
+  its two-way pairing check (P1.4-W1, `0a340017b`), `Relationship` carries the `Variation` such a
+  reduction takes (P1.3, `94a18c530`), the probe is no longer the only concept source —
+  `Concepts/` holds seven production concepts (`AnswerSearch` and `LowerBoundSearch` from P1.4-W2,
+  `8eb19026d`; the other five from P1.3) — and `Program.cs` now writes the index, pages and study
+  views (P1.2, P1.5, P1.6). The counts: 39 tests at the landing, 205 of 205 at HEAD
+  (`dotnet test DSAExperimentation.Learning.Tests`, today). The proof was rerun at HEAD: removing
+  `ProbeConcept.md` failed `EveryConceptUnderTest_HasAuthoredMarkdownBesideIt` and
+  `WithoutDocument_AConceptWithItsMarkdown_IsNotReported` (2 of 2), and restoring the 394-byte file
+  by `mv` (the working copy is CRLF; `git status` clean, `git diff` empty) returned both to green
+  (2 of 2); the full project then ran 205 of 205. The stale "until P1.3" comments in
+  `ConceptSetTests`, `ConceptTests`, `ConceptDocumentsTests` and `ProbeConcept` are put in the past
+  tense, and `ProbeConcept`'s "SecondaryProbeConcept.md" is corrected to
+  "SpecializedProbeConcept.md". The `check-literals` glob's reason still pins the 43 findings across
+  6 files it measured on the landing's test tree; that count belongs to the landing and is not
+  re-measured here. No status, done-when, must-not, order, candidate, code, test, benchmark or
+  pending-list entry changes. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-3` by w3, `records-p1.4-parent-audit`, `records-p1.6` and `records-p1.7-audit` by
+  other workers) or waits (P2.7-W2a to W2d on the phase-2 measurement's remaining sub-passes, P2.8b
+  on the owner queue, P3.3-W2 on P3.4, P3.4 on the phase-2 measurement's lock, and phase 4 on the
+  phase-3 audit). It claims `records-p1.1`. Checked: the two projects in `DSA.slnx`, both
+  `InternalsVisibleTo` lines, every `Model/` type and its members, the enums' member counts against
+  §21.4, the refusal tests, the concept creation commits, `Program.cs`'s commands, the six comment
+  hunks, and the full Learning suite plus the mutation and its restore. The suite reburned 205 of
+  205 after the comment edits, and the 16 C# phases over
+  `DSAExperimentation.Learning.Tests` report no live finding on a changed line (the one live
+  finding, `SliceWalkTests.cs:103`'s function-cohesion, predates this pass and is untouched); the
+  lander's gate remains the full check. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

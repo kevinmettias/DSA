@@ -6,8 +6,8 @@ namespace DSAExperimentation.Learning.Tests.Concepts;
 
 // The concept the model's rules are proved over (P1.1, P1.4-W1): a title, two families, two
 // variations and a specialization record declared on it, with the authored Markdown beside this file
-// that the document check requires. It is a test fixture, not a concept the repository teaches; P1.3
-// adds the slices' concepts.
+// that the document check requires. It is a test fixture, not a concept the repository teaches;
+// P1.3's slice concepts and P1.4-W2's two concepts are the production ones.
 internal sealed record ProbeConcept : Concept
 {
     public override string Title => "Probe concept";
@@ -30,7 +30,7 @@ internal sealed record ProbeConcept : Concept
     };
 
     // The record P1.4-W1's rules are proved over: it pairs with the heading in
-    // SecondaryProbeConcept.md, and its evidence is the test class that reads them.
+    // SpecializedProbeConcept.md, and its evidence is the test class that reads them.
     public static SpecializationRecord ProbeSpecialization { get; } = new(
         RelationshipEnd.Concept(typeof(ProbeConcept)),
         RelationshipEnd.Concept(typeof(SpecializedProbeConcept)),

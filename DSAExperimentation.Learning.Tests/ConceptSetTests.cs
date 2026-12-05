@@ -5,7 +5,7 @@ namespace DSAExperimentation.Learning.Tests;
 
 // ConceptSet reads the concept registry from the code (ARCHITECTURE 21.2): the sealed classes that
 // derive from Concept, and the static Variation properties each declares. The probe concept is what
-// each rule is proved over until P1.3 adds the slices.
+// each rule was first proved over; P1.3's slice concepts are read beside it.
 public sealed partial class ConceptSetTests
 {
     public static TheoryData<Type> ConceptTypes => new() { typeof(ProbeConcept) };

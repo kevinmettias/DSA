@@ -4,8 +4,8 @@ using DSAExperimentation.Learning.Tests.Concepts;
 namespace DSAExperimentation.Learning.Tests;
 
 // The authored-Markdown rule (ARCHITECTURE 21.4): a concept's prose lives in <Name>.md beside its
-// class. The probe concept's file is what the proof deletes; the learning project's own concepts are
-// checked too, and P1.3 is what adds them.
+// class. The probe concept's file is what the proof deletes; the learning project's own concepts,
+// which P1.3 and P1.4-W2 added, are checked too.
 public sealed partial class ConceptDocumentsTests
 {
     private static string ProbeConceptsFolder() => Path.Combine(TestRepository.FolderOf("DSAExperimentation.Learning.Tests"), "Concepts");

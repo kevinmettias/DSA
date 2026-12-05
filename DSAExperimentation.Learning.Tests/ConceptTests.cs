@@ -5,7 +5,8 @@ namespace DSAExperimentation.Learning.Tests;
 
 // A concept's rule (ARCHITECTURE 21.4): it carries a title and one or more of the eleven families, its
 // variations are static members that belong to exactly one concept, and each variation names its one
-// change on one line. The probe concept is what each rule is proved over until P1.3 adds the slices.
+// change on one line. The probe concept is what each rule was first proved over; P1.3's slice
+// concepts are checked beside it.
 public sealed partial class ConceptTests
 {
     private const string LearningConceptNamespace = "DSAExperimentation.Learning.Concepts";
@@ -87,7 +88,7 @@ public sealed partial class ConceptTests
     private static string LearningConceptsFolder() => Path.Combine(TestRepository.FolderOf("DSAExperimentation.Learning"), "Concepts");
 
     // The learning project's concepts and the probe concept's assembly: the rules are stated over the
-    // production concepts P1.3 adds and proved over the probe before they exist.
+    // production concepts P1.3 and P1.4-W2 added and proved over the probe before they existed.
     private static IEnumerable<Type> ConceptsUnderTest() =>
         new[] { typeof(Concept).Assembly, typeof(ProbeConcept).Assembly }.SelectMany(ConceptSet.TypesIn).Distinct();
 
