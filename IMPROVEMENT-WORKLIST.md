@@ -12154,6 +12154,41 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   four contracts and six W1 files, the twelve instance overload signatures, the three consumers,
   and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w1)
+- 2026-12-04 — P3.1's parent record holds when re-read against HEAD, and both passes' shapes, landings
+  and order verify. At HEAD `9784f3538` the parent heading is DONE with both passes and the
+  2026-12-04 split, and each child's artefacts exist as the record describes: `0f9ee6207` (15:36, W1)
+  lands the sealed, validated-once `BinaryTreeForm<TValue>` (`Absent = -1`; `Count`, `Root`,
+  `ValueAt`, `LeftSlotOf`, `RightSlotOf`), the dense universe `BinaryTreeFormVertices`, the bridge
+  `SlotTreeSuccessors` with `IChildSlotsSource`, `BinaryTreeSlotsSource` and the dedicated-tree
+  adapter `ToBinaryTreeNode`; `22f40f2af` (16:33, W2) lands `BinaryTreeFormSlots` and the three
+  successor witnesses. `0f9ee6207` is an ancestor of `22f40f2af`, W1 is phase 3's first landing, and
+  W2 follows it (with unrelated measurement and records commits between); no commit after
+  `22f40f2af` touches any of the seven library files (`git log 22f40f2af..HEAD` over them is empty),
+  so "W1 runs first in phase 3; W2 runs after W1" holds. The W2 shape is D35's settled one:
+  `BinaryTreeFormSlots` answers `HasChildIn` beside `ChildIn` with slot 0 left and slot 1 right, and
+  each of `BinaryTreeFormSuccessors`, `BinaryTreeFormDagSuccessors` and
+  `BinaryTreeFormTreeSuccessors` returns `ChildSlotsChildren<int, BinaryTreeFormSlots<TValue>>`.
+  D35's answer is as the split rationale states: `a04924a75` (2026-12-04 09:39, ancestor of both
+  passes) added `HasChildIn` beside the null-returning read (option (a) in the loop decision at the
+  D35 entry), which names P3.1-W2's slot view and its three witnesses among the items waiting on it;
+  W1's proofs instead read the dedicated tree's class vertices, where absence is null
+  (`SlotTreeSuccessorsTests` walks `BinaryTreeSlots` over `BinaryTreeNode<int>`). "Its why is
+  unchanged" holds verbatim against the split commit `2ed84f293`, and the one external fact the why
+  states still holds at HEAD: `LeetCodeWireFormat` reads level order into `BinaryTreeNode<int>?`
+  (`LeetCodeWireFormat.cs:17`). The why's clauses that no representation yet presents the tree and
+  no value-vertex tree yet runs the binary tier are the rationale as written before the passes,
+  which the record frames as unchanged rather than as HEAD's state. Tests rerun at HEAD: the six
+  form test classes and `SlotTreeSuccessorsTests` pass 29 of 29 (W1's 20 = 11 form + 5 dense
+  universe + 4 bridge; W2's 9), matching the two children's recorded counts. No status, done-when,
+  must-not, code, test, benchmark or pending-list entry changes. This is the pass's unit because
+  every implementable item is claimed (`measure-phase-3` by w3, `records-p2.2-parent-audit` by w5,
+  `records-p2.4-parent-audit` by w1 and `records-p2.5-parent-audit` by w4) or waits (P2.7-W2a to
+  W2d on the phase-2 measurement, P2.8b on the owner queue, P3.3-W2 and phase 3's audit on P3.4, and
+  phase 4 on phase 3's audit). It claims `records-p3.1-parent-audit`. Checked: the parent heading and
+  record, the two landings' stats, their ancestry and order, `git log` over the seven files, the
+  seven library types' shapes, D35's queue entry and answered decision, the split commit, the
+  wire-format method, and the 29-test run; `git diff` shows only this ledger. Docs-only, so the
+  ledger is the only changed file and no build or lint scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
