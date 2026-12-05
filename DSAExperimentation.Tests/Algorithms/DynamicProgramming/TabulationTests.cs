@@ -40,6 +40,25 @@ public sealed partial class TabulationTests
         Assert.Equal(199_999, results[^1]);
     }
 
+    // The family's equivalence claim, checked as one law rather than four separate hand cases: the
+    // dictionary memo, the dense memo, the whole-table tabulation and the two-slot rolling one all
+    // evaluate the same recurrence to the same answer at every state.
+    [Fact]
+    public void EveryEvaluationStrategy_AgreesOnTheSameRecurrence()
+    {
+        for (var state = 0; state <= 40; state++)
+        {
+            var memoized = Memoizer.Memoize(state, new WaysFromPreviousTwoSteps());
+            var dense = DenseMemoizer.Memoize(state, state + 1, new WaysFromPreviousTwoSteps());
+            var tabulated = Tabulation.Fill(state + 1, new WaysFromPreviousTwoSteps())[^1];
+            var windowed = RollingTabulation.Fill(state + 1, window: 2, new WaysFromPreviousTwoSteps());
+
+            Assert.Equal(memoized, dense);
+            Assert.Equal(memoized, tabulated);
+            Assert.Equal(memoized, windowed);
+        }
+    }
+
     [Fact]
     public void Fill_AStateReadingALaterState_Throws()
     {

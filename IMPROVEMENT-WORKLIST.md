@@ -8728,6 +8728,28 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,427 of 5,427 and `DSAExperimentation.Learning.Tests` passed
     222 of 222.
 
+- **P2.87 The DP family's equivalence as one law — DONE (2026-12-05; the owner's
+  architectural-stabilization round; tests only).**
+  - Why: the four evaluations - the dictionary memo, the dense memo, the whole-table tabulation
+    and the rolling window - are documented as the same recurrence with different storage and
+    order, but each suite checked its engine against hand cases or against one neighbour
+    (`RollingTabulationTests` against `Tabulation`, P2.73). The family's central claim, that the
+    four agree, was stated in prose and never asserted as a whole.
+  - Change:
+    - Tests only: one fact evaluates the climbing-stairs recurrence through all four engines for
+      every state from zero to forty and asserts one answer, so a divergence in any engine - the
+      dictionary's hashing, the dense array's bound, the ascending fill, the ring's slot mapping -
+      fails the same test.
+  - Territory: `DSAExperimentation.Tests/Algorithms/DynamicProgramming/`; this item.
+  - Done when: the suite passes with the agreement check, and the libraries and Learning outputs are
+    unchanged.
+  - Must not: change a library type, weaken a per-engine test, or route the comparison through the
+    recurrence once and compare it with itself (each engine is called independently).
+  - Proof: the climbing-stairs recurrence answers the same value through `Memoizer`,
+    `DenseMemoizer`, `Tabulation.Fill` and `RollingTabulation.Fill` at every state from zero to
+    forty; `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,428 of
+    5,428 and `DSAExperimentation.Learning.Tests` passed 222 of 222.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
