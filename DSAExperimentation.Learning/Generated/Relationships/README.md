@@ -24,6 +24,7 @@ with no edge is absent.
 ## Composes
 
 - [Adversarial search](../Concepts/AdversarialSearch.md) composes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) — `DSAExperimentation/Algorithms/GameSearch/Negamax.cs`
+- [Memoized recurrence](../Concepts/MemoizedRecurrence.md) composes [DAG fold](../Concepts/DagFold.md) — `DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs`
 
 ## Requires
 

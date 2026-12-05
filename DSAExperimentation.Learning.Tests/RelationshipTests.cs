@@ -154,6 +154,14 @@ public sealed partial class RelationshipTests
                 && relationship.To.Type == typeof(MonotoneBoundarySearch));
 
     [Fact]
+    public void TheIndex_ViewsTheMemoizedRecurrenceAsAFoldOverItsSubproblemDag() =>
+        Assert.Contains(
+            CuratedRelationships.All,
+            relationship => relationship.Kind == RelationshipKind.Composes
+                && relationship.From.Type == typeof(MemoizedRecurrence)
+                && relationship.To.Type == typeof(DagFold));
+
+    [Fact]
     public void Composes_WholeAndPart_StatesTheWholeAsFrom()
     {
         var relationship = Relationship.Composes(typeof(TreeFold), typeof(DagFold), Source);

@@ -140,6 +140,7 @@ only the run type that hands the memo to the recurrence and the dense cache's ar
 ### composes
 
 - Declared: [Adversarial search](AdversarialSearch.md) composes [Memoized recurrence](MemoizedRecurrence.md) — DSAExperimentation/Algorithms/GameSearch/Negamax.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) composes [DAG fold](DagFold.md) — DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs
 
 ### alternative to
 

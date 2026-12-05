@@ -11025,6 +11025,28 @@ Reconciliation:
     practice links, the key's links, and both link tests; the suite still passes 243 of 243; the gate
     reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.123 Dynamic programming states its dependency-DAG composition — DONE (2026-12-05;
+  the owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's deeper-unification section states that dynamic programming can be viewed as
+    evaluation of a dependency DAG, and the recurrence engine's own file says a memoized recurrence
+    is a fold over its subproblem DAG while explaining why it cannot reuse the fold engine. The
+    concept graph had no edge saying so, so the two families a reader should connect - state-space
+    optimization and dependency evaluation - were unrelated on their pages.
+  - Change:
+    - The state-space family curates the composition `MemoizedRecurrence` composes `DagFold`,
+      sourced where the engine states it. The relation is the concept's, not the code's: the source
+      records that the static topology witness cannot carry the call's input, so the recurrence is
+      written directly.
+  - Territory: `DSAExperimentation.Learning/Relationships/StateSpaceOptimization.cs`;
+    `DSAExperimentation.Learning.Tests/RelationshipTests.cs`; the regenerated
+    `MemoizedRecurrence.md`, `DagFold.md` and concept graph page; this item.
+  - Done when: the learning suite passes with the curation fact, the pages are fresh, link integrity
+    holds, and the gate reports no finding on the changed files.
+  - Must not: claim a code reuse the engine refuses, or alter either concept's prose.
+  - Proof: both pages read "Memoized recurrence composes DAG fold" and the graph's Composes group
+    lists the edge; the suite passes 244 of 244; the gate reports 0 findings; `DSA.slnx` builds with
+    0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
