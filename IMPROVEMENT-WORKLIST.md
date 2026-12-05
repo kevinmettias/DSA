@@ -4474,9 +4474,11 @@ fixed workload.
       736.23 -> 490.49 us, 0.0157 -> 0.0126, -20%, so 1.10 -> 1.15.
       `SccPlusReversedSuccessors` allocates 91,924 B against the control's 88,719 B (+3.6%) at 200 and
       870,431 B against 838,420 B / 838,431 B (+3.8%) at 2,000 in every pass. Verdicts:
-      `ReversedSuccessors` at both sizes is **kept**: it costs 39% and 100% more than its control in
-      pass 1 and 89% and 80% more in pass 2, each reduction from 1 larger than the two rows' summed
-      A/A changes (0.39, 1.00, 0.89 and 0.80 against 0.33, 0.15, 0.14 and 0.04), so it is a strict
+      `ReversedSuccessors` at both sizes is **kept**: it costs 39% and 96% more than its control in
+      pass 1 and 89% and 78% more in pass 2, each excess over 1 larger than the two rows' summed
+      A/A changes (0.39, 0.96, 0.89 and 0.78 against 0.33, 0.15, 0.14 and 0.04; each excess read
+      from the smaller ratio of its pair, 1.96 and 1.78, the conservative side for a regression),
+      so it is a strict
       regression, and its allocation is 2.92x / 3.17x the control's. `SccPlusReversedSuccessors` at
       both sizes is **kept**: at 200 its derived ratio flips sides inside each run (0.93 then 1.21;
       1.09 then 0.87) and never clears the rows' 27% and 53% summed A/A changes; at 2,000 pass 1's
@@ -4484,7 +4486,8 @@ fixed workload.
       move), and pass 2 reads it 10-15% above the control, so no direction holds in both passes; its
       allocation also exceeds the control's in every run, which the item's rule forbids a strict gain.
       The `-aa pass1 pass2` judgment is conclusive on the 200 control and candidate and the 2,000
-      control and inconclusive on the 2,000 candidate; no candidate moves. Logs:
+      control and inconclusive on the 2,000 candidate and on both `RetrogradeAnalysis` rows; no
+      candidate moves. Logs:
       `F:/build/loop/scratch/w4/M2a-4/run/pass1/` and `.../pass2/`.
     - **Record — M1a-6 `VisitGuardBenchmarks` (2026-12-04).** Environment: .NET 10.0.13
       (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11 (10.0.26300.10075). Two A/B
@@ -10453,6 +10456,48 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   78), P2.8's Why and Change clauses, and `git diff` showing only this ledger. Docs-only, so the
   ledger is the only changed file and no build, test or lint scope applies beyond the lander's
   gate. (w1)
+- 2026-12-04 — M2a-1's, M2a-2's `GridShortestPath` half, M2a-4's and M2a-5's records hold when
+  re-read against their logs, with two corrections to M2a-4: its kept `ReversedSuccessors` margin
+  now reads from the smaller ratio of each pass's pair, and its `-aa` sentence names both
+  `RetrogradeAnalysis` rows. Every row was re-derived with `bdn-ab report` over each pass and
+  `bdn-ab report -aa` over the two passes, and checked against the raw tables. M2a-1: all six rows
+  match, the judgment is conclusive on both `ArrayTreeWalk` rows and `HeapSift` 1,000 and
+  inconclusive on `HeapSift` 10,000, `ArrayIndices` is **moved** (reduction 0.80 against summed
+  widths of at most 0.08, 216 B against the control's 216/217 B) and `GeneralWalk` **kept**
+  (86-262x its control and 365x-2,289x its bytes), and the fingerprints `cbd46e57bb6683ce` /
+  `64d26aa38841c49a` and the control's 14.693 us at 1,000 and 1,440.268 us at 100,000 read as
+  recorded. M2a-2:
+  the four `GridShortestPath` rows match, the judgment is conclusive on all four, `ValueVertex` is
+  **moved** (reductions 0.77/0.80/0.77/0.81 against summed widths 0.15/0.09/0.22/0.28, 1.95 KB /
+  26.59 KB against the control's 12.11 KB / 220.95 KB), and fingerprints
+  `d9649c91cf74ff9c` / `23e29f1b506a8fb2` are identical in all four logs; its
+  `HammingValueDistance` half is superseded by P2.9 and was not re-audited. M2a-4: the six rows and
+  the judgment match, but the record's `ReversedSuccessors` margin used the larger ratio of pass 1's
+  512 pair (2.00, not the conservative 1.96) and of pass 2's (1.80, not 1.78), so 100% and 80%
+  become 96% and 78% and the verdict still holds against bounds 0.33/0.15/0.14/0.04; both
+  candidates stay **kept**, `ReversedSuccessors` a strict regression with 2.92x / 3.17x the
+  control's bytes and `SccPlusReversedSuccessors` flipping sides with +3.6% / +3.8% the bytes. The
+  record's `-aa` sentence named only the four `CountVisitedNodesInADirectedGraph` rows, so it now
+  also states that both `RetrogradeAnalysis` rows are inconclusive; no verdict changes. M2a-5: all
+  six rows and the derived candidate/control ratios match (1.083 -> 0.805 / 1.080 -> 1.041;
+  1.229 -> 1.543 / 1.323 -> 0.933; 1.281 -> 1.474 / 1.277 -> 1.458), the judgment is exactly as
+  recorded (conclusive on the catalog `SccAndReverseBfs` row and the 150 `ReverseGraphDijkstra` row,
+  inconclusive on the other four), both candidates stay **kept** with bytes above their controls
+  (+2.8%, +28% / +29%), and fingerprints `27dcf66bb2d76e12`, `1ae376ebc8d30fec` and
+  `166b6036ce66144c` are identical in all four logs of each class. M2a-3 was not audited: both its
+  classes are superseded by P2.9, and M2a-9's rows are the ones a selection reads. The four
+  recorded sub-pass commits exist (`83352cc6`, `f9be4cec`, `8f93afd5`, `d24badfb`). This is the
+  pass's unit because every implementable item is claimed (`measure-phase-2` by w5,
+  `measure-phase-3` by w4, `records-m1a-2-m1a-6-audit` by w3 and `records-p28b-count` by w1) or
+  waits (P2.7-W2a to W2d on the phase-2 measurement's remaining sub-passes — M1a-9, M1b, M2a-6 to
+  M2a-9 and M2b — P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4 on the phase-2 audit).
+  It claims `records-m2a-1-2-4-5-audit`. Checked: `bdn-ab report` and `bdn-ab report -aa` over
+  `F:/build/loop/scratch/w4/M2a-1/pass1` and `.../pass2`, `.../M2a-2/pass1` and `.../pass2`,
+  `.../M2a-4/run/pass1` and `.../pass2` and `F:/build/loop/scratch/w5/M2a-5/pass1` and
+  `.../pass2`; the classes' raw summary tables for the allocations, control times and fingerprints;
+  `git log` over the four recorded commits; and `git diff` showing only this ledger. Docs-only, so
+  the ledger is the only changed file and no build, test or lint scope applies beyond the lander's
+  gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
