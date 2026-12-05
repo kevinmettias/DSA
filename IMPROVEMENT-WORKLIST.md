@@ -10111,6 +10111,32 @@ Reconciliation:
   code changes are two tests, two comments and one unused-import use, and P2.88/P2.89 report the
   round's sources lint-clean.
 
+- **P2.96 The frontier and predecessor axes composed — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: P2.79 added the predecessor map, P2.84 gave it to both shapes and P2.86 added A*'s
+    frontier overload, but the two state axes could not be composed: a caller choosing the
+    priority queue could not also ask for the path, though `ShortestPath`'s own comment states the
+    frontier and the state as independent axes of one Explore body. Each combination existed except
+    their product.
+  - Change:
+    - `ShortestPath.Dijkstra` and `AStar` gain weighted-instance overloads taking a frontier and a
+      predecessor map together: the queue must start empty, the map must be non-null, and the one
+      Explore body performs both the chosen store's ordering and the relaxation writes. Existing
+      overloads are untouched, and the architecture row says either search takes both.
+  - Territory: `Algorithms/ShortestPaths/ShortestPath.Dijkstra.cs`,
+    `ShortestPath.AStar.cs`; `DSAExperimentation.Tests/Algorithms/ShortestPaths/ShortestPathFrontierTests.cs`;
+    `ARCHITECTURE.md` §13's ShortestPaths row; this item.
+  - Done when: `DSAExperimentation` builds clean, the combined overloads record the sample graph's
+    path through the chosen heap while answering the same distances, refuse a preloaded frontier,
+    and the learning tests pass; no LeetCode, benchmark or solution file change.
+  - Must not: change an existing overload, clear the caller's map, or let the store change the
+    recorded path (both are the one Explore body).
+  - Proof: Dijkstra through a binary-heap frontier records b's predecessor as a, c's as b and d's
+    as c with the distance 4; A* to d records the same chain through the same frontier; a preloaded
+    frontier is refused by both; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,436 of 5,436 and `DSAExperimentation.Learning.Tests` passed
+    224 of 224.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

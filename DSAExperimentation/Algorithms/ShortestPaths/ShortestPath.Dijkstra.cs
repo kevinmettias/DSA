@@ -147,4 +147,43 @@ public static partial class ShortestPath
     // what guarantees a node's first pop already carries its true shortest distance,
     // which is what lets Explore stop as soon as target is settled, instead of
     // exhausting the whole graph the way Dijkstra does.
+
+    /// <summary>
+    /// Finds the shortest distance from the source to every vertex it reaches, drawing candidates from
+    /// a caller-chosen priority queue and recording each vertex's predecessor.
+    /// </summary>
+    /// <param name="weighted">The graph's weighted adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="source">The vertex every distance is measured from.</param>
+    /// <param name="frontier">
+    /// An empty priority queue the search fills with candidate (vertex, distance) pairs and drains lowest
+    /// distance first; any witness of the contract gives the same distances.
+    /// </param>
+    /// <param name="predecessors">
+    /// The map the search fills: each reached vertex's predecessor, the vertex it was last relaxed from.
+    /// The source has none, and the map is written rather than cleared.
+    /// </param>
+    /// <returns>
+    /// Each vertex reachable from <paramref name="source"/>, the source itself at zero, mapped to its shortest
+    /// distance.
+    /// </returns>
+    /// <exception cref="ArgumentNullException"><paramref name="predecessors"/> is null.</exception>
+    /// <exception cref="ArgumentException"><paramref name="frontier"/> already holds candidates.</exception>
+    public static Dictionary<TVertex, TWeight> Dijkstra<TWeighted, TVertex, TEdges, TWeight, TFrontier>(
+        TWeighted weighted, TVertex source, TFrontier frontier, Dictionary<TVertex, TVertex> predecessors)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertex : class
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
+    {
+        ArgumentNullException.ThrowIfNull(predecessors);
+
+        if (frontier.Count != 0)
+        {
+            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
+        }
+
+        return Explore<TWeighted, TVertex, TEdges, TWeight, ZeroHeuristic<TVertex, TWeight>, TFrontier>(
+            weighted, source, target: null, frontier, predecessors);
+    }
 }

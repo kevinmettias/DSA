@@ -98,6 +98,56 @@ public sealed partial class ShortestPathFrontierTests
                 weighted, source, source, frontier));
     }
 
+    // The frontier and the predecessor map are independent axes: composing both gives the chosen
+    // store's distances and the path the distances only measure.
+    [Fact]
+    public void Dijkstra_WithAFrontierAndPredecessors_RecordsThePath()
+    {
+        var (a, b, c, d) = WeightedGraphs.SampleGraph();
+        var predecessors = new Dictionary<WeightedNode, WeightedNode>();
+
+        var distances = ShortestPath.Dijkstra<Weighted, WeightedNode, Edges, int, Heap<Candidate, Order>>(
+            default, a, new Heap<Candidate, Order>(), predecessors);
+
+        Assert.Equal(4, distances[d]);
+        Assert.Equal(b, predecessors[c]);
+        Assert.Equal(c, predecessors[d]);
+        Assert.Equal(a, predecessors[b]);
+    }
+
+    [Fact]
+    public void AStar_WithAFrontierAndPredecessors_RecordsThePathToTheTarget()
+    {
+        var (a, b, c, d) = WeightedGraphs.SampleGraph();
+        var predecessors = new Dictionary<WeightedNode, WeightedNode>();
+
+        var distance = ShortestPath.AStar<
+            Weighted, WeightedNode, Edges, int, ZeroHeuristic<WeightedNode, int>, Heap<Candidate, Order>>(
+            default, a, d, new Heap<Candidate, Order>(), predecessors);
+
+        Assert.Equal(4, distance);
+        Assert.Equal(c, predecessors[d]);
+        Assert.Equal(b, predecessors[c]);
+        Assert.Equal(a, predecessors[b]);
+    }
+
+    [Fact]
+    public void TheCombinedOverloads_RefuseAPreloadedFrontier()
+    {
+        var (a, _, _, d) = WeightedGraphs.SampleGraph();
+        var frontier = new Heap<Candidate, Order>();
+        frontier.Push((a, 0));
+        var predecessors = new Dictionary<WeightedNode, WeightedNode>();
+
+        Assert.Throws<ArgumentException>(
+            () => ShortestPath.Dijkstra<Weighted, WeightedNode, Edges, int, Heap<Candidate, Order>>(
+                default, a, frontier, predecessors));
+        Assert.Throws<ArgumentException>(
+            () => ShortestPath.AStar<
+                Weighted, WeightedNode, Edges, int, ZeroHeuristic<WeightedNode, int>, Heap<Candidate, Order>>(
+                default, a, d, frontier, predecessors));
+    }
+
     private static void AssertAgrees<TFrontier>(
         Dictionary<WeightedNode, int> expected, Weighted weighted, WeightedNode source, TFrontier frontier)
         where TFrontier : class, IPriorityQueue<Candidate, Order>
