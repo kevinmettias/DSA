@@ -10164,6 +10164,35 @@ Reconciliation:
     `DSAExperimentation.Tests` passed 5,436 of 5,436 and `DSAExperimentation.Learning.Tests` passed
     224 of 224.
 
+- **P2.98 The topology shape's frontier, and the overload files split by shape — DONE (2026-12-05;
+  the owner's architectural-stabilization round; no timed code changes).**
+  - Why: P2.86 and P2.96 gave the weighted-instance shape every state axis - frontier, predecessors
+    and their product - while the topology shape, the common call site that never spells the static
+    adapter, had no frontier overload at all. The axis grid was complete in one shape only. Adding
+    the four missing overloads then pushed each overload file past the responsibility check's
+    threshold (nine public declarations), which the check resolves by splitting into responsibility
+    files.
+  - Change:
+    - `Dijkstra` and `AStar` gain topology-shaped overloads taking a frontier, and taking the
+      `FrontierAndPredecessors` setting; each delegates through `StaticWeightedSuccessors` to the one
+      Explore body with the same empty-frontier and null-map guards. The four overload files are
+      split by shape - `ShortestPath.Dijkstra.cs` and `ShortestPath.AStar.cs` hold the topology
+      shape, `ShortestPath.Dijkstra.Weighted.cs` and `ShortestPath.AStar.Weighted.cs` the weighted
+      instance - each with its own truthful header, five declarations apiece.
+  - Territory: `Algorithms/ShortestPaths/` (four overload files);
+    `DSAExperimentation.Tests/Algorithms/ShortestPaths/ShortestPathFrontierTests.cs`;
+    `ARCHITECTURE.md` §13's ShortestPaths row; this item.
+  - Done when: the changed-file gate is clean on all five files, both suites pass, and the topology
+    shape answers the same distances and paths through the chosen frontier.
+  - Must not: change an existing overload, duplicate the engine work in a shape file, or let a shape
+    file's header claim the other shape's overloads.
+  - Proof: Dijkstra through the topology shape and a binary-heap frontier answers the sample graph's
+    distance 4 and records the same chain with predecessors; A* does the same to the target; the
+    gate reports zero findings on the five files, where nine declarations per file had been flagged
+    before the split; `DSA.slnx` builds with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,450 of 5,450 and `DSAExperimentation.Learning.Tests` passed
+    224 of 224.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

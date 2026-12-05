@@ -152,6 +152,52 @@ public sealed partial class ShortestPathFrontierTests
                 default, a, d, search));
     }
 
+    // The topology shape takes the frontier too: the same witness, through the static weighted
+    // successor adapter, answering the same distances and recording the same path.
+    [Fact]
+    public void Dijkstra_TopologyShape_WithAFrontier_AnswersTheDistances()
+    {
+        var (a, _, _, d) = WeightedGraphs.SampleGraph();
+
+        var distances = ShortestPath.Dijkstra<WeightedNode, WeightedTopology, Edges, int, Heap<Candidate, Order>>(
+            a, new Heap<Candidate, Order>());
+
+        Assert.Equal(4, distances[d]);
+    }
+
+    [Fact]
+    public void Dijkstra_TopologyShape_WithAFrontierAndPredecessors_RecordsThePath()
+    {
+        var (a, b, c, d) = WeightedGraphs.SampleGraph();
+        var predecessors = new Dictionary<WeightedNode, WeightedNode>();
+
+        var distances = ShortestPath.Dijkstra<WeightedNode, WeightedTopology, Edges, int, Heap<Candidate, Order>>(
+            a, new FrontierAndPredecessors<WeightedNode, int, Heap<Candidate, Order>>(
+                new Heap<Candidate, Order>(), predecessors));
+
+        Assert.Equal(4, distances[d]);
+        Assert.Equal(b, predecessors[c]);
+        Assert.Equal(c, predecessors[d]);
+        Assert.Equal(a, predecessors[b]);
+    }
+
+    [Fact]
+    public void AStar_TopologyShape_WithAFrontierAndPredecessors_RecordsThePathToTheTarget()
+    {
+        var (a, b, c, d) = WeightedGraphs.SampleGraph();
+        var predecessors = new Dictionary<WeightedNode, WeightedNode>();
+
+        var distance = ShortestPath.AStar<
+            WeightedNode, WeightedTopology, Edges, int, ZeroHeuristic<WeightedNode, int>, Heap<Candidate, Order>>(
+            a, d, new FrontierAndPredecessors<WeightedNode, int, Heap<Candidate, Order>>(
+                new Heap<Candidate, Order>(), predecessors));
+
+        Assert.Equal(4, distance);
+        Assert.Equal(c, predecessors[d]);
+        Assert.Equal(b, predecessors[c]);
+        Assert.Equal(a, predecessors[b]);
+    }
+
     private static void AssertAgrees<TFrontier>(
         Dictionary<WeightedNode, int> expected, Weighted weighted, WeightedNode source, TFrontier frontier)
         where TFrontier : class, IPriorityQueue<Candidate, Order>
