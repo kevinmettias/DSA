@@ -8,6 +8,7 @@ with no edge is absent.
 
 ## Refines
 
+- [Answer search over an integer range](../Concepts/AnswerSearch.md) refines [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs`
 - [Binary-tree fold](../Concepts/BinaryTreeFold.md) refines [Tree fold](../Concepts/TreeFold.md) — `DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs`
 - [Connected components](../Concepts/ReachabilityComponents.md) refines [Equivalence partition](../Concepts/PartitionMaintenance.md) — `DSAExperimentation/Algorithms/Connectivity/ConnectedComponents.cs`
 - [DAG fold](../Concepts/DagFold.md) refines [Graph fold](../Concepts/GraphFold.md) — `DSAExperimentation/DataStructures/Graph/Dags/IDagTopology.cs`

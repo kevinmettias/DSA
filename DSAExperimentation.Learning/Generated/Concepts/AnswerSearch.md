@@ -108,7 +108,9 @@ boundary rather than a found element; those sentences are the interview's proof 
 
 ## Related concepts
 
-- none
+### refines
+
+- Declared: [Answer search over an integer range](AnswerSearch.md) refines [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs
 
 ## Specialization records
 

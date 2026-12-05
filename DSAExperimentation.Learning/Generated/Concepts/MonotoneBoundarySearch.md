@@ -157,6 +157,10 @@ machinery a compiler needs to inline the rule, which a minimal interview solutio
 
 ## Related concepts
 
+### refines
+
+- Declared: [Answer search over an integer range](AnswerSearch.md) refines [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs
+
 ### equivalent to
 
 - Declared: [Lower bound over a sorted array](LowerBoundSearch.md) equivalent to [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs

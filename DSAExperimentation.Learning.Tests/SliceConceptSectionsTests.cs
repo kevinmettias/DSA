@@ -13,6 +13,7 @@ public sealed partial class SliceConceptSectionsTests
     public void SliceConcepts_AreTheReductionTargetsAndWhatTheyRefine() =>
         Assert.Equal(
             [
+                "Answer search over an integer range",
                 "Binary-tree fold",
                 "DAG fold",
                 "Graph fold",

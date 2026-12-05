@@ -147,6 +147,54 @@ public sealed partial class CuratedRelationshipsTests
                 .Select(relationship => $"{relationship.From.Identity} is Proposed but is not a question-ended reduction to a concept.")
                 .ToList());
 
+    // A concept document opens by naming the concept it specializes; that claim is either a curated
+    // refinement or a curated equivalence, so a specialization stated only in prose cannot fall out of
+    // the index - the answer search's page stated one the index did not record.
+    [Fact]
+    public void EveryStatedSpecialization_IsCuratedAsARefinementOrAnEquivalence()
+    {
+        var conceptsDirectory = Path.Combine(TestRepository.FolderOf("DSAExperimentation.Learning"), "Concepts");
+        var curated = CuratedConceptPairs();
+        var findings = new List<string>();
+
+        foreach (var conceptType in ConceptSet.TypesIn(typeof(Concept).Assembly))
+        {
+            var document = File.ReadAllText(ConceptDocuments.PathOf(conceptType, conceptsDirectory));
+
+            foreach (var generalType in StatedSpecializations(document))
+            {
+                if (!curated.Contains((conceptType, generalType)))
+                {
+                    findings.Add(
+                        $"{conceptType.Name} states a specialization of {generalType.Name} that the index does not record.");
+                }
+            }
+        }
+
+        AssertNoFindings(findings);
+    }
+
+    // The concept-to-concept pairs the index records as a refinement or an equivalence, in either
+    // direction, since a document names the general concept and an equivalence has no direction.
+    private static HashSet<(Type Specialized, Type General)> CuratedConceptPairs() =>
+        [.. CuratedRelationships.All
+            .Where(relationship => relationship.Kind is RelationshipKind.Refines or RelationshipKind.EquivalentTo
+                && relationship.From.Kind == RelationshipEndKind.Concept
+                && relationship.To.Kind == RelationshipEndKind.Concept)
+            .SelectMany(relationship => new[]
+            {
+                (Specialized: relationship.From.Type, General: relationship.To.Type),
+                (Specialized: relationship.To.Type, General: relationship.From.Type),
+            })];
+
+    // The concepts a document names as the one it specializes: "the specialization of [title](Type.md)",
+    // where the link's file stem is the concept type's name.
+    private static IReadOnlyList<Type> StatedSpecializations(string document) =>
+        [.. System.Text.RegularExpressions.Regex
+            .Matches(document, @"specialization of \[[^\]]+\]\((?<file>[A-Za-z0-9]+)\.md\)")
+            .Select(match => ConceptSet.TypesIn(typeof(Concept).Assembly)
+                .Single(type => type.Name == match.Groups["file"].Value))];
+
     private static void AssertNoFindings(IReadOnlyCollection<string> findings)
     {
         var report = string.Join(Environment.NewLine, findings);

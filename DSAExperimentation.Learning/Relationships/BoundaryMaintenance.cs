@@ -48,6 +48,11 @@ internal static class BoundaryMaintenanceRelationships
         // written beside the first.
         Relationship.EquivalentTo(
             typeof(LowerBoundSearch), typeof(MonotoneBoundarySearch), MonotonePredicateSearchSource),
+
+        // The answer search is the same boundary computation once the domain is an integer interval and
+        // the rule a feasibility test computed per candidate, as the file's FirstTrue states.
+        Relationship.Refines(
+            typeof(AnswerSearch), typeof(MonotoneBoundarySearch), MonotonePredicateSearchSource),
         Relationship.ReducesTo(
             (typeof(SearchInsertPositionSolution), nameof(SearchInsertPositionSolution.SearchInsertByLinearScan)),
             typeof(MonotoneBoundarySearch),

@@ -10789,6 +10789,31 @@ Reconciliation:
     array equivalent to Monotone boundary search"; the map lists it under Equivalences; the suite
     passes 236 of 236; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.115 The answer search's stated refinement — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the same drift P2.114 found, one concept over - the answer search's document opens by saying
+    it is the specialization of monotone boundary search, yet the index recorded no edge, so its
+    related section was empty and the concept graph omitted a tier the slice's problems route
+    through. Nothing tied a document's stated specialization to the relationships it should imply.
+  - Change:
+    - The boundary family curates the answer search refining monotone boundary search, sourced where
+      the integer-interval form is written (`MonotonePredicateSearch.cs`). A new test reads every
+      concept document for its stated "specialization of [Title](Type.md)" and requires a curated
+      refinement or equivalence between the pair in either direction, so a claim stated only in prose
+      cannot fall out of the index again. The slice-concept test now counts the answer search among
+      the slice's concept tiers.
+  - Territory: `DSAExperimentation.Learning/Relationships/BoundaryMaintenance.cs`;
+    `DSAExperimentation.Learning.Tests/CuratedRelationshipsTests.cs`,
+    `SliceConceptSectionsTests.cs`; the regenerated `AnswerSearch.md`, `MonotoneBoundarySearch.md`
+    and the concept graph page; this item.
+  - Done when: the learning suite passes with the document-consistency test, the pages are fresh, and
+    the gate reports no finding on the changed files.
+  - Must not: read more prose than the stated "specialization of" sentence, curate an edge a document
+    does not state, or alter any concept's authored text.
+  - Proof: `AnswerSearch.md` reads "Answer search over an integer range refines Monotone boundary
+    search"; the map's Refines group gains the edge; the suite passes 237 of 237; the gate reports 0
+    findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
