@@ -10499,6 +10499,47 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the ledger is the only changed file and no build, test or lint scope applies beyond the lander's
   gate. (w2)
 
+- 2026-12-04 — M2a-3's record holds when re-read against its logs, and its supersession is exact
+  rather than assumed. Every row, allocation figure and cross-pass judgment reproduces with
+  `bdn-ab report` over each of its two `-aa` passes and `report -aa pass1 pass2`:
+  `HammingMutationSearch` `ValueVertex` 0.894 -> 0.819, -8% within error (control `ReferenceSearch`
+  637.8 -> 681.3 us) and 1.02 -> 0.957, -6% (6,432.0 -> 6,736.1 us) in pass 1, 0.996 -> 1.000, +1%
+  (577.0 -> 523.1 us) and 0.973 -> 1.05, +8% within error (6,526.0 -> 6,248.4 us) in pass 2,
+  allocating 1,237,320 B and 12,446,597 B against the control's 1.17 MB and 11.71 MB;
+  `StateSpaceWalk` `ValueMap` 1.69 -> 1.71, +1%, and 1.58 -> 2.05, +30% within error, `ValueSearch`
+  1.03 -> 1.15, +12% within error (control 0.673 -> 0.697) and 1.10 -> 1.16, +5% (0.689 -> 0.755),
+  with `ValueMap` and `ValueSearch` allocating 3,686.5 KB and 2,766.22 KB against `ReferenceMap`'s
+  1,834.02 KB and `ReferenceSearch`'s 913.99/914.23 KB; and the six Workload fingerprints are the
+  record's own (pass 1 `2711a46a011d9afe`/`d0fceb1d0ec82dd8`,
+  `58d4b92e5d3fe776`/`36bdb335efc514ab`, `2a5b062f55970152`/`2de907178a0604f9`; pass 2
+  `e1827a339410e07b`/`d40cbc0a77009c58`, `912c35f982233fd9`/`d06ab376a54b03c7`,
+  `29ba6fe61b19f211`/`497ebb91e66b3ccb`). The `-aa` judgment is conclusive on
+  `HammingMutationSearch` 2,000, `ValueMap` and `ReferenceSearch` and inconclusive on
+  `HammingMutationSearch` 200 and `ValueSearch`, as the record says. Its supersession is exact:
+  between `4c762ed9`, the HEAD the two passes measured, and HEAD the two class files changed only in
+  P2.9 (`git log --oneline 4c762ed9..HEAD` over `HammingMutationSearchBenchmarks.cs` and
+  `StateSpaceWalkBenchmarks.cs` names `4a9760e72` alone), so M2a-9 times the same arms with only the
+  comparer changed, and the code at HEAD holds the premise the note states
+  (`StateSpaceWalkBenchmarks.Setup` builds `StateGraph.Build(space, filter,
+  ProcessIndependentStringComparer.Instance)` and `new StateSpaceVertices<...>(space, filter,
+  ProcessIndependentStringComparer.Instance)`; `HammingMutationSearchBenchmarks.Setup` builds
+  `new Set<string>(words, ProcessIndependentStringComparer.Instance)`). One point is added for the
+  phase-2 audit: the kept-as-regression allocation gaps are not an order artifact — each candidate
+  arm allocates byte-identically on the two sides of every run (3,774,976 B, 2,832,609 B,
+  1,237,320 B and 12,446,597 B) — so `ValueMap`'s 2.01x and `ValueSearch`'s 3.03x will recur on
+  M2a-9's fixed workload and only their time verdicts move to M2a-9; the 53-105% time regressions
+  remain M2a-9's to decide. Nothing is wrong in the record and no row, verdict, class or pending
+  entry changes. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` by w5, `measure-phase-3` by w4, `records-m1a-2-m1a-6-audit` by w3 and
+  `records-m2a-1-2-4-5-audit` by w2) or waits (P2.7-W2a to W2d on the measurement's remaining
+  sub-passes — M1a-9, M1b, M2a-6 to M2a-9 and M2b — P2.8b on the owner queue, and P3.3-W2 and phase
+  4 on P3.4 and the phase-2 audit), and M2a-3 was the one measured phase-2 record no records claim
+  covered. It claims `records-m2a-3-audit`. Checked: the four class logs in each pass and their
+  `bdn-ab report` and `report -aa` output, the six fingerprints in the logs' Workload columns, the
+  two classes at HEAD, `git log --oneline 4c762ed9..HEAD` over their two files, and `git diff`
+  showing only this ledger. Docs-only, so the ledger is the only changed file and no build, test or
+  lint scope applies beyond the lander's gate. (w1)
+
 ### L12 recorded objectives (not yet specified or authorized)
 
 Recorded so that none is lost under phase 7's "the families". Each is specified like phase 0, with
