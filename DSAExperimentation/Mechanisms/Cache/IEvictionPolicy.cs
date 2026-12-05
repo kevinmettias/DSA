@@ -7,9 +7,10 @@ namespace DSAExperimentation.Mechanisms.Cache;
 // - they are the measured fast paths, not expressions of this interface - which the review states
 // explicitly: "never reduced to comparators over one priority queue".
 //
-// A policy is a stateful object because it accumulates history (an order, counts), unlike the static
-// algebra witnesses a range structure takes; a policy-composed cache pays one virtual call per
-// operation, the cost that keeps it beside the specialized forms rather than replacing them.
+// A policy accumulates history (an order, counts), so it is a value whose state lives behind the
+// references it holds, and PolicyCache takes it as a struct type argument: each call is a constrained
+// call the JIT can inline - compile-time policy composition, not a virtual call through an interface
+// field (the review's mechanisms discussion favours the former where performance matters).
 /// <summary>Chooses which cached key to give up when a fixed-capacity cache must make room.</summary>
 /// <typeparam name="TKey">The key type the cache is keyed by.</typeparam>
 public interface IEvictionPolicy<TKey>

@@ -15,12 +15,16 @@ namespace DSAExperimentation.Mechanisms.Cache;
 /// </summary>
 /// <typeparam name="TKey">The key type.</typeparam>
 /// <typeparam name="TValue">The cached value type.</typeparam>
-public sealed class PolicyCache<TKey, TValue> : ICache<TKey, TValue>
+/// <typeparam name="TPolicy">The eviction policy, a struct composed in at compile time.</typeparam>
+public sealed class PolicyCache<TKey, TValue, TPolicy> : ICache<TKey, TValue>
     where TKey : notnull
+    where TPolicy : struct, IEvictionPolicy<TKey>
 {
     private readonly HashMap<TKey, TValue> _values = new();
-    private readonly IEvictionPolicy<TKey> _eviction;
     private readonly int _capacity;
+
+    // Not readonly: a call through a readonly field of a generic struct type copies the struct first.
+    private TPolicy _eviction;
 
     /// <summary>The number of entries the cache holds, never more than its capacity.</summary>
     public int Count => _values.Count;
@@ -29,7 +33,7 @@ public sealed class PolicyCache<TKey, TValue> : ICache<TKey, TValue>
     /// <param name="capacity">The most entries the cache may hold, at least 1.</param>
     /// <param name="eviction">The policy that names the entry to give up when the cache is full.</param>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="capacity"/> is below 1.</exception>
-    public PolicyCache(int capacity, IEvictionPolicy<TKey> eviction)
+    public PolicyCache(int capacity, TPolicy eviction)
     {
         if (capacity < 1)
         {

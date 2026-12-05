@@ -9,7 +9,7 @@ public sealed partial class PolicyCacheTests
     [Fact]
     public void Set_BeyondCapacity_EvictsTheEarliestInsertedKey()
     {
-        var cache = new PolicyCache<string, int>(2, new FifoEvictionPolicy<string>());
+        var cache = new PolicyCache<string, int, FifoEvictionPolicy<string>>(2, new FifoEvictionPolicy<string>());
         cache.Set("a", 1);
         cache.Set("b", 2);
         cache.Set("c", 3);
@@ -23,7 +23,7 @@ public sealed partial class PolicyCacheTests
     [Fact]
     public void TryGetValue_DoesNotChangeFifoOrder()
     {
-        var cache = new PolicyCache<string, int>(2, new FifoEvictionPolicy<string>());
+        var cache = new PolicyCache<string, int, FifoEvictionPolicy<string>>(2, new FifoEvictionPolicy<string>());
         cache.Set("a", 1);
         cache.Set("b", 2);
         cache.TryGetValue("a", out _);
@@ -37,7 +37,7 @@ public sealed partial class PolicyCacheTests
     [Fact]
     public void Set_ExistingKey_ReplacesWithoutEvicting()
     {
-        var cache = new PolicyCache<string, int>(2, new FifoEvictionPolicy<string>());
+        var cache = new PolicyCache<string, int, FifoEvictionPolicy<string>>(2, new FifoEvictionPolicy<string>());
         cache.Set("a", 1);
         cache.Set("b", 2);
 
@@ -52,7 +52,7 @@ public sealed partial class PolicyCacheTests
     [Fact]
     public void TryGetValue_MissingKey_AnswersFalseAndDoesNotEvict()
     {
-        var cache = new PolicyCache<string, int>(1, new FifoEvictionPolicy<string>());
+        var cache = new PolicyCache<string, int, FifoEvictionPolicy<string>>(1, new FifoEvictionPolicy<string>());
         cache.Set("a", 1);
 
         Assert.False(cache.TryGetValue("missing", out var value));
@@ -63,5 +63,5 @@ public sealed partial class PolicyCacheTests
     [Fact]
     public void Constructor_CapacityBelowOne_Throws()
         => Assert.Throws<ArgumentOutOfRangeException>(
-            () => new PolicyCache<string, int>(0, new FifoEvictionPolicy<string>()));
+            () => new PolicyCache<string, int, FifoEvictionPolicy<string>>(0, new FifoEvictionPolicy<string>()));
 }
