@@ -8,16 +8,6 @@ namespace DSAExperimentation.Domain.Mathematics.GameTheory;
 // and the rules are an instance struct carrying the problem's input, as in IAlternatingGame.
 /// <summary>A game in which both players have the same moves from every position.</summary>
 /// <typeparam name="TState">A position.</typeparam>
-public interface IImpartialGame<TState>
+public interface IImpartialGame<TState> : ITransition<TState>
 {
-    /// <summary>Counts the moves from a position.</summary>
-    /// <param name="state">The position.</param>
-    /// <returns>How many moves there are; zero when the game is over.</returns>
-    int MoveCount(TState state);
-
-    /// <summary>Finds the position a move leaves.</summary>
-    /// <param name="state">The position before the move.</param>
-    /// <param name="move">The move's number, from 0 below <see cref="MoveCount"/>.</param>
-    /// <returns>The position after the move.</returns>
-    TState Next(TState state, int move);
 }

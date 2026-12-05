@@ -20,7 +20,7 @@ namespace DSAExperimentation.Domain.Mathematics.GameTheory;
 /// <typeparam name="TPosition">
 /// A position, with the player to move implied: every outcome is the mover's.
 /// </typeparam>
-public interface IGameGraph<TPosition>
+public interface IGameGraph<TPosition> : ITransition<TPosition>
 {
     /// <summary>Gets how many positions the game has.</summary>
     int PositionCount { get; }
@@ -34,17 +34,6 @@ public interface IGameGraph<TPosition>
     /// <param name="position">A position of the game.</param>
     /// <returns>Its number, from 0 below <see cref="PositionCount"/>.</returns>
     int IndexOf(TPosition position);
-
-    /// <summary>Counts the moves the player to move may make.</summary>
-    /// <param name="position">The position.</param>
-    /// <returns>How many moves there are; zero when the game is over.</returns>
-    int MoveCount(TPosition position);
-
-    /// <summary>Finds the position a move leaves, with the other player to move.</summary>
-    /// <param name="position">The position before the move.</param>
-    /// <param name="move">The move's number, from 0 below <see cref="MoveCount"/>.</param>
-    /// <returns>The position after the move.</returns>
-    TPosition Next(TPosition position, int move);
 
     /// <summary>
     /// Finds the outcome of a position with no move left, for the player who cannot move.

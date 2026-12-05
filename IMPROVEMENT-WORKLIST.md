@@ -6795,6 +6795,28 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     a capacity below 1 throws; both allocators answer the same contract test;
     `DSAExperimentation` built with 0 warnings and `DSAExperimentation.Tests` passed 5,215 of 5,215.
 
+- **P2.21 State the transition capability the game contracts share — DONE (2026-12-04; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's Domain passage asks for shared state-transition capabilities at the weakest
+    meaningful contract beside the richer game contracts. `IImpartialGame`, `IAlternatingGame` and
+    `IGameGraph` each declared the same two members - a move count and the position a move leaves -
+    so no algorithm could name that much and no more.
+  - Change:
+    - `ITransition<TState>` states numbered moves and the position each leaves, with no score,
+      outcome, turn order or finiteness.
+    - `IImpartialGame<TState>`, `IAlternatingGame<TState,TScore>` and `IGameGraph<TPosition>` refine
+      it and keep only what each adds; no implementer changes.
+  - Territory: `Domain/Mathematics/GameTheory/`;
+    `DSAExperimentation.Tests/Domain/Mathematics/GameTheory/`; `ARCHITECTURE.md` §13's two
+    game-theory rows and the parser paragraph beside them; this item.
+  - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the transition
+    tests; every game solver compiles unchanged; no LeetCode, benchmark or solution file changes.
+  - Must not: move a score, an outcome or a turn order onto the weak contract, or change a game
+    solver's constraint to a weaker one.
+  - Proof: the three game contracts are assignable to `ITransition<int>`; a test-local impartial
+    game answers its move count and its moved positions through a generic transition walk;
+    `DSAExperimentation` built with 0 warnings and `DSAExperimentation.Tests` passed 5,218 of 5,218.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

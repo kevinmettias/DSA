@@ -17,23 +17,12 @@ namespace DSAExperimentation.Domain.Mathematics.GameTheory;
 /// <summary>A two-player game in which the players alternate, valued as the difference the player to move can force.</summary>
 /// <typeparam name="TState">A position, with the player to move implied: every value is the mover's.</typeparam>
 /// <typeparam name="TScore">The score a move gains and a position is worth.</typeparam>
-public interface IAlternatingGame<TState, TScore>
+public interface IAlternatingGame<TState, TScore> : ITransition<TState>
     where TScore : INumber<TScore>
 {
-    /// <summary>Counts the moves the player to move may make.</summary>
-    /// <param name="state">The position.</param>
-    /// <returns>How many moves there are; zero when the game is over.</returns>
-    int MoveCount(TState state);
-
-    /// <summary>Finds the position a move leaves, with the other player to move.</summary>
-    /// <param name="state">The position before the move.</param>
-    /// <param name="move">The move's number, from 0 below <see cref="MoveCount"/>.</param>
-    /// <returns>The position after the move.</returns>
-    TState Next(TState state, int move);
-
     /// <summary>Finds what a move scores for the player who makes it.</summary>
     /// <param name="state">The position before the move.</param>
-    /// <param name="move">The move's number, from 0 below <see cref="MoveCount"/>.</param>
+    /// <param name="move">The move's number, from 0 below <see cref="ITransition{TState}.MoveCount"/>.</param>
     /// <returns>The score the move gains; zero in a game won or lost only at its end.</returns>
     TScore Gain(TState state, int move);
 
