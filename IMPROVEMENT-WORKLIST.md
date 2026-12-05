@@ -1285,15 +1285,37 @@ Rules for every item:
       It found sixteen classes that build different workloads in each process (D16-D31, every one a
       hash table whose bucket layout, or whose bucket-chain walk, follows per-process hash codes; for
       a graph built by iterating `HashMap.Values` the neighbour order is the workload itself), each
-      now on the test's known list; no class was unwalkable and none failed to build. Two full
-      passes took 2.0 minutes in the passing run (2.8 minutes with the other changed classes beside
-      it).
+      on the test's known list at the landing; no class was unwalkable and none failed to build. Its
+      two full passes took 2.0 minutes in the passing run (2.8 minutes with the other changed classes
+      beside it).
     - Proof: a probe class ordering its draw by `HashSet<(int, int)>` tuples produced two
       fingerprints and was refused until listed; listing it made the test pass; it was then removed.
       Build, the 25 changed tests and lint are green; no `check-test-coverage` waiver was needed
       because the whole-corpus testing sweep attributes every new member to its named test (four
       `check-literals` waivers cover the tests' fixture values, which say only themselves). No timed
       code changed, so nothing joins the phase's measurement list.
+      **Re-read 2026-12-04 (records pass):** the mechanism holds at HEAD and the register's count is
+      superseded. `WorkloadColumn` appends `; fingerprint <16 hex>` after the specification and caches
+      one per type, arm and parameter set (`WorkloadColumn.cs:81,84-87`); `WorkloadHash` is FNV-1a
+      over length-prefixed tokens (`WorkloadHash.cs:9-44`); the walk is iterative, identity-memoized
+      and field-plan-cached (`FingerprintWalk.cs`), and a setup that throws or fields it cannot read
+      state `error:<type>` or `unwalkable:<type>` (`WorkloadFingerprint.cs:29-52`); the
+      `workload-fingerprints` verb sits beside `baseline` and `inlining` (`Program.cs:17-34`) and
+      writes one line per distinct preparation, flushed as it goes
+      (`WorkloadFingerprintLines.cs:45-51`); a generated catalog class hashes its kept cases' input
+      texts in column order after running its own `[GlobalSetup]` and `CasesOf`
+      (`WorkloadFingerprint.cs:111-129`); §21.5 still states the two-part identity and the known-case
+      rule (`ARCHITECTURE.md:5130-5145`). The sixteen found are the landing's count and its commit
+      message's pre-audit numbering (D15-D30, moved to D16-D31 by the 2026-12-03 phase-0 audit and the
+      2026-12-04 registry correction); at HEAD the register holds thirteen, D16-D20 and D22-D29, each
+      still a class under `ProblemSolutions/`, because P2.9 cleared D21, D30 and D31 of the sixteen
+      and D32-D34 that phase 2's arm passes had added beside them, marking all six DONE. The 25
+      changed tests hold at HEAD (the six test files carry 25 `[Fact]`/`[Theory]`), and the four
+      `check-literals` waivers are this landing's: the `WorkloadColumnTests` literal entry and the
+      `check-test-coverage` entry on `WorkloadColumn.cs` are P0.6-W2's (`a5654718b`), so HEAD carries
+      five literal waivers over the six files and the landing added no coverage waiver. `KnownUnwalkable`
+      is empty at HEAD as the landing stated, and the 2.0- and 2.8-minute passes are the landing's
+      measurement.
 
 ### L12 phase 0 measurement (2026-12-03)
 
@@ -13136,6 +13158,33 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   §17.13, `suppressions.json`, `34b371c1a`'s ancestry, the mutation and its byte-identical restore,
   the seven-test run, and `git diff` showing only this ledger. Docs-only, so the ledger is the only
   changed file and no build or lint scope applies beyond the lander's gate. (w2)
+- 2026-12-04 — P0.6-W3's record holds at HEAD, with its register count marked as the landing's and
+  superseded by P2.9. The mechanism is unchanged: `WorkloadColumn` appends `; fingerprint <16 hex>`
+  after the specification and caches one per type, arm and parameter set (`WorkloadColumn.cs:81,84-87`);
+  `WorkloadHash` is FNV-1a over length-prefixed tokens (`WorkloadHash.cs:9-44`); `FingerprintWalk` is
+  iterative, identity-memoized and field-plan-cached; `error:`/`unwalkable:` are stated rather than
+  thrown (`WorkloadFingerprint.cs:29-52`); `workload-fingerprints` is the third verb beside `baseline`
+  and `inlining` (`Program.cs:17-34`); a generated class hashes its kept cases' input texts after its
+  own `[GlobalSetup]` (`WorkloadFingerprint.cs:111-129`); §21.5 and the `WorkloadColumnTests`' three
+  `WorkloadOf` facts still state and pin the column. The sixteen found are the landing's count and its
+  commit message's D15-D30 numbering, which the 2026-12-03 phase-0 audit and the 2026-12-04 registry
+  correction moved to D16-D31; at HEAD the register holds thirteen — D16-D20 and D22-D29, each still a
+  class under `ProblemSolutions/` — because P2.9 cleared D21, D30 and D31 of the sixteen and D32-D34
+  that phase 2's arm passes had added beside them, marking all six DONE. The 25 changed tests hold at
+  HEAD (25 `[Fact]`/`[Theory]` across the six test files), and the landing added four `check-literals`
+  waivers and no `check-test-coverage` one: the `WorkloadColumnTests` literal entry and the
+  `WorkloadColumn.cs` coverage entry are P0.6-W2's (`a5654718b`), so HEAD carries five literal waivers
+  over the six files. The 2.0- and 2.8-minute two-process passes are the landing's measurement. This
+  is the pass's unit because every implementable item is claimed (`measure-phase-2` by w1,
+  `measure-phase-3` by w3, and the P0.4, P0.5 and P1.5-W2 record audits elsewhere) or waits (P2.7-W2a
+  to W2d on the phase-2 measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4,
+  phase 4 on the phase-2 and phase-3 audits), and P0.6-W3's record had not been re-read. It claims
+  `records-p0.6-w3-audit`. Checked: the six test files' 25 facts and theories, `WorkloadColumn.cs`,
+  `WorkloadColumnProvider.cs`, `WorkloadHash.cs`, `WorkloadFingerprint.cs`, `FingerprintWalk.cs`,
+  `WorkloadFingerprintLines.cs`, `WorkloadFingerprintsCommand.cs`, `Program.cs`, the thirteen benchmark
+  classes by `grep`, `suppressions.json` in the landing's diff and at HEAD, the D16-D34 block, §21.5
+  and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
