@@ -993,6 +993,7 @@ specifically:
 | --- | --- |
 | `Cache/` | `ICache`, `CacheConstants`, `LruCache/LruCache`, `LfuCache/LfuCache`, `IEvictionPolicy`, `FifoEvictionPolicy`, `PolicyCache` (§13.7) |
 | `ExpiringSet/` | `ExpiringSet` — keys that lapse a fixed time after their life last started, counted at a moment the caller names; LC 1797's authentication manager |
+| `DeadlineQueue/` | `DeadlineQueue`, `DeadlineEntry`, `DeadlineOrder` — arbitrary per-item deadlines on a priority queue, earliest due first with scheduling order breaking ties: the deadline family's heap configuration beside `ExpiringSet`'s FIFO form |
 | `SmallestFreeAllocator/` | `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set |
 
 **`Domain/`** is organized by subject, and holds what problems say about their world (§17.6):
@@ -2701,7 +2702,10 @@ specialized forms hardwire their rules.
 `ExpiringSet` is one too: a key lapses when its time-to-live runs out, and no caller operation
 names that. Time is passed in rather than read (§17.6c), and with a fixed time-to-live the order
 lives start in is the order they end in, so a queue in that order lets lapsed keys go in amortized
-O(1). `SmallestFreeAllocator` is the line's other side: `Allocate` hands out the smallest number not
+O(1). `DeadlineQueue` is the family's heap configuration: arbitrary per-item deadlines, the earliest
+due item taken first in O(log n), with the scheduling sequence breaking deadline ties and time still
+passed in (the architecture review of 2026-12-04, its Mechanisms family). `SmallestFreeAllocator` is
+the line's other side: `Allocate` hands out the smallest number not
 currently held, a value the caller never stored, and `TryRelease` takes back only a number it holds.
 A counter stands for every number never issued, so only released numbers take space: a min-heap
 below the counter, and a flag per number up to the largest released, which turns away a number not

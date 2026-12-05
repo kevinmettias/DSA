@@ -6724,6 +6724,28 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     evicts nothing; a capacity below 1 throws; `DSAExperimentation` built with 0 warnings and
     `DSAExperimentation.Tests` passed 5,164 of 5,164.
 
+- **P2.18 The deadline family's heap configuration — DONE (2026-12-04; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's Mechanisms family names deadline management in three configurations -
+    "arbitrary deadlines on a heap; a fixed lifetime with monotonic time on a FIFO queue, as
+    `ExpiringSet` does; buckets for a bounded horizon". Only the FIFO form existed.
+  - Change:
+    - `DeadlineQueue<TItem>` schedules items with arbitrary per-item deadlines and takes the earliest
+      due one in O(log n), on the priority-queue contract P2.12 stated.
+    - `DeadlineEntry<TItem>` carries the deadline and scheduling sequence, which
+      `DeadlineOrder<TItem>` uses to break deadline ties; time is passed in and must not run
+      backwards, as `ExpiringSet` already requires.
+  - Territory: `Mechanisms/DeadlineQueue/`; `DSAExperimentation.Tests/Mechanisms/DeadlineQueue/`;
+    `ARCHITECTURE.md` §13's mechanism rows and §17.6b's mechanism paragraph; this item.
+  - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the queue's laws;
+    no existing type changes; no LeetCode, benchmark or solution file changes.
+  - Must not: read a clock inside the queue, change `ExpiringSet`, or let a deadline tie leave in
+    heap layout order.
+  - Proof: items are taken only once their deadlines arrive and in deadline order; equal deadlines
+    leave in scheduling order; a deadline already in the past is due immediately; backward time
+    throws; `DSAExperimentation` built with 0 warnings and `DSAExperimentation.Tests` passed 5,169
+    of 5,169.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
