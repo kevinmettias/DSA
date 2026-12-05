@@ -114,7 +114,7 @@ ITreeTopology<TNode,TChildren>    + unique ancestry (no sharing at all)
   and stay zero-cost.
 
 The payoff is concrete, not just documentation: [`UnguardedVisit.cs`](DSAExperimentation/Algorithms/Walking/UnguardedVisit.cs)
-(stateless, tree tier) vs. `TrackedVisitGuard.cs` (`HashSet`-backed, graph tier); `TreeFold.cs` vs.
+(stateless, tree tier) vs. `SetVisitGuard.cs` (visited-set-backed, graph tier); `TreeFold.cs` vs.
 `DagFold.cs` vs. `CheckedFold.cs` in `Algorithms/Folding/` — three tiers of the same catamorphism,
 each paying only the defense its topology tier doesn't already rule out.
 `IEdgeTopology.cs`/`EdgeTopologyAsGraphTopology.cs` show topology-to-topology *composition*
@@ -785,7 +785,7 @@ inside Graph. Reading the table that naively would be a mistake. The actual disc
 §9.2, is not call frequency but **whether the space of valid choices is closed**:
 `IGraphTopology`/`IDagTopology`/`ITreeTopology` is closed because Graph itself chose to formalize
 exactly three adjacency tiers, each with a differentiated algorithm (`CheckedFold`/`DagFold`/
-`TreeFold`, `TrackedVisitGuard`/`UnguardedVisit`). A standalone successor relation has no such
+`TreeFold`, `SetVisitGuard`/`UnguardedVisit`). A standalone successor relation has no such
 enumerable set of "kinds" to close over — a chess-move generator, an infinite lattice, a cyclic
 closure are arbitrary caller logic, not named library variants — so it lands in the same open
 bucket as `IComparer<T>`, row 2, not row 1. There is also nothing to close a witness over even if
@@ -797,12 +797,12 @@ codebase is Graph's own, and reusing it is exactly what §5's domain-reuse rule 
 A `Func<TNode, IEnumerable<TNode>>` has no alternate physical layout to abstract over the way a
 sequence does — it is already the atomic, opaque capability, with nothing for a second
 implementation to vary. The explicit stack and visited set `Traverse` allocates are
-Operations-internal scratch state, the same bucket as Graph's `TrackedVisitGuard` or
+Operations-internal scratch state, the same bucket as Graph's `SetVisitGuard` or
 `BinarySearch`'s `SearchRange`, not a Representation of the input. `DynamicArray` is Representation
 with no Topology axis (§4.1); `DepthFirstSearch` is the mirror image — Operations plus an
 open-runtime-object law, with no Representation axis at all. Because it never gets a promise
 stronger than "arbitrary function," it also never earns Graph's `UnguardedVisit`/
-`TrackedVisitGuard` tiering — the visited-set guard here is unconditional, permanently, with no
+`SetVisitGuard` tiering — the visited-set guard here is unconditional, permanently, with no
 faster tier possible.
 
 ### 12.3 `notnull`, deliberately not `class` — and the precondition this algorithm can't check
@@ -900,7 +900,7 @@ comment/generic bound, not a folder, until a second tier actually shows up.
   contract's classification, it lives at `DataStructures/Graph/ShortestPaths/`, not alongside
   `ShortestPath.cs` in `Algorithms/` — even though `ShortestPath.cs` is its only consumer. Locality
   is real but secondary to axis-purity here, since axis-purity is what the layout exists to show.
-- **`IVisitGuard`/`UnguardedVisit`/`TrackedVisitGuard`** superficially resemble a closed-set
+- **`IVisitGuard`/`UnguardedVisit`/`SetVisitGuard`** superficially resemble a closed-set
   Topology witness — the same two-variant, struct-witness shape as `IHeapOrder`, though its member is
   an instance method because the graph guard carries its visited set — but the actual
   discriminator is *what the closed choice is about*, not its shape (§9.1, §12.1): `IHeapOrder`
@@ -997,7 +997,7 @@ specifically:
 | `StringMatching/` | `PrefixFunctionSearch`, `ZFunction`, `RollingHashSearch`, `Manacher` | flat — over a `ReadOnlySpan<char>` with an optional `IEqualityComparer<char>`, no topology axis and no Representation of this repo's own |
 | `TopologicalSort/` | `TopologicalSort`, with a vertex-universe overload beside its `IEnumerable` one | flat — only one tier exists (§15) |
 | `Traversal/` | `BreadthFirst/{BreadthFirstTraversal,LevelGroupedBreadthFirstTraversal,IBreadthFirstHooks,ILevelGroupedHooks}`, `DepthFirst/{DepthFirstSearch,DepthFirstTraversal,IDepthFirstHooks}`, `TopDown/{TopDownTraversal,ITopDownHooks,NodePosition}` | by traversal order; `DepthFirstSearch` is the weakest tier (no topology witness at all, a bare `Func`, §12), beside `DepthFirstTraversal` |
-| `Walking/` | `BreadthFirstWalk`, `DepthFirstWalk`, `TopDownWalk`, `IStopCheck`, `AlgebraStopCheck`, `NoStopCheck`, `IVisitGuard`, `TrackedVisitGuard`, `DenseVisitGuard`, `UnguardedVisit`, `Unit` | flat — the guard tier (tree vs. graph vs. dense universe) is a constructor parameter, not a file split (§13.2), and the stop check a type argument (§19.10) |
+| `Walking/` | `BreadthFirstWalk`, `DepthFirstWalk`, `TopDownWalk`, `IStopCheck`, `AlgebraStopCheck`, `NoStopCheck`, `IVisitGuard`, `SetVisitGuard`, `UnguardedVisit`, `Unit` | flat — the guard tier (tree vs. graph vs. dense universe) is a constructor parameter, not a file split (§13.2), and the stop check a type argument (§19.10) |
 
 **`Mechanisms/`** holds state its caller owns, kept to a policy the caller can observe (§17.6b):
 
@@ -1140,7 +1140,7 @@ separate, non-reused domains per §5's domain-reuse rule (sorting never reuses s
 A type that is an algorithm's own cursor or range-grouping state is not a Representation of the
 sequence being searched or sorted, wherever it was first written. `SearchRange` and `SortBounds`
 are Operations-internal (their own doc comments say so), the same bucket §12.2 puts
-`TrackedVisitGuard` in, and they sit beside their algorithms in `Algorithms/Searching/` and
+`SetVisitGuard` in, and they sit beside their algorithms in `Algorithms/Searching/` and
 `Algorithms/Sorting/`.
 
 ### 13.7 What joins `Graph/`, and `ICache`
@@ -1188,7 +1188,7 @@ structure, not about one algorithm. `IVertices` names every vertex a topology ha
 `IDenseVertices` states the stronger bijection between its vertices and its indices. The index is
 the vertex's identity only when the representation that carries the vertex defines it:
 `GridVertices` numbers a board's open cells, so a cell's rank is the board's own fact and
-`DenseVisitGuard` is a `bool[]` whose `ShouldVisit` reads and sets the vertex's own slot; a
+`DenseVertexSet` is a `bool[]` whose `Add` reads and sets the vertex's own slot; a
 `HammingVertices` does the same for a value representation of a Hamming graph's strings, so a Hamming
 walk keeps no node per value. An index
 into an arena whose storage lives elsewhere is that identity once a witness carries the storage, so
@@ -1208,6 +1208,16 @@ no index of its own. The connectivity walkers use it where reference identity wo
 wrong: `BridgesAndArticulationPoints`' parent-edge skip and `StronglyConnectedComponents`' component
 drain both compare by the default comparer, so a value vertex's parent edge is skipped and its
 drain terminates, while a class vertex keeps reference identity unless it overrides `Equals`.
+
+Per-vertex state is a property map, in the Boost Graph Library's sense: `IVertexSet` (membership)
+and `IVertexMap` (a value per vertex, with "never set" distinct from "set to the default") in
+`DataStructures/Graph/Contracts/Properties/` state what an algorithm keeps beside a graph apart from
+how it is stored. `HashVertexSet`/`HashVertexMap` serve any vertex type; `DenseVertexSet`/
+`DenseVertexMap` serve an `IDenseVertices` universe with one array slot per vertex and no hash. Each
+witness is a struct whose storage is behind a reference, so copies threaded through a recursion share
+one state and every call is a constrained call. The walks' graph-safe guard is one `SetVisitGuard`
+over the set contract - the hashed and dense guards that each kept their own storage are gone - and
+`VertexPropertyMapContractTests` holds both witnesses of each contract to a list or dictionary model.
 
 The two tier contracts are laws, not labels: `TreeSuccessorsContractTests` and
 `DagSuccessorsContractTests` hold every library witness to them over a whole graph. The DAG law is
@@ -2669,7 +2679,7 @@ Splitting those four apart was considered and rejected for two reasons. First, s
 depend on single-assembly encapsulation: the walk and fold engines, their visit guards and each
 structure's storage stay `internal` behind public entry points. `IVisitGuard`'s own doc comment
 argues that *"nothing outside this assembly (its test projects aside) can reach one…
-TrackedVisitGuard's constructor stays internal too, so outside code cannot construct a working
+SetVisitGuard is internal too, so outside code cannot construct
 one"*, which stops being true the moment its consumers are a different assembly. Splitting would
 force that surface public or thread a dozen `InternalsVisibleTo` attributes through the tree.
 

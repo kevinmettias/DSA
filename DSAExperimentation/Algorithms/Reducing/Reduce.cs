@@ -2,6 +2,7 @@ using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.Algorithms.Walking;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Algorithms.Reducing;
 
@@ -11,8 +12,8 @@ namespace DSAExperimentation.Algorithms.Reducing;
 // caller-visible parameter, so an unguarded reduce over a topology that doesn't
 // prove unique ancestry is unrepresentable. Tree
 // only compiles against ITreeTopology and always uses UnguardedVisit; Graph is the
-// only path into a cyclic/shared topology, and it always pays for
-// TrackedVisitGuard.
+// only path into a cyclic/shared topology, and it always pays for a visited set
+// (SetVisitGuard over a HashVertexSet, or a DenseVertexSet over a dense universe).
 //
 // The engines beneath these entry points take ISuccessors, an adjacency value over a
 // notnull vertex. Each static-witness entry point keeps its signature and hands the
@@ -201,8 +202,8 @@ public static partial class Reduce
         where TAlgebra : struct, IReduceAlgebra<TNode, TState>
         => TOrderStrategy.EvaluateFrom<
             StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
-            TrackedVisitGuard<TNode>, TAlgebra, TState>(
-            roots, seed, default, new TrackedVisitGuard<TNode>([]));
+            SetVisitGuard<TNode, HashVertexSet<TNode>>, TAlgebra, TState>(
+            roots, seed, default, new SetVisitGuard<TNode, HashVertexSet<TNode>>(new HashVertexSet<TNode>([])));
 
     // In the topology's own child order.
     /// <summary>Reduces every node the roots reach, in the topology's own child order, walking from all of them at once.</summary>
@@ -235,8 +236,8 @@ public static partial class Reduce
         where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
         => TOrderStrategy.EvaluateFrom<
-            TSuccessors, TChildren, TOrder, TOrderedChildren, TrackedVisitGuard<TVertex>, TAlgebra, TState>(
-            roots, seed, successors, new TrackedVisitGuard<TVertex>([]));
+            TSuccessors, TChildren, TOrder, TOrderedChildren, SetVisitGuard<TVertex, HashVertexSet<TVertex>>, TAlgebra, TState>(
+            roots, seed, successors, new SetVisitGuard<TVertex, HashVertexSet<TVertex>>(new HashVertexSet<TVertex>([])));
 
     // In the topology's own child order.
     /// <summary>Reduces every vertex the roots reach, in the topology's own child order, walking from all of them at once.</summary>
@@ -283,8 +284,8 @@ public static partial class Reduce
             ? seed
             : TOrderStrategy.Evaluate<
                 StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
-                TrackedVisitGuard<TNode>, TAlgebra, TState>(
-                root, seed, default, new TrackedVisitGuard<TNode>(visited));
+                SetVisitGuard<TNode, HashVertexSet<TNode>>, TAlgebra, TState>(
+                root, seed, default, new SetVisitGuard<TNode, HashVertexSet<TNode>>(new HashVertexSet<TNode>(visited)));
 
     // In the topology's own child order.
     /// <summary>
@@ -333,8 +334,8 @@ public static partial class Reduce
         => !visited.Add(root)
             ? seed
             : TOrderStrategy.Evaluate<
-                TSuccessors, TChildren, TOrder, TOrderedChildren, TrackedVisitGuard<TVertex>, TAlgebra, TState>(
-                root, seed, successors, new TrackedVisitGuard<TVertex>(visited));
+                TSuccessors, TChildren, TOrder, TOrderedChildren, SetVisitGuard<TVertex, HashVertexSet<TVertex>>, TAlgebra, TState>(
+                root, seed, successors, new SetVisitGuard<TVertex, HashVertexSet<TVertex>>(new HashVertexSet<TVertex>(visited)));
 
     // In the topology's own child order.
     /// <summary>
@@ -394,11 +395,11 @@ public static partial class Reduce
         where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
     {
-        var guard = new DenseVisitGuard<TVertex, TVertices>(vertices);
+        var guard = new SetVisitGuard<TVertex, DenseVertexSet<TVertex, TVertices>>(new DenseVertexSet<TVertex, TVertices>(vertices));
         guard.ShouldVisit(root);
 
         return TOrderStrategy.Evaluate<
-            TSuccessors, TChildren, TOrder, TOrderedChildren, DenseVisitGuard<TVertex, TVertices>, TAlgebra, TState>(
+            TSuccessors, TChildren, TOrder, TOrderedChildren, SetVisitGuard<TVertex, DenseVertexSet<TVertex, TVertices>>, TAlgebra, TState>(
             root, seed, successors, guard);
     }
 
@@ -441,8 +442,8 @@ public static partial class Reduce
         where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
         => TOrderStrategy.EvaluateFrom<
-            TSuccessors, TChildren, TOrder, TOrderedChildren, DenseVisitGuard<TVertex, TVertices>, TAlgebra, TState>(
-            roots, seed, successors, new DenseVisitGuard<TVertex, TVertices>(vertices));
+            TSuccessors, TChildren, TOrder, TOrderedChildren, SetVisitGuard<TVertex, DenseVertexSet<TVertex, TVertices>>, TAlgebra, TState>(
+            roots, seed, successors, new SetVisitGuard<TVertex, DenseVertexSet<TVertex, TVertices>>(new DenseVertexSet<TVertex, TVertices>(vertices)));
 
     // In the topology's own child order.
     /// <summary>

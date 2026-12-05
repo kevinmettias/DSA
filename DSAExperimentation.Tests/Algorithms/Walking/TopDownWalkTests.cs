@@ -5,6 +5,7 @@ using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.Traversal.TopDown.Fixtures;
 using DSAExperimentation.Tests.Algorithms.Walking.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Tests.Algorithms.Walking;
 
@@ -64,8 +65,8 @@ public sealed partial class TopDownWalkTests
         TopDownWalk.Walk<
             TestNode, StaticGraphSuccessors<TestTopology, TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
             NaturalChildOrder<TestNode, ListChildren<TestNode>>, ListChildren<TestNode>,
-            TrackedVisitGuard<TestNode>, RecordingPathHooks, RecordingPathHooks.PathSoFar>(
-            root, new RecordingPathHooks.PathSoFar([root.Name], recorded), 0, default, new TrackedVisitGuard<TestNode>([root]));
+            SetVisitGuard<TestNode, HashVertexSet<TestNode>>, RecordingPathHooks, RecordingPathHooks.PathSoFar>(
+            root, new RecordingPathHooks.PathSoFar([root.Name], recorded), 0, default, new SetVisitGuard<TestNode, HashVertexSet<TestNode>>(new HashVertexSet<TestNode>([root])));
 
         Assert.Equal(["A", "A/B", "A/B/C"], recorded.Select(r => r.Item1));
     }

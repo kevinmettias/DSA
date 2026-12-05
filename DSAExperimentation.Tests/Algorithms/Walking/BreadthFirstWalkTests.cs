@@ -3,6 +3,7 @@ using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.Walking.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Tests.Algorithms.Walking;
 
@@ -58,7 +59,7 @@ public sealed partial class BreadthFirstWalkTests
     public void NextLevel_AppliesTheGuardSoASharedChildAppearsOnce()
     {
         var (root, shared) = WalkGraphs.DiamondShare();
-        var guard = new TrackedVisitGuard<TestNode>([root]);
+        var guard = new SetVisitGuard<TestNode, HashVertexSet<TestNode>>(new HashVertexSet<TestNode>([root]));
 
         var level1 = NextLevelWith([root], guard);
         var level2 = NextLevelWith(level1, guard);
@@ -85,7 +86,7 @@ public sealed partial class BreadthFirstWalkTests
         var root = Build(shape);
 
         return IsTrackedGuardNeeded(shape)
-            ? WalkWith(root, new TrackedVisitGuard<TestNode>([root]))
+            ? WalkWith(root, new SetVisitGuard<TestNode, HashVertexSet<TestNode>>(new HashVertexSet<TestNode>([root])))
             : WalkWith(root, new UnguardedVisit<TestNode>());
     }
 
@@ -94,7 +95,7 @@ public sealed partial class BreadthFirstWalkTests
         var root = Build(shape);
 
         return IsTrackedGuardNeeded(shape)
-            ? NextLevelWith([root], new TrackedVisitGuard<TestNode>([root]))
+            ? NextLevelWith([root], new SetVisitGuard<TestNode, HashVertexSet<TestNode>>(new HashVertexSet<TestNode>([root])))
             : NextLevelWith([root], new UnguardedVisit<TestNode>());
     }
 

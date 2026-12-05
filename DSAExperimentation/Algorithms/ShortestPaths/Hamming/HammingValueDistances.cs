@@ -6,7 +6,7 @@ namespace DSAExperimentation.Algorithms.ShortestPaths.Hamming;
 
 // HammingDistances fixed to the value representation instead of HammingNode: the same breadth-first
 // answers through BreadthFirstDistances' universe overloads, so the walk keeps no node per string and
-// its visited set is DenseVisitGuard's bool array keyed by a string's own rank. From and To are the
+// its visited set is DenseVertexSet's bool array keyed by a string's own rank. From and To are the
 // graph-following arm over HammingSuccessors; MutationDistance is the generated-mutation arm over
 // HammingMutationSuccessors, with the allowed values plus the start as its universe.
 /// <summary>Breadth-first distances over a Hamming graph's values, with no node per string.</summary>
@@ -35,7 +35,7 @@ public static class HammingValueDistances
             successors, vertices, root, target);
 
     // HammingSearch.MutationDistance's answer through the same engine: the universe ranks every allowed
-    // value and the start, because DenseVisitGuard indexes by rank and the start need not be allowed.
+    // value and the start, because DenseVertexSet indexes by rank and the start need not be allowed.
     /// <summary>
     /// Finds the fewest one-character mutations that turn a start value into a target through allowed values.
     /// </summary>

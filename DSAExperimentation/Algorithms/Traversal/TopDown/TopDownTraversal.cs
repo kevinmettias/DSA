@@ -2,6 +2,7 @@ using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.Algorithms.Walking;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Algorithms.Traversal.TopDown;
 
@@ -88,8 +89,8 @@ public static class TopDownTraversal
 
         TopDownWalk.Walk<
             TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
-            TrackedVisitGuard<TNode>, THooks, TState>(
-            root, initialState, 0, default, new TrackedVisitGuard<TNode>(new HashSet<TNode> { root }));
+            SetVisitGuard<TNode, HashVertexSet<TNode>>, THooks, TState>(
+            root, initialState, 0, default, new SetVisitGuard<TNode, HashVertexSet<TNode>>(new HashVertexSet<TNode>(new HashSet<TNode> { root })));
     }
 
     // In the topology's own child order.

@@ -14,10 +14,10 @@ namespace DSAExperimentation.Algorithms.Traversal.DepthFirst;
 // No Representation axis at all: a Func<TNode, IEnumerable<TNode>> has no alternate physical
 // layout to abstract over the way a sequence does - it's already the atomic, opaque capability.
 // The explicit stack and visited set below are Operations-internal scratch state (the same bucket
-// as Graph's TrackedVisitGuard or BinarySearch's SearchRange), not a Representation of the input -
+// as Graph's SetVisitGuard or BinarySearch's SearchRange), not a Representation of the input -
 // the mirror image of DynamicArray (ARCHITECTURE.md §4.1: Representation only, no Topology).
 //
-// Unconditional cycle defense, no tiering: unlike Graph's UnguardedVisit/TrackedVisitGuard split
+// Unconditional cycle defense, no tiering: unlike Graph's UnguardedVisit/SetVisitGuard split
 // (earned because Graph's tree tier has a real guarantee to exploit), Traverse never gets any
 // promise stronger than "arbitrary function," so it only ever needs the guarded shape.
 //

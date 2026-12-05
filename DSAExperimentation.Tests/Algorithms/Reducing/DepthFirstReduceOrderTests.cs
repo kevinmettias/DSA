@@ -4,6 +4,7 @@ using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.Reducing.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Tests.Algorithms.Reducing;
 
@@ -31,7 +32,7 @@ public sealed partial class DepthFirstReduceOrderTests
         var root = TestTrees.NArySample();
         var b = root.Children[0];
 
-        var walk = Evaluate(root, new TrackedVisitGuard<TestNode>([root, b]));
+        var walk = Evaluate(root, new SetVisitGuard<TestNode, HashVertexSet<TestNode>>(new HashVertexSet<TestNode>([root, b])));
 
         Assert.Equal("*(A0(C1)(D1(G2)))", walk);
     }

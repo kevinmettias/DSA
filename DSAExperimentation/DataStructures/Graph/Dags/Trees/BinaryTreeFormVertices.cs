@@ -3,7 +3,7 @@ using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 namespace DSAExperimentation.DataStructures.Graph.Dags.Trees;
 
 // The form's dense universe: node i is vertex i, so an index is the vertex's own identity (§21.9),
-// which is the bijection IDenseVertices states. P2.3's universe overloads and DenseVisitGuard then
+// which is the bijection IDenseVertices states. P2.3's universe overloads and DenseVertexSet then
 // walk a derived form with an array visited set and no vertex map.
 /// <summary>A <see cref="BinaryTreeForm{TValue}"/>'s nodes as a dense vertex universe.</summary>
 /// <typeparam name="TValue">The value each node holds.</typeparam>

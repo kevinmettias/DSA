@@ -3,6 +3,7 @@ using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.Walking.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Tests.Algorithms.Walking;
 
@@ -75,7 +76,7 @@ public sealed partial class DepthFirstWalkTests
         var root = Build(example.Shape);
 
         return IsTrackedGuardNeeded(example.Shape)
-            ? WalkFrom(root, example.StartDepth, new TrackedVisitGuard<TestNode>([root]))
+            ? WalkFrom(root, example.StartDepth, new SetVisitGuard<TestNode, HashVertexSet<TestNode>>(new HashVertexSet<TestNode>([root])))
             : WalkFrom(root, example.StartDepth, new UnguardedVisit<TestNode>());
     }
 

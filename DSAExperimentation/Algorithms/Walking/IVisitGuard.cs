@@ -16,10 +16,10 @@ namespace DSAExperimentation.Algorithms.Walking;
 // "pick any guard for any topology" - DepthFirstWalk/BreadthFirstWalk, the only
 // things that actually execute a walk against a topology, stay internal, so nothing
 // outside this assembly (its test projects aside) can reach one no matter which
-// guard it names; and TrackedVisitGuard's
-// constructor stays internal too, so outside code cannot construct a working one
-// (its default value holds no set and throws on first use). Reduce.Tree/Reduce.Graph
-// remain the only way in, and they still choose the guard themselves.
+// guard it names; and SetVisitGuard is internal too, so outside code cannot construct
+// one, though the vertex sets it is built over are public property maps.
+// Reduce.Tree/Reduce.Graph remain the only way in, and they still choose the guard
+// themselves.
 internal interface IVisitGuard<TNode>
     where TNode : notnull
 {

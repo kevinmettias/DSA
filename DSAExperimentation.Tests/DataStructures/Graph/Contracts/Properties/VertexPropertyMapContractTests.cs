@@ -1,0 +1,127 @@
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
+using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+
+namespace DSAExperimentation.Tests.DataStructures.Graph.Contracts.Properties;
+
+// The property-map contracts' laws, held by every witness: a set answers membership as a list model
+// does under random adds and removes, and a map answers as a dictionary model does - in particular a
+// vertex never set has no value even when another vertex holds the value type's default. Copies share
+// storage. The dense and hashed witnesses must be indistinguishable through the contract.
+public sealed class VertexPropertyMapContractTests
+{
+    private const int VertexCount = 12;
+    private const int Operations = 500;
+    private const int Seed = 2026;
+    private const int OperationKinds = 3;
+
+    private static readonly ArrayVertices<int> Universe = new([.. Enumerable.Range(100, VertexCount)]);
+
+    [Fact]
+    public void VertexSet_EveryWitness_AnswersAsASetModel()
+    {
+        AssertSetModel(new HashVertexSet<int>());
+        AssertSetModel(new DenseVertexSet<int, ArrayVertices<int>>(Universe));
+    }
+
+    [Fact]
+    public void VertexMap_EveryWitness_AnswersAsADictionaryModel()
+    {
+        AssertMapModel(new HashVertexMap<int, int>());
+        AssertMapModel(new DenseVertexMap<int, int, ArrayVertices<int>>(Universe));
+    }
+
+    [Fact]
+    public void VertexMap_DefaultValueSet_IsTellableFromNeverSet()
+    {
+        AssertDefaultIsAValue(new HashVertexMap<int, int>());
+        AssertDefaultIsAValue(new DenseVertexMap<int, int, ArrayVertices<int>>(Universe));
+    }
+
+    [Fact]
+    public void VertexSetAndMap_Copies_ShareStorage()
+    {
+        var set = new DenseVertexSet<int, ArrayVertices<int>>(Universe);
+        var setCopy = set;
+        set.Add(Vertex(3));
+
+        var map = new DenseVertexMap<int, int, ArrayVertices<int>>(Universe);
+        var mapCopy = map;
+        map.Set(Vertex(4), 9);
+
+        Assert.True(setCopy.Contains(Vertex(3)));
+        Assert.True(mapCopy.TryGetValue(Vertex(4), out var value));
+        Assert.Equal(9, value);
+    }
+
+    [Fact]
+    public void HashVertexMap_OverAnExistingDictionary_WritesThrough()
+    {
+        var values = new Dictionary<int, int>();
+        var map = new HashVertexMap<int, int>(values);
+
+        map.Set(Vertex(1), 5);
+
+        Assert.Equal(5, values[Vertex(1)]);
+        Assert.Same(values, map.Values);
+    }
+
+    private static void AssertSetModel<TSet>(TSet set)
+        where TSet : struct, IVertexSet<int>
+    {
+        var random = new Random(Seed);
+        var model = new HashSet<int>();
+
+        for (var operation = 0; operation < Operations; operation++)
+        {
+            var vertex = Vertex(random.Next(VertexCount));
+
+            switch (random.Next(OperationKinds))
+            {
+                case 0:
+                    Assert.Equal(model.Add(vertex), set.Add(vertex));
+                    break;
+                case 1:
+                    Assert.Equal(model.Remove(vertex), set.Remove(vertex));
+                    break;
+                default:
+                    Assert.Equal(model.Contains(vertex), set.Contains(vertex));
+                    break;
+            }
+        }
+    }
+
+    private static void AssertMapModel<TMap>(TMap map)
+        where TMap : struct, IVertexMap<int, int>
+    {
+        var random = new Random(Seed);
+        var model = new Dictionary<int, int>();
+
+        for (var operation = 0; operation < Operations; operation++)
+        {
+            var vertex = Vertex(random.Next(VertexCount));
+
+            if (random.Next(2) == 0)
+            {
+                var value = random.Next(-3, 3);
+                model[vertex] = value;
+                map.Set(vertex, value);
+            }
+            else
+            {
+                Assert.Equal(model.TryGetValue(vertex, out var expected), map.TryGetValue(vertex, out var actual));
+                Assert.Equal(expected, actual);
+            }
+        }
+    }
+
+    private static void AssertDefaultIsAValue<TMap>(TMap map)
+        where TMap : struct, IVertexMap<int, int>
+    {
+        map.Set(Vertex(0), 0);
+
+        Assert.True(map.TryGetValue(Vertex(0), out _));
+        Assert.False(map.TryGetValue(Vertex(1), out _));
+    }
+
+    private static int Vertex(int index) => Universe.VertexAt(index);
+}

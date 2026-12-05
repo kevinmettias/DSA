@@ -71,7 +71,7 @@ public sealed partial class StateGraphTests
 
     // The value-vertex arm answers the same questions the graph does, over the same ring and filter:
     // StateSpaceVertices numbers exactly the states the filter keeps, StateSpaceSuccessors writes a
-    // state's kept moves into the one buffer the space sizes, and DenseVisitGuard keys its visited set
+    // state's kept moves into the one buffer the space sizes, and DenseVertexSet keys its visited set
     // by each state's rank. The node walk's answers are the control.
     [Fact]
     public void StateSpaceVertices_RankEveryKeptStateAndNoOther()

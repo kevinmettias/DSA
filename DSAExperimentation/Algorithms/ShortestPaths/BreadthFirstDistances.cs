@@ -37,7 +37,7 @@ public static class BreadthFirstDistances
             BreadthFirstReduceOrder<TNode>,
             DistanceMapReduceAlgebra<TNode>, Dictionary<TNode, int>>(root);
 
-    // The same map when the vertex is its own dense index: DenseVisitGuard's bool array replaces the
+    // The same map when the vertex is its own dense index: DenseVertexSet's bool array replaces the
     // visited set, so no vertex is hashed. Every root named here must be a vertex of the universe,
     // since the guard indexes by rank.
     /// <summary>Counts the fewest edges from a root to every vertex it reaches, in a universe-keyed graph.</summary>

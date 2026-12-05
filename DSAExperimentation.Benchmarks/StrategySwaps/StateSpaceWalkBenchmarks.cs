@@ -12,7 +12,7 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // One lock space searched two ways: the reference StateNode per kept combination, whose children
 // StateTopology reads from successor lists built with the graph, and the value vertex - the
 // combination string itself - over StateSpaceVertices, whose children StateSpaceSuccessors writes into
-// the one buffer the space sizes and whose visited set is DenseVisitGuard's bool array keyed by the
+// the one buffer the space sizes and whose visited set is DenseVertexSet's bool array keyed by the
 // combination's rank. The map arms answer the distance to "5555" in the map each search built, and the
 // search arms answer the same distance from the early-stopping walk, so all four answer one question.
 // Both representations are built in setup, as the consumers' own benchmarks build theirs, so the row
