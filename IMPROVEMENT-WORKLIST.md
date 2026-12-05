@@ -5088,7 +5088,9 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     question as LeetCode poses it. Several of the importer's reasons drop cases that break a
     constraint the statement states (`OutOfBounds`, `NoAnswer`, `AnswerNotOfDeclaredType`,
     `NotOfDeclaredType`, and any later one of the same kind), and so lose them from the catalog and
-    from every report.
+    from every report (P2.8a and P2.8c retired `OutOfBounds`, `AnswerNotOfDeclaredType` and
+    `NoAnswer`; `NotOfDeclaredType` alone remains, 310 cases over 78 questions whose values no typed
+    promise can see — P2.8b, owner queue).
   - Change:
     - Measure first: the import report per reason, each dropped case with its question and the
       constraint it breaks, recorded in this item before anything changes.
@@ -12298,6 +12300,47 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   workflow files, the 1,105 solution classes, and `git diff` showing only this ledger. Docs-only,
   so the ledger is the only changed file and no build, test or lint scope applies beyond the
   lander's gate. (w5)
+
+- 2026-12-04 — P2.8's parent record holds when re-read against HEAD, its Why's pre-item claim is
+  marked with what the parts landed, and its proof reruns. The heading's five landings are ancestors
+  of HEAD and are the parts by message: `61c45fb1` (P2.8a), `d24badfb` and `d2862194f` (P2.8c),
+  `efc1c0e5` (P2.8d) and `84dad124` (P2.8e); P2.8b waits on the owner queue (`:6610`), whose entry
+  states the 310 cases over 78 questions and the one question, `minimum-distance-between-bst-nodes`,
+  with no solution file. At HEAD `DatasetDropReason` holds six members (ReferenceFailed,
+  InputNotSplit, NamesDiffer, NotTranslatable, NotOfDeclaredType, Duplicate) with no `OutOfBounds`,
+  `AnswerNotOfDeclaredType` or `NoAnswer`; `DatasetCaseConverter` drops no case for a bound or an
+  answer type; `CatalogColumns.IsPromiseKept` asks `KeepsDeclaredBounds` (`CatalogColumns.cs:56-62`)
+  before the declared promise, parsing the bounds once per question (`:67-78`); the `dataset-report`
+  verb reads the same conversion without writing a case file and escapes each dropped case to one
+  row (`DatasetCommand.cs:14-16`, `:57-62`); and no later commit changes what they state (the
+  snapshot's last change is `d2862194f`, the solution promises' `d2862194f`, and the converter's and
+  the harness column's `8281f9df0`, which corrects a comment and drops a using). The
+  measurement record re-derives: the four tables hold 2,403 OutOfBounds, 309 NotOfDeclaredType, 216
+  AnswerNotOfDeclaredType and 31 NoAnswer case rows over 301, 78, 16 and 5 distinct questions;
+  76,190 kept + 10,258 dropped = 86,448; after P2.8a 78,539 + 7,909 = 86,448; and after P2.8c
+  78,752 + 7,696 and 78,782 + 7,666 = 86,448. The snapshot at HEAD holds 78,782 `"Inputs"` rows in
+  863 files, exactly the final kept count. The Findings hold: all 307 distinct questions in the
+  OutOfBounds, AnswerNotOfDeclaredType and NoAnswer tables carry a `[LeetCodeQuestion]` attribute
+  among the 1,105 attribute-bearing solution files, and exactly one of NotOfDeclaredType's 78,
+  `minimum-distance-between-bst-nodes`, does not. One correction: the Why's "Several of the
+  importer's reasons drop cases ... and so lose them from the catalog and from every report" now
+  carries what the parts landed — P2.8a and P2.8c retired `OutOfBounds`, `AnswerNotOfDeclaredType`
+  and `NoAnswer`, and `NotOfDeclaredType` alone remains, 310 cases over 78 questions whose values no
+  typed promise can see (P2.8b, owner queue). The item's Proof reran: removing
+  `Promise = typeof(DecodeWaysPromise)` from `DecodeWaysSolution`'s attribute failed both strategies
+  (2 of 2, each "Judged 140, Failed 36"), and the file restored byte for byte (`git status` clean,
+  `git diff` empty) passes 2 of 2 again. No status, done-when, must-not, code, test, benchmark or
+  pending-list entry changes. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-3` by w3, `records-p1.7-audit` and `records-p2.1-parent-audit` elsewhere) or waits
+  (P2.7-W2a to W2d on the phase-2 measurement's remaining sub-passes, P2.8b on the owner queue,
+  P3.3-W2 on P3.4, phase 3's audit on phase 2's and phase 4 on phase 3's). It claims
+  `records-p2.8-parent-audit`. Checked: the five landings' messages and ancestry, the enum, the
+  converter, `CatalogColumns`, the `dataset-report` verb, the owner-queue entry, the four tables'
+  case and question counts, the before/after arithmetic, the snapshot's 78,782 rows in 863 files and
+  its newest commits, the 307 enrolled questions and the one that is not, the 1,105 attribute files,
+  and the DecodeWays run before, during and after the mutation with the byte-identical restore.
+  Docs-only, so the ledger is the only changed file and no build, test or lint scope applies beyond
+  the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
