@@ -2749,7 +2749,8 @@ fixed workload.
   - Proof: make `CellChildren`'s `OpenStepsOf` skip the passability test and the agreement test
     must fail; restore it byte for byte and the test returns to green.
 
-- **P2.3 The vertex universe and dense identity — DONE (2026-12-04; runs after P2.2-W2).**
+- **P2.3 The vertex universe and dense identity — DONE (2026-12-04, landed as `bc403b79f`; runs
+  after P2.2-W2).**
   - Why: a whole-graph algorithm takes an `IEnumerable<TNode>` the caller must get right — every
     vertex, not only the sources — and nothing checks it: `TopologicalSort.TrySort`,
     `BellmanFord.TryComputeDistances`, `AllPairsShortestPaths.TryComputeDistances` and
@@ -2804,8 +2805,9 @@ fixed workload.
       `MinimumSpanningTree.Kruskal` take any `IVertices` and enumerate it into the same body, since
       none assumes an index; `AllPairsShortestPaths.TryComputeDistances` takes `IDenseVertices` and
       sizes and keys its matrix by `IndexOf` and `VertexAt`, so its dense path builds no vertex
-      dictionary — `DenseDistanceMatrix` grows a universe form of its seeding and its reading beside
-      the dictionary one, and `Refine` is shared. Only the full form and the natural-order or
+      dictionary — `DenseDistanceMatrix` grows a universe form of its seeding beside the dictionary
+      one, `AllPairsShortestPaths` reads the matrix back off the universe's own indices beside its
+      dictionary reading, and `Refine` is shared. Only the full form and the natural-order or
       default convenience are added for each entry point, P2.2's rule for entry points. Each keeps
       its existing static topology parameters. `TopologicalSort` keeps its one body: its universe
       overload enumerates into the `IEnumerable` form, the 2026-12-03 decision recorded in "L12 loop
@@ -10991,6 +10993,43 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   run; the mutation and its byte-identical restore; and `git diff` showing only this ledger after
   the edit. Docs-only, so the ledger is the only changed file and no build, test or lint scope
   applies beyond the lander's gate. (w2)
+- 2026-12-04 — P2.3's record holds against HEAD, with one statement corrected about where the dense
+  matrix's reading form lives. `IVertices`/`IDenseVertices` sit in `Graph/Contracts/Topologies/`
+  with `Count`, `VertexAt`, `IndexOf` and `notnull`; the internal `DenseVisitGuard<TVertex,
+  TVertices>` is a `bool[]` sized by `Count` whose `ShouldVisit` reads and sets one slot, and only
+  `Reduce.Graph`/`GraphFromAll`'s universe overloads construct it while every existing overload
+  keeps `TrackedVisitGuard`, so no caller can name a guard or reach an unguarded graph reduce;
+  `GridVertices` reads the board's two rank tables built once and cached (`-1` for a blocked or
+  off-board cell); `TopologicalSort`, `BellmanFord` and `Kruskal` take `IVertices` and enumerate it
+  into their existing bodies, `AllPairsShortestPaths` takes `IDenseVertices` and builds no vertex
+  map, and each static universe overload delegates through `StaticWeightedSuccessors` where
+  P2.4-W2 moved the body to the instance shape. Every done-when has its evidence: `GridVerticesTests`
+  holds the five laws on the 6-open-of-9 board; `ReduceTests` shows the universe walk visiting the
+  same cells in the same order as the list form, walks a `GetHashCode`-throwing vertex, and counts
+  one `IndexOf` per vertex through `CountingVertices`; and each algorithm's universe test answers
+  what its list test answers, cycles and reachable negative cycles included. ARCHITECTURE §3.2
+  (`:145-150`), §13.3's rows (`:900`, `:905`, `:945`, `:948`, `:951`, `:955`, `:957`) and §13.7's
+  index-identity paragraph (`:1134-1154`) name the mechanisms. The correction: the record said
+  "`DenseDistanceMatrix` grows a universe form of its seeding and its reading beside the dictionary
+  one", but at HEAD that file holds only the seeding forms (`BuildIndex`, the two
+  `BuildInitialMatrix`s, `SeedRow`/`RelaxEdge`); the two reading forms are `ToDistances` in
+  `AllPairsShortestPaths.cs:222` and `:250`, the universe one taking each cell's ends off
+  `VertexAt`. The sentence now says each file's part, so it reads true at HEAD without changing the
+  item's boundary, done-when or territory. The proof was rerun as stated: ranking a blocked cell in
+  `Grid.BuildRanks` failed 4 of 6 `GridVerticesTests` (count 9 for 6, the row-major order and the
+  bijection included); changing `GridVertices` to declare `IVertices<GridCell>` failed the
+  `DSAExperimentation` build with CS0315 at `GridShortestPath.cs:45` (`BreadthFirstDistances.To`
+  requires `IDenseVertices`), so a dense consumer stops compiling; the throwing-hash and
+  list-agreement proofs are the two `ReduceTests` above. Both files were restored byte for byte
+  (`git diff` empty) and the 78 tests of the filtered classes pass. This is the pass's unit because
+  every implementable item is claimed (`measure-phase-2` by w5, `measure-phase-3` by w4,
+  `records-p2.5-w2-audit` by w1 and `records-p2.6-w1b-audit` by w2) or waits (P2.7-W2a to W2d on
+  the measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4 on
+  the phase-2 audit). It claims `records-p2.3-audit`. Checked: the source and test files named
+  above at HEAD, `DenseDistanceMatrix.cs`, `AllPairsShortestPaths.cs`, ARCHITECTURE's sections
+  above, `git show --stat bc403b79f`, the baseline and mutation test runs, and `git diff` showing
+  only this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint
+  scope applies beyond the lander's gate. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
