@@ -1810,6 +1810,25 @@ for this line.**
     reports none on any file this item added or changed. `suppressions.json` gains two
     `check-literals` globs (the page writer's Markdown and the section split's separators) and two
     `check-tree-legibility` entries (a singular record against its plural set and writer). Gate PASS.
+    **Re-read 2026-12-04 (records pass):** the record holds at HEAD, with its test count and its
+    verdict count marked as the landing's. `DSAExperimentation.Learning.Tests` passes 205 of 205 —
+    the 138 above is the landing's count, and P1.5-W2's, P1.6's, P1.7's and P1.8-W3's tests supply
+    the rest — and a problem's strategies now carry six verdict counts rather than five: P1.8-W2
+    (`0b48baa1`) added `CatalogVerdictKind.NotApplicable`, which `ConceptPageRendererTests`' fixture
+    and every generated page now render ("not applicable 0" beside the five the landing named).
+    Everything else holds as recorded: the seven pages `ConceptSet` discovers and the README naming
+    the eleven families; `ConceptSections`' one declaration of the twelve titles and the `##`
+    marker with `BodyUnder` reading a section's and a record's prose; `PageFixtureConcept`'s two
+    present sections; `ConceptPageBuilder`'s gathered page and `ConceptPageRenderer`'s rules;
+    `ConceptApplications`' reuse by P1.6; implementations counted from the index's reaching
+    strategies and experiments dated from `baseline.tsv` or "no measured row"; and the four
+    `suppressions.json` entries (two `check-literals` globs, two `check-tree-legibility` entries).
+    The proof reran at HEAD: changing `SearchInsertByBinarySearchLowerBound`'s role from Composed to
+    Interview failed `GeneratedPages_MatchTheCode` on `MonotoneBoundarySearch.md`, and restoring the
+    file to its recorded content (`git diff` empty) and rebuilding returned it to green with the
+    whole project at 205 of 205. Regenerating with `pages` also left `git diff` empty; the working
+    copy's line endings differ from the blob's only because `core.autocrlf` checks out CRLF while
+    the writer emits LF, which the freshness test normalizes away.
 
 - **P1.5-W2 The authored sections of the slice concepts — DONE (2026-12-03).**
   - Why: §21.4 puts a page's authored sections first, and P1.5-W1 renders them as "not written
@@ -12736,6 +12755,38 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   nothing. Checked: both runs exited 0, all four logs carry `BenchmarkRunner: End`, the Workload
   column's four fingerprints appear 24 times each across the four logs, and `bdn-ab report` on each
   run gave the rows quoted in the item. (w3)
+- 2026-12-04 — P1.5-W1's record holds when re-read against HEAD, with its test count and verdict
+  count marked as the landing's. The `pages` command (`Program.cs:44-58`) renders every concept of
+  `ConceptSet` through `ConceptPages.Render` — `ConceptPageBuilder` gathering the page and
+  `ConceptPageRenderer` writing it — and writes `Generated/Concepts/<Name>.md` for the seven
+  concepts (`AnswerSearch`, `BinaryTreeFold`, `DagFold`, `GraphFold`, `LowerBoundSearch`,
+  `MonotoneBoundarySearch`, `TreeFold`) plus `Generated/README.md` naming the eleven families;
+  regenerating them at HEAD leaves `git diff` empty, so the writer and the committed pages agree.
+  `ConceptSections` still declares the twelve authored titles and the `##` marker once, `BodyUnder`
+  reads both a section's and a specialization record's prose, and `PageFixtureConcept` carries two
+  of the twelve sections. `ConceptPageBuilder` gathers related concepts, records, implementations
+  with their index-reaching counts, experiments with `baseline.tsv`'s date or "no measured row",
+  and `ConceptApplications`' problems grouped by variation, which P1.6's `StudyPages` reuses; the
+  four `suppressions.json` entries the landing added (two `check-literals` globs, two
+  `check-tree-legibility` entries) are still present. Two counts were the landing's: 138 of 138 is
+  now 205 of 205 (P1.5-W2's, P1.6's, P1.7's and P1.8-W3's tests), and "five verdict counts" is now
+  six, P1.8-W2 (`0b48baa1`) having added `CatalogVerdictKind.NotApplicable`, which the fixture and
+  every generated page render. The proof reran: changing
+  `SearchInsertByBinarySearchLowerBound`'s role from Composed to Interview failed
+  `GeneratedPages_MatchTheCode` on `MonotoneBoundarySearch.md`, and restoring the file to its
+  recorded content (`git diff` empty) and rebuilding passed that test and the project's 205 of 205.
+  Regeneration also leaves the working copy's line endings LF against `core.autocrlf`'s CRLF
+  checkout, which `git diff` normalizes and the freshness test compares away. This is the pass's
+  unit because every implementable item is claimed (`measure-phase-3` by w3, `records-p1.1` by w5
+  and `records-p1.7-audit` elsewhere) or waits (P2.7-W2a to W2d on the phase-2 measurement's
+  remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3's audit on phase 2's and
+  phase 4 on phase 3's). It claims `records-p1.5-w1-audit`. Checked: the seven committed pages,
+  the README and their regeneration, `Program.cs`, `ConceptPages.cs`, `ConceptPageBuilder.cs`,
+  `ConceptPageRenderer.cs`, `ConceptSections.cs`, `ConceptApplications.cs`,
+  `PageFixtureConcept.cs`/`.md`, `ConceptPagesTests`, `ConceptPageRendererTests`,
+  `CatalogVerdictKind` and `0b48baa1`, the four `suppressions.json` entries, the mutation and its
+  restore, and the project's 205 of 205. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
