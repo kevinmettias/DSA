@@ -11,6 +11,8 @@ public sealed partial class DeadlineQueueModelTests
 {
     private const int OpCount = 300;
 
+    private const int Horizon = 5;
+
     [Fact]
     public void DeadlineQueue_AgreesWithItsModel()
     {
@@ -39,8 +41,39 @@ public sealed partial class DeadlineQueueModelTests
         }
     }
 
+    // The bucketed configuration hands out the same answers under its narrower contract: every
+    // deadline lies at or after now and at most the horizon ahead, and the rule it implements is the
+    // same earliest-due-first order.
+    [Fact]
+    public void BucketedDeadlineQueue_AgreesWithTheSameModel()
+    {
+        var queue = new BucketedDeadlineQueue<int>(Horizon);
+        var model = new DeadlineModel();
+        var random = new Random(97531);
+        var now = 0;
+        var nextItem = 0;
+
+        for (var op = 0; op < OpCount; op++)
+        {
+            now += random.Next(0, 3);
+
+            switch (random.Next(0, 3))
+            {
+                case 0:
+                    Schedule((queue, model, now), nextItem++, now + random.Next(0, Horizon + 1));
+                    break;
+                case 1:
+                    Take(queue, model, now);
+                    break;
+                default:
+                    Assert.Equal(model.Count, queue.Count);
+                    break;
+            }
+        }
+    }
+
     private static void Schedule(
-        (DeadlineQueue<int> Queue, DeadlineModel Model, int Now) schedule,
+        (IDeadlineQueue<int> Queue, DeadlineModel Model, int Now) schedule,
         int item,
         int deadline)
     {
@@ -48,7 +81,7 @@ public sealed partial class DeadlineQueueModelTests
         schedule.Model.Schedule(item, deadline);
     }
 
-    private static void Take(DeadlineQueue<int> queue, DeadlineModel model, int now)
+    private static void Take(IDeadlineQueue<int> queue, DeadlineModel model, int now)
     {
         var modelTook = model.TryTake(now, out var expected);
         var queueTook = queue.TryTake(now, out var actual);

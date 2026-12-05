@@ -11633,6 +11633,26 @@ Reconciliation:
     of 5,593 and the learning suite 256 of 256; the gate reports 0 findings; `DSA.slnx` builds with
     0 warnings and 0 errors.
 
+- **P2.151 The bucketed deadline queue agrees with the same model — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the bucketed configuration implements the deadline rule with an O(1) ring under a narrower
+    contract - a deadline at or after now and at most the horizon ahead - and its tests are
+    examples; the same earliest-due model should hold of it, but nothing compared the two
+    configurations.
+  - Change:
+    - The deadline model test gained a second fact: 300 seeded schedules with deadlines inside the
+      horizon and takes at nondecreasing times, compared with the same earliest-due list model; the
+      handlers were widened to IDeadlineQueue so both configurations run the same comparison.
+  - Territory: `DSAExperimentation.Tests/Mechanisms/DeadlineQueue/DeadlineQueueModelTests.cs`; this
+    item.
+  - Done when: the main test project passes with both facts, the learning suite is unchanged, and
+    the gate reports no finding on the changed file.
+  - Must not: schedule outside the horizon (the contract refuses it) or weaken the unbounded
+    configuration's fact.
+  - Proof: both facts pass over their 300 operations; the main test project passes 5,594 of 5,594
+    and the learning suite 256 of 256; the gate reports 0 findings; `DSA.slnx` builds with 0
+    warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
