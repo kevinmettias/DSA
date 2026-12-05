@@ -140,6 +140,10 @@ DSAExperimentation.Algorithms.GameSearch.RetrogradeAnalysis+GamePositions`2	requ
 DSAExperimentation.Algorithms.GameSearch.SpragueGrundy	requires	DSAExperimentation.Domain.Mathematics.GameTheory.IImpartialGame`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.GameSearch.SpragueGrundy+ExcludedOptions`2	implements	DSAExperimentation.Algorithms.DynamicProgramming.IRecurrence`2	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.GameSearch.SpragueGrundy+ExcludedOptions`2	requires	DSAExperimentation.Domain.Mathematics.GameTheory.IImpartialGame`1	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.GameSearch.TransitionChildren`2	implements	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildren`1	Declared	declaration: implemented interface
+DSAExperimentation.Algorithms.GameSearch.TransitionChildren`2	requires	DSAExperimentation.Domain.Mathematics.GameTheory.ITransition`1	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.GameSearch.TransitionSuccessors`2	implements	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.ISuccessors`2	Declared	declaration: implemented interface
+DSAExperimentation.Algorithms.GameSearch.TransitionSuccessors`2	requires	DSAExperimentation.Domain.Mathematics.GameTheory.ITransition`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.GameSearch.TranspositionTable`2	implements	DSAExperimentation.Algorithms.GameSearch.ITranspositionTable`2	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Metrics.DiameterAlgebra`1	implements	DSAExperimentation.Algorithms.Folding.IFoldAlgebra`2	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Metrics.GraphEccentricity	requires	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildren`1	Declared	declaration: generic constraint
