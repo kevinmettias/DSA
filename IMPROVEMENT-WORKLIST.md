@@ -7019,6 +7019,28 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     throws; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,244 of
     5,244 and `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.28 The doubly linked list's reverse path as its own topology — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: P2.14 exposed a linked configuration's forward path as a tree-tier topology but left the
+    doubly linked list's `Previous` unnamed, though the review's linked-structure discussion says a
+    doubly linked list keeps two relations and the topology abstraction should say which is exposed.
+  - Change:
+    - `DoublyLinkedPredecessors<TValue>` declares `ITreeSuccessors` over the doubly linked node's
+      `Previous`, reusing the forward relation's one-or-none children view; the reverse path also
+      has unique ancestry, so it declares the tree tier.
+  - Territory: `DataStructures/LinkedList/`; `DSAExperimentation.Tests/DataStructures/LinkedList/`;
+    the generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's linked-list row
+    and forward-link paragraph; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the reverse path's
+    laws, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no node
+    shape or forward relation changes; no LeetCode, benchmark or solution file change.
+  - Must not: change `LinkedSuccessors`, add a link to a node configuration, or mix the two
+    relations into one witness.
+  - Proof: an interior node's reverse view names its `Previous` by identity; a head's view is empty
+    and its rank-0 read throws; a rank the path lacks throws; `DSAExperimentation` built with 0
+    warnings, `DSAExperimentation.Tests` passed 5,247 of 5,247 and `DSAExperimentation.Learning.Tests`
+    passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

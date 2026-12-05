@@ -942,7 +942,7 @@ Representations (§5 step 7, §13.5) co-locates with it:
 | `Heap/` | `IHeapOrder`, `MinHeapOrder`, `MaxHeapOrder`, `HeapArrayIndex`, `HeapArray`, `Heap` (§4); the heap array's complete tree is a witness in `Graph/Dags/Trees/Arrays/` |
 | `IntervalSet/` | `IntervalSet` — the one sanctioned upward reference, to `Algorithms/Searching` (§17.6a) |
 | `KeyedDisjointSet/` | `KeyedDisjointSet` — composes `DisjointSet` and `HashMap` (§10.4) |
-| `LinkedList/` | `LinkedNode` — the one linked node: a value and the forward link every list has, from which the singly, doubly and random-pointer nodes derive; `CycleDetection`, Floyd's walk over the forward link alone (§13.11); `LinkedSuccessors`, the forward path as a tree-tier successor topology, so graph, DAG and tree engines walk any linked configuration (§13.11) |
+| `LinkedList/` | `LinkedNode` — the one linked node: a value and the forward link every list has, from which the singly, doubly and random-pointer nodes derive; `CycleDetection`, Floyd's walk over the forward link alone (§13.11); `LinkedSuccessors`, the forward path as a tree-tier successor topology, so graph, DAG and tree engines walk any linked configuration, and `DoublyLinkedPredecessors`, the doubly linked list's reverse path as its own tree-tier view (§13.11) |
 | `MonotonicDeque/` | `IWindowOrder`, `MaxWindowOrder`, `MinWindowOrder`, `MonotonicDeque` — composes the unbounded `CircularBuffer` (§19.1, §20); `MinMaxWindow` — one `MonotonicDeque` per order (§19.1) |
 | `PrefixSums/` | `PrefixSums`, `MatrixPrefixSums` — consume `Domain/Mathematics/Algebra`'s `IAbelianGroup` (§19.2) |
 | `Queue/` | `Queue`, `BoundedQueue` — `CircularBuffer` unbounded and bounded, restricted to FIFO's ends (§20) |
@@ -1752,6 +1752,8 @@ over the singly linked node is what it declares:
 ancestry, so a graph, DAG or tree engine walks any linked configuration unchanged. A doubly linked
 node's `Previous` and a random-pointer node's `Random` are different relations, each its own view,
 never something the forward topology silently mixes in (the architecture review of 2026-12-04).
+`DoublyLinkedPredecessors` states the reverse relation the same way, so a doubly linked list's two
+directions are separately nameable topologies.
 
 **The forward link is the template's.** Every list links forward, so `Value` and `Next` are
 auto-properties of `LinkedNode<TNode, TValue>`, which is the forward contract: `CycleDetection` asks
