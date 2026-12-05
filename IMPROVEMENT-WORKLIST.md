@@ -3941,10 +3941,10 @@ fixed workload.
         guard, which cannot be entered at rank -1: 0 when it is also the target, null otherwise. An
         open start is searched exactly as the reference path searches it.
     - The tests share the consumers' cases. `GridShortestPathTests` gains a part asserting the same
-      three answers over `GridCell` on the same two boards, and `BreadthFirstDistancesTests` gains
-      cases over a grid's value vertices for `From`, `To` and `FromAll`. It held no grid case before
-      the arm, so the test set this item first named there did not exist; the existing methods of
-      both classes stay unchanged.
+      three answers over `GridCell` on the same two boards plus a fourth for a start the board's
+      universe does not rank, and `BreadthFirstDistancesTests` gains cases over a grid's value
+      vertices for `From`, `To` and `FromAll`. It held no grid case before the arm, so the test set
+      this item first named there did not exist; the existing methods of both classes stay unchanged.
     - `GridShortestPathBenchmarks` under `StrategySwaps` times the reference-node `Distance<TNodes>`
       and the value-vertex `Distance(Grid, GridCell, GridCell)` on the same boards, each built
       outside the timed region, and is named in "Measurement pending (phase 2)" by this pass, which
@@ -3980,6 +3980,29 @@ fixed workload.
     with the reason recorded in this item. Make the arm's `Grid` leave one wall passable and the
     shared answer test must fail; rank two cells the same in the arm's universe and the grid
     agreement test must fail, since the dense guard would skip one of them.
+    **Re-read 2026-12-04 (records pass):** the record holds at HEAD, with one sentence corrected to
+    the four value-vertex facts the landing added. What holds: `77730dd7` is an ancestor of HEAD and
+    no commit since it touches the five arm files; `BreadthFirstDistances` carries the three
+    universe overloads with the stated signatures (`From` `:52`, `FromAll` `:137`, `To` `:98`), each
+    one `Reduce.Graph`/`GraphFromAll` call through the dense-universe forms whose guard is
+    `DenseVisitGuard` (`Reduce.cs:397`, `:444`); `GridShortestPath` carries the value-vertex
+    `Distance(Grid, GridCell, GridCell)` (`:36`) beside the reference-node `Distance<TNodes>`
+    (`:20`), answering an unranked start as 0/null before the guard is constructed (`:40-43`);
+    `GridNode`, `GridTopology` and the reference-node form are untouched by the landing, and no
+    shipped consumer's file is in its diff; `GridShortestPathBenchmarks` times `ReferenceNode` over
+    `NodePerStep` against `ValueVertex` on the board built in setup (`:26-42`), the pending list
+    names the class, the catalog holds 1,105 `[LeetCodeQuestion(` classes, the landing adds the
+    three relationship rows (two `requires`, one benchmark baseline), and the two classes' 20 cases
+    pass at HEAD. The correction: the Change line said `GridShortestPathTests` gained "the same
+    three answers"; the landing added four value-vertex facts, the three answers plus
+    `Distance_ValueVertex_WalledStart_ReturnsNull`, which the arm's form states, and the sentence
+    now says four. The proof rerun, both mutations restored byte-identically: making `CellChildren`
+    treat the centre wall as open failed 4 of the 20 (the value-vertex routes-around-a-wall case and
+    all three grid agreements), the reference-only cases passing; ranking cell (1, 2) the same as
+    (0, 0) in `Grid.BuildRanks` failed 3 (the same routes case and the `From` and `FromAll`
+    agreements, the `To` agreement's target (2, 2) unaffected). `CellChildren.cs` and `Grid.cs`
+    returned to their hashes `a20d10ed7a3d5b698b1b2eb547abfc2c595aeb5d65ca0ff4e84792f000ceb11b`
+    and `2ebf90923f8ff1c2e6af93ff937f8eb69d7c78629ce0472dd9d861b6bd94eccf`.
 
 - **P2.7-W1h The Hamming arm — DONE (2026-12-04, landed as `49ecf346`; second of P2.7-W1's
   seven passes; split out of P2.7-W1a on 2026-12-04; runs after P2.6-W2 and P2.7-W1g, whose
@@ -13586,6 +13609,33 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   tables, `BenchmarkRunner: End` and fingerprints, `bdn-ab report` over `fold-run1` and `fold-run2`,
   the verdict arithmetic, and `git diff` showing only this ledger. Docs-only, so the ledger is the
   only committed file and no build, test or lint scope applies beyond the lander's gate. (w1)
+- 2026-12-04 — P2.7-W1g's record holds when re-read against HEAD, with one sentence corrected to the
+  four value-vertex facts its landing added, and its mutation proof rerun. The landing `77730dd7`
+  is an ancestor of HEAD, no commit since it touches the five arm files, and its diff adds no
+  shipped consumer. `BreadthFirstDistances`' three universe overloads (`From` `:52`, `FromAll`
+  `:137`, `To` `:98`) are one body each through `Reduce.Graph`/`GraphFromAll`'s dense-universe forms
+  (`DenseVisitGuard` at `Reduce.cs:397`, `:444`); `GridShortestPath.Distance(Grid, GridCell,
+  GridCell)` (`:36`) sits beside `Distance<TNodes>` (`:20`) and answers an unranked start as 0/null
+  before the guard is constructed (`:40-43`); `GridShortestPathBenchmarks` times `ReferenceNode` over
+  `NodePerStep` against `ValueVertex` on the board built in setup; the pending list names the class,
+  the catalog holds 1,105, the relationship index carries the landing's three rows, and the two
+  classes' 20 cases pass. The correction: the record said `GridShortestPathTests` gained "the same
+  three answers", where the landing added four facts — `Distance_ValueVertex_WalledStart_ReturnsNull`
+  is the fourth — so the sentence now says four. The proof rerun: opening the centre wall in
+  `CellChildren` failed 4 of 20 (the value-vertex routes case and all three grid agreements) with
+  the reference-only cases passing; ranking (1, 2) the same as (0, 0) in `Grid.BuildRanks` failed 3
+  (the routes case and the `From`/`FromAll` agreements), and both files were restored to their
+  recorded hashes. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` by w4, `measure-phase-3` by w3, `records-p1.5-w2-audit` and
+  `records-p3.4-2-audit` by other passes) or waits (P2.7-W2b to W2d on the measurement's remaining
+  sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3's audit on the phase-2 audit and
+  phase 4 on phase 3's), and W1g's record had not been re-read. It claims
+  `records-p2.7-w1g-audit`. Checked: the five arm files at HEAD, `git log` over them since the
+  landing, the two `Reduce` guard sites, the benchmark class, the pending list, the catalog count,
+  the landing's relationship and suppression diffs, the 20-case run at HEAD, the two mutations with
+  their failure lists and `sha256sum` restores, and `git diff` showing only this ledger. Docs-only,
+  so the ledger is the only changed file and no build or lint scope applies beyond the lander's
+  gate. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
