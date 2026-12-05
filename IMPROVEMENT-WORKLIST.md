@@ -8373,6 +8373,36 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,404 of 5,404 and
     `DSAExperimentation.Learning.Tests` passed 216 of 216.
 
+- **P2.74 The sliding-window sweeps, the boundary-maintenance family's window — DONE (2026-12-05;
+  the owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's boundary-maintenance table names binary search, two pointers and sliding
+    windows together; the library stated the monotone search (`BinarySearch`,
+    `MonotonePredicateSearch`) and nothing for the window, which the solutions hand-roll. The
+    family's third named member was the gap.
+  - Change:
+    - `SlidingWindowSteps` bundles a caller's mutable window state with its `AddRight`,
+      `RemoveLeft` and `IsFeasible`, as `BacktrackingSteps` bundles a backtracking search's rules.
+      `SlidingWindowSearch.Longest` shrinks the left edge while the window is infeasible,
+      `Shortest` shrinks while it is feasible, and `Count` is Longest's loop adding the run of
+      feasible lefts; `SlidingWindowResult` reports the found bounds or none. Each sweep's doc states
+      the monotonicity law it needs - shrinking preserves feasibility for Longest and Count, growing
+      for Shortest - and none is checked, the caller's precondition as with sortedness.
+  - Territory: `Algorithms/SlidingWindow/`; `DSAExperimentation.Tests/Algorithms/SlidingWindow/`;
+    `ARCHITECTURE.md` §13's algorithms row; this item.
+  - Done when: `DSAExperimentation` builds clean, its tests pass with the classic window conditions
+    and the differential check, and `DSAExperimentation.Learning.Tests` passes; no existing type
+    changes; no LeetCode, benchmark or solution file change.
+  - Must not: change a library type or a LeetCode tier, check either monotonicity law at run time, or
+    share one sweep where the laws differ (Shortest's is the opposite of Longest's, and a single
+    "shrink while infeasible" loop is wrong for it).
+  - Proof: the longest all-distinct run of the classic duplicate stream is three at [0, 2]; the
+    shortest window summing to seven in [2, 3, 1, 2, 4, 3] is the two items [4, 5]; the count of
+    windows with at most two distinct values in [1, 2, 1, 2, 3] is twelve and of windows summing to at
+    most two in [1, 1, 1] is five; no-feasible and empty sequences report none and nought; 100 random
+    sequences agree with an enumeration of every window for the count, the longest and the shortest;
+    `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,413 of 5,413
+    and `DSAExperimentation.Learning.Tests` passed 216 of 216.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
