@@ -11471,6 +11471,27 @@ Reconciliation:
   - Proof: `blind-candidate-dominance.md` reads the sentence under its generated note; the suite
     passes 256 of 256; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.143 The curated equivalence is proved on the code it names — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: P2.114 recorded the architecture's equivalence between a lower bound over a sorted array and
+    the first true of a monotone predicate, but no test compared the two library computations the
+    claim names; the curated relation rested on prose, and the review asks reductions and
+    correctness arguments to be independently validated.
+  - Change:
+    - A differential test over 200 seeded sorted arrays (duplicates kept, targets below, inside and
+      above) asserts `BinarySearch.LowerBound(items, target)` equals
+      `MonotonePredicateSearch.FirstTrue(0, length - 1, items[i] >= target)`, and the empty array
+      answers zero from both. The rule states that sortedness is what makes it monotone; the search
+      does not check that, as the concept's precondition says.
+  - Territory: `DSAExperimentation.Tests/Algorithms/Searching/LowerBoundEquivalenceTests.cs`; this
+    item.
+  - Done when: the main test project passes with the two facts, the learning suite is unchanged, and
+    the gate reports no finding on the new file.
+  - Must not: feed the rule an unsorted array (a precondition violation) or claim the fact proves
+    monotonicity rather than exercising it.
+  - Proof: both facts pass; the main test project passes 5,583 of 5,583 and the learning suite 256 of
+    256; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
