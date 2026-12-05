@@ -580,7 +580,8 @@ Rules for every item:
       algorithm applies to any integer; this `long` implementation does not. For compatibility its
       reach stays for now, recorded here as an implementation-domain restriction, not a budget
       limit. The domain is to be declared and enforced, as a declaration separate from reach once
-      phase 1 gives strategies one.
+      phase 1 gives strategies one. At HEAD P1.8-W1 (`a7638067`) declared and enforced it
+      (`CountKReducibleNumbersLessThanNDomain`), and its budget reach still sits beside the domain.
   - **The complete measurement (2026-12-02/03).** Every one of the 262 strategies of the 125
     questions, 8,982 strategy-case runs, is recorded in
     `DSAExperimentation.Benchmarks/strategy-reach.tsv` (P0.1-W6a): 8,872 rows, one per strategy and
@@ -727,8 +728,11 @@ Rules for every item:
         indexing a wrapped grid. CountKReducibleNumbersLessThanNSolution's brute force declares at
         most 63 binary digits, the largest non-negative value a long holds; `ParseBinaryDigits`
         refuses longer strings, so the 7 64-digit cases that read as negative n and returned 0 and
-        the 19 longer ones that threw OverflowException all refuse now. The 9,000,000-cell and
-        length-8 bounds stay as the separate budget reaches. Both strategies stay.
+        the 19 longer ones that threw OverflowException all refuse now. At the landing the
+        9,000,000-cell and length-8 bounds stayed as the separate budget reaches; P1.8-W2
+        (`0b48baa1b`) retired the 9,000,000-cell one when the declared domain took the six cases
+        over, so only Count K-Reducible's length-8 budget reach remains at HEAD. Both strategies
+        stay.
     - **P0.1-W6, P0.1 itself — DONE.** Once W1 to W5 are resolved, remeasure the affected strategies,
       then apply the saved draft, the migration, the evidence file and the comparison limits for the
       14 questions.
@@ -831,8 +835,8 @@ Rules for every item:
         only `P0.6-W1`'s A/A of three classes to run.
       - **Conflict resolution (w1 2026-12-03).** A later pass's re-landing, `8d47df1e` (based on
         `56ee2183`, which predates P0.2, P0.3 and P0.6-W3), conflicted because W6b had already
-        landed at `3214e811` with `39c75fc2`, and both are ancestors of HEAD. HEAD carries the item
-        in full: `[LeetCodeReach(` appears 135 times across 111 solution files, no solution sets the
+        landed at `3214e811` with `39c75fc2`, and both are ancestors of HEAD. HEAD then carried the
+        item in full: `[LeetCodeReach(` appeared 135 times across 111 solution files, no solution sets the
         question-level `Reach =`, `CatalogComparisons.cs` holds the 14 `CatalogComparisonReach`
         entries, the generator's and probes' tests are byte-identical to the re-landing's, and all
         eight named harness tests are present. The only differences `8d47df1e` would bring are an
@@ -842,6 +846,23 @@ Rules for every item:
         gate's limit, the branch tip having landed and gated), older comments, and the stale base's
         removal of P0.3's `CatalogVerification`, which must not be applied. No code change: redoing
         would revert a landed, audited fix.
+  - **Superseded 2026-12-04 (records re-read).** The 135 reaches over 111 solution files are the
+    landing's, as is W6b's "exactly the 135 strategies": P1.8-W1 (`a7638067`) declared the seven
+    restricted strategies' domains, and P1.8-W2 (`0b48baa1b`) retired Rectangle Overlap's reach when
+    its declared domain took the six excluded cases over, so at HEAD `[LeetCodeReach(` appears 134
+    times across 110 solution files, `RectangleOverlapReach.cs` is gone, and the unit-grid scan
+    carries `[LeetCodeDomain(typeof(RectangleOverlapDomain))]` instead. The measurement is
+    unchanged: `strategy-reach.tsv` still holds 8,872 rows over 122 questions (6,218 fine, 2,596
+    over-budget, 58 unsupported-input-domain), so "135 need a limit" remains the measurement's
+    split — 134 budget rows plus Rectangle Overlap's applicability row — while the code carries 134
+    budget reaches and no applicability reach; the 121 freed strategies and the 14 comparison
+    reaches are unchanged, `CatalogComparisons.cs` holds its 14 `CatalogComparisonReach` entries
+    beside 1,088 baselines, and no solution sets the question-level `Reach =`. Every landing the
+    record names is an ancestor of HEAD (W1 `8a19b675`, W2 `a252d999`, W3 `b6e4a49a`, W4
+    `5f003e39` and `af02e730`, W5 `160cd8cc`, W6a `065e2bb4`, W6b `3214e811` with `39c75fc2`), and
+    the eight named harness tests all exist in `CatalogColumnsTests.cs` and
+    `CatalogStrategyTests.cs`. No status, done-when, must-not, candidate, code, test, benchmark or
+    pending-list entry changes.
 
 - **P0.2 Per-strategy input rewriting — DONE.** `RewritesInput` makes the generated benchmark copy every
   arm's inputs before each iteration when perhaps one strategy of the question rewrites them
@@ -12833,6 +12854,39 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   landing's ancestry, the 205-test HEAD run and the mutation before and after its byte-identical
   restore. Docs-only, so the ledger is the only committed file and no build, test or lint scope
   applies beyond the lander's gate. (w5)
+- 2026-12-04 — P0.1's record is re-read against HEAD, and its reach count and its retired budget
+  reach are marked where P1.8 moved them. What holds: every landing the record names is an ancestor
+  of HEAD (`8a19b675`, `a252d999`, `b6e4a49a`, `5f003e39`/`af02e730`, `160cd8cc`, `065e2bb4`,
+  `3214e811` with `39c75fc2`); the seven W1 promises exist; the five W2 subset brute forces use
+  `1UL` masks with `1UL << 63` the stated bound; Cat and Mouse II's one-of-each findings, Fresh
+  Donuts' batch-modulo residue and Count K-Reducible's brute force are as recorded; the
+  `strategy-reach.tsv` measurement is unchanged — 8,872 data rows over 122 questions, 6,218 fine,
+  2,596 over-budget and 58 unsupported-input-domain; `CatalogComparisons.cs` holds 14
+  `CatalogComparisonReach` entries beside 1,088 baselines; no solution sets the question-level
+  `Reach =`; the eight named harness tests exist in `CatalogColumnsTests.cs` and
+  `CatalogStrategyTests.cs`; and every territory file exists. What is superseded: the landing's 135
+  `[LeetCodeReach(` over 111 solution files and W6b's "exactly the 135 strategies" are the
+  landing's — P1.8-W1 (`a7638067`) declared the seven restricted strategies' domains and P1.8-W2
+  (`0b48baa1b`) retired Rectangle Overlap's 9,000,000-cell reach when its domain took the six
+  excluded cases over, so at HEAD `[LeetCodeReach(` appears 134 times over 110 files,
+  `RectangleOverlapReach.cs` is gone, the unit-grid scan carries
+  `[LeetCodeDomain(typeof(RectangleOverlapDomain))]`, and only Count K-Reducible's length-8 budget
+  reach remains of W5's two. The measurement's own split still reads 135 need a limit (134 budget
+  rows plus Rectangle Overlap's applicability row), and the 121 freed strategies and 14 comparison
+  reaches are unchanged. Four edits, each naming the pass that moved it: F4 gains P1.8-W1's
+  declaration, W5's Outcome says which bound stayed, the conflict resolution's HEAD is put in the
+  past tense, and a dated supersession paragraph states HEAD's counts. This is the pass's unit
+  because every implementable item is claimed (`measure-phase-2` by w1, `measure-phase-3` by w3,
+  `records-p1.5-w2-audit` and `records-p1.8-w2-audit` elsewhere) or waits (P2.7-W2a to W2d on the
+  phase-2 measurement's sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3's audit on
+  phase 2's and phase 4 on phase 3's). It claims `records-p0.1-audit`. Checked: the eleven landing
+  hashes' ancestry and the Rectangle Overlap commit's deletion, the 134 reach attributes over 110
+  files by `git grep`, `git log -S` showing only the landing and P1.8-W2 changed the count, the
+  evidence file's header and per-column counts, `CatalogComparisons.cs`'s 14 entries and 1,088
+  baselines, the eight test names, the seven promises, the `1UL` masks, Fresh Donuts' residue,
+  Count K-Reducible's domain and reach, and `git diff` showing only this ledger. Docs-only, so the
+  ledger is the only changed file and no build, test or lint scope applies beyond the lander's
+  gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
