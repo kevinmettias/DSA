@@ -11479,6 +11479,43 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   at HEAD, their seven-line difference in `git diff d9de4ad9 HEAD`, the 1,105 folder count, and
   `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w4)
+- 2026-12-04 — P2.2-W2's record holds when re-read against HEAD, and its proof reruns. The three
+  types are the recorded shapes: `GridCell` is a `readonly record struct(int Row, int Col)`
+  (`GridCell.cs:13`); `GridSuccessors` is a `readonly struct` holding a `Grid` that returns
+  `new CellChildren(_grid, vertex)` (`GridSuccessors.cs:11-21`); and `CellChildren` reads the
+  open-step mask once in its constructor (`CellChildren.cs:35`, `OpenStepsOf` at `:57-73` tests
+  `grid.IsPassable` per step), so `Count` is a population count and `Get` walks to the i-th set bit
+  and throws past the end. The agreement holds where the item puts it:
+  `GridSuccessorsTests.Successors_AgreeWithGridTopologyCellForCellAndInOrder` compares
+  `GridSuccessors.Successors(GridCell)` with `GridTopology<NodePerStep>.GetChildren(GridNode)` cell
+  for cell over a walled board, and its octilinear sibling does the same over
+  `GridDirections.Octilinear`. Identity is stated on the contract at `ISuccessors.cs:13-15`
+  (`EqualityComparer<TVertex>.Default`, `where TVertex : notnull` rather than `TNode : class`). The
+  probe is
+  `ValueVertexIdentityTests`: `Reduce.Graph` walks a struct `ProbeVertex` with a `HashSet` whose
+  `GetHashCode` is constant, and the test requires `TypedCalls > 0` and `BoxedCalls == 0`, while
+  `TreeFold.Fold` asks no identity at all. The proof reran as recorded: `OpenStepsOf`'s condition
+  changed to `true || grid.IsPassable(...)` failed 7 of the 11 scoped tests — both agreement tests
+  (the walled board's and the octilinear one's), `Successors_CornerCell_HasTwoOpenNeighbours`,
+  `Successors_BlockedNeighboursAreExcluded`, `Count_CornerCell_HasTwoNeighbours`,
+  `Count_ImpassableNeighboursAreExcluded` and `Get_PastTheLastOpenNeighbour_Throws` — and the
+  file was restored byte-identically (`git status` clean) with 11 of 11 passing again.
+  `3a0ba6532` is the item's landing commit and an ancestor of HEAD; no later commit touched
+  `GridCell`, `GridSuccessors`, `CellChildren`, `ISuccessors` or the three test files, and P2.3's
+  `bc403b79f` only added `GridVertices` beside them and `Grid`'s rank tables. ARCHITECTURE §3.2
+  (`:151-153`) and §13.3's `Graph/Grids/` row (`:905`) name the three types and the value path, and
+  `relationships.tsv` holds the two `implements` rows (`:2830`, `:2837`). No statement of the item
+  needed correction. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` and `records-p2.7m-m1a-9-lock` by w5, `records-p2.7-w1c-audit` by w4,
+  `records-p2.7-w1f-audit` by w2 and `records-p3.3-w1b-audit` by w3) or waits (P2.7-W2a to W2d on
+  the phase-2 measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, and
+  phase 4 on the phase-2 audit). It claims `records-p2.2-w2-audit`. Checked: the three types and
+  the three test files at HEAD, `ISuccessors.cs`'s identity statement, the two ARCHITECTURE
+  entries, the two `relationships.tsv` rows, `3a0ba6532`'s stat and ancestry,
+  `git log 3a0ba6532..HEAD` over the types and tests, `bc403b79f`'s stat over the grid folders, and
+  the 11-test filtered run before, during and after the mutation, with `git diff` showing only this
+  ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope applies
+  beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
