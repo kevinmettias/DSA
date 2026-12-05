@@ -4663,8 +4663,10 @@ fixed workload.
 - **P2.7-M The phase-2 measurement — SPECIFIED (2026-12-04; the phase's measurement pass, split on
   2026-12-04 into four parts in two methods, then into sub-passes that each fit one pass — one
   class each in M1a and M1b, at most two in M2a and M2b; runs after the seven arm passes and before
-  P2.7-W2 and the phase-2 audit; each pass claims `measure-phase-2`).** The preamble's one pass
-  times 37 classes three ways — two A/B
+  P2.7-W2 and the phase-2 audit; each pass claims `measure-phase-2`). Deferred this round by the
+  owner's 2026-12-04 directive (the phase-2 preamble): no BenchmarkDotNet run of any kind, so no
+  sub-pass runs and no pass claims `measure-phase-2` until the owner reopens the round.** The
+  preamble's one pass times 37 classes three ways — two A/B
   passes and an A/A — and a measured class-run here averages 2 m 16 s (four class-runs of
   `FoldTierBenchmarks` and `BalancedTreeFoldBenchmarks` in 9 m 03 s, 2026-12-04), so 37 classes on
   two sides are about 2 h 48 m and the two passes and the A/A about 8 h (P2.9's three added
@@ -5600,7 +5602,9 @@ fixed workload.
       gate. (w1)
 
 - **P2.7-W2b The algorithm retarget selection — SPECIFIED (2026-12-04; second of P2.7-W2's four
-  passes; runs after P2.7-M1b).** The seven classes P2.7-M1b times are the algorithm retargets
+  passes; runs after P2.7-M1b; deferred this round with P2.7-M by the owner's 2026-12-04 directive,
+  which allows no BenchmarkDotNet run, so the rows it reads are not taken until the owner reopens
+  the round).** The seven classes P2.7-M1b times are the algorithm retargets
   P2.4-W2 and P2.4-W3 moved, read against the phase base `514c86d5`.
   - Why: as W2a's, for the algorithm bodies rather than the engines: their old bodies exist only
     at the phase base, so only M1b's rows can judge the retarget's cost for those consumers.
@@ -5649,7 +5653,9 @@ fixed workload.
     only the body change; no shipped call site is rewired, so there is no losing arm to revert.
 
 - **P2.7-W2c The library-arm selection — SPECIFIED (2026-12-04; third of P2.7-W2's four passes;
-  runs after P2.7-M2a and after the post-P2.9 measurement of the workloads P2.9 fixes).** The eleven
+  runs after P2.7-M2a and after the post-P2.9 measurement of the workloads P2.9 fixes; deferred this
+  round with P2.7-M by the owner's 2026-12-04 directive, which allows no BenchmarkDotNet run, so the
+  rows it reads are not taken until the owner reopens the round).** The eleven
   classes P2.7-M2a times carry the added library arms P2.6-W1a,
   P2.6-W2, P2.7-W1g, P2.7-W1h, P2.7-W1i and P2.7-W1b added; each arm's reference path is the arm
   it retargets, which P2.7-M's record names as its control — the class baseline only where the
@@ -5710,7 +5716,9 @@ fixed workload.
     the shipped code is no longer the measured arm, which the commit's table must catch.
 
 - **P2.7-W2d The solution-arm selection — SPECIFIED (2026-12-04; fourth of P2.7-W2's four passes;
-  runs after P2.7-M2b).** The ten generated classes P2.7-M2b times enrol the solution strategies
+  runs after P2.7-M2b; deferred this round with P2.7-M by the owner's 2026-12-04 directive, which
+  allows no BenchmarkDotNet run, so the rows it reads are not taken until the owner reopens the
+  round).** The ten generated classes P2.7-M2b times enrol the solution strategies
   P2.7-W1d and P2.7-W1e added; each added strategy's reference path is the existing strategy it
   retargets, which P2.7-M's record names as its control, not the generated class's baseline, which
   P0.4 seeds from the first-declared strategy.
@@ -5758,6 +5766,11 @@ fixed workload.
     and, for every moved one, the pair that moved it; each of the eight W1f drops carries W1f's
     reason; revert a moved call site to the old arm and the shipped code is no longer the measured
     arm, which the commit's table must catch.
+
+**Deferred this round: the owner's 2026-12-04 directive (the phase-2 preamble) allows no
+BenchmarkDotNet run of any kind, so no class below is measured and no measurement pass is claimed
+until the owner reopens the round; the list is kept so the classes it names are not lost, not as a
+live to-do.**
 
 Measurement pending (phase 2): the seven engine-level `StrategySwaps` classes P2.2-W1's retarget
 times — `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks`, `BalancedTreeFoldBenchmarks`,
@@ -9074,6 +9087,30 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   It claims `records-owner-queue-p17`. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies.
 
+- 2026-12-05 — The owner's 2026-12-04 architectural-stabilization directive (`b3c11395a`, the
+  phase-2 preamble) is propagated to the four phase-2 items that still read as live measurement
+  work: P2.7-M, P2.7-W2b, P2.7-W2c and P2.7-W2d now say in their headings that they are deferred
+  this round, and the "Measurement pending (phase 2)" list opens by saying no class below is
+  measured and no measurement pass is claimed until the owner reopens the round. The directive
+  says "No BenchmarkDotNet run of any kind this round. `P2.7-M` and `P2.7-W2b` to `P2.7-W2d` are
+  deferred, not done: their items stay specified and are left unclaimed", but each of the four
+  headings stated only its dependency ("runs after P2.7-M1b", "each pass claims
+  `measure-phase-2`"), and the pending list read as a to-do; the phase-3 and phase-4 sections
+  already carry a DEFERRED line, phase 2 did not. A `measure-phase-2` claim is live at this pass
+  (created 00:37, with no owner file) and `F:/build/bdn-ab.lock` is present, so passes are still
+  being spent trying to measure what the owner deferred; the last records entry (00:36) reasoned
+  from the measurement being live. No status, requirement, done-when, must-not, class,
+  row, verdict or pending-list entry changes: the four items stay SPECIFIED and the list is kept
+  so its classes are not lost. This is the pass's unit because every implementable item is claimed
+  or deferred: the phase-2 audit is claimed (`audit-phase-2`, w4), the phase measurement is
+  deferred by the owner and unusable while the directive holds, P2.7-W2b to W2d wait on rows the
+  directive forbids taking, P2.8b waits on the owner queue, phase 3's items wait on phase 2's audit
+  and its measurement is deferred, and phase 4 is deferred by the same directive. It claims
+  `records-deferred-phase2`. Checked: the directive's text and landing (`b3c11395a`), the four
+  headings and the phase-2 pending list at HEAD, the phase-3 and phase-4 DEFERRED lines, the
+  claims directory's `measure-phase-2` and `audit-phase-2`, the lock's presence, and `git diff`
+  showing only this ledger's five regions and this entry. Docs-only, so the ledger is the only
+  changed file and no build, test or lint scope applies. (w1)
 - 2026-12-04 — P2.12's record is re-read against HEAD and its Change corrected to the contract's
   two-parameter form; the priority-direction fix that changed it (`5f65a8c84`) had updated
   `ARCHITECTURE.md` §4 but left this item stating `IPriorityQueue<Element>`. At HEAD the contract
