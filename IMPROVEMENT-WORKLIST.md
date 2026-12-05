@@ -11653,6 +11653,29 @@ Reconciliation:
     and the learning suite 256 of 256; the gate reports 0 findings; `DSA.slnx` builds with 0
     warnings and 0 errors.
 
+- **P2.152 The contiguous strategies agree with models of their rules — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the contiguous allocators' rules - maximal free runs, first-fit taking the earliest run long
+    enough, best-fit the smallest with the earlier start on a tie, and an exact release whose
+    neighbours merge again - were covered by examples; splitting a run, coalescing two releases and
+    an exact-length refusal on a held start are interleavings only a model stream forms.
+  - Change:
+    - A differential test drives both first-fit and best-fit through 300 seeded requests for runs of
+      one to five identities, releases of runs the model holds, releases of pairs that may or may not
+      name one, and free-count questions, comparing every start, release answer and free count with a
+      boolean-run model of the rules. The first run of the best-fit fact caught a model error - the
+      model offered a run's tail as a smaller run - which the fix confined to run starts; the
+      implementation agreed once the model was right.
+  - Territory: `DSAExperimentation.Tests/Mechanisms/Allocation/ContiguousAllocatorModelTests.cs`;
+    this item.
+  - Done when: the main test project passes with the two facts, the learning suite is unchanged,
+      and the gate reports no finding on the new file.
+  - Must not: derive the model from the free-run list's internals, treat a run's interior as a
+    candidate run start, or read one seed as exhaustive.
+  - Proof: both differential facts pass over their 300 operations; the main test project passes
+    5,596 of 5,596 and the learning suite 256 of 256; the gate reports 0 findings; `DSA.slnx` builds
+    with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
