@@ -7681,6 +7681,30 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     is ignored; `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,339
     of 5,339 and `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.51 The mergeable leftist-heap configuration — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's heaps row lists mergeable configurations among a priority queue's choices.
+    `Heap` and `DaryHeap` are array-layout, non-mergeable witnesses; the priority-queue contract had
+    no meldable form.
+  - Change:
+    - `LeftistHeap<Element, TOrder>` is a linked heap over null-path ranks whose merge is its
+      primitive: push, pop and meld all read as one `Merge`, with the children swapped so the left
+      spine is never shorter. It takes the static ordering and satisfies
+      `IPriorityQueue<Element, TOrder>`, the contract's current two-parameter shape.
+    - `MergeWith` joins another heap into it and empties the other.
+  - Territory: `DataStructures/Heap/`; `DSAExperimentation.Tests/DataStructures/Heap/`; the
+    generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §4's heap table; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the heap laws and
+    the merge, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no
+    other type changes; no LeetCode, benchmark or solution file change.
+  - Must not: change `Heap`, `DaryHeap`, `IPriorityQueue` or an order witness, or leave the merged
+    heap holding elements.
+  - Proof: min and max configurations pop their full sequences in order; merging two three-element
+    heaps answers the six in order and leaves the other empty; an empty heap refuses both Try forms;
+    the heap answers through `IPriorityQueue`; `DSAExperimentation` built with 0 warnings,
+    `DSAExperimentation.Tests` passed 5,344 of 5,344 and `DSAExperimentation.Learning.Tests` passed
+    205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
