@@ -25,6 +25,10 @@ namespace DSAExperimentation.Algorithms.TopologicalSort;
 // so TrySort returns true with an ordering that silently omits it. A false result
 // therefore also doesn't distinguish a true cycle from a caller-omitted descendant - both
 // present identically as leftover in-degree.
+//
+// Which ready node goes first is the algorithm's one freedom, so it is a type argument: TFrontier
+// (IReadyFrontier) decides which topological order comes out - FIFO, LIFO or by priority - and the
+// overloads without a frontier keep the FIFO queue they always used.
 /// <summary>Orders a graph's nodes so each precedes its children, or reports that a cycle prevents it.</summary>
 public static class TopologicalSort
 {
@@ -46,28 +50,42 @@ public static class TopologicalSort
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
+        => Sort<TNode, TTopology, TChildren, TOrder, TOrderedChildren,
+            QueueReadyFrontier<TNode, DataStructures.Queue.Queue<TNode>>>(
+            nodes, new(new DataStructures.Queue.Queue<TNode>()), out ordering);
+
+    /// <summary>
+    /// Orders the nodes so each precedes all of its children, taking the next node from the ready ones in the
+    /// frontier's release discipline.
+    /// </summary>
+    /// <param name="nodes">
+    /// Every node of the graph, not only its sources; a repeat counts once, and a node left out can go
+    /// missing from <paramref name="ordering"/> unreported.
+    /// </param>
+    /// <param name="frontier">
+    /// An empty frontier whose discipline picks which ready node is ordered next, and so which topological
+    /// order comes out.
+    /// </param>
+    /// <param name="ordering">
+    /// The nodes with each before all of its children; when the sort fails, only those no cycle blocked.
+    /// </param>
+    /// <returns><c>true</c> when every node was ordered; <c>false</c> when a cycle left some unordered.</returns>
+    /// <exception cref="ArgumentException"><paramref name="frontier"/> already holds nodes.</exception>
+    public static bool TrySort<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier>(
+        IEnumerable<TNode> nodes, TFrontier frontier, out List<TNode> ordering)
+        where TNode : class
+        where TTopology : struct, IGraphTopology<TNode, TChildren>
+        where TChildren : struct, IChildren<TNode>
+        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TNode>
+        where TFrontier : struct, IReadyFrontier<TNode>
     {
-        // Distinct() guards more than a frontier double-enqueue: without it, a repeated
-        // input node inflates every child's in-degree once per occurrence in the pass
-        // below, and the same repeated node then drains that inflation back out via one
-        // decrement per occurrence during the walk - producing a silently duplicated
-        // ordering, not a caught failure.
-        var vertices = nodes.Distinct().ToList();
-        var inDegree = BuildInDegree<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(vertices);
-
-        var frontier = new Queue<TNode>(vertices.Where(vertex => inDegree[vertex] == 0));
-        var sorted = new List<TNode>(vertices.Count);
-
-        while (frontier.Count > 0)
+        if (frontier.Count != 0)
         {
-            var node = frontier.Dequeue();
-            sorted.Add(node);
-
-            ReleaseChildren<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(node, inDegree, frontier);
+            throw new ArgumentException("The frontier must start empty.", nameof(frontier));
         }
 
-        ordering = sorted;
-        return sorted.Count == vertices.Count;
+        return Sort<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier>(nodes, frontier, out ordering);
     }
 
     // In the topology's own child order.
@@ -138,6 +156,44 @@ public static class TopologicalSort
         }
     }
 
+    private static bool Sort<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier>(
+        IEnumerable<TNode> nodes, TFrontier frontier, out List<TNode> ordering)
+        where TNode : class
+        where TTopology : struct, IGraphTopology<TNode, TChildren>
+        where TChildren : struct, IChildren<TNode>
+        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TNode>
+        where TFrontier : struct, IReadyFrontier<TNode>
+    {
+        // Distinct() guards more than a frontier double-release: without it, a repeated
+        // input node inflates every child's in-degree once per occurrence in the pass
+        // below, and the same repeated node then drains that inflation back out via one
+        // decrement per occurrence during the walk - producing a silently duplicated
+        // ordering, not a caught failure.
+        var vertices = nodes.Distinct().ToList();
+        var inDegree = BuildInDegree<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(vertices);
+
+        foreach (var vertex in vertices)
+        {
+            if (inDegree[vertex] == 0)
+            {
+                frontier.Release(vertex);
+            }
+        }
+
+        var sorted = new List<TNode>(vertices.Count);
+
+        while (frontier.TryTakeNext(out var node))
+        {
+            sorted.Add(node);
+
+            ReleaseChildren<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier>(node, inDegree, frontier);
+        }
+
+        ordering = sorted;
+        return sorted.Count == vertices.Count;
+    }
+
     private static Dictionary<TNode, int> BuildInDegree<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(
         List<TNode> vertices)
         where TNode : class
@@ -168,13 +224,14 @@ public static class TopologicalSort
     // and this still has to degrade to an incomplete result rather than throw - the
     // same "wrong answer, never an exception" shape every other unenforced precondition
     // in this repo has.
-    private static void ReleaseChildren<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(
-        TNode node, Dictionary<TNode, int> inDegree, Queue<TNode> frontier)
+    private static void ReleaseChildren<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier>(
+        TNode node, Dictionary<TNode, int> inDegree, TFrontier frontier)
         where TNode : class
         where TTopology : struct, IGraphTopology<TNode, TChildren>
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
+        where TFrontier : struct, IReadyFrontier<TNode>
     {
         var children = TOrder.Apply(TTopology.GetChildren(node));
         for (var i = 0; i < children.Count; i++)
@@ -185,7 +242,7 @@ public static class TopologicalSort
 
             if (remaining == 0)
             {
-                frontier.Enqueue(child);
+                frontier.Release(child);
             }
         }
     }
