@@ -4164,10 +4164,12 @@ fixed workload.
       `ConnectedComponentsOrderBenchmarks`; M1a-8
       `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks`; M1a-9
       `NumberOfWaysToArriveAtDestinationBenchmarks`; all nine in the pending list. In every
-      sub-pass run `bdn-ab run -before <the 514c86d5 worktree> -after <HEAD worktree> -build`
-      twice and `bdn-ab run -before <the 514c86d5 worktree> -aa -build` once over its own class,
-      with `-lock F:/build/bdn-ab.lock`; the before worktree is a `git worktree add --detach` of
-      `514c86d5`, whose checkout carries no Release output, and `bdn-ab` runs `dotnet run -c
+      sub-pass run `bdn-ab run -before F:/build/loop/scratch/phase2-base -after <HEAD worktree>
+      -build` twice and `bdn-ab run -before F:/build/loop/scratch/phase2-base -aa -build` once over
+      its own class, with `-lock F:/build/bdn-ab.lock`; the before side is the owner-created
+      checkout of `514c86d5` at `F:/build/loop/scratch/phase2-base` (the owner queue's answered
+      entry), whose tree carries no Release output until `-build` compiles it, and `bdn-ab` runs
+      `dotnet run -c
       Release --no-build`, so a run without `-build` stops at its first class with no summary
       table (exit 4); `-build` compiles both sides before any class runs, and `-aa` builds its
       one side once. `bdn-ab report -aa <the A/A run> <pass one>` and
@@ -4230,8 +4232,11 @@ fixed workload.
     - Each sub-pass appends its record to this item: the environment block, the two passes' rows,
       the A/A's widths, and for every candidate arm the moved-or-kept verdict with its own row and
       its control's row, which together decide it, or the reason it was not measured. A part closes
-      when all of its sub-passes are recorded, and the item closes when the four parts are. The
-      before worktree is removed after M1b, and no scratch or lock is left behind.
+      when all of its sub-passes are recorded, and the item closes when the four parts are. A
+      sub-pass neither removes nor moves the owner's before checkout,
+      `F:/build/loop/scratch/phase2-base`: the phase-2 audit removes it once M1a and M1b are
+      recorded (the owner queue's answered entry), and no scratch or log directory of the
+      sub-pass's own is left behind.
     - **Record — M1a-1 `FoldTierBenchmarks` (2026-12-04).** Environment: .NET 10.0.13
       (10.0.1326.50504), X64 RyuJIT AVX2; SDK 10.0.402; Windows 11 (10.0.26300.10075). Two A/B
       passes (phase base `514c86d5` vs `69d3473b`) and one A/A, all with `-lock F:/build/bdn-ab.lock`.
@@ -4645,8 +4650,9 @@ fixed workload.
       state changes that class's fingerprint with no change to the logical input. Logs:
       `F:/build/loop/scratch/w5/M1a-8/pass1/`, `.../pass2/` and `.../aa/`.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
-    `F:/build/loop/scratch/w<i>/` and `F:/build` for the worktrees. A measurement part changes no
-    repository file, so nothing it ships moves.
+    `F:/build/loop/scratch/w<i>/`, and the owner's `F:/build/loop/scratch/phase2-base` before
+    checkout, which a sub-pass reads and `-build` compiles but never creates, removes or moves. A
+    measurement part changes no repository file, so nothing it ships moves.
   - Done when:
     - each of the four parts has its record, with its environment, its rows and an A/A judgment for
       every candidate arm; a part's record is complete when every one of its sub-passes is;
@@ -4666,7 +4672,9 @@ fixed workload.
       added arm by a phase-base A/B (the base has no such arm, and `bdn-ab` pairs arms by position
       and reports only arms both sides measured);
     - move a consumer or select a shipped path — that is P2.7-W2's — or change a benchmark's arms;
-    - leave a worktree, a log directory in the repository, or the lock behind.
+    - leave a worktree it created, a log directory in the repository, or the lock behind, or
+      remove or move the owner's `F:/build/loop/scratch/phase2-base` before checkout, which the
+      phase-2 audit removes once M1a and M1b are recorded.
   - Proof: a kept candidate's record quotes the candidate and control rows that kept it and a
     moved one's the pair that moved it; each sub-pass's log directory shows its two passes and the
     A/A; rerunning the A/A on the same HEAD reproduces its own change for every judged row; every
@@ -10255,6 +10263,32 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   only; the full entry and the `NoAnswer` entry read intact after the deletion; and `git diff`
   shows only this ledger. Docs-only, so no build, test or lint scope applies beyond the lander's
   gate. (w2)
+
+- 2026-12-04 — P2.7-M names the owner-created before checkout and stops ordering its removal. The
+  item's M1a invocation still said the before side was "a `git worktree add --detach` of
+  `514c86d5`" and its Change closed "The before worktree is removed after M1b"; neither statement
+  survives the owner queue's answered entry (2026-12-04, option (b) by hand), which records that the
+  before checkout exists at `F:/build/loop/scratch/phase2-base`, that every remaining M1a and M1b
+  sub-pass names it as `-before`, and that it is not to be removed or moved because "the phase-2
+  audit removes it once M1a and M1b are recorded". Why: M1b has not run, so the item's removal
+  instruction was live — the next measurement pass reading M1b-7's step would have deleted the
+  checkout the audit must remove and that the rest of M1b reads. The item now gives the path in both
+  commands, calls the before side the owner-created checkout, and its Territory, closing sentence
+  and Must-not say a sub-pass reads and compiles it with `-build` and never creates, removes or
+  moves it. Nothing
+  else changes: no sub-pass, class, candidate, record, verdict, pending entry or done-when
+  requirement moves, and M1a-2 to M1a-8's records already name the same path, so the corrected text
+  states the practice those rows were taken under. This is the pass's unit because every
+  implementable item is claimed (`measure-phase-2` by w5, `measure-phase-3` by w4) or waits (P2.7-W2a
+  to W2d on the measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, and
+  phase 4 on the phase-2 audit). It claims `records-p2.7m-before-checkout`. Checked: the owner
+  queue's answered entry, M1a-2 to M1a-8's records naming `F:/build/loop/scratch/phase2-base`, the
+  directory's own content (`RestrictedPathChildTopology.cs` is still there, which HEAD removed, and
+  no `_rankTables` field, which P2.3 added, so it is the pre-phase-2 tree), a file-wide search for
+  "removed after M1b" and "before worktree" (the item's own text was the only live order; the two
+  dated decision entries that quote the old invocation stand as history), and `git diff` showing
+  only this ledger. Docs-only, so the ledger is the only changed file and no build, test or lint
+  scope applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
