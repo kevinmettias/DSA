@@ -5471,8 +5471,8 @@ each run its own A/A, because both classes are additive and no phase-base side c
 (§21.5, §21.6). P3.3's W2 follows P3.4 and precedes the audit, so the form it ships is the form P3.4
 measured.
 
-- **P3.1 The neutral binary tree and its four derivations — SPECIFIED (2026-12-03; split 2026-12-04
-  into P3.1-W1 and P3.1-W2; runs first in phase 3).** The item holds two passes: the form with its
+- **P3.1 The neutral binary tree and its four derivations — DONE (2026-12-04, both passes; split
+  2026-12-04 into P3.1-W1 and P3.1-W2; runs first in phase 3).** The item holds two passes: the form with its
   dense universe, its dedicated-tree adapter and the slots-to-tree bridge (W1), and the form's slot
   view with the three successor witnesses that read it in the shape D35 settled (W2). W1 runs first
   in phase 3; W2 runs after W1. Its why is unchanged:
@@ -5560,8 +5560,12 @@ measured.
     dense-guard overload must stop compiling; make `SlotTreeSuccessors` return only slot 0 and the
     dedicated tree's agreement test must fail.
 
-- **P3.1-W2 The form's slot view and its three successor witnesses — SPECIFIED (2026-12-04; second
-  of P3.1's two passes; D35 settled as presence beside the read, and runs after P3.1-W1).**
+- **P3.1-W2 The form's slot view and its three successor witnesses — DONE (2026-12-04, the owner's
+  session, by the owner's exception in "L12 loop decisions"; second of P3.1's two passes; D35 settled
+  as presence beside the read, and runs after P3.1-W1).** Verified: the four-derivation agreement
+  test, the DAG suite over `BinaryTreeFormDagSuccessors`, P2.5's tree suite over
+  `BinaryTreeFormTreeSuccessors`, and the proof (the tree witness reading right before left fails the
+  agreement test).
   - Why: the form is comparable at the graph, DAG and tree tiers only once its slots value and the
     three witnesses over it exist, each declaring exactly one tier so the compiler, not the caller,
     chooses what each tier may skip; their absence test is the compacting bridge's, which for the

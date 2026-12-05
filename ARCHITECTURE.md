@@ -1496,7 +1496,14 @@ takes either view and cannot write; `IMutableChildSlots` is the builder's capabi
 `ChildSlotsChildren` compacts a slots view back to `IChildren` for every n-ary engine, slot 0 before
 slot 1. `SlotTreeSuccessors` carries that compaction to the tree tier and adds no check: the tree
 promise it presents is the nodes', kept by construction for a tree `BinaryTreeForm.ToBinaryTreeNode`
-built, and by the caller's precondition for a hand-wired `BinaryTreeNode` (D15).
+built, and by the caller's precondition for a hand-wired `BinaryTreeNode` (D15). The form reaches
+the same tiers through its own slots: `BinaryTreeFormSlots` reads a form node's two slots in D35's
+shape, presence beside the read, an absent slot answering `BinaryTreeForm.Absent` that no caller
+follows, and `BinaryTreeFormSuccessors`, `BinaryTreeFormDagSuccessors` and
+`BinaryTreeFormTreeSuccessors` each return that view through `ChildSlotsChildren`, left before right.
+They are one relation declared at the graph, DAG and tree tiers, so the general-graph, DAG and n-ary
+tree derivations of phase 3 differ only in what each declared promise lets an algorithm skip, and
+the dedicated tree's `SlotTreeSuccessors` is the fourth (§21.6, P3.1-W2).
 
 `TwoFieldBitTrie` is the hand-specialized strategy for exactly one layer, the maximum-XOR set,
 `IMaxXorSet`, under §17.5's rule (the owner's ruling of 2026-11-06). The contract states that
