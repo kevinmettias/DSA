@@ -7139,6 +7139,28 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,262 of 5,262 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.33 The bounded deque capability — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: P2.10 stated `IDeque` for the unbounded both-ended relation and `IBoundedQueue` for the
+    bounded FIFO, but a bounded deque - both ends with a capacity that refuses - had no capability,
+    though `BoundedDeque` is a shipped configuration of §20.
+  - Change:
+    - `IBoundedDeque<Element>` states the both-ended relation whose capacity refuses either push;
+      it is its own contract because `IDeque`'s pushes always succeed.
+    - `BoundedDeque` implements it without gaining a member; the CircularBuffer surface already
+      answered every member.
+  - Territory: `DataStructures/Deque/`; `DSAExperimentation.Tests/DataStructures/Deque/`; the
+    generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §4's deque row; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the capability's
+    laws, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no deque
+    behaviour changes; no LeetCode, benchmark or solution file change.
+  - Must not: change `Deque` or `BoundedDeque`'s behaviour, widen `IDeque`'s always-succeeding
+    pushes, or drop an element to make room.
+  - Proof: a full bounded deque refuses either push and keeps both ends; a pop frees capacity for
+    either end and the removed order holds; an empty deque's Try forms answer false;
+    `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,265 of 5,265 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

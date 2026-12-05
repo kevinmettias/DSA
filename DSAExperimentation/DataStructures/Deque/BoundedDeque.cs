@@ -9,4 +9,4 @@ namespace DSAExperimentation.DataStructures.Deque;
 /// <summary>A double-ended queue that holds at most a fixed number of elements, refusing a push when full.</summary>
 /// <param name="capacity">The most elements the deque may hold, at least 1.</param>
 /// <exception cref="ArgumentOutOfRangeException"><paramref name="capacity"/> is below 1.</exception>
-public sealed class BoundedDeque<Element>(int capacity) : CircularBuffer<Element, BoundedCapacity>(new BoundedCapacity(capacity));
+public sealed class BoundedDeque<Element>(int capacity) : CircularBuffer<Element, BoundedCapacity>(new BoundedCapacity(capacity)), IBoundedDeque<Element>;
