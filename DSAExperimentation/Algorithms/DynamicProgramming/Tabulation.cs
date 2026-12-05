@@ -61,9 +61,14 @@ public static class Tabulation
     {
         internal int Current { get; set; }
 
-        public TResult Replay(int state, IRecurrence<int, TResult> rest) =>
-            state >= 0 && state < Current
-                ? results[state]
-                : throw new InvalidOperationException(DependencyOrderMessage);
+        public TResult Replay(int state, IRecurrence<int, TResult> rest)
+        {
+            if (state < 0 || state >= Current)
+            {
+                throw new InvalidOperationException(DependencyOrderMessage);
+            }
+
+            return results[state];
+        }
     }
 }

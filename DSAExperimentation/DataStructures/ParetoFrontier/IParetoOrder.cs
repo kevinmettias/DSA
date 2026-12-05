@@ -16,12 +16,12 @@ namespace DSAExperimentation.DataStructures.ParetoFrontier;
 /// <typeparam name="TCandidate">The candidate type, compared by its own order's rules.</typeparam>
 public interface IParetoOrder<TCandidate>
 {
-    /// <summary>Reports whether the first candidate dominates the second.</summary>
+    /// <summary>Reports whether the first candidate is dominant over the second.</summary>
     /// <param name="first">The candidate that may dominate.</param>
     /// <param name="second">The candidate that may be dominated.</param>
     /// <returns>
     /// true when the first is at least as good in every objective and better in at least one;
     /// false otherwise, including when the two are equal.
     /// </returns>
-    static abstract bool Dominates(TCandidate first, TCandidate second);
+    static abstract bool IsDominantOver(TCandidate first, TCandidate second);
 }

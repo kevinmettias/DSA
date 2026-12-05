@@ -45,20 +45,20 @@ public sealed class ParetoFrontier<TCandidate, TOrder>
     /// </returns>
     public bool TryAdd(TCandidate candidate)
     {
-        if (Contains(candidate))
+        if (HasCandidate(candidate))
         {
             return false;
         }
 
         foreach (var resident in _frontier)
         {
-            if (TOrder.Dominates(resident, candidate))
+            if (TOrder.IsDominantOver(resident, candidate))
             {
                 return false;
             }
         }
 
-        _frontier.RemoveAll(resident => TOrder.Dominates(candidate, resident));
+        _frontier.RemoveAll(resident => TOrder.IsDominantOver(candidate, resident));
         _frontier.Add(candidate);
         return true;
     }
@@ -66,12 +66,9 @@ public sealed class ParetoFrontier<TCandidate, TOrder>
     /// <summary>Tells whether a candidate equal to the given one is held.</summary>
     /// <param name="candidate">The candidate to look for, compared by its own equality.</param>
     /// <returns>true when an equal candidate is in the frontier; false otherwise.</returns>
-    public bool Contains(TCandidate candidate) => _frontier.Contains(candidate);
+    public bool HasCandidate(TCandidate candidate) => _frontier.Contains(candidate);
 
-    /// <summary>
-    /// Removes a candidate equal to the given one. The candidates it had dominated are not
-    /// restored: their own dominators at the time remain the reason they left.
-    /// </summary>
+    /// <summary>Removes a candidate equal to the given one, restoring nothing it had dominated.</summary>
     /// <param name="candidate">The candidate to remove, compared by its own equality.</param>
     /// <returns>true when an equal candidate was removed; false when the frontier held none.</returns>
     public bool TryRemove(TCandidate candidate) => _frontier.Remove(candidate);

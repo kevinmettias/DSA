@@ -8750,6 +8750,40 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     forty; `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,428 of
     5,428 and `DSAExperimentation.Learning.Tests` passed 222 of 222.
 
+- **P2.88 The round's files through the changed-file lint gate — DONE (2026-12-05; the owner's
+  architectural-stabilization round; conformance fixes, no behaviour changes).**
+  - Why: the round's new library files had not been through the repository's changed-file check
+    (`nomos-changed.sh` over the code-standards phase gates), so their shape was unverified where
+    the rest of the library is gated. The first run reported findings across nine files.
+  - Change:
+    - Adopted: `Tabulation`, `RollingTabulation` and `SlidingWindowResult` replaced their conditional
+      expressions with named-condition branches; `ParetoFrontier.TryRemove`'s summary became one
+      sentence; `ShortestPath`'s duplicated frontier message became a constant; `BranchAndBound`
+      initializes its placeholder solution to the start state instead of a null-forgiven default, so
+      the presumption is gone rather than excused; `MruEvictionPolicy`'s value-sharing note moved
+      above its XML docs so the type's contract attaches again; `ParetoFrontier.Contains` became
+      `HasCandidate` and `IParetoOrder.Dominates` became `IsDominantOver`, the predicate naming the
+      check asks for. `ShortestPath`'s eleven public declarations were split into responsibility
+      files - the engine in `ShortestPath.cs`, the overloads in `ShortestPath.Dijkstra.cs` and
+      `ShortestPath.AStar.cs` - which clears the responsibility finding without an allow marker.
+    - Accepted, with reasons: the `TtlCache` abbreviation is the shipped name and renaming it would
+      change a public contract other landings record; the caches' boolean `Remove` is `TtlCache`'s
+      shipped contract that `IdleCache` mirrors, and a `TryRemove` rename would change both public
+      APIs; `MruEvictionPolicy`'s value sharing is the design `PolicyCache` requires (its policy type
+      parameter is `struct`), the same shape the shipped FIFO and random policies take, and the check
+      offers no waiver.
+  - Territory: the nine library files named above plus the two new partial files and the Pareto
+    tests; `ARCHITECTURE.md` §13's ShortestPaths row; this item.
+  - Done when: the changed-file lint reports only the accepted findings, the suites pass with the
+    renamed members, and every generated view is unchanged apart from the architecture row.
+  - Must not: change a shipped public name for a lint waiver (the `TtlCache` and `Remove` cases
+    stay), weaken a test, or let the split change an overload's behaviour.
+  - Proof: the re-run reports the three `TtlCache` abbreviation findings, the three cache `Remove`
+    findings and the `MruEvictionPolicy` value-sharing finding, all accepted above, and nothing
+    else; the suite passes with the renamed members and the split files, `DSA.slnx` built with 0
+    warnings and 0 errors, `DSAExperimentation.Tests` passed 5,428 of 5,428 and
+    `DSAExperimentation.Learning.Tests` passed 222 of 222.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

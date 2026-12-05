@@ -10,5 +10,16 @@ namespace DSAExperimentation.Algorithms.SlidingWindow;
 public readonly record struct SlidingWindowResult(bool Found, int Left, int Right)
 {
     /// <summary>The window's length in items, zero when no window was feasible.</summary>
-    public int Length => Found ? Right - Left + 1 : 0;
+    public int Length
+    {
+        get
+        {
+            if (!Found)
+            {
+                return 0;
+            }
+
+            return Right - Left + 1;
+        }
+    }
 }

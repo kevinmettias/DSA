@@ -63,9 +63,16 @@ public static class RollingTabulation
     {
         internal int Current { get; set; }
 
-        public TResult Replay(int state, IRecurrence<int, TResult> rest) =>
-            state >= 0 && state < Current && Current - state <= window
-                ? ring[state % window]
-                : throw new InvalidOperationException(ReadOutsideWindowMessage);
+        public TResult Replay(int state, IRecurrence<int, TResult> rest)
+        {
+            var stillHeld = state >= 0 && state < Current && Current - state <= window;
+
+            if (!stillHeld)
+            {
+                throw new InvalidOperationException(ReadOutsideWindowMessage);
+            }
+
+            return ring[state % window];
+        }
     }
 }

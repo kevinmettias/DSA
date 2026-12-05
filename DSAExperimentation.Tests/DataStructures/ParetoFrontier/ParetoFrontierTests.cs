@@ -59,8 +59,8 @@ public sealed partial class ParetoFrontierTests
 
         Assert.True(frontier.TryRemove((1, 3)));
         Assert.Equal(0, frontier.Count);
-        Assert.False(frontier.Contains((1, 5)));
-        Assert.False(frontier.Contains((2, 3)));
+        Assert.False(frontier.HasCandidate((1, 5)));
+        Assert.False(frontier.HasCandidate((2, 3)));
     }
 
     [Fact]
@@ -69,7 +69,7 @@ public sealed partial class ParetoFrontierTests
         var frontier = new ParetoFrontier<(int X, int Y), MinimizeBoth>();
 
         Assert.False(frontier.TryRemove((1, 1)));
-        Assert.False(frontier.Contains((1, 1)));
+        Assert.False(frontier.HasCandidate((1, 1)));
     }
 
     [Fact]
@@ -103,7 +103,7 @@ public sealed partial class ParetoFrontierTests
     // The skyline's usual order: every objective minimized, dominance strict in at least one.
     private readonly struct MinimizeBoth : IParetoOrder<(int X, int Y)>
     {
-        public static bool Dominates((int X, int Y) first, (int X, int Y) second) =>
+        public static bool IsDominantOver((int X, int Y) first, (int X, int Y) second) =>
             ParetoFrontierTests.Dominates(first, second);
     }
 }

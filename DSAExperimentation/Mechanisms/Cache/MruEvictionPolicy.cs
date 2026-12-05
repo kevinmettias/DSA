@@ -16,6 +16,9 @@ namespace DSAExperimentation.Mechanisms.Cache;
 //
 // A struct whose state lives in the list and map it references, so a copy shares one history and
 // PolicyCache can take it as a type argument. Build it with new(): the default value holds no list.
+// value-sharing: allow -- a policy's history lives behind the list and map it references so that
+// PolicyCache can take the policy as a struct type argument and a copy is meant to share one history,
+// the same shape FifoEvictionPolicy and RandomEvictionPolicy take.
 /// <summary>An eviction policy that gives up the key used most recently, a rewrite counting as a use.</summary>
 /// <typeparam name="TKey">The key type the cache is keyed by.</typeparam>
 public readonly struct MruEvictionPolicy<TKey> : IEvictionPolicy<TKey>

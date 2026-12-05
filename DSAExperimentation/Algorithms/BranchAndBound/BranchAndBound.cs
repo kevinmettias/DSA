@@ -45,7 +45,9 @@ public static class BranchAndBound
         where TScore : IComparable<TScore>, IMinMaxValue<TScore>
     {
         var incumbent = TScore.MaxValue;
-        var best = default(TState)!;
+        // The start state stands in until a complete one is found; the result's Solution is only
+        // meaningful when Found is true, so the placeholder is never read as an answer.
+        var best = start;
         var found = false;
 
         if (steps.InitialSolution is { } seed)
