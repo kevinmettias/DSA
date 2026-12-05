@@ -6608,6 +6608,29 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     its rank-0 read throws; a rank the path lacks throws; `DSAExperimentation` built with 0 warnings
     and `DSAExperimentation.Tests` passed 5,148 of 5,148.
 
+- **P2.15 The shared binary-tree rotations — DONE (2026-12-04; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's search-tree discussion asks for rotations as the shared primitive the
+    balancing configurations reuse - "a balanced order-statistic tree should not require a completely
+    independent implementation of BST mechanics" - and today no rotation exists in the library at
+    all.
+  - Change:
+    - `BinaryTreeRotations.RotateLeft` and `RotateRight` over `BinaryTreeNode`: each names the child
+      that moves up, rewires the two links, and returns the subtree's new root, leaving the in-order
+      sequence unchanged.
+  - Territory: `DataStructures/Graph/Dags/Trees/`;
+    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/`; `ARCHITECTURE.md` §13's tree row;
+    this item.
+  - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the rotation
+    laws; no existing type or member changes; no LeetCode, benchmark or solution file changes.
+  - Must not: add a parent link to `BinaryTreeNode`, change an existing tree type, or state a
+    balancing policy this item does not build.
+  - Proof: a rotation moves the named child to the root and keeps the in-order sequence
+    (element-for-element) on a small and a wider tree; rotating without the child the direction
+    needs throws; a left rotation followed by its right rotation restores the original root and
+    sequence; `DSAExperimentation` built with 0 warnings and `DSAExperimentation.Tests` passed
+    5,154 of 5,154.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
