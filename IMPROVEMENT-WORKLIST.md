@@ -11513,6 +11513,26 @@ Reconciliation:
   - Proof: both facts pass; the main test project passes 5,585 of 5,585 and the learning suite 256 of
     256; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.145 The expiration caches agree with a model of their rules — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's expiration family - TTL and idle lifetime - has example tests, but the stale
+    queued lives, the lazy purge on every operation, the boundary at which a life ends and the idle
+    rule's renewal interact; an example cannot show the interaction is right, and the two caches
+    share their machinery.
+  - Change:
+    - A differential test drives TtlCache and IdleCache through 300 seeded operations each - sets,
+      reads, removals, counts and purges at nondecreasing caller-named times - and compares every
+      answer with a plain dictionary model written from the stated rule: an entry's expiry is now
+      plus the lifetime, saturating; it lapses when the current time reaches the expiry; only the
+      idle rule renews on a successful read; a purge reports what it forgot.
+  - Territory: `DSAExperimentation.Tests/Mechanisms/ExpirationCacheModelTests.cs`; this item.
+  - Done when: the main test project passes with the two facts, the learning suite is unchanged, and
+    the gate reports no finding on the new file.
+  - Must not: write the model from the implementation's internals, or read one seed as exhaustive.
+  - Proof: both differential facts pass over their 300 operations; the main test project passes
+    5,587 of 5,587 and the learning suite 256 of 256; the gate reports 0 findings; `DSA.slnx` builds
+    with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
