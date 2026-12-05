@@ -8,7 +8,7 @@ namespace DSAExperimentation.DataStructures.Deque;
 // TryPushFront/TryPushBack never refuse and IsFull never answers true: that is what an unbounded
 // capacity means, not a second way to push.
 /// <summary>A double-ended queue that adds, reads and removes elements at either end.</summary>
-public sealed class Deque<Element>() : CircularBuffer<Element, UnboundedCapacity>(default)
+public sealed class Deque<Element>() : CircularBuffer<Element, UnboundedCapacity>(default), IDeque<Element>
 {
     /// <summary>Adds an element at the front.</summary>
     /// <param name="item">The element to add.</param>

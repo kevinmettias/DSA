@@ -6479,6 +6479,36 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     again; the comparer's pinned value fails if it delegates to the platform hash; `git diff` shows
     no file under `DSAExperimentation.LeetCode.Solutions/` and no catalog case changed.
 
+- **P2.10 The neutral sequence and endpoint capabilities — DONE (2026-12-04; the owner's
+  architectural-stabilization round, taken independently of the phase-2 audit; no timed code
+  changes).** Written in phase 0's format because the directive makes a library architectural unit
+  the pass's work when no audit-named gap is waiting.
+  - Why: the architecture review's sequences discussion found the capabilities "unnecessarily
+    disconnected": `IRandomAccessSequence<Element>` and `IIndexedSequence<Element>` each declared
+    `Length`/`Get`, and stack, queue, deque and bounded queue were concrete facades with no shared
+    contract, so no algorithm could be written against "a queue" or "a mutable random-access
+    sequence" apart from one representation.
+  - Change:
+    - `IMutableRandomAccessSequence<Element>` refines `IRandomAccessSequence<Element>` with `Set`;
+      `IIndexedSequence<Element>` now derives from it, keeping the sorting domain's name and the
+      aliasing law that a mutating witness keeps its store through a struct copy.
+    - `IStack<Element>`, `IQueue<Element>`, `IDeque<Element>` and `IBoundedQueue<Element>` state the
+      endpoint access relations apart from representations; the existing `Stack`, `Queue`, `Deque`
+      and `BoundedQueue` facades implement them with no member added or removed.
+  - Territory: `DataStructures/Sequence/`, `DataStructures/Stack/`, `DataStructures/Queue/`,
+    `DataStructures/Deque/`; `DSAExperimentation.Tests/DataStructures/{Sequence,Stack,Queue,Deque}/`;
+    `ARCHITECTURE.md` §4's stack/queue paragraph and §11's sorting table and §11.1 to §11.2; this
+    item.
+  - Done when: `DSAExperimentation` builds clean and `DSAExperimentation.Tests` passes with the five
+    capability test files; the facades' public surfaces are unchanged; no LeetCode, benchmark,
+    solution or timed file changes.
+  - Must not: change a facade's member set, a representation, a benchmark, a solution or the
+    catalog; make a capability a base class, or let a facade expose a wider relation than it is.
+  - Proof: the contract tests run each law through the interface (`IStack<int>`, `IQueue<int>`,
+    `IDeque<int>`, `IBoundedQueue<int>`, `IMutableRandomAccessSequence<int>`); the library built
+    with 0 warnings and `DSAExperimentation.Tests` passed 5,130 of 5,130; the citation test holds
+    every new comment to a section `ARCHITECTURE.md` has.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

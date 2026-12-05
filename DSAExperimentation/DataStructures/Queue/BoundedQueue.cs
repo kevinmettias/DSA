@@ -7,7 +7,7 @@ namespace DSAExperimentation.DataStructures.Queue;
 // the bound ever does - nothing queued is dropped to make room, which would make this a mechanism
 // (ARCHITECTURE 17.6b).
 /// <summary>A first-in, first-out queue that holds at most a fixed number of elements, refusing to enqueue when full.</summary>
-public sealed class BoundedQueue<Element>
+public sealed class BoundedQueue<Element> : IBoundedQueue<Element>
 {
     private readonly CircularBuffer<Element, BoundedCapacity> _items;
 

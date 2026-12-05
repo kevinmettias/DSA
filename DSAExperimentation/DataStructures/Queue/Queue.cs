@@ -14,7 +14,7 @@ namespace DSAExperimentation.DataStructures.Queue;
 // public surface for it, forcing callers onto the return-value form instead of a
 // try/catch.
 /// <summary>A first-in, first-out queue.</summary>
-public sealed class Queue<Element>
+public sealed class Queue<Element> : IQueue<Element>
 {
     private readonly CircularBuffer<Element, UnboundedCapacity> _items = new(default);
 

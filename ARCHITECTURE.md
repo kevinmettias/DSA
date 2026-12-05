@@ -261,6 +261,14 @@ is the point of this table made concrete: *a stack isn't a unique physical struc
 sequence plus a LIFO access constraint.* Representation is shared because the constraint, not the
 storage, is what varies.
 
+Each access relation is also a contract the facades implement: `IStack<T>` (push, peek, pop at one
+end), `IQueue<T>` (enqueue at the back, peek and dequeue at the front), `IBoundedQueue<T>` (the same
+relation whose capacity refuses the next enqueue) and `IDeque<T>` (insert, read and remove at either
+end). An algorithm written against the relation therefore works over any representation that
+satisfies it, while each facade keeps the surface a caller of that structure should see — the
+facades do not widen into a deque, and the bounded queue is its own capability because its insertion
+can refuse (the architecture review of 2026-12-04, its sequences discussion).
+
 ## 5. How to add anything here — a capability-first checklist
 
 The lever for decoupling an algorithm from a data structure isn't more abstraction, it's naming
@@ -626,7 +634,7 @@ them needs to write it back.
 
 | File | Axis | Why |
 | --- | --- | --- |
-| [`DataStructures/Sequence/IIndexedSequence.cs`](DSAExperimentation/DataStructures/Sequence/IIndexedSequence.cs) | Representation | Indexed get/set view, generic over the element type alone — earns the interface on day one via two witnesses, same §5-step-3 exception `IRandomAccessSequence<T>` used |
+| [`DataStructures/Sequence/IIndexedSequence.cs`](DSAExperimentation/DataStructures/Sequence/IIndexedSequence.cs) | Representation | Indexed get/set view under the sorting domain's name, refining the shared `IMutableRandomAccessSequence<T>` — earns the interface on day one via two witnesses, same §5-step-3 exception `IRandomAccessSequence<T>` used |
 | [`DataStructures/Sequence/ArrayIndexedSequence.cs`](DSAExperimentation/DataStructures/Sequence/ArrayIndexedSequence.cs), [`DynamicArrayIndexedSequence.cs`](DSAExperimentation/DataStructures/Sequence/DynamicArrayIndexedSequence.cs) | Representation | Two witnesses satisfying the doubled O(1) obligation, for the same two physical reasons `ArraySequence`/`DynamicArraySequence` already do |
 | [`Algorithms/Sorting/SortBounds.cs`](DSAExperimentation/Algorithms/Sorting/SortBounds.cs) | Operations-internal state | Groups the `[Low, High]` range being sorted — an immutable value bundle, not a mutable shared cursor, and not a Representation of the sequence (§13.6) |
 | [`Algorithms/Sorting/MergeSort.cs`](DSAExperimentation/Algorithms/Sorting/MergeSort.cs) | Operations | `Sort` — top-down recursive split/merge; `SortedCopy` runs it on a copy; owns neither witness |
@@ -639,14 +647,19 @@ that is the primary reason, and it holds regardless of operation-set overlap. St
 `Set` and `IRandomAccessSequence<T>` doesn't have one" as the *sole* justification would wrongly
 imply that a future sorting algorithm needing only `Get` could then reuse the search side's
 interface; §5's domain-reuse rule fires on domain ownership, not on whether the method lists happen to
-differ. The read/write mismatch here is real and reinforcing — `IRandomAccessSequence<T>` could
-not satisfy `Set` even if reuse were otherwise permitted — but it is secondary to the domain
-argument, not a replacement for it.
+differ. The read/write relationship is now stated as a refinement rather than a second contract:
+`IMutableRandomAccessSequence<T>` adds `Set` to the read-only contract, and `IIndexedSequence<T>`
+derives from it under the sorting domain's name. The domain argument still decides which contract an
+algorithm names — a future sorting algorithm needing only `Get` still names the shared read contract
+rather than borrowing the search side's Representation — while the refinement keeps the read half
+from being declared twice.
 
 ### 11.2 A law a read-only contract never had to state
 
-`IRandomAccessSequence<T>`'s only obligation is that `Get` be O(1) (§9.3). `IIndexedSequence<T>`
-doubles that (`Get` *and* `Set`), and adds one `Get`-only contracts never needed: because a
+`IRandomAccessSequence<T>`'s only obligation is that `Get` be O(1) (§9.3).
+`IMutableRandomAccessSequence<T>` adds `Set` and the law that every mutating witness must keep
+aliasing its store through a struct copy; `IIndexedSequence<T>` inherits both. The law is one a
+`Get`-only contract never needed: because a
 `TSequence` witness is a `struct` passed **by value** into every recursive call `MergeSort` makes,
 `Set`'s mutation is only visible across those copies if the copied struct still aliases the same
 backing store — true for both witnesses here (`T[]` and `DynamicArray<T>` are reference types),
