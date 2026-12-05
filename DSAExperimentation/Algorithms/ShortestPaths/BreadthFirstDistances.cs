@@ -147,6 +147,55 @@ public static class BreadthFirstDistances
             BreadthFirstReduceOrder<TVertex>,
             DistanceMapReduceAlgebra<TVertex>, Dictionary<TVertex, int>>(successors, vertices, roots);
 
+    // The universe walks with their distances in a caller-supplied property map too: over a dense
+    // universe a DenseVertexMap keeps one slot per vertex beside the dense visited set, so the whole
+    // search hashes nothing. The map is filled in place and an unreached vertex stays unset.
+    /// <summary>
+    /// Fills a caller-supplied map with the fewest edges from a root to every vertex it reaches, in a
+    /// universe-keyed graph.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency.</param>
+    /// <param name="vertices">The graph's vertex universe.</param>
+    /// <param name="root">The vertex the counts start from, which must be a vertex of the universe.</param>
+    /// <param name="distances">
+    /// A map with no value set, which receives each reachable vertex's edge count, the root's being 0.
+    /// </param>
+    public static void From<TSuccessors, TVertices, TVertex, TChildren, TDistances>(
+        TSuccessors successors, TVertices vertices, TVertex root, TDistances distances)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TDistances : struct, IVertexMap<TVertex, int>
+        => _ = Reduce.Graph<
+            TSuccessors, TVertices, TVertex, TChildren,
+            NaturalChildOrder<TVertex, TChildren>, TChildren,
+            BreadthFirstReduceOrder<TVertex>,
+            VertexMapDistanceAlgebra<TVertex, TDistances>, TDistances>(successors, vertices, root, distances);
+
+    /// <summary>
+    /// Fills a caller-supplied map with every vertex's fewest edges from the nearest of several roots, in a
+    /// universe-keyed graph.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency.</param>
+    /// <param name="vertices">The graph's vertex universe.</param>
+    /// <param name="roots">The vertices at distance 0, each a vertex of the universe.</param>
+    /// <param name="distances">
+    /// A map with no value set, which receives each reachable vertex's edge count from its nearest root.
+    /// </param>
+    public static void FromAll<TSuccessors, TVertices, TVertex, TChildren, TDistances>(
+        TSuccessors successors, TVertices vertices, IEnumerable<TVertex> roots, TDistances distances)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TDistances : struct, IVertexMap<TVertex, int>
+        => _ = Reduce.GraphFromAll<
+            TSuccessors, TVertices, TVertex, TChildren,
+            NaturalChildOrder<TVertex, TChildren>, TChildren,
+            BreadthFirstReduceOrder<TVertex>,
+            VertexMapDistanceAlgebra<TVertex, TDistances>, TDistances>(successors, vertices, roots, distances);
+
     // The search for one node: what is sought, and its depth once the walk has entered it.
     private readonly record struct TargetSearch<TNode>(TNode Target, int? Distance);
 
