@@ -9,8 +9,11 @@ namespace DSAExperimentation.Mechanisms.Cache;
 // cache asks for when the most recent entry is the one least likely to be wanted again - a scan that
 // streams keys past a small capacity - which neither fast path can express.
 //
-// The recency list is kept in use order, oldest first, with an index per key, so a use is one swap to
-// the end and a victim is the end itself - both O(1). The policy keeps its own index because the
+// The recency list keeps one invariant: its last key is the most recently used. A use swaps the key to
+// the end and a victim is the end itself - both O(1). The rest of the list is in no particular order,
+// which suffices because PolicyCache inserts straight after every eviction, putting a new most-recent
+// key at the end before the next victim is asked for; a removal swap-removes, and the cache is then
+// below capacity, so an insert again precedes the next eviction. The policy keeps its own index because the
 // cache tells it about insertions and uses but never about the eviction it asks for; SelectVictim
 // forgets the key it names, as the contract requires.
 //
@@ -69,6 +72,23 @@ public readonly struct MruEvictionPolicy<TKey> : IEvictionPolicy<TKey>
     /// <summary>Names the most recently used key, forgetting it.</summary>
     /// <returns>The key whose entry makes room for a new one.</returns>
     /// <exception cref="InvalidOperationException">The policy holds no key to give up.</exception>
+    /// <summary>Forgets a key the cache removed, keeping the recency list dense.</summary>
+    /// <param name="key">The key that was removed.</param>
+    public void OnRemove(TKey key)
+    {
+        if (!_indexByKey.TryGetValue(key, out var index))
+        {
+            return;
+        }
+
+        var last = _recency.Count - 1;
+        var displaced = _recency[last];
+        _recency[index] = displaced;
+        _indexByKey.Set(displaced, index);
+        _recency.RemoveAt(last);
+        _indexByKey.TryRemove(key);
+    }
+
     public TKey SelectVictim()
     {
         if (_recency.Count == 0)

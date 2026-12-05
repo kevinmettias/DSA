@@ -51,6 +51,16 @@ public readonly struct RandomEvictionPolicy<TKey> : IEvictionPolicy<TKey>
     /// <summary>Draws a victim uniformly from the keys inserted, forgetting it.</summary>
     /// <returns>The key whose entry makes room for a new one.</returns>
     /// <exception cref="InvalidOperationException">The policy holds no key to give up.</exception>
+    /// <summary>Forgets a key the cache removed, keeping the presence list dense.</summary>
+    /// <param name="key">The key that was removed.</param>
+    public void OnRemove(TKey key)
+    {
+        if (_indexByKey.TryGetValue(key, out var index))
+        {
+            Forget(index);
+        }
+    }
+
     public TKey SelectVictim()
     {
         if (_keys.Count == 0)
@@ -60,13 +70,18 @@ public readonly struct RandomEvictionPolicy<TKey> : IEvictionPolicy<TKey>
 
         var index = _random.Next(_keys.Count);
         var victim = _keys[index];
-        var last = _keys.Count - 1;
+        Forget(index);
+        return victim;
+    }
 
+    // Swap-remove: the last key fills the vacated slot, so the list stays dense.
+    private void Forget(int index)
+    {
+        var forgotten = _keys[index];
+        var last = _keys.Count - 1;
         _keys[index] = _keys[last];
         _indexByKey.Set(_keys[index], index);
         _keys.RemoveAt(last);
-        _indexByKey.TryRemove(victim);
-
-        return victim;
+        _indexByKey.TryRemove(forgotten);
     }
 }

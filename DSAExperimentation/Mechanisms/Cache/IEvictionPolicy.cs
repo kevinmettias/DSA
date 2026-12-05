@@ -11,6 +11,13 @@ namespace DSAExperimentation.Mechanisms.Cache;
 // references it holds, and PolicyCache takes it as a struct type argument: each call is a constrained
 // call the JIT can inline - compile-time policy composition, not a virtual call through an interface
 // field (the review's mechanisms discussion favours the former where performance matters).
+//
+// The lifecycle law that keeps policy and contents in step: the keys a policy knows are exactly the keys
+// the cache holds. OnInsert adds a key, and SelectVictim and OnRemove forget one - SelectVictim the key
+// it names, OnRemove a key the cache's caller removed. PolicyCache only asks for a victim when it is
+// full and always inserts the new key straight after, which a policy may rely on (MRU's O(1) end-swap
+// does). PolicyCacheLifecycleTests holds every shipped policy to the law under random sets, reads and
+// removals.
 /// <summary>Chooses which cached key to give up when a fixed-capacity cache must make room.</summary>
 /// <typeparam name="TKey">The key type the cache is keyed by.</typeparam>
 public interface IEvictionPolicy<TKey>
@@ -22,6 +29,10 @@ public interface IEvictionPolicy<TKey>
     /// <summary>Records that a key entered the cache for the first time.</summary>
     /// <param name="key">The key that was inserted.</param>
     void OnInsert(TKey key);
+
+    /// <summary>Records that the cache's caller removed a key, so the policy never names it until it is inserted again.</summary>
+    /// <param name="key">The key that was removed.</param>
+    void OnRemove(TKey key);
 
     /// <summary>Names the key to evict, forgetting it so the next choice starts from the remaining entries.</summary>
     /// <returns>The key whose entry makes room for a new one.</returns>

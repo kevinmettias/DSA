@@ -62,6 +62,20 @@ public sealed class PolicyCache<TKey, TValue, TPolicy> : ICache<TKey, TValue>
         return true;
     }
 
+    /// <summary>Removes a key's entry, telling the eviction policy to forget the key.</summary>
+    /// <param name="key">The key to remove.</param>
+    /// <returns>True when the key was cached and is now removed; false, changing nothing, when it was not.</returns>
+    public bool Remove(TKey key)
+    {
+        if (!_values.TryRemove(key))
+        {
+            return false;
+        }
+
+        _eviction.OnRemove(key);
+        return true;
+    }
+
     /// <summary>
     /// Stores a value under a key as a use of that entry, first evicting one entry when the key is new and
     /// the cache is full.
