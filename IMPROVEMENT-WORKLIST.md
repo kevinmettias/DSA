@@ -3310,8 +3310,8 @@ fixed workload.
     code or test changes.
     **Re-read 2026-12-05 (records pass, second):** the record holds at HEAD, with its concrete guard
     and memo names marked as the landing's state. The first re-read (`4dbf8c2f9`, 08:36) found the
-    territory additive; since it, the owner's architectural-stabilization round landed six commits in
-    it: `89e622fe7` (10:32, the zipped fold's buffers), `69db3bc9c` (12:07) and `702317b2e` (12:10)
+    territory additive; since it, the owner's architectural-stabilization round landed seven commits
+    in it: `89e622fe7` (10:32, the zipped fold's buffers), `69db3bc9c` (12:07) and `702317b2e` (12:10)
     replaced the two internal visit guards with one `SetVisitGuard<TNode, TSet>` over the new
     `IVertexSet`, `90c9de424` (12:13) moved the fold memos onto `IVertexMap`/`IVertexSet`, and
     `b15cb139c` (12:43), `12af3d37f` (12:48) and `59b917b64` (12:59) gave `CheckedFold`, `Reduce` and
@@ -13117,7 +13117,8 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 
 - 2026-12-05 — P2.2-W1's record holds at HEAD after the owner round rewrote its territory, with its
   concrete guard and memo names marked as the landing's state and both proofs rerun. The first
-  re-read (`4dbf8c2f9`, 08:36) said "No W1 body changed"; since then `69db3bc9c` and `702317b2e`
+  re-read (`4dbf8c2f9`, 08:36) said "No W1 body changed"; since then `89e622fe7` pooled the zipped
+  fold's buffers, `69db3bc9c` and `702317b2e`
   replaced the internal `TrackedVisitGuard` and `DenseVisitGuard` with one
   `SetVisitGuard<TNode, TSet>` over `IVertexSet`, `90c9de424` moved the fold memos onto
   `IVertexMap`/`IVertexSet`, and `b15cb139c`, `12af3d37f` and `59b917b64` added the dense-universe
