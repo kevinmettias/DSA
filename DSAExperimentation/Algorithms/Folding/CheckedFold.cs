@@ -155,4 +155,61 @@ public static class CheckedFold
         => TryFold<
             TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
             TAlgebra, TResult>(successors, root, algebra, out result);
+
+    // The memo and the recursion path are the policy's property maps; over a dense universe they are a
+    // DenseVertexMap and a DenseVertexSet, one array slot per vertex and no hash, as DagFold's universe
+    // overloads and Reduce's give their own state.
+    /// <summary>
+    /// Tries to fold a graph over a dense universe, keeping the memo and the recursion path in arrays indexed by
+    /// the universe, with the given algebra and <c>TOrder</c>'s child order.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">The universe that numbers every vertex the fold can reach.</param>
+    /// <param name="root">The vertex to fold from, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <param name="result">The folded result; valid only when this returns true.</param>
+    /// <returns>False when a cycle is reachable from <paramref name="root"/>; true otherwise.</returns>
+    public static bool TryFold<TSuccessors, TVertices, TVertex, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
+        TSuccessors successors, TVertices vertices, TVertex root, TAlgebra algebra, out TResult result)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+    {
+        var memo = new CycleCheckedFold<TVertex, TResult, DenseVertexMap<TVertex, TResult, TVertices>, DenseVertexSet<TVertex, TVertices>>(
+            new DenseVertexMap<TVertex, TResult, TVertices>(vertices), new DenseVertexSet<TVertex, TVertices>(vertices));
+
+        result = FoldRecursion.Visit<
+            TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren,
+            CycleCheckedFold<TVertex, TResult, DenseVertexMap<TVertex, TResult, TVertices>, DenseVertexSet<TVertex, TVertices>>,
+            TAlgebra, TResult>(
+            root, successors, memo, algebra, new FoldStack<TResult>());
+
+        return !memo.Aborted;
+    }
+
+    // In the topology's own child order.
+    /// <summary>
+    /// Tries to fold a graph over a dense universe, keeping the memo and the recursion path in arrays indexed by
+    /// the universe, with the given algebra and the topology's own child order.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">The universe that numbers every vertex the fold can reach.</param>
+    /// <param name="root">The vertex to fold from, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <param name="result">The folded result; valid only when this returns true.</param>
+    /// <returns>False when a cycle is reachable from <paramref name="root"/>; true otherwise.</returns>
+    public static bool TryFold<TSuccessors, TVertices, TVertex, TChildren, TAlgebra, TResult>(
+        TSuccessors successors, TVertices vertices, TVertex root, TAlgebra algebra, out TResult result)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+        => TryFold<
+            TSuccessors, TVertices, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
+            TAlgebra, TResult>(successors, vertices, root, algebra, out result);
 }
