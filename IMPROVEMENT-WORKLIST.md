@@ -3011,15 +3011,16 @@ fixed workload.
     - `BellmanFord.TryComputeDistances` gains the instance overload taking the weighted-successor
       value, a universe and the source; `AllPairsShortestPaths.TryComputeDistances` gains the
       instance overload taking the weighted-successor value and a dense universe, with
-      `DenseDistanceMatrix` growing an instance-shape seeding and reading beside its dictionary one
-      (`Refine` is shared, as P2.3's dense form already shares it); `MinimumSpanningTree.Kruskal`
+      `DenseDistanceMatrix` growing an instance-shape seeding beside its dictionary one and
+      `AllPairsShortestPaths` an instance-shape reading beside its dictionary one (`Refine` is
+      shared, as P2.3's dense form already shares it); `MinimumSpanningTree.Kruskal`
       gains the instance overload taking the weighted-successor value and a universe. Each body
       moves onto the instance shape, and the existing overloads — P2.3's universe ones included —
-      delegate through `StaticWeightedSuccessors` and P2.2's `Static…Successors` adapters, a
-      universe being enumerated into the enumerable body where that is the shared one, so no
-      algorithm keeps two bodies. Only the full form and the natural-order or default convenience
-      are added per entry point, and every existing public signature keeps its `TNode : class`
-      constraint.
+      delegate through `StaticWeightedSuccessors`, the adapter P2.4-W1 added as P2.2's
+      `Static…Successors` adapters do for `IGraphTopology`, a universe being enumerated into the
+      enumerable body where that is the shared one, so no algorithm keeps two bodies. Only the full
+      form and the natural-order or default convenience are added per entry point, and every
+      existing public signature keeps its `TNode : class` constraint.
     - Vertex identity is `EqualityComparer<TVertex>.Default`, as P2.2 states on the contract, so a
       value vertex's distance map, settled set and disjoint-set key need no map entry of their own
       and no boxing.
@@ -3041,7 +3042,8 @@ fixed workload.
     - a test-only struct weighted witness (a value vertex, its edges in a table) answers the same
       as the static witness;
     - no algorithm keeps two bodies: the existing and P2.3 overloads delegate through
-      `StaticWeightedSuccessors` and P2.2's `Static…Successors` adapters;
+      `StaticWeightedSuccessors` (P2.4-W1's adapter, the weighted counterpart of P2.2's
+      `Static…Successors`);
     - the classes that already time these algorithms are named in "Measurement pending (phase 2)";
     - gate PASS; lint clean.
   - Must not:
@@ -4982,8 +4984,8 @@ strategies enrol in the generated `ProblemSolutions` classes `NumberOfIslandsCat
 `SurroundedRegionsCatalogBenchmarks`, `CountIslandsWithTotalValueDivisibleByKCatalogBenchmarks`,
 `MatrixCellsInDistanceOrderCatalogBenchmarks`, `LastDayWhereYouCanStillCrossCatalogBenchmarks` and
 `MaximumNumberOfMovesToKillAllPawnsCatalogBenchmarks` (2026-12-04).
-P2.4-W2's retarget of the weighted algorithms onto the instance shape is timed by the two
-classes that already call them:
+P2.4-W2's retarget of the weighted algorithms onto the instance shape is timed by the four
+classes this measurement reads:
 `ShortestPathHeuristicBenchmarks` (Dijkstra and A*) and `ShortestPathAlgorithmBenchmarks`
 (Dijkstra, Bellman-Ford and Floyd-Warshall through LC 743's strategies), and by the two
 hand-written problem arms whose composed strategy calls Kruskal —
@@ -10712,6 +10714,65 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   pre-change signatures, `dotnet test --filter FullyQualifiedName~Algorithms.Connectivity` (33/33),
   and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w3)
+- 2026-12-04 — P2.4-W2's shipped state holds against its done-when at HEAD, with three text
+  corrections and one scope finding recorded for the phase-2 audit. Re-read at HEAD: the instance
+  overloads exist for `ShortestPath.Dijkstra` (`ShortestPath.cs:64-71`) and its `AStar`
+  (`:111-122`), `BellmanFord.TryComputeDistances` (`BellmanFord.cs:90-98`),
+  `AllPairsShortestPaths.TryComputeDistances` (`AllPairsShortestPaths.cs:102-118`) and
+  `MinimumSpanningTree.Kruskal` (`MinimumSpanningTree.cs:81-88`); every existing static overload
+  keeps its signature and its `TNode : class` constraint and delegates through
+  `StaticWeightedSuccessors` (`git diff -U0 514c86d5 HEAD` over the five files adds only public
+  methods and renames the private `SearchState`'s type parameter, with no removed public
+  declaration); `Dijkstra`/`AStar` keep `TVertex : class` because `IPathHeuristic<TNode, TWeight>`
+  states it (`IPathHeuristic.cs:23-25`), while Bellman-Ford, All-Pairs and Kruskal take
+  `TVertex : notnull`. The equivalence tests exist and exercise the instance shape:
+  `ShortestPathTests`' Dijkstra, A* and unreachable-instance facts, `BellmanFordTests`' instance,
+  universe, value-vertex and negative-cycle facts, `AllPairsShortestPathsTests`' same, and
+  `MinimumSpanningTreeTests`' instance, universe and value-vertex forest facts; the struct
+  value-vertex witness is `DataStructures/Graph/Fixtures/TableSuccessors.cs` over `TableVertex`
+  with `TableWeightedGraphs`, shared by the three entries whose vertex may be a value. No algorithm
+  keeps two bodies: `DenseDistanceMatrix` has two seeding forms and `AllPairsShortestPaths` two
+  reading forms, both feeding the one `Refine` and the one negative-diagonal check, and each
+  `RelaxEdge` overload is one index-numbering form; no `typeof`, `IsValueType` or box appears in
+  the five files. The proof's premise holds: `StaticWeightedSuccessors` implements
+  `IWeightedSuccessors` (`StaticWeightedSuccessors.cs:13-14`), so removing the interface would fail
+  the static overloads' calls into the instance bodies at compile time. ARCHITECTURE §13.3's
+  `ShortestPaths/` and `MinimumSpanningTrees/` rows (`:945`, `:951`) and §13.7's identity paragraph
+  (`:1149-1157`) state the shipped shape. The four classes the measurement reads exist and time the
+  algorithms: `ShortestPathHeuristicBenchmarks` (`:34`, `:40`), `ShortestPathAlgorithmBenchmarks`
+  (`:62`, `:67`, `:72`), `MinCostToConnectAllPointsBenchmarks` (`:35`) and
+  `MinimizeMaximumComponentCostBenchmarks` (`:40-41`). The corrections: the Change and the done-when
+  said the overloads "delegate through `StaticWeightedSuccessors` and P2.2's `Static…Successors`
+  adapters", but these five files use only `StaticWeightedSuccessors` (P2.4-W1's adapter), while
+  P2.2's adapters carry `IGraphTopology`; and the Change placed the instance-shape reading in
+  `DenseDistanceMatrix`, which only seeds — the reading form is `AllPairsShortestPaths`'
+  `ToDistances` universe overload. The pending list's own sentence called the two classes "the two
+  classes that already call them", which is false about the repository: at least
+  `PathWithMaximumProbabilityBenchmarks`, `MinimumCostToReachDestinationInTimeBenchmarks`,
+  `CheapestFlightsWithinKStopsBenchmarks`, `DesignGraphWithShortestPathCalculatorBenchmarks` and
+  `MinimumCostPathWithAlternatingDirectionsIIIBenchmarks` time solution strategies that call
+  `ShortestPath.Dijkstra` (`PathWithMaximumProbabilitySolution.cs:86`,
+  `MinimumCostToReachDestinationInTimeSolution.cs:110`,
+  `CheapestFlightsWithinKStopsSolution.cs:89`,
+  `DesignGraphWithShortestPathCalculatorSolution.cs:173`,
+  `MinimumCostPathWithAlternatingDirectionsIIISolution.cs:117`), so the sentence now names the four
+  classes the measurement reads rather than claiming exhaustiveness. One finding is left for the
+  phase-2 audit: the done-when's literal "the classes that already time these algorithms" is
+  broader than P2.7-M's sixteen-class measurement scope, and the five problem benchmarks above (and
+  generated catalog classes whose solutions call it) time the retargeted body without a
+  measurement row; since the retarget has one body and the four measured classes read it, the
+  loop's recommendation is to record that scope as the measurement's design rather than add
+  per-consumer rows, and to let the audit decide. No item status, done-when requirement,
+  must-not, verdict, code, test or pending-list membership changes. This is the pass's unit because
+  every implementable item is claimed (`measure-phase-2` by w5 and `measure-phase-3` by w4) or
+  waits (P2.7-W2a to W2d on the phase-2 measurement's remaining sub-passes — M1a-9, M1b, M2a-6 to
+  M2a-9 and M2b — P2.8b on the owner queue, P3.3-W2 on P3.4, and phase 4 on the phase-2 audit). It
+  claims `records-p2.4-w2-audit`. Checked: the five source files, the three test classes and the
+  value-vertex fixtures at HEAD, `IPathHeuristic.cs`, `StaticWeightedSuccessors.cs`, the four
+  benchmark classes and the five solutions they call, ARCHITECTURE §13.3 and §13.7,
+  `git diff -U0 514c86d5 HEAD` over the five files, and `git diff` showing only this ledger.
+  Docs-only, so the ledger is the only changed file and no build, test or lint scope applies beyond
+  the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
