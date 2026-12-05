@@ -1,0 +1,84 @@
+using DSAExperimentation.Algorithms.ShortestPaths;
+using DSAExperimentation.Algorithms.Sifting;
+using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graph.ShortestPaths;
+using DSAExperimentation.DataStructures.Heap;
+using DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures;
+
+using Candidate = (DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedNode Node, int Priority);
+using Edges = DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<
+    DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedNode, int>;
+using Order = DSAExperimentation.DataStructures.Graph.ShortestPaths.ByPriorityOrder<
+    DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedNode, int>;
+using Weighted = DSAExperimentation.DataStructures.Graph.Contracts.Topologies.StaticWeightedSuccessors<
+    DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedTopology,
+    DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedNode,
+    DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<
+        DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedNode, int>,
+    int>;
+
+namespace DSAExperimentation.Tests.Algorithms.ShortestPaths;
+
+// Dijkstra is the priority-queue contract's first consumer: the relaxation loop asks only for the
+// lowest-priority candidate, so every witness of IPriorityQueue must give the same distances. A
+// random graph with duplicate pushes (many relaxations per vertex) exercises the stale-entry skip
+// under each store; the binary heap the frontier-free overload uses is the reference.
+public sealed class ShortestPathFrontierTests
+{
+    private const int VertexCount = 60;
+    private const int EdgeCount = 400;
+    private const int MaxWeight = 20;
+    private const int Seed = 2026;
+    private const int QuaternaryArity = 4;
+
+    [Fact]
+    public void Dijkstra_EveryFrontierWitness_GivesTheBinaryHeapsDistances()
+    {
+        var (source, weighted) = RandomGraph();
+        var expected = ShortestPath.Dijkstra<Weighted, WeightedNode, Edges, int>(weighted, source);
+
+        AssertAgrees(expected, weighted, source, new Heap<Candidate, Order>());
+        AssertAgrees(expected, weighted, source, new HeapByTopology<Candidate, Order>());
+        AssertAgrees(expected, weighted, source, new DaryHeap<Candidate, Order, BinaryHeapIndex>(new BinaryHeapIndex()));
+        AssertAgrees(
+            expected, weighted, source, new DaryHeap<Candidate, Order, DaryHeapIndex>(new DaryHeapIndex(QuaternaryArity)));
+    }
+
+    [Fact]
+    public void Dijkstra_FrontierAlreadyHoldingCandidates_Throws()
+    {
+        var (source, weighted) = RandomGraph();
+        var frontier = new Heap<Candidate, Order>();
+        frontier.Push((source, 0));
+
+        Assert.Throws<ArgumentException>(
+            () => ShortestPath.Dijkstra<Weighted, WeightedNode, Edges, int, Heap<Candidate, Order>>(
+                weighted, source, frontier));
+    }
+
+    private static void AssertAgrees<TFrontier>(
+        Dictionary<WeightedNode, int> expected, Weighted weighted, WeightedNode source, TFrontier frontier)
+        where TFrontier : class, IPriorityQueue<Candidate, Order>
+    {
+        var distances = ShortestPath.Dijkstra<Weighted, WeightedNode, Edges, int, TFrontier>(weighted, source, frontier);
+
+        Assert.Equal(expected.OrderBy(pair => pair.Key.Name), distances.OrderBy(pair => pair.Key.Name));
+        Assert.Equal(0, frontier.Count);
+    }
+
+    private static (WeightedNode Source, Weighted Weighted) RandomGraph()
+    {
+        var random = new Random(Seed);
+        var nodes = Enumerable.Range(0, VertexCount).Select(index => new WeightedNode($"v{index}")).ToArray();
+
+        for (var edge = 0; edge < EdgeCount; edge++)
+        {
+            var from = nodes[random.Next(VertexCount)];
+            var to = nodes[random.Next(VertexCount)];
+            from.Edges.Add((random.Next(MaxWeight + 1), to));
+        }
+
+        return (nodes[0], default);
+    }
+}

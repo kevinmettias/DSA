@@ -27,8 +27,13 @@ namespace DSAExperimentation.Algorithms.ShortestPaths;
 //
 // TWeight uses .NET's generic math (INumber/IMinMaxValue) for +, <, Zero - the same
 // static-abstract-member dispatch used everywhere else in this library, just from
-// the BCL instead of a hand-rolled interface. The frontier is Collections.Heap's
-// Heap<T,TOrder>, ordered by ByPriorityOrder so only .Priority is ever compared.
+// the BCL instead of a hand-rolled interface. The frontier is any IPriorityQueue ordered by
+// ByPriorityOrder, so only .Priority is ever compared: the relaxation loop asks the abstract
+// type for "the lowest-priority candidate" and never learns which store answers. The overloads
+// without a frontier argument hand it the binary Heap; the frontier overload is where a d-ary
+// heap or any other witness of the contract is composed in (the review's heap discussion:
+// a wider heap trades more comparisons per sift-down for fewer levels, which is the tradeoff a
+// decrease-key-free Dijkstra, pushing once per relaxation, is the textbook case for).
 /// <summary>
 /// Single-source shortest paths over non-negative edge weights, by Dijkstra's algorithm or by A* toward one target.
 /// </summary>
@@ -50,7 +55,8 @@ public static class ShortestPath
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
         => Explore<
             StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight,
-            ZeroHeuristic<TNode, TWeight>>(default, source, target: null);
+            ZeroHeuristic<TNode, TWeight>, Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>>(
+            default, source, target: null, new());
 
     /// <summary>
     /// Finds the shortest distance from the source to every vertex it reaches, given the weighted successor value.
@@ -67,8 +73,42 @@ public static class ShortestPath
         where TVertex : class
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        => Explore<TWeighted, TVertex, TEdges, TWeight, ZeroHeuristic<TVertex, TWeight>>(
-            weighted, source, target: null);
+        => Explore<
+            TWeighted, TVertex, TEdges, TWeight, ZeroHeuristic<TVertex, TWeight>,
+            Heap<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>>(
+            weighted, source, target: null, new());
+
+    /// <summary>
+    /// Finds the shortest distance from the source to every vertex it reaches, drawing candidates from a
+    /// caller-chosen priority queue.
+    /// </summary>
+    /// <param name="weighted">The graph's weighted adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="source">The vertex every distance is measured from.</param>
+    /// <param name="frontier">
+    /// An empty priority queue the search fills with candidate (vertex, distance) pairs and drains lowest
+    /// distance first; any witness of the contract gives the same distances.
+    /// </param>
+    /// <returns>
+    /// Each vertex reachable from <paramref name="source"/>, the source itself at zero, mapped to its shortest
+    /// distance.
+    /// </returns>
+    /// <exception cref="ArgumentException"><paramref name="frontier"/> already holds candidates.</exception>
+    public static Dictionary<TVertex, TWeight> Dijkstra<TWeighted, TVertex, TEdges, TWeight, TFrontier>(
+        TWeighted weighted, TVertex source, TFrontier frontier)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertex : class
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
+    {
+        if (frontier.Count != 0)
+        {
+            throw new ArgumentException("The frontier must start empty.", nameof(frontier));
+        }
+
+        return Explore<TWeighted, TVertex, TEdges, TWeight, ZeroHeuristic<TVertex, TWeight>, TFrontier>(
+            weighted, source, target: null, frontier);
+    }
 
     // Only sound when THeuristic is consistent (see IPathHeuristic) - that's exactly
     // what guarantees a node's first pop already carries its true shortest distance,
@@ -92,8 +132,9 @@ public static class ShortestPath
         where THeuristic : struct, IPathHeuristic<TNode, TWeight>
     {
         var distances = Explore<
-            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, THeuristic>(
-            default, source, target);
+            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, THeuristic,
+            Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>>(
+            default, source, target, new());
 
         return distances.TryGetValue(target, out var distance) ? distance : null;
     }
@@ -116,42 +157,47 @@ public static class ShortestPath
         where TWeight : struct, INumber<TWeight>, IMinMaxValue<TWeight>
         where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
     {
-        var distances = Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic>(weighted, source, target);
+        var distances = Explore<
+            TWeighted, TVertex, TEdges, TWeight, THeuristic,
+            Heap<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>>(
+            weighted, source, target, new());
 
         return distances.TryGetValue(target, out var distance) ? distance : null;
     }
 
-    private static Dictionary<TVertex, TWeight> Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic>(
-        TWeighted weighted, TVertex source, TVertex? target)
+    private static Dictionary<TVertex, TWeight> Explore<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
+        TWeighted weighted, TVertex source, TVertex? target, TFrontier frontier)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
         where TVertex : class
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
         where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
+        where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
     {
-        var state = new SearchState<TVertex, TWeight>();
+        var state = new SearchState<TVertex, TWeight, TFrontier>(frontier);
         state.Distances[source] = TWeight.Zero;
         var initialPriority = THeuristic.Estimate(source, target);
         state.Queue.Push((source, initialPriority));
-        Traverse<TWeighted, TVertex, TEdges, TWeight, THeuristic>(weighted, state, target);
+        Traverse<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(weighted, state, target);
 
         return state.Distances;
     }
 
-    private static void Traverse<TWeighted, TVertex, TEdges, TWeight, THeuristic>(
-        TWeighted weighted, SearchState<TVertex, TWeight> state, TVertex? target)
+    private static void Traverse<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
+        TWeighted weighted, SearchState<TVertex, TWeight, TFrontier> state, TVertex? target)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
         where TVertex : class
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
         where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
+        where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
     {
         while (state.Queue.TryPop(out var entry))
         {
             var node = entry.Node;
 
-            // A node can be pushed more than once (once per relaxation, since Heap has
-            // no decrease-key); the first pop is always the true shortest distance, so
+            // A node can be pushed more than once (once per relaxation, since the
+            // priority-queue contract has no decrease-key); the first pop is always the true shortest distance, so
             // later stale entries just get skipped.
             if (!state.Settled.Add(node))
             {
@@ -163,18 +209,20 @@ public static class ShortestPath
                 break;
             }
 
-            RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, THeuristic>(
+            RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
                 weighted, node, state.Distances[node], target, state);
         }
     }
 
-    private static void RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, THeuristic>(
-        TWeighted weighted, TVertex node, TWeight distance, TVertex? target, SearchState<TVertex, TWeight> state)
+    private static void RelaxNeighbors<TWeighted, TVertex, TEdges, TWeight, THeuristic, TFrontier>(
+        TWeighted weighted, TVertex node, TWeight distance, TVertex? target,
+        SearchState<TVertex, TWeight, TFrontier> state)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
         where TVertex : class
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
         where THeuristic : struct, IPathHeuristic<TVertex, TWeight>
+        where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
     {
         var edges = weighted.Successors(node);
 
@@ -194,12 +242,12 @@ public static class ShortestPath
 
     // Bundles the search's mutable collections so a relaxation step names one state
     // parameter instead of the distance map, the settled set and the frontier queue.
-    private sealed record SearchState<TVertex, TWeight>
+    private sealed record SearchState<TVertex, TWeight, TFrontier>(TFrontier Queue)
         where TVertex : class
         where TWeight : IComparable<TWeight>
+        where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
     {
         public Dictionary<TVertex, TWeight> Distances { get; } = new();
         public HashSet<TVertex> Settled { get; } = new();
-        public Heap<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>> Queue { get; } = new();
     }
 }
