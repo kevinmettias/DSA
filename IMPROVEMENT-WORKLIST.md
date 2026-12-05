@@ -11056,6 +11056,44 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the two surviving files, both generator files, and a repo search for `Engines`. Docs-only, so the
   ledger is the only changed file and no build, test or lint scope applies beyond the lander's gate.
   (w1)
+- 2026-12-04 — P2.2-W1's record holds when re-read against HEAD, and its proof is rerun. At HEAD the
+  three contracts and three adapters are the record's shape: `ISuccessors<TVertex, TChildren>` has one
+  member, `Successors(TVertex)`, with `TVertex : notnull` and `TChildren : struct, IChildren<TVertex>`
+  (`ISuccessors.cs:24-32`), `IDagSuccessors` and `ITreeSuccessors` add no member
+  (`IDagSuccessors.cs:14`, `ITreeSuccessors.cs:13`), and each `Static…Successors` adapter forwards to
+  its static abstract member (`StaticGraphSuccessors.cs:22`, `StaticDagSuccessors.cs:20`,
+  `StaticTreeSuccessors.cs:22`). The engines take the successor value and the static-witness entry
+  points hand the matching adapter's default: `Reduce.cs:80` (tree), `:203` and `:285`
+  (`StaticGraphSuccessors`), `TreeFold.cs:108-119` through `RecursiveFoldEvaluation.cs:30-32`,
+  `DagFold.cs:59` and `CheckedFold.cs:91`. The value-vertex overloads the record lists all exist with
+  `TVertex : notnull` and no null root: `Reduce.cs:106`/`:126` (`Tree`), `:228`/`:247` (`GraphFromAll`)
+  and `:324`/`:350` (`Graph`); `TreeFold.cs:145`/`:162`; `DagFold.cs:85`/`:103`;
+  `CheckedFold.cs:124`/`:149`; `TreeMetrics.cs:113`/`:128` (`Size`), `:138`/`:153` (`Height`),
+  `:163`/`:179` (`Diameter`) and `:189`/`:206` (`HeightAndSize`); `LowestCommonAncestor.cs:79`/`:98`;
+  `AllRootToLeafPaths.cs:64`/`:88`; and the four traversals at `BreadthFirstTraversal.cs:229`/`:247`,
+  `LevelGroupedBreadthFirstTraversal.cs:64`/`:80`, `DepthFirstTraversal.cs:230`/`:248` and
+  `TopDownTraversal.cs:121`/`:138`. One body per operation: the static path reaches
+  `TreeFoldRecursion.Visit` through the adapter, the same body the value form calls directly
+  (`TreeFold.cs:153`), and `Reduce`'s static and value forms share one order-strategy call
+  (`Reduce.cs:79-82` and `:115-117`). The proof reruns as the record states: implementing
+  `IDagSuccessors` instead of `ITreeSuccessors` on `StaticTreeSuccessors` fails the library build with
+  exactly four CS0315 errors, at `LowestCommonAncestor.cs:46`,
+  `LevelGroupedBreadthFirstTraversal.cs:36`, `RecursiveFoldEvaluation.cs:30` and
+  `IterativeFoldEvaluation.cs:32` — the compile-time tier gate still selects the tree guard — and
+  restoring the file byte-identically (CRLF; `git status` clean) returns
+  `dotnet build -c Release` to green. 91 adapter, fold, metrics, ancestry and traversal tests pass at
+  HEAD (`StaticSuccessorsTests`, `TreeFoldTests`, `TreeMetricsTests`, `LowestCommonAncestorTests`,
+  `DagFoldTests`, `CheckedFoldTests` and the four traversals' tests). No item status, done-when,
+  must-not, code, test or pending-list entry changes. This is the pass's unit because every
+  implementable item is claimed (`measure-phase-2` by w5, `measure-phase-3` by w4,
+  `records-p2.3-audit` by w3 and `records-p2.5-w2-audit` by w1) or waits (P2.7-W2a to W2d on the
+  phase-2 measurement's remaining sub-passes — M1a-9, M1b, M2a-6 to M2a-9 and M2b — P2.8b on the owner
+  queue, P3.3-W2 on P3.4, and phase 4 on the phase-2 audit). It claims `records-p2.2-w1-audit`.
+  Checked: the contracts, adapters and engine files above at HEAD; ARCHITECTURE §3.2's contract list
+  (`:124-141`) and §13.7; the landing commits `a402eebf` and `3a0ba653` (both ancestors of HEAD); the
+  mutation and its byte-identical restore; the 91-test run; and `git diff` showing only this ledger.
+  Docs-only, so the ledger is the only changed file and no build, test or lint scope applies beyond
+  the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
