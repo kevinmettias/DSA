@@ -141,4 +141,69 @@ public sealed partial class ShortestPathTests
 
         Assert.Null(distance);
     }
+
+    // The state component the exploration matrix names beside distance: the predecessor each vertex was
+    // last relaxed from, walked back to recover the path the distances only measure.
+    [Fact]
+    public void Dijkstra_WithPredecessors_RecordsTheShortestPath()
+    {
+        var (a, b, c, d) = WeightedGraphs.SampleGraph();
+        var predecessors = new Dictionary<WeightedNode, WeightedNode>();
+
+        var distances = ShortestPath.Dijkstra<
+            StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
+            WeightedNode, ListEdges<WeightedNode, int>, int>(default, a, predecessors);
+
+        Assert.Equal(4, distances[d]);
+        Assert.Equal(b, predecessors[c]);
+        Assert.Equal(c, predecessors[d]);
+        Assert.Equal(a, predecessors[b]);
+        Assert.False(predecessors.ContainsKey(a));
+    }
+
+    [Fact]
+    public void AStar_WithPredecessors_RecordsThePathToTheTarget()
+    {
+        var (a, b, c, d) = WeightedGraphs.SampleGraph();
+        var predecessors = new Dictionary<WeightedNode, WeightedNode>();
+
+        var distance = ShortestPath.AStar<
+            StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
+            WeightedNode, ListEdges<WeightedNode, int>, int, ZeroHeuristic<WeightedNode, int>>(
+            default, a, d, predecessors);
+
+        Assert.Equal(4, distance);
+        Assert.Equal(c, predecessors[d]);
+        Assert.Equal(b, predecessors[c]);
+        Assert.Equal(a, predecessors[b]);
+    }
+
+    [Fact]
+    public void Dijkstra_WithPredecessors_LeavesUnreachableVerticesAbsent()
+    {
+        var (a, _, _, _) = WeightedGraphs.SampleGraph();
+        var predecessors = new Dictionary<WeightedNode, WeightedNode>();
+
+        ShortestPath.Dijkstra<
+            StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
+            WeightedNode, ListEdges<WeightedNode, int>, int>(default, a, predecessors);
+
+        Assert.False(predecessors.ContainsKey(new WeightedNode("Z")));
+    }
+
+    [Fact]
+    public void Predecessors_ANullMap_IsRefused()
+    {
+        var (a, _, _, d) = WeightedGraphs.SampleGraph();
+
+        Assert.Throws<ArgumentNullException>(() =>
+            ShortestPath.Dijkstra<
+                StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
+                WeightedNode, ListEdges<WeightedNode, int>, int>(default, a, predecessors: null!));
+        Assert.Throws<ArgumentNullException>(() =>
+            ShortestPath.AStar<
+                StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
+                WeightedNode, ListEdges<WeightedNode, int>, int, ZeroHeuristic<WeightedNode, int>>(
+                default, a, d, predecessors: null!));
+    }
 }

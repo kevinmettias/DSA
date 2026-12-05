@@ -8508,6 +8508,33 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,413 of 5,413
     and `DSAExperimentation.Learning.Tests` passed 216 of 216.
 
+- **P2.79 Predecessors beside the distances, the exploration matrix's state row — DONE
+  (2026-12-05; the owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's exploration table lists the search's state among its configurable components -
+    distance, predecessor, accumulated result - and `ShortestPath` returned only distances, so a
+    caller who needed the path had to re-derive it or run the search again. The predecessor was the
+    one state component the weighted search did not offer.
+  - Change:
+    - `ShortestPath.Dijkstra` and `ShortestPath.AStar` gain weighted overloads that take a caller's
+      predecessor dictionary and fill it on each successful relaxation - the vertex the improving
+      candidate came from - beside the distances they already return. The engine threads an optional
+      map through the one Explore/Traverse/RelaxNeighbors body; every existing overload passes
+      nothing, so their behaviour is unchanged. The map is written rather than cleared, the source
+      has no entry, and an A* search that stops at its target leaves the path to it complete.
+  - Territory: `Algorithms/ShortestPaths/ShortestPath.cs`; `DSAExperimentation.Tests/Algorithms/ShortestPaths/`;
+    the Learning concept's computational-model sentence and its regenerated page; `ARCHITECTURE.md`
+    §13's ShortestPaths row; this item.
+  - Done when: `DSAExperimentation` builds clean, its tests pass with the recorded paths and the
+    unchanged distances, and `DSAExperimentation.Learning.Tests` passes against the regenerated
+    page; no LeetCode, benchmark or solution file change.
+  - Must not: change an existing overload's signature or result, clear a caller's map, or claim the
+    map is complete for vertices an early-stopping search never relaxed.
+  - Proof: the sample graph's Dijkstra records b's predecessor as a, c's as b and d's as c, with the
+    source absent and the same distances as before; A* to d records the same chain; an unreachable
+    vertex stays absent; a null map is refused by both overloads; `DSA.slnx` built with 0 warnings
+    and 0 errors, `DSAExperimentation.Tests` passed 5,417 of 5,417 and
+    `DSAExperimentation.Learning.Tests` passed 216 of 216.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
