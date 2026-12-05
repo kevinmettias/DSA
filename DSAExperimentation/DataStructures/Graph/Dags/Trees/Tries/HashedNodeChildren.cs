@@ -10,8 +10,9 @@ namespace DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 // store generic over the node class. TrieNodeChildren and TrieChildren are the same pair of tree
 // witnesses.
 //
-// A child is found in O(1) on average, the hash map's own caveat. The map keeps no order, so this
-// store is not ordered and its trie has no tree-topology witness; a walk over every child reads
+// A child is found in O(1) on average, the hash map's own caveat. The map keeps no letter order, but
+// its children can still be enumerated, so a hashed trie has a tree-topology witness; a rank fetch
+// walks the map and is O(n), and the order is the map's. A walk over every child reads
 // Letters or Nodes, each a copy taken when read, in no order. A trie whose edges carry runs of
 // letters splits an edge where a key leaves it partway, and hangs the node that was below the edge
 // under the split, a node that already exists, so the store also puts a given node under a letter
@@ -21,7 +22,8 @@ namespace DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 /// </summary>
 /// <typeparam name="TNode">The node class the children are.</typeparam>
 public readonly struct HashedNodeChildren<TNode>
-    : ILetteredTrieChildStore<HashedNodeChildren<TNode>, TNode, char>
+    : ILetteredTrieChildStore<HashedNodeChildren<TNode>, TNode, char>,
+      IEnumeratedTrieChildStore<HashedNodeChildren<TNode>, TNode>
     where TNode : class, ITrieNode<TNode, HashedNodeChildren<TNode>>
 {
     private readonly HashMap<char, TNode> _children;
@@ -35,6 +37,29 @@ public readonly struct HashedNodeChildren<TNode>
     public IEnumerable<TNode> Nodes => _children.Values;
 
     private HashedNodeChildren(HashMap<char, TNode> children) => _children = children;
+
+    /// <summary>Gets how many children the node has.</summary>
+    public int Count => _children.Count;
+
+    /// <summary>Fetches the child of a given rank in the map's enumeration order, walking the map.</summary>
+    /// <param name="rank">The child's rank, from 0 below <see cref="Count"/>.</param>
+    /// <returns>The child of that rank.</returns>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="rank"/> is not below the child count.</exception>
+    public TNode ChildOfRank(int rank)
+    {
+        var index = 0;
+        foreach (var child in _children.Values)
+        {
+            if (index == rank)
+            {
+                return child;
+            }
+
+            index++;
+        }
+
+        throw new ArgumentOutOfRangeException(nameof(rank), rank, "The rank must be below the child count.");
+    }
 
     /// <inheritdoc/>
     public static HashedNodeChildren<TNode> Empty() => new(new HashMap<char, TNode>());

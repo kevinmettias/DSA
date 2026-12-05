@@ -21,7 +21,7 @@ namespace DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 /// <summary>A trie node's children keyed by a binary digit, a slot for each kept inline in the node.</summary>
 /// <typeparam name="TNode">The node class the children are.</typeparam>
 public struct BinarySlots<TNode>
-    : IOrderedTrieChildStore<BinarySlots<TNode>, TNode>, ILetteredTrieChildStore<BinarySlots<TNode>, TNode, int>
+    : IEnumeratedTrieChildStore<BinarySlots<TNode>, TNode>, ILetteredTrieChildStore<BinarySlots<TNode>, TNode, int>
     where TNode : class, ITrieNode<TNode, BinarySlots<TNode>>
 {
     private const int ZeroDigit = 0;

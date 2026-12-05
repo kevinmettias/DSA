@@ -6560,6 +6560,32 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     arity below two throws; `DSAExperimentation` built with 0 warnings and
     `DSAExperimentation.Tests` passed 5,142 of 5,142.
 
+- **P2.13 Separate trie child enumeration from alphabetic ordering — DONE (2026-12-04; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's trie discussion finds `TrieTopology` requiring an ordered store, which
+    conflates "children can be enumerated" with "children are enumerated alphabetically". A hashed
+    trie is still a tree, so it should expose the tree topology; only a consumer that needs
+    alphabetical order should require it.
+  - Change:
+    - `IOrderedTrieChildStore` becomes `IEnumeratedTrieChildStore`: rank enumeration of a node's
+      children in whatever order the store keeps, with the rank order stated as the store's own.
+    - `TrieTopology`, `TrieChildren`, `TrieNodeTopology` and `TrieNodeChildren` require only
+      enumeration; the slot stores are unchanged in behaviour, their order still the letters'.
+    - `HashedChildren` and `HashedNodeChildren` implement the contract by walking their map, so a
+      hashed trie now has a tree witness; a rank fetch is O(n) with the map's order.
+  - Territory: `DataStructures/Graph/Dags/Trees/Tries/`;
+    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/Tries/`; `ARCHITECTURE.md` §13.8's
+    trie row and witness paragraph; this item.
+  - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the hashed-trie
+    tests; the slot-backed tries' behaviour is unchanged; no LeetCode, benchmark or solution file
+    changes.
+  - Must not: change a slot store's order or a key walk; give the hashed store a letter order it
+    does not keep; claim O(1) for a rank fetch over the map.
+  - Proof: a hashed node's children are enumerated by rank and an out-of-range rank throws; the
+    hashed trie's `TrieChildren` sweeps every child once (set equality); `TrieTopology` over a
+    hashed store answers the same node count; `DSAExperimentation` built with 0 warnings and
+    `DSAExperimentation.Tests` passed 5,145 of 5,145.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

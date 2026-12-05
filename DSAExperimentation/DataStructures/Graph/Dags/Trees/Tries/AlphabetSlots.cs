@@ -20,7 +20,7 @@ namespace DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 /// <typeparam name="TLayout">Where in the slot array each child is kept.</typeparam>
 /// <typeparam name="TValue">The value the trie stores under each key.</typeparam>
 public struct AlphabetSlots<TAlphabet, TLayout, TValue>
-    : IOrderedTrieChildStore<AlphabetSlots<TAlphabet, TLayout, TValue>, TrieNode<AlphabetSlots<TAlphabet, TLayout, TValue>, TValue>>,
+    : IEnumeratedTrieChildStore<AlphabetSlots<TAlphabet, TLayout, TValue>, TrieNode<AlphabetSlots<TAlphabet, TLayout, TValue>, TValue>>,
         ILetteredTrieChildStore<AlphabetSlots<TAlphabet, TLayout, TValue>, TrieNode<AlphabetSlots<TAlphabet, TLayout, TValue>, TValue>, char>
     where TAlphabet : struct, IAlphabet
     where TLayout : struct, ITrieLayout
