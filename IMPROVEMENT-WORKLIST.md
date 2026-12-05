@@ -7619,6 +7619,28 @@ the deferred list rather than another run.
   - Proof: a generic sum and snapshot written against the contract answer the same over both
     storages; a replace through the contract is visible at the index; `DSAExperimentation` built
     with 0 warnings and `DSAExperimentation.Tests` passed 5,255 of 5,255.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its passing count marked
+    as the landing's. What holds: `32541f6f4` is an ancestor of HEAD and its six files are the
+    Change's and Territory's (the contract, the two witnesses, their test, `ARCHITECTURE.md` and this
+    item), and the four code and test files are byte-identical at HEAD (`git diff` over them is
+    empty); the only later change in the territory is P2.51's and P2.52's additive `LeftistHeap.cs`
+    and `SkewHeap.cs`, which touch neither witness. `IGrowableIndexedStorage<Element>` is internal and
+    states `Count`, `Get`, `Set` and `Add` with the no-checking division of labour
+    (`IGrowableIndexedStorage.cs:14-32`); `DynamicArrayStorage<Element>` (`DynamicArrayStorage.cs:10`)
+    and `HeapArray<Element>` (`HeapArray.cs:15`) each implement it, neither gains or loses a member
+    (each landing diff is the base list and the comment alone), and `HeapArray` keeps its
+    "no interface of its own" rule; `GrowableIndexedStorageTests` writes one generic sum and snapshot
+    over the contract (`:51-75`), sums over both storages (`:13-26`), reads a replace through it
+    (`:29-38`) and snapshots a storage's order (`:41-49`); and §4's structure table carries the
+    `DataStructures/Storage/` row (`ARCHITECTURE.md:266`). Both witnesses and the contract are
+    internal and the landing adds no member, so no public surface changes, and the landing touches no
+    LeetCode, benchmark or solution file. Proof rerun: removing `: IGrowableIndexedStorage<Element>`
+    from `HeapArray` failed the Tests build with CS0311 at `GrowableIndexedStorageTests.cs:25` and
+    CS0029 at `:31`, so the test's generic consumer and its interface variable hold the witness to
+    the contract; the reverse Edit left `git diff` and `git status` empty. At HEAD the library builds
+    with 0 warnings, `GrowableIndexedStorageTests` passes 3 of 3 and the suite passes 5,432 of 5,432,
+    so the record's 5,255 is the landing's count. No status, requirement, done-when, must-not or
+    pending-list entry changes. (w2)
 
 - **P2.31 The shared labeled-transition lookup — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
