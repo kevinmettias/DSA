@@ -1279,12 +1279,12 @@ Rules for every item:
     `[Fact]`s and passes 6 of 6 at HEAD. The landing added the `WorkloadColumnTests.cs`
     `check-literals` waiver and the `WorkloadColumn.cs` `check-test-coverage` one; both are at HEAD
     and the latter names the three current tests, as the phase-0 audit's correction required. The
-    phase-0 measurement's five printed rows carry the column in both shapes on real logs
-    (`:1367-1371`). The four tests the landing added and its 12,678 Benchmarks.Tests count are the
-    landing's; the proof reran: two probe classes identical but for a private `const int Seed`
-    (1 and 2) answered `const Seed=1; fingerprint ...` and `const Seed=2; fingerprint ...` from
-    `WorkloadOf` over BenchmarkDotNet's own discovery, with the same arm and no build change; the
-    probe was removed and the rebuilt project returned to 6 of 6.
+    phase-0 measurement's five printed rows carry the column in both shapes on real logs, its record
+    of the same report saying so. The four tests the landing added and its 12,678 Benchmarks.Tests
+    count are the landing's; the proof reran: two probe classes identical but for a private
+    `const int Seed` (1 and 2) answered `const Seed=1; fingerprint ...` and
+    `const Seed=2; fingerprint ...` from `WorkloadOf` over BenchmarkDotNet's own discovery, with the
+    same arm and no build change; the probe was removed and the rebuilt project returned to 6 of 6.
 
 - **P0.6-W3 The Workload column: the realized fingerprint — DONE (2026-12-03).**
   - Change: a hash of the logical input the timed code actually receives, carried in the `Workload`
