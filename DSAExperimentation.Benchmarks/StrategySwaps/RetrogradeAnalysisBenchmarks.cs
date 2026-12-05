@@ -37,9 +37,9 @@ public class RetrogradeAnalysisBenchmarks
 
         int IGameGraph<int>.IndexOf(int position) => position;
 
-        int IGameGraph<int>.MoveCount(int position) => Math.Min(position, most);
+        int ITransition<int>.MoveCount(int position) => Math.Min(position, most);
 
-        int IGameGraph<int>.Next(int position, int move) => position - (move + 1);
+        int ITransition<int>.Next(int position, int move) => position - (move + 1);
 
         GameOutcome IGameGraph<int>.OutcomeWhenOver(int position) => GameOutcome.Loss;
     }
