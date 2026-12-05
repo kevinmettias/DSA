@@ -86,6 +86,16 @@ public sealed partial class PriorityQueueCapabilityTests
                 new DaryHeapIndex(Ternary), new FixedIndexedBuffer<int>(new int[Capacity]));
     }
 
+    public sealed class PairingHeapByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MinHeapOrder<int>> Create() => new PairingHeap<int, MinHeapOrder<int>>();
+    }
+
+    public sealed class PairingHeapByMaximum : PriorityQueueContractTests<MaxHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() => new PairingHeap<int, MaxHeapOrder<int>>();
+    }
+
     public sealed class BinaryDaryHeapByMaximum : PriorityQueueContractTests<MaxHeapOrder<int>>
     {
         protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() =>
