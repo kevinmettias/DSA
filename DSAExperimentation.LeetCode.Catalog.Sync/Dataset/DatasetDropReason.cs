@@ -17,10 +17,6 @@ internal enum DatasetDropReason
     // An input or the output is outside the Python literal grammar PythonLiteral reads.
     NotTranslatable,
 
-    // The reference solution returned None for a question whose answer cannot be empty: it fell off
-    // the end, which means the input broke one of the question's promises.
-    NoAnswer,
-
     // An input is not of the type its parameter declares, such as a 1.5 in an integer tree.
     NotOfDeclaredType,
 

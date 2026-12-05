@@ -20,7 +20,6 @@ public sealed partial class DatasetCaseConverterTests
             { "[3,3]", "[0, 1]", nameof(DatasetDropReason.InputNotSplit) },
             { "values = [3,3], target = 6", "[0, 1]", nameof(DatasetDropReason.NamesDiffer) },
             { "nums = {3, 3}, target = 6", "[0, 1]", nameof(DatasetDropReason.NotTranslatable) },
-            { "nums = [-1,-2], target = 5", "None", nameof(DatasetDropReason.NoAnswer) },
             { "nums = [3, 1.5], target = 6", "[0, 1]", nameof(DatasetDropReason.NotOfDeclaredType) },
             { "nums = [2, 7, 11, 15], target = 9", "[0, 1]", nameof(DatasetDropReason.Duplicate) },
         };
@@ -131,14 +130,16 @@ public sealed partial class DatasetCaseConverterTests
         Assert.Equal("31", Assert.Single(kept).ExpectedOutput);
     }
 
+    // A None that is not a tree answer records no answer at all; the question's promise, not the
+    // importer, decides whether the case poses the question.
     [Fact]
-    public void Convert_NoneForAStringAnswer_DropsItAsNoAnswer()
+    public void Convert_NoneForAStringAnswer_KeepsItWithNoAnswer()
     {
         var question = QuestionWith([new("piles", "integer[]")], "string", [], []);
 
-        var conversion = new DatasetCaseConverter(question).Convert([new DatasetCaseDto { Input = "piles = [1,2]", Output = "None" }]);
+        var kept = new DatasetCaseConverter(question).Convert([new DatasetCaseDto { Input = "piles = [1,2]", Output = "None" }]).Cases;
 
-        Assert.Equal(1, conversion.Dropped[DatasetDropReason.NoAnswer]);
+        Assert.False(Assert.Single(kept).HasExpectedOutput);
     }
 
     private static LeetCodeQuestion QuestionWith(

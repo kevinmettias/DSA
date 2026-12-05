@@ -4900,8 +4900,8 @@ hand-written problem arms whose composed strategies call the other two —
 
 - **P2.8 Dataset drops back as promised cases — SPECIFIED (2026-12-04, owner; independent of the
   other phase-2 items; split the same day into P2.8a to P2.8e, each part its own claim — P2.8a,
-  P2.8d and P2.8e are DONE (2026-12-04, `61c45fb1`, `efc1c0e5`, `84dad124`), P2.8b waits on the
-  owner queue and P2.8c is open, so no pass takes P2.8 whole).**
+  P2.8c, P2.8d and P2.8e are DONE (2026-12-04, `61c45fb1`, `d24badfb`, `efc1c0e5`, `84dad124`),
+  and P2.8b waits on the owner queue).**
   - Why: the owner ruled on 2026-12-04 that a `DatasetDropReason` should almost never be used:
     dropping a case hides it, where a promise keeps it visible and says why it does not test the
     question as LeetCode poses it. Several of the importer's reasons drop cases that break a
@@ -5022,10 +5022,29 @@ hand-written problem arms whose composed strategies call the other two —
       cases the catalog already held: their final values fit an int, so the importer kept them, but
       they are past the statement's `10^8` bound. Proof: with `DecodeWaysPromise` removed from the
       attribute, both strategies fail `CatalogCaseTests`; restored byte for byte they pass.
-      **The `NoAnswer` half remains.** It is a second reason (31 cases over 5 questions) and its
-      proof cannot be the one this item states: `CatalogJudge` never judges a case with no recorded
-      output, so removing a promise that excludes such a case would not fail `CatalogCaseTests`.
-      Its load-bearing proof is its promise test pinning the excluded catalog cases.
+      **P2.8c's `NoAnswer` half is DONE (2026-12-04).** Its proof cannot be the item's: `CatalogJudge`
+      never judges a case with no recorded output, so removing a promise that excludes such a case
+      cannot fail `CatalogCaseTests`; its load-bearing proof is the promise test pinning the excluded
+      catalog cases. The reason's drop and its `DatasetDropReason` member are removed, and a
+      `dataset` re-import on top of that landing imported 30 of the 31 rows the report had listed
+      over the 5 questions; the thirty-first (Two Sum's array of values past int) is dropped as
+      `NotOfDeclaredType`, which no promise can carry (P2.8b). Kept cases rise 78,752 → 78,782 and
+      no other reason's count changes (`Duplicate` 3,730, `ReferenceFailed` 3,592,
+      `NotOfDeclaredType` 309 → 310, `NamesDiffer` 17, `NotTranslatable` 17), with no `NoAnswer`
+      reason left to drop. Three questions already stated the promise their rows break - Two Sum
+      and Two Sum II's "each input would have exactly one solution", and N-Repeated Element in Size
+      2N Array's 2n shape - and two got one: `KthSmallestElementInABSTPromise` (a binary search
+      tree with `1 <= k <= n`, so the 13 rank-out-of-range rows are outside it) and
+      `MaximumPrimeDifferencePromise` (the statement's "the number of prime numbers in the nums is
+      at least one", so its 3 prime-free rows are outside it). Every one of the 30 imported rows is
+      outside its question's promise, so the catalog-strategy suite runs the same cases as before.
+      The two new promises also exclude catalog cases the importer had already kept: 23 rows of
+      Kth Smallest whose trees are not search trees. Each of the five questions' promise tests now
+      pins the cases its promise keeps and excludes over the whole catalog list, in the counts
+      42 (Two Sum), 62 (Two Sum II), 36 (Kth Smallest), 3 (Maximum Prime Difference) and 88
+      (N-Repeated Element). Proof: deleting `KthSmallestElementInABSTPromise`'s rank check makes
+      its pinned count and its guarantee assertion fail, and restoring the file byte for byte
+      passes; the same holds for `MaximumPrimeDifferencePromise`'s prime check.
     - For every reason whose cases break a stated constraint, import the cases instead, and give each
       affected question a promise (`<Question>Promise.IsKeptBy`) stating that constraint, as P0.1
       did for Ugly Number III. The recorded outputs stay as the dataset gives them.
@@ -9809,7 +9828,8 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   an answer — so removing the promise that excludes such a case cannot fail `CatalogCaseTests`, and
   the item's "re-import with one promise removed: its newly kept cases must fail" proves nothing
   for this reason. Its load-bearing proof is the promise test pinning the excluded catalog cases,
-  which is what the next pass should record. The half stays open; no behavior changed for it.
+  which is what the next pass should record. The half stayed open that pass; the next pass
+  completed it and records the outcome below.
   Checked: `CatalogJudge.RecordedOutputOf`/`WrongAnswers`, `CatalogVerification`'s
   differential/execution-only verdicts, and the imported rows' promise exclusion (a no-answer case's
   promise rejection is what makes it `Skipped` rather than `Differential`). (w1)
@@ -9994,6 +10014,22 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   minutes of BenchmarkDotNet time") against P2.7-M's M2a-5 bullet and `git log -S "Record — M2a-5"`
   (`aa555a88`), and `git diff` showing only this ledger. Docs-only, so no build, test or lint scope
   applies beyond the lander's gate. (w4)
+  shape and notation; no assertion was dropped without a replacement. Checked: the failure at HEAD
+  before this pass's change and after it, and the repaired test over all 78,752 kept cases. (w1)
+- 2026-12-04 — P2.8c's `NoAnswer` half is migrated: 30 of the 31 rows import and one is
+  `NotOfDeclaredType`. The two new promises state the questions' own guarantees, and the Kth
+  Smallest promise checks the tree law as well as the rank, which excludes 23 catalog rows the
+  importer had kept as non-search-tree inputs (the statement says "Given the root of a binary
+  search tree", and `AllElementsInTwoBinarySearchTreesPromise` reads that same prose the same way);
+  the item's must-not forbids a promise wider than the statement, and its numeric constraints list
+  not repeating the tree law does not make a non-tree input one LeetCode poses. Two Sum and Two Sum
+  II already had promises that excluded their zero-pair rows, so their promise tests were extended
+  to pin the catalog lists rather than their promises changed. The proof is each promise test's
+  keep/exclude count over the whole catalog list (42, 62, 36, 3 and 88) together with removing and
+  restoring the Kth Smallest rank check and the Maximum Prime Difference prime check. Checked: the
+  `dataset` and `dataset-report` tallies (78,782 kept; `Duplicate` 3,730, `ReferenceFailed` 3,592,
+  `NotOfDeclaredType` 310, `NamesDiffer` 17, `NotTranslatable` 17, no `NoAnswer`), the Catalog,
+  Sync and Solutions test projects, and the promise tests' mutation proof. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

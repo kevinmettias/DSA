@@ -1,7 +1,10 @@
+using DSAExperimentation.LeetCode.Catalog;
 using DSAExperimentation.LeetCode.Solutions.TwoSumIIInputArrayIsSorted;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.TwoSumIIInputArrayIsSorted;
 
+// The promise's catalog cases: LeetCodeCatalog.Cases is the examples, then the dataset. Every case
+// the promise drops has no pair or more than one, and every one it keeps has exactly one.
 public sealed partial class TwoSumIIInputArrayIsSortedPromiseTests
 {
     public static TheoryData<int[], int, bool> Inputs =>
@@ -17,4 +20,31 @@ public sealed partial class TwoSumIIInputArrayIsSortedPromiseTests
     [MemberData(nameof(Inputs))]
     public void IsKeptBy_Input_HoldsWhenExactlyOnePairReachesTheTarget(int[] nums, int target, bool expected)
         => Assert.Equal(expected, TwoSumIIInputArrayIsSortedPromise.IsKeptBy(nums, target));
+
+    [Fact]
+    public void IsKeptBy_CatalogCases_DropsEveryCaseWithoutExactlyOnePair()
+        => CatalogPromiseAssertions.KeepsExactlyTheCasesInsideTheStatedGuarantee(
+            LeetCodeCatalog.Cases("two-sum-ii-input-array-is-sorted"),
+            testCase => TwoSumIIInputArrayIsSortedPromise.IsKeptBy(testCase.Input<int[]>(0), testCase.Input<int>(1)),
+            62,
+            testCase => PairCount(testCase.Input<int[]>(0), testCase.Input<int>(1)) == 1);
+
+    // The statement's "each input would have exactly one solution".
+    private static int PairCount(int[] nums, int target)
+    {
+        var count = 0;
+
+        for (var i = 0; i < nums.Length; i++)
+        {
+            for (var j = i + 1; j < nums.Length; j++)
+            {
+                if (nums[i] + nums[j] == target)
+                {
+                    count++;
+                }
+            }
+        }
+
+        return count;
+    }
 }

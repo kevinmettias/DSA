@@ -15,14 +15,15 @@ namespace DSAExperimentation.LeetCode.Catalog.Sync.Dataset;
 // - the reference solution failed on it, so the "output" is an error message;
 // - its inputs cannot be matched to the signature's by name, or read as literals;
 // - an input is not of the type its parameter declares (DeclaredType);
-// - the reference returned None where the question's answer cannot be empty - it fell off the end,
-//   which happens when the input breaks a promise (Two Sum's "exactly one solution") that no
-//   parsed constraint states;
 // - an input lies outside a bound the statement's constraints state;
 // - it repeats an example or an earlier case.
 //
-// For a question that answers by changing its input, the reference returned None and the dataset
-// recorded nothing about the changed input, so such a case keeps its inputs and a null answer.
+// A reference that returned None for a question whose answer cannot be empty fell off the end,
+// which happens when the input breaks a promise (Two Sum's "exactly one solution") that no parsed
+// constraint states. The case is imported with no recorded answer rather than dropped, so it stays
+// visible, and the question's own promise keeps it out of every correctness run. A question that
+// answers by changing its input has the same shape: the reference returned None and the dataset
+// recorded nothing about the changed input, so the case keeps its inputs and a null answer.
 //
 // The dataset writes a string answer as the text itself, not as a Python literal - "Alice", or
 // nothing at all for the empty string - while every other answer is a literal. Measured over the
@@ -105,12 +106,7 @@ internal sealed class DatasetCaseConverter
             return Dropped<DatasetAnswer?>(DatasetDropReason.NotTranslatable);
         }
 
-        if (!TryExpectedFrom(InDeclaredForm(notation), out var expected))
-        {
-            return Dropped<DatasetAnswer?>(DatasetDropReason.NoAnswer);
-        }
-
-        return new DatasetAnswer(expected);
+        return new DatasetAnswer(ExpectedFrom(InDeclaredForm(notation)));
     }
 
     private static bool IsReferenceFailure(string output)
@@ -129,21 +125,18 @@ internal sealed class DatasetCaseConverter
         return true;
     }
 
-    // None is an answer only where the answer can be empty (a tree or list, which LeetCode writes
-    // as "[]") or where the question answers through an input, whose changed value the dataset
-    // never recorded.
-    private bool TryExpectedFrom(string answer, out string? expected)
+    // None is a recorded answer only where the answer can be empty (a tree or list, which LeetCode
+    // writes as "[]"). Anywhere else it is no recorded answer at all: the question's promise decides
+    // whether the case poses the question, so the case is kept with a null answer either way.
+    private string? ExpectedFrom(string answer)
     {
-        expected = answer;
-
         if (answer != NullNotation)
         {
-            return true;
+            return answer;
         }
 
         var returnType = _signature.ReturnType ?? LeetCodeTypeNames.Void;
-        expected = LeetCodeTypeNames.NodeTypes.Contains(returnType) ? EmptyNodeNotation : null;
-        return expected is not null || returnType == LeetCodeTypeNames.Void;
+        return LeetCodeTypeNames.NodeTypes.Contains(returnType) ? EmptyNodeNotation : null;
     }
 
     // A reference that computed a whole-number answer in floating point printed it as a float, as
