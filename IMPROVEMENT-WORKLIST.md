@@ -1544,6 +1544,26 @@ for this line.**
     66 learning tests, all passing. The redo's own `diff-scoped-findings` read puts 0 of the merged
     Solutions project's 235 live findings on a changed line, and its only findings on a changed line
     are the two advisory `name-semantics` rows on the new stateless test classes.
+    **Superseded 2026-12-04 (records pass):** the counts above are the landing's; the learning suite
+    runs 205 tests at HEAD (51 at the landing, 66 after P1.4-W1), and `Concepts/` now holds seven
+    concepts, each with its `.md`: the five above plus `AnswerSearch` and `LowerBoundSearch`, which
+    P1.4-W2 added for the two specializations `MonotoneBoundarySearch` reduces to, beside its four
+    specialization records and P1.5-W2's twelve authored sections. Everything P1.3 claims still holds.
+    The boundary concept declares its four variations; of the folds, `GraphFold` and `DagFold` declare
+    none of their own, `TreeFold` three and `BinaryTreeFold` five. The 26 curated relationships are
+    unchanged and every one is `Declared` with a `typeof`/`nameof` end — 14 in
+    `BoundaryMaintenance.cs`, 9 reductions and 3 refinements in `RecursiveDecomposition.cs`, the
+    refinements being `DagFold` to `GraphFold`, `TreeFold` to `DagFold` and `BinaryTreeFold` to
+    `TreeFold` — and `Relationship` still takes the variation as the fourth constructor parameter
+    while `CuratedRelationships` still discovers the two family files by reflection. The 23 strategies
+    of the twelve slice problems still carry 6 `Reference`, 7 `Interview` and 10 `Composed` roles and
+    none `Restricted`; P1.8-W1 now puts `Restricted` on seven strategies outside the slices (30
+    `StrategyRole` uses over 18 solution files at HEAD), which `NoSliceStrategy_CarriesTheRestrictedRole`
+    keeps out of the slices. P2.1 moved the three fold-guarantee sources `RecursiveDecomposition.cs`
+    names from `Graph/Engines/Dags/` to `Graph/Dags/`. The proof was rerun at HEAD: Koko's
+    predicate-search reduction changed to `TreeFold.HeightMeasure` failed
+    `EveryReductionWithAVariation_TakesOneOfTheConceptsOwnVariations`, and restoring the saved file
+    (byte-identical, `git diff` empty) returned its five tests to green.
 
 - **P1.4 Specialization records, for the two slices — DONE (split 2026-12-03 into P1.4-W1 and
   P1.4-W2).** The item holds two things that land in different places and are proved apart: the
@@ -12300,6 +12320,41 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   workflow files, the 1,105 solution classes, and `git diff` showing only this ledger. Docs-only,
   so the ledger is the only changed file and no build, test or lint scope applies beyond the
   lander's gate. (w5)
+- 2026-12-04 — P1.3's record is re-read against HEAD and marked superseded where later passes moved
+  what it records; its own landing's claims still hold. What holds: `Concepts/` holds
+  `MonotoneBoundarySearch` with four variations (`ExplicitSortedSequence`, `ImplicitNumericRange`,
+  `ComputedFeasibility`, `ComposedFeasibility`), `GraphFold` and `DagFold` with no variations of
+  their own, `TreeFold` with three (`HeightMeasure`, `DiameterMeasure`, `LevelOrderFirstLeaf`) and
+  `BinaryTreeFold` with five, each of the seven concepts with its authored `.md`;
+  `RecursiveDecomposition.cs:43-45` curates the three refinements, and the two family files hold 26
+  `Declared` relationships (14 in `BoundaryMaintenance.cs`, 12 — nine reductions and the three
+  refinements — in `RecursiveDecomposition.cs`); the twelve slice problems in `SliceProblems.cs`
+  carry 23 strategies with 6 `Reference`, 7 `Interview` and 10 `Composed` roles and no `Restricted`;
+  `EveryReductionWithAVariation_TakesOneOfTheConceptsOwnVariations`,
+  `EverySliceStrategy_HasAReductionAndAtLeastOneRole`, `EveryCuratedStrategy_BelongsToASliceProblem`,
+  `NoSliceStrategy_CarriesTheRestrictedRole` and
+  `TheFoldConcepts_RefineFromGraphThroughDagAndTreeToBinaryTree` all exist, and the suite runs 205 of
+  205. What is superseded: the test counts (51 at the landing, 66 after P1.4-W1, 205 at HEAD —
+  P1.4-W1's and later passes' additions); `Concepts/` gained `AnswerSearch` and `LowerBoundSearch` in
+  P1.4-W2 (`8eb19026d`) and the five slice concepts gained their twelve authored sections in
+  P1.5-W2; and P2.1 (`6896090ad`) rewrote the three fold-guarantee sources the file names from
+  `Graph/Engines/Dags/` to `Graph/Dags/`. `Restricted` remains unused in the slices: P1.8-W1's seven
+  restricted strategies are outside them, and the slice guard catches any later one. The proof was
+  rerun at HEAD: Koko's `MinEatingSpeedByPredicateSearch` reduction changed from
+  `MonotoneBoundarySearch.ComputedFeasibility` to `TreeFold.HeightMeasure` failed
+  `EveryReductionWithAVariation_TakesOneOfTheConceptsOwnVariations` (1 of 1), and restoring the saved
+  file byte for byte (`git diff` empty) passed the five curated-relationship tests. No status, order,
+  candidate, code, test, benchmark or pending-list entry changes. This is the pass's unit because
+  every implementable item is claimed (`measure-phase-3` by w3, `records-p1.6` by w4,
+  `records-p1.7-audit` and `records-p2.8-parent-audit` by other workers) or waits (P2.7-W2a to W2d on
+  the phase-2 measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4 and P3.4
+  on the phase-2 measurement's lock, and phase 4 on the phase-3 audit). It claims
+  `records-p1.3-audit`. Checked: the concept files' variations and `.md` siblings, the 26
+  relationships and their evidence class, the 30 `StrategyRole` uses over 18 solution files, the
+  twelve-problem list, the five test sources, the two commits that moved the concept set and the
+  paths, Learning.Tests 205 of 205, the mutation and its restore, and `git diff` showing only this
+  ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope applies
+  beyond the lander's gate. (w5)
 
 - 2026-12-04 — P2.8's parent record holds when re-read against HEAD, its Why's pre-item claim is
   marked with what the parts landed, and its proof reruns. The heading's five landings are ancestors
