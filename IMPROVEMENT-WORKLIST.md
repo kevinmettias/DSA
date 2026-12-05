@@ -5551,6 +5551,23 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
       length break on a valid tree) so neither is pinned only by that shared case, and all 14
       LC 2246 tests pass. Removing the length check fails the promise test's length fixture and its pinned
       catalog list, and restoring it byte for byte passes.
+      **Superseded 2026-12-04 (records pass):** the promise, its fixtures and its drop list hold at
+      HEAD, and the 14 tests are the landing's count. At HEAD the two LC 2246 classes run 15:
+      P2.8e added the unordered-tree fixture (the second valid row, `[-1, 2, 0]` with `"abc"`), so the
+      promise theory has six rows, and with the solution tests' two theories of four rows and the
+      pinned `IsKeptBy_CatalogCases_…` fact the filtered run passes 15 of 15. The counts hold: the
+      dataset snapshot has 47 rows and the question snapshot two examples, so `LeetCodeCatalog.Cases`'
+      49 cases carry the 37 pinned drops (dataset case 5 is the one tree-breaking case — `parent[6]`
+      is 6, a self-parent that leaves node 6 unreachable — and its labels are longer than `parent`,
+      so it breaks both halves) and 10 dataset cases stay inside the promise. The length check is
+      `IsKeptBy`'s second guard (`LongestPathWithDifferentAdjacentCharactersPromise.cs:33-36`), and
+      `CatalogVerification` asks `IsPromiseKept` before a strategy runs
+      (`CatalogVerification.cs:138`), so the 37 leave `CatalogCaseTests`. The importer's drops did not
+      change: `efc1c0e5` touches the promise, its test and this ledger, no converter. The proof
+      reran: removing the length guard failed the `[-1, 0, 1]`/`"abcd"` row (expected `False`,
+      actual `True`) and `IsKeptBy_CatalogCases_…` (its refused set at `[7]` against the pinned 37),
+      2 failed and 5 passed of 7; restoring the guard left `git diff` empty and the filtered run
+      green at 15 of 15.
       **Recorded 2026-12-04 (P2.8e):** `CountWaysToBuildRoomsInAnAntColonyPromise.IsKeptBy` and
       `LongestPathWithDifferentAdjacentCharactersPromise.IsKeptBy` now refuse an entry outside
       `[0, n)` and a walk that closes a cycle or misses node 0, instead of refusing every entry at
@@ -13412,6 +13429,27 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   ARCHITECTURE §21.5, `git log a5654718b..HEAD` over the four paths, the six-test HEAD run, the
   probe's run and deletion, and `git diff` showing only this ledger. Docs-only, so the ledger is
   the only committed file and no build or lint scope applies beyond the lander's gate. (w5)
+- 2026-12-04 — P2.8d's record holds at HEAD with its test count superseded, and its proof reran.
+  `LongestPathWithDifferentAdjacentCharactersPromise.IsKeptBy` still checks the length equality at
+  its second guard (`:33-36`) before the in-range loop and the tree walk; the promise test pins 37
+  catalog indexes over the question's two examples and 47 dataset rows, leaving 10 dataset cases
+  kept; `CatalogVerification` asks `IsPromiseKept` before running a strategy
+  (`CatalogVerification.cs:138`), so the 37 never reach `CatalogCaseTests`; and `efc1c0e5` changes
+  only the promise, its test and this ledger, so no importer drop moved. The record's "all 14 LC
+  2246 tests pass" is its landing's count: P2.8e added the unordered-tree fixture, so at HEAD the
+  two classes run 15 and pass. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-2` by w4, `measure-phase-3` by w3, `records-p0.6-w2-audit` by w5,
+  `records-p2.7-w2a-audit` by w1 and `records-p1.5-w2-audit` elsewhere) or waits (P2.7-W2b to W2d
+  on the measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3's
+  audit on the phase-2 audit and phase 4 on phase 3's), and P2.8d's record had not been re-read. It
+  claims `records-p2.8d-audit`. Checked: the promise and its test at HEAD, `LeetCodeCatalog.Cases`'
+  examples-then-dataset order, the question snapshot's two examples, the dataset snapshot's 47 rows
+  by `grep -c '"ExpectedOutput"'`, the pinned indexes, `CatalogVerification.IsPromiseKept` and
+  `CatalogStrategy.IsEligibleFor`, `efc1c0e5`'s stat and ancestry, the filtered run of the two
+  classes (15/15), the mutation the item's proof names (removing the guard: 2 failed, 5 passed of
+  7), the byte-identical restore (`git diff` empty, `git ls-files --eol` `i/lf w/lf`), the rerun
+  (15/15) and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file
+  and no build, test or lint scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
