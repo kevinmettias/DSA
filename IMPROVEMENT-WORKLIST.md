@@ -3850,10 +3850,12 @@ fixed workload.
     through `ISuccessors` and its numbered positions through `IDenseVertices`; LC 2876's
     `CountVisitedNodesByReversedSuccessors` reads `ReversedSuccessors` over the existing
     `AdjacencyTopology` and the new `FunctionalVertices`; LC 2203's
-    `MinimumWeightByReversedSuccessors` reads it over `ForwardVertices` and
-    `RequiredPathsGraph.BuildForward`, with `ReverseWeightedSuccessors` giving the backward view its
-    weights from the predecessor's own forward edges. Each arm is enrolled as a catalog strategy (or,
-    for `RetrogradeAnalysis`, a sibling entry point) and held to its consumer's tests; the mutation
+    `MinimumWeightByReversedSuccessors` reads the two sources' distances over `ForwardWeighted` on
+    the forward array `RequiredPathsGraph.BuildForward` builds and the destination's over
+    `ReverseWeightedSuccessors`, whose `ReversedSuccessors` is laid out over `ForwardVertices` and
+    takes each backward edge's weight from the predecessor's own forward edges. Each arm is enrolled
+    as a catalog strategy (or, for `RetrogradeAnalysis`, a sibling entry point) and held to its
+    consumer's tests; the mutation
     proof dropped each vertex's last successor in `ReversedSuccessors` — the `RetrogradeAnalysis`
     arm's take-away and loopy tests, and each solution arm's case test, failed — and the file was
     restored byte for byte.
@@ -11331,6 +11333,40 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   classes, the six `relationships.tsv` rows, the two concept pages, and `git diff` showing only
   this ledger. The tree was built (0 warnings) and its six arm tests pass; the ledger is the only
   changed file. (w2)
+- 2026-12-04 — P2.7-W1b's record holds when re-read against HEAD, with one Outcome sentence
+  corrected. At HEAD `3a2eab03` (its arm form repaired by `d9de4ad9`) holds its three arms:
+  `RetrogradeAnalysis.SolveByPredecessors` (:53) beside `Solve` (:34), driving a private
+  `BackwardInductionByPredecessors` whose `ReversedSuccessors` is built over
+  `GameMoves<TGame,TPosition>` (`ISuccessors`, :348) and `GamePositions<TGame,TPosition>`
+  (`IDenseVertices`, :368); LC 2876's `CountVisitedNodesByReversedSuccessors` (:88, :95) over
+  `StaticGraphSuccessors` on `AdjacencyTopology` and the new `FunctionalVertices` (:9); LC 2203's
+  `MinimumWeightByReversedSuccessors` (:184, :191) over `RequiredPathsGraph.BuildForward` (:51)
+  and `ReverseWeightedSuccessors`, which lays its `ReversedSuccessors` out over `ForwardVertices`
+  and reads each backward edge's least weight from the predecessor's own forward edges. Both
+  solution arms appear as verified catalog strategies in `Generated/relationships.tsv`, their
+  tests pin them to their consumer's cases, and `RetrogradeAnalysisTests.Predecessors.cs` is a
+  partial part replaying `TokenGraphs` and its public `TheoryData`, with an agreement test over
+  every fixture position and best-play length. The correction: the Outcome said the LC 2203 arm
+  "reads it over `ForwardVertices` and `RequiredPathsGraph.BuildForward`"; only the reverse walk's
+  `ReversedSuccessors` uses `ForwardVertices`, the two forward distances read through the
+  `ForwardWeighted` `StaticWeightedSuccessors` adapter over the `BuildForward` array, and the
+  sentence now says that. The proof was rerun: stopping `ReversedSuccessors`' child loop before the
+  last successor failed 9 of the 17 `SolveByPredecessors` rows — the take-away fact, loopy
+  vertices 4, 5, 6, 10 and 11, the path rows under a losing and a winning stuck player, and the
+  agreement test — and 2 of 3 `CountVisitedNodesByReversedSuccessors` rows and 3 of 5
+  `MinimumWeightByReversedSuccessors` rows; the file's content was restored (`git diff` empty,
+  HEAD blob `1f461a29`) and the three runs pass again 17/17, 3/3 and 5/5. The catalog still holds
+  1,105 `[LeetCodeQuestion` files, and "Measurement pending (phase 2)" still names
+  `RetrogradeAnalysisBenchmarks`, `CountVisitedNodesInADirectedGraphBenchmarks`,
+  `MinimumWeightedSubgraphWithTheRequiredPathsBenchmarks` and the two generated catalog classes.
+  This is the pass's unit because every implementable item is claimed (`measure-phase-2` by w5,
+  `records-p2.7-w1h-audit` by w1, `records-p2.7-w1i-audit` by w4 and
+  `records-p3.3-w1a-audit` by w2) or waits (P2.7-W2a to W2d on the phase-2 measurement, P2.8b on
+  the owner queue, P3.4 and P3.3-W2 on the phase-2 audit, and phase 4 on the phase-3 audit). It
+  claims `records-p2.7-w1b-audit`. Checked: the files and lines above at HEAD, `git show --stat
+  3a2eab03`, the relationships rows, the catalog count, the 17/3/5 runs with and without the
+  mutation, and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
+  file and no build, test or lint scope applies beyond the lander's gate. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
