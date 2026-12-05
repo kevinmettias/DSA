@@ -1,4 +1,5 @@
 using DSAExperimentation.Algorithms.Backtracking;
+using BranchAndBoundSearch = DSAExperimentation.Algorithms.BranchAndBound.BranchAndBound;
 using DSAExperimentation.Algorithms.Connectivity;
 using DSAExperimentation.Algorithms.DynamicProgramming;
 using DSAExperimentation.Algorithms.ExactCover;
@@ -126,6 +127,10 @@ internal static class LibraryImplementations
             typeof(Tabulation),
             typeof(MemoizedRecurrence),
             "DSAExperimentation/Algorithms/DynamicProgramming/Tabulation.cs"),
+        Relationship.Implements(
+            typeof(BranchAndBoundSearch),
+            typeof(BoundedOptimization),
+            "DSAExperimentation/Algorithms/BranchAndBound/BranchAndBound.cs"),
 
         // Adversarial search: the forward engine, its window-pruned configuration, and the two
         // specialized values.

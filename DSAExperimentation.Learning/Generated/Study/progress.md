@@ -83,6 +83,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
+### Bounded optimization
+
+- attempts: 0
+- no attempts recorded
+
 ### Candidate dominance
 
 - attempts: 0

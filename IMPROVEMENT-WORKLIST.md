@@ -8286,6 +8286,35 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,395 of 5,395
     and `DSAExperimentation.Learning.Tests` passed 216 of 216.
 
+- **P2.71 The bounded optimization concept's curation — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: P2.70 landed the branch-and-bound engine but left the concept index silent about it, so the
+    index's state-space-optimization family named two of the review's four reductions (DP and
+    shortest paths) and not the pruning family it now states in the library. The concept index's
+    library-focused work stays eligible (§21.4, §21.7).
+  - Change:
+    - `BoundedOptimization` states the best-bound-first search with an admissible estimate and an
+      incumbent, with the variations FirstCompletionSetsTheIncumbent (the unseeded engine) and
+      SeededIncumbent (a caller's complete solution). The family's study order gains it after the
+      weighted search, a curated `AlternativeTo` relates it to `MemoizedRecurrence` (exact optimum,
+      two reductions with different costs), and its implementation names `BranchAndBound`.
+  - Territory: `DSAExperimentation.Learning/Concepts/`, `Families/state-space-optimization.*`,
+    `Relationships/`; the regenerated `Learning/Generated/` page, README, study path and progress;
+    this item.
+  - Done when: `DSAExperimentation.Learning.Tests` passes with the family's rules (the definition
+    names exactly its three concepts) and the generated pages are fresh; the library, its tests and
+    the LeetCode tiers are unchanged.
+  - Must not: change a library type or a LeetCode tier, keep a registry list by hand, or claim the
+    unseeded variation prunes from the start (its incumbent is the objective type's maximum until the
+    first completion).
+  - Proof: the family and document rules pass over the three concepts, and the new page renders all
+    twelve sections; its related section shows the alternative to the memoized recurrence and its
+    implementations section names the engine; `relationships.tsv` is byte-identical when regenerated;
+    the generated README names the concept under the family and the study path lists the three
+    concepts with the two variations; `DSA.slnx` built with 0 warnings and 0 errors,
+    `DSAExperimentation.Tests` passed 5,395 of 5,395 and `DSAExperimentation.Learning.Tests` passed
+    216 of 216.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

@@ -12,8 +12,12 @@ internal static class StateSpaceOptimizationRelationships
     private const string MemoizerSource =
         "DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs";
 
+    private const string BranchAndBoundSource =
+        "DSAExperimentation/Algorithms/BranchAndBound/BranchAndBound.cs";
+
     internal static IReadOnlyList<Relationship> All { get; } =
     [
         Relationship.AlternativeTo(typeof(MemoizedRecurrence), typeof(ShortestPathRelaxation), MemoizerSource),
+        Relationship.AlternativeTo(typeof(MemoizedRecurrence), typeof(BoundedOptimization), BranchAndBoundSource),
     ];
 }
