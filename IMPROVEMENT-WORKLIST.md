@@ -10720,6 +10720,29 @@ Reconciliation:
     the suite passes 230 of 230; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0
     errors.
 
+- **P2.112 The concept graph on one page — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the concept pages state the graph one edge at a time in their related sections, and the
+    review's concept graph had no place where every edge is read together and grouped by kind; a
+    learner comparing two concepts had to open each page and collect its edges by hand.
+  - Change:
+    - The `pages` command also writes `Generated/Relationships/README.md`: every curated
+      relationship whose two ends are concepts, grouped by the kind it states (Refines, Composes,
+      Requires, Alternatives), both ends linked and the source named. The concept index links it, and
+      the study README's comparative-study mode names it. Three tests pin both end links and the
+      source on every edge, one entry per edge and nothing else, and one heading per kind present.
+  - Territory: `DSAExperimentation.Learning/Pages/RelationshipMap.cs`; `Pages/ConceptPages.cs`;
+    `Pages/StudyPages.cs`; `DSAExperimentation.Learning.Tests/RelationshipMapTests.cs`;
+    `ConceptPagesTests.cs`; the regenerated `Generated/README.md`, `Generated/Relationships/README.md`
+    and `Study/README.md`; this item.
+  - Done when: the learning suite passes with the new tests, the freshness check holds on the
+    regenerated pages, link integrity resolves the map's ends, and the gate reports no finding on
+    the changed files.
+  - Must not: include a relationship ending at a library type, a Domain model, a strategy or a
+    question; list an edge by hand; or change the concept pages' content.
+  - Proof: the map lists 11 refinements, 1 composition, 1 requirement and 2 alternatives; the suite
+    passes 233 of 233; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

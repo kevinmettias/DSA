@@ -10,7 +10,7 @@ up.
 
 - Concept study - a concept's twelve authored sections and generated facts: [the concept index](../README.md).
 - Specialization study - each concept page's specialization records, whose prose is the To concept's document.
-- Comparative study - a concept page's related concepts, and a problem page's strategies with their roles: [the problem index](../Problems/README.md).
+- Comparative study - a concept page's related concepts, the [concept graph](../Relationships/README.md) that states every edge between concepts, and a problem page's strategies with their roles: [the problem index](../Problems/README.md).
 - Guided derivation - a problem listed with its family, concept and variation: [the all-families key](blind-all-key.md).
 - Blind problem solving - the problems without their labels: [the all-families list](blind-all.md), and each family's list below.
 - Standalone reconstruction, generalization exercise and transfer assessment - recorded in the owner's practice log and summarized on [the progress page](progress.md).

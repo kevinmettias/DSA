@@ -28,12 +28,13 @@ public sealed partial class ConceptPagesTests
     }
 
     [Fact]
-    public void Render_WritesAPageForEveryConceptAndTheReadme()
+    public void Render_WritesAPageForEveryConceptTheReadmeAndTheMap()
     {
         var concepts = ConceptSet.TypesIn(typeof(Concept).Assembly).Count;
 
-        Assert.Equal(concepts + 1, Pages.Value.Count);
+        Assert.Equal(concepts + 2, Pages.Value.Count);
         Assert.Contains(Pages.Value, page => page.RelativePath == ConceptPages.ReadmePath);
+        Assert.Contains(Pages.Value, page => page.RelativePath == RelationshipMap.RelativePath);
     }
 
     [Fact]
