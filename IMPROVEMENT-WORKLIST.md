@@ -11358,6 +11358,29 @@ Reconciliation:
   - Proof: the two facts pass; the main test project passes 5,569 of 5,569 and the learning suite 255
     of 255; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.138 The law tests are load-bearing — mutation-proved — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes; proof only, with one test addition).**
+  - Why: a law suite can pass while exercising nothing. Mutation-testing P2.136's and P2.137's suites
+    found two of three deliberate breakages caught - addition combined by subtraction failed the
+    monoid laws, and range-add's compose ignoring the pending update failed the composition law -
+    but an assigning apply that ignored its update passed every general range-action law, because
+    every comparison those laws make goes through ApplyUpdate itself.
+  - Change:
+    - Each range action now also states known results beside the general laws (adding 5 to a
+      two-element range that summed 10 gives 20; assigning 7 to a maximum-3 range gives 7; assigning
+      2 gives 2; a null assignment changes nothing), and the three mutation proofs are recorded.
+      Every mutated production file was restored byte-identically (`git status` clean after restore).
+  - Territory: `DSAExperimentation.Tests/DataStructures/SegmentTree/RangeActionLawTests.cs`; this
+    item. No production file changed.
+  - Done when: each stated mutation fails the named fact, the restored tree passes, and the gate
+    reports no finding on the changed file.
+  - Must not: leave a mutation in place, weaken a sample, or claim a mutation caught by a law it did
+    not actually exercise.
+  - Proof: the three mutations failed their facts as stated (the assigning-apply mutation before the
+    added expectations passed, after them fails); the main test project passes 5,576 of 5,576 and
+    the learning suite 255 of 255 on a clean worktree; the gate reports 0 findings; `DSA.slnx` builds
+    with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

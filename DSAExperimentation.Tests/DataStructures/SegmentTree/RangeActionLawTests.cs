@@ -19,13 +19,26 @@ public sealed partial class RangeActionLawTests
 
     private static readonly int?[] Assignments = [null, -2, 0, 5];
 
+    // The general laws cannot see an ApplyUpdate that ignores its update - every comparison they make
+    // goes through ApplyUpdate itself - so each operation also states two known results: adding d to
+    // a range of k sums changes their sum by d * k, and assigning v to a non-empty range makes its
+    // maximum v.
     [Fact]
-    public void RangeAddSum_HoldsTheRangeActionLaws() =>
+    public void RangeAddSum_HoldsTheRangeActionLaws()
+    {
+        Assert.Equal(20, RangeAddSumOperation<int>.ApplyUpdate(10, 5, 2));
+        Assert.Equal(7, RangeAddSumOperation<int>.ApplyUpdate(7, 0, 3));
         AssertRangeActionLaws<int, int, RangeAddSumOperation<int>>(Elements, Adds);
+    }
 
     [Fact]
-    public void RangeAssignMax_HoldsTheRangeActionLaws() =>
+    public void RangeAssignMax_HoldsTheRangeActionLaws()
+    {
+        Assert.Equal(7, RangeAssignMaxOperation<int>.ApplyUpdate(3, 7, 3));
+        Assert.Equal(2, RangeAssignMaxOperation<int>.ApplyUpdate(5, 2, 4));
+        Assert.Equal(5, RangeAssignMaxOperation<int>.ApplyUpdate(5, null, 4));
         AssertRangeActionLaws<int, int?, RangeAssignMaxOperation<int>>(Elements, Assignments);
+    }
 
     private static void AssertRangeActionLaws<TElement, TUpdate, TOperation>(
         IReadOnlyList<TElement> elements,
