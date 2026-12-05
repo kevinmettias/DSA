@@ -72,6 +72,10 @@ internal static class ConceptPages
         text.Append("Every curated relationship between concepts, grouped by kind: [the concept graph](")
             .Append(RelationshipMap.LinkFromGeneratedRoot).Append(").")
             .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        text.Append("Every problem and the concepts it takes: [the problem index](Problems/README.md). The")
+            .Append(LearningConstants.LineFeed);
+        text.Append("study modes, paths, practice lists, keys and progress: [the study views](Study/README.md).")
+            .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
         foreach (var family in Enum.GetValues<ConceptFamily>())
         {

@@ -10959,6 +10959,30 @@ Reconciliation:
     [Tree fold](../Concepts/TreeFold.md) / Height measure"; the suite passes 241 of 241; the gate
     reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.120 The front door reaches every generated view — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: a reachability audit over the generated files found five unreachable from the concept index
+    - the problem index, the study views page, the all-families blind list and key, and the progress
+    page - reachable only by knowing each path. The review's milestone is navigability, so an
+    entrance that hides half the artifacts does not meet it, and nothing detected a new artifact
+    arriving without a route.
+  - Change:
+    - The concept index names the problem index and the study views beside the graph pointer, and a
+      new test walks the generated pages' relative links from the index and fails when any page is
+      unreached.
+  - Territory: `DSAExperimentation.Learning/Pages/ConceptPages.cs`;
+    `DSAExperimentation.Learning.Tests/GeneratedReachabilityTests.cs`; the regenerated
+    `Generated/README.md`; this item.
+  - Done when: the learning suite passes with the reachability test, freshness holds on the
+    regenerated index, link integrity resolves the two new links, and the gate reports no finding on
+    the changed files.
+  - Must not: count an external or anchor link as a route, add a generated page without a link to
+    it, or change any generated content other than the index's introduction.
+  - Proof: the index reads "Every problem and the concepts it takes: [the problem index]" and "the
+    study modes, paths, practice lists, keys and progress: [the study views]"; the walk reaches all
+    79 generated pages; the suite passes 242 of 242; the gate reports 0 findings; `DSA.slnx` builds
+    with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
