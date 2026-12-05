@@ -2065,9 +2065,13 @@ for this line.**
       `IsBoxRepresentable`, which `CellCount` and the domain both read
       (`RectangleOverlapDomainTests`).
     Closest Subsequence Sum's mask brute force carries no domain and no `Restricted` role: its
-    63-element bound exceeds LC 1755's own 40, so it refuses no problem input. No reach changed; each
-    agreement test checks both sides of its bound. Build clean; Solutions.Tests 12,146 pass;
-    Learning.Tests 198 pass; gate PASS; lint clean on changed lines.
+    63-element bound exceeds LC 1755's own 40, so it refuses no problem input. No reach changed in
+    this part — P1.8-W2 removed Rectangle Overlap's scan reach once its domain kept the six cases
+    out; each agreement test checks both sides of its bound, and the commit names each strategy's
+    bound while the test classes are named above. At the landing, build clean, Solutions.Tests
+    12,146 pass, Learning.Tests 198 pass, gate PASS and lint clean on changed lines.
+    **Superseded 2026-12-04 (records pass):** at HEAD the six domain test classes pass 12 of 12,
+    Solutions.Tests 12,242 and Learning.Tests 205, the growth being later passes' tests.
 
 - **P1.8-W2 The catalog's domain eligibility and not-applicable verdict — DONE.**
   - Why: W1 declares each restricted strategy's domain, but nothing reads it yet: the harness still
@@ -12642,6 +12646,41 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   mutation and its byte-identical restore, and `git diff` showing only this ledger. Docs-only, so
   the ledger is the only changed file and no build or lint scope applies beyond the lander's gate.
   (w1)
+- 2026-12-04 — P1.8-W1's record holds when re-read against HEAD, with its landing counts marked and
+  two scope corrections. At HEAD `LeetCodeDomainAttribute` is `[AttributeUsage(AttributeTargets.Method,
+  AllowMultiple = false, Inherited = false)]` and the seven strategies carry one `[LeetCodeDomain]`
+  with `StrategyRole.Restricted` — Chalkboard XOR Game's brute force and memoized recursion,
+  Square-Free Subsets' brute force, Find Polygon's brute-force subsets, Longest Binary Subsequence's
+  subset enumeration, Count K-Reducible's brute force and Rectangle Overlap's unit-grid scan — while
+  Closest Subsequence Sum's mask brute force carries neither. Each domain's `IsInDomain` reads its
+  solution's one bound (`LargestMaskableElementCount` 63 in four solutions,
+  `LargestRepresentableBinaryLength` 63, and Rectangle Overlap's `LargestSupportedCellCount`
+  int.MaxValue through `IsBoxRepresentable`, which `CellCount` reads too), and each refusal throws
+  its domain's `Reason`; the six domain test classes (12 facts) pass at HEAD, each checking both
+  sides of its bound. The proof reran at HEAD: accepting 64 elements in
+  `ChalkboardXorGameDomain.IsInDomain` failed `IsInDomain_TrueAtTheBoundAndFalsePastIt` (1 of 2),
+  and the file restored byte for byte (`git status` clean) passes 12 of 12. The two corrections: the
+  Outcome's "No reach changed" is scoped to this part, since P1.8-W2 (`0b48baa1b`) removed Rectangle
+  Overlap's reach with its domain; and the done-when's "the commit lists, per strategy, its domain's
+  bound and the test" is met by the bounds in the commit (`a7638067`) and the six test classes in
+  this Outcome rather than by the commit naming each test. The phase-1 audit's bullet counts "seven
+  domain test classes" where six classes cover the seven strategies (12 facts); its numeral is left
+  unedited, being outside this item's lines. The counts 12,146 (Solutions.Tests) and
+  198 (Learning.Tests) are the landing's; at HEAD on 2026-12-04 Solutions.Tests passes 12,242 of
+  12,242 and Learning.Tests 205 of 205, the growth being later passes' tests. P0.1-W6a's evidence
+  the Why cites still holds: of its 58 domain-refused rows, 52 are strategies with a stricter budget
+  reach and 6 Rectangle Overlap's. No status, done-when, must-not, code, test, benchmark or
+  pending-list entry changes. This is the pass's unit because every implementable item is claimed
+  (`measure-phase-3` by w3, `records-p1.1` by w5, `records-p1.5-w1-audit` by w4 and
+  `records-p1.8-w3-audit` by w1) or waits (P2.7-W2a to W2d on the phase-2 measurement's remaining
+  sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4 and phase 4 on the phase-3 audit). It claims
+  `records-p1.8-w1-audit`. Checked: the attribute and its `AttributeUsage`, the seven attributes and
+  roles, the six domain types, their bound constants and their refusals' `Reason`, the six test
+  classes and their 12 facts, the mutation and its byte-identical restore, the landing commit
+  `a7638067` and its message, `0b48baa1b`'s removal of `RectangleOverlapReach` and its scan's
+  `[LeetCodeReach]`, P0.1-W6a's row counts, the HEAD Solutions.Tests (12,242) and Learning.Tests
+  (205) runs, and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
+  file and no build or lint scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
