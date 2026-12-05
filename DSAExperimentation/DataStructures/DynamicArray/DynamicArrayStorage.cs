@@ -1,10 +1,13 @@
+using DSAExperimentation.DataStructures.Storage;
+
 namespace DSAExperimentation.DataStructures.DynamicArray;
 
 // Raw storage only - no bounds checking, no throwing. DynamicArray owns the checked
 // Get/Set/Insert/RemoveAt; this type owns the array itself and its growth. A
 // manually-doubled Element[] buffer, not a List<Element> wrapper - this is the array
-// Representation primitive itself, not a reach for the BCL's own.
-internal sealed class DynamicArrayStorage<Element>
+// Representation primitive itself, not a reach for the BCL's own. It meets the storage tier's
+// growable-buffer contract, which HeapArray meets too (P2.30).
+internal sealed class DynamicArrayStorage<Element> : IGrowableIndexedStorage<Element>
 {
     private Element[] _items = new Element[ArrayGrowth.InitialCapacity];
 

@@ -7065,6 +7065,29 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSAExperimentation.Tests` passed 5,252 of 5,252 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
 
+- **P2.30 Extract the neutral growable-buffer storage contract — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's storage discussion asks for reusable storage mechanics "extracted selectively"
+    and lists `DynamicArrayStorage` and `HeapArray` among the components that repeat fundamental
+    array mechanics. Both owned the same four raw operations with the same division of labour - the
+    storage checks nothing, the type in front of it validates - and neither named it.
+  - Change:
+    - `IGrowableIndexedStorage<Element>` states append plus read and replace at a validated index;
+      it is internal because both witnesses are.
+    - `DynamicArrayStorage` and `HeapArray` implement it; neither gains or loses a member, and
+      `HeapArray` keeps its heap-level "no interface of its own" rule.
+  - Territory: `DataStructures/Storage/`, `DataStructures/DynamicArray/`, `DataStructures/Heap/`;
+    `DSAExperimentation.Tests/DataStructures/Storage/`; `ARCHITECTURE.md` §4's structure table; this
+    item.
+  - Done when: the library builds clean and `DSAExperimentation.Tests` passes with one generic
+    consumer over both storages; no public surface changes and no existing behaviour changes; no
+    LeetCode, benchmark or solution file change.
+  - Must not: make the contract public, add bounds checking to either storage, change `HeapArray`'s
+    heap responsibilities, or move a storage into another family.
+  - Proof: a generic sum and snapshot written against the contract answer the same over both
+    storages; a replace through the contract is visible at the index; `DSAExperimentation` built
+    with 0 warnings and `DSAExperimentation.Tests` passed 5,255 of 5,255.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
