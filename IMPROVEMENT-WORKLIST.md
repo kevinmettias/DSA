@@ -3679,9 +3679,10 @@ fixed workload.
     shared answer test must fail; rank two cells the same in the arm's universe and the grid
     agreement test must fail, since the dense guard would skip one of them.
 
-- **P2.7-W1h The Hamming arm — DONE (2026-12-04; second of P2.7-W1's seven passes; split
-  out of P2.7-W1a on 2026-12-04; runs after P2.6-W2 and P2.7-W1g, whose value-vertex distance
-  overloads its `To` and generated-mutation arms consume, committed 2026-12-04).**
+- **P2.7-W1h The Hamming arm — DONE (2026-12-04, landed as `49ecf346`; second of P2.7-W1's
+  seven passes; split out of P2.7-W1a on 2026-12-04; runs after P2.6-W2 and P2.7-W1g, whose
+  value-vertex distance overloads its `To` and generated-mutation arms consume, committed
+  2026-12-04).**
   - Why: `HammingGraph`, `HammingSearch` and `HammingDistances` are where a value vertex carrying
     the graph (the string or its index) replaces a `HammingNode` per string, and each already has
     its reference-node consumer and correctness tests, so an arm can be added beside them and held
@@ -3700,7 +3701,9 @@ fixed workload.
       graph's `TryGetNode` and `Neighbors`, which stay one source for the wiring, while the
       generated-mutation arm's successors are the mutations `HammingGraph.OneCharacterMutations`
       yields, filtered by the allowed set as `HammingSearch` does; `HammingGraph`, `HammingNode` and
-      `HammingTopology` do not change.
+      `HammingTopology` did not change in this pass. P2.9 later added `HammingGraph.Build`'s
+      `IEqualityComparer<string>` overload beside the two-argument form, which delegates to it with
+      `EqualityComparer<string>.Default`, so no existing caller or timed path changed.
       The reference-node `HammingNode`/`HammingTopology` and its consumer are not candidates and do
       not move in any pass.
     - Every benchmark class the arm adds or extends is named in "Measurement pending (phase 2)" by
@@ -8360,7 +8363,12 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   numbering), so the two-process fingerprint necessarily differs and the test's own registry is
   where that is stated. The registry is the item's sanctioned place for a class that cannot be made
   stable by the test, and removing an entry stays the proof of a fix; the ledger gains the matching
-  D32/D33 entries with their parameter sets, after the audit's renumbering left them free. (w1)
+  D32/D33 entries with their parameter sets, after the audit's renumbering left them free.
+  **Superseded 2026-12-04 (P2.9):** `HammingValueDistanceBenchmarks`' `HammingGraph` and
+  `HammingMutationSearchBenchmarks`' `Set<string>` are built with `ProcessIndependentStringComparer`,
+  so neither workload is process-dependent at HEAD: `WorkloadFingerprintTests` lists neither class,
+  D32 and D33 are marked DONE in the D16-D34 register, and the rows a selection reads are M2a-8's
+  and M2a-9's post-fix ones. (w1)
 - 2026-12-04 — P2.7-W1f is recorded before P2.7-W1h, P2.7-W1i, P2.7-W1b, P2.7-W1d and P2.7-W1e
   land. Its text places it after W1g to W1i, but that clause's stated rationale is the benchmark
   project and the pending list they share, and W1f changes neither: re-reading its eight candidates
@@ -11246,6 +11254,46 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   and its byte-identical restore; the 78-test run; and `git diff` showing only this ledger.
   Docs-only, so the ledger is the only changed file and no build, test or lint scope applies beyond
   the lander's gate. (w4)
+- 2026-12-04 — P2.7-W1h's record holds when re-read against HEAD, with its post-P2.9 wording
+  corrected and its D32/D33 decision entry marked superseded. At HEAD the arm is the six public
+  types beside the reference ones: `HammingValues` (dense ranks over a string set plus the graph's
+  root), `HammingValueGraph` (`Build` re-keys `HammingGraph`'s wired `HammingNode.Neighbors` by those
+  ranks, `:19-42`), `HammingVertices` (`IndexOf` answers -1 for an unranked value),
+  `HammingSuccessors` (throws for a value outside the representation),
+  `HammingMutationSuccessors<TAlphabet>` (filters `OneCharacterMutations` by the allowed `Set`), and
+  `HammingValueDistances` (`From`, `To` and `MutationDistance` through W1g's value-vertex
+  `BreadthFirstDistances` overloads). The agreement facts are where the item names them
+  (`HammingGraphTests.ValueSuccessors_AreTheNodesOwnNeighbours` and the two `ValueRepresentation_`
+  cases, `HammingTopologyTests.Successors_ExposesTheNodesOwnNeighbours`, `HammingDistancesTests`' six
+  `*_ValueVertex_*` cases and `HammingSearchTests`' six `MutationDistance_ValueVertex_*` cases), and
+  the 68 Hamming tests pass at HEAD. "Measurement pending (phase 2)" names
+  `HammingValueDistanceBenchmarks` and `HammingMutationSearchBenchmarks`, both compile in a Release
+  benchmarks build, and the catalog still holds 1,105 solution files. The item's proof was rerun:
+  dropping the first neighbour of every ranked list in `HammingValueGraph.Build` failed 11 of the 68
+  Hamming tests — the value-vertex agreement cases in `HammingDistancesTests`,
+  `HammingValueDistancesTests`, `HammingTopologyTests`, `HammingGraphTests`, `HammingSuccessorsTests`
+  and `HammingValueGraphTests` — and restoring the file byte-identically (`git diff` empty,
+  `git status` clean) returns the 68 to green. Two statements are corrected: (1) the Change bullet
+  said `HammingGraph`, `HammingNode` and `HammingTopology` "do not change", which was true of the
+  pass but is false at HEAD — P2.9 added `HammingGraph.Build(string, IEnumerable<string>,
+  IEqualityComparer<string>)` beside the two-argument overload, which delegates to it with
+  `EqualityComparer<string>.Default`, so no existing caller or timed path changed; and (2) the
+  decision entry that registered D32/D33 as process-dependent said the two-process fingerprint
+  "necessarily differs", which P2.9 fixed by passing `ProcessIndependentStringComparer` in both
+  benchmark setups, so the entry now carries a dated Superseded note and D32/D33 are DONE in the
+  register while `WorkloadFingerprintTests` lists neither class. The item's heading records its
+  landing hash `49ecf346`, an ancestor of HEAD. No status, done-when, must-not, code, test,
+  benchmark or pending-list change. This is the pass's unit because every implementable item is
+  claimed (`measure-phase-2` by w5, `records-p2.5-w3-audit` by w3, `records-p2.7-w1i-audit` by w4
+  and `records-p3.3-w1a-audit` by w2) or waits (P2.7-W2a to W2d on the phase-2 measurement's
+  remaining sub-passes — M1a-9, M1b, M2a-6 to M2a-9 and M2b — P2.8b on the owner queue, P3.3-W2 on
+  P3.4, and phase 4 on the phase-2 audit). It claims `records-p2.7-w1h-audit`. Checked: the six
+  types and the item-named test classes at HEAD, `49ecf346`'s diff with `4a9760e72`'s `HammingGraph`
+  and two benchmark changes, `WorkloadFingerprintTests.KnownProcessDependent` at HEAD holding
+  exactly D16-D20 and D22-D29, the measurement-pending list, the catalog count, the Debug
+  test-project build, the Release benchmarks build, the 68-test run before and after the mutation,
+  and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build, test or lint scope applies beyond the lander's gate. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
