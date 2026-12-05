@@ -13896,5 +13896,6 @@ DSAExperimentation.Mechanisms.DeadlineQueue.DeadlineOrder`1	implements	DSAExperi
 DSAExperimentation.Mechanisms.DeadlineQueue.DeadlineQueue`1	implements	DSAExperimentation.Mechanisms.DeadlineQueue.IDeadlineQueue`1	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.ExpiringSet.ExpiringSet`1	implements	DSAExperimentation.Mechanisms.ExpiringSet.IExpiringSet`1	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.ExpiringSet.TtlSet`1	implements	DSAExperimentation.Mechanisms.ExpiringSet.IExpiringSet`1	Declared	declaration: implemented interface
+DSAExperimentation.Mechanisms.Navigation.NavigationHistory`2	requires	DSAExperimentation.DataStructures.CursorSequence.ICursorSequence`1	Declared	declaration: generic constraint
 DSAExperimentation.Mechanisms.RateLimiter.SlidingWindowLogLimiter`1	requires	DSAExperimentation.DataStructures.Queue.IBoundedQueue`1	Declared	declaration: generic constraint
 DSAExperimentation.Mechanisms.SmallestFreeAllocator.SmallestFreeAllocator	implements	DSAExperimentation.Mechanisms.Allocation.IAllocator`1	Declared	declaration: implemented interface
