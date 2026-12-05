@@ -1,0 +1,29 @@
+namespace DSAExperimentation.DataStructures.Heap;
+
+// The review's heap family (the architecture review of 2026-12-04, its heap discussion) starts
+// from the abstract type: a priority queue yields its highest-priority element first and does not
+// say how that priority is maintained. The heap is one implementation of this relation; a second
+// representation can satisfy the same laws without the caller learning which store it got.
+//
+// TryPeek/TryPop are the absence form for the same reason the endpoint capabilities use them: an
+// empty priority queue is state a caller cannot always know in advance.
+/// <summary>A container that inserts elements and yields its highest-priority element first.</summary>
+public interface IPriorityQueue<Element>
+{
+    /// <summary>The number of elements in the queue.</summary>
+    int Count { get; }
+
+    /// <summary>Adds an element, ranking it by the implementation's priority order.</summary>
+    /// <param name="item">The element to add.</param>
+    void Push(Element item);
+
+    /// <summary>Reads the highest-priority element without removing it.</summary>
+    /// <param name="item">The highest-priority element, or <c>default</c> when the queue is empty.</param>
+    /// <returns>true when the queue holds an element; false when it is empty.</returns>
+    bool TryPeek(out Element item);
+
+    /// <summary>Removes the highest-priority element and hands it back.</summary>
+    /// <param name="item">The removed element, or <c>default</c> when the queue is empty.</param>
+    /// <returns>true when an element was removed; false when the queue is empty.</returns>
+    bool TryPop(out Element item);
+}

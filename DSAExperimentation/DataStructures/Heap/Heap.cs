@@ -9,7 +9,7 @@ namespace DSAExperimentation.DataStructures.Heap;
 // caller can't always know in advance, so TryPeek/TryPop are the only public surface
 // for it, forcing callers onto the return-value form instead of a try/catch.
 /// <summary>A binary heap that yields its highest-priority element first, ranked by <c>TOrder</c>.</summary>
-public sealed class Heap<Element, TOrder>
+public sealed class Heap<Element, TOrder> : IPriorityQueue<Element>
     where TOrder : struct, IHeapOrder<Element>
 {
     private readonly HeapArray<Element> _store = new();

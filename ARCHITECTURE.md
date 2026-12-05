@@ -225,12 +225,19 @@ the element type alone — no representation parameter at all, a strictly simple
 | `DataStructures/Heap/HeapArrayIndex.cs` | Representation | Pure `parent`/`left`/`right` index arithmetic — the array *is* a complete binary tree; parallels `GridChildren`'s coordinate arithmetic |
 | `DataStructures/Heap/HeapArray.cs` | Representation | The growable backing store |
 | `DataStructures/Heap/Heap.cs` | Operations | `Push`/`TryPop`/`TryPeek` — the sift walk that combines the arithmetic and the comparison; owns neither on its own |
+| `DataStructures/Heap/IPriorityQueue.cs` | Operations | The priority-queue relation a consumer is written against: insert, read the highest-priority element, remove it |
+| `DataStructures/Heap/ICompleteTreeIndex.cs` | Topology | The complete tree's shape as positions over a flat array — the axis whose binary case is d = 2 |
+| `DataStructures/Heap/BinaryHeapIndex.cs`, `DaryHeapIndex.cs` | Topology | The binary and general d-ary witnesses of the shape contract |
+| `DataStructures/Heap/DaryHeap.cs` | Operations | The same sift walk over any complete-tree shape; `Heap` is its binary configuration, and both satisfy `IPriorityQueue<T>` |
 
 Representation contracts here are **domain-local**, not shared with `Graph.Contracts.Ordering`.
 `IChildren`'s own doc comment already explains why: it exists as an interface only because Graph
 needed two genuinely different shapes (`ListChildren`, `SparseArrayChildren`) from day one.
-`Heap` has exactly one representation, so it gets a concrete class (`HeapArray<T>`), not an
-interface — see §5 step 3 for when that should change.
+`Heap` has exactly one storage representation, so it keeps a concrete class (`HeapArray<T>`)
+rather than a contract — see §5 step 3 for when that should change. The shape above the store does
+vary, though: the review's heap family supplies it as `ICompleteTreeIndex`, with `DaryHeap` running
+the same maintenance walk over a binary, ternary or wider tree, and `IPriorityQueue<T>` stating the
+relation both implementations satisfy (the architecture review of 2026-12-04, its heap discussion).
 
 `Algorithms/ShortestPaths/ShortestPath.cs` is `Heap`'s consumer: Dijkstra/A*'s
 frontier is `Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode,TWeight>>`, where

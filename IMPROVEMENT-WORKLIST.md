@@ -6533,6 +6533,33 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     interleaved push/pop and the tail realignment after a drain); `DSAExperimentation` built with 0
     warnings and `DSAExperimentation.Tests` passed 5,136 of 5,136.
 
+- **P2.12 The priority-queue capability and the d-ary heap — DONE (2026-12-04; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's heap discussion separates the heap into shape, representation, ordering and
+    maintenance, and it starts from "a priority queue as the abstract type, the heap as one of its
+    implementations: d-ary topology". Today `Heap` fixes both the shape (binary) and the relation
+    (its own class surface), so nothing states the priority-queue contract and no second arity
+    exists.
+  - Change:
+    - `IPriorityQueue<Element>` states the relation (insert, read and remove the highest-priority
+      element); `Heap` and the new `DaryHeap` implement it.
+    - `ICompleteTreeIndex` states the complete tree's shape as parent/first-child positions over a
+      flat array; `BinaryHeapIndex` is the d = 2 witness and `DaryHeapIndex` carries any arity of at
+      least two.
+    - `DaryHeap<Element, TOrder, TTree>` runs one sift-up/sift-down walk over the shape witness,
+      keeping the ordering as the existing static `IHeapOrder` argument.
+  - Territory: `DataStructures/Heap/`; `DSAExperimentation.Tests/DataStructures/Heap/`;
+    `ARCHITECTURE.md` §4's heap table and its representation paragraph; this item.
+  - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the heap family
+    tests; `Heap`'s public surface is unchanged apart from the added interface; no LeetCode,
+    benchmark or solution file changes.
+  - Must not: change `Heap`'s members or behaviour, a public store, a benchmark or a solution; make
+    a heap of arity below two; turn the ordering into a runtime object.
+  - Proof: the binary-shaped `DaryHeap` answers exactly the order `Heap` answers element for
+    element; ternary and quaternary configurations answer ascending and descending orders; an
+    arity below two throws; `DSAExperimentation` built with 0 warnings and
+    `DSAExperimentation.Tests` passed 5,142 of 5,142.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
