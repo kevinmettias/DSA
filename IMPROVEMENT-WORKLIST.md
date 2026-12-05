@@ -7113,6 +7113,32 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     warnings, `DSAExperimentation.Tests` passed 5,257 of 5,257 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
 
+- **P2.32 The permutation-equivalence relation — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's Domain passage names equivalence among the symmetry capabilities beside the
+    permutation groups. The groups' cycles, sign and order exist, but "are these two permutations
+    the same?" had no stated relation, so a consumer had to know whether it meant the same function
+    or the same shape up to relabelling.
+  - Change:
+    - `IPermutationEquivalence` states the question, so the relation is a strategy.
+    - `ExactPermutationEquivalence` compares permutations as functions;
+      `ConjugatePermutationEquivalence` compares their cycle types, the complete invariant of
+      relabelling. The two differ observably on one pair - (1 2) against (3 4) - which earns the
+      relation as an axis.
+  - Territory: `Domain/Mathematics/Symmetry/`;
+    `DSAExperimentation.Tests/Domain/Mathematics/Symmetry/`; the generated
+    `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's Symmetry row; this item.
+  - Done when: the library builds clean, `DSAExperimentation.Tests` passes with both relations' laws,
+    and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no permutation
+    type changes; no LeetCode, benchmark or solution file change.
+  - Must not: change `Permutation`, its cycles, sign or order, or state a relation as an
+    implementation strategy when it is a law (the exact relation is the law).
+  - Proof: the exact relation holds only for the same function; the conjugate relation holds for
+    relabelled permutations where the exact one refuses; conjugates of different cycle types and of
+    different degrees are separated; both relations agree on an equal permutation;
+    `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,262 of 5,262 and
+    `DSAExperimentation.Learning.Tests` passed 205 of 205.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
