@@ -7934,6 +7934,15 @@ the deferred list rather than another run.
     ends answer in order; the empty Try forms refuse; `DSAExperimentation` built with 0 warnings,
     `DSAExperimentation.Tests` passed 5,287 of 5,287 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its landing named
+    (`2ac5b6365`) and its two passing counts marked as the landing's. The landing touched only
+    `LinkedDeque.cs`, its capability test, one generated-index row, §4's deque row and this item,
+    and no `Deque`, `BoundedDeque` or `IDeque` file has a commit after it. At HEAD
+    `LinkedDeque<Element>` is `IDeque<Element>`'s second representation over doubly linked nodes
+    exactly as the Change states, the index keeps its `implements IDeque` row, and §4's deque row
+    names it. The proof reran: the five capability facts pass 5 of 5, dropping `PushFront`'s
+    back-link assignment fails exactly the LIFO drain, and the restore is byte-identical; 5,287 and
+    205 are the landing's counts.
 
 - **P2.38 The random eviction policy — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -11284,6 +11293,30 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   5,433- and 224-test suites, the focused facts before, under and after the mutation, and
   `git status`/`git diff` empty after the restore. Docs-only, so the ledger is the only changed
   file and no build or lint scope applies beyond the lander's gate. (w1)
+- 2026-12-05 — P2.37's record holds when re-read against HEAD, with its two passing counts marked as
+  the landing's and its landing named. `2ac5b6365` is an ancestor of HEAD and touched five files:
+  `LinkedDeque.cs`, its capability test, one `relationships.tsv` row, `ARCHITECTURE.md` §4's deque
+  row and this item; no file of `Deque`, `BoundedDeque` or `IDeque` has a commit after it, so the
+  contract and the circular-buffer witnesses are the landing's. At HEAD `LinkedDeque<Element>` is
+  `IDeque<Element>` over doubly linked nodes with constant-time `PushFront`/`PushBack`,
+  `TryPopFront`/`TryPopBack` and `TryPeekFront`/`TryPeekBack` by pointer splicing, the generated
+  index keeps its `implements IDeque` row, and §4's deque row names `LinkedDeque` as the linked
+  witness, exactly as the Change states. The proof reran: `LinkedDequeCapabilityTests` passes 5 of 5
+  at HEAD; removing `PushFront`'s `_head.Previous = node;` failed exactly
+  `PopBack_ThroughTheContract_AnswersInLifoOrder` (1 failed, 4 passed), and the byte-identical
+  restore (`git status` clean) passed 5 of 5; the record's 5,287 and 205 are the landing's counts.
+  This is the pass's unit because every implementable item is claimed or deferred: `measure-phase-2`
+  and `records-p1.5-w2-audit` are claim directories with no owner file, `records-p2.32-audit`,
+  `records-p2.33-audit`, `records-p2.35-audit` and `records-p2.36-audit` are w5's, w4's, w1's and
+  w3's, and P2.7-W2b to W2d, P2.8's remainder, P3.3-W2, P3.4 and phase 4 wait on the owner's
+  2026-12-04 architectural-stabilization directive. P2.37 is a phase-2 item no records claim had
+  covered, and this pass claims `records-p2.37-audit`. Checked: `git merge-base --is-ancestor
+  2ac5b6365 HEAD`, the landing's stat and message, the library and test files at HEAD,
+  `relationships.tsv`'s row, ARCHITECTURE §4's deque row, the deque folder's commit history since
+  the landing, the Release build (0 warnings), the focused tests before, under and after the
+  mutation, `git status` clean after the restore, and `git diff` showing only this ledger. Docs-only,
+  so the ledger is the only changed file and no build or lint scope applies beyond the lander's gate.
+  (w2)
 
 - 2026-12-05 — P2.2's record (both passes, W1 and W2) holds when re-read against HEAD. `a402eebf`
   and `3a0ba653` are ancestors; the only later commits in the territory are additive (P2.3's
