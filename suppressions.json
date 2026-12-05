@@ -3214,6 +3214,13 @@
     },
     {
       "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/BinaryTreeRepresentationBenchmarks.cs",
+      "reason": "One controlled-substitution experiment, not several responsibilities: P3.3-W1a requires one class with one arm per compatible cell of ARCHITECTURE 13.7's derivation-by-tier matrix, so the arms share the class's form, dedicated tree and parameters and are compared row against row in one report. The shared prefixes are the matrix's tier names (GraphTier, DagTier, BinaryTier), each followed by the representation the arm substitutes, and the declaration count is the matrix's eleven cells plus the parameters; splitting the class by tier would put the rows a comparison reads into separate reports with separate setups.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
       "path": "DSAExperimentation/Algorithms/Reducing/Reduce.cs",
       "reason": "Reduce is the engine's one entry point, a facade by design (ARCHITECTURE 12): each public declaration is one shape of the same call - a topology tier (Tree or Graph) times the child-order overload pair, plus the caller-owned visited set and, since 2026-11-02, GraphFromAll's several roots - and every one forwards to the same IReduceOrderStrategy.Evaluate. Splitting them across types would scatter the one choice a caller makes (which tier, which order) over several names.",
       "owner": "@kmettias",

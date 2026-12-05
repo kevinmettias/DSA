@@ -5881,8 +5881,12 @@ measured.
     class is a pass of the size phase 2's arm passes landed one class at a time (P2.7-W1g to W1i),
     while one pass could not design, build and test both.
 
-- **P3.3-W1a The representation experiment — SPECIFIED (2026-12-04; first of P3.3-W1's two passes,
-  runs after P3.2).**
+- **P3.3-W1a The representation experiment — DONE (2026-12-04, the owner's session, by the owner's
+  exception in "L12 loop decisions"; first of P3.3-W1's two passes, runs after P3.2).** Verified:
+  eleven arms, one per compatible cell of P3.2's matrix, each answering the dedicated reference on
+  both shapes at both sizes; the binary tier's two representations walk the same in-order sequence;
+  `WorkloadFingerprintTests` holds the class's fingerprint across two processes; no BenchmarkDotNet
+  run. Two readings are recorded in "L12 loop decisions".
   - Why: §21.6 phase 3 compares one binary tree derived four ways, and §21.2 asks what each added
     guarantee costs; the controlled substitution over P3.2's tier matrix is the experiment that
     answers it, and its arms are the rows P3.4-1 times.
@@ -6581,6 +6585,19 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-04 (owner's session, P3.2) — the form's slot source (`FormSlotsSource`) is a test fixture,
   because P3.2 changes nothing under `DataStructures/`. P3.3-W1a's benchmark needs the same source
   and adds it beside its arms, or a later item lifts it beside `BinaryTreeFormSlots`.
+- 2026-12-04 (owner's session, P3.3-W1a) — every arm of `BinaryTreeRepresentationBenchmarks` answers
+  the tree's height in vertices and its size, `TreeMetrics.HeightAndSize`'s convention, including the
+  binary tier's in-order arms: the item's "same size, height and in-order sequence" cannot be one
+  timed answer, because no tier but the binary one has an in-order, and an in-order arm that built a
+  list would time allocation no other cell does, breaking §21.2's one-choice substitution. The
+  in-order sequence is held by the class's tests instead (the form's and the dedicated tree's slots
+  walk the same sequence), and `BenchmarkArmsTests` holds every arm to exact agreement. The class has
+  one baseline, the dedicated tree's tree-tier arm, as every hand-written class does; the measurement
+  reads each tier's dedicated arm as that tier's reference from the rows.
+- 2026-12-04 (owner's session, P3.3-W1a) — the sizes are 500 and 1,000, not the 1,000 and 3,000
+  `SkewedFoldTierBenchmarks` uses: `DagFold` over the skewed dedicated tree overflowed a test thread at
+  3,000 levels, its frames carrying the slot views, so the deepest size is a third of the depth that
+  failed.
 
 - 2026-12-04 — Phase 3's measurement pass is specified as P3.4, because the phase named the pass in
   prose but gave it no item: P3.3-W2 "runs after the phase's measurement pass", while the pass rule
