@@ -149,9 +149,9 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
-- `DSAExperimentation.Algorithms.Metrics.TreeMetrics` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Metrics/TreeMetrics.cs)
-- `DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeChildren.cs)
-- `DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs)
+- `DSAExperimentation.Algorithms.Metrics.TreeMetrics` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Metrics/TreeMetrics.cs); reached by 2 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeChildren.cs); reached by 16 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs); reached by 16 enrolled strategies (derived)
 
 ## Experiments
 

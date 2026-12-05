@@ -146,7 +146,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
-- `DSAExperimentation.Algorithms.Backtracking.Backtrack` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Backtracking/Backtrack.cs)
+- `DSAExperimentation.Algorithms.Backtracking.Backtrack` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Backtracking/Backtrack.cs); reached by 39 enrolled strategies (derived)
 
 ## Experiments
 

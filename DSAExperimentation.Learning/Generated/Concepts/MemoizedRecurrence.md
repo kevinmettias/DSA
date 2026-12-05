@@ -157,8 +157,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
-- `DSAExperimentation.Algorithms.DynamicProgramming.DenseMemoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/DenseMemoizer.cs)
-- `DSAExperimentation.Algorithms.DynamicProgramming.Memoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs)
+- `DSAExperimentation.Algorithms.DynamicProgramming.DenseMemoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/DenseMemoizer.cs); reached by 1 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.DynamicProgramming.Memoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs); reached by 146 enrolled strategies (derived)
 - `DSAExperimentation.Algorithms.DynamicProgramming.RollingTabulation` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/RollingTabulation.cs)
 - `DSAExperimentation.Algorithms.DynamicProgramming.Tabulation` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/Tabulation.cs)
 

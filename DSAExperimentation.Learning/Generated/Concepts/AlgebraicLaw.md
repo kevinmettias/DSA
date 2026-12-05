@@ -141,11 +141,11 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
-- `DSAExperimentation.Domain.Mathematics.Algebra.Addition`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/Addition.cs)
-- `DSAExperimentation.Domain.Mathematics.Algebra.BitwiseXor`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/BitwiseXor.cs)
-- `DSAExperimentation.Domain.Mathematics.Algebra.DirectProduct`4` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/DirectProduct.cs)
-- `DSAExperimentation.Domain.Mathematics.Algebra.Maximum`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/Maximum.cs)
-- `DSAExperimentation.Domain.Mathematics.Algebra.Minimum`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/Minimum.cs)
+- `DSAExperimentation.Domain.Mathematics.Algebra.Addition`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/Addition.cs); reached by 48 enrolled strategies (derived)
+- `DSAExperimentation.Domain.Mathematics.Algebra.BitwiseXor`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/BitwiseXor.cs); reached by 2 enrolled strategies (derived)
+- `DSAExperimentation.Domain.Mathematics.Algebra.DirectProduct`4` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/DirectProduct.cs); reached by 4 enrolled strategies (derived)
+- `DSAExperimentation.Domain.Mathematics.Algebra.Maximum`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/Maximum.cs); reached by 12 enrolled strategies (derived)
+- `DSAExperimentation.Domain.Mathematics.Algebra.Minimum`1` — named by the curated implementation relationship (DSAExperimentation/Domain/Mathematics/Algebra/Minimum.cs); reached by 4 enrolled strategies (derived)
 
 ## Experiments
 

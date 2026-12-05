@@ -111,8 +111,7 @@ internal static class ConceptPageBuilder
         [
             .. identities.Select(identity => new ImplementationView(
                 identity,
-                curated.ContainsKey(identity) ? null : index.Count(
-                    row => row.Kind == RelationshipKind.Uses && row.To == identity),
+                index.Count(row => row.Kind == RelationshipKind.Uses && row.To == identity),
                 curated.GetValueOrDefault(identity))),
         ];
     }

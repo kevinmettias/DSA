@@ -145,16 +145,28 @@ internal static class ConceptPageRenderer
 
         foreach (var implementation in implementations)
         {
-            text.Append("- `").Append(implementation.Identity).Append("` — ");
-
-            text.Append(implementation.CuratedSource is { } source
-                ? $"named by the curated implementation relationship ({source})"
-                : $"reached by {implementation.ReachingStrategies} enrolled strategies (derived)");
-
-            text.Append(LearningConstants.LineFeed);
+            text.Append("- `").Append(implementation.Identity).Append("` — ")
+                .Append(ImplementationLine(implementation))
+                .Append(LearningConstants.LineFeed);
         }
 
         text.Append(LearningConstants.LineFeed);
+    }
+
+    // A curated type keeps the curation's source and states its derived reach beside it when any
+    // enrolled strategy reaches the type; otherwise the derived count is the whole line.
+    private static string ImplementationLine(ImplementationView implementation)
+    {
+        if (implementation.CuratedSource is not { } source)
+        {
+            return $"reached by {implementation.ReachingStrategies} enrolled strategies (derived)";
+        }
+
+        var curated = $"named by the curated implementation relationship ({source})";
+
+        return implementation.ReachingStrategies > 0
+            ? $"{curated}; reached by {implementation.ReachingStrategies} enrolled strategies (derived)"
+            : curated;
     }
 
     private static void AppendExperiments(StringBuilder text, IReadOnlyList<(string Arm, string Baseline, DateOnly? Measured)> experiments)

@@ -153,7 +153,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 ## Implementations
 
 - `DSAExperimentation.Algorithms.GameSearch.AlphaBeta` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/AlphaBeta.cs)
-- `DSAExperimentation.Algorithms.GameSearch.Negamax` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/Negamax.cs)
+- `DSAExperimentation.Algorithms.GameSearch.Negamax` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/Negamax.cs); reached by 6 enrolled strategies (derived)
 
 ## Experiments
 

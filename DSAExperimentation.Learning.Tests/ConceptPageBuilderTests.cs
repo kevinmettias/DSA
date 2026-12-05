@@ -54,7 +54,7 @@ public sealed partial class ConceptPageBuilderTests
                 == "DSAExperimentation.Algorithms.Traversal.BreadthFirst.BreadthFirstTraversal");
 
         Assert.NotNull(entry.CuratedSource);
-        Assert.Null(entry.ReachingStrategies);
+        Assert.Equal(0, entry.ReachingStrategies);
     }
 
     [Fact]

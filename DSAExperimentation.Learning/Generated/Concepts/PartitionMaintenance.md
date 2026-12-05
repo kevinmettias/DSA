@@ -145,8 +145,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
-- `DSAExperimentation.DataStructures.DisjointSet.DisjointSet` — named by the curated implementation relationship (DSAExperimentation/DataStructures/DisjointSet/DisjointSet.cs)
-- `DSAExperimentation.DataStructures.KeyedDisjointSet.KeyedDisjointSet`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/KeyedDisjointSet/KeyedDisjointSet.cs)
+- `DSAExperimentation.DataStructures.DisjointSet.DisjointSet` — named by the curated implementation relationship (DSAExperimentation/DataStructures/DisjointSet/DisjointSet.cs); reached by 56 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.KeyedDisjointSet.KeyedDisjointSet`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/KeyedDisjointSet/KeyedDisjointSet.cs); reached by 5 enrolled strategies (derived)
 
 ## Experiments
 

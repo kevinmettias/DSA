@@ -102,8 +102,14 @@ public sealed partial class ConceptPageRendererTests
             "**[Proposed problem](https://example.test/problems/proposed-problem/)** (`proposed-problem`) — not implemented; would apply Page fixture concept / First variation");
 
     [Fact]
-    public void ACuratedImplementation_NamesItsRelationshipSource() =>
-        AssertRendered("`Curated.Type` — named by the curated implementation relationship (curated source)");
+    public void ACuratedImplementation_NamesItsRelationshipSourceAndDerivedReach() =>
+        AssertRendered(
+            "`Curated.Type` — named by the curated implementation relationship (curated source)"
+            + "; reached by 4 enrolled strategies (derived)");
+
+    [Fact]
+    public void ACuratedImplementationNothingReaches_StatesOnlyItsRelationshipSource() =>
+        AssertRendered("`Curated.Unreached` — named by the curated implementation relationship (curated source)\n");
 
     private static void AssertRendered(string fragment) =>
         Assert.Contains(fragment, Rendered.Value, StringComparison.Ordinal);
@@ -139,7 +145,8 @@ public sealed partial class ConceptPageRendererTests
             Implementations =
             [
                 new ImplementationView("Example.Type", 5, null),
-                new ImplementationView("Curated.Type", null, "curated source"),
+                new ImplementationView("Curated.Type", 4, "curated source"),
+                new ImplementationView("Curated.Unreached", 0, "curated source"),
             ],
             Experiments =
             [

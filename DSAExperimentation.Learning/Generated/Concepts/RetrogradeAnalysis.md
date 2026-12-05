@@ -135,7 +135,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
-- `DSAExperimentation.Algorithms.GameSearch.RetrogradeAnalysis` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs)
+- `DSAExperimentation.Algorithms.GameSearch.RetrogradeAnalysis` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs); reached by 1 enrolled strategies (derived)
 
 ## Experiments
 

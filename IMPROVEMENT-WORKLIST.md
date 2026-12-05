@@ -11222,6 +11222,32 @@ Reconciliation:
     IL-reach invariant passes over both; the suite passes 251 of 251; the gate reports 0 findings;
     `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.132 Curated implementations state their derived reach — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: an implementation line was either the curation's source or the derived count of strategy
+    reaches, never both, so a curated type hid how much of the catalog actually uses it - the
+    Memoizer is named by curation and reached by 146 catalog strategies, and its line said only the
+    former. The derived index is the review's source-analysis direction and the truthful measure of
+    breadth.
+  - Change:
+    - `ImplementationView` always carries the derived count; a curated line keeps its source and
+      appends "; reached by N enrolled strategies (derived)" when any strategy reaches the type, and
+      the builder test now expects a curated entry's count instead of null. Renderer tests pin both
+      the source-and-reach form and the source-only form, and the twenty-seven concept pages were
+      regenerated.
+  - Territory: `DSAExperimentation.Learning/Pages/ImplementationView.cs`,
+    `ConceptPageBuilder.cs`, `ConceptPageRenderer.cs`;
+    `DSAExperimentation.Learning.Tests/ConceptPageBuilderTests.cs`, `ConceptPageRendererTests.cs`;
+    the regenerated concept pages; this item.
+  - Done when: the learning suite passes with the updated expectations and the regenerated pages,
+    freshness holds, and the gate reports no finding on the changed files.
+  - Must not: drop a curated source in favour of a count, or invent a count the index does not
+    derive.
+  - Proof: the Memoized recurrence page reads "named by the curated implementation relationship
+    (…/Memoizer.cs); reached by 146 enrolled strategies (derived)", and RollingTabulation's line
+    states only its source; the suite passes 252 of 252; the gate reports 0 findings; `DSA.slnx`
+    builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

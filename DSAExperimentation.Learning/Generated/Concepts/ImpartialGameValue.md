@@ -132,7 +132,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
-- `DSAExperimentation.Algorithms.GameSearch.SpragueGrundy` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/SpragueGrundy.cs)
+- `DSAExperimentation.Algorithms.GameSearch.SpragueGrundy` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/SpragueGrundy.cs); reached by 4 enrolled strategies (derived)
 
 ## Experiments
 

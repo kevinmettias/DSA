@@ -145,7 +145,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
-- `DSAExperimentation.Algorithms.ExactCover.AlgorithmX` — named by the curated implementation relationship (DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs)
+- `DSAExperimentation.Algorithms.ExactCover.AlgorithmX` — named by the curated implementation relationship (DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs); reached by 3 enrolled strategies (derived)
 
 ## Experiments
 

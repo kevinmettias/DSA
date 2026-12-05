@@ -137,7 +137,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
-- `DSAExperimentation.Algorithms.Connectivity.ConnectedComponents` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Connectivity/ConnectedComponents.cs)
+- `DSAExperimentation.Algorithms.Connectivity.ConnectedComponents` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Connectivity/ConnectedComponents.cs); reached by 5 enrolled strategies (derived)
 
 ## Experiments
 

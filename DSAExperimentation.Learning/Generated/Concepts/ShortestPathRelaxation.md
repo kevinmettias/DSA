@@ -161,7 +161,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
-- `DSAExperimentation.Algorithms.ShortestPaths.ShortestPath` — named by the curated implementation relationship (DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs)
+- `DSAExperimentation.Algorithms.ShortestPaths.ShortestPath` — named by the curated implementation relationship (DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs); reached by 26 enrolled strategies (derived)
 
 ## Experiments
 

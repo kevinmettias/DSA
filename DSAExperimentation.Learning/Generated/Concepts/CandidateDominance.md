@@ -152,8 +152,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
-- `DSAExperimentation.DataStructures.MonotonicDeque.MinMaxWindow`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/MonotonicDeque/MinMaxWindow.cs)
-- `DSAExperimentation.DataStructures.MonotonicDeque.MonotonicDeque`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/MonotonicDeque/MonotonicDeque.cs)
+- `DSAExperimentation.DataStructures.MonotonicDeque.MinMaxWindow`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/MonotonicDeque/MinMaxWindow.cs); reached by 6 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.MonotonicDeque.MonotonicDeque`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/MonotonicDeque/MonotonicDeque.cs); reached by 14 enrolled strategies (derived)
 - `DSAExperimentation.DataStructures.ParetoFrontier.ParetoFrontier`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/ParetoFrontier/ParetoFrontier.cs)
 
 ## Experiments

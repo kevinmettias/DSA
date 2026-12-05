@@ -159,8 +159,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 ## Implementations
 
 - `DSAExperimentation.Algorithms.Traversal.BreadthFirst.BreadthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Traversal/BreadthFirst/BreadthFirstTraversal.cs)
-- `DSAExperimentation.Algorithms.Traversal.DepthFirst.DepthFirstSearch` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Traversal/DepthFirst/DepthFirstSearch.cs)
-- `DSAExperimentation.Algorithms.Traversal.DepthFirst.DepthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Traversal/DepthFirst/DepthFirstTraversal.cs)
+- `DSAExperimentation.Algorithms.Traversal.DepthFirst.DepthFirstSearch` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Traversal/DepthFirst/DepthFirstSearch.cs); reached by 16 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Traversal.DepthFirst.DepthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Traversal/DepthFirst/DepthFirstTraversal.cs); reached by 3 enrolled strategies (derived)
 
 ## Experiments
 

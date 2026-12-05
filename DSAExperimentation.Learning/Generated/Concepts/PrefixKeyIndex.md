@@ -143,8 +143,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Implementations
 
-- `DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PrefixSet`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/PrefixSet.cs)
-- `DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.Trie`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/Trie.cs)
+- `DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PrefixSet`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/PrefixSet.cs); reached by 3 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.Trie`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/Trie.cs); reached by 24 enrolled strategies (derived)
 
 ## Experiments
 
