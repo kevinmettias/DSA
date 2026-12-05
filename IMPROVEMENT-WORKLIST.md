@@ -5100,8 +5100,9 @@ fixed workload.
     pass; the rows that pass produced are the only authority for which consumer moves. A consumer
     kept is a recorded result, not an oversight, and the reference-node path is kept by design.
 
-- **P2.7-W2a The engine retarget selection — SPECIFIED (2026-12-04; first of P2.7-W2's four
-  passes; runs after P2.7-M1a).** The nine classes P2.7-M1a times are the engine-level retargets
+- **P2.7-W2a The engine retarget selection — DONE (2026-12-04; first of P2.7-W2's four
+  passes; runs after P2.7-M1a; seventeen candidates kept, two moved).** The nine classes P2.7-M1a
+  times are the engine-level retargets
   P2.2-W1 and P2.5 moved, and, in `ConnectedComponentsOrderBenchmarks`, the `Count` retarget
   P2.4-W3 moved beside them; all are read against the phase base `514c86d5`.
   - Why: those nine rows are the only evidence for whether an engine's retargeted body beats the
@@ -5159,6 +5160,80 @@ fixed workload.
     over each candidate's benchmark class shows its arms, parameters and baseline unchanged, so
     both sides measured the same arm and the row reads only the body change; no shipped call site
     is rewired, so there is no losing arm to revert.
+  - **Record — P2.7-W2a the engine retarget selection (2026-12-04).** It reads P2.7-M1a's nine
+    records; `git diff 514c86d5 HEAD` over the nine benchmark classes shows their arms, parameters
+    and baseline unchanged (six differ only by P2.1's namespace move, M1a-7 to M1a-9 not at all),
+    so every row below reads only a retargeted body. Nineteen candidates (arms and bodies) are
+    recorded: seventeen **kept** and two **moved**, because in five classes the baseline arm is
+    itself a P2.2-W1 retarget and its record names its move. Nothing is rewired, no shipped file
+    changes, and each verdict names the row that decided it:
+    - `FoldTierBenchmarks` (M1a-1): `TreeTier` (the baseline, and itself a retarget of
+      `TreeFold.Fold`) **kept** — its own move is +24% / +41%, past the 10% mark and so unmeasured
+      as a ratio, which shows no gain; `DagTier` **kept** — 10,000 -27% / -13% (conclusive both,
+      same direction) and 200,000 -18% / -21% (inconclusive both), but the baseline moved
+      +24% / +41% (noisy) while the arm's absolute time fell 9% then rose 23%, so the ratio gain is
+      the baseline's slowdown; `GraphTier` **kept** — 10,000 -29% / -30% and 200,000 -13% / -24%,
+      inconclusive in the first pass and conclusive in the second, so no pass pair shows a strict
+      gain.
+    - `SkewedFoldTierBenchmarks` (M1a-2): `TreeTier` (the baseline, itself a retarget) **kept** —
+      +27% / +60% at 1,000 and +18% / +28% at 3,000, all flagged `noisy?`, so no A/A-judged gain;
+      `DagTier` **kept** — 1,000 -19% / -32% and 3,000 -11% / -22% (conclusive both), and
+      `GraphTier` **kept** — 1,000 -6% / -30% and 3,000 -9% / -31%, but the baseline moved
+      +27% / +60% at 1,000 and +18% / +28% at 3,000 (all noisy) and no arm fell in absolute time
+      in both passes, so the ratio gains are the baseline's slowdown.
+    - `BalancedTreeFoldBenchmarks` (M1a-3): `Iterative` **kept** — 10,000 +19% / -24% (conclusive
+      both, opposite) and 200,000 -18% / -15% (inconclusive both); `Recursive` (the baseline,
+      itself a retarget of `TreeFold.Fold`) **kept** — +31% / +3% at 10,000 and +12% / -6% at
+      200,000 between sides, a slowdown in most readings that bdn-ab's ratio cannot A/A-judge, so
+      it shows no gain and is flagged to the phase-2 audit.
+    - `SkewedTreeFoldBenchmarks` (M1a-4): `Iterative` **kept** — 1,000 -36% / -37% (inconclusive
+      both) and 3,000 -26% / +37% (conclusive both, opposite); `Recursive` (the baseline, itself a
+      retarget) **kept** — +24% / +47% at 1,000 and +37% / +17% at 3,000, consistent slowdowns
+      that its ratio cannot judge, so no gain, flagged to the phase-2 audit.
+    - `ReduceOrderBenchmarks` (M1a-5): `DepthFirst` **kept** — 10,000 +15% conclusive then -10%
+      within error; 200,000 +24% within error then +34% conclusive, with the A/A itself +26% at
+      200,000; `BreadthFirst` (the baseline, itself a retarget of `Reduce.Tree`) **kept** — its
+      own move is +21% / +8% (pass 1), +2% / -16% (pass 2) and +3% / +35% (the A/A), no
+      A/A-judged direction, so no gain.
+    - `VisitGuardBenchmarks` (M1a-6, second run, the standing one): `Tracked` (`Reduce.Graph`)
+      **kept** — 10,000 -15% / -7%, both `within error` beside a baseline `noisy?` at +11% / +13%;
+      200,000 +20% / +8%, inconclusive against an A/A that read +49%. `Unguarded` (`Reduce.Tree`)
+      is itself a P2.2-W1 retarget and is **kept** — +11% / +13% at 10,000 (`noisy?`) and -1% /
+      -6% at 200,000, an absolute move bdn-ab's ratio cannot judge. The first run (b3abbfeb)
+      agrees on `Tracked`.
+    - `ConnectedComponentsOrderBenchmarks` (M1a-7): `BreadthFirst` **kept** — 100 -2% / -5%
+      inconclusive, 400 +34% conclusive (slower) then -8% inconclusive. `DepthFirst` is the
+      baseline and itself a P2.2-W1 retarget; **kept** — its absolute time fell in every reading
+      (-5% / -31% at 100, -11% / -10% at 400) but bdn-ab judges ratios and it is the denominator,
+      and the A/A's own baseline moved +50% / -14% on identical code. `Count` (P2.4-W3's retarget)
+      **kept** — both arms call the same `ConnectedComponents.Count` body, so the class cannot
+      isolate it, and neither arm's row shows a strict gain.
+    - `NumberOfRestrictedPathsFromFirstToLastNodeBenchmarks` (M1a-8): `DagFoldMemoized`
+      **moved** — `StepCount=20` -34% conclusive (baseline +0%) then -41% conclusive (baseline
+      -3%), allocation 3,960 -> 2,168 B in both passes beside the A/A's flat 3,960 -> 3,960 B;
+      `StepCount=30` is recorded, not claimed (-25% conclusive with a `noisy?` baseline, then -6%
+      within error). The shipped entry point the row measured is
+      `NumberOfRestrictedPathsFromFirstToLastNodeSolution.CountRestrictedPathsByDagFold(RestrictedPathGraph)`,
+      which hands `graph.Successors` to `DagFold.Fold`; no call site is rewired.
+    - `NumberOfWaysToArriveAtDestinationBenchmarks` (M1a-9): `DagFoldMemoized` **moved** —
+      `StepCount=30` -29% conclusive (baseline -10%) then -23% conclusive (baseline -14%
+      `noisy?`), allocation 4,840 -> 2,168 B; `StepCount=20`'s time lies inside the A/A's 26%,
+      but its allocation falls 3,960 -> 2,168 B in both passes beside the A/A's flat 3,960 ->
+      3,960 B. The shipped entry point the row measured is
+      `NumberOfWaysToArriveAtDestinationSolution.CountWaysByDagFold(WaysGraph)`, which hands
+      `graph.Successors` to `DagFold.Fold`; no call site is rewired.
+    - The two moves are records, not edits: P2.2-W1, P2.5-W2 and P2.4-W3 left one body per
+      operation, so the shipped retargeted body is the one the row measured and there is no second
+      call path to swap to. The moved candidates' tests pass unchanged (18 tests over
+      `NumberOfRestrictedPathsFromFirstToLastNodeSolutionTests`, `RestrictedPathSuccessorsTests`,
+      `NumberOfWaysToArriveAtDestinationSolutionTests` and
+      `NumberOfWaysToArriveAtDestinationPromiseTests`). No candidate's ratio is a strict
+      regression in both passes; the baseline arms' absolute slowdowns are flagged to the phase-2
+      audit by M1a-2, M1a-3/M1a-4 and M1a-6. The `NaiveDfs` baselines in the two solution classes
+      are not candidates: P2.5-W2 left the direct adjacency walk untouched as the arm the fold is
+      measured against. The reference-node witness and its consumer are untouched, no catalog file
+      changed (the catalog still holds 1,105), and the generated benchmark classes are unchanged.
+      Logs: the per-sub-pass directories P2.7-M's records name.
 
 - **P2.7-W2b The algorithm retarget selection — SPECIFIED (2026-12-04; second of P2.7-W2's four
   passes; runs after P2.7-M1b).** The seven classes P2.7-M1b times are the algorithm retargets
@@ -13269,6 +13344,16 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   and 70 strategy-swap attributes by `grep`, two temporary probe runs (deleted before the commit),
   and `git status`/`git diff` showing only this ledger. Docs-only, so the ledger is the only changed
   file and no build, test or lint scope applies beyond the lander's gate. (w5)
+- 2026-12-04 — P2.7-W2a reads M1a-6's second run (`56ffc8e2`) as the standing row for both
+  `VisitGuardBenchmarks` arms and keeps the first run (`b3abbfeb`) as agreeing evidence. The second
+  run is the later one, carries the A/A and the workload fingerprints, and judges both arms —
+  `Tracked` and the `Unguarded` baseline, which is itself a P2.2-W1 retarget — where the first run
+  gave a verdict only for `Tracked`; both runs keep `Tracked`, so nothing is discarded. (w1)
+- 2026-12-04 — P2.7-W2a records a moved-or-kept verdict for `Unguarded` in
+  `VisitGuardBenchmarks` and `DepthFirst` in `ConnectedComponentsOrderBenchmarks` although both are
+  their class's baseline arm, because each is itself a P2.2-W1 engine retarget and the item asks
+  for every candidate its items name; a baseline that is only a control would not be a candidate.
+  Both are kept on their absolute-time rows, which bdn-ab's ratio cannot judge. (w1)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
