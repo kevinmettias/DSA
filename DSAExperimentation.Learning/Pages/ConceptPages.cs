@@ -71,7 +71,8 @@ internal static class ConceptPages
 
         foreach (var family in Enum.GetValues<ConceptFamily>())
         {
-            text.Append("## ").Append(family).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+            text.Append("## [").Append(family).Append("](").Append(StudyPages.LinkFromGeneratedRoot(family))
+                .Append(')').Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
             AppendFamilyMembers(
                 text,
                 conceptTypes.Where(type => ConceptSet.InstanceOf(type).Families.Contains(family)));

@@ -10244,6 +10244,26 @@ Reconciliation:
     learning suite passes 225 of 225; `DSA.slnx` built with 0 warnings and 0 errors,
     `DSAExperimentation.Tests` passed 5,452 of 5,452.
 
+- **P2.101 The concept index's front door links each family's study path — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the generated index now links in every direction except the first one a reader takes - the
+    concept README's family headings were plain enum names, while the study folder beside it holds a
+    path page per family. A reader arriving at the front door had to know the naming scheme to find
+    the guided path; P2.83's study README links back, but nothing linked forward.
+  - Change:
+    - Each `## <Family>` heading in `Generated/README.md` becomes a link to that family's path page
+      through a new `StudyPages.LinkFromGeneratedRoot`, which builds it from the same path helper
+      the writer uses; `FileName` moved to the file's end so the callers precede it, the vertical
+      order the gate asks for.
+  - Territory: `DSAExperimentation.Learning/Pages/ConceptPages.cs`, `StudyPages.cs`; the regenerated
+    `Learning/Generated/README.md`; this item.
+  - Done when: the learning suite passes with the link-integrity check and the README regenerated
+    fresh, and the gate is clean on the two files.
+  - Must not: change a family's title rendering, the study folder's layout, or any other page.
+  - Proof: every family heading now reads `## [BoundaryMaintenance](Study/path-boundary-maintenance.md)`
+    and the link-integrity test resolves all eleven; the suite passes 225 of 225; the changed-file
+    gate is clean on both files; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

@@ -171,7 +171,10 @@ internal static class StudyPages
     private static void AppendMode(StringBuilder text, string mode, string artifact) =>
         text.Append("- ").Append(mode).Append(" - ").Append(artifact).Append(LearningConstants.LineFeed);
 
-    private static string FileName(string relativePath) => Path.GetFileName(relativePath);
+    // The family's path page as linked from the generated root (the concept README sits beside the
+    // Study folder), so the README cannot spell a path the writer does not use.
+    internal static string LinkFromGeneratedRoot(ConceptFamily family) =>
+        $"{StudyFolder}/{FileName(PathPagePath(family))}";
 
     internal static string PathPagePath(ConceptFamily family) =>
         Path.Combine(StudyDirectory, $"path-{FamilyNames.KebabCase(family)}.md");
@@ -196,4 +199,7 @@ internal static class StudyPages
             File.WriteAllText(path, page.Content, encoding);
         }
     }
+
+
+    private static string FileName(string relativePath) => Path.GetFileName(relativePath);
 }
