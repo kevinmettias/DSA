@@ -11592,6 +11592,27 @@ Reconciliation:
     of 5,591 and the learning suite 256 of 256; the gate reports 0 findings; `DSA.slnx` builds with
     0 warnings and 0 errors.
 
+- **P2.149 The smallest-free allocator agrees with a model of its rule — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the allocator's rule - always the smallest number not currently held, a number takeable back
+    only when it was issued and is not already released - is implemented by a heap of released
+    numbers, a fresh counter and a flag array in conversation; its tests are examples, so a release
+    of an unissued number or a re-release that slipped through would pass them.
+  - Change:
+    - A differential test runs 300 seeded allocations and releases, releasing issued,
+      already-released and never-issued numbers around the issued range, and compares every handed
+      number and every release answer with a counter-and-sorted-set model of the rule.
+  - Territory:
+    `DSAExperimentation.Tests/Mechanisms/SmallestFreeAllocator/SmallestFreeAllocatorModelTests.cs`;
+    this item.
+  - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
+    gate reports no finding on the new file.
+  - Must not: write the model from the flag array or heap's internals, or read one seed as
+    exhaustive.
+  - Proof: the differential fact passes over its 300 operations; the main test project passes 5,592
+    of 5,592 and the learning suite 256 of 256; the gate reports 0 findings; `DSA.slnx` builds with
+    0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
