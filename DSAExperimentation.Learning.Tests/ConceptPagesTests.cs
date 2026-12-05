@@ -93,6 +93,21 @@ public sealed partial class ConceptPagesTests
         }
     }
 
+    // The review's safeguard against abstraction hiding mechanics: every concept page names at least
+    // one type that realizes it, so the index never offers a concept the code does not show.
+    [Fact]
+    public void EveryConceptPage_NamesAtLeastOneImplementation()
+    {
+        var findings = ConceptSet.TypesIn(typeof(Concept).Assembly)
+            .Select(conceptType => (conceptType, Page: Pages.Value.Single(
+                page => page.RelativePath == ConceptPages.RelativePathOf(conceptType))))
+            .Where(entry => entry.Page.Content.Contains("none recorded for this concept", StringComparison.Ordinal))
+            .Select(entry => $"{entry.conceptType.Name}'s page names no implementation.")
+            .ToList();
+
+        Assert.True(findings.Count == 0, string.Join(Environment.NewLine, findings));
+    }
+
     private static string Committed(string relativePath)
     {
         var path = Path.Combine(TestRepository.Root(), relativePath);

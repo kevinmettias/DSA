@@ -4,11 +4,13 @@ using DSAExperimentation.Algorithms.Connectivity;
 using DSAExperimentation.Algorithms.DynamicProgramming;
 using DSAExperimentation.Algorithms.ExactCover;
 using DSAExperimentation.Algorithms.GameSearch;
+using DSAExperimentation.Algorithms.Metrics;
 using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.Algorithms.SlidingWindow;
 using DSAExperimentation.Algorithms.Traversal.BreadthFirst;
 using DSAExperimentation.Algorithms.Traversal.DepthFirst;
 using DSAExperimentation.DataStructures.DisjointSet;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 using DSAExperimentation.DataStructures.KeyedDisjointSet;
 using DSAExperimentation.DataStructures.MonotonicDeque;
@@ -54,6 +56,22 @@ internal static class LibraryImplementations
             typeof(SlidingWindowSearch),
             typeof(SlidingWindowMaintenance),
             "DSAExperimentation/Algorithms/SlidingWindow/SlidingWindowSearch.cs"),
+
+        // Recursive decomposition: the binary-tree fold has no type of its own - it is TreeFold over
+        // the positional topology - so its concept page names the configuration's types where no
+        // specialization record names them.
+        Relationship.Implements(
+            typeof(BinaryTreeTopology<>),
+            typeof(BinaryTreeFold),
+            "DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs"),
+        Relationship.Implements(
+            typeof(BinaryTreeChildren<>),
+            typeof(BinaryTreeFold),
+            "DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeChildren.cs"),
+        Relationship.Implements(
+            typeof(TreeMetrics),
+            typeof(BinaryTreeFold),
+            "DSAExperimentation/Algorithms/Metrics/TreeMetrics.cs"),
 
         // Candidate dominance: the monotone deque and the paired-extrema window.
         Relationship.Implements(

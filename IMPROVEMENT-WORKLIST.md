@@ -10983,6 +10983,27 @@ Reconciliation:
     79 generated pages; the suite passes 242 of 242; the gate reports 0 findings; `DSA.slnx` builds
     with 0 warnings and 0 errors.
 
+- **P2.121 The binary-tree fold names what realizes it — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: an audit of the implementations sections found one concept page - the binary-tree fold's -
+    with none recorded, though its own document states exactly which types are the tier: `TreeFold`
+    over `BinaryTreeTopology` and `BinaryTreeChildren`, with `TreeMetrics` folding the same
+    topology. No specialization record named them, and nothing caught a concept page with no way to
+    see its code.
+  - Change:
+    - The library-implementations curation now names the three types for the binary-tree fold, each
+      sourced to its own file; and a test asserts no concept page renders the empty-implementations
+      notice, so a concept whose code is unreachable from its page fails.
+  - Territory: `DSAExperimentation.Learning/Relationships/LibraryImplementations.cs`;
+    `DSAExperimentation.Learning.Tests/ConceptPagesTests.cs`; the regenerated `BinaryTreeFold.md`;
+    this item.
+  - Done when: the learning suite passes with the new test, freshness holds on the regenerated
+    page, every curated source exists, and the gate reports no finding on the changed files.
+  - Must not: name a type its document does not state, or alter a concept's authored prose.
+  - Proof: the page's Implementations section lists `TreeMetrics`, `BinaryTreeChildren`1` and
+    `BinaryTreeTopology`1`; the suite passes 243 of 243; the gate reports 0 findings; `DSA.slnx`
+    builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
