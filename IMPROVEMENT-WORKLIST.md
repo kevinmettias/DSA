@@ -8256,6 +8256,36 @@ the six take two independent `-aa` passes as the added-arm parts do, and M2a-2's
     `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,388 of 5,388
     and `DSAExperimentation.Learning.Tests` passed 216 of 216.
 
+- **P2.70 Branch and bound, the exploration table's pruning family — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the review's exploration table lists branch-and-bound beside BFS, DFS, Dijkstra and A*: a
+    configurable frontier and a distinguishing policy of pruning with objective bounds, with an
+    admission of feasible candidates and a termination of exhaustive or bound reached. The library
+    stated every other row of that table and none of this one.
+  - Change:
+    - `BranchAndBound.Search` minimizes an objective over a finite state space on a best-bound-first
+      frontier of the binary heap: each state is pushed with an admissible lower bound, a popped
+      state whose bound cannot beat the incumbent is discarded with its whole subtree, and a popped
+      complete state updates the incumbent. `BranchAndBoundSteps` groups the open rules (complete,
+      evaluate, bound, expand) as `BacktrackingSteps` groups a backtracking search's, with an
+      optional initial solution seeding the incumbent, and `BranchAndBoundResult` reports whether a
+      complete state was reached at all. The bound's admissibility and the space's finiteness are the
+      caller's unchecked laws, the same shape as sortedness and non-negative weights.
+  - Territory: `Algorithms/BranchAndBound/`; `DSAExperimentation.Tests/Algorithms/BranchAndBound/`;
+    `ARCHITECTURE.md` §13's algorithms row; this item.
+  - Done when: `DSAExperimentation` builds clean, its tests pass with the optimum, the pruning and
+    the seeding, and `DSAExperimentation.Learning.Tests` passes; no existing type changes; no
+    LeetCode, benchmark or solution file change.
+  - Must not: change a library type or a LeetCode tier, keep a visited set (a branch-and-bound node
+    is a partial solution, not a shared state), check the bound's admissibility at run time, or
+    evaluate an incomplete initial solution.
+  - Proof: a stepped cost space of ten items finds the optimum of five; a tighter bound expands fewer
+    states than a loose admissible one for the same answer; a seeded incumbent below the optimum is
+    reported as the answer and one above it still finds the optimum; an incomplete initial solution
+    is refused; a space with no complete state reports none and a complete start is its own answer;
+    `DSA.slnx` built with 0 warnings and 0 errors, `DSAExperimentation.Tests` passed 5,395 of 5,395
+    and `DSAExperimentation.Learning.Tests` passed 216 of 216.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
