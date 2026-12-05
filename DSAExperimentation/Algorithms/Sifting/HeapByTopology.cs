@@ -31,7 +31,7 @@ namespace DSAExperimentation.Algorithms.Sifting;
 /// </summary>
 /// <typeparam name="Element">The element type the heap holds.</typeparam>
 /// <typeparam name="TOrder">The priority rule that ranks the elements.</typeparam>
-public sealed class HeapByTopology<Element, TOrder>
+public sealed class HeapByTopology<Element, TOrder> : IPriorityQueue<Element>
     where TOrder : struct, IHeapOrder<Element>
 {
     private readonly HeapArray<Element> _store = new();

@@ -238,6 +238,10 @@ rather than a contract — see §5 step 3 for when that should change. The shape
 vary, though: the review's heap family supplies it as `ICompleteTreeIndex`, with `DaryHeap` running
 the same maintenance walk over a binary, ternary or wider tree, and `IPriorityQueue<T>` stating the
 relation both implementations satisfy (the architecture review of 2026-12-04, its heap discussion).
+`HeapByTopology`, the sift derived on the general walk (§13.7), is the relation's third witness, and
+one law suite holds all three to it under both orders, beside a list model that replays the same
+pushes and pops (P2.17). The contract leaves the order with the implementation, so a claim that two
+witnesses are the same queue names the order both rank by.
 
 `Algorithms/ShortestPaths/ShortestPath.cs` is `Heap`'s consumer: Dijkstra/A*'s
 frontier is `Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode,TWeight>>`, where
