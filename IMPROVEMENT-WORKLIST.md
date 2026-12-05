@@ -8693,6 +8693,41 @@ the deferred list rather than another run.
     other; an empty heap refuses the Try forms; the heap answers through `IPriorityQueue`;
     `DSAExperimentation` built with 0 warnings, `DSAExperimentation.Tests` passed 5,349 of 5,349 and
     `DSAExperimentation.Learning.Tests` passed 205 of 205.
+  - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its two passing counts
+    marked as the landing's and one observation: the five facts hold the queue laws, while the
+    unconditional swap's amortized balance is the potential argument the Change names and no test
+    observes it. `3a2898e63` is an ancestor of HEAD and touched five files - the new `SkewHeap.cs`
+    (107 lines) and `SkewHeapTests.cs` (94), three generated index rows (`relationships.tsv:2929`
+    to `2931`), `ARCHITECTURE.md` §4's heap-table row (233) and this item - none a LeetCode,
+    benchmark, solution or timed file, and `git diff 3a2898e63 HEAD` over both heap folders is empty,
+    so the class and its test are byte-identical at HEAD. At HEAD `SkewHeap<Element, TOrder>` is a
+    sealed `IPriorityQueue<Element, TOrder>` over linked nodes whose `Push`, `TryPop` and `MergeWith`
+    each call one private `Merge`: the higher-priority root stands above through
+    `TOrder.HasPriority`, the recursion joins the other heap to its right spine, and the children
+    swap unconditionally; `MergeWith` empties the other and zeroes its count, and the empty heap
+    answers false from both Try forms. The generated index carries the implements and the two
+    requires rows and §4's row names the type. The must-not holds: the landing's five files change
+    none of `LeftistHeap`, `Heap`, `DaryHeap`, `IPriorityQueue` or an order witness. The proof
+    reran: the five focused facts pass; reintroducing the Proof's first-draft wrong-child recursion
+    (`Merge(left.Left, right)` for `Merge(left.Right, right)`) aborted the focused run with "Test
+    host process crashed : Stack overflow" inside `SkewHeap.Merge`, the self-cycle the Proof names,
+    and the reverse Edit left `git status` and `git diff` empty with SHA-256 `484c928f...` unchanged
+    and the five green; removing the unconditional swap left all five green, so the suite holds the
+    queue laws and not the balance, which is the potential argument the Change states - an
+    observation, not a gap; flipping the priority test to `!TOrder.HasPriority` failed 4 of the 5
+    (only the empty-heap fact passed). At HEAD the Release library builds with 0 warnings and 0
+    errors, `DSAExperimentation.Tests` passes 5,457 of 5,457 and `DSAExperimentation.Learning.Tests`
+    226 of 226, so the record's 5,349 and 205 are the landing's counts. This is the pass's unit
+    because every implementable item is claimed (`measure-phase-2` and `records-p1.5-w2-audit` by
+    claim directories with no owner file, and `records-p2.51-audit` by w2) or deferred by the
+    owner's 2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2 and P3.4, and
+    phase 4's items), and P2.52 is the next phase-2 library item no records claim had covered. It
+    claims `records-p2.52-audit`. Checked: `git merge-base --is-ancestor 3a2898e63 HEAD`, the
+    landing's stat, message and name list, the empty diff since over both heap folders, the class
+    and its test at HEAD, the three generated rows and §4's row, the Release build, the focused
+    facts before, under and after each of the three mutations, the full library and Learning
+    suites, and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed
+    file and no build, test or lint scope applies beyond the lander's gate. (w3)
 
 - **P2.53 The token-bucket rate limiter — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -19916,6 +19951,40 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the focused run before, under and after the mutation, the full library and Learning suites, and
   `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w4)
+
+- 2026-12-05 — P2.52's skew-heap record holds when re-read against HEAD, with its two passing counts
+  marked as the landing's and its balance recorded as an observation rather than a tested fact.
+  `3a2898e63` is an ancestor of HEAD and touched five files - the new `SkewHeap.cs` (107 lines) and
+  `SkewHeapTests.cs` (94), three generated-index rows (`relationships.tsv:2929-2931`),
+  `ARCHITECTURE.md` §4's heap-table row and this item - none a LeetCode, benchmark, solution or
+  timed file, and no commit since touches `DataStructures/Heap/` or the heap test folder, so the
+  class and its test are the landing's bytes. At HEAD `SkewHeap<Element, TOrder>` is a sealed
+  `IPriorityQueue<Element, TOrder>` over linked nodes: `Push`, `TryPop` and `MergeWith` each call
+  one private `Merge`, which keeps the higher-priority root on top through `TOrder.HasPriority`,
+  recurses into the right spine and swaps the children unconditionally; `MergeWith` empties the
+  other heap, and both Try forms answer false on an empty one. The generated index carries the
+  implements and two requires rows and §4's row names the type. The must-not holds: the landing
+  changed no other heap type, the contract or an order witness. The proof reran: the five focused
+  facts pass; reintroducing the Proof's first-draft wrong-child recursion (`left.Left` for
+  `left.Right`) aborted the run with "Test host process crashed : Stack overflow" inside `Merge`,
+  the self-cycle the Proof names, and the reverse Edit left `git status`/`git diff` empty, SHA-256
+  `484c928f...` unchanged and the five green; removing the unconditional swap left all five green,
+  so the suite holds the queue laws and not the balance, which the Change states as a potential
+  argument rather than a stored invariant - an observation, not a gap; flipping the priority test
+  to `!HasPriority` failed 4 of the 5 (only the empty-heap fact passed). At HEAD the Release
+  library builds with 0 warnings, `DSAExperimentation.Tests` passes 5,457 of 5,457 and
+  `DSAExperimentation.Learning.Tests` 226 of 226, so the record's 5,349 and 205 are the landing's
+  counts. This is the pass's unit because every implementable item is claimed (`measure-phase-2`
+  and `records-p1.5-w2-audit` by claim directories with no owner file, and `records-p2.51-audit`
+  by w2) or deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the owner
+  queue, P3.3-W2 and P3.4, and phase 4's items), and P2.52 is the next phase-2 library item no
+  records claim had covered. It claims `records-p2.52-audit`. Checked: `git merge-base
+  --is-ancestor 3a2898e63 HEAD`, the landing's stat, message and name list, the empty diff since
+  over both heap folders, the class and its three `Merge` call sites at HEAD, the test file, the
+  generated rows and §4's row, the Release build, the focused facts before, under and after each
+  of the three mutations, the full library and Learning suites, and `git diff` showing only this
+  ledger. Docs-only, so the ledger is the only changed file and no build, test or lint scope
+  applies beyond the lander's gate. (w3)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
