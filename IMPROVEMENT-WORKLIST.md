@@ -2241,7 +2241,16 @@ for this line.**
     composition-over-inheritance checks cannot judge this repository; see the loop decision of this
     date); the proof removed the scan's `[LeetCodeDomain]`, saw case 35 fail with its refusal and the
     comparison grow by six, then restored the declaration byte for byte and saw the sixth verdict and
-    the comparison return.
+    the comparison return. **Re-read 2026-12-04 (records pass):** the counts 180 (Harness.Tests),
+    12,145 (Solutions.Tests) and 198 (Learning.Tests) are the landing's; at HEAD Harness.Tests
+    passes 181 of 181, Solutions.Tests 12,242 of 12,242 and Learning.Tests 205 of 205, the growth
+    being later passes' tests. The code, verdict and counts hold at HEAD: the pinned test still
+    reports the seven strategies' 1, 1, 26, 2, 0, 22 and 6 rows (58), `strategy-reach.tsv` holds the
+    same 58 applicability rows, and 134 `[LeetCodeReach]` attributes remain. One sentence is
+    superseded: P2.8a (`61c45fb12`, 2026-12-04) imported a rectangle-overlap row outside the
+    question's stated bounds, so at HEAD the catalog holds 100 cases and the scan's own run is 91 of
+    the 100 (3 refused by the promise, 6 by its domain), the six now at indices 20, 35, 65, 72, 82
+    and 93. The proof reruns; see "L12 loop decisions", 2026-12-04.
 
 - **P1.8-W3 The concept page's domain entry — DONE (2026-12-03).**
   - Why: W2 makes the catalog report a restricted strategy's refused cases as not applicable, but a
@@ -12887,6 +12896,46 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   Count K-Reducible's domain and reach, and `git diff` showing only this ledger. Docs-only, so the
   ledger is the only changed file and no build, test or lint scope applies beyond the lander's
   gate. (w4)
+- 2026-12-04 — P1.8-W2's record holds when re-read against HEAD, with its landing counts marked and
+  one sentence superseded by P2.8a's re-import. At HEAD `CatalogStrategy` reads
+  `LeetCodeDomainAttribute` beside the reach (`Domain`, `IsInDomain`, and an `IsEligibleFor` that is
+  promise, then domain, then reach; `CatalogStrategy.cs:91`); `CatalogColumns.ForStrategy` takes the
+  strategy's domain beside its reach, and `For` and `ForComparison` leave out a case any compared
+  strategy's domain refuses (`CatalogColumns.cs:51`, `:134`); `CatalogVerification.Run` gives a
+  domain-refused case `CatalogVerdict.NotApplicable` naming the domain type before the reach check
+  (`CatalogVerification.cs:144-148`), counts it and never executes it, and `Differential` holds only
+  strategies eligible for the case (`:261`); `ConceptApplications` names the word
+  (`ConceptApplications.cs:27`); the three generated pages still carry "not applicable 0"; and
+  `RectangleOverlapReach` and its test are absent. The seven domain-carrying strategies' rows hold:
+  the pinned test passes with 1, 1, 26, 2, 0, 22 and 6 (sum 58), `strategy-reach.tsv` holds the same
+  58 applicability rows, and 134 `[LeetCodeReach]` attributes remain. The proof reran: removing the
+  scan's `[LeetCodeDomain]` failed `RestrictedStrategies_ReportTheirDomainRefusedCasesNotApplicable`
+  (7 domain-carrying strategies became 6) and the scan's
+  `Strategy_EveryCatalogCase_HasOneVerdictAndNoFailure` row ("Judged 91, Skipped 3, Failed 6",
+  listing its ArgumentOutOfRangeException refusals), and grew the comparison:
+  `For_EveryEnrolledSolution_KeepsTheCasesItsComparisonKeptBefore` failed at position 20 with
+  `[-200000000,-200000000,-100000000,-100000000]` the first extra case, the landing commit's own
+  account; writing the declaration back from its saved copy (sha256 `a56ab8cb55b6...`, `git diff`
+  empty) returned all to green, the scan's own run 91 of the 100 cases (6 refused by its domain, 3
+  by the promise, the six at indices 20, 35, 65, 72, 82 and 93). The correction: the record's "91
+  of the 99 catalog cases (2 refused by the promise, 6 by its domain)" was the landing's; P2.8a's
+  `61c45fb12` added a row outside the question's stated bounds. The counts 180 (Harness.Tests),
+  12,145 (Solutions.Tests) and 198 (Learning.Tests) are the landing's; at HEAD Harness.Tests passes
+  181 of 181, Solutions.Tests 12,242 of 12,242 and Learning.Tests 205 of 205, the growth being
+  later passes' tests. No status, done-when, must-not, code, test, benchmark or pending-list entry
+  changes. This is the pass's unit because every implementable item is claimed (`measure-phase-2`
+  by w1, `measure-phase-3` by w3, `records-p0.2-audit` and `records-p0.3-audit` by other passes,
+  and `records-p1.5-w2-audit`, whose claim directory has no owner file) or waits (P2.7-W2a to W2d on
+  the phase-2 measurement's remaining sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4 and
+  phase 4 on the phase-3 audit). It claims `records-p1.8-w2-audit`. Checked: the harness sources and
+  their lines above, the pinned test's table, `strategy-reach.tsv`'s 58 applicability rows, the 134
+  reach attributes, the three pages' "not applicable 0", a temporary probe (deleted before the
+  commit) printing the scan's six refused and three skipped case indices over the 100 cases, the
+  mutation and its byte-identical restore, the landing commit `0b48baa1b` and its message, P2.8a's
+  `61c45fb12` diff for rectangle-overlap, the HEAD Harness.Tests (181), Solutions.Tests (12,242) and
+  Learning.Tests (205) runs, the retained comparison and proof tests (23 of 23 and 1 of 1), and
+  `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
+  build or lint scope applies beyond the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
