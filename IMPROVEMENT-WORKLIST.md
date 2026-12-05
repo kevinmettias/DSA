@@ -5365,6 +5365,29 @@ fixed workload.
       bodies: its `Dijkstra` arm (the baseline) and its `AStar` arm both call the static overloads,
       which hand `default(StaticWeightedSuccessors<...>)` to the instance-shaped body
       (`ShortestPath.cs:52`, `:95`).
+    - **Record — M1b-1 `ShortestPathHeuristicBenchmarks` not measured (2026-12-05).** This pass
+      claimed `measure-phase-2` and ran M1b-1's first `bdn-ab run` twice, at about 00:37:50 and
+      00:38:10; both exited 3 ("another A/B run holds F:/build/bdn-ab.lock") before `buildSides`
+      (`run.go:69`), so neither built, started a class or wrote a log
+      (`F:/build/loop/scratch/w3/M1b-1/` is empty). The lock has now outlived an inter-pass window:
+      `42d025330` landed with the directory present, a new round of passes began and claimed items
+      under `F:/build/loop/shared/claims/` at 00:37, yet the driver's `stale_locks` removal (owner
+      queue, answered option (a)) had not cleared the directory when this pass's runs found it
+      held. No measurement claim was live: the claims dir held `audit-phase-2`,
+      `records-p0.1-w4b-audit`, `records-p1.5-w2-audit` and `records-p2.11` beside this pass's own
+      `measure-phase-2`, none of them a measurement pass, and no file under
+      `F:/build/loop/scratch` was written after 23:00 except w4's `audit-ledger.diff`, so no
+      measurement was writing into loop scratch. The holder is therefore either a run writing
+      outside loop scratch or a stale directory that `stale_locks` keeps because a surviving
+      BenchmarkDotNet child process (the README's known case: a benchmark child outlives its
+      killed parent) still appears live; a worker cannot list processes (`tasklist` is refused by
+      its permission layer) or `rmdir` the lock (also refused), so it can neither tell the cases
+      apart nor clear the directory. No M1b-1 log exists: the sub-pass stays unmeasured with this
+      reason and a later pass runs it from a clear lock. No row, verdict, class, candidate, pending
+      entry or shipped file changes; the class is byte-identical at `514c86d5` and HEAD
+      (`git diff --stat 514c86d5 HEAD` over its file is empty). The run owed is unchanged from the
+      previous record: two A/B passes and one `-aa` A/A over the class, each `-lock
+      F:/build/bdn-ab.lock`.
   - Territory: this item and "Measurement pending (phase 2)"; scratch under
     `F:/build/loop/scratch/w<i>/`, and the owner's `F:/build/loop/scratch/phase2-base` before
     checkout, which a sub-pass reads and `-build` compiles but never creates, removes or moves. A
@@ -8617,6 +8640,22 @@ recommendation. The loop works on other items meanwhile.
   neither tell the cases apart nor clear the directory. The sub-pass stays unmeasured (P2.7-M's
   "Record — M1b-1 ... not measured") and the next measurement pass reads the lock again; if the
   driver's option (a) check ran before this pass, it found a process it took for a live measurement.
+  **Recurred 2026-12-05 (the lock outlived an inter-pass window):** this round's pass that claimed
+  `measure-phase-2` for M1b-1 found the lock held at about 00:37:50 and 00:38:10 (both runs exited 3
+  before `buildSides`), with no measurement claim live — the claims dir held only `audit-phase-2`,
+  `records-p0.1-w4b-audit`, `records-p1.5-w2-audit`, `records-p2.11` and its own `measure-phase-2` —
+  and nothing under `F:/build/loop/scratch` written after 23:00 except w4's `audit-ledger.diff`. So
+  option (a)'s per-pass `stale_locks` did not clear the directory across a pass boundary even though
+  no measurement was writing, which points to a surviving BenchmarkDotNet child process the policy
+  still reads as live (the README warns a benchmark child outlives a killed parent). What: the
+  phase-2 measurement cannot resume while the directory exists, and a worker's permission layer can
+  neither list processes nor `rmdir` it. Options: (a) the owner or driver kills any surviving
+  `bdn-ab.exe`/BenchmarkDotNet child and removes `F:/build/bdn-ab.lock` once (recommended: this is
+  the only recovery a worker cannot perform); (b) extend `stale_locks` to remove the lock when no
+  `bdn-ab.exe` has run for longer than the longest class-run even if a child is still alive, at the
+  risk of colliding with a live benchmark; (c) leave it and let each measurement pass report.
+  Recommendation: (a) now, then (b) as the durable fix. The sub-pass's record states the evidence
+  (P2.7-M, "Record — M1b-1 ... not measured", 2026-12-05).
 - **The relationship vocabulary item P1.1 widened: ratify the §21.4 amendment, or revert it?**
   What: P1.1 added `EquivalentTo` and `DualOf` to §21.4, amending it to twelve kinds with a
   definition of each, and its model also carries question and Domain-model ends beyond the item's
