@@ -6,12 +6,14 @@ namespace DSAExperimentation.Domain.Mathematics.Constraints;
 // servings of each dish", "no letter more than k times") is spoken once and its checking strategy is
 // chosen per run length, as all-different's is.
 //
-// Equality is the element's own comparison returning zero, so a caller needs no comparer and no
-// hashing; a strategy may sort or not and states the cost it pays.
+// The rule is about equality alone, so the contract asks nothing of the element: "equal" is the
+// element's own equality (EqualityComparer<TElement>.Default). Ordering and hashing are what particular
+// checking strategies need - the sorted strategy an ordering consistent with that equality, the hashed
+// one a hash consistent with it - so each strategy states its own requirement, and a value with
+// equality but no order (a grid coordinate, a record) can still be checked.
 /// <summary>The constraint that no value of a run occurs more often than a limit.</summary>
 /// <typeparam name="TElement">The element type, ordered by its own comparison.</typeparam>
 public interface IMaximumMultiplicity<TElement>
-    where TElement : IComparable<TElement>
 {
     /// <summary>Tells whether every value of a run occurs at most a given number of times.</summary>
     /// <param name="values">The run to check; an empty run always holds.</param>

@@ -38,7 +38,7 @@ public sealed partial class MaximumMultiplicityTests
     }
 
     [Fact]
-    public void BothStrategies_AgreeOnRandomRuns()
+    public void EveryStrategy_AgreesOnRandomRuns()
     {
         var random = new Random(11);
 
@@ -53,9 +53,9 @@ public sealed partial class MaximumMultiplicityTests
 
             var limit = random.Next(0, 4);
 
-            Assert.Equal(
-                Holds<PairwiseMaximumMultiplicity<int>>(values, limit),
-                Holds<SortedMaximumMultiplicity<int>>(values, limit));
+            var expected = Holds<PairwiseMaximumMultiplicity<int>>(values, limit);
+            Assert.Equal(expected, Holds<SortedMaximumMultiplicity<int>>(values, limit));
+            Assert.Equal(expected, Holds<HashedMaximumMultiplicity<int>>(values, limit));
         }
     }
 
@@ -64,6 +64,7 @@ public sealed partial class MaximumMultiplicityTests
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => Holds<PairwiseMaximumMultiplicity<int>>([1], -1));
         Assert.Throws<ArgumentOutOfRangeException>(() => Holds<SortedMaximumMultiplicity<int>>([1], -1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Holds<HashedMaximumMultiplicity<int>>([1], -1));
     }
 
     private static bool Holds<TStrategy>(int[] values, int limit)

@@ -2,8 +2,9 @@ using DSAExperimentation.Domain.Mathematics.Constraints;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Constraints;
 
-// The review's constraint capability: all-different stated once, checked by two strategies. The
-// laws are the rule's, and the strategies are held to each other on every input shape.
+// The review's constraint capability: all-different stated once, checked by three strategies. The
+// laws are the rule's, and the strategies are held to each other on every input shape. The rule needs
+// only equality, so a value with no ordering is checked by the strategies that do not sort.
 public sealed partial class AllDifferentTests
 {
     [Fact]
@@ -17,7 +18,7 @@ public sealed partial class AllDifferentTests
     }
 
     [Fact]
-    public void BothStrategies_AgreeOnRandomRuns()
+    public void EveryStrategy_AgreesOnRandomRuns()
     {
         var random = new Random(20261204);
 
@@ -30,13 +31,29 @@ public sealed partial class AllDifferentTests
                 values[index] = random.Next(0, 5);
             }
 
-            Assert.Equal(
-                Holds<PairwiseAllDifferent<int>>(values),
-                Holds<SortedAllDifferent<int>>(values));
+            var expected = Holds<PairwiseAllDifferent<int>>(values);
+            Assert.Equal(expected, Holds<SortedAllDifferent<int>>(values));
+            Assert.Equal(expected, Holds<HashedAllDifferent<int>>(values));
         }
+    }
+
+    [Fact]
+    public void Holds_ValuesWithEqualityButNoOrder_AnswerTheConstraint()
+    {
+        Cell[] distinct = [new(0, 1), new(1, 0), new(1, 1)];
+        Cell[] repeated = [new(0, 1), new(1, 0), new(0, 1)];
+
+        Assert.True(PairwiseAllDifferent<Cell>.Holds(distinct));
+        Assert.True(HashedAllDifferent<Cell>.Holds(distinct));
+        Assert.False(PairwiseAllDifferent<Cell>.Holds(repeated));
+        Assert.False(HashedAllDifferent<Cell>.Holds(repeated));
     }
 
     private static bool Holds<TStrategy>(int[] values)
         where TStrategy : struct, IAllDifferent<int>
         => TStrategy.Holds(values);
+
+    // A coordinate: equal when both components are, with no meaningful order - the case the
+    // equality-only contract exists for.
+    private readonly record struct Cell(int Row, int Column);
 }

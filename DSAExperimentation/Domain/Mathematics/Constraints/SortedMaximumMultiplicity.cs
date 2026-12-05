@@ -2,7 +2,8 @@ namespace DSAExperimentation.Domain.Mathematics.Constraints;
 
 // The sort-adjacent checking strategy: copy the run, sort it, and measure each equal run - O(n log n)
 // comparisons and one array, what a long run should pay. It is the second strategy the contract is
-// earned by, and the tests hold it to the pairwise one on every input shape.
+// earned by, and the tests hold it to the pairwise one on every input shape. It requires an ordering
+// that agrees with the element's equality, as SortedAllDifferent does.
 /// <summary>Checks the cardinality limit by sorting a copy and measuring each run of equal values.</summary>
 /// <typeparam name="TElement">The element type, ordered by its own comparison.</typeparam>
 public readonly struct SortedMaximumMultiplicity<TElement> : IMaximumMultiplicity<TElement>

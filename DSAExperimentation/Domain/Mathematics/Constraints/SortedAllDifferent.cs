@@ -2,7 +2,9 @@ namespace DSAExperimentation.Domain.Mathematics.Constraints;
 
 // The sort-adjacent checking strategy: copy the run, sort it, and compare neighbours - O(n log n)
 // comparisons and one array, which is what a long run should pay. It is the second strategy the
-// contract is earned by, and the tests hold it to the pairwise one on every input shape.
+// contract is earned by, and the tests hold it to the pairwise one on every input shape. Sorting
+// puts equal values side by side only when the element's ordering agrees with its equality (CompareTo
+// is zero exactly when Equals holds); that consistency is this strategy's requirement, not the rule's.
 /// <summary>Checks all-different by sorting a copy and comparing each value with its neighbour.</summary>
 /// <typeparam name="TElement">The element type, ordered by its own comparison.</typeparam>
 public readonly struct SortedAllDifferent<TElement> : IAllDifferent<TElement>

@@ -2,11 +2,11 @@ namespace DSAExperimentation.Domain.Mathematics.Constraints;
 
 // The direct checking strategy: for every value, count how many others equal it - O(n^2) comparisons
 // and no allocation, what a short run should pay. A limit of one is exactly all-different's pairwise
-// strategy, which is the constraint's base case.
+// strategy, which is the constraint's base case. It needs only equality.
 /// <summary>Checks the cardinality limit by comparing every pair and counting occurrences.</summary>
 /// <typeparam name="TElement">The element type, ordered by its own comparison.</typeparam>
 public readonly struct PairwiseMaximumMultiplicity<TElement> : IMaximumMultiplicity<TElement>
-    where TElement : IComparable<TElement>
+    where TElement : IEquatable<TElement>
 {
     /// <summary>Tells whether every value occurs at most the limit.</summary>
     /// <param name="values">The run to check; an empty run always holds.</param>
@@ -23,7 +23,7 @@ public readonly struct PairwiseMaximumMultiplicity<TElement> : IMaximumMultiplic
 
             for (var second = first + 1; second < values.Length; second++)
             {
-                if (values[first].CompareTo(values[second]) == 0)
+                if (values[first].Equals(values[second]))
                 {
                     occurrences++;
 

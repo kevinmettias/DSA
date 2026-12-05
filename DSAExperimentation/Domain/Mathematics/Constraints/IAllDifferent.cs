@@ -6,12 +6,14 @@ namespace DSAExperimentation.Domain.Mathematics.Constraints;
 // permutation's windows are all this constraint, so the rule is stated once and its checking strategy
 // is chosen per workload.
 //
-// Equality is the element's own comparison returning zero, so a caller needs no comparer and no
-// hashing; a strategy may sort or hash internally and states the cost it pays.
+// The rule is about equality alone, so the contract asks nothing of the element: "equal" is the
+// element's own equality (EqualityComparer<TElement>.Default). Ordering and hashing are what particular
+// checking strategies need - the sorted strategy an ordering consistent with that equality, the hashed
+// one a hash consistent with it - so each strategy states its own requirement, and a value with
+// equality but no order (a grid coordinate, a record) can still be checked.
 /// <summary>The constraint that no two values of a run are equal.</summary>
 /// <typeparam name="TElement">The element type, ordered by its own comparison.</typeparam>
 public interface IAllDifferent<TElement>
-    where TElement : IComparable<TElement>
 {
     /// <summary>Tells whether every value of a run is different from every other.</summary>
     /// <param name="values">The run to check; a run shorter than two always holds.</param>
