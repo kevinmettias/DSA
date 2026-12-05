@@ -1180,7 +1180,8 @@ Rules for every item:
   a measurement, which the owner's ruling of 2026-12-03 places in the phase's measurement pass. Its
   scope is carried unchanged by the three parts below, in this order, a commit each.
 
-- **P0.6-W1 The report's A/A judgment and environment block — DONE (2026-12-03).**
+- **P0.6-W1 The report's A/A judgment and environment block — DONE (2026-12-03, landed as
+  `d4a75e92e`).**
   - Change: `bdn-ab report` (`~/.claude/tools/bdn-ab`, Go) takes an A/A run (`-aa <dir>`) and marks
     a row **inconclusive** when its change lies within the A/A's change for the same class,
     parameters and arm. An arm the A/A did not measure is judged against that class's widest A/A
@@ -1194,7 +1195,9 @@ Rules for every item:
       environment block;
     - a probe A/A directory whose recorded change is shrunk below a row's change flips that row from
       inconclusive to conclusive;
-    - in phase 0's measurement pass, an A/A run of three classes reports every row inconclusive;
+    - in phase 0's measurement pass, an A/A run of three classes reports every row inconclusive
+      (met at `169dec3cd`: the report printed five arm-and-parameter rows, every one `inconclusive`,
+      none class-wide and none unjudged);
     - `go vet` and `go test` clean, and the rebuilt `bdn-ab.exe` is committed beside its source as
       the tool's README requires.
   - Must not:
@@ -13185,6 +13188,33 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   classes by `grep`, `suppressions.json` in the landing's diff and at HEAD, the D16-D34 block, §21.5
   and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w4)
+- 2026-12-04 — P0.6-W1's record holds when re-read against HEAD, with its landing hash and its
+  measurement-pass done-when marked. At HEAD `report.go` takes `-aa <dir>` (`:77`); a measured arm is
+  judged against its own A/A change with `|change| <= |A/A|` (`judgeAgainst`, `:205-211`); an arm the
+  A/A did not measure takes its class's widest change and says `class-wide A/A` (`judge`,
+  `:189-201`); a class the A/A never read is `unjudged`; the runtime, SDK, OS and CPU print once from
+  BenchmarkDotNet's header (`printEnvironment`, `:406-426`); and a `Scope` column passes through as
+  the last column (`scopeOf`, `:291-304`) while staying out of the parameter-set key (`:521`,
+  `parameterColumns`, `:561-571`). `report_test.go` holds the four judgments and the environment
+  block in `TestReportJudgesRowsAgainstTheAARun` and `TestReportPrintsTheEnvironmentOnce`, and the
+  item's proof in `TestReportFlipProof`; the built `bdn-ab.exe` sits beside the sources and is newer
+  than every one (2026-12-03 11:19:45 against `main.go`'s 11:19:41); and the phase-0 measurement
+  (`169dec3cd`) records the three-class A/A as five printed rows, every one `inconclusive`, none
+  class-wide and none unjudged. The proof reran with the built binary on a scratch A/B pair (+5%)
+  against an A/A at +10%: `inconclusive`; rewriting the A/A's after log to +0.5% made the same row
+  `conclusive`. `d4a75e92e` is an ancestor of HEAD and is docs-only (12 lines of this ledger), as the
+  tool is not a git repository. Two marks added, no statement corrected. This is the pass's unit
+  because every implementable item is claimed (`measure-phase-2` by w1, `measure-phase-3` by w3,
+  `p2.7-w2a`, `records-p0.5-audit` by w5, `records-p0.6-w3-audit` by w4 and
+  `records-p1.5-w2-audit` elsewhere) or waits (P2.7-W2b to W2d on the measurement's remaining
+  sub-passes, P2.8b on the owner queue, P3.3-W2 on P3.4, phase 3's audit on the phase-2 audit and
+  phase 4 on phase 3's). It claims `records-p0.6-w1-audit`. Checked: `report.go`, `report_test.go`,
+  `main.go` and `README.md` at HEAD, the binary's and the sources' timestamps, `d4a75e92e`'s
+  ancestry and diff, `169dec3cd`'s five rows, the scratch A/B and A/A runs with the built binary
+  before and after shrinking the A/A, and `git diff` showing only this ledger. The Go tests were not
+  rerun: the sandbox refuses executing Go outside the repository, as the phase-0 audit recorded.
+  Docs-only, so the ledger is the only changed file and no build, test or lint scope applies beyond
+  the lander's gate. (w2)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
