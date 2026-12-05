@@ -11,6 +11,8 @@ internal sealed record ConceptPage
 {
     public required string Title { get; init; }
 
+    public required IReadOnlyList<ConceptFamily> Families { get; init; }
+
     public required IReadOnlyList<ConceptSection> AuthoredSections { get; init; }
 
     public required IReadOnlyList<RelatedConcept> Related { get; init; }

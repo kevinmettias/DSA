@@ -11047,6 +11047,28 @@ Reconciliation:
     lists the edge; the suite passes 244 of 244; the gate reports 0 findings; `DSA.slnx` builds with
     0 warnings and 0 errors.
 
+- **P2.124 Every concept names its families — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the families overlap by design - the graph and DAG folds belong to dependency evaluation and
+    recursive decomposition, the weighted search to frontier exploration and state-space
+    optimization - but a concept page never said which families held it, so the overlap the index
+    and the paths show was invisible on the page where the concept is studied.
+  - Change:
+    - `ConceptPage` carries the concept's families and the page states, after the generated note,
+      "Families:" with each family linked to its study path. A fixture fact pins the line, and the
+      twenty-seven pages were regenerated.
+  - Territory: `DSAExperimentation.Learning/Pages/ConceptPage.cs`,
+    `ConceptPageBuilder.cs`, `ConceptPageRenderer.cs`;
+    `DSAExperimentation.Learning.Tests/ConceptPageRendererTests.cs`; the regenerated concept pages;
+    this item.
+  - Done when: the learning suite passes with the fact and the regenerated pages, freshness and link
+    integrity hold, and the gate reports no finding on the changed files.
+  - Must not: change a concept's authored sections or their order, or link a family whose path does
+    not exist.
+  - Proof: `GraphFold.md` reads "Families: [Dependency evaluation](../Study/path-dependency-evaluation.md),
+    [Recursive decomposition](../Study/path-recursive-decomposition.md)."; the suite passes 245 of
+    245; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

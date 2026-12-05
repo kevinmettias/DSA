@@ -26,6 +26,7 @@ internal static class ConceptPageBuilder
         return new ConceptPage
         {
             Title = ConceptSet.InstanceOf(conceptType).Title,
+            Families = ConceptSet.InstanceOf(conceptType).Families,
             AuthoredSections = ConceptSections.BodiesOf(document),
             Related = RelatedOf(conceptType),
             Specializations = specializations,

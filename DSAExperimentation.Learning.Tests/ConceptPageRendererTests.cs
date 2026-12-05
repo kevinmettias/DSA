@@ -26,6 +26,10 @@ public sealed partial class ConceptPageRendererTests
     }
 
     [Fact]
+    public void Render_NamesEachFamilyWithItsStudyPath() =>
+        AssertRendered("Families: [Boundary maintenance](../Study/path-boundary-maintenance.md).");
+
+    [Fact]
     public void AnAuthoredSectionTheDocumentOmits_IsWrittenAsNotWrittenYet() =>
         AssertRendered($"## Preconditions\n\n{ConceptPageRenderer.NotWritten}");
 
@@ -115,6 +119,7 @@ public sealed partial class ConceptPageRendererTests
         new()
         {
             Title = "Page fixture concept",
+            Families = [ConceptFamily.BoundaryMaintenance],
             AuthoredSections = ConceptSections.BodiesOf(File.ReadAllText(FixtureDocumentPath())),
             Related =
             [

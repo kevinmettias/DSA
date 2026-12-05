@@ -26,6 +26,7 @@ internal static class ConceptPageRenderer
         text.Append("# ").Append(page.Title).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
         text.Append(GeneratedNotePrefix).Append(refreshCommand).Append(GeneratedNoteSuffix).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
+        AppendFamilies(text, page.Families);
         AppendAuthoredSections(text, page.AuthoredSections);
         AppendRelated(text, page.Related);
         AppendSpecializations(text, page.Specializations);
@@ -35,6 +36,19 @@ internal static class ConceptPageRenderer
         AppendProposed(text, page.Proposed, page.Title);
 
         return text.ToString();
+    }
+
+    // The families the concept belongs to, each linking its study path: the groups overlap, and the
+    // concept's own page is where a reader meets the overlap.
+    private static void AppendFamilies(StringBuilder text, IReadOnlyList<ConceptFamily> families)
+    {
+        if (families.Count == 0)
+        {
+            return;
+        }
+
+        text.Append("Families: ").AppendJoin(", ", families.Select(FamilyLink)).Append('.')
+            .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
     }
 
     private static void AppendAuthoredSections(StringBuilder text, IReadOnlyList<ConceptSection> sections)
@@ -258,6 +272,15 @@ internal static class ConceptPageRenderer
         text.Append(LearningConstants.LineFeed);
     }
 
+
+    private static string FamilyLink(ConceptFamily family)
+    {
+        var title = FamilySet.All().FirstOrDefault(definition => definition.Family == family)?.Title
+            ?? family.ToString();
+        var path = $"../Study/path-{FamilyNames.KebabCase(family)}.md";
+
+        return $"[{title}]({path})";
+    }
 
     private static void AppendNone(StringBuilder text) => text.Append("- none").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 }
