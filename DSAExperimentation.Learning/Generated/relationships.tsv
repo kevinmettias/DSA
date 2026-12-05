@@ -286,6 +286,7 @@ DSAExperimentation.Algorithms.TopologicalSort.TopologicalSort	requires	DSAExperi
 DSAExperimentation.Algorithms.Traversal.BreadthFirst.BreadthFirstTraversal	requires	DSAExperimentation.Algorithms.Traversal.BreadthFirst.IBreadthFirstHooks`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Traversal.BreadthFirst.BreadthFirstTraversal	requires	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildOrder`3	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Traversal.BreadthFirst.BreadthFirstTraversal	requires	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildren`1	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.Traversal.BreadthFirst.BreadthFirstTraversal	requires	DSAExperimentation.DataStructures.Graph.Contracts.Properties.IVertexSet`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Traversal.BreadthFirst.BreadthFirstTraversal	requires	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IGraphTopology`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Traversal.BreadthFirst.BreadthFirstTraversal	requires	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.ITreeSuccessors`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Traversal.BreadthFirst.BreadthFirstTraversal	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.ITreeTopology`2	Declared	declaration: generic constraint
@@ -299,6 +300,7 @@ DSAExperimentation.Algorithms.Traversal.BreadthFirst.LevelGroupedBreadthFirstTra
 DSAExperimentation.Algorithms.Traversal.DepthFirst.DepthFirstTraversal	requires	DSAExperimentation.Algorithms.Traversal.DepthFirst.IDepthFirstHooks`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Traversal.DepthFirst.DepthFirstTraversal	requires	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildOrder`3	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Traversal.DepthFirst.DepthFirstTraversal	requires	DSAExperimentation.DataStructures.Graph.Contracts.Ordering.IChildren`1	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.Traversal.DepthFirst.DepthFirstTraversal	requires	DSAExperimentation.DataStructures.Graph.Contracts.Properties.IVertexSet`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Traversal.DepthFirst.DepthFirstTraversal	requires	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.IGraphTopology`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Traversal.DepthFirst.DepthFirstTraversal	requires	DSAExperimentation.DataStructures.Graph.Contracts.Topologies.ITreeSuccessors`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Traversal.DepthFirst.DepthFirstTraversal	requires	DSAExperimentation.DataStructures.Graph.Dags.Trees.ITreeTopology`2	Declared	declaration: generic constraint

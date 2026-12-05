@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 using DSAExperimentation.Algorithms.Traversal.DepthFirst;
 using DSAExperimentation.Tests.Algorithms.Traversal.DepthFirst.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
@@ -115,7 +116,7 @@ public sealed partial class DepthFirstTraversalTests
 
         DepthFirstTraversal.WalkGraph<
             TestNode, TestTopology, ListChildren<TestNode>,
-            RecordingEnterHooks>(root, new RecordingEnterHooks(entered), [root]);
+            RecordingEnterHooks, HashVertexSet<TestNode>>(root, new RecordingEnterHooks(entered), new HashVertexSet<TestNode>([root]));
 
         Assert.Empty(entered);
     }
@@ -165,7 +166,7 @@ public sealed partial class DepthFirstTraversalTests
 
         DepthFirstTraversal.WalkGraph<
             TestNode, TestTopology, ListChildren<TestNode>,
-            RecordingEnterHooks>(root, new RecordingEnterHooks(entered), visited);
+            RecordingEnterHooks, HashVertexSet<TestNode>>(root, new RecordingEnterHooks(entered), new HashVertexSet<TestNode>(visited));
 
         return entered;
     }

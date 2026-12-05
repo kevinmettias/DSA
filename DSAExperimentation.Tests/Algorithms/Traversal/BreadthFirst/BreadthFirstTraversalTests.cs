@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 using DSAExperimentation.Algorithms.Traversal.BreadthFirst;
 using DSAExperimentation.Tests.Algorithms.Traversal.BreadthFirst.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
@@ -86,7 +87,7 @@ public sealed partial class BreadthFirstTraversalTests
 
         BreadthFirstTraversal.WalkGraph<
             TestNode, TestTopology, ListChildren<TestNode>,
-            RecordingVisitHooks>(root, new RecordingVisitHooks(visited), [root]);
+            RecordingVisitHooks, HashVertexSet<TestNode>>(root, new RecordingVisitHooks(visited), new HashVertexSet<TestNode>([root]));
 
         Assert.Empty(visited);
     }
@@ -121,7 +122,7 @@ public sealed partial class BreadthFirstTraversalTests
 
         BreadthFirstTraversal.WalkGraph<
             TestNode, TestTopology, ListChildren<TestNode>,
-            RecordingVisitHooks>(root, new RecordingVisitHooks(visited), seen);
+            RecordingVisitHooks, HashVertexSet<TestNode>>(root, new RecordingVisitHooks(visited), new HashVertexSet<TestNode>(seen));
 
         return visited;
     }

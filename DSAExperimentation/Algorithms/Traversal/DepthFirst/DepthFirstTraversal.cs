@@ -144,7 +144,8 @@ public static class DepthFirstTraversal
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
         where THooks : struct, IDepthFirstHooks<TNode>
-        => WalkGraph<TNode, TTopology, TChildren, TOrder, TOrderedChildren, THooks>(root, hooks, []);
+        => WalkGraph<TNode, TTopology, TChildren, TOrder, TOrderedChildren, THooks, HashVertexSet<TNode>>(
+            root, hooks, new HashVertexSet<TNode>());
 
     // In the topology's own child order.
     /// <summary>
@@ -178,24 +179,26 @@ public static class DepthFirstTraversal
     /// <param name="root">The node to start from, or <c>null</c> to walk nothing.</param>
     /// <param name="hooks">The hook value the walk starts from.</param>
     /// <param name="visited">
-    /// The nodes already walked, which this walk skips and to which it adds every node it visits.
+    /// The nodes already walked, which this walk skips and to which it adds every node it visits: any vertex set,
+    /// hashed or dense over a universe.
     /// </param>
     /// <returns>
     /// The hook value the walk finished with, or <paramref name="hooks"/> unchanged when <paramref
     /// name="root"/> is <c>null</c> or already in <paramref name="visited"/>.
     /// </returns>
-    public static THooks WalkGraph<TNode, TTopology, TChildren, TOrder, TOrderedChildren, THooks>(
-        TNode? root, THooks hooks, HashSet<TNode> visited)
+    public static THooks WalkGraph<TNode, TTopology, TChildren, TOrder, TOrderedChildren, THooks, TVisited>(
+        TNode? root, THooks hooks, TVisited visited)
         where TNode : class
         where TTopology : struct, IGraphTopology<TNode, TChildren>
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
         where THooks : struct, IDepthFirstHooks<TNode>
+        where TVisited : struct, IVertexSet<TNode>
         => Reduce.Graph<
             TNode, TTopology, TChildren, TOrder, TOrderedChildren,
-            DepthFirstReduceOrder<TNode>, HooksStep<TNode, THooks>, THooks, HashVertexSet<TNode>>(
-            root, hooks, new HashVertexSet<TNode>(visited));
+            DepthFirstReduceOrder<TNode>, HooksStep<TNode, THooks>, THooks, TVisited>(
+            root, hooks, visited);
 
     // In the topology's own child order.
     /// <summary>
@@ -205,20 +208,22 @@ public static class DepthFirstTraversal
     /// <param name="root">The node to start from, or <c>null</c> to walk nothing.</param>
     /// <param name="hooks">The hook value the walk starts from.</param>
     /// <param name="visited">
-    /// The nodes already walked, which this walk skips and to which it adds every node it visits.
+    /// The nodes already walked, which this walk skips and to which it adds every node it visits: any vertex set,
+    /// hashed or dense over a universe.
     /// </param>
     /// <returns>
     /// The hook value the walk finished with, or <paramref name="hooks"/> unchanged when <paramref
     /// name="root"/> is <c>null</c> or already in <paramref name="visited"/>.
     /// </returns>
-    public static THooks WalkGraph<TNode, TTopology, TChildren, THooks>(
-        TNode? root, THooks hooks, HashSet<TNode> visited)
+    public static THooks WalkGraph<TNode, TTopology, TChildren, THooks, TVisited>(
+        TNode? root, THooks hooks, TVisited visited)
         where TNode : class
         where TTopology : struct, IGraphTopology<TNode, TChildren>
         where TChildren : struct, IChildren<TNode>
         where THooks : struct, IDepthFirstHooks<TNode>
+        where TVisited : struct, IVertexSet<TNode>
         => WalkGraph<
-            TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren, THooks>(root, hooks, visited);
+            TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren, THooks, TVisited>(root, hooks, visited);
 
     // The value-vertex overloads: the topology arrives as a value over a notnull vertex, so
     // a value vertex and a context-bearing topology reach the same reduce as the static

@@ -1,6 +1,7 @@
 using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.Algorithms.Traversal.DepthFirst;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 using DSAExperimentation.DataStructures.Graph.Grids;
 
 namespace DSAExperimentation.LeetCode.Solutions.SurroundedRegions;
@@ -238,8 +239,8 @@ internal static class SurroundedRegionsSolution
         {
             if (_open.IsPassable(row, col))
             {
-                DepthFirstTraversal.WalkGraph<GridNode, GridTopology<NodePerStep>, GridChildren<NodePerStep>, BorderConnectedMarker>(
-                    new GridNode(row, col, _open), _marker, _visited);
+                DepthFirstTraversal.WalkGraph<GridNode, GridTopology<NodePerStep>, GridChildren<NodePerStep>, BorderConnectedMarker, HashVertexSet<GridNode>>(
+                    new GridNode(row, col, _open), _marker, new HashVertexSet<GridNode>(_visited));
             }
         }
     }
