@@ -58,6 +58,7 @@ internal static class ConceptPages
 
         pages.Add(new GeneratedPage(ReadmePath, RenderReadme(conceptTypes)));
         pages.Add(new GeneratedPage(RelationshipMap.RelativePath, RelationshipMap.Render()));
+        pages.Add(new GeneratedPage(SpecializationIndex.RelativePath, SpecializationIndex.Render()));
 
         return pages;
     }
@@ -72,9 +73,12 @@ internal static class ConceptPages
         text.Append("Every curated relationship between concepts, grouped by kind: [the concept graph](")
             .Append(RelationshipMap.LinkFromGeneratedRoot).Append(").")
             .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
-        text.Append("Every problem and the concepts it takes: [the problem index](Problems/README.md). The")
+        text.Append("Every problem and the concepts it takes: [the problem index](Problems/README.md). Every")
             .Append(LearningConstants.LineFeed);
-        text.Append("study modes, paths, practice lists, keys and progress: [the study views](Study/README.md).")
+        text.Append("specialization record and the concepts it joins: [the specialization index](")
+            .Append(SpecializationIndex.LinkFromGeneratedRoot).Append("). The study modes, paths, practice")
+            .Append(LearningConstants.LineFeed);
+        text.Append("lists, keys and progress: [the study views](Study/README.md).")
             .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
         foreach (var family in Enum.GetValues<ConceptFamily>())

@@ -9,7 +9,7 @@ up.
 ## Modes
 
 - Concept study - a concept's twelve authored sections and generated facts: [the concept index](../README.md).
-- Specialization study - each concept page's specialization records, whose prose is the To concept's document.
+- Specialization study - each record of what a concept specializes, whose prose is the specialized concept's document: [the specialization index](../Specializations/README.md).
 - Comparative study - a concept page's related concepts, the [concept graph](../Relationships/README.md) that states every edge between concepts, and a problem page's strategies with their roles: [the problem index](../Problems/README.md).
 - Guided derivation - a problem listed with its family, concept and variation: [the all-families key](blind-all-key.md).
 - Blind problem solving - the problems without their labels: [the all-families list](blind-all.md), and each family's list below.

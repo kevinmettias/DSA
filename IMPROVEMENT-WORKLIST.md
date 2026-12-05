@@ -11069,6 +11069,29 @@ Reconciliation:
     [Recursive decomposition](../Study/path-recursive-decomposition.md)."; the suite passes 245 of
     245; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.125 The specialization-study mode has its index — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: ARCHITECTURE 21.7's specialization-study mode names the specialization records as its
+    artifact, but the five records lived only inside the individual concept pages; nothing showed the
+    set, and nothing linked the mode to an artifact the way every other mode's line does.
+  - Change:
+    - The `pages` command writes `Generated/Specializations/README.md`: every record's general concept
+      and specialized concept, both linked, with the evidence the record rests on. The concept index
+      links it and the study README's specialization-study mode names it. Tests pin one entry per
+      record, both end links and the evidence.
+  - Territory: `DSAExperimentation.Learning/Pages/SpecializationIndex.cs`, `ConceptPages.cs`,
+    `StudyPages.cs`; `DSAExperimentation.Learning.Tests/SpecializationIndexTests.cs`,
+    `ConceptPagesTests.cs`; the regenerated `Generated/README.md` and `Study/README.md` and the new
+    `Generated/Specializations/README.md`; this item.
+  - Done when: the learning suite passes with the new tests, freshness holds, the reachability walk
+    reaches the new page from the index, link integrity resolves its links, and the gate reports no
+    finding on the changed files.
+  - Must not: copy a record's eight-aspect prose onto the index - it stays on the specialized
+    concept's page - or list a record twice.
+  - Proof: the index lists all five records with their evidence, e.g. "DAG fold specializes to Tree
+    fold — evidence: SkewedFoldTierBenchmarks"; the suite passes 247 of 247; the gate reports 0
+    findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

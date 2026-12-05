@@ -162,7 +162,7 @@ internal static class StudyPages
 
         text.Append("## Modes").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
         AppendMode(text, "Concept study", "a concept's twelve authored sections and generated facts: [the concept index](../README.md).");
-        AppendMode(text, "Specialization study", "each concept page's specialization records, whose prose is the To concept's document.");
+        AppendMode(text, "Specialization study", "each record of what a concept specializes, whose prose is the specialized concept's document: [the specialization index](../Specializations/README.md).");
         AppendMode(text, "Comparative study", "a concept page's related concepts, the [concept graph](../Relationships/README.md) that states every edge between concepts, and a problem page's strategies with their roles: [the problem index](../Problems/README.md).");
         AppendMode(text, "Guided derivation", "a problem listed with its family, concept and variation: [the all-families key](blind-all-key.md).");
         AppendMode(text, "Blind problem solving", "the problems without their labels: [the all-families list](blind-all.md), and each family's list below.");
