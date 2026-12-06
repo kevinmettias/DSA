@@ -11897,6 +11897,34 @@ Reconciliation:
   - Proof: the five facts pass; the main test project passes 5,613 of 5,613 and the learning suite 259
     of 259; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.161 Algorithm X agrees with the exhaustive rule on random problems — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes; one contract boundary
+  observed).**
+  - Why: the exact-cover searches are tested on the real reductions - Sudoku, n-queens, tilings -
+    whose structure narrows what the search sees; random small problems with the reducer's own shape
+    (rows meeting primary and secondary columns) exercise empty covers, duplicate rows and required
+    rows that those fixed problems do not.
+  - Change:
+    - A differential test builds 100 seeded problems - two to six primary columns, up to two
+      secondary, up to eight rows each meeting a random set with at least one primary - and checks
+      the search's count against the exhaustive count of row subsets the exact cover rule accepts,
+      the first cover against the rule, and the count with a required row against the exhaustive
+      count containing it.
+    - Boundary observed, not silently encoded: a row meeting only secondary columns is accepted by
+      `ExactCover.IsCover` (the at-most-once definition) but is not enumerated by Algorithm X, whose
+      search stops once the primary columns are covered. Generated rows therefore meet at least one
+      primary column, as every real reduction's rows do; whether the contract should admit
+      secondary-only rows is left to the owner.
+  - Territory: `DSAExperimentation.Tests/Algorithms/ExactCover/ExactCoverDifferentialTests.cs`;
+    this item.
+  - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
+    gate reports no finding on the new file.
+  - Must not: generate the ambiguous secondary-only row class, or change either implementation to
+    make the two agree.
+  - Proof: the differential fact passes over its 100 problems; the main test project passes 5,614 of
+    5,614 and the learning suite 259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0
+    warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
