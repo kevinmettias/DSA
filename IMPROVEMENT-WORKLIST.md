@@ -11713,6 +11713,25 @@ Reconciliation:
     257 of 257 and the main suite is unchanged at 5,597; the gate reports 0 findings; `DSA.slnx`
     builds with 0 warnings and 0 errors.
 
+- **P2.155 Curated facts reach both views their readers use — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes; guards and one mutation proof).**
+  - Why: a specialization record is gathered from either end and stated on both concept pages, and a
+    proposed application is stated on its concept's page and in the problem index; P2.154 guarded
+    only the plain related edges, so the two richer generated facts could still lose one view
+    silently.
+  - Change:
+    - `ConceptPagesTests` now asserts every specialization record's heading is on both of its
+      concepts' pages, and every proposed application's question address and "would apply" line are
+      on its concept's page. Deleting the incoming side of the record filter made the first fail (1
+      of 1) and the file was restored byte-identically.
+  - Territory: `DSAExperimentation.Learning.Tests/ConceptPagesTests.cs`; this item.
+  - Done when: the learning suite passes both before and after the mutation proof, and the gate
+    reports no finding on the changed file.
+  - Must not: narrow the record filter to satisfy the test, or leave the mutation in place.
+  - Proof: both facts pass on the restored tree; the record mutation failed its fact; the learning
+    suite passes 259 of 259 and the main suite is unchanged at 5,597; the gate reports 0 findings;
+    `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

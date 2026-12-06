@@ -1,3 +1,4 @@
+using DSAExperimentation.LeetCode.Catalog;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
@@ -91,6 +92,45 @@ public sealed partial class ConceptPagesTests
                 .ToList();
 
             Assert.Equal(expected, actual);
+        }
+    }
+
+    private static string PageOf(Type conceptType) =>
+        Pages.Value.Single(page => page.RelativePath == ConceptPages.RelativePathOf(conceptType)).Content;
+
+    // A specialization record is stated on both of its concepts' pages, so a reader who meets either
+    // end sees the record and can follow it to the other.
+    [Fact]
+    public void EverySpecializationRecord_IsStatedOnBothOfItsPages()
+    {
+        var records = ConceptSet.TypesIn(typeof(Concept).Assembly)
+            .SelectMany(ConceptSet.SpecializationRecordsOf);
+
+        foreach (var record in records)
+        {
+            var heading = ConceptDocuments.SpecializationHeading(
+                ConceptSet.InstanceOf(record.From.Type),
+                ConceptSet.InstanceOf(record.To.Type));
+
+            Assert.Contains(heading, PageOf(record.From.Type), StringComparison.Ordinal);
+            Assert.Contains(heading, PageOf(record.To.Type), StringComparison.Ordinal);
+        }
+    }
+
+    // A proposed application is stated on its concept's page with the question's address and the
+    // concept it would apply, in the shape the problem index also lists.
+    [Fact]
+    public void EveryProposedApplication_IsStatedOnItsConceptPage()
+    {
+        var proposed = CuratedRelationships.All.Where(relationship => relationship.Evidence == EvidenceClass.Proposed);
+
+        foreach (var relationship in proposed)
+        {
+            var question = LeetCodeCatalog.Question(ConceptApplications.SlugOf(relationship.From.Type));
+            var page = PageOf(relationship.To.Type);
+
+            Assert.Contains(question.Url.AbsoluteUri, page, StringComparison.Ordinal);
+            Assert.Contains($"would apply {ConceptSet.InstanceOf(relationship.To.Type).Title}", page, StringComparison.Ordinal);
         }
     }
 
