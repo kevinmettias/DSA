@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 // LC 2642's own directed, non-negative-weight vertex. Edges is mutable because AddEdge is part

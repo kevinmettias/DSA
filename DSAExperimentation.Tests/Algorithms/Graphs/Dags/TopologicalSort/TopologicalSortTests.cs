@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using TopologicalSortOperations = DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort.TopologicalSort;
 

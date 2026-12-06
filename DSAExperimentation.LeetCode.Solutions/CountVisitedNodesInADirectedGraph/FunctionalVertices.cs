@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs;
 using FunctionalGraphNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountVisitedNodesInADirectedGraph;

@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Algorithms.Graphs.Bipartiteness;
 using BipartiteNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 using BipartiteTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;

@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Algorithms.Graphs.MinimumSpanningTrees;
 
 // LC 1584's own vertex in the complete graph over the given points: one node per input index,

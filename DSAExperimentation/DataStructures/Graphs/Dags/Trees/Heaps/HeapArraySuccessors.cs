@@ -1,6 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 
 // The heap array's complete binary tree as an instance topology: children 2i+1 then 2i+2 below

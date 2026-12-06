@@ -1,6 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 
 // The segment tree's arena recursion as an instance topology: node 0 covers the leaves, a node whose

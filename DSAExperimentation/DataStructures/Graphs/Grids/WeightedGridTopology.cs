@@ -1,6 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Grids;
 
 /// <summary>

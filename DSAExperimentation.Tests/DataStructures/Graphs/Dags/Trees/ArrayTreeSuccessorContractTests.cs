@@ -1,8 +1,6 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
-using DSAExperimentation.Tests.DataStructures.Graphs.Contracts.Topologies;
 using DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Heaps;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees;

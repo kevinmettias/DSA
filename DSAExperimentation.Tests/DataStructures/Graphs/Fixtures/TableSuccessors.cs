@@ -1,6 +1,5 @@
 using System.Collections.Immutable;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 

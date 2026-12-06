@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.Algorithms.Graphs.Walking;
 
 namespace DSAExperimentation.Algorithms.Graphs.Reducing;

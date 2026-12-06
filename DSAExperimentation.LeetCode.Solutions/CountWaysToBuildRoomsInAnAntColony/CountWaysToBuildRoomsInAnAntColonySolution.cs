@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.NumberTheory;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
 

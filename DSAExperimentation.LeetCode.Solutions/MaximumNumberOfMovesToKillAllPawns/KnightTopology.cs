@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Grids;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumNumberOfMovesToKillAllPawns;

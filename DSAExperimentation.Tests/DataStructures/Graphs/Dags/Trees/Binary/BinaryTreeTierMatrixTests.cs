@@ -1,19 +1,20 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.DataStructures.Graphs.Dags;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.DataStructures.Graphs.Properties;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 using DSAExperimentation.Algorithms.Graphs.Dags.Folding;
 using DSAExperimentation.Algorithms.Graphs.Folding;
 using DSAExperimentation.Algorithms.Graphs.Reducing;
 using DSAExperimentation.Tests.Algorithms.Graphs.Reducing.Fixtures;
-using Dedicated = DSAExperimentation.DataStructures.Graphs.Contracts.Topologies.SlotTreeSuccessors<
+using Dedicated = DSAExperimentation.DataStructures.Graphs.Dags.Trees.SlotTreeSuccessors<
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<int>,
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlots<int>,
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlotsSource<int>>;
-using DedicatedChildren = DSAExperimentation.DataStructures.Graphs.Contracts.Topologies.ChildSlotsChildren<
+using DedicatedChildren = DSAExperimentation.DataStructures.Graphs.Dags.Trees.ChildSlotsChildren<
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<int>,
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlots<int>>;
-using FormChildren = DSAExperimentation.DataStructures.Graphs.Contracts.Topologies.ChildSlotsChildren<
+using FormChildren = DSAExperimentation.DataStructures.Graphs.Dags.Trees.ChildSlotsChildren<
     int, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeFormSlots<int>>;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Binary;

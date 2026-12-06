@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 
 // The form's dense universe: node i is vertex i, so an index is the vertex's own identity (§21.9),

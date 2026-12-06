@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 
 // The tree family's slots witness: BinaryTreeNode's two positions read and written by slot, so a

@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 // One index of LC 1345's implicit reachability graph: wired with an edge to i+1, to i-1, and

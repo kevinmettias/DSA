@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Grids;
 
 // GridTopology's instance-path counterpart, and the first witness whose vertex is a value: the

@@ -1,5 +1,4 @@
 using System.Numerics;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 
 namespace DSAExperimentation.DataStructures.Graphs.Grids;
 

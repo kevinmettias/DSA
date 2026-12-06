@@ -1,6 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Adjacency;
 
 // IGraphTopology and deliberately nothing stronger: an adjacency list can hold cycles and shared

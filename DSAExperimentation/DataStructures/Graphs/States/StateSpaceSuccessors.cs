@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.States;
 
 // The state graph's value-vertex counterpart: the space's own WriteSuccessors answers what one state

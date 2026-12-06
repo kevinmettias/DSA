@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
+using DSAExperimentation.DataStructures.Graphs.Properties;
 using DSAExperimentation.DataStructures.Sequences.Linked;
 using DSAExperimentation.Algorithms.Graphs.Reducing;
 

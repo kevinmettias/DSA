@@ -1,6 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Hamming;
 
 // A Hamming graph is a general graph, not a DAG: "differs in exactly one

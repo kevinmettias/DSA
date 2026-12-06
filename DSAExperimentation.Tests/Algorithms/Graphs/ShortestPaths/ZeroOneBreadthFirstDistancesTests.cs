@@ -1,19 +1,18 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.DataStructures.Graphs.Properties;
 using DSAExperimentation.DataStructures.Sequences.Deques;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures;
 
-using Edges = DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<
+using Edges = DSAExperimentation.DataStructures.Graphs.ListEdges<
     DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures.WeightedNode, int>;
-using IntEdges = DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<int, int>;
+using IntEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, int>;
 using Entry = (DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures.WeightedNode Vertex, int Distance);
-using Weighted = DSAExperimentation.DataStructures.Graphs.Contracts.Topologies.StaticWeightedSuccessors<
+using Weighted = DSAExperimentation.DataStructures.Graphs.StaticWeightedSuccessors<
     DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures.WeightedTopology,
     DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures.WeightedNode,
-    DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<
+    DSAExperimentation.DataStructures.Graphs.ListEdges<
         DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures.WeightedNode, int>,
     int>;
 

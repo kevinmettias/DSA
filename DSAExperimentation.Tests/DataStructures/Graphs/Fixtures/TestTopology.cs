@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;

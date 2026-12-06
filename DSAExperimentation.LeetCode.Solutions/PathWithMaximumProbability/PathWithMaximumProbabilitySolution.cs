@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using ProbabilityNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<double>;
 using ProbabilityTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<double>;

@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.MinCostToConnectAllPoints;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Algorithms.Graphs.MinimumSpanningTrees;
 using PointNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<int>;
 using PointTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<int>;

@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using AssignableEdgeNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<int>;
 using AssignableEdgeTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<int>;

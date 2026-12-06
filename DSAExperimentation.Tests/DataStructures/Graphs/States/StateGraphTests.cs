@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.States;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 

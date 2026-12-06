@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.Domain.Science.Dna;
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Hamming;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Hamming;

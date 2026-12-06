@@ -1,9 +1,8 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
-using IntEdges = DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<int, int>;
+using IntEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, int>;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths;
 

@@ -1,5 +1,4 @@
 using System.Diagnostics.CodeAnalysis;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
 
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 

@@ -1,6 +1,4 @@
 using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.DataStructures.Graphs.ShortestPaths;
 using DSAExperimentation.DataStructures.Sequences.Arrays;
@@ -9,14 +7,14 @@ using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures;
 
 using Candidate = (DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures.WeightedNode Node, int Priority);
-using Edges = DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<
+using Edges = DSAExperimentation.DataStructures.Graphs.ListEdges<
     DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures.WeightedNode, int>;
 using Order = DSAExperimentation.DataStructures.Graphs.ShortestPaths.ByPriorityOrder<
     DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures.WeightedNode, int>;
-using Weighted = DSAExperimentation.DataStructures.Graphs.Contracts.Topologies.StaticWeightedSuccessors<
+using Weighted = DSAExperimentation.DataStructures.Graphs.StaticWeightedSuccessors<
     DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures.WeightedTopology,
     DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures.WeightedNode,
-    DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<
+    DSAExperimentation.DataStructures.Graphs.ListEdges<
         DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures.WeightedNode, int>,
     int>;
 

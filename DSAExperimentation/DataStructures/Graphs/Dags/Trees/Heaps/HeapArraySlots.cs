@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 
 // One heap-array slot as a node's child slots, in D35's settled shape: presence is HasChildIn beside

@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-
 namespace DSAExperimentation.DataStructures.Graphs.States;
 
 // The children view StateSpaceSuccessors returns: the kept states one move away, written into the one

@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.LeetCode.Solutions.ShortestDistanceToTargetStringInACircularArray;

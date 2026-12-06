@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
 
 // Edges point ancestor -> descendant, which is the direction both strategies walk: Kahn's

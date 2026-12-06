@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
 
 // Edges point "must come first" -> "must come after", the same in-degree-is-

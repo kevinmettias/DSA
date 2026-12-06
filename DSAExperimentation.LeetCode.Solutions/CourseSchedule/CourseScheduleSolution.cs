@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
 
 // Edges point prerequisite -> dependent course, matching Kahn's algorithm's own in-degree

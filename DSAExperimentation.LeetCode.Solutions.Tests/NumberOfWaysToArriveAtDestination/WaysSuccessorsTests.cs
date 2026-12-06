@@ -1,6 +1,6 @@
 using DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-using DSAExperimentation.Tests.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.Tests.DataStructures.Graphs;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.NumberOfWaysToArriveAtDestination;
 

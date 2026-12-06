@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 
 // The form derived as an n-ary tree (§21.6 phase 3): the same relation as BinaryTreeFormSuccessors,

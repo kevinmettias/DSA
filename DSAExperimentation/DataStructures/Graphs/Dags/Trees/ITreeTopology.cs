@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 
 // A refinement of IDagTopology, not a restatement: implementing this additionally

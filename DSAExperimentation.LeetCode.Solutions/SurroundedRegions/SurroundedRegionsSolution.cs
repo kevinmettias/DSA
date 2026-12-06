@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
+using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.DataStructures.Graphs.Properties;
 using DSAExperimentation.DataStructures.Graphs.Grids;
 using DSAExperimentation.Algorithms.Graphs.Reducing;
 using DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst;

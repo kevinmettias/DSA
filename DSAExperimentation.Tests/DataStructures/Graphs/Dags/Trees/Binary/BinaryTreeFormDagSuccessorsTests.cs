@@ -1,6 +1,5 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.Tests.DataStructures.Graphs.Contracts.Topologies;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Binary;

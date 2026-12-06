@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Grids;
 
 // Proof that "adjacency computed from runtime, per-instance context" needs no new

@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 
 // The form derived as a general graph (§21.6 phase 3): a node's successors are its slots through the

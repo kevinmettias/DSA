@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
-using DenseInDegree = DSAExperimentation.DataStructures.Graphs.Contracts.Properties.DenseVertexMap<
+using DenseInDegree = DSAExperimentation.DataStructures.Graphs.Properties.DenseVertexMap<
     DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.TestNode, int,
     DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.ArrayVertices<DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.TestNode>>;
 using TopologicalSortOperations = DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort.TopologicalSort;

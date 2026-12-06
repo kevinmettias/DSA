@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumReverseOperations;
 

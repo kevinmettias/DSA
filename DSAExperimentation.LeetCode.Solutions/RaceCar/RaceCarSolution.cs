@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.States;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using CarState = (int Position, int Speed);

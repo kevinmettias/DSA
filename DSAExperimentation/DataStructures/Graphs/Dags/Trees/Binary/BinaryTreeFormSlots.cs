@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 
 // One node of a BinaryTreeForm by its two slots, in D35's settled shape: slot 0 the left child and

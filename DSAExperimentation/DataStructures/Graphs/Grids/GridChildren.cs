@@ -1,6 +1,5 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Lattices;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 
 namespace DSAExperimentation.DataStructures.Graphs.Grids;
 

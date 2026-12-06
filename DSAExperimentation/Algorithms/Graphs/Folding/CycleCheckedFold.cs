@@ -1,5 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
+using DSAExperimentation.DataStructures.Graphs.Properties;
 
 
 namespace DSAExperimentation.Algorithms.Graphs.Folding;

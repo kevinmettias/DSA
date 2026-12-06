@@ -1,6 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.GameTheory;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs;
 
 namespace DSAExperimentation.Algorithms.Search.GameSearch;
 

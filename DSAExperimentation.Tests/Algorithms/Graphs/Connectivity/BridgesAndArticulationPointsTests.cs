@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Grids;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using BridgesAndArticulationPointsOperations = DSAExperimentation.Algorithms.Graphs.Connectivity.BridgesAndArticulationPoints;

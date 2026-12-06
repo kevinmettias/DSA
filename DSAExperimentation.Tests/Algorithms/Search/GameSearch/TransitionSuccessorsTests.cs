@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.GameTheory;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
+using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.DataStructures.Graphs.Properties;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using DSAExperimentation.Algorithms.Graphs.Connectivity;
 using DSAExperimentation.Algorithms.Graphs.Reducing;

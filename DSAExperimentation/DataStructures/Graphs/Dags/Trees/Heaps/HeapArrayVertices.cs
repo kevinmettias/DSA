@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 
 // The heap array's dense universe: every slot below Count is a vertex, and a slot's index is its own

@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Algorithms.Graphs.Bipartiteness;
 using PersonNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 using PersonTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;

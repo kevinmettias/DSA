@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Hamming;
 
 // The value representation as a dense vertex universe: a string's rank is its own index, so a walk's

@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 
 // BinaryTreeSlots' source: a node's slot view is the node seen through BinaryTreeSlots, so the source

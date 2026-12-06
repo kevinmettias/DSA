@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 
 // ITreeTopology, not merely IDagTopology: a parent array gives every node exactly

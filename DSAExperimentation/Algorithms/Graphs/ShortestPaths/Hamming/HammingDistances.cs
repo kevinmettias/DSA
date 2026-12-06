@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Hamming;
 
 namespace DSAExperimentation.Algorithms.Graphs.ShortestPaths.Hamming;

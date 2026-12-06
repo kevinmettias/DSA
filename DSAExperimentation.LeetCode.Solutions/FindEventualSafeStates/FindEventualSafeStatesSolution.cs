@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
 
 // Neighbors holds predecessors, not the original graph's own out-edges: TopologicalSort.TrySort's in-degree

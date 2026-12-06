@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Devices.Locks;
 using DSAExperimentation.Domain.Mathematics.Numerals;
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.States;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 

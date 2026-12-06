@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Algorithms.Graphs.Connectivity;
 using ServerNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 using ServerTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;

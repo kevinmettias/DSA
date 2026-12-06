@@ -1,14 +1,14 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using DSAExperimentation.Algorithms.Graphs.Paths;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
-using BoolEdges = DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<int, bool>;
-using PairEdges = DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<int, (int First, int Second)>;
-using ProbabilityEdges = DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<int, double>;
-using IntEdges = DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<int, int>;
+using BoolEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, bool>;
+using PairEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, (int First, int Second)>;
+using ProbabilityEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, double>;
+using IntEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, int>;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.Paths;
 

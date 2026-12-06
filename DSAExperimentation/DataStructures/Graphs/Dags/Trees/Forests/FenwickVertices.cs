@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 
 // The 1-based positions of a Fenwick array as a dense universe: position p is at index p - 1, so a

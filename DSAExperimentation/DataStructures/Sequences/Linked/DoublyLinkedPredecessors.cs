@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs;
 
 namespace DSAExperimentation.DataStructures.Sequences.Linked;
 

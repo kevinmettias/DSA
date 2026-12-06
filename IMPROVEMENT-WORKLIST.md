@@ -3177,7 +3177,7 @@ fixed workload.
     the new path unchanged.
   - Change:
     - `ISuccessors<TVertex, TChildren>` in
-      `DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/ISuccessors.cs`: one instance
+      `DSAExperimentation/DataStructures/Graphs/ISuccessors.cs`: one instance
       member, `TChildren Successors(TVertex vertex)`, with `where TVertex : notnull` and
       `where TChildren : struct, IChildren<TVertex>`. A topology becomes a value: a struct holding
       the context its adjacency needs (a board's cells, the array a vertex indexes, nothing for a
@@ -4041,7 +4041,7 @@ fixed workload.
     - The tree tier's per-witness row (P2.5's §13.7 paragraph) gains these five witnesses and their
       mechanism; §13.7's array-tree answer, §13.9's first-test paragraph, §13.10's and §13.13's
       witness notes, §13.3's rows and §21.9 if a detail changes are updated with it.
-  - Territory: `DataStructures/Graphs/Contracts/Ordering/OffsetChildren.cs`;
+  - Territory: `DataStructures/Graphs/Dags/Trees/OffsetChildren.cs`;
     `DataStructures/Graphs/Dags/Trees/**`;
     `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/**` and the tree-tier contract
     tests; `DSAExperimentation.Benchmarks/StrategySwaps/` for `ArrayTreeWalkBenchmarks`;
@@ -4110,7 +4110,7 @@ fixed workload.
     - ARCHITECTURE §13.7's per-witness paragraph names the heap array's slot mechanism beside the
       five successor witnesses; §21.9 is updated if a detail changes.
   - Territory: `DataStructures/Graphs/Dags/Trees/Heaps/HeapArraySlots.cs`;
-    `DataStructures/Graphs/Contracts/Topologies/IChildSlots.cs` and `IMutableChildSlots.cs` only as
+    `DataStructures/Graphs/Dags/Trees/IChildSlots.cs` and `IMutableChildSlots.cs` only as
     D35 settles them; `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/**`;
     `ARCHITECTURE.md` §13.7, §21.9 if a detail changes; this item.
   - Done when:
@@ -12335,7 +12335,7 @@ measured.
       (§21.2). The reverse adapter, a form from LeetCode's level-order notation, is not library code:
       phase 4 builds it beside the catalog harness, and the tests' fixtures build forms directly.
   - Territory: `DataStructures/Graphs/Dags/Trees/` for the form, its universe and its adapter;
-    `DataStructures/Graphs/Contracts/Topologies/SlotTreeSuccessors.cs`;
+    `DataStructures/Graphs/Dags/Trees/SlotTreeSuccessors.cs`;
     `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/**` and
     `DSAExperimentation.Tests/DataStructures/Graphs/Contracts/Topologies/**` for the new tests and
     fixtures; `ARCHITECTURE.md` §3.2's contract list, §13.3's rows for `Graph/Dags/Trees/` and

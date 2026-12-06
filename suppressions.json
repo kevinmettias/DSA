@@ -3594,8 +3594,8 @@
     },
     {
       "check": "check-value-sharing",
-      "path": "DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/ReversedSuccessors.cs",
-      "reason": "A reverse witness is a struct by design: the instance contracts are struct type arguments of the engines, and a class witness would make shared-generic code out of each call. The reference it holds is the array of predecessor lists, made once by the constructor and only read afterwards; copies share it for the same reason every view in Contracts/Ordering shares its backing storage - the relation is one, and a witness handed about by value must see the same one. The lists are private and no public member mutates them, so no call site can change what another copy reads.",
+      "path": "DSAExperimentation/DataStructures/Graphs/ReversedSuccessors.cs",
+      "reason": "A reverse witness is a struct by design: the instance contracts are struct type arguments of the engines, and a class witness would make shared-generic code out of each call. The reference it holds is the array of predecessor lists, made once by the constructor and only read afterwards; copies share it for the same reason every children view in Graphs/ shares its backing storage - the relation is one, and a witness handed about by value must see the same one. The lists are private and no public member mutates them, so no call site can change what another copy reads.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },

@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Grids;
 
 // The board's open cells as the dense universe GridSuccessors walks: row-major, one index per open

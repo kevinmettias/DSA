@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 
 // The segment tree's arena as a full binary tree over its ranges: a range of more than one leaf splits

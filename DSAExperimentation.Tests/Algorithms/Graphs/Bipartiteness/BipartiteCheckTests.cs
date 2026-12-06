@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using BipartiteCheckOperations = DSAExperimentation.Algorithms.Graphs.Bipartiteness.BipartiteCheck;
 

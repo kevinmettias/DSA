@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 
 // The update tree's parent step over a Fenwick array's 1-based positions: FenwickIndex's step, and a

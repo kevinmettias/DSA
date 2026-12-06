@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 
 // The segment tree arena's live node indices as a dense universe, ranked the way GridVertices ranks a

@@ -1,21 +1,20 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs;
 using Node = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>;
-using Forward = DSAExperimentation.DataStructures.Graphs.Contracts.Topologies.StaticWeightedSuccessors<
+using Forward = DSAExperimentation.DataStructures.Graphs.StaticWeightedSuccessors<
     DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<long>,
     DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>,
-    DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<
+    DSAExperimentation.DataStructures.Graphs.ListEdges<
         DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>, long>,
     long>;
-using Projection = DSAExperimentation.DataStructures.Graphs.Contracts.Topologies.WeightedSuccessorsAsSuccessors<
+using Projection = DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<
     DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>,
-    DSAExperimentation.DataStructures.Graphs.Contracts.Topologies.StaticWeightedSuccessors<
+    DSAExperimentation.DataStructures.Graphs.StaticWeightedSuccessors<
         DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<long>,
         DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>,
-        DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<
+        DSAExperimentation.DataStructures.Graphs.ListEdges<
             DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>, long>,
         long>,
-    DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<
+    DSAExperimentation.DataStructures.Graphs.ListEdges<
         DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>, long>,
     long>;
 

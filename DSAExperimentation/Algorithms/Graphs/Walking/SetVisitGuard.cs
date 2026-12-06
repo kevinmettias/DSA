@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
+using DSAExperimentation.DataStructures.Graphs.Properties;
 
 namespace DSAExperimentation.Algorithms.Graphs.Walking;
 
