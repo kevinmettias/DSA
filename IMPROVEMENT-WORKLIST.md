@@ -11755,6 +11755,26 @@ Reconciliation:
     5,598 and the learning suite 259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0
     warnings and 0 errors.
 
+- **P2.157 The token bucket agrees with a model of its rule — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the token bucket carries fractional refill progress in a remainder across admissions and
+    caps its level at the burst; its tests are examples, and the remainder's interaction with
+    frequent admissions at a slow refill is exactly what a caller's average rate depends on.
+  - Change:
+    - A differential test drives four burst/refill configurations through 200 seeded admissions each
+      at nondecreasing caller-named times, comparing every admit answer with a model of the stated
+      rule: whole tokens per elapsed units with the remainder carried, the level capped at the
+      burst, an admission spending one or refused without one.
+  - Territory: `DSAExperimentation.Tests/Mechanisms/RateLimiter/TokenBucketLimiterModelTests.cs`;
+    this item.
+  - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
+    gate reports no finding on the new file.
+  - Must not: write the model from the implementation's field updates, or read one seed as
+    exhaustive.
+  - Proof: the differential fact passes over its four configurations and 800 admissions; the main
+    test project passes 5,599 of 5,599 and the learning suite 259 of 259; the gate reports 0
+    findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
