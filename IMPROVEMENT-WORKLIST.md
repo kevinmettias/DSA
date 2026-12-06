@@ -11925,6 +11925,26 @@ Reconciliation:
     5,614 and the learning suite 259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0
     warnings and 0 errors.
 
+- **P2.162 The search's covers are a subset of the rule's — the boundary becomes a law — DONE
+  (2026-12-05; the owner's architectural-stabilization round; no timed code changes).**
+  - Why: P2.161 found that Algorithm X and the exact cover rule disagree when a problem has a row
+    meeting only secondary columns; encoding only the agreeing class would leave the divergence as
+    prose. The relation that always holds is worth a law of its own: every cover the search reports
+    is one the rule accepts, and the search never counts more than the rule allows.
+  - Change:
+    - A second fact generates 100 seeded problems including secondary-only rows and asserts that a
+      returned cover is accepted by `ExactCover.IsCover` and that the search's count is at most the
+      exhaustive count; the generator now takes a row-shape enum so the primary-meeting fact stays
+      exact while this one widens.
+  - Territory: `DSAExperimentation.Tests/Algorithms/ExactCover/ExactCoverDifferentialTests.cs`; this
+    item.
+  - Done when: the main test project passes with both facts, the learning suite is unchanged, and
+    the gate reports no finding on the changed file.
+  - Must not: assert equality on inputs with secondary-only rows, or exclude that class from this
+    relation.
+  - Proof: both facts pass; the main test project passes 5,615 of 5,615 and the learning suite 259 of
+    259; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no

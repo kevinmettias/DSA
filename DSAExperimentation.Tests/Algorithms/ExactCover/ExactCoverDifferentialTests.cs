@@ -49,6 +49,29 @@ public sealed partial class ExactCoverDifferentialTests
             return string.Join(",", columns);
         }));
 
+    // The relation the differing search and definition keep on every problem, including the
+    // secondary-only rows the search does not enumerate: a cover the search reports is one the rule
+    // accepts, and the search never counts more than the exhaustive rule does.
+    [Fact]
+    public void Search_ProducesCoversTheRuleAccepts_AndCountsNoMore()
+    {
+        var random = new Random(777111);
+
+        for (var trial = 0; trial < TrialCount; trial++)
+        {
+            var problem = RandomProblemOf(random, RowShape.Any);
+            var exhaustive = CountSubsets(problem, requiredRow: -1);
+            var searched = AlgorithmX.CountCovers(problem, []);
+
+            Assert.True(searched <= exhaustive, $"searched={searched} exhaustive={exhaustive}");
+
+            if (AlgorithmX.TryFindCover(problem, [], out var cover))
+            {
+                Assert.True(ExactCover<RandomProblem>.IsCover(problem, cover));
+            }
+        }
+    }
+
     private static void AssertRequiredRow(Random random, RandomProblem problem)
     {
         var required = random.Next(problem.RowCount);
@@ -85,7 +108,7 @@ public sealed partial class ExactCoverDifferentialTests
     private static int[] RowsOf(int mask, int rowCount) =>
         [.. Enumerable.Range(0, rowCount).Where(row => (mask & (1 << row)) != 0)];
 
-    private static RandomProblem RandomProblemOf(Random random)
+    private static RandomProblem RandomProblemOf(Random random, RowShape shape = RowShape.PrimaryMeeting)
     {
         var primary = random.Next(2, 7);
         var secondary = random.Next(0, 3);
@@ -111,9 +134,10 @@ public sealed partial class ExactCoverDifferentialTests
                 }
             }
 
-            // Every row meets at least one primary column, as a reduction's rows do; a row meeting
-            // only secondary columns has no agreed extension semantics, so it is not generated.
-            if (!columns.Exists(column => column < primary))
+            // The differential fact generates rows that each meet a primary column, as a reduction's
+            // rows do; the boundary fact also generates secondary-only rows, where the search and the
+            // rule are known to differ.
+            if (shape == RowShape.PrimaryMeeting && !columns.Exists(column => column < primary))
             {
                 columns.Add(random.Next(primary));
             }
@@ -122,6 +146,12 @@ public sealed partial class ExactCoverDifferentialTests
         }
 
         return new RandomProblem(primary, secondary, rows);
+    }
+
+    private enum RowShape
+    {
+        PrimaryMeeting,
+        Any,
     }
 
     private readonly struct RandomProblem(int primaryColumnCount, int secondaryColumnCount, int[][] columnsByRow)
