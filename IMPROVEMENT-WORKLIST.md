@@ -11732,6 +11732,29 @@ Reconciliation:
     suite passes 259 of 259 and the main suite is unchanged at 5,597; the gate reports 0 findings;
     `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.156 The dependency-evaluation engines agree with the plain recursion — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's dependency-evaluation section separates demand-driven evaluation through a
+    cache from bottom-up evaluation in dependency order, and the engines' tests are worked examples;
+    random dependency graphs - shared sub-states, missing dependencies, mixed patterns - are where a
+    cache lookup, a dense slot or a tabulation order could disagree with the recurrence's own
+    definition.
+  - Change:
+    - A differential test builds 50 seeded dependency DAGs of three to eight states whose values are
+      a base plus the sum of the states below them, and checks Tabulation's whole array against the
+      recurrence's plain recursion, with the hash-cached and dense-cached memoizers agreeing on the
+      last state.
+  - Territory:
+    `DSAExperimentation.Tests/Algorithms/DynamicProgramming/RecurrenceEngineDifferentialTests.cs`;
+    this item.
+  - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
+    gate reports no finding on the new file.
+  - Must not: generate a cycle (the engines' contract refuses one by overflowing), or read one seed
+    as exhaustive.
+  - Proof: the differential fact passes over its 50 graphs; the main test project passes 5,598 of
+    5,598 and the learning suite 259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0
+    warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
