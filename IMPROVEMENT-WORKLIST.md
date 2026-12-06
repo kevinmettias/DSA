@@ -12008,6 +12008,27 @@ Reconciliation:
     5,626 and the learning suite 259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0
     warnings and 0 errors.
 
+- **P2.166 The Grundy numbers agree with the reverse-order mex — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the Grundy engine's tests are the two known sequences - a subtraction game's period and a
+    Nim heap's size; the memo over shared options, terminal positions and several options of
+    differing numbers only varies across arbitrary acyclic games.
+  - Change:
+    - A differential test builds 200 seeded acyclic games of up to eight positions (edges strictly
+      upward) and checks the engine's number for every start against a reference that applies the
+      definition backward - each position's mex over its successors' numbers, with its own mex and
+      no recursion. The first reference draft marked successor numbers in an array sized by the
+      current move count, and a successor's number can be larger; the marking was bounded to the
+      numbers a mex can be below.
+  - Territory: `DSAExperimentation.Tests/Algorithms/GameSearch/SpragueGrundyDifferentialTests.cs`;
+    this item.
+  - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
+    gate reports no finding on the new file.
+  - Must not: reuse the engine's recursion as the reference, or read one seed as exhaustive.
+  - Proof: the differential fact passes over its 200 games; the main test project passes 5,631 of
+    5,631 and the learning suite 259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0
+    warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
