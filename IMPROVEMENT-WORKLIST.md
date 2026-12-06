@@ -11876,6 +11876,27 @@ Reconciliation:
   - Proof: the six facts pass; the main test project passes 5,608 of 5,608 and the learning suite 259
     of 259; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.160 The string-matching routines are cross-checked on random texts — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the prefix-and-suffix indexing family's four routines - prefix-function search, rolling-hash
+    search, the Z-function and Manacher - were tested on fixed texts; a fallback in the failure
+    function, a hash-window slip, a Z-box or a radius edge only shows across many seeded texts.
+  - Change:
+    - Five seeded facts over 100 trials each (three-letter alphabets, texts to forty characters,
+      patterns to six) compare the prefix-function and rolling-hash searches with a brute-force start
+      scan, the Z-function with the longest common prefix of each suffix, both Manacher radius arrays
+      with the outward counts, and the longest palindromic substring with the leftmost longest brute
+      answer. The rolling hash is an equality screen, not an oracle; a collision at these sizes is
+      the event its own note prices at about 1e-18.
+  - Territory: `DSAExperimentation.Tests/Algorithms/StringMatching/StringMatchingCrossCheckTests.cs`;
+    this item.
+  - Done when: the main test project passes with the five facts, the learning suite is unchanged,
+    and the gate reports no finding on the new file.
+  - Must not: reuse a routine under test as its own reference, or present the hash cross-check as a
+    proof of collision freedom.
+  - Proof: the five facts pass; the main test project passes 5,613 of 5,613 and the learning suite 259
+    of 259; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
