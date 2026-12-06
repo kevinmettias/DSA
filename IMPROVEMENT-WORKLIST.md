@@ -11945,6 +11945,26 @@ Reconciliation:
   - Proof: both facts pass; the main test project passes 5,615 of 5,615 and the learning suite 259 of
     259; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.163 The bipartite check agrees with an exhaustive colouring — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the bipartite check's tests are fixed cycles and paths; the component seeding, colour
+    propagation across disconnected components and mixed odd/even cycles only vary across many
+    graphs.
+  - Change:
+    - A differential test builds 200 seeded undirected graphs of up to seven nodes with random
+      edges - disconnected components, isolated nodes and the empty graph included - and compares
+      the checker with an exhaustive search over every two-coloring of the adjacency matrix. The
+      reference shares no traversal with the checker.
+  - Territory: `DSAExperimentation.Tests/Algorithms/Bipartiteness/BipartiteCheckDifferentialTests.cs`;
+    this item.
+  - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
+    gate reports no finding on the new file.
+  - Must not: reuse the checker's coloring as its own reference, or drop the empty-graph case (the
+    exhaustive search's zero-colorings answer).
+  - Proof: the differential fact passes over its 200 graphs; the main test project passes 5,616 of
+    5,616 and the learning suite 259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0
+    warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
