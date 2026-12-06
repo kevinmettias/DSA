@@ -8997,6 +8997,51 @@ the deferred list rather than another run.
     path beside the existing four; `DSA.slnx` built with 0 warnings and 0 errors,
     `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its twelve authored
+    sections marked as the page's authored shape (the page renders eighteen at HEAD), its two
+    passing counts marked as the landing's, and the short-path concept's later second family and
+    document sentence recorded as additions. `a98778c81` is an ancestor of HEAD and its fifteen
+    files are this item's Change, its Territory and the regenerated pages;
+    `git diff a98778c81 HEAD` over `Concepts/FrontierExploration.cs`,
+    `Concepts/FrontierExploration.md`, `Families/frontier-exploration.cs`,
+    `Families/frontier-exploration.md` and `Relationships/FrontierExploration.cs` is empty, so all
+    five are byte-identical at HEAD. `ShortestPathRelaxation.cs` and its document changed after the
+    landing by `7a0a9fc16` (P2.62: the concept also belongs to `StateSpaceOptimization`),
+    `6d89962d4` (P2.79: the predecessor-map sentence) and `080056d9c` (P2.104: the documentation
+    catches up with the surface); each addition agrees with the specialization's role and leaves
+    its non-negativity and A*-consistency preconditions intact. At HEAD `FrontierExploration`
+    declares the family and the three variations `LevelOrder`, `DepthOrder` and `PriorityOrder`;
+    `FrontierExplorationFamily`'s `StudyOrder` names exactly and only the two concepts, general
+    first; the family's document is present; the one curated refinement
+    `Refines(ShortestPathRelaxation, FrontierExploration)` is declared in
+    `Relationships/FrontierExploration.cs`; and neither concept declares a `SpecializationRecord`
+    property, so "deliberately no specialization record" holds and the generated page's
+    Specialization records reads "- none". Additions after the landing, none contradicting the
+    record: the page's Implementations section names three library walkers (P2.64/P2.132) where it
+    read "none recorded", the page gained a Proposed applications section (P2.80) and now renders
+    eighteen sections, and the concept carries the alternative edge from `MemoizedRecurrence`. The
+    proof reran: regenerating with `index`, `pages`, `study` and `problems` leaves every generated
+    file's content identical (`git diff` empty; the working copies carry LF where the checkout
+    writes CRLF, so `git status` lists them modified while their blobs are unchanged and the next
+    checkout clears them); the family and document facts pass 13 of 13; dropping
+    `ShortestPathRelaxation` from the family's `StudyOrder` failed exactly
+    `Findings_TheLearningProjectsDefinitions_NameExactlyTheirConcepts` ("FrontierExploration's
+    study order omits DSAExperimentation.Learning.Concepts.ShortestPathRelaxation", 1 failed, 6
+    passed), and the restored file is clean with the focused facts green again. At HEAD the
+    Release build reports 0 warnings, `DSAExperimentation.Tests` passes 5,599 of 5,599 and
+    `DSAExperimentation.Learning.Tests` 259 of 259, so the record's 5,358 and 205 are the landing's
+    counts. This is the pass's unit because every implementable item is claimed (`P2.44` by w5,
+    `measure-phase-2` and `records-p1.5-w2-audit` by claim directories with no owner file,
+    `records-p2.53-audit` by w3, `records-p2.54-audit` by w1 and `records-p2.55-audit` by w4) or
+    deferred by the owner's 2026-12-04 directive (`P2.7-W2b` to `W2d`, `P2.8b` on the owner queue,
+    `P3.3-W2` and `P3.4`, and phase 4's items), and P2.56 is the next phase-2 library item no
+    records claim had covered. It claims `records-p2.56-audit`. Checked: the ancestry, the
+    landing's stat and message, the history and diff over the territory since, the five source
+    files at HEAD, the two concept documents, the family record and its document, the refinement,
+    the absence of a specialization-record property, the generated page's sections, README and
+    study path, the regeneration, the focused facts before, under and after the mutation, the
+    Release build, both full suites, and `git status`/`git diff` after the restore. Docs-only, so
+    the ledger is the only changed file and no lint scope applies beyond the lander's gate. (w2)
 
 - **P2.57 The candidate-dominance family's curation — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -21361,6 +21406,14 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   focused facts before, under and after the mutation, the Release build, both suites, and
   `git status`/`git diff` empty after the restore. Docs-only, so the ledger is the only changed file
   and no lint scope applies beyond the lander's gate. (w4)
+
+- 2026-12-05 — P2.56's record holds when re-read against HEAD, with the page's twelve authored
+  sections marked as the authored shape (the page renders eighteen at HEAD), its two passing counts
+  marked as the landing's, and the short-path concept's later second family (P2.62), predecessor
+  sentence (P2.79, P2.104) and the page's later Implementations and Proposed-applications sections
+  recorded as additions that agree with the record. Reason: later index rounds extend the page shape
+  and a concept's family membership without changing the curated family, its one refinement or the
+  absence of a specialization record, and a record must state which of its facts are the landing's.
 
 ### L12 recorded objectives (not yet specified or authorized)
 
