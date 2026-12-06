@@ -11987,6 +11987,27 @@ Reconciliation:
     5,625 and the learning suite 259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0
     warnings and 0 errors.
 
+- **P2.165 The scoring engines agree with the game's plain definition — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the scoring search tests use fixed rows and LeetCode's worked examples; a memoized exact
+    value, alpha-beta's pruning under two move orders and an uncached definition could disagree on
+    rows with mixed signs or repeated values that those examples do not form.
+  - Change:
+    - A differential test builds 100 seeded end-pick rows of up to ten values from -20 to 20 and
+      checks the memoized exact negamax, alpha-beta searched to the game's full length under
+      MoveNumberOrder and under ReversedMoveOrder, against a plain recursive definition of the game
+      (a move's gain less the opponent's value of the successor, the best over the moves).
+  - Territory:
+    `DSAExperimentation.Tests/Algorithms/GameSearch/ScoringGameSearchDifferentialTests.cs`; this
+    item.
+  - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
+    gate reports no finding on the new file.
+  - Must not: search alpha-beta to a depth short of the game or drop the reversed order, which is
+    what proves the order changes work and not value.
+  - Proof: the differential fact passes over its 100 rows; the main test project passes 5,626 of
+    5,626 and the learning suite 259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0
+    warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
