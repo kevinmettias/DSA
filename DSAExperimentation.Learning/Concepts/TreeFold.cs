@@ -1,3 +1,6 @@
+using DSAExperimentation.Benchmarks.ProblemSolutions;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
+using DSAExperimentation.DataStructures.SegmentTree;
 using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Concepts;
@@ -11,6 +14,25 @@ internal sealed record TreeFold : Concept
     public override string Title => "Tree fold";
 
     public override IReadOnlyList<ConceptFamily> Families => [ConceptFamily.RecursiveDecomposition];
+
+    // The range aggregation record: the tree fold over a full binary tree of a sequence's halves, every
+    // node's result kept, so a query or an update folds only the nodes it cannot settle from what a
+    // node stores. BinaryCutFold is the fold that stops, and the segment tree's four operations are
+    // algebras over it. RangeSumQueryMutableBenchmarks is the evidence: it measures the segment tree's
+    // point updates and range sums against rescanning the array.
+    public static SpecializationRecord ToRangeAggregation { get; } = new(
+        RelationshipEnd.Concept(typeof(TreeFold)),
+        RelationshipEnd.Concept(typeof(RangeAggregation)),
+        new SpecializationImplementations(
+            [
+                RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold)),
+                RelationshipEnd.LibraryType(typeof(BinaryCutFold)),
+            ],
+            [
+                RelationshipEnd.LibraryType(typeof(SegmentTree<,>)),
+                RelationshipEnd.LibraryType(typeof(SegmentTree<,,>)),
+            ]),
+        typeof(RangeSumQueryMutableBenchmarks));
 
     // Each node returns one plus its tallest child's result, and the root's result is the answer.
     public static Variation HeightMeasure { get; } = new()

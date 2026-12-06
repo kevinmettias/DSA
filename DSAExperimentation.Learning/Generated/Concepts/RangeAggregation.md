@@ -211,6 +211,65 @@ would overflow. `TotalBefore(0)` is the identity, and the contract refuses an en
 The tree, its node shape, and the query's decomposition; what remains is the algebra, the totals
 array, and the two indexes a range names.
 
+### Specialization: Tree fold to Range aggregation
+
+- from: Tree fold
+- to: Range aggregation
+- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold`, `DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryCutFold`
+- implementations realizing Range aggregation: `DSAExperimentation.DataStructures.SegmentTree.SegmentTree`2`, `DSAExperimentation.DataStructures.SegmentTree.SegmentTree`3`
+- evidence: DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks
+
+### The guarantee added
+
+The tree is fixed and full: a binary tree over the halves of a fixed-length sequence, every range of
+more than one element split at its midpoint (`IBinarySplit`, the arena's `SegmentRangeSplit`). A
+node's result is the monoid's combination of its two children's results alone, and a leaf's result is
+its element. So a node's fold stays valid until an element beneath it changes, and it can be kept.
+
+### The state and operations removed
+
+Folding any subtree whose result is kept. A query settles every node inside its range with the stored
+result and every node outside it with the identity, and folds only the nodes that straddle one of the
+range's two ends (`BinaryCutFold`, which stops at what its algebra settles). A point update refolds
+only the path above the changed leaf, every node off the path settling with what it stores. The price
+is state the tree fold never keeps: one result per node, and with range updates one pending tag.
+
+### The proof obligation
+
+`TOperation` must be associative with an identity (`IMonoid`), and the stored results must be kept in
+step: every update recombines each node on its path, or defers to the node's children through a tag
+whose composition (`ComposeUpdate`) folds two pending updates into one. Neither is checked at run time.
+
+### What fails when the guarantee is false
+
+A combination that is not associative answers a query according to where the midpoints happen to fall,
+so two queries over the same elements can disagree, silently. A node left out of a recombination
+answers its whole range with a stale result, and every query that settles on it is wrong.
+
+### The complexity changed
+
+The tree fold answers one question in O(n) and keeps nothing. The segment tree pays O(n) once to build
+and O(n) memory (an arena of 4n slots), and then answers a query or a point update in O(log n): at most
+two nodes straddle a range's ends on each level. A range update is O(log n) amortized with tags.
+
+### The kind of specialization
+
+A representation chosen - every node's fold stored in the arena - with a capability it makes possible:
+the fold can stop at any node whose answer it already holds.
+
+### How each property is realized
+
+By static policy and by the representation. The monoid and the range action are struct type
+arguments; what each operation settles is its own `IBinaryCutAlgebra`, a struct the fold is
+instantiated over; the split is encoded in the arena's index arithmetic, so no node stores its
+children.
+
+### The abstractions eliminated
+
+The children view and the fold's result stack: two children come back as a pair, and `Combine` takes
+two values rather than a span, so a fold over the arena is two straight-line calls per node it descends
+into.
+
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled
@@ -218,12 +277,14 @@ strategies whose code reaches it, or both.
 
 - `DSAExperimentation.DataStructures.FenwickTree.FenwickTree`2` — reached by 38 enrolled strategies (derived)
 - `DSAExperimentation.DataStructures.SegmentTree.SegmentTree`2` — reached by 23 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.SegmentTree.SegmentTree`3` — reached by 4 enrolled strategies (derived)
 - `DSAExperimentation.DataStructures.SparseTable.SparseTable`2` — reached by 0 enrolled strategies (derived)
 
 ## Experiments
 
 - `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks.FenwickTreeQuery` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks.BruteForceRescan`: no measured row
 - `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks.PrefixSumsQuery` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks.BruteForceRescan`: no measured row
+- `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks.SegmentTreeQuery` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks.ArrayRescan`: no measured row
 
 ## Problems
 
