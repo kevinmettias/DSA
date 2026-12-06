@@ -3,7 +3,7 @@ using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals;
 
-// The IEdgeTopology witness Algorithms.ShortestPaths.ShortestPath.Dijkstra
+// The IEdgeTopology witness Algorithms.Graphs.ShortestPaths.ShortestPath.Dijkstra
 // needs to run over TransportState - the same one-line shape
 // DigitStepTopology already uses for DigitOperationsToMakeTwoIntegersEqual's
 // own weighted node.

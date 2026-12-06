@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Sorting;
 using DSAExperimentation.Domain.Computing.Filesystem;
 using DSAExperimentation.Domain.Computing.Paths;
+using DSAExperimentation.Algorithms.Sequences.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.RemoveSubFoldersFromTheFilesystem;
 

@@ -19,7 +19,7 @@ internal static class BestTimeToBuyAndSellStockIIISolution
     public static int MaxProfitByBruteForce(int[] prices) =>
         BestTimeToBuyAndSellStockIVSolution.MaxProfitByBruteForce(prices, TransactionCap);
 
-    // The same recurrence through Algorithms.DynamicProgramming.Memoizer, so each of
+    // The same recurrence through Algorithms.Search.DynamicProgramming.Memoizer, so each of
     // the at-most 2 * n * 3 distinct states is solved once.
     public static int MaxProfitByTransactionMemoization(int[] prices) =>
         BestTimeToBuyAndSellStockIVSolution.MaxProfitByTransactionMemoization(prices, TransactionCap);

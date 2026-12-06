@@ -1,12 +1,12 @@
-using DSAExperimentation.Algorithms.Ancestry;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry;
 
 namespace DSAExperimentation.LeetCode.Solutions.LowestCommonAncestorOfBst;
 
 // LeetCode 235. Lowest Common Ancestor of a Binary Search Tree: given a BST's root
 // and two of its nodes, return their lowest common ancestor.
 //
-// The BST ordering is never actually needed to answer this - Algorithms.Ancestry's
+// The BST ordering is never actually needed to answer this - Algorithms.Graphs.Dags.Trees.Ancestry's
 // generic tree LCA engine composes directly over a BinaryTreeNode<int>'s Left/Right
 // shape with zero BST-specific code of its own, the same "generic engines are a
 // free win" payoff phase 1 of this repo's tree work already found for traversal/

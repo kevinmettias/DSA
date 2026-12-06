@@ -14,7 +14,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToReachLastRoomII
 // weight per edge) can express, plus a second axis LC 2577 didn't have: the
 // move's own cost alternates with how many moves have been taken, so the search
 // state is (row, col, parity) rather than just (row, col). GridEarliestArrival
-// (Algorithms.ShortestPaths.Grids), which LC 2577 and LC 3341 use, keys its search
+// (Algorithms.Graphs.ShortestPaths.Grids), which LC 2577 and LC 3341 use, keys its search
 // by cell alone and prices a move without knowing how many came before it, so both
 // arms here write the relaxation directly - over the BCL PriorityQueue and over
 // this repo's Heap<Element,TOrder>.

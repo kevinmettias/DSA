@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
-using DSAExperimentation.Algorithms.Searching;
 using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Algorithms.Sequences.Searching;
 
 namespace DSAExperimentation.LeetCode.Solutions.NextGreaterNodeInLinkedList;
 

@@ -3,7 +3,7 @@ using DSAExperimentation.LeetCode.Solutions.MinimumTimeVisitingAllPoints;
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
 // Harness only: both arms are MinimumTimeVisitingAllPointsSolution's - open-coded
-// max(|dx|, |dy|) against Algorithms.ShortestPaths' ChebyshevHeuristic witness, applied purely
+// max(|dx|, |dy|) against Algorithms.Graphs.ShortestPaths' ChebyshevHeuristic witness, applied purely
 // for its distance computation rather than an actual search. PointCount stops at LC 1266's
 // own bound of 100 points.
 public class MinimumTimeVisitingAllPointsBenchmarks

@@ -39,7 +39,7 @@ public sealed partial class LayeringTests
     // other: a second such reference from the same file still fails.
     private static readonly Dictionary<AllowedInversion, string> AllowedInversions = new()
     {
-        [new("DataStructures/Associative/Intervals/IntervalSet.cs", "DSAExperimentation.Algorithms.Searching")] =
+        [new("DataStructures/Associative/Intervals/IntervalSet.cs", "DSAExperimentation.Algorithms.Sequences.Searching")] =
             "IntervalSet keeps its intervals sorted and locates candidates with BinarySearch.LowerBound "
             + "through a private IRandomAccessSequence view, rather than carrying a second bisection loop. "
             + "Documented in the type's own doc comment.",
@@ -47,7 +47,7 @@ public sealed partial class LayeringTests
 
     // A name in a tier namespace, wherever code writes one: in a using directive of any kind, or
     // inline as a qualified name. The root qualifier is optional because inside any
-    // DSAExperimentation namespace `Algorithms.Searching.BinarySearch` resolves exactly as the
+    // DSAExperimentation namespace `Algorithms.Sequences.Searching.BinarySearch` resolves exactly as the
     // fully qualified name does, with no using at all.
     private static readonly Regex Reference = new(
         $@"(?<![\w.])(?<qualifier>{RootNamespace}\.)?(?<tier>{string.Join('|', Tiers)})\b(?<rest>(?:\.\w+)*)");
@@ -144,20 +144,20 @@ public sealed partial class LayeringTests
     public static TheoryData<string> SpellingsOfAnAlgorithmsReference =>
         new()
         {
-            "using DSAExperimentation.Algorithms.Searching;",
-            "using static DSAExperimentation.Algorithms.Searching.BinarySearch;",
-            "using Search = DSAExperimentation.Algorithms.Searching.BinarySearch;",
-            "global using DSAExperimentation.Algorithms.Searching;",
-            "var at = DSAExperimentation.Algorithms.Searching.BinarySearch.LowerBound(keys, key);",
-            "var at = global::DSAExperimentation.Algorithms.Searching.BinarySearch.LowerBound(keys, key);",
-            "var at = Algorithms.Searching.BinarySearch.LowerBound(keys, key);",
+            "using DSAExperimentation.Algorithms.Sequences.Searching;",
+            "using static DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch;",
+            "using Search = DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch;",
+            "global using DSAExperimentation.Algorithms.Sequences.Searching;",
+            "var at = DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch.LowerBound(keys, key);",
+            "var at = global::DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch.LowerBound(keys, key);",
+            "var at = Algorithms.Sequences.Searching.BinarySearch.LowerBound(keys, key);",
         };
 
     public static TheoryData<string> LookalikesOfATierName =>
         new()
         {
-            "// composes DSAExperimentation.Algorithms.Searching.BinarySearch",
-            "var note = \"see Algorithms.Searching.BinarySearch\";",
+            "// composes DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch",
+            "var note = \"see Algorithms.Sequences.Searching.BinarySearch\";",
             "var name = request.Algorithms.Name;",
             "return Algorithms;",
         };
@@ -165,26 +165,26 @@ public sealed partial class LayeringTests
     public static TheoryData<string, string> GlobalUsingsByFile =>
         new()
         {
-            { "Usings.cs", "global using DSAExperimentation.Algorithms.Searching;" },
-            { "Usings.cs", "global using static DSAExperimentation.Algorithms.Searching.BinarySearch;" },
-            { "DSAExperimentation.csproj", "<ItemGroup><Using Include=\"DSAExperimentation.Algorithms.Searching\" /></ItemGroup>" },
-            { "Directory.Build.props", "<Using Alias=\"Search\" Include=\"DSAExperimentation.Algorithms.Searching.BinarySearch\" />" },
+            { "Usings.cs", "global using DSAExperimentation.Algorithms.Sequences.Searching;" },
+            { "Usings.cs", "global using static DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch;" },
+            { "DSAExperimentation.csproj", "<ItemGroup><Using Include=\"DSAExperimentation.Algorithms.Sequences.Searching\" /></ItemGroup>" },
+            { "Directory.Build.props", "<Using Alias=\"Search\" Include=\"DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch\" />" },
         };
 
     public static TheoryData<string, string> ImportsThatAreNotGlobalByFile =>
         new()
         {
-            { "IntervalSet.cs", "using DSAExperimentation.Algorithms.Searching;" },
-            { "Directory.Build.props", "<!-- <Using Include=\"DSAExperimentation.Algorithms.Searching\" /> -->" },
+            { "IntervalSet.cs", "using DSAExperimentation.Algorithms.Sequences.Searching;" },
+            { "Directory.Build.props", "<!-- <Using Include=\"DSAExperimentation.Algorithms.Sequences.Searching\" /> -->" },
         };
 
     public static TheoryData<string, bool> TargetsToWhetherSearchingCoversThem =>
         new()
         {
-            { "DSAExperimentation.Algorithms.Searching", true },
-            { "DSAExperimentation.Algorithms.Searching.BinarySearch.LowerBound", true },
+            { "DSAExperimentation.Algorithms.Sequences.Searching", true },
+            { "DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch.LowerBound", true },
             { "DSAExperimentation.Algorithms.SearchingTrees", false },
-            { "DSAExperimentation.Algorithms.Sorting.MergeSort", false },
+            { "DSAExperimentation.Algorithms.Sequences.Sorting.MergeSort", false },
         };
 
     // Who may read whom, stated as cases: the peers each way and Mechanisms over them, then the
@@ -234,7 +234,7 @@ public sealed partial class LayeringTests
     [MemberData(nameof(TargetsToWhetherSearchingCoversThem))]
     public void AllowedInversion_CoversItsNamespaceAndNothingBesideIt(string target, bool covered)
     {
-        var edge = new AllowedInversion("DataStructures/Associative/Intervals/IntervalSet.cs", "DSAExperimentation.Algorithms.Searching");
+        var edge = new AllowedInversion("DataStructures/Associative/Intervals/IntervalSet.cs", "DSAExperimentation.Algorithms.Sequences.Searching");
 
         Assert.Equal(covered, edge.Covers(new TierReference("Algorithms", target)));
     }

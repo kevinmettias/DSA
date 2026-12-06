@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Bipartiteness;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.Bipartiteness;
 using BipartiteNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 using BipartiteTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
@@ -82,7 +82,7 @@ internal static class IsGraphBipartiteSolution
         return true;
     }
 
-    // This repo's own answer: Algorithms.Bipartiteness.BipartiteCheck is already a
+    // This repo's own answer: Algorithms.Graphs.Bipartiteness.BipartiteCheck is already a
     // multi-root BFS 2-coloring over any IGraphTopology, so the problem reduces to
     // materializing the adjacency as a BipartiteNode graph and asking it - the same
     // "graph + repo traversal algorithm" composition

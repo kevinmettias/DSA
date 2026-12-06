@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Folding.Dags.Trees;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
 
 namespace DSAExperimentation.LeetCode.Solutions.SmallestSubtreeWithAllTheDeepestNodes;
 

@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.TopologicalSort;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
 
 namespace DSAExperimentation.LeetCode.Solutions.LargestColorValueInADirectedGraph;
 

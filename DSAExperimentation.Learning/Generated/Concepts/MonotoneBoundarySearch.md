@@ -161,12 +161,12 @@ machinery a compiler needs to inline the rule, which a minimal interview solutio
 
 ### refines
 
-- Declared: [Answer search over an integer range](AnswerSearch.md) refines [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs
-- Declared: [Lower bound over a sorted array](LowerBoundSearch.md) refines [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs
+- Declared: [Answer search over an integer range](AnswerSearch.md) refines [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs
+- Declared: [Lower bound over a sorted array](LowerBoundSearch.md) refines [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs
 
 ### equivalent to
 
-- Declared: [Lower bound over a sorted array](LowerBoundSearch.md) equivalent to [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs
+- Declared: [Lower bound over a sorted array](LowerBoundSearch.md) equivalent to [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -176,8 +176,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: Monotone boundary search
 - to: Answer search over an integer range
-- implementations realizing Monotone boundary search: `DSAExperimentation.Algorithms.Searching.BinarySearch`
-- implementations realizing Answer search over an integer range: `DSAExperimentation.Algorithms.Searching.MonotonePredicateSearch`
+- implementations realizing Monotone boundary search: `DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch`
+- implementations realizing Answer search over an integer range: `DSAExperimentation.Algorithms.Sequences.Searching.MonotonePredicateSearch`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.KokoEatingBananasBenchmarks
 
 ### The guarantee added
@@ -229,8 +229,8 @@ two integer bounds and a rule.
 
 - from: Monotone boundary search
 - to: Lower bound over a sorted array
-- implementations realizing Monotone boundary search: `DSAExperimentation.Algorithms.Searching.MonotonePredicateSearch`
-- implementations realizing Lower bound over a sorted array: `DSAExperimentation.Algorithms.Searching.BinarySearch`
+- implementations realizing Monotone boundary search: `DSAExperimentation.Algorithms.Sequences.Searching.MonotonePredicateSearch`
+- implementations realizing Lower bound over a sorted array: `DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.SearchInsertPositionBenchmarks
 
 ### The guarantee added
@@ -280,8 +280,8 @@ random-access sequence witness and a comparer.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Searching.BinarySearch` — reached by 81 enrolled strategies (derived)
-- `DSAExperimentation.Algorithms.Searching.MonotonePredicateSearch` — reached by 33 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch` — reached by 81 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Sequences.Searching.MonotonePredicateSearch` — reached by 33 enrolled strategies (derived)
 
 ## Experiments
 

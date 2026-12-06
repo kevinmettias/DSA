@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.DynamicProgramming;
-using DSAExperimentation.Algorithms.GameSearch;
 using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
+using DSAExperimentation.Algorithms.Search.GameSearch;
 
 namespace DSAExperimentation.LeetCode.Solutions.PredictTheWinner;
 
@@ -29,7 +29,7 @@ internal static class PredictTheWinnerSolution
         return scoreDiff >= 0;
     }
 
-    // The rule named as Domain's alternating game, valued by Algorithms/GameSearch's negamax:
+    // The rule named as Domain's alternating game, valued by Algorithms/Search/GameSearch's negamax:
     // the recursion above, with the minimax and its memo the library's. Player one wins or ties
     // when the difference they can force is not negative.
     public static bool CanWinByNegamax(int[] nums)

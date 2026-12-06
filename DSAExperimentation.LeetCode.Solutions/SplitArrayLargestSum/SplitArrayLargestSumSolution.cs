@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Searching;
 using DSAExperimentation.DataStructures;
+using DSAExperimentation.Algorithms.Sequences.Searching;
 
 namespace DSAExperimentation.LeetCode.Solutions.SplitArrayLargestSum;
 

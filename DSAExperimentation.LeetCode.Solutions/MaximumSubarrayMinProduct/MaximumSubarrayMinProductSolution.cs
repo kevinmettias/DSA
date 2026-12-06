@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Searching;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.DataStructures.Sequences.Aggregates;
+using DSAExperimentation.Algorithms.Sequences.Searching;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumSubarrayMinProduct;
 

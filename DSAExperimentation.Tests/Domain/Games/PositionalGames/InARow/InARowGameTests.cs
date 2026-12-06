@@ -1,8 +1,8 @@
-using DSAExperimentation.Algorithms.GameSearch;
 using DSAExperimentation.Domain.Games.PositionalGames;
 using DSAExperimentation.Domain.Games.PositionalGames.InARow;
 using DSAExperimentation.Domain.Games.TicTacToe;
 using DSAExperimentation.Tests.Domain.Games.PositionalGames.InARow.Fixtures;
+using DSAExperimentation.Algorithms.Search.GameSearch;
 using FreestyleGomoku = DSAExperimentation.Domain.Games.PositionalGames.InARow.InARowGame<
     DSAExperimentation.Domain.Games.PositionalGames.InARow.GomokuBoard,
     DSAExperimentation.Domain.Games.PositionalGames.InARow.KOrMore>;

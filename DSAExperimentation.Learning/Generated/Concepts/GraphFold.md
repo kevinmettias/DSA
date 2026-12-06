@@ -163,8 +163,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: Graph fold
 - to: DAG fold
-- implementations realizing Graph fold: `DSAExperimentation.Algorithms.Folding.CheckedFold`
-- implementations realizing DAG fold: `DSAExperimentation.Algorithms.Folding.Dags.DagFold`
+- implementations realizing Graph fold: `DSAExperimentation.Algorithms.Graphs.Folding.CheckedFold`
+- implementations realizing DAG fold: `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks
 
 ### The guarantee added
@@ -215,7 +215,7 @@ success-or-failure result channel.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Folding.CheckedFold` — reached by 0 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Graphs.Folding.CheckedFold` — reached by 0 enrolled strategies (derived)
 
 ## Experiments
 

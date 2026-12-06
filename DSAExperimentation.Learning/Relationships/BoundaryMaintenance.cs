@@ -39,7 +39,7 @@ internal static class BoundaryMaintenanceRelationships
         "DSAExperimentation.LeetCode.Solutions/SplitArrayLargestSum/SplitArrayLargestSumSolution.cs";
 
     private const string MonotonePredicateSearchSource =
-        "DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs";
+        "DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [

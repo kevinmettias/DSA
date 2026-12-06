@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Backtracking;
+using DSAExperimentation.Algorithms.Search.Backtracking;
 
 namespace DSAExperimentation.LeetCode.Solutions.PartitionArrayIntoTwoEqualProductSubsets;
 

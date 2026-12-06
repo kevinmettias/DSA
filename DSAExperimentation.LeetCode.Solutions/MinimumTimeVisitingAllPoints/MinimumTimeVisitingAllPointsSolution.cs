@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumTimeVisitingAllPoints;
 
@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumTimeVisitingAllPoints;
 // distance summed over consecutive points.
 //
 // The two strategies differ only in where the distance comes from: open-coded
-// max(|dx|, |dy|), or Algorithms.ShortestPaths' ChebyshevHeuristic - the same witness
+// max(|dx|, |dy|), or Algorithms.Graphs.ShortestPaths' ChebyshevHeuristic - the same witness
 // ShortestPath.AStar composes for an 8-directional grid, used here purely for its
 // distance computation rather than an actual search.
 [LeetCodeQuestion("minimum-time-visiting-all-points", LeetCodeAnswerOrder.AsWritten)]

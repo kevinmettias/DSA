@@ -9,7 +9,7 @@ namespace DSAExperimentation.Learning.Relationships;
 internal static class FrontierExplorationRelationships
 {
     private const string WeightedSearchSource =
-        "DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs";
+        "DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [

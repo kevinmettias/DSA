@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.StringMatching;
+using DSAExperimentation.Algorithms.Sequences.StringMatching;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfSubarraysThatMatchAPatternII;
 
@@ -13,7 +13,7 @@ namespace DSAExperimentation.LeetCode.Solutions.NumberOfSubarraysThatMatchAPatte
 // brute-force scan (still included below, still what the composed strategy
 // has to beat, and still correct at any scale) is no longer viable at this
 // problem's own bound - only the O(n + m) strategy is. This file reaches for
-// Algorithms.StringMatching.ZFunction rather than Part I's
+// Algorithms.Sequences.StringMatching.ZFunction rather than Part I's
 // PrefixFunctionSearch, proving a second string-matching primitive is
 // equally sufficient for the same reduction.
 [LeetCodeQuestion("number-of-subarrays-that-match-a-pattern-ii", LeetCodeAnswerOrder.AsWritten)]
@@ -57,7 +57,7 @@ internal static class NumberOfSubarraysThatMatchAPatternIISolution
     // Encodes nums' consecutive signs and pattern into two short texts over a
     // 3-symbol alphabet, then reduces the whole problem to "how many times
     // does pattern-text occur in nums-text" - exactly what
-    // Algorithms.StringMatching.ZFunction answers in O(n + m), the strategy
+    // Algorithms.Sequences.StringMatching.ZFunction answers in O(n + m), the strategy
     // this problem's 10^6 bound actually requires.
     public static int CountMatchesByZFunction(int[] nums, int[] pattern) =>
         ZFunction.FindAll(EncodeDiffs(nums), EncodePattern(pattern)).Count;

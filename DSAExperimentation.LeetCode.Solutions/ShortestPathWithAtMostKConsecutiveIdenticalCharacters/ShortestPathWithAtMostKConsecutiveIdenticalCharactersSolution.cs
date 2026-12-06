@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.LeetCode.Solutions.ShortestPathWithAtMostKConsecutiveIdenticalCharacters;
 
@@ -115,7 +115,7 @@ internal static class ShortestPathWithAtMostKConsecutiveIdenticalCharactersSolut
         return adjacency;
     }
 
-    // Composed: this repo's own Dijkstra (Algorithms.ShortestPaths.ShortestPath)
+    // Composed: this repo's own Dijkstra (Algorithms.Graphs.ShortestPaths.ShortestPath)
     // over ConsecutiveRunGraph's eagerly-wired state nodes, in place of the
     // baseline's hand-rolled BCL priority queue - the same swap
     // NetworkRecoveryPathwaysSolution's two arms make around

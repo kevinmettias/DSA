@@ -122,7 +122,7 @@ the memoized mex and the struct parameter that compiles each game into its own s
 
 ### refines
 
-- Declared: [Impartial game value](ImpartialGameValue.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Algorithms/GameSearch/SpragueGrundy.cs
+- Declared: [Impartial game value](ImpartialGameValue.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Algorithms/Search/GameSearch/SpragueGrundy.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -135,7 +135,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.GameSearch.SpragueGrundy` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/SpragueGrundy.cs); reached by 4 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Search.GameSearch.SpragueGrundy` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/GameSearch/SpragueGrundy.cs); reached by 4 enrolled strategies (derived)
 
 ## Experiments
 

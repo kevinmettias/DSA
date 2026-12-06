@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Searching;
 using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Algorithms.Sequences.Searching;
 
 namespace DSAExperimentation.LeetCode.Solutions.OnlineElection;
 

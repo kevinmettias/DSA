@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Searching;
+using DSAExperimentation.Algorithms.Sequences.Searching;
 
 using RepoSegmentTree = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<long, DSAExperimentation.Domain.Mathematics.Algebra.Maximum<long>>;
 

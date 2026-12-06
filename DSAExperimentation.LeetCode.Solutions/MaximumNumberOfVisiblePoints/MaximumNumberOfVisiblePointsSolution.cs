@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Sorting;
 using DSAExperimentation.DataStructures;
 using DSAExperimentation.Domain.Mathematics.Geometry;
+using DSAExperimentation.Algorithms.Sequences.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumNumberOfVisiblePoints;
 
@@ -64,7 +64,7 @@ internal static class MaximumNumberOfVisiblePointsSolution
         return count;
     }
 
-    // Sort the angles with this repo's own Algorithms.Sorting.MergeSort (SortAnArray
+    // Sort the angles with this repo's own Algorithms.Sequences.Sorting.MergeSort (SortAnArray
     // precedent) over an ArrayIndexedSequence<double>, then duplicate the sorted run
     // shifted by +360 degrees so a single two-pointer sweep can slide a window of
     // width `angle` straight across the 360/0-degree seam instead of special-casing

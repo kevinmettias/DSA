@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Traversal.DepthFirst;
 using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst;
 
 namespace DSAExperimentation.LeetCode.Solutions.LexicographicalNumbers;
 

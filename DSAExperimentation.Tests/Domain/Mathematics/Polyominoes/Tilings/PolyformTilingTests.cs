@@ -1,10 +1,10 @@
-using DSAExperimentation.Algorithms.ExactCover;
 using DSAExperimentation.Domain.Mathematics.Combinatorics.ExactCovers;
 using DSAExperimentation.Domain.Mathematics.Lattices;
 using DSAExperimentation.Domain.Mathematics.Polyominoes;
 using DSAExperimentation.Domain.Mathematics.Polyominoes.Equivalences;
 using DSAExperimentation.Domain.Mathematics.Polyominoes.Tilings;
 using DSAExperimentation.Tests.Domain.Mathematics.Polyominoes.Fixtures;
+using DSAExperimentation.Algorithms.Search.ExactCover;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Polyominoes.Tilings;
 

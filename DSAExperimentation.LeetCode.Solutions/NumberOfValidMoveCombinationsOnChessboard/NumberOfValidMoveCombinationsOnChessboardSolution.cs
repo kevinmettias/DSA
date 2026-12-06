@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using DSAExperimentation.Algorithms.Backtracking;
 using DSAExperimentation.Domain.Games.Chess;
 using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.Algorithms.Search.Backtracking;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfValidMoveCombinationsOnChessboard;
 

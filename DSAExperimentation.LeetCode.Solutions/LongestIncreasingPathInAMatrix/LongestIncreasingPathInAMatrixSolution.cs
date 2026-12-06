@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.DynamicProgramming;
 using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
 namespace DSAExperimentation.LeetCode.Solutions.LongestIncreasingPathInAMatrix;
 

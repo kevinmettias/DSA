@@ -55,7 +55,7 @@ commit beside it, as the rest of this file does.
   play of their own beyond the generic solvers, and game states are functional unless measured
   slower than make/unmake. The plan folds in L2's B3, B4 and B9.
   - Foundations first. Done (`0b7cf7f0`): the game contract (Domain/Mathematics/GameTheory),
-    memoized negamax and Sprague-Grundy (Algorithms/GameSearch), with Nim Game, Stone Game III
+    memoized negamax and Sprague-Grundy (Algorithms/Search/GameSearch), with Nim Game, Stone Game III
     and Divisor Game adopting them; then (`bf24d183`) Stone Game I, II, IV, VII and VIII, Predict
     the Winner and Can I Win, while Stone Game V, VI and IX, Chalkboard XOR and Sum Game were
     judged not to fit (ARCHITECTURE §17.10). Retrograde analysis values games that cycle
@@ -229,7 +229,7 @@ commit beside it, as the rest of this file does.
   today's reason where the type is LeetCode's own interface. ColorNode (LC 1591) is exactly
   `AdjacencyNode` and should become an alias (§13.3), a solution change with an A/B.
 - **D8.** Exact cover as an `Algorithms/` engine — **DONE** (`c4c67b4d`). Knuth's Algorithm X
-  over flat dancing links (`Algorithms/ExactCover`), the problem and its rule in
+  over flat dancing links (`Algorithms/Search/ExactCover`), the problem and its rule in
   `Domain/Mathematics/Combinatorics/ExactCovers`. Sudoku of any grid (`SudokuCover<TGrid>`) and
   the n-queens puzzle (`NQueensCover`, diagonals secondary) reduce to it, and LC 37, 51 and 52
   each gained an exact-cover strategy (LC 37's runs in 20 us against the specialized recursion's
@@ -241,7 +241,7 @@ commit beside it, as the rest of this file does.
   found, that row is unmeasurable; the seeded Random's virtual implementation under dynamic PGO is
   the guess. It is the kind of workload-identity question L12's phase 0 is for.
 - **D10.** `ZipFoldAlgebra.Combine` allocates two arrays at every node it combines
-  (`DSAExperimentation/Algorithms/Folding/ZipFoldAlgebra.cs`, `childrenA` and `childrenB`), the
+  (`DSAExperimentation/Algorithms/Graphs/Folding/ZipFoldAlgebra.cs`, `childrenA` and `childrenB`), the
   per-node allocation the other folds were built to avoid. `TreeMetrics` uses it, and through it LC
   104's `MaxDepthByTreeMetrics`, so phase 3's fold comparisons would carry the cost. Confirmed by
   two reviews on 2026-12-02. Keep the product algebra and change only how it runs. The fix is a
@@ -258,7 +258,7 @@ commit beside it, as the rest of this file does.
   traversal and reduction redesign, for example by separating the event capabilities so that a
   breadth-first strategy accepts only algebras that need no `Exit`, and is to be specified with
   the computation family.
-- **D12.** `ExpiringSet` (`DSAExperimentation/Mechanisms/ExpiringSet/ExpiringSet.cs`), found by a
+- **D12.** `ExpiringSet` (`DSAExperimentation/Mechanisms/Timed/ExpiringSet.cs`), found by a
   review on 2026-12-02. Two limits of the library contract, neither a defect under LeetCode's
   guarantees:
   - Overflow, a correctness limit outside LeetCode's bounds. `StartLife` computes
@@ -271,7 +271,7 @@ commit beside it, as the rest of this file does.
     queue by one record each, however few keys are alive. LC 1797's limit of 2,000 calls caps it
     there.
 - **D13.** `SmallestFreeAllocator`
-  (`DSAExperimentation/Mechanisms/SmallestFreeAllocator/SmallestFreeAllocator.cs`) has no
+  (`DSAExperimentation/Mechanisms/Allocation/SmallestFreeAllocator.cs`) has no
   exhaustion rule. `Allocate` returns `_nextFresh++`, unchecked. After `int.MaxValue - first + 1`
   allocations with no release, the counter wraps, and the next allocation returns `int.MinValue`, a
   number `IsIssued` then disowns, so `TryRelease` refuses it. That cannot happen under LeetCode
@@ -3066,7 +3066,7 @@ fixed workload.
 - **P2.1 Take `Engines` out of the graph tree path — DONE (2026-12-03, landed as `6896090ad`).**
   - Why: At this item's specification, `DataStructures/Graph/Engines/Dags/Trees/` held the tree
     structures and their topology witnesses, not engines. §17.2 puts operations in `Algorithms/` —
-    the traversal, reduce and fold engines are `Algorithms/Walking`, `Traversal`, `Reducing` and
+    the traversal, reduce and fold engines are `Algorithms/Graphs/Walking`, `Traversal`, `Reducing` and
     `Folding` — and §13.7 says a structure sits beside the contract it witnesses. The word named a
     tier the folder was not in and read as if the engines lived under `Graph/`, which is the one
     thing §13.1 and §13.2 keep apart. The review of 2026-12-02 accepted the rename (recorded in the
@@ -3194,14 +3194,14 @@ fixed workload.
     - The engine layer moves onto the new contract with one body per operation, keeping every
       public signature and its `TNode : class` constraint: the engine internals take the topology
       value, constrained on the new interfaces, and the public methods pass
-      `default(Static…Successors<…>)`. The files: `Algorithms/Walking/` (`DepthFirstWalk`,
+      `default(Static…Successors<…>)`. The files: `Algorithms/Graphs/Walking/` (`DepthFirstWalk`,
       `BreadthFirstWalk`, `TopDownWalk`, `IVisitGuard`, `TrackedVisitGuard`, `UnguardedVisit`);
-      `Algorithms/Folding/` (`FoldRecursion`, `IFoldEvaluationStrategy`, `IterativeFoldEvaluation`,
+      `Algorithms/Graphs/Folding/` (`FoldRecursion`, `IFoldEvaluationStrategy`, `IterativeFoldEvaluation`,
       `MemoizedFold`, `CycleCheckedFold`, `CheckedFold`, `IFoldMemo`), its `Dags/DagFold` and
-      `Dags/Trees/TreeFold`; `Algorithms/Reducing/` (`Reduce`, `IReduceOrderStrategy`,
-      `BreadthFirstReduceOrder`, `DepthFirstReduceOrder`); `Algorithms/Traversal/**`;
-      `Algorithms/Metrics/TreeMetrics`; `Algorithms/Ancestry/LowestCommonAncestor`;
-      `Algorithms/Paths/AllRootToLeafPaths`.
+      `Dags/Trees/TreeFold`; `Algorithms/Graphs/Reducing/` (`Reduce`, `IReduceOrderStrategy`,
+      `BreadthFirstReduceOrder`, `DepthFirstReduceOrder`); `Algorithms/Graphs/Traversal/**`;
+      `Algorithms/Graphs/Dags/Trees/Metrics/TreeMetrics`; `Algorithms/Graphs/Dags/Trees/Ancestry/LowestCommonAncestor`;
+      `Algorithms/Graphs/Paths/AllRootToLeafPaths`.
     - New public overloads on the core entry points take the topology value and a vertex, with no
       null root: `Reduce.Tree`, `Reduce.Graph`, `Reduce.GraphFromAll`, `TreeFold.Fold`,
       `DagFold.Fold`, `CheckedFold.TryFold`, `TreeMetrics`' four metrics,
@@ -3209,10 +3209,10 @@ fixed workload.
       form and the natural-order or default-algebra convenience are added for each entry point; a
       further permutation waits for the consumer that needs it.
   - Territory: `DataStructures/Graphs/Contracts/Topologies/` for the three new contracts and their
-    three adapter files; `Algorithms/Walking/`, `Algorithms/Folding/` (including `Dags/` and
-    `Dags/Trees/`), `Algorithms/Reducing/`, `Algorithms/Traversal/`, `Algorithms/Metrics/
-    TreeMetrics`, `Algorithms/Ancestry/LowestCommonAncestor` and
-    `Algorithms/Paths/AllRootToLeafPaths`; `DSAExperimentation.Tests/DataStructures/Graph/
+    three adapter files; `Algorithms/Graphs/Walking/`, `Algorithms/Graphs/Folding/` (including `Dags/` and
+    `Dags/Trees/`), `Algorithms/Graphs/Reducing/`, `Algorithms/Graphs/Traversal/`, `Algorithms/Graphs/Dags/Trees/Metrics/
+    TreeMetrics`, `Algorithms/Graphs/Dags/Trees/Ancestry/LowestCommonAncestor` and
+    `Algorithms/Graphs/Paths/AllRootToLeafPaths`; `DSAExperimentation.Tests/DataStructures/Graph/
     Contracts/**` and `DSAExperimentation.Tests/Algorithms/**` for the new tests; §3.2's contract
     list and §13.7's paragraph on the engines' `TNode : class`, where the change makes them stale;
     this item.
@@ -3368,7 +3368,7 @@ fixed workload.
       the inverse of `VertexAt` in both directions — `VertexAt(IndexOf(v))` is `v` and
       `IndexOf(VertexAt(i)) == i`. `IndexOf` of a vertex outside the universe is the caller's
       precondition, as `IGameGraph.IndexOf` already is.
-    - `DenseVisitGuard<TVertex, TVertices>` in `Algorithms/Walking/`, an internal `readonly struct`
+    - `DenseVisitGuard<TVertex, TVertices>` in `Algorithms/Graphs/Walking/`, an internal `readonly struct`
       implementing `IVisitGuard<TVertex>` over a `bool[]` sized `TVertices.Count`,
       `where TVertices : struct, IDenseVertices<TVertex>`: `ShouldVisit` reads and sets the vertex's
       own slot. Its constructor stays internal, as `TrackedVisitGuard`'s is. P2.2 has already
@@ -3408,8 +3408,8 @@ fixed workload.
       `Static…Successors` adapters and the new `StaticWeightedSuccessors`, so none of them keeps
       two bodies.
   - Territory: `Graph/Contracts/Topologies/` for the two contract files,
-    `Algorithms/Walking/` for `DenseVisitGuard.cs` and, if P2.2 left one at `class`, the constraint
-    of the internal it implements, `Algorithms/Reducing/Reduce.cs` for the new overloads,
+    `Algorithms/Graphs/Walking/` for `DenseVisitGuard.cs` and, if P2.2 left one at `class`, the constraint
+    of the internal it implements, `Algorithms/Graphs/Reducing/Reduce.cs` for the new overloads,
     `Graph/Grids/Grid.cs` and `Graph/Grids/GridVertices.cs`, the four algorithm files
     (`TopologicalSort/`, `ShortestPaths/BellmanFord.cs`, `ShortestPaths/AllPairsShortestPaths.cs`,
     `ShortestPaths/DenseDistanceMatrix.cs`, `MinimumSpanningTrees/`),
@@ -3648,9 +3648,9 @@ fixed workload.
     - Vertex identity is `EqualityComparer<TVertex>.Default`, as P2.2 states on the contract, so a
       value vertex's distance map, settled set and disjoint-set key need no map entry of their own
       and no boxing.
-  - Territory: `Algorithms/ShortestPaths/` (`ShortestPath.cs`, `BellmanFord.cs`,
-    `AllPairsShortestPaths.cs`, `DenseDistanceMatrix.cs`) and `Algorithms/MinimumSpanningTrees/`;
-    `DSAExperimentation.Tests/Algorithms/ShortestPaths/**`,
+  - Territory: `Algorithms/Graphs/ShortestPaths/` (`ShortestPath.cs`, `BellmanFord.cs`,
+    `AllPairsShortestPaths.cs`, `DenseDistanceMatrix.cs`) and `Algorithms/Graphs/MinimumSpanningTrees/`;
+    `DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/**`,
     `…/Algorithms/MinimumSpanningTrees/**` and the shared graph fixtures for the new tests;
     §13.3's rows for `ShortestPaths/` and `MinimumSpanningTrees/`, §13.7 if the identity paragraph
     needs it, §21.6 if a detail changes; "Measurement pending (phase 2)" for the classes that
@@ -3710,7 +3710,7 @@ fixed workload.
     - A universe is enumerated into the enumerable body where that is the shared one, so no
       algorithm keeps two bodies, and every existing overload keeps its signature, its `TNode :
       class` constraint and its answers.
-  - Territory: `Algorithms/Connectivity/`; `DSAExperimentation.Tests/Algorithms/Connectivity/**` and
+  - Territory: `Algorithms/Graphs/Connectivity/`; `DSAExperimentation.Tests/Algorithms/Graphs/Connectivity/**` and
     the shared graph fixtures for the new tests; §13.3's row for `Connectivity/`, §13.7 if a detail
     changes, §21.6 if a detail changes; "Measurement pending (phase 2)" for the classes that
     already time the moved algorithms; this item.
@@ -4129,7 +4129,7 @@ fixed workload.
     the absence test is the one D35's settled shape provides.
 
 - **P2.6-W2 The heap on the general walk — DONE (2026-12-04; third of P2.6's three passes;
-  ran after P2.6-W1a; landed in `Algorithms/Sifting/`, since composing an `Algorithms/` engine moves
+  ran after P2.6-W1a; landed in `Algorithms/Graphs/Dags/Trees/Sifting/`, since composing an `Algorithms/` engine moves
   the type up to that tier by §13.5's override).**
   - Why: a witness that only enumerates the node set shows the identity is declarable, not that it
     carries an algorithm. Re-deriving one hand-written recursion on the general engines proves the
@@ -4138,7 +4138,7 @@ fixed workload.
     them with the same answers, so the two can be held side by side and compared by measurement.
     Both remain, as the A/B's arms.
   - Change:
-    - `HeapByTopology<Element, TOrder>` in `Algorithms/Sifting/` (the item's original
+    - `HeapByTopology<Element, TOrder>` in `Algorithms/Graphs/Dags/Trees/Sifting/` (the item's original
       `DataStructures/Graphs/Dags/Trees/Heaps/` path contradicts §13.5's tier override, which moves a type that composes
       an `Algorithms/` engine up to `Algorithms/`; filed the same way as `HammingDistances` and
       `CompressedCoordinates`): a public sealed class with
@@ -4158,9 +4158,9 @@ fixed workload.
     - The tree tier's per-witness paragraph gains `HeapArray`'s mechanism; §13.7's array-tree
       answer and §13.9's first-test paragraph gain the derived sift; §13.3's rows and §21.9 if a
       detail changes are updated with it.
-  - Territory: `Algorithms/Sifting/HeapByTopology.cs` (and no change to `Heap.cs`, `HeapArray.cs`
+  - Territory: `Algorithms/Graphs/Dags/Trees/Sifting/HeapByTopology.cs` (and no change to `Heap.cs`, `HeapArray.cs`
     or `HeapArrayIndex.cs` beyond a doc comment naming the new witness);
-    `DSAExperimentation.Tests/Algorithms/Sifting/**`;
+    `DSAExperimentation.Tests/Algorithms/Graphs/Dags/Trees/Sifting/**`;
     `DSAExperimentation.Benchmarks/StrategySwaps/` for `HeapSiftBenchmarks`;
     `ARCHITECTURE.md` §13.3, §13.7, §13.9, §13.10, §13.13, §21.9 if a detail changes; this item.
   - Done when:
@@ -4280,10 +4280,10 @@ fixed workload.
       consumes it are not candidates and do not move; the solutions now calling `Distance<TNodes>`
       are P2.7-W2c's candidates, which moves a shipped call site only on its measured row (M2a-2
       records the grid's `ValueVertex` moved).
-  - Territory: `Algorithms/ShortestPaths/Grids/**` and
-    `Algorithms/ShortestPaths/BreadthFirstDistances.cs` (the arm only), `DataStructures/Graphs/Grids/**`
+  - Territory: `Algorithms/Graphs/ShortestPaths/Grids/**` and
+    `Algorithms/Graphs/ShortestPaths/BreadthFirstDistances.cs` (the arm only), `DataStructures/Graphs/Grids/**`
     only where the arm needs the existing value types' call shape, the grid tests and
-    `DSAExperimentation.Tests/Algorithms/ShortestPaths/BreadthFirstDistancesTests.cs` for the arm's
+    `DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/BreadthFirstDistancesTests.cs` for the arm's
     cases, `DSAExperimentation.Benchmarks/StrategySwaps/` and the generated problem benchmark classes
     the arm extends, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row changes, this item.
   - Done when:
@@ -4360,7 +4360,7 @@ fixed workload.
       not move in any pass.
     - Every benchmark class the arm adds or extends is named in "Measurement pending (phase 2)" by
       this pass, which changes no shipped consumer's default path.
-  - Territory: `DataStructures/Graphs/Hamming/**`, `Algorithms/ShortestPaths/Hamming/**`, the
+  - Territory: `DataStructures/Graphs/Hamming/**`, `Algorithms/Graphs/ShortestPaths/Hamming/**`, the
     Hamming tests, `DSAExperimentation.Benchmarks/StrategySwaps/` and the generated problem
     benchmark classes the arm extends, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row
     changes, this item.
@@ -4407,8 +4407,8 @@ fixed workload.
       reference-node `StateNode` and its `HashMap` are not candidates and do not move in any pass.
     - Every benchmark class the arm adds or extends is named in "Measurement pending (phase 2)" by
       this pass, which changes no shipped consumer's default path.
-  - Territory: `DataStructures/Graphs/States/**`, `Algorithms/Connectivity/**` and
-    `Algorithms/MinimumSpanningTrees/**` where a state-graph consumer calls them, `Domain`'s
+  - Territory: `DataStructures/Graphs/States/**`, `Algorithms/Graphs/Connectivity/**` and
+    `Algorithms/Graphs/MinimumSpanningTrees/**` where a state-graph consumer calls them, `Domain`'s
     state-space models only where a state-graph arm needs their call shape, the tests of the
     candidate, `DSAExperimentation.Benchmarks/StrategySwaps/` and the generated problem benchmark
     classes the arm extends, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row changes,
@@ -4473,7 +4473,7 @@ fixed workload.
       consumer whose arm cannot answer those cases is dropped with the reason recorded in this
       item. The existing consumer paths stay untouched and are the control arm.
     - Every benchmark class an arm adds or extends is named in "Measurement pending (phase 2)".
-  - Territory: `Algorithms/GameSearch/RetrogradeAnalysis.cs` and its tests; the solution folders
+  - Territory: `Algorithms/Search/GameSearch/RetrogradeAnalysis.cs` and its tests; the solution folders
     `MinimumWeightedSubgraphWithTheRequiredPaths/` (LC 2203) and
     `CountVisitedNodesInADirectedGraph/` (LC 2876) and their tests; `Domain`'s games only where
     `RetrogradeAnalysis`'s arm needs their call shape; `DSAExperimentation.Benchmarks/StrategySwaps/`
@@ -7073,7 +7073,7 @@ the deferred list rather than another run.
       taken as a struct type parameter, so each call is a constrained call the JIT can inline, and
       owns storage and the capacity invariant; `FifoEvictionPolicy<TKey>`, a readonly struct, ships
       as a policy whose observable behavior no LeetCode cache problem asks for.
-  - Territory: `Mechanisms/Cache/`; `DSAExperimentation.Tests/Mechanisms/Cache/`;
+  - Territory: `Mechanisms/Caches/`; `DSAExperimentation.Tests/Mechanisms/Caches/`;
     `ARCHITECTURE.md` §13's cache row, §13.7's cache paragraph and §17.6b's mechanism paragraph;
     this item.
   - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the composed
@@ -7114,7 +7114,7 @@ the deferred list rather than another run.
     - `DeadlineEntry<TItem>` carries the deadline and scheduling sequence, which
       `DeadlineOrder<TItem>` uses to break deadline ties; time is passed in and must not run
       backwards, as `ExpiringSet` already requires.
-  - Territory: `Mechanisms/DeadlineQueue/`; `DSAExperimentation.Tests/Mechanisms/DeadlineQueue/`;
+  - Territory: `Mechanisms/Timed/`; `DSAExperimentation.Tests/Mechanisms/Timed/`;
     `ARCHITECTURE.md` §13's mechanism rows and §17.6b's mechanism paragraph; this item.
   - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the queue's laws;
     no existing type changes; no LeetCode, benchmark or solution file changes.
@@ -7159,7 +7159,7 @@ the deferred list rather than another run.
     - `BucketedDeadlineQueue<TItem>` implements it over a ring of horizon-plus-one buckets: a deadline
       must lie inside the horizon, scheduling and taking are amortized O(1), and a sweep processes at
       most one full ring per call however far the caller jumps.
-  - Territory: `Mechanisms/DeadlineQueue/`; `DSAExperimentation.Tests/Mechanisms/DeadlineQueue/`;
+  - Territory: `Mechanisms/Timed/`; `DSAExperimentation.Tests/Mechanisms/Timed/`;
     `ARCHITECTURE.md` §13's deadline row and §17.6b's mechanism paragraph; this item.
   - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the bucketed
     queue's laws; `DeadlineQueue`'s behaviour is unchanged apart from the added interface; no
@@ -7196,7 +7196,7 @@ the deferred list rather than another run.
     - `BoundedAllocator` implements it for a fixed pooled universe of 0 through capacity - 1: the
       same smallest-free selection and heap-plus-flags availability, refusing once every identity is
       held.
-  - Territory: `Mechanisms/Allocation/`, `Mechanisms/SmallestFreeAllocator/`;
+  - Territory: `Mechanisms/Allocation/`, `Mechanisms/Allocation/`;
     `DSAExperimentation.Tests/Mechanisms/Allocation/`; `ARCHITECTURE.md` §13's mechanism rows and
     §17.6b's mechanism paragraph; this item.
   - Done when: the library builds clean and `DSAExperimentation.Tests` passes with both allocators
@@ -7377,7 +7377,7 @@ the deferred list rather than another run.
       later set replaced.
     - Setting a key again restarts its life; reads and counts purge first; time is passed in and
       must not run backwards; an expiry saturates at the int's end rather than wrapping.
-  - Territory: `Mechanisms/TtlCache/`; `DSAExperimentation.Tests/Mechanisms/TtlCache/`; the
+  - Territory: `Mechanisms/Caches/`; `DSAExperimentation.Tests/Mechanisms/Caches/`; the
     generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's mechanism rows and
     §17.6b's mechanism paragraph; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the cache's laws, and
@@ -7415,7 +7415,7 @@ the deferred list rather than another run.
       window of a fixed length, counted at a moment the caller names.
     - A ring of one slot per moment in the window holds each moment's admissions; a slot is reused
       only once its moment is a whole window old, so resetting it never discards a live admission.
-  - Territory: `Mechanisms/RateLimiter/`; `DSAExperimentation.Tests/Mechanisms/RateLimiter/`; the
+  - Territory: `Mechanisms/RateLimiters/`; `DSAExperimentation.Tests/Mechanisms/RateLimiters/`; the
     generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's mechanism rows and
     §17.6b's mechanism paragraph; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the limiter's laws,
@@ -7474,8 +7474,8 @@ the deferred list rather than another run.
       while a live lease holds the key, renewing restarts a live lease, releasing frees it early,
       and a lease lapses one lease length after it was acquired or renewed.
     - It composes `TtlCache`, which gained `Remove` to forget an entry before its life ends.
-  - Territory: `Mechanisms/Leases/`, `Mechanisms/TtlCache/`;
-    `DSAExperimentation.Tests/Mechanisms/Leases/`; the generated
+  - Territory: `Mechanisms/Timed/`, `Mechanisms/Caches/`;
+    `DSAExperimentation.Tests/Mechanisms/Timed/`; the generated
     `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's mechanism rows and §17.6b's
     mechanism paragraph; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the lease laws, and
@@ -8004,7 +8004,7 @@ the deferred list rather than another run.
       (§17.6c), never read from a hidden generator.
     - It composes with the compile-time `PolicyCache<TKey,TValue,TPolicy>` as a struct policy whose
       state lives behind the references it holds.
-  - Territory: `Mechanisms/Cache/`; `DSAExperimentation.Tests/Mechanisms/Cache/`; the generated
+  - Territory: `Mechanisms/Caches/`; `DSAExperimentation.Tests/Mechanisms/Caches/`; the generated
     `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's Cache row and the two policy
     paragraphs; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the policy's laws,
@@ -8457,7 +8457,7 @@ the deferred list rather than another run.
     - `IExpiringSet<TKey>` states set, renewal and count-at-a-moment.
     - `ExpiringSet` implements it unchanged (FIFO of lives); `TtlSet` implements it over `TtlCache`
     (deadline queue) - same relation, different machinery.
-  - Territory: `Mechanisms/ExpiringSet/`; `DSAExperimentation.Tests/Mechanisms/ExpiringSet/`; the
+  - Territory: `Mechanisms/Timed/`; `DSAExperimentation.Tests/Mechanisms/Timed/`; the
     generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's ExpiringSet row; this
     item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with one script over both
@@ -8475,7 +8475,7 @@ the deferred list rather than another run.
     the three-fact contract test, the one-line `: IExpiringSet<TKey>` clause on `ExpiringSet.cs`, the
     generated index's two `implements IExpiringSet` rows, `ARCHITECTURE.md` §13's ExpiringSet row and
     this item - none a LeetCode, benchmark, solution or timed file, and no commit since touches
-    `DSAExperimentation/Mechanisms/ExpiringSet/` or its test folder. P2.78 and P2.85 did change
+    `DSAExperimentation/Mechanisms/Timed/` or its test folder. P2.78 and P2.85 did change
     `TtlCache`, which `TtlSet` composes, without changing the `Set`/`TryGetValue`/`Count` relation it
     reads, and the contract suite passes against the current cache. At HEAD `IExpiringSet<TKey>`
     states set, renewal and count-at-a-moment, each taking the caller's moment and refusing a backward
@@ -8823,7 +8823,7 @@ the deferred list rather than another run.
     - `TokenBucketLimiter(burst, unitsPerToken)` spends a token per event and refills whole tokens
       with elapsed time, capped at the burst, carrying the fractional remainder so a caller polling
       faster than a refill still earns one on schedule. Time is passed in and must not run backwards.
-  - Territory: `Mechanisms/RateLimiter/`; `DSAExperimentation.Tests/Mechanisms/RateLimiter/`; the
+  - Territory: `Mechanisms/RateLimiters/`; `DSAExperimentation.Tests/Mechanisms/RateLimiters/`; the
     generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's RateLimiter row; this
     item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the bucket's laws,
@@ -9348,7 +9348,7 @@ the deferred list rather than another run.
       the fill order makes a forward read observable: the run throws `InvalidOperationException`
       rather than returning a default. The whole table is returned, so a rolling-array realization is
       the caller's space choice over it.
-  - Territory: `Algorithms/DynamicProgramming/`; `DSAExperimentation.Tests/Algorithms/DynamicProgramming/`;
+  - Territory: `Algorithms/Search/DynamicProgramming/`; `DSAExperimentation.Tests/Algorithms/Search/DynamicProgramming/`;
     the Learning concept (a third variation and its prose) and its curated implementation; the
     regenerated `Learning/Generated/` page, study path and index; `ARCHITECTURE.md` §13's
     DynamicProgramming row; this item.
@@ -9378,7 +9378,7 @@ the deferred list rather than another run.
       is one swap to the end, a victim is the end itself, and a key the policy never saw is ignored.
       A struct whose state lives in the list and map it references, so `PolicyCache` takes it as a
       type argument.
-  - Territory: `Mechanisms/Cache/`; `DSAExperimentation.Tests/Mechanisms/Cache/`; `ARCHITECTURE.md`
+  - Territory: `Mechanisms/Caches/`; `DSAExperimentation.Tests/Mechanisms/Caches/`; `ARCHITECTURE.md`
     §13's Cache row and the two cache passages that named the shipped policies; the regenerated
     `Learning/Generated/relationships.tsv`; this item.
   - Done when: `DSAExperimentation` builds clean, the tests pass with the policy's order and with
@@ -9407,7 +9407,7 @@ the deferred list rather than another run.
       not run backwards. (Landing-time wording: P2.78 later moved both caches onto a shared internal
       `TimedEntries`, so the rule difference is now one call site while each cache's contract is
       unchanged.)
-  - Territory: `Mechanisms/IdleCache/`; `DSAExperimentation.Tests/Mechanisms/IdleCache/`;
+  - Territory: `Mechanisms/Caches/`; `DSAExperimentation.Tests/Mechanisms/Caches/`;
     `ARCHITECTURE.md` §13's mechanism row and the expiration passage; this item.
   - Done when: `DSAExperimentation` builds clean, its tests pass with the idle rule - renewal on
     read, lapse on schedule without one, purge, removal, refused configuration and backward time -
@@ -9469,7 +9469,7 @@ the deferred list rather than another run.
       optional initial solution seeding the incumbent, and `BranchAndBoundResult` reports whether a
       complete state was reached at all. The bound's admissibility and the space's finiteness are the
       caller's unchecked laws, the same shape as sortedness and non-negative weights.
-  - Territory: `Algorithms/BranchAndBound/`; `DSAExperimentation.Tests/Algorithms/BranchAndBound/`;
+  - Territory: `Algorithms/Search/BranchAndBound/`; `DSAExperimentation.Tests/Algorithms/Search/BranchAndBound/`;
     `ARCHITECTURE.md` §13's algorithms row; this item.
   - Done when: `DSAExperimentation` builds clean, its tests pass with the optimum, the pruning and
     the seeding, and `DSAExperimentation.Learning.Tests` passes; no existing type changes; no
@@ -9527,7 +9527,7 @@ the deferred list rather than another run.
       older than the window (its slot overwritten) or forward reports rather than returning a stale
       or default value. The window is the caller's knowledge of the recurrence - the furthest a read
       reaches back - and the check catches only a read outside it.
-  - Territory: `Algorithms/DynamicProgramming/`; `DSAExperimentation.Tests/Algorithms/DynamicProgramming/`;
+  - Territory: `Algorithms/Search/DynamicProgramming/`; `DSAExperimentation.Tests/Algorithms/Search/DynamicProgramming/`;
     the Learning concept's fourth variation and its prose, the curated implementation; the
     regenerated `Learning/Generated/` page, study path and index; `ARCHITECTURE.md` §13's
     DynamicProgramming row; this item.
@@ -9558,8 +9558,8 @@ the deferred list rather than another run.
       that makes a wrong prune observable. A windowed-versus-whole test compares
       `RollingTabulation.Fill` with `Tabulation.Fill` on the same recurrence for every state count
       from one to thirty.
-  - Territory: `DSAExperimentation.Tests/Algorithms/BranchAndBound/`,
-    `DSAExperimentation.Tests/Algorithms/DynamicProgramming/`; this item.
+  - Territory: `DSAExperimentation.Tests/Algorithms/Search/BranchAndBound/`,
+    `DSAExperimentation.Tests/Algorithms/Search/DynamicProgramming/`; this item.
   - Done when: both suites pass with the differential checks, and the library, its contracts and the
     Learning outputs are unchanged.
   - Must not: change a library type, weaken a hand case, or make the differential check share the
@@ -9585,7 +9585,7 @@ the deferred list rather than another run.
       feasible lefts; `SlidingWindowResult` reports the found bounds or none. Each sweep's doc states
       the monotonicity law it needs - shrinking preserves feasibility for Longest and Count, growing
       for Shortest - and none is checked, the caller's precondition as with sortedness.
-  - Territory: `Algorithms/SlidingWindow/`; `DSAExperimentation.Tests/Algorithms/SlidingWindow/`;
+  - Territory: `Algorithms/Sequences/SlidingWindow/`; `DSAExperimentation.Tests/Algorithms/Sequences/SlidingWindow/`;
     `ARCHITECTURE.md` §13's algorithms row; this item.
   - Done when: `DSAExperimentation` builds clean, its tests pass with the classic window conditions
     and the differential check, and `DSAExperimentation.Learning.Tests` passes; no existing type
@@ -9693,7 +9693,7 @@ the deferred list rather than another run.
       cache's rule picks one. `TtlCache` and `IdleCache` become thin wrappers over it, their public
       API and XML docs unchanged and their difference now a single call site. ARCHITECTURE §13 gains
       the internal row and its two cache rows name the shared store.
-  - Territory: `Mechanisms/TimedEntries/`, `Mechanisms/TtlCache/`, `Mechanisms/IdleCache/`;
+  - Territory: `Mechanisms/Timed/`, `Mechanisms/Caches/`, `Mechanisms/Caches/`;
     `ARCHITECTURE.md` §13's mechanism rows; this item.
   - Done when: both caches' suites and the whole library pass unchanged, and the learning tests pass
     (the internal type adds no index row); no public type changes; no LeetCode, benchmark or
@@ -9723,7 +9723,7 @@ the deferred list rather than another run.
       body; every existing overload passes nothing, so their behaviour is unchanged. The map is
       written rather than cleared, the source has no entry, and an A* search that stops at its
       target leaves the path to it complete.
-  - Territory: `Algorithms/ShortestPaths/ShortestPath.cs`; `DSAExperimentation.Tests/Algorithms/ShortestPaths/`;
+  - Territory: `Algorithms/Graphs/ShortestPaths/ShortestPath.cs`; `DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/`;
     the Learning concept's computational-model sentence and its regenerated page; `ARCHITECTURE.md`
     §13's ShortestPaths row; this item.
   - Done when: `DSAExperimentation` builds clean, its tests pass with the recorded paths and the
@@ -9772,7 +9772,7 @@ the deferred list rather than another run.
   Checked: the landing's stat and ancestry, the four predecessor overloads, `Explore`, `Traverse`,
   `RelaxNeighbors` and `SearchState` at HEAD, the six tests, the Release builds of both test
   projects (0 warnings), the 5,432 and 224 runs, the generated page's freshness through the
-  Learning suite, every applicable C# phase swept over `Algorithms/ShortestPaths` (clean-file,
+  Learning suite, every applicable C# phase swept over `Algorithms/Graphs/ShortestPaths` (clean-file,
   decompose-file, declare-types, placement, semantic, testing, naming and observability; the only
   live rows are pre-existing test-coverage rows), the diff-scoped report (0 of 46 findings on a
   changed line), and `git diff` naming only ARCHITECTURE's row, the two doc comments and this
@@ -9900,8 +9900,8 @@ the deferred list rather than another run.
       dictionary, mirroring P2.79's weighted ones through `StaticWeightedSuccessors`; the same map,
       the same relaxation writes, the same null refusal. Existing overloads are untouched, and the
       architecture row now says both shapes carry the map.
-  - Territory: `Algorithms/ShortestPaths/ShortestPath.cs`;
-    `DSAExperimentation.Tests/Algorithms/ShortestPaths/`; `ARCHITECTURE.md` §13's ShortestPaths row;
+  - Territory: `Algorithms/Graphs/ShortestPaths/ShortestPath.cs`;
+    `DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/`; `ARCHITECTURE.md` §13's ShortestPaths row;
     this item.
   - Done when: `DSAExperimentation` builds clean, its tests pass with both shapes' recorded paths,
     and the learning tests pass; no LeetCode, benchmark or solution file change.
@@ -9925,7 +9925,7 @@ the deferred list rather than another run.
       entries stay, and the count says how many went. Time is passed in and must not run backwards,
       the same law the deadline queue enforces for every other operation; existing operations still
       purge eagerly as before.
-  - Territory: `Mechanisms/TimedEntries/`, `Mechanisms/TtlCache/`, `Mechanisms/IdleCache/`;
+  - Territory: `Mechanisms/Timed/`, `Mechanisms/Caches/`, `Mechanisms/Caches/`;
     `DSAExperimentation.Tests/Mechanisms/` (both cache suites); `ARCHITECTURE.md` §13's three
     mechanism rows; this item.
   - Done when: the library builds clean, both cache suites pass with the explicit purges and the
@@ -9953,8 +9953,8 @@ the deferred list rather than another run.
       `IPriorityQueue` gives the same distance because the window is the heuristic and never the
       store. Existing overloads are untouched, and the architecture row says both searches take the
       frontier.
-  - Territory: `Algorithms/ShortestPaths/ShortestPath.cs`;
-    `DSAExperimentation.Tests/Algorithms/ShortestPaths/ShortestPathFrontierTests.cs`;
+  - Territory: `Algorithms/Graphs/ShortestPaths/ShortestPath.cs`;
+    `DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/ShortestPathFrontierTests.cs`;
     `ARCHITECTURE.md` §13's ShortestPaths row; this item.
   - Done when: `DSAExperimentation` builds clean, the frontier tests pass for A* under the binary
     and d-ary heaps and refuse a non-empty queue, and the learning tests pass; no LeetCode,
@@ -9979,7 +9979,7 @@ the deferred list rather than another run.
       every state from zero to forty and asserts one answer, so a divergence in any engine - the
       dictionary's hashing, the dense array's bound, the ascending fill, the ring's slot mapping -
       fails the same test.
-  - Territory: `DSAExperimentation.Tests/Algorithms/DynamicProgramming/`; this item.
+  - Territory: `DSAExperimentation.Tests/Algorithms/Search/DynamicProgramming/`; this item.
   - Done when: the suite passes with the agreement check, and the libraries and Learning outputs are
     unchanged.
   - Must not: change a library type, weaken a per-engine test, or route the comparison through the
@@ -10231,7 +10231,7 @@ the earlier verdicts stand: the only later changes in their territories are addi
 no index row) and P2.85's `Purge` additions to the two timed caches. The audit reran one load-bearing
 proof for the oldest capability, P2.21: removing
 `: ITransition<TState>` from `IImpartialGame<TState>` failed the library build with CS1061 at
-`Algorithms/GameSearch/SpragueGrundy.cs:33` and `:38`, where the solver reads `MoveCount` and `Next`
+`Algorithms/Search/GameSearch/SpragueGrundy.cs:33` and `:38`, where the solver reads `MoveCount` and `Next`
 through the weak contract; restoring the line left `git status` and `git diff` empty.
 
 - P2.1 — HELD. No file lies under `Graph/Engines/` and no C# file names `Graph.Engines.Dags`; the tree
@@ -10351,7 +10351,7 @@ through the weak contract; restoring the line left `git status` and `git diff` e
 - P2.17 — HELD, with its record's arity corrected in this commit. `IEvictionPolicy<TKey>` states the
   three notes; `PolicyCache<TKey,TValue,TPolicy>` implements `ICache` over a hash map with the policy
   a struct type parameter; `FifoEvictionPolicy<TKey>` is a readonly-struct policy; the cache suite
-  (31 facts under `Mechanisms/Cache`) passes. `LruCache` and `LfuCache` are unchanged and `ICache`
+  (31 facts under `Mechanisms/Caches`) passes. `LruCache` and `LfuCache` are unchanged and `ICache`
   gained no member. `3a16bd7ea` also added the priority-queue law suite recorded below.
 - P2.18 — HELD. `DeadlineQueue<TItem>` schedules on the priority-queue contract with
   `DeadlineEntry` and `DeadlineOrder` breaking deadline ties by scheduling sequence, time passed in
@@ -10634,8 +10634,8 @@ Reconciliation:
       predecessor map together: the queue must start empty, the map must be non-null, and the one
       Explore body performs both the chosen store's ordering and the relaxation writes. Existing
       overloads are untouched, and the architecture row says either search takes both.
-  - Territory: `Algorithms/ShortestPaths/ShortestPath.Dijkstra.cs`,
-    `ShortestPath.AStar.cs`; `DSAExperimentation.Tests/Algorithms/ShortestPaths/ShortestPathFrontierTests.cs`;
+  - Territory: `Algorithms/Graphs/ShortestPaths/ShortestPath.Dijkstra.cs`,
+    `ShortestPath.AStar.cs`; `DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/ShortestPathFrontierTests.cs`;
     `ARCHITECTURE.md` §13's ShortestPaths row; this item.
   - Done when: `DSAExperimentation` builds clean, the combined overloads record the sample graph's
     path through the chosen heap while answering the same distances, refuse a preloaded frontier,
@@ -10661,8 +10661,8 @@ Reconciliation:
       members to the one Explore body. A class, not a struct, because both members are references
       and a copied struct would share them silently. The architecture row and the tests name the
       setting.
-  - Territory: `Algorithms/ShortestPaths/FrontierAndPredecessors.cs` (new), the two overload files;
-    `DSAExperimentation.Tests/Algorithms/ShortestPaths/ShortestPathFrontierTests.cs`;
+  - Territory: `Algorithms/Graphs/ShortestPaths/FrontierAndPredecessors.cs` (new), the two overload files;
+    `DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/ShortestPathFrontierTests.cs`;
     `ARCHITECTURE.md` §13's ShortestPaths row; the regenerated `Learning/Generated/relationships.tsv`;
     this item.
   - Done when: the changed-file gate is clean on the four files, both suites pass, and the index is
@@ -10690,8 +10690,8 @@ Reconciliation:
       split by shape - `ShortestPath.Dijkstra.cs` and `ShortestPath.AStar.cs` hold the topology
       shape, `ShortestPath.Dijkstra.Weighted.cs` and `ShortestPath.AStar.Weighted.cs` the weighted
       instance - each with its own truthful header, five declarations apiece.
-  - Territory: `Algorithms/ShortestPaths/` (four overload files);
-    `DSAExperimentation.Tests/Algorithms/ShortestPaths/ShortestPathFrontierTests.cs`;
+  - Territory: `Algorithms/Graphs/ShortestPaths/` (four overload files);
+    `DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/ShortestPathFrontierTests.cs`;
     `ARCHITECTURE.md` §13's ShortestPaths row; this item.
   - Done when: the changed-file gate is clean on all five files, both suites pass, and the topology
     shape answers the same distances and paths through the chosen frontier.
@@ -10741,8 +10741,8 @@ Reconciliation:
       (state, bound) pairs: it must start empty, any witness of `IPriorityQueue` gives the same
       result because only the pop order changes, and the frontier-free overload delegates with the
       binary heap. The non-empty guard's message is a constant, as the shortest-path searches'.
-  - Territory: `Algorithms/BranchAndBound/BranchAndBound.cs`;
-    `DSAExperimentation.Tests/Algorithms/BranchAndBound/BranchAndBoundTests.cs`; `ARCHITECTURE.md`
+  - Territory: `Algorithms/Search/BranchAndBound/BranchAndBound.cs`;
+    `DSAExperimentation.Tests/Algorithms/Search/BranchAndBound/BranchAndBoundTests.cs`; `ARCHITECTURE.md`
     §13's BranchAndBound row; the regenerated `Learning/Generated/relationships.tsv` (the new
     method-level constraint adds the type's IPriorityQueue row); this item.
   - Done when: `DSAExperimentation` builds clean, the tests pass with a d-ary frontier answering the
@@ -10807,8 +10807,8 @@ Reconciliation:
       the same node - refusing a null map and a chain the map does not hold (an unreachable target,
       or one a search did not reach). It is the first public member in the engine file, beside the
       private loop it serves.
-  - Territory: `Algorithms/ShortestPaths/ShortestPath.cs`;
-    `DSAExperimentation.Tests/Algorithms/ShortestPaths/ShortestPathTests.cs`; `ARCHITECTURE.md` §13's
+  - Territory: `Algorithms/Graphs/ShortestPaths/ShortestPath.cs`;
+    `DSAExperimentation.Tests/Algorithms/Graphs/ShortestPaths/ShortestPathTests.cs`; `ARCHITECTURE.md` §13's
     ShortestPaths row; this item.
   - Done when: `DSAExperimentation` builds clean, the tests pass with the recovered sample path, the
     single-node answer and the two refusals, and the learning tests pass; no LeetCode, benchmark or
@@ -10831,7 +10831,7 @@ Reconciliation:
     - The class comment states the composed axes, the `FrontierAndPredecessors` setting, `Path`,
       and the shape split with one Explore core; the concept page's computational-model sentence
       adds that `ShortestPath.Path` walks the recorded map into the chain. The page regenerates.
-  - Territory: `Algorithms/ShortestPaths/ShortestPath.cs` (comment only);
+  - Territory: `Algorithms/Graphs/ShortestPaths/ShortestPath.cs` (comment only);
     `DSAExperimentation.Learning/Concepts/ShortestPathRelaxation.md` and its regenerated page; this
     item.
   - Done when: the learning suite passes with the regenerated page fresh and the gate is clean on
@@ -11423,8 +11423,8 @@ Reconciliation:
   2026-12-05; the owner's architectural-stabilization round; no timed code changes).**
   - Why: P2.127, P2.129 and P2.130 curated proposals for questions whose solutions already call the
     concept's library types - Climbing Stairs, Coin Change and the DP questions use
-    Algorithms.DynamicProgramming; the shortest-path questions use Algorithms.ShortestPaths; Implement
-    Trie uses the trie types; the combination questions use Algorithms.Backtracking; Number of
+    Algorithms.Search.DynamicProgramming; the shortest-path questions use Algorithms.Graphs.ShortestPaths; Implement
+    Trie uses the trie types; the combination questions use Algorithms.Search.Backtracking; Number of
     Islands reaches connected components - so "not implemented; would apply" presented existing work
     as missing. The review's proposed relation means a concept the solution does not use, as Number
     of Islands does not use a maintained partition.
@@ -11706,7 +11706,7 @@ Reconciliation:
       `MonotonePredicateSearch.FirstTrue(0, length - 1, items[i] >= target)`, and the empty array
       answers zero from both. The rule states that sortedness is what makes it monotone; the search
       does not check that, as the concept's precondition says.
-  - Territory: `DSAExperimentation.Tests/Algorithms/Searching/LowerBoundEquivalenceTests.cs`; this
+  - Territory: `DSAExperimentation.Tests/Algorithms/Sequences/Searching/LowerBoundEquivalenceTests.cs`; this
     item.
   - Done when: the main test project passes with the two facts, the learning suite is unchanged, and
     the gate reports no finding on the new file.
@@ -11767,7 +11767,7 @@ Reconciliation:
       nondecreasing caller-named times and compares each renewal answer and count with a dictionary
       model written from the stated rule (expiry now plus the lifetime, saturating; alive while the
       expiry is later than now).
-  - Territory: `DSAExperimentation.Tests/Mechanisms/ExpiringSet/ExpiringSetModelTests.cs`; this
+  - Territory: `DSAExperimentation.Tests/Mechanisms/Timed/ExpiringSetModelTests.cs`; this
     item.
   - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
     gate reports no finding on the new file.
@@ -11788,7 +11788,7 @@ Reconciliation:
       leaves, a set of an existing key and a hit both uses; or the least frequently used leaves, the
       least recently touched among equal frequencies, every use adding one and a new key starting
       at one.
-  - Territory: `DSAExperimentation.Tests/Mechanisms/Cache/EvictionCacheModelTests.cs`; this item.
+  - Territory: `DSAExperimentation.Tests/Mechanisms/Caches/EvictionCacheModelTests.cs`; this item.
   - Done when: the main test project passes with the two facts, the learning suite is unchanged,
     and the gate reports no finding on the new file.
   - Must not: derive a model from the implementation's internals, or read one seed as exhaustive.
@@ -11806,7 +11806,7 @@ Reconciliation:
     - A differential test schedules 300 items through seeded operations with deadlines before, at
       and after the current moment and takes at nondecreasing times, comparing each take and count
       with a list model of the rule.
-  - Territory: `DSAExperimentation.Tests/Mechanisms/DeadlineQueue/DeadlineQueueModelTests.cs`;
+  - Territory: `DSAExperimentation.Tests/Mechanisms/Timed/DeadlineQueueModelTests.cs`;
     this item.
   - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
     gate reports no finding on the new file.
@@ -11826,7 +11826,7 @@ Reconciliation:
       already-released and never-issued numbers around the issued range, and compares every handed
       number and every release answer with a counter-and-sorted-set model of the rule.
   - Territory:
-    `DSAExperimentation.Tests/Mechanisms/SmallestFreeAllocator/SmallestFreeAllocatorModelTests.cs`;
+    `DSAExperimentation.Tests/Mechanisms/Allocation/SmallestFreeAllocatorModelTests.cs`;
     this item.
   - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
     gate reports no finding on the new file.
@@ -11848,7 +11848,7 @@ Reconciliation:
       is held while its expiry (now plus the length, saturating) is later than now, only a free key
       is acquired, only a held one renewed, and an early release removes whatever entry the set
       holds - a time-bearing call would already have purged a lapsed one.
-  - Territory: `DSAExperimentation.Tests/Mechanisms/Leases/LeaseSetModelTests.cs`; this item.
+  - Territory: `DSAExperimentation.Tests/Mechanisms/Timed/LeaseSetModelTests.cs`; this item.
   - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
     gate reports no finding on the new file.
   - Must not: write the model from the TTL cache's internals, or read one seed as exhaustive.
@@ -11866,7 +11866,7 @@ Reconciliation:
     - The deadline model test gained a second fact: 300 seeded schedules with deadlines inside the
       horizon and takes at nondecreasing times, compared with the same earliest-due list model; the
       handlers were widened to IDeadlineQueue so both configurations run the same comparison.
-  - Territory: `DSAExperimentation.Tests/Mechanisms/DeadlineQueue/DeadlineQueueModelTests.cs`; this
+  - Territory: `DSAExperimentation.Tests/Mechanisms/Timed/DeadlineQueueModelTests.cs`; this
     item.
   - Done when: the main test project passes with both facts, the learning suite is unchanged, and
     the gate reports no finding on the changed file.
@@ -11968,7 +11968,7 @@ Reconciliation:
       recurrence's plain recursion, with the hash-cached and dense-cached memoizers agreeing on the
       last state.
   - Territory:
-    `DSAExperimentation.Tests/Algorithms/DynamicProgramming/RecurrenceEngineDifferentialTests.cs`;
+    `DSAExperimentation.Tests/Algorithms/Search/DynamicProgramming/RecurrenceEngineDifferentialTests.cs`;
     this item.
   - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
     gate reports no finding on the new file.
@@ -11988,7 +11988,7 @@ Reconciliation:
       at nondecreasing caller-named times, comparing every admit answer with a model of the stated
       rule: whole tokens per elapsed units with the remainder carried, the level capped at the
       burst, an admission spending one or refused without one.
-  - Territory: `DSAExperimentation.Tests/Mechanisms/RateLimiter/TokenBucketLimiterModelTests.cs`;
+  - Territory: `DSAExperimentation.Tests/Mechanisms/RateLimiters/TokenBucketLimiterModelTests.cs`;
     this item.
   - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
     gate reports no finding on the new file.
@@ -12007,7 +12007,7 @@ Reconciliation:
     - Three seeded facts over 100 trials each: the sorted copy equals the ordering reference and the
       input array is unchanged; the in-place overload matches the reference under a descending
       comparer; and keyed pairs keep their original order within each key group.
-  - Territory: `DSAExperimentation.Tests/Algorithms/Sorting/MergeSortDifferentialTests.cs`; this
+  - Territory: `DSAExperimentation.Tests/Algorithms/Sequences/Sorting/MergeSortDifferentialTests.cs`; this
     item.
   - Done when: the main test project passes with the three facts, the learning suite is unchanged,
     and the gate reports no finding on the new file.
@@ -12051,7 +12051,7 @@ Reconciliation:
       with the outward counts, and the longest palindromic substring with the leftmost longest brute
       answer. The rolling hash is an equality screen, not an oracle; a collision at these sizes is
       the event its own note prices at about 1e-18.
-  - Territory: `DSAExperimentation.Tests/Algorithms/StringMatching/StringMatchingCrossCheckTests.cs`;
+  - Territory: `DSAExperimentation.Tests/Algorithms/Sequences/StringMatching/StringMatchingCrossCheckTests.cs`;
     this item.
   - Done when: the main test project passes with the five facts, the learning suite is unchanged,
     and the gate reports no finding on the new file.
@@ -12078,7 +12078,7 @@ Reconciliation:
       search stops once the primary columns are covered. Generated rows therefore meet at least one
       primary column, as every real reduction's rows do; whether the contract should admit
       secondary-only rows is left to the owner.
-  - Territory: `DSAExperimentation.Tests/Algorithms/ExactCover/ExactCoverDifferentialTests.cs`;
+  - Territory: `DSAExperimentation.Tests/Algorithms/Search/ExactCover/ExactCoverDifferentialTests.cs`;
     this item.
   - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
     gate reports no finding on the new file.
@@ -12099,7 +12099,7 @@ Reconciliation:
       returned cover is accepted by `ExactCover.IsCover` and that the search's count is at most the
       exhaustive count; the generator now takes a row-shape enum so the primary-meeting fact stays
       exact while this one widens.
-  - Territory: `DSAExperimentation.Tests/Algorithms/ExactCover/ExactCoverDifferentialTests.cs`; this
+  - Territory: `DSAExperimentation.Tests/Algorithms/Search/ExactCover/ExactCoverDifferentialTests.cs`; this
     item.
   - Done when: the main test project passes with both facts, the learning suite is unchanged, and
     the gate reports no finding on the changed file.
@@ -12118,7 +12118,7 @@ Reconciliation:
       edges - disconnected components, isolated nodes and the empty graph included - and compares
       the checker with an exhaustive search over every two-coloring of the adjacency matrix. The
       reference shares no traversal with the checker.
-  - Territory: `DSAExperimentation.Tests/Algorithms/Bipartiteness/BipartiteCheckDifferentialTests.cs`;
+  - Territory: `DSAExperimentation.Tests/Algorithms/Graphs/Bipartiteness/BipartiteCheckDifferentialTests.cs`;
     this item.
   - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
     gate reports no finding on the new file.
@@ -12140,7 +12140,7 @@ Reconciliation:
       successors a loss, unknown at rest a draw - and checks both `Solve` and `SolveByPredecessors`
       against it position by position.
   - Territory:
-    `DSAExperimentation.Tests/Algorithms/GameSearch/RetrogradeAnalysisDifferentialTests.cs`; this
+    `DSAExperimentation.Tests/Algorithms/Search/GameSearch/RetrogradeAnalysisDifferentialTests.cs`; this
     item.
   - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
     gate reports no finding on the new file.
@@ -12161,7 +12161,7 @@ Reconciliation:
       MoveNumberOrder and under ReversedMoveOrder, against a plain recursive definition of the game
       (a move's gain less the opponent's value of the successor, the best over the moves).
   - Territory:
-    `DSAExperimentation.Tests/Algorithms/GameSearch/ScoringGameSearchDifferentialTests.cs`; this
+    `DSAExperimentation.Tests/Algorithms/Search/GameSearch/ScoringGameSearchDifferentialTests.cs`; this
     item.
   - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
     gate reports no finding on the new file.
@@ -12183,7 +12183,7 @@ Reconciliation:
       no recursion. The first reference draft marked successor numbers in an array sized by the
       current move count, and a successor's number can be larger; the marking was bounded to the
       numbers a mex can be below.
-  - Territory: `DSAExperimentation.Tests/Algorithms/GameSearch/SpragueGrundyDifferentialTests.cs`;
+  - Territory: `DSAExperimentation.Tests/Algorithms/Search/GameSearch/SpragueGrundyDifferentialTests.cs`;
     this item.
   - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
     gate reports no finding on the new file.
@@ -12204,7 +12204,7 @@ Reconciliation:
       whether a solution exists, and that a reported solution satisfies every constraint.
     - Harness lesson recorded: the engine re-offers a solution state to its candidates, so a
       scenario's candidates must run out there; the first draft's scenario did not and overflowed.
-  - Territory: `DSAExperimentation.Tests/Algorithms/Backtracking/BacktrackingDifferentialTests.cs`;
+  - Territory: `DSAExperimentation.Tests/Algorithms/Search/Backtracking/BacktrackingDifferentialTests.cs`;
     this item.
   - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
     gate reports no finding on the new file.
@@ -12439,7 +12439,7 @@ measured.
     reduce order's `Enter` and `Exit` over the compacted children. Nothing holds the four derivations
     to the same orders, and nothing states the metamorphic properties the orders obey.
   - Change:
-    - `IBinaryOrderStrategy<TVertex, TSlots>` in `Algorithms/Reducing/`: the binary tier's order
+    - `IBinaryOrderStrategy<TVertex, TSlots>` in `Algorithms/Graphs/Reducing/`: the binary tier's order
       axis, whose `Evaluate` receives a `TSource : struct, IChildSlotsSource<TVertex, TSlots>` - the
       value that makes each vertex's slot view - because the orders that need position are stated
       over a slots witness rather than over a successor value. `IReduceOrderStrategy` is left as
@@ -12453,7 +12453,7 @@ measured.
       settled shape: over the form's `int` vertex the absence test is the contract's presence member
       (`HasChildIn`), not a null, so this order and P3.1-W2's slots view read the same settled shape
       and the suite below is configured over it.
-    - `Reduce.Binary` and `Reduce.BinaryFromAll` in `Algorithms/Reducing/`: the binary tier's entry
+    - `Reduce.Binary` and `Reduce.BinaryFromAll` in `Algorithms/Graphs/Reducing/`: the binary tier's entry
       points, `(TSource source, TVertex root)` and
       `(TSource source, IEnumerable<TVertex> roots)`, each with an order strategy and an algebra, in
       the full form (a caller-supplied seed) and the natural convenience (the algebra's seed) P2.2's
@@ -12461,7 +12461,7 @@ measured.
       Pre-order and post-order need no new entry point: they are `Reduce.Tree` over
       `SlotTreeSuccessors` with the depth-first order, whose `Enter` is the pre-order moment and
       whose `Exit` the post-order one. The slot order is what the tree tier cannot express.
-    - `BinaryTreeOrderContractTests` in `DSAExperimentation.Tests/Algorithms/Reducing/`, generic over
+    - `BinaryTreeOrderContractTests` in `DSAExperimentation.Tests/Algorithms/Graphs/Reducing/`, generic over
       the slots witness and handed a built fixture and its root, stating laws and metamorphic
       properties rather than agreement (§21.5): pre-order, in-order and post-order each visit every
       node exactly once; pre-order is the node then the left slot's subtree then the right slot's;
@@ -12481,8 +12481,8 @@ measured.
       the tiers its witness declares.
     - Tests configure the suite over the dedicated tree's slots, over the form's slots, and hold
       every compatible cell of the matrix to the same answers as the dedicated reference.
-  - Territory: `Algorithms/Reducing/` for the order contract, the in-order order and `Reduce.Binary`;
-    `DSAExperimentation.Tests/Algorithms/Reducing/**`,
+  - Territory: `Algorithms/Graphs/Reducing/` for the order contract, the in-order order and `Reduce.Binary`;
+    `DSAExperimentation.Tests/Algorithms/Graphs/Reducing/**`,
     `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/**` and
     `DSAExperimentation.Tests/DataStructures/Graphs/Contracts/Topologies/**` for the suite, its
     fixtures and the matrix tests; `ARCHITECTURE.md` §13.3's row for `Reducing/`, §13.9's paragraph
@@ -12649,8 +12649,8 @@ measured.
       implemented, admitted, verified, measured, or excluded with its reason), the workload's
       identity, the scope and the metrics - in ARCHITECTURE §21.2's paragraph on declarations.
     - The phase-3 pending list records each class's rows as measured, with its A/A.
-  - Territory: `Algorithms/Folding/ZipFoldAlgebra.cs`, or the evaluation it feeds, for D10's winning
-    form only; `DSAExperimentation.Tests/Algorithms/Folding/**` for the fixture that holds the
+  - Territory: `Algorithms/Graphs/Folding/ZipFoldAlgebra.cs`, or the evaluation it feeds, for D10's winning
+    form only; `DSAExperimentation.Tests/Algorithms/Graphs/Folding/**` for the fixture that holds the
     changed form to the product algebra's answers; `DSAExperimentation.Benchmarks/StrategySwaps/` for
     the losing arms' removal; `ARCHITECTURE.md` §13.7's records, §21.2's declaration paragraph, §21.5
     if a detail changes; this item.
@@ -13055,7 +13055,7 @@ P3.4 was specified when phase 3's arms did, and it runs before the phase-4 audit
       The binary tier declares a slot order the tree tier's compacted children cannot express, and a
       height reads no order, so the matrix records that cell incompatible and no strategy claims it.
     - A graph-tier reduce algebra answering the deepest node's depth plus one, in
-      `Algorithms/Reducing/` beside the order strategies, because the graph tier's entry point threads
+      `Algorithms/Graphs/Reducing/` beside the order strategies, because the graph tier's entry point threads
       a reduce algebra through Enter and Exit while `HeightAlgebra` is a fold algebra; the DAG tier
       reuses `HeightAlgebra` unchanged.
     - The two existing strategies stay: `MaxDepthByRecursion` is the direct solution, and
@@ -13065,8 +13065,8 @@ P3.4 was specified when phase 3's arms did, and it runs before the phase-4 audit
       by its `LeetCodeQuestion` attribute, `CatalogCaseTests` runs it over LC 104's catalog cases, and
       `CatalogBenchmarkGenerator` writes its arm.
   - Territory: `DSAExperimentation.LeetCode.Solutions/MaximumDepthOfBinaryTree/`;
-    `DSAExperimentation/Algorithms/Reducing/` for the graph-tier algebra only;
-    `DSAExperimentation.Tests/Algorithms/Reducing/**` for its contract;
+    `DSAExperimentation/Algorithms/Graphs/Reducing/` for the graph-tier algebra only;
+    `DSAExperimentation.Tests/Algorithms/Graphs/Reducing/**` for its contract;
     `DSAExperimentation.LeetCode.Solutions.Tests/MaximumDepthOfBinaryTree/**` only to retire what the
     catalog now proves; `ARCHITECTURE.md` §13.7's tier matrix and §13.3's row for `Reducing/`; this
     item.
@@ -14772,7 +14772,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   (balanced tree) for graph-fold to DAG-fold, `SkewedFoldTierBenchmarks` (deep chain) for DAG-fold to
   tree-fold. Both classes measure all three tiers, so either could serve both records; one each keeps
   the evidence distinct and names the case where the removed state shows. (w1)
-- 2026-12-03 — P1.4-W2 names the library ends fully-qualified (`DSAExperimentation.Algorithms.Folding
+- 2026-12-03 — P1.4-W2 names the library ends fully-qualified (`DSAExperimentation.Algorithms.Graphs.Folding
   .Dags.DagFold`, `...Trees.TreeFold`) where a learning concept shares the type's simple name: inside
   `DSAExperimentation.Learning.Concepts` the same-namespace concept shadows the imported library type,
   so a bare `typeof(DagFold)` names the concept and `RelationshipEnd.LibraryType` refuses it. (w1)
@@ -15572,7 +15572,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   lint scope applies beyond that run. Closing it is this pass's unit of work because the one ready
   implementation item is claimed (P2.6-W2 by w1), P2.7's arms wait on it, P2.5-W3 and P2.6-W1b wait
   on the owner, and phase 3 awaits the phase-2 audit. (w4)
-- 2026-12-04 — P2.6-W2's `HeapByTopology` is filed in `Algorithms/Sifting/`, not the
+- 2026-12-04 — P2.6-W2's `HeapByTopology` is filed in `Algorithms/Graphs/Dags/Trees/Sifting/`, not the
   `DataStructures/Graphs/Dags/Trees/Heaps/` path the item names: §13.5's tier override moves a type that composes an
   `Algorithms/` engine up to `Algorithms/` (tier 1 may not depend on tier 2), exactly as
   `HammingDistances` and `CompressedCoordinates` are filed, and `LayeringTests` enforces it. The
@@ -15743,7 +15743,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   W1g's value-vertex `BreadthFirstDistances` overloads; no answering facade is added beside them.
   `LayeringTests` withholds Algorithms from DataStructures, so a `StateSpaceDistances` wrapper that
   called `BreadthFirstDistances` could not sit in the item's territory, and the item names no
-  `Algorithms/ShortestPaths` file, which W1g owns. The witnesses are held to the reference answers in
+  `Algorithms/Graphs/ShortestPaths` file, which W1g owns. The witnesses are held to the reference answers in
   `StateGraphTests`, `StateTopologyTests`, `SlidingPuzzleTests` and `LockTurnsTests`; a walk's start
   must be ranked (`IndexOf` answers -1 for an unkept state) before the dense guard is entered, as
   `GridShortestPath.Distance` checks for a walled start. (w5)
@@ -18075,7 +18075,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `Tarjan_ValueVertexUniverse_FindsWhatTheReferenceNodesFind`,
   `Count_ValueVertexUniverse_CountsWhatTheReferenceNodesCount`), the parallel-edge and root cases
   are present (`Find_ParallelEdgeBetweenSamePair_*`, `Find_StarGraph_*`), all 33
-  `Algorithms.Connectivity` tests pass at HEAD, and "Measurement pending (phase 2)" names every
+  `Algorithms.Graphs.Connectivity` tests pass at HEAD, and "Measurement pending (phase 2)" names every
   class the item's closing bullet requires. The one correction: its Change said `Count` and
   `ReduceEach` gained instance overloads "with the full form and the natural-order convenience",
   but `ReduceEach` has no child-order parameter and one instance overload — its full form — so the
@@ -18089,7 +18089,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   on P3.4, and phase 4 on the phase-2 audit), and the phase-2 audit reads this item. It claims
   `records-p2.4-w3-audit`. Checked: the three source files and their tests at HEAD, `git show
   42504110d --stat` and its diff over the three files, `git show 42504110d^:<file>` over the
-  pre-change signatures, `dotnet test --filter FullyQualifiedName~Algorithms.Connectivity` (33/33),
+  pre-change signatures, `dotnet test --filter FullyQualifiedName~Algorithms.Graphs.Connectivity` (33/33),
   and `git diff` showing only this ledger. Docs-only, so the ledger is the only changed file and no
   build, test or lint scope applies beyond the lander's gate. (w3)
 - 2026-12-04 — P2.4-W2's shipped state holds against its done-when at HEAD, with three text
@@ -18287,7 +18287,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the mutated build (7 failures), and `git diff` showing only this ledger. Docs-only, so the ledger
   is the only changed file and no build, test or lint scope applies beyond the lander's gate. (w2)
 - 2026-12-04 — P2.6-W2's record holds against HEAD except for one statement about what the sift
-  consumes. `HeapByTopology<Element, TOrder>` is at `Algorithms/Sifting/HeapByTopology.cs` as a
+  consumes. `HeapByTopology<Element, TOrder>` is at `Algorithms/Graphs/Dags/Trees/Sifting/HeapByTopology.cs` as a
   public sealed class with `Heap`'s surface (`Count`, `Push`, `TryPeek`, `TryPop`); `Push` appends
   and walks `SiftUpPath` from the new slot (successor the parent while the element outranks it), and
   `TryPop` swaps the root with the last element, removes it, and walks `SiftDownPath` from slot 0
@@ -18883,7 +18883,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 - 2026-12-04 — P2.6-W2's record holds when re-read against its done-when at HEAD, and the two
   ARCHITECTURE statements of its mechanism are corrected: only the down-sift reads the heap witness.
   The item's Change, Why and Proof are accurate — `HeapByTopology<Element, TOrder>` is a public
-  sealed class in `Algorithms/Sifting/` with `Heap`'s public surface (`Count`, `Push`, `TryPeek`,
+  sealed class in `Algorithms/Graphs/Dags/Trees/Sifting/` with `Heap`'s public surface (`Count`, `Push`, `TryPeek`,
   `TryPop`; `HeapByTopology.cs:34-92`), `Push` sifts up over a one-step path whose successor is
   `HeapArrayIndex.Parent` while the moved element outranks it (`:97-129`), `TryPop` sifts down over
   one whose successor is the highest-priority child `HeapArraySuccessors` reports (`:134-174`), and
@@ -19498,7 +19498,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   internal `HeapArraySlots` and the layouts; the four public witnesses inherit
   `TreeSuccessorsContractTests` and the internal one composes `SuccessorLaws`; the two benchmarks
   sit under `StrategySwaps` and are named in "Measurement pending (phase 2)"; `HeapByTopology` is
-  in `Algorithms/Sifting/` with its specialization record at §13.7 (`:1927-1938`); and ARCHITECTURE
+  in `Algorithms/Graphs/Dags/Trees/Sifting/` with its specialization record at §13.7 (`:1927-1938`); and ARCHITECTURE
   §13.7 (`:1101-1127`, `:1185-1206`), §13.9 (`:1446-1451`), §13.10 (`:1687`), §13.13
   (`:1913-1924`) and §13.3's folder row (`:903`) state the mechanisms the parent summarizes. The
   second correction: the parent said the derived heap walks the heap successor witness, where
@@ -20736,7 +20736,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   overloads, `Explore`, `Traverse`, `RelaxNeighbors` and `SearchState` at HEAD, the six tests, the
   Release builds of both test projects (0 warnings), `DSAExperimentation.Tests` 5,432 of 5,432 and
   `DSAExperimentation.Learning.Tests` 224 of 224 at HEAD, the generated page's freshness through
-  the Learning suite, the eight applicable C# phases swept over `Algorithms/ShortestPaths` with
+  the Learning suite, the eight applicable C# phases swept over `Algorithms/Graphs/ShortestPaths` with
   diff-scoped findings (0 of 46 on a changed line), and `git diff` naming only ARCHITECTURE's row,
   two doc comments and this ledger. The C# change is comments only, so the library's IL is
   unchanged. (w1)
@@ -20910,7 +20910,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   changed file and no build, test or lint scope applies beyond the lander's gate. (w5)
 - 2026-12-05 — P2.26's record holds when re-read against HEAD, with its landing counts marked as the
   landing's. `4e0699b5a` is an ancestor of HEAD and five files, none a LeetCode, benchmark or
-  solution file; the diff since it over `Mechanisms/Leases/` and the lease tests is empty, and
+  solution file; the diff since it over `Mechanisms/Timed/` and the lease tests is empty, and
   `TtlCache`'s later composition over `TimedEntries` (P2.78) and explicit `Purge` (P2.85) keep
   `Remove` and the presence-check contract the record names. The set reads no clock, `TryAcquire`
   refuses a live lease, `TryRenew` restarts only a live one, `Release` is `Remove`, §13's row and
@@ -21201,7 +21201,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `TtlSet`, the three-fact contract test, the one-line `: IExpiringSet<TKey>` clause on
   `ExpiringSet.cs`, the generated index's two `implements` rows, `ARCHITECTURE.md` §13's ExpiringSet
   row and this item - none a LeetCode, benchmark, solution or timed file, and no commit since touches
-  `DSAExperimentation/Mechanisms/ExpiringSet/` or its test folder. At HEAD `IExpiringSet<TKey>` states
+  `DSAExperimentation/Mechanisms/Timed/` or its test folder. At HEAD `IExpiringSet<TKey>` states
   set, renewal and count-at-a-moment, each taking the caller's moment and refusing a backward one;
   `ExpiringSet` implements it over the FIFO of lives unchanged, `TtlSet` over `TtlCache<TKey, bool>`,
   and no clock is read anywhere under `Mechanisms/`. P2.78 and P2.85 moved `TtlCache` onto the shared
@@ -22069,7 +22069,7 @@ using) removed from 1,111 files.
       positions: O(n) to prepare, O(log n) per query, no recursion.
     - LC 3841, 3515 and 3590 moved onto it with no arm measurably slower (`e2af1827`, `e7674dea`,
       `7ac821a1`, `adc2b24e`).
-    - The LCA sits beside the tour, not in `Algorithms/Ancestry`, because it is hardwired to one
+    - The LCA sits beside the tour, not in `Algorithms/Graphs/Dags/Trees/Ancestry`, because it is hardwired to one
       concrete type (§13.5, `b26afb45`).
 
   Two smaller follow-ups, both done:

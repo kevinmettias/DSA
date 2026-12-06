@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.StringMatching;
+using DSAExperimentation.Algorithms.Sequences.StringMatching;
 
 namespace DSAExperimentation.LeetCode.Solutions.SubstringMatchingPattern;
 
@@ -42,7 +42,7 @@ internal static class SubstringMatchingPatternSolution
         => window.Length >= prefix.Length + suffix.Length
             && window.StartsWith(prefix) && window.EndsWith(suffix);
 
-    // This repo's own KMP search (Algorithms.StringMatching.PrefixFunctionSearch):
+    // This repo's own KMP search (Algorithms.Sequences.StringMatching.PrefixFunctionSearch):
     // one O(subject.Text.Length + prefix.Length) pass locates every prefix occurrence, one more
     // every suffix occurrence, and the answer is a single comparison between the
     // earliest prefix start and the latest suffix start.

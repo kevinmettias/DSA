@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Sorting;
 using DSAExperimentation.Domain.Mathematics.Geometry;
+using DSAExperimentation.Algorithms.Sequences.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.TypeOfTriangle;
 

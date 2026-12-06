@@ -7,7 +7,7 @@ namespace DSAExperimentation.Domain.Mathematics.Combinatorics.ExactCovers;
 // once rather than exactly once, which is what the n-queens puzzle needs of its diagonals: a
 // diagonal may hold no queen. Sudoku, the n-queens puzzle and polyomino tilings are each this
 // problem; which rows and columns they make is each one's own fact, and the procedures that find a
-// cover are Algorithms/ExactCover's. Primary columns are numbered first, from 0, and secondary
+// cover are Algorithms/Search/ExactCover's. Primary columns are numbered first, from 0, and secondary
 // columns after them. Every row meets at least one primary column, as Knuth assumes: a row meeting
 // only secondary columns could join any cover leaving them free, so a search has no reason to
 // choose it. The problem is an instance struct, so it can carry a puzzle's input, and a

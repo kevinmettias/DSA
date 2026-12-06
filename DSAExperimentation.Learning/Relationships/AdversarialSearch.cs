@@ -10,13 +10,13 @@ namespace DSAExperimentation.Learning.Relationships;
 internal static class AdversarialSearchRelationships
 {
     private const string RetrogradeSource =
-        "DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs";
+        "DSAExperimentation/Algorithms/Search/GameSearch/RetrogradeAnalysis.cs";
 
     private const string GrundySource =
-        "DSAExperimentation/Algorithms/GameSearch/SpragueGrundy.cs";
+        "DSAExperimentation/Algorithms/Search/GameSearch/SpragueGrundy.cs";
 
     private const string NegamaxSource =
-        "DSAExperimentation/Algorithms/GameSearch/Negamax.cs";
+        "DSAExperimentation/Algorithms/Search/GameSearch/Negamax.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [

@@ -11,7 +11,7 @@ namespace DSAExperimentation.Domain.Games.Sudoku;
 // reads the grid's partition, so box grids and jigsaw grids reduce alike. A row is numbered
 // (cell x n) + symbol, the cell row by row, and symbols are numbered 0 to n - 1; which characters
 // write them is the board's notation, an alphabet whose first n letters are the grid's symbols. The
-// search that finds a cover is Algorithms/ExactCover's. The struct carries nothing, so default
+// search that finds a cover is Algorithms/Search/ExactCover's. The struct carries nothing, so default
 // is the problem; its numbers are the grid's, static abstract members that fold per grid.
 /// <summary>Sudoku as an exact cover: placements as rows, constraints as columns.</summary>
 /// <typeparam name="TGrid">The grid, such as <see cref="ClassicSudoku"/>.</typeparam>

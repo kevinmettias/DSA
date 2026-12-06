@@ -139,7 +139,7 @@ reorgs made it physical:
    `DataStructures/Sorting/` were named after the algorithms that consume them — the second reorg's
    mistake made in the opposite direction — and moved together to `DataStructures/Sequences/`. The
    check surfaced `SearchRange.cs` and `SortBounds.cs` sitting in those folders as if they were
-   Representations of the sequence; they moved to `Algorithms/Searching/` and `Algorithms/Sorting/`,
+   Representations of the sequence; they moved to `Algorithms/Sequences/Searching/` and `Algorithms/Sequences/Sorting/`,
    correcting a misclassification that predated every reorg.
 5. **`BinaryTree` rejoins `Graph`; `ICache`** (0f690716). `BinaryTree` sat as a sibling of `Graph/`
    even though `BinaryTreeTopology.cs` implements `ITreeTopology` and its own doc comment said it
@@ -215,7 +215,7 @@ existed:
   `GeneNode`/`GeneMutationNode` for LC 433 — five copies of one Hamming-distance graph, with
   `IsOneLetterApart`/`IsOneCharApart` written out four times.
 - **Test-project code reached across its own layers.** `MinimumTimeVisitingAllPointsTests`, a
-  LeetCode coverage test, imported `DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures` to
+  LeetCode coverage test, imported `DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures` to
   borrow `WeightedGridNode` and `ChebyshevHeuristic`.
 
 The pilot migration alone took `TwoSum`, `AddBinary` and `OpenTheLock` from 4 assertions to 28.
@@ -232,8 +232,8 @@ misclassifications followed, all caught on review:
 | Was | Is now | Why the original was wrong |
 | --- | --- | --- |
 | `Domain/Grids/WeightedGridNode`, `WeightedGridTopology`, `WeightedGrid` | `DataStructures/Graphs/Grids/` | `DataStructures/Graphs/Grids/` already held `Grid`/`GridNode`/`GridTopology`/`GridChildren` — the unweighted (`IGraphTopology`) sibling of the same thing. Splitting siblings across two tiers is indefensible. |
-| `Domain/Grids/ManhattanHeuristic`, `ChebyshevHeuristic` | `Algorithms/ShortestPaths/` | They implement `IPathHeuristic`, an `Algorithms/` contract, and belong beside `ZeroHeuristic`. `IPathHeuristic`'s own doc comment already read *"Every heuristic in this codebase (ZeroHeuristic, ManhattanHeuristic) is consistent"*. |
-| `Domain/RootedTrees/*`, `Domain/Hamming/*` | `DataStructures/Graph/Engines/Dags/Trees/`, `DataStructures/Graphs/Hamming/` (+ `Algorithms/ShortestPaths/Hamming/HammingDistances.cs`) | Pure Representation + Topology. `RootedTreeNode` is the n-ary sibling of `BinaryTreeNode`, already in that folder, and the Hamming graph's edge rule is a shape rule like `GridTopology`'s. |
+| `Domain/Grids/ManhattanHeuristic`, `ChebyshevHeuristic` | `Algorithms/Graphs/ShortestPaths/` | They implement `IPathHeuristic`, an `Algorithms/` contract, and belong beside `ZeroHeuristic`. `IPathHeuristic`'s own doc comment already read *"Every heuristic in this codebase (ZeroHeuristic, ManhattanHeuristic) is consistent"*. |
+| `Domain/RootedTrees/*`, `Domain/Hamming/*` | `DataStructures/Graph/Engines/Dags/Trees/`, `DataStructures/Graphs/Hamming/` (+ `Algorithms/Graphs/ShortestPaths/Hamming/HammingDistances.cs`) | Pure Representation + Topology. `RootedTreeNode` is the n-ary sibling of `BinaryTreeNode`, already in that folder, and the Hamming graph's edge rule is a shape rule like `GridTopology`'s. |
 
 That left three folders in `Domain/`: `Locks`, `Modular` and `SlidingPuzzle`.
 
@@ -289,7 +289,7 @@ sequences themselves — a deliberate change in what is measured.
   writing tests could not clear the finding — and waived it on that basis. All three claims were
   wrong. The waivers were withdrawn and replaced with real tests: 15 new files covering all 23
   flagged members across `DataStructures/Graph/{Hamming,Grids}`, `DataStructures/Graph/Engines/Dags/Trees`,
-  `Algorithms/ShortestPaths` and both `Domain/` folders. Two of those tests failed on first run, both
+  `Algorithms/Graphs/ShortestPaths` and both `Domain/` folders. Two of those tests failed on first run, both
   bugs in the tests rather than the code.
 - 620 benchmark companion test files that compared a class's arms only with each other were
   deleted once `BenchmarkArmsTests` made that check generic.

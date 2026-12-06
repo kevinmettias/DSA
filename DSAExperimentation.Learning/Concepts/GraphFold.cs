@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Folding;
 using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Algorithms.Graphs.Folding;
 
 namespace DSAExperimentation.Learning.Concepts;
 
@@ -23,6 +23,6 @@ internal sealed record GraphFold : Concept
         RelationshipEnd.Concept(typeof(DagFold)),
         new SpecializationImplementations(
             [RelationshipEnd.LibraryType(typeof(CheckedFold))],
-            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Folding.Dags.DagFold))]),
+            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold))]),
         typeof(FoldTierBenchmarks));
 }

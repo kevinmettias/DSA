@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumDepthOfBinaryTree;
 

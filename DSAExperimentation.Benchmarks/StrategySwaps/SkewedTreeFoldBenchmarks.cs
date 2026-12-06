@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Folding;
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Algorithms.Graphs.Folding;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

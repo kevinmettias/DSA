@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.DynamicProgramming;
 using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumIncompatibility;
 

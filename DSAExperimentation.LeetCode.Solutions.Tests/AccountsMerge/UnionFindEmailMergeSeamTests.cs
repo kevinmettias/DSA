@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.AccountsMerge;
 // DataStructures.Graphs.Dags.Trees.Forests collapses groups by first-seen email owner tracked in a
 // DataStructures.Associative<string,int>, emails are deduped into a
 // HashMap<int,HashMap<string,bool>>, and each merged row's emails reach their sorted
-// order through Algorithms.Sorting.MergeSort over an
+// order through Algorithms.Sequences.Sorting.MergeSort over an
 // DataStructures.Sequences.ArrayIndexedSequence<string>.
 //
 // Two parts of that composition are observable from outside. The union-find decides

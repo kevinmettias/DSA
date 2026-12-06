@@ -32,8 +32,8 @@ public sealed partial class ConceptPageBuilderTests
     {
         var identities = Page.Value.Implementations.Select(implementation => implementation.Identity).ToList();
 
-        Assert.Contains("DSAExperimentation.Algorithms.Searching.BinarySearch", identities);
-        Assert.Contains("DSAExperimentation.Algorithms.Searching.MonotonePredicateSearch", identities);
+        Assert.Contains("DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch", identities);
+        Assert.Contains("DSAExperimentation.Algorithms.Sequences.Searching.MonotonePredicateSearch", identities);
     }
 
     [Fact]
@@ -51,7 +51,7 @@ public sealed partial class ConceptPageBuilderTests
         var entry = Assert.Single(
             page.Implementations,
             implementation => implementation.Identity
-                == "DSAExperimentation.Algorithms.Traversal.BreadthFirst.BreadthFirstTraversal");
+                == "DSAExperimentation.Algorithms.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal");
 
         Assert.NotNull(entry.CuratedSource);
         Assert.Equal(0, entry.ReachingStrategies);

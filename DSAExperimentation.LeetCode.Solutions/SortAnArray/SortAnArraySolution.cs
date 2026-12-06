@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Sorting;
+using DSAExperimentation.Algorithms.Sequences.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.SortAnArray;
 
@@ -7,7 +7,7 @@ namespace DSAExperimentation.LeetCode.Solutions.SortAnArray;
 //
 // The problem *is* a comparison sort, so the two strategies are the two sorts
 // themselves - a textbook O(n^2) insertion sort, and this repo's own
-// Algorithms.Sorting.MergeSort over the array wrapped as an IIndexedSequence<int>,
+// Algorithms.Sequences.Sorting.MergeSort over the array wrapped as an IIndexedSequence<int>,
 // which needs no glue beyond the wrapping. Both sort a copy rather than nums
 // itself, so a caller (and a benchmark re-invoking an arm) always starts from the
 // same unsorted input.

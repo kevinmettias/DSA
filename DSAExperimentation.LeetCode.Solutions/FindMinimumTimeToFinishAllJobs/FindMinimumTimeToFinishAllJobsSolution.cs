@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Backtracking;
-using DSAExperimentation.Algorithms.Searching;
+using DSAExperimentation.Algorithms.Search.Backtracking;
+using DSAExperimentation.Algorithms.Sequences.Searching;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindMinimumTimeToFinishAllJobs;
 

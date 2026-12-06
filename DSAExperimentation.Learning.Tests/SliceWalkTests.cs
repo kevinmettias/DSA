@@ -1,12 +1,12 @@
 using System.Text.RegularExpressions;
 
-using DSAExperimentation.Algorithms.Metrics;
-using DSAExperimentation.Algorithms.Searching;
 using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Pages;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics;
+using DSAExperimentation.Algorithms.Sequences.Searching;
 
 namespace DSAExperimentation.Learning.Tests;
 
@@ -102,7 +102,7 @@ public sealed partial class SliceWalkTests
     // the five slice problems under their variations.
     private static void AssertFoldSlice()
     {
-        var treeFold = typeof(DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold);
+        var treeFold = typeof(DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold);
         var reaching = ReachingReductions(typeof(TreeFold), TreeFold.HeightMeasure, typeof(TreeMetrics));
 
         Assert.NotEmpty(reaching);
@@ -145,7 +145,7 @@ public sealed partial class SliceWalkTests
         Assert.Equal(typeof(FoldTierBenchmarks), graphToDag.Evidence);
         Assert.Contains(
             graphToDag.ToImplementations,
-            end => end.Identity == TypeIdentity.Of(typeof(DSAExperimentation.Algorithms.Folding.Dags.DagFold)));
+            end => end.Identity == TypeIdentity.Of(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold)));
 
         Assert.Contains(
             Index.Value,

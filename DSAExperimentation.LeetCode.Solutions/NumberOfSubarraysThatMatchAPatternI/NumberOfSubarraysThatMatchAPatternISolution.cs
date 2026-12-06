@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.StringMatching;
 using DSAExperimentation.LeetCode.Solutions.NumberOfSubarraysThatMatchAPatternII;
+using DSAExperimentation.Algorithms.Sequences.StringMatching;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfSubarraysThatMatchAPatternI;
 
@@ -28,7 +28,7 @@ internal static class NumberOfSubarraysThatMatchAPatternISolution
         NumberOfSubarraysThatMatchAPatternIISolution.CountMatchesByBruteForce(nums, pattern);
 
     // How many times pattern-text occurs in nums-text - exactly what
-    // Algorithms.StringMatching.PrefixFunctionSearch answers in O(n + m).
+    // Algorithms.Sequences.StringMatching.PrefixFunctionSearch answers in O(n + m).
     public static int CountMatchesByPrefixFunctionSearch(int[] nums, int[] pattern) =>
         PrefixFunctionSearch.FindAll(
             NumberOfSubarraysThatMatchAPatternIISolution.EncodeDiffs(nums),

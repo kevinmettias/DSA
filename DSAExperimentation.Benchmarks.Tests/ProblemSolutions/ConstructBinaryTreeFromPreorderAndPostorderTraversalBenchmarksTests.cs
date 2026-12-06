@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Metrics;
 using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics;
 
 namespace DSAExperimentation.Benchmarks.Tests.ProblemSolutions;
 

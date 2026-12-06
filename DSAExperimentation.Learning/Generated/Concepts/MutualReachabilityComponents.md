@@ -135,7 +135,7 @@ type-parameter machinery that lets the same body serve any topology and vertex k
 
 ### refines
 
-- Declared: [Strongly connected components](MutualReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Connectivity/StronglyConnectedComponents.cs
+- Declared: [Strongly connected components](MutualReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Graphs/Connectivity/StronglyConnectedComponents.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -148,7 +148,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Connectivity.StronglyConnectedComponents` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Connectivity/StronglyConnectedComponents.cs); reached by 4 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Graphs.Connectivity.StronglyConnectedComponents` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/Connectivity/StronglyConnectedComponents.cs); reached by 4 enrolled strategies (derived)
 
 ## Experiments
 

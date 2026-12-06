@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
 
 namespace DSAExperimentation.Learning.Tests;
 
@@ -13,7 +13,7 @@ public sealed partial class DeclaredRelationshipsTests
     {
         var rows = DeclaredRelationships.OfLibrary(typeof(Reduce).Assembly).ToList();
         var expected = new IndexRow(
-            new IndexEnds("DSAExperimentation.Algorithms.ExactCover.CoverCount", "DSAExperimentation.Algorithms.ExactCover.ICoverVisitor"),
+            new IndexEnds("DSAExperimentation.Algorithms.Search.ExactCover.CoverCount", "DSAExperimentation.Algorithms.Search.ExactCover.ICoverVisitor"),
             RelationshipKind.Implements,
             EvidenceClass.Declared,
             DeclaredRelationships.InterfaceSource);
@@ -27,7 +27,7 @@ public sealed partial class DeclaredRelationshipsTests
         var rows = DeclaredRelationships.OfLibrary(typeof(Reduce).Assembly).ToList();
         var expected = new IndexRow(
             new IndexEnds(
-                "DSAExperimentation.Algorithms.Ancestry.LowestCommonAncestor",
+                "DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry.LowestCommonAncestor",
                 "DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeTopology`2"),
             RelationshipKind.Requires,
             EvidenceClass.Declared,

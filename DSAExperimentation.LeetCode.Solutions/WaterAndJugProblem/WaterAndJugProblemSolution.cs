@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.NumberTheory;
-using DSAExperimentation.Algorithms.Traversal.DepthFirst;
+using DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst;
 
 namespace DSAExperimentation.LeetCode.Solutions.WaterAndJugProblem;
 

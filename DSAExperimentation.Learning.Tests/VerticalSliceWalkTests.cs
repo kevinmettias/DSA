@@ -14,11 +14,11 @@ namespace DSAExperimentation.Learning.Tests;
 // the page fails here even where each part's own test passes.
 public sealed partial class VerticalSliceWalkTests
 {
-    private const string MonotonePredicateSearchIdentity = "DSAExperimentation.Algorithms.Searching.MonotonePredicateSearch";
+    private const string MonotonePredicateSearchIdentity = "DSAExperimentation.Algorithms.Sequences.Searching.MonotonePredicateSearch";
 
-    private const string TreeMetricsIdentity = "DSAExperimentation.Algorithms.Metrics.TreeMetrics";
+    private const string TreeMetricsIdentity = "DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics.TreeMetrics";
 
-    private const string TreeFoldIdentity = "DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold";
+    private const string TreeFoldIdentity = "DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold";
 
     private const string KokoSolutionName = "KokoEatingBananasSolution";
 

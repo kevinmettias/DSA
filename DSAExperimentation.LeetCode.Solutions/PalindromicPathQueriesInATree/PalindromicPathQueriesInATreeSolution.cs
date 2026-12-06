@@ -124,7 +124,7 @@ internal static class PalindromicPathQueriesInATreeSolution
     //
     // A path's mask is then rootMask(u) XOR rootMask(v) XOR bit(letter at lca): every
     // node from the root down to the lca sits on both root paths and cancels, the
-    // lca included, so its letter goes back in once. Algorithms/Ancestry's
+    // lca included, so its letter goes back in once. Algorithms/Graphs/Dags/Trees/Ancestry's
     // PreOrderLowestCommonAncestor finds the lca over the same tour, by one range
     // minimum. Every command is O(log n), and the initial masks are n subtree
     // toggles, O(n log n).

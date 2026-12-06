@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.DynamicProgramming;
 using DSAExperimentation.Algorithms.NumberTheory;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountTheNumberOfSquareFreeSubsets;
 

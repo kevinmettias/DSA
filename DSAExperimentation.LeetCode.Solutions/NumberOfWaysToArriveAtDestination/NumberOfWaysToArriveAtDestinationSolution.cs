@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Folding.Dags;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.Dags.Folding;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination;
 

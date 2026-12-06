@@ -1,8 +1,8 @@
 using System.Collections.Concurrent;
 
-using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.Benchmarks;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
 
 namespace DSAExperimentation.Learning.Index;
 

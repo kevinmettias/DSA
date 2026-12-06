@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.DynamicProgramming;
 using DSAExperimentation.Domain.Language.English.Orthography;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountSortedVowelStrings;
 

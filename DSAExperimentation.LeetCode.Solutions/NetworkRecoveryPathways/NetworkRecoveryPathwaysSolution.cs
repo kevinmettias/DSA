@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using RecoveryNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>;
 using RecoveryTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<long>;
 
@@ -104,7 +104,7 @@ internal static class NetworkRecoveryPathwaysSolution
         }
     }
 
-    // This repo's own Dijkstra (Algorithms.ShortestPaths.ShortestPath) over a
+    // This repo's own Dijkstra (Algorithms.Graphs.ShortestPaths.ShortestPath) over a
     // RecoveryNetwork rebuilt per probe via RecoveryNode/RecoveryTopology's
     // IEdgeTopology witness, in place of the baseline's hand-rolled BCL
     // priority queue - the same swap

@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Searching;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.Algorithms.Sequences.Searching;
 
 namespace DSAExperimentation.LeetCode.Solutions.SumOfBeautifulSubsequences;
 
@@ -19,7 +19,7 @@ namespace DSAExperimentation.LeetCode.Solutions.SumOfBeautifulSubsequences;
 // original order, which is DataStructures.Graphs.Dags.Trees.Forests's classic role: dp[i] = 1 +
 // (sum of dp[j] for earlier j with a strictly smaller value), and the Fenwick tree
 // over coordinate-compressed values turns that sum into one prefix query -
-// Algorithms.Searching.CompressedCoordinates supplies each value's compressed
+// Algorithms.Sequences.Searching.CompressedCoordinates supplies each value's compressed
 // rank - the custom-operation extension point MinimumStabilityFactorOfArray uses
 // with the core GcdOperation, here applied to Fenwick instead of SegmentTree.
 [LeetCodeQuestion("sum-of-beautiful-subsequences", LeetCodeAnswerOrder.AsWritten)]

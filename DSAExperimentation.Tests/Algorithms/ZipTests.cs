@@ -1,11 +1,11 @@
-using DSAExperimentation.Algorithms.Metrics;
-using DSAExperimentation.Algorithms.Folding;
-using DSAExperimentation.Algorithms.Folding.Dags.Trees;
-using DSAExperimentation.Algorithms.Reducing;
-using DSAExperimentation.Tests.Algorithms.Folding.Fixtures;
-using DSAExperimentation.Tests.Algorithms.Reducing.Fixtures;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics;
+using DSAExperimentation.Algorithms.Graphs.Folding;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
+using DSAExperimentation.Tests.Algorithms.Graphs.Folding.Fixtures;
+using DSAExperimentation.Tests.Algorithms.Graphs.Reducing.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms;
 

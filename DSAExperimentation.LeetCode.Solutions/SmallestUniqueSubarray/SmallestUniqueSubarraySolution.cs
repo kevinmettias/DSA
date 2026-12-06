@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Searching;
 using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.DataStructures.Sequences.Text;
+using DSAExperimentation.Algorithms.Sequences.Searching;
 
 namespace DSAExperimentation.LeetCode.Solutions.SmallestUniqueSubarray;
 

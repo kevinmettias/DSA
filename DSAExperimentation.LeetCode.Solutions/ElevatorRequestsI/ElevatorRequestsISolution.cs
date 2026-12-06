@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.LeetCode.Solutions.ElevatorRequestsI;
 
@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.ElevatorRequestsI;
 //
 // One-dimensional distance-between-stops is a degenerate case of the same
 // metric MinimumTimeVisitingAllPoints (LC 1266) composes for its own 2-D
-// points, so the second strategy reuses Algorithms.ShortestPaths'
+// points, so the second strategy reuses Algorithms.Graphs.ShortestPaths'
 // ManhattanHeuristic against WeightedGridNode with every column pinned to 0,
 // rather than re-deriving |a-b| by hand a second time.
 [LeetCodeQuestion("elevator-requests-i", LeetCodeAnswerOrder.AsWritten)]
@@ -40,7 +40,7 @@ internal static class ElevatorRequestsISolution
     // Composed: each hop is ManhattanHeuristic.Estimate between two
     // WeightedGridNodes that share a column, so the Manhattan distance
     // collapses to exactly |rowDelta| - the same distance as above, read from
-    // Algorithms.ShortestPaths' own witness instead of restated arithmetic.
+    // Algorithms.Graphs.ShortestPaths' own witness instead of restated arithmetic.
     public static int TotalTimeByManhattanHeuristic(int floorCount, int[] requests)
     {
         var current = new WeightedGridNode(0, FixedColumn);

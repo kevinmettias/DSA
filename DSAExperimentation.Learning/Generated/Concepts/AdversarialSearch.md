@@ -137,12 +137,12 @@ the struct parameters that compile each game, evaluation and ordering into its o
 
 ### refines
 
-- Declared: [Impartial game value](ImpartialGameValue.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Algorithms/GameSearch/SpragueGrundy.cs
-- Declared: [Retrograde analysis](RetrogradeAnalysis.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs
+- Declared: [Impartial game value](ImpartialGameValue.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Algorithms/Search/GameSearch/SpragueGrundy.cs
+- Declared: [Retrograde analysis](RetrogradeAnalysis.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Algorithms/Search/GameSearch/RetrogradeAnalysis.cs
 
 ### composes
 
-- Declared: [Adversarial search](AdversarialSearch.md) composes [Memoized recurrence](MemoizedRecurrence.md) — DSAExperimentation/Algorithms/GameSearch/Negamax.cs
+- Declared: [Adversarial search](AdversarialSearch.md) composes [Memoized recurrence](MemoizedRecurrence.md) — DSAExperimentation/Algorithms/Search/GameSearch/Negamax.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -155,8 +155,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.GameSearch.AlphaBeta` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/AlphaBeta.cs)
-- `DSAExperimentation.Algorithms.GameSearch.Negamax` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/Negamax.cs); reached by 6 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Search.GameSearch.AlphaBeta` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/GameSearch/AlphaBeta.cs)
+- `DSAExperimentation.Algorithms.Search.GameSearch.Negamax` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/GameSearch/Negamax.cs); reached by 6 enrolled strategies (derived)
 
 ## Experiments
 

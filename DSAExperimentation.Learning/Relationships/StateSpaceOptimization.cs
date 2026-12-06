@@ -13,10 +13,10 @@ namespace DSAExperimentation.Learning.Relationships;
 internal static class StateSpaceOptimizationRelationships
 {
     private const string MemoizerSource =
-        "DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs";
+        "DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs";
 
     private const string BranchAndBoundSource =
-        "DSAExperimentation/Algorithms/BranchAndBound/BranchAndBound.cs";
+        "DSAExperimentation/Algorithms/Search/BranchAndBound/BranchAndBound.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [

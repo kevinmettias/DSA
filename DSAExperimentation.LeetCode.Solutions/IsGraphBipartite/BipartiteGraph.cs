@@ -6,7 +6,7 @@ namespace DSAExperimentation.LeetCode.Solutions.IsGraphBipartite;
 
 // LC 785's int[][] adjacency, materialized as nodes. LeetCode's own input is
 // already symmetric (j appears in graph[i] iff i appears in graph[j]), which is
-// exactly the precondition Algorithms.Bipartiteness.BipartiteCheck documents,
+// exactly the precondition Algorithms.Graphs.Bipartiteness.BipartiteCheck documents,
 // so wiring each listed neighbour in one direction reproduces the undirected
 // graph faithfully.
 //

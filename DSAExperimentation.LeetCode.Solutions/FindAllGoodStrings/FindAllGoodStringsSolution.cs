@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.DynamicProgramming;
-using DSAExperimentation.Algorithms.StringMatching;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
+using DSAExperimentation.Algorithms.Sequences.StringMatching;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindAllGoodStrings;
 

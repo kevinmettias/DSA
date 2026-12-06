@@ -29,7 +29,7 @@ namespace DSAExperimentation.Domain.Mathematics.Lattices;
 // Octilinear, and a metric of its own for LShaped. Euclidean distance is the L2 norm of R^n, not
 // a distance any set of steps counts: a count of steps is a whole number, and a diagonal
 // neighbour is the square root of 2 away. A distance whose steps cost different amounts is a
-// path's cost, which Algorithms/ShortestPaths computes for any weights, so none is stated here.
+// path's cost, which Algorithms/Graphs/ShortestPaths computes for any weights, so none is stated here.
 // Other lattices, topologies and dimensions are the TODO at the end, left to B9 (§17.10).
 /// <summary>The square lattice's step tables, each a list of named steps in a fixed order, and the index rules for turning along them.</summary>
 public static class GridDirections

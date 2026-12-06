@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.DynamicProgramming;
 using DSAExperimentation.Domain.Games.Dice;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfDistinctRollSequences;
 

@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Connectivity;
-using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Algorithms.Graphs.Connectivity;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfIslands;
 

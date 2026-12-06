@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
 
 namespace DSAExperimentation.Benchmarks.Tests.StrategySwaps;
 

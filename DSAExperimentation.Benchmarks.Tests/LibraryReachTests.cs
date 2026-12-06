@@ -1,6 +1,6 @@
 using System.Reflection;
+using DSAExperimentation.Algorithms.Sequences.Searching;
 
-using DSAExperimentation.Algorithms.Searching;
 
 namespace DSAExperimentation.Benchmarks.Tests;
 

@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Sorting;
 using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Algorithms.Sequences.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.HandOfStraights;
 

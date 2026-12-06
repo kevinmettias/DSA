@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.StringMatching;
+using DSAExperimentation.Algorithms.Sequences.StringMatching;
 
 namespace DSAExperimentation.LeetCode.Solutions.PalindromicSubstrings;
 

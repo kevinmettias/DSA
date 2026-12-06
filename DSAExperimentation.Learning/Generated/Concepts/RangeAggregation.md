@@ -215,7 +215,7 @@ array, and the two indexes a range names.
 
 - from: Tree fold
 - to: Range aggregation
-- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryCutFold`
+- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryCutFold`
 - implementations realizing Range aggregation: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`3`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks
 

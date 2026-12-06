@@ -135,7 +135,7 @@ the type-parameter machinery that compiles a problem's rows into its own search.
 
 ### refines
 
-- Declared: [Exact cover search](ExactCoverSearch.md) refines [Backtracking search](BacktrackingSearch.md) — DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs
+- Declared: [Exact cover search](ExactCoverSearch.md) refines [Backtracking search](BacktrackingSearch.md) — DSAExperimentation/Algorithms/Search/ExactCover/AlgorithmX.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -148,7 +148,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.ExactCover.AlgorithmX` — named by the curated implementation relationship (DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs); reached by 3 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Search.ExactCover.AlgorithmX` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/ExactCover/AlgorithmX.cs); reached by 3 enrolled strategies (derived)
 
 ## Experiments
 

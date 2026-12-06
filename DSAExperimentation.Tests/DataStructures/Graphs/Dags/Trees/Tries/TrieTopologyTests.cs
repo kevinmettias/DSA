@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.Ancestry;
-using DSAExperimentation.Algorithms.Metrics;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics;
 using WordChildren = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieChildren<
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,

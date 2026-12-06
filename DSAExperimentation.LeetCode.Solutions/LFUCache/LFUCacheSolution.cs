@@ -1,5 +1,4 @@
-using DSAExperimentation.Mechanisms.Cache;
-using DSAExperimentation.Mechanisms.Cache.LfuCache;
+using DSAExperimentation.Mechanisms.Caches;
 
 namespace DSAExperimentation.LeetCode.Solutions.LFUCache;
 
@@ -19,7 +18,7 @@ namespace DSAExperimentation.LeetCode.Solutions.LFUCache;
 internal static class LFUCacheSolution
 {
     // The composed answer: this repo's own HashMap + DoublyLinkedList frequency
-    // buckets, already under direct test at Mechanisms/Cache/LfuCache.
+    // buckets, already under direct test at Mechanisms/Caches/LfuCache.
     public static ICache<int, int> CreateByLfuCachePrimitive(int capacity) =>
         new LfuCache<int, int>(capacity);
 

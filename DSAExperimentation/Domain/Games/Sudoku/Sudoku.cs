@@ -9,7 +9,7 @@ namespace DSAExperimentation.Domain.Games.Sudoku;
 // the order it tries symbols in and how a validator tracks what it has seen are each strategy's
 // *how*, and stay with the solutions; every arm reads the rules here, baselines included (§17.5).
 // Solving and generating are algorithms, not the rule: Sudoku is an exact cover problem, whose
-// matrix SudokuCover states, and Knuth's Algorithm X with dancing links (Algorithms/ExactCover)
+// matrix SudokuCover states, and Knuth's Algorithm X with dancing links (Algorithms/Search/ExactCover)
 // finds a cover of it. The grid's numbers are static abstract members of a struct, so they fold
 // to constants in each caller.
 /// <summary>The Sudoku board's size, and the rule a placed symbol obeys, on any grid.</summary>

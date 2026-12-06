@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.StringMatching;
+using DSAExperimentation.Algorithms.Sequences.StringMatching;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountCellsInOverlappingHorizontalAndVerticalSubstrings;
 
@@ -59,7 +59,7 @@ internal static class CountCellsInOverlappingHorizontalAndVerticalSubstringsSolu
         return true;
     }
 
-    // Composed: Algorithms.StringMatching.ZFunction.FindAll locates every
+    // Composed: Algorithms.Sequences.StringMatching.ZFunction.FindAll locates every
     // occurrence (including overlapping ones) of pattern in each flattened
     // direction in O(text.Length + pattern.Length); a difference array then
     // turns those occurrence starts into a covered mask in one more linear

@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using BranchNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<int>;
 using BranchTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
 
@@ -157,7 +157,7 @@ internal static class NumberOfPossibleSetsOfClosingBranchesSolution
     }
 
     // Reduce.Graph has no all-pairs shape, so this composes
-    // Algorithms.ShortestPaths.AllPairsShortestPaths directly instead: for each
+    // Algorithms.Graphs.ShortestPaths.AllPairsShortestPaths directly instead: for each
     // candidate open set, restricting the vertex list handed to Floyd-Warshall
     // both drops the closed branches as endpoints and - because Refine only ever
     // uses vertices from that same list as an intermediate - as a routing hop,

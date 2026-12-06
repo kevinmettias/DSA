@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Traversal.DepthFirst;
 using DSAExperimentation.Domain.Mathematics.Lattices;
 using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountSubIslands;
 
@@ -60,7 +60,7 @@ internal static class CountSubIslandsSolution
         return coverage == Coverage.Covered;
     }
 
-    // DepthFirstSearch.Traverse (Algorithms.Traversal.DepthFirst) is already
+    // DepthFirstSearch.Traverse (Algorithms.Graphs.Traversal.DepthFirst) is already
     // "collect every node reachable from a root through an arbitrary successor
     // function", and "this land cell's land neighbours" is exactly that relation,
     // so one call collects a whole island and the grid1 coverage test becomes a

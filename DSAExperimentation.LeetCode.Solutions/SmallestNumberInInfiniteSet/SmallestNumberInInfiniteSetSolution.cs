@@ -1,4 +1,4 @@
-using DSAExperimentation.Mechanisms.SmallestFreeAllocator;
+using DSAExperimentation.Mechanisms.Allocation;
 
 namespace DSAExperimentation.LeetCode.Solutions.SmallestNumberInInfiniteSet;
 

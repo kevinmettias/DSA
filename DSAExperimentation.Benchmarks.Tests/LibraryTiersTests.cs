@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Reducing;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
 
 namespace DSAExperimentation.Benchmarks.Tests;
 
@@ -17,7 +17,7 @@ public sealed partial class LibraryTiersTests
 
     [Fact]
     public void NamespaceOf_OfALibraryType_IsItsTierRelativeNamespace() =>
-        Assert.Equal("Algorithms.Reducing", LibraryTiers.NamespaceOf(typeof(Reduce)));
+        Assert.Equal("Algorithms.Graphs.Reducing", LibraryTiers.NamespaceOf(typeof(Reduce)));
 
     [Fact]
     public void NamespaceOf_OfABclType_IsNull() => Assert.Null(LibraryTiers.NamespaceOf(typeof(string)));

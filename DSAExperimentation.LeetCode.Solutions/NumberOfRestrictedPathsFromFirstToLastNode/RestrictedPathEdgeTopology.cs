@@ -3,7 +3,7 @@ using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode;
 
-// The IEdgeTopology witness Algorithms.ShortestPaths.ShortestPath.Dijkstra needs to
+// The IEdgeTopology witness Algorithms.Graphs.ShortestPaths.ShortestPath.Dijkstra needs to
 // run over RestrictedPathNode's weighted adjacency, so RestrictedPathGraph can label
 // every node with its distance to the last one.
 internal readonly struct RestrictedPathEdgeTopology

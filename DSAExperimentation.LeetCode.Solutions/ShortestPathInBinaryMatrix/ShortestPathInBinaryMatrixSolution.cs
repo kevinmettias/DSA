@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.ShortestPaths.Grids;
 using DSAExperimentation.Domain.Mathematics.Lattices;
 using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Grids;
 using BclQueue = System.Collections.Generic.Queue<(int Row, int Col)>;
 using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<(int Row, int Col)>;
 

@@ -15,7 +15,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 //   ids, because the tour it reads is laid out by id. For a single query that preparation is
 //   pure overhead; for LeetCode's 5 * 10^4 queries on a 5 * 10^4-node chain, Find would be
 //   quadratic and 5 * 10^4 frames deep.
-// So Find and its callers are left as they are. Find lives in Algorithms/Ancestry because it is
+// So Find and its callers are left as they are. Find lives in Algorithms/Graphs/Dags/Trees/Ancestry because it is
 // generic over a capability interface; this is hardwired to one concrete type, PreOrderTour, so
 // it lives beside that type instead (ARCHITECTURE 13.5).
 //

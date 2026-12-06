@@ -1,11 +1,11 @@
-using DSAExperimentation.Algorithms.Folding;
-using DSAExperimentation.Algorithms.Folding.Dags;
-using DSAExperimentation.Algorithms.Reducing;
-using DSAExperimentation.Tests.Algorithms.Reducing.Fixtures;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Algorithms.Graphs.Dags.Folding;
+using DSAExperimentation.Algorithms.Graphs.Folding;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
+using DSAExperimentation.Tests.Algorithms.Graphs.Reducing.Fixtures;
 using Dedicated = DSAExperimentation.DataStructures.Graphs.Contracts.Topologies.SlotTreeSuccessors<
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<int>,
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlots<int>,

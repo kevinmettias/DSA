@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.Domain.Mathematics.Lattices;
 using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 using CellFrontier = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<
     (DSAExperimentation.DataStructures.Graphs.Grids.GridNode Node, int Priority),

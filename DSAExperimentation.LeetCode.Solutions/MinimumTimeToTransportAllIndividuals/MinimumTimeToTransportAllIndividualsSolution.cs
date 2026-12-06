@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndividuals;
 
@@ -14,7 +14,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumTimeToTransportAllIndivid
 // can genuinely cycle back to a state it has already visited, most plainly
 // when capacity is 1 and the same person must ferry the boat back and forth
 // forever - stays sound for Dijkstra despite never being a DAG; a memoized
-// top-down recurrence (Algorithms.DynamicProgramming.Memoizer) would not be,
+// top-down recurrence (Algorithms.Search.DynamicProgramming.Memoizer) would not be,
 // since it requires the state graph to be well-founded.
 [LeetCodeQuestion("minimum-time-to-transport-all-individuals", LeetCodeAnswerOrder.AsWritten, Tolerance = 1e-5)]
 internal static class MinimumTimeToTransportAllIndividualsSolution

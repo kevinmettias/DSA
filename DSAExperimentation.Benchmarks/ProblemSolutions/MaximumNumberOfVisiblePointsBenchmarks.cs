@@ -5,7 +5,7 @@ namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 // Harness only: both arms are MaximumNumberOfVisiblePointsSolution's, the same
 // methods MaximumNumberOfVisiblePointsSolutionTests proves correct - the canonical O(n^2)
 // brute force against sort-then-slide, which uses this repo's own
-// Algorithms.Sorting.MergeSort once and then a single O(n) two-pointer sweep over the
+// Algorithms.Sequences.Sorting.MergeSort once and then a single O(n) two-pointer sweep over the
 // angle-doubled array. _points is generated so none land exactly on Location (that
 // case short-circuits to O(1) and would understate both strategies' real windowed-
 // comparison cost); [GlobalSetup] owns that construction. Every coordinate stays in

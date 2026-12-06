@@ -134,7 +134,7 @@ which guarantee it assumes and why the input supplies it.
 
 ### composes
 
-- Declared: [Memoized recurrence](MemoizedRecurrence.md) composes [DAG fold](DagFold.md) — DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) composes [DAG fold](DagFold.md) — DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -144,8 +144,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: DAG fold
 - to: Tree fold
-- implementations realizing DAG fold: `DSAExperimentation.Algorithms.Folding.Dags.DagFold`
-- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold`
+- implementations realizing DAG fold: `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold`
+- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks
 
 ### The guarantee added
@@ -197,8 +197,8 @@ stack, nothing retained per node.
 
 - from: Graph fold
 - to: DAG fold
-- implementations realizing Graph fold: `DSAExperimentation.Algorithms.Folding.CheckedFold`
-- implementations realizing DAG fold: `DSAExperimentation.Algorithms.Folding.Dags.DagFold`
+- implementations realizing Graph fold: `DSAExperimentation.Algorithms.Graphs.Folding.CheckedFold`
+- implementations realizing DAG fold: `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks
 
 ### The guarantee added
@@ -249,7 +249,7 @@ success-or-failure result channel.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Folding.Dags.DagFold` — reached by 2 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold` — reached by 2 enrolled strategies (derived)
 
 ## Experiments
 

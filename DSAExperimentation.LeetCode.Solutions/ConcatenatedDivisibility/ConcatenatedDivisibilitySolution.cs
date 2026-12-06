@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.Algorithms.DynamicProgramming;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
 namespace DSAExperimentation.LeetCode.Solutions.ConcatenatedDivisibility;
 
@@ -16,7 +16,7 @@ namespace DSAExperimentation.LeetCode.Solutions.ConcatenatedDivisibility;
 // remaining order (plain choose/explore/unchoose recursion that stops at the first
 // full order that divides: "find one and quit"); SmallestPermutationByBitmaskMemo
 // instead answers it as a bitmask-over-remainder DP (n <= 13 is exactly a "fits in an
-// int mask" bound), memoized once via Algorithms.DynamicProgramming.Memoizer so every
+// int mask" bound), memoized once via Algorithms.Search.DynamicProgramming.Memoizer so every
 // (usedMask, remainder) state is solved at most once for the whole search tree.
 [LeetCodeQuestion("concatenated-divisibility", LeetCodeAnswerOrder.AsWritten)]
 internal static class ConcatenatedDivisibilitySolution

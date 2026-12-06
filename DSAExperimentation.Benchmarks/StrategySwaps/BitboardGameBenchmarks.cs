@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.GameSearch;
-using DSAExperimentation.Algorithms.GameSearch.PositionalGames;
 using DSAExperimentation.Domain.Games.PositionalGames;
 using DSAExperimentation.Domain.Games.PositionalGames.InARow;
+using DSAExperimentation.Algorithms.Search.GameSearch;
+using DSAExperimentation.Algorithms.Search.GameSearch.PositionalGames;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

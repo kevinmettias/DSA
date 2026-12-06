@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.DataStructures.Graphs.Adjacency;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
 
 namespace DSAExperimentation.LeetCode.Solutions.DetonateTheMaximumBombs;
 

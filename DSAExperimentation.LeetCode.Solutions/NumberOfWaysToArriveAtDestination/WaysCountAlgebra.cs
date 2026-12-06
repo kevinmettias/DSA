@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Folding;
+using DSAExperimentation.Algorithms.Graphs.Folding;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfWaysToArriveAtDestination;
 

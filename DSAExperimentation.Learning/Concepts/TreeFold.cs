@@ -25,7 +25,7 @@ internal sealed record TreeFold : Concept
         RelationshipEnd.Concept(typeof(RangeAggregation)),
         new SpecializationImplementations(
             [
-                RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold)),
+                RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold)),
                 RelationshipEnd.LibraryType(typeof(BinaryCutFold)),
             ],
             [

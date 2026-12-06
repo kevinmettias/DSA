@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.ExactCover;
 using DSAExperimentation.Domain.Games.Chess;
 using DSAExperimentation.Domain.Mathematics.Combinatorics.ExactCovers;
+using DSAExperimentation.Algorithms.Search.ExactCover;
 
 namespace DSAExperimentation.Tests.Domain.Games.Chess;
 

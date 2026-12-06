@@ -155,8 +155,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: DAG fold
 - to: Tree fold
-- implementations realizing DAG fold: `DSAExperimentation.Algorithms.Folding.Dags.DagFold`
-- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold`
+- implementations realizing DAG fold: `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold`
+- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks
 
 ### The guarantee added
@@ -208,7 +208,7 @@ stack, nothing retained per node.
 
 - from: Tree fold
 - to: Range aggregation
-- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryCutFold`
+- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryCutFold`
 - implementations realizing Range aggregation: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`3`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks
 
@@ -268,7 +268,7 @@ into.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold` — reached by 12 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold` — reached by 12 enrolled strategies (derived)
 - `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryCutFold` — reached by 27 enrolled strategies (derived)
 
 ## Experiments

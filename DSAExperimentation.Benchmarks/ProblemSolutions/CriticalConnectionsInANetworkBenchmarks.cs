@@ -6,7 +6,7 @@ namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 // methods CriticalConnectionsInANetworkSolutionTests proves correct - the textbook "remove
 // each connection, re-run a full BFS to check connectivity" scan, O(E*(V+E)),
 // against this repo's low-link bridge-finding DFS
-// (Algorithms.Connectivity.BridgesAndArticulationPoints.Find), O(V+E) total.
+// (Algorithms.Graphs.Connectivity.BridgesAndArticulationPoints.Find), O(V+E) total.
 //
 // The network is a chain of triangles linked end-to-end (the same construction
 // BridgesAndArticulationPointsTests uses) so most connections sit on a real cycle

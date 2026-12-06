@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.DynamicProgramming;
-using DSAExperimentation.Algorithms.GameSearch;
 using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
+using DSAExperimentation.Algorithms.Search.GameSearch;
 
 namespace DSAExperimentation.LeetCode.Solutions.NimGame;
 
@@ -10,7 +10,7 @@ namespace DSAExperimentation.LeetCode.Solutions.NimGame;
 // ClimbingStairsSolution/HouseRobberSolution already use for their own recurrences.
 // The recursion reduces to the well-known `stoneCount % 4 != 0` closed form, which
 // the second strategy computes directly. The third names the game as Domain's impartial
-// game and asks Algorithms/GameSearch for its Grundy number, which is not zero exactly
+// game and asks Algorithms/Search/GameSearch for its Grundy number, which is not zero exactly
 // when the player to move wins.
 [LeetCodeQuestion("nim-game", LeetCodeAnswerOrder.AsWritten)]
 internal static class NimGameSolution

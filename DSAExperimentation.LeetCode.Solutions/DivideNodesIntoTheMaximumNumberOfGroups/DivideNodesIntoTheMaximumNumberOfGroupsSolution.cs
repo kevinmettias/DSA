@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.Bipartiteness;
-using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.Algorithms.Graphs.Bipartiteness;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
 using GroupNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 using GroupTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
@@ -220,7 +220,7 @@ internal static class DivideNodesIntoTheMaximumNumberOfGroupsSolution
     }
 
     // This repo's own answer, one primitive per part of the shape:
-    // Algorithms.Bipartiteness.BipartiteCheck is already the multi-root
+    // Algorithms.Graphs.Bipartiteness.BipartiteCheck is already the multi-root
     // 2-coloring (the same composition PossibleBipartitionSolution uses for LC
     // 886), KeyedDisjointSet<int> groups nodes into components by union over the
     // edges, and Reduce.Graph in BreadthFirstReduceOrder with

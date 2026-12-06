@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.LRUCache;
-using DSAExperimentation.Mechanisms.Cache.LruCache;
+using DSAExperimentation.Mechanisms.Caches;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.LRUCache;
 

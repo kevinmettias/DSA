@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.StringMatching;
+using DSAExperimentation.Algorithms.Sequences.StringMatching;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumNumberOfValidStringsToFormTargetII;
 
@@ -66,7 +66,7 @@ internal static class MinimumNumberOfValidStringsToFormTargetIISolution
         return matched;
     }
 
-    // Composed: for each word, DSAExperimentation.Algorithms.StringMatching.ZFunction.Compute
+    // Composed: for each word, DSAExperimentation.Algorithms.Sequences.StringMatching.ZFunction.Compute
     // over word + a sentinel outside the lowercase alphabet + target gives, in one
     // O(word.Length + target.Length) pass, the longest common prefix of word and
     // target[i:] for every i at once - the sentinel can never itself match a

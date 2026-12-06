@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.TopologicalSort;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
 
 // Edges point prerequisite-group -> dependent-group, derived from any item edge whose two
 // endpoints sit in different groups - ItemNode's own edge direction, one level up.

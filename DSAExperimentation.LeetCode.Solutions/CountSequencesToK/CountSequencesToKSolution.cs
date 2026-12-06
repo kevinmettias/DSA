@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.DynamicProgramming;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountSequencesToK;
 
@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CountSequencesToK;
 // materialized as a fraction - the whole search reduces to walking three
 // bounded exponent counters. CountSequencesByPrimeExponentMemo tracks exactly
 // that (index, e2, e3, e5) tuple through this repo's own
-// Algorithms.DynamicProgramming.Memoizer, the same "tuple state through
+// Algorithms.Search.DynamicProgramming.Memoizer, the same "tuple state through
 // Memoizer.Memoize" shape FindNthSmallestIntegerWithKOneBitsSolution's
 // Binomial helper already uses. If the target itself has a prime factor outside
 // {2,3,5} no sequence can ever reach it, so the search is skipped entirely

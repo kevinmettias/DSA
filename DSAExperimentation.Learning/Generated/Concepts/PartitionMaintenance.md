@@ -134,8 +134,8 @@ array access a compiler can specialize; a minimal solution keeps the same forest
 
 ### refines
 
-- Declared: [Connected components](ReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Connectivity/ConnectedComponents.cs
-- Declared: [Strongly connected components](MutualReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Connectivity/StronglyConnectedComponents.cs
+- Declared: [Connected components](ReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Graphs/Connectivity/ConnectedComponents.cs
+- Declared: [Strongly connected components](MutualReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Graphs/Connectivity/StronglyConnectedComponents.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 

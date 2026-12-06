@@ -1,8 +1,8 @@
-using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Binary;
 

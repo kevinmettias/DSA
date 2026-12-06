@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Traversal.DepthFirst;
+using DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst;
 
 namespace DSAExperimentation.LeetCode.Solutions.ExpressionAddOperators;
 
@@ -22,7 +22,7 @@ internal static class ExpressionAddOperatorsSolution
         return results;
     }
 
-    // DepthFirstSearch.Traverse (Algorithms.Traversal.DepthFirst) is already "collect
+    // DepthFirstSearch.Traverse (Algorithms.Graphs.Traversal.DepthFirst) is already "collect
     // every node reachable from a root via an arbitrary successor function" - exactly
     // ARCHITECTURE.md's own "chess position, generated on demand" illustration for
     // this primitive - so the whole enumeration is one call; this strategy only

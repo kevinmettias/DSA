@@ -16,7 +16,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindCriticalAndPseudoCriticalEdg
 // keeps the edges accepted so far as an adjacency list and re-runs a fresh BFS for
 // every connectivity question, O(V+E) each time. ClassifyEdgesByDisjointSet hands the
 // same question to this repo's own DataStructures.Graphs.Dags.Trees.Forests.DisjointSet - the
-// primitive Algorithms.MinimumSpanningTrees.MinimumSpanningTree.Kruskal composes
+// primitive Algorithms.Graphs.MinimumSpanningTrees.MinimumSpanningTree.Kruskal composes
 // internally - whose path compression and union-by-rank answer it in O(a(n))
 // amortized.
 //

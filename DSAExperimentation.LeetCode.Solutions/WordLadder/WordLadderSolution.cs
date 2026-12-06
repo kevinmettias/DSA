@@ -1,8 +1,8 @@
-using DSAExperimentation.Algorithms.Reducing;
-using DSAExperimentation.Algorithms.ShortestPaths.Hamming;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.DataStructures.Graphs.Hamming;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Hamming;
 
 namespace DSAExperimentation.LeetCode.Solutions.WordLadder;
 

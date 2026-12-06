@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.DynamicProgramming;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using TourBest = (int Best, int Prev);
 using TourState = (int Mask, int Last);
 

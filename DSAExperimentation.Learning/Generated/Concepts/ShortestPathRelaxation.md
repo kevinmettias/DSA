@@ -147,11 +147,11 @@ that specializes the loop to the topology and inlines the weight operations.
 
 ### refines
 
-- Declared: [Shortest-path relaxation](ShortestPathRelaxation.md) refines [Frontier exploration](FrontierExploration.md) — DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs
+- Declared: [Shortest-path relaxation](ShortestPathRelaxation.md) refines [Frontier exploration](FrontierExploration.md) — DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.cs
 
 ### alternative to
 
-- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Shortest-path relaxation](ShortestPathRelaxation.md) — DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Shortest-path relaxation](ShortestPathRelaxation.md) — DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -164,7 +164,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.ShortestPaths.ShortestPath` — named by the curated implementation relationship (DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs); reached by 26 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Graphs.ShortestPaths.ShortestPath` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.cs); reached by 26 enrolled strategies (derived)
 
 ## Experiments
 

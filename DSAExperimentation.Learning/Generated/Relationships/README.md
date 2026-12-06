@@ -8,24 +8,24 @@ with no edge is absent.
 
 ## Refines
 
-- [Answer search over an integer range](../Concepts/AnswerSearch.md) refines [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs`
+- [Answer search over an integer range](../Concepts/AnswerSearch.md) refines [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs`
 - [Binary-tree fold](../Concepts/BinaryTreeFold.md) refines [Tree fold](../Concepts/TreeFold.md) — `DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs`
-- [Connected components](../Concepts/ReachabilityComponents.md) refines [Equivalence partition](../Concepts/PartitionMaintenance.md) — `DSAExperimentation/Algorithms/Connectivity/ConnectedComponents.cs`
+- [Connected components](../Concepts/ReachabilityComponents.md) refines [Equivalence partition](../Concepts/PartitionMaintenance.md) — `DSAExperimentation/Algorithms/Graphs/Connectivity/ConnectedComponents.cs`
 - [DAG fold](../Concepts/DagFold.md) refines [Graph fold](../Concepts/GraphFold.md) — `DSAExperimentation/DataStructures/Graphs/Dags/IDagTopology.cs`
-- [Exact cover search](../Concepts/ExactCoverSearch.md) refines [Backtracking search](../Concepts/BacktrackingSearch.md) — `DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs`
-- [Impartial game value](../Concepts/ImpartialGameValue.md) refines [Adversarial search](../Concepts/AdversarialSearch.md) — `DSAExperimentation/Algorithms/GameSearch/SpragueGrundy.cs`
-- [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) refines [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs`
+- [Exact cover search](../Concepts/ExactCoverSearch.md) refines [Backtracking search](../Concepts/BacktrackingSearch.md) — `DSAExperimentation/Algorithms/Search/ExactCover/AlgorithmX.cs`
+- [Impartial game value](../Concepts/ImpartialGameValue.md) refines [Adversarial search](../Concepts/AdversarialSearch.md) — `DSAExperimentation/Algorithms/Search/GameSearch/SpragueGrundy.cs`
+- [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) refines [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs`
 - [Prefix difference](../Concepts/PrefixDifference.md) refines [Range aggregation](../Concepts/RangeAggregation.md) — `DSAExperimentation/DataStructures/Sequences/Aggregates/PrefixSums.cs`
-- [Retrograde analysis](../Concepts/RetrogradeAnalysis.md) refines [Adversarial search](../Concepts/AdversarialSearch.md) — `DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs`
-- [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) refines [Frontier exploration](../Concepts/FrontierExploration.md) — `DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs`
-- [Strongly connected components](../Concepts/MutualReachabilityComponents.md) refines [Equivalence partition](../Concepts/PartitionMaintenance.md) — `DSAExperimentation/Algorithms/Connectivity/StronglyConnectedComponents.cs`
+- [Retrograde analysis](../Concepts/RetrogradeAnalysis.md) refines [Adversarial search](../Concepts/AdversarialSearch.md) — `DSAExperimentation/Algorithms/Search/GameSearch/RetrogradeAnalysis.cs`
+- [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) refines [Frontier exploration](../Concepts/FrontierExploration.md) — `DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.cs`
+- [Strongly connected components](../Concepts/MutualReachabilityComponents.md) refines [Equivalence partition](../Concepts/PartitionMaintenance.md) — `DSAExperimentation/Algorithms/Graphs/Connectivity/StronglyConnectedComponents.cs`
 - [Suffix text index](../Concepts/SuffixTextIndex.md) refines [Prefix key index](../Concepts/PrefixKeyIndex.md) — `DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/SuffixTree.cs`
 - [Tree fold](../Concepts/TreeFold.md) refines [DAG fold](../Concepts/DagFold.md) — `DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeTopology.cs`
 
 ## Composes
 
-- [Adversarial search](../Concepts/AdversarialSearch.md) composes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) — `DSAExperimentation/Algorithms/GameSearch/Negamax.cs`
-- [Memoized recurrence](../Concepts/MemoizedRecurrence.md) composes [DAG fold](../Concepts/DagFold.md) — `DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs`
+- [Adversarial search](../Concepts/AdversarialSearch.md) composes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) — `DSAExperimentation/Algorithms/Search/GameSearch/Negamax.cs`
+- [Memoized recurrence](../Concepts/MemoizedRecurrence.md) composes [DAG fold](../Concepts/DagFold.md) — `DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs`
 
 ## Requires
 
@@ -33,11 +33,11 @@ with no edge is absent.
 
 ## Alternatives
 
-- [Memoized recurrence](../Concepts/MemoizedRecurrence.md) is an alternative to [Bounded optimization](../Concepts/BoundedOptimization.md) — `DSAExperimentation/Algorithms/BranchAndBound/BranchAndBound.cs`
-- [Memoized recurrence](../Concepts/MemoizedRecurrence.md) is an alternative to [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) — `DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs`
+- [Memoized recurrence](../Concepts/MemoizedRecurrence.md) is an alternative to [Bounded optimization](../Concepts/BoundedOptimization.md) — `DSAExperimentation/Algorithms/Search/BranchAndBound/BranchAndBound.cs`
+- [Memoized recurrence](../Concepts/MemoizedRecurrence.md) is an alternative to [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) — `DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs`
 
 ## Equivalences
 
-- [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) is equivalent to [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs`
+- [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) is equivalent to [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs`
 
 The concept index: [the concept index](../README.md).

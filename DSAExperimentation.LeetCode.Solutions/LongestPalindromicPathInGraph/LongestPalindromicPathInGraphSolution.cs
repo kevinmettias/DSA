@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.Algorithms.DynamicProgramming;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
 namespace DSAExperimentation.LeetCode.Solutions.LongestPalindromicPathInGraph;
 
@@ -80,7 +80,7 @@ internal static class LongestPalindromicPathInGraphSolution
     // center outward instead of walking end to end: dp(mask, u, v) is the
     // longest palindrome reachable by growing further from the pair (u, v),
     // which only ever needs a same-labeled, still-unused neighbor of u and one
-    // of v. Algorithms.DynamicProgramming.Memoizer gives this recurrence a
+    // of v. Algorithms.Search.DynamicProgramming.Memoizer gives this recurrence a
     // single shared cache across every center - a lone node (odd-length center)
     // or a same-labeled edge (even-length center) - so no (mask, u, v) triple is
     // explored twice regardless of how many centers reach it.

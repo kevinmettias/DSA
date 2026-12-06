@@ -125,7 +125,7 @@ interviewer is asking for.
 
 ### refines
 
-- Declared: [Retrograde analysis](RetrogradeAnalysis.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs
+- Declared: [Retrograde analysis](RetrogradeAnalysis.md) refines [Adversarial search](AdversarialSearch.md) — DSAExperimentation/Algorithms/Search/GameSearch/RetrogradeAnalysis.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -138,7 +138,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.GameSearch.RetrogradeAnalysis` — named by the curated implementation relationship (DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs); reached by 1 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Search.GameSearch.RetrogradeAnalysis` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/GameSearch/RetrogradeAnalysis.cs); reached by 1 enrolled strategies (derived)
 
 ## Experiments
 

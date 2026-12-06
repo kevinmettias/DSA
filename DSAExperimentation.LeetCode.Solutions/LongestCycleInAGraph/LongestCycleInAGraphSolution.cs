@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Connectivity;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.Connectivity;
 using FunctionalGraphNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 using FunctionalGraphTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
@@ -19,7 +19,7 @@ namespace DSAExperimentation.LeetCode.Solutions.LongestCycleInAGraph;
 // is the textbook forward walk from every node in turn, with no memoization across
 // starts - a shared cycle gets re-walked once from each node that reaches it.
 // LongestCycleByTarjanComponents hands the graph to this repo's own
-// Algorithms.Connectivity.StronglyConnectedComponents.Tarjan and reads the answer
+// Algorithms.Graphs.Connectivity.StronglyConnectedComponents.Tarjan and reads the answer
 // off the component sizes in one O(V+E) pass.
 [LeetCodeQuestion("longest-cycle-in-a-graph", LeetCodeAnswerOrder.AsWritten, Promise = typeof(LongestCycleInAGraphPromise))]
 internal static class LongestCycleInAGraphSolution

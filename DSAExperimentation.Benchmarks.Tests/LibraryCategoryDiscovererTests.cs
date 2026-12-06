@@ -20,7 +20,7 @@ public sealed partial class LibraryCategoryDiscovererTests
     {
         var categories = CategoriesOf(typeof(ShortestPathAlgorithmBenchmarks), nameof(ShortestPathAlgorithmBenchmarks.Dijkstra));
 
-        Assert.Contains("Algorithms.ShortestPaths", categories);
+        Assert.Contains("Algorithms.Graphs.ShortestPaths", categories);
         Assert.Contains("Algorithms", categories);
         Assert.Contains("DataStructures.Graphs.Dags.Trees.Heaps", categories);
         Assert.Contains("DataStructures", categories);

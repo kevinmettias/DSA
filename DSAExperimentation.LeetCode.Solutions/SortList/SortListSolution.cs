@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Sorting;
 using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Algorithms.Sequences.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.SortList;
 

@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Backtracking;
-using DSAExperimentation.Algorithms.ExactCover;
 using DSAExperimentation.Domain.Games.Sudoku;
+using DSAExperimentation.Algorithms.Search.Backtracking;
+using DSAExperimentation.Algorithms.Search.ExactCover;
 
 namespace DSAExperimentation.LeetCode.Solutions.SudokuSolver;
 
@@ -30,7 +30,7 @@ namespace DSAExperimentation.LeetCode.Solutions.SudokuSolver;
 // choice and stays here (ARCHITECTURE §17.5).
 //
 // The third strategy is Sudoku as exact cover (Domain/Games/Sudoku's SudokuCover)
-// solved by Knuth's Algorithm X over dancing links (Algorithms/ExactCover): it
+// solved by Knuth's Algorithm X over dancing links (Algorithms/Search/ExactCover): it
 // branches on the constraint the fewest placements still meet, not on the next
 // empty cell.
 [LeetCodeQuestion("sudoku-solver", LeetCodeAnswerOrder.AsWritten, AnswersInPlace = true, Promise = typeof(SudokuSolverPromise))]

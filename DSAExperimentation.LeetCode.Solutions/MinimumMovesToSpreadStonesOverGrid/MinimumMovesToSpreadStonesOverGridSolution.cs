@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Backtracking;
+using DSAExperimentation.Algorithms.Search.Backtracking;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumMovesToSpreadStonesOverGrid;
 
@@ -24,7 +24,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumMovesToSpreadStonesOverGr
 // mirroring MaximumEleganceOfAKLengthSubsequenceSolution's Bcl/RepoPrimitives
 // contrast shape.
 //
-// MinimumMovesByBacktrackPermutation composes Algorithms.Backtracking.Backtrack
+// MinimumMovesByBacktrackPermutation composes Algorithms.Search.Backtracking.Backtrack
 // - the exact same "Used[] boolean array + choose/unchoose over remaining
 // indices" permutation walk the repo's own Permutations/PermutationsII
 // coverage already proves out - threading the running Manhattan-distance sum

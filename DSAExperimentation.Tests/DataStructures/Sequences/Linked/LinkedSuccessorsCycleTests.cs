@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
 using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
 
 namespace DSAExperimentation.Tests.DataStructures.Sequences.Linked;
 

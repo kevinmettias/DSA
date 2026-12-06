@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Folding;
 using DSAExperimentation.Algorithms.NumberTheory;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.Algorithms.Graphs.Folding;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountWaysToBuildRoomsInAnAntColony;
 

@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Sifting;
 using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Sifting;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

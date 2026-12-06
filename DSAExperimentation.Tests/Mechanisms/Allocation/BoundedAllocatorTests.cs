@@ -1,5 +1,5 @@
 using DSAExperimentation.Mechanisms.Allocation;
-using SmallestFree = DSAExperimentation.Mechanisms.SmallestFreeAllocator.SmallestFreeAllocator;
+using SmallestFree = DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator;
 
 namespace DSAExperimentation.Tests.Mechanisms.Allocation;
 

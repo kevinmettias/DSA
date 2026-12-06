@@ -3,7 +3,7 @@ using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumTimeToReachTargetWithLimitedPower;
 
-// The IEdgeTopology witness Algorithms.ShortestPaths.ShortestPath.Dijkstra needs
+// The IEdgeTopology witness Algorithms.Graphs.ShortestPaths.ShortestPath.Dijkstra needs
 // to run over PowerStateNode - the same one-line shape RecoveryTopology already
 // uses for its own weighted, eagerly-wired nodes.
 internal readonly struct PowerStateTopology

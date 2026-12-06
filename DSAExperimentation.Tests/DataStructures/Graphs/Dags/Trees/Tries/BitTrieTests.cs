@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Metrics;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics;
 using BitChildren = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNodeChildren<
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieNode,
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BinarySlots<

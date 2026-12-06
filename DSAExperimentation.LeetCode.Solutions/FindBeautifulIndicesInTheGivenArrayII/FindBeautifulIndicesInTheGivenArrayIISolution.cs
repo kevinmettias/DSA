@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Searching;
-using DSAExperimentation.Algorithms.StringMatching;
 using DSAExperimentation.DataStructures.Sequences;
+using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.Algorithms.Sequences.StringMatching;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindBeautifulIndicesInTheGivenArrayII;
 
@@ -79,7 +79,7 @@ internal static class FindBeautifulIndicesInTheGivenArrayIISolution
         return false;
     }
 
-    // This repo's own Z-function search (Algorithms.StringMatching.ZFunction)
+    // This repo's own Z-function search (Algorithms.Sequences.StringMatching.ZFunction)
     // finds every occurrence in O(haystack.Length + pattern.Length); pairing then
     // walks BinarySearch.LowerBound over the nearby occurrences (already ascending,
     // since FindAll discovers them left to right) instead of scanning every nearby

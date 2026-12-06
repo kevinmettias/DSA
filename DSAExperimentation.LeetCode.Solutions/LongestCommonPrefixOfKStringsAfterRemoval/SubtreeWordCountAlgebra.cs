@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Reducing;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
 using PrefixNode = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNode<
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,

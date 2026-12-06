@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Searching;
+using DSAExperimentation.Algorithms.Sequences.Searching;
 
 namespace DSAExperimentation.LeetCode.Solutions.PathExistenceQueriesInAGraphII;
 
@@ -20,7 +20,7 @@ namespace DSAExperimentation.LeetCode.Solutions.PathExistenceQueriesInAGraphII;
 // MinDistancesByRangeBfs computes that L the textbook way - real BFS, expanding
 // each dequeued node's whole reachable range on the fly, discovering far() as a
 // two-pointer scan. MinDistancesByBinaryLifting instead composes far() once via
-// Algorithms.Searching.BinarySearch.UpperBound (nums is already sorted, so "the
+// Algorithms.Sequences.Searching.BinarySearch.UpperBound (nums is already sorted, so "the
 // last index within maxDiff" is exactly an upper-bound lookup) and precomputes
 // far^(2^k) doubling tables, turning far^(L)(a) >= b into an O(log n)-per-query
 // walk instead of an O(n)-per-query BFS.

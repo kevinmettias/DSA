@@ -1,9 +1,9 @@
-using DSAExperimentation.Algorithms.Folding;
-using DSAExperimentation.Algorithms.Folding.Dags.Trees;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 using DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Fixtures;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
+using DSAExperimentation.Algorithms.Graphs.Folding;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 

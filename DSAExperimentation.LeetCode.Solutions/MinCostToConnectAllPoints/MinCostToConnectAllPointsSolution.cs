@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.MinimumSpanningTrees;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.MinimumSpanningTrees;
 
 // LC 1584's own vertex in the complete graph over the given points: one node per input index,
 // carrying the undirected Manhattan-distance edges to every other point as a symmetric
@@ -25,7 +25,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinCostToConnectAllPoints;
 //     Deliberately written with nothing but BCL arrays - it is the arm the
 //     composed solution has to justify itself against.
 //   - MinCostConnectPointsByKruskalMst materializes all n(n-1)/2 edges and hands
-//     them to this repo's own Algorithms.MinimumSpanningTrees.MinimumSpanningTree
+//     them to this repo's own Algorithms.Graphs.MinimumSpanningTrees.MinimumSpanningTree
 //     .Kruskal, which sorts them and unions endpoints through a KeyedDisjointSet.
 //     Asymptotically O(n^2 log n) here precisely because the graph is dense, which
 //     is the comparison MinCostToConnectAllPointsBenchmarks exists to measure.

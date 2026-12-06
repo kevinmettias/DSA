@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.StringMatching;
 using DSAExperimentation.LeetCode.Solutions.FindBeautifulIndicesInTheGivenArrayII;
+using DSAExperimentation.Algorithms.Sequences.StringMatching;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindBeautifulIndicesInTheGivenArrayI;
 
@@ -25,7 +25,7 @@ internal static class FindBeautifulIndicesInTheGivenArrayISolution
         FindBeautifulIndicesInTheGivenArrayIISolution.FindBeautifulIndicesByBruteForce(
             new(searchedText.Text), new(anchorPattern.Text), new(nearbyPattern.Text), maxDistance);
 
-    // This repo's own KMP search (Algorithms.StringMatching.PrefixFunctionSearch)
+    // This repo's own KMP search (Algorithms.Sequences.StringMatching.PrefixFunctionSearch)
     // finds every occurrence in O(searchedText.Length + pattern.Length); the pairing
     // then probes the ascending nearby occurrences by binary search instead of
     // scanning them all for every anchor occurrence.

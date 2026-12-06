@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Sorting;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+using DSAExperimentation.Algorithms.Sequences.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumXORWithAnElementFromArray;
 
@@ -48,7 +48,7 @@ internal static class MaximumXORWithAnElementFromArraySolution
         return best;
     }
 
-    // This repo's own offline sweep: MergeSort (Algorithms/Sorting/MergeSort.cs)
+    // This repo's own offline sweep: MergeSort (Algorithms/Sequences/Sorting/MergeSort.cs)
     // orders nums ascending and orders the query indices by their own limit mi,
     // then one pass over the queries in increasing-limit order inserts every
     // newly eligible num into this repo's own BitTrie

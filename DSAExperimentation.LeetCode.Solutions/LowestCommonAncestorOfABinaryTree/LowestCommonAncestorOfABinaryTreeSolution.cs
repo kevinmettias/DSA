@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Ancestry;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry;
 
 namespace DSAExperimentation.LeetCode.Solutions.LowestCommonAncestorOfABinaryTree;
 
@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.LowestCommonAncestorOfABinaryTre
 //
 // Structurally identical to LC 235's LowestCommonAncestorOfBstSolution - the tree
 // here just isn't a BST, and the generic ancestry-walk engine never used the BST
-// ordering anyway (Algorithms.Ancestry.LowestCommonAncestor.Find is generic over
+// ordering anyway (Algorithms.Graphs.Dags.Trees.Ancestry.LowestCommonAncestor.Find is generic over
 // any ITreeTopology). Only one strategy exists in this repo's coverage today: the
 // reference-equality recursive walk that used to be a private helper duplicated
 // into the test. The benchmark was a compile-smoke placeholder (Baseline() => 1,

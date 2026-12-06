@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.TopologicalSort;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
 
 namespace DSAExperimentation.LeetCode.Solutions.StrangePrinterII;
 

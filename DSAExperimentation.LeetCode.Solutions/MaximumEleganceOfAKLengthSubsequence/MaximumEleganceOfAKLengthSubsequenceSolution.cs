@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Sorting;
 using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Algorithms.Sequences.Sorting;
 
 using BclProfitStack = System.Collections.Generic.Stack<int>;
 using RepoProfitStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;

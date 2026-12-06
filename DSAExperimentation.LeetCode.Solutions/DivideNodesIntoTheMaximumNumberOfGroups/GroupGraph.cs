@@ -8,7 +8,7 @@ namespace DSAExperimentation.LeetCode.Solutions.DivideNodesIntoTheMaximumNumberO
 // LC 2493's (n, edges) input materialized as GroupNode objects. The edges are
 // undirected, so every listed pair is wired in both directions - which is
 // exactly the symmetric-adjacency precondition
-// Algorithms.Bipartiteness.BipartiteCheck documents.
+// Algorithms.Graphs.Bipartiteness.BipartiteCheck documents.
 //
 // This exists as a type rather than a bare node list so a benchmark can hoist
 // construction into [GlobalSetup] and hand the prepared graph to the strategy's

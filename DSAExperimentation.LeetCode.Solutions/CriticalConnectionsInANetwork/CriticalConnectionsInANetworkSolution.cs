@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Connectivity;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.Connectivity;
 using ServerNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 using ServerTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CriticalConnectionsInANetwork;
 // The baseline takes that definition literally: drop each connection in turn and
 // re-run a full BFS to see whether the network is still connected, O(E*(V+E)). The
 // composed strategy hands the same question to this repo's low-link DFS
-// (Algorithms.Connectivity.BridgesAndArticulationPoints.Find), which finds every
+// (Algorithms.Graphs.Connectivity.BridgesAndArticulationPoints.Find), which finds every
 // bridge in one O(V+E) pass and reports articulation points alongside - only the
 // Bridges half of its tuple is read here.
 //

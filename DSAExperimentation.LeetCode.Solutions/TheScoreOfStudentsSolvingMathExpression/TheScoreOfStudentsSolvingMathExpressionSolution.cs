@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.DynamicProgramming;
 using DSAExperimentation.Domain.Mathematics.Numerals;
 using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
 namespace DSAExperimentation.LeetCode.Solutions.TheScoreOfStudentsSolvingMathExpression;
 

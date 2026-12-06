@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 // LC 743's own directed, non-negative-weight edge list: Edges holds each node's out-edges as
 // (Weight, Target).
@@ -151,7 +151,7 @@ internal static class NetworkDelayTimeSolution
         where TNode : class
         where TTopology : struct, IEdgeTopology<TNode, ListEdges<TNode, int>, int>
     {
-        DSAExperimentation.Algorithms.ShortestPaths.BellmanFord.TryComputeDistances<
+        DSAExperimentation.Algorithms.Graphs.ShortestPaths.BellmanFord.TryComputeDistances<
             TNode, TTopology, ListEdges<TNode, int>, int>(vertices, source, out var distances);
 
         return DistancesToAnswer(vertices, distances);

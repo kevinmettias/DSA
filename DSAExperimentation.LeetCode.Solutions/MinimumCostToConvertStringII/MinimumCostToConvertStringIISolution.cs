@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumCostToConvertStringII;
 
@@ -145,7 +145,7 @@ internal static class MinimumCostToConvertStringIISolution
         }
     }
 
-    // Algorithms.ShortestPaths.AllPairsShortestPaths' Floyd-Warshall over the
+    // Algorithms.Graphs.ShortestPaths.AllPairsShortestPaths' Floyd-Warshall over the
     // SubstringNetwork's distinct-string graph - the same composition
     // MinimumCostToConvertStringISolution uses for its 26-letter graph,
     // generalized to whatever distinct strings the rules mention.

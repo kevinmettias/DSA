@@ -12,9 +12,9 @@ public sealed partial class NamespaceDeclarationsTests
         new()
         {
             "namespace DSAExperimentation.Algorithms;",
-            "namespace DSAExperimentation.Algorithms.Searching;",
-            "namespace DSAExperimentation.Algorithms.Searching\n{\n}",
-            "// namespace DSAExperimentation.DataStructures.Sequences;\nnamespace DSAExperimentation.Algorithms.Searching;",
+            "namespace DSAExperimentation.Algorithms.Sequences.Searching;",
+            "namespace DSAExperimentation.Algorithms.Sequences.Searching\n{\n}",
+            "// namespace DSAExperimentation.DataStructures.Sequences;\nnamespace DSAExperimentation.Algorithms.Sequences.Searching;",
         };
 
     // A lower tier's namespace, the root, a sibling that merely shares the prefix, the second of two
@@ -26,7 +26,7 @@ public sealed partial class NamespaceDeclarationsTests
             { "namespace DSAExperimentation;", "DSAExperimentation" },
             { "namespace DSAExperimentation.AlgorithmsExtras;", "DSAExperimentation.AlgorithmsExtras" },
             {
-                "namespace DSAExperimentation.Algorithms.Searching { }\nnamespace DSAExperimentation.DataStructures.Sequences { }",
+                "namespace DSAExperimentation.Algorithms.Sequences.Searching { }\nnamespace DSAExperimentation.DataStructures.Sequences { }",
                 "DSAExperimentation.DataStructures.Sequences"
             },
             { "internal static class Loose { }", NamespaceDeclarations.Global },

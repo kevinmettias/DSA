@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Searching;
 using DSAExperimentation.DataStructures.Sequences;
 using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.Algorithms.Sequences.Searching;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTheLongestValidObstacleCourseAtEachPosition;
 

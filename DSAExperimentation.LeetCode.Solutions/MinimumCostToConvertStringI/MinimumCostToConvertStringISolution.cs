@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumCostToConvertStringI;
 
@@ -117,7 +117,7 @@ internal static class MinimumCostToConvertStringISolution
         }
     }
 
-    // Algorithms.ShortestPaths.AllPairsShortestPaths' Floyd-Warshall over the
+    // Algorithms.Graphs.ShortestPaths.AllPairsShortestPaths' Floyd-Warshall over the
     // 26-node LetterNetwork - the same composition
     // NumberOfPossibleSetsOfClosingBranchesSolution's
     // CountClosingSetsByAllPairsShortestPaths uses for BranchNetwork.

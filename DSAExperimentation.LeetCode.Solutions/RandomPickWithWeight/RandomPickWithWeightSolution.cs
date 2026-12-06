@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Sampling;
+using DSAExperimentation.Algorithms.Sequences.Sampling;
 
 namespace DSAExperimentation.LeetCode.Solutions.RandomPickWithWeight;
 

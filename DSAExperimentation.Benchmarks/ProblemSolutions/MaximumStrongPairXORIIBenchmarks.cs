@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.Sorting;
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORII;
 using DSAExperimentation.DataStructures.Sequences;
+using DSAExperimentation.Algorithms.Sequences.Sorting;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

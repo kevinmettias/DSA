@@ -1,4 +1,4 @@
-using DSAExperimentation.Mechanisms.Cache;
+using DSAExperimentation.Mechanisms.Caches;
 
 namespace DSAExperimentation.LeetCode.Solutions.LFUCache;
 

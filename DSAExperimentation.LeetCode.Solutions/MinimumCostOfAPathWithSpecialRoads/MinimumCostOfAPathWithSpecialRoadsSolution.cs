@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 // LC 2662's own vertex: one of the finitely many points a route ever needs to turn at - the
 // start, the target, and each special road's two endpoints - carrying the outgoing weighted

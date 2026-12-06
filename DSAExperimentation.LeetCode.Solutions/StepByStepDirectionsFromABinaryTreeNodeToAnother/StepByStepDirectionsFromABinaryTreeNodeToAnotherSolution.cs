@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Ancestry;
-using DSAExperimentation.Algorithms.Paths;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Paths;
 
 namespace DSAExperimentation.LeetCode.Solutions.StepByStepDirectionsFromABinaryTreeNodeToAnother;
 

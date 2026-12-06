@@ -23,7 +23,7 @@ namespace DSAExperimentation.Domain.Mathematics.Polyominoes.Tilings;
 // The region's cells are numbered in the order given, from column 0, and the pieces' columns come
 // after them in the pieces' order. The rows are found once, when Of makes the problem, so a row's
 // columns are a slice of one array, and the default value holds no problem to read. The search
-// that finds covers is Algorithms/ExactCover's.
+// that finds covers is Algorithms/Search/ExactCover's.
 /// <summary>
 /// Tiling a region with polyforms, as an exact cover: placements as rows, cells and pieces as
 /// columns.

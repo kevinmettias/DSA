@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.Sorting;
+using DSAExperimentation.Algorithms.Sequences.Sorting;
 using Stone = (int Alice, int Bob);
 
 namespace DSAExperimentation.LeetCode.Solutions.StoneGameVI;

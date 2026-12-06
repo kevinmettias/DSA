@@ -127,7 +127,7 @@ lets the same body serve any topology and vertex kind.
 
 ### refines
 
-- Declared: [Connected components](ReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Connectivity/ConnectedComponents.cs
+- Declared: [Connected components](ReachabilityComponents.md) refines [Equivalence partition](PartitionMaintenance.md) — DSAExperimentation/Algorithms/Graphs/Connectivity/ConnectedComponents.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -140,7 +140,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Connectivity.ConnectedComponents` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Connectivity/ConnectedComponents.cs); reached by 5 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Graphs.Connectivity.ConnectedComponents` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/Connectivity/ConnectedComponents.cs); reached by 5 enrolled strategies (derived)
 
 ## Experiments
 

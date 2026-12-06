@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitDisappearingNo
 // increasing distance order (Dijkstra's own invariant) is exactly what lets each
 // node's aliveness be decided the instant it settles, before a too-late arrival
 // can leak into anything relaxed from it. That per-settle deadline check has no
-// hook in Algorithms.ShortestPaths.ShortestPath.Dijkstra, which always expands
+// hook in Algorithms.Graphs.ShortestPaths.ShortestPath.Dijkstra, which always expands
 // every settled node - so both strategies here hand-roll the same relax loop,
 // one off a priority queue this repo doesn't own, one off the priority queue it
 // does.

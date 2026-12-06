@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Metrics;
 using DSAExperimentation.LeetCode.Solutions.LongestCommonSuffixQueries;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics;
 using SuffixTrie = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,

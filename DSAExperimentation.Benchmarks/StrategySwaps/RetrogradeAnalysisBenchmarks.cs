@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.GameSearch;
 using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Algorithms.Search.GameSearch;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

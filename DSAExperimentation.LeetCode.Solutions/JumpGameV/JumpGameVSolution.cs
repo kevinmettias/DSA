@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.TopologicalSort;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
 
 // Edges point i -> j only for indices actually reachable by a single valid jump (arr[i]
 // strictly greater than arr[j] and every value strictly between them) - every edge therefore

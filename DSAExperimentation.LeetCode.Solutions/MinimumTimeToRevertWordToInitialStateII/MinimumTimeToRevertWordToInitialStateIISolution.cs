@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.StringMatching;
+using DSAExperimentation.Algorithms.Sequences.StringMatching;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumTimeToRevertWordToInitialStateII;
 
@@ -51,7 +51,7 @@ internal static class MinimumTimeToRevertWordToInitialStateIISolution
         return suffix.SequenceEqual(prefix);
     }
 
-    // Algorithms.StringMatching.ZFunction.Compute(word)[shift] is the longest
+    // Algorithms.Sequences.StringMatching.ZFunction.Compute(word)[shift] is the longest
     // common prefix of word and word[shift:] - exactly "does the suffix at
     // shift match the prefix of the same length", for every shift at once in
     // one O(n) pass, so the loop over t only has to look each answer up

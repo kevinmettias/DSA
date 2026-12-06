@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.DynamicProgramming;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTheNumberOfSubsequencesWithEqualGcd;
 
@@ -15,7 +15,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindTheNumberOfSubsequencesWithE
 // textbook reading of the problem (CountTheNumberOfSquareFreeSubsets's own
 // CountByBruteForce precedent for "the exponential arm the memo has to beat"). The
 // composed arm is the identical recurrence run through this repo's
-// Algorithms.DynamicProgramming.Memoizer, collapsing the shared
+// Algorithms.Search.DynamicProgramming.Memoizer, collapsing the shared
 // (index, gcd1, gcd2) states to at most n * maxValue^2 distinct calls, reporting
 // under LeetCodeModulus, LeetCode's shared 1e9+7 convention
 // (CountTheNumberOfSquareFreeSubsets's own CountByBitmaskMemo precedent for this

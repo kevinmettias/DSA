@@ -20,7 +20,7 @@ internal sealed record DagFold : Concept
         RelationshipEnd.Concept(typeof(DagFold)),
         RelationshipEnd.Concept(typeof(TreeFold)),
         new SpecializationImplementations(
-            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Folding.Dags.DagFold))],
-            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold))]),
+            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold))],
+            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold))]),
         typeof(SkewedFoldTierBenchmarks));
 }

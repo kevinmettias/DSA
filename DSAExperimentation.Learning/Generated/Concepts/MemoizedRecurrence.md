@@ -141,13 +141,13 @@ only the run type that hands the memo to the recurrence and the dense cache's ar
 
 ### composes
 
-- Declared: [Adversarial search](AdversarialSearch.md) composes [Memoized recurrence](MemoizedRecurrence.md) — DSAExperimentation/Algorithms/GameSearch/Negamax.cs
-- Declared: [Memoized recurrence](MemoizedRecurrence.md) composes [DAG fold](DagFold.md) — DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs
+- Declared: [Adversarial search](AdversarialSearch.md) composes [Memoized recurrence](MemoizedRecurrence.md) — DSAExperimentation/Algorithms/Search/GameSearch/Negamax.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) composes [DAG fold](DagFold.md) — DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs
 
 ### alternative to
 
-- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Bounded optimization](BoundedOptimization.md) — DSAExperimentation/Algorithms/BranchAndBound/BranchAndBound.cs
-- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Shortest-path relaxation](ShortestPathRelaxation.md) — DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Bounded optimization](BoundedOptimization.md) — DSAExperimentation/Algorithms/Search/BranchAndBound/BranchAndBound.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Shortest-path relaxation](ShortestPathRelaxation.md) — DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -160,10 +160,10 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.DynamicProgramming.DenseMemoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/DenseMemoizer.cs); reached by 1 enrolled strategies (derived)
-- `DSAExperimentation.Algorithms.DynamicProgramming.Memoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/Memoizer.cs); reached by 146 enrolled strategies (derived)
-- `DSAExperimentation.Algorithms.DynamicProgramming.RollingTabulation` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/RollingTabulation.cs)
-- `DSAExperimentation.Algorithms.DynamicProgramming.Tabulation` — named by the curated implementation relationship (DSAExperimentation/Algorithms/DynamicProgramming/Tabulation.cs)
+- `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/DynamicProgramming/DenseMemoizer.cs); reached by 1 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs); reached by 146 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/DynamicProgramming/RollingTabulation.cs)
+- `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/DynamicProgramming/Tabulation.cs)
 
 ## Experiments
 

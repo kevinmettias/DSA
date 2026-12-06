@@ -148,7 +148,7 @@ machinery that specializes the loop to the topology.
 
 ### refines
 
-- Declared: [Shortest-path relaxation](ShortestPathRelaxation.md) refines [Frontier exploration](FrontierExploration.md) — DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs
+- Declared: [Shortest-path relaxation](ShortestPathRelaxation.md) refines [Frontier exploration](FrontierExploration.md) — DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -161,9 +161,9 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Traversal.BreadthFirst.BreadthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Traversal/BreadthFirst/BreadthFirstTraversal.cs)
-- `DSAExperimentation.Algorithms.Traversal.DepthFirst.DepthFirstSearch` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Traversal/DepthFirst/DepthFirstSearch.cs); reached by 16 enrolled strategies (derived)
-- `DSAExperimentation.Algorithms.Traversal.DepthFirst.DepthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Traversal/DepthFirst/DepthFirstTraversal.cs); reached by 3 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Graphs.Traversal.BreadthFirst.BreadthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/Traversal/BreadthFirst/BreadthFirstTraversal.cs)
+- `DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst.DepthFirstSearch` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/Traversal/DepthFirst/DepthFirstSearch.cs); reached by 16 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst.DepthFirstTraversal` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/Traversal/DepthFirst/DepthFirstTraversal.cs); reached by 3 enrolled strategies (derived)
 
 ## Experiments
 

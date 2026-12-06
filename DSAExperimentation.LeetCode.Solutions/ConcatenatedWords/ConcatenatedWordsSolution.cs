@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.DynamicProgramming;
 using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using WordTrie = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,

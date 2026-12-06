@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.DynamicProgramming;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
 namespace DSAExperimentation.LeetCode.Solutions.BestTimeToBuyAndSellStockIV;
 
@@ -22,7 +22,7 @@ internal static class BestTimeToBuyAndSellStockIVSolution
     [LeetCodeReach(typeof(BestTimeToBuyAndSellStockIVReach))]
     public static int MaxProfitByBruteForce(int transactionBudget, int[] prices) => MaxProfitByBruteForce(prices, transactionBudget);
 
-    // Same recurrence, run through Algorithms.DynamicProgramming.Memoizer so
+    // Same recurrence, run through Algorithms.Search.DynamicProgramming.Memoizer so
     // each of the at-most 2 * n * (k + 1) distinct (day, holding, done)
     // states is solved once instead of recomputed down every path that
     // reaches it.

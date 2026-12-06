@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.MinimumSpanningTrees;
 using DSAExperimentation.LeetCode.Solutions.MinCostToConnectAllPoints;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Algorithms.Graphs.MinimumSpanningTrees;
 using PointNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<int>;
 using PointTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
 
@@ -11,7 +11,7 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.MinCostToConnectAllPoints;
 // array and never stores a graph. MinCostConnectPointsByKruskalMst builds the whole
 // complete Manhattan-distance graph out of PointNode/PointTopology - the problem's own
 // IEdgeTopology witness - and hands it to this repo's own
-// Algorithms.MinimumSpanningTrees.MinimumSpanningTree.Kruskal, which sorts the
+// Algorithms.Graphs.MinimumSpanningTrees.MinimumSpanningTree.Kruskal, which sorts the
 // candidate edges and unions endpoints through DataStructures.Graphs.Dags.Trees.Forests.
 //
 // The seam has two halves that the solution's own answer only reports one of. Every

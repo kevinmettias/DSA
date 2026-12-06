@@ -4,7 +4,7 @@ using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
 namespace DSAExperimentation.LeetCode.Solutions.MinimumCostToBuyApplesII;
 
 // The IEdgeTopology witness for the outbound (empty-handed) leg of a trip -
-// Algorithms.ShortestPaths.ShortestPath.Dijkstra runs over this to find, from a
+// Algorithms.Graphs.ShortestPaths.ShortestPath.Dijkstra runs over this to find, from a
 // source shop, the cheapest way to REACH every other shop before buying.
 internal readonly struct AppleForwardTopology : IEdgeTopology<AppleNode, ListEdges<AppleNode, long>, long>
 {

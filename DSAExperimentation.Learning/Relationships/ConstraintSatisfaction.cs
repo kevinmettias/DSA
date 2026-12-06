@@ -10,7 +10,7 @@ namespace DSAExperimentation.Learning.Relationships;
 internal static class ConstraintSatisfactionRelationships
 {
     private const string ExactCoverSource =
-        "DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs";
+        "DSAExperimentation/Algorithms/Search/ExactCover/AlgorithmX.cs";
 
     private const string AllDifferentFolder = "DSAExperimentation/Domain/Mathematics/Constraints/";
     private const string PairwiseAllDifferentSource = $"{AllDifferentFolder}PairwiseAllDifferent.cs";

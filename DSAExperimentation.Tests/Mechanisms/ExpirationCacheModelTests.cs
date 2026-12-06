@@ -1,5 +1,4 @@
-using DSAExperimentation.Mechanisms.IdleCache;
-using DSAExperimentation.Mechanisms.TtlCache;
+using DSAExperimentation.Mechanisms.Caches;
 
 namespace DSAExperimentation.Tests.Mechanisms;
 

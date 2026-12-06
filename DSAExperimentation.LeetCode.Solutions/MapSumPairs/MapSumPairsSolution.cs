@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Folding.Dags.Trees;
 using DSAExperimentation.Domain.Language.English;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
 using SumNode = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNode<
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,

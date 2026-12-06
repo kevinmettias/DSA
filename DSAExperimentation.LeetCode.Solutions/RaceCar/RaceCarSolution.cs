@@ -1,7 +1,7 @@
-using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.DataStructures;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graphs.States;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using CarState = (int Position, int Speed);
 
 namespace DSAExperimentation.LeetCode.Solutions.RaceCar;

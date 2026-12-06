@@ -10,8 +10,8 @@ public sealed partial class FolderCyclesTests
     public void AcrossTiers_IgnoresACycleInsideOneTier()
         => Assert.Empty(AcrossTiers(
         [
-            new("Algorithms/Walking", "Algorithms/Reducing"),
-            new("Algorithms/Reducing", "Algorithms/Walking"),
+            new("Algorithms/Graphs/Walking", "Algorithms/Graphs/Reducing"),
+            new("Algorithms/Graphs/Reducing", "Algorithms/Graphs/Walking"),
         ]));
 
     [Fact]
@@ -19,7 +19,7 @@ public sealed partial class FolderCyclesTests
         => Assert.Empty(AcrossTiers(
         [
             new("Domain/Games/Life", "DataStructures/Graph"),
-            new("Algorithms/Searching", "DataStructures/Graph"),
+            new("Algorithms/Sequences/Searching", "DataStructures/Graph"),
             new("DataStructures/Graph", "Domain/Mathematics/Geometry"),
         ]));
 

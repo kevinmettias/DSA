@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.Searching;
 using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.Algorithms.Sequences.Searching;
 
 namespace DSAExperimentation.Learning.Concepts;
 

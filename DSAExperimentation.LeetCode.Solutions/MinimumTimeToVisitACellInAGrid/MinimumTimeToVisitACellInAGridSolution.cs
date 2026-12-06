@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.ShortestPaths.Grids;
 using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Grids;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid;
 
@@ -10,7 +10,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumTimeToVisitACellInAGrid;
 // is still a non-negative-weight shortest-path relaxation (settle each cell once, at
 // its true minimum arrival time), just with a per-edge cost that depends on the
 // caller's current time rather than a static per-edge weight - the time-dependent grid
-// search Algorithms.ShortestPaths.Grids.GridEarliestArrival runs, priced here by
+// search Algorithms.Graphs.ShortestPaths.Grids.GridEarliestArrival runs, priced here by
 // ParityBounceArrival. The one thing that rule cannot know is this problem's opening:
 // the very first move has no cell behind it to bounce with, so a start whose
 // neighbours all open after second 1 makes the grid unsolvable rather than just slow.

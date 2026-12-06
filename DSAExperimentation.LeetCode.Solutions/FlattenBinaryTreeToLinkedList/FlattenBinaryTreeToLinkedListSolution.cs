@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Traversal.TopDown;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Algorithms.Graphs.Traversal.TopDown;
 
 namespace DSAExperimentation.LeetCode.Solutions.FlattenBinaryTreeToLinkedList;
 
@@ -15,7 +15,7 @@ internal static class FlattenBinaryTreeToLinkedListSolution
     // pointer surgery, no repo traversal primitive.
     public static void FlattenByRecursiveSplice(BinaryTreeNode<int>? root) => Splice(root);
 
-    // Compose this repo's own preorder walk (Algorithms.Traversal.TopDown, the same
+    // Compose this repo's own preorder walk (Algorithms.Graphs.Traversal.TopDown, the same
     // engine AllRootToLeafPaths uses for LC 113) to collect nodes in preorder, then
     // relink the collected sequence into a right-only chain in a second pass. Visit
     // fires before Descend into either child, so the collected order is exactly

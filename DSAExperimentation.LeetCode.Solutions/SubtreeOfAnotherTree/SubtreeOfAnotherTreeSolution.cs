@@ -1,6 +1,6 @@
 using System.Text;
-using DSAExperimentation.Algorithms.StringMatching;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Algorithms.Sequences.StringMatching;
 
 namespace DSAExperimentation.LeetCode.Solutions.SubtreeOfAnotherTree;
 

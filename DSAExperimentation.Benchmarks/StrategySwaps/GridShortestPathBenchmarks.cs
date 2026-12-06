@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.ShortestPaths.Grids;
 using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Grids;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

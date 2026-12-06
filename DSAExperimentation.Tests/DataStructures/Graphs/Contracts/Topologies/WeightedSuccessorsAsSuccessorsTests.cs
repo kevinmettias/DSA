@@ -1,6 +1,6 @@
-using DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Contracts.Topologies;
 

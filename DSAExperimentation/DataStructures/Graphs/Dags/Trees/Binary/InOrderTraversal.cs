@@ -8,7 +8,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 // Operations type hardwired to exactly one concrete Representation with no
 // substitutable interface co-locates with that Representation under
 // DataStructures/, the same reasoning that keeps Heap.cs beside HeapArray.cs -
-// hence this file lives here, not under Algorithms/Traversal/.
+// hence this file lives here, not under Algorithms/Graphs/Traversal/.
 //
 // No graph-tier counterpart (no WalkGraph, no visited-tracking): in-order has no
 // defined meaning without unique ancestry, and ITreeTopology's promise - the only

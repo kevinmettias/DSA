@@ -133,7 +133,7 @@
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs",
+      "path": "DSAExperimentation/Algorithms/Search/GameSearch/RetrogradeAnalysis.cs",
       "message": "is exercised by a test, and NO TEST NAMES IT IN ITS COMPANION",
       "reason": "The file's public entry points, Solve and SolveByPredecessors, are each named and exercised by a RetrogradeAnalysisTests method, which is the file's unit and is why neither is reported. The flagged members are Run on the two private nested induction classes, reached only from those entry points: check-test-coverage reads a test's subject from the class that declares the test method, and a private nested type cannot have a companion test class, so no test can carry its name. Scoped by message to exercised-but-unnamed findings: a member no test runs is still reported.",
       "owner": "@kmettias",
@@ -184,14 +184,14 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Algorithms/ExactCover/DancingLinks.cs",
-      "reason": "DancingLinks is one data structure, Knuth's sparse 0/1 matrix whose rows and columns are taken out and put back in place, and its nine public members are the operations Algorithm X makes on it: laying a problem out (Of), choosing the column to branch on (ColumnWithFewestRows), walking down a column and back from a node to its row (Below, RowOf), covering and uncovering a column (Cover, Uncover) and the rest of a chosen row (CoverRestOfRow, UncoverRestOfRow), and choosing rows before a search (TryChooseAll). Every one reads and writes the same private link arrays, so a split would have to expose those arrays to a second type, the extra object hop the flat layout exists to avoid (ARCHITECTURE section 20's queue-family measurements). The type is internal to Algorithms/ExactCover, so its whole surface is AlgorithmX's own use.",
+      "path": "DSAExperimentation/Algorithms/Search/ExactCover/DancingLinks.cs",
+      "reason": "DancingLinks is one data structure, Knuth's sparse 0/1 matrix whose rows and columns are taken out and put back in place, and its nine public members are the operations Algorithm X makes on it: laying a problem out (Of), choosing the column to branch on (ColumnWithFewestRows), walking down a column and back from a node to its row (Below, RowOf), covering and uncovering a column (Cover, Uncover) and the rest of a chosen row (CoverRestOfRow, UncoverRestOfRow), and choosing rows before a search (TryChooseAll). Every one reads and writes the same private link arrays, so a split would have to expose those arrays to a second type, the extra object hop the flat layout exists to avoid (ARCHITECTURE section 20's queue-family measurements). The type is internal to Algorithms/Search/ExactCover, so its whole surface is AlgorithmX's own use.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs",
+      "path": "DSAExperimentation/Algorithms/Search/ExactCover/AlgorithmX.cs",
       "reason": "check-responsibility-extraction's own doc (shared-prefix-signals-a-hidden-module.md) calls a prefix cluster a review rather than an automatic defect, and `Try` is the BCL's attempt-returns-success shape (TryParse, TryGetValue), absent from the check's conventional-prefix table only by omission - the same reading as DataStructures/Sequences/Circular/CircularBuffer.cs's own check-responsibility-extraction waiver. TryFindCover and TrySearch are Algorithm X's entry points that can come back empty (no cover, or a visitor that stopped the search), and TrySearchFrom is one level of the same recursion, public only inside the private nested CoverSearch so that AlgorithmX can call it. The three are one algorithm, not a hidden module.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -213,28 +213,28 @@
     },
     {
       "check": "check-mutable-struct",
-      "path": "DSAExperimentation/Algorithms/ExactCover/CoverCount.cs",
+      "path": "DSAExperimentation/Algorithms/Search/ExactCover/CoverCount.cs",
       "reason": "ICoverVisitor is an instance contract that AlgorithmX takes as a type argument constrained to struct and by ref, so each visitor compiles into the search with no interface call (ARCHITECTURE section 5, the owner's static-dispatch ruling of 2026-10-03), and the count travels in the caller's own copy with no allocation. Its setter is private and only ShouldStopAfter changes it, so the `items[0].Count = x` hazard this rule names cannot be written outside the type, and the search passes the visitor by ref, never by in or through a readonly field, so no defensive copy drops a count.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-mutable-struct",
-      "path": "DSAExperimentation/Algorithms/ExactCover/FirstCover.cs",
+      "path": "DSAExperimentation/Algorithms/Search/ExactCover/FirstCover.cs",
       "reason": "ICoverVisitor is an instance contract that AlgorithmX takes as a type argument constrained to struct and by ref, so each visitor compiles into the search with no interface call (ARCHITECTURE section 5, the owner's static-dispatch ruling of 2026-10-03), and the first cover travels in the caller's own copy. Its field is private and only ShouldStopAfter sets it, so the `items[0]._rows = x` hazard this rule names cannot be written outside the type, and the search passes the visitor by ref, never by in or through a readonly field, so no defensive copy drops the cover.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-value-sharing",
-      "path": "DSAExperimentation/Algorithms/ExactCover/FirstCover.cs",
+      "path": "DSAExperimentation/Algorithms/Search/ExactCover/FirstCover.cs",
       "reason": "A visitor is a struct by design: AlgorithmX takes it as a type argument constrained to struct and by ref, so the search compiles its call in (ARCHITECTURE section 5). The array it holds is the copy it made of the first cover, assigned once and never written through, so copies that share it share an answer nobody changes; and the visitor is not copied on purpose, living in TryFindCover's local and reaching the search by ref.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-instance-free-members",
-      "path": "DSAExperimentation/Algorithms/GameSearch/DepthLimitedSearch.cs",
+      "path": "DSAExperimentation/Algorithms/Search/GameSearch/DepthLimitedSearch.cs",
       "anchor": "`UnsearchedValue`",
       "reason": "UnsearchedValue reads game and evaluation, DepthLimitedSearch's primary-constructor parameters, which are instance state: marking it static would not compile. The check's C# front end lists a type's instance members from its fields, properties and methods (csharp_Instance_Member_Names), so a captured primary-constructor parameter is not among them; the class's other helpers escape only because they also call an instance method or read a const, which the front end counts. The captures are not readonly fields on purpose: a method called on a readonly field of a generic struct type is called on a defensive copy.",
       "owner": "@kmettias",
@@ -242,7 +242,7 @@
     },
     {
       "check": "check-conditional-expression",
-      "path": "DSAExperimentation/Algorithms/GameSearch/DepthLimitedSearch.cs",
+      "path": "DSAExperimentation/Algorithms/Search/GameSearch/DepthLimitedSearch.cs",
       "anchor": "int[moveCount]`",
       "reason": "The conditional chooses where a scratch buffer lives: on the stack when it is small, on the heap when it is not, which is C#'s idiom for a stackalloc of unknown size, the same reading as SpragueGrundy.cs's and MinimumExcludant.cs's own waivers. Neither operand can be named in a local first, as the check asks, without making the buffer both ways: a stackalloc evaluated before the choice is always taken, and the if/else form trips check-branch-choice.",
       "owner": "@kmettias",
@@ -250,14 +250,14 @@
     },
     {
       "check": "check-parameter-count",
-      "path": "DSAExperimentation/Algorithms/GameSearch/AlphaBeta.cs",
+      "path": "DSAExperimentation/Algorithms/Search/GameSearch/AlphaBeta.cs",
       "reason": "Each of the five parameters is an independent axis the caller picks, the way Negamax.Value takes a game and a position: the game's rules, the static evaluation at the depth limit, the move ordering, the position and the depth. The first three are struct witnesses, so each search compiles them into its own code (ARCHITECTURE section 5, the owner's static-dispatch ruling of 2026-10-03). Grouping the witnesses into a record struct would only move the same five type arguments onto that type at every call, and would name no concept the search has: DepthLimitedSearch itself is that grouping, internal, with the cutoff and the table besides.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-value-sharing",
-      "path": "DSAExperimentation/Algorithms/GameSearch/TranspositionTable.cs",
+      "path": "DSAExperimentation/Algorithms/Search/GameSearch/TranspositionTable.cs",
       "reason": "The table is a struct around its dictionary on purpose: DepthLimitedSearch takes it as a type argument constrained to struct, so the search's instantiation is exact and the JIT compiles the table's two calls into it, where a reference-type argument would make the search shared generic code with runtime lookups on every node (memory: shared-generic-witness-cost, measured 1-40%). The sharing the check names is the point: the search holds the one copy AlphaBeta.BestMoveByDeepening makes, and every pass reads what the last remembered. It is never stored elsewhere or compared.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -425,7 +425,7 @@
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/Algorithms/GameSearch/Negamax.cs",
+      "path": "DSAExperimentation/Algorithms/Search/GameSearch/Negamax.cs",
       "anchor": "`Replay` is exercised by a test",
       "reason": "BestReply.Replay is reached only through IRecurrence, the interface Memoizer calls it by, from the solver's public method. BestReplyTests names it (Replay_...) and drives it through that method, but the check's call graph does not follow the interface call to the implementation, so it reports no test naming a member that two tests name. Memoizer's own MemoRun is reached by a direct call, which is why its tests count.",
       "owner": "@kmettias",
@@ -433,7 +433,7 @@
     },
     {
       "check": "check-test-coverage",
-      "path": "DSAExperimentation/Algorithms/GameSearch/SpragueGrundy.cs",
+      "path": "DSAExperimentation/Algorithms/Search/GameSearch/SpragueGrundy.cs",
       "anchor": "`Replay` is exercised by a test",
       "reason": "ExcludedOptions.Replay is reached only through IRecurrence, the interface Memoizer calls it by, from the solver's public method. ExcludedOptionsTests names it (Replay_...) and drives it through that method, but the check's call graph does not follow the interface call to the implementation, so it reports no test naming a member that two tests name. Memoizer's own MemoRun is reached by a direct call, which is why its tests count.",
       "owner": "@kmettias",
@@ -441,7 +441,7 @@
     },
     {
       "check": "check-conditional-expression",
-      "path": "DSAExperimentation/Algorithms/GameSearch/SpragueGrundy.cs",
+      "path": "DSAExperimentation/Algorithms/Search/GameSearch/SpragueGrundy.cs",
       "anchor": "int[moveCount]`",
       "reason": "The conditional chooses where a scratch buffer lives: on the stack when it is small, on the heap when it is not, which is C#'s idiom for a stackalloc of unknown size. Neither operand can be named in a local first, as the check asks, without making the buffer both ways: a stackalloc evaluated before the choice is always taken, and the if/else form trips check-branch-choice.",
       "owner": "@kmettias",
@@ -502,7 +502,7 @@
     },
     {
       "check": "check-scope-discipline",
-      "path": "DSAExperimentation.Tests/Algorithms/Reducing/Fixtures/ClosedBeforeOpenReduceAlgebra.cs",
+      "path": "DSAExperimentation.Tests/Algorithms/Graphs/Reducing/Fixtures/ClosedBeforeOpenReduceAlgebra.cs",
       "reason": "the static field's owner is the closed generic type itself - TMarker gives each test its own JIT-specialized storage slot so parallel tests never share state; it is not global in the sense this check warns about.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -586,7 +586,7 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/Algorithms/Sifting/HeapByTopology.cs",
+      "path": "DSAExperimentation/Algorithms/Graphs/Dags/Trees/Sifting/HeapByTopology.cs",
       "reason": "TryPeek's default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true), the same member Heap.cs has; named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -614,14 +614,14 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/Mechanisms/Cache/LruCache/LruCache.cs",
+      "path": "DSAExperimentation/Mechanisms/Caches/LruCache.cs",
       "reason": "TryGetValue's default! is the standard out-parameter contract, the same as HashMap.TryGetValue's; named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/Mechanisms/Cache/LfuCache/LfuCache.cs",
+      "path": "DSAExperimentation/Mechanisms/Caches/LfuCache.cs",
       "reason": "TryGetValue's default! is the standard out-parameter contract, the same as HashMap.TryGetValue's; named inline as a `presumption: allow` comment, recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -754,7 +754,7 @@
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/Algorithms/Sifting/HeapByTopologyTests.cs",
+      "path": "DSAExperimentation.Tests/Algorithms/Graphs/Dags/Trees/Sifting/HeapByTopologyTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' `Count_ReflectsPushesAndPops` asserts between mutations because the count is the subject rather than the mutations: the name claims Count reflects a *sequence* of operations, so the test has to observe it partway through to show which operation moved it, exactly as HeapTests' waiver for the same member records. `TryPeek_NonEmptyHeap_ReturnsTrueAndDoesNotRemoveElement` pushes two elements, peeks twice and asserts the count because a peek that does not remove is one claim about one subject, observed on both sides: a helper per step would fragment the single assertion the test makes. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -768,14 +768,14 @@
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/Mechanisms/Cache/LruCache/LruCacheTests.cs",
+      "path": "DSAExperimentation.Tests/Mechanisms/Caches/LruCacheTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Each of the 4 tests this entry waives performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/Mechanisms/Cache/LfuCache/LfuCacheTests.cs",
+      "path": "DSAExperimentation.Tests/Mechanisms/Caches/LfuCacheTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Each of the 4 tests this entry waives performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -810,7 +810,7 @@
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/Algorithms/TopologicalSort/TopologicalSortTests.cs",
+      "path": "DSAExperimentation.Tests/Algorithms/Graphs/Dags/TopologicalSort/TopologicalSortTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Each of the 2 tests this entry waives performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -824,7 +824,7 @@
     },
     {
       "check": "check-naming-clarity",
-      "path": "DSAExperimentation.Tests/Algorithms/Bipartiteness/BipartiteCheckTests.cs",
+      "path": "DSAExperimentation.Tests/Algorithms/Graphs/Bipartiteness/BipartiteCheckTests.cs",
       "reason": "check-naming-clarity's Get-promises-a-value/Is-promises-a-boolean rule judges the TEST method's own (void) result kind, not the production method it names - so every MethodUnderTest_Scenario_Expected test named after the Is*-prefixed IsBipartite production method is flagged unconditionally, regardless of what the test actually asserts. This is the same xUnit-naming-convention collision already sanctioned for DisjointSetTests.cs and check-responsibility-extraction.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -845,14 +845,14 @@
     },
     {
       "check": "check-presumption",
-      "path": "DSAExperimentation/Algorithms/Sampling/PrefixSumSampler.cs",
+      "path": "DSAExperimentation/Algorithms/Sequences/Sampling/PrefixSumSampler.cs",
       "reason": "IndexFor's AsArray(...)! is named inline as a `presumption: allow` comment stating the invariant that makes it true (the constructor always builds the running totals, so they are never the default ImmutableArray, whose array is null) - recorded here too since the default marker policy only honours safety-critical checks.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-parameter-count",
-      "path": "DSAExperimentation/Algorithms/Backtracking/Backtrack.cs",
+      "path": "DSAExperimentation/Algorithms/Search/Backtracking/Backtrack.cs",
       "reason": "the 6-parameter Search overload (state plus 5 delegates) is a deliberate ergonomic surface, not an accidental one - its own doc comment explains why: it exists specifically so exhaustive-enumeration callers (Subsets, Permutations, N-Queens counting) get a void onSolution and can't accidentally truncate their own search by returning the wrong bool, the exact footgun the canonical BacktrackingSteps\u003cTState,TChoice\u003e-based overload's bool-returning OnSolution invites. Collapsing this overload's parameters into a record struct, as the mechanical fix suggests, would just move that same footgun back onto every caller of this overload - the same 'this broad surface is the type's actual minimum complete API' shape CircularBuffer.cs's own check-responsibility-extraction waiver already establishes for a structurally-necessary parameter/member count.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -1209,21 +1209,21 @@
     },
     {
       "check": "check-parameter-count",
-      "path": "DSAExperimentation/Algorithms/Walking/DepthFirstWalk.cs",
+      "path": "DSAExperimentation/Algorithms/Graphs/Walking/DepthFirstWalk.cs",
       "reason": "DepthFirstWalk.Walk threads four axes the entry point chooses independently: the node, its depth, the reduce state, and the pair of how to walk it - the successor value the topology supplies and the visit guard the tier supplies. The two halves of that pair are separate parameters because a caller picks each from a different place (the entry point names the topology's successor value; Reduce.Tree or Reduce.Graph names the guard), so folding them into one context type would hide which witness is which and which tier decided it. P2.2-W1's retarget added only the one successor parameter to this method; the four before it were already at the limit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-parameter-count",
-      "path": "DSAExperimentation/Algorithms/Walking/TopDownWalk.cs",
+      "path": "DSAExperimentation/Algorithms/Graphs/Walking/TopDownWalk.cs",
       "reason": "TopDownWalk.Walk threads the node, the inherited state, its depth, and the pair of how to walk it - the successor value the topology supplies and the visit guard the tier supplies. The two halves of that pair stay separate because a caller chooses each from a different place, so a combined context type would hide which witness decided the walk. P2.2-W1's retarget added only the one successor parameter; the four before it were already at the limit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-parameter-count",
-      "path": "DSAExperimentation/Algorithms/Folding/FoldRecursion.cs",
+      "path": "DSAExperimentation/Algorithms/Graphs/Folding/FoldRecursion.cs",
       "reason": "FoldRecursion.Visit carries the adjacency value beside the memo policy, the algebra and the result stack. The topology, the memo tier and the algebra are each chosen independently by the caller - CheckedFold and DagFold are the same recursion over any IGraphTopology with a different memo - so grouping any of them would merge two axes a caller selected separately. P2.2-W1's retarget added only the one successor parameter; the four before it were already at the limit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -3228,21 +3228,21 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Algorithms/Reducing/Reduce.cs",
+      "path": "DSAExperimentation/Algorithms/Graphs/Reducing/Reduce.cs",
       "reason": "Reduce is the engine's one entry point, a facade by design (ARCHITECTURE 12): each public declaration is one shape of the same call - a topology tier (Tree or Graph) times the child-order overload pair, plus the caller-owned visited set and, since 2026-11-02, GraphFromAll's several roots - and every one forwards to the same IReduceOrderStrategy.Evaluate. Splitting them across types would scatter the one choice a caller makes (which tier, which order) over several names.",
       "owner": "@kmettias",
       "expires": "2027-01-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Algorithms/Searching/BinarySearch.cs",
+      "path": "DSAExperimentation/Algorithms/Sequences/Searching/BinarySearch.cs",
       "reason": "check-responsibility-extraction's own doc (shared-prefix-signals-a-hidden-module.md) calls a prefix cluster a review rather than an automatic defect and asks whether the shared prefix names a real responsibility before extracting. It counts 12 public declarations and two clusters, `Lower...` and `Upper...`, and all of them are three searches - Find, LowerBound, UpperBound - each offered over a sequence witness or a plain array, with the default order or a comparer. That is one subject, a sorted sequence's bisection, crossed with two axes the file deliberately keeps together: ARCHITECTURE.md 9.5 records that the Element[] forms pick ArraySequence for the caller the way Reduce's natural-child-order overloads pick NaturalChildOrder, so they belong beside the generic forms they forward to, and 9.2 is why each also takes a comparer. LowerBound and UpperBound share the one private BoundSearch and differ in a single comparison, so splitting the clusters apart would separate each from the sibling it is defined against, the same reason NearestBoundary's entry below gives for its relations.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Algorithms/Searching/NearestBoundary.cs",
+      "path": "DSAExperimentation/Algorithms/Sequences/Searching/NearestBoundary.cs",
       "reason": "check-responsibility-extraction's own doc (shared-prefix-signals-a-hidden-module.md) calls a prefix cluster a review rather than an automatic defect - a strong signal, not proof - and asks whether the shared prefix names a real responsibility before extracting. Both clusters it counts here are this one file's subject: `Smaller...` and `Greater...` are the boundary VALUE RELATIONS the file is named for, and its header records why all four live together - a problem that needs a tie to belong to one of two equal positions asks for the strict relation on one side and the or-equal one on the other, and that asymmetry (not the scan) is what ApplyOperationsToMaximizeScore's (i - left[i]) * (right[i] - i) is built on; all four are here because that pairing is the reason the sweep is worth writing once, and a caller reaching for a fifth is describing a different algorithm. The four share one private Sweep, so extracting `Smaller` and `Greater` into separate files would separate each relation from the sweep that implements all four and from the sibling it is defined against (strict vs or-equal is the difference between two of these methods and nothing else in the file), and dropping the prefix would take the relation's own name off the method a caller reaches for. Same shape as Manacher.cs's entry above: the prefix names the one algorithm's inseparable halves, not a boundary nobody drew.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -3348,7 +3348,7 @@
     },
     {
       "check": "check-function-size",
-      "path": "DSAExperimentation/Algorithms/Reducing/InOrderReduceOrder.cs",
+      "path": "DSAExperimentation/Algorithms/Graphs/Reducing/InOrderReduceOrder.cs",
       "message": "distinct sections",
       "reason": "Visit is the in-order recursion itself - left subtree, the node, right subtree - and each section split into a helper would be one more stack frame per level of every walk, the reason FoldRecursion's waiver records for keeping its recursion in one method. LeetCode's trees run to chains of 10^5 nodes.",
       "owner": "@kmettias",
@@ -3356,7 +3356,7 @@
     },
     {
       "check": "check-function-size",
-      "path": "DSAExperimentation/Algorithms/Walking/DepthFirstWalk.cs",
+      "path": "DSAExperimentation/Algorithms/Graphs/Walking/DepthFirstWalk.cs",
       "message": "distinct sections",
       "reason": "Walk is the depth-first recursion every DFS-shaped reduce and traversal runs - enter, stop check, the child loop, exit - and each section split into a helper would be one more stack frame per level of every walk, the reason FoldRecursion's and InOrderReduceOrder's waivers record. The section count rose by the early-exit check, which stays inline so the NoStopCheck instantiation compiles to the walk with no check in it.",
       "owner": "@kmettias",
@@ -3364,7 +3364,7 @@
     },
     {
       "check": "check-function-size",
-      "path": "DSAExperimentation/Algorithms/Folding/FoldRecursion.cs",
+      "path": "DSAExperimentation/Algorithms/Graphs/Folding/FoldRecursion.cs",
       "message": "distinct sections",
       "reason": "Visit is the one fold recursion the DAG and graph tiers run, so each helper split out of it would be one more stack frame per level of every fold. The pre-unification CheckedFold spent three frames per level (Visit, Descend, CollectChildResults) and overflowed the default stack on the 3,000-node chain in SkewedFoldTierBenchmarks; keeping recall, open, the child loop and combine in one method is what lets every tier fold that chain. FoldRecursion's own comment records the same reason.",
       "owner": "@kmettias",
@@ -3372,28 +3372,28 @@
     },
     {
       "check": "check-readonly-fields",
-      "path": "DSAExperimentation/Algorithms/Folding/ZipFoldAlgebra.cs",
+      "path": "DSAExperimentation/Algorithms/Graphs/Folding/ZipFoldAlgebra.cs",
       "reason": "_first and _second hold the two zipped algebras, and Combine and Empty call each one's instance members through them. Through a readonly field of a generic struct type the compiler copies the algebra before every call, because it cannot prove the type argument's members are readonly; assignable fields are what make each call a direct call on the stored algebra - IFoldAlgebra's rule that an algebra is never reached through `in` or a readonly field. Only the constructor assigns them. ZipFoldAlgebra's own comment records the same reason.",
       "owner": "@kmettias",
       "expires": "2027-01-01"
     },
     {
       "check": "check-mutable-struct",
-      "path": "DSAExperimentation/Algorithms/Folding/ZipFoldAlgebra.cs",
+      "path": "DSAExperimentation/Algorithms/Graphs/Folding/ZipFoldAlgebra.cs",
       "reason": "ZipFoldAlgebra is not a readonly struct for the reason its fields are not readonly (see this file's check-readonly-fields entry): readonly would force a defensive copy of each zipped algebra on every Combine. Both fields are private and assigned only by the constructor, so the `items[0]._first = x` hazard this rule names cannot be written outside the type, and every fold engine takes the algebra by value, as IFoldAlgebra requires.",
       "owner": "@kmettias",
       "expires": "2027-01-01"
     },
     {
       "check": "check-mutable-struct",
-      "path": "DSAExperimentation.Tests/Algorithms/Traversal/DepthFirst/Fixtures/CountingEnterExitHooks.cs",
+      "path": "DSAExperimentation.Tests/Algorithms/Graphs/Traversal/DepthFirst/Fixtures/CountingEnterExitHooks.cs",
       "reason": "The fixture exists to be mutable: it counts by value so a test can see that a depth-first walk hands back the hook value it finished with, the contract IDepthFirstHooks states and the one thing a hook that appends to a list it holds cannot show, since such a list fills whichever copy the walk returns. Its setters are private and only Enter and Exit change them, so the `items[0].Entered = x` hazard this rule names cannot be written outside the type.",
       "owner": "@kmettias",
       "expires": "2027-01-01"
     },
     {
       "check": "check-mutable-struct",
-      "path": "DSAExperimentation.Tests/Algorithms/Traversal/BreadthFirst/Fixtures/CountingVisitHooks.cs",
+      "path": "DSAExperimentation.Tests/Algorithms/Graphs/Traversal/BreadthFirst/Fixtures/CountingVisitHooks.cs",
       "reason": "The fixture exists to be mutable: it counts by value so a test can see that a breadth-first walk hands back the hook value it finished with, which a hook appending to a list it holds cannot show. Its setter is private and only Visit changes it, so the hazard this rule names cannot be written outside the type.",
       "owner": "@kmettias",
       "expires": "2027-01-01"
@@ -3463,7 +3463,7 @@
     },
     {
       "check": "check-mutable-struct",
-      "path": "DSAExperimentation.Tests/Algorithms/Traversal/BreadthFirst/Fixtures/CountingLevelHooks.cs",
+      "path": "DSAExperimentation.Tests/Algorithms/Graphs/Traversal/BreadthFirst/Fixtures/CountingLevelHooks.cs",
       "reason": "The fixture exists to be mutable: it counts by value so a test can see that the level-grouped walk hands back the hook value it finished with, which a hook appending to a list it holds cannot show. Its setter is private and only OnLevel changes it, so the hazard this rule names cannot be written outside the type.",
       "owner": "@kmettias",
       "expires": "2027-01-01"
@@ -3581,13 +3581,13 @@
     {
       "check": "check-literals",
       "path": "DSAExperimentation.Benchmarks.Tests/LibraryTiersTests.cs",
-      "reason": "One finding, measured: the expected value of NamespaceOf_OfALibraryType_IsItsTierRelativeNamespace, `Assert.Equal(\"Algorithms.Reducing\", LibraryTiers.NamespaceOf(typeof(Reduce)))`. The literal is the datum the test asserts - the tier-relative namespace of the Reduce type - and naming it a constant would restate the expected value as an identifier without adding a source of truth, since the assertion's whole point is to compare what the library produces with the namespace spelled once here. Same shape as the DSAExperimentation.Learning.Tests/** and DSAExperimentation.LeetCode.Solutions.Tests/** literal entries; the production projects report none.",
+      "reason": "One finding, measured: the expected value of NamespaceOf_OfALibraryType_IsItsTierRelativeNamespace, `Assert.Equal(\"Algorithms.Graphs.Reducing\", LibraryTiers.NamespaceOf(typeof(Reduce)))`. The literal is the datum the test asserts - the tier-relative namespace of the Reduce type - and naming it a constant would restate the expected value as an identifier without adding a source of truth, since the assertion's whole point is to compare what the library produces with the namespace spelled once here. Same shape as the DSAExperimentation.Learning.Tests/** and DSAExperimentation.LeetCode.Solutions.Tests/** literal entries; the production projects report none.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-value-sharing",
-      "path": "DSAExperimentation/Algorithms/Walking/DenseVisitGuard.cs",
+      "path": "DSAExperimentation/Algorithms/Graphs/Walking/DenseVisitGuard.cs",
       "reason": "A dense guard is a struct by design: IVisitGuard is a struct type argument of every walk engine, so each guard is its own JIT instantiation and ShouldVisit is a direct, inlinable call with no interface dispatch, and the guard is threaded by value so no allocation is made for it. The reference it holds is the visited array, and copies share it by design - exactly as TrackedVisitGuard's copies alias its HashSet and List<T>.Enumerator's copy shares its list: a copy must see what an earlier frame marked, or a walk revisits its root forever. The array is made once by the constructor, never replaced, and the guard is never stored or compared.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -3601,7 +3601,7 @@
     },
     {
       "check": "check-parameter-count",
-      "path": "DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs",
+      "path": "DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.cs",
       "reason": "RelaxNeighbors threads five independent things: the weighted adjacency value, the node whose settled distance it relaxes from, that distance, the search's target (only A* has one), and the search state holding the distance map, settled set and frontier. P2.4-W2 added only the weighted value, carrying the topology's adjacency onto the instance shape; the four before it were already at the limit. Folding the pair into one context type would hide which witness decided the walk, the same reason DepthFirstWalk's waiver records.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
@@ -3622,14 +3622,14 @@
     },
     {
       "check": "check-value-sharing",
-      "path": "DSAExperimentation/Algorithms/Sifting/HeapByTopology.cs",
+      "path": "DSAExperimentation/Algorithms/Graphs/Dags/Trees/Sifting/HeapByTopology.cs",
       "reason": "The sharing is the point, and P2.3's decision makes a capability witness a struct: the two path witnesses reach the heap array's live storage, and the whole walk is that one storage being swapped by the hooks, so a copy must see the same array every other copy sees - a value holding an immutable snapshot could not sift in place, and a reference type would make each engine call a shared-generic class witness instead of a direct constrained call. The one-element buffer is written and read inside a single Successors call before the walk recurses, so no copy relies on it across calls. The rule's remedy - give the sharing an identity as a reference type - contradicts the struct-witness decision the same way the waived array witnesses' entries record.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/Algorithms/ShortestPaths/BreadthFirstDistances.cs",
+      "path": "DSAExperimentation/Algorithms/Graphs/ShortestPaths/BreadthFirstDistances.cs",
       "reason": "BreadthFirstDistances is a facade over one engine call, Reduce.Graph in breadth-first order with DistanceMapReduceAlgebra (ARCHITECTURE 19.4), not a type with two subjects: its six public members are one operation in three shapes - the whole map, one target, and every node from several roots - each answered twice, once over a static topology and once over a dense vertex universe, so the two forms sit side by side as the phase's A/B arms. The two declarations past the six that the count finds are DistanceToTarget's Enter and IsDone, public because IReduceAlgebra's static abstracts are implemented implicitly and are unreachable outside the walk. Splitting the universe forms into a second file would put two answers to one question in two places and lose the pairing that says they answer the same question.",
       "owner": "@kmettias",
       "expires": "2027-05-01"

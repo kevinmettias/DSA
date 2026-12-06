@@ -1,6 +1,6 @@
-using DSAExperimentation.Algorithms.ShortestPaths;
-using DSAExperimentation.Algorithms.Sorting;
 using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
+using DSAExperimentation.Algorithms.Sequences.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.MatrixCellsInDistanceOrder;
 

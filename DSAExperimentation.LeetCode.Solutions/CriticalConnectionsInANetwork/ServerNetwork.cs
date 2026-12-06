@@ -6,7 +6,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CriticalConnectionsInANetwork;
 
 // LC 1192's connection list, materialized as nodes. Each connection is stored as
 // two directed child-edges, one from each endpoint - the undirected convention
-// Algorithms.Connectivity.BridgesAndArticulationPoints documents and
+// Algorithms.Graphs.Connectivity.BridgesAndArticulationPoints documents and
 // MinimumSpanningTree already uses.
 //
 // This exists as a type rather than a bare node list so a benchmark can hoist

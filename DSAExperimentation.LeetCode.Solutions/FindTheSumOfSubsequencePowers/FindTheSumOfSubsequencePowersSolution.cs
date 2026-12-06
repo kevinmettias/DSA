@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.DynamicProgramming;
-using DSAExperimentation.Algorithms.Sorting;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
+using DSAExperimentation.Algorithms.Sequences.Sorting;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTheSumOfSubsequencePowers;
 
@@ -35,7 +35,7 @@ internal static class FindTheSumOfSubsequencePowersSolution
     }
 
     // Reuses this repo's own Sort (MergeSort over an ArrayIndexedSequence) for both
-    // sorts it needs, and Algorithms.DynamicProgramming.Memoizer for the per-threshold
+    // sorts it needs, and Algorithms.Search.DynamicProgramming.Memoizer for the per-threshold
     // "how many subsequenceLength-element subsequences survive this minimum gap"
     // count, and LeetCodeModulus for LeetCode's own 1e9+7 reporting convention.
     public static int SumOfPowersByThresholdCounting(int[] nums, int subsequenceLength)

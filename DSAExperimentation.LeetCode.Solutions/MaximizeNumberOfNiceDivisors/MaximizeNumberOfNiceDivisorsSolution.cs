@@ -1,5 +1,5 @@
 using System.Numerics;
-using DSAExperimentation.Algorithms.DynamicProgramming;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximizeNumberOfNiceDivisors;
 
@@ -30,7 +30,7 @@ internal static class MaximizeNumberOfNiceDivisorsSolution
     public static int MaxNiceDivisorsByNaiveRecursion(int primeFactors)
         => ReportedAnswer(MaxProductNaive(primeFactors));
 
-    // This repo's own Memoizer (Algorithms/DynamicProgramming/Memoizer.cs) keyed on
+    // This repo's own Memoizer (Algorithms/Search/DynamicProgramming/Memoizer.cs) keyed on
     // the int `remaining` state: many different peel-2/peel-3 orders land on the
     // same budget, which is exactly the overlapping-subproblem shape memoization
     // exists for, collapsing the naive arm's exponential tree to O(n) states - the

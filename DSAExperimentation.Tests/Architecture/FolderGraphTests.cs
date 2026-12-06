@@ -11,8 +11,8 @@ public sealed partial class FolderGraphTests
     [Fact]
     public void DeepestFolderOf_FindsTheDeepestFolderThePathReaches()
         => Assert.Equal(
-            "Algorithms/Searching",
-            DeepestFolderOf("Algorithms/Searching/BinarySearch/LowerBound", new HashSet<string> { "Algorithms", "Algorithms/Searching", "Algorithms/Sorting" }));
+            "Algorithms/Sequences/Searching",
+            DeepestFolderOf("Algorithms/Sequences/Searching/BinarySearch/LowerBound", new HashSet<string> { "Algorithms", "Algorithms/Sequences/Searching", "Algorithms/Sequences/Sorting" }));
 
     [Fact]
     public void DeepestFolderOf_IsNullForAPathThatReachesNoFolder()

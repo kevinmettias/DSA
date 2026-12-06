@@ -1,5 +1,5 @@
-using DSAExperimentation.Algorithms.Backtracking;
 using DSAExperimentation.Domain.Language.English;
+using DSAExperimentation.Algorithms.Search.Backtracking;
 using WordNode = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNode<
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,

@@ -1,4 +1,4 @@
-using DSAExperimentation.Algorithms.ShortestPaths;
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumNumberOfVisitedCellsInAGrid;
 

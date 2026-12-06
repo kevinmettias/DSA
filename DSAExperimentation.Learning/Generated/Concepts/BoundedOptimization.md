@@ -129,7 +129,7 @@ the steps bundle.
 
 ### alternative to
 
-- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Bounded optimization](BoundedOptimization.md) — DSAExperimentation/Algorithms/BranchAndBound/BranchAndBound.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) alternative to [Bounded optimization](BoundedOptimization.md) — DSAExperimentation/Algorithms/Search/BranchAndBound/BranchAndBound.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -142,7 +142,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.BranchAndBound.BranchAndBound` — named by the curated implementation relationship (DSAExperimentation/Algorithms/BranchAndBound/BranchAndBound.cs)
+- `DSAExperimentation.Algorithms.Search.BranchAndBound.BranchAndBound` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Search/BranchAndBound/BranchAndBound.cs)
 
 ## Experiments
 

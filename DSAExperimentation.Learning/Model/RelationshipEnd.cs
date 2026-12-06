@@ -1,6 +1,6 @@
 using System.Reflection;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
 
-using DSAExperimentation.Algorithms.Reducing;
 
 namespace DSAExperimentation.Learning.Model;
 

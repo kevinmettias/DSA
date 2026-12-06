@@ -1,7 +1,7 @@
 using System.Numerics;
-using DSAExperimentation.Algorithms.DynamicProgramming;
-using DSAExperimentation.Algorithms.GameSearch;
 using DSAExperimentation.Domain.Mathematics.GameTheory;
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
+using DSAExperimentation.Algorithms.Search.GameSearch;
 
 namespace DSAExperimentation.LeetCode.Solutions.CanIWin;
 
@@ -58,7 +58,7 @@ internal static class CanIWinSolution
 
     // The rule named as Domain's impartial game. Once the pool can reach the total, whoever
     // reaches it makes the last move, so the game is under normal play and the first player wins
-    // when the start's Grundy number, from Algorithms/GameSearch, is not zero.
+    // when the start's Grundy number, from Algorithms/Search/GameSearch, is not zero.
     [LeetCodeReach(typeof(CanIWinReach))]
     public static bool CanWinBySpragueGrundy(int maxChoosableInteger, int desiredTotal)
     {

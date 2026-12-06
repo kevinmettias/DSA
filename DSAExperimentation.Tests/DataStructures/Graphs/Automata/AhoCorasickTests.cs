@@ -160,7 +160,7 @@ public sealed partial class AhoCorasickTests
     {
         var automaton = new AhoCorasickAutomaton([searchCase.Pattern]);
 
-        var expectedStarts = DSAExperimentation.Algorithms.StringMatching.PrefixFunctionSearch.FindAll(searchCase.Text, searchCase.Pattern);
+        var expectedStarts = DSAExperimentation.Algorithms.Sequences.StringMatching.PrefixFunctionSearch.FindAll(searchCase.Text, searchCase.Pattern);
         var actualStarts = automaton.FindAll(searchCase.Text).ConvertAll(match => match.Start);
 
         Assert.Equal(expectedStarts, actualStarts);
