@@ -4,10 +4,10 @@ using DSAExperimentation.DataStructures.SegmentTree;
 namespace DSAExperimentation.DataStructures.Graph.Dags.Trees.Arrays;
 
 // The arena walk both segment-tree witnesses share, built once from a leaf count because a segment
-// tree's layout is fixed by it: which node indices SegmentTreeBuild and the tree's own recursions
-// visit over [0, leafCount - 1], each live node's two children in split order, and the dense ranking
-// of those live indices. SegmentTreeIndex's child arithmetic and the Split midpoint are the steps the
-// structure itself walks by, read from their one source rather than restated here.
+// tree's layout is fixed by it: which node indices the tree's folds visit over [0, leafCount - 1],
+// each live node's two children in split order, and the dense ranking of those live indices. The
+// walk splits by SegmentRange.Split, the step the structure's own folds descend by
+// (SegmentRangeSplit), so the indexed view and the folds cannot disagree about the arena.
 internal sealed class SegmentTreeArenaLayout
 {
     private readonly int[] _childStarts;
@@ -37,7 +37,7 @@ internal sealed class SegmentTreeArenaLayout
 
         if (leafCount > 0)
         {
-            Visit(0, 0, leafCount - 1);
+            Visit(new SegmentRange(0, 0, leafCount - 1));
         }
     }
 
@@ -53,46 +53,39 @@ internal sealed class SegmentTreeArenaLayout
             return 0;
         }
 
-        var largest = LargestNode(0, 0, leafCount - 1);
+        var largest = LargestNode(new SegmentRange(0, 0, leafCount - 1));
 
         return largest + 1;
     }
 
-    private static int LargestNode(int node, int start, int end)
+    private static int LargestNode(SegmentRange range)
     {
-        if (start == end)
+        if (!default(SegmentRangeSplit).TrySplit(range, out var left, out var right))
         {
-            return node;
+            return range.Node;
         }
 
-        var mid = start + ((end - start) / AlgorithmConstants.HalvingFactor);
-        var left = LargestNode(SegmentTreeIndex.LeftChild(node), start, mid);
-        var right = LargestNode(SegmentTreeIndex.RightChild(node), mid + 1, end);
-
-        return Math.Max(left, right);
+        return Math.Max(LargestNode(left), LargestNode(right));
     }
 
-    private void Visit(int node, int start, int end)
+    private void Visit(SegmentRange range)
     {
+        var node = range.Node;
         Rank[node] = LiveCount;
         Nodes[LiveCount] = node;
         LiveCount++;
 
-        if (start == end)
+        if (!default(SegmentRangeSplit).TrySplit(range, out var left, out var right))
         {
             return;
         }
 
-        var mid = start + ((end - start) / AlgorithmConstants.HalvingFactor);
-        var left = SegmentTreeIndex.LeftChild(node);
-        var right = SegmentTreeIndex.RightChild(node);
-
         _childStarts[node] = _nextChild;
         _childCounts[node] = AlgorithmConstants.BranchingFactor;
-        Children[_nextChild++] = left;
-        Children[_nextChild++] = right;
+        Children[_nextChild++] = left.Node;
+        Children[_nextChild++] = right.Node;
 
-        Visit(left, start, mid);
-        Visit(right, mid + 1, end);
+        Visit(left);
+        Visit(right);
     }
 }

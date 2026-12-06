@@ -1,12 +1,18 @@
 using System.Runtime.CompilerServices;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees.Arrays;
 using DSAExperimentation.DataStructures.RangeQuery;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 
 namespace DSAExperimentation.DataStructures.SegmentTree;
 
 // The one segment tree (ARCHITECTURE.md §13.10). Every node holds TOperation's combination
-// of the leaves it covers, and Build/Update/Query recurse over SegmentRange.Split. The
-// configurations differ only in TAction, how an update to a whole range acts on those combinations:
+// of the leaves it covers. Its operations are folds over its arena as a full binary tree
+// (BinaryCutFold over SegmentRangeSplit), each an algebra saying which nodes it settles without
+// descending: the build settles the leaves, a point update every node off the updated leaf's path, a
+// query every node inside or outside its range, a range update every node outside its range and
+// every node inside it, which takes the update whole. The configurations differ only in TAction, how
+// an update to a whole range acts on those combinations:
 // - SegmentTree<Element, TOperation> injects NoAction, the trivial action: point updates and range
 //   queries.
 // - SegmentTree<Element, TUpdate, TOperation> injects TOperation's own action, and adds
@@ -17,7 +23,8 @@ namespace DSAExperimentation.DataStructures.SegmentTree;
 // behind a test of that type, which the JIT folds for each instantiation, even in code shared by
 // reference-type elements. A static abstract on NoAction would not fold there: NoAction<Element>
 // over a reference type is shared code itself, and the JIT calls its members through a runtime
-// lookup. The test sits in one always-inlined helper, ChildrenOf, which says why.
+// lookup. The test sits in one always-inlined helper, PushDownIfPending, which each fold's Enter
+// calls before the fold descends.
 //
 // The monoid is a type argument beside the action rather than reached through it, for the same
 // reason: the tree calls TOperation.Combine directly, as the point tree always did. A NoAction that
@@ -77,7 +84,7 @@ public abstract class SegmentTree<Element, TUpdate, TOperation, TAction> : IRang
 
         if (_leafCount > 0)
         {
-            Build(new SegmentRange(0, 0, _leafCount - 1), initial);
+            Build(Root, initial);
         }
     }
 
@@ -90,7 +97,8 @@ public abstract class SegmentTree<Element, TUpdate, TOperation, TAction> : IRang
     public void Update(int index, Element value)
     {
         ValidateIndex(index);
-        Update(new SegmentRange(0, 0, _leafCount - 1), index, value);
+        _ = BinaryCutFold.Fold<SegmentRange, SegmentRangeSplit, PointAssignment, Element>(
+            Root, default, new PointAssignment(this, index, value));
     }
 
     /// <summary>Combines the elements of the inclusive range [left, right].</summary>
@@ -105,13 +113,11 @@ public abstract class SegmentTree<Element, TUpdate, TOperation, TAction> : IRang
     public Element Query(int left, int right)
     {
         ValidateRange(left, right);
-        return Query(new SegmentRange(0, 0, _leafCount - 1), left, right);
+        return BinaryCutFold.Fold<SegmentRange, SegmentRangeSplit, RangeCombination, Element>(
+            Root, default, new RangeCombination(this, left, right));
     }
 
-    /// <summary>
-    /// Applies an update to every element of [left, right] that a node's range holds.
-    /// </summary>
-    /// <param name="range">The node, and the range of elements it covers.</param>
+    /// <summary>Applies an update to every element of [left, right].</summary>
     /// <param name="left">
     /// The 0-based index of the updated range's first element, already validated.
     /// </param>
@@ -119,22 +125,9 @@ public abstract class SegmentTree<Element, TUpdate, TOperation, TAction> : IRang
     /// The 0-based index of the updated range's last element, already validated.
     /// </param>
     /// <param name="update">The update, which must not be TAction.NoUpdate.</param>
-    private protected void ApplyToRange(SegmentRange range, int left, int right, TUpdate update)
-    {
-        if (TryResolveAtNode(range, left, right, update))
-        {
-            return;
-        }
-
-        PushDown(range);
-
-        var (leftChild, rightChild) = range.Split();
-
-        ApplyToRange(leftChild, left, right, update);
-        ApplyToRange(rightChild, left, right, update);
-
-        RecombineFromChildren(range, leftChild, rightChild);
-    }
+    private protected void ApplyToRange(int left, int right, TUpdate update) =>
+        _ = BinaryCutFold.Fold<SegmentRange, SegmentRangeSplit, RangeApplication, Element>(
+            Root, default, new RangeApplication(this, left, right, update));
 
     /// <summary>Throws unless [left, right] is a range of elements, in order.</summary>
     /// <param name="left">The 0-based index of the range's first element.</param>
@@ -145,74 +138,33 @@ public abstract class SegmentTree<Element, TUpdate, TOperation, TAction> : IRang
     private protected void ValidateRange(int left, int right) =>
         RangeBounds.ValidateRange(left, right, _leafCount, RangeOutOfBoundsMessage);
 
+    // The arena's root: node 0, covering every leaf.
+    private SegmentRange Root => new(0, 0, _leafCount - 1);
+
     private void Build(SegmentRange range, IReadOnlyList<Element> initial) =>
         SegmentTreeBuild.Fill<Element, TOperation>(_values, range, initial);
 
-    private void Update(SegmentRange range, int index, Element value)
+    // Stores a node's combination of its two children - the step that makes a node's value valid
+    // again once both children have finished absorbing an update.
+    private Element Recombine(SegmentRange range, Element left, Element right)
     {
-        if (range.Start == range.End)
-        {
-            _values.Set(range.Node, value);
-            return;
-        }
-
-        // A tag pending here covers the leaf being replaced, so it reaches both children before one
-        // of them is rewritten and the two recombine.
-        var (left, right) = ChildrenOf(in range);
-
-        if (index <= left.End)
-        {
-            Update(left, index, value);
-        }
-        else
-        {
-            Update(right, index, value);
-        }
-
-        var combined = TOperation.Combine(_values.Get(left.Node), _values.Get(right.Node));
+        var combined = TOperation.Combine(left, right);
         _values.Set(range.Node, combined);
+        return combined;
     }
 
-    private Element Query(SegmentRange range, int left, int right)
-    {
-        if (right < range.Start || range.End < left)
-        {
-            return TOperation.Identity;
-        }
-
-        if (left <= range.Start && range.End <= right)
-        {
-            return _values.Get(range.Node);
-        }
-
-        return QueryChildren(range, left, right);
-    }
-
-    // The range straddles both halves, so each child answers its own overlap and the two answers
-    // combine, once any tag pending here has reached them.
-    private Element QueryChildren(SegmentRange range, int left, int right)
-    {
-        var (leftChild, rightChild) = ChildrenOf(in range);
-        var leftResult = Query(leftChild, left, right);
-        var rightResult = Query(rightChild, left, right);
-
-        return TOperation.Combine(leftResult, rightResult);
-    }
-
-    // A node's two children, once any tag pending on the node has reached them: what Update and
-    // Query split into. The trivial action's tree keeps no tags, so the test folds away and this is
-    // Split alone. It sits in this always-inlined helper rather than in the callers because a
-    // branch written in a caller's own IL, though folded, changed the JIT's profile-guided
-    // inlining of that caller (ARCHITECTURE.md §13.10).
+    // Any tag pending on a node reaches its children before a fold descends into them. The trivial
+    // action's tree keeps no tags, so the test folds away and this is nothing. It sits in this
+    // always-inlined helper rather than in each fold's Enter because a branch written in a caller's
+    // own IL, though folded, changed the JIT's profile-guided inlining of that caller (ARCHITECTURE.md
+    // §13.10).
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private (SegmentRange Left, SegmentRange Right) ChildrenOf(in SegmentRange range)
+    private void PushDownIfPending(SegmentRange range)
     {
         if (typeof(TUpdate) != typeof(NoUpdate))
         {
             PushDown(range);
         }
-
-        return range.Split();
     }
 
     // Pushes this node's own pending update onto both children, then clears it - children absorb
@@ -220,8 +172,8 @@ public abstract class SegmentTree<Element, TUpdate, TOperation, TAction> : IRang
     // a later push-down at their level replays the same update again.
     private void PushDown(SegmentRange range)
     {
-        // presumption: allow -- only a configuration with an action reaches PushDown (ChildrenOf and
-        // ApplyToRange), and its constructor always builds the tag arena.
+        // presumption: allow -- only a configuration with an action reaches PushDown
+        // (PushDownIfPending and RangeApplication), and its constructor always builds the tag arena.
         var pending = _pending!.Get(range.Node);
 
         if (EqualityComparer<TUpdate>.Default.Equals(pending, TAction.NoUpdate))
@@ -249,42 +201,108 @@ public abstract class SegmentTree<Element, TUpdate, TOperation, TAction> : IRang
         var appliedValue = TAction.ApplyUpdate(_values.Get(range.Node), update, rangeLength);
         _values.Set(range.Node, appliedValue);
 
-        // presumption: allow -- ApplyToNode runs only under PushDown or ApplyToRange, which only a
-        // configuration with an action reaches, and its constructor always builds the tag arena.
+        // presumption: allow -- ApplyToNode runs only under PushDown or RangeApplication, which only
+        // a configuration with an action reaches, and its constructor always builds the tag arena.
         var composedUpdate = TAction.ComposeUpdate(update, _pending!.Get(range.Node));
         _pending.Set(range.Node, composedUpdate);
     }
 
-    // Settles the range at this node without descending when it can: a range disjoint from the
-    // node needs nothing, and one that covers the node entirely is applied here outright. Anything
-    // else has to reach the children, which is the caller's recursion.
-    private bool TryResolveAtNode(SegmentRange range, int left, int right, TUpdate update)
-    {
-        if (right < range.Start || range.End < left)
-        {
-            return true;
-        }
-
-        if (left <= range.Start && range.End <= right)
-        {
-            ApplyToNode(range, update);
-            return true;
-        }
-
-        return false;
-    }
-
-    // Rebuilds a node's own aggregate out of its two children - the step that makes a node's
-    // value valid again once both of its children have finished absorbing the update.
-    private void RecombineFromChildren(
-        SegmentRange range, SegmentRange leftChild, SegmentRange rightChild)
-    {
-        var combined = TOperation.Combine(_values.Get(leftChild.Node), _values.Get(rightChild.Node));
-        _values.Set(range.Node, combined);
-    }
-
     private void ValidateIndex(int index) =>
         RangeBounds.ValidateIndex(index, _leafCount, IndexOutOfBoundsMessage);
+
+    // A point update: a node off the updated leaf's path keeps its value and settles with it, the
+    // leaf itself takes the new value, and every node on the path recombines its children.
+    private readonly struct PointAssignment(
+        SegmentTree<Element, TUpdate, TOperation, TAction> tree, int index, Element value)
+        : IBinaryCutAlgebra<SegmentRange, Element>
+    {
+        public bool TryCut(SegmentRange vertex, out Element result)
+        {
+            if (index < vertex.Start || vertex.End < index)
+            {
+                result = tree._values.Get(vertex.Node);
+                return true;
+            }
+
+            if (vertex.Start == vertex.End)
+            {
+                tree._values.Set(vertex.Node, value);
+                result = value;
+                return true;
+            }
+
+            result = default!;
+            return false;
+        }
+
+        public void Enter(SegmentRange vertex) => tree.PushDownIfPending(vertex);
+
+        public Element Combine(SegmentRange vertex, Element left, Element right) =>
+            tree.Recombine(vertex, left, right);
+    }
+
+    // A range query: a node outside the range contributes the identity, a node inside it its stored
+    // combination, and a node straddling it the combination of its children's answers, in index order.
+    private readonly struct RangeCombination(
+        SegmentTree<Element, TUpdate, TOperation, TAction> tree, int left, int right)
+        : IBinaryCutAlgebra<SegmentRange, Element>
+    {
+        public bool TryCut(SegmentRange vertex, out Element result)
+        {
+            if (right < vertex.Start || vertex.End < left)
+            {
+                result = TOperation.Identity;
+                return true;
+            }
+
+            if (left <= vertex.Start && vertex.End <= right)
+            {
+                result = tree._values.Get(vertex.Node);
+                return true;
+            }
+
+            result = default!;
+            return false;
+        }
+
+        public void Enter(SegmentRange vertex) => tree.PushDownIfPending(vertex);
+
+        public Element Combine(SegmentRange vertex, Element leftResult, Element rightResult) =>
+            TOperation.Combine(leftResult, rightResult);
+    }
+
+    // A range update: a node outside the range keeps its value, a node inside it takes the update
+    // whole and defers it to its children as a pending tag, and a node straddling it pushes its own
+    // tag down before its children take their parts, then recombines them. Only a configuration with
+    // an action builds one (UpdateRange).
+    private readonly struct RangeApplication(
+        SegmentTree<Element, TUpdate, TOperation, TAction> tree, int left, int right, TUpdate update)
+        : IBinaryCutAlgebra<SegmentRange, Element>
+    {
+        public bool TryCut(SegmentRange vertex, out Element result)
+        {
+            if (right < vertex.Start || vertex.End < left)
+            {
+                result = tree._values.Get(vertex.Node);
+                return true;
+            }
+
+            if (left <= vertex.Start && vertex.End <= right)
+            {
+                tree.ApplyToNode(vertex, update);
+                result = tree._values.Get(vertex.Node);
+                return true;
+            }
+
+            result = default!;
+            return false;
+        }
+
+        public void Enter(SegmentRange vertex) => tree.PushDown(vertex);
+
+        public Element Combine(SegmentRange vertex, Element leftResult, Element rightResult) =>
+            tree.Recombine(vertex, leftResult, rightResult);
+    }
 }
 
 // The one tree with the trivial action injected (ARCHITECTURE.md §13.10): point updates and
@@ -338,7 +356,7 @@ public sealed class SegmentTree<Element, TUpdate, TOperation>(IReadOnlyList<Elem
     {
         ValidateRange(left, right);
         ValidateUpdate(update);
-        ApplyToRange(new SegmentRange(0, 0, Count - 1), left, right, update);
+        ApplyToRange(left, right, update);
     }
 
     private static void ValidateUpdate(TUpdate update)

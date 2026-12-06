@@ -6,7 +6,7 @@ namespace DSAExperimentation.DataStructures.Graph.Dags.Trees.Arrays;
 // The segment tree's arena recursion as an instance topology: node 0 covers the leaves, a node whose
 // range splits leads to the two children SegmentRange.Split names, and a leaf leads nowhere. The
 // layout is the structure's own, built once from the leaf count, so a fold over this witness walks
-// the same arena SegmentTreeBuild fills.
+// the same arena the tree's own folds visit (SegmentRangeSplit).
 /// <summary>The binary tree a segment tree's arena holds, as its node indices' children.</summary>
 public readonly struct SegmentTreeSuccessors : ITreeSuccessors<int, OffsetChildren>
 {

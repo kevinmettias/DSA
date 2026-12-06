@@ -1,19 +1,18 @@
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees.Arrays;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 
 namespace DSAExperimentation.DataStructures.SegmentTree;
 
-// The recursion the segment tree builds with: a leaf takes its element straight from the source
-// array, an internal node takes the combination of its two children, and [Start, End] narrows over
-// SegmentRange.Split exactly as the query/update recursions narrow it - which is what makes every
-// node this writes a node those recursions later read.
+// How the segment tree builds: a fold over its arena (BinaryCutFold over SegmentRangeSplit) that
+// settles every leaf with its element from the source and stores each internal node's combination of
+// its two children - the same split the query and update folds descend by, which is what makes every
+// node this writes a node those folds later read.
 //
-// Extracted for the same reason SegmentRange.Split was: the point and the lazy tree, while they
-// were two structures, each carried their own copy of this body and a repo-wide
-// structural-duplication check flagged the pair. Free-standing rather than a method on
-// SegmentTreeArray<Element>: that type's own doc comment scopes it to a pure O(1) Get/Set
-// Representation, and a recursion that consults IMonoid is not the array's business
-// (ARCHITECTURE.md §5 step 3, §17.6's tier split between a Representation and the Algorithm that
-// populates it).
+// Free-standing rather than a method on SegmentTreeArray<Element>: that type's own doc comment scopes
+// it to a pure O(1) Get/Set Representation, and a fold that consults IMonoid is not the array's
+// business (ARCHITECTURE.md §5 step 3, §17.6's tier split between a Representation and the Algorithm
+// that populates it).
 internal static class SegmentTreeBuild
 {
     // TOperation is an explicit witness argument rather than inferable: Element and TOperation are
@@ -24,19 +23,36 @@ internal static class SegmentTreeBuild
         SegmentRange range,
         IReadOnlyList<Element> initial)
         where TOperation : struct, IMonoid<Element>
+        => _ = BinaryCutFold.Fold<SegmentRange, SegmentRangeSplit, Filling<Element, TOperation>, Element>(
+            range, default, new Filling<Element, TOperation>(values, initial));
+
+    // A leaf is settled by its element, and an internal node stores its children's combination.
+    private readonly struct Filling<Element, TOperation>(SegmentTreeArray<Element> values, IReadOnlyList<Element> initial)
+        : IBinaryCutAlgebra<SegmentRange, Element>
+        where TOperation : struct, IMonoid<Element>
     {
-        if (range.Start == range.End)
+        public bool TryCut(SegmentRange vertex, out Element result)
         {
-            values.Set(range.Node, initial[range.Start]);
-            return;
+            if (vertex.Start != vertex.End)
+            {
+                result = default!;
+                return false;
+            }
+
+            result = initial[vertex.Start];
+            values.Set(vertex.Node, result);
+            return true;
         }
 
-        var (left, right) = range.Split();
+        public void Enter(SegmentRange vertex)
+        {
+        }
 
-        Fill<Element, TOperation>(values, left, initial);
-        Fill<Element, TOperation>(values, right, initial);
-
-        var combined = TOperation.Combine(values.Get(left.Node), values.Get(right.Node));
-        values.Set(range.Node, combined);
+        public Element Combine(SegmentRange vertex, Element left, Element right)
+        {
+            var combined = TOperation.Combine(left, right);
+            values.Set(vertex.Node, combined);
+            return combined;
+        }
     }
 }
