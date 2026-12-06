@@ -12051,6 +12051,30 @@ Reconciliation:
     5,632 and the learning suite 259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0
     warnings and 0 errors.
 
+- **P2.168 Two semantic questions from the hardening pass — OPEN (owner decision; written
+  2026-12-05; no code changes).**
+  - **Q1. May a row meet only secondary columns?** `ExactCover.IsCover` accepts a row set containing
+    a row that meets no primary column (the secondary column is met at most once), while Algorithm X
+    does not enumerate the optional inclusion of such rows: its search stops once the primary
+    columns are covered. P2.161 excludes the class from its equality fact and P2.162 records the
+    superset relation; the owner must say which statement is the contract:
+    - (a) document the precondition that every row meets at least one primary column (the shape every
+      reduction has), and leave the implementations as they are - recommended;
+    - (b) make `IsCover` the definition of Knuth solutions rather than of all cover sets;
+    - (c) make Algorithm X enumerate the optional secondary-only extensions.
+  - **Q2. Where does an application's complexity live?** ARCHITECTURE 21.4 says each problem lists
+    its constraints and its complexity under them, and no generated page or authored record carries
+    a strategy's time and space; the concept pages' Complexity sections describe the general
+    computation, not each strategy under the problem's constraints. The owner must choose the home:
+    - (a) an authored table in the Learning project, one line per enrolled strategy, rendered on the
+      problem page and the concept's problem entries - recommended, since it belongs to the study
+      layer and needs no solution-code attribute;
+    - (b) an annotation on each solution method, which couples the catalog to the Learning renderer;
+    - (c) amend 21.4 to say the concept pages' Complexity sections are the statement, and the
+      problem pages list none.
+  - Territory: this item only.
+  - Done when: the owner answers each question, and the answering slice cites this item.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
