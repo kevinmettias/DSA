@@ -11835,6 +11835,24 @@ Reconciliation:
     test project passes 5,599 of 5,599 and the learning suite 259 of 259; the gate reports 0
     findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.158 The merge sort is held to its postcondition and stability — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the sort's contract is an ordering of the input under the caller's comparer, stable for
+    equal keys, with the copying overload leaving its input alone; the existing tests are examples,
+    and a wrong merge order or an unstable pick only shows on duplicate-heavy streams.
+  - Change:
+    - Three seeded facts over 100 trials each: the sorted copy equals the ordering reference and the
+      input array is unchanged; the in-place overload matches the reference under a descending
+      comparer; and keyed pairs keep their original order within each key group.
+  - Territory: `DSAExperimentation.Tests/Algorithms/Sorting/MergeSortDifferentialTests.cs`; this
+    item.
+  - Done when: the main test project passes with the three facts, the learning suite is unchanged,
+    and the gate reports no finding on the new file.
+  - Must not: assume stability under a comparer whose equality it does not know - the stability fact
+    keys equality through the comparer's own order - or read one seed as exhaustive.
+  - Proof: the three facts pass; the main test project passes 5,602 of 5,602 and the learning suite
+    259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
