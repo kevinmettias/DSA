@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Set;
 using DSAExperimentation.Domain.Language.English.Orthography;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.VowelsGameInAString;
 

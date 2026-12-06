@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.DataStructures.FenwickTree;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryString;
 
@@ -20,7 +20,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryStr
 // MinCostByFenwickRangeSum is the composed strategy: every recursive call
 // needs "how many sensitive elements sit in [left, right]", which is exactly a
 // range-sum query, so it builds this repo's own
-// DataStructures.FenwickTree.FenwickTree<int, Addition<int>> over
+// DataStructures.Graphs.Dags.Trees.Forests.FenwickTree<int, Addition<int>> over
 // binaryString once and answers every call's sensitive-count in O(log n) via
 // Query, rather than rescanning the segment. Building that Fenwick tree is real
 // input construction, so per the hoisted-overload convention (see

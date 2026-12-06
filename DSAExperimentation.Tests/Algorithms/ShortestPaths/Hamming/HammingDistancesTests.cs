@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.ShortestPaths.Hamming;
-using DSAExperimentation.DataStructures.Graph.Hamming;
+using DSAExperimentation.DataStructures.Graphs.Hamming;
 
 namespace DSAExperimentation.Tests.Algorithms.ShortestPaths.Hamming;
 

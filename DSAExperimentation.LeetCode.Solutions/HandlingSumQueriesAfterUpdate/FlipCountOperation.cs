@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.SegmentTree;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 
 namespace DSAExperimentation.LeetCode.Solutions.HandlingSumQueriesAfterUpdate;
 
@@ -19,7 +19,7 @@ namespace DSAExperimentation.LeetCode.Solutions.HandlingSumQueriesAfterUpdate;
 //
 // This witness answers one LeetCode problem and nothing else - "count ones under
 // range flips" is LC 2569's own semantics, not a general shape - so it lives beside
-// the solution rather than in DataStructures/SegmentTree beside
+// the solution rather than in DataStructures/Graphs/Dags/Trees/Binary/Segment beside
 // RangeAddSumOperation/RangeAssignMaxOperation, the same placement
 // FancySequence's AffineOperation and LongestBalancedSubarrayII's
 // BalanceRangeAddOperation already take.

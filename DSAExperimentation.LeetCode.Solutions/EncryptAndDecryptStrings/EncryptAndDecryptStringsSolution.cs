@@ -1,5 +1,5 @@
 using System.Text;
-using DSAExperimentation.DataStructures.HashMap;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.EncryptAndDecryptStrings;
 

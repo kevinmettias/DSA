@@ -1,12 +1,12 @@
 using DSAExperimentation.Algorithms.TopologicalSort;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.HashMap;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 
 // Edges point ancestor -> descendant, which is the direction both strategies walk: Kahn's
 // algorithm wants in-degree to count unresolved ancestors, and the naive forward walk wants to
 // reach everything a start node is an ancestor of.
-using AncestorNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
-using AncestorTopology = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyTopology;
+using AncestorNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using AncestorTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.AllAncestorsOfANodeInADirectedAcyclicGraph;
 

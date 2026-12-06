@@ -1,6 +1,6 @@
 using System.Text;
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
-using DSAExperimentation.DataStructures.RollingHash;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.DataStructures.Sequences.Text;
 
 namespace DSAExperimentation.LeetCode.Solutions.CheckIfDfsStringsArePalindromes;
 
@@ -17,7 +17,7 @@ namespace DSAExperimentation.LeetCode.Solutions.CheckIfDfsStringsArePalindromes;
 // and rebuilds dfs(i) from scratch per node - O(subtree size) each, O(n^2) worst
 // case on a deep tree. The composed arm walks the whole tree exactly ONCE to
 // record every node's [start, end) run inside that single global string, then
-// answers each node's palindrome query in O(1) with DataStructures.RollingHash:
+// answers each node's palindrome query in O(1) with DataStructures.Sequences.Text:
 // the forward hash of the run against the same run read off a second RollingHash
 // built over the reversed string - RollingHashSearch's own "screen with an O(1)
 // hash comparison" use of the primitive, aimed at a palindrome check instead of a

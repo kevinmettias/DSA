@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.SinglyLinkedList;
 using DSAExperimentation.LeetCode.Solutions.LinkedListComponents;
+using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

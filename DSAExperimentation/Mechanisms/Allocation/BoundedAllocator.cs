@@ -1,5 +1,6 @@
 using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.Heap;
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 
 namespace DSAExperimentation.Mechanisms.Allocation;
 

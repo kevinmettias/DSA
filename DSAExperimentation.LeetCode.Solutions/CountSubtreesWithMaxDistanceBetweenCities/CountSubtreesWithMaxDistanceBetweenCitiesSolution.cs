@@ -1,4 +1,4 @@
-using RepoQueue = DSAExperimentation.DataStructures.Queue.Queue<int>;
+using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountSubtreesWithMaxDistanceBetweenCities;
 

@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Numerals;
-using DecimalStack = DSAExperimentation.DataStructures.Stack.Stack<char>;
+using DecimalStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<char>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MultiplyStrings;
 

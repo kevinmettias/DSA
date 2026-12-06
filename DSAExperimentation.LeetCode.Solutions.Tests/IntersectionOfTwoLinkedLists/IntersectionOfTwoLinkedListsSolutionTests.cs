@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.SinglyLinkedList;
 using DSAExperimentation.LeetCode.Solutions.IntersectionOfTwoLinkedLists;
+using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.IntersectionOfTwoLinkedLists;
 

@@ -67,7 +67,7 @@ internal static class MinimumCostWalkInWeightedGraphSolution
         return (reached, cost);
     }
 
-    // Composed: DataStructures.DisjointSet groups every vertex into a component
+    // Composed: DataStructures.Graphs.Dags.Trees.Forests groups every vertex into a component
     // once; WalkCostComponents folds each component's AND alongside it, so every
     // query after that first pass is a single Find plus an array lookup.
     public static int[] MinimumCostByUnionFind(int vertexCount, int[][] edges, int[][] query)

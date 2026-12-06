@@ -1,27 +1,27 @@
 using DSAExperimentation.Algorithms.Metrics;
 using DSAExperimentation.LeetCode.Solutions.LongestCommonSuffixQueries;
-using SuffixTrie = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.Trie<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using SuffixTrie = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.DenseTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout,
         int>,
     int>;
-using SuffixNode = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieNode<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using SuffixNode = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNode<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.DenseTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout,
         int>,
     int>;
-using SuffixTopology = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieTopology<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using SuffixTopology = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieTopology<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.DenseTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout,
         int>,
     int>;
-using SuffixChildren = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieChildren<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using SuffixChildren = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieChildren<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.DenseTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout,
         int>,
     int>;
 

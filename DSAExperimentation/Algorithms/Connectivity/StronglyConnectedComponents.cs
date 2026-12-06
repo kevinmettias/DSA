@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
-using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
 
 namespace DSAExperimentation.Algorithms.Connectivity;
 
@@ -24,7 +24,7 @@ namespace DSAExperimentation.Algorithms.Connectivity;
 // IVisitGuard/IReduceAlgebra engine can't be reused here regardless, since it has no
 // per-child-result callback and this needs to fold a child's low-link into its parent's
 // immediately after that child's recursive call returns. The SCC-accumulation stack is a
-// plain BCL Stack<TVertex>, not this repo's own DataStructures/Stack - that type is reserved
+// plain BCL Stack<TVertex>, not this repo's own DataStructures/Sequences/Deques/Stacks - that type is reserved
 // for substituting the literal call stack of an iterative traversal (DepthFirstSearch.cs's
 // only use of it), and recursion already provides that here; this stack is just
 // Operations-internal bookkeeping, the same bucket CycleCheckedFold's HashSet/Dictionary occupy.

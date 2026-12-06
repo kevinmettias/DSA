@@ -1,7 +1,7 @@
 using System.Numerics;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
 
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 
 namespace DSAExperimentation.Algorithms.ShortestPaths;
 

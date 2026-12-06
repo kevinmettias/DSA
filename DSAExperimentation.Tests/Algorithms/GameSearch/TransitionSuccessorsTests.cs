@@ -1,10 +1,10 @@
 using DSAExperimentation.Algorithms.Connectivity;
 using DSAExperimentation.Algorithms.GameSearch;
 using DSAExperimentation.Algorithms.Reducing;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 using DSAExperimentation.Domain.Mathematics.GameTheory;
-using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
+using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
 using Moves = DSAExperimentation.Algorithms.GameSearch.TransitionChildren<int, DSAExperimentation.Tests.Algorithms.GameSearch.TransitionSuccessorsTests.StepOrDouble>;
 

@@ -1,8 +1,8 @@
 using DSAExperimentation.Algorithms.Searching;
 using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.DataStructures.FenwickTree;
-using DSAExperimentation.DataStructures.PrefixSums;
-using DSAExperimentation.DataStructures.Sequence;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.DataStructures.Sequences;
+using DSAExperimentation.DataStructures.Sequences.Aggregates;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumSubarraySumAfterAtMostKSwaps;
 

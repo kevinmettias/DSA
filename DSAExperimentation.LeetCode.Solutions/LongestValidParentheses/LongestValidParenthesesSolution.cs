@@ -1,4 +1,4 @@
-using IndexStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using IndexStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.LongestValidParentheses;
 

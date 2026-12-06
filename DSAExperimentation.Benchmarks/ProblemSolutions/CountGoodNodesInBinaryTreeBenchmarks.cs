@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.LeetCode.Solutions.CountGoodNodesInBinaryTree;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

@@ -5,7 +5,7 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.BookingConcertTicketsInGro
 // The seam between BookingConcertTicketsInGroupsSolution's two seating strategies.
 // BookMyShowByRowScan keeps one int[] of remaining seats per row and is the problem
 // statement read literally; BookMyShowBySegmentTreeBinarySearch replaces that array
-// with two DataStructures.SegmentTree instances - one under Maximum<int>, one
+// with two DataStructures.Graphs.Dags.Trees.Binary.Segment instances - one under Maximum<int>, one
 // under Addition<int> - plus MonotonePredicateSearch.FirstTrue over the
 // prefix-max rule PrefixHasCapacity claims is monotone.
 //

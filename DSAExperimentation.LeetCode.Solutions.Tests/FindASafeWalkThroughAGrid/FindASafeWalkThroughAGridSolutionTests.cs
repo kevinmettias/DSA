@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graph.Grids;
 using DSAExperimentation.LeetCode.Solutions.FindASafeWalkThroughAGrid;
+using DSAExperimentation.DataStructures.Graphs.Grids;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.FindASafeWalkThroughAGrid;
 

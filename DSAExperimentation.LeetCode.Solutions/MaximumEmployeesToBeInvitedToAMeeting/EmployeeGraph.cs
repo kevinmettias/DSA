@@ -4,7 +4,7 @@
 // rather than a dedicated single-child contract for the same reason ColorGraphNode's is -
 // ListChildren already reads a List<T>, and the out-degree-1 constraint is a caller discipline
 // EmployeeGraph.Build enforces, not something the type itself states.
-using EmployeeNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
+using EmployeeNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumEmployeesToBeInvitedToAMeeting;
 

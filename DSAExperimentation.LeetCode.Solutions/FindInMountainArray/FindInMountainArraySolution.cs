@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Searching;
 using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.Sequence;
+using DSAExperimentation.DataStructures.Sequences;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindInMountainArray;
 
@@ -14,7 +14,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindInMountainArray;
 // range: the ascending slope with the default comparer, the descending slope with
 // a reversed one, leaning on the "any total order is a valid comparer" contract
 // BinarySearch.Find's own doc comment states (ARCHITECTURE.md Sec 9.2). Neither
-// slope is copied - DataStructures.Sequence's OffsetSequence<int> is already a
+// slope is copied - DataStructures.Sequences's OffsetSequence<int> is already a
 // window into a sub-range of the backing array. The ascending slope is searched
 // first, so a value present on both slopes reports its smaller index.
 [LeetCodeQuestion("find-in-mountain-array", LeetCodeAnswerOrder.AsWritten)]

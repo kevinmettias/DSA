@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.Connectivity;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using ServerNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
-using ServerTopology = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyTopology;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using ServerNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using ServerTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.CriticalConnectionsInANetwork;
 

@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.Domain.Language.English;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumCostToConvertStringI;
 

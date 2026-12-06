@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.LeetCode.Solutions.MaximumBinaryTree;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.MaximumBinaryTree;
 

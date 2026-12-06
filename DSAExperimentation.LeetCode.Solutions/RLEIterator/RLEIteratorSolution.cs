@@ -1,4 +1,4 @@
-using RepoRunQueue = DSAExperimentation.DataStructures.Queue.Queue<(int Count, int Value)>;
+using RepoRunQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<(int Count, int Value)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.RLEIterator;
 

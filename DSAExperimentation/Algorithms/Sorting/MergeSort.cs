@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Sequence;
 
 using DSAExperimentation.DataStructures;
+using DSAExperimentation.DataStructures.Sequences;
 
 namespace DSAExperimentation.Algorithms.Sorting;
 

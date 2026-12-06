@@ -1,4 +1,4 @@
-using RepoIndexStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using RepoIndexStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.CarFleetII;
 

@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.DisjointSet;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumSegmentSumAfterRemovals;
 

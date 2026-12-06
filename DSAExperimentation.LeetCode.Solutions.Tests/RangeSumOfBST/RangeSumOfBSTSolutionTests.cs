@@ -1,5 +1,6 @@
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.LeetCode.Solutions.RangeSumOfBST;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.RangeSumOfBST;
 

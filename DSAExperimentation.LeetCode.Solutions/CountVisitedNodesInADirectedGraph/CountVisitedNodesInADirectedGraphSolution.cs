@@ -1,9 +1,9 @@
 using DSAExperimentation.Algorithms.Connectivity;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
-using RepoQueue = DSAExperimentation.DataStructures.Queue.Queue<int>;
-using FunctionalGraphNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
-using FunctionalGraphTopology = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyTopology;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
+using FunctionalGraphNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using FunctionalGraphTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountVisitedNodesInADirectedGraph;
 

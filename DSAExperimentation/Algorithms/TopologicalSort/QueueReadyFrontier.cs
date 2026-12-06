@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Queue;
+using DSAExperimentation.DataStructures.Sequences.Deques.Queues;
 
 namespace DSAExperimentation.Algorithms.TopologicalSort;
 

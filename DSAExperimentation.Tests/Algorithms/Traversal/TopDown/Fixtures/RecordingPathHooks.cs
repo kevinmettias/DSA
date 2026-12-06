@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Traversal.TopDown;
-using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.Traversal.TopDown.Fixtures;
 

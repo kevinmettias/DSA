@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.Bipartiteness;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using BipartiteNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
-using BipartiteTopology = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyTopology;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using BipartiteNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using BipartiteTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.IsGraphBipartite;
 

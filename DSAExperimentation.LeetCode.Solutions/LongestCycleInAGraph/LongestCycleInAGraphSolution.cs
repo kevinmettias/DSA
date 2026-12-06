@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.Connectivity;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using FunctionalGraphNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
-using FunctionalGraphTopology = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyTopology;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using FunctionalGraphNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using FunctionalGraphTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.LongestCycleInAGraph;
 

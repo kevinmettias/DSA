@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Traversal.DepthFirst;
-using DSAExperimentation.DataStructures.Graph.Grids;
 using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.DataStructures.Graphs.Grids;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumNumberOfFishInAGrid;
 

@@ -5,7 +5,7 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.RangeModule;
 // The seam between RangeModuleSolution's two range modules.
 // CreateByLinearScan keeps a List<(int, int)> of merged half-open ranges and scans
 // it per call. CreateByIntervalSetBinarySearch composes
-// DataStructures.IntervalSet<int> instead: AddRange is one IntervalSet.Add,
+// DataStructures.Associative.Intervals<int> instead: AddRange is one IntervalSet.Add,
 // QueryRange locates its candidate with BinarySearch.UpperBound over an
 // IRandomAccessSequence witness of the set's starts, and RemoveRange - which
 // IntervalSet has no operation for - rebuilds the set from the surviving fragments.

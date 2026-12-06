@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Deque;
-using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Sequences.Deques;
 
 namespace DSAExperimentation.Algorithms.ShortestPaths;
 

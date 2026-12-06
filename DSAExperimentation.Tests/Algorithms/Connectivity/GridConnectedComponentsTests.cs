@@ -1,7 +1,6 @@
 using DSAExperimentation.Algorithms.Connectivity;
-using DSAExperimentation.DataStructures.Graph.Grids;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.Algorithms.Reducing;
+using DSAExperimentation.DataStructures.Graphs.Grids;
 
 namespace DSAExperimentation.Tests.Algorithms.Connectivity;
 

@@ -5,7 +5,7 @@ namespace DSAExperimentation.LeetCode.Solutions.LastDayWhereYouCanStillCross;
 // cell is still land on day d exactly when its flood day is greater than d. Day 0 is
 // the whole grid dry.
 //
-// This is not a Grid: DataStructures.Graph.Grids.Grid answers "is this cell passable"
+// This is not a Grid: DataStructures.Graphs.Grids.Grid answers "is this cell passable"
 // once and for all, while the whole problem here is that passability is a function of
 // the day being probed. It fixes one problem's semantics rather than a shape, and
 // answers nothing else, so it lives beside the solution instead of beside Grid in

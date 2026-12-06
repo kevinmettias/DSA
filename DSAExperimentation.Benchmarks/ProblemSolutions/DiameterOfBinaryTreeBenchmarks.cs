@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.LeetCode.Solutions.DiameterOfBinaryTree;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

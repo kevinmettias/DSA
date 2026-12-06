@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
-using DSAExperimentation.DataStructures.DisjointSet;
-using DSAExperimentation.DataStructures.Heap;
-using DSAExperimentation.DataStructures.KeyedDisjointSet;
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 
 namespace DSAExperimentation.Algorithms.MinimumSpanningTrees;
 
@@ -40,7 +40,7 @@ namespace DSAExperimentation.Algorithms.MinimumSpanningTrees;
 // tree, which is Kruskal's well-known behavior, not a case this needs to guard
 // against.
 //
-// Composes DataStructures.DisjointSet.KeyedDisjointSet<TKey>, which wraps this
+// Composes DataStructures.Graphs.Dags.Trees.Forests.KeyedDisjointSet<TKey>, which wraps this
 // repo's dense-int-indexed DisjointSet with a key-assignment layer (its own doc
 // comment explains the naming/placement). TryUnion's bool result covers a
 // discovered edge whose neighbor falls outside the given vertices set (an

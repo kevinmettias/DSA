@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Searching;
-using RepoRangeFenwickTree = DSAExperimentation.DataStructures.FenwickTree.RangeFenwickTree<
+using RepoRangeFenwickTree = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RangeFenwickTree<
     long, DSAExperimentation.Domain.Mathematics.Algebra.Addition<long>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximizeTheMinimumPoweredCity;

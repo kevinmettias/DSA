@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.DisjointSet;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 
 namespace DSAExperimentation.LeetCode.Solutions.IncrementalEvenWeightedCycleQueries;
 
@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.IncrementalEvenWeightedCycleQuer
 //
 // The textbook parity union-find for this problem needs a disjoint-set that
 // tracks an XOR-to-root value updated during path compression itself - a
-// capability DataStructures.DisjointSet deliberately does not expose (Find/Union
+// capability DataStructures.Graphs.Dags.Trees.Forests deliberately does not expose (Find/Union
 // have no hook for auxiliary per-node state, and KeyedDisjointSet's own doc
 // comment explains why composing DisjointSetForest directly to fake one would
 // re-derive path compression by hand instead of reusing it - the exact "compose,

@@ -1,7 +1,8 @@
-using DSAExperimentation.DataStructures.HashMap;
-using DSAExperimentation.DataStructures.Heap;
 using DSAExperimentation.Domain.Language.English;
-using RepoQueue = DSAExperimentation.DataStructures.Queue.Queue<(int Remaining, int AvailableAt)>;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<(int Remaining, int AvailableAt)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.TaskScheduler;
 

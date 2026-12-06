@@ -1,4 +1,4 @@
-using RepoStampStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using RepoStampStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.StampingTheSequence;
 

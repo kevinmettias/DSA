@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.CursorSequence;
 using DSAExperimentation.Mechanisms.Navigation;
+using DSAExperimentation.DataStructures.Sequences.Cursors;
 
 namespace DSAExperimentation.Tests.Mechanisms.Navigation;
 

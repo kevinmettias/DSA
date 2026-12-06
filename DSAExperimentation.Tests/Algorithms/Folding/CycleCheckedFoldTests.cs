@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Folding;
-using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
-using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
+using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.Folding;
 

@@ -3074,7 +3074,7 @@ fixed workload.
     phase-2 file landed at its final path.
   - Change:
     - Move `DSAExperimentation/DataStructures/Graph/Engines/Dags/` to
-      `DSAExperimentation/DataStructures/Graph/Dags/`: `IDagTopology.cs` at `Graph/Dags/`, the trees
+      `DSAExperimentation/DataStructures/Graphs/Dags/`: `IDagTopology.cs` at `Graph/Dags/`, the trees
       at `Graph/Dags/Trees/`, the one trie at `Graph/Dags/Trees/Tries/`. The namespace
       `DSAExperimentation.DataStructures.Graph.Engines.Dags` becomes `…Graph.Dags`, and
       `…Graph.Engines.Dags.Trees` becomes `…Graph.Dags.Trees`, with every `using`. The now-empty
@@ -3129,7 +3129,7 @@ fixed workload.
     two generator files' full-name strings, `suppressions.json`, `ARCHITECTURE.md`, the Learning
     index and this ledger. At HEAD no file lies under either old path: `IDagTopology` is at
     `Graph/Dags/` and the trees at `Graph/Dags/Trees/`, with the test mirror at
-    `DSAExperimentation.Tests/DataStructures/Graph/Dags/`; no C# file names either old namespace,
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/`; no C# file names either old namespace,
     and the path survives only in `ARCHITECTURE-HISTORY.md`, the workflow prompt the item leaves
     untouched, and later ledger records that quote it. §3.2's two contract links and §13.3's rows
     name the new path, as do §13.7's `Graph/Dags/Trees/` paragraph and §13.8's one-trie path, and
@@ -3177,7 +3177,7 @@ fixed workload.
     the new path unchanged.
   - Change:
     - `ISuccessors<TVertex, TChildren>` in
-      `DSAExperimentation/DataStructures/Graph/Contracts/Topologies/ISuccessors.cs`: one instance
+      `DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/ISuccessors.cs`: one instance
       member, `TChildren Successors(TVertex vertex)`, with `where TVertex : notnull` and
       `where TChildren : struct, IChildren<TVertex>`. A topology becomes a value: a struct holding
       the context its adjacency needs (a board's cells, the array a vertex indexes, nothing for a
@@ -3208,7 +3208,7 @@ fixed workload.
       `LowestCommonAncestor.Find`, `AllRootToLeafPaths.Find` and the four traversals. Only the full
       form and the natural-order or default-algebra convenience are added for each entry point; a
       further permutation waits for the consumer that needs it.
-  - Territory: `DataStructures/Graph/Contracts/Topologies/` for the three new contracts and their
+  - Territory: `DataStructures/Graphs/Contracts/Topologies/` for the three new contracts and their
     three adapter files; `Algorithms/Walking/`, `Algorithms/Folding/` (including `Dags/` and
     `Dags/Trees/`), `Algorithms/Reducing/`, `Algorithms/Traversal/`, `Algorithms/Metrics/
     TreeMetrics`, `Algorithms/Ancestry/LowestCommonAncestor` and
@@ -3253,7 +3253,7 @@ fixed workload.
     comparer must not box a value vertex to reach them.
   - Change:
     - The first real witness: `GridCell`, a `readonly record struct(int Row, int Col)`, and
-      `GridSuccessors`, a readonly struct holding a `Grid`, in `DataStructures/Graph/Grids/`, with a
+      `GridSuccessors`, a readonly struct holding a `Grid`, in `DataStructures/Graphs/Grids/`, with a
       `CellChildren : IChildren<GridCell>` built the way `GridChildren` is (the open-step mask read
       once and returned as cells), beside the reference-node `GridTopology`. A test holds the two
       witnesses to the same cells in the same order on a fixture.
@@ -3264,8 +3264,8 @@ fixed workload.
     - The probe: a value-vertex topology walked through `Reduce.Graph` and `TreeFold.Fold` with no
       class node and no boxing, its vertex counting its `IEquatable<TVertex>.Equals` calls, so value
       identity is observed rather than inferred.
-  - Territory: `DataStructures/Graph/Grids/**` for the new siblings;
-    `DSAExperimentation.Tests/DataStructures/Graph/Grids/**` for the agreement and probe tests;
+  - Territory: `DataStructures/Graphs/Grids/**` for the new siblings;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Grids/**` for the agreement and probe tests;
     §3.2's tiers diagram and §13.3's row for the new grid types, where the change makes them stale;
     this item.
   - Done when:
@@ -3359,7 +3359,7 @@ fixed workload.
     while a topology that can only enumerate stays usable by every algorithm that assumes no index.
   - Change:
     - `IVertices<TVertex>` and `IDenseVertices<TVertex> : IVertices<TVertex>` in
-      `DSAExperimentation/DataStructures/Graph/Contracts/Topologies/` (`IVertices.cs`,
+      `DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/` (`IVertices.cs`,
       `IDenseVertices.cs`), instance-shaped like P2.2's `ISuccessors` because a universe's count and
       order are its witness's own context (a board's dimensions): `int Count { get; }` and
       `TVertex VertexAt(int index)`, with `where TVertex : notnull`; `IDenseVertices` adds
@@ -3570,10 +3570,10 @@ fixed workload.
       witnesses here are the contract's two implementations this pass adds, and
       `IMutableChildSlots` names the writer's capability a builder requires, which §21.9 permits
       before its second implementation.
-  - Territory: `DataStructures/Graph/Contracts/Topologies/` for the four contracts and their
-    witness, projection, adapter and bridge; `DataStructures/Graph/Dags/Trees/BinaryTreeSlots.cs`
-    and `DataStructures/Graph/Dags/Trees/Tries/BinaryTrieSlots.cs`;
-    `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/**`,
+  - Territory: `DataStructures/Graphs/Contracts/Topologies/` for the four contracts and their
+    witness, projection, adapter and bridge; `DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeSlots.cs`
+    and `DataStructures/Graphs/Dags/Trees/Tries/BinaryTrieSlots.cs`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Contracts/Topologies/**`,
     `…/DataStructures/Graph/Dags/Trees/**` and `…/DataStructures/Graph/Dags/Trees/Tries/**` for the
     new tests and fixtures; §3.2's contract list and tiers diagram, §13.3's rows for
     `Graph/Contracts/Topologies/`, `Graph/Dags/Trees/` and `Graph/Dags/Trees/Tries/`, §13.9's
@@ -3785,7 +3785,7 @@ fixed workload.
     the root array checked was P2.5-W3's, which the owner's 2026-12-04 ruling resolved by keeping the
     two cyclic catalog cases and giving them promises (`7eb6e2e1`).
   - Change:
-    - Two contract suites in `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/`:
+    - Two contract suites in `DSAExperimentation.Tests/DataStructures/Graphs/Contracts/Topologies/`:
       `TreeSuccessorsContractTests` and `DagSuccessorsContractTests`, each an abstract generic suite
       over the successor value, vertex and children types, with each concrete configuration named
       beside its fixture as `TrieContractTests` does — how to build the graph, its roots and a
@@ -3821,8 +3821,8 @@ fixed workload.
       precondition, the suite holds the library's own builder (`BinarySearchTree`) and the tree
       fixtures to it, and the row says the guarantee for a caller-built tree is the caller's.
       Retiring the setters is an owner-queue question, not this item's.
-  - Territory: `DataStructures/Graph/Contracts/Topologies/` for doc comments only (no member change);
-    `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/**` and
+  - Territory: `DataStructures/Graphs/Contracts/Topologies/` for doc comments only (no member change);
+    `DSAExperimentation.Tests/DataStructures/Graphs/Contracts/Topologies/**` and
     `…/DataStructures/Graph/Dags/Trees/**` for the suites, configurations, fixtures and tests;
     `ARCHITECTURE.md` §13.7 (the new paragraph), §13.9 if the identity paragraph needs it, §21.9 if
     a detail changes; this item.
@@ -3957,8 +3957,8 @@ fixed workload.
       node reaching the root), attached with `Promise = typeof(...)` on the problem's
       `[LeetCodeQuestion]`; at this item's landing each stated the tree half alone, and P2.8d added
       LC 2246's length half (the heading above). The two cases stay in the snapshot unchanged.
-  - Territory: `DSAExperimentation/DataStructures/Graph/Dags/Trees/ParentArrayTree.cs`;
-    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/**` for its validation tests;
+  - Territory: `DSAExperimentation/DataStructures/Graphs/Dags/Trees/ParentArrayTree.cs`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/**` for its validation tests;
     `ARCHITECTURE.md` §13.7's `RootedTreeTopology` row; the two problems' solution folders (a promise
     file each, and the attribute line); this item.
   - Done when:
@@ -4009,10 +4009,10 @@ fixed workload.
     recursion on the general engines is W2's, with the heap array's sift as the cheapest; the heap
     array's slot view is W1b's, in the shape D35 settles.
   - Change:
-    - `OffsetChildren` in `DataStructures/Graph/Contracts/Ordering/`: a readonly `IChildren<int>`
+    - `OffsetChildren` in `DataStructures/Graphs/Contracts/Ordering/`: a readonly `IChildren<int>`
       over a flat `int[]` at an offset and a count, no allocation per call; the one children view
       every array-and-index witness returns, built once at construction.
-    - `DataStructures/Graph/Dags/Trees/Arrays/` (new folder), each a readonly struct carrying the
+    - `DataStructures/Graphs/Dags/Trees/` (new folder), each a readonly struct carrying the
       storage or layout its indices are identities under (P2.4's sentence that "`HeapArray` becomes
       a tree witness" is read as a struct witness over `HeapArray`, since P2.3's decision that every
       capability witness is a struct governs the class):
@@ -4041,9 +4041,9 @@ fixed workload.
     - The tree tier's per-witness row (P2.5's §13.7 paragraph) gains these five witnesses and their
       mechanism; §13.7's array-tree answer, §13.9's first-test paragraph, §13.10's and §13.13's
       witness notes, §13.3's rows and §21.9 if a detail changes are updated with it.
-  - Territory: `DataStructures/Graph/Contracts/Ordering/OffsetChildren.cs`;
-    `DataStructures/Graph/Dags/Trees/Arrays/**`;
-    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/Arrays/**` and the tree-tier contract
+  - Territory: `DataStructures/Graphs/Contracts/Ordering/OffsetChildren.cs`;
+    `DataStructures/Graphs/Dags/Trees/**`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/**` and the tree-tier contract
     tests; `DSAExperimentation.Benchmarks/StrategySwaps/` for `ArrayTreeWalkBenchmarks`;
     `ARCHITECTURE.md` §13.3, §13.7, §13.9, §13.10, §13.13, §21.9 if a detail changes; this item.
   - Done when:
@@ -4077,7 +4077,7 @@ fixed workload.
   three passes; ran after P2.6-W1a and, as D35 settled, after P2.6-W2 had landed; it gated
   nothing, so P2.7's arm passes ran without it and the phase's measurement runs without it).**
   `HeapArraySlots<Element>` in
-  `DataStructures/Graph/Dags/Trees/Arrays/` is the read-only `IChildSlots<int>` over
+  `DataStructures/Graphs/Dags/Trees/` is the read-only `IChildSlots<int>` over
   `HeapArray<Element>`: constructed from the storage and the node's position, slot 0 the
   `2i + 1` position and slot 1 the `2i + 2` position, present while that position is below
   `Count`, with presence stated by `HasChildIn` beside the value; an absent slot answers its
@@ -4101,7 +4101,7 @@ fixed workload.
     settles the contract's shape. This pass builds that one view in the settled shape; it changes
     no other witness and decides nothing D35 leaves open.
   - Change:
-    - `HeapArraySlots` in `DataStructures/Graph/Dags/Trees/Arrays/`: P2.4's child-slot contract in
+    - `HeapArraySlots` in `DataStructures/Graphs/Dags/Trees/`: P2.4's child-slot contract in
       the shape D35 settles, over `HeapArray<Element>`'s storage — `ChildIn` reads each slot below
       `Count`. Under D35's recommendation (a) it adds the presence answer beside the read and
       implements the read contract alone, because an implicit array tree's slots are arithmetic and
@@ -4109,9 +4109,9 @@ fixed workload.
       names wait for a structure whose slots can be cleared.
     - ARCHITECTURE §13.7's per-witness paragraph names the heap array's slot mechanism beside the
       five successor witnesses; §21.9 is updated if a detail changes.
-  - Territory: `DataStructures/Graph/Dags/Trees/Arrays/HeapArraySlots.cs`;
-    `DataStructures/Graph/Contracts/Topologies/IChildSlots.cs` and `IMutableChildSlots.cs` only as
-    D35 settles them; `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/Arrays/**`;
+  - Territory: `DataStructures/Graphs/Dags/Trees/Heaps/HeapArraySlots.cs`;
+    `DataStructures/Graphs/Contracts/Topologies/IChildSlots.cs` and `IMutableChildSlots.cs` only as
+    D35 settles them; `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/**`;
     `ARCHITECTURE.md` §13.7, §21.9 if a detail changes; this item.
   - Done when:
     - `HeapArraySlots` passes P2.4's slot law in the shape D35 settles (presence beside the read,
@@ -4139,7 +4139,7 @@ fixed workload.
     Both remain, as the A/B's arms.
   - Change:
     - `HeapByTopology<Element, TOrder>` in `Algorithms/Sifting/` (the item's original
-      `DataStructures/Heap/` path contradicts §13.5's tier override, which moves a type that composes
+      `DataStructures/Graphs/Dags/Trees/Heaps/` path contradicts §13.5's tier override, which moves a type that composes
       an `Algorithms/` engine up to `Algorithms/`; filed the same way as `HammingDistances` and
       `CompressedCoordinates`): a public sealed class with
       `Heap`'s public surface (`Count`, `Push`, `TryPeek`, `TryPop`) whose sift is the general
@@ -4208,7 +4208,7 @@ fixed workload.
   the benchmark classes the pending list names are present; the scoped library tests pass, by
   scope rather than as the earlier unverifiable aggregate, 20/20 (`GridShortestPathTests` with
   `BreadthFirstDistancesTests`), 68/68 (the Hamming tests) and 78/78 (the
-  `DataStructures.Graph.States`, `Domain.Devices.Locks` and `Domain.Games.SlidingPuzzle`
+  `DataStructures.Graphs.States`, `Domain.Devices.Locks` and `Domain.Games.SlidingPuzzle`
   namespaces), and the twelve touched solution folders pass 99/99; `CatalogCaseTests` still holds
   its 2,252 tests, all of which passed at `e1ffa151`; and the catalog holds its 1,105 classes.
   W1a and W1c are the grouping items their splits replaced; no arm moved a shipped consumer's
@@ -4281,7 +4281,7 @@ fixed workload.
       are P2.7-W2c's candidates, which moves a shipped call site only on its measured row (M2a-2
       records the grid's `ValueVertex` moved).
   - Territory: `Algorithms/ShortestPaths/Grids/**` and
-    `Algorithms/ShortestPaths/BreadthFirstDistances.cs` (the arm only), `DataStructures/Graph/Grids/**`
+    `Algorithms/ShortestPaths/BreadthFirstDistances.cs` (the arm only), `DataStructures/Graphs/Grids/**`
     only where the arm needs the existing value types' call shape, the grid tests and
     `DSAExperimentation.Tests/Algorithms/ShortestPaths/BreadthFirstDistancesTests.cs` for the arm's
     cases, `DSAExperimentation.Benchmarks/StrategySwaps/` and the generated problem benchmark classes
@@ -4360,7 +4360,7 @@ fixed workload.
       not move in any pass.
     - Every benchmark class the arm adds or extends is named in "Measurement pending (phase 2)" by
       this pass, which changes no shipped consumer's default path.
-  - Territory: `DataStructures/Graph/Hamming/**`, `Algorithms/ShortestPaths/Hamming/**`, the
+  - Territory: `DataStructures/Graphs/Hamming/**`, `Algorithms/ShortestPaths/Hamming/**`, the
     Hamming tests, `DSAExperimentation.Benchmarks/StrategySwaps/` and the generated problem
     benchmark classes the arm extends, `ARCHITECTURE.md` §13.7's witness rows and §13.3 if a row
     changes, this item.
@@ -4407,7 +4407,7 @@ fixed workload.
       reference-node `StateNode` and its `HashMap` are not candidates and do not move in any pass.
     - Every benchmark class the arm adds or extends is named in "Measurement pending (phase 2)" by
       this pass, which changes no shipped consumer's default path.
-  - Territory: `DataStructures/Graph/States/**`, `Algorithms/Connectivity/**` and
+  - Territory: `DataStructures/Graphs/States/**`, `Algorithms/Connectivity/**` and
     `Algorithms/MinimumSpanningTrees/**` where a state-graph consumer calls them, `Domain`'s
     state-space models only where a state-graph arm needs their call shape, the tests of the
     candidate, `DSAExperimentation.Benchmarks/StrategySwaps/` and the generated problem benchmark
@@ -6707,9 +6707,9 @@ the deferred list rather than another run.
       after this item in the measurement pass, with two independent `-aa` passes as the added-arm
       parts take theirs, and a row taken before it — M2a-2's `HammingValueDistance` rows included —
       is recorded as superseded.
-  - Territory: the new comparer and its tests; `DataStructures/Graph/Hamming/HammingGraph.cs`,
-    `DataStructures/Graph/States/StateGraph.cs` and `StateSpaceVertices.cs` with their tests;
-    `DataStructures/Set/Set.cs` only if the items-and-comparer constructor is added; the six
+  - Territory: the new comparer and its tests; `DataStructures/Graphs/Hamming/HammingGraph.cs`,
+    `DataStructures/Graphs/States/StateGraph.cs` and `StateSpaceVertices.cs` with their tests;
+    `DataStructures/Associative/Set.cs` only if the items-and-comparer constructor is added; the six
     benchmark classes; the registry in `WorkloadFingerprintTests.cs`; "Deferred loose ends"'s D21 and
     D29 to D34 entries; "Measurement pending (phase 2)"; this item. No solution file and no catalog
     case changes.
@@ -6759,8 +6759,8 @@ the deferred list rather than another run.
     - `IStack<Element>`, `IQueue<Element>`, `IDeque<Element>` and `IBoundedQueue<Element>` state the
       endpoint access relations apart from representations; the existing `Stack`, `Queue`, `Deque`
       and `BoundedQueue` facades implement them with no member added or removed.
-  - Territory: `DataStructures/Sequence/`, `DataStructures/Stack/`, `DataStructures/Queue/`,
-    `DataStructures/Deque/`; `DSAExperimentation.Tests/DataStructures/{Sequence,Stack,Queue,Deque}/`;
+  - Territory: `DataStructures/Sequences/`, `DataStructures/Sequences/Deques/Stacks/`, `DataStructures/Sequences/Deques/Queues/`,
+    `DataStructures/Sequences/Deques/`; `DSAExperimentation.Tests/DataStructures/{Sequence,Stack,Queue,Deque}/`;
     `ARCHITECTURE.md` §4's stack/queue paragraph and §11's sorting table and §11.1 to §11.2; this
     item.
   - Done when: `DSAExperimentation` builds clean and `DSAExperimentation.Tests` passes with the five
@@ -6811,7 +6811,7 @@ the deferred list rather than another run.
       push, peek and pop, with growth copying no elements.
     - `LinkedQueue<Element>` implements `IQueue<Element>` over the same node with head and tail
       pointers: constant-time enqueue, peek and dequeue.
-  - Territory: `DataStructures/Stack/`, `DataStructures/Queue/`;
+  - Territory: `DataStructures/Sequences/Deques/Stacks/`, `DataStructures/Sequences/Deques/Queues/`;
     `DSAExperimentation.Tests/DataStructures/{Stack,Queue}/`; `ARCHITECTURE.md` §4's stack and queue
     table rows and its capability paragraph; this item.
   - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the two
@@ -6824,11 +6824,11 @@ the deferred list rather than another run.
     interleaved push/pop and the tail realignment after a drain); `DSAExperimentation` built with 0
     warnings and `DSAExperimentation.Tests` passed 5,136 of 5,136.
     **Re-read 2026-12-04 (records pass):** the record holds at HEAD, and its passing count is the
-    landing's. `LinkedStack<Element>` (`DataStructures/Stack/LinkedStack.cs:11`) implements
+    landing's. `LinkedStack<Element>` (`DataStructures/Sequences/Deques/Stacks/LinkedStack.cs:11`) implements
     `IStack<Element>` over `SinglyLinkedListNode<Element>` with a head pointer: `Push` allocates one
     node and moves the head (`:20-24`), `TryPeek` reads the head, and `TryPop` advances
     `_head = _head.Next` (`:46-56`), so growth copies no element and the non-growing operations
-    allocate none. `LinkedQueue<Element>` (`DataStructures/Queue/LinkedQueue.cs:11`) implements
+    allocate none. `LinkedQueue<Element>` (`DataStructures/Sequences/Deques/Queues/LinkedQueue.cs:11`) implements
     `IQueue<Element>` over the same node with `_head` and `_tail`: `Enqueue` links at the tail
     (`:22-37`), and `TryDequeue` advances the head and clears `_tail` when the last node leaves
     (`:66-70`), which is the tail realignment the proof names. The two capability tests drive each
@@ -6859,7 +6859,7 @@ the deferred list rather than another run.
       least two.
     - `DaryHeap<Element, TOrder, TTree>` runs one sift-up/sift-down walk over the shape witness,
       keeping the ordering as the existing static `IHeapOrder` argument.
-  - Territory: `DataStructures/Heap/`; `DSAExperimentation.Tests/DataStructures/Heap/`;
+  - Territory: `DataStructures/Graphs/Dags/Trees/Heaps/`; `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Heaps/`;
     `ARCHITECTURE.md` §4's heap table and its representation paragraph; this item.
   - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the heap family
     tests; `Heap`'s public surface is unchanged apart from the added interface; no LeetCode,
@@ -6912,8 +6912,8 @@ the deferred list rather than another run.
       enumeration; the slot stores are unchanged in behaviour, their order still the letters'.
     - `HashedChildren` and `HashedNodeChildren` implement the contract by walking their map, so a
       hashed trie now has a tree witness; a rank fetch is O(n) with the map's order.
-  - Territory: `DataStructures/Graph/Dags/Trees/Tries/`;
-    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/Tries/`; `ARCHITECTURE.md` §13.8's
+  - Territory: `DataStructures/Graphs/Dags/Trees/Tries/`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Tries/`; `ARCHITECTURE.md` §13.8's
     trie row and witness paragraph; this item.
   - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the hashed-trie
     tests; the slot-backed tries' behaviour is unchanged; no LeetCode, benchmark or solution file
@@ -6947,7 +6947,7 @@ the deferred list rather than another run.
     - `LinkedSuccessors<TNode,TValue>` declares the tree tier (`ITreeSuccessors`) over it, because a
       path has unique ancestry; the forward relation is the only one exposed, `Previous` and `Random`
       staying each their own view.
-  - Territory: `DataStructures/LinkedList/`; `DSAExperimentation.Tests/DataStructures/LinkedList/`;
+  - Territory: `DataStructures/Sequences/Linked/`; `DSAExperimentation.Tests/DataStructures/Sequences/Linked/`;
     `ARCHITECTURE.md` §13's linked-list row and its forward-link paragraph; this item.
   - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the forward-path
     laws; no linked node's shape changes; no LeetCode, benchmark or solution file changes.
@@ -6987,8 +6987,8 @@ the deferred list rather than another run.
       rewires the two links, and returns the subtree's new root, leaving the in-order sequence
       unchanged. They landed over `BinaryTreeNode`; P2.41 generalized both over
       `IBinaryChildLinks<TNode>`, so any node class with the two links rotates.
-  - Territory: `DataStructures/Graph/Dags/Trees/`;
-    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/`; `ARCHITECTURE.md` §13's tree row;
+  - Territory: `DataStructures/Graphs/Dags/Trees/`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/`; `ARCHITECTURE.md` §13's tree row;
     this item.
   - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the rotation
     laws; no existing type or member changes; no LeetCode, benchmark or solution file changes.
@@ -7030,8 +7030,8 @@ the deferred list rather than another run.
       implement the commutative monoid.
     - `PrefixFenwickTree<Element, TOperation>` takes the commutative monoid and keeps the shared
       `FenwickIndex` walks: point-combine and prefix query, with no inverse and no arbitrary range.
-  - Territory: `Domain/Mathematics/Algebra/`, `DataStructures/FenwickTree/`;
-    `DSAExperimentation.Tests/DataStructures/FenwickTree/`; `ARCHITECTURE.md` §11.4's algebra chain
+  - Territory: `Domain/Mathematics/Algebra/`, `DataStructures/Graphs/Dags/Trees/Forests/`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Forests/`; `ARCHITECTURE.md` §11.4's algebra chain
     and §13.13's Fenwick row; this item.
   - Done when: the library builds clean and `DSAExperimentation.Tests` passes with the prefix tree's
     laws; every existing witness and structure is unchanged in behaviour; no LeetCode, benchmark or
@@ -7520,8 +7520,8 @@ the deferred list rather than another run.
     - `AlphabetSlots` answers it under either layout, in alphabet order; `BinarySlots` answers 0
       before 1, reusing the digit it already computed for `ChildOfRank`. The hashed stores stay
       enumeration-only, their order the map's.
-  - Territory: `DataStructures/Graph/Dags/Trees/Tries/`;
-    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/Tries/`; the generated
+  - Territory: `DataStructures/Graphs/Dags/Trees/Tries/`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Tries/`; the generated
     `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13.8's trie row and witness
     paragraph; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the sorted
@@ -7564,7 +7564,7 @@ the deferred list rather than another run.
     - `DoublyLinkedPredecessors<TValue>` declares `ITreeSuccessors` over the doubly linked node's
       `Previous`, reusing the forward relation's one-or-none children view; the reverse path also
       has unique ancestry, so it declares the tree tier.
-  - Territory: `DataStructures/LinkedList/`; `DSAExperimentation.Tests/DataStructures/LinkedList/`;
+  - Territory: `DataStructures/Sequences/Linked/`; `DSAExperimentation.Tests/DataStructures/Sequences/Linked/`;
     the generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's linked-list row
     and forward-link paragraph; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the reverse path's
@@ -7607,7 +7607,7 @@ the deferred list rather than another run.
       first, compacted over absence.
     - `RandomPointerSuccessors<TValue>` declares the graph tier over them, never a stronger one:
       references may share a node or close a cycle.
-  - Territory: `DataStructures/LinkedList/`; `DSAExperimentation.Tests/DataStructures/LinkedList/`;
+  - Territory: `DataStructures/Sequences/Linked/`; `DSAExperimentation.Tests/DataStructures/Sequences/Linked/`;
     the generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's linked-list row
     and forward-link paragraph; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the relation's laws,
@@ -7623,7 +7623,7 @@ the deferred list rather than another run.
   - **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its landing counts marked
     as the landing's. `191e2d2b0` is an ancestor of HEAD and touched six files - the two new types,
     their test, `ARCHITECTURE.md`, the generated index and this ledger - none a LeetCode, benchmark
-    or solution file; `git diff 191e2d2b0 HEAD` over `DataStructures/LinkedList/` and the linked-list
+    or solution file; `git diff 191e2d2b0 HEAD` over `DataStructures/Sequences/Linked/` and the linked-list
     tests is empty, so the round's later passes left the relation as the landing wrote it.
     `RandomPointerChildren<TValue>` still reports its next node then its reference, compacted over
     absence (`RandomPointerChildren.cs:22-35`: `Count` is the sum of the two present edges and
@@ -7661,8 +7661,8 @@ the deferred list rather than another run.
       it is internal because both witnesses are.
     - `DynamicArrayStorage` and `HeapArray` implement it; neither gains or loses a member, and
       `HeapArray` keeps its heap-level "no interface of its own" rule.
-  - Territory: `DataStructures/Storage/`, `DataStructures/DynamicArray/`, `DataStructures/Heap/`;
-    `DSAExperimentation.Tests/DataStructures/Storage/`; `ARCHITECTURE.md` §4's structure table; this
+  - Territory: `DataStructures/Sequences/Arrays/`, `DataStructures/Sequences/Arrays/`, `DataStructures/Graphs/Dags/Trees/Heaps/`;
+    `DSAExperimentation.Tests/DataStructures/Sequences/Arrays/`; `ARCHITECTURE.md` §4's structure table; this
     item.
   - Done when: the library builds clean and `DSAExperimentation.Tests` passes with one generic
     consumer over both storages; no public surface changes and no existing behaviour changes; no
@@ -7685,7 +7685,7 @@ the deferred list rather than another run.
     "no interface of its own" rule; `GrowableIndexedStorageTests` writes one generic sum and snapshot
     over the contract (`:51-75`), sums over both storages (`:13-26`), reads a replace through it
     (`:29-38`) and snapshots a storage's order (`:41-49`); and §4's structure table carries the
-    `DataStructures/Storage/` row (`ARCHITECTURE.md:266`). Both witnesses and the contract are
+    `DataStructures/Sequences/Arrays/` row (`ARCHITECTURE.md:266`). Both witnesses and the contract are
     internal and the landing adds no member, so no public surface changes, and the landing touches no
     LeetCode, benchmark or solution file. Proof rerun: removing `: IGrowableIndexedStorage<Element>`
     from `HeapArray` failed the Tests build with CS0311 at `GrowableIndexedStorageTests.cs:25` and
@@ -7706,9 +7706,9 @@ the deferred list rather than another run.
     - `TrieTransitionLookup<TStore,TValue>` answers it through the node's child store; the internal
       `AhoCorasickTransitionLookup` answers it through the automaton's child map. One generic walker
       is tested over both.
-  - Territory: `DataStructures/LabeledTransitions/`,
-    `DataStructures/Graph/Dags/Trees/Tries/`, `DataStructures/AhoCorasick/`;
-    `DSAExperimentation.Tests/DataStructures/LabeledTransitions/`; the generated
+  - Territory: `DataStructures/Graphs/Automata/`,
+    `DataStructures/Graphs/Dags/Trees/Tries/`, `DataStructures/Graphs/Automata/`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Automata/`; the generated
     `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13.3's `DataStructures/` layout table;
     this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the walker over both
@@ -7799,7 +7799,7 @@ the deferred list rather than another run.
       it is its own contract because `IDeque`'s pushes always succeed.
     - `BoundedDeque` implements it without gaining a member; the CircularBuffer surface already
       answered every member.
-  - Territory: `DataStructures/Deque/`; `DSAExperimentation.Tests/DataStructures/Deque/`; the
+  - Territory: `DataStructures/Sequences/Deques/`; `DSAExperimentation.Tests/DataStructures/Sequences/Deques/`; the
     generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §4's deque row; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the capability's
     laws, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no deque
@@ -7929,8 +7929,8 @@ the deferred list rather than another run.
       and no algebra.
     - `SegmentTree` (both configurations), `FenwickTree` and `RangeFenwickTree` implement it; each
       keeps its own decomposition and its own algebra requirement, and no member changes.
-  - Territory: `DataStructures/RangeQuery/`, `DataStructures/SegmentTree/`,
-    `DataStructures/FenwickTree/`; `DSAExperimentation.Tests/DataStructures/RangeQuery/`; the
+  - Territory: `DataStructures/Capabilities/RangeQueries/`, `DataStructures/Graphs/Dags/Trees/Binary/Segment/`,
+    `DataStructures/Graphs/Dags/Trees/Forests/`; `DSAExperimentation.Tests/DataStructures/Capabilities/RangeQueries/`; the
     generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13.3's `DataStructures/`
     layout table; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with one consumer over all
@@ -7971,7 +7971,7 @@ the deferred list rather than another run.
   - Change:
     - `LinkedDeque<Element>` implements `IDeque` over doubly linked nodes: constant-time pushes and
       pops at either end by pointer splicing, no wraparound array and no copying on growth.
-  - Territory: `DataStructures/Deque/`; `DSAExperimentation.Tests/DataStructures/Deque/`; the
+  - Territory: `DataStructures/Sequences/Deques/`; `DSAExperimentation.Tests/DataStructures/Sequences/Deques/`; the
     generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §4's deque row; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the capability laws
     over the linked witness, and `DSAExperimentation.Learning.Tests` passes against the regenerated
@@ -8059,8 +8059,8 @@ the deferred list rather than another run.
       at the cursor, bounded moves, clearing after it, and reading to its left.
     - `CursorSequence` implements it unchanged; `ArrayCursorSequence` is the index-backed strategy
       whose moves are O(1) and edits O(n) - the mirror image, and the configuration LC 1472 wanted.
-  - Territory: `DataStructures/CursorSequence/`;
-    `DSAExperimentation.Tests/DataStructures/CursorSequence/`; the generated
+  - Territory: `DataStructures/Sequences/Cursors/`;
+    `DSAExperimentation.Tests/DataStructures/Sequences/Cursors/`; the generated
     `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's CursorSequence row; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with both strategies on
     one edit script, and `DSAExperimentation.Learning.Tests` passes against the regenerated index;
@@ -8169,8 +8169,8 @@ the deferred list rather than another run.
     - `IBinaryChildLinks<TNode>` states the two positional links a rotation reads and rewires.
     - `BinaryTreeRotations.RotateLeft`/`RotateRight` are generic over it; `BinaryTreeNode` implements
       the contract, and a probe node class proves a configuration's own node rotates.
-  - Territory: `DataStructures/Graph/Dags/Trees/`;
-    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/`; the generated
+  - Territory: `DataStructures/Graphs/Dags/Trees/`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/`; the generated
     `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's tree row; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the existing rotation
     laws and the new node class, and `DSAExperimentation.Learning.Tests` passes against the
@@ -8217,8 +8217,8 @@ the deferred list rather than another run.
     - `Treap<TValue>` is a comparer-ordered search tree with a random priority per node and the heap
       order, inserting by the BST order and rotating a child above its parent when it outranks it,
       deleting by priority merge. Priorities are drawn from a caller-supplied `Random` (§17.6c).
-  - Territory: `DataStructures/Graph/Dags/Trees/`;
-    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/`; the generated
+  - Territory: `DataStructures/Graphs/Dags/Trees/`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/`; the generated
     `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13.3's `DataStructures/` layout
     table's `Graph/Dags/Trees/` row; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the treap's laws,
@@ -8263,8 +8263,8 @@ the deferred list rather than another run.
       nodes the rotation rewired.
     - It answers `Select(rank)` (the k-th smallest) and `RankOf(value)` (how many stored values
       precede it) in O(log n) expected.
-  - Territory: `DataStructures/Graph/Dags/Trees/`;
-    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/`; the generated
+  - Territory: `DataStructures/Graphs/Dags/Trees/`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/`; the generated
     `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's tree row; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the rank and
     selection laws, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no
@@ -8314,8 +8314,8 @@ the deferred list rather than another run.
       the inner grandchild is taller.
     - It exposes `Height`, so the balance the type guarantees is observable and testable on the
       sorted input a plain BST degrades to a path on.
-  - Territory: `DataStructures/Graph/Dags/Trees/`;
-    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/`; the generated
+  - Territory: `DataStructures/Graphs/Dags/Trees/`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/`; the generated
     `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's tree row; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the map laws and
     the height bound, and `DSAExperimentation.Learning.Tests` passes against the regenerated index;
@@ -8399,8 +8399,8 @@ the deferred list rather than another run.
     - `SparseTable<Element, TOperation>` builds every power-of-two block in O(n log n) and answers an
       inclusive range as the combine of the two blocks covering it from each end - they may overlap,
       which idempotence licenses - and implements `IRangeQuery`.
-  - Territory: `Domain/Mathematics/Algebra/`, `DataStructures/SparseTable/`;
-    `DSAExperimentation.Tests/DataStructures/SparseTable/`; the generated
+  - Territory: `Domain/Mathematics/Algebra/`, `DataStructures/Sequences/Aggregates/`;
+    `DSAExperimentation.Tests/DataStructures/Sequences/Aggregates/`; the generated
     `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §11.4's algebra chain and §13.3's
     range-query row; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the sparse table held
@@ -8417,7 +8417,7 @@ the deferred list rather than another run.
     ancestor of HEAD and its eight files are the item's Change and Territory - the new algebra
     contract, `Minimum`, `Maximum`, `SparseTable`, its test, the generated index, `ARCHITECTURE.md`
     and this item - none a LeetCode, benchmark, solution or timed file; the diff since it over
-    `Domain/Mathematics/Algebra/`, `DataStructures/SparseTable/` and `DataStructures/RangeQuery/` is
+    `Domain/Mathematics/Algebra/`, `DataStructures/Sequences/Aggregates/` and `DataStructures/Capabilities/RangeQueries/` is
     empty, so the four sources, the test and the contract are byte-identical at HEAD. At HEAD
     `IIdempotentMonoid<Element>` adds no member to `IMonoid` (`IIdempotentMonoid.cs:11`), `Minimum`
     and `Maximum` declare it beside `ICommutativeMonoid` with their combine and identity unchanged
@@ -8503,7 +8503,7 @@ the deferred list rather than another run.
       its `Count` and inclusive `Query` already answered.
     - The range-query contract tests now hold it beside the segment tree, the Fenwick tree and the
       range Fenwick tree.
-  - Territory: `DataStructures/PrefixSums/`, `DSAExperimentation.Tests/DataStructures/RangeQuery/`;
+  - Territory: `DataStructures/Sequences/Aggregates/`, `DSAExperimentation.Tests/DataStructures/Capabilities/RangeQueries/`;
     the generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13.3's `DataStructures/`
     layout table row for `PrefixSums/` (the one whose text cites §19.2); this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with all four
@@ -8559,9 +8559,9 @@ the deferred list rather than another run.
     - `TrieTransitionStore<TStore,TValue>` reads and grows through a trie node's child store; the
       internal `AhoCorasickTransitionStore` does both through the automaton's child map. One loop
       builds a path in either layout.
-  - Territory: `DataStructures/LabeledTransitions/`,
-    `DataStructures/Graph/Dags/Trees/Tries/`, `DataStructures/AhoCorasick/`;
-    `DSAExperimentation.Tests/DataStructures/LabeledTransitions/`; the generated
+  - Territory: `DataStructures/Graphs/Automata/`,
+    `DataStructures/Graphs/Dags/Trees/Tries/`, `DataStructures/Graphs/Automata/`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Automata/`; the generated
     `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's LabeledTransitions row; this
     item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the builder over both
@@ -8577,8 +8577,8 @@ the deferred list rather than another run.
     **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its passing counts marked
     as the landing's and the §13 row's witness sentence recorded as an observation. `c817214bd` is
     an ancestor of HEAD and its seven files are the item's Change, Territory and the regenerated
-    index; the diff since it over `DataStructures/LabeledTransitions`,
-    `DataStructures/Graph/Dags/Trees/Tries` and `DataStructures/AhoCorasick` is empty, so the
+    index; the diff since it over `DataStructures/Graphs/Automata`,
+    `DataStructures/Graphs/Dags/Trees/Tries` and `DataStructures/Graphs/Automata` is empty, so the
     contract, both stores and the test are byte-identical at HEAD. At HEAD
     `ILabeledTransitionStore<TState,TLabel>` refines `ILabeledTransitionLookup` with the one
     `GetOrAddTargetFrom` member over `TState : class`; `TrieTransitionStore<TStore,TValue>` reads
@@ -8611,8 +8611,8 @@ the deferred list rather than another run.
       caller-supplied Random (§17.6c), and the rotations are the shared ones.
     - It is insert-only and says so: a deletion would have to repair both the augmentation and the
       priorities, and no consumer has needed it.
-  - Territory: `DataStructures/Graph/Dags/Trees/`;
-    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/`; the generated
+  - Territory: `DataStructures/Graphs/Dags/Trees/`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/`; the generated
     `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's tree row; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the overlap laws,
     and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no other type
@@ -8662,8 +8662,8 @@ the deferred list rather than another run.
       black after each insert.
     - It is insert-only and says so; `Height` exposes the guarantee the invariant gives, checked on
       sorted and reverse-sorted input.
-  - Territory: `DataStructures/Graph/Dags/Trees/`;
-    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/`; the generated
+  - Territory: `DataStructures/Graphs/Dags/Trees/`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/`; the generated
     `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §13's tree row; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the membership laws
     and the height bound, and `DSAExperimentation.Learning.Tests` passes against the regenerated
@@ -8713,7 +8713,7 @@ the deferred list rather than another run.
       spine is never shorter. It takes the static ordering and satisfies
       `IPriorityQueue<Element, TOrder>`, the contract's current two-parameter shape.
     - `MergeWith` joins another heap into it and empties the other.
-  - Territory: `DataStructures/Heap/`; `DSAExperimentation.Tests/DataStructures/Heap/`; the
+  - Territory: `DataStructures/Graphs/Dags/Trees/Heaps/`; `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Heaps/`; the
     generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §4's heap table; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the heap laws and
     the merge, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no
@@ -8729,7 +8729,7 @@ the deferred list rather than another run.
     marked as the landing's and its Why read as the landing's state. `4c0b4e0bc` is an ancestor of
     HEAD and its five files are the item's Change and Territory - the new `LeftistHeap`, its test,
     the generated index's three rows, `ARCHITECTURE.md`'s heap-table row and this item - none a
-    LeetCode, benchmark, solution or timed file; the diff since it over both `DataStructures/Heap/`
+    LeetCode, benchmark, solution or timed file; the diff since it over both `DataStructures/Graphs/Dags/Trees/Heaps/`
     folders is empty, so the type and its test are byte-identical at HEAD. There
     `LeftistHeap<Element, TOrder>` keeps a linked `_root` and `Count`; `Push` merges a new node into
     the root (`LeftistHeap.cs:25-29`), `TryPop` merges the root's two children after peeking
@@ -8764,7 +8764,7 @@ the deferred list rather than another run.
     - `SkewHeap<Element, TOrder>` implements `IPriorityQueue<Element, TOrder>` over linked nodes;
       push, pop and `MergeWith` are one `Merge` whose swap keeps the amortized cost logarithmic, a
       potential argument rather than a stored invariant.
-  - Territory: `DataStructures/Heap/`; `DSAExperimentation.Tests/DataStructures/Heap/`; the
+  - Territory: `DataStructures/Graphs/Dags/Trees/Heaps/`; `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Heaps/`; the
     generated `Learning/Generated/relationships.tsv`; `ARCHITECTURE.md` §4's heap table; this item.
   - Done when: the library builds clean, `DSAExperimentation.Tests` passes with the heap laws and
     the merge, and `DSAExperimentation.Learning.Tests` passes against the regenerated index; no
@@ -9315,7 +9315,7 @@ the deferred list rather than another run.
       `TryRemove` compare by the candidate's own equality (P2.88 renamed `Contains` to
       `HasCandidate`, the predicate naming the check asks for); removal does not resurrect, which is
       stated as the structure's law rather than checked.
-  - Territory: `DataStructures/ParetoFrontier/`; `DSAExperimentation.Tests/DataStructures/ParetoFrontier/`;
+  - Territory: `DataStructures/Associative/`; `DSAExperimentation.Tests/DataStructures/Associative/`;
     the concept's prose and comment and its curated implementation in the Learning project; the
     generated `Learning/Generated/` page and index; `ARCHITECTURE.md` §13's structure row; this item.
   - Done when: `DSAExperimentation` builds clean, its tests pass with the frontier's laws and a
@@ -11571,7 +11571,7 @@ Reconciliation:
       itself, a real arriving update composed onto any pending one applies exactly as the two applied
       in turn, and applying one update to a range's aggregate equals combining the update applied to
       each element, for ranges of one to three elements. The helpers are generic over the contract.
-  - Territory: `DSAExperimentation.Tests/DataStructures/SegmentTree/RangeActionLawTests.cs`; this
+  - Territory: `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Binary/Segment/RangeActionLawTests.cs`; this
     item.
   - Done when: the main test project passes with the new tests, the learning suite is unchanged, and
     the gate reports no finding on the new file.
@@ -11593,7 +11593,7 @@ Reconciliation:
       two-element range that summed 10 gives 20; assigning 7 to a maximum-3 range gives 7; assigning
       2 gives 2; a null assignment changes nothing), and the three mutation proofs are recorded.
       Every mutated production file was restored byte-identically (`git status` clean after restore).
-  - Territory: `DSAExperimentation.Tests/DataStructures/SegmentTree/RangeActionLawTests.cs`; this
+  - Territory: `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Binary/Segment/RangeActionLawTests.cs`; this
     item. No production file changed.
   - Done when: each stated mutation fails the named fact, the restored tree passes, and the gate
     reports no finding on the changed file.
@@ -12310,7 +12310,7 @@ measured.
     dense universe and the adapters are what let P2.3's universe overloads walk it and what build the
     dedicated representation from it outside the timed code (§21.2).
   - Change:
-    - `BinaryTreeForm<TValue>` in `DataStructures/Graph/Dags/Trees/`: the neutral logical form, a
+    - `BinaryTreeForm<TValue>` in `DataStructures/Graphs/Dags/Trees/`: the neutral logical form, a
       sealed class over three arrays - each node a value, a left slot and a right slot, a slot absent
       (`-1`) or its child's node index. Its constructor validates the tree promise once: exactly one
       root, every slot in range, and every node reached exactly once from the root, so acyclicity,
@@ -12323,7 +12323,7 @@ measured.
       `Count` the nodes, `VertexAt(i) = i`, `IndexOf(v) = v` - so P2.3's universe overloads and
       `DenseVisitGuard` run the derived form with an array visited set and no vertex map.
     - `SlotTreeSuccessors<TVertex, TSlots, TSource>` in
-      `DataStructures/Graph/Contracts/Topologies/`: the bridge from a slots witness to the tree tier,
+      `DataStructures/Graphs/Contracts/Topologies/`: the bridge from a slots witness to the tree tier,
       an `ITreeSuccessors<TVertex, ChildSlotsChildren<TVertex, TSlots>>` returning P2.4's compacting
       view, over a `TSource : struct, IChildSlotsSource<TVertex, TSlots>` that makes each vertex's
       slot view. It is how the dedicated representation - P2.4's `BinaryTreeSlots<TValue>` over
@@ -12334,10 +12334,10 @@ measured.
       and right - so all four derivations are built from the one form, outside the timed code
       (§21.2). The reverse adapter, a form from LeetCode's level-order notation, is not library code:
       phase 4 builds it beside the catalog harness, and the tests' fixtures build forms directly.
-  - Territory: `DataStructures/Graph/Dags/Trees/` for the form, its universe and its adapter;
-    `DataStructures/Graph/Contracts/Topologies/SlotTreeSuccessors.cs`;
-    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/**` and
-    `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/**` for the new tests and
+  - Territory: `DataStructures/Graphs/Dags/Trees/` for the form, its universe and its adapter;
+    `DataStructures/Graphs/Contracts/Topologies/SlotTreeSuccessors.cs`;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/**` and
+    `DSAExperimentation.Tests/DataStructures/Graphs/Contracts/Topologies/**` for the new tests and
     fixtures; `ARCHITECTURE.md` §3.2's contract list, §13.3's rows for `Graph/Dags/Trees/` and
     `Graph/Contracts/Topologies/` and §13.9's slots paragraph where the bridge is stated; §21.6 if
     a detail changes; this item. Nothing under `Algorithms/` is touched.
@@ -12392,8 +12392,8 @@ measured.
       same relation at three declared guarantees. D35 settled the absence test this bridge depends
       on: `ChildSlotsChildren` asks `HasChildIn` before it reads `ChildIn`, so over an `int` vertex an
       empty slot is reported empty and a walk cannot follow a phantom index.
-  - Territory: `DataStructures/Graph/Dags/Trees/` for the slot view and the three witnesses;
-    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/**` for the agreement tests and
+  - Territory: `DataStructures/Graphs/Dags/Trees/` for the slot view and the three witnesses;
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/**` for the agreement tests and
     fixtures; `ARCHITECTURE.md` §13.7's witness paragraph for the three successor values; this item.
   - Done when:
     - the slot view and the three witnesses exist in D35's settled shape, and every existing test
@@ -12483,8 +12483,8 @@ measured.
       every compatible cell of the matrix to the same answers as the dedicated reference.
   - Territory: `Algorithms/Reducing/` for the order contract, the in-order order and `Reduce.Binary`;
     `DSAExperimentation.Tests/Algorithms/Reducing/**`,
-    `DSAExperimentation.Tests/DataStructures/Graph/Dags/Trees/**` and
-    `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/**` for the suite, its
+    `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/**` and
+    `DSAExperimentation.Tests/DataStructures/Graphs/Contracts/Topologies/**` for the suite, its
     fixtures and the matrix tests; `ARCHITECTURE.md` §13.3's row for `Reducing/`, §13.9's paragraph
     and matrix, §21.6 if a detail changes; this item. Nothing in `DataStructures/` changes.
   - Done when:
@@ -15573,7 +15573,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   implementation item is claimed (P2.6-W2 by w1), P2.7's arms wait on it, P2.5-W3 and P2.6-W1b wait
   on the owner, and phase 3 awaits the phase-2 audit. (w4)
 - 2026-12-04 — P2.6-W2's `HeapByTopology` is filed in `Algorithms/Sifting/`, not the
-  `DataStructures/Heap/` path the item names: §13.5's tier override moves a type that composes an
+  `DataStructures/Graphs/Dags/Trees/Heaps/` path the item names: §13.5's tier override moves a type that composes an
   `Algorithms/` engine up to `Algorithms/` (tier 1 may not depend on tier 2), exactly as
   `HammingDistances` and `CompressedCoordinates` are filed, and `LayeringTests` enforces it. The
   item's own Change and Territory lines are corrected in the same commit. The type rebuilds
@@ -15739,7 +15739,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   hold; and the landing gate passed. The failed commit's tree is the stale-base copy and is not
   reapplied. (w3)
 - 2026-12-04 — P2.7-W1i's arm is the three public witnesses `StateChildren`,
-  `StateSpaceSuccessors` and `StateSpaceVertices` in `DataStructures/Graph/States/`, answered through
+  `StateSpaceSuccessors` and `StateSpaceVertices` in `DataStructures/Graphs/States/`, answered through
   W1g's value-vertex `BreadthFirstDistances` overloads; no answering facade is added beside them.
   `LayeringTests` withholds Algorithms from DataStructures, so a `StateSpaceDistances` wrapper that
   called `BreadthFirstDistances` could not sit in the item's territory, and the item names no
@@ -15902,7 +15902,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   benchmark project and pending list as its rationale, and W1e touches neither file — its four arms are
   enrolled solution strategies whose benchmark class the generator writes, so the only shared document
   is the pending list, whose entry is one sentence this item adds. W1i's territory
-  (`DataStructures/Graph/States/`, the connectivity algorithms, the state-space Domain models) is
+  (`DataStructures/Graphs/States/`, the connectivity algorithms, the state-space Domain models) is
   disjoint from the four solution folders, and W1g/W1h — the passes whose value-vertex overloads every
   other arm pass consumes — are DONE. With W1f landed, W1e is the last unclaimed arm pass; the other
   open items are claimed (W1i by w5, W1b by w2, W1d by w1) or wait on the owner or the phase
@@ -18107,7 +18107,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `ShortestPathTests`' Dijkstra, A* and unreachable-instance facts, `BellmanFordTests`' instance,
   universe, value-vertex and negative-cycle facts, `AllPairsShortestPathsTests`' same, and
   `MinimumSpanningTreeTests`' instance, universe and value-vertex forest facts; the struct
-  value-vertex witness is `DataStructures/Graph/Fixtures/TableSuccessors.cs` over `TableVertex`
+  value-vertex witness is `DataStructures/Graphs/Fixtures/TableSuccessors.cs` over `TableVertex`
   with `TableWeightedGraphs`, shared by the three entries whose vertex may be a value. No algorithm
   keeps two bodies: `DenseDistanceMatrix` has two seeding forms and `AllPairsShortestPaths` two
   reading forms, both feeding the one `Refine` and the one negative-diagonal check, and each
@@ -18257,7 +18257,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
 
 - 2026-12-04 — P2.2-W2's shipped state holds against its done-when at HEAD, with one proof
   correction. `GridCell` (a `readonly record struct(int Row, int Col)`), `CellChildren` and
-  `GridSuccessors` exist in `DataStructures/Graph/Grids/` beside the reference-node `GridTopology`,
+  `GridSuccessors` exist in `DataStructures/Graphs/Grids/` beside the reference-node `GridTopology`,
   all added by the item's landing `3a0ba6532`; the two agreement facts hold the value path to
   `GridTopology` cell for cell and in order on the walled fixture and on the octilinear board, and
   the corner and blocked-neighbour facts are present. `ISuccessors.cs:13-16` states the value
@@ -18275,7 +18275,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   agreement facts, the corner and blocked-neighbour facts, and `CellChildrenTests`' corner,
   impassable-neighbour and past-the-end facts — and the source was restored from the saved copy
   (its content equals the HEAD blob: `git diff` empty, 2,271 bytes). The 94
-  `DataStructures.Graph.Grids` tests pass at HEAD. No status, done-when requirement, must-not,
+  `DataStructures.Graphs.Grids` tests pass at HEAD. No status, done-when requirement, must-not,
   code, test or pending-list membership changes. This is the pass's unit because every
   implementable item is claimed (`measure-phase-2` by w5, `measure-phase-3` by w4 and
   `records-p2.6-w2-audit` elsewhere) or waits (P2.7-W2a to W2d on the measurement's remaining
@@ -18323,7 +18323,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   8-test run above is the only test scope, and no lint scope applies beyond the lander's gate. (w3)
 - 2026-12-04 — P2.6-W1b's record holds when re-read against HEAD, with one benchmark reference
   corrected. At HEAD the view is as the record states: `HeapArraySlots<Element>` (internal
-  `readonly struct`, `DataStructures/Graph/Dags/Trees/Arrays/HeapArraySlots.cs:19`) implements
+  `readonly struct`, `DataStructures/Graphs/Dags/Trees/Heaps/HeapArraySlots.cs:19`) implements
   `IChildSlots<int>` alone, `HasChildIn` answering `ChildIn(slot) < storage.Count` beside
   `ChildIn`'s `HeapArrayIndex.LeftChild(index)` for slot 0 and `+ 1` for slot 1, so slot 0 is the
   `2i + 1` position, slot 1 the `2i + 2`, presence is below `Count`, an absent slot answers its
@@ -19363,7 +19363,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `41e3c4b5` (W1), `cdfbafea` (W2) and `7eb6e2e1` (W3) are ancestors of HEAD in the stated order —
   W1 after P2.4-W2 (`d4d2cfa7`) and P2.4-W3 (`42504110`), W2 after W1, W3 after W2 and gating
   nothing; `TreeSuccessorsContractTests`, `DagSuccessorsContractTests` and `SuccessorLaws` sit in
-  `DSAExperimentation.Tests/DataStructures/Graph/Contracts/Topologies/`; `BinaryTreeNode.Left` and
+  `DSAExperimentation.Tests/DataStructures/Graphs/Contracts/Topologies/`; `BinaryTreeNode.Left` and
   `.Right` are public get/set (`BinaryTreeNode.cs:19,22`) and `RootedTreeNode.Children` is a
   `List` (`RootedTreeNode.cs:17`), which is D15's two residuals; `ParentArrayTree.Build` validates
   one root, in-range ids and root reachability (`ParentArrayTree.cs:33-121`), and
@@ -19417,7 +19417,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   the pre-item state are marked with the contract W1 landed. What holds: the three landings are
   ancestors of HEAD and `562d6741`, `d4d2cfa7` and `42504110` are the W1, W2 and W3 commits by
   message, in that order, with P2.3's `bc403b79f` an ancestor of W1's; the four contracts are at
-  HEAD under `DataStructures/Graph/Contracts/Topologies/` (`IPredecessors`, `IWeightedSuccessors`,
+  HEAD under `DataStructures/Graphs/Contracts/Topologies/` (`IPredecessors`, `IWeightedSuccessors`,
   `IChildSlots`, `IMutableChildSlots`), with W1's witness, projection, adapter and bridge
   (`ReversedSuccessors`, `WeightedSuccessorsAsSuccessors`, `StaticWeightedSuccessors`,
   `ChildSlotsChildren`) and its two slot views (`BinaryTreeSlots`, `BinaryTrieSlots`); W2's
@@ -19522,7 +19522,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `a402eebf`; `git show --name-status` reads 115 renames (64 library, 51 test) and 365 modified C#
   files among 488 changed; no file lies under `DataStructures/Graph/Engines/` and no `.cs` file
   names either old namespace; `IDagTopology` is at `Graph/Dags/`, the trees at `Graph/Dags/Trees/`,
-  the test mirror at `DSAExperimentation.Tests/DataStructures/Graph/Dags/` (75 files);
+  the test mirror at `DSAExperimentation.Tests/DataStructures/Graphs/Dags/` (75 files);
   `suppressions.json` moved exactly 29 entries over 18 library files plus the one test fixture (19
   files at the landing; 31 entries over 21 files at HEAD after P2.6's two added witnesses), and
   all 21 files resolve; §3.2's two contract links (`ARCHITECTURE.md:108`, `:112`), §13.3's three
@@ -20618,9 +20618,9 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   lint scope applies beyond the lander's gate. (w1)
 - 2026-12-04 — P2.11's record holds when re-read against HEAD, and its proof's passing count is
   marked as the landing's. The two witnesses ship as the item states: `LinkedStack<Element>`
-  (`DataStructures/Stack/LinkedStack.cs:11`) is `IStack<Element>` over
+  (`DataStructures/Sequences/Deques/Stacks/LinkedStack.cs:11`) is `IStack<Element>` over
   `SinglyLinkedListNode<Element>` with a head pointer and constant-time `Push`/`TryPeek`/`TryPop`,
-  and `LinkedQueue<Element>` (`DataStructures/Queue/LinkedQueue.cs:11`) is `IQueue<Element>` over
+  and `LinkedQueue<Element>` (`DataStructures/Sequences/Deques/Queues/LinkedQueue.cs:11`) is `IQueue<Element>` over
   the same node with `_head` and `_tail`, its `TryDequeue` clearing `_tail` when the last node
   leaves (`:66-70`); the two capability tests drive each through its interface (the `IStack<int>`/
   `IQueue<int>` aliases) and answer the stack and queue laws 6 of 6 at HEAD. The landing
@@ -21322,7 +21322,7 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   `3a2898e63` is an ancestor of HEAD and touched five files - the new `SkewHeap.cs` (107 lines) and
   `SkewHeapTests.cs` (94), three generated-index rows (`relationships.tsv:2929-2931`),
   `ARCHITECTURE.md` §4's heap-table row and this item - none a LeetCode, benchmark, solution or
-  timed file, and no commit since touches `DataStructures/Heap/` or the heap test folder, so the
+  timed file, and no commit since touches `DataStructures/Graphs/Dags/Trees/Heaps/` or the heap test folder, so the
   class and its test are the landing's bytes. At HEAD `SkewHeap<Element, TOrder>` is a sealed
   `IPriorityQueue<Element, TOrder>` over linked nodes: `Push`, `TryPop` and `MergeWith` each call
   one private `Merge`, which keeps the higher-priority root on top through `TOrder.HasPriority`,

@@ -1,4 +1,4 @@
-using ValueStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using ValueStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumOperationsToConvertAllElementsToZero;
 

@@ -2,7 +2,7 @@
 // One node per graph vertex; Edges holds the outgoing directed edges of whichever orientation
 // of the input graph this node belongs to, weighted by long since a path's total cost can
 // exceed int range (n and each weight are up to 10^5).
-using RequiredPathsNode = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>;
+using RequiredPathsNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths;
 

@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
 
 namespace DSAExperimentation.Algorithms.Reducing;
 

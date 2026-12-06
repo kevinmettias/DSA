@@ -1,16 +1,16 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.DataStructures.Graph.Hamming;
-using DSAExperimentation.DataStructures.Set;
 using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Science.Dna;
 using DSAExperimentation.LeetCode.Solutions.MinimumGeneticMutation;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Graphs.Hamming;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
 // Harness only: both arms are MinimumGeneticMutationSolution's. Same workload
 // shape as WordLadderBenchmarks, narrowed to the 4-letter DNA alphabet - which is
 // the whole measurable difference between LC 433 and LC 127, now that they share
-// DataStructures.Graph.Hamming. GeneCount stops at LC 433's own bound of 10 genes in
+// DataStructures.Graphs.Hamming. GeneCount stops at LC 433's own bound of 10 genes in
 // the bank.
 public class MinimumGeneticMutationBenchmarks
 {

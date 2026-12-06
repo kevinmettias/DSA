@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.Reducing;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
-using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
 
 namespace DSAExperimentation.Algorithms.ShortestPaths;
 

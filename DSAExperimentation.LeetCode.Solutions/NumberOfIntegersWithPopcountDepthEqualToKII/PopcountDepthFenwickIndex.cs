@@ -1,6 +1,6 @@
 using System.Numerics;
 using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.DataStructures.FenwickTree;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDepthEqualToKII;
 

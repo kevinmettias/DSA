@@ -17,7 +17,7 @@ internal static class LibraryTiers
 
     private static readonly string[] Tiers = ["DataStructures", "Algorithms", "Mechanisms", "Domain"];
 
-    // Whether a type is one of the library's own: DSAExperimentation.DataStructures.Heap -> yes;
+    // Whether a type is one of the library's own: DSAExperimentation.DataStructures.Associative -> yes;
     // DSAExperimentation.LeetCode.Solutions.X -> no; System.Int32 -> no.
     internal static bool IsLibraryType(Type type)
     {
@@ -26,7 +26,7 @@ internal static class LibraryTiers
         return type.Assembly == typeof(Reduce).Assembly && NamespaceOf(type) is not null;
     }
 
-    // DSAExperimentation.DataStructures.Heap -> DataStructures.Heap; anything outside the library tiers
+    // DSAExperimentation.DataStructures.Associative -> DataStructures.Associative; anything outside the library tiers
     // has none.
     internal static string? NamespaceOf(Type type)
     {

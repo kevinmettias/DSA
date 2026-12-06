@@ -1,6 +1,6 @@
 
 // One vertex of LC 785's undirected adjacency list.
-using BipartiteNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
+using BipartiteNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.LeetCode.Solutions.IsGraphBipartite;
 

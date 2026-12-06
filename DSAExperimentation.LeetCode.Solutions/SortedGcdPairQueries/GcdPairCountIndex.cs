@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Searching;
 using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.DataStructures.PrefixSums;
+using DSAExperimentation.DataStructures.Sequences.Aggregates;
 
 namespace DSAExperimentation.LeetCode.Solutions.SortedGcdPairQueries;
 

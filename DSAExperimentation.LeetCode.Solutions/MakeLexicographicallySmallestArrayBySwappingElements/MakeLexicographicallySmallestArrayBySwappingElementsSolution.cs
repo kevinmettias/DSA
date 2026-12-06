@@ -1,4 +1,4 @@
-using DisjointSetOperations = DSAExperimentation.DataStructures.DisjointSet.DisjointSet;
+using DisjointSetOperations = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet;
 
 namespace DSAExperimentation.LeetCode.Solutions.MakeLexicographicallySmallestArrayBySwappingElements;
 

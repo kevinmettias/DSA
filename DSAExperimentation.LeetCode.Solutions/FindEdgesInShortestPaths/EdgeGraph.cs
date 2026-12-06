@@ -2,7 +2,7 @@
 // One node per graph vertex; Edges holds both directions of every undirected edge from the
 // input, weighted by long since a path's total cost can exceed int range (n and w are each up
 // to 5*10^4/1e5).
-using EdgeGraphNode = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>;
+using EdgeGraphNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindEdgesInShortestPaths;
 

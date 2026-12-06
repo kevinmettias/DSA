@@ -1,7 +1,7 @@
 
 // One node per city; Edges holds both directions of every road, since LC 1334's roads are
 // undirected.
-using CityNode = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<int>;
+using CityNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTheCityWithTheSmallestNumberOfNeighborsAtAThresholdDistance;
 

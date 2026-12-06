@@ -1,5 +1,5 @@
 using System.Text.Json.Nodes;
-using NestedStack = DSAExperimentation.DataStructures.Stack.Stack<DSAExperimentation.LeetCode.Solutions.FlattenNestedListIterator.NestedInteger>;
+using NestedStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<DSAExperimentation.LeetCode.Solutions.FlattenNestedListIterator.NestedInteger>;
 
 namespace DSAExperimentation.LeetCode.Solutions.FlattenNestedListIterator;
 

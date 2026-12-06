@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.IntervalSet;
+using DSAExperimentation.DataStructures.Associative.Intervals;
 
 namespace DSAExperimentation.LeetCode.Solutions.DataStreamAsDisjointIntervals;
 

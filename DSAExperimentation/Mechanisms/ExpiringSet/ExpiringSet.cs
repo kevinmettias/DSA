@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.HashMap;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.Mechanisms.ExpiringSet;
 
@@ -17,7 +17,7 @@ public sealed class ExpiringSet<TKey> : IExpiringSet<TKey>
     private const string TimeRunsBackwardsMessage = "Time must not run backwards.";
 
     private readonly HashMap<TKey, int> _expiryByKey = new();
-    private readonly DataStructures.Queue.Queue<(TKey Key, int Expiry)> _livesByExpiry = new();
+    private readonly DataStructures.Sequences.Deques.Queues.Queue<(TKey Key, int Expiry)> _livesByExpiry = new();
     private readonly int _timeToLive;
     private int _latest = int.MinValue;
 

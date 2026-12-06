@@ -113,7 +113,7 @@ boundary.
 
 ### refines
 
-- Declared: [Prefix difference](PrefixDifference.md) refines [Range aggregation](RangeAggregation.md) — DSAExperimentation/DataStructures/PrefixSums/PrefixSums.cs
+- Declared: [Prefix difference](PrefixDifference.md) refines [Range aggregation](RangeAggregation.md) — DSAExperimentation/DataStructures/Sequences/Aggregates/PrefixSums.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -123,8 +123,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: Range aggregation
 - to: Prefix difference
-- implementations realizing Range aggregation: `DSAExperimentation.DataStructures.SegmentTree.SegmentTree`2`, `DSAExperimentation.DataStructures.FenwickTree.FenwickTree`2`, `DSAExperimentation.DataStructures.SparseTable.SparseTable`2`
-- implementations realizing Prefix difference: `DSAExperimentation.DataStructures.PrefixSums.PrefixSums`2`
+- implementations realizing Range aggregation: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree`2`, `DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable`2`
+- implementations realizing Prefix difference: `DSAExperimentation.DataStructures.Sequences.Aggregates.PrefixSums`2`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks
 
 ### The guarantee added
@@ -183,7 +183,7 @@ array, and the two indexes a range names.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.PrefixSums.PrefixSums`2` — reached by 9 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Sequences.Aggregates.PrefixSums`2` — reached by 9 enrolled strategies (derived)
 
 ## Experiments
 

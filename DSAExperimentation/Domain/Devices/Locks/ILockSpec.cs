@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Alphabets;
+using DSAExperimentation.DataStructures.Associative.Alphabets;
 
 namespace DSAExperimentation.Domain.Devices.Locks;
 

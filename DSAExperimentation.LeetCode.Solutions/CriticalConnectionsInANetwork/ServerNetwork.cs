@@ -1,6 +1,6 @@
 
 // One server of LC 1192's undirected network.
-using ServerNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
+using ServerNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.LeetCode.Solutions.CriticalConnectionsInANetwork;
 

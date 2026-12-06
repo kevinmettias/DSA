@@ -142,7 +142,7 @@ drops them and keeps the shape.
 
 ### refines
 
-- Declared: [Prefix difference](PrefixDifference.md) refines [Range aggregation](RangeAggregation.md) — DSAExperimentation/DataStructures/PrefixSums/PrefixSums.cs
+- Declared: [Prefix difference](PrefixDifference.md) refines [Range aggregation](RangeAggregation.md) — DSAExperimentation/DataStructures/Sequences/Aggregates/PrefixSums.cs
 
 ### requires
 
@@ -156,8 +156,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: Range aggregation
 - to: Prefix difference
-- implementations realizing Range aggregation: `DSAExperimentation.DataStructures.SegmentTree.SegmentTree`2`, `DSAExperimentation.DataStructures.FenwickTree.FenwickTree`2`, `DSAExperimentation.DataStructures.SparseTable.SparseTable`2`
-- implementations realizing Prefix difference: `DSAExperimentation.DataStructures.PrefixSums.PrefixSums`2`
+- implementations realizing Range aggregation: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree`2`, `DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable`2`
+- implementations realizing Prefix difference: `DSAExperimentation.DataStructures.Sequences.Aggregates.PrefixSums`2`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks
 
 ### The guarantee added
@@ -215,8 +215,8 @@ array, and the two indexes a range names.
 
 - from: Tree fold
 - to: Range aggregation
-- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold`, `DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryCutFold`
-- implementations realizing Range aggregation: `DSAExperimentation.DataStructures.SegmentTree.SegmentTree`2`, `DSAExperimentation.DataStructures.SegmentTree.SegmentTree`3`
+- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryCutFold`
+- implementations realizing Range aggregation: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`3`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks
 
 ### The guarantee added
@@ -275,10 +275,10 @@ into.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.FenwickTree.FenwickTree`2` — reached by 38 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.SegmentTree.SegmentTree`2` — reached by 23 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.SegmentTree.SegmentTree`3` — reached by 4 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.SparseTable.SparseTable`2` — reached by 0 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2` — reached by 23 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`3` — reached by 4 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree`2` — reached by 38 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable`2` — reached by 0 enrolled strategies (derived)
 
 ## Experiments
 

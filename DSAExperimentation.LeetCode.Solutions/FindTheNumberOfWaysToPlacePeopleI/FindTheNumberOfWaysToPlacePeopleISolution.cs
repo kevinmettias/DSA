@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequence;
 using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfWaysToPlacePeopleII;
+using DSAExperimentation.DataStructures.Sequences;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTheNumberOfWaysToPlacePeopleI;
 

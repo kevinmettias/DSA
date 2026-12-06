@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.SinglyLinkedList;
 using DSAExperimentation.LeetCode.Solutions.InsertGreatestCommonDivisorsInLinkedList;
+using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

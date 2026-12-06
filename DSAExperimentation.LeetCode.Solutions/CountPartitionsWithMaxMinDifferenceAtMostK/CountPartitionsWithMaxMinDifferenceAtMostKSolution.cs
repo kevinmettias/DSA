@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.MonotonicDeque;
+using DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountPartitionsWithMaxMinDifferenceAtMostK;
 

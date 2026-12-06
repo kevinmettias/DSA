@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.DisjointSet;
-using DSAExperimentation.DataStructures.DynamicArray;
 using DSAExperimentation.Domain.Mathematics.NumberTheory;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountValidPathsInATree;
 

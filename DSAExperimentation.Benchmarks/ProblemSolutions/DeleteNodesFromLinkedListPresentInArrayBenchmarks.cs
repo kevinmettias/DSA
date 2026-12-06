@@ -1,8 +1,8 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.DataStructures.Set;
-using DSAExperimentation.DataStructures.SinglyLinkedList;
 using DSAExperimentation.LeetCode;
 using DSAExperimentation.LeetCode.Solutions.DeleteNodesFromLinkedListPresentInArray;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

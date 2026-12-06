@@ -4,7 +4,7 @@ using DSAExperimentation.Domain.Language.English.NumberNames.Composition;
 using DSAExperimentation.Domain.Language.English.NumberNames.Scales;
 using DSAExperimentation.Domain.Mathematics.Numerals;
 using Vocabulary = DSAExperimentation.LeetCode.Solutions.IntegerToEnglishWords.IntegerToEnglishWordsVocabulary;
-using WordStack = DSAExperimentation.DataStructures.Stack.Stack<string>;
+using WordStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<string>;
 
 namespace DSAExperimentation.LeetCode.Solutions.IntegerToEnglishWords;
 

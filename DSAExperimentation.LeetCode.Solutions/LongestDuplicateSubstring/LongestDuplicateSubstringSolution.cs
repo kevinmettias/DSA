@@ -1,4 +1,4 @@
-using SuffixArrayStructure = DSAExperimentation.DataStructures.SuffixArray.SuffixArray;
+using SuffixArrayStructure = DSAExperimentation.DataStructures.Sequences.Text.SuffixArray;
 
 namespace DSAExperimentation.LeetCode.Solutions.LongestDuplicateSubstring;
 

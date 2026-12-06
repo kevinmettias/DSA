@@ -1,8 +1,8 @@
 using DSAExperimentation.Algorithms.Sorting;
-using DSAExperimentation.DataStructures.Set;
+using DSAExperimentation.DataStructures.Associative;
 
 using BclProfitStack = System.Collections.Generic.Stack<int>;
-using RepoProfitStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using RepoProfitStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumEleganceOfAKLengthSubsequence;
 

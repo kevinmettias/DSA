@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Sorting;
-using DSAExperimentation.DataStructures.SuffixArray;
+using DSAExperimentation.DataStructures.Sequences.Text;
 
 namespace DSAExperimentation.LeetCode.Solutions.OrderlyQueue;
 

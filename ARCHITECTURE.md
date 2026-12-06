@@ -57,7 +57,7 @@ children, no cycles, one root) but is conventionally given array *representation
 pointers — `parent(i) = ⌊(i-1)/2⌋`, `left(i) = 2i+1`, `right(i) = 2i+2`. Same logical shape,
 completely different physical layout and cost profile. This is exactly why Representation and
 Topology have to be tracked as separate axes rather than conflated, and §4 is that heap:
-`DataStructures/Heap`.
+`DataStructures/Graphs/Dags/Trees/Heaps`.
 
 ## 3. Worked example: the graph framework
 
@@ -67,17 +67,17 @@ The graph framework's Representation and Topology contracts live in
 
 ### 3.1 Representation
 
-- [`DataStructures/Graph/Contracts/Ordering/IChildren.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Ordering/IChildren.cs) —
+- [`DataStructures/Graphs/Contracts/Ordering/IChildren.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Ordering/IChildren.cs) —
   an indexable view over a node's children. Deliberately *not* `IReadOnlyList<TNode>`: `Get` is a
   named method, not an indexer, specifically so implementations stay thin structs that JIT-specialize
   to direct, non-virtual calls with no boxing.
-- [`ListChildren.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Ordering/ListChildren.cs) — pointer/`List`-backed.
-- [`SparseArrayChildren.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Ordering/SparseArrayChildren.cs) —
+- [`ListChildren.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Ordering/ListChildren.cs) — pointer/`List`-backed.
+- [`SparseArrayChildren.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Ordering/SparseArrayChildren.cs) —
   fixed slot-array backed (e.g. a slot per letter of a small alphabet), scans past nulls instead of
   storing a materialized list.
-- [`DataStructures/Graph/Grids/GridChildren.cs`](DSAExperimentation/DataStructures/Graph/Grids/GridChildren.cs) —
+- [`DataStructures/Graphs/Grids/GridChildren.cs`](DSAExperimentation/DataStructures/Graphs/Grids/GridChildren.cs) —
   a third representation: children aren't stored at all, they're computed on demand from geometry
-  (row/col offsets filtered by what the grid says is in bounds and passable). `DataStructures/Heap`'s
+  (row/col offsets filtered by what the grid says is in bounds and passable). `DataStructures/Graphs/Dags/Trees/Heaps`'s
   index arithmetic (§4) is the same move.
 - `IEdges.cs`/`IChildOrder.cs` round out the representation contracts: edge-aware children
   (`ListEdges`, `EdgeTargets`) and order-independent-of-topology traversal (`NaturalChildOrder`,
@@ -101,15 +101,15 @@ IDagTopology<TNode,TChildren>     + acyclicity (shared descendants OK, cycles ar
 ITreeTopology<TNode,TChildren>    + unique ancestry (no sharing at all)
 ```
 
-- [`IGraphTopology.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/IGraphTopology.cs) — the
+- [`IGraphTopology.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/IGraphTopology.cs) — the
   general contract every walker/fold/reduce actually needs: given a node, what's adjacent to it.
   Algorithms constrained on this bare interface can't assume acyclicity and must defend against
   cycles/sharing themselves.
-- [`IDagTopology.cs`](DSAExperimentation/DataStructures/Graph/Dags/IDagTopology.cs) — promises acyclicity.
+- [`IDagTopology.cs`](DSAExperimentation/DataStructures/Graphs/Dags/IDagTopology.cs) — promises acyclicity.
   This is exactly what a fold needs and exactly what bare `IGraphTopology` doesn't promise, which is
   why `CheckedFold` has to accept any `IGraphTopology` and defend itself at runtime while `DagFold`,
   constrained on this tier, skips that defense entirely.
-- [`ITreeTopology.cs`](DSAExperimentation/DataStructures/Graph/Dags/Trees/ITreeTopology.cs) — additionally
+- [`ITreeTopology.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeTopology.cs) — additionally
   promises unique ancestry, which is what lets the tree-only walkers skip visited-tracking/memoization
   and stay zero-cost.
 
@@ -132,23 +132,23 @@ IDagSuccessors<TVertex,TChildren> + the IDagTopology promise, for the instance s
 ITreeSuccessors<TVertex,TChildren> + the ITreeTopology promise, for the instance shape
 ```
 
-- [`ISuccessors.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/ISuccessors.cs) —
+- [`ISuccessors.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/ISuccessors.cs) —
   one instance member, `TChildren Successors(TVertex vertex)`, over `TVertex : notnull`. A struct
   type argument's instance member is a constrained direct call exactly as a static abstract one is.
-- [`IDagSuccessors.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/IDagSuccessors.cs)
-  and [`ITreeSuccessors.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/ITreeSuccessors.cs) —
+- [`IDagSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/IDagSuccessors.cs)
+  and [`ITreeSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/ITreeSuccessors.cs) —
   the two refinements, each adding no member and only its promise, mirroring the static chain.
 - `StaticGraphSuccessors`/`StaticDagSuccessors`/`StaticTreeSuccessors` in the same folder carry any
   static witness onto the instance path by forwarding `Successors` to `GetChildren`. They hold
   nothing, and the engines' struct constraint on the successor value lets the JIT inline the
   forward, so the retarget costs no adapter frame (§21.6 phase 2).
-- [`IVertices.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/IVertices.cs) —
+- [`IVertices.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/IVertices.cs) —
   every vertex a topology has, as a value carrying its own context, and
-  [`IDenseVertices.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/IDenseVertices.cs) —
+  [`IDenseVertices.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/IDenseVertices.cs) —
   the bijection `VertexAt`/`IndexOf` that makes an index the vertex's own identity, so a visited
   set or a distance table is an array with no entry per vertex. The universe is what a whole-graph
   algorithm needs and cannot get wrong, where a root-seeded walk discovers its vertex set by walking.
-- [`Grids/GridSuccessors.cs`](DSAExperimentation/DataStructures/Graph/Grids/GridSuccessors.cs) is
+- [`Grids/GridSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/Grids/GridSuccessors.cs) is
   the first witness of the successor shape: it holds the board, and its vertex `GridCell` is a
   value, so a grid walk needs no node object at all (§13.3).
 
@@ -162,9 +162,9 @@ IChildSlots<TVertex> -> IMutableChildSlots<...>    positional children; the writ
 IBinarySplit<TVertex>                              a full binary tree's two children or none
 ```
 
-- [`IPredecessors.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/IPredecessors.cs) —
+- [`IPredecessors.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/IPredecessors.cs) —
   the reverse of `ISuccessors`, promising the view holds exactly the vertices whose successors
-  include the vertex. [`ReversedSuccessors.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/ReversedSuccessors.cs)
+  include the vertex. [`ReversedSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/ReversedSuccessors.cs)
   is its witness: built once from a forward successor value and a dense `IDenseVertices`, each
   predecessor list laid out by the vertices' own indices. Three consumers read it in phase 2's
   experiment arms beside their hand-built inversions (§21.6): `RetrogradeAnalysis.SolveByPredecessors`
@@ -173,36 +173,36 @@ IBinarySplit<TVertex>                              a full binary tree's two chil
   `MinimumWeightByReversedSuccessors`, whose `ReverseWeightedSuccessors` reads each backward edge's
   weight from the predecessor's own forward edges because the reverse view carries none. Each arm is
   held to its consumer's answers, and the hand-built paths stay the control.
-- [`IParentStep.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/IParentStep.cs) —
+- [`IParentStep.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/IParentStep.cs) —
   the reverse question at the tree tier: in a forest a vertex has at most one predecessor, its parent,
   so `TryParent` answers it with one vertex or none and a walk toward a root needs no view, no
   visited set and no stack. Acyclicity is its unenforced law. `ParentChain.Reduce`
-  (`Graph/Dags/Trees/`) threads an `IChainAlgebra` accumulator from a vertex up to its root, and the
+  (`Graphs/Dags/Trees/`) threads an `IChainAlgebra` accumulator from a vertex up to its root, and the
   Fenwick tree's two operations are that walk over the array's two parent steps (§13.13).
-- [`IBinarySplit.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/IBinarySplit.cs) —
+- [`IBinarySplit.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/IBinarySplit.cs) —
   the successor question of a full binary tree, where every vertex has two children or none:
   `TrySplit` returns the pair, left before right, with no view to loop over, so a fold over it is two
-  straight-line calls per vertex. `BinaryCutFold` (`Graph/Dags/Trees/`) folds such a tree and stops
+  straight-line calls per vertex. `BinaryCutFold` (`Graphs/Dags/Trees/Binary/`) folds such a tree and stops
   at every vertex its `IBinaryCutAlgebra` settles alone; the segment tree's build, point update,
   query and range update are four algebras over it, its arena the witness `SegmentRangeSplit`
   (§13.10).
-- [`IWeightedSuccessors.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/IWeightedSuccessors.cs) —
+- [`IWeightedSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/IWeightedSuccessors.cs) —
   the instance restatement of `IEdgeTopology`, over `TEdges : struct, IEdges<TVertex, TEdgeData>`.
-  [`WeightedSuccessorsAsSuccessors.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/WeightedSuccessorsAsSuccessors.cs)
+  [`WeightedSuccessorsAsSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/WeightedSuccessorsAsSuccessors.cs)
   projects it onto plain successors through `EdgeTargets`, and
-  [`StaticWeightedSuccessors.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/StaticWeightedSuccessors.cs)
+  [`StaticWeightedSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/StaticWeightedSuccessors.cs)
   is the adapter every existing weighted witness reaches the instance shape by.
-- [`IChildSlots.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/IChildSlots.cs) and
-  [`IMutableChildSlots.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/IMutableChildSlots.cs) —
+- [`IChildSlots.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/IChildSlots.cs) and
+  [`IMutableChildSlots.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/IMutableChildSlots.cs) —
   children by slot 0 and slot 1 rather than by rank, presence stated by `HasChildIn` beside
   `ChildIn`'s value (a dense value vertex has no null to return), so a right-only node keeps its
   position where `BinaryTreeChildren`'s compaction loses it; the writer adds `SetChildIn`, so a
   reader never depends on the structure being writable.
-  [`ChildSlotsChildren.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/ChildSlotsChildren.cs)
+  [`ChildSlotsChildren.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/ChildSlotsChildren.cs)
   is the compacting bridge to every n-ary engine, slot 0 before slot 1. `BinaryTreeSlots` and
   `BinaryTrieSlots` are its two views (§13.9).
-  [`SlotTreeSuccessors.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/SlotTreeSuccessors.cs) lifts a slots witness to the tree tier
-  through that view, and [`IChildSlotsSource.cs`](DSAExperimentation/DataStructures/Graph/Contracts/Topologies/IChildSlotsSource.cs) makes each vertex's
+  [`SlotTreeSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/SlotTreeSuccessors.cs) lifts a slots witness to the tree tier
+  through that view, and [`IChildSlotsSource.cs`](DSAExperimentation/DataStructures/Graphs/Contracts/Topologies/IChildSlotsSource.cs) makes each vertex's
   slot view, so the bridge stays a constrained direct call with no delegate. Over
   `BinaryTreeSlotsSource` it is the dedicated binary tree's successor value in phase 3's comparison
   (P3.1-W1).
@@ -219,10 +219,10 @@ is the template for "one algorithm, one injected axis, not two parallel implemen
 `ShortestPath.Dijkstra` and `ShortestPath.AStar` are one relaxation core under two search goals
 (`ShortestPath.Goals.cs`): exhaustive, or one target under an `IPathHeuristic`, and A* under
 `ZeroHeuristic` settles vertices in Dijkstra's order. The goal is a type, not a null target, so the
-weighted overloads take any notnull vertex, an int index included. `DataStructures/Heap`'s
+weighted overloads take any notnull vertex, an int index included. `DataStructures/Graphs/Dags/Trees/Heaps`'s
 `IHeapOrder` uses the same idiom (§4).
 
-## 4. Worked example: `DataStructures/Heap`
+## 4. Worked example: `DataStructures/Graphs/Dags/Trees/Heaps`
 
 `Heap` is where the framework meets a structure that is not a graph, and it doesn't transplant
 1:1 — the mismatch is worth stating plainly. In Graph, Topology is generic over an
@@ -237,20 +237,20 @@ the element type alone — no representation parameter at all, a strictly simple
 
 | File | Axis | Why |
 | --- | --- | --- |
-| `DataStructures/Heap/IHeapOrder.cs` | Topology | The ordering invariant (min vs. max), generic over `T` only |
-| `DataStructures/Heap/MinHeapOrder.cs`, `MaxHeapOrder.cs` | Topology | Closed-set witnesses of `IHeapOrder<T>` |
-| `DataStructures/Heap/HeapArrayIndex.cs` | Representation | Pure `parent`/`left`/`right` index arithmetic — the array *is* a complete binary tree; parallels `GridChildren`'s coordinate arithmetic |
-| `DataStructures/Heap/HeapArray.cs` | Representation | The growable backing store |
-| `DataStructures/Heap/Heap.cs` | Operations | `Push`/`TryPop`/`TryPeek` — the sift walk that combines the arithmetic and the comparison; owns neither on its own |
-| `DataStructures/Heap/IPriorityQueue.cs` | Operations | The priority-queue relation a consumer is written against: insert, read the highest-priority element, remove it |
-| `DataStructures/Heap/ICompleteTreeIndex.cs` | Topology | The complete tree's shape as positions over a flat array — the axis whose binary case is d = 2 |
-| `DataStructures/Heap/BinaryHeapIndex.cs`, `DaryHeapIndex.cs` | Topology | The binary and general d-ary witnesses of the shape contract |
-| `DataStructures/Heap/DaryHeap.cs` | Operations | The same sift walk over any complete-tree shape; `Heap` is its binary configuration, and both satisfy `IPriorityQueue<T, TOrder>` |
-| `DataStructures/Heap/PairingHeap.cs` | Operations | The pointer-based witness of `IPriorityQueue<T, TOrder>`: O(1) push and meld, O(log n) amortized pop by the two-pass merge, iterative so a long child list costs no recursion depth; `Meld` is the capability no array heap has |
-| `DataStructures/Heap/BucketQueue.cs`, `IBucketKey.cs` | Operations | The integer-keyed witness of `IPriorityQueue<T, TOrder>`: elements filed in buckets by a non-negative key that must agree with `TOrder` (a precondition law), O(1) push and a cursor scan on pop; with `PriorityBucketKey` it is Dial's shortest-path frontier over small integer weights |
-| `DataStructures/Heap/IndexedHeap.cs` | Operations | A binary heap over integer keys, each held once, whose priority is updated in place (decrease-key or any change) in O(log n); not an `IPriorityQueue` witness, since it keeps one priority per key where that relation releases every push; Prim's frontier and `ShortestPath.DijkstraByDecreaseKey`'s, the decrease-key alternative to the lazy core |
-| `DataStructures/Heap/LeftistHeap.cs` | Operations | The mergeable configuration: a static ordering over null-path-ranked linked nodes whose push, pop and meld are one merge, satisfying `IPriorityQueue<T, TOrder>` (§13.7) |
-| `DataStructures/Heap/SkewHeap.cs` | Operations | The second mergeable configuration: no stored rank, the merge swaps children unconditionally, balanced amortized - the pair the mergeable axis is compared on (§13.7) |
+| `DataStructures/Capabilities/PriorityQueues/IHeapOrder.cs` | Topology | The ordering invariant (min vs. max), generic over `T` only |
+| `DataStructures/Capabilities/PriorityQueues/MinHeapOrder.cs`, `MaxHeapOrder.cs` | Topology | Closed-set witnesses of `IHeapOrder<T>` |
+| `DataStructures/Graphs/Dags/Trees/Heaps/HeapArrayIndex.cs` | Representation | Pure `parent`/`left`/`right` index arithmetic — the array *is* a complete binary tree; parallels `GridChildren`'s coordinate arithmetic |
+| `DataStructures/Graphs/Dags/Trees/Heaps/HeapArray.cs` | Representation | The growable backing store |
+| `DataStructures/Graphs/Dags/Trees/Heaps/Heap.cs` | Operations | `Push`/`TryPop`/`TryPeek` — the sift walk that combines the arithmetic and the comparison; owns neither on its own |
+| `DataStructures/Capabilities/PriorityQueues/IPriorityQueue.cs` | Operations | The priority-queue relation a consumer is written against: insert, read the highest-priority element, remove it |
+| `DataStructures/Graphs/Dags/Trees/Heaps/ICompleteTreeIndex.cs` | Topology | The complete tree's shape as positions over a flat array — the axis whose binary case is d = 2 |
+| `DataStructures/Graphs/Dags/Trees/Heaps/BinaryHeapIndex.cs`, `DaryHeapIndex.cs` | Topology | The binary and general d-ary witnesses of the shape contract |
+| `DataStructures/Graphs/Dags/Trees/Heaps/DaryHeap.cs` | Operations | The same sift walk over any complete-tree shape; `Heap` is its binary configuration, and both satisfy `IPriorityQueue<T, TOrder>` |
+| `DataStructures/Graphs/Dags/Trees/Heaps/PairingHeap.cs` | Operations | The pointer-based witness of `IPriorityQueue<T, TOrder>`: O(1) push and meld, O(log n) amortized pop by the two-pass merge, iterative so a long child list costs no recursion depth; `Meld` is the capability no array heap has |
+| `DataStructures/Capabilities/PriorityQueues/BucketQueue.cs`, `IBucketKey.cs` | Operations | The integer-keyed witness of `IPriorityQueue<T, TOrder>`: elements filed in buckets by a non-negative key that must agree with `TOrder` (a precondition law), O(1) push and a cursor scan on pop; with `PriorityBucketKey` it is Dial's shortest-path frontier over small integer weights |
+| `DataStructures/Graphs/Dags/Trees/Heaps/IndexedHeap.cs` | Operations | A binary heap over integer keys, each held once, whose priority is updated in place (decrease-key or any change) in O(log n); not an `IPriorityQueue` witness, since it keeps one priority per key where that relation releases every push; Prim's frontier and `ShortestPath.DijkstraByDecreaseKey`'s, the decrease-key alternative to the lazy core |
+| `DataStructures/Graphs/Dags/Trees/Heaps/LeftistHeap.cs` | Operations | The mergeable configuration: a static ordering over null-path-ranked linked nodes whose push, pop and meld are one merge, satisfying `IPriorityQueue<T, TOrder>` (§13.7) |
+| `DataStructures/Graphs/Dags/Trees/Heaps/SkewHeap.cs` | Operations | The second mergeable configuration: no stored rank, the merge swaps children unconditionally, balanced amortized - the pair the mergeable axis is compared on (§13.7) |
 
 Representation contracts here are **domain-local**, not shared with `Graph.Contracts.Ordering`.
 `IChildren`'s own doc comment already explains why: it exists as an interface only because Graph
@@ -270,7 +270,7 @@ stand in for a max-queue; tie-breaking among equal priorities stays each impleme
 
 `Algorithms/ShortestPaths/ShortestPath.cs` is `Heap`'s consumer: Dijkstra/A*'s
 frontier is `Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode,TWeight>>`, where
-[`ByPriorityOrder.cs`](DSAExperimentation/DataStructures/Graph/ShortestPaths/ByPriorityOrder.cs) projects
+[`ByPriorityOrder.cs`](DSAExperimentation/DataStructures/Graphs/ShortestPaths/ByPriorityOrder.cs) projects
 `IHeapOrder<T>` down to "compare `.Priority`, ignore `.Node`" — the same projection move
 `EdgeTopologyAsGraphTopology` makes for `IGraphTopology`, just for a different domain's Topology
 witness. Note this doesn't violate "domain-scoped contracts": `ByPriorityOrder` *implements*
@@ -284,14 +284,14 @@ independently-pluggable Topology witness, because none needed one:
 
 | Structure | Representation | Operations | Notes |
 | --- | --- | --- | --- |
-| `DataStructures/DynamicArray/` | itself (a manually-doubled `T[]`, held by `DynamicArrayStorage`, §14.3) | `Add`/`Insert`/`RemoveAt`/`Get`/`Set`, each with a `Try` form | No Topology axis at all — the only invariant is "how it's stored," which §5 step 2 classifies as Representation, not Topology |
-| `DataStructures/Storage/` | `IIndexedBuffer<Element>` — the neutral indexed-buffer vocabulary `DynamicArrayStorage` and `HeapArray` both meet: read or replace at a validated index, append, remove the last, with no bounds checking (the architecture review of 2026-12-04, its storage discussion); public, with `GrowableIndexedBuffer` and the caller-provided, non-growing `FixedIndexedBuffer` as struct witnesses a structure takes as a type argument |
-| `DataStructures/Stack/` | `DynamicArray<T>` (composed, not duplicated), or a singly linked store (`LinkedStack`) | `Push`/`TryPop`/`TryPeek` | A stack is a sequence plus a LIFO *access constraint* — an Operations-level restriction over an existing Representation, not a new physical layout. `LinkedStack` is the capability's second witness, proving the relation is representation-independent |
-| `DataStructures/CircularBuffer/` (`CircularBuffer` + capacity witnesses) | a wraparound array (`_head`/`Count` masked by a power-of-two length, §20) | `TryPushFront`/`TryPushBack`, `TryPopFront`/`TryPopBack`, `TryPeekFront`/`TryPeekBack`, `IsFull` | A second, distinct Representation (wraparound, not flat) — earned by needing O(1) at *both* ends, which `DynamicArray`'s flat layout can't give the front. Its capacity is an injected invariant, unbounded or bounded at k (§20) |
-| `DataStructures/Deque/` (`Deque` + `BoundedDeque` meeting `IDeque` and `IBoundedDeque`, and `LinkedDeque`, `IDeque`'s linked witness) | `CircularBuffer<T, …>` (derived, its capacity fixed) | `PushFront`/`PushBack` (`TryPush*` when bounded), `TryPopFront`/`TryPopBack`, `TryPeekFront`/`TryPeekBack` | Both ends of the buffer, unbounded or bounded: the configurations of §20 that keep every operation, so each is the buffer itself |
-| `DataStructures/Queue/` (`Queue` + `BoundedQueue` + `LinkedQueue`) | `CircularBuffer<T, …>` (composed), or a singly linked store (`LinkedQueue`) | `Enqueue` (`TryEnqueue` when bounded), `TryDequeue`, `TryPeek`/`TryPeekRear` | FIFO is the buffer restricted to one end each — the same "sequence + constraint" relationship Stack has with `DynamicArray`, just against the wraparound Representation. `LinkedQueue` is the relation's second witness |
-| `DataStructures/HashMap/` (`HashMap` + `HashMapEntry` + `HashMapStorage`) | bucket array + separate-chaining entries array with a free list | `Set`/`TryGetValue`/`TryRemove`/`HasKey` | The associative primitive from §2 in code: no Topology witness, because "at most one value per key" is what a map *is*, not a variable choice the way min-vs-max-heap is |
-| `DataStructures/Set/` | `HashMap<T,bool>` (composed) | `TryAdd`/`Has`/`TryRemove` | Backed by `HashMap` the way `java.util.HashSet` is backed by `HashMap<E,Object>` — membership is "is this key present," so the value is an unused placeholder |
+| `DataStructures/Sequences/Arrays/` | itself (a manually-doubled `T[]`, held by `DynamicArrayStorage`, §14.3) | `Add`/`Insert`/`RemoveAt`/`Get`/`Set`, each with a `Try` form | No Topology axis at all — the only invariant is "how it's stored," which §5 step 2 classifies as Representation, not Topology |
+| `DataStructures/Sequences/Arrays/` | `IIndexedBuffer<Element>` — the neutral indexed-buffer vocabulary `DynamicArrayStorage` and `HeapArray` both meet: read or replace at a validated index, append, remove the last, with no bounds checking (the architecture review of 2026-12-04, its storage discussion); public, with `GrowableIndexedBuffer` and the caller-provided, non-growing `FixedIndexedBuffer` as struct witnesses a structure takes as a type argument |
+| `DataStructures/Sequences/Deques/Stacks/` | `DynamicArray<T>` (composed, not duplicated), or a singly linked store (`LinkedStack`) | `Push`/`TryPop`/`TryPeek` | A stack is a sequence plus a LIFO *access constraint* — an Operations-level restriction over an existing Representation, not a new physical layout. `LinkedStack` is the capability's second witness, proving the relation is representation-independent |
+| `DataStructures/Sequences/Circular/` (`CircularBuffer` + capacity witnesses) | a wraparound array (`_head`/`Count` masked by a power-of-two length, §20) | `TryPushFront`/`TryPushBack`, `TryPopFront`/`TryPopBack`, `TryPeekFront`/`TryPeekBack`, `IsFull` | A second, distinct Representation (wraparound, not flat) — earned by needing O(1) at *both* ends, which `DynamicArray`'s flat layout can't give the front. Its capacity is an injected invariant, unbounded or bounded at k (§20) |
+| `DataStructures/Sequences/Deques/` (`Deque` + `BoundedDeque` meeting `IDeque` and `IBoundedDeque`, and `LinkedDeque`, `IDeque`'s linked witness) | `CircularBuffer<T, …>` (derived, its capacity fixed) | `PushFront`/`PushBack` (`TryPush*` when bounded), `TryPopFront`/`TryPopBack`, `TryPeekFront`/`TryPeekBack` | Both ends of the buffer, unbounded or bounded: the configurations of §20 that keep every operation, so each is the buffer itself |
+| `DataStructures/Sequences/Deques/Queues/` (`Queue` + `BoundedQueue` + `LinkedQueue`) | `CircularBuffer<T, …>` (composed), or a singly linked store (`LinkedQueue`) | `Enqueue` (`TryEnqueue` when bounded), `TryDequeue`, `TryPeek`/`TryPeekRear` | FIFO is the buffer restricted to one end each — the same "sequence + constraint" relationship Stack has with `DynamicArray`, just against the wraparound Representation. `LinkedQueue` is the relation's second witness |
+| `DataStructures/Associative/` (`HashMap` + `HashMapEntry` + `HashMapStorage`) | bucket array + separate-chaining entries array with a free list | `Set`/`TryGetValue`/`TryRemove`/`HasKey` | The associative primitive from §2 in code: no Topology witness, because "at most one value per key" is what a map *is*, not a variable choice the way min-vs-max-heap is |
+| `DataStructures/Associative/` | `HashMap<T,bool>` (composed) | `TryAdd`/`Has`/`TryRemove` | Backed by `HashMap` the way `java.util.HashSet` is backed by `HashMap<E,Object>` — membership is "is this key present," so the value is an unused placeholder |
 
 `Stack`/`Queue` composing `DynamicArray`/`CircularBuffer` rather than each managing their own array
 is the point of this table made concrete: *a stack isn't a unique physical structure — it's a
@@ -346,7 +346,7 @@ algorithm, a new structure, or both, run this in order:
    the *pattern*, not the *type* — a fold's node-list and a heap's backing array are different
    enough shapes that forcing a shared interface between them tends to produce a leaky common
    surface instead of a useful one. Composing another domain's already-public concrete
-   *representation* (as `DynamicArraySequence` does with `DataStructures/DynamicArray`, §9.4) is a
+   *representation* (as `DynamicArraySequence` does with `DataStructures/Sequences/Arrays`, §9.4) is a
    different thing and is fine — what's prohibited is forcing that domain's type to implement
    *your* interface. (§21.9 revises this rule: a contract is shared where the laws are shared.)
 6. **Place the file by axis first, then by the right second-class label for that axis** (§13). On
@@ -440,9 +440,9 @@ There are three kinds of independence here, in decreasing order of how safely th
   not a law, though — a future structure could need a genuinely different optimal algorithm per
   representation (dense vs. sparse matrix multiplication is the classic case elsewhere), so this
   independence is a frequent convenience, not something to assume by default.
-- **Performance independence** — the dangerous one. `DataStructures/Heap`'s `Heap<T,TOrder>`
+- **Performance independence** — the dangerous one. `DataStructures/Graphs/Dags/Trees/Heaps`'s `Heap<T,TOrder>`
   push/pop is O(log n) *only because*
-  [`HeapArray<T>`](DSAExperimentation/DataStructures/Heap/HeapArray.cs)'s `Get`/`Set`/`Swap` are O(1).
+  [`HeapArray<T>`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/HeapArray.cs)'s `Get`/`Set`/`Swap` are O(1).
   A syntactic contract like `Get(index)` says nothing about that cost. Swap `HeapArray<T>`'s backing
   store for something with O(n) indexed access and `Heap`'s complexity claim silently degrades to
   O(n log n) — no compiler error, no test failure, since correctness tests still pass regardless of
@@ -452,8 +452,8 @@ There are three kinds of independence here, in decreasing order of how safely th
 depends on a specific cost from its Representation layer, say so in that type's doc comment. The
 type system can't enforce Big-O, but a written dependency is what stops a well-intentioned
 representation swap from silently regressing performance instead of failing loudly.
-[`Heap.cs`](DSAExperimentation/DataStructures/Heap/Heap.cs) and
-[`HeapArray.cs`](DSAExperimentation/DataStructures/Heap/HeapArray.cs) carry exactly this cross-reference
+[`Heap.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/Heap.cs) and
+[`HeapArray.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/HeapArray.cs) carry exactly this cross-reference
 as the worked example.
 
 The same rule, applied to a family of structures that answer overlapping questions at different
@@ -474,8 +474,8 @@ genuinely open to more than one physical layout.
 
 | File | Axis | Why |
 | --- | --- | --- |
-| [`DataStructures/Sequence/IRandomAccessSequence.cs`](DSAExperimentation/DataStructures/Sequence/IRandomAccessSequence.cs) | Representation | An indexable view over an already-sorted sequence, generic over the element type alone — the search's only physical-layout requirement |
-| [`ArraySequence.cs`](DSAExperimentation/DataStructures/Sequence/ArraySequence.cs), [`DynamicArraySequence.cs`](DSAExperimentation/DataStructures/Sequence/DynamicArraySequence.cs) | Representation | Two witnesses satisfying the O(1)-`Get` obligation above, for two different physical reasons; `OffsetSequence` (a window into an array) and `MatrixSequence` (a row-major matrix read as one run) are two more |
+| [`DataStructures/Sequences/IRandomAccessSequence.cs`](DSAExperimentation/DataStructures/Sequences/IRandomAccessSequence.cs) | Representation | An indexable view over an already-sorted sequence, generic over the element type alone — the search's only physical-layout requirement |
+| [`ArraySequence.cs`](DSAExperimentation/DataStructures/Sequences/ArraySequence.cs), [`DynamicArraySequence.cs`](DSAExperimentation/DataStructures/Sequences/DynamicArraySequence.cs) | Representation | Two witnesses satisfying the O(1)-`Get` obligation above, for two different physical reasons; `OffsetSequence` (a window into an array) and `MatrixSequence` (a row-major matrix read as one run) are two more |
 | [`Algorithms/Searching/BinarySearch.cs`](DSAExperimentation/Algorithms/Searching/BinarySearch.cs) | Operations | `Find`/`LowerBound`/`UpperBound` — the bisection loop; owns no Representation witness |
 
 ### 9.1 Why sortedness is a law, not a Topology witness
@@ -532,7 +532,7 @@ Unlike `HeapArray<T>` (§4 — one implementation, so no interface, per §5's re
 `DynamicArraySequence<T>` — the interface's existence was earned from the start rather than deferred
 the way `IChildren` waited for `SparseArrayChildren` to justify it.
 
-`DynamicArraySequence<T>` composes `DataStructures.DynamicArray.DynamicArray<T>` directly,
+`DynamicArraySequence<T>` composes `DataStructures.Sequences.Arrays.DynamicArray<T>` directly,
 unmodified, and that is a distinct kind of cross-domain reuse. It isn't `ByPriorityOrder`
 implementing `DataStructures.Heap`'s public `IHeapOrder<T>` as a client (§4 — one domain implementing
 another's interface without ever touching its Representation). It isn't `Stack`/`Queue` composing
@@ -580,7 +580,7 @@ precondition law, like sortedness (§9.1). It stays a separate class rather than
 method, and `LowerBound` is not re-expressed through it: for a reference-type element the rule would
 be shared generic code, and every probe would pay the runtime lookup §12.4 measured.
 
-## 10. Worked example: `DataStructures/DisjointSet`
+## 10. Worked example: `DataStructures/Graphs/Dags/Trees/Forests`
 
 `DisjointSet` is the equivalence-class structure, and it shows that a choice which *looks* exactly
 like Heap's Min-vs-Max axis can still fail to earn a Topology witness. Where `Heap` needed a
@@ -590,8 +590,8 @@ two-array forest, and the one axis that looks variable turns out to be a Complex
 
 | File | Axis | Why |
 | --- | --- | --- |
-| [`DataStructures/DisjointSet/DisjointSetForest.cs`](DSAExperimentation/DataStructures/DisjointSet/DisjointSetForest.cs) | Representation | Parallel `parent`/`rank` `int[]` fields, fixed-size at construction — concrete, not an interface, since exactly one physical layout exists (§5 step 3) |
-| [`DataStructures/DisjointSet/DisjointSet.cs`](DSAExperimentation/DataStructures/DisjointSet/DisjointSet.cs) | Operations | `Find`/`Union`/`IsConnected`/`MergeInto` — path compression and union-by-rank, both hardcoded, not swappable |
+| [`DataStructures/Graphs/Dags/Trees/Forests/DisjointSetForest.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/DisjointSetForest.cs) | Representation | Parallel `parent`/`rank` `int[]` fields, fixed-size at construction — concrete, not an interface, since exactly one physical layout exists (§5 step 3) |
+| [`DataStructures/Graphs/Dags/Trees/Forests/DisjointSet.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/DisjointSet.cs) | Operations | `Find`/`Union`/`IsConnected`/`MergeInto` — path compression and union-by-rank, both hardcoded, not swappable |
 
 ### 10.1 Why the linking policy is a Complexity law, not a Topology witness
 
@@ -641,7 +641,7 @@ Every other multi-file container (`Heap<T,TOrder>`, `Stack<T>`, `Deque<T>`,
 type-argument list (`Heap<int, MinHeapOrder<int>>`) is something no namespace can have, so the
 compiler always resolves it as the type. `DisjointSet` is dense-int-indexed by design (§10.4), not
 generic over an element type, so a bare `new DisjointSet(3)` reference from
-`DSAExperimentation.Tests.DataStructures.DisjointSet` has no such disambiguator — namespace-member
+`DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Forests` has no such disambiguator — namespace-member
 lookup finds the test file's own enclosing namespace (a nested member of
 `DSAExperimentation.Tests.DataStructures`) before any `using` directive is ever consulted, and fails
 with "`DisjointSet` is a namespace but is used like a type." A same-named `using` alias doesn't
@@ -660,7 +660,7 @@ same way CLRS's own "disjoint-set forest" is presented. It is not generic over a
 either: ids are plain `int`s in `[0, Count)`, assigned by the caller before any `Find`/`Union`
 call — an unchecked precondition the same shape as `BinarySearch`'s sortedness (§9.1).
 
-A caller whose elements are not dense ints uses `DataStructures/KeyedDisjointSet/KeyedDisjointSet<TKey>`,
+A caller whose elements are not dense ints uses `DataStructures/Graphs/Dags/Trees/Forests/KeyedDisjointSet<TKey>`,
 which *composes* `DisjointSet` with a `HashMap<TKey,int>` id map rather than generalizing the
 forest — composition over redesign, the same relationship `Stack`/`Queue` have with
 `DynamicArray`/`Deque` (§4.1), and the same reason it has a folder of its own beside the type it
@@ -674,8 +674,8 @@ them needs to write it back.
 
 | File | Axis | Why |
 | --- | --- | --- |
-| [`DataStructures/Sequence/IIndexedSequence.cs`](DSAExperimentation/DataStructures/Sequence/IIndexedSequence.cs) | Representation | Indexed get/set view under the sorting domain's name, refining the shared `IMutableRandomAccessSequence<T>` — earns the interface on day one via two witnesses, same §5-step-3 exception `IRandomAccessSequence<T>` used |
-| [`DataStructures/Sequence/ArrayIndexedSequence.cs`](DSAExperimentation/DataStructures/Sequence/ArrayIndexedSequence.cs), [`DynamicArrayIndexedSequence.cs`](DSAExperimentation/DataStructures/Sequence/DynamicArrayIndexedSequence.cs) | Representation | Two witnesses satisfying the doubled O(1) obligation, for the same two physical reasons `ArraySequence`/`DynamicArraySequence` already do |
+| [`DataStructures/Sequences/IIndexedSequence.cs`](DSAExperimentation/DataStructures/Sequences/IIndexedSequence.cs) | Representation | Indexed get/set view under the sorting domain's name, refining the shared `IMutableRandomAccessSequence<T>` — earns the interface on day one via two witnesses, same §5-step-3 exception `IRandomAccessSequence<T>` used |
+| [`DataStructures/Sequences/ArrayIndexedSequence.cs`](DSAExperimentation/DataStructures/Sequences/ArrayIndexedSequence.cs), [`DynamicArrayIndexedSequence.cs`](DSAExperimentation/DataStructures/Sequences/DynamicArrayIndexedSequence.cs) | Representation | Two witnesses satisfying the doubled O(1) obligation, for the same two physical reasons `ArraySequence`/`DynamicArraySequence` already do |
 | [`Algorithms/Sorting/SortBounds.cs`](DSAExperimentation/Algorithms/Sorting/SortBounds.cs) | Operations-internal state | Groups the `[Low, High]` range being sorted — an immutable value bundle, not a mutable shared cursor, and not a Representation of the sequence (§13.6) |
 | [`Algorithms/Sorting/MergeSort.cs`](DSAExperimentation/Algorithms/Sorting/MergeSort.cs) | Operations | `Sort` — top-down recursive split/merge; `SortedCopy` runs it on a copy; owns neither witness |
 
@@ -737,7 +737,7 @@ their elements, and they share one chain in `Domain/Mathematics/Algebra/` — `I
 (+ `Invert`), with `IAbelianGroup` deriving from both (+ the inverse with commutativity) ←
 `IIntegerModule` (+ `Scale`) — with `Addition` at the
 deepest position its arithmetic reaches, plus `Minimum`, `Maximum` and `BitwiseXor`. `DirectProduct` makes one abelian group of two, which is how the range Fenwick tree keeps two values in a node (§13.13). `IRangeUpdateOperation` refines `IMonoid` with a range action, `IRangeAction`, but stays in
-`SegmentTree/`. `PrefixFenwickTree` takes `ICommutativeMonoid`, the weaker contract its
+`Graphs/Dags/Trees/Binary/Segment/`. `PrefixFenwickTree` takes `ICommutativeMonoid`, the weaker contract its
 point-combine/prefix-query pair actually uses, so `Minimum` and `Maximum` back it without an inverse
 (the architecture review of 2026-12-04, its range-query discussion).
 
@@ -772,7 +772,7 @@ One contract per structure would cost what it once did: byte-identical `Addition
 structure, and an adapter re-presenting one contract's `Identity`/`Combine` under another's name so
 two trees could share a build recursion.
 
-**Why this is not §13.6's case.** `Sequence/` also gathers two contracts into one folder and still
+**Why this is not §13.6's case.** `Sequences/` also gathers two contracts into one folder and still
 keeps `IRandomAccessSequence` and `IIndexedSequence` apart, citing §11.1. The difference is what the
 contracts describe. Those two are capability levels of a *Representation*, each owned by the
 algorithm family that consumes it, and the write-capable one carries a law (§11.2's aliasing) the
@@ -919,7 +919,7 @@ comment/generic bound, not a folder, until a second tier actually shows up.
 
 - **`ByPriorityOrder`** implements `Heap`'s `IHeapOrder<T>` (§4) — the same contract
   `MinHeapOrder`/`MaxHeapOrder` implement, classified as Topology. For consistency with its own
-  contract's classification, it lives at `DataStructures/Graph/ShortestPaths/`, not alongside
+  contract's classification, it lives at `DataStructures/Graphs/ShortestPaths/`, not alongside
   `ShortestPath.cs` in `Algorithms/` — even though `ShortestPath.cs` is its only consumer. Locality
   is real but secondary to axis-purity here, since axis-purity is what the layout exists to show.
 - **`IVisitGuard`/`UnguardedVisit`/`SetVisitGuard`** superficially resemble a closed-set
@@ -937,54 +937,55 @@ comment/generic bound, not a folder, until a second tier actually shows up.
 The tables name every folder, and the types a reader comes looking for; a folder's remaining files
 are its own helpers.
 
-**`DataStructures/`** is organized by structure. Every Operations type hardwired to one of these
-Representations (§5 step 7, §13.5) co-locates with it:
+**`DataStructures/`** is organized by abstraction depth (owner ruling 2026-12-05): a folder is a
+contract and a subfolder refines it, so the top level holds the most general foundations -
+sequences, associative containers, graphs - and each level down adds one guarantee (a DAG is a
+graph without cycles, a tree a DAG with unique ancestry, a binary tree a tree of arity two). A
+structure lives under the shape it is defined by: a segment tree is a binary tree of halves, a
+Fenwick tree a forest over array positions, a heap a heap-ordered tree. A question several
+shapes answer - a range query, a priority queue, a substring index - is a capability, filed in
+`Capabilities/` at the top, since no one shape owns it; which structure answers which question is
+also the concept index's (§21.4). Folder names are plural families, so no namespace shares a
+type's name. Every Operations type hardwired to one of these Representations (§5 step 7, §13.5)
+co-locates with it:
 
 | Folder | Holds |
 | --- | --- |
 | (root) | `AlgorithmConstants`, `ArrayGrowth`, `RangeBounds` — constants and checks read by more than one structure, at the lowest tier that reads them (§17.6a) |
-| `AhoCorasick/` | `AhoCorasick`, `AhoCorasickNode`, `AhoCorasickMatch` — witness-less, for §13.8's reasons; reviewed against the substring-index contracts and kept apart from them (§13.12) |
-| `Alphabets/` | `IAlphabet`, `LetterRun`, `LetterTable`, `ILetterSet`, `LetterSet` — an alphabet as an index scheme, each letter in a dense slot, with presets as struct witnesses; its two layouts, a run of character codes and letters spelled out in order; and a named subset of an alphabet's letters as a mask over its slots (§19.6). The presets are Domain's |
-| `Buffers/` | `ContiguousGroupBuffer`, `ContiguousGroupBufferStorage` (§14.1) |
-| `CircularBuffer/` | `CircularBuffer`, `IBufferCapacity`, `UnboundedCapacity`, `BoundedCapacity` — the wraparound structure the queue family configures, with its capacity a witness (§20) |
-| `CursorSequence/` | `CursorSequence` — a sequence edited and read at a cursor between two `DynamicArray`s, the composition `Stack` makes with a cursor in place of LIFO (§4.1). LC 2296's text editor uses it; LC 1472's browser history declined it, measured, because its jumps of k pages cost O(k) transfers here against an index's O(1), which `ArrayCursorSequence` now supplies under the shared `ICursorSequence` capability |
-| `Deque/` | `Deque`, `BoundedDeque` — `CircularBuffer` unbounded and bounded (§20) |
-| `DisjointSet/` | `DisjointSetForest`, `DisjointSet` (§10) |
-| `DoublyLinkedList/` | `DoublyLinkedList`, `DoublyLinkedListNode`, the one linked node with `Previous` added (§13.7, §13.11) |
-| `DynamicArray/` | `DynamicArrayStorage`, `DynamicArray` (§14.3) |
-| `RangeQuery/` | `IRangeQuery` — the range-query family's shared question: a fixed-length sequence's combined value over an inclusive range; `SegmentTree` (both configurations), `FenwickTree` and `RangeFenwickTree` answer it, each keeping its own decomposition and algebra (the architecture review of 2026-12-04, its range-query section) |
-| `SparseTable/` | `SparseTable` — power-of-two blocks answering an inclusive range in O(1) after O(n log n) preparation, for an idempotent monoid: the family's fourth decomposition, query-only (the architecture review of 2026-12-04, its range-query section) |
-| `FenwickTree/` | `FenwickArray`, `FenwickIndex`, `FenwickTree`, `RangeFenwickTree` and `PrefixFenwickTree` — the one Fenwick tree, its range configuration and its prefix-only configuration over a commutative monoid, the tree over the direct product of its group with itself; `FenwickIndex` steps through the two trees the array holds implicitly (§13.13), and every configuration's update and prefix query are `ParentChain` walks up those trees' parent steps in `Graph/Dags/Trees/Arrays/`, with `FenwickCombineAlgebra` and `FenwickPrefixAlgebra` saying what a node does to the walk |
-| `Graph/Adjacency/` | `AdjacencyNode`, `AdjacencyTopology`, `WeightedAdjacencyNode`, `WeightedAdjacencyTopology` — the general-graph sibling of `RootedTreeNode`/`RootedTreeTopology`, graph tier only: an adjacency list promises no acyclicity, so a DAG or tree witness over it is written by the caller who can vouch for one. A LeetCode problem whose node is exactly this shape uses it through a per-file `using` alias that keeps the problem's own name (`using CourseNode = …AdjacencyNode;`), and the file that wires the edges says what an edge means there, since that is the caller's reading of the list, not a property of the node |
-| `Graph/Contracts/Ordering/` | `IChildren`, `IEdges`, `IChildOrder` and their witnesses (§3.1), and `OffsetChildren`, the slice-of-a-flat-table children view the array-and-index witnesses return (§13.7) |
-| `Graph/Contracts/Topologies/` | `IGraphTopology`, `IEdgeTopology`, `EdgeTopologyAsGraphTopology`, the successor contracts `ISuccessors`/`IDagSuccessors`/`ITreeSuccessors` with their static adapters, the vertex universe's `IVertices`/`IDenseVertices`, and the capabilities beside the chain — `IPredecessors` with `ReversedSuccessors`, `IWeightedSuccessors` with its projection and static adapter, and `IChildSlots`/`IMutableChildSlots` with `ChildSlotsChildren`, and the slots-to-tree bridge `SlotTreeSuccessors` with `IChildSlotsSource` (§3.2); `IParentStep`, the reverse question's tree form, a vertex's one parent or none (§13.13); `IBinarySplit`, a full binary tree's two children or none (§13.10) |
-| `Graph/Dags/` | `IDagTopology` (§3.2) |
-| `Graph/Dags/Trees/` | `ITreeTopology`; the binary tree (`BinaryTreeNode`, `BinaryTreeChildren`, `BinaryTreeSlots`, `BinaryTreeSlotsSource`, `BinaryTreeTopology`, `ChildSide`, `BinarySearchTree`, `Treap` (the plain search tree with a random priority per node and the heap order, rotating through the shared primitive), `OrderStatisticTreap` (the treap augmented with subtree sizes, answering selection and rank), `IntervalSearchTree` (closed intervals with a subtree maximum end, answering overlap queries), `LeftLeaningRedBlackTree` (red-black balance in its insert-only left-leaning form), `AvlTree` (the deterministic height-balanced configuration, rebalancing through the same rotations), `BinaryTreeRotations` (the left and right rotations every balancing configuration shares, generic over `IBinaryChildLinks` so a configuration's own node class rotates too), `InOrderTraversal`, `IInOrderHooks`, `FindClosest`); the walk up a parent chain (`ParentChain`, `IChainAlgebra`), over any `IParentStep`, and the cutting fold over a full binary tree (`BinaryCutFold`, `IBinaryCutAlgebra`), over any `IBinarySplit`, both here rather than in `Algorithms/` because the Fenwick and segment trees' operations are those walks and this tier may not read `Algorithms/`; the neutral binary-tree form (`BinaryTreeForm`, validated once at construction, and its dense universe `BinaryTreeFormVertices`), from which phase 3's four derivations are built outside the timed code (§21.2, §21.9); the rooted tree (`RootedTreeNode`, `RootedTreeTopology`, `ParentArrayTree`, `EdgeListTree`, `PreOrderTour`, `PreOrderLowestCommonAncestor`); the quad tree (`QuadTreeNode`, `QuadTreeGrid`). `EdgeListTree` roots LeetCode's undirected edge list with a breadth-first walk, returning the parent array `ParentArrayTree` reads and, for each node, the index of the edge that joins it to its parent - the one thing a parent array cannot recover. `PreOrderTour` lays a `RootedTreeNode` tree out in pre-order, so every subtree is one contiguous range of positions; `PreOrderLowestCommonAncestor` reads ancestors off that layout with one range minimum, O(log n) per query after O(n) preparation. It is hardwired to the tour, so it lives here rather than beside `Algorithms/Ancestry/LowestCommonAncestor`, which is generic over `ITreeTopology` (§13.5) |
-| `Graph/Dags/Trees/Arrays/` | The array-and-index tree witnesses (§13.7, §21.9): a parent array's `ParentArraySuccessors` with its `ParentArrayVertices`, validated at construction; the segment tree's arena, as the split its own folds descend by (`SegmentRangeSplit`, internal, as `SegmentRange` is) and as the indexed view `SegmentTreeSuccessors` with `SegmentTreeVertices`, laid out by the same split; the Fenwick array's two implicit forests, upward as the parent steps `FenwickUpdateTreeParent` and `FenwickQueryTreeParent` that the tree's own walks climb, and downward as `FenwickUpdateTreeSuccessors` and `FenwickQueryTreeSuccessors`, built from those steps, with `FenwickVertices`; and the heap array's `HeapArraySuccessors` with `HeapArrayVertices` (internal, as the storage is). Each carries the storage or layout its indices are identities under and returns `OffsetChildren` over a table built once; `RangeFenwickTree` needs no witness of its own, being `FenwickTree` over a product group |
-| `Graph/Dags/Trees/Tries/` | The one trie (§13.8): `IPrefixMap`, the map's contract, and `IPrefixSet`, the set's, which the trie meets through `PrefixSet`, its view of a map to `bool`; `TrieWalk`, the walk down a key written once for every configuration; the key each configuration injects, `ITrieKey`: `TextKey`, a string's characters, `Int32BitsKey`, an int's 32 bits from the most significant, and `KeyPrefix`, a key's first letters, which a prefix query walks; the node, `ITrieNode`, whose class is the configuration's payload: `TrieNode`, a value and whether a key ends there, `BitTrieNode`, nothing, and `CountedBitTrieNode`, a count of the values whose path passes through it; the map, `Trie<TKey, TLetter, TStore, TValue>`, with the word trie `Trie<TStore, TValue>` as its configuration, and the set `BitTrie`, the trie over an int's bits with its maximum-XOR walk; the maximum-XOR set's contract, `IMaxXorSet`, which `BitTrie` meets through its view `BitTrieSet` and `TwoFieldBitTrie`, the hand-specialized strategy for that layer, meets on its own (§13.9); the counted bit trie `CountedBitTrie`, the trie over an int's bits with a count per node, so values can be removed, and the XOR multiset's contract, `IXorMultiset`, which `CountedBitTrie` meets through its view `CountedBitTrieMultiset` and `PooledCountedBitTrie`, the hand-specialized strategy whose nodes are slots in shared arrays, through `PooledCountedBitTrieMultiset` (§13.9); `IBitTrieNode`, a bit trie's node, whose payload says which children hold a value, `MaxXorWalk`, the maximum-XOR walk both bit tries share, and `ITrieStep`, what a walk does to each node on a key's path; `ITrieEdgeLabels`, how a trie whose edges each carry a run of letters reads the label on an edge, which `TrieWalk`'s edge-label `Find` takes; the suffix tree `SuffixTree`, the one trie with compressed edges over ranges of one text, with its node `SuffixTreeNode` (the edge's range, the suffix ending there and how many suffixes run through it), its labels `SuffixTreeEdges`, and `SortedLeafWalk`, the state of its conversion to a suffix array (§13.8, §13.12); and the child store each configuration injects, `ITrieChildStore`, or `IEnumeratedTrieChildStore` for a store whose children can be enumerated, in the store's own order, with `ISortedTrieChildStore` adding the letters' order for a slot or digit store, which names the letter of each rank. `AlphabetSlots` (with `AlphabetSlotsEnumerator`) keeps a node's children in slots over any `IAlphabet` of up to 64 letters, in letter order, so its trie has a real witness (`TrieTopology`, `TrieChildren`); `HashedChildren` takes any `char` and enumerates in the map's order, so its trie has a witness whose order is the map's; `HashedNodeChildren` is the same store for a node class that is not generic over its store, the suffix tree's, with `SetChildFor` for a build that splits edges. `BinarySlots` keeps a node's two children inline, one per binary digit, 0 before 1, for any node class, so the bit trie has a witness too, `TrieNodeTopology` with `TrieNodeChildren`, the witness for a node class other than `TrieNode` (§13.9); `BinaryTrieSlots` is the same two slots read by position, the read-only view a slots reader takes (§13.9). `ITrieLayout`, `DenseTrieLayout`, `PackedTrieLayout` — where the slot store keeps its children, a type argument each trie names |
-| `LabeledTransitions/` | `ILabeledTransitionLookup` and `ILabeledTransitionStore` — the weakest capabilities a trie, an automaton and a DFA share: from a state, the state a label leads to, or none, and the store's construction half, the target created when the label leads nowhere; `TrieTransitionLookup` reads a trie node's store and the internal `AhoCorasickTransitionLookup` reads the automaton's map, so one walker steps both without naming either node layout (the architecture review of 2026-12-04, its automata discussion) |
-| `Graph/Grids/` | `Grid`, `GridNode`, `GridChildren`, `GridSize`, `GridNeighbors`, `IGridCellFilter`, `GridTopology`, `IGridNodeSource` with `NodePerCell` and `NodePerStep`, the value-vertex witness `GridCell` with `CellChildren`, `GridSuccessors` and `GridVertices`, and the weighted `WeightedGrid*` (§17.6). The steps they walk by, `GridStep` and `GridDirections`, are facts about the square lattice, in `Domain/Mathematics/Lattices`; a `Grid` carries the table its cells are joined by (`Steps`, the orthogonal four unless it is built with others, such as the octilinear eight LC 1091 moves by), and `GridChildren` reads which of them lead somewhere open into a mask once per node, so its `Count` is a population count and `Get` a set bit. `GridSize` is a board's extent and its one bounds rule, the bounded rectangle's (`Domain/Mathematics/Surfaces`); a walk's `IGridNodeSource` says whether a cell's node is the board's one node for it or a new one per step; `GridNeighbors` is a cell's on-board neighbours in a direction table's order, filtered by an `IGridCellFilter`, for a `DepthFirstSearch.Traverse` successor whose "open" is decided by the problem's cells rather than a fixed map like `Grid`'s. `GridCell`, `CellChildren` and `GridSuccessors` are the same board on the instance successor path (§3.2): `GridCell` is a record of its coordinates and so its identity, `GridSuccessors` holds the board the vertex no longer carries, and `CellChildren` reads the same open-step mask, so a walk reaches the same cells in the same order with no node object and no boxing. `GridVertices` is the board's dense universe — its open cells in row-major order, the two rank tables built once and cached on the board — so a whole-board algorithm's visited set is a `bool[]`, each open cell has one index, and a blocked cell is not a vertex |
-| `Graph/Hamming/` | `HammingNode`, `HammingTopology`, `HammingGraph`, `HammingSearch`, `MutationStart`, `MutationTarget` (§17.6); the value representation `HammingValues` with its `HammingVertices` universe, and `HammingValueGraph` with `HammingSuccessors`, whose vertices are the strings themselves and whose edges are the reference graph's own neighbour lists re-keyed by rank; and the generated-mutation `HammingMutationSuccessors<TAlphabet>` beside `HammingSearch` (§3.2); the letters a mutation writes are an `IAlphabet` type argument (§19.6) |
-| `Graph/ShortestPaths/` | `ByPriorityOrder` (§13.2) |
-| `Graph/States/` | `IStateSpace`, `IStateFilter`, `EveryState`, `StateNode`, `StateTopology`, `StateGraph`, and the value-vertex witnesses `StateChildren`, `StateSpaceSuccessors` and `StateSpaceVertices` (§13.7). A state space numbers its states and writes a state's successors into a buffer; `StateGraph` makes the explicit graph of the states a filter keeps, which a breadth-first walk then searches. `StateSpaceSuccessors` writes a state's kept moves into the one buffer the space sizes, dropping every successor the same filter left out, and `StateSpaceVertices` numbers those kept states once as a dense universe, so a walk over the two keeps no node per state, no per-state successor list and no built graph, and its visited set is a `bool[]` keyed by a state's rank. The spaces are Domain models' to state: a combination lock's turns (`LockTurns`), a sliding puzzle's slides (`PuzzleSlides`) |
-| `HashMap/` | `HashMapStorage`, `HashMapEntry`, `HashMap` (§14.2) |
-| `Heap/` | `IHeapOrder`, `MinHeapOrder`, `MaxHeapOrder`, `HeapArrayIndex`, `HeapArray`, `Heap` (§4); the heap array's complete tree is a witness in `Graph/Dags/Trees/Arrays/` |
-| `IntervalSet/` | `IntervalSet` — the one sanctioned upward reference, to `Algorithms/Searching` (§17.6a) |
-| `KeyedDisjointSet/` | `KeyedDisjointSet` — composes `DisjointSet` and `HashMap` (§10.4) |
-| `LinkedList/` | `LinkedNode` — the one linked node: a value and the forward link every list has, from which the singly, doubly and random-pointer nodes derive; `CycleDetection`, Floyd's walk over the forward link alone (§13.11); `LinkedSuccessors`, the forward path as a tree-tier successor topology, so graph, DAG and tree engines walk any linked configuration, and `DoublyLinkedPredecessors`, the doubly linked list's reverse path as its own tree-tier view, and `RandomPointerSuccessors`, the random-pointer list's path plus reference edges at the graph tier (§13.11) |
-| `MonotonicDeque/` | `IWindowOrder`, `MaxWindowOrder`, `MinWindowOrder`, `MonotonicDeque` — composes the unbounded `CircularBuffer` (§19.1, §20); `MinMaxWindow` — one `MonotonicDeque` per order (§19.1) |
-| `ParetoFrontier/` | `IParetoOrder`, `ParetoFrontier` — the candidate-dominance family's partial-order member: the set of candidates no other dominates, with the order as a static witness; equality refuses a candidate, removal does not resurrect, and transitivity is the caller's law (the architecture review of 2026-12-04, its candidate dominance) |
-
-| `PrefixSums/` | `PrefixSums`, `MatrixPrefixSums` — consume `Domain/Mathematics/Algebra`'s `IAbelianGroup` (§19.2); `PrefixSums` answers `IRangeQuery` as the family's prefix-interval decomposition |
-| `Queue/` | `Queue`, `BoundedQueue` — `CircularBuffer` unbounded and bounded, restricted to FIFO's ends (§20) |
-| `RollingHash/` | `RollingHash`, `RollingHashLane`, `RollingHashValue` |
-| `SegmentTree/` | `SegmentTree` and its array, build, index and range helpers; the one tree in two configurations (§13.10): `SegmentTree<Element, TUpdate, TOperation, TAction>`, abstract, and the two that derive from it, `SegmentTree<Element, TOperation>` with the trivial action (`NoAction`, whose update type `NoUpdate` has one value) and `SegmentTree<Element, TUpdate, TOperation>` with `TOperation`'s own; the action contract `IRangeAction`, and `IRangeUpdateOperation`, a monoid and its action in one witness, with `RangeAddSumOperation` and `RangeAssignMaxOperation` (§11.4); its build, point update, query and range update are `BinaryCutFold` algebras over its arena's split (`SegmentRangeSplit` in `Graph/Dags/Trees/Arrays/`, beside the indexed witness) |
-| `Sequence/` | `IRandomAccessSequence`, `ArraySequence`, `DynamicArraySequence`, `OffsetSequence`, `MatrixSequence`, `IIndexedSequence`, `ArrayIndexedSequence`, `DynamicArrayIndexedSequence` (§9, §11, §13.6) |
-| `Set/` | `Set` — composes `HashMap<T,bool>` (§4.1) |
-| `SinglyLinkedList/` | `SinglyLinkedListNode`, `RandomLinkedListNode`, the one linked node with `Random` added (§13.7, §13.11) |
-| `Stack/` | `Stack` — composes `DynamicArray` (§4.1) |
-| `SubstringIndex/` | `ISubstringIndex`, `ICountingSubstringIndex`, `ILocatingSubstringIndex`, `ILongestRepeatIndex`, `SubstringOccurrence` — the substring-index contracts, split by capability (§13.12) |
-| `SuffixArray/`, `SuffixAutomaton/` | `SuffixArray`, `SuffixArrayIndex` (the array kept with its text, for pattern queries), `LongestCommonPrefixQueries` (a range minimum beside the array); `SuffixAutomaton`, `SuffixAutomatonState`; each implements the substring-index contracts it answers well, as does the suffix tree, which lives in `Graph/Dags/Trees/Tries/` as the one trie with compressed edges (§13.8), and whose `ToSuffixArray` and constructor convert between tree and array (§13.12) |
+| `Associative/` | `HashMapStorage`, `HashMapEntry`, `HashMap` (§14.2); `IParetoOrder`, `ParetoFrontier` — the candidate-dominance family's partial-order member: the set of candidates no other dominates, with the order as a static witness; equality refuses a candidate, removal does not resurrect, and transitivity is the caller's law (the architecture review of 2026-12-04, its candidate dominance); `Set` — composes `HashMap<T,bool>` (§4.1) |
+| `Associative/Alphabets/` | `IAlphabet`, `LetterRun`, `LetterTable`, `ILetterSet`, `LetterSet` — an alphabet as an index scheme, each letter in a dense slot, with presets as struct witnesses; its two layouts, a run of character codes and letters spelled out in order; and a named subset of an alphabet's letters as a mask over its slots (§19.6). The presets are Domain's |
+| `Associative/Intervals/` | `IntervalSet` — the one sanctioned upward reference, to `Algorithms/Searching` (§17.6a) |
+| `Capabilities/PriorityQueues/` | `IPriorityQueue`, the priority-queue question every heap answers, with its orders `IHeapOrder`, `MinHeapOrder`, `MaxHeapOrder`; `BucketQueue` with `IBucketKey` and `IdentityBucketKey`, the queue over bounded integer priorities, which is not a heap |
+| `Capabilities/RangeQueries/` | `IRangeQuery` — the range-query family's shared question: a fixed-length sequence's combined value over an inclusive range; `SegmentTree` (both configurations), `FenwickTree` and `RangeFenwickTree` answer it, each keeping its own decomposition and algebra (the architecture review of 2026-12-04, its range-query section) |
+| `Capabilities/SubstringIndexes/` | `ISubstringIndex`, `ICountingSubstringIndex`, `ILocatingSubstringIndex`, `ILongestRepeatIndex`, `SubstringOccurrence` — the substring-index contracts, split by capability (§13.12) |
+| `Graphs/Adjacency/` | `AdjacencyNode`, `AdjacencyTopology`, `WeightedAdjacencyNode`, `WeightedAdjacencyTopology` — the general-graph sibling of `RootedTreeNode`/`RootedTreeTopology`, graph tier only: an adjacency list promises no acyclicity, so a DAG or tree witness over it is written by the caller who can vouch for one. A LeetCode problem whose node is exactly this shape uses it through a per-file `using` alias that keeps the problem's own name (`using CourseNode = …AdjacencyNode;`), and the file that wires the edges says what an edge means there, since that is the caller's reading of the list, not a property of the node |
+| `Graphs/Automata/` | `SuffixAutomaton`, `SuffixAutomatonState`; each suffix structure implements the substring-index contracts it answers well (`Capabilities/SubstringIndexes/`), as does the suffix tree, the one trie with compressed edges (`Graphs/Dags/Trees/Tries/`); `AhoCorasick`, `AhoCorasickNode`, `AhoCorasickMatch` — witness-less, for §13.8's reasons; reviewed against the substring-index contracts and kept apart from them (§13.12); `ILabeledTransitionLookup` and `ILabeledTransitionStore` — the weakest capabilities a trie, an automaton and a DFA share: from a state, the state a label leads to, or none, and the store's construction half, the target created when the label leads nowhere; `TrieTransitionLookup` reads a trie node's store and the internal `AhoCorasickTransitionLookup` reads the automaton's map, so one walker steps both without naming either node layout (the architecture review of 2026-12-04, its automata discussion) |
+| `Graphs/Contracts/Ordering/` | `IChildren`, `IEdges`, `IChildOrder` and their witnesses (§3.1), and `OffsetChildren`, the slice-of-a-flat-table children view the array-and-index witnesses return (§13.7) |
+| `Graphs/Contracts/Topologies/` | `IGraphTopology`, `IEdgeTopology`, `EdgeTopologyAsGraphTopology`, the successor contracts `ISuccessors`/`IDagSuccessors`/`ITreeSuccessors` with their static adapters, the vertex universe's `IVertices`/`IDenseVertices`, and the capabilities beside the chain — `IPredecessors` with `ReversedSuccessors`, `IWeightedSuccessors` with its projection and static adapter, and `IChildSlots`/`IMutableChildSlots` with `ChildSlotsChildren`, and the slots-to-tree bridge `SlotTreeSuccessors` with `IChildSlotsSource` (§3.2); `IParentStep`, the reverse question's tree form, a vertex's one parent or none (§13.13); `IBinarySplit`, a full binary tree's two children or none (§13.10) |
+| `Graphs/Dags/` | `IDagTopology` (§3.2) |
+| `Graphs/Dags/Trees/` | `ITreeTopology`; the walk up a parent chain (`ParentChain`, `IChainAlgebra`) over any `IParentStep`, here rather than in `Algorithms/` because the Fenwick tree's operations are that walk and this tier may not read `Algorithms/`; the rooted tree (`RootedTreeNode`, `RootedTreeTopology`, `ParentArrayTree`, `EdgeListTree`, `PreOrderTour`, `PreOrderLowestCommonAncestor`) and a parent array's witnesses `ParentArraySuccessors` and `ParentArrayVertices`, validated at construction. `EdgeListTree` roots LeetCode's undirected edge list with a breadth-first walk, returning the parent array `ParentArrayTree` reads and, for each node, the index of the edge that joins it to its parent - the one thing a parent array cannot recover. `PreOrderTour` lays a `RootedTreeNode` tree out in pre-order, so every subtree is one contiguous range of positions; `PreOrderLowestCommonAncestor` reads ancestors off that layout with one range minimum, O(log n) per query after O(n) preparation. It is hardwired to the tour, so it lives here rather than beside `Algorithms/Ancestry/LowestCommonAncestor`, which is generic over `ITreeTopology` (§13.5) |
+| `Graphs/Dags/Trees/Binary/` | The binary tree: `BinaryTreeNode`, `BinaryTreeChildren`, `BinaryTreeSlots`, `BinaryTreeSlotsSource`, `BinaryTreeTopology`, `ChildSide`, `IBinaryChildLinks`, `InOrderTraversal`, `IInOrderHooks`; the neutral binary-tree form (`BinaryTreeForm`, validated once at construction, and its dense universe `BinaryTreeFormVertices`), from which phase 3's four derivations are built outside the timed code (§21.2, §21.9); and the cutting fold over a full binary tree (`BinaryCutFold`, `IBinaryCutAlgebra`), over any `IBinarySplit`, which the segment tree's operations are |
+| `Graphs/Dags/Trees/Binary/Search/` | The binary search trees: `BinarySearchTree`, `Treap` (the plain search tree with a random priority per node and the heap order, rotating through the shared primitive), `OrderStatisticTreap` (the treap augmented with subtree sizes, answering selection and rank), `IntervalSearchTree` (closed intervals with a subtree maximum end, answering overlap queries), `LeftLeaningRedBlackTree` (red-black balance in its insert-only left-leaning form), `AvlTree` (the deterministic height-balanced configuration, rebalancing through the same rotations), `BinaryTreeRotations` (the left and right rotations every balancing configuration shares, generic over `IBinaryChildLinks` so a configuration's own node class rotates too), `FindClosest` |
+| `Graphs/Dags/Trees/Binary/Segment/` | `SegmentTree` and its array, build, index and range helpers; the one tree in two configurations (§13.10): `SegmentTree<Element, TUpdate, TOperation, TAction>`, abstract, and the two that derive from it, `SegmentTree<Element, TOperation>` with the trivial action (`NoAction`, whose update type `NoUpdate` has one value) and `SegmentTree<Element, TUpdate, TOperation>` with `TOperation`'s own; the action contract `IRangeAction`, and `IRangeUpdateOperation`, a monoid and its action in one witness, with `RangeAddSumOperation` and `RangeAssignMaxOperation` (§11.4); its build, point update, query and range update are `BinaryCutFold` algebras over its arena's split, `SegmentRangeSplit` (internal, as `SegmentRange` is), and the indexed view `SegmentTreeSuccessors` with `SegmentTreeVertices` is laid out by the same split |
+| `Graphs/Dags/Trees/Forests/` | Many-rooted trees defined by a parent step. `FenwickArray`, `FenwickIndex`, `FenwickTree`, `RangeFenwickTree` and `PrefixFenwickTree` — the one Fenwick tree, its range configuration and its prefix-only configuration over a commutative monoid, the tree over the direct product of its group with itself; `FenwickIndex` steps through the two trees the array holds implicitly (§13.13), and every configuration's update and prefix query are `ParentChain` walks up those trees' parent steps beside them, with `FenwickCombineAlgebra` and `FenwickPrefixAlgebra` saying what a node does to the walk; the Fenwick witnesses: the parent steps `FenwickUpdateTreeParent` and `FenwickQueryTreeParent` that the tree's own walks climb, the successor views `FenwickUpdateTreeSuccessors` and `FenwickQueryTreeSuccessors` built from them, and `FenwickVertices`; `RangeFenwickTree` needs no witness of its own, being `FenwickTree` over a product group; `DisjointSetForest`, `DisjointSet` (§10); `KeyedDisjointSet` — composes `DisjointSet` and `HashMap` (§10.4) |
+| `Graphs/Dags/Trees/Heaps/` | The heap-ordered trees: `HeapArrayIndex`, `HeapArray`, `Heap` (§4), `DaryHeap`, `IndexedHeap`, `PairingHeap`, `LeftistHeap`, `SkewHeap`, `ICompleteTreeIndex` with `BinaryHeapIndex` and `DaryHeapIndex`; the heap array's complete tree as `HeapArraySuccessors`, `HeapArraySlots` and `HeapArrayVertices` (internal, as the storage is) |
+| `Graphs/Dags/Trees/Quad/` | The quad tree: `QuadTreeNode`, `QuadTreeGrid` |
+| `Graphs/Dags/Trees/Tries/` | The one trie (§13.8): `IPrefixMap`, the map's contract, and `IPrefixSet`, the set's, which the trie meets through `PrefixSet`, its view of a map to `bool`; `TrieWalk`, the walk down a key written once for every configuration; the key each configuration injects, `ITrieKey`: `TextKey`, a string's characters, `Int32BitsKey`, an int's 32 bits from the most significant, and `KeyPrefix`, a key's first letters, which a prefix query walks; the node, `ITrieNode`, whose class is the configuration's payload: `TrieNode`, a value and whether a key ends there, `BitTrieNode`, nothing, and `CountedBitTrieNode`, a count of the values whose path passes through it; the map, `Trie<TKey, TLetter, TStore, TValue>`, with the word trie `Trie<TStore, TValue>` as its configuration, and the set `BitTrie`, the trie over an int's bits with its maximum-XOR walk; the maximum-XOR set's contract, `IMaxXorSet`, which `BitTrie` meets through its view `BitTrieSet` and `TwoFieldBitTrie`, the hand-specialized strategy for that layer, meets on its own (§13.9); the counted bit trie `CountedBitTrie`, the trie over an int's bits with a count per node, so values can be removed, and the XOR multiset's contract, `IXorMultiset`, which `CountedBitTrie` meets through its view `CountedBitTrieMultiset` and `PooledCountedBitTrie`, the hand-specialized strategy whose nodes are slots in shared arrays, through `PooledCountedBitTrieMultiset` (§13.9); `IBitTrieNode`, a bit trie's node, whose payload says which children hold a value, `MaxXorWalk`, the maximum-XOR walk both bit tries share, and `ITrieStep`, what a walk does to each node on a key's path; `ITrieEdgeLabels`, how a trie whose edges each carry a run of letters reads the label on an edge, which `TrieWalk`'s edge-label `Find` takes; the suffix tree `SuffixTree`, the one trie with compressed edges over ranges of one text, with its node `SuffixTreeNode` (the edge's range, the suffix ending there and how many suffixes run through it), its labels `SuffixTreeEdges`, and `SortedLeafWalk`, the state of its conversion to a suffix array (§13.8, §13.12); and the child store each configuration injects, `ITrieChildStore`, or `IEnumeratedTrieChildStore` for a store whose children can be enumerated, in the store's own order, with `ISortedTrieChildStore` adding the letters' order for a slot or digit store, which names the letter of each rank. `AlphabetSlots` (with `AlphabetSlotsEnumerator`) keeps a node's children in slots over any `IAlphabet` of up to 64 letters, in letter order, so its trie has a real witness (`TrieTopology`, `TrieChildren`); `HashedChildren` takes any `char` and enumerates in the map's order, so its trie has a witness whose order is the map's; `HashedNodeChildren` is the same store for a node class that is not generic over its store, the suffix tree's, with `SetChildFor` for a build that splits edges. `BinarySlots` keeps a node's two children inline, one per binary digit, 0 before 1, for any node class, so the bit trie has a witness too, `TrieNodeTopology` with `TrieNodeChildren`, the witness for a node class other than `TrieNode` (§13.9); `BinaryTrieSlots` is the same two slots read by position, the read-only view a slots reader takes (§13.9). `ITrieLayout`, `DenseTrieLayout`, `PackedTrieLayout` — where the slot store keeps its children, a type argument each trie names |
+| `Graphs/Grids/` | `Grid`, `GridNode`, `GridChildren`, `GridSize`, `GridNeighbors`, `IGridCellFilter`, `GridTopology`, `IGridNodeSource` with `NodePerCell` and `NodePerStep`, the value-vertex witness `GridCell` with `CellChildren`, `GridSuccessors` and `GridVertices`, and the weighted `WeightedGrid*` (§17.6). The steps they walk by, `GridStep` and `GridDirections`, are facts about the square lattice, in `Domain/Mathematics/Lattices`; a `Grid` carries the table its cells are joined by (`Steps`, the orthogonal four unless it is built with others, such as the octilinear eight LC 1091 moves by), and `GridChildren` reads which of them lead somewhere open into a mask once per node, so its `Count` is a population count and `Get` a set bit. `GridSize` is a board's extent and its one bounds rule, the bounded rectangle's (`Domain/Mathematics/Surfaces`); a walk's `IGridNodeSource` says whether a cell's node is the board's one node for it or a new one per step; `GridNeighbors` is a cell's on-board neighbours in a direction table's order, filtered by an `IGridCellFilter`, for a `DepthFirstSearch.Traverse` successor whose "open" is decided by the problem's cells rather than a fixed map like `Grid`'s. `GridCell`, `CellChildren` and `GridSuccessors` are the same board on the instance successor path (§3.2): `GridCell` is a record of its coordinates and so its identity, `GridSuccessors` holds the board the vertex no longer carries, and `CellChildren` reads the same open-step mask, so a walk reaches the same cells in the same order with no node object and no boxing. `GridVertices` is the board's dense universe — its open cells in row-major order, the two rank tables built once and cached on the board — so a whole-board algorithm's visited set is a `bool[]`, each open cell has one index, and a blocked cell is not a vertex |
+| `Graphs/Hamming/` | `HammingNode`, `HammingTopology`, `HammingGraph`, `HammingSearch`, `MutationStart`, `MutationTarget` (§17.6); the value representation `HammingValues` with its `HammingVertices` universe, and `HammingValueGraph` with `HammingSuccessors`, whose vertices are the strings themselves and whose edges are the reference graph's own neighbour lists re-keyed by rank; and the generated-mutation `HammingMutationSuccessors<TAlphabet>` beside `HammingSearch` (§3.2); the letters a mutation writes are an `IAlphabet` type argument (§19.6) |
+| `Graphs/ShortestPaths/` | `ByPriorityOrder` (§13.2) |
+| `Graphs/States/` | `IStateSpace`, `IStateFilter`, `EveryState`, `StateNode`, `StateTopology`, `StateGraph`, and the value-vertex witnesses `StateChildren`, `StateSpaceSuccessors` and `StateSpaceVertices` (§13.7). A state space numbers its states and writes a state's successors into a buffer; `StateGraph` makes the explicit graph of the states a filter keeps, which a breadth-first walk then searches. `StateSpaceSuccessors` writes a state's kept moves into the one buffer the space sizes, dropping every successor the same filter left out, and `StateSpaceVertices` numbers those kept states once as a dense universe, so a walk over the two keeps no node per state, no per-state successor list and no built graph, and its visited set is a `bool[]` keyed by a state's rank. The spaces are Domain models' to state: a combination lock's turns (`LockTurns`), a sliding puzzle's slides (`PuzzleSlides`) |
+| `Sequences/` | `IRandomAccessSequence`, `ArraySequence`, `DynamicArraySequence`, `OffsetSequence`, `MatrixSequence`, `IIndexedSequence`, `ArrayIndexedSequence`, `DynamicArrayIndexedSequence` (§9, §11, §13.6) |
+| `Sequences/Aggregates/` | `SparseTable` — power-of-two blocks answering an inclusive range in O(1) after O(n log n) preparation, for an idempotent monoid: the family's fourth decomposition, query-only (the architecture review of 2026-12-04, its range-query section); `PrefixSums`, `MatrixPrefixSums` — consume `Domain/Mathematics/Algebra`'s `IAbelianGroup` (§19.2); `PrefixSums` answers `IRangeQuery` as the family's prefix-interval decomposition |
+| `Sequences/Arrays/` | `ContiguousGroupBuffer`, `ContiguousGroupBufferStorage` (§14.1); `DynamicArrayStorage`, `DynamicArray` (§14.3) |
+| `Sequences/Circular/` | `CircularBuffer`, `IBufferCapacity`, `UnboundedCapacity`, `BoundedCapacity` — the wraparound structure the queue family configures, with its capacity a witness (§20) |
+| `Sequences/Cursors/` | `CursorSequence` — a sequence edited and read at a cursor between two `DynamicArray`s, the composition `Stack` makes with a cursor in place of LIFO (§4.1). LC 2296's text editor uses it; LC 1472's browser history declined it, measured, because its jumps of k pages cost O(k) transfers here against an index's O(1), which `ArrayCursorSequence` now supplies under the shared `ICursorSequence` capability |
+| `Sequences/Deques/` | `Deque`, `BoundedDeque` — `CircularBuffer` unbounded and bounded (§20) |
+| `Sequences/Deques/Monotonic/` | `IWindowOrder`, `MaxWindowOrder`, `MinWindowOrder`, `MonotonicDeque` — composes the unbounded `CircularBuffer` (§19.1, §20); `MinMaxWindow` — one `MonotonicDeque` per order (§19.1) |
+| `Sequences/Deques/Queues/` | `Queue`, `BoundedQueue` — `CircularBuffer` unbounded and bounded, restricted to FIFO's ends (§20) |
+| `Sequences/Deques/Stacks/` | `Stack` — composes `DynamicArray` (§4.1) |
+| `Sequences/Linked/` | `DoublyLinkedList`, `DoublyLinkedListNode`, the one linked node with `Previous` added (§13.7, §13.11); `LinkedNode` — the one linked node: a value and the forward link every list has, from which the singly, doubly and random-pointer nodes derive; `CycleDetection`, Floyd's walk over the forward link alone (§13.11); `LinkedSuccessors`, the forward path as a tree-tier successor topology, so graph, DAG and tree engines walk any linked configuration, and `DoublyLinkedPredecessors`, the doubly linked list's reverse path as its own tree-tier view, and `RandomPointerSuccessors`, the random-pointer list's path plus reference edges at the graph tier (§13.11); `SinglyLinkedListNode`, `RandomLinkedListNode`, the one linked node with `Random` added (§13.7, §13.11) |
+| `Sequences/Text/` | `SuffixArray`, `SuffixArrayIndex` (the array kept with its text, for pattern queries), `LongestCommonPrefixQueries` (a range minimum beside the array); `RollingHash`, `RollingHashLane`, `RollingHashValue` |
 
 **`Algorithms/`** is organized by utility, and holds the Operations not hardwired to one of this
 repo's Representations (§13.5). `Searching` and `Sorting` have no topology axis (§4.1/§10.2) but
@@ -1016,7 +1017,7 @@ specifically:
 | `Selection/` | `HeapSelection` | flat — top-k selection over any `IPriorityQueue`: the queue holds the best k with the worst on top, O(n log k); its queue-free overload runs a `DaryHeap` over a `FixedIndexedBuffer` of exactly k slots, and a caller may pass one heap over one array to select repeatedly without allocating |
 | `SlidingWindow/` | `SlidingWindowSteps`, `SlidingWindowResult`, `SlidingWindowSearch` | flat — generic over a sequence's item and a caller's mutable window state, no topology axis; the boundary-maintenance family's window sweeps, each removing a left edge only when the condition forces it, with the monotonicity law each one needs stated and unchecked (the architecture review of 2026-12-04, its boundary maintenance table) |
 | `ShortestPaths/` | `BidirectionalDistance` (point-to-point unweighted distance by searches from both ends over `ISuccessors` and `IPredecessors`, expanding the smaller frontier a level at a time), `IPathHeuristic`, `ZeroHeuristic`, `ManhattanHeuristic`, `ChebyshevHeuristic`, `ShortestPath`, `BellmanFord`, `AllPairsShortestPaths`, `DenseDistanceMatrix` (general edge-weighted tier, §16; `ShortestPath`, `BellmanFord` and `AllPairsShortestPaths` each carry universe and weighted-successor instance overloads beside the static ones, which delegate through `StaticWeightedSuccessors`) + `BreadthFirstDistances` (unweighted, §19.4) + `Grids/{GridShortestPath,GridEarliestArrival,IArrivalRule,WaitInPlaceArrival,ParityBounceArrival}` (grid tier; `GridEarliestArrival` is the time-dependent search, where a move's cost depends on the second it leaves at and a static-abstract `IArrivalRule` prices it) + `Hamming/{HammingDistances,HammingValueDistances}` (Hamming tier, §17.6; the value form answers the same breadth-first distances through `HammingSuccessors`/`HammingVertices` and the generated mutations, §3.2). The Dijkstra and A* overloads in both shapes - topology and weighted instance, split by shape into `ShortestPath.Dijkstra.cs`, `ShortestPath.Dijkstra.Weighted.cs`, `ShortestPath.AStar.cs` and `ShortestPath.AStar.Weighted.cs` beside the engine in `ShortestPath.cs` - can fill a caller's predecessor map beside the distances, the path the distances only measure, and both searches take a caller-chosen frontier in either shape, so a d-ary heap or any priority-queue witness composes into either search, with either search also taking a frontier and a predecessor map together as one `FrontierAndPredecessors` setting, and `ShortestPath.Path` walking a recorded map back into the path it encodes; structure-specific tiers nested beside the general one (§13.1) |
-| `Sifting/` | `HeapByTopology` | flat — the heap array's sift derived on `Traversal/TopDown`'s walk, sifting up over the parent step `HeapArrayIndex` names and sifting down over `Graph/Dags/Trees/Arrays/`' heap witness; filed here rather than in `DataStructures/Heap/` because it composes an `Algorithms/` engine (§13.5's tier override), beside `Heap`'s hand-written sift (§13.7) |
+| `Sifting/` | `HeapByTopology` | flat — the heap array's sift derived on `Traversal/TopDown`'s walk, sifting up over the parent step `HeapArrayIndex` names and sifting down over `Graphs/Dags/Trees/Heaps/`' heap witness; filed here rather than in `DataStructures/Graphs/Dags/Trees/Heaps/` because it composes an `Algorithms/` engine (§13.5's tier override), beside `Heap`'s hand-written sift (§13.7) |
 | `Sorting/` | `MergeSort`, `SortBounds` | flat — no topology axis at all, generic over `Sequence.IIndexedSequence<T>` instead (§13.6) |
 | `StringMatching/` | `PrefixFunctionSearch`, `ZFunction`, `RollingHashSearch`, `Manacher` | flat — over a `ReadOnlySpan<char>` with an optional `IEqualityComparer<char>`, no topology axis and no Representation of this repo's own |
 | `TopologicalSort/` | `TopologicalSort`, with a vertex-universe overload beside its `IEnumerable` one | flat — only one tier exists (§15) |
@@ -1094,7 +1095,7 @@ utility folder matching the interface they implement, not a shared grab-bag: the
 and `Counting*Hooks` fixtures sit under
 `DSAExperimentation.Tests/Algorithms/Traversal/{BreadthFirst,DepthFirst,TopDown}/Fixtures/` by which
 hook interface each implements. The graph fixtures `TestNode`, `TestTopology`, `TestTrees` and
-`TestGraphs` sit at `DSAExperimentation.Tests/DataStructures/Graph/Fixtures/` (`TestTopology` is
+`TestGraphs` sit at `DSAExperimentation.Tests/DataStructures/Graphs/Fixtures/` (`TestTopology` is
 itself a Topology fixture) and are referenced from `Algorithms/`-side test classes too — harmless for
 test-only code. A test that exercises more than one utility together sits at the root they share
 rather than being forced into one utility's folder: `Tests/Algorithms/ZipTests.cs` (Fold and Reduce
@@ -1135,9 +1136,9 @@ type, with no interface and no second implementation possible — `Heap.cs` only
 `HeapArray`, `Stack.cs` only ever composes `DynamicArray`. They aren't algorithms decoupled from a
 data structure; they *are* the data structure, with the bounds-checking layer split out (§5 step 7).
 
-So they live in `DataStructures/`, beside their Storage (`DataStructures/Heap/Heap.cs` beside
+So they live in `DataStructures/`, beside their Storage (`DataStructures/Graphs/Dags/Trees/Heaps/Heap.cs` beside
 `HeapArray.cs`), or, for a type composing another structure, in a folder named for itself beside the
-type it composes (`DataStructures/Stack/` beside `DynamicArray/`). The same holds for a structure's
+type it composes (`DataStructures/Sequences/Deques/Stacks/` beside `Sequences/Arrays/`). The same holds for a structure's
 own walks: `InOrderTraversal` and `FindClosest` sit beside the binary tree they walk, and
 `HammingSearch` beside the Hamming graph, because each depends on nothing above tier 1.
 
@@ -1154,13 +1155,13 @@ in `DataStructures/` by this section but composes an `Algorithms/` engine moves 
 because tier 1 may not depend on tier 2. `HammingDistances` (§17.6), `CompressedCoordinates`
 (§19.3) and `HeapByTopology` (§13.7) are filed this way.
 
-### 13.6 `DataStructures/` folders are named for identity: `Sequence/`
+### 13.6 `DataStructures/` folders are named for identity: `Sequences/`
 
 A `DataStructures/` folder is named for what its types *are*, not for the algorithm that consumes
 them (§5 step 6). `IRandomAccessSequence` with its witnesses and `IIndexedSequence` with its
 witnesses are both "sequence access contracts," at two different read/write capability levels — not
-"a searching thing" and "a sorting thing" — so both sets co-locate under `DataStructures/Sequence/`,
-the way `MinHeapOrder`/`MaxHeapOrder` sit as sibling witnesses under `Heap/`. They remain two
+"a searching thing" and "a sorting thing" — so both sets co-locate under `DataStructures/Sequences/`,
+the way `MinHeapOrder`/`MaxHeapOrder` sit as sibling witnesses under `Capabilities/PriorityQueues/`. They remain two
 separate, non-reused domains per §5's domain-reuse rule (sorting never reuses searching's contract,
 §11.1), grouped by theme rather than split across two algorithm-named folders.
 
@@ -1170,12 +1171,12 @@ are Operations-internal (their own doc comments say so), the same bucket §12.2 
 `SetVisitGuard` in, and they sit beside their algorithms in `Algorithms/Searching/` and
 `Algorithms/Sorting/`.
 
-### 13.7 What joins `Graph/`, and `ICache`
+### 13.7 What joins `Graphs/`, and `ICache`
 
 A structure that implements one of the graph topology contracts lives in `DataStructures/Graph/`,
 beside the contract it witnesses. `BinaryTreeTopology` implements
 `ITreeTopology<BinaryTreeNode<TValue>,BinaryTreeChildren<TValue>>`, so the binary tree sits at
-`Graph/Dags/Trees/` — the same relationship `Grids/` has with `IGraphTopology`.
+`Graphs/Dags/Trees/` — the same relationship `Grids/` has with `IGraphTopology`.
 
 A tree-*named* structure is not thereby a static tree witness. `SegmentTree` (both configurations,
 §13.10), `FenwickTree`, `RangeFenwickTree`, and `Heap` (§4) are all array + index-arithmetic
@@ -1184,7 +1185,7 @@ cannot carry: how many children a position has depends on the array's length or 
 take `ITreeSuccessors<TVertex, TChildren>` with a successor *value*, though, and §21.9 revises the
 identity test: an index under a topology that carries its storage is a node identity distinct from
 that storage. So each is a tree witness through a struct that holds the storage or the layout its
-indices are identities under, in `Graph/Dags/Trees/Arrays/`:
+indices are identities under, each beside the structure it describes under `Graphs/Dags/Trees/`:
 
 - `SegmentTreeSuccessors` and `SegmentTreeVertices` carry the leaf count and the arena layout the
   split recursion visits, so `TreeFold` over the arena yields every live node's combined value.
@@ -1214,7 +1215,7 @@ same reason: no `IChildren`, no `ITreeTopology`, and their O(1) pointer-splice o
 traversal engines. They are configurations of one linked node, the family's own composition
 (§13.11). Tries are decided case by case (§13.8, §13.9).
 
-A vertex universe joins `Graph/` for the same reason a topology does: it is a fact about the
+A vertex universe joins `Graphs/` for the same reason a topology does: it is a fact about the
 structure, not about one algorithm. `IVertices` names every vertex a topology has, and
 `IDenseVertices` states the stronger bijection between its vertices and its indices. The index is
 the vertex's identity only when the representation that carries the vertex defines it:
@@ -1242,7 +1243,7 @@ drain terminates, while a class vertex keeps reference identity unless it overri
 
 Per-vertex state is a property map, in the Boost Graph Library's sense: `IVertexSet` (membership)
 and `IVertexMap` (a value per vertex, with "never set" distinct from "set to the default") in
-`DataStructures/Graph/Contracts/Properties/` state what an algorithm keeps beside a graph apart from
+`DataStructures/Graphs/Contracts/Properties/` state what an algorithm keeps beside a graph apart from
 how it is stored. `HashVertexSet`/`HashVertexMap` serve any vertex type; `DenseVertexSet`/
 `DenseVertexMap` serve an `IDenseVertices` universe with one array slot per vertex and no hash. Each
 witness is a struct whose storage is behind a reference, so copies threaded through a recursion share
@@ -1547,7 +1548,7 @@ structure stays domain-local, correctly, for a stated reason — not a default.
 §21.9 revises the first test: an index under a topology that carries its storage is a node identity
 distinct from that storage. On that reading the segment tree's arena, the Fenwick array's two
 implicit trees and the heap array pass it, through the struct witnesses in
-`Graph/Dags/Trees/Arrays/` (§13.7); a parent array passes it trivially, its id already its own
+`Graphs/Dags/Trees/` (§13.7); a parent array passes it trivially, its id already its own
 index. Their own recursions stay beside the witnesses, and the heap array's sift is also derived on
 the general walk in `HeapByTopology` (§13.7).
 
@@ -1905,7 +1906,7 @@ links end).
 a pattern costs time in the pattern rather than the text. They answer some of the same questions at
 different costs, and some questions only one of them answers well, so the contract is split by
 capability (§8) and each structure implements exactly what it answers naturally. The contracts sit
-in `DataStructures/SubstringIndex/`:
+in `DataStructures/Capabilities/SubstringIndexes/`:
 
 - `ISubstringIndex`: `HasSubstring`, whether a pattern occurs.
 - `ICountingSubstringIndex : ISubstringIndex`: `CountOccurrences`, how often, without listing where.
@@ -2039,7 +2040,7 @@ and differ in how an update acts. Here the elements differ: the range tree's are
 point tree as a field and exposes only its own operations (§20's rule for an operation a
 configuration lacks). That is one object more than deriving would make, and the point tree pays
 nothing for it: its code is what it was. The `RangeFenwickTree/` folder is gone; the type sits
-beside the tree in `FenwickTree/`.
+beside the tree in `Graphs/Dags/Trees/Forests/`.
 
 **Two implicit trees, now witnesses beside their steps.** A Fenwick array holds two trees over its
 1-based positions. Node i covers the elements (i - (i & -i), i]. An update climbs the update tree,
@@ -2135,8 +2136,8 @@ folder's tests.
 
 | File | Axis | Why |
 | --- | --- | --- |
-| `DataStructures/Buffers/ContiguousGroupBufferStorage.cs` | Representation | the current group and its key; unchecked `HasCurrentKey`/`CurrentKey`/`CurrentGroupCount`/`AppendToCurrentGroup`/`SnapshotCurrentGroup`/`ClearCurrentGroup`/`SetCurrentKey`/`MarkCurrentKeyConsumed`/`ResetAll` |
-| `DataStructures/Buffers/ContiguousGroupBuffer.cs` | Operations | `keyComparer`, `GetCurrentKey`/`ThrowMissingCurrentKey`, composes Storage |
+| `DataStructures/Sequences/Arrays/ContiguousGroupBufferStorage.cs` | Representation | the current group and its key; unchecked `HasCurrentKey`/`CurrentKey`/`CurrentGroupCount`/`AppendToCurrentGroup`/`SnapshotCurrentGroup`/`ClearCurrentGroup`/`SetCurrentKey`/`MarkCurrentKeyConsumed`/`ResetAll` |
+| `DataStructures/Sequences/Arrays/ContiguousGroupBuffer.cs` | Operations | `keyComparer`, `GetCurrentKey`/`ThrowMissingCurrentKey`, composes Storage |
 
 `MarkCurrentKeyConsumed` deliberately clears only `HasCurrentKey`, leaving the stale `CurrentKey`
 value in place (only `Reset` clears both) — `Flush`'s behaviour, which has a test of its own.
@@ -2145,9 +2146,9 @@ value in place (only `Reset` clears both) — `Flush`'s behaviour, which has a t
 
 | File | Axis | Why |
 | --- | --- | --- |
-| `DataStructures/HashMap/HashMapStorage.cs` | Representation | bucket array + separate-chaining entries array + free list; owns `Grow`/`RehashEntryInto`/`CreateEmptyBuckets`/`AllocateEntrySlot` (none touch the comparer) and `Insert(hashCode,key,value)` |
-| `DataStructures/HashMap/HashMapEntry.cs` | Representation | one chained entry, beside Storage |
-| `DataStructures/HashMap/HashMap.cs` | Operations | `_comparer`; `TryUpdateExisting`/`FindEntryIndex`/`TryRemove`'s chain-walk loops, reading each step via raw Storage accessors (`BucketHead`/`Entry`) |
+| `DataStructures/Associative/HashMapStorage.cs` | Representation | bucket array + separate-chaining entries array + free list; owns `Grow`/`RehashEntryInto`/`CreateEmptyBuckets`/`AllocateEntrySlot` (none touch the comparer) and `Insert(hashCode,key,value)` |
+| `DataStructures/Associative/HashMapEntry.cs` | Representation | one chained entry, beside Storage |
+| `DataStructures/Associative/HashMap.cs` | Operations | `_comparer`; `TryUpdateExisting`/`FindEntryIndex`/`TryRemove`'s chain-walk loops, reading each step via raw Storage accessors (`BucketHead`/`Entry`) |
 
 The split point here isn't read/write the way `DynamicArray`'s is (§14.3) — it's "needs the
 comparer" vs. "doesn't." `Storage.Insert` absorbs the whole grow-if-needed → recompute-bucket →
@@ -2175,8 +2176,8 @@ call. A custom comparer is still called through the interface.
 
 | File | Axis | Why |
 | --- | --- | --- |
-| `DataStructures/DynamicArray/DynamicArrayStorage.cs` | Representation | `_items: T[]`; own `Count`; unchecked `Get`/`Set`/`Add`/`InsertAt`/`RemoveAt` (assume the caller already validated the index); private `EnsureCapacity` |
-| `DataStructures/DynamicArray/DynamicArray.cs` | Operations | `IsValidIndex`/`ThrowIndexOutOfRange` and the `IndexOutOfRangeMessage` constant; bounds-checked `Get`/`Set`/`RemoveAt`/`Insert` and their `Try` forms delegate to Storage after validation |
+| `DataStructures/Sequences/Arrays/DynamicArrayStorage.cs` | Representation | `_items: T[]`; own `Count`; unchecked `Get`/`Set`/`Add`/`InsertAt`/`RemoveAt` (assume the caller already validated the index); private `EnsureCapacity` |
+| `DataStructures/Sequences/Arrays/DynamicArray.cs` | Operations | `IsValidIndex`/`ThrowIndexOutOfRange` and the `IndexOutOfRangeMessage` constant; bounds-checked `Get`/`Set`/`RemoveAt`/`Insert` and their `Try` forms delegate to Storage after validation |
 
 The highest fan-out of the three: `Stack`, `Sequence.DynamicArraySequence`, and
 `Sequence.DynamicArrayIndexedSequence` all compose it, and none calls anything beyond
@@ -2230,7 +2231,7 @@ faster sibling for this utility to skip down to, because there's nothing left to
 ### 15.3 When an `Algorithms/` folder and its class share a name
 
 `Algorithms/TopologicalSort/TopologicalSort.cs` names its folder and its class identically — the
-same shape §10.3 documents for `DataStructures/DisjointSet/DisjointSet.cs`, and the same C# wrinkle
+same shape §10.3 documents for `DataStructures/Graphs/Dags/Trees/Forests/DisjointSet.cs`, and the same C# wrinkle
 results: `TopologicalSortTests.cs` at namespace `DSAExperimentation.Tests.Algorithms.TopologicalSort`
 can't reference a bare `TopologicalSort` without it resolving to the enclosing namespace segment
 instead of the type, since namespace-member lookup wins over `using` directives. The fix is §10.3's,
@@ -2619,7 +2620,7 @@ sits beside it; a heuristic implements `IPathHeuristic`, an `Algorithms/` contra
 composes `Algorithms/Reducing`'s engine, so it would invert the tiers. It nests as a
 structure-specific tier under `Algorithms/ShortestPaths/Hamming/`, mirroring
 `Algorithms/ShortestPaths/Grids/GridShortestPath.cs` (§13.1's nesting rule). `HammingSearch` stays in
-`DataStructures/Graph/Hamming/` because it depends on nothing above tier 1 — the same "Operations
+`DataStructures/Graphs/Hamming/` because it depends on nothing above tier 1 — the same "Operations
 rejoins Representation when it is hardwired to one" precedent (§13.5) that keeps
 `InOrderTraversal` and `FindClosest` beside the trees they walk.
 
@@ -4499,8 +4500,8 @@ problems says nothing about what it does with an empty frontier.
 
 ### 18.1 What "direct unit test" means here
 
-- **One test file per source file**, at the mirrored path: `DataStructures/Heap/Heap.cs` is tested
-  by `DSAExperimentation.Tests/DataStructures/Heap/HeapTests.cs`, and a Domain model the same way:
+- **One test file per source file**, at the mirrored path: `DataStructures/Graphs/Dags/Trees/Heaps/Heap.cs` is tested
+  by `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Heaps/HeapTests.cs`, and a Domain model the same way:
   `Domain/Devices/Locks/CombinationLock.cs` by
   `DSAExperimentation.Tests/Domain/Devices/Locks/CombinationLockTests.cs`.
 - **Test method names begin with the member under test**, in this repo's existing
@@ -4638,7 +4639,7 @@ code and reviewed against this document, follow.
 ### 19.1 `MonotonicDeque`: a window order, not a heap order or an element algebra
 
 Fifteen solutions kept a `Deque<int>` of indices, popping from the back every entry the new value
-dominated and from the front every index the window had passed. `DataStructures/MonotonicDeque/`
+dominated and from the front every index the window had passed. `DataStructures/Sequences/Deques/Monotonic/`
 does it once, storing each key beside its position so a key computed on the fly (`dp[i]`, `y - x`)
 needs no array to be read back from. Positions must be pushed in non-decreasing order, a
 precondition law. Like Queue and Stack, it sits in a folder of its own beside the structure it
@@ -4664,7 +4665,7 @@ value, for the reasons §19.8 measured.
 
 ### 19.2 `PrefixSums`: a consumer of the group chain, with a view rather than an interface
 
-`DataStructures/PrefixSums/` is the static sibling of `FenwickTree`: running totals under an
+`DataStructures/Sequences/Aggregates/` is the static sibling of `FenwickTree`: running totals under an
 `IAbelianGroup` (§11.4), answering an inclusive range by one `Invert`. It joins the element-algebra
 chain as a consumer and adds no contract to it. It is a sealed class that *exposes* an
 `ArraySequence` view, `Totals`, for `BinarySearch`, rather than implementing
@@ -4721,7 +4722,7 @@ letter's count. An uppercase twin followed for LC 424 and LC 621, and `LetterNum
 `EnglishVowels` each restated part of the same alphabet. The owner asked for one general alphabet,
 covering both cases and usable for other languages, built by composition (2026-11-02):
 
-- **The contract is tier 1.** `DataStructures/Alphabets/IAlphabet` is an index scheme: `Size`,
+- **The contract is tier 1.** `DataStructures/Associative/Alphabets/IAlphabet` is an index scheme: `Size`,
   `IndexOf`, `TryIndexOf` and `LetterAt`, each static abstract, so code generic over a preset is
   compiled for that alphabet and a slot folds to arithmetic or a table read. It is a shape any
   structure can be generic over, so §17.6's first rule files it in `DataStructures/`. `LetterRun`
@@ -5082,8 +5083,8 @@ of them. The ledger tracks the work as L12 (IMPROVEMENT-WORKLIST.md).
 
 Folders stay organized by family (§13.3). **A concept belongs to the narrowest domain that
 accurately expresses its generality**: the monoid in `Domain/Mathematics/Algebra`, geometric growth
-beside the storage it grows (`DataStructures/Buffers`, `ArrayGrowth`), the heap ordering in `Heap/`,
-segment-tree propagation in `SegmentTree/` until a second family needs it. There is no generic
+beside the storage it grows (`DataStructures/Sequences/Arrays`, `ArrayGrowth`), the heap ordering in `Capabilities/PriorityQueues/`,
+segment-tree propagation in `Graphs/Dags/Trees/Binary/Segment/` until a second family needs it. There is no generic
 `Shared/` folder. Representation, property, capability and strategy are a conceptual classification,
 expressed by contracts, composition and the concept index (§21.4), not by top-level folders:
 scattering a segment tree's aggregation, propagation, decomposition and storage across five folders
@@ -5562,6 +5563,6 @@ history, and each points here.
   Re-deriving their recursions on the general engines becomes an objective (L12's Graphs and Range
   indexes rows). The hand-written recursion stays beside it as a specialization with its own
   record, and the A/B decides nothing about which one exists. P2.6's first pass lands them: the
-  five witnesses sit in `Graph/Dags/Trees/Arrays/` (§13.7), sharing the one `OffsetChildren` view,
+  five witnesses sit beside their structures under `Graphs/Dags/Trees/` (§13.7), sharing the one `OffsetChildren` view,
   and the structures and their recursions are unchanged; P2.6-W2 derived the heap's sift on the
   general walk beside the hand-written one (`HeapByTopology`, §13.7).

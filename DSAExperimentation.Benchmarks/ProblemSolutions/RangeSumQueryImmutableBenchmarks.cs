@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.DataStructures.FenwickTree;
-using DSAExperimentation.DataStructures.PrefixSums;
 using DSAExperimentation.LeetCode.Solutions.RangeSumQueryImmutable;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.DataStructures.Sequences.Aggregates;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

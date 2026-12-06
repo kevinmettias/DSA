@@ -1,4 +1,4 @@
-using NextGreaterStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using NextGreaterStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.NextGreaterElementII;
 

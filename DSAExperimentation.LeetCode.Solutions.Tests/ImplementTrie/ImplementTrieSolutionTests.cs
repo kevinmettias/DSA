@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 using DSAExperimentation.LeetCode.Solutions.ImplementTrie;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.ImplementTrie;
 

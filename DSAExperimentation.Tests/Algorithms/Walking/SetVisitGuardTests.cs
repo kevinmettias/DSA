@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Walking;
-using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
-using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
+using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.Walking;
 

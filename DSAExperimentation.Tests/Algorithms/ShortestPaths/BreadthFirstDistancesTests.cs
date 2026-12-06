@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
-using DSAExperimentation.DataStructures.Graph.Adjacency;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Grids;
+using DSAExperimentation.DataStructures.Graphs.Adjacency;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Grids;
 
 namespace DSAExperimentation.Tests.Algorithms.ShortestPaths;
 

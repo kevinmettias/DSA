@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.RollingHash;
 using DSAExperimentation.LeetCode.Solutions.FindSubstringWithGivenHashValue;
+using DSAExperimentation.DataStructures.Sequences.Text;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.FindSubstringWithGivenHashValue;
 

@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Grids;
 using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Grids;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumNumberOfMovesToKillAllPawns;
 

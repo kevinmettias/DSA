@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Language.English;
 using System.Text;
-using DSAExperimentation.DataStructures.DynamicArray;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTheSequenceOfStringsAppearedOnTheScreen;
 
@@ -13,7 +13,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindTheSequenceOfStringsAppeared
 // Both strategies walk that same append-then-roll sequence one target character
 // at a time; they differ only in what holds the growing on-screen string between
 // key presses - a BCL StringBuilder, or this repo's own DynamicArray<char>, the
-// same growable buffer Stack is built on and DataStructures.Sequence.
+// same growable buffer Stack is built on and DataStructures.Sequences.
 // DynamicArraySequence already reuses unmodified for an unrelated domain.
 [LeetCodeQuestion("find-the-sequence-of-strings-appeared-on-the-screen", LeetCodeAnswerOrder.AsWritten)]
 internal static class FindTheSequenceOfStringsAppearedOnTheScreenSolution

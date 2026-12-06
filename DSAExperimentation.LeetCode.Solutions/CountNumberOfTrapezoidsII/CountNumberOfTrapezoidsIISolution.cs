@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.NumberTheory;
-using DSAExperimentation.DataStructures.HashMap;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountNumberOfTrapezoidsII;
 

@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.DynamicArray;
 using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTriangularSumOfAnArray;
 

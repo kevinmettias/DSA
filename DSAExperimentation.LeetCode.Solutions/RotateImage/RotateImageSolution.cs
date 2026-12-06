@@ -1,4 +1,4 @@
-using StackOfInt = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using StackOfInt = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.RotateImage;
 

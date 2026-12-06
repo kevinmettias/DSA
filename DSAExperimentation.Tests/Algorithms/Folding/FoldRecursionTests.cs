@@ -1,9 +1,9 @@
 using DSAExperimentation.Algorithms.Folding;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.Folding.Fixtures;
-using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
-using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.Folding;
 

@@ -1,5 +1,5 @@
 using System.Globalization;
-using DSAExperimentation.DataStructures.HashMap;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.DesignSQL;
 

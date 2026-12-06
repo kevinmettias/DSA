@@ -1,9 +1,9 @@
-using DSAExperimentation.DataStructures.SinglyLinkedList;
 using DSAExperimentation.LeetCode.Solutions.CopyListWithRandomPointer;
+using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.CopyListWithRandomPointer;
 
-// Harness only. RandomLinkedListNode<TValue> is a DataStructures/SinglyLinkedList
+// Harness only. RandomLinkedListNode<TValue> is a DataStructures/Sequences/Linked
 // representation and CopyListWithRandomPointerSolution.CopyByHashMapMemo is the
 // one strategy this file pins to LeetCode's published examples - each example is
 // (Value, RandomIndex) pairs in list order, RandomIndex null when that node's

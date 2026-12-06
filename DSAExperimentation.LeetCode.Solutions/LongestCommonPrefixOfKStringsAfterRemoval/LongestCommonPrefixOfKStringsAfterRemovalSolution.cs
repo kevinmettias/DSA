@@ -1,27 +1,27 @@
 using DSAExperimentation.Algorithms.Reducing;
 using DSAExperimentation.Domain.Language.English;
-using PrefixNode = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieNode<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using PrefixNode = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNode<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
-using PrefixTrie = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.Trie<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using PrefixTrie = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
-using PrefixTopology = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieTopology<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using PrefixTopology = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieTopology<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
-using PrefixChildren = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieChildren<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using PrefixChildren = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieChildren<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
 

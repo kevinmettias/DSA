@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.NumberTheory;
-using DSAExperimentation.DataStructures.DisjointSet;
-using DSAExperimentation.DataStructures.HashMap;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 
 namespace DSAExperimentation.LeetCode.Solutions.LargestComponentSizeByCommonFactor;
 

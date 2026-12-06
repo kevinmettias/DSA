@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.SegmentTree;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 
 namespace DSAExperimentation.LeetCode.Solutions.PeaksInArrayII;
 
@@ -78,7 +78,7 @@ internal static class PeaksInArrayIISolution
     }
 
     // Composed: a point-update SegmentTree<PeakGapNode, PeakGapMergeOperation>
-    // (DataStructures/SegmentTree) keeps, per range, the leftmost/rightmost
+    // (DataStructures/Graphs/Dags/Trees/Binary/Segment) keeps, per range, the leftmost/rightmost
     // peak in it and the total pair-count of every no-peak gap strictly
     // between consecutive peaks inside it (PeakGapMergeOperation.cs). A
     // type-1 query reads the tree over the query's open interior (l+1, r-1):

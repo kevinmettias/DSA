@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.HashMap;
-using WaitingQueue = DSAExperimentation.DataStructures.Queue.Queue<(string Word, int Index)>;
+using DSAExperimentation.DataStructures.Associative;
+using WaitingQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<(string Word, int Index)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.NumberOfMatchingSubsequences;
 

@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Heap;
 using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 
 namespace DSAExperimentation.Algorithms.Paths;
 

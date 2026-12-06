@@ -1,11 +1,11 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 
 // LC 2642's own directed, non-negative-weight vertex. Edges is mutable because AddEdge is part
 // of LeetCode's own API here - the graph grows between queries, which is exactly why no query
 // result may be cached.
-using ShortestPathCalculatorNode = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<int>;
-using ShortestPathCalculatorTopology = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyTopology<int>;
+using ShortestPathCalculatorNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<int>;
+using ShortestPathCalculatorTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.DesignGraphWithShortestPathCalculator;
 

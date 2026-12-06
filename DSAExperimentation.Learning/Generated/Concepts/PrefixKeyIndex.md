@@ -133,7 +133,7 @@ library adds only the injected store and key types that compile each configurati
 
 ### refines
 
-- Declared: [Suffix text index](SuffixTextIndex.md) refines [Prefix key index](PrefixKeyIndex.md) — DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/SuffixTree.cs
+- Declared: [Suffix text index](SuffixTextIndex.md) refines [Prefix key index](PrefixKeyIndex.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/SuffixTree.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -146,8 +146,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PrefixSet`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/PrefixSet.cs); reached by 3 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.Trie`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/Trie.cs); reached by 24 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PrefixSet`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/PrefixSet.cs); reached by 3 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/Trie.cs); reached by 24 enrolled strategies (derived)
 
 ## Experiments
 

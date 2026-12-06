@@ -1,6 +1,5 @@
 using DSAExperimentation.Algorithms.Folding.Dags.Trees;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 
 namespace DSAExperimentation.LeetCode.Solutions.HouseRobberIII;
 

@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Folding;
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumEdgeTogglesOnATree;
 

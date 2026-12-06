@@ -1,7 +1,7 @@
 using System.Reflection;
 using System.Text.Json.Nodes;
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
-using DSAExperimentation.DataStructures.SinglyLinkedList;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.LeetCode.Harness;
 

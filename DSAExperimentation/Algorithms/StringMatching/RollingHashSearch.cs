@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.RollingHash;
+using DSAExperimentation.DataStructures.Sequences.Text;
 
 namespace DSAExperimentation.Algorithms.StringMatching;
 
-// Rabin-Karp string matching, built on DataStructures.RollingHash.RollingHash
+// Rabin-Karp string matching, built on DataStructures.Sequences.Text.RollingHash
 // rather than a hand-rolled sliding-window rolling hash - a single source of
 // truth for the collision-safety-sensitive modular arithmetic, at the cost of
 // O(text.Length + pattern.Length) prefix-array memory instead of O(1)

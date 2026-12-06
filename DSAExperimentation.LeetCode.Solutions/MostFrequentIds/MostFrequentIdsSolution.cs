@@ -1,5 +1,6 @@
-using DSAExperimentation.DataStructures.HashMap;
-using DSAExperimentation.DataStructures.Heap;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 
 namespace DSAExperimentation.LeetCode.Solutions.MostFrequentIds;
 
@@ -43,7 +44,7 @@ internal static class MostFrequentIdsSolution
 
     // Composed: this repo's own HashMap<int, long> tracks each id's live
     // count, and a Heap<(long Count, int Id), MaxHeapOrder<...>>
-    // (DataStructures/Heap/Heap.cs) is pushed a fresh entry on every step
+    // (DataStructures/Graphs/Dags/Trees/Heaps/Heap.cs) is pushed a fresh entry on every step
     // rather than ever being updated in place. The root is trusted only once
     // its stored count still matches the id's live count in the map; a root
     // left stale by a later update to the same id is popped and discarded

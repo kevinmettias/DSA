@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Folding;
-using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.Folding.Fixtures;
 

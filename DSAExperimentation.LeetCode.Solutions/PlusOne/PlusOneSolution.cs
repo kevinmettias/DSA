@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Numerals;
-using DigitStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using DigitStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.PlusOne;
 

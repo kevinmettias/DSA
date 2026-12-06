@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Graph.Adjacency;
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.LeetCode.Solutions.NetworkDelayTime;
+using DSAExperimentation.DataStructures.Graphs.Adjacency;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

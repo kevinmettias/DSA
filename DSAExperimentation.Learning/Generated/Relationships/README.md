@@ -9,18 +9,18 @@ with no edge is absent.
 ## Refines
 
 - [Answer search over an integer range](../Concepts/AnswerSearch.md) refines [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs`
-- [Binary-tree fold](../Concepts/BinaryTreeFold.md) refines [Tree fold](../Concepts/TreeFold.md) — `DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs`
+- [Binary-tree fold](../Concepts/BinaryTreeFold.md) refines [Tree fold](../Concepts/TreeFold.md) — `DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs`
 - [Connected components](../Concepts/ReachabilityComponents.md) refines [Equivalence partition](../Concepts/PartitionMaintenance.md) — `DSAExperimentation/Algorithms/Connectivity/ConnectedComponents.cs`
-- [DAG fold](../Concepts/DagFold.md) refines [Graph fold](../Concepts/GraphFold.md) — `DSAExperimentation/DataStructures/Graph/Dags/IDagTopology.cs`
+- [DAG fold](../Concepts/DagFold.md) refines [Graph fold](../Concepts/GraphFold.md) — `DSAExperimentation/DataStructures/Graphs/Dags/IDagTopology.cs`
 - [Exact cover search](../Concepts/ExactCoverSearch.md) refines [Backtracking search](../Concepts/BacktrackingSearch.md) — `DSAExperimentation/Algorithms/ExactCover/AlgorithmX.cs`
 - [Impartial game value](../Concepts/ImpartialGameValue.md) refines [Adversarial search](../Concepts/AdversarialSearch.md) — `DSAExperimentation/Algorithms/GameSearch/SpragueGrundy.cs`
 - [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) refines [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Searching/MonotonePredicateSearch.cs`
-- [Prefix difference](../Concepts/PrefixDifference.md) refines [Range aggregation](../Concepts/RangeAggregation.md) — `DSAExperimentation/DataStructures/PrefixSums/PrefixSums.cs`
+- [Prefix difference](../Concepts/PrefixDifference.md) refines [Range aggregation](../Concepts/RangeAggregation.md) — `DSAExperimentation/DataStructures/Sequences/Aggregates/PrefixSums.cs`
 - [Retrograde analysis](../Concepts/RetrogradeAnalysis.md) refines [Adversarial search](../Concepts/AdversarialSearch.md) — `DSAExperimentation/Algorithms/GameSearch/RetrogradeAnalysis.cs`
 - [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) refines [Frontier exploration](../Concepts/FrontierExploration.md) — `DSAExperimentation/Algorithms/ShortestPaths/ShortestPath.cs`
 - [Strongly connected components](../Concepts/MutualReachabilityComponents.md) refines [Equivalence partition](../Concepts/PartitionMaintenance.md) — `DSAExperimentation/Algorithms/Connectivity/StronglyConnectedComponents.cs`
-- [Suffix text index](../Concepts/SuffixTextIndex.md) refines [Prefix key index](../Concepts/PrefixKeyIndex.md) — `DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/SuffixTree.cs`
-- [Tree fold](../Concepts/TreeFold.md) refines [DAG fold](../Concepts/DagFold.md) — `DSAExperimentation/DataStructures/Graph/Dags/Trees/ITreeTopology.cs`
+- [Suffix text index](../Concepts/SuffixTextIndex.md) refines [Prefix key index](../Concepts/PrefixKeyIndex.md) — `DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/SuffixTree.cs`
+- [Tree fold](../Concepts/TreeFold.md) refines [DAG fold](../Concepts/DagFold.md) — `DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeTopology.cs`
 
 ## Composes
 

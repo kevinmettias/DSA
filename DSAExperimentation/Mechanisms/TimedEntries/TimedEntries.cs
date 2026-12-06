@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.HashMap;
 using DSAExperimentation.Mechanisms.DeadlineQueue;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.Mechanisms.TimedEntries;
 

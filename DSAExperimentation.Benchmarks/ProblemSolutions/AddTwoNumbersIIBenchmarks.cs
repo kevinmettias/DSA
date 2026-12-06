@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.SinglyLinkedList;
 using DSAExperimentation.Domain.Mathematics.Numerals;
 using DSAExperimentation.LeetCode.Solutions.AddTwoNumbersII;
+using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

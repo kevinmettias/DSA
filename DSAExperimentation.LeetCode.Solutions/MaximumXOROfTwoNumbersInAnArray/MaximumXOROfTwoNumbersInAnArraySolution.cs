@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumXOROfTwoNumbersInAnArray;
 
@@ -25,7 +25,7 @@ internal static class MaximumXOROfTwoNumbersInAnArraySolution
         return best;
     }
 
-    // This repo's own BitTrie (DataStructures/Graph/Dags/Trees/Tries/BitTrie.cs),
+    // This repo's own BitTrie (DataStructures/Graphs/Dags/Trees/Tries/BitTrie.cs),
     // the one trie over an int's bits: insert every candidate's 32-bit pattern once
     // (O(32) each), then for each value greedily walk toward the OPPOSITE bit at every
     // level to find the best achievable XOR against it in O(32) per query - O(n) total

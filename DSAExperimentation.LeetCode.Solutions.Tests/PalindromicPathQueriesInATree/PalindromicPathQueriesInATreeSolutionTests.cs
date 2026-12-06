@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 using DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.PalindromicPathQueriesInATree;
 

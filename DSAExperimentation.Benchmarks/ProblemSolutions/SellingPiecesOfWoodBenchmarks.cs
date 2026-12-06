@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.HashMap;
 using DSAExperimentation.LeetCode.Solutions.SellingPiecesOfWood;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

@@ -8,7 +8,7 @@ namespace DSAExperimentation.LeetCode.Solutions.LengthOfLongestVShapedDiagonalSe
 // next diagonal direction (in clockwise order: north-east, south-east, south-west,
 // north-west, wrapping) partway through, continuing the same alternation.
 //
-// No repo Topology fits: DataStructures.Graph.Grids.GridTopology only models
+// No repo Topology fits: DataStructures.Graphs.Grids.GridTopology only models
 // orthogonal 4-neighbor adjacency for BFS-shaped search, not a directed diagonal
 // walk with a per-position value obligation and a one-shot turn. Both strategies
 // below are plain array composition over the raw grid instead - matching how

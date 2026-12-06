@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.CircularBuffer;
+using DSAExperimentation.DataStructures.Sequences.Circular;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

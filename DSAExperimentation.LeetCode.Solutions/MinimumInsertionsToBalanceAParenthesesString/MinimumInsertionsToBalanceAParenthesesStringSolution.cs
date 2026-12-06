@@ -1,4 +1,4 @@
-using OpenerStack = DSAExperimentation.DataStructures.Stack.Stack<char>;
+using OpenerStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<char>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumInsertionsToBalanceAParenthesesString;
 

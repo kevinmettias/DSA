@@ -139,7 +139,7 @@ batch constructions and the interfaces each configuration states.
 
 ### refines
 
-- Declared: [Suffix text index](SuffixTextIndex.md) refines [Prefix key index](PrefixKeyIndex.md) — DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/SuffixTree.cs
+- Declared: [Suffix text index](SuffixTextIndex.md) refines [Prefix key index](PrefixKeyIndex.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/SuffixTree.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -152,9 +152,9 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.SuffixTree` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/SuffixTree.cs)
-- `DSAExperimentation.DataStructures.SuffixArray.SuffixArrayIndex` — named by the curated implementation relationship (DSAExperimentation/DataStructures/SuffixArray/SuffixArrayIndex.cs)
-- `DSAExperimentation.DataStructures.SuffixAutomaton.SuffixAutomaton` — named by the curated implementation relationship (DSAExperimentation/DataStructures/SuffixAutomaton/SuffixAutomaton.cs)
+- `DSAExperimentation.DataStructures.Graphs.Automata.SuffixAutomaton` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Automata/SuffixAutomaton.cs)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.SuffixTree` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/SuffixTree.cs)
+- `DSAExperimentation.DataStructures.Sequences.Text.SuffixArrayIndex` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Sequences/Text/SuffixArrayIndex.cs)
 
 ## Experiments
 

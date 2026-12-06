@@ -1,4 +1,4 @@
-using RepoDynamicArray = DSAExperimentation.DataStructures.DynamicArray.DynamicArray<string>;
+using RepoDynamicArray = DSAExperimentation.DataStructures.Sequences.Arrays.DynamicArray<string>;
 
 namespace DSAExperimentation.LeetCode.Solutions.DesignBrowserHistory;
 

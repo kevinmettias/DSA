@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.SortItemsByGroupsRespectingDependencies;
-using GroupNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
+using GroupNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

@@ -9,16 +9,15 @@ using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.Algorithms.SlidingWindow;
 using DSAExperimentation.Algorithms.Traversal.BreadthFirst;
 using DSAExperimentation.Algorithms.Traversal.DepthFirst;
-using DSAExperimentation.DataStructures.DisjointSet;
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
-using DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
-using DSAExperimentation.DataStructures.KeyedDisjointSet;
-using DSAExperimentation.DataStructures.MonotonicDeque;
-using DSAExperimentation.DataStructures.ParetoFrontier;
-using DSAExperimentation.DataStructures.SuffixArray;
-using DSAExperimentation.DataStructures.SuffixAutomaton;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Graphs.Automata;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+using DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
+using DSAExperimentation.DataStructures.Sequences.Text;
 using RetrogradeConcept = DSAExperimentation.Learning.Concepts.RetrogradeAnalysis;
 using RetrogradeEngine = DSAExperimentation.Algorithms.GameSearch.RetrogradeAnalysis;
 
@@ -63,11 +62,11 @@ internal static class LibraryImplementations
         Relationship.Implements(
             typeof(BinaryTreeTopology<>),
             typeof(BinaryTreeFold),
-            "DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs"),
+            "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs"),
         Relationship.Implements(
             typeof(BinaryTreeChildren<>),
             typeof(BinaryTreeFold),
-            "DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeChildren.cs"),
+            "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeChildren.cs"),
         Relationship.Implements(
             typeof(TreeMetrics),
             typeof(BinaryTreeFold),
@@ -77,25 +76,25 @@ internal static class LibraryImplementations
         Relationship.Implements(
             typeof(MonotonicDeque<,>),
             typeof(CandidateDominance),
-            "DSAExperimentation/DataStructures/MonotonicDeque/MonotonicDeque.cs"),
+            "DSAExperimentation/DataStructures/Sequences/Deques/Monotonic/MonotonicDeque.cs"),
         Relationship.Implements(
             typeof(MinMaxWindow<>),
             typeof(CandidateDominance),
-            "DSAExperimentation/DataStructures/MonotonicDeque/MinMaxWindow.cs"),
+            "DSAExperimentation/DataStructures/Sequences/Deques/Monotonic/MinMaxWindow.cs"),
         Relationship.Implements(
             typeof(ParetoFrontier<,>),
             typeof(CandidateDominance),
-            "DSAExperimentation/DataStructures/ParetoFrontier/ParetoFrontier.cs"),
+            "DSAExperimentation/DataStructures/Associative/ParetoFrontier.cs"),
 
         // Equivalence relations: the partition and its two graph computations.
         Relationship.Implements(
             typeof(DisjointSet),
             typeof(PartitionMaintenance),
-            "DSAExperimentation/DataStructures/DisjointSet/DisjointSet.cs"),
+            "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/DisjointSet.cs"),
         Relationship.Implements(
             typeof(KeyedDisjointSet<>),
             typeof(PartitionMaintenance),
-            "DSAExperimentation/DataStructures/KeyedDisjointSet/KeyedDisjointSet.cs"),
+            "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/KeyedDisjointSet.cs"),
         Relationship.Implements(
             typeof(ConnectedComponents),
             typeof(ReachabilityComponents),
@@ -119,23 +118,23 @@ internal static class LibraryImplementations
         Relationship.Implements(
             typeof(Trie<,>),
             typeof(PrefixKeyIndex),
-            "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/Trie.cs"),
+            "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/Trie.cs"),
         Relationship.Implements(
             typeof(PrefixSet<>),
             typeof(PrefixKeyIndex),
-            "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/PrefixSet.cs"),
+            "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/PrefixSet.cs"),
         Relationship.Implements(
             typeof(SuffixTree),
             typeof(SuffixTextIndex),
-            "DSAExperimentation/DataStructures/Graph/Dags/Trees/Tries/SuffixTree.cs"),
+            "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/SuffixTree.cs"),
         Relationship.Implements(
             typeof(SuffixArrayIndex),
             typeof(SuffixTextIndex),
-            "DSAExperimentation/DataStructures/SuffixArray/SuffixArrayIndex.cs"),
+            "DSAExperimentation/DataStructures/Sequences/Text/SuffixArrayIndex.cs"),
         Relationship.Implements(
             typeof(SuffixAutomaton),
             typeof(SuffixTextIndex),
-            "DSAExperimentation/DataStructures/SuffixAutomaton/SuffixAutomaton.cs"),
+            "DSAExperimentation/DataStructures/Graphs/Automata/SuffixAutomaton.cs"),
 
         // State-space optimization: the dictionary and dense caches.
         Relationship.Implements(

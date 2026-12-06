@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Searching;
 using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.DataStructures.SegmentTree;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 
 namespace DSAExperimentation.LeetCode.Solutions.FruitsIntoBasketsIII;
 

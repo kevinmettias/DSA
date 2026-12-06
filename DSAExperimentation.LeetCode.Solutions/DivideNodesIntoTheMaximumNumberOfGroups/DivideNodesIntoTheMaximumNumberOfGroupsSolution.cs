@@ -1,9 +1,9 @@
 using DSAExperimentation.Algorithms.Bipartiteness;
 using DSAExperimentation.Algorithms.Reducing;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.KeyedDisjointSet;
-using GroupNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
-using GroupTopology = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyTopology;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using GroupNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using GroupTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.DivideNodesIntoTheMaximumNumberOfGroups;
 

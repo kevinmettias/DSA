@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Searching;
-using DSAExperimentation.DataStructures.HashMap;
-using DSAExperimentation.DataStructures.SegmentTree;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 
 namespace DSAExperimentation.LeetCode.Solutions.LongestBalancedSubarrayII;
 

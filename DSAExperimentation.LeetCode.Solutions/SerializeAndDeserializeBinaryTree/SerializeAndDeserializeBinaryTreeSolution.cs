@@ -1,5 +1,5 @@
-using RepoQueue = DSAExperimentation.DataStructures.Queue.Queue<string>;
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
+using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<string>;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 
 namespace DSAExperimentation.LeetCode.Solutions.SerializeAndDeserializeBinaryTree;
 

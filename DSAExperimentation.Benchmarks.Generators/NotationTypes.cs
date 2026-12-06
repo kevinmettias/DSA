@@ -24,7 +24,7 @@ internal static class NotationTypes
     private const string MaybeMark = "?";
 
     // LeetCode's quad tree input, read through LeetCodeQuadTrees.
-    private const string QuadTree = "DSAExperimentation.DataStructures.Graph.Dags.Trees.QuadTreeNode";
+    private const string QuadTree = "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeNode";
     private const string JsonNodeName = "System.Text.Json.Nodes.JsonNode";
 
     // Sequences a strategy can only read, which an array fills, and those it may add to, which a List does.
@@ -41,8 +41,8 @@ internal static class NotationTypes
     // LeetCode's tree and list inputs, read through LeetCodeWireFormat, which builds them over int.
     private static readonly string[] IntegerNodes =
     [
-        "DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeNode`1",
-        "DSAExperimentation.DataStructures.SinglyLinkedList.SinglyLinkedListNode`1",
+        "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode`1",
+        "DSAExperimentation.DataStructures.Sequences.Linked.SinglyLinkedListNode`1",
     ];
 
     private static readonly SpecialType[] Scalars =

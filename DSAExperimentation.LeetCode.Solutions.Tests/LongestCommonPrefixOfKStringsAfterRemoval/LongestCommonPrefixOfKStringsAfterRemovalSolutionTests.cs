@@ -1,9 +1,9 @@
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.LeetCode.Solutions.LongestCommonPrefixOfKStringsAfterRemoval;
-using PrefixTrie = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.Trie<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using PrefixTrie = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
 

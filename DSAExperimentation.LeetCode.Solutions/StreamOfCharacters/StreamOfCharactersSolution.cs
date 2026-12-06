@@ -1,9 +1,9 @@
-using DSAExperimentation.DataStructures.DynamicArray;
 using DSAExperimentation.Domain.Language.English;
-using ReversedWordTrie = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.Trie<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using DSAExperimentation.DataStructures.Sequences.Arrays;
+using ReversedWordTrie = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.DenseTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout,
         bool>,
     bool>;
 

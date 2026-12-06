@@ -1,8 +1,8 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.States;
 using DSAExperimentation.Domain.Games.SlidingPuzzle;
 using DSAExperimentation.Domain.Mathematics.Groups;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.States;
 
 namespace DSAExperimentation.Tests.Domain.Games.SlidingPuzzle;
 

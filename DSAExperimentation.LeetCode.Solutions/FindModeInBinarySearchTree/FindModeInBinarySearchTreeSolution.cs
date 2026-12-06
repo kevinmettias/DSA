@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.DynamicArray;
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindModeInBinarySearchTree;
 

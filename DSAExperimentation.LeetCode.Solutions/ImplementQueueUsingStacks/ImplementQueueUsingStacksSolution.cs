@@ -1,4 +1,4 @@
-using RepoStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using RepoStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ImplementQueueUsingStacks;
 

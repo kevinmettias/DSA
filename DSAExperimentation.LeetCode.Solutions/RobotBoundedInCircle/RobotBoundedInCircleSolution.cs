@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.HashMap;
 using DSAExperimentation.Domain.Devices.Compass;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.RobotBoundedInCircle;
 

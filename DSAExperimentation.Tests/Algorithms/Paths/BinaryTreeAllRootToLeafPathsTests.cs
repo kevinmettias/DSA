@@ -1,7 +1,6 @@
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.Algorithms.Paths;
-using DSAExperimentation.Tests.DataStructures.Graph.Dags.Trees.Fixtures;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.Paths;
 

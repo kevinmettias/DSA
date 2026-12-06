@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Heap;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 
 namespace DSAExperimentation.Mechanisms.DeadlineQueue;
 

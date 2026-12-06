@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 using DSAExperimentation.Algorithms.Traversal.DepthFirst;
 using DSAExperimentation.Tests.Algorithms.Traversal.DepthFirst.Fixtures;
-using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
+using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.Traversal.DepthFirst;
 

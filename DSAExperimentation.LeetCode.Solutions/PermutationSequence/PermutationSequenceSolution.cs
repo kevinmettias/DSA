@@ -1,5 +1,5 @@
 using System.Text;
-using DSAExperimentation.DataStructures.DynamicArray;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
 
 namespace DSAExperimentation.LeetCode.Solutions.PermutationSequence;
 

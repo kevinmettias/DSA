@@ -1,4 +1,4 @@
-using RangeIndexStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using RangeIndexStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.SumOfSubarrayRanges;
 

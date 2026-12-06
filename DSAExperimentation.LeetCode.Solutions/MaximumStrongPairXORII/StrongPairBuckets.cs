@@ -1,7 +1,7 @@
 using System.Numerics;
 using DSAExperimentation.Algorithms.Sorting;
-using DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
-using DSAExperimentation.DataStructures.Sequence;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+using DSAExperimentation.DataStructures.Sequences;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumStrongPairXORII;
 

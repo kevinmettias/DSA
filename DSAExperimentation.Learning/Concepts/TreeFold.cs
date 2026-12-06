@@ -1,7 +1,7 @@
 using DSAExperimentation.Benchmarks.ProblemSolutions;
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
-using DSAExperimentation.DataStructures.SegmentTree;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Learning.Concepts;
 

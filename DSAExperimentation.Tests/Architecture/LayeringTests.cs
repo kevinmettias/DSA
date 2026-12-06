@@ -39,7 +39,7 @@ public sealed partial class LayeringTests
     // other: a second such reference from the same file still fails.
     private static readonly Dictionary<AllowedInversion, string> AllowedInversions = new()
     {
-        [new("DataStructures/IntervalSet/IntervalSet.cs", "DSAExperimentation.Algorithms.Searching")] =
+        [new("DataStructures/Associative/Intervals/IntervalSet.cs", "DSAExperimentation.Algorithms.Searching")] =
             "IntervalSet keeps its intervals sorted and locates candidates with BinarySearch.LowerBound "
             + "through a private IRandomAccessSequence view, rather than carrying a second bisection loop. "
             + "Documented in the type's own doc comment.",
@@ -234,7 +234,7 @@ public sealed partial class LayeringTests
     [MemberData(nameof(TargetsToWhetherSearchingCoversThem))]
     public void AllowedInversion_CoversItsNamespaceAndNothingBesideIt(string target, bool covered)
     {
-        var edge = new AllowedInversion("DataStructures/IntervalSet/IntervalSet.cs", "DSAExperimentation.Algorithms.Searching");
+        var edge = new AllowedInversion("DataStructures/Associative/Intervals/IntervalSet.cs", "DSAExperimentation.Algorithms.Searching");
 
         Assert.Equal(covered, edge.Covers(new TierReference("Algorithms", target)));
     }

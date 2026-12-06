@@ -3,7 +3,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FlattenAMultilevelDoublyLinkedLi
 // Mirrors LeetCode's own multilevel doubly linked list Node: Previous/Next walk the
 // current level, Child optionally begins an independent, deeper-nested sublist. This
 // shape (a doubly linked list node with a THIRD pointer opening an independently
-// linked sublist) answers LC 430 alone - DataStructures/DoublyLinkedList's own
+// linked sublist) answers LC 430 alone - DataStructures/Sequences/Linked's own
 // DoublyLinkedListNode<T> has no Child, and generalizing it to one would be
 // inventing a primitive no other problem here needs - so it stays in this problem's
 // own folder rather than DataStructures/.

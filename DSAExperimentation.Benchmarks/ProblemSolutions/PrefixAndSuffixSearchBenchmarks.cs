@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.HashMap;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.LeetCode.Solutions.PrefixAndSuffixSearch;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

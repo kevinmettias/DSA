@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.Bipartiteness;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using PersonNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
-using PersonTopology = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyTopology;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using PersonNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using PersonTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.PossibleBipartition;
 

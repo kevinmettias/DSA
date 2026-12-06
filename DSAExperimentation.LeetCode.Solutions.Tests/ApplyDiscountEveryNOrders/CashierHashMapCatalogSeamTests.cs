@@ -5,7 +5,7 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.ApplyDiscountEveryNOrders;
 // The seam between ApplyDiscountEveryNOrdersSolution's two cashiers.
 // CreateByLinearCatalogScan keeps the catalogue as the two arrays it arrived in and
 // scans them per line item; CreateByHashMapLookup stores it in this repo's own
-// DataStructures.HashMap<int, int> and probes it once per line item. The discount
+// DataStructures.Associative<int, int> and probes it once per line item. The discount
 // cadence is shared, so the price lookup is the only thing the two arms can differ
 // on - and a price that comes back wrong is invisible in the discount, because the
 // cadence applies to whatever total it is handed.

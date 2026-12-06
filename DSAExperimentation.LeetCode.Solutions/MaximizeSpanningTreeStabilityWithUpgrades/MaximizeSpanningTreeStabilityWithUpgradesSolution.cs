@@ -1,4 +1,4 @@
-using DisjointSetOperations = DSAExperimentation.DataStructures.DisjointSet.DisjointSet;
+using DisjointSetOperations = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximizeSpanningTreeStabilityWithUpgrades;
 
@@ -171,7 +171,7 @@ internal static class MaximizeSpanningTreeStabilityWithUpgradesSolution
         return true;
     }
 
-    // Composed: DataStructures.DisjointSet.DisjointSet (path compression AND
+    // Composed: DataStructures.Graphs.Dags.Trees.Forests.DisjointSet (path compression AND
     // union-by-rank) fronting the identical binary search - LC's vertices are
     // already the dense [0, n) ids this repo's DisjointSet expects, the same
     // direct-use shape WalkCostComponents documents for LC 3108.

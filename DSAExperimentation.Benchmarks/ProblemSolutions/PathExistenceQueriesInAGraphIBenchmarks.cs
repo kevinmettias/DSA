@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.DataStructures.DisjointSet;
 using DSAExperimentation.LeetCode.Solutions.PathExistenceQueriesInAGraphI;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

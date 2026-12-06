@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.SegmentTree;
 using DSAExperimentation.Domain.Mathematics.Modular;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindXValueOfArrayII;
 

@@ -1,4 +1,4 @@
-using RepoLongStack = DSAExperimentation.DataStructures.Stack.Stack<long>;
+using RepoLongStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<long>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ReplaceNonCoprimeNumbersInArray;
 

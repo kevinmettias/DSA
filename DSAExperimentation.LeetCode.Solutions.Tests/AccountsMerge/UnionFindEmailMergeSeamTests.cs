@@ -6,11 +6,11 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.AccountsMerge;
 // MergeByPairwiseEmailScan compares every pair of accounts to decide whether they
 // share an email, then walks a hand-rolled parent array to find each group's root.
 // MergeByUnionFindByEmail composes three of this repo's own structures instead:
-// DataStructures.DisjointSet collapses groups by first-seen email owner tracked in a
-// DataStructures.HashMap<string,int>, emails are deduped into a
+// DataStructures.Graphs.Dags.Trees.Forests collapses groups by first-seen email owner tracked in a
+// DataStructures.Associative<string,int>, emails are deduped into a
 // HashMap<int,HashMap<string,bool>>, and each merged row's emails reach their sorted
 // order through Algorithms.Sorting.MergeSort over an
-// DataStructures.Sequence.ArrayIndexedSequence<string>.
+// DataStructures.Sequences.ArrayIndexedSequence<string>.
 //
 // Two parts of that composition are observable from outside. The union-find decides
 // which accounts land in the same row, and the answer must be identical no matter

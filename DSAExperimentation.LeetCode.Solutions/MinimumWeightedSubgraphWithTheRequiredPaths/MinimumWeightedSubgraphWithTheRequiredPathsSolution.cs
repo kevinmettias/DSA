@@ -1,13 +1,13 @@
 using System.Diagnostics.CodeAnalysis;
 using DSAExperimentation.Algorithms.ShortestPaths;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using RequiredPathsNode = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>;
-using RequiredPathsTopology = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyTopology<long>;
-using ForwardWeighted = DSAExperimentation.DataStructures.Graph.Contracts.Topologies.StaticWeightedSuccessors<
-    DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyTopology<long>,
-    DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>,
-    DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<
-        DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>, long>,
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using RequiredPathsNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>;
+using RequiredPathsTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<long>;
+using ForwardWeighted = DSAExperimentation.DataStructures.Graphs.Contracts.Topologies.StaticWeightedSuccessors<
+    DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<long>,
+    DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>,
+    DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<
+        DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>, long>,
     long>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths;

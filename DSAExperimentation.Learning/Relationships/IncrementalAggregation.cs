@@ -12,7 +12,7 @@ namespace DSAExperimentation.Learning.Relationships;
 internal static class IncrementalAggregationRelationships
 {
     private const string PrefixTotalsSource =
-        "DSAExperimentation/DataStructures/PrefixSums/PrefixSums.cs";
+        "DSAExperimentation/DataStructures/Sequences/Aggregates/PrefixSums.cs";
 
     private const string AlgebraFolder = "DSAExperimentation/Domain/Mathematics/Algebra/";
     private const string AdditionSource = $"{AlgebraFolder}Addition.cs";

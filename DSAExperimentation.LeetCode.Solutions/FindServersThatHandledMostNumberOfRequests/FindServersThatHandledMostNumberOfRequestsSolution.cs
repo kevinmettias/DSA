@@ -1,8 +1,9 @@
 using DSAExperimentation.Algorithms.Searching;
 using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.DataStructures.FenwickTree;
-using DSAExperimentation.DataStructures.Heap;
-using DSAExperimentation.DataStructures.Sequence;
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.DataStructures.Sequences;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindServersThatHandledMostNumberOfRequests;
 

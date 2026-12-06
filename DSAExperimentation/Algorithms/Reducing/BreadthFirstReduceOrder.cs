@@ -1,5 +1,3 @@
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Algorithms.Walking;
 
 namespace DSAExperimentation.Algorithms.Reducing;

@@ -1,8 +1,8 @@
 using DSAExperimentation.Algorithms.Searching;
-using DSAExperimentation.DataStructures.DynamicArray;
 using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.DataStructures.FenwickTree;
-using DSAExperimentation.DataStructures.Sequence;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.DataStructures.Sequences;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
 
 namespace DSAExperimentation.LeetCode.Solutions.AlternatingGroupsIII;
 
@@ -16,7 +16,7 @@ namespace DSAExperimentation.LeetCode.Solutions.AlternatingGroupsIII;
 //
 // Composed entirely from this repo's own primitives: DynamicArray<int> keeps the
 // bad edges sorted (the same "sorted DynamicArray + BinarySearch.LowerBound"
-// shape DataStructures.IntervalSet already uses, down to reusing
+// shape DataStructures.Associative.Intervals already uses, down to reusing
 // BinarySearch.LowerBound itself for insertion-point lookup instead of a second
 // bisection loop), and two point-update FenwickTree<Element, Addition<Element>>
 // instances - one counting runs per length, one summing lengths per length -

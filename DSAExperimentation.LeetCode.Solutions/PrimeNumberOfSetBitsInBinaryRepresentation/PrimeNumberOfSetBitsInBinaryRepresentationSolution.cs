@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Set;
 using DSAExperimentation.Domain.Mathematics.NumberTheory;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.PrimeNumberOfSetBitsInBinaryRepresentation;
 

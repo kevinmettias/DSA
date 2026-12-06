@@ -1,8 +1,8 @@
 using BranchAndBoundSearch = DSAExperimentation.Algorithms.BranchAndBound.BranchAndBound;
 using DSAExperimentation.Algorithms.BranchAndBound;
-using DSAExperimentation.DataStructures.Graph.ShortestPaths;
-using DSAExperimentation.DataStructures.Heap;
-using DSAExperimentation.DataStructures.Storage;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.DataStructures.Graphs.ShortestPaths;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
 
 namespace DSAExperimentation.Tests.Algorithms.BranchAndBound;
 

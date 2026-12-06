@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.Algorithms.Traversal.BreadthFirst;
 using DSAExperimentation.Tests.Algorithms.Traversal.BreadthFirst.Fixtures;
-using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.Traversal.BreadthFirst;
 

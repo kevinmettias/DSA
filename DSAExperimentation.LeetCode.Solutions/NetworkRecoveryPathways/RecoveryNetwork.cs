@@ -1,7 +1,7 @@
 
 // One node per graph vertex; Edges is rebuilt in place for each binary-search threshold
 // RecoveryNetwork.Rebuild tries.
-using RecoveryNode = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>;
+using RecoveryNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>;
 
 namespace DSAExperimentation.LeetCode.Solutions.NetworkRecoveryPathways;
 

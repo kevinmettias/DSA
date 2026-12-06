@@ -1,7 +1,7 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.DataStructures.Graph.States;
-using DSAExperimentation.DataStructures.Set;
 using DSAExperimentation.LeetCode.Solutions.OpenTheLock;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Graphs.States;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

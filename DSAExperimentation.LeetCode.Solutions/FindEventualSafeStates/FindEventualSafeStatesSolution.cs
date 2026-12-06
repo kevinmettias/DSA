@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.TopologicalSort;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 
 // Neighbors holds predecessors, not the original graph's own out-edges: TopologicalSort.TrySort's in-degree
 // bookkeeping needs edges pointing the direction Kahn's algorithm should peel from, and a node
@@ -7,8 +7,8 @@ using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 // direction to close over here is "who points at me," mirroring CourseNode's own precedent of
 // orienting edges toward what Kahn's in-degree count actually needs, not the problem
 // statement's literal adjacency direction.
-using SafeStateNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
-using SafeStateTopology = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyTopology;
+using SafeStateNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using SafeStateTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindEventualSafeStates;
 

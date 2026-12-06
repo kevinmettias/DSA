@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Searching;
 
-using RepoSegmentTree = DSAExperimentation.DataStructures.SegmentTree.SegmentTree<int, DSAExperimentation.Domain.Mathematics.Algebra.Maximum<int>>;
+using RepoSegmentTree = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<int, DSAExperimentation.Domain.Mathematics.Algebra.Maximum<int>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.LengthOfTheLongestIncreasingPath;
 

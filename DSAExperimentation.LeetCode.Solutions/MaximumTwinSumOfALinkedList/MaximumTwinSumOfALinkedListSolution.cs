@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Deque;
-using DSAExperimentation.DataStructures.SinglyLinkedList;
+using DSAExperimentation.DataStructures.Sequences.Deques;
+using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumTwinSumOfALinkedList;
 

@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Searching;
-using DSAExperimentation.DataStructures.IntervalSet;
-using DSAExperimentation.DataStructures.Sequence;
+using DSAExperimentation.DataStructures.Associative.Intervals;
+using DSAExperimentation.DataStructures.Sequences;
 
 namespace DSAExperimentation.LeetCode.Solutions.RangeModule;
 

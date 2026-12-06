@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.DoublyLinkedList;
-using DSAExperimentation.DataStructures.DynamicArray;
-using DSAExperimentation.DataStructures.HashMap;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.LeetCode.Solutions.InsertDeleteGetRandomO1DuplicatesAllowed;
 

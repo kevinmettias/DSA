@@ -139,7 +139,7 @@ per node correct, and the shape of the report decides whether the answer is at t
 
 ### refines
 
-- Declared: [Binary-tree fold](BinaryTreeFold.md) refines [Tree fold](TreeFold.md) — DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs
+- Declared: [Binary-tree fold](BinaryTreeFold.md) refines [Tree fold](TreeFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -153,8 +153,8 @@ A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Algorithms.Metrics.TreeMetrics` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Metrics/TreeMetrics.cs); reached by 2 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeChildren.cs); reached by 16 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs); reached by 16 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeChildren.cs); reached by 16 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs); reached by 16 enrolled strategies (derived)
 
 ## Experiments
 

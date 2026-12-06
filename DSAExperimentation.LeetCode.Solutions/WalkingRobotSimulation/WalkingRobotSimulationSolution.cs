@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Set;
 using DSAExperimentation.Domain.Devices.Compass;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.WalkingRobotSimulation;
 

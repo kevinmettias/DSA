@@ -1,7 +1,7 @@
 using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.DynamicArray;
 using DSAExperimentation.Domain.Mathematics.NumberTheory;
 using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
 
 namespace DSAExperimentation.LeetCode.Solutions.PrimePalindrome;
 

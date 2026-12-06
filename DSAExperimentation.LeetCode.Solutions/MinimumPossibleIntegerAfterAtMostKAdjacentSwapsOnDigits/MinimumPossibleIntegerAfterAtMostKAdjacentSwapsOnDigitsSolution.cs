@@ -1,7 +1,7 @@
 using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.DataStructures.FenwickTree;
 using DSAExperimentation.Domain.Mathematics.Numerals;
-using RepoIntQueue = DSAExperimentation.DataStructures.Queue.Queue<int>;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using RepoIntQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits;
 

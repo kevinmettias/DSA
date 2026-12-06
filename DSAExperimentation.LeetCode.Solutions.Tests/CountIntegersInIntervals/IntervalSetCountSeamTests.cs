@@ -5,7 +5,7 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.CountIntegersInIntervals;
 // The seam between CountIntegersInIntervalsSolution's two counters.
 // CreateByHashSetPerInteger walks every integer of an added range into a BCL
 // HashSet<int>; CreateByIntervalSetMerge hands the same range to this repo's own
-// DataStructures.IntervalSet<int> and sums each stored interval's width.
+// DataStructures.Associative.Intervals<int> and sums each stored interval's width.
 //
 // The two agree only because IntervalSet's merge rule and this problem's overlap
 // rule are the same rule: two added ranges must collapse exactly when they share an

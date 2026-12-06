@@ -6,7 +6,7 @@ namespace DSAExperimentation.LeetCode.Solutions.GuessTheWord;
 // the solver (filtering candidates that would have produced that same answer) ask
 // this one question, so it is stated once here rather than in each of them.
 //
-// It stays in this problem folder rather than DataStructures/Graph/Hamming because
+// It stays in this problem folder rather than DataStructures/Graphs/Hamming because
 // it is not a graph shape: LC 843 never walks one-character mutations, it only
 // scores a guess.
 internal static class WordMatch

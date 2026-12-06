@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Set;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.DesignRideSharingSystem;
 
@@ -76,7 +76,7 @@ internal static class DesignRideSharingSystemSolution
         }
     }
 
-    // This repo's own Queue<Element> (DataStructures/Queue) for both FIFO lines,
+    // This repo's own Queue<Element> (DataStructures/Sequences/Deques/Queues) for both FIFO lines,
     // plus a Set<Element> recording which riders are still pending. CancelRider
     // only ever drops the id from the Set - O(1) - and never touches the queue
     // itself; MatchDriverWithRider lazily discards any front rider the Set no
@@ -85,8 +85,8 @@ internal static class DesignRideSharingSystemSolution
     // heap entry, just against a queue's front instead of a heap's root.
     internal sealed class RideSharingSystemByLazyDeletionQueue : IRideSharingStrategy
     {
-        private readonly DataStructures.Queue.Queue<int> _riders = new();
-        private readonly DataStructures.Queue.Queue<int> _drivers = new();
+        private readonly DataStructures.Sequences.Deques.Queues.Queue<int> _riders = new();
+        private readonly DataStructures.Sequences.Deques.Queues.Queue<int> _drivers = new();
         private readonly Set<int> _pendingRiders = new();
 
         public void AddRider(int riderId)

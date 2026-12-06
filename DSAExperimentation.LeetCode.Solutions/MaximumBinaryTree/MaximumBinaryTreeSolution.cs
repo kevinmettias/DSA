@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
-using NodeStack = DSAExperimentation.DataStructures.Stack.Stack<DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeNode<int>>;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using NodeStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<int>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumBinaryTree;
 

@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures;
 using DSAExperimentation.LeetCode.Solutions.FindEventualSafeStates;
-using SafeStateNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
+using SafeStateNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

@@ -1,0 +1,70 @@
+using DSAExperimentation.DataStructures.Associative;
+
+namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+
+// Children keyed by any character, in this repo's HashMap: the store a trie injects when its keys are
+// drawn from no alphabet small enough to slot. A child is found in O(1) on average, the hash map's own
+// caveat. The map keeps no letter order, but its children can still be enumerated, so a hashed trie
+// has a tree-topology witness; a rank fetch walks the map and is O(n), and the order is the map's
+// (the architecture review of 2026-12-04, its trie discussion).
+/// <summary>A trie node's children keyed by any character, in a hash map.</summary>
+/// <typeparam name="TValue">The value the trie stores under each key.</typeparam>
+public readonly struct HashedChildren<TValue>
+    : ILetteredTrieChildStore<HashedChildren<TValue>, TrieNode<HashedChildren<TValue>, TValue>, char>,
+      IEnumeratedTrieChildStore<HashedChildren<TValue>, TrieNode<HashedChildren<TValue>, TValue>>
+{
+    private readonly HashMap<char, TrieNode<HashedChildren<TValue>, TValue>> _children;
+
+    private HashedChildren(HashMap<char, TrieNode<HashedChildren<TValue>, TValue>> children) => _children = children;
+
+    /// <summary>Gets how many children the node has.</summary>
+    public int Count => _children.Count;
+
+    /// <summary>Fetches the child of a given rank in the map's enumeration order, walking the map.</summary>
+    /// <param name="rank">The child's rank, from 0 below <see cref="Count"/>.</param>
+    /// <returns>The child of that rank.</returns>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="rank"/> is not below the child count.</exception>
+    public TrieNode<HashedChildren<TValue>, TValue> ChildOfRank(int rank)
+    {
+        var index = 0;
+        foreach (var child in _children.Values)
+        {
+            if (index == rank)
+            {
+                return child;
+            }
+
+            index++;
+        }
+
+        throw new ArgumentOutOfRangeException(nameof(rank), rank, "The rank must be below the child count.");
+    }
+
+    /// <inheritdoc/>
+    public static HashedChildren<TValue> Empty() => new(new HashMap<char, TrieNode<HashedChildren<TValue>, TValue>>());
+
+    /// <inheritdoc/>
+    public TrieNode<HashedChildren<TValue>, TValue>? ChildFor(char key)
+    {
+        if (!_children.TryGetValue(key, out var child))
+        {
+            return null;
+        }
+
+        return child;
+    }
+
+    /// <inheritdoc/>
+    public TrieNode<HashedChildren<TValue>, TValue> GetOrAddChildFor(char key)
+    {
+        if (_children.TryGetValue(key, out var child))
+        {
+            return child;
+        }
+
+        var added = new TrieNode<HashedChildren<TValue>, TValue>();
+        _children.Set(key, added);
+
+        return added;
+    }
+}

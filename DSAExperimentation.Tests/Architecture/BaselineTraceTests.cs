@@ -9,7 +9,7 @@ namespace DSAExperimentation.Tests.Architecture;
 // proves only that nothing the trace can see is wrong.
 public sealed partial class BaselineTraceTests
 {
-    private const string Stack = "DSAExperimentation.DataStructures.Stack.Stack<Element>";
+    private const string Stack = "DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<Element>";
 
     // A constant is a value the library states, from Domain or from an implementation tier alike.
     [Fact]
@@ -37,10 +37,10 @@ public sealed partial class BaselineTraceTests
             public static int Baseline(int[] values) => Size<Digits>() + values.Length;
 
             private static int Size<TAlphabet>()
-                where TAlphabet : struct, DSAExperimentation.DataStructures.Alphabets.IAlphabet
+                where TAlphabet : struct, DSAExperimentation.DataStructures.Associative.Alphabets.IAlphabet
                 => TAlphabet.Size;
 
-            private readonly struct Digits : DSAExperimentation.DataStructures.Alphabets.IAlphabet
+            private readonly struct Digits : DSAExperimentation.DataStructures.Associative.Alphabets.IAlphabet
             {
                 public static int Size => 10;
 
@@ -89,13 +89,13 @@ public sealed partial class BaselineTraceTests
     [Fact]
     public void From_LibraryWitnessAsATypeArgument_IsCharged()
         => Assert.Contains(
-            "DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout",
+            "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout",
             ReachedLibraryNames(
                 """
-                public static int Baseline(int[] values) => values.Length + Slots<DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout>.First;
+                public static int Baseline(int[] values) => values.Length + Slots<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout>.First;
 
                 private static class Slots<TLayout>
-                    where TLayout : struct, DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.ITrieLayout
+                    where TLayout : struct, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.ITrieLayout
                 {
                     public static int First => TLayout.InitialCapacity(26);
                 }
@@ -307,7 +307,7 @@ public sealed partial class BaselineTraceTests
             """
             public static int Baseline(int[] values)
             {
-                var head = new DSAExperimentation.DataStructures.SinglyLinkedList
+                var head = new DSAExperimentation.DataStructures.Sequences.Linked
                     .SinglyLinkedListNode<int>(1)
                 {
                     Next = new(values.Length),
@@ -323,12 +323,12 @@ public sealed partial class BaselineTraceTests
     [Fact]
     public void From_LibraryMapKeyedByLeetCodesListNode_IsCharged()
         => Assert.Contains(
-            "DSAExperimentation.DataStructures.HashMap.HashMap<TKey, TValue>.Count",
+            "DSAExperimentation.DataStructures.Associative.HashMap<TKey, TValue>.Count",
             ReachedLibraryNames(
                 """
                 public static int Baseline(int[] values)
-                    => new DSAExperimentation.DataStructures.HashMap.HashMap<
-                        DSAExperimentation.DataStructures.SinglyLinkedList
+                    => new DSAExperimentation.DataStructures.Associative.HashMap<
+                        DSAExperimentation.DataStructures.Sequences.Linked
                             .SinglyLinkedListNode<int>,
                         int>().Count
                         + values.Length;
@@ -339,11 +339,11 @@ public sealed partial class BaselineTraceTests
     [Fact]
     public void From_DoublyLinkedNodeTheBaselineBuilds_IsCharged()
         => Assert.Contains(
-            "DSAExperimentation.DataStructures.LinkedList.LinkedNode<TNode, TValue>.Value",
+            "DSAExperimentation.DataStructures.Sequences.Linked.LinkedNode<TNode, TValue>.Value",
             ReachedLibraryNames(
                 """
                 public static int Baseline(int[] values)
-                    => new DSAExperimentation.DataStructures.DoublyLinkedList
+                    => new DSAExperimentation.DataStructures.Sequences.Linked
                         .DoublyLinkedListNode<int>
                     {
                         Value = values.Length,
@@ -439,9 +439,9 @@ public sealed partial class BaselineTraceTests
     private static string ProbeSource(string solutionMembers, string benchmarkMembers, string fixtureMembers)
         => $$"""
             using BenchmarkDotNet.Attributes;
-            using DSAExperimentation.DataStructures.Graph.Dags.Trees;
+            using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
             using DSAExperimentation.LeetCode.Solutions.Probe;
-            using RepoStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+            using RepoStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
             namespace DSAExperimentation.LeetCode.Solutions.Probe
             {

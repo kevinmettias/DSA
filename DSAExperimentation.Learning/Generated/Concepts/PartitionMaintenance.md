@@ -148,8 +148,8 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.DisjointSet.DisjointSet` — named by the curated implementation relationship (DSAExperimentation/DataStructures/DisjointSet/DisjointSet.cs); reached by 56 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.KeyedDisjointSet.KeyedDisjointSet`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/KeyedDisjointSet/KeyedDisjointSet.cs); reached by 5 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/DisjointSet.cs); reached by 56 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.KeyedDisjointSet`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/KeyedDisjointSet.cs); reached by 5 enrolled strategies (derived)
 
 ## Experiments
 

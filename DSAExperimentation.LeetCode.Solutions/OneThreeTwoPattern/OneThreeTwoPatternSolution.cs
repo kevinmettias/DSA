@@ -1,4 +1,4 @@
-using OneThreeTwoStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using OneThreeTwoStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.OneThreeTwoPattern;
 

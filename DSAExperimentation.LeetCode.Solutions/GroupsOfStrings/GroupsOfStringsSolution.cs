@@ -1,9 +1,9 @@
 using System.Numerics;
 using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.DisjointSet;
-using DSAExperimentation.DataStructures.HashMap;
-using DSAExperimentation.DataStructures.Sequence;
 using DSAExperimentation.Domain.Language.English;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.DataStructures.Sequences;
 
 namespace DSAExperimentation.LeetCode.Solutions.GroupsOfStrings;
 

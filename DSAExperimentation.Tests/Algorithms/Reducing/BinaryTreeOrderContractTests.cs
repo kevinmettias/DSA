@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 using DSAExperimentation.Tests.Algorithms.Reducing.Fixtures;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
 
 namespace DSAExperimentation.Tests.Algorithms.Reducing;
 

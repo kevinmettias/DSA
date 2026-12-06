@@ -1,10 +1,10 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 
 // One index of LC 1345's implicit reachability graph: wired with an edge to i+1, to i-1, and
 // to every other index holding the same value. Every hop is one step, so the edges carry no weight.
-using ValueHopNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
-using ValueHopTopology = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyTopology;
+using ValueHopNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using ValueHopTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.JumpGameIV;
 

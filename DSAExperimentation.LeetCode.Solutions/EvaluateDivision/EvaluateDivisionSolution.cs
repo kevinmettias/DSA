@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.HashMap;
-using FrontierStack = DSAExperimentation.DataStructures.Stack.Stack<(string Node, double Product)>;
+using DSAExperimentation.DataStructures.Associative;
+using FrontierStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<(string Node, double Product)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.EvaluateDivision;
 

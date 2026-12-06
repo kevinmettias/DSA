@@ -1,9 +1,9 @@
 using DSAExperimentation.Algorithms.DynamicProgramming;
 using DSAExperimentation.Algorithms.GameSearch;
-using DSAExperimentation.DataStructures.Graph.Grids;
 using DSAExperimentation.Domain.Games.Turns;
 using DSAExperimentation.Domain.Mathematics.GameTheory;
 using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.DataStructures.Graphs.Grids;
 
 namespace DSAExperimentation.LeetCode.Solutions.CatAndMouseII;
 

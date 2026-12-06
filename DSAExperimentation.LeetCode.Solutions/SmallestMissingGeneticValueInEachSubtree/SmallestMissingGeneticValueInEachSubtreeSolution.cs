@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Traversal.DepthFirst;
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
-using DSAExperimentation.DataStructures.Set;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 
 namespace DSAExperimentation.LeetCode.Solutions.SmallestMissingGeneticValueInEachSubtree;
 

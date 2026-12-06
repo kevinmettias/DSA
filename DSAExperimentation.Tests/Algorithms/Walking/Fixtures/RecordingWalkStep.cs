@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Reducing;
-using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.Walking.Fixtures;
 

@@ -1,8 +1,8 @@
 using DSAExperimentation.Algorithms.DynamicProgramming;
-using WordTrie = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.Trie<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using WordTrie = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
         bool>,
     bool>;
 

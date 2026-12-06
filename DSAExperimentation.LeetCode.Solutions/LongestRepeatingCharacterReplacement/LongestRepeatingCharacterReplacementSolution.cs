@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.HashMap;
 using DSAExperimentation.Domain.Language.English;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.LongestRepeatingCharacterReplacement;
 

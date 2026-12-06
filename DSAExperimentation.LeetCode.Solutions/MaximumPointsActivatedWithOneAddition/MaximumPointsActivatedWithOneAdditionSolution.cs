@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.KeyedDisjointSet;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumPointsActivatedWithOneAddition;
 

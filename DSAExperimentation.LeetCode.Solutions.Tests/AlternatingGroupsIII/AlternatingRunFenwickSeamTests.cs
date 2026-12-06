@@ -5,9 +5,9 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.AlternatingGroupsIII;
 // The seam between AlternatingGroupsIIISolution's two query processors.
 // NumberOfAlternatingGroupsByBruteForce walks every circular window of the circle
 // directly; NumberOfAlternatingGroupsByRunLengthFenwick hands the same circle to
-// AlternatingRunLedger, which composes a sorted DataStructures.DynamicArray of bad
+// AlternatingRunLedger, which composes a sorted DataStructures.Sequences.Arrays of bad
 // edges, BinarySearch.LowerBound for the insertion point, and two
-// DataStructures.FenwickTree instances (runs-by-length and length-sum-by-length)
+// DataStructures.Graphs.Dags.Trees.Forests instances (runs-by-length and length-sum-by-length)
 // that a size query reads with two prefix lookups each.
 //
 // The ledger is the only structure whose per-repaint state has to stay consistent

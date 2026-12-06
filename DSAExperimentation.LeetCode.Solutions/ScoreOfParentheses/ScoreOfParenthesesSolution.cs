@@ -1,4 +1,4 @@
-using ScoreStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using ScoreStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ScoreOfParentheses;
 

@@ -1,4 +1,5 @@
-using DSAExperimentation.DataStructures.Heap;
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindBuildingWhereAliceAndBobCanMeet;
 
@@ -70,7 +71,7 @@ internal static class FindBuildingWhereAliceAndBobCanMeetSolution
 
     // Every query that needs a forward search is bucketed at its own hi index and
     // answered offline in one left-to-right sweep over the buildings: a min-heap
-    // (DataStructures/Heap/Heap.cs with MinHeapOrder) holds every still-
+    // (DataStructures/Graphs/Dags/Trees/Heaps/Heap.cs with MinHeapOrder) holds every still-
     // unanswered query keyed by the height it needs beaten, and at each index j
     // every entry whose threshold that index clears is popped and answered there
     // - the smallest such j is found because the sweep itself visits indices in

@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.DisjointSet;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTree;
 
@@ -15,7 +15,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindCriticalAndPseudoCriticalEdg
 // ClassifyEdgesByBfsConnectivity is the textbook answer with no union-find at all: it
 // keeps the edges accepted so far as an adjacency list and re-runs a fresh BFS for
 // every connectivity question, O(V+E) each time. ClassifyEdgesByDisjointSet hands the
-// same question to this repo's own DataStructures.DisjointSet.DisjointSet - the
+// same question to this repo's own DataStructures.Graphs.Dags.Trees.Forests.DisjointSet - the
 // primitive Algorithms.MinimumSpanningTrees.MinimumSpanningTree.Kruskal composes
 // internally - whose path compression and union-by-rank answer it in O(a(n))
 // amortized.

@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
-using DSAExperimentation.DataStructures.Graph.Grids;
-using DSAExperimentation.DataStructures.Graph.ShortestPaths;
-using DSAExperimentation.DataStructures.Heap;
 using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.DataStructures.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.Algorithms.ShortestPaths.Grids;
 

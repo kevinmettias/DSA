@@ -1,4 +1,4 @@
-using PendingStack = DSAExperimentation.DataStructures.Stack.Stack<DSAExperimentation.LeetCode.Solutions.FlattenAMultilevelDoublyLinkedList.Node>;
+using PendingStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<DSAExperimentation.LeetCode.Solutions.FlattenAMultilevelDoublyLinkedList.Node>;
 
 namespace DSAExperimentation.LeetCode.Solutions.FlattenAMultilevelDoublyLinkedList;
 

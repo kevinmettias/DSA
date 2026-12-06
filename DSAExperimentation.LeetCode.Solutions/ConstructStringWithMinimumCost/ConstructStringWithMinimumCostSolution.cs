@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.AhoCorasick;
-using DSAExperimentation.DataStructures.HashMap;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Graphs.Automata;
 
 namespace DSAExperimentation.LeetCode.Solutions.ConstructStringWithMinimumCost;
 

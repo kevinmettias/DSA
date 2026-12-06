@@ -1,8 +1,8 @@
 using DSAExperimentation.Algorithms.MinimumSpanningTrees;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.LeetCode.Solutions.MinCostToConnectAllPoints;
-using PointNode = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<int>;
-using PointTopology = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyTopology<int>;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using PointNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<int>;
+using PointTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.MinCostToConnectAllPoints;
 
@@ -12,7 +12,7 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.MinCostToConnectAllPoints;
 // complete Manhattan-distance graph out of PointNode/PointTopology - the problem's own
 // IEdgeTopology witness - and hands it to this repo's own
 // Algorithms.MinimumSpanningTrees.MinimumSpanningTree.Kruskal, which sorts the
-// candidate edges and unions endpoints through DataStructures.KeyedDisjointSet.
+// candidate edges and unions endpoints through DataStructures.Graphs.Dags.Trees.Forests.
 //
 // The seam has two halves that the solution's own answer only reports one of. Every
 // edge of that graph is listed twice, once in each endpoint's adjacency list, so

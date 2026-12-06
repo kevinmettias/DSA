@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.DynamicArray;
-using DSAExperimentation.DataStructures.HashMap;
 using DSAExperimentation.Domain.Science.Time;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
 
 namespace DSAExperimentation.LeetCode.Solutions.TweetCountsPerFrequency;
 

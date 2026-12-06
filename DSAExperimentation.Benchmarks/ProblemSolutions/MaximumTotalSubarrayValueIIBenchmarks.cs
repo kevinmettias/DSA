@@ -1,7 +1,7 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.DataStructures.SegmentTree;
 using DSAExperimentation.LeetCode.Solutions.MaximumTotalSubarrayValueII;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

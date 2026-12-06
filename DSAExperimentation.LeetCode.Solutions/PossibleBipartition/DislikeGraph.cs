@@ -1,7 +1,7 @@
 
 // One person in LC 886's dislikes graph, with Neighbors holding every other person they refuse
 // to share a group with.
-using PersonNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
+using PersonNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.LeetCode.Solutions.PossibleBipartition;
 

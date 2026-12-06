@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Backtracking;
-using DSAExperimentation.DataStructures.HashMap;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.TheNumberOfBeautifulSubsets;
 

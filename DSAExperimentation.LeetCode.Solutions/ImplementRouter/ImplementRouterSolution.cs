@@ -1,9 +1,8 @@
 using DSAExperimentation.Algorithms.Searching;
-using DSAExperimentation.DataStructures.DynamicArray;
-using DSAExperimentation.DataStructures.HashMap;
-using DSAExperimentation.DataStructures.Sequence;
-using DSAExperimentation.DataStructures.Set;
-using RepoPacketQueue = DSAExperimentation.DataStructures.Queue.Queue<(int Source, int Destination, int Timestamp)>;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Sequences;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
+using RepoPacketQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<(int Source, int Destination, int Timestamp)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ImplementRouter;
 

@@ -43,7 +43,7 @@ public sealed partial class KthSmallestElementInABSTPromiseTests
         return rank >= 1 && rank <= values.Count && !values.Zip(values.Skip(1)).Any(pair => pair.First > pair.Second);
     }
 
-    private static void WalkInOrder(DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeNode<int>? node, List<int> values)
+    private static void WalkInOrder(DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<int>? node, List<int> values)
     {
         if (node is null)
         {

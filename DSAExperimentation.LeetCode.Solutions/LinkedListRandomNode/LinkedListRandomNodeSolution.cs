@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.DynamicArray;
-using DSAExperimentation.DataStructures.SinglyLinkedList;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.LeetCode.Solutions.LinkedListRandomNode;
 

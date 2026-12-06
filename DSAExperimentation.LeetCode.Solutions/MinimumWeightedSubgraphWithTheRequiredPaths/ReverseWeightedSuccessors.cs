@@ -1,22 +1,22 @@
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
-using Node = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>;
-using Forward = DSAExperimentation.DataStructures.Graph.Contracts.Topologies.StaticWeightedSuccessors<
-    DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyTopology<long>,
-    DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>,
-    DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<
-        DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>, long>,
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using Node = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>;
+using Forward = DSAExperimentation.DataStructures.Graphs.Contracts.Topologies.StaticWeightedSuccessors<
+    DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<long>,
+    DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>,
+    DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<
+        DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>, long>,
     long>;
-using Projection = DSAExperimentation.DataStructures.Graph.Contracts.Topologies.WeightedSuccessorsAsSuccessors<
-    DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>,
-    DSAExperimentation.DataStructures.Graph.Contracts.Topologies.StaticWeightedSuccessors<
-        DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyTopology<long>,
-        DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>,
-        DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<
-            DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>, long>,
+using Projection = DSAExperimentation.DataStructures.Graphs.Contracts.Topologies.WeightedSuccessorsAsSuccessors<
+    DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>,
+    DSAExperimentation.DataStructures.Graphs.Contracts.Topologies.StaticWeightedSuccessors<
+        DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<long>,
+        DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>,
+        DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<
+            DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>, long>,
         long>,
-    DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<
-        DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>, long>,
+    DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<
+        DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>, long>,
     long>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumWeightedSubgraphWithTheRequiredPaths;

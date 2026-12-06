@@ -1,14 +1,14 @@
 using DSAExperimentation.Domain.Language.English;
-using PairNode = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieNode<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using PairNode = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNode<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
-using PairTrie = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.Trie<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using PairTrie = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
 

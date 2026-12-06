@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.BuildAMatrixWithConditions;
-using ValueNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
+using ValueNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

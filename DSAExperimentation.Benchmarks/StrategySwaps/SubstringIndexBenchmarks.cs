@@ -1,9 +1,9 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.Domain.Science.Dna;
-using SuffixArrayIndex = DSAExperimentation.DataStructures.SuffixArray.SuffixArrayIndex;
-using SuffixAutomatonStructure = DSAExperimentation.DataStructures.SuffixAutomaton.SuffixAutomaton;
+using SuffixArrayIndex = DSAExperimentation.DataStructures.Sequences.Text.SuffixArrayIndex;
+using SuffixAutomatonStructure = DSAExperimentation.DataStructures.Graphs.Automata.SuffixAutomaton;
 using SuffixTreeStructure =
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.SuffixTree;
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.SuffixTree;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 

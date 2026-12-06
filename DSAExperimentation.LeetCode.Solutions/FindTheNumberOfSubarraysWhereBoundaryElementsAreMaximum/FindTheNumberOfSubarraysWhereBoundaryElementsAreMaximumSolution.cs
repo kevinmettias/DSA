@@ -1,4 +1,4 @@
-using ValueRunStack = DSAExperimentation.DataStructures.Stack.Stack<(int Value, long Count)>;
+using ValueRunStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<(int Value, long Count)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTheNumberOfSubarraysWhereBoundaryElementsAreMaximum;
 

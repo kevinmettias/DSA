@@ -137,7 +137,7 @@ reorgs made it physical:
    each composes. `DisjointSet` dropped its `Collections/` wrapper in the same step.
 4. **`Searching`/`Sorting` become `Sequence`** (7e3ab643). `DataStructures/Searching/` and
    `DataStructures/Sorting/` were named after the algorithms that consume them — the second reorg's
-   mistake made in the opposite direction — and moved together to `DataStructures/Sequence/`. The
+   mistake made in the opposite direction — and moved together to `DataStructures/Sequences/`. The
    check surfaced `SearchRange.cs` and `SortBounds.cs` sitting in those folders as if they were
    Representations of the sequence; they moved to `Algorithms/Searching/` and `Algorithms/Sorting/`,
    correcting a misclassification that predated every reorg.
@@ -231,9 +231,9 @@ misclassifications followed, all caught on review:
 
 | Was | Is now | Why the original was wrong |
 | --- | --- | --- |
-| `Domain/Grids/WeightedGridNode`, `WeightedGridTopology`, `WeightedGrid` | `DataStructures/Graph/Grids/` | `DataStructures/Graph/Grids/` already held `Grid`/`GridNode`/`GridTopology`/`GridChildren` — the unweighted (`IGraphTopology`) sibling of the same thing. Splitting siblings across two tiers is indefensible. |
+| `Domain/Grids/WeightedGridNode`, `WeightedGridTopology`, `WeightedGrid` | `DataStructures/Graphs/Grids/` | `DataStructures/Graphs/Grids/` already held `Grid`/`GridNode`/`GridTopology`/`GridChildren` — the unweighted (`IGraphTopology`) sibling of the same thing. Splitting siblings across two tiers is indefensible. |
 | `Domain/Grids/ManhattanHeuristic`, `ChebyshevHeuristic` | `Algorithms/ShortestPaths/` | They implement `IPathHeuristic`, an `Algorithms/` contract, and belong beside `ZeroHeuristic`. `IPathHeuristic`'s own doc comment already read *"Every heuristic in this codebase (ZeroHeuristic, ManhattanHeuristic) is consistent"*. |
-| `Domain/RootedTrees/*`, `Domain/Hamming/*` | `DataStructures/Graph/Engines/Dags/Trees/`, `DataStructures/Graph/Hamming/` (+ `Algorithms/ShortestPaths/Hamming/HammingDistances.cs`) | Pure Representation + Topology. `RootedTreeNode` is the n-ary sibling of `BinaryTreeNode`, already in that folder, and the Hamming graph's edge rule is a shape rule like `GridTopology`'s. |
+| `Domain/RootedTrees/*`, `Domain/Hamming/*` | `DataStructures/Graph/Engines/Dags/Trees/`, `DataStructures/Graphs/Hamming/` (+ `Algorithms/ShortestPaths/Hamming/HammingDistances.cs`) | Pure Representation + Topology. `RootedTreeNode` is the n-ary sibling of `BinaryTreeNode`, already in that folder, and the Hamming graph's edge rule is a shape rule like `GridTopology`'s. |
 
 That left three folders in `Domain/`: `Locks`, `Modular` and `SlidingPuzzle`.
 

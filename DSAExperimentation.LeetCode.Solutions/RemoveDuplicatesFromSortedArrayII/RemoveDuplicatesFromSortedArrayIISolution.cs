@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Sequence;
+using DSAExperimentation.DataStructures.Sequences;
 
 namespace DSAExperimentation.LeetCode.Solutions.RemoveDuplicatesFromSortedArrayII;
 

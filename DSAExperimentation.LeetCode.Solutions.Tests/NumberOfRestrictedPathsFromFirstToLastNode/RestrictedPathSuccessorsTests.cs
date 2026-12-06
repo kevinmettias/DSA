@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.LeetCode.Solutions.NumberOfRestrictedPathsFromFirstToLastNode;
-using DSAExperimentation.Tests.DataStructures.Graph.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.Tests.DataStructures.Graphs.Contracts.Topologies;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.NumberOfRestrictedPathsFromFirstToLastNode;
 

@@ -1,5 +1,5 @@
-﻿using DSAExperimentation.DataStructures.Set;
-using DSAExperimentation.Domain.Games.Life;
+﻿using DSAExperimentation.Domain.Games.Life;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.GameOfLife;
 

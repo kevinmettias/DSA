@@ -1,10 +1,10 @@
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
 using DSAExperimentation.Algorithms.Traversal.BreadthFirst;
 using DSAExperimentation.Algorithms.Traversal.DepthFirst;
 using DSAExperimentation.Tests.Algorithms.Traversal.BreadthFirst.Fixtures;
 using DSAExperimentation.Tests.Algorithms.Traversal.DepthFirst.Fixtures;
-using DSAExperimentation.Tests.DataStructures.Graph.Dags.Trees.Fixtures;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.Traversal;
 

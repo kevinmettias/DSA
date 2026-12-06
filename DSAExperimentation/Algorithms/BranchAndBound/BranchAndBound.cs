@@ -1,7 +1,8 @@
 using System.Numerics;
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.DataStructures.Graphs.ShortestPaths;
 
-using DSAExperimentation.DataStructures.Graph.ShortestPaths;
-using DSAExperimentation.DataStructures.Heap;
 
 namespace DSAExperimentation.Algorithms.BranchAndBound;
 

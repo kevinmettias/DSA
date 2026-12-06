@@ -1,7 +1,7 @@
 
 // One node of LC 2493's undirected graph, with Neighbors holding every node it shares an edge
 // with.
-using GroupNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
+using GroupNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.LeetCode.Solutions.DivideNodesIntoTheMaximumNumberOfGroups;
 

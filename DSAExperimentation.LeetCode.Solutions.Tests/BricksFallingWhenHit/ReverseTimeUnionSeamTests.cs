@@ -7,7 +7,7 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.BricksFallingWhenHit;
 // scratch. HitBricksByReverseTimeDisjointSet runs time backwards: it starts from the
 // fully-hit grid and "un-hits" bricks back in, unioning each restored brick into
 // every standing neighbour and into a virtual roof node through this repo's own
-// DataStructures.DisjointSet - a structure that only ever merges and so never has to
+// DataStructures.Graphs.Dags.Trees.Forests - a structure that only ever merges and so never has to
 // undo one.
 //
 // DisjointSet has no size query, so the solution threads a size[] array beside it,

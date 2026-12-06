@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graph.States;
+using DSAExperimentation.DataStructures.Graphs.States;
 
 namespace DSAExperimentation.Domain.Games.SlidingPuzzle;
 

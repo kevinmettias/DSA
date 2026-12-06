@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graph.States;
 using DSAExperimentation.LeetCode.Solutions.RaceCar;
+using DSAExperimentation.DataStructures.Graphs.States;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

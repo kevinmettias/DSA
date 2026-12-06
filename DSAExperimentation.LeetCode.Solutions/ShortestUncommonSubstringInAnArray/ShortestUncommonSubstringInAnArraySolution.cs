@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.AhoCorasick;
+using DSAExperimentation.DataStructures.Graphs.Automata;
 
 namespace DSAExperimentation.LeetCode.Solutions.ShortestUncommonSubstringInAnArray;
 
@@ -45,7 +45,7 @@ internal static class ShortestUncommonSubstringInAnArraySolution
         return string.Empty;
     }
 
-    // Composed: build one AhoCorasick automaton (DataStructures/AhoCorasick/
+    // Composed: build one AhoCorasick automaton (DataStructures/Graphs/Automata/
     // AhoCorasick.cs) per word, whose patterns are that word's own candidate
     // substrings, then run every OTHER word through FindAll once. FindAll
     // reports every pattern that occurs anywhere in the scanned text in

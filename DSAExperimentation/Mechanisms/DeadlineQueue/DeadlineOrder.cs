@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Heap;
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 
 namespace DSAExperimentation.Mechanisms.DeadlineQueue;
 

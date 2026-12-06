@@ -1,13 +1,13 @@
 using DSAExperimentation.Algorithms.TopologicalSort;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 
 // Edges point "must come first" -> "must come after", the same in-degree-is-
 // unresolved-prerequisite-count shape LeetCode/CourseScheduleII's own CourseNode establishes: a
 // value's in-degree is how many values still have to be placed ahead of it. One fresh node set
 // is built per axis (row order, column order), since rowConditions and colConditions are
 // otherwise-unrelated edge sets over the same 1..k value range.
-using ValueNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
-using ValueTopology = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyTopology;
+using ValueNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using ValueTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.BuildAMatrixWithConditions;
 

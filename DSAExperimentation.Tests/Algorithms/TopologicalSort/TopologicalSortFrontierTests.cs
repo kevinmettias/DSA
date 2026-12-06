@@ -1,18 +1,19 @@
 using DSAExperimentation.Algorithms.TopologicalSort;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Heap;
-using DSAExperimentation.DataStructures.Queue;
-using DSAExperimentation.DataStructures.Stack;
-using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.DataStructures.Sequences.Deques.Queues;
+using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
+using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
-using Children = DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListChildren<
-    DSAExperimentation.Tests.DataStructures.Graph.Fixtures.TestNode>;
-using Natural = DSAExperimentation.DataStructures.Graph.Contracts.Ordering.NaturalChildOrder<
-    DSAExperimentation.Tests.DataStructures.Graph.Fixtures.TestNode,
-    DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListChildren<
-        DSAExperimentation.Tests.DataStructures.Graph.Fixtures.TestNode>>;
-using ArrayQueue = DSAExperimentation.DataStructures.Queue.Queue<DSAExperimentation.Tests.DataStructures.Graph.Fixtures.TestNode>;
-using ArrayStack = DSAExperimentation.DataStructures.Stack.Stack<DSAExperimentation.Tests.DataStructures.Graph.Fixtures.TestNode>;
+using Children = DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListChildren<
+    DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.TestNode>;
+using Natural = DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.NaturalChildOrder<
+    DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.TestNode,
+    DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListChildren<
+        DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.TestNode>>;
+using ArrayQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.TestNode>;
+using ArrayStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.TestNode>;
 using TopologicalSortOperations = DSAExperimentation.Algorithms.TopologicalSort.TopologicalSort;
 
 namespace DSAExperimentation.Tests.Algorithms.TopologicalSort;

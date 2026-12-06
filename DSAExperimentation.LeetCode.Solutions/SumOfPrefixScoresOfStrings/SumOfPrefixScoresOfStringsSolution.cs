@@ -1,14 +1,14 @@
 using DSAExperimentation.Domain.Language.English;
-using PrefixNode = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieNode<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using PrefixNode = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNode<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
-using PrefixTrie = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.Trie<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using PrefixTrie = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
 

@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.NumberTheory;
 using System.Numerics;
-using DSAExperimentation.DataStructures.HashMap;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.SplitTheArrayToMakeCoprimeProducts;
 

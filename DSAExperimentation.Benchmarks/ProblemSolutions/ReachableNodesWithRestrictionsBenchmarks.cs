@@ -1,6 +1,6 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.DataStructures.Set;
 using DSAExperimentation.LeetCode.Solutions.ReachableNodesWithRestrictions;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

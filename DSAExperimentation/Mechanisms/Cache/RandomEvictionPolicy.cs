@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.HashMap;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.Mechanisms.Cache;
 

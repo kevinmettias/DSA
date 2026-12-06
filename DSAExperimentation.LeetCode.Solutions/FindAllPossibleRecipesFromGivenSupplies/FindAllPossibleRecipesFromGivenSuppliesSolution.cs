@@ -1,6 +1,5 @@
-using DSAExperimentation.DataStructures.HashMap;
-using DSAExperimentation.DataStructures.Set;
-using RecipeFrontier = DSAExperimentation.DataStructures.Queue.Queue<int>;
+using DSAExperimentation.DataStructures.Associative;
+using RecipeFrontier = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindAllPossibleRecipesFromGivenSupplies;
 

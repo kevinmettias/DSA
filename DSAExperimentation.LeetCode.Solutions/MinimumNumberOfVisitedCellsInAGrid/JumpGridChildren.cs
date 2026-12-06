@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumNumberOfVisitedCellsInAGrid;
 

@@ -1,7 +1,7 @@
 using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.Graph.ShortestPaths;
-using DSAExperimentation.DataStructures.Heap;
 using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.DataStructures.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.LeetCode.Solutions.PathWithMinimumEffort;
 

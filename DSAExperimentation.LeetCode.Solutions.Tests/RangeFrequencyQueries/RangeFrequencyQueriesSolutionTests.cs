@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.DynamicArray;
-using DSAExperimentation.DataStructures.HashMap;
 using DSAExperimentation.LeetCode.Solutions.RangeFrequencyQueries;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.RangeFrequencyQueries;
 

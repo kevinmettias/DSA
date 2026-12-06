@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graph.Adjacency;
+using DSAExperimentation.DataStructures.Graphs.Adjacency;
 
 namespace DSAExperimentation.Benchmarks.Fixtures;
 

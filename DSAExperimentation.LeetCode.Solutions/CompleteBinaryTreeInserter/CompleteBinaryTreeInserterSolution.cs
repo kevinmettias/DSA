@@ -1,8 +1,7 @@
 using DSAExperimentation.Algorithms.Traversal.BreadthFirst;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
-using RepoQueue = DSAExperimentation.DataStructures.Queue.Queue<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryTreeNode<int>>;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<int>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.CompleteBinaryTreeInserter;
 

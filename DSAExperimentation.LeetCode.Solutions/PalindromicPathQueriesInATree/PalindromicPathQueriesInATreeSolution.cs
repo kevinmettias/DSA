@@ -1,6 +1,6 @@
 using System.Numerics;
-using DSAExperimentation.DataStructures.Graph.Dags.Trees;
-using RootMaskTree = DSAExperimentation.DataStructures.FenwickTree.FenwickTree<
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using RootMaskTree = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree<
     int, DSAExperimentation.Domain.Mathematics.Algebra.BitwiseXor<int>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.PalindromicPathQueriesInATree;

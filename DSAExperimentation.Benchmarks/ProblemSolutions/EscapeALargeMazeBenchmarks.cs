@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Set;
 using DSAExperimentation.LeetCode.Solutions.EscapeALargeMaze;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

@@ -3,7 +3,7 @@
 // every reachable single-digit +-1 mutation that also lands on a non-prime value, weighted by
 // the mutated value itself - the transformation's own "cost of a move is the number you land
 // on" rule.
-using DigitStepNode = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<int>;
+using DigitStepNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.DigitOperationsToMakeTwoIntegersEqual;
 

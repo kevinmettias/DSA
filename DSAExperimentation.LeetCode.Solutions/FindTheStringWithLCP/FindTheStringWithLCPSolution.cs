@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.DisjointSet;
 using DSAExperimentation.Domain.Language.English;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTheStringWithLCP;
 

@@ -12,7 +12,8 @@ public sealed partial class NotationTypesTests
 
     private const string Holder = """
         using System.Collections.Generic;
-        using DSAExperimentation.DataStructures.Graph.Dags.Trees;
+        using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+        using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad;
 
         internal sealed class Holder
         {

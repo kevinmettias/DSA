@@ -1,4 +1,4 @@
-using RepoDeque = DSAExperimentation.DataStructures.Deque.Deque<int>;
+using RepoDeque = DSAExperimentation.DataStructures.Sequences.Deques.Deque<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindConsecutiveIntegersFromADataStream;
 

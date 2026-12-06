@@ -1,4 +1,4 @@
-using HistogramStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using HistogramStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.LargestRectangleInHistogram;
 

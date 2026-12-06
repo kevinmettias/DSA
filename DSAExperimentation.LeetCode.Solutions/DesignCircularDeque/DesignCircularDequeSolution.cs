@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Deque;
+using DSAExperimentation.DataStructures.Sequences.Deques;
 
 namespace DSAExperimentation.LeetCode.Solutions.DesignCircularDeque;
 

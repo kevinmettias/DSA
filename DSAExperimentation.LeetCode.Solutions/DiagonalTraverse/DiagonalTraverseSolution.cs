@@ -1,4 +1,4 @@
-using DiagonalStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using DiagonalStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.DiagonalTraverse;
 

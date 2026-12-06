@@ -1,4 +1,4 @@
-using ParserStack = DSAExperimentation.DataStructures.Stack.Stack<char>;
+using ParserStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<char>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ParsingABooleanExpression;
 

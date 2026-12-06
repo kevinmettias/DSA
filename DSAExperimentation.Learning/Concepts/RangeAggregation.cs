@@ -1,9 +1,8 @@
 using DSAExperimentation.Benchmarks.ProblemSolutions;
-using DSAExperimentation.DataStructures.FenwickTree;
-using DSAExperimentation.DataStructures.PrefixSums;
-using DSAExperimentation.DataStructures.SegmentTree;
-using DSAExperimentation.DataStructures.SparseTable;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.DataStructures.Sequences.Aggregates;
 
 namespace DSAExperimentation.Learning.Concepts;
 

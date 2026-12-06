@@ -1,5 +1,5 @@
 using BclIntStack = System.Collections.Generic.Stack<int>;
-using RepoIntStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using RepoIntStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ValidateStackSequences;
 

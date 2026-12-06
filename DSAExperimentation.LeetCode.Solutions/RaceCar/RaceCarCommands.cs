@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures;
 using System.Collections.Immutable;
-using DSAExperimentation.DataStructures.Graph.States;
+using DSAExperimentation.DataStructures.Graphs.States;
 using CarState = (int Position, int Speed);
 
 namespace DSAExperimentation.LeetCode.Solutions.RaceCar;

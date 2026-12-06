@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.CourseScheduleII;
-using CourseNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
+using CourseNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

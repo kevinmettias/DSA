@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Buffers;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
 
 namespace DSAExperimentation.LeetCode.Solutions.RemoveColoredPiecesIfBothNeighborsAreTheSameColor;
 

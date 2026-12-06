@@ -1,13 +1,13 @@
-using DSAExperimentation.DataStructures.AhoCorasick;
 using DSAExperimentation.LeetCode.Solutions.ConstructStringWithMinimumCost;
+using DSAExperimentation.DataStructures.Graphs.Automata;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.ConstructStringWithMinimumCost;
 
 // The seam between ConstructStringWithMinimumCostSolution's two DPs.
 // MinCostByBruteForceDp tries every word at every position by direct character
 // comparison. MinCostByAhoCorasickDp first folds the word list down through a
-// DataStructures.HashMap<string,int> so a word spelled twice keeps only its cheapest
-// cost, then feeds the distinct words to this repo's own DataStructures.AhoCorasick
+// DataStructures.Associative<string,int> so a word spelled twice keeps only its cheapest
+// cost, then feeds the distinct words to this repo's own DataStructures.Graphs.Automata
 // automaton and runs the same DP over the matches FindAll reports.
 //
 // The DP reads dp[match.Start] as final the moment it sees the match, which is only

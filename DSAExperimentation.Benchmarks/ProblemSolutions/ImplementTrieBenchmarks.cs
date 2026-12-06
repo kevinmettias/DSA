@@ -1,7 +1,7 @@
 using System.Runtime.CompilerServices;
-using DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.LeetCode.Solutions.ImplementTrie;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

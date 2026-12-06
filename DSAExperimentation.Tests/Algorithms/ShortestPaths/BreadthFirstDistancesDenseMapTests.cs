@@ -1,8 +1,8 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
-using DSAExperimentation.DataStructures.Graph.Grids;
+using DSAExperimentation.DataStructures.Graphs.Grids;
 
-using DenseDistances = DSAExperimentation.DataStructures.Graph.Contracts.Properties.DenseVertexMap<
-    DSAExperimentation.DataStructures.Graph.Grids.GridCell, int, DSAExperimentation.DataStructures.Graph.Grids.GridVertices>;
+using DenseDistances = DSAExperimentation.DataStructures.Graphs.Contracts.Properties.DenseVertexMap<
+    DSAExperimentation.DataStructures.Graphs.Grids.GridCell, int, DSAExperimentation.DataStructures.Graphs.Grids.GridVertices>;
 
 namespace DSAExperimentation.Tests.Algorithms.ShortestPaths;
 

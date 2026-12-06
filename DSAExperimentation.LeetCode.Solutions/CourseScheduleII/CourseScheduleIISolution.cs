@@ -1,10 +1,10 @@
 using DSAExperimentation.Algorithms.TopologicalSort;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 
 // Edges point prerequisite -> dependent course, matching Kahn's algorithm's own in-degree
 // bookkeeping: a course's in-degree is its remaining unresolved prerequisite count.
-using CourseNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
-using CourseTopology = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyTopology;
+using CourseNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using CourseTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.CourseScheduleII;
 

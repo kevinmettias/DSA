@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
 
-using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
 
 namespace DSAExperimentation.Algorithms.Folding;
 

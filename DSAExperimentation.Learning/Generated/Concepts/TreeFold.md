@@ -144,8 +144,8 @@ drops the generic algebra for a function returning the report directly.
 
 ### refines
 
-- Declared: [Binary-tree fold](BinaryTreeFold.md) refines [Tree fold](TreeFold.md) — DSAExperimentation/DataStructures/Graph/Dags/Trees/BinaryTreeTopology.cs
-- Declared: [Tree fold](TreeFold.md) refines [DAG fold](DagFold.md) — DSAExperimentation/DataStructures/Graph/Dags/Trees/ITreeTopology.cs
+- Declared: [Binary-tree fold](BinaryTreeFold.md) refines [Tree fold](TreeFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs
+- Declared: [Tree fold](TreeFold.md) refines [DAG fold](DagFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeTopology.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -208,8 +208,8 @@ stack, nothing retained per node.
 
 - from: Tree fold
 - to: Range aggregation
-- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold`, `DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryCutFold`
-- implementations realizing Range aggregation: `DSAExperimentation.DataStructures.SegmentTree.SegmentTree`2`, `DSAExperimentation.DataStructures.SegmentTree.SegmentTree`3`
+- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryCutFold`
+- implementations realizing Range aggregation: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`3`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks
 
 ### The guarantee added
@@ -269,7 +269,7 @@ A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Algorithms.Folding.Dags.Trees.TreeFold` — reached by 12 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graph.Dags.Trees.BinaryCutFold` — reached by 27 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryCutFold` — reached by 27 enrolled strategies (derived)
 
 ## Experiments
 

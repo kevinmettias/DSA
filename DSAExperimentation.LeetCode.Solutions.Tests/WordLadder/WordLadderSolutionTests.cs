@@ -2,7 +2,7 @@ using DSAExperimentation.LeetCode.Solutions.WordLadder;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.WordLadder;
 
-// Harness only: the one-letter-apart graph is DataStructures.Graph.Hamming's and both search
+// Harness only: the one-letter-apart graph is DataStructures.Graphs.Hamming's and both search
 // strategies are WordLadderSolution's. The two ends of the ladder are both strings and the
 // search is not symmetric in them, so each row names which is which rather than leaving two
 // interchangeable positions.

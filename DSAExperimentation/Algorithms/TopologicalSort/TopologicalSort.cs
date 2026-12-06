@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Contracts.Properties;
-using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Properties;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
 
 namespace DSAExperimentation.Algorithms.TopologicalSort;
 
@@ -52,8 +52,8 @@ public static class TopologicalSort
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
         => Sort<TNode, TTopology, TChildren, TOrder, TOrderedChildren,
-            QueueReadyFrontier<TNode, DataStructures.Queue.Queue<TNode>>, HashVertexMap<TNode, int>>(
-            nodes, new(new DataStructures.Queue.Queue<TNode>()), new HashVertexMap<TNode, int>(), out ordering);
+            QueueReadyFrontier<TNode, DataStructures.Sequences.Deques.Queues.Queue<TNode>>, HashVertexMap<TNode, int>>(
+            nodes, new(new DataStructures.Sequences.Deques.Queues.Queue<TNode>()), new HashVertexMap<TNode, int>(), out ordering);
 
     /// <summary>
     /// Orders the nodes so each precedes all of its children, taking the next node from the ready ones in the
@@ -167,8 +167,8 @@ public static class TopologicalSort
         where TChildren : struct, IChildren<TNode>
         where TInDegree : struct, IVertexMap<TNode, int>
         => Sort<TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren,
-            QueueReadyFrontier<TNode, DataStructures.Queue.Queue<TNode>>, TInDegree>(
-            Enumerate<TNode, TVertices>(vertices), new(new DataStructures.Queue.Queue<TNode>()), inDegree, out ordering);
+            QueueReadyFrontier<TNode, DataStructures.Sequences.Deques.Queues.Queue<TNode>>, TInDegree>(
+            Enumerate<TNode, TVertices>(vertices), new(new DataStructures.Sequences.Deques.Queues.Queue<TNode>()), inDegree, out ordering);
 
     // A universe's indices are its enumeration: one vertex per index below Count, in its order.
     private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)

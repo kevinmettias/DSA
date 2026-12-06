@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.DataStructures.SegmentTree;
 using DSAExperimentation.LeetCode.Solutions.MaximumAreaRectangleWithPointConstraintsI;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumAreaRectangleWithPointConstraintsII;
 

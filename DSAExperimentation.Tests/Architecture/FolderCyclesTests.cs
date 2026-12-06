@@ -38,11 +38,11 @@ public sealed partial class FolderCyclesTests
     [Fact]
     public void AcrossTiers_FindsACycleThatReturnsThroughAnotherFolder()
         => Assert.Equal(
-            ["Domain/Games/Life -> DataStructures/Graph -> DataStructures/Graph/Grids -> Domain/Games/Life"],
+            ["Domain/Games/Life -> DataStructures/Graph -> DataStructures/Graphs/Grids -> Domain/Games/Life"],
             AcrossTiers(
             [
                 new("Domain/Games/Life", "DataStructures/Graph"),
-                new("DataStructures/Graph", "DataStructures/Graph/Grids"),
-                new("DataStructures/Graph/Grids", "Domain/Games/Life"),
+                new("DataStructures/Graph", "DataStructures/Graphs/Grids"),
+                new("DataStructures/Graphs/Grids", "Domain/Games/Life"),
             ]).Where(cycle => cycle.StartsWith("Domain/", StringComparison.Ordinal)));
 }

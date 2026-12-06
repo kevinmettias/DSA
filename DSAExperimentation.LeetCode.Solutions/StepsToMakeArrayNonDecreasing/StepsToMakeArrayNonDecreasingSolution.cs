@@ -1,4 +1,4 @@
-using RepoStack = DSAExperimentation.DataStructures.Stack.Stack<(int Value, int Step)>;
+using RepoStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<(int Value, int Step)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.StepsToMakeArrayNonDecreasing;
 

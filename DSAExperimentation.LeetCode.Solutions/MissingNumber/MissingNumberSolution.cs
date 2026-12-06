@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Set;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.MissingNumber;
 

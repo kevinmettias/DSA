@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Grids;
-using DSAExperimentation.Tests.DataStructures.Graph.Fixtures;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using StronglyConnectedComponentsOperations = DSAExperimentation.Algorithms.Connectivity.StronglyConnectedComponents;
 
 namespace DSAExperimentation.Tests.Algorithms.Connectivity;

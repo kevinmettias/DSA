@@ -1,10 +1,10 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
-using DSAExperimentation.DataStructures.Graph.Grids;
-using DSAExperimentation.DataStructures.Graph.ShortestPaths;
-using DSAExperimentation.DataStructures.Heap;
 using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.DataStructures.Graphs.ShortestPaths;
 
-using RepoCellQueue = DSAExperimentation.DataStructures.Queue.Queue<(int Row, int Col)>;
+using RepoCellQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<(int Row, int Col)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindTheSafestPathInAGrid;
 

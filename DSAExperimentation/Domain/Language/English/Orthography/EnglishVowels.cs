@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using DSAExperimentation.DataStructures.Alphabets;
+using DSAExperimentation.DataStructures.Associative.Alphabets;
 
 namespace DSAExperimentation.Domain.Language.English.Orthography;
 

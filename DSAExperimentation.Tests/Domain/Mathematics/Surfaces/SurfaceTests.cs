@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Graph.Grids;
 using DSAExperimentation.Domain.Mathematics.Lattices;
 using DSAExperimentation.Domain.Mathematics.Surfaces;
 using DSAExperimentation.Domain.Mathematics.Surfaces.Gluings;
+using DSAExperimentation.DataStructures.Graphs.Grids;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Surfaces;
 

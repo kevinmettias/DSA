@@ -1,6 +1,5 @@
 using System.Numerics;
 using DSAExperimentation.Algorithms.NumberTheory;
-using DSAExperimentation.DataStructures.DynamicArray;
 using DSAExperimentation.Domain.Mathematics.NumberTheory;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountTheNumberOfIdealArrays;

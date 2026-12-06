@@ -2,7 +2,7 @@ using DSAExperimentation.LeetCode.Solutions.MinimumGeneticMutation;
 
 namespace DSAExperimentation.LeetCode.Solutions.Tests.MinimumGeneticMutation;
 
-// Harness only: the same DataStructures.Graph.Hamming graph WordLadder uses, narrowed to the
+// Harness only: the same DataStructures.Graphs.Hamming graph WordLadder uses, narrowed to the
 // 4-letter DNA alphabet, with both of MinimumGeneticMutationSolution's strategies
 // pinned to LeetCode's examples.
 public sealed partial class MinimumGeneticMutationSolutionTests

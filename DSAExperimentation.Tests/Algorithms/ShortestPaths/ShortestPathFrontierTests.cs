@@ -1,21 +1,22 @@
 using DSAExperimentation.Algorithms.ShortestPaths;
 using DSAExperimentation.Algorithms.Sifting;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
-using DSAExperimentation.DataStructures.Graph.ShortestPaths;
-using DSAExperimentation.DataStructures.Heap;
 using DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures;
-using DSAExperimentation.DataStructures.Storage;
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.DataStructures.Graphs.ShortestPaths;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
 
 using Candidate = (DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedNode Node, int Priority);
-using Edges = DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<
+using Edges = DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<
     DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedNode, int>;
-using Order = DSAExperimentation.DataStructures.Graph.ShortestPaths.ByPriorityOrder<
+using Order = DSAExperimentation.DataStructures.Graphs.ShortestPaths.ByPriorityOrder<
     DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedNode, int>;
-using Weighted = DSAExperimentation.DataStructures.Graph.Contracts.Topologies.StaticWeightedSuccessors<
+using Weighted = DSAExperimentation.DataStructures.Graphs.Contracts.Topologies.StaticWeightedSuccessors<
     DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedTopology,
     DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedNode,
-    DSAExperimentation.DataStructures.Graph.Contracts.Ordering.ListEdges<
+    DSAExperimentation.DataStructures.Graphs.Contracts.Ordering.ListEdges<
         DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures.WeightedNode, int>,
     int>;
 

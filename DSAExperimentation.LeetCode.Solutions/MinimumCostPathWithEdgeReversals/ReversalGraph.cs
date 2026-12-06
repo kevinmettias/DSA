@@ -5,7 +5,7 @@
 // switch). A shortest *simple* path never needs a node's switch twice, so folding both
 // directions into one adjacency list up front is enough - no separate "switch used" bit has to
 // ride along in the search state.
-using ReversalGraphNode = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<long>;
+using ReversalGraphNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<long>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimumCostPathWithEdgeReversals;
 

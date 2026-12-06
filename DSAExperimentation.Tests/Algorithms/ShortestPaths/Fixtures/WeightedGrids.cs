@@ -1,8 +1,8 @@
-using DSAExperimentation.DataStructures.Graph.Grids;
+using DSAExperimentation.DataStructures.Graphs.Grids;
 
 namespace DSAExperimentation.Tests.Algorithms.ShortestPaths.Fixtures;
 
-// Test scenarios over DataStructures.Graph.Grids' weighted grid - the grid itself is a data
+// Test scenarios over DataStructures.Graphs.Grids' weighted grid - the grid itself is a data
 // structure, only the particular wall layout under test lives here.
 internal static class WeightedGrids
 {

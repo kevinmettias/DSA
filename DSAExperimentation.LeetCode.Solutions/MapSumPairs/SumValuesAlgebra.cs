@@ -1,8 +1,8 @@
 using DSAExperimentation.Algorithms.Folding;
-using SumNode = DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.TrieNode<
-    DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.AlphabetSlots<
+using SumNode = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNode<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
         DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries.PackedTrieLayout,
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
         int>,
     int>;
 

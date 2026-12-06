@@ -5,7 +5,7 @@ using DSAExperimentation.Benchmarks.StrategySwaps;
 
 namespace DSAExperimentation.Benchmarks.Tests;
 
-// What a filter like `--anyCategories DataStructures.Heap` selects is decided here, so these pin
+// What a filter like `--anyCategories DataStructures.Graphs.Dags.Trees.Heaps` selects is decided here, so these pin
 // the three things a filter depends on: a benchmark is filed under the library code it actually
 // reaches, under every prefix of that namespace, and as a whole class rather than arm by arm.
 public sealed partial class LibraryCategoryDiscovererTests
@@ -22,7 +22,7 @@ public sealed partial class LibraryCategoryDiscovererTests
 
         Assert.Contains("Algorithms.ShortestPaths", categories);
         Assert.Contains("Algorithms", categories);
-        Assert.Contains("DataStructures.Heap", categories);
+        Assert.Contains("DataStructures.Graphs.Dags.Trees.Heaps", categories);
         Assert.Contains("DataStructures", categories);
         Assert.Contains(ProblemFolder, categories);
     }
@@ -35,7 +35,7 @@ public sealed partial class LibraryCategoryDiscovererTests
         var baseline = CategoriesOf(typeof(DesignAFoodRatingSystemBenchmarks), nameof(DesignAFoodRatingSystemBenchmarks.LinearScan));
         var rival = CategoriesOf(typeof(DesignAFoodRatingSystemBenchmarks), nameof(DesignAFoodRatingSystemBenchmarks.LazyDeletionHeap));
 
-        Assert.Contains("DataStructures.Heap", baseline);
+        Assert.Contains("DataStructures.Graphs.Dags.Trees.Heaps", baseline);
         Assert.Equal(rival, baseline);
     }
 

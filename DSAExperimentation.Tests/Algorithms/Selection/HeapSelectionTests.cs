@@ -1,6 +1,7 @@
 using DSAExperimentation.Algorithms.Selection;
-using DSAExperimentation.DataStructures.Heap;
-using DSAExperimentation.DataStructures.Storage;
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
 
 namespace DSAExperimentation.Tests.Algorithms.Selection;
 

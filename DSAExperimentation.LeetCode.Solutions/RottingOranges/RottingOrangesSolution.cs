@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Lattices;
-using RepoQueue = DSAExperimentation.DataStructures.Queue.Queue<(int Row, int Col)>;
+using RepoQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<(int Row, int Col)>;
 
 namespace DSAExperimentation.LeetCode.Solutions.RottingOranges;
 

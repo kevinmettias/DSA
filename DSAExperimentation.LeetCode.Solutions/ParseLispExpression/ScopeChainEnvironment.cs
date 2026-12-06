@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.HashMap;
-using RepoScopeNode = DSAExperimentation.DataStructures.SinglyLinkedList.SinglyLinkedListNode<DSAExperimentation.DataStructures.HashMap.HashMap<string, long>>;
+using DSAExperimentation.DataStructures.Associative;
+using RepoScopeNode = DSAExperimentation.DataStructures.Sequences.Linked.SinglyLinkedListNode<DSAExperimentation.DataStructures.Associative.HashMap<string, long>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ParseLispExpression;
 

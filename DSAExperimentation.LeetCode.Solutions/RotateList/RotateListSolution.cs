@@ -1,5 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
-using DSAExperimentation.DataStructures.SinglyLinkedList;
+using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.LeetCode.Solutions.RotateList;
 

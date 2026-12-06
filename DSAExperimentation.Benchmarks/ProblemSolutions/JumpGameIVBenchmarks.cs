@@ -1,5 +1,5 @@
 using DSAExperimentation.LeetCode.Solutions.JumpGameIV;
-using ValueHopNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
+using ValueHopNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

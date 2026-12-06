@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.SinglyLinkedList;
 using DSAExperimentation.LeetCode;
 using DSAExperimentation.LeetCode.Solutions.RemoveNthNodeFromEndOfList;
+using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 

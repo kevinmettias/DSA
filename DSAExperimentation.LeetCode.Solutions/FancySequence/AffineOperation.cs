@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.SegmentTree;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 
 namespace DSAExperimentation.LeetCode.Solutions.FancySequence;
 
@@ -24,7 +24,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FancySequence;
 //
 // This algebra answers one LeetCode problem and nothing else - it fixes 1e9+7 into
 // every operation - which is why it lives beside the solution rather than in
-// DataStructures/SegmentTree beside RangeAddSumOperation/RangeAssignMaxOperation.
+// DataStructures/Graphs/Dags/Trees/Binary/Segment beside RangeAddSumOperation/RangeAssignMaxOperation.
 internal readonly struct AffineOperation : IRangeUpdateOperation<long, (long Mult, long Add)>
 {
     public static long Identity => 0L;

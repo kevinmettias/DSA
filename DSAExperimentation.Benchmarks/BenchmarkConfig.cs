@@ -29,7 +29,7 @@ namespace DSAExperimentation.Benchmarks;
 //
 // Categories come from LibraryCategoryDiscoverer rather than from [BenchmarkCategory] on each class:
 // a benchmark is filed under its folder and under every library namespace its arms reach, so
-// `--anyCategories DataStructures.Heap` slices a run by the primitive it exercises.
+// `--anyCategories DataStructures.Graphs.Dags.Trees.Heaps` slices a run by the primitive it exercises.
 internal static class BenchmarkConfig
 {
     private const int WarmupCount = 6;

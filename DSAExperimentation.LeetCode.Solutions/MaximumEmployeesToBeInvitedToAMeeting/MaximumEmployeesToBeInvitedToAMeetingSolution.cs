@@ -1,8 +1,8 @@
 using DSAExperimentation.Algorithms.Connectivity;
 using DSAExperimentation.Algorithms.TopologicalSort;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using EmployeeNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
-using EmployeeTopology = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyTopology;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using EmployeeNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
+using EmployeeTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumEmployeesToBeInvitedToAMeeting;
 

@@ -1,6 +1,6 @@
 using System.Text;
 using DSAExperimentation.Algorithms.Backtracking;
-using DSAExperimentation.DataStructures.Set;
+using DSAExperimentation.DataStructures.Associative;
 
 namespace DSAExperimentation.LeetCode.Solutions.CrackingTheSafe;
 

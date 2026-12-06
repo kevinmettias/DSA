@@ -6,7 +6,7 @@ namespace DSAExperimentation.Benchmarks;
 
 // Categorises every benchmark without a [BenchmarkCategory] on any of them: an arm's categories
 // are the folder its class sits in and every library namespace any arm of its class reaches, so
-// `--anyCategories DataStructures.SegmentTree` runs every benchmark that exercises a segment tree,
+// `--anyCategories DataStructures.Graphs.Dags.Trees.Binary.Segment` runs every benchmark that exercises a segment tree,
 // and `--anyCategories StrategySwaps` runs the strategy-swap suites. The reach is the whole
 // class's, not the arm's own, because BenchmarkDotNet filters arm by arm: categorised alone, the
 // segment-tree arm would run without the BCL baseline it exists to be compared with. A tag written by hand on
@@ -18,7 +18,7 @@ namespace DSAExperimentation.Benchmarks;
 // Constructing an object of one of those assemblies' types reaches all of that type's methods,
 // because a design problem's arm calls its strategy through an interface the IL cannot see past.
 // Every namespace prefix is a category of its own - DataStructures, DataStructures.Graph,
-// DataStructures.Graph.Grids - so a filter can be as broad or as narrow as the question.
+// DataStructures.Graphs.Grids - so a filter can be as broad or as narrow as the question.
 //
 // Categories BenchmarkDotNet's own discoverer finds, from [BenchmarkCategory], are kept.
 internal sealed class LibraryCategoryDiscoverer : ICategoryDiscoverer

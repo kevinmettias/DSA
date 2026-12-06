@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Graph.Grids;
+using DSAExperimentation.DataStructures.Graphs.Grids;
 
 namespace DSAExperimentation.Algorithms.ShortestPaths.Grids;
 

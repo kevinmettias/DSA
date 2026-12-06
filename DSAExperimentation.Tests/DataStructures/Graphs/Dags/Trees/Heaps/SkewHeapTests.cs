@@ -1,0 +1,95 @@
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+
+namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Heaps;
+
+// The review's heaps row, the second mergeable configuration: the same priority-queue laws as the
+// leftist heap, with the balance coming from the unconditional child swap.
+public sealed partial class SkewHeapTests
+{
+    private static readonly int[] Values = [7, 3, 9, 1, 5, 8];
+
+    [Fact]
+    public void MinOrder_PopsInAscendingOrder()
+    {
+        var heap = new SkewHeap<int, MinHeapOrder<int>>();
+
+        foreach (var value in Values)
+        {
+            heap.Push(value);
+        }
+
+        Assert.Equal([1, 3, 5, 7, 8, 9], Drain(heap));
+    }
+
+    [Fact]
+    public void MaxOrder_PopsInDescendingOrder()
+    {
+        var heap = new SkewHeap<int, MaxHeapOrder<int>>();
+
+        foreach (var value in Values)
+        {
+            heap.Push(value);
+        }
+
+        Assert.Equal([9, 8, 7, 5, 3, 1], Drain(heap));
+    }
+
+    [Fact]
+    public void MergeWith_JoinsBothHeapsAndEmptiesTheOther()
+    {
+        var first = new SkewHeap<int, MinHeapOrder<int>>();
+        var second = new SkewHeap<int, MinHeapOrder<int>>();
+
+        foreach (var value in new[] { 7, 3, 9 })
+        {
+            first.Push(value);
+        }
+
+        foreach (var value in new[] { 1, 5, 8 })
+        {
+            second.Push(value);
+        }
+
+        first.MergeWith(second);
+
+        Assert.Equal(6, first.Count);
+        Assert.Equal(0, second.Count);
+        Assert.False(second.TryPop(out _));
+        Assert.Equal([1, 3, 5, 7, 8, 9], Drain(first));
+    }
+
+    [Fact]
+    public void Empty_TryFormsAnswerFalse()
+    {
+        var heap = new SkewHeap<int, MinHeapOrder<int>>();
+
+        Assert.False(heap.TryPeek(out _));
+        Assert.False(heap.TryPop(out _));
+        Assert.Equal(0, heap.Count);
+    }
+
+    [Fact]
+    public void PriorityQueueContract_AcceptsTheSkewHeap()
+    {
+        IPriorityQueue<int, MinHeapOrder<int>> heap = new SkewHeap<int, MinHeapOrder<int>>();
+        heap.Push(2);
+        heap.Push(1);
+
+        Assert.True(heap.TryPeek(out var top));
+        Assert.Equal(1, top);
+        Assert.Equal([1, 2], Drain(heap));
+    }
+
+    private static List<int> Drain<TOrder>(IPriorityQueue<int, TOrder> heap)
+        where TOrder : struct, IHeapOrder<int>
+    {
+        var drained = new List<int>();
+        while (heap.TryPop(out var item))
+        {
+            drained.Add(item);
+        }
+
+        return drained;
+    }
+}

@@ -5,7 +5,7 @@
 // at-most-one-child contract because ListChildren already reads a List<T>, and the out-degree
 // bound is a caller discipline FunctionalGraph.Build enforces rather than something the type
 // itself states.
-using FunctionalGraphNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
+using FunctionalGraphNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.LeetCode.Solutions.LongestCycleInAGraph;
 

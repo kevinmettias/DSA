@@ -1,4 +1,4 @@
-using RepoCharListStack = DSAExperimentation.DataStructures.Stack.Stack<System.Collections.Generic.List<char>>;
+using RepoCharListStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<System.Collections.Generic.List<char>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ReverseSubstringsBetweenEachPairOfParentheses;
 

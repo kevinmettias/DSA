@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Graph.Grids;
 using DSAExperimentation.Domain.Games.Chess;
+using DSAExperimentation.DataStructures.Graphs.Grids;
 
 namespace DSAExperimentation.LeetCode.Solutions.AvailableCapturesForRook;
 

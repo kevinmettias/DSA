@@ -1,4 +1,4 @@
-using RainStack = DSAExperimentation.DataStructures.Stack.Stack<int>;
+using RainStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.TrappingRainWater;
 

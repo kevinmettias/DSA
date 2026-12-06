@@ -1,7 +1,7 @@
-using DSAExperimentation.DataStructures.Graph.Dags.Trees.Tries;
 using DSAExperimentation.Domain.Mathematics.Algebra;
-using DSAExperimentation.DataStructures.MonotonicDeque;
-using DSAExperimentation.DataStructures.PrefixSums;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+using DSAExperimentation.DataStructures.Sequences.Aggregates;
+using DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumSubarrayXORWithBoundedRange;
 

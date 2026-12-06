@@ -5,7 +5,7 @@ namespace DSAExperimentation.LeetCode.Solutions.Tests.DataStreamAsDisjointInterv
 // The seam between DataStreamAsDisjointIntervalsSolution's two summarizers.
 // CreateByFullRebuildEachCall keeps every raw value and re-derives the summary by
 // sorting and rescanning. CreateByIntervalSetMerge composes this repo's own
-// DataStructures.IntervalSet<int> under the width-1 half-open encoding: value v is
+// DataStructures.Associative.Intervals<int> under the width-1 half-open encoding: value v is
 // stored as the pair (v, v + 1), so two originally-adjacent values v and v + 1 become
 // (v, v+1) and (v+1, v+2), which share the boundary value v + 1 and merge under
 // IntervalSet's own closed-interval overlap rule. GetIntervals reverses the encoding

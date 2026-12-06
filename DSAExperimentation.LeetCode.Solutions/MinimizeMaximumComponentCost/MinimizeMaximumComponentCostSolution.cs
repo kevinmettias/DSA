@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.MinimumSpanningTrees;
-using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
-using ComponentNode = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyNode<int>;
-using ComponentTopology = DSAExperimentation.DataStructures.Graph.Adjacency.WeightedAdjacencyTopology<int>;
+using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
+using ComponentNode = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyNode<int>;
+using ComponentTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyTopology<int>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MinimizeMaximumComponentCost;
 

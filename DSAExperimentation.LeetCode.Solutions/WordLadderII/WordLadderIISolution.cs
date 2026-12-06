@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.ShortestPaths.Hamming;
-using DSAExperimentation.DataStructures.Graph.Hamming;
-using DSAExperimentation.DataStructures.Set;
 using DSAExperimentation.Domain.Language.English;
+using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Graphs.Hamming;
 
 namespace DSAExperimentation.LeetCode.Solutions.WordLadderII;
 
@@ -11,7 +11,7 @@ namespace DSAExperimentation.LeetCode.Solutions.WordLadderII;
 // Both strategies share the same insight - a word sits on SOME shortest sequence
 // exactly when a predecessor one step closer to beginWord exists - and differ only
 // in how they establish "one step closer": a parents map accumulated per BFS layer,
-// or a distance label from a single Reduce.Graph pass over DataStructures.Graph.Hamming's graph.
+// or a distance label from a single Reduce.Graph pass over DataStructures.Graphs.Hamming's graph.
 // The strictly-decreasing filter is what keeps every backtrack finite despite the
 // graph itself being cyclic.
 [LeetCodeQuestion("word-ladder-ii", LeetCodeAnswerOrder.AnyOrder)]

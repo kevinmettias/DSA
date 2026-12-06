@@ -1,4 +1,4 @@
-using DSAExperimentation.DataStructures.Sequence;
+using DSAExperimentation.DataStructures.Sequences;
 
 namespace DSAExperimentation.LeetCode.Solutions.PowerOfFour;
 
@@ -6,7 +6,7 @@ namespace DSAExperimentation.LeetCode.Solutions.PowerOfFour;
 // every power of four that fits in a 32-bit int (4^0..4^15) rather than a
 // materialized array: index i's "value" is 4^i via a single left shift. This
 // witness answers that one question for that one problem, so it lives beside
-// the solution rather than in DataStructures/Sequence with
+// the solution rather than in DataStructures/Sequences with
 // IRandomAccessSequence's other implementations.
 internal readonly struct PowersOfFourSequence : IRandomAccessSequence<int>
 {

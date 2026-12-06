@@ -6,7 +6,7 @@
 //
 // Unlike LC 2360's node of the same name, there is no "no outgoing edge" case here: LC 2876
 // guarantees every node has exactly one successor, and forbids a self-loop.
-using FunctionalGraphNode = DSAExperimentation.DataStructures.Graph.Adjacency.AdjacencyNode;
+using FunctionalGraphNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 
 namespace DSAExperimentation.LeetCode.Solutions.CountVisitedNodesInADirectedGraph;
 

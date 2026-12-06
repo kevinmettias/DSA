@@ -1,6 +1,6 @@
 using DSAExperimentation.Algorithms.Sorting;
-using DSAExperimentation.DataStructures.Sequence;
 using DSAExperimentation.LeetCode.Solutions.FindTheNumberOfWaysToPlacePeopleII;
+using DSAExperimentation.DataStructures.Sequences;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
