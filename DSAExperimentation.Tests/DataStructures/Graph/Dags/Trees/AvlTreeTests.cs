@@ -1,11 +1,28 @@
+using System.Reflection;
 using DSAExperimentation.DataStructures.Graph.Dags.Trees;
 
 namespace DSAExperimentation.Tests.DataStructures.Graph.Dags.Trees;
 
 // The review's search-tree family, the AVL configuration: deterministic height balance through the
-// shared rotations. The map laws and the height bound are what make it AVL rather than a plain BST.
+// shared rotations. The map laws and the height bound are what make it AVL rather than a plain BST;
+// the invariant fact holds every stored height to its subtree, which the sorted input cannot see
+// because it takes only single rotations.
 public sealed partial class AvlTreeTests
 {
+    private static readonly FieldInfo RootField =
+        RequiredField(typeof(AvlTree<int>), BindingFlags.NonPublic | BindingFlags.Instance, "_root");
+
+    private static readonly Type NodeType = RootField.FieldType;
+
+    private static readonly PropertyInfo HeightProperty =
+        RequiredProperty(NodeType, "Height");
+
+    private static readonly PropertyInfo LeftProperty =
+        RequiredProperty(NodeType, "Left");
+
+    private static readonly PropertyInfo RightProperty =
+        RequiredProperty(NodeType, "Right");
+
     [Fact]
     public void SortedInput_KeepsTheHeightLogarithmic()
     {
@@ -78,5 +95,109 @@ public sealed partial class AvlTreeTests
         tree.Insert(4);
 
         Assert.Equal(1, tree.Count);
+    }
+
+    [Fact]
+    public void EveryInsertPermutation_KeepsEveryStoredHeightTrueAndBalanced()
+    {
+        foreach (var permutation in Permutations(Enumerable.Range(0, 7).ToArray()))
+        {
+            var tree = new AvlTree<int>();
+
+            foreach (var value in permutation)
+            {
+                tree.Insert(value);
+            }
+
+            var actualHeight = AssertStoredHeights(tree);
+            Assert.Equal(actualHeight, tree.Height);
+        }
+    }
+
+    [Fact]
+    public void RandomOperations_KeepEveryStoredHeightTrueAndBalanced()
+    {
+        for (var seed = 0; seed < 50; seed++)
+        {
+            var random = new Random(seed);
+            var tree = new AvlTree<int>();
+
+            for (var step = 0; step < 500; step++)
+            {
+                var value = random.Next(0, 80);
+
+                if (step % 3 == 0)
+                {
+                    tree.TryDelete(value);
+                }
+                else
+                {
+                    tree.Insert(value);
+                }
+            }
+
+            var actualHeight = AssertStoredHeights(tree);
+            Assert.Equal(actualHeight, tree.Height);
+        }
+    }
+
+    private static FieldInfo RequiredField(Type type, BindingFlags flags, string name) =>
+        type.GetField(name, flags)
+        ?? throw new InvalidOperationException($"{type.Name} no longer declares the private field {name}.");
+
+    private static PropertyInfo RequiredProperty(Type type, string name) =>
+        type.GetProperty(name, BindingFlags.Public | BindingFlags.Instance)
+        ?? throw new InvalidOperationException($"{type.Name} no longer declares the property {name}.");
+
+    private static int AssertStoredHeights(AvlTree<int> tree) =>
+        AssertStoredHeights(RootField.GetValue(tree));
+
+    private static int AssertStoredHeights(object? node)
+    {
+        if (node is null)
+        {
+            return 0;
+        }
+
+        var left = AssertStoredHeights(LeftProperty.GetValue(node));
+        var right = AssertStoredHeights(RightProperty.GetValue(node));
+        var actual = 1 + Math.Max(left, right);
+
+        if (HeightProperty.GetValue(node) is not int stored)
+        {
+            throw new InvalidOperationException("An AvlNode's Height property did not answer an int.");
+        }
+
+        Assert.Equal(actual, stored);
+        Assert.True(Math.Abs(left - right) <= 1);
+        return actual;
+    }
+
+    private static IEnumerable<int[]> Permutations(int[] values)
+    {
+        if (values.Length <= 1)
+        {
+            yield return values;
+            yield break;
+        }
+
+        for (var index = 0; index < values.Length; index++)
+        {
+            foreach (var tail in Permutations(Skipping(values, index)))
+            {
+                var permutation = new int[values.Length];
+                permutation[0] = values[index];
+                tail.CopyTo(permutation, 1);
+                yield return permutation;
+            }
+        }
+    }
+
+    private static int[] Skipping(int[] values, int index)
+    {
+        var rest = new int[values.Length - 1];
+        Array.Copy(values, 0, rest, 0, index);
+        Array.Copy(values, index + 1, rest, index, values.Length - index - 1);
+        return rest;
     }
 }

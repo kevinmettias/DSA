@@ -8301,9 +8301,9 @@ the deferred list rather than another run.
     the true return and catches a wrong false only through `Count`, while the true-on-absent case has
     no assertion; no done-when names the return, so it is an observation.
 
-- **P2.44 The AVL configuration of the search tree — REOPENED 2026-12-05 (landed DONE
-  2026-12-05 on the owner's architectural-stabilization round; no timed code changes; the records
-  pass found the double rotation leaves the demoted node's height stale).**
+- **P2.44 The AVL configuration of the search tree — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes; the records pass reopened it for the
+  double rotation's stale demoted node, and the redo closes it).**
   - Why: the review's search-tree table lists AVL beside the treap, and P2.41-P2.43 built the
     rotations and their first consumers. The deterministic counterpart to the treap's random
     priorities - one height per node and the classic double rotation - completes the pair the
@@ -8363,6 +8363,30 @@ the deferred list rather than another run.
     and zero imbalanced nodes over the exhaustive n <= 9 insert permutations, the 500 random seeds
     and both witnesses, with `[0, 2, 1]` answering `Height` 2. The file was written back from its
     saved copy and `git diff` is empty; no code, test or benchmark file changes in this commit.
+    **Resolution 2026-12-05 (redo):** the fix the re-read named is landed. `Rebalance` names the
+    child the imbalance proves it has (`node.Left is { } left`, `node.Right is { } right`) and, in
+    each double rotation, refreshes the node the first rotation demotes before the node it promotes
+    (`Refresh(left)` before `Refresh(inner)`, and its mirror), so the promoted node reads a current
+    height and every stored height matches its subtree (`AvlTree.cs:181-218`). `AvlTreeTests` gains
+    two invariant facts that walk the private nodes through reflection: every insertion order of
+    seven values (5,040) leaves each stored height equal to its subtree's real height and every node
+    balanced, and 50 seeds of 500 mixed insert/delete operations end the same way. Both facts fail
+    when either new refresh is removed alone (each removal fails both); each mutation was restored
+    byte-identically (`sha256sum` equal before and after) and the restored tree passes 6 of 6 AVL
+    facts. At HEAD the library builds with 0 warnings and 0 errors, `DSAExperimentation.Tests`
+    passes 5,601 of 5,601, `DSAExperimentation.Learning.Tests` 259 of 259 (its first run here failed
+    five generated-view facts on a test assembly the tree's reset had left stale; a rebuild moved the
+    suite from 205 to 259 cases and it passed), and `DSAExperimentation.Benchmarks.Tests` passes
+    12,785 of 12,785 run alone. The changed-line lint (the six C# phases over both Trees folders)
+    reports 0 of 242 findings on lines changed since HEAD; the rows on the two touched files -
+    `out-parameter` and `bool-parameter` on the private `Insert`/`Delete` signatures in `AvlTree.cs`,
+    `interfile-duplication` on the sorted-input fact in `AvlTreeTests.cs`, and `test-coverage`
+    because the production folder was swept without its tests - all sit on unchanged lines and
+    predate the item. The earlier landings of this item failed the full gate on one
+    `DSAExperimentation.Tests` case and, twice, one `DSAExperimentation.Benchmarks.Tests` case; the
+    item changes no benchmark, solution or timed file, no benchmark names `AvlTree`, and the whole
+    benchmark project passes here, so those failures were not this change (recorded in "L12 loop
+    decisions").
 
 - **P2.45 The sparse table and the idempotent-monoid law — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -21414,6 +21438,16 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   recorded as additions that agree with the record. Reason: later index rounds extend the page shape
   and a concept's family membership without changing the curated family, its one refinement or the
   absence of a specialization record, and a record must state which of its facts are the landing's.
+
+- 2026-12-05 — P2.44's redo passes the whole `DSAExperimentation.Benchmarks.Tests` project
+  (12,785 of 12,785, run alone at this tree) while the driver's gate failed exactly one of its
+  cases on both landing attempts of the item. The item changes no benchmark, solution or timed
+  file, no benchmark or benchmark test names `AvlTree`, and the project's test count is the same
+  12,785 here and in the gate, so that case is not this change (the gate runs three test projects
+  at once, and the project's process-fingerprint fact bounds each of its two child passes at five
+  minutes). The redo is re-committed from the same blobs so the gate retries, and the phase-2
+  audit owns the flake's disposition, as it owns the pre-existing `Learning.Tests` stack overflow
+  recorded 2026-12-04. (w5)
 
 ### L12 recorded objectives (not yet specified or authorized)
 

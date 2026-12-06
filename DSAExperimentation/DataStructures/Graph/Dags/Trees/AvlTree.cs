@@ -10,8 +10,9 @@ namespace DSAExperimentation.DataStructures.Graph.Dags.Trees;
 // tree taller than about 1.44 log2(n), which the tests check on sorted input - the case a plain BST
 // degrades to a path on.
 //
-// Rotations rewrite links only, so the two nodes each rotation rewires have their heights refreshed
-// together immediately after - the same augmentation discipline P2.43 states for sizes.
+// Rotations rewrite links only, so the nodes each rotation rewires have their heights refreshed
+// immediately after - the demoted node before the promoted one - the same augmentation discipline
+// P2.43 states for sizes.
 /// <summary>A comparer-ordered search tree kept balanced by heights and the shared rotations.</summary>
 /// <typeparam name="TValue">The value type, ordered by a comparer.</typeparam>
 public sealed class AvlTree<TValue>
@@ -181,12 +182,13 @@ public sealed class AvlTree<TValue>
     {
         var balance = BalanceOf(node);
 
-        if (balance > 1)
+        if (balance > 1 && node.Left is { } left)
         {
-            if (BalanceOf(node.Left!) < 0)
+            if (BalanceOf(left) < 0)
             {
-                var inner = BinaryTreeRotations.RotateLeft(node.Left!);
+                var inner = BinaryTreeRotations.RotateLeft(left);
                 node.Left = inner;
+                Refresh(left);
                 Refresh(inner);
             }
 
@@ -196,12 +198,13 @@ public sealed class AvlTree<TValue>
             return pivot;
         }
 
-        if (balance < -1)
+        if (balance < -1 && node.Right is { } right)
         {
-            if (BalanceOf(node.Right!) > 0)
+            if (BalanceOf(right) > 0)
             {
-                var inner = BinaryTreeRotations.RotateRight(node.Right!);
+                var inner = BinaryTreeRotations.RotateRight(right);
                 node.Right = inner;
+                Refresh(right);
                 Refresh(inner);
             }
 
