@@ -1,11 +1,17 @@
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees.Arrays;
 using DSAExperimentation.DataStructures.RangeQuery;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 
 namespace DSAExperimentation.DataStructures.FenwickTree;
 
 // The one Fenwick tree (ARCHITECTURE.md §13.13): Add climbs the update tree and PrefixQuery the
-// query tree, the two trees FenwickIndex names. RangeFenwickTree is this tree configured for range
-// updates, over the direct product of TOperation with itself, so the walks are written here once.
+// query tree, the two forests the array holds. Each is a walk up a parent chain (ParentChain) over the
+// tree's parent step (FenwickUpdateTreeParent, FenwickQueryTreeParent), with what a node does to the
+// walk as its algebra (FenwickCombineAlgebra, FenwickPrefixAlgebra), so the structure's operations are
+// tree walks rather than loops beside a tree witness. RangeFenwickTree is this tree configured for
+// range updates, over the direct product of TOperation with itself, and PrefixFenwickTree makes the
+// same two walks, so the walks are written once.
 //
 // Add/PrefixQuery/Query are O(log n) - depends on FenwickArray<Element>.Get/Set being O(1). See
 // ARCHITECTURE.md §8.
@@ -66,13 +72,11 @@ public sealed class FenwickTree<Element, TOperation> : IRangeQuery<Element>
     {
         ValidateIndex(index);
 
-        for (var oneBasedIndex = index + 1;
-            oneBasedIndex <= _size;
-            oneBasedIndex = FenwickIndex.UpdateTreeParent(oneBasedIndex))
-        {
-            var combined = TOperation.Combine(_nodes.Get(oneBasedIndex), delta);
-            _nodes.Set(oneBasedIndex, combined);
-        }
+        ParentChain.Reduce(
+            index + 1,
+            new FenwickUpdateTreeParent(_size),
+            new FenwickCombineAlgebra<Element, TOperation>(_nodes),
+            delta);
     }
 
     /// <summary>Combines every element from index 0 through a given index.</summary>
@@ -85,16 +89,11 @@ public sealed class FenwickTree<Element, TOperation> : IRangeQuery<Element>
     {
         ValidateIndex(index);
 
-        var result = TOperation.Identity;
-
-        for (var oneBasedIndex = index + 1;
-            oneBasedIndex > 0;
-            oneBasedIndex = FenwickIndex.QueryTreeParent(oneBasedIndex))
-        {
-            result = TOperation.Combine(result, _nodes.Get(oneBasedIndex));
-        }
-
-        return result;
+        return ParentChain.Reduce(
+            index + 1,
+            default(FenwickQueryTreeParent),
+            new FenwickPrefixAlgebra<Element, TOperation>(_nodes),
+            TOperation.Identity);
     }
 
     /// <summary>Combines every element from one index through another.</summary>

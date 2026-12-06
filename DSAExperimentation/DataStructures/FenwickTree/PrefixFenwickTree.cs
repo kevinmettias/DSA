@@ -1,3 +1,5 @@
+using DSAExperimentation.DataStructures.Graph.Dags.Trees;
+using DSAExperimentation.DataStructures.Graph.Dags.Trees.Arrays;
 using DSAExperimentation.Domain.Mathematics.Algebra;
 
 namespace DSAExperimentation.DataStructures.FenwickTree;
@@ -9,8 +11,10 @@ namespace DSAExperimentation.DataStructures.FenwickTree;
 // requirement its own two operations actually use, so a min/max-style monoid that has no inverse can
 // back a prefix structure.
 //
-// It is the same two walks - FenwickIndex.UpdateTreeParent and QueryTreeParent over FenwickArray - so
-// the low-bit-aligned decomposition is shared rather than reimplemented, and only the algebra narrows.
+// It is the same two walks FenwickTree makes - ParentChain up FenwickUpdateTreeParent with
+// FenwickCombineAlgebra, and up FenwickQueryTreeParent with FenwickPrefixAlgebra, over FenwickArray -
+// so the low-bit-aligned decomposition is shared rather than reimplemented, and only the law asked of
+// TOperation narrows.
 /// <summary>
 /// A Fenwick tree over a commutative monoid that combines a value into one element and answers prefix combinations in O(log n).
 /// </summary>
@@ -59,13 +63,11 @@ public sealed class PrefixFenwickTree<Element, TOperation>
     {
         ValidateIndex(index);
 
-        for (var oneBasedIndex = index + 1;
-            oneBasedIndex <= _size;
-            oneBasedIndex = FenwickIndex.UpdateTreeParent(oneBasedIndex))
-        {
-            var combined = TOperation.Combine(_nodes.Get(oneBasedIndex), value);
-            _nodes.Set(oneBasedIndex, combined);
-        }
+        ParentChain.Reduce(
+            index + 1,
+            new FenwickUpdateTreeParent(_size),
+            new FenwickCombineAlgebra<Element, TOperation>(_nodes),
+            value);
     }
 
     /// <summary>Combines every element from index 0 through a given index.</summary>
@@ -78,16 +80,11 @@ public sealed class PrefixFenwickTree<Element, TOperation>
     {
         ValidateIndex(index);
 
-        var result = TOperation.Identity;
-
-        for (var oneBasedIndex = index + 1;
-            oneBasedIndex > 0;
-            oneBasedIndex = FenwickIndex.QueryTreeParent(oneBasedIndex))
-        {
-            result = TOperation.Combine(result, _nodes.Get(oneBasedIndex));
-        }
-
-        return result;
+        return ParentChain.Reduce(
+            index + 1,
+            default(FenwickQueryTreeParent),
+            new FenwickPrefixAlgebra<Element, TOperation>(_nodes),
+            TOperation.Identity);
     }
 
     private void ValidateIndex(int index) => RangeBounds.ValidateIndex(index, _size, IndexOutOfBoundsMessage);

@@ -8,9 +8,10 @@ namespace DSAExperimentation.DataStructures.FenwickTree;
 // to the node holding the elements just before i's range, so a prefix query walks QueryTreeParent
 // down to 0, the query tree's root, which holds nothing.
 //
-// Neither tree is a topology witness the generic tree engines could walk (ARCHITECTURE.md §13.13):
-// a node is an index into the array, not an object, and which children a node has depends on the
-// array's length, which a static GetChildren(node) cannot see.
+// The steps are not witnesses themselves: a static GetChildren(node) cannot see the array's length,
+// on which a node's children depend. The witnesses in Graph/Dags/Trees/Arrays/ carry it - the parent
+// steps FenwickUpdateTreeParent and FenwickQueryTreeParent, which the tree's walks climb, and the
+// successor views built from them (ARCHITECTURE.md §13.13).
 //
 // Each step is written out rather than through a shared lowest-set-bit helper, so a walk that
 // inlines it inlines one method, not two (§19.8).

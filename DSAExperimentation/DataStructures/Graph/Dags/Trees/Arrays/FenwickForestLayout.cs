@@ -1,54 +1,60 @@
-using DSAExperimentation.DataStructures.FenwickTree;
 using DSAExperimentation.DataStructures.Graph.Contracts.Ordering;
+using DSAExperimentation.DataStructures.Graph.Contracts.Topologies;
 
 namespace DSAExperimentation.DataStructures.Graph.Dags.Trees.Arrays;
 
 // The child relation of one of the two trees a Fenwick array holds implicitly, built once from the
-// size: the positions whose parent step lands on a position in 1..n are that position's children in
-// increasing order, and a position whose step lands outside is a forest root. Both witnesses share
-// this scan; FenwickIndex names the two steps, so a witness passes one of them and nothing restates
-// the arithmetic.
+// size and the tree's parent step: the positions whose parent is a position are that position's
+// children in increasing order, and a position with no parent is a forest root. Both successor
+// witnesses share this scan, and it reads the same step the tree's own walks climb
+// (FenwickUpdateTreeParent, FenwickQueryTreeParent), so the downward view is the upward one turned
+// round rather than a second statement of the arithmetic.
 internal sealed class FenwickForestLayout
 {
     private readonly int[] _childStarts;
 
     private readonly int[] _childCounts;
 
-    public int[] Children { get; }
+    public int[] Children { get; private set; } = [];
 
-    public int[] Roots { get; }
+    public int[] Roots { get; private set; } = [];
 
-    public FenwickForestLayout(int size, Func<int, int> parentOf)
+    private FenwickForestLayout(int size)
     {
         _childStarts = new int[size + 1];
         _childCounts = new int[size + 1];
-        Roots = CountChildren(size, parentOf);
-        Children = new int[StartChildren(size)];
-        FillChildren(size, parentOf);
     }
 
     public OffsetChildren Successors(int position) =>
         new(Children, _childStarts[position], _childCounts[position]);
 
-    // The update tree climbs by adding the lowest set bit, so a position whose step passes the end is
-    // a root; the query tree climbs by taking it away, so a position whose step lands at 0 is one.
     public static FenwickForestLayout UpdateTree(int size) =>
-        new(size, FenwickIndex.UpdateTreeParent);
+        From(size, new FenwickUpdateTreeParent(size));
 
     public static FenwickForestLayout QueryTree(int size) =>
-        new(size, FenwickIndex.QueryTreeParent);
+        From(size, default(FenwickQueryTreeParent));
 
-    // One pass counts each position's children and collects the positions whose step leaves the
-    // forest, in increasing position order.
-    private int[] CountChildren(int size, Func<int, int> parentOf)
+    private static FenwickForestLayout From<TStep>(int size, TStep step)
+        where TStep : struct, IParentStep<int>
+    {
+        var layout = new FenwickForestLayout(size);
+        layout.Roots = layout.CountChildren(size, step);
+        layout.Children = new int[layout.StartChildren(size)];
+        layout.FillChildren(size, step);
+
+        return layout;
+    }
+
+    // One pass counts each position's children and collects the positions with no parent, in
+    // increasing position order.
+    private int[] CountChildren<TStep>(int size, TStep step)
+        where TStep : struct, IParentStep<int>
     {
         var roots = new List<int>();
 
         for (var position = 1; position <= size; position++)
         {
-            var parent = parentOf(position);
-
-            if (IsInside(parent, size))
+            if (step.TryParent(position, out var parent))
             {
                 _childCounts[parent]++;
             }
@@ -75,21 +81,18 @@ internal sealed class FenwickForestLayout
         return total;
     }
 
-    private void FillChildren(int size, Func<int, int> parentOf)
+    private void FillChildren<TStep>(int size, TStep step)
+        where TStep : struct, IParentStep<int>
     {
         var next = new int[size + 1];
         Array.Copy(_childStarts, next, _childStarts.Length);
 
         for (var position = 1; position <= size; position++)
         {
-            var parent = parentOf(position);
-
-            if (IsInside(parent, size))
+            if (step.TryParent(position, out var parent))
             {
                 Children[next[parent]++] = position;
             }
         }
     }
-
-    private static bool IsInside(int position, int size) => position >= 1 && position <= size;
 }
