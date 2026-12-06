@@ -8924,6 +8924,49 @@ the deferred list rather than another run.
     family's path beside the existing three; `DSA.slnx` built with 0 warnings and 0 errors,
     `DSAExperimentation.Tests` passed 5,358 of 5,358 and `DSAExperimentation.Learning.Tests` passed
     205 of 205.
+    **Re-read 2026-12-05 (records pass):** the record holds at HEAD, with its two passing counts and
+    its "beside the existing three" families marked as the landing's. `ed4650cf7` is an ancestor of
+    HEAD and touched fifteen files - the two concepts and their authored documents, the family
+    definition and its prose, the curated refinement, the regenerated concept pages, README, study
+    views and progress page, `relationships.tsv` and this item - none a library, LeetCode, solution,
+    benchmark or timed file, so the item's "the library, its tests and the LeetCode tiers are
+    unchanged" holds of the landing. The two concept sources are byte-identical at HEAD; the family
+    source gained `AlgebraicLaw` at the head of its study order in P2.108, which also added the five
+    law-witness rows, and P2.109 added the requirement on the law; the two documents gained their
+    remaining sections in P2.81 and P2.108. None of that changes a concept, a variation or the record.
+    At HEAD `RangeAggregation` states its three variations and the `ToPrefixDifference` record over
+    `SegmentTree<,>`, `FenwickTree<,>` and `SparseTable<,>` against `PrefixSums<,>`, evidenced by
+    `RangeSumQueryImmutableBenchmarks`; `PrefixDifference` is the group concept;
+    `IncrementalAggregationFamily.StudyOrder` runs `AlgebraicLaw`, `RangeAggregation`,
+    `PrefixDifference`; the refinement states `PrefixDifference` refines `RangeAggregation` with
+    `PrefixSums.cs` as its source; and both documents carry all twelve authored sections, the
+    specialization heading `Specialization: Range aggregation to Prefix difference` among them in the
+    To concept's document. The generated `RangeAggregation` page renders that heading, the record's
+    two implementation lists and its evidence, and its related-concepts section states the refinement
+    and the requirement; the README lists the two concepts under the family in the study order, and
+    the study path lists the three concepts. The derived index still matches its regeneration, so the
+    proof's "byte-identical when regenerated" holds at HEAD as it did at the landing. The proof
+    reran: the 74 focused facts pass; removing `RangeAggregation` from the family's study order failed
+    exactly four - `FamilyDefinitionRulesTests`' clean case,
+    `ConceptPagesTests.GeneratedPages_MatchTheCode` and
+    `TheReadme_ListsEachFamilysConceptsInItsStudyOrder`, and
+    `StudyPagesTests.GeneratedStudyPages_MatchTheCode` - and the byte-identical restore left
+    `git status` and `git diff` empty, the rebuilt tree with 0 warnings and the focused facts green.
+    At HEAD the Release library and Learning.Tests build with 0 warnings,
+    `DSAExperimentation.Tests` passes 5,599 of 5,599 and `DSAExperimentation.Learning.Tests` 259 of
+    259, so the record's 5,358 and 205 are the landing's counts. This is the pass's unit because
+    every implementable item is claimed (`measure-phase-2` and `records-p1.5-w2-audit` by claim
+    directories with no owner file, `records-p2.2-w1-audit` by w2, `records-p2.53-audit` by w3,
+    `records-p2.54-audit` by w1, and P2.44 by w5) or deferred by the owner's 2026-12-04 directive
+    (P2.7-W2b to W2d, P2.8b on the owner queue, P3.3-W2 and P3.4, and phase 4's items), and P2.55 is
+    the next phase-2 item no records claim had covered. It claims `records-p2.55-audit`. Checked: the
+    ancestry, the landing's stat, message and file list, the diff since over the concept, family and
+    relationship folders, the concept, family and refinement sources at HEAD, both documents'
+    sections and the specialization heading, the generated page's related and specialization
+    sections, the README and the study path, the derived index's freshness, the focused facts before,
+    under and after the mutation, the Release build, both suites, and `git status`/`git diff` empty
+    after the restore. Docs-only, so the ledger is the only changed file and no lint scope applies
+    beyond the lander's gate. (w4)
 
 - **P2.56 The frontier-exploration family's first curation — DONE (2026-12-05; the owner's
   architectural-stabilization round; no timed code changes).**
@@ -21287,6 +21330,37 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   tests); two code files and this ledger changed. This is the pass's unit because every
   implementable item is claimed or deferred by the owner's 2026-12-04 directive, and P2.53 was the
   next phase-2 library item no records claim had covered. It claims `records-p2.53-audit`. (w3)
+- 2026-12-05 — P2.55's incremental-aggregation curation record holds when re-read against HEAD, with
+  its two passing counts and its "beside the existing three" families marked as the landing's.
+  `ed4650cf7` is an ancestor of HEAD and touched fifteen files - the two concepts and their
+  documents, the family definition and prose, the curated refinement, the regenerated concept pages,
+  README, study views and progress page, `relationships.tsv` and this item - none a library,
+  LeetCode, solution, benchmark or timed file. The two concept sources are byte-identical at HEAD;
+  the family source gained `AlgebraicLaw` at its study order's head in P2.108 (with the five
+  law-witness rows) and P2.109's requirement row, and the documents gained their remaining sections
+  in P2.81 and P2.108 - no concept, variation or record changed. At HEAD `RangeAggregation` carries
+  its three variations and the `ToPrefixDifference` record over `SegmentTree<,>`, `FenwickTree<,>`
+  and `SparseTable<,>` against `PrefixSums<,>` with `RangeSumQueryImmutableBenchmarks` as evidence;
+  `PrefixDifference` is the group concept; the family's study order runs `AlgebraicLaw`,
+  `RangeAggregation`, `PrefixDifference`; the refinement states the concepts' relation; both
+  documents carry all twelve sections and the To document its specialization heading; and the
+  generated page, README and study path render the record, the two concepts and the three-concept
+  path. The derived index matches its regeneration. The proof reran: the 74 focused facts pass;
+  removing `RangeAggregation` from the study order failed exactly the family rule, both freshness
+  checks and the README order test (4 of 38), and the byte-identical restore left `git status` and
+  `git diff` empty with the focused facts green. At HEAD the Release library builds with 0 warnings,
+  `DSAExperimentation.Tests` passes 5,599 of 5,599 and `DSAExperimentation.Learning.Tests` 259 of
+  259, so 5,358 and 205 are the landing's counts. This is the pass's unit because every implementable
+  item is claimed (`measure-phase-2` and `records-p1.5-w2-audit` by claim directories with no owner
+  file, `records-p2.2-w1-audit` by w2, `records-p2.53-audit` by w3, `records-p2.54-audit` by w1,
+  and P2.44 by w5) or deferred by the owner's 2026-12-04 directive (P2.7-W2b to W2d, P2.8b on the
+  owner queue, P3.3-W2 and P3.4, and phase 4's items), and P2.55 is the next phase-2 item no records
+  claim had covered. It claims `records-p2.55-audit`. Checked: the ancestry, the landing's stat and
+  file list, the diff since over the three folders, the sources and documents at HEAD, the generated
+  page's related and specialization sections, the README and study path, the index's freshness, the
+  focused facts before, under and after the mutation, the Release build, both suites, and
+  `git status`/`git diff` empty after the restore. Docs-only, so the ledger is the only changed file
+  and no lint scope applies beyond the lander's gate. (w4)
 
 ### L12 recorded objectives (not yet specified or authorized)
 
