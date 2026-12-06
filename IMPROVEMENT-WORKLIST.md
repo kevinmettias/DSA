@@ -11853,6 +11853,29 @@ Reconciliation:
   - Proof: the three facts pass; the main test project passes 5,602 of 5,602 and the learning suite
     259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
 
+- **P2.159 The number-theory family is cross-checked on random inputs — DONE (2026-12-05; the
+  owner's architectural-stabilization round; no timed code changes).**
+  - Why: the review's contract-testing posture is to hold fast routines to independently computed
+    answers, and the number-theory family's tests are examples; a wrong Euclidean step, a repeated
+    multiplication, a root estimate or a trial-division bound only shows across many seeded inputs.
+  - Change:
+    - Six seeded facts over 200 samples each compare greatest common divisor against a downward
+      divisor search (and check its symmetry), the least common multiple against the multiple of that
+      divisor, modular power against repeated multiplication with C# sign rules, the integer square
+      root against a corrected floating estimate, primality against trial division, and the distinct
+      prime factors against primality and the remainder that dividing every factor out leaves. The
+      first factorization law - that the distinct factors' product returns the number - failed on
+      73,225, whose support has repeated powers; the law was corrected rather than the routine. The
+      class split in two when the size check found two unshared clusters.
+  - Territory: `DSAExperimentation.Tests/Algorithms/NumberTheory/NumberTheoryCrossCheckTests.cs`,
+    `PrimeAndPowerCrossCheckTests.cs`; this item.
+  - Done when: the main test project passes with the six facts, the learning suite is unchanged, and
+    the gate reports no finding on the new files.
+  - Must not: use the routine under test as its own reference, or weaken a law to fit an observed
+    value without stating why the law was wrong.
+  - Proof: the six facts pass; the main test project passes 5,608 of 5,608 and the learning suite 259
+    of 259; the gate reports 0 findings; `DSA.slnx` builds with 0 warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
