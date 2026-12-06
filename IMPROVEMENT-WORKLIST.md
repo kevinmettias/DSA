@@ -11965,6 +11965,28 @@ Reconciliation:
     5,616 and the learning suite 259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0
     warnings and 0 errors.
 
+- **P2.164 Both retrograde solvers agree with a fixed-point model — DONE (2026-12-05; the owner's
+  architectural-stabilization round; no timed code changes).**
+  - Why: the solvers' tests use graphs whose values were worked by hand; the two implementations -
+    the reverse-degree pass and the predecessor walk - could diverge on cycles, self-loops or a
+    mixed graph only random shapes form.
+  - Change:
+    - A differential test builds 200 seeded token graphs of up to eight positions with random
+      distinct edges (self-loops and cycles included) under normal play, values every position by a
+      fixed-point iteration of the rule - no moves is a loss, a lost successor a win, all won
+      successors a loss, unknown at rest a draw - and checks both `Solve` and `SolveByPredecessors`
+      against it position by position.
+  - Territory:
+    `DSAExperimentation.Tests/Algorithms/GameSearch/RetrogradeAnalysisDifferentialTests.cs`; this
+    item.
+  - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
+    gate reports no finding on the new file.
+  - Must not: reuse either solver's bookkeeping in the model, or claim the moves-to-end values are
+    checked (only the outcomes are).
+  - Proof: the differential fact passes over its 200 graphs; the main test project passes 5,625 of
+    5,625 and the learning suite 259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0
+    warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
