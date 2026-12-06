@@ -984,7 +984,7 @@ co-locates with it:
 | `Sequences/Deques/Monotonic/` | `IWindowOrder`, `MaxWindowOrder`, `MinWindowOrder`, `MonotonicDeque` — composes the unbounded `CircularBuffer` (§19.1, §20); `MinMaxWindow` — one `MonotonicDeque` per order (§19.1) |
 | `Sequences/Deques/Queues/` | `Queue`, `BoundedQueue` — `CircularBuffer` unbounded and bounded, restricted to FIFO's ends (§20) |
 | `Sequences/Deques/Stacks/` | `Stack` — composes `DynamicArray` (§4.1) |
-| `Sequences/Linked/` | `DoublyLinkedList`, `DoublyLinkedListNode`, the one linked node with `Previous` added (§13.7, §13.11); `LinkedNode` — the one linked node: a value and the forward link every list has, from which the singly, doubly and random-pointer nodes derive; `CycleDetection`, Floyd's walk over the forward link alone (§13.11); `LinkedSuccessors`, the forward path as a tree-tier successor topology, so graph, DAG and tree engines walk any linked configuration, and `DoublyLinkedPredecessors`, the doubly linked list's reverse path as its own tree-tier view, and `RandomPointerSuccessors`, the random-pointer list's path plus reference edges at the graph tier (§13.11); `SinglyLinkedListNode`, `RandomLinkedListNode`, the one linked node with `Random` added (§13.7, §13.11) |
+| `Sequences/Linked/` | `DoublyLinkedList`, `DoublyLinkedListNode`, the one linked node with `Previous` added (§13.7, §13.11); `LinkedNode` — the one linked node: a value and the forward link every list has, from which the singly, doubly and random-pointer nodes derive; `CycleDetection`, Floyd's walk over the forward link alone (§13.11); `LinkedSuccessors`, the forward links as a graph-tier successor topology, so a graph engine walks any linked configuration, and `DoublyLinkedPredecessors`, the doubly linked list's reverse links as their own graph-tier view (a caller may link a node back into its own list, so neither claims the tree tier), and `RandomPointerSuccessors`, the random-pointer list's path plus reference edges at the graph tier (§13.11); `SinglyLinkedListNode`, `RandomLinkedListNode`, the one linked node with `Random` added (§13.7, §13.11) |
 | `Sequences/Text/` | `SuffixArray`, `SuffixArrayIndex` (the array kept with its text, for pattern queries), `LongestCommonPrefixQueries` (a range minimum beside the array); `RollingHash`, `RollingHashLane`, `RollingHashValue` |
 
 **`Algorithms/`** is organized by utility, and holds the Operations not hardwired to one of this
@@ -1829,13 +1829,19 @@ over the singly linked node is what it declares:
 | `DoublyLinkedListNode<TValue>` | `LinkedNode<TNode, TValue>` | `Previous`, the back link `DoublyLinkedList`'s O(1) unlink needs |
 | `RandomLinkedListNode<TValue>` | `LinkedNode<TNode, TValue>` | `Random`, LC 138's pointer to any node |
 
-**The forward link is also a topology.** `LinkedSuccessors<TNode,TValue>` declares the tree tier over
-`LinkedSuccessorsChildren`, exposing only `Next`: a path has at most one successor and unique
-ancestry, so a graph, DAG or tree engine walks any linked configuration unchanged. A doubly linked
+**The forward link is also a topology.** `LinkedSuccessors<TNode,TValue>` declares the graph tier over
+`LinkedSuccessorsChildren`, exposing only `Next`, so a graph engine walks any linked configuration
+unchanged. Each node has at most one successor, but that is not unique ancestry: a caller may link a
+node back into its own list, as LeetCode's cycle problems do and `CycleDetection` exists for, and the
+node the cycle re-enters then has two predecessors and the path never ends. The witness once declared
+the tree tier, whose walks keep no visited set and would go round such a list forever; it takes any
+node, so it cannot promise what only a list known to end - one `DoublyLinkedList` holds between its
+sentinels - would keep (2026-12-05). `LinkedSuccessorsCycleTests` walks a cyclic list with a graph
+walk and reaches each node once. A doubly linked
 node's `Previous` and a random-pointer node's `Random` are different relations, each its own view,
 never something the forward topology silently mixes in (the architecture review of 2026-12-04).
-`DoublyLinkedPredecessors` states the reverse relation the same way, so a doubly linked list's two
-directions are separately nameable topologies. `RandomPointerSuccessors` states the third relation the review's table
+`DoublyLinkedPredecessors` states the reverse relation the same way, at the same tier, so a doubly
+linked list's two directions are separately nameable topologies. `RandomPointerSuccessors` states the third relation the review's table
 names - a random-pointer node's forward link and arbitrary reference as one graph-tier view - and
 claims no stronger tier because a reference may share a node or close a cycle.
 
