@@ -12029,6 +12029,28 @@ Reconciliation:
     5,631 and the learning suite 259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0
     warnings and 0 errors.
 
+- **P2.167 The backtracking engine enumerates exactly the exhaustive solutions — DONE
+  (2026-12-05; the owner's architectural-stabilization round; no timed code changes).**
+  - Why: the engine's tests are hand scenarios - subsets, subsequences, n-queens; random binary
+    constraints over a small assignment problem exercise its pruning, its shared mutable state and
+    the completeness of unchoose on interleavings the scenarios do not form.
+  - Change:
+    - A differential test builds 100 seeded assignment problems of one to five positions over one to
+      four values with a random binary constraint between every pair, and checks that the engine's
+      enumerated solution set equals the exhaustive assignment set, that `TrySearch` answers exactly
+      whether a solution exists, and that a reported solution satisfies every constraint.
+    - Harness lesson recorded: the engine re-offers a solution state to its candidates, so a
+      scenario's candidates must run out there; the first draft's scenario did not and overflowed.
+  - Territory: `DSAExperimentation.Tests/Algorithms/Backtracking/BacktrackingDifferentialTests.cs`;
+    this item.
+  - Done when: the main test project passes with the fact, the learning suite is unchanged, and the
+    gate reports no finding on the new file.
+  - Must not: reuse the engine as its own reference, or let the scenario's candidates stay open at a
+    solution state.
+  - Proof: the differential fact passes over its 100 problems; the main test project passes 5,632 of
+    5,632 and the learning suite 259 of 259; the gate reports 0 findings; `DSA.slnx` builds with 0
+    warnings and 0 errors.
+
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
 **DEFERRED for this round by the owner's 2026-12-04 directive (see the phase-2 preamble): no
