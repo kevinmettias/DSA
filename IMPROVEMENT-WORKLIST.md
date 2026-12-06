@@ -21449,6 +21449,63 @@ Decisions the loop made within §21 and the existing rulings: date, decision, on
   audit owns the flake's disposition, as it owns the pre-existing `Learning.Tests` stack overflow
   recorded 2026-12-04. (w5)
 
+- 2026-12-05 — P2.54's record holds when re-read at HEAD after the lander rejected the audit's first
+  commit on an unrelated test failure; the record's passing counts are marked as the landing's and the
+  two stale-documentation defects a later unledgered commit left are corrected in this commit.
+  `172fe1e94` is an ancestor of HEAD and touched exactly the item's seven files - the three constraint
+  sources, `MaximumMultiplicityTests.cs`, `ARCHITECTURE.md`, the generated `relationships.tsv` and this
+  ledger. The class and its test were changed after the landing by `a6be8516d` (an unledgered library
+  commit, not a phase item): it relaxed `IAllDifferent` and `IMaximumMultiplicity` to no element
+  constraint, made the pairwise strategies `IEquatable` rather than `IComparable`, and added
+  `HashedAllDifferent`/`HashedMaximumMultiplicity`, so the item's "the two strategies" is three at HEAD
+  and its must-not's "unchanged" refers to the landing, not to later authorized work - no P2.54 file
+  changed between the two commits any other way.
+  At HEAD `IMaximumMultiplicity<TElement>` states the rule through one `static abstract bool
+  Holds(ReadOnlySpan<TElement> values, int limit)`; `PairwiseMaximumMultiplicity` counts each value's
+  occurrences by comparing every pair, O(n²) with no allocation, `IEquatable`, throws on a negative
+  limit, and its per-first count catches a value over the limit at the last pair; and
+  `SortedMaximumMultiplicity` copies, sorts and measures each equal run, O(n log n) with one array,
+  `IComparable`, throwing on a negative limit and keeping the item's explicit zero-limit rule
+  (`limit == 0` admits only the empty run) ahead of the sort, because a lone value's run never reaches
+  the neighbour comparison - the defect the item's Proof records. The index carries the three
+  cardinality `implements` rows (relationships.tsv:3278, :3280, :3282), and §13's Constraints row names
+  all eight types and three checking strategies.
+  The proof reran on the new HEAD: the four `MaximumMultiplicityTests` and three `AllDifferentTests`
+  pass (7 of 7); changing the sorted strategy's zero-limit guard from `limit == 0` to `limit < 0`
+  failed exactly `EveryStrategy_AgreesOnRandomRuns` (1 failed, 6 passed), and reverting that one line
+  left `git status` and `git diff` empty and the focused run green at 7 of 7 again.
+  Corrections made in this commit: `a6be8516d` left four `<typeparam>` lines saying "ordered by its
+  own comparison" on contracts and strategies that now require equality or nothing
+  (`IAllDifferent.cs`, `IMaximumMultiplicity.cs`, `PairwiseAllDifferent.cs`,
+  `PairwiseMaximumMultiplicity.cs`), and left §13's Constraints row naming six types and "two checking
+  strategies"; the lines now say what each type requires, and the row names the two hashed types and
+  three strategies and states that the contracts ask nothing of the element. `SortedMaximumMultiplicity`'s
+  header comment also changes: restored byte-identically after the mutation, it still described "the
+  second strategy the contract is earned by" and left unnamed the `IComparable` requirement it now has
+  among three, as `SortedAllDifferent`'s does.
+  At HEAD the Release library builds with 0 warnings and 0 errors, `DSAExperimentation.Tests` passes
+  5,632 of 5,632 and `DSAExperimentation.Learning.Tests` passes 259 of 259, so the landing's 5,358
+  and 205 remain the landing's counts. The landing changed no LeetCode, benchmark or solution file, and
+  neither does this commit; the catalog is untouched. Lint: the `clean-file` sweep over the constraints
+  folder reports the same 2 live findings as the first attempt (`nesting-depth` at
+  `PairwiseMaximumMultiplicity.cs:30` and the literal at `SortedAllDifferent.cs:18`), and the
+  `api-documentation` phase reports 6 `doc-placement` findings on the strategies' method docs
+  (`HashedAllDifferent.cs:12`, `HashedMaximumMultiplicity.cs:12`, `PairwiseAllDifferent.cs:11`,
+  `PairwiseMaximumMultiplicity.cs:11`, `SortedAllDifferent.cs:13`, `SortedMaximumMultiplicity.cs:13`),
+  all pre-existing and off the diff - `diff-scoped-findings` reports 0 of 8 on lines changed since
+  HEAD - and `declare-types` and `code-shape` report 0 live.
+  This is the redo of the previous pass's P2.54 audit, which the lander did not land: the full gate
+  reported `DSAExperimentation.Benchmarks.Tests` failing 1 of 12,785 while that commit changed only doc
+  comments, one ARCHITECTURE row backed by the generated index and this ledger, none of which a
+  benchmark test reads, and the shared note shows w5's earlier gate recording the identical
+  one-of-12,785 failure on its own unrelated commit. The redo re-read the item and reran its proof
+  against the newer HEAD rather than trusting the first pass's counts. It keeps `records-p2.54-audit`.
+  Checked: the ancestry, the landing's stat, message and file list, `a6be8516d`'s message and stat, the
+  three sources and the contract at HEAD, the test file, the three generated rows, §13's row, the
+  Release build, the focused run before, under and after the mutation, both full suites, the lint
+  sweeps and their diff scoping, and `git status`/`git diff` showing only the corrections and the
+  ledger. (w1)
+
 ### L12 recorded objectives (not yet specified or authorized)
 
 Recorded so that none is lost under phase 7's "the families". Each is specified like phase 0, with

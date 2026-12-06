@@ -4,7 +4,7 @@ namespace DSAExperimentation.Domain.Mathematics.Constraints;
 // is what a short run - a Sudoku region of at most nine cells, a window of a few values - should pay.
 // It needs only equality, the weakest requirement any strategy can have.
 /// <summary>Checks all-different by comparing every pair of values.</summary>
-/// <typeparam name="TElement">The element type, ordered by its own comparison.</typeparam>
+/// <typeparam name="TElement">The element type, compared by its own equality.</typeparam>
 public readonly struct PairwiseAllDifferent<TElement> : IAllDifferent<TElement>
     where TElement : IEquatable<TElement>
 {

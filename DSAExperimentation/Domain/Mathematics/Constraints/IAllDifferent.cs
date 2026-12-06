@@ -12,7 +12,7 @@ namespace DSAExperimentation.Domain.Mathematics.Constraints;
 // one a hash consistent with it - so each strategy states its own requirement, and a value with
 // equality but no order (a grid coordinate, a record) can still be checked.
 /// <summary>The constraint that no two values of a run are equal.</summary>
-/// <typeparam name="TElement">The element type, ordered by its own comparison.</typeparam>
+/// <typeparam name="TElement">The element type, compared by its own equality by the checking strategy.</typeparam>
 public interface IAllDifferent<TElement>
 {
     /// <summary>Tells whether every value of a run is different from every other.</summary>
