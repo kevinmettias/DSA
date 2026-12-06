@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Games.Sudoku.Regions;
+using DSAExperimentation.Domain.Games.Sudoku;
 
 namespace DSAExperimentation.Tests.Domain.Games.Sudoku.Fixtures;
 

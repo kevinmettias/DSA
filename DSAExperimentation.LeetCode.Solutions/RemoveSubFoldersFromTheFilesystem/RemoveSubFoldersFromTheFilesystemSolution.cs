@@ -1,4 +1,3 @@
-using DSAExperimentation.Domain.Computing.Filesystem;
 using DSAExperimentation.Domain.Computing.Paths;
 using DSAExperimentation.Algorithms.Sequences.Sorting;
 
@@ -14,7 +13,7 @@ namespace DSAExperimentation.LeetCode.Solutions.RemoveSubFoldersFromTheFilesyste
 // "/a/b/c" even though it shares that raw string prefix, so a folder lies inside
 // another only where the separator follows that prefix.
 //
-// That rule and the separator are the filesystem's (Domain/Computing/Filesystem), and both arms
+// That rule and the separator are the filesystem's (Domain/Computing/Paths), and both arms
 // ask it of NamePath<FolderPaths>, which reads the separator in place instead of building
 // "<folder>/" (ARCHITECTURE §17.5). What they differ in is which pairs they ask about.
 [LeetCodeQuestion("remove-sub-folders-from-the-filesystem", LeetCodeAnswerOrder.AnyOrder)]

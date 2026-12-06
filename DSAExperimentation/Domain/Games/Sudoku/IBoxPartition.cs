@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Combinatorics.LatinSquares;
 
-namespace DSAExperimentation.Domain.Games.Sudoku.Regions;
+namespace DSAExperimentation.Domain.Games.Sudoku;
 
 // Regions that are boxes: rectangles BoxRows tall and BoxColumns wide, tiling a board whose side is
 // their product. Classic Sudoku's boxes are 3x3, a 6x6 board's 2x3 and a 16x16 board's 4x4. The

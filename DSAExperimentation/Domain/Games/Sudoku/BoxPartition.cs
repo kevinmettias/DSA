@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Games.Sudoku.Regions;
+namespace DSAExperimentation.Domain.Games.Sudoku;
 
 // A board n = BoxRows x BoxColumns a side is cut into bands of BoxRows rows and stacks of
 // BoxColumns columns. A band holds n / BoxColumns boxes side by side, which is BoxRows of them, so

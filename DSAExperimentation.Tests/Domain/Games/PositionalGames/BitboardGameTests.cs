@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Games.PositionalGames;
 using DSAExperimentation.Domain.Games.PositionalGames.InARow;
-using DSAExperimentation.Domain.Games.TicTacToe;
+using DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe;
 using DSAExperimentation.Tests.Domain.Games.PositionalGames.InARow.Fixtures;
 using DSAExperimentation.Algorithms.Search.GameSearch;
 using ConnectFourGame = DSAExperimentation.Domain.Games.PositionalGames.BitboardGame<

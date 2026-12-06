@@ -2,7 +2,7 @@ using DSAExperimentation.Domain.Games.PositionalGames;
 using DSAExperimentation.Domain.Games.PositionalGames.InARow;
 using DSAExperimentation.Domain.Games.Turns;
 
-namespace DSAExperimentation.Domain.Games.TicTacToe;
+namespace DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe;
 
 // Tic-tac-toe as LC 1275 states it: a 3x3 board on which two players, X first, take turns marking a
 // square, and the first to complete a row, a column or a diagonal wins; a full board with no line is

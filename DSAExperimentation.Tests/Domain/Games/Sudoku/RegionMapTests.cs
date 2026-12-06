@@ -1,7 +1,7 @@
-using DSAExperimentation.Domain.Games.Sudoku.Regions;
+using DSAExperimentation.Domain.Games.Sudoku;
 using DSAExperimentation.Tests.Domain.Games.Sudoku.Fixtures;
 
-namespace DSAExperimentation.Tests.Domain.Games.Sudoku.Regions;
+namespace DSAExperimentation.Tests.Domain.Games.Sudoku;
 
 // The 5x5 jigsaw's map is drawn in PentominoJigsaw. A map that is not a partition is refused when
 // the grid is first used: one region too big (and so another too small), a region past the last, a

@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Games.Sudoku.Regions;
+namespace DSAExperimentation.Domain.Games.Sudoku;
 
 // Regions drawn as a puzzle likes, as jigsaw Sudoku draws them: a table giving each cell's region,
 // row by row. The table is how a puzzle is written down, so a grid states it and RegionMap reads it

@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Games.PositionalGames;
 using DSAExperimentation.Domain.Games.PositionalGames.InARow;
-using DSAExperimentation.Domain.Games.TicTacToe;
+using DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe;
 
 namespace DSAExperimentation.Tests.Domain.Games.PositionalGames;
 

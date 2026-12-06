@@ -1,5 +1,5 @@
 using DSAExperimentation.Domain.Games.PositionalGames.InARow;
-using DSAExperimentation.Domain.Games.TicTacToe;
+using DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe;
 using DSAExperimentation.Domain.Mathematics.Lattices;
 using DSAExperimentation.Tests.Domain.Games.PositionalGames.InARow.Fixtures;
 using DSAExperimentation.Algorithms.Search.GameSearch;

@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Combinatorics.LatinSquares;
 
-namespace DSAExperimentation.Domain.Games.Sudoku.Regions;
+namespace DSAExperimentation.Domain.Games.Sudoku;
 
 // Sudoku is a Latin square whose cells are split into n regions of n cells, each region holding
 // every symbol once. Classic Sudoku's regions are its 3x3 boxes; a box may be any rectangle whose

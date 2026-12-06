@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Games.TicTacToe;
+using DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindWinnerOnATicTacToeGame;
 
@@ -9,7 +9,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindWinnerOnATicTacToeGame;
 // subject.
 //
 // The game's rules - the board size, the turn order, the diagonals, how a game ends - are
-// Domain/Games/TicTacToe's (ARCHITECTURE §17.6), and the board-rescan baseline reads the board's
+// Domain/Games/PositionalGames/InARow/TicTacToe's (ARCHITECTURE §17.6), and the board-rescan baseline reads the board's
 // size and who makes each move there too (§17.5).
 internal static class TicTacToeVocabulary
 {

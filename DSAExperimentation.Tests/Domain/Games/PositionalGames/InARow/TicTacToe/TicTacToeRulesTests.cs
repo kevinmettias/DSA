@@ -1,8 +1,8 @@
 using DSAExperimentation.Domain.Games.PositionalGames;
-using DSAExperimentation.Domain.Games.TicTacToe;
+using DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe;
 using DSAExperimentation.Domain.Games.Turns;
 
-namespace DSAExperimentation.Tests.Domain.Games.TicTacToe;
+namespace DSAExperimentation.Tests.Domain.Games.PositionalGames.InARow.TicTacToe;
 
 public sealed partial class TicTacToeRulesTests
 {

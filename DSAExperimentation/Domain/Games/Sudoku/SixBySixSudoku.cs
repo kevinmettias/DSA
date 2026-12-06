@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Games.Sudoku.Regions;
-
 namespace DSAExperimentation.Domain.Games.Sudoku;
 
 // The 6x6 Sudoku: boxes two rows tall and three columns wide, so six of them tile a board six a

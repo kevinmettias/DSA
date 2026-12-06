@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Games.Sudoku.Regions;
-
 namespace DSAExperimentation.Domain.Games.Sudoku;
 
 // The 16x16 Sudoku: boxes of 4x4, so a board sixteen a side holding sixteen symbols. The box is

@@ -1,6 +1,4 @@
-using DSAExperimentation.Domain.Computing.Paths;
-
-namespace DSAExperimentation.Domain.Computing.Filesystem;
+namespace DSAExperimentation.Domain.Computing.Paths;
 
 // Folder paths as LC 1233 writes them: folder names joined by '/', with one before the first, the
 // root written first. The notation is the problem's *what* (ARCHITECTURE §17.6), and so is what it

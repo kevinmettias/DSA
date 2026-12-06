@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Games.TicTacToe;
+using DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindWinnerOnATicTacToeGame;
 

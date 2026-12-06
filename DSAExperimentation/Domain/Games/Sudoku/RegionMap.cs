@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Games.Sudoku.Regions;
+namespace DSAExperimentation.Domain.Games.Sudoku;
 
 // A region map's two tables, built once per grid: each cell's region, checked to be a partition
 // into n regions of n cells, and each region's cells, region r's n cells at [r x n, r x n + n), row

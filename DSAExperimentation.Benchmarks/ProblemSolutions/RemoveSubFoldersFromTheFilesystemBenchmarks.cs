@@ -1,5 +1,5 @@
 using System.Text;
-using DSAExperimentation.Domain.Computing.Filesystem;
+using DSAExperimentation.Domain.Computing.Paths;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.LeetCode.Solutions.RemoveSubFoldersFromTheFilesystem;
 

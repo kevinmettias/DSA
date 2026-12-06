@@ -1,6 +1,4 @@
-using DSAExperimentation.Domain.Computing.Paths;
-
-namespace DSAExperimentation.Domain.Computing.Filesystem;
+namespace DSAExperimentation.Domain.Computing.Paths;
 
 // Windows paths: folder names joined by '\', the root - a drive such as "C:" - written first. The
 // same tree of names as a folder path, written with the other slash, so NamePath's rule serves it

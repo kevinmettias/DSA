@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Games.TicTacToe;
+namespace DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe;
 
 // The game's own names for its players: X, who moves first, and O. LC 1275 calls them "A" and "B";
 // that is its spelling, kept in its folder with its "Draw", not the game's (ARCHITECTURE §17.6).

@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Games.Sudoku.Regions;
-
 namespace DSAExperimentation.Domain.Games.Sudoku;
 
 // Classic Sudoku as LC 36 and LC 37 both state it: boxes of 3x3, so a 9x9 board holding the digits

@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Games.PositionalGames;
 using DSAExperimentation.Domain.Games.PositionalGames.InARow;
-using DSAExperimentation.Domain.Games.TicTacToe;
+using DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe;
 using Vocabulary = DSAExperimentation.LeetCode.Solutions.FindWinnerOnATicTacToeGame.TicTacToeVocabulary;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindWinnerOnATicTacToeGame;
@@ -14,7 +14,7 @@ namespace DSAExperimentation.LeetCode.Solutions.FindWinnerOnATicTacToeGame;
 // how much of the board each move re-examines: rebuild and rescan every row,
 // column and diagonal, or keep running +/-1 tallies and touch only the lines the
 // new move actually falls on. Both play LC 1275's fixed 3 x 3 board. The game's
-// rules are Domain/Games/TicTacToe's, which the running-counts arm reads; the
+// rules are Domain/Games/PositionalGames/InARow/TicTacToe's, which the running-counts arm reads; the
 // board-rescan baseline reads the board's size and who moves there and writes its
 // own rescan (ARCHITECTURE §17.5). A third arm hands the moves to those rules whole: the
 // 3,3,3 positional game's own referee, unspecialized.
@@ -119,7 +119,7 @@ internal static class FindWinnerOnATicTacToeGameSolution
     // Running per-row, per-column and per-diagonal tallies moved by +1 for A and
     // -1 for B: a line is won the instant its tally reaches +/-BoardSize, so each
     // move costs O(1) instead of a full board rescan. Who moves, which diagonals a
-    // square lies on and how the game stands come from Domain/Games/TicTacToe; the signed
+    // square lies on and how the game stands come from Domain/Games/PositionalGames/InARow/TicTacToe; the signed
     // tally is this strategy's own.
     public static string FindWinnerByRunningCounts(int[][] moves)
     {

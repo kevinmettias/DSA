@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Computing.Filesystem;
+using DSAExperimentation.Domain.Computing.Paths;
 
-namespace DSAExperimentation.Tests.Domain.Computing.Filesystem;
+namespace DSAExperimentation.Tests.Domain.Computing.Paths;
 
 public sealed partial class FolderPathsTests
 {

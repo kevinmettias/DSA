@@ -1,6 +1,6 @@
 using DSAExperimentation.Domain.Games.PositionalGames.InARow;
 
-namespace DSAExperimentation.Domain.Games.TicTacToe;
+namespace DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe;
 
 // Tic-tac-toe as an m,n,k game: the 3,3,3 game, a 3 by 3 board on which three in a row wins, so
 // every line runs the whole board. TicTacToeRules reads its side as the constant LC 1275 does. The

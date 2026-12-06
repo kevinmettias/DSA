@@ -1,5 +1,3 @@
-using DSAExperimentation.Domain.Games.Sudoku.Regions;
-
 namespace DSAExperimentation.Domain.Games.Sudoku;
 
 // A Sudoku grid is a Latin square of order n with its cells split into n regions of n cells

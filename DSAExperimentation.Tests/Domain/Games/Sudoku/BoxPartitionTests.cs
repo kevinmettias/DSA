@@ -1,8 +1,7 @@
 using DSAExperimentation.Domain.Games.Sudoku;
-using DSAExperimentation.Domain.Games.Sudoku.Regions;
 using DSAExperimentation.Tests.Domain.Games.Sudoku.Fixtures;
 
-namespace DSAExperimentation.Tests.Domain.Games.Sudoku.Regions;
+namespace DSAExperimentation.Tests.Domain.Games.Sudoku;
 
 // The 6x6 grid's boxes are two rows tall and three columns wide, the one preset whose box is not
 // square, so it is the grid that tells a box's rows from its columns. Every grid of boxes is held

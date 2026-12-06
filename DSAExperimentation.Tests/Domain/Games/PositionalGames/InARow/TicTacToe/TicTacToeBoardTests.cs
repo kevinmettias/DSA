@@ -1,6 +1,6 @@
-using DSAExperimentation.Domain.Games.TicTacToe;
+using DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe;
 
-namespace DSAExperimentation.Tests.Domain.Games.TicTacToe;
+namespace DSAExperimentation.Tests.Domain.Games.PositionalGames.InARow.TicTacToe;
 
 // The shape is the fact; MnkGameTests lists its eight lines and solves the game as a draw.
 public sealed partial class TicTacToeBoardTests

@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Domain.Games.TicTacToe;
+namespace DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe;
 
 /// <summary>How a tic-tac-toe game stands after some number of moves.</summary>
 public enum TicTacToeOutcome

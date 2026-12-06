@@ -1,6 +1,4 @@
-using DSAExperimentation.Domain.Computing.Paths;
-
-namespace DSAExperimentation.Domain.Computing.Networking;
+namespace DSAExperimentation.Domain.Computing.Paths;
 
 // Domain names: labels joined by '.', the root written last, so "mail.example.com" names mail inside
 // example inside com. The same tree of names a folder path walks, written in the other direction, so
