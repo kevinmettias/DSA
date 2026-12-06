@@ -1,4 +1,5 @@
-using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -14,19 +15,20 @@ internal static class IncrementalAggregationRelationships
     private const string PrefixTotalsSource =
         "DSAExperimentation/DataStructures/Sequences/Aggregates/PrefixSums.cs";
 
-    private const string AlgebraFolder = "DSAExperimentation/Domain/Mathematics/Algebra/";
-    private const string AdditionSource = $"{AlgebraFolder}Addition.cs";
-    private const string BitwiseXorSource = $"{AlgebraFolder}BitwiseXor.cs";
-    private const string MinimumSource = $"{AlgebraFolder}Minimum.cs";
-    private const string MaximumSource = $"{AlgebraFolder}Maximum.cs";
-    private const string DirectProductSource = $"{AlgebraFolder}DirectProduct.cs";
+    private const string MonoidsFolder = "DSAExperimentation/Domain/Mathematics/Algebra/Monoids/";
+    private const string GroupsFolder = $"{MonoidsFolder}Groups/";
+    private const string AdditionSource = $"{GroupsFolder}Addition.cs";
+    private const string BitwiseXorSource = $"{GroupsFolder}BitwiseXor.cs";
+    private const string MinimumSource = $"{MonoidsFolder}Minimum.cs";
+    private const string MaximumSource = $"{MonoidsFolder}Maximum.cs";
+    private const string DirectProductSource = $"{GroupsFolder}DirectProduct.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
         Relationship.Refines(typeof(PrefixDifference), typeof(RangeAggregation), PrefixTotalsSource),
         Relationship.Requires(typeof(RangeAggregation), typeof(AlgebraicLaw), AdditionSource),
 
-        // The family's law and its witnesses, all in Domain/Mathematics/Algebra.
+        // The family's law and its witnesses, in Domain/Mathematics/Algebra/Monoids and its Groups.
         Relationship.ImplementsDomain(typeof(Addition<>), typeof(AlgebraicLaw), AdditionSource),
         Relationship.ImplementsDomain(typeof(BitwiseXor<>), typeof(AlgebraicLaw), BitwiseXorSource),
         Relationship.ImplementsDomain(typeof(Minimum<>), typeof(AlgebraicLaw), MinimumSource),

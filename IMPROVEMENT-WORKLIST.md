@@ -11549,7 +11549,7 @@ Reconciliation:
       every group, a commuting combine where the contract claims one, an idempotent repeat where it
       claims that, and the integer module's `Scale` equal to the same count of repeated combines.
       The helpers are generic over the contracts, so a new witness is tested by naming it here.
-  - Territory: `DSAExperimentation.Tests/Domain/Mathematics/Algebra/AlgebraLawTests.cs`; this item.
+  - Territory: `DSAExperimentation.Tests/Domain/Mathematics/Algebra/Monoids/AlgebraLawTests.cs`; this item.
   - Done when: the main test project passes with the new tests, the learning suite is unchanged, and
     the gate reports no finding on the new file.
   - Must not: assert a law a contract does not claim (for instance commutativity on a plain group),
@@ -11636,7 +11636,7 @@ Reconciliation:
       signed sample, and holds minimum and maximum to the duality min(x, y) = -max(-x, -y) over the
       integer sample. Multiplication claims no idempotence, so none is asserted; the duality sample
       stays away from int's extremes, where negation overflows.
-  - Territory: `DSAExperimentation.Tests/Domain/Mathematics/Algebra/AlgebraLawTests.cs`; this item.
+  - Territory: `DSAExperimentation.Tests/Domain/Mathematics/Algebra/Monoids/AlgebraLawTests.cs`; this item.
   - Done when: the main test project passes with the two facts, the learning suite is unchanged, and
     the gate reports no finding on the changed file.
   - Must not: assert idempotence for multiplication, or include values whose negation overflows in

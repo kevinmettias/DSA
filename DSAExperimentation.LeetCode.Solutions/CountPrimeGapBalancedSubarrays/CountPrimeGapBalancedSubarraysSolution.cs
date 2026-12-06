@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
 

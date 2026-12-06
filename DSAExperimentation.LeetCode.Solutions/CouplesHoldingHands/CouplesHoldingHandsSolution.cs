@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Groups;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 

@@ -1,0 +1,37 @@
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+
+// A semiring over Element: two operations, Add and Multiply, each with its identity, where Multiply
+// distributes over Add and Zero annihilates under Multiply. It is the algebra of path problems: Add
+// chooses between two ways of getting somewhere, Multiply extends a way by a further step, Zero is "no
+// way" and One is "the empty way". Shortest paths are the min-plus semiring, the widest (bottleneck)
+// path is max-min, reachability is or-and - one closure algorithm (AlgebraicPathClosure) answers all
+// three, which is the review's algebra discussion asking that algebra generalize actual computation.
+//
+// Laws, unenforced like IMonoid's: Add is a commutative monoid with identity Zero; Multiply is a monoid
+// with identity One; Multiply distributes over Add on both sides; Multiply by Zero gives Zero. A
+// path-closure consumer may state further laws it needs (idempotent Add, cycles that cannot improve a
+// path), as AlgebraicPathClosure does.
+//
+// A static-abstract witness, as IMonoid is: each operation is a stateless pure function of its inputs.
+/// <summary>An algebra of two operations - choosing (Add) and extending (Multiply) - with their identities.</summary>
+/// <typeparam name="Element">The value combined: a distance, a capacity, a reachability flag.</typeparam>
+public interface ISemiring<Element>
+{
+    /// <summary>The identity of Add and the annihilator of Multiply: "no way".</summary>
+    static abstract Element Zero { get; }
+
+    /// <summary>The identity of Multiply: "the empty way".</summary>
+    static abstract Element One { get; }
+
+    /// <summary>Chooses between two values, commutatively and associatively.</summary>
+    /// <param name="left">One value.</param>
+    /// <param name="right">The other value.</param>
+    /// <returns>The chosen combination.</returns>
+    static abstract Element Add(Element left, Element right);
+
+    /// <summary>Extends one value by another, associatively.</summary>
+    /// <param name="left">The value extended.</param>
+    /// <param name="right">The value it is extended by.</param>
+    /// <returns>The extended value.</returns>
+    static abstract Element Multiply(Element left, Element right);
+}

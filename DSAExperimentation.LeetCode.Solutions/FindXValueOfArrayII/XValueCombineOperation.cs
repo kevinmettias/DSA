@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Domain.Mathematics.Modular;
 
 namespace DSAExperimentation.LeetCode.Solutions.FindXValueOfArrayII;

@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.LeetCode.Solutions.MinimumCostToPartitionABinaryString;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 

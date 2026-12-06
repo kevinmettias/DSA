@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;

@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 

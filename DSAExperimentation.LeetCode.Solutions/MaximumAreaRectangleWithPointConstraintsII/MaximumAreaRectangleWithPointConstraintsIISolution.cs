@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.LeetCode.Solutions.MaximumAreaRectangleWithPointConstraintsI;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 

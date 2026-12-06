@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Associative;
-using RepoRangeFenwickTree = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RangeFenwickTree<long, DSAExperimentation.Domain.Mathematics.Algebra.Addition<long>>;
+using RepoRangeFenwickTree = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RangeFenwickTree<long, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<long>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
 

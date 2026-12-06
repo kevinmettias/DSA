@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;

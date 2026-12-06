@@ -1,9 +1,10 @@
-using DSAExperimentation.Domain.Mathematics.Algebra;
 using DSAExperimentation.Algorithms.Sequences.Scans;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 
 namespace DSAExperimentation.Tests.Algorithms.Sequences.Scans;
 
-// The algebra's scans (Domain/Mathematics/Algebra/Scan) and ExceptSelf over them: every scan against a naive fold of the prefix or suffix it stands for, under a commutative monoid
+// The monoid scans (Domain/Mathematics/Algebra/Monoids/Scan) and ExceptSelf over them: every scan against a naive fold of the prefix or suffix it stands for, under a commutative monoid
 // (addition, maximum) and a non-commutative one (concatenation, which exposes any reordering), and
 // ExceptSelf against folding all but one value - products with zeros among them, since no division is
 // involved.

@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
 
 namespace DSAExperimentation.DataStructures.Sequences.Aggregates;

@@ -29,7 +29,7 @@ with no edge is absent.
 
 ## Requires
 
-- [Range aggregation](../Concepts/RangeAggregation.md) requires [Algebraic law](../Concepts/AlgebraicLaw.md) — `DSAExperimentation/Domain/Mathematics/Algebra/Addition.cs`
+- [Range aggregation](../Concepts/RangeAggregation.md) requires [Algebraic law](../Concepts/AlgebraicLaw.md) — `DSAExperimentation/Domain/Mathematics/Algebra/Monoids/Groups/Addition.cs`
 
 ## Alternatives
 

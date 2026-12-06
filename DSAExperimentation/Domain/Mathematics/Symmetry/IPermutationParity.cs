@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Groups;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations;
 
 namespace DSAExperimentation.Domain.Mathematics.Symmetry;
 

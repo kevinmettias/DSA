@@ -1,7 +1,7 @@
 using DSAExperimentation.Algorithms.Sequences.Searching;
 using DSAExperimentation.Algorithms.Sequences.Sorting;
 
-using RepoSegmentTree = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<long, DSAExperimentation.Domain.Mathematics.Algebra.Maximum<long>>;
+using RepoSegmentTree = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<long, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum<long>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.MaximumSumQueries;
 

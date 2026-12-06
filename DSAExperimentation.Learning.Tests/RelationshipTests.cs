@@ -194,7 +194,7 @@ public sealed partial class RelationshipTests
     public void ImplementsDomain_ADomainModelAndAConcept_StatesTheModelAsFrom()
     {
         var relationship = Relationship.ImplementsDomain(
-            typeof(DSAExperimentation.Domain.Mathematics.Algebra.Minimum<int>), typeof(TreeFold), Source);
+            typeof(DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<int>), typeof(TreeFold), Source);
 
         Assert.Equal(RelationshipEndKind.DomainModel, relationship.From.Kind);
         Assert.Equal(typeof(TreeFold), relationship.To.Type);

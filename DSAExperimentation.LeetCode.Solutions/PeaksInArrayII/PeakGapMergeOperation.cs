@@ -1,4 +1,4 @@
-using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 
 namespace DSAExperimentation.LeetCode.Solutions.PeaksInArrayII;
 

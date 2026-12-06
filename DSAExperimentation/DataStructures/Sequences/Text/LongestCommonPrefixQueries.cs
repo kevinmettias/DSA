@@ -1,5 +1,5 @@
 using NeighbourPrefixTree = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<
-    int, DSAExperimentation.Domain.Mathematics.Algebra.Minimum<int>>;
+    int, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<int>>;
 
 namespace DSAExperimentation.DataStructures.Sequences.Text;
 

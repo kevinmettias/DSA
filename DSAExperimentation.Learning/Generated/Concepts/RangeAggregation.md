@@ -146,7 +146,7 @@ drops them and keeps the shape.
 
 ### requires
 
-- Declared: [Range aggregation](RangeAggregation.md) requires [Algebraic law](AlgebraicLaw.md) — DSAExperimentation/Domain/Mathematics/Algebra/Addition.cs
+- Declared: [Range aggregation](RangeAggregation.md) requires [Algebraic law](AlgebraicLaw.md) — DSAExperimentation/Domain/Mathematics/Algebra/Monoids/Groups/Addition.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 

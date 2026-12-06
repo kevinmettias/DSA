@@ -1,6 +1,6 @@
 using System.Numerics;
 
-using DSAExperimentation.Domain.Mathematics.Algebra;
+using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Ordering;
 using DSAExperimentation.DataStructures.Graphs.Contracts.Topologies;
 using DSAExperimentation.Algorithms.Graphs.Paths;
