@@ -1041,10 +1041,10 @@ more than one real implementation - the distinguishing question is substitutabil
 | Utility | Files | Topology/strategy tier |
 | --- | --- | --- |
 | `Geometry/` | `ConvexHull` | flat — points in the plane have no topology to be generic over; tier 2 because it composes `Sequences/Sorting/MergeSort`, the reasoning that put `HammingDistances` in `Algorithms/` (§17.6) |
-| `Graphs/Bipartiteness/` | `BipartiteCheck` | flat — graph tier only |
+| `Graphs/Bipartiteness/` | `BipartiteCheck` | flat — graph tier only; one body over `ISuccessors`, with a successor-value overload beside the static ones that forward to it |
 | `Graphs/Connectivity/` | `ConnectedComponents`, `StronglyConnectedComponents`, `BridgesAndArticulationPoints` | flat — three algorithms, all on the graph tier; each runs one body over `ISuccessors` and an `IVertices` universe, with the static overloads delegating through `StaticGraphSuccessors` |
 | `Graphs/Dags/Folding/` | `DagFold` | the DAG tier, skipping the cycle check |
-| `Graphs/Dags/TopologicalSort/` | `TopologicalSort`, with a vertex-universe overload beside its `IEnumerable` one | flat — only one tier exists (§15) |
+| `Graphs/Dags/TopologicalSort/` | `TopologicalSort`, one body over `ISuccessors`, with successor-value and vertex-universe overloads beside its `IEnumerable` one | flat — only one tier exists (§15) |
 | `Graphs/Dags/Trees/Ancestry/` | `LowestCommonAncestor` | flat — only one tier exists |
 | `Graphs/Dags/Trees/Folding/` | `TreeFold` | the tree tier, skipping the memo |
 | `Graphs/Dags/Trees/Metrics/` | `DiameterAlgebra`, `HeightAlgebra`, `HeightDiameterState`, `SizeAlgebra`, `TreeMetrics` | tree measures, each a fold algebra |
@@ -2248,7 +2248,7 @@ namespace collision.
 
 | File | Axis | Why |
 | --- | --- | --- |
-| [`Algorithms/Graphs/Dags/TopologicalSort/TopologicalSort.cs`](DSAExperimentation/Algorithms/Graphs/Dags/TopologicalSort/TopologicalSort.cs) | Operations | `TrySort` — Kahn's algorithm; composes `IGraphTopology`/`IChildren`/`IChildOrder` from `DataStructures/Graph/Contracts/**`, owns none of them, needs no new Representation or Topology contract |
+| [`Algorithms/Graphs/Dags/TopologicalSort/TopologicalSort.cs`](DSAExperimentation/Algorithms/Graphs/Dags/TopologicalSort/TopologicalSort.cs) | Operations | `TrySort` — Kahn's algorithm; composes `ISuccessors`/`IChildren`/`IChildOrder` from `DataStructures/Graphs/` (a static `IGraphTopology` witness forwards through `StaticGraphSuccessors`), owns none of them, needs no new Representation or Topology contract |
 
 ### 15.1 A precondition on the input's completeness, and its asymmetric failure
 

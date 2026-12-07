@@ -4,7 +4,7 @@ using DSAExperimentation.DataStructures.Graphs.Properties;
 namespace DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
 
 // Kahn's algorithm: repeatedly peel off nodes with no remaining incoming edges. Only
-// IGraphTopology is required, not IDagTopology's acyclicity promise, because the
+// the graph tier is required, not the DAG tier's acyclicity promise, because the
 // leftover-in-degree check below *is* the cycle check - the same law CheckedFold already
 // resolved this way (see its own doc comment): the caller reached for the untrusted tier
 // specifically because it can't vouch for acyclicity, so this has to find out at runtime
@@ -15,9 +15,9 @@ namespace DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
 // nodes must enumerate every vertex in the graph, not merely its sources - unlike a
 // root-seeded walk (Reduce.Graph, ConnectedComponents.Count) that discovers descendants
 // transitively and only needs one representative per component, Kahn's needs each
-// vertex's true in-degree before the first node is ever dequeued. There is no
-// reverse-adjacency contract anywhere in Graph/Contracts, so nothing here could discover a
-// missing ancestor even if it wanted to - this precondition is unenforced, the same shape
+// vertex's true in-degree before the first node is ever dequeued. Only successors are
+// read - IPredecessors is a capability of its own this sort does not ask for - so nothing
+// here could discover a missing ancestor - this precondition is unenforced, the same shape
 // as BinarySearch's sortedness. The two violation directions fail differently, though:
 // omitting a descendant self-detects (it's still discovered via its parent's edge,
 // inflating sorted past vertices.Count, so TrySort correctly returns false); omitting an
@@ -29,6 +29,10 @@ namespace DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
 // Which ready node goes first is the algorithm's one freedom, so it is a type argument: TFrontier
 // (IReadyFrontier) decides which topological order comes out - FIFO, LIFO or by priority - and the
 // overloads without a frontier keep the FIFO queue they always used.
+//
+// One body over the successor chain (ARCHITECTURE.md §3.2): the adjacency arrives as a TSuccessors
+// value, so a graph whose vertices are values is sorted by the same code, and the static overloads
+// hand it default(StaticGraphSuccessors<...>).
 /// <summary>Orders a graph's nodes so each precedes its children, or reports that a cycle prevents it.</summary>
 public static class TopologicalSort
 {
@@ -50,9 +54,9 @@ public static class TopologicalSort
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
-        => Sort<TNode, TTopology, TChildren, TOrder, TOrderedChildren,
+        => Sort<TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
             QueueReadyFrontier<TNode, DataStructures.Sequences.Deques.Queues.Queue<TNode>>, HashVertexMap<TNode, int>>(
-            nodes, new(new DataStructures.Sequences.Deques.Queues.Queue<TNode>()), new HashVertexMap<TNode, int>(), out ordering);
+            default, nodes, new(new DataStructures.Sequences.Deques.Queues.Queue<TNode>()), new HashVertexMap<TNode, int>(), out ordering);
 
     /// <summary>
     /// Orders the nodes so each precedes all of its children, taking the next node from the ready ones in the
@@ -85,8 +89,9 @@ public static class TopologicalSort
             throw new ArgumentException("The frontier must start empty.", nameof(frontier));
         }
 
-        return Sort<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier, HashVertexMap<TNode, int>>(
-            nodes, frontier, new HashVertexMap<TNode, int>(), out ordering);
+        return Sort<
+            TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren, TFrontier,
+            HashVertexMap<TNode, int>>(default, nodes, frontier, new HashVertexMap<TNode, int>(), out ordering);
     }
 
     // In the topology's own child order.
@@ -165,9 +170,53 @@ public static class TopologicalSort
         where TTopology : struct, IGraphTopology<TNode, TChildren>
         where TChildren : struct, IChildren<TNode>
         where TInDegree : struct, IVertexMap<TNode, int>
-        => Sort<TNode, TTopology, TChildren, NaturalChildOrder<TNode, TChildren>, TChildren,
-            QueueReadyFrontier<TNode, DataStructures.Sequences.Deques.Queues.Queue<TNode>>, TInDegree>(
-            Enumerate<TNode, TVertices>(vertices), new(new DataStructures.Sequences.Deques.Queues.Queue<TNode>()), inDegree, out ordering);
+        => Sort<
+            TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, NaturalChildOrder<TNode, TChildren>,
+            TChildren, QueueReadyFrontier<TNode, DataStructures.Sequences.Deques.Queues.Queue<TNode>>, TInDegree>(
+            default, Enumerate<TNode, TVertices>(vertices), new(new DataStructures.Sequences.Deques.Queues.Queue<TNode>()), inDegree, out ordering);
+
+    /// <summary>
+    /// Orders a graph's universe so each vertex precedes all of its children, releasing each vertex's children
+    /// in <c>TOrder</c>'s order.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">Every vertex of the graph, as its own universe.</param>
+    /// <param name="ordering">
+    /// The vertices with each before all of its children; when the sort fails, only those no cycle blocked.
+    /// </param>
+    /// <returns><c>true</c> when every vertex was ordered; <c>false</c> when a cycle left some unordered.</returns>
+    public static bool TrySort<TSuccessors, TVertices, TVertex, TChildren, TOrder, TOrderedChildren>(
+        TSuccessors successors, TVertices vertices, out List<TVertex> ordering)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        => Sort<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren,
+            QueueReadyFrontier<TVertex, DataStructures.Sequences.Deques.Queues.Queue<TVertex>>, HashVertexMap<TVertex, int>>(
+            successors, Enumerate<TVertex, TVertices>(vertices), new(new DataStructures.Sequences.Deques.Queues.Queue<TVertex>()),
+            new HashVertexMap<TVertex, int>(), out ordering);
+
+    // In the topology's own child order.
+    /// <summary>
+    /// Orders a graph's universe so each vertex precedes all of its children, releasing each vertex's children
+    /// in the topology's own order.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">Every vertex of the graph, as its own universe.</param>
+    /// <param name="ordering">
+    /// The vertices with each before all of its children; when the sort fails, only those no cycle blocked.
+    /// </param>
+    /// <returns><c>true</c> when every vertex was ordered; <c>false</c> when a cycle left some unordered.</returns>
+    public static bool TrySort<TSuccessors, TVertices, TVertex, TChildren>(
+        TSuccessors successors, TVertices vertices, out List<TVertex> ordering)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        => TrySort<TSuccessors, TVertices, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren>(
+            successors, vertices, out ordering);
 
     // A universe's indices are its enumeration: one vertex per index below Count, in its order.
     private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)
@@ -183,10 +232,10 @@ public static class TopologicalSort
     // The in-degree counts are a vertex property map (TInDegree): hashed for the node-list overloads, any
     // map the caller supplies for the universe one. An unset vertex reads as in-degree 0, which is what
     // lets a child reached only through an omitted vertex degrade to an incomplete result, not throw.
-    private static bool Sort<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier, TInDegree>(
-        IEnumerable<TNode> nodes, TFrontier frontier, TInDegree inDegree, out List<TNode> ordering)
-        where TNode : class
-        where TTopology : struct, IGraphTopology<TNode, TChildren>
+    private static bool Sort<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TFrontier, TInDegree>(
+        TSuccessors successors, IEnumerable<TNode> nodes, TFrontier frontier, TInDegree inDegree, out List<TNode> ordering)
+        where TNode : notnull
+        where TSuccessors : struct, ISuccessors<TNode, TChildren>
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
@@ -199,7 +248,7 @@ public static class TopologicalSort
         // decrement per occurrence during the walk - producing a silently duplicated
         // ordering, not a caught failure.
         var vertices = nodes.Distinct().ToList();
-        BuildInDegree<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TInDegree>(vertices, inDegree);
+        BuildInDegree<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TInDegree>(successors, vertices, inDegree);
 
         foreach (var vertex in vertices)
         {
@@ -215,17 +264,18 @@ public static class TopologicalSort
         {
             sorted.Add(node);
 
-            ReleaseChildren<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier, TInDegree>(node, inDegree, frontier);
+            ReleaseChildren<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TFrontier, TInDegree>(
+                successors, node, inDegree, frontier);
         }
 
         ordering = sorted;
         return sorted.Count == vertices.Count;
     }
 
-    private static void BuildInDegree<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TInDegree>(
-        List<TNode> vertices, TInDegree inDegree)
-        where TNode : class
-        where TTopology : struct, IGraphTopology<TNode, TChildren>
+    private static void BuildInDegree<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TInDegree>(
+        TSuccessors successors, List<TNode> vertices, TInDegree inDegree)
+        where TNode : notnull
+        where TSuccessors : struct, ISuccessors<TNode, TChildren>
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
@@ -238,7 +288,7 @@ public static class TopologicalSort
                 inDegree.Set(vertex, 0);
             }
 
-            var children = TOrder.Apply(TTopology.GetChildren(vertex));
+            var children = TOrder.Apply(successors.Successors(vertex));
             for (var i = 0; i < children.Count; i++)
             {
                 var child = children.Get(i);
@@ -253,17 +303,17 @@ public static class TopologicalSort
     // and this still has to degrade to an incomplete result rather than throw - the
     // same "wrong answer, never an exception" shape every other unenforced precondition
     // in this repo has.
-    private static void ReleaseChildren<TNode, TTopology, TChildren, TOrder, TOrderedChildren, TFrontier, TInDegree>(
-        TNode node, TInDegree inDegree, TFrontier frontier)
-        where TNode : class
-        where TTopology : struct, IGraphTopology<TNode, TChildren>
+    private static void ReleaseChildren<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TFrontier, TInDegree>(
+        TSuccessors successors, TNode node, TInDegree inDegree, TFrontier frontier)
+        where TNode : notnull
+        where TSuccessors : struct, ISuccessors<TNode, TChildren>
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
         where TFrontier : struct, IReadyFrontier<TNode>
         where TInDegree : struct, IVertexMap<TNode, int>
     {
-        var children = TOrder.Apply(TTopology.GetChildren(node));
+        var children = TOrder.Apply(successors.Successors(node));
         for (var i = 0; i < children.Count; i++)
         {
             var child = children.Get(i);

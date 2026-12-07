@@ -13167,11 +13167,17 @@ recorded, not authorized ("L12 recorded objectives").
   - Done when: no source names `IIndexedSequence`; the build and every suite pass; the generated
     index and pages are fresh.
   - Must not: change `MergeSort`'s behaviour, or a witness's name or members.
-- **O2 `BipartiteCheck` and `TopologicalSort` on the successor chain — SPECIFIED (2026-12-06).**
+- **O2 `BipartiteCheck` and `TopologicalSort` on the successor chain — DONE (2026-12-06).**
+  Verified: neither file calls `GetChildren`; each runs one private body over `ISuccessors`, its
+  static overloads forwarding through `StaticGraphSuccessors`, and each gains a public overload
+  taking a successor value and a vertex universe; `BipartiteCheckSuccessorTests` (4) and
+  `TopologicalSortSuccessorTests` (3) run them on integer vertices; every existing test passes
+  unchanged. Corrected while implementing: the sort stays on the graph tier, not `IDagSuccessors`
+  as first written here, because finding cycles at run time is what it is for (§15).
   - Why: the owner's answer, and §3.2's one-body rule.
   - Change: each gets one body over the successor chain (`ISuccessors` with the universe it
-    needs; `IDagSuccessors` for the sort), and every existing static overload forwards through
-    `StaticGraphSuccessors` or `StaticDagSuccessors`, as `ConnectedComponents` does.
+    needs), and every existing static overload forwards through `StaticGraphSuccessors`, as
+    `ConnectedComponents` does.
   - Done when: neither file calls `GetChildren`; every existing test passes unchanged; a new test
     runs each on a successor-chain witness over value vertices.
   - Must not: remove or rename a public overload, or change an answer or its order.
