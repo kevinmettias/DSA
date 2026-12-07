@@ -54,7 +54,8 @@ public static class QuadTreeGrid
     // builder of one (ConstructQuadTreeSolution, and the merge in
     // LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution) sets IsLeaf false only in the
     // initializer that fills all four - so this walk asks for the quadrants directly, the same
-    // presumption those two make.
+    // presumption those two make. QuadTreeSuccessors, the general engines' way in, checks it
+    // instead, refusing a malformed node when a walk reaches it.
     private static void Fill(QuadTreeNode node, int[][] grid, Region region)
     {
         if (node.IsLeaf)

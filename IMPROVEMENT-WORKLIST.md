@@ -13721,6 +13721,28 @@ investigations and eventual measurements.
     structural comparison each time. The witness does not change equality.
   - Must not: change `QuadTreeNode`, its LeetCode builders or solutions; claim the tree tier as
     validated; introduce a general positional contract.
+  - **DONE (2026-12-07), with full-or-none checked when read (the recommended realization).**
+    `QuadTreeSuccessors` (stateless, public, `Graphs/Dags/Trees/Quad/`) is an
+    `ITreeSuccessors<QuadTreeNode, QuadTreeChildren>`: an internal node's four quadrants in reading
+    order, a leaf's none. `QuadTreeChildren`'s constructor is internal, so only the witness makes a
+    non-empty view, after its O(1) check; the default view is empty. It declares
+    `[Represents(typeof(QuadTreeNode), "full-or-none 4-ary tree")]`. The tree tier is trusted and its
+    comment says so; equality is left as the record's, and the comment records the hash-consing
+    observation for program B. `QuadTreeNode`, `QuadTreeGrid`'s code and the LeetCode tier are
+    unchanged (`QuadTreeGrid`'s comment now names the witness that checks what it presumes).
+    - Judgment call: the check refuses both halves of full-or-none - a non-leaf missing a quadrant,
+      as specified, and a leaf holding one. The leaf half is the same promise read from the other
+      side; a leaf with quadrants is one `QuadTreeGrid` would paint as a leaf while a walk counting
+      children would see a subtree, and no builder makes one.
+    - `QuadTreeSuccessorsTests` (12): 300 random grids of side 1 to 32 painted in random blocks, so
+      leaves fall at every level; `TreeFold`'s size, height and leaf count equal what the
+      construction recorded; the painted area two ways - a fold of each subtree's painted share and a
+      depth-first reduce adding each painted leaf's cells at its depth - equals the grid's ones and
+      `QuadTreeGrid.Materialize`'s; depth-first and breadth-first reduces enter every node once by
+      reference. Also: quadrants in reading order (`Assert.Same`), leaves and the default view
+      empty, a single-leaf tree, indices outside the four refused, each missing quadrant refused, a
+      leaf holding a quadrant refused, a malformed node two levels down refused only by a walk that
+      reaches it, and four equal leaves (record-equal) each entered.
 - **Positional access and labeled transitions, investigated together (2026-12-06), keeping the
   owner's six concepts apart.**
 

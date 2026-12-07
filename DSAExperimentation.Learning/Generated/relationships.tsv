@@ -2882,6 +2882,11 @@ DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentArrayVertices	implemen
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentArrayVertices	implements	DSAExperimentation.DataStructures.Graphs.IVertices`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.IChainAlgebra`2	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeChildren	implements	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeSuccessors	implements	DSAExperimentation.DataStructures.Graphs.Dags.IDagSuccessors`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeSuccessors	implements	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeSuccessors`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeSuccessors	implements	DSAExperimentation.DataStructures.Graphs.ISuccessors`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeSuccessors	represents	DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeNode	Declared	declaration: represents attribute, full-or-none 4-ary tree
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.RootedTreeTopology	implements	DSAExperimentation.DataStructures.Graphs.Dags.IDagTopology`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.RootedTreeTopology	implements	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeTopology`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.RootedTreeTopology	implements	DSAExperimentation.DataStructures.Graphs.IGraphTopology`2	Declared	declaration: implemented interface
