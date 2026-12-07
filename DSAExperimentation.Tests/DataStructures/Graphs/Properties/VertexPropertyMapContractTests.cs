@@ -101,15 +101,16 @@ public sealed class VertexPropertyMapContractTests
         Assert.Same(values, map.Values);
     }
 
-    // The map for an unwanted output keeps nothing: a search that records no path writes through it.
+    // The sink for an unwanted output keeps nothing and promises no read-back, so it is not retained
+    // storage: the compiler refuses it where a map is required, and a search that records no path writes
+    // through it.
     [Fact]
-    public void DiscardingVertexMap_AfterSet_StillFindsNothing()
+    public void DiscardingVertexSink_IsASinkAndNotAMap()
     {
-        var map = default(DiscardingVertexMap<int, int>);
+        default(DiscardingVertexSink<int, int>).Set(Vertex(2), 7);
 
-        map.Set(Vertex(2), 7);
-
-        Assert.False(map.TryGetValue(Vertex(2), out _));
+        Assert.True(typeof(IVertexSink<int, int>).IsAssignableFrom(typeof(DiscardingVertexSink<int, int>)));
+        Assert.False(typeof(IVertexMap<int, int>).IsAssignableFrom(typeof(DiscardingVertexSink<int, int>)));
     }
 
     private static void AssertSetModel<TSet>(TSet set)

@@ -94,9 +94,10 @@ public static partial class ShortestPath
     }
 
     // The search's three pieces of per-vertex state are property maps (TDistances, TSettled,
-    // TPredecessors): the overloads here keep distances and the settled set hashed, and a search that
-    // records no path passes a DiscardingVertexMap for its predecessors, so whether to record is the
-    // type's decision at compile time, not a null check at every relaxation.
+    // TPredecessors): the overloads here keep distances and the settled set hashed. Distances are read
+    // back, so they are retained storage; predecessors are only written, so they need only a sink, and a
+    // search that records no path passes a DiscardingVertexSink - whether to record is the type's
+    // decision at compile time, not a null check at every relaxation.
     private static Dictionary<TVertex, TWeight> Explore<TWeighted, TVertex, TEdges, TWeight, TGoal, TFrontier>(
         TWeighted weighted, TVertex source, TGoal goal, TFrontier frontier)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
@@ -107,8 +108,8 @@ public static partial class ShortestPath
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
         => Explore<
             TWeighted, TVertex, TEdges, TWeight, TGoal, TFrontier,
-            HashVertexMap<TVertex, TWeight>, HashVertexSet<TVertex>, DiscardingVertexMap<TVertex, TVertex>>(
-            weighted, source, goal, frontier, new SearchMaps<HashVertexMap<TVertex, TWeight>, HashVertexSet<TVertex>, DiscardingVertexMap<TVertex, TVertex>>(new(), new(), default))
+            HashVertexMap<TVertex, TWeight>, HashVertexSet<TVertex>, DiscardingVertexSink<TVertex, TVertex>>(
+            weighted, source, goal, frontier, new SearchMaps<HashVertexMap<TVertex, TWeight>, HashVertexSet<TVertex>, DiscardingVertexSink<TVertex, TVertex>>(new(), new(), default))
             .Values;
 
     private static Dictionary<TVertex, TWeight> Explore<TWeighted, TVertex, TEdges, TWeight, TGoal, TFrontier>(
@@ -136,7 +137,7 @@ public static partial class ShortestPath
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
         where TDistances : struct, IVertexMap<TVertex, TWeight>
         where TSettled : struct, IVertexSet<TVertex>
-        where TPredecessors : struct, IVertexMap<TVertex, TVertex>
+        where TPredecessors : struct, IVertexSink<TVertex, TVertex>
     {
         maps.Distances.Set(source, TWeight.Zero);
         frontier.Push((source, goal.Priority(source, TWeight.Zero)));
@@ -180,7 +181,7 @@ public static partial class ShortestPath
         where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
         where TDistances : struct, IVertexMap<TVertex, TWeight>
         where TSettled : struct, IVertexSet<TVertex>
-        where TPredecessors : struct, IVertexMap<TVertex, TVertex>
+        where TPredecessors : struct, IVertexSink<TVertex, TVertex>
     {
         var edges = weighted.Successors(node);
 

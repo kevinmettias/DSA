@@ -22767,6 +22767,20 @@ toward identity, representation and workspace, with no wider authorization and n
   rests on a convention today; separating the sink from retained storage is the eventual answer,
   less urgent because its one consumer is correct. The program connects identity, representation,
   workspace and associative access, never another graph-specific family.
+  - **The sink separated from retained storage - DONE (2026-12-07), on the owner's "address all
+    that you can and implement".** `IVertexSink<TVertex, TValue>` (`Graphs/Properties/`) promises
+    only that `Set` accepts a value. `IVertexMap` now extends it and states the retention law in
+    its comment - after `Set(v, x)`, `TryGetValue(v)` finds `x` until `v` is set again or the map
+    is cleared - which `VertexPropertyMapContractTests` already holds every map to.
+    `DiscardingVertexMap` became `DiscardingVertexSink`, a sink and not a map, so the compiler now
+    refuses it wherever reads are required; `ShortestPath`'s `TPredecessors` (its `Explore` and
+    `RelaxNeighbors`) asks only for the sink, and the recording overloads still pass a
+    `HashVertexMap`. Behaviour is unchanged. The test that the discarding witness reads back nothing
+    became a test that it is a sink and not a map.
+    - Judgment calls: the rename, since a type named a map that is not one would state the wrong
+      guarantee (as AR2.3 renamed the slot contracts); and no readable-properties contract yet -
+      the program names one, but no algorithm here reads per-vertex values it never writes, so it
+      would have no consumer (§13.7).
 - **Numeric realization of algebra, a research objective (owner, 2026-12-06; program D).** Three
   dimensions investigated independently where that helps: the mathematical algebra (min-plus,
   max-min, additive groups, monoids, semirings), the numeric representation (fixed-width integer,

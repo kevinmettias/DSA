@@ -162,8 +162,8 @@ public static partial class ShortestPath
         => Explore<
             TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>,
             Heap<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>,
-            DenseVertexMap<TVertex, TWeight, TVertices>, DenseVertexSet<TVertex, TVertices>, DiscardingVertexMap<TVertex, TVertex>>(
+            DenseVertexMap<TVertex, TWeight, TVertices>, DenseVertexSet<TVertex, TVertices>, DiscardingVertexSink<TVertex, TVertex>>(
             weighted, source, default, new(),
-            new SearchMaps<DenseVertexMap<TVertex, TWeight, TVertices>, DenseVertexSet<TVertex, TVertices>, DiscardingVertexMap<TVertex, TVertex>>(
+            new SearchMaps<DenseVertexMap<TVertex, TWeight, TVertices>, DenseVertexSet<TVertex, TVertices>, DiscardingVertexSink<TVertex, TVertex>>(
                 new(vertices), new(vertices), default));
 }
