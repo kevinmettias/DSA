@@ -17,7 +17,10 @@ namespace DSAExperimentation.Learning.Tests;
 // implementation and the blind list that hides it are six statements about one fact, and a break
 // anywhere in that chain fails this one test. A fact the model states is read from the model; only a
 // page fact the model has no field for (a list's title-and-URL-only body, its order against its key)
-// is read from the written page.
+// is read from the written page. It also holds the checks VerticalSliceWalkTests made before the
+// two walks were consolidated (O9): the named strategies' derived reach and single reduction, the
+// specialization headings, the curation-to-page direction for the fold problems, the blind lists'
+// titles, and the twelve-problem count.
 public sealed partial class SliceWalkTests
 {
     private static readonly Regex PageEntry = new(
@@ -33,6 +36,16 @@ public sealed partial class SliceWalkTests
     private static readonly Lazy<IReadOnlyList<IndexRow>> Index = new(GeneratedIndex.Rows);
 
     private static readonly Lazy<IReadOnlyDictionary<Type, ConceptPage>> Pages = new(BuildConceptPages);
+
+    private const string KokoSolutionName = "KokoEatingBananasSolution";
+
+    private const string KokoStrategyName = "MinEatingSpeedByPredicateSearch";
+
+    private const string MaxDepthSolutionName = "MaximumDepthOfBinaryTreeSolution";
+
+    private const string MaxDepthStrategyName = "MaxDepthByTreeMetrics";
+
+    private const int MonotoneVariationGroups = 4;
 
     private static IReadOnlyList<string> MonotoneSlugs { get; } =
     [
@@ -60,6 +73,9 @@ public sealed partial class SliceWalkTests
         AssertMonotoneBoundarySlice();
         AssertFoldSlice();
         AssertEveryBlindListMatchesItsKey();
+
+        // The two slices cover the twelve slice problems, and the walk reached every one of them.
+        Assert.Equal(SliceProblems.All.Count, MonotoneSlugs.Count + FoldSlugs.Count);
     }
 
     // The monotone boundary slice: the computed-feasibility strategies whose IL reaches the library's
@@ -72,6 +88,12 @@ public sealed partial class SliceWalkTests
 
         Assert.NotEmpty(reaching);
         Assert.All(reaching, reduction => Assert.Equal(EvidenceClass.Declared, reduction.Evidence));
+
+        var kokoStrategy = RelationshipEnd.Strategy(Problem(KokoSolutionName), KokoStrategyName);
+
+        AssertDerivedUse(kokoStrategy, typeof(MonotonePredicateSearch));
+        Assert.Equal(MonotoneBoundarySearch.ComputedFeasibility, SingleReduction(kokoStrategy, concept).Variation);
+        Assert.Equal(MonotoneVariationGroups, Pages.Value[concept].Applications.Count);
 
         var koko = Pages.Value[concept].Applications
             .Single(group => group.Variation == MonotoneBoundarySearch.ComputedFeasibility)
@@ -104,6 +126,11 @@ public sealed partial class SliceWalkTests
     {
         var treeFold = typeof(DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold);
         var reaching = ReachingReductions(typeof(TreeFold), TreeFold.HeightMeasure, typeof(TreeMetrics));
+        var maxDepthStrategy = RelationshipEnd.Strategy(Problem(MaxDepthSolutionName), MaxDepthStrategyName);
+
+        AssertDerivedUse(maxDepthStrategy, typeof(TreeMetrics));
+        AssertDerivedUse(maxDepthStrategy, treeFold);
+        Assert.Equal(TreeFold.HeightMeasure, SingleReduction(maxDepthStrategy, typeof(TreeFold)).Variation);
 
         Assert.NotEmpty(reaching);
         Assert.All(
@@ -123,6 +150,7 @@ public sealed partial class SliceWalkTests
             .Single(record => record.From.Type == typeof(DagFold) && record.To.Type == typeof(TreeFold));
 
         Assert.Equal(typeof(SkewedFoldTierBenchmarks), dagToTree.Evidence);
+        AssertSpecializationHeading(typeof(DagFold), typeof(TreeFold), dagToTree);
         Assert.Contains(dagToTree.ToImplementations, end => end.Identity == TypeIdentity.Of(treeFold));
         Assert.Contains(
             treeFoldPage.Implementations,
@@ -143,6 +171,7 @@ public sealed partial class SliceWalkTests
             .Single(record => record.From.Type == typeof(GraphFold) && record.To.Type == typeof(DagFold));
 
         Assert.Equal(typeof(FoldTierBenchmarks), graphToDag.Evidence);
+        AssertSpecializationHeading(typeof(GraphFold), typeof(DagFold), graphToDag);
         Assert.Contains(
             graphToDag.ToImplementations,
             end => end.Identity == TypeIdentity.Of(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold)));
@@ -184,6 +213,35 @@ public sealed partial class SliceWalkTests
 
         AssertPageApplicationsAgreeWithTheCuration(typeof(TreeFold));
         AssertPageApplicationsAgreeWithTheCuration(typeof(BinaryTreeFold));
+        AssertFoldCurationReachesThePages();
+    }
+
+    // The other direction of the fold slice: every curated reduction of a fold slice problem to a fold
+    // concept appears on that concept's page under its variation.
+    private static void AssertFoldCurationReachesThePages()
+    {
+        var foldConcepts = new[] { typeof(GraphFold), typeof(DagFold), typeof(TreeFold), typeof(BinaryTreeFold) };
+        var foldProblems = SliceProblems.All.Where(problem => FoldSlugs.Contains(SlugOfProblem(problem), StringComparer.Ordinal)).ToList();
+
+        Assert.Equal(FoldSlugs.Count, foldProblems.Count);
+
+        foreach (var problem in foldProblems)
+        {
+            var reductions = CuratedRelationships.All
+                .Where(relationship => relationship.Kind == RelationshipKind.ReducesTo
+                    && relationship.From.Type == problem
+                    && foldConcepts.Contains(relationship.To.Type))
+                .ToList();
+
+            Assert.NotEmpty(reductions);
+
+            foreach (var reduction in reductions)
+            {
+                var group = Pages.Value[reduction.To.Type!].Applications.Single(candidate => candidate.Variation == reduction.Variation);
+
+                Assert.Contains(group.Problems, applied => applied.TitleSlug == SlugOfProblem(problem));
+            }
+        }
     }
 
     // Every blind list and its key (ARCHITECTURE 21.7): the list's problems are the key's, in the
@@ -203,9 +261,15 @@ public sealed partial class SliceWalkTests
             var keyed = EntryLines(ContentOf(keyPath));
 
             Assert.Equal(listed.Select(SlugOf).ToList(), keyed.Select(SlugOf).ToList());
+            Assert.Equal(listed.Select(TitleOf).ToList(), keyed.Select(TitleOf).ToList());
             Assert.All(listed, line => Assert.True(PageEntry.IsMatch(line), $"{listPath}: '{line}' is more than a title and a URL."));
             Assert.All(keyed, line => Assert.True(EntryLink.IsMatch(line), $"{keyPath}: '{line}' is not a problem link."));
         }
+
+        Assert.All(
+            StudyPageSet.BlindPages(),
+            page => Assert.Contains(pairs, pair => pair.List == page.RelativePath));
+        Assert.NotEmpty(EntryLines(ContentOf(StudyPages.AllBlindPagePath)));
 
         Assert.Equal(MonotoneSlugs, SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));
         Assert.Equal(FoldSlugs, SlugsIn(StudyPages.BlindPagePath(ConceptFamily.RecursiveDecomposition)));
@@ -290,6 +354,45 @@ public sealed partial class SliceWalkTests
         [.. content.Replace("\r\n", "\n", StringComparison.Ordinal)
             .Split('\n')
             .Where(line => line.StartsWith("- ", StringComparison.Ordinal))];
+
+    private static Type Problem(string simpleName) => SliceProblems.All.Single(type => type.Name == simpleName);
+
+    // A slice problem's LeetCode slug, read from the catalog question its solution names.
+    private static string SlugOfProblem(Type problem) => ConceptApplications.SlugOf(problem);
+
+    // A strategy's one curated reduction to a concept.
+    private static Relationship SingleReduction(RelationshipEnd strategy, Type concept) =>
+        CuratedRelationships.All.Single(relationship => relationship.Kind == RelationshipKind.ReducesTo
+            && relationship.From.Identity == strategy.Identity
+            && relationship.To.Type == concept);
+
+    // The strategy's own IL reaches the library type: a uses row of Derived evidence.
+    private static void AssertDerivedUse(RelationshipEnd strategy, Type libraryType) =>
+        Assert.True(
+            Index.Value.Any(row => row.From == strategy.Identity
+                && row.Kind == RelationshipKind.Uses
+                && row.To == TypeIdentity.Of(libraryType)
+                && row.Evidence == EvidenceClass.Derived),
+            $"{strategy.Identity} has no derived uses row naming {TypeIdentity.Of(libraryType)}.");
+
+    // A specialization record is shown on its specialized concept's page under the heading the concept
+    // documents give it.
+    private static void AssertSpecializationHeading(Type from, Type to, SpecializationRecord record)
+    {
+        var heading = ConceptDocuments.SpecializationHeading(ConceptSet.InstanceOf(from), ConceptSet.InstanceOf(to));
+        var view = Pages.Value[to].Specializations.Single(candidate => candidate.Record == record);
+
+        Assert.Equal(heading, view.Heading);
+    }
+
+    private static string TitleOf(string line)
+    {
+        var match = EntryLink.Match(line);
+
+        Assert.True(match.Success, $"'{line}' is not a problem link.");
+
+        return match.Groups["title"].Value;
+    }
 
     private static string SlugOf(string line)
     {

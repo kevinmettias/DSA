@@ -13271,7 +13271,29 @@ recorded, not authorized ("L12 recorded objectives").
     same results, tested; every suite passes; the index is regenerated.
   - Must not: change a fold's result or combine order, or remove `TreeFold`'s reference-node
     overloads.
-- **O9 One walk over the vertical slices — SPECIFIED (2026-12-06).**
+- **O9 One walk over the vertical slices — DONE (2026-12-06).** `VerticalSliceWalkTests` is retired
+  and `SliceWalkTests` holds every fact it checked. Mapping, the retired walk's check first:
+  - Koko's `MinEatingSpeedByPredicateSearch` has a Derived uses row to `MonotonePredicateSearch`;
+    its one curated reduction takes the computed-feasibility variation; the concept's page has four
+    variation groups - all three added to `AssertMonotoneBoundarySlice` (`AssertDerivedUse`,
+    `SingleReduction`, `MonotoneVariationGroups`). The groups' slugs per variation were already
+    covered by the exact `ApplicationLinesOf` comparison.
+  - LC 104's `MaxDepthByTreeMetrics` has Derived uses rows to `TreeMetrics` and `TreeFold` and one
+    reduction to the tree fold under the height variation - added to `AssertFoldSlice`.
+  - The graph-to-DAG and DAG-to-tree records name `FoldTierBenchmarks` and
+    `SkewedFoldTierBenchmarks` (already checked) and show under the heading `ConceptDocuments`
+    gives them - the heading check added (`AssertSpecializationHeading`).
+  - Every curated reduction of a fold slice problem appears on its concept's page under its
+    variation - added as `AssertFoldCurationReachesThePages`, the direction the page-to-curation
+    check did not cover.
+  - Every blind list's entries equal its key's in title and URL, in order, with nothing after a
+    list entry's link, and the all list is not empty - the slug and line-shape checks were already
+    there; titles, the generated blind-page set (`StudyPageSet.BlindPages()`, each checked) and the
+    all list's non-emptiness were added.
+  - The walk reaches all twelve slice problems - added to `TheTwoSlices_AgreeEndToEnd`.
+  Verified: both walks passed before the retirement; setting the expected group count to 5 failed
+  the consolidated walk and restoring the file byte for byte passed it; the Learning suite passes
+  with one walk instead of two.
   - Why: the owner's answer to the walk-test question.
   - Change: `VerticalSliceWalkTests`' checks move into `SliceWalkTests`, and the former is retired.
   - Done when: every assertion of both files is present in the one that stays, mapped one to one in
