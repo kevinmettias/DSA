@@ -13569,6 +13569,26 @@ recommendation. The loop works on other items meanwhile.
   compiler-checked, and each witness's own `implements` rows then name the contract it presents
   the structure under.
 
+- **Keep the static graph chain beside the successor chain?** What: §3.2 states the three graph
+  promises twice, as static abstract witnesses (`IGraphTopology`, `IDagTopology`, `ITreeTopology`)
+  and as successor values (`ISuccessors`, `IDagSuccessors`, `ITreeSuccessors`), joined by the
+  `Static*Successors` adapters. The external review of 2f68b5bc names consolidating them its
+  second track. Measured (under "From the external review of 2026-12-06" in L12's recorded
+  objectives): 16 algorithms run one body over the successor chain with static overloads
+  forwarding through the adapters, 13 take the successor chain alone, and three bodies stay
+  static-only - `BipartiteCheck`, `TopologicalSort` and `IFoldEvaluationStrategy`'s members; six
+  of the nine static witnesses have no successor-chain twin. Why: retiring a chain §3.2 defines,
+  or the static overloads phase 2 kept on purpose, changes public surface and an owner-reviewed
+  section. Options: (a) keep both chains, the static one as the authoring form for a
+  context-free topology over reference nodes, and finish the one-body pattern - specify items
+  that move `BipartiteCheck` and `TopologicalSort` onto the successor chain with their static
+  overloads forwarding, and retarget `IFoldEvaluationStrategy` - with §3.2 saying the successor
+  chain is where engines are written (recommended: a stateless witness stays the shortest way to
+  write such a topology, the adapter costs no frame, and only three bodies remain outside the
+  pattern); (b) retire the static chain - rewrite the nine static witnesses as successor values,
+  drop the adapters and every static overload, and migrate every solution and benchmark that names
+  a static witness; (c) leave it as it is. Recommendation: (a).
+
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
@@ -21571,7 +21591,7 @@ recorded here on 2026-12-03 (§21.8).
 | Family | Open questions |
 | --- | --- |
 | Graphs | Orthogonal topology guarantees, context-bearing witnesses, value vertices, and explicit invariant assurance (phase 2); identity kept apart from representation, since an integer vertex id does not imply a dense vertex universe and an algorithm indexing arrays by id needs a stronger guarantee than one using an associative map; read-only and mutable capabilities separated, incoming-edge access optional, vertex enumeration (a universe) a capability of its own rather than implied by successor access, and indexed identity a stronger guarantee than an associative map; a minimal successor capability beside the richer topology, so a consumer needing only successors does not inherit edges and weights; taking `Engines` out of `Graph/Engines/Dags/Trees`, a small rename the review accepted |
-| Sequences | Read and write refinement, cursor access, endpoint capabilities |
+| Sequences | Read and write refinement, cursor access, endpoint capabilities, contiguous views (a run of elements read or written in place, span-like) |
 | Linked structures | Forward, reverse, cyclic and augmented relation views |
 | Heaps | A priority queue as the abstract type, the heap as one of its implementations: d-ary topology, storage alternatives, ordering and sifting, priority direction stated before two implementations count as equivalent, handles and indexed access, mergeable configurations, and the hierarchical capability contracts it refines; handle-based decrease-key and duplicate insertion with stale-entry rejection are separate algorithm strategies (Dijkstra) |
 | Search trees | Rotations, AVL, red-black, treaps, augmentation and balance |
@@ -21818,6 +21838,37 @@ owner's go-ahead and a specification like phase 0's before it starts:
   they present, so no part-of row reaches them. That is `represents`, which §21.4 and
   `RelationshipKind` list but nothing defines, builds or uses; its meaning is in the L12 owner
   queue. §13 now states the principle.
+
+- **The two graph contract families.** The review's second track asks that the static chain
+  (`IGraphTopology`, `IDagTopology`, `ITreeTopology`: static abstract witnesses over reference
+  nodes) and the successor chain (`ISuccessors`, `IDagSuccessors`, `ITreeSuccessors`: witness values
+  carrying their context, over value vertices) be consolidated. Measured at `b6f5473ca`, the
+  constraints from `Generated/relationships.tsv` and the bodies by reading the sources: 29
+  algorithm types constrain on the successor chain and 20 on the static chain. 16 take both, and
+  their static overloads forward through `StaticGraphSuccessors`, `StaticDagSuccessors` and
+  `StaticTreeSuccessors`, which §3.2 says the JIT inlines; 13 take the successor chain alone.
+  Outside that one-body pattern stand `BipartiteCheck` and `TopologicalSort`, whose only bodies
+  call `GetChildren` on a static witness, and the fold evaluation strategy
+  `IFoldEvaluationStrategy`, whose members still constrain on `ITreeTopology` over `TNode : class`
+  (`RecursiveFoldEvaluation` forwards through the adapter inside). Nine witnesses implement the
+  static chain; three have a successor-chain twin (`GridTopology` and `GridSuccessors`,
+  `HammingTopology` and `HammingSuccessors`, `StateTopology` and `StateSpaceSuccessors`), while
+  `AdjacencyTopology`, `BinaryTreeTopology`, `RootedTreeTopology`, `TrieTopology`,
+  `TrieNodeTopology` and `EdgeTopologyAsGraphTopology` reach the successor engines only through the
+  adapters. Strategies reach `IGraphTopology` in 17 `uses` rows and `ISuccessors` in 22. The
+  successor chain therefore already carries every engine but three bodies; whether the static
+  chain stays as an authoring form or goes is in the L12 owner queue.
+- **The review's order of tracks.** Its suggestion, not adopted: (1) identity and representation -
+  stable handles, dense indexing, storage and workspace; (2) relations and topology - the two
+  contract families above; (3) arity and labeling - positional, bounded and labeled relationships;
+  (4) sequence capabilities - read and write, cursors, contiguous views, endpoint operations;
+  (5) ordering and associative access - maps, hashing, heaps, priority selection, search trees;
+  (6) algebraic computation - fusion, folds, scans, range decomposition, path algebras;
+  (7) state-space computation - recurrences, backtracking, relaxation, constraint composition;
+  (8) stateful mechanisms - allocation, caching, expiration, incremental maintenance;
+  (9) execution and concurrency - parallel evaluation, synchronization, locality; (10) Rust
+  replacement experiments on real XVPE workloads. Phase order stays the owner's (phases 4 to 7 as
+  recorded, under the 2026-12-04 directive); recording this list reorders nothing.
 
 Not recorded as work: `ZipFoldAlgebra`'s two pooled buffers per combination, which its comment
 documents and phase 3's deferred measurement (P3.4) compares with the other fold forms. The review's
