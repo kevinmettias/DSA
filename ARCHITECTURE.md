@@ -5452,10 +5452,14 @@ builds them here, and they move to Study Lab with the study order once the index
 (§21.8).
 
 The workflow they serve, for each family: study the concept and its library implementation; survey
-its problems by variation; reconstruct the minimal solution by hand, in C# and in Rust; validate it
-against the shared cases; derive a second, meaningfully different strategy by hand; then compare
-both with the library's and with an AI port, explaining each deviation. Some applications of each
-family stay unseen until a delayed transfer assessment.
+its problems by variation and the C# implementations of their strategies; reconstruct the family's
+general library form by hand in Rust, in the order §21.8 sets; then, for selected computational
+strategies, implement by hand and independently in Rust both a general solution over that library
+and an interview-specialized one that drops the machinery the problem does not need; validate each
+against the shared cases; then compare them with the C# library's and with an AI port, explaining
+each deviation. Some applications of each family stay unseen until a delayed transfer assessment
+(owner's plan as the external review of 2026-12-06 records it, refining the earlier "minimal
+solution in C# and in Rust, then a second strategy").
 
 A concept page names two kinds of invariant. **Structural invariants** are what a structure
 guarantees about its relationships at rest: acyclicity, unique ancestry, the heap order. §2's
