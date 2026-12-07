@@ -22781,6 +22781,23 @@ toward identity, representation and workspace, with no wider authorization and n
       guarantee (as AR2.3 renamed the slot contracts); and no readable-properties contract yet -
       the program names one, but no algorithm here reads per-vertex values it never writes, so it
       would have no consumer (§13.7).
+  - **`HashMap`'s live view beside its snapshots - DONE (2026-12-07), the owner's approved direction
+    (program B).** `HashMap.LiveEntries` returns `HashMapLiveEntries`, a ref struct whose
+    `HashMapLiveEntriesEnumerator` (also a ref struct) walks the entries in the snapshots' bucket-chain
+    order, yielding `(Key, Value)`, with no copy and no allocation; `Keys` and `Values` stay snapshots.
+    Its lifetime is stated on the view: the view never goes stale (walked after a change, it walks
+    the map as it then is) and cannot be kept on the heap; a walk lasts until a key is added or
+    removed, then its next step throws `InvalidOperationException`, by a version stamp in
+    `HashMapStorage` that `Insert` and `Unlink` move; a value replaced in place moves no key, so the
+    walk goes on and reads the new value if it has not yet passed it. `HashMapLiveEntriesTests` (8):
+    4,000 random sets and removals against the snapshots and a dictionary model, each refusal, a
+    removal of an absent key that leaves the walk going, a replaced value seen, a view taken before a
+    change, empty and default views, and walking 1,000 times within a 1 KiB allocation allowance where
+    one snapshot read allocates at least the keys' size. Load-bearing check: removing the version bump
+    from `Unlink`, then from `Insert`, each fails exactly one test; both restored byte-identically.
+    - Judgment calls: one entries view rather than live keys and live values (one enumerator, and a
+      caller wanting keys reads `.Key`); duck-typed `foreach` only, no `IEnumerable`, which would box
+      and allocate - so LINQ does not apply to it.
 - **Numeric realization of algebra, a research objective (owner, 2026-12-06; program D).** Three
   dimensions investigated independently where that helps: the mathematical algebra (min-plus,
   max-min, additive groups, monoids, semirings), the numeric representation (fixed-width integer,

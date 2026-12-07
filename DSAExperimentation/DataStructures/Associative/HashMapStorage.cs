@@ -19,7 +19,15 @@ internal sealed class HashMapStorage<TKey, TValue>
     private int _freeListHead = -1;
     private int _freeCount;
 
+    // Moves on whenever a key is added or removed - never when a value is replaced in place - so a live
+    // walk (HashMapLiveEntriesEnumerator) can tell that the slots it reads may have moved or been freed.
+    private int _version;
+
     public int Count => _entryCount - _freeCount;
+
+    public int Version => _version;
+
+    public int BucketCount => _buckets.Length;
 
     public int BucketIndexFor(int hashCode) => hashCode % _buckets.Length;
 
@@ -59,6 +67,8 @@ internal sealed class HashMapStorage<TKey, TValue>
     // one from the caller - the only way to guarantee it's never stale.
     public void Insert(int hashCode, TKey key, TValue value)
     {
+        _version++;
+
         if (Count + 1 > _buckets.Length * MaxLoadFactor)
         {
             Grow();
@@ -129,6 +139,8 @@ internal sealed class HashMapStorage<TKey, TValue>
 
     public void Unlink(int bucketIndex, int previous, int index)
     {
+        _version++;
+
         if (previous < 0)
         {
             _buckets[bucketIndex] = _entries[index].Next;

@@ -1069,7 +1069,7 @@ co-locates with it:
 | Folder | Holds |
 | --- | --- |
 | (root) | `AlgorithmConstants`, `ArrayGrowth`, `RangeBounds` — constants and checks read by more than one structure, at the lowest tier that reads them (§17.6a); `RepresentsAttribute`, the declaration a witness makes of the structure it presents (§21.4) |
-| `Associative/` | `HashMapStorage`, `HashMapEntry`, `HashMap` (§14.2); `IParetoOrder`, `ParetoFrontier` — the candidate-dominance family's partial-order member: the set of candidates no other dominates, with the order as a static witness; equality refuses a candidate, removal does not resurrect, and transitivity is the caller's law (the architecture review of 2026-12-04, its candidate dominance); `Set` — composes `HashMap<T,bool>` (§4.1) |
+| `Associative/` | `HashMapStorage`, `HashMapEntry`, `HashMap`, `HashMapLiveEntries`, `HashMapLiveEntriesEnumerator` (§14.2); `IParetoOrder`, `ParetoFrontier` — the candidate-dominance family's partial-order member: the set of candidates no other dominates, with the order as a static witness; equality refuses a candidate, removal does not resurrect, and transitivity is the caller's law (the architecture review of 2026-12-04, its candidate dominance); `Set` — composes `HashMap<T,bool>` (§4.1) |
 | `Associative/Alphabets/` | `IAlphabet`, `LetterRun`, `LetterTable`, `ILetterSet`, `LetterSet` — an alphabet as an index scheme, each letter in a dense slot, with presets as struct witnesses; its two layouts, a run of character codes and letters spelled out in order; and a named subset of an alphabet's letters as a mask over its slots (§19.6). The presets are Domain's |
 | `Associative/Intervals/` | `IntervalSet` — the one sanctioned upward reference, to `Algorithms/Sequences/Searching` (§17.6a) |
 | `Capabilities/PriorityQueues/` | `IPriorityQueue`, the priority-queue question every heap answers, with its orders `IHeapOrder`, `MinHeapOrder`, `MaxHeapOrder`; `BucketQueue` with `IBucketKey` and `IdentityBucketKey`, the queue over bounded integer priorities, which is not a heap |
@@ -2278,6 +2278,7 @@ value in place (only `Reset` clears both) — `Flush`'s behaviour, which has a t
 | `DataStructures/Associative/HashMapStorage.cs` | Representation | bucket array + separate-chaining entries array + free list; owns `Grow`/`RehashEntryInto`/`CreateEmptyBuckets`/`AllocateEntrySlot` (none touch the comparer) and `Insert(hashCode,key,value)` |
 | `DataStructures/Associative/HashMapEntry.cs` | Representation | one chained entry, beside Storage |
 | `DataStructures/Associative/HashMap.cs` | Operations | `_comparer`; `TryUpdateExisting`/`FindEntryIndex`/`TryRemove`'s chain-walk loops, reading each step via raw Storage accessors (`BucketHead`/`Entry`) |
+| `DataStructures/Associative/HashMapLiveEntries.cs`, `HashMapLiveEntriesEnumerator.cs` | Representation (a view) | the live, allocation-free walk beside the `Keys`/`Values` snapshots: ref structs over Storage, the same bucket-chain order, no comparer; Storage's version stamp, moved by `Insert` and `Unlink` but not by a value replaced in place, ends a walk once a key is added or removed |
 
 The split point here isn't read/write the way `DynamicArray`'s is (§14.3) — it's "needs the
 comparer" vs. "doesn't." `Storage.Insert` absorbs the whole grow-if-needed → recompute-bucket →

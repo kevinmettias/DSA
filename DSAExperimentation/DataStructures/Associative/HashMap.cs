@@ -27,6 +27,8 @@ public sealed class HashMap<TKey, TValue>
     // -copied result. Only Keys/Values are exposed, not a KeyValuePair/GetEnumerator
     // pairing - that's the named gap this addition closes; a Pairs-shaped property
     // would be a one-line projection over the same snapshot if a caller ever needs it.
+    // LiveEntries is the live view beside them: no copy and no allocation, for a walk that
+    // leaves the map's keys alone (its lifetime is stated on HashMapLiveEntries).
     /// <summary>A copy of the map's keys taken when read, unaffected by later changes to the map.</summary>
     public IEnumerable<TKey> Keys
     {
@@ -58,6 +60,12 @@ public sealed class HashMap<TKey, TValue>
             return values;
         }
     }
+
+    /// <summary>
+    /// A live view of the map's entries that allocates nothing; a walk over it reads values as they are and
+    /// ends with <see cref="InvalidOperationException"/> if a key is added or removed before it finishes.
+    /// </summary>
+    public HashMapLiveEntries<TKey, TValue> LiveEntries => new(_storage);
 
     public HashMap()
         : this(EqualityComparer<TKey>.Default)
