@@ -351,6 +351,7 @@ DSAExperimentation.Algorithms.Search.GameSearch.Negamax+BestReply`3	requires	DSA
 DSAExperimentation.Algorithms.Search.GameSearch.NoCutoff`1	implements	DSAExperimentation.Algorithms.Search.GameSearch.ICutoffRule`1	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Search.GameSearch.NoTranspositions`2	implements	DSAExperimentation.Algorithms.Search.GameSearch.ITranspositionTable`2	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Search.GameSearch.OctalGames.OctalGrundyTable`1	requires	DSAExperimentation.Domain.Games.OctalGames.IOctalCode	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.Search.GameSearch.OctalGames.OctalMisereSearch`1	requires	DSAExperimentation.Domain.Games.OctalGames.IOctalCode	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Search.GameSearch.OctalGames.OctalPlay`1	requires	DSAExperimentation.Domain.Games.OctalGames.IOctalCode	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Search.GameSearch.PositionalGames.CentreFirstColumns`1	implements	DSAExperimentation.Domain.Mathematics.GameTheory.IMoveOrdering`1	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Search.GameSearch.PositionalGames.CentreFirstColumns`1	requires	DSAExperimentation.Domain.Games.PositionalGames.InARow.IMnkShape	Declared	declaration: generic constraint

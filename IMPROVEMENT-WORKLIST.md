@@ -96,8 +96,9 @@ commit beside it, as the rest of this file does.
     (`bf9a8a60f`, ARCHITECTURE §17.10): the take-and-break codes with Nim, Kayles and Dawson's Kayles
     as presets, their Grundy tables, strong play under normal play, and Bouton's closed forms for
     Nim under normal and misere play. The hexadecimal games and Grundy's game, which a code of octal
-    digits cannot state, are done as take-and-break games (2026-12-07, ARCHITECTURE §17.10). Open:
-    misere play of octal games beyond Nim, which has no closed form.
+    digits cannot state, are done as take-and-break games (2026-12-07, ARCHITECTURE §17.10), and
+    misere play of octal games beyond Nim, which has no closed form, is searched exactly over whole
+    positions (2026-12-07, ARCHITECTURE §17.10). The octal games are done.
     Lights Out is done (`146209bd9`, ARCHITECTURE §17.10): any number of light states and any press
     patterns, grid neighborhoods wrapping or not and Merlin's magic square among them, a board's
     solution as a linear system, and `Algorithms/LinearAlgebra` solving linear systems modulo a
