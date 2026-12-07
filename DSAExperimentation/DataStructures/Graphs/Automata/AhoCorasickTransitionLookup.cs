@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace DSAExperimentation.DataStructures.Graphs.Automata;
 
 // The automaton's answer to the shared labeled-transition lookup (the architecture review of
@@ -10,7 +12,8 @@ internal readonly struct AhoCorasickTransitionLookup : ILabeledTransitionLookup<
     /// <summary>Finds the child on the edge a character labels.</summary>
     /// <param name="state">The node the transition starts at.</param>
     /// <param name="label">The character on the edge.</param>
-    /// <returns>The child, or null when the node has no such transition.</returns>
-    public AhoCorasickNode? TargetFrom(AhoCorasickNode state, char label) =>
-        state.Children.TryGetValue(label, out var child) ? child : null;
+    /// <param name="target">The child, when the node has that transition.</param>
+    /// <returns>True when the node has the transition; false when it has none.</returns>
+    public bool TryTargetFrom(AhoCorasickNode state, char label, [MaybeNullWhen(false)] out AhoCorasickNode target) =>
+        state.Children.TryGetValue(label, out target);
 }

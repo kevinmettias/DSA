@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using DSAExperimentation.DataStructures.Graphs.Automata;
 
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
@@ -17,8 +18,11 @@ public readonly struct TrieTransitionStore<TStore, TValue>
     where TStore : struct, ILetteredTrieChildStore<TStore, TrieNode<TStore, TValue>, char>
 {
     /// <inheritdoc/>
-    public TrieNode<TStore, TValue>? TargetFrom(TrieNode<TStore, TValue> state, char label) =>
-        state.Children.ChildFor(label);
+    public bool TryTargetFrom(TrieNode<TStore, TValue> state, char label, [MaybeNullWhen(false)] out TrieNode<TStore, TValue> target)
+    {
+        target = state.Children.ChildFor(label);
+        return target is not null;
+    }
 
     /// <inheritdoc/>
     public TrieNode<TStore, TValue> GetOrAddTargetFrom(TrieNode<TStore, TValue> state, char label) =>

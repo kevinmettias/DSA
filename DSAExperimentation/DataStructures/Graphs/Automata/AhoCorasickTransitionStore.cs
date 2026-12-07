@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace DSAExperimentation.DataStructures.Graphs.Automata;
 
 // The automaton's answer to the shared labeled-transition store (the architecture review of
@@ -9,8 +11,8 @@ internal readonly struct AhoCorasickTransitionStore(IEqualityComparer<char> comp
     : ILabeledTransitionStore<AhoCorasickNode, char>
 {
     /// <inheritdoc/>
-    public AhoCorasickNode? TargetFrom(AhoCorasickNode state, char label) =>
-        state.Children.TryGetValue(label, out var child) ? child : null;
+    public bool TryTargetFrom(AhoCorasickNode state, char label, [MaybeNullWhen(false)] out AhoCorasickNode target) =>
+        state.Children.TryGetValue(label, out target);
 
     /// <inheritdoc/>
     public AhoCorasickNode GetOrAddTargetFrom(AhoCorasickNode state, char label)

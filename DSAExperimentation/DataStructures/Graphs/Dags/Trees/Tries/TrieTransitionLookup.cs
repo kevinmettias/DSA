@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using DSAExperimentation.DataStructures.Graphs.Automata;
 
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
@@ -17,6 +18,11 @@ public readonly struct TrieTransitionLookup<TStore, TValue>
     /// <summary>Finds the child on the edge a letter labels.</summary>
     /// <param name="state">The node the transition starts at.</param>
     /// <param name="label">The letter on the edge.</param>
-    /// <returns>The child, or null when the edge names none.</returns>
-    public TrieNode<TStore, TValue>? TargetFrom(TrieNode<TStore, TValue> state, char label) => state.Children.ChildFor(label);
+    /// <param name="target">The child, when the edge names one.</param>
+    /// <returns>True when the edge names a child; false when it names none.</returns>
+    public bool TryTargetFrom(TrieNode<TStore, TValue> state, char label, [MaybeNullWhen(false)] out TrieNode<TStore, TValue> target)
+    {
+        target = state.Children.ChildFor(label);
+        return target is not null;
+    }
 }

@@ -18,8 +18,9 @@ public sealed partial class LabeledTransitionStoreTests
         var b = store.GetOrAddTargetFrom(a, 'b');
 
         Assert.Same(a, again);
-        Assert.Same(b, store.TargetFrom(a, 'b'));
-        Assert.Null(store.TargetFrom(root, 'b'));
+        Assert.True(store.TryTargetFrom(a, 'b', out var found));
+        Assert.Same(b, found);
+        Assert.False(store.TryTargetFrom(root, 'b', out _));
     }
 
     [Fact]
@@ -33,8 +34,9 @@ public sealed partial class LabeledTransitionStoreTests
         var y = store.GetOrAddTargetFrom(x, 'y');
 
         Assert.Same(x, again);
-        Assert.Same(y, store.TargetFrom(x, 'y'));
-        Assert.Null(store.TargetFrom(root, 'y'));
+        Assert.True(store.TryTargetFrom(x, 'y', out var found));
+        Assert.Same(y, found);
+        Assert.False(store.TryTargetFrom(root, 'y', out _));
     }
 
     [Fact]
@@ -51,7 +53,7 @@ public sealed partial class LabeledTransitionStoreTests
             walked = store.GetOrAddTargetFrom(walked, label);
         }
 
-        Assert.NotNull(store.TargetFrom(root, 'a'));
-        Assert.NotNull(store.TargetFrom(store.TargetFrom(root, 'a')!, 'b'));
+        Assert.True(store.TryTargetFrom(root, 'a', out var a));
+        Assert.True(store.TryTargetFrom(a, 'b', out _));
     }
 }

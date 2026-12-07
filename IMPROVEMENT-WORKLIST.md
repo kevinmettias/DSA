@@ -14086,6 +14086,10 @@ investigations and eventual measurements.
   - Speed: the trie layouts, the grid views and `BitboardGame` now select with `PDEP` where they
     looped; not measured (measurement deferred), and the loop is one line to restore if a pass shows
     it losing.
+  - Tests (`RankSelectTests`, 2): rank at every position of 404 words (random densities and the edge
+    words) against a bit-by-bit count; select at every rank against the set bits listed, 64 at the
+    popcount, for both the deposit and the clearing forms. Load-bearing checks: an off-by-one in the
+    deposit, then in the clearing loop, each fails a test; restored byte-identically.
   - Concurrent copies: while this item ran, the other session's games landed four more selects -
     `HexGame.Next`, `PentagoGame.Next`, `QuartoGame.NthClearBit` (a select over the complement) and
     `ReversiGame.Next`. They are left to that session, which has been told `RankSelect` exists; two
@@ -14120,10 +14124,28 @@ investigations and eventual measurements.
     byte-identically.
   - Left for later items of program C: the connectivity algorithms' and `SemiringPathSearch`'s
     workspaces (the latter's indexed heap is not a property map), and bounded execution (option (c)).
-  - Tests (`RankSelectTests`, 2): rank at every position of 404 words (random densities and the edge
-    words) against a bit-by-bit count; select at every rank against the set bits listed, 64 at the
-    popcount, for both the deposit and the clearing forms. Load-bearing checks: an off-by-one in the
-    deposit, then in the clearing loop, each fails a test; restored byte-identically.
+- **Labeled transitions over states identified by value - DONE (2026-12-07, round 8, H4), RQ5's
+  recommended option (a), replacing rather than sitting beside the old contract.**
+  - `ILabeledTransitionLookup<TState, TLabel>` now asks `TState : notnull` and answers
+    `bool TryTargetFrom(state, label, out target)`; `ILabeledTransitionStore` follows (its
+    `GetOrAddTargetFrom` is unchanged). The old `TState? TargetFrom` could not say "none" for an
+    `int` state, which is what kept the suffix automaton out.
+  - The four existing adapters (`TrieTransitionLookup`, `TrieTransitionStore`,
+    `AhoCorasickTransitionLookup`, `AhoCorasickTransitionStore`) answer the Try form; their two
+    tests moved with them. Nothing in the LeetCode tier or the benchmarks named the contract.
+  - New: the internal `SuffixAutomatonTransitions` (a state is its index in the automaton's state
+    list; it declares that it represents `SuffixAutomaton` as a labeled transition system), and
+    `LabeledWalk.TryWalk`, the one label walk: from a start state, one transition per label,
+    stopping at the first that leads nowhere. `SuffixAutomaton`'s private substring walk now goes
+    through it, so the automaton's `HasSubstring` and `CountOccurrences` read the shared contract.
+  - Judgment calls: replacing the contract rather than adding a second one beside it - two lookup
+    contracts differing only in the state constraint would be the duplication RQ5 was about; and
+    the trie's own key walk (`TrieWalk`) left as it is - it reads letters through its key type and
+    sits on hot paths, the part RQ5's option (c) left for measurement.
+  - Tests: the suffix automaton walked through `LabeledWalk` reaches every substring of
+    "abracadabra" and agrees with `HasSubstring` on probes that are not substrings; the trie and
+    Aho-Corasick walks and the stores' Try reads as before. Load-bearing check: an adapter that
+    ignores its label fails four tests, the automaton's own among them; restored byte-identically.
 
 ### L12 continuous operation (owner, 2026-12-03)
 

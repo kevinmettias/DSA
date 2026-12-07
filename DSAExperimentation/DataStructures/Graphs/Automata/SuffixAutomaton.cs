@@ -262,22 +262,12 @@ public sealed class SuffixAutomaton : ICountingSubstringIndex, ILongestRepeatInd
         return order;
     }
 
-    private int TryWalk(ReadOnlySpan<char> pattern)
-    {
-        var current = RootIndex;
+    // The shared label walk over this automaton's transitions (round 8, H4).
+    private int TryWalk(ReadOnlySpan<char> pattern) =>
+        LabeledWalk.TryWalk<SuffixAutomatonTransitions, int, char>(Transitions, RootIndex, pattern, out var end) ? end : NotFound;
 
-        foreach (var character in pattern)
-        {
-            if (!_states[current].Transitions.TryGetValue(character, out var next))
-            {
-                return NotFound;
-            }
-
-            current = next;
-        }
-
-        return current;
-    }
+    // The automaton's transitions as the shared lookup, its root state numbered 0.
+    internal SuffixAutomatonTransitions Transitions => new(_states);
 
     private int NewState()
     {
