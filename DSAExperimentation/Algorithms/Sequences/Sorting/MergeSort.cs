@@ -4,7 +4,7 @@ using DSAExperimentation.DataStructures.Sequences;
 namespace DSAExperimentation.Algorithms.Sequences.Sorting;
 
 // Sort is O(n log n) - a claim that depends on TSequence's Get and Set both being O(1) (see
-// IIndexedSequence.cs) and on the scratch buffer being allocated exactly once per Sort call and
+// IMutableRandomAccessSequence.cs) and on the scratch buffer being allocated exactly once per Sort call and
 // reused across every merge step: reallocating per merge call would stay correct but silently add
 // allocation/GC pressure that erodes the claim in practice, the same "no compiler error, no
 // failing test" failure mode ARCHITECTURE.md §8 describes for a slower Representation, just
@@ -18,8 +18,8 @@ namespace DSAExperimentation.Algorithms.Sequences.Sorting;
 // The Element[] overloads pick ArrayIndexedSequence for the caller, as Reduce's natural-child-order
 // overloads pick NaturalChildOrder: the merge never sees the array, only the witness, so the
 // instantiation that runs is the one a caller spelling it out would get. An array satisfies
-// IIndexedSequence's aliasing law because it is a reference type. No call can reach the overload it did
-// not mean: an Element[] fails TSequence's struct constraint, and no sequence witness converts to an
+// IMutableRandomAccessSequence's aliasing law because it is a reference type. No call can reach the
+// overload it did not mean: an Element[] fails TSequence's struct constraint, and no sequence witness converts to an
 // Element[].
 //
 // SortedCopy is the in-place Sort run on a fresh copy, for a caller whose items are not its to reorder.
@@ -81,7 +81,7 @@ public static class MergeSort
     /// </summary>
     /// <param name="sequence">The sequence to sort.</param>
     public static void Sort<Element, TSequence>(TSequence sequence)
-        where TSequence : struct, IIndexedSequence<Element>
+        where TSequence : struct, IMutableRandomAccessSequence<Element>
         where Element : IComparable<Element>
         => Sort<Element, TSequence>(sequence, Comparer<Element>.Default);
 
@@ -92,7 +92,7 @@ public static class MergeSort
     /// <param name="sequence">The sequence to sort.</param>
     /// <param name="comparer">The total order to sort by.</param>
     public static void Sort<Element, TSequence>(TSequence sequence, IComparer<Element> comparer)
-        where TSequence : struct, IIndexedSequence<Element>
+        where TSequence : struct, IMutableRandomAccessSequence<Element>
     {
         if (sequence.Length <= 1)
         {
@@ -104,7 +104,7 @@ public static class MergeSort
     }
 
     private static void SortRange<Element, TSequence>(TSequence sequence, IComparer<Element> comparer, Element[] buffer, SortBounds bounds)
-        where TSequence : struct, IIndexedSequence<Element>
+        where TSequence : struct, IMutableRandomAccessSequence<Element>
     {
         if (bounds.Low >= bounds.High)
         {
@@ -125,7 +125,7 @@ public static class MergeSort
     // parameter: it's a pure function of bounds, always identical to the split point SortRange
     // used to produce these same two halves.
     private static void Merge<Element, TSequence>(TSequence sequence, IComparer<Element> comparer, Element[] buffer, SortBounds bounds)
-        where TSequence : struct, IIndexedSequence<Element>
+        where TSequence : struct, IMutableRandomAccessSequence<Element>
     {
         MergeRunsIntoBuffer(sequence, comparer, buffer, bounds);
         CopyBufferIntoSequence(sequence, buffer, bounds);
@@ -138,7 +138,7 @@ public static class MergeSort
     // exhausted. Exactly bounds.High - bounds.Low + 1 elements exist across both runs, so the two
     // cursors always finish exactly as next reaches bounds.High - neither can be read past its run.
     private static void MergeRunsIntoBuffer<Element, TSequence>(TSequence sequence, IComparer<Element> comparer, Element[] buffer, SortBounds bounds)
-        where TSequence : struct, IIndexedSequence<Element>
+        where TSequence : struct, IMutableRandomAccessSequence<Element>
     {
         var mid = Midpoint(bounds);
         var left = bounds.Low;
@@ -152,7 +152,7 @@ public static class MergeSort
     }
 
     private static void CopyBufferIntoSequence<Element, TSequence>(TSequence sequence, Element[] buffer, SortBounds bounds)
-        where TSequence : struct, IIndexedSequence<Element>
+        where TSequence : struct, IMutableRandomAccessSequence<Element>
     {
         for (var i = bounds.Low; i <= bounds.High; i++)
         {

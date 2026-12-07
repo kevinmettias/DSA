@@ -2,7 +2,7 @@ using DSAExperimentation.DataStructures.Sequences.Arrays;
 
 namespace DSAExperimentation.DataStructures.Sequences;
 
-// Satisfies IIndexedSequence's obligation for a different reason than ArrayIndexedSequence:
+// Satisfies IMutableRandomAccessSequence's obligation for a different reason than ArrayIndexedSequence:
 // DynamicArray<Element>.Get/Set are both already array-indexer-backed after one bounds check, and
 // DynamicArray<Element> is itself a reference type, so Set's mutation survives every copy of this
 // struct. This required zero changes to DynamicArray.cs, built for Stack's growth needs - the
@@ -10,7 +10,7 @@ namespace DSAExperimentation.DataStructures.Sequences;
 // Searching.DynamicArraySequence, replayed here for Sorting.
 /// <summary>Presents a dynamic array as an indexed sequence whose writes change the array itself.</summary>
 /// <param name="items">The dynamic array whose current elements, in order, make up the sequence.</param>
-public readonly struct DynamicArrayIndexedSequence<Element>(DynamicArray<Element> items) : IIndexedSequence<Element>
+public readonly struct DynamicArrayIndexedSequence<Element>(DynamicArray<Element> items) : IMutableRandomAccessSequence<Element>
 {
     public int Length => items.Count;
 

@@ -7,7 +7,7 @@ namespace DSAExperimentation.LeetCode.Solutions.MinimumOperationsToEqualizeSubar
 // sorted array via a plain two-cursor walk, the same merge step MergeSort.cs
 // performs pairwise - written directly rather than composed from MergeSort
 // because Combine has to return a brand-new Element per SegmentTree's own
-// contract, not mutate a shared IIndexedSequence in place the way MergeSort's
+// contract, not mutate a shared IMutableRandomAccessSequence in place the way MergeSort's
 // Merge does.
 internal readonly struct SortedMergeOperation : IMonoid<int[]>
 {

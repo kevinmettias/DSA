@@ -160,7 +160,7 @@ public sealed partial class MergeSortTests
     }
 
     private static int[] ToArray<TSequence>(TSequence sequence)
-        where TSequence : struct, IIndexedSequence<int>
+        where TSequence : struct, IMutableRandomAccessSequence<int>
     {
         var result = new int[sequence.Length];
 

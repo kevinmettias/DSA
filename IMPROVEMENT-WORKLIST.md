@@ -13153,7 +13153,10 @@ fcd6508b, each specified here and authorized by that answer. They change no phas
 to 7 and the 2026-12-04 directive stand, and the research objectives the reviews raised stay
 recorded, not authorized ("L12 recorded objectives").
 
-- **O1 Fold `IIndexedSequence` into `IMutableRandomAccessSequence` — SPECIFIED (2026-12-06).**
+- **O1 Fold `IIndexedSequence` into `IMutableRandomAccessSequence` — DONE (2026-12-06).** Verified:
+  no source names `IIndexedSequence` outside the records of its history; `MergeSort`, its two
+  witnesses, LC 912 and the tests name `IMutableRandomAccessSequence`; the build, every suite and
+  the regenerated index pass.
   - Why: the owner's answer, and §21.9's rule that a refinement adds a capability, guarantee or
     restriction, which `IIndexedSequence` does not.
   - Change: `MergeSort` constrains on `IMutableRandomAccessSequence`; `ArrayIndexedSequence` and

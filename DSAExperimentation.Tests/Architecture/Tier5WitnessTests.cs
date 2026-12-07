@@ -57,7 +57,7 @@ public sealed partial class Tier5WitnessTests
         "IAbelianGroup",
         "IIntegerModule",
         "IRandomAccessSequence",
-        "IIndexedSequence",
+        "IMutableRandomAccessSequence",
         "IRecurrence",
         "IMonotonePredicate",
         "IWindowOrder",

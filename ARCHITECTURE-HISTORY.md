@@ -85,6 +85,21 @@ than `Dictionary` for §7's self-hosting reason, and `MinimumSpanningTree.Kruska
 `MergeInto` (§10.1, caa0d0ac) was added for LC 3161, which had driven `DisjointSetForest` directly
 with its own copy of `Find` because `Union` could not link one way.
 
+## §11.1 The sorting domain's own contract, before the fold
+
+Until 2026-12-06 `MergeSort` named `IIndexedSequence<T>`, and §11.1 gave domain separation as the
+reason for it: sorting is a distinct domain from searching, so by §5's domain-reuse rule it named
+its own Representation contract rather than reusing the search side's, whatever the overlap in
+operations. Stating "it needs `Set` and `IRandomAccessSequence<T>` has none" as the only reason
+would have implied that a sorting algorithm needing only `Get` could reuse the search side's
+interface, and the rule fired on ownership, not on method lists. The 2026-12-04 sequence
+refinement kept the name but made the read/write relationship a refinement:
+`IMutableRandomAccessSequence<T>` added `Set` to the read contract, and `IIndexedSequence<T>`
+derived from it, adding nothing. §21.9 (2026-12-03) had already let contracts be shared where
+their laws are shared, and the external review of 2f68b5bc asked for a law or capability to justify
+the empty refinement. None existed, and the owner folded it (5c8c495da recorded the question,
+e98663178 the answer).
+
 ## §11.4 Element algebras, before the chain
 
 Until 23bcd0ae (2026-10-03) each range structure declared its own algebra: `ICombineOperation` in

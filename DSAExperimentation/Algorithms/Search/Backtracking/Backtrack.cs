@@ -24,7 +24,7 @@ namespace DSAExperimentation.Algorithms.Search.Backtracking;
 // TState : class, enforced rather than documented: mutations made inside Choose/
 // Unchoose only propagate back to the caller and across the recursive TrySearch
 // calls if TState aliases, not copies (the same law ARCHITECTURE.md §11.2 states
-// for IIndexedSequence's Set, except that one can only be documented since it's
+// for IMutableRandomAccessSequence's Set, except that one can only be documented since it's
 // satisfied by third-party struct witnesses - here TState flows straight into the
 // delegates with nothing in between, so the constraint can close the footgun at
 // compile time instead).

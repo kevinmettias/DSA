@@ -567,7 +567,7 @@ type argument gives inference nothing to read `T` from; eighty-eight solution ca
 and more than forty solutions built an `ArraySequence` only to search it. This is the move `Reduce`'s
 "in the topology's own child order" overloads already make with `NaturalChildOrder`: one axis
 defaults to the witness the caller would have written anyway. The loops still bind to
-`IRandomAccessSequence`/`IIndexedSequence` alone and never see the array, so the instantiation that
+`IRandomAccessSequence`/`IMutableRandomAccessSequence` alone and never see the array, so the instantiation that
 runs is the one the long spelling produced. What keeps a call from reaching the overload it did not
 mean is §17.4's argument, not arity: a `T[]` fails `TSequence`'s `struct` constraint, and no sequence
 witness converts to a `T[]`.
@@ -678,37 +678,36 @@ composes. `Algorithms/Graphs/MinimumSpanningTrees/MinimumSpanningTree.Kruskal` i
 
 ## 11. Worked example: `Algorithms/Sequences/Sorting/MergeSort`
 
-`MergeSort` shows that "the same capability shape" is not grounds to reuse another domain's
-Representation contract. Both it and `BinarySearch` need indexed access to a sequence; only one of
-them needs to write it back.
+`MergeSort` shows a capability refined by what an algorithm needs rather than by which family owns
+it. Both it and `BinarySearch` need indexed access to a sequence; only one of them needs to write it
+back, so `BinarySearch` names the read level of one chain and `MergeSort` the write level.
 
 | File | Axis | Why |
 | --- | --- | --- |
-| [`DataStructures/Sequences/IIndexedSequence.cs`](DSAExperimentation/DataStructures/Sequences/IIndexedSequence.cs) | Representation | Indexed get/set view under the sorting domain's name, refining the shared `IMutableRandomAccessSequence<T>` — earns the interface on day one via two witnesses, same §5-step-3 exception `IRandomAccessSequence<T>` used |
+| [`DataStructures/Sequences/IMutableRandomAccessSequence.cs`](DSAExperimentation/DataStructures/Sequences/IMutableRandomAccessSequence.cs) | Representation | Indexed get/set: the shared read contract `IRandomAccessSequence<T>` plus `Set` and its aliasing law (§11.2), which `MergeSort` names directly |
 | [`DataStructures/Sequences/ArrayIndexedSequence.cs`](DSAExperimentation/DataStructures/Sequences/ArrayIndexedSequence.cs), [`DynamicArrayIndexedSequence.cs`](DSAExperimentation/DataStructures/Sequences/DynamicArrayIndexedSequence.cs) | Representation | Two witnesses satisfying the doubled O(1) obligation, for the same two physical reasons `ArraySequence`/`DynamicArraySequence` already do |
 | [`Algorithms/Sequences/Sorting/SortBounds.cs`](DSAExperimentation/Algorithms/Sequences/Sorting/SortBounds.cs) | Operations-internal state | Groups the `[Low, High]` range being sorted — an immutable value bundle, not a mutable shared cursor, and not a Representation of the sequence (§13.6) |
 | [`Algorithms/Sequences/Sorting/MergeSort.cs`](DSAExperimentation/Algorithms/Sequences/Sorting/MergeSort.cs) | Operations | `Sort` — top-down recursive split/merge; `SortedCopy` runs it on a copy; owns neither witness |
 
-### 11.1 Domain separation is the reason for a new contract, not read/write alone
+### 11.1 One contract per capability: the sorting domain's refinement was folded
 
-`IIndexedSequence<T>` exists because sorting is a distinct domain from searching, per §5's
-domain-reuse rule (never reuse another domain's Representation or Topology contracts as your own) —
-that is the primary reason, and it holds regardless of operation-set overlap. Stating "it needs
-`Set` and `IRandomAccessSequence<T>` doesn't have one" as the *sole* justification would wrongly
-imply that a future sorting algorithm needing only `Get` could then reuse the search side's
-interface; §5's domain-reuse rule fires on domain ownership, not on whether the method lists happen to
-differ. The read/write relationship is now stated as a refinement rather than a second contract:
-`IMutableRandomAccessSequence<T>` adds `Set` to the read-only contract, and `IIndexedSequence<T>`
-derives from it under the sorting domain's name. The domain argument still decides which contract an
-algorithm names — a future sorting algorithm needing only `Get` still names the shared read contract
-rather than borrowing the search side's Representation — while the refinement keeps the read half
-from being declared twice.
+`MergeSort` names `IMutableRandomAccessSequence<T>`, the read contract plus `Set`. Until 2026-12-06
+it named `IIndexedSequence<T>`, an empty refinement of that contract kept under the sorting domain's
+name by §5's domain-reuse rule. It added no member and no law - the two it stated, constant-time
+`Get` and `Set` and a store every copy aliases, are `IRandomAccessSequence`'s and
+`IMutableRandomAccessSequence`'s - so the owner folded it into the contract it refined (§21.9: a
+refinement must add a capability, a guarantee or a restriction). `ArrayIndexedSequence` and
+`DynamicArrayIndexedSequence` kept their names and implement the shared contract directly. Domain
+ownership no longer decides which contract an algorithm names; the laws it relies on do. A domain
+still never borrows a contract whose laws it does not keep (§21.9), and a future algorithm needing
+only `Get` names the read contract. The reasoning the fold retired is in ARCHITECTURE-HISTORY.md
+under §11.1.
 
 ### 11.2 A law a read-only contract never had to state
 
 `IRandomAccessSequence<T>`'s only obligation is that `Get` be O(1) (§9.3).
 `IMutableRandomAccessSequence<T>` adds `Set` and the law that every mutating witness must keep
-aliasing its store through a struct copy; `IIndexedSequence<T>` inherits both. The law is one a
+aliasing its store through a struct copy. The law is one a
 `Get`-only contract never needed: because a
 `TSequence` witness is a `struct` passed **by value** into every recursive call `MergeSort` makes,
 `Set`'s mutation is only visible across those copies if the copied struct still aliases the same
@@ -785,10 +784,9 @@ structure, and an adapter re-presenting one contract's `Identity`/`Combine` unde
 two trees could share a build recursion.
 
 **Why this is not §13.6's case.** `Sequences/` also gathers two contracts into one folder and still
-keeps `IRandomAccessSequence` and `IIndexedSequence` apart, citing §11.1. The difference is what the
-contracts describe. Those two are capability levels of a *Representation*, each owned by the
-algorithm family that consumes it, and the write-capable one carries a law (§11.2's aliasing) the
-read-only one never states. Here the overlapping members are identical in name, signature and law,
+keeps `IRandomAccessSequence` and `IMutableRandomAccessSequence` apart. The difference is what the
+contracts describe. Those two are capability levels of a *Representation*, and the write-capable
+one carries a member and a law (§11.2's aliasing) the read-only one never states. Here the overlapping members are identical in name, signature and law,
 so keeping them apart would buy nothing but an adapter.
 
 **The rule that keeps the chain honest.** A member only one structure needs never joins it; it goes in
@@ -1019,7 +1017,7 @@ co-locates with it:
 | `Graphs/Properties/` | `IVertexSet`, `IVertexMap` and their hash, dense, stamped, packed and discarding witnesses: what an algorithm keeps per vertex, apart from how it is stored (§13.7) |
 | `Graphs/ShortestPaths/` | `ByPriorityOrder` (§13.2) |
 | `Graphs/States/` | `IStateSpace`, `IStateFilter`, `EveryState`, `StateNode`, `StateTopology`, `StateGraph`, and the value-vertex witnesses `StateChildren`, `StateSpaceSuccessors` and `StateSpaceVertices` (§13.7). A state space numbers its states and writes a state's successors into a buffer; `StateGraph` makes the explicit graph of the states a filter keeps, which a breadth-first walk then searches. `StateSpaceSuccessors` writes a state's kept moves into the one buffer the space sizes, dropping every successor the same filter left out, and `StateSpaceVertices` numbers those kept states once as a dense universe, so a walk over the two keeps no node per state, no per-state successor list and no built graph, and its visited set is a `bool[]` keyed by a state's rank. The spaces are Domain models' to state: a combination lock's turns (`LockTurns`), a sliding puzzle's slides (`PuzzleSlides`) |
-| `Sequences/` | `IRandomAccessSequence`, `ArraySequence`, `DynamicArraySequence`, `OffsetSequence`, `MatrixSequence`, `IIndexedSequence`, `ArrayIndexedSequence`, `DynamicArrayIndexedSequence` (§9, §11, §13.6) |
+| `Sequences/` | `IRandomAccessSequence`, `ArraySequence`, `DynamicArraySequence`, `OffsetSequence`, `MatrixSequence`, `IMutableRandomAccessSequence`, `ArrayIndexedSequence`, `DynamicArrayIndexedSequence` (§9, §11, §13.6) |
 | `Sequences/Aggregates/` | `SparseTable` — power-of-two blocks answering an inclusive range in O(1) after O(n log n) preparation, for an idempotent monoid: the family's fourth decomposition, query-only (the architecture review of 2026-12-04, its range-query section); `PrefixSums`, `MatrixPrefixSums` — consume `Domain/Mathematics/Algebra`'s `IAbelianGroup` (§19.2); `PrefixSums` answers `IRangeQuery` as the family's prefix-interval decomposition |
 | `Sequences/Arrays/` | `ContiguousGroupBuffer`, `ContiguousGroupBufferStorage` (§14.1); `DynamicArrayStorage`, `DynamicArray` (§14.3) |
 | `Sequences/Circular/` | `CircularBuffer`, `IBufferCapacity`, `UnboundedCapacity`, `BoundedCapacity` — the wraparound structure the queue family configures, with its capacity a witness (§20) |
@@ -1037,7 +1035,7 @@ graph, `Graphs/Dags/` for those that need acyclicity, `Graphs/Dags/Trees/` for t
 ancestry - and a family that spans the tiers splits along them, as the folds do. `Search/` holds the
 searches over a state space, and `NumberTheory/` and `Geometry/` their own subjects. It holds the
 Operations not hardwired to one of this repo's Representations (§13.5); `Searching` and `Sorting`
-stay here rather than beside a sequence because `IRandomAccessSequence`/`IIndexedSequence` each have
+stay here rather than beside a sequence because `IRandomAccessSequence`/`IMutableRandomAccessSequence` each have
 more than one real implementation - the distinguishing question is substitutability:
 
 | Utility | Files | Topology/strategy tier |
@@ -1072,7 +1070,7 @@ more than one real implementation - the distinguishing question is substitutabil
 | `Sequences/Searching/` | `BinarySearch`, `SearchRange`, `NearestBoundary` (§19.7), `MonotonePredicateSearch`, `IMonotonePredicate` (§9.6), `CompressedCoordinates` (§19.3) | flat — no topology axis at all; `BinarySearch` is generic over `Sequence.IRandomAccessSequence<T>` (§13.6), `MonotonePredicateSearch` over a rule on an integer interval (§9.6) |
 | `Sequences/Selection/` | `HeapSelection` | flat — top-k selection over any `IPriorityQueue`: the queue holds the best k with the worst on top, O(n log k); its queue-free overload runs a `DaryHeap` over a `FixedIndexedBuffer` of exactly k slots, and a caller may pass one heap over one array to select repeatedly without allocating |
 | `Sequences/SlidingWindow/` | `SlidingWindowSteps`, `SlidingWindowResult`, `SlidingWindowSearch` | flat — generic over a sequence's item and a caller's mutable window state, no topology axis; the boundary-maintenance family's window sweeps, each removing a left edge only when the condition forces it, with the monotonicity law each one needs stated and unchecked (the architecture review of 2026-12-04, its boundary maintenance table) |
-| `Sequences/Sorting/` | `MergeSort`, `SortBounds` | flat — no topology axis at all, generic over `Sequence.IIndexedSequence<T>` instead (§13.6) |
+| `Sequences/Sorting/` | `MergeSort`, `SortBounds` | flat — no topology axis at all, generic over `IMutableRandomAccessSequence<T>` instead (§13.6) |
 | `Sequences/StringMatching/` | `PrefixFunctionSearch`, `ZFunction`, `RollingHashSearch`, `Manacher` | flat — over a `ReadOnlySpan<char>` with an optional `IEqualityComparer<char>`, no topology axis and no Representation of this repo's own |
 
 **`Mechanisms/`** holds state its caller owns, kept to a policy the caller can observe (§17.6b),
@@ -1177,7 +1175,7 @@ constrained by a Topology") covers `Heap`, `HashMap`, `DynamicArray`, `DisjointS
 bounded forms, `Set` and `MonotonicDeque`, each hardcoding another structure rather than a Storage
 class of its own. That isn't the discriminator that
 matters. `ShortestPath`/`MergeSort`/`BinarySearch`/`Reduce`/`Fold` are generic over an *interface*
-with genuine multiple implementations (`IEdgeTopology`, `IRandomAccessSequence`, `IIndexedSequence`,
+with genuine multiple implementations (`IEdgeTopology`, `IRandomAccessSequence`, `IMutableRandomAccessSequence`,
 `ITreeTopology`/`IDagTopology`/`IGraphTopology`) — decoupled from any one representation, and free
 to run over a different one tomorrow. The containers are hardwired 1:1 to exactly one concrete
 type, with no interface and no second implementation possible — `Heap.cs` only ever composes
@@ -1195,7 +1193,7 @@ interface with real substitutability, and the algorithms that run over plain inp
 Representation of this repo's own to be hardwired to — `StringMatching` over a `ReadOnlySpan<char>`,
 `NumberTheory` over `IBinaryInteger<T>`, `Backtracking` and `DynamicProgramming` over a
 caller's state. `BinarySearch`/`MergeSort` are the case that looks like a container but isn't: they
-have no *topology* axis either, but `IRandomAccessSequence`/`IIndexedSequence` each have more than
+have no *topology* axis either, but `IRandomAccessSequence`/`IMutableRandomAccessSequence` each have more than
 one real implementation, so they stay in `Algorithms/`, decoupled from any one.
 
 The one thing that overrides the hardwired rule is the tier order (§17.2): a type that would belong
@@ -1206,12 +1204,12 @@ because tier 1 may not depend on tier 2. `HammingDistances` (§17.6), `Compresse
 ### 13.6 `DataStructures/` folders are named for identity: `Sequences/`
 
 A `DataStructures/` folder is named for what its types *are*, not for the algorithm that consumes
-them (§5 step 6). `IRandomAccessSequence` with its witnesses and `IIndexedSequence` with its
+them (§5 step 6). `IRandomAccessSequence` with its witnesses and `IMutableRandomAccessSequence` with its
 witnesses are both "sequence access contracts," at two different read/write capability levels — not
 "a searching thing" and "a sorting thing" — so both sets co-locate under `DataStructures/Sequences/`,
-the way `MinHeapOrder`/`MaxHeapOrder` sit as sibling witnesses under `Capabilities/PriorityQueues/`. They remain two
-separate, non-reused domains per §5's domain-reuse rule (sorting never reuses searching's contract,
-§11.1), grouped by theme rather than split across two algorithm-named folders.
+the way `MinHeapOrder`/`MaxHeapOrder` sit as sibling witnesses under `Capabilities/PriorityQueues/`. They are
+one refinement chain that searching and sorting both read (§11.1), grouped by theme rather than
+split across two algorithm-named folders.
 
 A type that is an algorithm's own cursor or range-grouping state is not a Representation of the
 sequence being searched or sorted, wherever it was first written. `SearchRange` and `SortBounds`
@@ -5657,7 +5655,7 @@ history, and each points here.
   one meaningful capability, guarantee or restriction. One that adds none - an empty marker kept
   for a domain's name or a historical owner - is folded into the contract it refines. §13's
   law-or-member rule says where a refinement lives; this rule says whether it exists.
-  `IIndexedSequence` is folded under it (L12 item O1).
+  `IIndexedSequence` was folded under it (L12 item O1).
 - **Representation contracts may be shared where the laws are shared (§4, §5 step 5).** Two domains
   share a contract when their structures satisfy the same laws at the call sites that rely on them,
   checked against those call sites (§8). Binary child slots shared by binary trees, binary tries and

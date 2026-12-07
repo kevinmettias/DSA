@@ -2,10 +2,11 @@ namespace DSAExperimentation.DataStructures.Sequences;
 
 // The architecture review's sequence refinement (2026-12-04; its sequences discussion): a mutable random-access
 // sequence is a read-only random-access sequence plus overwrite in place. Stating the read half on
-// one contract is what lets searching and sorting consume the same domain-neutral abstraction; only
-// the write half belongs to the sorting domain alone.
+// one contract is what lets searching and sorting consume the same domain-neutral abstraction, and
+// sorting names this contract itself: the sorting-domain refinement it once had added no member
+// and no law, so it was folded in (owner, 2026-12-06; ARCHITECTURE.md §11.1, §21.9).
 //
-// Set keeps IIndexedSequence's aliasing law: a witness must back Get/Set with a reference type.
+// Set's aliasing law: a witness must back Get/Set with a reference type.
 // A struct witness is copied into every call, so Set's mutation is visible across the copies only
 // while they still alias one store; a witness wrapping a value-type field directly would compile
 // and silently drop every write made through a copy.

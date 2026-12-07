@@ -78,7 +78,7 @@ internal static class MinimumNumberOfMovesToMakePalindromeSolution
         return (outer.I + 1, outer.J - 1, moves + (outer.J - matchIndex));
     }
 
-    // The same greedy walk over IIndexedSequence's doubled O(1) Get/Set contract -
+    // The same greedy walk over IMutableRandomAccessSequence's doubled O(1) Get/Set contract -
     // ArrayIndexedSequence<char>, the same composition ArrayPartition uses for
     // MergeSort - so moving a character costs a run of adjacent swaps rather than
     // a shift of the whole tail.
