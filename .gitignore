@@ -11,3 +11,4 @@ BenchmarkDotNet.Artifacts/
 .claude/leetcode-coverage/manifest.json
 *.bak-prune-*
 .scratch/
+TestResults/

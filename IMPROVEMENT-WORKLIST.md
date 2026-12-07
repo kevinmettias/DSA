@@ -45,7 +45,7 @@ commit beside it, as the rest of this file does.
     60-68 bytes), so their tests hold them to the presets instead. GridDirections' TODO on other
     lattices stays for B9.
   - **B9, other lattices.** Hex and triangular tilings, Z^n, and Life on them; a plan of its own.
-    The hexagonal lattice is done (`8a7b7eb07`, ARCHITECTURE §17.10): `HexStep` in the library, its six
+    The hexagonal lattice is done (`9556b18e4`, ARCHITECTURE §17.10): `HexStep` in the library, its six
     neighbors, and hexagonal boards as a `GridRegion` under them, Life's among them. Open: the
     triangular grid (two orbits of cells, so no lattice) and Z^n.
   - O8 below is this plan's open question.
@@ -91,15 +91,15 @@ commit beside it, as the rest of this file does.
     patterns, grid neighborhoods wrapping or not and Merlin's magic square among them, a board's
     solution as a linear system, and `Algorithms/LinearAlgebra` solving linear systems modulo a
     prime. Open: the fewest presses among a board's solutions, and composite numbers of states,
-    which need Hermite or Smith normal form. Mastermind is done as code breaking (`25c4d4a55`,
+    which need Hermite or Smith normal form. Mastermind is done as code breaking (`dea68e9f6`,
     ARCHITECTURE §17.10): code spaces with Mastermind, Super Mastermind and Bulls and Cows as
     presets, black-and-white and black-only answers, Knuth's minimax and the first consistent guess,
     held to Knuth's published distribution. Open: strategies beyond Knuth's (the expected-size and
     most-parts rules, an optimal average of 4.34 by Koyama and Lai), and LC 843 reading
-    `ExactMatches`, a solution change to measure. Hex is done (`e8d9568d2`, ARCHITECTURE §17.10): the
+    `ExactMatches`, a solution change to measure. Hex is done (`483a2378e`, ARCHITECTURE §17.10): the
     rhombus on B9's hexagonal lattice, connection by union-find, and the game for a generic solver,
     held to the Hex theorem and the small boards' first-player wins. Open: strong play on larger
-    boards (virtual connections, H-search). Minesweeper is done (`f5ee55e85`, ARCHITECTURE §17.10):
+    boards (virtual connections, H-search). Minesweeper is done (`9dc3a0c49`, ARCHITECTURE §17.10):
     the rules on any lattice board and neighborhood, Windows' levels, and exact inference of certain
     mines and safe cells by backtracking over the frontier. Open: counting the mines left, and a
     probability for each undetermined cell. Dominoes wait on the owner: a double-n set forms one
@@ -152,8 +152,8 @@ commit beside it, as the rest of this file does.
   die, and do the same for other things too." Done: dice, keypads, path notations, locks, Life and
   Sudoku's names; the compass rose of any number of points, with 4, 8, 16 and 32 as presets
   (`b7c73bcc7`, ARCHITECTURE §17.10); Java package names as a path notation (`87553e1b3`); Life on
-  any square-lattice neighborhood of up to eight steps and a bounded or toroidal edge (`ba3d0a42f`,
-  ARCHITECTURE §17.10), and on the hexagonal lattice with B9 (`8a7b7eb07`). Left: the most general
+  any square-lattice neighborhood of up to eight steps and a bounded or toroidal edge (`754af6576`,
+  ARCHITECTURE §17.10), and on the hexagonal lattice with B9 (`9556b18e4`). Left: the most general
   form of the Mechanisms (Cache, ExpiringSet, SmallestFreeAllocator; its axes and the limits found
   on 2026-12-02 are in L12's recorded objectives and D12-D14), Life on neighborhoods beyond eight
   steps (Larger than Life needs its own notation), and LC 497 adopting PrefixSumSampler.
