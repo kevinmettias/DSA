@@ -22450,6 +22450,88 @@ From the external review of 069d2ef4, recorded and not specified:
   enumerates every row set the cover predicate accepts, optional secondary-only extensions
   included, as a future experiment beside Algorithm X's primary-cover enumeration.
 
+From the external review of 6e42a528 (2026-12-06), reconciled against these objectives at the owner's
+request; recorded, not authorized. The owner's instruction stands: keep the arity sequence, then turn
+toward identity, representation and workspace, with no wider authorization and no measurement.
+
+- **Eight research programs.** The review groups the remaining work, consolidation and
+  generalization first and new families only as stress tests. Existing rows fall into them:
+  - A, relational structure: the Graphs, Linked structures and Automata rows, arity (the
+    specification above), edge identity and labeled relationships.
+  - B, identity and representation: the Storage row's identity and layout half, Other collections'
+    sparse sets and slot maps, and access capabilities and views.
+  - C, resources and workspace: the Storage row's workspace half, the physical and execution models
+    bullet, and property maps.
+  - D, mathematical contracts: the Algebra and Ordering rows, equality and hashing, numeric domains,
+    and symmetry from the Domain row.
+  - E, general computational machinery: the Computation and Computation patterns rows, D10, D11, and
+    the Domain row's state transitions.
+  - F, dynamic structure and behavior: Cross-family techniques (augmentation, balance), the
+    Mechanisms row, and incremental computation.
+  - G, architectural stress tests: the Algorithms and Other collections rows' families, chosen for
+    the requirements they expose.
+  - H, execution and portability: the Portability row, determinism, concurrency, and the Rust
+    realization (§21.8).
+- **The review's ten findings, each checked against the code.**
+  - *Property storage beyond graphs.* `IVertexMap` and `IVertexSet` with their dense, hashed, packed
+    and stamped witnesses (`DataStructures/Graphs/Properties/`) are a partial map from an identity
+    universe to values; search states, components and memo entries would use them as readily. Not
+    recorded before. Question: can the graph witnesses be derived from identity-indexed property
+    storage, with graph adapters kept only where they add meaning?
+  - *Output sinks against retained storage.* `DiscardingVertexMap` satisfies `IVertexMap` while
+    `Set` keeps nothing and `TryGetValue` never finds a value - right for an output nobody asked
+    for, wrong for an algorithm that reads back what it wrote, and the contract cannot tell them
+    apart. Not recorded before. Question: separate readable properties, writable output and
+    retained storage, so a sink cannot satisfy a consumer that needs retention.
+  - *Logical reset against physical cleanup.* `StampedDenseVertexMap.Clear` advances a generation in
+    O(1), but `Generation.Advance` wipes every stamp, O(n), once the generation reaches
+    `int.MaxValue`, and stale values stay in the array - for reference values, objects kept alive
+    past their use. Its comment states the wrap but calls `Clear` O(1). Not recorded before.
+    Question: keep logical clearing, physical clearing, reference lifetime and worst-case cost apart
+    in the contract and the comment.
+  - *Storage ownership against metadata ownership.* `FixedIndexedBuffer` takes the caller's array but
+    allocates its shared fill cell itself. Extends the Storage row: owning the elements and owning
+    the bookkeeping are separate decisions.
+  - *Numeric domains against algebraic laws.* `MinPlus` uses the type's maximum as unreachable and
+    saturates an overflowing sum there, and states no restriction on the operands. With a negative
+    operand associativity fails: for M the maximum, (M - 1) times 10 overflows to M and stays M when
+    extended by -10, while (M - 1) extended by (10 extended by -10) is M - 1. Within a nonnegative
+    path domain the laws hold. Not recorded before. Question: audit each algebraic witness's
+    claimed laws against its actual numeric domain - exact, checked, saturating, modular,
+    floating-point, extended values - before any numeric framework.
+  - *A minimal state-transition capability.* `IStateSpace` requires `StateCount`, `MaxSuccessors`
+    and `StateAt`, a finite numbered universe with a successor bound - a specialization. A search
+    over a computed `ISuccessors` already needs neither. Partly recorded (the Domain row's
+    state-transition capabilities at the weakest meaningful contract). Question: separate local
+    transition, universe enumeration and bounded successor materialization.
+  - *Edge identity and multiplicity.* `IEdges` gives an edge's data and target and no identity of
+    its own, enough for weighted traversal but not for multigraphs, flow networks, edge mutation or
+    reconstructing a path through parallel edges. Not recorded before. Question: add edge identity
+    only when such an algorithm arrives.
+  - *Algorithms owning scratch storage.* `DenseVertexMap` and `StampedDenseVertexMap` allocate
+    their arrays, `IterativeFoldEvaluation` its discovery collections, child lists and result
+    dictionary, `SemiringPathSearch` its map, indexed heap and settled array, `ZipFoldAlgebra` its
+    pooled buffers (D10). Recorded in the Storage row and the physical and execution models bullet.
+    Added: the three execution surfaces - convenience, reusable workspace, bounded execution - and a
+    workspace's lifecycle (what stays valid after a failed run, whether it can be reused at once,
+    which results survive a reset, what a reset costs).
+  - *Foundational operations against the tier rules.* `Scan` sits in Domain because `PrefixSums`
+    needs it and DataStructures may not read Algorithms (§13). Not recorded as a question before.
+    Question: if rank/select, partitioning, compaction, hashing, copying or maintenance repeat the
+    pressure, audit the dependency direction or find a narrow foundation - never a generic `Core`.
+  - *Directory placement is one classification.* Recorded: §13's standing rule and the concept
+    index's overlaps (the record of 2026-12-06 above).
+- **Restated by the review and already recorded:** allocation-free `HashMap` enumeration (the Tries
+  and Maps rows; the review adds that live and snapshot views need different lifetime contracts, and
+  that snapshots stay where useful); traversal event capabilities (D11, the Computation row; the
+  review lists discovery, enter, edge examination, exit, level completion, relaxation,
+  finalization and cancellation); dependency evaluation across folds, memoization and tabulation
+  (the Computation row); augmentation (Cross-family techniques); temporal, online and incremental
+  models (the Mechanisms row); associative contracts apart from `HashMap` (the Maps row); and the
+  new families (the Algorithms and Other collections rows). Its verification dimensions - laws,
+  invariants, observational equivalence, mutation preservation, resource, lifetime and failure
+  guarantees, determinism, applicability - extend §21.5.
+
 Not recorded as work: `ZipFoldAlgebra`'s two pooled buffers per combination, which its comment
 documents and phase 3's deferred measurement (P3.4) compares with the other fold forms. The review's
 suggestion to begin Rust reconstruction before the C# library stabilizes is in the L12 owner queue,
