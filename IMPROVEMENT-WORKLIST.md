@@ -13820,6 +13820,44 @@ investigations and eventual measurements.
     - (c) One root convention for all - not recommended: the self-parent is the representation the
       union-find's `Find` and rank bookkeeping are written against, and the sentinel and the
       precondition each suit their readers; changing any buys no reader anything.
+- **RQ5 Labeled transitions, surveyed (2026-12-07, round 7; read-only).** The capability exists:
+  `ILabeledTransitionLookup<TState, TLabel>` (`TargetFrom`, the state a label leads to or null) and
+  `ILabeledTransitionStore` over it (`GetOrAddTargetFrom`), in `Graphs/Automata/`, with
+  `TState : class`.
+  - Implemented by `TrieTransitionLookup`/`TrieTransitionStore` (any char-lettered trie store:
+    `AlphabetSlots` in either layout, `HashedChildren`) and the internal
+    `AhoCorasickTransitionLookup`/`AhoCorasickTransitionStore`.
+  - Read generically only by tests: `LabeledTransitionLookupTests`' walker and
+    `LabeledTransitionStoreTests`' builder. The structures' own walks do not go through it:
+    `TrieWalk.Find` and `GetOrAddPath` call the store's `ChildFor`/`GetOrAddChildFor` directly, and
+    `AhoCorasick` builds and matches over its own nodes.
+  - Out of reach:
+    - `SuffixAutomaton`: its states are indices into a list and its transitions a
+      `HashMap<char, int>` per state, so `TState : class` - identity by reference - excludes it. Yet
+      its private `TryWalk` (step each label, stop at the first missing transition) is the same loop
+      as `TrieWalk.Find`: the one real duplication the contract could serve, and the one it cannot
+      reach.
+    - The bit tries (`BinarySlots`, `TwoFieldBitTrie`): integer digit labels; the trie adapters fix
+      `char`. The contract is generic over the label, so an adapter is mechanical, but nothing would
+      read it.
+    - `SuffixTree`: an edge is labeled by a run of the text, so one transition consumes many
+      characters (a path-compressed transition) - a different label shape, not a different label type.
+    - No table-driven DFA exists; if one arrives, its states are indices too.
+  - Kept distinct from positional access, as the owner asked: labels here name transitions with no
+    slot per label (the hashed store and the suffix automaton keep only the labels present).
+  - **Options for the owner.**
+    - (a) A lookup over identity-by-value states - a `TryTargetFrom(state, label, out target)` form
+      with `TState : notnull`, since a nullable return cannot say "none" for an `int` state - so the
+      suffix automaton and any index-identified automaton reach it, and `TrieWalk.Find` and
+      `SuffixAutomaton`'s walk become one walker. Recommended, as part of program B (identity and
+      representation): it is the identity question - reference against index - in its first concrete
+      case. Whether it replaces the current contract or sits beside it is the decision; replacing
+      changes the two adapters and the two tests, nothing else.
+    - (b) Keep the contract and adapt the bit tries now - mechanical, no reader.
+    - (c) Route the structures' own walks through the contract - their hot paths; it waits for
+      measurement, deferred.
+    - (d) A path-compressed transition contract for the suffix tree and a future radix trie - wait
+      for a second consumer.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
