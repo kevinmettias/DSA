@@ -98,7 +98,12 @@ commit beside it, as the rest of this file does.
     `ExactMatches`, a solution change to measure. Hex is done (2026-12-07, ARCHITECTURE §17.10): the
     rhombus on B9's hexagonal lattice, connection by union-find, and the game for a generic solver,
     held to the Hex theorem and the small boards' first-player wins. Open: strong play on larger
-    boards (virtual connections, H-search).
+    boards (virtual connections, H-search). Minesweeper is done (2026-12-07, ARCHITECTURE §17.10):
+    the rules on any lattice board and neighborhood, Windows' levels, and exact inference of certain
+    mines and safe cells by backtracking over the frontier. Open: counting the mines left, and a
+    probability for each undetermined cell. Dominoes wait on the owner: a double-n set forms one
+    ring exactly when n is even, an Eulerian circuit, and building it would be the first algorithm
+    needing edge identity, which is program A's question.
 - **L4. Element algebra into Domain/Mathematics — DONE** (`a78f0815`). Opted into on 2026-11-02:
   the group laws are mathematics, so they moved to Domain/Mathematics/Algebra under the
   mathematics' names, the owner's ruling of 2026-11-05 (IMonoid, IAbelianGroup, IIntegerModule;
