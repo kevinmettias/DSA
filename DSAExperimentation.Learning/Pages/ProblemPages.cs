@@ -97,6 +97,11 @@ internal static class ProblemPages
                 text.Append("- domain: ").Append(domain).Append(LearningConstants.LineFeed);
             }
 
+            if (ComplexityRecords.Of(solutionType, reduction.Method) is { } complexity)
+            {
+                AppendComplexity(text, complexity);
+            }
+
             text.Append(LearningConstants.LineFeed);
         }
 
@@ -112,6 +117,44 @@ internal static class ProblemPages
 
         return text.ToString();
     }
+
+    // A strategy's complexity record (O11): its two bounds and what the time bound ranges over, the
+    // preparation before the main work where there is one, the quantities the bounds name, what each
+    // composed operation costs, and the assumptions the bounds rest on.
+    private static void AppendComplexity(StringBuilder text, ComplexityRecord complexity)
+    {
+        var lineFeed = LearningConstants.LineFeed;
+
+        text.Append("- time: ").Append(complexity.Time).Append(", ").Append(BoundText(complexity.Bound)).Append(lineFeed);
+        text.Append("- auxiliary space: ").Append(complexity.AuxiliarySpace).Append(lineFeed);
+
+        if (complexity.Preparation is { } preparation)
+        {
+            text.Append("- preparation: ").Append(preparation.Operation).Append(": ").Append(preparation.Cost).Append(lineFeed);
+        }
+
+        text.Append("- where: ")
+            .Append(string.Join("; ", complexity.Variables.Select(variable => $"{variable.Name} = {variable.Definition}")))
+            .Append(lineFeed);
+
+        foreach (var operation in complexity.ComposedOf)
+        {
+            text.Append("- composes: ").Append(operation.Operation).Append(": ").Append(operation.Cost).Append(lineFeed);
+        }
+
+        foreach (var assumption in complexity.Assumptions)
+        {
+            text.Append("- assumes: ").Append(assumption).Append(lineFeed);
+        }
+    }
+
+    private static string BoundText(ComplexityBound bound) => bound switch
+    {
+        ComplexityBound.WorstCase => "worst case",
+        ComplexityBound.Expected => "expected",
+        ComplexityBound.Amortized => "amortized",
+        _ => throw new ArgumentOutOfRangeException(nameof(bound), bound, "Unknown complexity bound."),
+    };
 
     private static void AppendList(StringBuilder text, IReadOnlyList<string> values, string empty = "(none stated)")
     {

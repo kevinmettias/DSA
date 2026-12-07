@@ -13320,7 +13320,21 @@ recorded, not authorized ("L12 recorded objectives").
     not enumerate optional secondary-only extensions; the P2.161/P2.162 records are cited.
   - Done when: the comments say so and the core suite passes.
   - Must not: change either implementation.
-- **O11 Complexity records for the curated vertical slices — SPECIFIED (2026-12-06).**
+- **O11 Complexity records for the curated vertical slices — DONE (2026-12-06).** Verified:
+  `ComplexityRecord` (`DSAExperimentation.Learning/Model/`) carries the strategy by `typeof` and `nameof`,
+  time with its bound's kind, auxiliary space, the variables' definitions, the assumptions, the
+  composed operations' costs and an optional preparation; `ComplexityRecords` discovers the authored
+  classes in the `Complexity` namespace, as the curated relationships are discovered.
+  `MonotoneBoundaryComplexity` and `FoldComplexity` hold the 23 records, one per strategy of the 12
+  slice problems, each derived from the strategy's code and the library contract it composes; one
+  derivation sharpens the textbook bound - `IsBalancedByTopDownHeightCheck` stops at the first
+  unbalanced node it reaches, so it costs O(n d), d the depth of the deepest node all of whose
+  ancestors passed (log n when balanced, at most h). The problem pages render each record under its
+  strategy. `ComplexityRecordsTests` (8) hold every slice strategy to exactly one record and every
+  record to a slice problem, both bounds, assumptions and composed costs, and its own variables, used
+  and defined exactly; changing one record's bound to an undefined variable failed the variable check
+  naming it, and restoring the file byte for byte passed. The 12 problem pages are regenerated;
+  the Learning (275) and core suites pass, and no other project references the learning project.
   - Why: P2.168 Q2's answer.
   - Change: an authored record per enrolled strategy of the two vertical slices' problems, in the
     Learning project: the strategy by resolvable identity (solution type and method, by `typeof`
