@@ -1,0 +1,9 @@
+using DSAExperimentation.Domain.Mathematics.Modular;
+
+namespace DSAExperimentation.Tests.Algorithms.LinearAlgebra.Fixtures;
+
+// Seven, a prime large enough that scaling a pivot row needs a real inverse.
+internal readonly struct ModuloSeven : IPrimeModulus
+{
+    public static long Value => 7;
+}

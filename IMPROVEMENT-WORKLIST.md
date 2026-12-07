@@ -79,10 +79,15 @@ commit beside it, as the rest of this file does.
     their strong play, `9dee5e01` and `a032d25f`; Pentago and Quarto are left), capture (Go,
     Reversi, checkers), connection (Hex, on union-find), dominoes, Tetris, the Rubik cube
     n × n × n, Nim, Mastermind, Minesweeper and Lights Out. Nim is done as the octal games
-    (2026-12-07, ARCHITECTURE §17.10): the take-and-break codes with Nim, Kayles and Dawson's Kayles
+    (`bf9a8a60f`, ARCHITECTURE §17.10): the take-and-break codes with Nim, Kayles and Dawson's Kayles
     as presets, their Grundy tables, strong play under normal play, and Bouton's closed forms for
     Nim under normal and misere play. Open: the hexadecimal games and Grundy's game, which a code of
     octal digits cannot state, and misere play of octal games beyond Nim, which has no closed form.
+    Lights Out is done (2026-12-07, ARCHITECTURE §17.10): any number of light states and any press
+    patterns, grid neighborhoods wrapping or not and Merlin's magic square among them, a board's
+    solution as a linear system, and `Algorithms/LinearAlgebra` solving linear systems modulo a
+    prime. Open: the fewest presses among a board's solutions, and composite numbers of states,
+    which need Hermite or Smith normal form.
 - **L4. Element algebra into Domain/Mathematics — DONE** (`a78f0815`). Opted into on 2026-11-02:
   the group laws are mathematics, so they moved to Domain/Mathematics/Algebra under the
   mathematics' names, the owner's ruling of 2026-11-05 (IMonoid, IAbelianGroup, IIntegerModule;
