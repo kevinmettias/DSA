@@ -3383,6 +3383,10 @@ DSAExperimentation.Domain.Mathematics.Algebra.Semirings.BooleanSemiring	implemen
 DSAExperimentation.Domain.Mathematics.Algebra.Semirings.BooleanSemiring	implements	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Semirings.CheckedMinPlus`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Semirings.CheckedMinPlus`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ExtendedMinPlus`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ExtendedMinPlus`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Semirings.FloatingMinPlus`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Algebra.Semirings.FloatingMinPlus`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring`1	implements	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Semirings.LexicographicProduct`4	implements	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISelectiveSemiring`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Algebra.Semirings.LexicographicProduct`4	implements	DSAExperimentation.Domain.Mathematics.Algebra.Semirings.ISemiring`1	Declared	declaration: implemented interface

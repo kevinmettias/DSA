@@ -14180,6 +14180,39 @@ investigations and eventual measurements.
   - One unidentified `DSAExperimentation.Tests` failure occurred in H1's full run and did not recur
     in five reruns of that build or in any later run.
   The loop stops here.
+- **Round 9 (2026-12-07): "/loop go through implementing and resolving gaps" after round 8.** Read with
+  the standing rule to implement the recommended option and, where none was recorded, the option that
+  changes no existing contract. Still deferred by ruling and not taken up: measurement, the LeetCode
+  tiers (P2.8f and round 6-8's tier follow-ups), the evidence store, and the waits (RQ6, RQ4, a
+  path-compressed transition contract).
+- **The floating and exact min-plus realizations - DONE (2026-12-07, round 9, I1), G6's options (b)
+  and (c).** Both in `Domain/Mathematics/Algebra/Semirings/`, beside `MinPlus` and `CheckedMinPlus`;
+  neither replaces anything.
+  - `FloatingMinPlus<Element>`, for `IFloatingPointIeee754` elements: zero is positive infinity, Add
+    the minimum, Multiply plain addition, since IEEE already keeps +∞ absorbing. NaN and -∞ are stated
+    preconditions, unchecked. The laws hold up to rounding, and exactly where every sum is exact. A
+    finite sum that overflows reads as unreachable, now as the one zero.
+  - `ExtendedMinPlus<TNumber>`, for `IBinaryInteger` numbers, over `AffinelyExtendedReal<TNumber>`:
+    +∞ is the zero and reserves no value of the number type, so a path exactly as long as the type's
+    maximum is a real distance (`MinPlus` reads it as unreachable, `CheckedMinPlus` refuses it). A
+    finite sum past either end throws `OverflowException`. +∞ extends to +∞ even by -∞ (convex
+    analysis' upper addition, which keeps the zero annihilating), and -∞ extends every other value to
+    -∞. Over `BigInteger` no sum is refused. The first reader of `AffinelyExtendedReal`; its cost
+    against `MinPlus` (a wider element) waits for measurement.
+  - Correction to round 7's G6 survey: `AllPairsShortestPaths`' `ToDistances` never sees
+    `MinPlus<double>`'s second infinity. The closure seeds every unreached cell with `MaxValue`, and
+    Add keeps that over an infinite sum. The second value surfaces in `SemiringPathSearch`, which seeds
+    nothing: under `MinPlus<double>`, a vertex whose only path overflows is reported reached at +∞.
+    `MinPlus`' comment now says so, and `SemiringPathSearchTests` pins both readings.
+  - Tests: the laws (floating over exact values with +∞; exact over small integers with both
+    infinities, and over `BigInteger` at 10^30); the floating overflow reads as the zero; the exact
+    maximum is a real distance; the infinities' conventions; the review's counterexample refused;
+    each closure equals a Bellman-Ford reference on 40 random graphs; the exact closure keeps a path
+    as long as `int.MaxValue`; the search test above. Load-bearing checks: `ExtendedMinPlus` with
+    `&&` for `||` in its +∞ test fails four tests, and `FloatingMinPlus` with `double.MaxValue` as its
+    zero fails three; both restored byte-identically.
+  - Not done: G6's (d), naming `MinPlus`' non-negative saturating domain, stays the owner's choice;
+    `AllPairsShortestPaths` keeps `MinPlus` (it takes no semiring).
 
 ### L12 continuous operation (owner, 2026-12-03)
 

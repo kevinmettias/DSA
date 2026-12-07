@@ -1,4 +1,7 @@
+using System.Numerics;
+
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Domain.Mathematics.ExtendedReals;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Semirings;
 
@@ -110,6 +113,84 @@ public sealed class SemiringLawTests
         Assert.Throws<OverflowException>(() => CheckedMinPlus<int>.Multiply(CheckedMinPlus<int>.Multiply(nearMaximum, 10), -10));
         Assert.Equal(nearMaximum, CheckedMinPlus<int>.Multiply(nearMaximum, CheckedMinPlus<int>.Multiply(10, -10)));
     }
+
+    // The floating realization over values whose every sum is exact (integers and dyadic fractions),
+    // negative ones among them, with its infinite zero.
+    [Fact]
+    public void FloatingMinPlus_SatisfiesTheLaws_WhereEverySumIsExact() =>
+        AssertLaws<FloatingMinPlus<double>, double>([-3, -0.5, 0, 1, 2.25, 7, double.PositiveInfinity]);
+
+    // Where MinPlus over a floating type reads an overflowing sum as a second, reachable infinity beside
+    // its MaxValue zero, the floating realization's zero is that infinity: unreachability has one value.
+    [Fact]
+    public void FloatingMinPlus_SumPastTheMaximum_IsItsOneZero()
+    {
+        Assert.Equal(FloatingMinPlus<double>.Zero, FloatingMinPlus<double>.Multiply(1e308, 1e308));
+        Assert.Equal(FloatingMinPlus<double>.Zero, FloatingMinPlus<double>.Multiply(double.PositiveInfinity, -5));
+        Assert.Equal(double.MaxValue, FloatingMinPlus<double>.Multiply(double.MaxValue, 0));
+        Assert.Equal(FloatingMinPlus<float>.Zero, FloatingMinPlus<float>.Multiply(float.MaxValue, float.MaxValue));
+    }
+
+    // The exact realization over small integers with both infinities, and over BigInteger at magnitudes
+    // past every fixed-width type, where no sum is refused.
+    [Fact]
+    public void ExtendedMinPlus_SatisfiesTheLaws_IncludingBothInfinities()
+    {
+        AssertLaws<ExtendedMinPlus<int>, AffinelyExtendedReal<int>>(Extended(-3, -1, 0, 2, 5));
+
+        var large = BigInteger.Pow(10, 30);
+        AssertLaws<ExtendedMinPlus<BigInteger>, AffinelyExtendedReal<BigInteger>>(Extended(-large, -7, 0, 3, large));
+    }
+
+    // No value of the number type is reserved: a path as long as the type's maximum is a real distance,
+    // where MinPlus reads it as unreachable and CheckedMinPlus refuses it. A sum past either end throws.
+    [Fact]
+    public void ExtendedMinPlus_TheTypesMaximum_IsARealDistance()
+    {
+        var maximum = ExtendedMinPlus<int>.Multiply(new(int.MaxValue - 1), new(1));
+
+        Assert.Equal(new AffinelyExtendedReal<int>(int.MaxValue), maximum);
+        Assert.NotEqual(ExtendedMinPlus<int>.Zero, maximum);
+        Assert.Equal(MinPlus<int>.Zero, MinPlus<int>.Multiply(int.MaxValue - 1, 1));
+        Assert.Throws<OverflowException>(() => CheckedMinPlus<int>.Multiply(int.MaxValue - 1, 1));
+        Assert.Throws<OverflowException>(() => ExtendedMinPlus<int>.Multiply(new(int.MaxValue), new(1)));
+        Assert.Throws<OverflowException>(() => ExtendedMinPlus<int>.Multiply(new(int.MinValue), new(-1)));
+    }
+
+    // +∞ extends to +∞ even by -∞, which keeps Zero annihilating; -∞ extends every other value to -∞.
+    [Fact]
+    public void ExtendedMinPlus_Infinities_FollowUpperAddition()
+    {
+        var positive = AffinelyExtendedReal<int>.PositiveInfinity;
+        var negative = AffinelyExtendedReal<int>.NegativeInfinity;
+
+        Assert.Equal(positive, ExtendedMinPlus<int>.Multiply(positive, negative));
+        Assert.Equal(positive, ExtendedMinPlus<int>.Multiply(negative, positive));
+        Assert.Equal(negative, ExtendedMinPlus<int>.Multiply(negative, new(int.MaxValue)));
+        Assert.Equal(negative, ExtendedMinPlus<int>.Multiply(negative, negative));
+        Assert.Equal(negative, ExtendedMinPlus<int>.Add(negative, new(int.MinValue)));
+    }
+
+    // The review's counterexample under the exact realization: the grouping min-plus answers wrongly
+    // throws, the one that fits answers exactly.
+    [Fact]
+    public void ExtendedMinPlus_TheReviewsCounterexample_RefusesRatherThanAnswersWrongly()
+    {
+        AffinelyExtendedReal<int> nearMaximum = new(int.MaxValue - 1);
+
+        Assert.Throws<OverflowException>(() =>
+            ExtendedMinPlus<int>.Multiply(ExtendedMinPlus<int>.Multiply(nearMaximum, new(10)), new(-10)));
+        Assert.Equal(nearMaximum, ExtendedMinPlus<int>.Multiply(nearMaximum, ExtendedMinPlus<int>.Multiply(new(10), new(-10))));
+    }
+
+    private static AffinelyExtendedReal<TNumber>[] Extended<TNumber>(params TNumber[] finite)
+        where TNumber : INumber<TNumber>
+        =>
+        [
+            AffinelyExtendedReal<TNumber>.NegativeInfinity,
+            .. finite.Select(value => new AffinelyExtendedReal<TNumber>(value)),
+            AffinelyExtendedReal<TNumber>.PositiveInfinity,
+        ];
 
     private static void AssertLaws<TSemiring, Element>(Element[] values)
         where TSemiring : struct, ISemiring<Element>

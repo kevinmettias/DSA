@@ -7,7 +7,7 @@ using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 using BoolEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, bool>;
 using PairEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, (int First, int Second)>;
-using ProbabilityEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, double>;
+using DoubleEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, double>;
 using IntEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, int>;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.Paths;
@@ -136,8 +136,8 @@ public sealed class SemiringPathSearchTests
                 adjacency[random.Next(Small)].Add((probabilities[random.Next(probabilities.Length)], random.Next(Small)));
             }
 
-            var search = SemiringPathSearch.FromSource<MaxTimes<double>, ProbabilityGraph, ArrayVertices<int>, int, ProbabilityEdges, double>(
-                new ProbabilityGraph(adjacency), universe, 0);
+            var search = SemiringPathSearch.FromSource<MaxTimes<double>, DoubleGraph, ArrayVertices<int>, int, DoubleEdges, double>(
+                new DoubleGraph(adjacency), universe, 0);
 
             for (var target = 0; target < Small; target++)
             {
@@ -146,6 +146,25 @@ public sealed class SemiringPathSearchTests
                 Assert.Equal(likeliest, found);
             }
         }
+    }
+
+    // A path whose length overflows a double: MinPlus over double reaches its end at positive infinity,
+    // a value that is not its MaxValue zero, so the vertex reads as reached; the floating realization's
+    // zero is that infinity, and the vertex stays unreached.
+    [Fact]
+    public void FromSource_AnOverflowingPath_IsUnreachedOnlyUnderTheFloatingRealization()
+    {
+        var universe = new ArrayVertices<int>([0, 1, 2]);
+        var chain = new DoubleGraph([[(1e308, 1)], [(1e308, 2)], []]);
+
+        var saturating = SemiringPathSearch.FromSource<MinPlus<double>, DoubleGraph, ArrayVertices<int>, int, DoubleEdges, double>(chain, universe, 0);
+        var floating = SemiringPathSearch.FromSource<FloatingMinPlus<double>, DoubleGraph, ArrayVertices<int>, int, DoubleEdges, double>(chain, universe, 0);
+
+        Assert.True(saturating.TryGetValue(2, out var infinite));
+        Assert.Equal(double.PositiveInfinity, infinite);
+        Assert.False(floating.TryGetValue(2, out _));
+        Assert.True(floating.TryGetValue(1, out var oneEdge));
+        Assert.Equal(1e308, oneEdge);
     }
 
     [Fact]
@@ -270,9 +289,9 @@ public sealed class SemiringPathSearchTests
         public PairEdges Successors(int vertex) => new(adjacency[vertex]);
     }
 
-    private readonly struct ProbabilityGraph(List<(double Value, int Target)>[] adjacency) : IWeightedSuccessors<int, ProbabilityEdges, double>
+    private readonly struct DoubleGraph(List<(double Value, int Target)>[] adjacency) : IWeightedSuccessors<int, DoubleEdges, double>
     {
-        public ProbabilityEdges Successors(int vertex) => new(adjacency[vertex]);
+        public DoubleEdges Successors(int vertex) => new(adjacency[vertex]);
     }
 
     private readonly struct BoolGraph(List<(bool Value, int Target)>[] adjacency) : IWeightedSuccessors<int, BoolEdges, bool>

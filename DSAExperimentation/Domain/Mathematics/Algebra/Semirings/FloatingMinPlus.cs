@@ -1,0 +1,40 @@
+using System.Numerics;
+
+namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+
+// The floating realization of the tropical semiring (program D; the ledger's G6, option (b)): the same
+// choose-the-minimum, extend-by-addition semiring as MinPlus, over an IEEE 754 type, with positive
+// infinity as its zero. IEEE addition already keeps infinity absorbing - +∞ plus any finite value is +∞
+// - so Multiply is plain addition and needs no test, and unreachability has exactly one value: a sum past
+// the type's maximum rounds to +∞, which is Zero, where MinPlus over a floating type reads such a sum as
+// a second, reachable infinity beside its MaxValue zero.
+//
+// Numeric domain: finite values and +∞. NaN and -∞ are the caller's precondition violations, unchecked:
+// NaN propagates through both operations, and -∞ extended by +∞ is NaN, so with either among the values
+// the laws fail. Over the domain the laws hold up to rounding - floating addition is not associative in
+// its last bits - and exactly where every sum is exact (small integers, dyadic fractions), as the law
+// tests use. A finite sum that overflows is read as unreachable, the floating form of MinPlus'
+// saturation; CheckedMinPlus is the integer realization that refuses one instead.
+/// <summary>The min-plus semiring over an IEEE 754 type: Add is the minimum, Multiply addition, Zero positive infinity.</summary>
+/// <typeparam name="Element">A floating-point type whose positive infinity stands for an unreachable distance.</typeparam>
+public readonly struct FloatingMinPlus<Element> : ISelectiveSemiring<Element>
+    where Element : IFloatingPointIeee754<Element>
+{
+    /// <summary>Positive infinity, standing for an unreachable distance.</summary>
+    public static Element Zero => Element.PositiveInfinity;
+
+    /// <summary>Zero: the length of the empty path.</summary>
+    public static Element One => Element.Zero;
+
+    /// <summary>The smaller of two distances.</summary>
+    /// <param name="left">One distance.</param>
+    /// <param name="right">The other distance.</param>
+    /// <returns>The smaller.</returns>
+    public static Element Add(Element left, Element right) => Element.Min(left, right);
+
+    /// <summary>The sum of two distances: <see cref="Zero"/> when either is unreachable or the sum overflows.</summary>
+    /// <param name="left">The distance extended.</param>
+    /// <param name="right">The distance it is extended by.</param>
+    /// <returns>The sum, rounded; positive infinity when either distance is unreachable.</returns>
+    public static Element Multiply(Element left, Element right) => left + right;
+}

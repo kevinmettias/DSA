@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.Domain.Mathematics.ExtendedReals;
 using DSAExperimentation.Algorithms.Graphs.Paths;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.Paths;
@@ -119,6 +120,107 @@ public sealed class AlgebraicPathClosureTests
     private static int[,] Chain(int unreachable) => new[,]
     {
         { 0, int.MaxValue - 1, unreachable },
+        { unreachable, 0, 10 },
+        { unreachable, unreachable, 0 },
+    };
+
+    // The floating realization closes to the shortest paths, and every unreached pair holds its one
+    // zero, positive infinity.
+    [Fact]
+    public void Close_OverFloatingMinPlus_IsTheShortestPath()
+    {
+        var random = new Random(Seed);
+
+        for (var graph = 0; graph < GraphCount; graph++)
+        {
+            var edges = RandomEdges(random);
+            var matrix = Matrix<FloatingMinPlus<double>, double>(edges, (from, to) => edges[(from, to)]);
+
+            AlgebraicPathClosure.Close<FloatingMinPlus<double>, double>(matrix);
+
+            for (var from = 0; from < VertexCount; from++)
+            {
+                var reference = BellmanFord(edges, from);
+                for (var to = 0; to < VertexCount; to++)
+                {
+                    var expected = reference[to] == int.MaxValue ? FloatingMinPlus<double>.Zero : reference[to];
+                    Assert.Equal(expected, matrix[from, to]);
+                }
+            }
+        }
+    }
+
+    // A path whose length overflows the type reads as unreachable: the cell keeps the floating
+    // realization's one zero. (Under MinPlus over double the closure's Add keeps the seeded MaxValue
+    // over the infinite sum, so its second infinity shows only in a search that seeds nothing:
+    // SemiringPathSearchTests.)
+    [Fact]
+    public void Close_OverFloatingMinPlus_AnOverflowingPathIsItsOneZero()
+    {
+        var floating = new[,]
+        {
+            { 0, 1e308, FloatingMinPlus<double>.Zero },
+            { FloatingMinPlus<double>.Zero, 0, 1e308 },
+            { FloatingMinPlus<double>.Zero, FloatingMinPlus<double>.Zero, 0 },
+        };
+
+        AlgebraicPathClosure.Close<FloatingMinPlus<double>, double>(floating);
+
+        Assert.Equal(FloatingMinPlus<double>.Zero, floating[0, 2]);
+        Assert.Equal(1e308, floating[0, 1]);
+    }
+
+    // The exact realization closes to the shortest paths, its +∞ standing for every unreached pair.
+    [Fact]
+    public void Close_OverExtendedMinPlus_IsTheShortestPath()
+    {
+        var random = new Random(Seed);
+
+        for (var graph = 0; graph < GraphCount; graph++)
+        {
+            var edges = RandomEdges(random);
+            var matrix = Matrix<ExtendedMinPlus<int>, AffinelyExtendedReal<int>>(edges, (from, to) => new(edges[(from, to)]));
+
+            AlgebraicPathClosure.Close<ExtendedMinPlus<int>, AffinelyExtendedReal<int>>(matrix);
+
+            for (var from = 0; from < VertexCount; from++)
+            {
+                var reference = BellmanFord(edges, from);
+                for (var to = 0; to < VertexCount; to++)
+                {
+                    var expected = reference[to] == int.MaxValue ? ExtendedMinPlus<int>.Zero : new(reference[to]);
+                    Assert.Equal(expected, matrix[from, to]);
+                }
+            }
+        }
+    }
+
+    // A path exactly as long as the type's maximum: the exact closure keeps it, the saturating one reads
+    // it as unreachable and the checked one refuses it.
+    [Fact]
+    public void Close_OverExtendedMinPlus_KeepsAPathAsLongAsTheTypesMaximum()
+    {
+        var unreachable = ExtendedMinPlus<int>.Zero;
+        var exact = new[,]
+        {
+            { new(0), new(int.MaxValue - 10), unreachable },
+            { unreachable, new(0), new AffinelyExtendedReal<int>(10) },
+            { unreachable, unreachable, new(0) },
+        };
+        var saturating = MaximumChain(MinPlus<int>.Zero);
+
+        AlgebraicPathClosure.Close<ExtendedMinPlus<int>, AffinelyExtendedReal<int>>(exact);
+        AlgebraicPathClosure.Close<MinPlus<int>, int>(saturating);
+
+        Assert.Equal(new AffinelyExtendedReal<int>(int.MaxValue), exact[0, 2]);
+        Assert.Equal(MinPlus<int>.Zero, saturating[0, 2]);
+        Assert.Throws<OverflowException>(() => AlgebraicPathClosure.Close<CheckedMinPlus<int>, int>(MaximumChain(CheckedMinPlus<int>.Zero)));
+    }
+
+    // Three vertices in a line whose path is exactly the maximum: 0 to 1 at ten less, 1 to 2 at ten.
+    private static int[,] MaximumChain(int unreachable) => new[,]
+    {
+        { 0, int.MaxValue - 10, unreachable },
         { unreachable, 0, 10 },
         { unreachable, unreachable, 0 },
     };

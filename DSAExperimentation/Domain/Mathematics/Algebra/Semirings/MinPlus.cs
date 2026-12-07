@@ -17,9 +17,11 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 //
 // For a floating Element, checked() has no effect: a sum past the maximum by more than rounding
 // becomes positive infinity, not Zero, so unreachability then has two values and a reader testing
-// equality with Zero - AllPairsShortestPaths' ToDistances does - takes the infinite one for a
-// reachable pair. Also pinned by SemiringLawTests; a realization with infinity as its zero is the
-// numeric-realization objective's (the ledger's G6).
+// equality with Zero takes the infinite one for a reachable vertex - SemiringPathSearch does, since it
+// seeds nothing. (The closure behind AllPairsShortestPaths seeds every cell with Zero, and its Add keeps
+// that MaxValue over the infinite sum, so an upward overflow never reaches its ToDistances.) Pinned by
+// SemiringLawTests and SemiringPathSearchTests; FloatingMinPlus is the realization with infinity as its
+// zero (the ledger's G6, option (b)).
 /// <summary>The min-plus semiring: Add is the minimum, Multiply is addition saturating at the type's maximum.</summary>
 /// <typeparam name="Element">A numeric type whose maximum value stands for an unreachable distance.</typeparam>
 public readonly struct MinPlus<Element> : ISelectiveSemiring<Element>
