@@ -13611,6 +13611,22 @@ investigations and eventual measurements.
       binary tree's `ChildSide` as a third consumer.
     - (c) A k-integer-slot generalization of `IChildSlots`. Not recommended: no consumer found needs
       numeric positions past two - the heap's are identities and the rest are labels.
+- **The owner's answer to AR2.1 and AR2.2 (2026-12-06).** AR2.1 is approved for implementation,
+  with further correctness tests - empty and single-element heaps, partial final levels, a branching
+  factor above the count, repeated growth and shrinkage through one witness, index arithmetic near
+  its limits, invalid branching factors - and a stated lifetime: a live witness that stays right
+  after mutations does not make a walk valid while mutations occur. Whether both heaps could use
+  computed adjacency instead of the binary heap's rebuilt table is a comparative question; the
+  binary implementation is not replaced. AR2.2 takes option (a), qualified: position, label, order,
+  direction, occupancy and arity are distinct concepts that overlap without being interchangeable -
+  a quad tree assigns quadrant labels to four positions, whose fixed arrangement allows direct
+  indexing and specialized storage, while a trie has labeled transitions without a slot per label.
+  Binary in-order is a specialized consumer of positional access, not evidence that general
+  positional access is useless; spatial trees, B-trees, multidimensional grids and fixed-degree
+  structures may bring other consumers. Authorized: state the binary-slot guarantee in its contract
+  (specification first), complete AR2.1, specify a quad-tree topology witness, investigate
+  positional access and labeled transitions together while keeping them distinct, and defer a
+  general positional contract until a consumer requires one.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
@@ -22574,6 +22590,50 @@ toward identity, representation and workspace, with no wider authorization and n
   allocation-free `HashMap` enumeration and live views; a minimal state-transition contract; edge
   identity; min-plus's behaviour on negative operands; the audit of foundational operations against
   the tier rules; and every program's ordering beyond the arity sequence.
+- **The owner's answer (2026-12-06, fifth of the day).**
+  - *Program order:* A relational structure (finishing arity, positional access and the relevant
+    topology extensions), B identity and representation, C resources and workspace, D mathematical
+    contracts, E general computational machinery, F dynamic structure and behavior, G stress tests,
+    H execution and portability - with G interleaved through the others, since new structures are
+    often what shows whether a generalization means anything, and verification in every program
+    rather than at the end.
+  - *Approved research directions, not blanket authorization:* readable, writable and retained
+    properties, and property storage beyond graphs - investigate and specify (B/C); allocation-free
+    `HashMap` enumeration as a live view distinct from the snapshots (B); reusable algorithm
+    workspace and fixed-capacity execution - major development objectives (C); the numeric
+    realization of algebra, apart from its mathematical laws (D); a minimal state-transition
+    capability, with the successor and labeled-transition contracts (A/E); edge identity, with
+    multigraphs, residual networks and mutation (A); and the foundational dependency rules - audit
+    concrete cases (cross-cutting; the read-only audit is authorized now).
+  - *Min-plus:* its behaviour stays, and its exact laws are claimed only on the restricted domain
+    its comment now states. Neither rejecting negative operands nor clamping at the minimum: the
+    mathematical min-plus semiring has negative finite values, and clamping at both extremes still
+    lets grouping change a result, since the trouble is an intermediate result the representation
+    cannot hold. The numeric-realization objective below takes it up.
+- **Property storage, a research program (owner, 2026-12-06; programs B and C).** The vertex maps
+  and sets are close to a general abstraction for information kept per identity, which graph
+  traversal (visited), shortest paths (distance, predecessor), an entity-component system (component
+  data, dirty state), a scheduler (dependency counts, readiness), an arena (occupancy, generations),
+  memoization, resource management and incremental computation (cached results, invalidation) all
+  keep. Capabilities separated by guarantee: readable properties; an output sink that accepts what a
+  computation produces; mutable retained storage, where later reads observe successful writes;
+  reset, removal, enumeration and capacity further capabilities where required. Representations:
+  dense array, hash map, stamped storage (cheap logical reset, retained values), sparse set (dense
+  iteration over occupied identities), packed storage, a discarding sink (no unrequested output),
+  and an external storage view (explicit ownership and workspace). `DiscardingVertexMap`'s safe use
+  rests on a convention today; separating the sink from retained storage is the eventual answer,
+  less urgent because its one consumer is correct. The program connects identity, representation,
+  workspace and associative access, never another graph-specific family.
+- **Numeric realization of algebra, a research objective (owner, 2026-12-06; program D).** Three
+  dimensions investigated independently where that helps: the mathematical algebra (min-plus,
+  max-min, additive groups, monoids, semirings), the numeric representation (fixed-width integer,
+  floating point, arbitrary precision, extended values) and the arithmetic semantics (exact,
+  checked, modular, saturating, approximate). Candidate min-plus realizations: exact signed values
+  with a distinct positive infinity; non-negative saturating values; checked bounded arithmetic that
+  reports an unrepresentable intermediate; floating point with explicit infinity and NaN semantics;
+  wrapping arithmetic, generally unsuitable for shortest-path ordering. A semiring's laws are kept
+  apart from what a path algorithm additionally assumes: Dijkstra's non-negative weights are the
+  algorithm's restriction, not min-plus's. No universal arithmetic-policy framework yet.
 
 Not recorded as work: `ZipFoldAlgebra`'s two pooled buffers per combination, which its comment
 documents and phase 3's deferred measurement (P3.4) compares with the other fold forms. The review's
