@@ -14146,6 +14146,28 @@ investigations and eventual measurements.
     "abracadabra" and agrees with `HasSubstring` on probes that are not substrings; the trie and
     Aho-Corasick walks and the stores' Try reads as before. Load-bearing check: an adapter that
     ignores its label fails four tests, the automaton's own among them; restored byte-identically.
+- **Round 8 close-out (2026-12-07): round 7's recommendations implemented.** The owner restarted
+  "/loop continue to address all gaps from the review" after round 7 closed with every gap waiting on
+  a decision; read with the standing rule to implement the recommended option, this round built:
+  - H1 `CheckedMinPlus`, the checked min-plus realization (G6 (a)).
+  - H2 `RankSelect`, rank and select within a word, in Domain, read by nine sites (G3 / RQ3 (a)); the
+    other session migrated its four concurrent copies the same day (`d3e4ddc64`), so no hand-written
+    select remains.
+  - H3 Dijkstra's workspace overload and the workspace lifecycle rule in ARCHITECTURE.md (G5 (a)).
+  - H4 labeled transitions over states identified by value, with the suffix automaton's adapter and
+    one label walk (G2 / RQ5 (a)).
+  - Recommendations that were "wait" stayed waits: RQ6's parent spellings (until a generic ancestor
+    query), RQ4's full-or-none contract and a path-compressed transition contract (until a consumer).
+  - Still the owner's: whether `ShortestPath` and `BellmanFord` take their arithmetic from a semiring
+    witness; the floating and exact-with-infinity min-plus realizations; workspaces for the
+    connectivity algorithms and `SemiringPathSearch`, and bounded execution; routing the trie's key
+    walk through `LabeledWalk` (measurement); the deferred LeetCode-tier follow-ups (`RaceCarCommands`'
+    invented bound, publishing `BinaryChildSlot`); and everything deferred by ruling - measurement
+    (AR3, O5, the heap's computed adjacency, the speed of `PDEP` in the tries and grids), the
+    LeetCode tiers (P2.8f) and the evidence store.
+  - One unidentified `DSAExperimentation.Tests` failure occurred in H1's full run and did not recur
+    in five reruns of that build or in any later run.
+  The loop stops here.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
