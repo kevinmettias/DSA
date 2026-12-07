@@ -169,4 +169,43 @@ public static class TreeFold
         => Fold<
             TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
             TAlgebra, TResult>(successors, root, algebra);
+
+    /// <summary>
+    /// Folds a tree held as a topology value using <c>TStrategy</c>, with the given algebra and <c>TOrder</c>'s
+    /// child order.
+    /// </summary>
+    /// <param name="successors">The tree's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The root vertex, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <returns>The folded result for <paramref name="root"/>.</returns>
+    public static TResult Fold<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren, TStrategy, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TStrategy : struct, IFoldEvaluationStrategy<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+        => TStrategy.Evaluate<TSuccessors, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(successors, root, algebra);
+
+    // In the topology's own child order.
+    /// <summary>
+    /// Folds a tree held as a topology value using <c>TStrategy</c>, with the given algebra and the topology's
+    /// own child order.
+    /// </summary>
+    /// <param name="successors">The tree's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The root vertex, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <returns>The folded result for <paramref name="root"/>.</returns>
+    public static TResult Fold<TSuccessors, TVertex, TChildren, TStrategy, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TStrategy : struct, IFoldEvaluationStrategy<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+        => Fold<
+            TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
+            TStrategy, TAlgebra, TResult>(successors, root, algebra);
 }

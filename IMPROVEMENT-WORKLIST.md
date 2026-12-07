@@ -13258,7 +13258,16 @@ recorded, not authorized ("L12 recorded objectives").
   failed it with "sits at the graph tier but requires the tree tier", and moving `TopologicalSort.cs`
   back under `Graphs/Dags/` failed it with "sits at the DAG tier but requires the graph tier"; both
   files were restored byte-identically (same SHA-256). Every suite passes.
-- **O8 Fold strategies over value vertices — SPECIFIED (2026-12-06).**
+- **O8 Fold strategies over value vertices — DONE (2026-12-06).** Verified: `RecursiveFoldEvaluation
+  <TVertex>` and `IterativeFoldEvaluation<TVertex>` take any `TVertex : notnull`, one body each over
+  `ITreeSuccessors`; their own reference-node `Evaluate` overloads are gone and the reference-node
+  convenience is `TreeFold`'s unchanged overloads; `TreeFold` gains two strategy overloads over a
+  successor value and a vertex root; the five direct strategy calls in the strategy tests now pass
+  the static witness through `StaticTreeSuccessors`. `ValueVertexFoldTests` folds 40 seeded random
+  trees, each as `ParentArrayTree.Build`'s nodes and as `ParentArraySuccessors`' integer vertices, and
+  each strategy gives the same height, size and combine order over both (order compared within a
+  strategy, since recursion combines in post-order and the iterative strategy in reverse
+  breadth-first order). Every suite passes; the index is regenerated.
   - Why: the owner's third answer of the day completes O3: `IFoldEvaluationStrategy<TVertex>` admits
     value vertices, its two implementations do not.
   - Change: `RecursiveFoldEvaluation<TVertex>` and `IterativeFoldEvaluation<TVertex>` take any
@@ -22155,7 +22164,7 @@ owner's go-ahead and a specification like phase 0's before it starts:
 
 From the external review of 069d2ef4, recorded and not specified:
 
-- **Fold strategies over value vertices.** Since O3, `IFoldEvaluationStrategy<TVertex>` admits any
+- **Fold strategies over value vertices** (done by O8, 2026-12-06). Since O3, `IFoldEvaluationStrategy<TVertex>` admits any
   `TVertex : notnull`, but `RecursiveFoldEvaluation` and `IterativeFoldEvaluation` stay `where
   TNode : class`, because each keeps a reference-node `Evaluate` naming `ITreeTopology`. A value-vertex
   strategy (or moving the reference-node entry points out of the strategy types) would let the

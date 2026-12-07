@@ -10,34 +10,28 @@ namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
 // alternative for a deep, unbalanced tree.
 //
 // Its own recursion rather than FoldRecursion's, which the DAG and graph tiers share. A memo
-// policy is free only when the JIT can inline it, and with a reference-type TNode - every node
-// type the public entry points take - FoldRecursion is shared generic code, where each call into a
-// policy generic over TNode goes through a runtime lookup instead. Four such calls per node cost
+// policy is free only when the JIT can inline it, and with a reference-type vertex FoldRecursion is
+// shared generic code, where each call into a policy generic over the vertex goes through a runtime
+// lookup instead. Four such calls per node cost
 // the tree tier 40% on FoldTierBenchmarks; the tier that remembers nothing does not carry the axis.
 // The body lives in TreeFoldRecursion, which the value-vertex TreeFold entry points also run, so
 // the tree tier has one recursion rather than a static-witness one and a value one.
+//
+// It takes any vertex (O8): a reference node arrives through StaticTreeSuccessors, as TreeFold's
+// reference-node overloads pass it, and a value vertex through its own successor witness. A type
+// over a value vertex cannot name ITreeTopology, whose node is a class, so the reference-node
+// convenience is TreeFold's, not this strategy's.
 /// <summary>Evaluates a tree fold by recursion, so the call stack grows with the tree's depth.</summary>
-public readonly struct RecursiveFoldEvaluation<TNode> : IFoldEvaluationStrategy<TNode>
-    where TNode : class
+public readonly struct RecursiveFoldEvaluation<TVertex> : IFoldEvaluationStrategy<TVertex>
+    where TVertex : notnull
 {
     public static TResult Evaluate<TSuccessors, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
-        TSuccessors successors, TNode root, TAlgebra algebra)
-        where TSuccessors : struct, ITreeSuccessors<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
-        where TAlgebra : struct, IFoldAlgebra<TNode, TResult>
-        => TreeFoldRecursion.Visit<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+        => TreeFoldRecursion.Visit<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
             root, successors, algebra, new FoldStack<TResult>());
-
-    // The reference-node entry point: a static witness carried onto the successor chain.
-    public static TResult Evaluate<TTopology, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
-        TNode root, TAlgebra algebra)
-        where TTopology : struct, ITreeTopology<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
-        where TAlgebra : struct, IFoldAlgebra<TNode, TResult>
-        => Evaluate<StaticTreeSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
-            default, root, algebra);
 }

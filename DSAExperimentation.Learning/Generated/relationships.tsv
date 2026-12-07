@@ -53,13 +53,11 @@ DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IFoldEvaluationStrategy`
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IterativeFoldEvaluation`1	implements	DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IFoldEvaluationStrategy`1	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IterativeFoldEvaluation`1	requires	DSAExperimentation.Algorithms.Graphs.Folding.IFoldAlgebra`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IterativeFoldEvaluation`1	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeSuccessors`2	Declared	declaration: generic constraint
-DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IterativeFoldEvaluation`1	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeTopology`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IterativeFoldEvaluation`1	requires	DSAExperimentation.DataStructures.Graphs.IChildOrder`3	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IterativeFoldEvaluation`1	requires	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.RecursiveFoldEvaluation`1	implements	DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IFoldEvaluationStrategy`1	Declared	declaration: implemented interface
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.RecursiveFoldEvaluation`1	requires	DSAExperimentation.Algorithms.Graphs.Folding.IFoldAlgebra`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.RecursiveFoldEvaluation`1	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeSuccessors`2	Declared	declaration: generic constraint
-DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.RecursiveFoldEvaluation`1	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeTopology`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.RecursiveFoldEvaluation`1	requires	DSAExperimentation.DataStructures.Graphs.IChildOrder`3	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.RecursiveFoldEvaluation`1	requires	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold	requires	DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IFoldEvaluationStrategy`1	Declared	declaration: generic constraint

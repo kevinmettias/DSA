@@ -13,19 +13,20 @@ namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
 // same fold, not a different traversal order in any way a caller can observe.
 //
 // IFoldEvaluationStrategy's Evaluate takes the tree as a TSuccessors value (ARCHITECTURE.md
-// §3.2), and the reference-node Evaluate beside it carries a static witness onto it with
-// StaticTreeSuccessors; the discovery helpers below are the engine internals.
+// §3.2) over any vertex (O8): a reference node arrives through StaticTreeSuccessors, as TreeFold's
+// reference-node overloads pass it, and a value vertex through its own successor witness. The
+// discovery helpers below are the engine internals.
 /// <summary>Evaluates a tree fold without recursion, so a deep tree cannot overflow the stack.</summary>
-public readonly struct IterativeFoldEvaluation<TNode> : IFoldEvaluationStrategy<TNode>
-    where TNode : class
+public readonly struct IterativeFoldEvaluation<TVertex> : IFoldEvaluationStrategy<TVertex>
+    where TVertex : notnull
 {
     public static TResult Evaluate<TSuccessors, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
-        TSuccessors successors, TNode root, TAlgebra algebra)
-        where TSuccessors : struct, ITreeSuccessors<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
-        where TAlgebra : struct, IFoldAlgebra<TNode, TResult>
+        TSuccessors successors, TVertex root, TAlgebra algebra)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
     {
         var state = new DiscoveryState();
 
@@ -34,23 +35,12 @@ public readonly struct IterativeFoldEvaluation<TNode> : IFoldEvaluationStrategy<
         return CombineBottomUp<TAlgebra, TResult>(root, state, algebra);
     }
 
-    // The reference-node entry point: a static witness carried onto the successor chain.
-    public static TResult Evaluate<TTopology, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
-        TNode root, TAlgebra algebra)
-        where TTopology : struct, ITreeTopology<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
-        where TAlgebra : struct, IFoldAlgebra<TNode, TResult>
-        => Evaluate<StaticTreeSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
-            default, root, algebra);
-
     private static void DiscoverNodes<TSuccessors, TChildren, TOrder, TOrderedChildren>(
-        TNode root, TSuccessors successors, DiscoveryState state)
-        where TSuccessors : struct, ITreeSuccessors<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
+        TVertex root, TSuccessors successors, DiscoveryState state)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
     {
         state.Order.Add(root);
         state.Pending.Enqueue(root);
@@ -63,14 +53,14 @@ public readonly struct IterativeFoldEvaluation<TNode> : IFoldEvaluationStrategy<
     }
 
     private static void DiscoverChildren<TSuccessors, TChildren, TOrder, TOrderedChildren>(
-        TNode node, TSuccessors successors, DiscoveryState state)
-        where TSuccessors : struct, ITreeSuccessors<TNode, TChildren>
-        where TChildren : struct, IChildren<TNode>
-        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TNode>
+        TVertex node, TSuccessors successors, DiscoveryState state)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
     {
         var orderedChildren = TOrder.Apply(successors.Successors(node));
-        var children = new List<TNode>(orderedChildren.Count);
+        var children = new List<TVertex>(orderedChildren.Count);
 
         for (var i = 0; i < orderedChildren.Count; i++)
         {
@@ -83,10 +73,10 @@ public readonly struct IterativeFoldEvaluation<TNode> : IFoldEvaluationStrategy<
         state.ChildrenByNode[node] = children;
     }
 
-    private static TResult CombineBottomUp<TAlgebra, TResult>(TNode root, DiscoveryState state, TAlgebra algebra)
-        where TAlgebra : struct, IFoldAlgebra<TNode, TResult>
+    private static TResult CombineBottomUp<TAlgebra, TResult>(TVertex root, DiscoveryState state, TAlgebra algebra)
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
     {
-        var results = new Dictionary<TNode, TResult>();
+        var results = new Dictionary<TVertex, TResult>();
         var childResults = Array.Empty<TResult>();
 
         for (var i = state.Order.Count - 1; i >= 0; i--)
@@ -115,8 +105,8 @@ public readonly struct IterativeFoldEvaluation<TNode> : IFoldEvaluationStrategy<
     // traversal step names one state parameter instead of the three collections that make it up.
     private sealed record DiscoveryState
     {
-        public Queue<TNode> Pending { get; } = new();
-        public List<TNode> Order { get; } = new();
-        public Dictionary<TNode, List<TNode>> ChildrenByNode { get; } = new();
+        public Queue<TVertex> Pending { get; } = new();
+        public List<TVertex> Order { get; } = new();
+        public Dictionary<TVertex, List<TVertex>> ChildrenByNode { get; } = new();
     }
 }

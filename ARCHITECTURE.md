@@ -160,9 +160,10 @@ adapters above. No engine keeps a second body for the static chain, a new succes
 gets no static twin for symmetry's sake, and a Rust realization need not reproduce the static chain:
 it keeps its place in C# by convenience or measured performance alone. The three static-only
 bodies left at the decision - `BipartiteCheck`, `TopologicalSort` and `IFoldEvaluationStrategy` -
-moved onto the successor chain (L12 items O2 and O3). The two fold strategies still take reference
-nodes only, since each keeps a reference-node `Evaluate` that names `ITreeTopology`, whose node is a
-class.
+moved onto the successor chain (L12 items O2 and O3). The two fold strategies take any vertex (O8):
+a type over a value vertex cannot name `ITreeTopology`, whose node is a class, so the reference-node
+convenience is `TreeFold`'s overloads, which carry a static witness through `StaticTreeSuccessors`,
+and `TreeFold` takes a strategy over a successor value as well.
 
 Four further capabilities sit beside the successor chain rather than under it. None implies
 another, and each answers a question the chain's one question cannot, so none is a tier of it:
