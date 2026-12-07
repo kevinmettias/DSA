@@ -139,10 +139,12 @@ commit beside it, as the rest of this file does.
 - **L7. The most general form, beyond what is done.** 2026-11-02: "do the most general form for a
   die, and do the same for other things too." Done: dice, keypads, path notations, locks, Life and
   Sudoku's names; the compass rose of any number of points, with 4, 8, 16 and 32 as presets
-  (`b7c73bcc7`, ARCHITECTURE §17.10); Java package names as a path notation (2026-12-07). Left:
-  the most general form of the Mechanisms (Cache, ExpiringSet, SmallestFreeAllocator; its axes and
-  the limits found on 2026-12-02 are in L12's recorded objectives and D12-D14), Life on any
-  neighbourhood and boundary (with B9), and LC 497 adopting PrefixSumSampler.
+  (`b7c73bcc7`, ARCHITECTURE §17.10); Java package names as a path notation (`87553e1b3`); Life on
+  any square-lattice neighborhood of up to eight steps and a bounded or toroidal edge (2026-12-07,
+  ARCHITECTURE §17.10). Left: the most general form of the Mechanisms (Cache, ExpiringSet,
+  SmallestFreeAllocator; its axes and the limits found on 2026-12-02 are in L12's recorded
+  objectives and D12-D14), Life on the hexagonal lattice and neighborhoods beyond eight steps (with
+  B9; Larger than Life needs its own notation), and LC 497 adopting PrefixSumSampler.
 - **L8. One source per fact, the follow-up sweeps — DONE** (approved 2026-11-03). Batch 1, a
   commit per subject: the keypad (LC 17, `48cfc621`), folder paths (LC 1233, `3e410476`, whose
   pairwise baseline no longer builds a string per pair), Zuma (LC 488, `183a831b`), dice (LC

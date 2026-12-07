@@ -3193,6 +3193,7 @@ DSAExperimentation.Domain.Games.Dice.TwelveSidedDie	implements	DSAExperimentatio
 DSAExperimentation.Domain.Games.Dice.TwentySidedDie	implements	DSAExperimentation.Domain.Games.Dice.IDie	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Games.Life.ConwayLife	implements	DSAExperimentation.Domain.Games.Life.ILifeLikeRule	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Games.Life.HighLife	implements	DSAExperimentation.Domain.Games.Life.ILifeLikeRule	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Games.Life.LifeBoard`1	requires	DSAExperimentation.Domain.Games.Life.ILifeLikeRule	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Games.Life.LifeLike`1	requires	DSAExperimentation.Domain.Games.Life.ILifeLikeRule	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Games.LightsOut.GridPresses	implements	DSAExperimentation.Domain.Games.LightsOut.IPressRule	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Games.LightsOut.LightsOutRules`1	requires	DSAExperimentation.Domain.Games.LightsOut.IPressRule	Declared	declaration: generic constraint
