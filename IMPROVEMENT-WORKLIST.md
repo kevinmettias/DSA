@@ -14011,6 +14011,28 @@ investigations and eventual measurements.
   - Not changed: the fetch stays O(n) per rank, so a full sweep is still O(n^2) time. A view that
     walks once for every rank needs a children contract other than indexed `Get` - a question for
     RQ5's labeled transitions, where the hashed trie is a consumer.
+- **Round 7 close-out (2026-12-07): the review's gaps after "/loop continue to address all gaps".**
+  Landed: RQ6's parent survey (seven spellings), RQ5's labeled-transition survey, RQ3's compaction
+  survey (select written six times), the state space split into its moves and its numbering
+  (implemented), the workspace survey, the numeric realizations specified with two limits stated
+  and pinned (unchecked path sums in `ShortestPath` and `BellmanFord`; a floating `MinPlus` sum
+  reaching infinity rather than its zero), and the hashed stores' rank fetch moved onto `HashMap`'s
+  live view (implemented: it copied every child on each fetch). Every remaining gap now needs one of
+  the owner's decisions, each recorded with options and a recommendation:
+  - RQ6: keep the parent spellings apart until a generic ancestor query needs `IParentStep`.
+  - RQ5: a `TryTargetFrom` lookup over states identified by value, so the suffix automaton reaches
+    the labeled-transition contract - program B's first identity case.
+  - RQ3: a word-level rank and select in `Domain/Computing/Binary/` with `PDEP`, settling the
+    dependency audit's second case by placement.
+  - Workspace: publish the property-map overloads as the workspace surface, `ShortestPath` first,
+    with one lifecycle rule in ARCHITECTURE.md.
+  - Numeric: a checked bounded min-plus first; whether `ShortestPath` and `BellmanFord` take their
+    arithmetic from a semiring witness.
+  - Deferred LeetCode-tier follow-ups this round adds: `RaceCarCommands` could state only its moves;
+    `BinaryChildSlot` could become public (round 6).
+  - Still deferred by the owner's rulings: measurement (AR3, O5, the heap's computed adjacency),
+    the LeetCode tiers (P2.8f), and the evidence store.
+  The loop that drove this round stops here: nothing further is implementable without a decision.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
