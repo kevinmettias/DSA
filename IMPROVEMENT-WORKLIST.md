@@ -13517,6 +13517,26 @@ recommendation. The loop works on other items meanwhile.
   present); (b) treat the directive's list as exhaustive, so P2.8c is re-audited or re-run when the
   tiers resume; (c) amend the directive's list to name P2.8c. Recommendation: (a).
 
+- **Fold `IIndexedSequence` into `IMutableRandomAccessSequence`?** What: `IIndexedSequence<Element>`
+  (`DataStructures/Sequences/`) is an empty refinement of `IMutableRandomAccessSequence<Element>`. It
+  adds no member, and both laws its comment states - constant-time `Get` and `Set`, and a store
+  behind a reference so every copy of a struct witness sees each write - are already stated by
+  `IRandomAccessSequence` and `IMutableRandomAccessSequence`, whose own comment names the write half
+  as the sorting domain's. Its one stated reason is §5's domain-reuse rule as §11.1 applies it
+  (sorting names its own contract), written before the 2026-12-04 sequence refinement and before R1
+  put both contracts in `DataStructures/Sequences/`. Its witnesses are `ArrayIndexedSequence` and
+  `DynamicArrayIndexedSequence`, its consumers `MergeSort` (six constraints) and LC 912's solution; no
+  other type implements `IMutableRandomAccessSequence`, so nothing is shut out of `MergeSort` today.
+  Why: the external review of 2f68b5bc asks that it be justified by a distinct law or capability
+  rather than by domain ownership, and §11.1 is an owner-ruled section, so retiring it is the
+  owner's decision. Options: (a) fold it - `MergeSort` constrains on `IMutableRandomAccessSequence`,
+  the two witnesses keep their names and implement it directly, `IIndexedSequence` and §11.1's
+  paragraph go, recorded in ARCHITECTURE-HISTORY.md (recommended: one contract per capability, and
+  the next mutable witness - a span view, a matrix row - is sortable without implementing an empty
+  marker); (b) keep it and give it a law of its own, which means adding one, since none exists
+  today; (c) keep it as it is and reword §11.1 to say it is kept for the sorting domain's name
+  alone. Recommendation: (a).
+
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
