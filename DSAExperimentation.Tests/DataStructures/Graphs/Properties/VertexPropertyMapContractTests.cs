@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using DSAExperimentation.DataStructures.Graphs.Properties;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 
@@ -71,6 +72,62 @@ public sealed class VertexPropertyMapContractTests
     {
         AssertDefaultIsAValue(new HashVertexMap<int, int>());
         AssertDefaultIsAValue(new DenseVertexMap<int, int, ArrayVertices<int>>(Universe));
+        AssertDefaultIsAValue(new StampedDenseVertexMap<int, int, ArrayVertices<int>>(Universe));
+    }
+
+    // The physical reset answers as the logical one does: under random sets, reads and resets of either
+    // kind, the stamped map agrees with a dictionary model that is emptied by both.
+    [Fact]
+    public void StampedDenseVertexMap_ClearAndRelease_UnsetsAsClearDoes()
+    {
+        var random = new Random(Seed);
+        var map = new StampedDenseVertexMap<int, string, ArrayVertices<int>>(Universe);
+        var model = new Dictionary<int, string>();
+
+        for (var operation = 0; operation < Operations; operation++)
+        {
+            var vertex = Vertex(random.Next(VertexCount));
+
+            if (random.Next(ClearOneIn) == 0)
+            {
+                if (random.Next(2) == 0)
+                {
+                    map.Clear();
+                }
+                else
+                {
+                    map.ClearAndRelease();
+                }
+
+                model.Clear();
+            }
+            else if (random.Next(2) == 0)
+            {
+                map.Set(vertex, $"v{operation}");
+                model[vertex] = $"v{operation}";
+            }
+
+            Assert.Equal(model.TryGetValue(vertex, out var expected), map.TryGetValue(vertex, out var actual));
+            Assert.Equal(expected, actual);
+        }
+    }
+
+    // Logical against physical: after Clear the stamped map still holds a value it can no longer read,
+    // so the value stays alive; after ClearAndRelease nothing in the map keeps it.
+    [Fact]
+    public void StampedDenseVertexMap_ClearKeepsValuesAlive_ClearAndReleaseDropsThem()
+    {
+        var map = new StampedDenseVertexMap<int, object, ArrayVertices<int>>(Universe);
+        var held = SetUnreachableValue(map);
+
+        map.Clear();
+        CollectEverything();
+        Assert.False(map.TryGetValue(Vertex(5), out _));
+        Assert.True(held.IsAlive);
+
+        map.ClearAndRelease();
+        CollectEverything();
+        Assert.False(held.IsAlive);
     }
 
     [Fact]
@@ -184,4 +241,21 @@ public sealed class VertexPropertyMapContractTests
     }
 
     private static int Vertex(int index) => Universe.VertexAt(index);
+
+    // Sets a fresh object as one vertex's value from a frame of its own, so no local of the test keeps it.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static WeakReference SetUnreachableValue(StampedDenseVertexMap<int, object, ArrayVertices<int>> map)
+    {
+        var value = new object();
+        map.Set(Vertex(5), value);
+
+        return new WeakReference(value);
+    }
+
+    private static void CollectEverything()
+    {
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+        GC.Collect();
+    }
 }

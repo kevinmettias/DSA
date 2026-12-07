@@ -1,5 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
-
+using System.Runtime.CompilerServices;
 
 namespace DSAExperimentation.DataStructures.Graphs.Properties;
 
@@ -8,12 +8,15 @@ namespace DSAExperimentation.DataStructures.Graphs.Properties;
 // reuses the arrays as they stand - a stale value is simply not current. As StampedDenseVertexSet does,
 // it wipes the stamps once when the generation would overflow. Copies share the arrays and the
 // generation; the default value holds none of them.
-// generation; the default value holds none of them.
 //
-// Clearing is logical, not physical: Clear makes every value unreadable, but leaves it in the array
-// until a later Set overwrites it, so a reference-typed value stays reachable - kept alive - after the
-// run that set it. And Clear is O(1) amortized, not always: once every int.MaxValue - 1 clears the
-// generation wraps and Generation.Advance wipes the stamps, O(n).
+// Two resets, logical and physical. Clear is logical: it makes every value unreadable but leaves it in
+// the array until a later Set overwrites it, so a reference-typed value stays reachable - kept alive -
+// after the run that set it. It is O(1) amortized, not always: once every int.MaxValue - 1 clears the
+// generation wraps and Generation.Advance wipes the stamps, O(n). ClearAndRelease is physical: it
+// unsets every vertex as Clear does and also drops the values, so nothing the map held stays alive
+// through it - O(n) when the value type holds references, and no more than Clear otherwise, since a
+// value with no reference keeps nothing alive. A caller reusing the map across runs clears; one
+// finished with large or owning values, or about to hold the map idle, releases.
 /// <summary>A dense vertex map whose Clear is O(1) amortized, by generation stamps, for reuse across runs.</summary>
 /// <typeparam name="TVertex">The vertex type.</typeparam>
 /// <typeparam name="TValue">The value kept per vertex.</typeparam>
@@ -70,4 +73,18 @@ public readonly struct StampedDenseVertexMap<TVertex, TValue, TVertices> : IVert
     /// are wiped in O(n). The values stay in place, unreadable, until overwritten.
     /// </summary>
     public void Clear() => _generation.Advance(_stamps);
+
+    /// <summary>
+    /// Unsets every vertex and drops the values the map held, so none stays reachable through it: O(n) when
+    /// the value type holds references, otherwise the same as <see cref="Clear"/>.
+    /// </summary>
+    public void ClearAndRelease()
+    {
+        if (RuntimeHelpers.IsReferenceOrContainsReferences<TValue>())
+        {
+            Array.Clear(_values);
+        }
+
+        _generation.Advance(_stamps);
+    }
 }

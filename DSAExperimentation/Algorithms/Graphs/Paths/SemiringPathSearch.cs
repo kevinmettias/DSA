@@ -15,7 +15,6 @@ namespace DSAExperimentation.Algorithms.Graphs.Paths;
 // - which is Dijkstra's non-negative-weight condition under min-plus and holds for max-min and or-and
 // always. ShortestPath's numeric Dijkstra is the specialized form of this for min-plus over INumber
 // weights; AlgebraicPathClosure answers every pair at once where this answers one source.
-// weights; AlgebraicPathClosure answers every pair at once where this answers one source.
 //
 // Each call allocates its own state - the best-value map, the indexed heap and the settled array - so
 // a caller cannot yet supply a reusable workspace (the L12 workspace objective).

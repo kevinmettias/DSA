@@ -22798,6 +22798,21 @@ toward identity, representation and workspace, with no wider authorization and n
     - Judgment calls: one entries view rather than live keys and live values (one enumerator, and a
       caller wanting keys reads `.Key`); duck-typed `foreach` only, no `IEnumerable`, which would box
       and allocate - so LINQ does not apply to it.
+  - **Stamped storage's physical reset - DONE (2026-12-07), the review's "logical reset against
+    physical cleanup".** `StampedDenseVertexMap.ClearAndRelease()` unsets every vertex as `Clear`
+    does and also drops the values, so nothing the map held stays reachable through it: O(n) when
+    the value type holds references (`RuntimeHelpers.IsReferenceOrContainsReferences`), otherwise no
+    more than `Clear`, since such a value keeps nothing alive. `Clear` stays the logical, O(1)
+    amortized reset; the type's comment and ARCHITECTURE.md's property-map paragraph name both and
+    when to use each. Not on `IVertexMap`: no other map retains unreadable values, so the
+    distinction belongs to the stamped representation. Tests: a random model run mixing both
+    resets agrees with a dictionary; after `Clear` a weakly held value is still alive and after
+    `ClearAndRelease` it is collected; and the stamped map joins the "default is a value" law it
+    had been left out of. Load-bearing check: removing the value wipe fails the release test;
+    restored byte-identically.
+    - On the way: six comments carried a line repeated twice in a row (`IChildren`, `IEdges`,
+      `IStateSpace`, `SemiringPathSearch`, `StampedDenseVertexMap`, and `DiscardingVertexMap`, the
+      last rewritten with the sink); each now reads once. Found by a scan of every tracked C# file.
 - **Numeric realization of algebra, a research objective (owner, 2026-12-06; program D).** Three
   dimensions investigated independently where that helps: the mathematical algebra (min-plus,
   max-min, additive groups, monoids, semirings), the numeric representation (fixed-width integer,
