@@ -1,0 +1,9 @@
+using DSAExperimentation.Domain.Mathematics.Modular;
+
+namespace DSAExperimentation.Tests.Algorithms.LinearAlgebra.Fixtures;
+
+// 6, composite: two primes' product, whose residues 2, 3 and 4 are zero divisors.
+internal readonly struct ModuloSix : IModulus
+{
+    public static long Value => 6;
+}

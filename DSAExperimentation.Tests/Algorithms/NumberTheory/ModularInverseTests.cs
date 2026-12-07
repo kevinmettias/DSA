@@ -3,7 +3,10 @@ using DSAExperimentation.Domain.Mathematics.Modular;
 
 namespace DSAExperimentation.Tests.Algorithms.NumberTheory;
 
-// The Fermat inverse modulo 10^9 + 7, and modulo 7, where every inverse can be checked by hand.
+// The Fermat inverse modulo 10^9 + 7, and modulo 7, where every inverse can be checked by hand. The
+// extended Euclidean inverse agrees with Fermat's modulo 10^9 + 7, inverts every residue coprime to 12
+// (1, 5, 7 and 11, each its own inverse), refuses a residue sharing a factor with the modulus, and
+// modulo 1 is 0.
 public sealed partial class ModularInverseTests
 {
     private const long Prime = BillionSeven.Value;
@@ -26,6 +29,27 @@ public sealed partial class ModularInverseTests
     [Fact]
     public void ByFermat_DividesExactlyWhereOrdinaryDivisionWould()
         => Assert.Equal(5, 20 * ModularInverse.ByFermat<BillionSeven>(4) % Prime);
+
+    [Theory]
+    [MemberData(nameof(ValuesToInvert))]
+    public void ByExtendedEuclid_ModuloAPrime_IsTheFermatInverse(long value)
+        => Assert.Equal(ModularInverse.ByFermat<BillionSeven>(value), ModularInverse.ByExtendedEuclid(value, Prime));
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(5)]
+    [InlineData(7)]
+    [InlineData(11)]
+    public void ByExtendedEuclid_ModuloTwelve_InvertsEveryCoprimeResidue(long residue)
+        => Assert.Equal(residue, ModularInverse.ByExtendedEuclid(residue, 12));
+
+    [Fact]
+    public void ByExtendedEuclid_AResidueSharingAFactor_Throws()
+        => Assert.Throws<ArgumentException>(() => ModularInverse.ByExtendedEuclid(4, 6));
+
+    [Fact]
+    public void ByExtendedEuclid_ModuloOne_IsZero()
+        => Assert.Equal(0, ModularInverse.ByExtendedEuclid(5, 1));
 
     private readonly struct BillionSeven : IPrimeModulus
     {

@@ -47,7 +47,7 @@ commit beside it, as the rest of this file does.
   - **B9, other lattices.** Hex and triangular tilings, Z^n, and Life on them; a plan of its own.
     The hexagonal lattice is done (`9556b18e4`, ARCHITECTURE §17.10): `HexStep` in the library, its six
     neighbors, and hexagonal boards as a `GridRegion` under them, Life's among them. Z^n is done
-    (2026-12-07, ARCHITECTURE §17.10): its vectors, boxes bounded or toroidal, and Moore's and von
+    (`d77201f63`, ARCHITECTURE §17.10): its vectors, boxes bounded or toroidal, and Moore's and von
     Neumann's neighborhoods of any range; and Life on Z^n, as Larger than Life (2026-12-07, ARCHITECTURE
     §17.10). Open: the triangular grid (two orbits of cells, so no lattice), and Life on it.
   - O8 below is this plan's open question.
@@ -85,7 +85,7 @@ commit beside it, as the rest of this file does.
     play open; Quarto's rules are done, `326ad294c`, its strong play open),
     capture (Go, Reversi, checkers; Reversi is done, `f4a8d4b38`, 4x4 solved and larger
     boards' strong play open; Go's rules are done, `9cb21344b`, its strong play open; checkers'
-    rules are done, 2026-12-07, ARCHITECTURE §17.10, English and international draughts as presets,
+    rules are done, `c0cfd3968`, English and international draughts as presets,
     other rule sets' choices, boards past 64 dark squares and strong play open), connection (Hex, on union-find), dominoes, Tetris (its well done
     `73cbae0f5`; wall kicks and play open), the Rubik cube
     n × n × n (done `599cdd452`, with Schreier-Sims; solving open), Nim,
@@ -97,9 +97,9 @@ commit beside it, as the rest of this file does.
     Lights Out is done (`146209bd9`, ARCHITECTURE §17.10): any number of light states and any press
     patterns, grid neighborhoods wrapping or not and Merlin's magic square among them, a board's
     solution as a linear system, and `Algorithms/LinearAlgebra` solving linear systems modulo a
-    prime. The fewest presses are done (2026-12-07, ARCHITECTURE §17.10), the least sum over the
-    null space's combinations. Open: composite numbers of states,
-    which need Hermite or Smith normal form. Mastermind is done as code breaking (`dea68e9f6`,
+    prime. The fewest presses are done (`1ff0c4e0d`, ARCHITECTURE §17.10), the least sum over the
+    null space's combinations, and so are composite numbers of states (2026-12-07, ARCHITECTURE
+    §17.10), by the Smith normal form's moves. Mastermind is done as code breaking (`dea68e9f6`,
     ARCHITECTURE §17.10): code spaces with Mastermind, Super Mastermind and Bulls and Cows as
     presets, black-and-white and black-only answers, Knuth's minimax and the first consistent guess,
     held to Knuth's published distribution. Open: strategies beyond Knuth's (the expected-size and
@@ -110,7 +110,7 @@ commit beside it, as the rest of this file does.
     boards (virtual connections, H-search). Minesweeper is done (`9dc3a0c49`, ARCHITECTURE §17.10):
     the rules on any lattice board and neighborhood, Windows' levels, and exact inference of certain
     mines and safe cells by backtracking over the frontier. With the mine total, every layout is
-    counted, each cell's exact chance and the cells the mines left decide (2026-12-07, ARCHITECTURE
+    counted, each cell's exact chance and the cells the mines left decide (`391c68623`, ARCHITECTURE
     §17.10). Open: searching the frontier's independent parts apart. Dominoes wait on the owner: a double-n set forms one
     ring exactly when n is even, an Eulerian circuit, and building it would be the first algorithm
     needing edge identity, which is program A's question.
