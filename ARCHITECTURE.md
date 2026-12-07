@@ -975,7 +975,11 @@ structure lives under the shape it is defined by: a segment tree is a binary tre
 Fenwick tree a forest over array positions, a heap a heap-ordered tree. A question several
 shapes answer - a range query, a priority queue, a substring index - is a capability, filed in
 `Capabilities/` at the top, since no one shape owns it; which structure answers which question is
-also the concept index's (§21.4). Folder names are plural families, so no namespace shares a
+also the concept index's (§21.4). The folder is the primary classification, not the
+whole taxonomy: it holds a type once, at the shape that defines it, and every further relation
+the type takes part in - a heap's priority-queue contract and contiguous array, a Fenwick tree's
+second forest, a trie's labeled transitions - is the concept index's to state, never a second
+copy of the type or a second folder. Folder names are plural families, so no namespace shares a
 type's name. Every Operations type hardwired to one of these Representations (§5 step 7, §13.5)
 co-locates with it:
 

@@ -13548,6 +13548,27 @@ recommendation. The loop works on other items meanwhile.
   reference and §21.8's division of labour stay, while translation feedback reaches the families
   whose design is settled enough to learn from it; (a) costs nothing if that feedback can wait.
 
+- **What does `represents` mean in the concept index?** What: §21.4 lists `represents` among the
+  twelve relationships and `RelationshipKind` declares it, but nothing defines it, no
+  `Relationship` factory builds it and no row uses it. The external review of 2f68b5bc (its §10A)
+  asks the index to carry the relations the depth layout cannot: a heap's tree, order,
+  priority-queue and array relations, a Fenwick tree's two forests, a trie's tree and transition
+  system. The index holds each on a separate witness (`HeapArraySuccessors`,
+  `FenwickQueryTreeSuccessors` and `FenwickUpdateTreeSuccessors`, `TrieTopology`,
+  `TrieTransitionStore`), and nothing joins a witness to the structure it presents; `composes`
+  covers the parts a structure holds, not views computed over its positions (the measurement is
+  under "From the external review of 2026-12-06" in L12's recorded objectives). Why: giving a
+  relationship kind its meaning is a §21.4 model decision. Options: (a) define `represents` as
+  "this witness presents that structure under a contract" (witness to structure), curated with
+  `typeof` like the other curated kinds, with a `Relationship.Represents` factory and one §21.4
+  sentence, while a structure's storage stays a `composes` row (`Heap` composes `HeapArray`);
+  (b) derive the link from code, a witness constructed over a structure's storage, which misses
+  the Fenwick forests and the heap's tree since they hold layouts computed from a size; (c) add a
+  new kind such as `exposes` and keep `represents` for a representation of an abstract type (an
+  array representing a heap). Recommendation: (a) - the kind already exists unused, its ends are
+  compiler-checked, and each witness's own `implements` rows then name the contract it presents
+  the structure under.
+
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
@@ -21776,6 +21797,27 @@ owner's go-ahead and a specification like phase 0's before it starts:
   prerequisites, variation signatures, strategy selection and problem generation are new. It also
   counts the curated coverage as narrow: 27 authored concepts and 12 problem study pages against
   1,105 solutions.
+
+- **Overlapping relations in the concept index.** The review (its §10A) keeps the depth layout as
+  the primary classification and gives the overlaps to the index: a heap is at once a tree, a heap
+  order, a priority-queue implementation and a contiguous array; a Fenwick tree exposes a query
+  forest and an update forest; a trie is a tree and a labeled transition system. Measured on
+  `Generated/relationships.tsv` at `4d36ad958`: each of those relations is in the index, but on a
+  witness of its own - `Heap` implements `IPriorityQueue` and requires `IHeapOrder`, `HeapArray`
+  implements `IIndexedBuffer` and `HeapArraySuccessors` `ITreeSuccessors`;
+  `FenwickQueryTreeSuccessors` and `FenwickUpdateTreeSuccessors` each implement `ITreeSuccessors`;
+  `TrieTopology` implements `ITreeTopology` and `TrieTransitionStore` the automata's
+  `ILabeledTransitionStore` - and no row joins a structure to the witnesses that carry its other
+  relations, so "every relation a heap takes part in" cannot be read from the index. The index
+  holds 2,773 `implements`, 509 `requires`, 8,895 `uses` and 2,331 `benchmarked against` rows and no
+  `composes` or `represents` row, although §21.4's evidence table names composition analysis as
+  derived evidence. The model can state a structure's parts today, as `composes` curated through
+  `Relationship.Composes` or derived from field types (`Heap` holds a `HeapArray`, `Trie` a
+  `TrieNode` root). It cannot state a witness presenting a structure under another contract
+  without a decision: the Fenwick forests and `HeapArraySuccessors` hold layouts, not the structure
+  they present, so no part-of row reaches them. That is `represents`, which §21.4 and
+  `RelationshipKind` list but nothing defines, builds or uses; its meaning is in the L12 owner
+  queue. §13 now states the principle.
 
 Not recorded as work: `ZipFoldAlgebra`'s two pooled buffers per combination, which its comment
 documents and phase 3's deferred measurement (P3.4) compares with the other fold forms. The review's
