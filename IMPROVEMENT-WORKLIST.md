@@ -13558,6 +13558,59 @@ investigations and eventual measurements.
   - Later, as its own item after this one is reviewed: the d-ary sift derived on the general walk
     beside `DaryHeap`'s own, as `HeapByTopology` derives the binary one - the "applicable
     maintenance operations" of the owner's answer - and its measurement with AR3.
+- **AR2.2 General positional access — INVESTIGATED (2026-12-06), recorded for the owner's review.**
+  The owner asked what binary trees, d-ary heaps, quad trees, octrees, tries and grids actually
+  share in positional access, without forcing them into an integer-slot abstraction. Read from the
+  code and §3.4's inventory; no code changed.
+  - **What each means by a position, and who uses it.**
+    - Binary tree: two positions, left and right (`ChildSide`), a child present or null. Positions are
+      used for their order: in-order visits left, then the node, then right (`InOrderTraversal`,
+      `InOrderSlotReduceOrder`); rotations rewire them (`IBinaryChildLinks`); `BinaryCutFold` needs
+      both or neither.
+    - d-ary heap: d positions at `FirstChild(i) + k`, present while below the count. They are the
+      vertices' own identities - array indices - and the sift uses them only to compare and swap
+      (`DaryHeap.HighestPriorityChild` loops the d of them). Nothing reads a position as a label.
+    - Quad tree: four quadrants, all present or none. The quadrant is spatial: `QuadTreeGrid` places
+      each child's region by which quadrant it is, so a bare index without the quadrant loses the
+      meaning. The quad tree has no topology witness at all.
+    - Octree: none in the repository. It would be the quad tree's three-dimensional form, eight
+      octants with the same spatial meaning - a consumer to design for once one exists.
+    - Trie: positions are the alphabet's letters, a slot per letter in the dense layout, presence in
+      a mask. Consumers ask for the child of a letter and for children in letter order; the letter's
+      numeric index (`IAlphabet`) is internal to the store.
+    - Grid: positions are the board's steps, presence its passability. The children views compact
+      them and drop which step a neighbour came from; no library algorithm needs that identity back.
+  - **What they share:** a finite set of positions per vertex - two, four, eight, an alphabet, d or
+    a board's steps, fixed at compile time or at construction - a presence test per position, and the
+    child at a position. Above that they part: binary positions mean an order with the node between
+    them, the quad tree's and the grid's mean geometry, the trie's mean letters, and the heap's mean
+    nothing beyond the vertex they are.
+  - **Findings.**
+    - The d-ary heap needs no positional capability: its positions are its vertex identities, and the
+      successor witness AR2.1 specifies gives everything its maintenance reads.
+    - The binary consumers cannot move onto a k-position capability unchanged: in-order means two
+      ordered positions with the node between them, and a k-ary in-order needs a decision about
+      where the node falls among k children (a B-tree places keys between children). A k-position
+      capability would sit beside `IChildSlots`, not generalize it, and `IChildSlots`' binary domain
+      is better stated in its type than left to its documentation.
+    - Where a position carries meaning, the meaning is a label - quadrant, letter, step, `ChildSide` -
+      and the numeric index is each structure's internal machinery. Child-by-label is already a
+      contract twice over: the trie's lettered store and the automata's labeled transition lookup.
+      Labeled positions may belong with AR2's sixth priority, labeled transitions, rather than with a
+      slot abstraction.
+    - The quad tree's first need is not positional access but a topology witness and a full-or-none
+      promise (AR2's fifth priority), since no general engine can reach it today.
+  - **Options for the owner.**
+    - (a) No general positional capability yet (recommended): keep `IChildSlots` binary and state
+      its two positions in its type; give the d-ary heap its successors (AR2.1); give the quad tree a
+      successor witness and its full-or-none promise, carrying the quadrant as a label; study
+      symbolic positions with labeled transitions. Revisit a shared capability only if two of these
+      consumers turn out to need the same position-reading algorithm.
+    - (b) A labeled-position capability - a finite label domain, presence and child per label,
+      labels in a stated order - prototyped for the quad tree and the trie's dense layout, with the
+      binary tree's `ChildSide` as a third consumer.
+    - (c) A k-integer-slot generalization of `IChildSlots`. Not recommended: no consumer found needs
+      numeric positions past two - the heap's are identities and the rest are labels.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
