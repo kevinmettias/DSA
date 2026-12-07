@@ -5465,6 +5465,22 @@ sort keeps a sorted prefix, a DP table holds solved subproblems, and Dijkstra se
 non-decreasing distance. Deriving an algorithm needs the second kind, and no type expresses it, so
 it is prose on the concept page, checked where possible by a contract suite's laws (§21.5).
 
+A structural invariant a witness claims is realized in one of three ways, and a witness's comment
+says which, since the claim's type is the same in all three (the external review of 2026-12-06):
+
+| Realization | Meaning | Witnesses |
+| --- | --- | --- |
+| Construction-preserved | The representation cannot express the violation | `HeapArraySuccessors` (index arithmetic), `SegmentTreeSuccessors` (the arena built from the leaf count), `FenwickQueryTreeSuccessors`/`FenwickUpdateTreeSuccessors` (parent steps), a trie built through its own operations (a node's public child store aside) |
+| Validated | A check establishes it for a defined lifetime, here the witness's | `BinaryTreeForm` (validated and copied once) and the witnesses derived from it, `ParentArraySuccessors`, `ParentArrayTree.Build` |
+| Trusted | The caller's precondition | `BinaryTreeTopology` over a hand-wired `BinaryTreeNode` (D15), `RootedTreeTopology` over a hand-built `RootedTreeNode`, whose `Children` list is public |
+
+An adapter that adds no check - `StaticDagSuccessors`, `StaticTreeSuccessors`, `SlotTreeSuccessors` -
+carries whichever realization the witness it adapts has. A witness that cannot realize a tier claims
+the weaker one instead: the linked-list witnesses claim only the graph tier, since a list can be made
+cyclic (c8bce0f7b). The three are not ranked by usefulness - a trusted mutable node is how a caller
+builds a tree incrementally - but an engine that skips its defenses relies on the claim, so a
+trusted claim moves the obligation to whoever builds the input.
+
 What the study views teach stays independent of the C# generics that express it here. A page
 explains a concept in terms a Rust or C reconstruction can follow, and its interview derivation says
 which generalized machinery a minimal solution drops.

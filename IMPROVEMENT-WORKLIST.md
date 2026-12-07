@@ -285,7 +285,10 @@ commit beside it, as the rest of this file does.
 - **D15.** `BinaryTreeNode`'s `Left` and `Right` are public setters, so a caller can share a node or
   make a cycle, while `BinaryTreeTopology` implements `ITreeTopology`, whose guarantee is acyclicity
   and unique ancestry. Phase 2's explicit invariant assurance decides how the guarantee is kept: a
-  construction that ensures it, or a contract test over what each caller builds.
+  construction that ensures it, or a contract test over what each caller builds. `RootedTreeNode`'s
+  public `Children` list puts `RootedTreeTopology` in the same position for a hand-built tree (found
+  2026-12-06 classifying each witness's realization, ARCHITECTURE.md §21.7); its comment now says so,
+  and the same decision covers both.
 - **D16-D34, benchmark workloads built over hash tables.** P0.6-W3's two-process fingerprint found
   sixteen hand-written benchmark classes whose prepared state differs between processes, and phase 2's
   arm passes added D32 to D34 beside them. D35 is not one of these classes: it is the owner queue's
