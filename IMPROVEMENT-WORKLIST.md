@@ -13513,6 +13513,51 @@ investigations and eventual measurements.
   a type the library declares and every row to all ten columns filled; renaming `DaryHeapIndex` in the
   table failed it with that name, and restoring the document byte for byte passed. The concept index
   may read these facts later through its existing relationships; no attribute was added.
+- **AR2.1 The d-ary heap's implicit successor topology — SPECIFIED (2026-12-06) for the owner's
+  review; not authorized for implementation until reviewed.**
+  - Why: the owner's first AR2 priority. `DaryHeap` holds a complete d-ary tree in an array but
+    exposes no topology, so no general engine reaches it, where the binary `Heap` reaches them
+    through `HeapArraySuccessors` (§3.4). That witness snapshots a child table from the count at
+    construction - `HeapByTopology` rebuilds it once per removal - and is fixed at two; the owner
+    asks for relations computed over array indices, with no node or edge materialized.
+  - Change:
+    - A successor witness over a `DaryHeap`'s positions, `ITreeSuccessors<int, ...>`, holding the
+      heap's `TTree` witness and a copy of its `TStorage` buffer. A position's children are
+      computed, never stored: from `TTree.FirstChild(i)` for `TTree.BranchingFactor` positions,
+      cut at the buffer's live `Count` (both buffer witnesses share their count across copies:
+      `GrowableIndexedBuffer` through the heap array it wraps, `FixedIndexedBuffer` through a shared
+      fill cell), so the witness agrees with the heap after every push and pop with no rebuild.
+    - The children it returns: a contiguous run of positions, `[first, first + count)`, as an
+      `IChildren<int>` that computes `Get(k) = first + k` - a general graph view that requires no
+      topology, so it lives in `DataStructures/Graphs/` by the standing rule (§13), unless one of the
+      existing views already serves; the item records which.
+    - A dense vertex universe over `[0, Count)`, so whole-graph engines reach the heap as they reach
+      the binary heap array (`HeapArrayVertices`).
+    - Reach: the witness and universe are internal, as `HeapArraySuccessors` is, and `DaryHeap`
+      gives them through an internal accessor; making them public is a separate owner decision.
+    - The witness declares `[Represents(typeof(DaryHeap<,,,>), "complete d-ary tree")]` (§21.4).
+    - `IChildSlots` is not touched: its domain is binary, and no binary slot view is offered over a
+      d-ary heap, even at d = 2 - a binary view of one is a later decision, legitimate only where
+      the branching factor is guaranteed to be two (`BinaryHeapIndex`).
+    - `Heap`, `HeapArray`, `HeapArraySuccessors`, `HeapArraySlots` and `HeapByTopology` are
+      unchanged: the dedicated heap stays.
+  - The experiment (correctness only; measurement stays deferred): heaps built from seeded pushes
+    and pops at d = 2 (`BinaryHeapIndex`), 3 and 4 (`DaryHeapIndex`), each over both buffers, read
+    through the witness by the general engines:
+    - a depth-first and a breadth-first traversal visit every position exactly once;
+    - `TreeFold` gives the size and the height a complete d-ary tree of that count has;
+    - every successor edge keeps the heap order, the law the structure promises;
+    - at d = 2 the witness's children equal `HeapArrayIndex`'s for every position and count;
+    - the witness agrees with the heap after further pushes and pops without being rebuilt.
+  - Done when: the five checks pass at every branching factor and buffer; §3.4's d-ary row records
+    the witness; the build and every suite pass; the index is regenerated.
+  - Must not: broaden `IChildSlots` or give a d-ary heap a binary slot view; store a child table;
+    change `Heap` or its witnesses; make the witness public; run a benchmark.
+  - Proof: an off-by-one in the witness's first child fails the traversal and heap-order checks,
+    and restoring the file byte for byte passes them.
+  - Later, as its own item after this one is reviewed: the d-ary sift derived on the general walk
+    beside `DaryHeap`'s own, as `HeapByTopology` derives the binary one - the "applicable
+    maintenance operations" of the owner's answer - and its measurement with AR3.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
