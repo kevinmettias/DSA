@@ -13910,6 +13910,46 @@ investigations and eventual measurements.
     two adapters already read, as the vertex sink did, and settles no question beyond it. Left for
     the owner: whether `RaceCarCommands` should drop its invented bound and state only its moves (a
     LeetCode-tier change, deferred).
+- **Workspace surfaces and lifecycle, surveyed (2026-12-07, round 7, G5; read-only; program C).**
+  The review's three execution surfaces - convenience, reusable workspace, bounded execution - and a
+  workspace's lifecycle, against what the library does today:
+  - *Convenience* (the algorithm allocates its state per call) is the default almost everywhere:
+    `SemiringPathSearch` (its best-value map, indexed heap and settled array, its comment says so),
+    `DepthFirstSearch`'s explicit stack and visited set, `DenseDistanceMatrix`, `ShortestPath`'s public
+    overloads (hashed maps made inside), `IterativeFoldEvaluation`.
+  - *Reusable workspace* already exists in one shape - per-vertex state as property-map type
+    arguments the caller supplies - and is public in two places: `Reduce.Graph`'s `TVisited`
+    ("vertices walked by earlier calls, which this walk will not enter again") and the void
+    `ZeroOneBreadthFirstDistances.From` overload's `TDistances`. It is internal or private
+    elsewhere: `MemoizedFold` (internal) takes its memo map; `ShortestPath`'s `Explore` takes its three maps (distances,
+    settled, predecessors) but only the allocating overloads are public; `StronglyConnectedComponents`,
+    `BridgesAndArticulationPoints` and `TopologicalSort` take their index, low-link and in-degree maps
+    the same way inside. `GraphEccentricity` is the one algorithm that reuses a workspace across runs
+    itself: a stamped set cleared in O(1) between its V searches.
+  - *Bounded execution* exists only as storage, never as an algorithm surface: `FixedIndexedBuffer`
+    (the caller's array, fixed capacity) under `DaryHeap`; `DepthLimitedSearch`'s `stackalloc` for a
+    position's moves under a limit; `ZipFoldAlgebra`'s pooled buffers.
+  - *Lifecycle* is stated for one representation only: the stamped map's logical `Clear` and
+    physical `ClearAndRelease` (round 6). Nowhere is it stated who resets a supplied map (caller or
+    algorithm), what a map holds after a run that threw (partial state), or which results survive a
+    reset; `Reduce.Graph`'s visited set is deliberately kept between calls, so "the algorithm clears
+    at start" cannot be the rule everywhere.
+  - **Options for the owner.**
+    - (a) Make the property-map shape the workspace surface (recommended): publish the map-taking
+      overloads where an algorithm's per-vertex state is all property maps - `ShortestPath` first,
+      whose `Explore` already takes its three, then the connectivity algorithms - with one lifecycle
+      rule stated once in ARCHITECTURE.md: a supplied map is the caller's; the algorithm presumes it
+      empty unless its contract says it accumulates (as `Reduce.Graph`'s visited set does); after a
+      run that throws, its contents are unspecified until cleared; a stamped map makes the reset
+      O(1). It reuses what exists, and the allocating overloads stay as the convenience surface.
+    - (b) A workspace object per algorithm (`DijkstraWorkspace` holding its maps and heap, with its
+      own `Reset`): one value to pass and a lifecycle on one type, but a type per algorithm, and it
+      hides the representation choice the property maps make visible.
+    - (c) Bounded execution as its own surface: fixed-capacity overloads over caller arrays for the
+      heaps and stacks inside algorithms (the `FixedIndexedBuffer` pattern) - after (a), since it
+      needs the workspace rule first.
+    - Not covered by any option yet: state that is not per-vertex (`SemiringPathSearch`'s indexed heap,
+      a frontier queue), which (a) leaves allocating until a frontier workspace is designed.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
