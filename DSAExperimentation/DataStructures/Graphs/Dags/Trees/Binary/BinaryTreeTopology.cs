@@ -2,9 +2,12 @@
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 
 // Mirrors GridTopology exactly: a one-line witness over a node type that already
-// carries everything GetChildren needs. ITreeTopology (unique ancestry, no sharing)
-// is the correct tier, not the weaker IGraphTopology/IDagTopology - a binary tree
-// built from Left/Right assignments has no way to express a shared or cyclic node.
+// carries everything GetChildren needs. It claims ITreeTopology (unique ancestry, no
+// sharing), and the claim is the caller's precondition, not something the node keeps:
+// Left and Right are public setters, so a caller can hang one node under two parents or
+// close a cycle (D15). A tree a BinaryTreeForm built holds the guarantee by construction;
+// a hand-wired BinaryTreeNode holds it only when its builder did, as SlotTreeSuccessors
+// words the same promise.
 /// <summary>
 /// The tree topology over <see cref="BinaryTreeNode{TValue}"/>, giving a node's non-null Left and Right.
 /// </summary>
