@@ -22732,6 +22732,36 @@ toward identity, representation and workspace, with no wider authorization and n
   wrapping arithmetic, generally unsuitable for shortest-path ordering. A semiring's laws are kept
   apart from what a path algorithm additionally assumes: Dijkstra's non-negative weights are the
   algorithm's restriction, not min-plus's. No universal arithmetic-policy framework yet.
+- **The foundational dependency audit (2026-12-06, read-only, authorized by the owner).** Whether
+  the tier rules - DataStructures reads only Domain, Algorithms reads both - force general
+  computations into the wrong area. For each operation, where it lives and who reads it:
+  - *Scan:* `Domain/Mathematics/Algebra/Monoids/`, read by `PrefixSums` (DataStructures) and
+    `ExceptSelf` (Algorithms). The one file in Domain whose comment gives the tier rule as its
+    reason for being there: forced.
+  - *Rank and select under a mask:* written out with the BCL's `PopCount` at nine sites across all
+    three tiers - DataStructures (`LetterSet`, `AlphabetSlots`, `PackedTrieLayout`, `GridChildren`,
+    `CellChildren`), Domain (`Bitboard256`, `BitboardGame`) and Algorithms (`CentreFirstColumns`,
+    `OpenLinesEvaluation`). No shared helper exists, so nothing is misplaced today, but extracting
+    one would force it into Domain as `Scan` was: latent.
+  - *Partition:* no general partition exists (no quicksort, quickselect or partitioning helper);
+    `DisjointSet` is the equivalence-partition structure. No evidence either way.
+  - *Merge:* each merge belongs to its structure - `MergeSort`'s in Algorithms, the leftist and skew
+    heaps' and the treaps' in DataStructures - and they share no code. No pressure.
+  - *Hashing:* `HashMap` and `RollingHash` live in DataStructures; `RollingHashSearch` (Algorithms)
+    reads them downward, as allowed. No pressure.
+  - *Index transformations:* `HeapArrayIndex`, `BinaryHeapIndex`, `DaryHeapIndex`, `FenwickIndex` and
+    `SegmentTreeIndex` live in DataStructures beside their structures; Algorithms reads them through
+    the witnesses, downward. No pressure.
+  - *Compaction:* the tries' and grids' mask compaction is the rank idiom above, inside
+    DataStructures. No pressure beyond rank's.
+  - *Rotation:* `BinaryTreeRotations` in `Binary/Search/`, read only by the search trees beside it.
+    No pressure.
+  - *Constants:* `BitWidths` in `Domain/Computing/Binary/` is a fact about machine integers, not a
+    computation.
+  - Conclusion: one forced case (`Scan`) and one latent (rank and select). The owner's threshold -
+    several concrete cases before changing the four areas or the dependency policy - is not met, so
+    nothing changes. To watch: if program B's sparse storage extracts a shared rank, select or
+    compaction primitive, its placement reopens the question with a second real case.
 
 Not recorded as work: `ZipFoldAlgebra`'s two pooled buffers per combination, which its comment
 documents and phase 3's deferred measurement (P3.4) compares with the other fold forms. The review's
