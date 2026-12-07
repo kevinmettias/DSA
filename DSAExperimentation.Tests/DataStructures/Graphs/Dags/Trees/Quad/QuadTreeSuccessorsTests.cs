@@ -137,24 +137,44 @@ public sealed class QuadTreeSuccessorsTests
             default, root, []), 5);
     }
 
-    // Program B's first identity case, pinned as the stated behaviour (the review of cc92615f): the same
-    // tree walked at the graph tier keeps a visited set, and a hashed one takes the record's equality for
-    // vertex identity, so the four equal leaves are one vertex and the walk enters two nodes, not five.
-    // A set keyed by reference gives each occurrence its own identity again. The tree tier and the graph
-    // tier disagree on what a vertex is unless the caller chooses the identity.
+    // Program B's first identity case (the review of cc92615f): the same tree walked at the graph tier keeps
+    // a visited set, and which vertices it counts as one is the set's identity witness. Under the record's
+    // structural equality - the one-argument hashed set's - the four equal leaves are one vertex and the
+    // walk enters two nodes; under reference identity each node is its own vertex and the walk enters all
+    // five, as the tree tier does. The identity is now in the walk's type rather than in a comparer hidden
+    // inside a backing collection.
     [Fact]
-    public void EqualQuadrants_AtTheGraphTier_AreOneVertexUnderRecordEquality()
+    public void EqualQuadrants_AtTheGraphTier_AreOneVertexStructurally_AndFiveByReference()
     {
         var root = Internal(Leaf(true), Leaf(true), Leaf(true), Leaf(true));
 
-        var byValue = Reduce.Graph<QuadTreeSuccessors, QuadTreeNode, QuadTreeChildren, DepthFirstReduceOrder<QuadTreeNode>, Recording, List<QuadTreeNode>, HashVertexSet<QuadTreeNode>>(
-            default, root, [], new HashVertexSet<QuadTreeNode>());
-        var byOccurrence = Reduce.Graph<QuadTreeSuccessors, QuadTreeNode, QuadTreeChildren, DepthFirstReduceOrder<QuadTreeNode>, Recording, List<QuadTreeNode>, HashVertexSet<QuadTreeNode>>(
-            default, root, [], new HashVertexSet<QuadTreeNode>(new HashSet<QuadTreeNode>(ReferenceEqualityComparer.Instance)));
-
-        Assert.Equal(2, byValue.Count);
-        AssertEachNodeEnteredOnce(byOccurrence, 5);
+        Assert.Equal(2, WalkUnder<StructuralIdentity<QuadTreeNode>>(root).Count);
+        Assert.Equal(2, WalkUnder(root, new HashVertexSet<QuadTreeNode>()).Count);
+        AssertEachNodeEnteredOnce(WalkUnder<ReferenceIdentity<QuadTreeNode>>(root), 5);
     }
+
+    // Reference identity is node identity, not occurrence identity: one leaf object hung in all four
+    // quadrants - a subtree shared by reference, as a compressed quad tree shares equal quadrants - is one
+    // vertex to it, while the tree tier, which keeps no identity at all, enters it four times.
+    [Fact]
+    public void ASharedQuadrant_IsOneVertexByReference_AndFourOccurrencesToTheTreeTier()
+    {
+        var leaf = Leaf(true);
+        var root = Internal(leaf, leaf, leaf, leaf);
+
+        Assert.Equal(2, WalkUnder<ReferenceIdentity<QuadTreeNode>>(root).Count);
+        Assert.Equal(5, Reduce.Tree<QuadTreeSuccessors, QuadTreeNode, QuadTreeChildren, DepthFirstReduceOrder<QuadTreeNode>, Recording, List<QuadTreeNode>>(
+            default, root, []).Count);
+    }
+
+    private static List<QuadTreeNode> WalkUnder<TIdentity>(QuadTreeNode root)
+        where TIdentity : struct, IVertexIdentity<QuadTreeNode>
+        => WalkUnder(root, new HashVertexSet<QuadTreeNode, TIdentity>());
+
+    private static List<QuadTreeNode> WalkUnder<TVisited>(QuadTreeNode root, TVisited visited)
+        where TVisited : struct, IVertexSet<QuadTreeNode>
+        => Reduce.Graph<QuadTreeSuccessors, QuadTreeNode, QuadTreeChildren, DepthFirstReduceOrder<QuadTreeNode>, Recording, List<QuadTreeNode>, TVisited>(
+            default, root, [], visited);
 
     private static void AssertEachNodeEnteredOnce(List<QuadTreeNode> entered, int size)
     {

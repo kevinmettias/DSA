@@ -14375,6 +14375,29 @@ investigations and eventual measurements.
          representation for the quad tree (a vertex is a path from the root). Recommended: (a),
          with (c) as the witness the quad tree needs. Its first test is the pinned case.
        - Must not: change `QuadTreeNode`'s equality or make it a class.
+    - **Item 1, identity and equality - DONE (2026-12-07), option (a).** `IVertexIdentity<TVertex>`
+      (`Graphs/Properties/`, static `Same` and `HashOf`) with two witnesses, `StructuralIdentity` (the
+      vertex type's own equality, which the one-argument hashed forms keep) and `ReferenceIdentity`
+      (each object its own vertex); the hashed storage takes one as a type argument,
+      `HashVertexSet<TVertex, TIdentity>` and `HashVertexMap<TVertex, TValue, TIdentity>`, beside the
+      unchanged one-argument forms, over a BCL collection whose comparer is the witness (an internal
+      `IdentityComparer`). No constructor over an existing collection: one built with another comparer
+      would contradict the witness the type names. `QuadTreeNode`'s equality is unchanged.
+      ARCHITECTURE.md's Properties row and property-map paragraph name the witnesses.
+      - The quad tree case now states its identity in the walk's type: a graph-tier walk over a root
+        and four equal leaves enters two nodes under `StructuralIdentity` and five under
+        `ReferenceIdentity`.
+      - Option (c) not built, and why: reference identity is node identity, not occurrence identity. One
+        leaf object hung in all four quadrants (a compressed quad tree's sharing) is one vertex by
+        reference while the tree tier enters it four times; telling occurrences apart needs a vertex
+        that carries its position. Pinned by `ASharedQuadrant_IsOneVertexByReference_AndFourOccurrencesToTheTreeTier`;
+        it waits for a consumer that shares subtrees (a hash-consed quad DAG).
+      - Tests: the witness forms join the property-map model tests; `VertexIdentityTests` (3) over a
+        record type - set membership, map values and hash consistency under each witness; the quad
+        tree's two identity tests. Load-bearing check: reference identity falling back to `Equals`
+        fails a test; restored byte-identically.
+      - Not done, for later items: the generational arenas' and `IndexedHeap`'s identities are read in
+        item 3, where general keyed storage meets them.
     2. *Access and enumeration (program B).*
        - Facts: `IChildren` is `Count` and `Get(index)` with no cost promise. The engines read
          children by index - the explicit-stack walks keep a resume index per frame, the folds copy

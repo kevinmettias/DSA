@@ -22,6 +22,7 @@ public sealed class VertexPropertyMapContractTests
     public void VertexSet_EveryWitness_AnswersAsASetModel()
     {
         AssertSetModel(new HashVertexSet<int>());
+        AssertSetModel(new HashVertexSet<int, StructuralIdentity<int>>());
         AssertSetModel(new DenseVertexSet<int, ArrayVertices<int>>(Universe));
         AssertSetModel(new StampedDenseVertexSet<int, ArrayVertices<int>>(Universe));
         AssertSetModel(new PackedDenseVertexSet<int, ArrayVertices<int>>(Universe));
@@ -63,6 +64,7 @@ public sealed class VertexPropertyMapContractTests
     public void VertexMap_EveryWitness_AnswersAsADictionaryModel()
     {
         AssertMapModel(new HashVertexMap<int, int>());
+        AssertMapModel(new HashVertexMap<int, int, StructuralIdentity<int>>());
         AssertMapModel(new DenseVertexMap<int, int, ArrayVertices<int>>(Universe));
         AssertMapModel(new StampedDenseVertexMap<int, int, ArrayVertices<int>>(Universe));
     }

@@ -36,3 +36,34 @@ public readonly struct HashVertexMap<TVertex, TValue> : IVertexMap<TVertex, TVal
     /// <summary>Unsets every vertex, keeping the dictionary's capacity.</summary>
     public void Clear() => _values.Clear();
 }
+
+// The general vertex map under a chosen identity (IVertexIdentity): a dictionary whose comparer is the
+// witness, so which vertices share a value is in the type. No constructor over an existing dictionary, for
+// HashVertexSet<TVertex, TIdentity>'s reason.
+/// <summary>A value per vertex kept in a dictionary, under an identity the type names.</summary>
+/// <typeparam name="TVertex">The vertex type.</typeparam>
+/// <typeparam name="TValue">The value kept per vertex.</typeparam>
+/// <typeparam name="TIdentity">Which vertices are the same vertex.</typeparam>
+public readonly struct HashVertexMap<TVertex, TValue, TIdentity> : IVertexMap<TVertex, TValue>
+    where TVertex : notnull
+    where TIdentity : struct, IVertexIdentity<TVertex>
+{
+    private readonly Dictionary<TVertex, TValue> _values;
+
+    /// <summary>Creates a map with no value set.</summary>
+    public HashVertexMap() => _values = new Dictionary<TVertex, TValue>(IdentityComparer<TVertex, TIdentity>.Instance);
+
+    /// <summary>Reads the value set for a vertex, under the map's identity.</summary>
+    /// <param name="vertex">The vertex to look up.</param>
+    /// <param name="value">The vertex's value when one was set; otherwise the value type's default.</param>
+    /// <returns>true when a value was set for the vertex; otherwise false.</returns>
+    public bool TryGetValue(TVertex vertex, [MaybeNullWhen(false)] out TValue value) => _values.TryGetValue(vertex, out value);
+
+    /// <summary>Sets a vertex's value, replacing any value the same vertex had.</summary>
+    /// <param name="vertex">The vertex whose value is set.</param>
+    /// <param name="value">The value to keep for the vertex.</param>
+    public void Set(TVertex vertex, TValue value) => _values[vertex] = value;
+
+    /// <summary>Unsets every vertex, keeping the dictionary's capacity.</summary>
+    public void Clear() => _values.Clear();
+}
