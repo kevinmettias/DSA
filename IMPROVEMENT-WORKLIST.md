@@ -90,7 +90,8 @@ commit beside it, as the rest of this file does.
     rules are done, `c0cfd3968`, English and international draughts as presets,
     other rule sets' choices, boards past 64 dark squares and strong play open), connection (Hex, on union-find), dominoes, Tetris (its well done
     `73cbae0f5`; wall kicks and play open), the Rubik cube
-    n × n × n (done `599cdd452`, with Schreier-Sims; solving open), Nim,
+    n × n × n (done `599cdd452`, with Schreier-Sims; the 2x2x2 solved optimally, 2026-12-07,
+    ARCHITECTURE §17.10, God's number 11; solving larger cubes open), Nim,
     Mastermind, Minesweeper and Lights Out. Nim is done as the octal games
     (`bf9a8a60f`, ARCHITECTURE §17.10): the take-and-break codes with Nim, Kayles and Dawson's Kayles
     as presets, their Grundy tables, strong play under normal play, and Bouton's closed forms for
