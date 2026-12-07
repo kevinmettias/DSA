@@ -4,9 +4,11 @@
 rather than against a concrete data structure. The design is then stress-tested by composing
 the library into solutions for more than a thousand LeetCode problems.**
 
-C# · .NET 10 · ~10,300-line core library · 26 data-structure families · 17 algorithm families ·
-1,105 problem solutions · 7,171 test methods · 2,169 benchmarks
-<sub>(measured September 2026)</sub>
+C# · .NET 10 · ~24,100 lines of core-library code · 35 data-structure and 37 algorithm folders ·
+1,105 problem solutions · 8,158 test methods · 4,558 benchmarks
+<sub>(measured 2026-12-06: library lines exclude blanks and comments; folders are those holding code;
+test methods are `[Fact]` and `[Theory]` declarations; benchmarks are what BenchmarkDotNet lists,
+2,249 of them generated from the LeetCode catalog)</sub>
 
 ---
 
