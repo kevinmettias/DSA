@@ -1,4 +1,3 @@
-
 namespace DSAExperimentation.DataStructures.Sequences.Linked;
 
 // The one linked node with a forward link and a random one, the shape LC 138 (Copy List with Random

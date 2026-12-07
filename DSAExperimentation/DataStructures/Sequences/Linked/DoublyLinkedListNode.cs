@@ -1,4 +1,3 @@
-
 namespace DSAExperimentation.DataStructures.Sequences.Linked;
 
 // The one linked node with a back link beside its forward link (ARCHITECTURE.md §13.11): Previous

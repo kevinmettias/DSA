@@ -1,4 +1,3 @@
-
 namespace DSAExperimentation.DataStructures.Graphs.Automata;
 
 // The automaton's answer to the shared labeled-transition store (the architecture review of

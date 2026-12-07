@@ -1,4 +1,3 @@
-
 namespace DSAExperimentation.DataStructures.Sequences.Linked;
 
 // The one linked node with nothing beside its forward link: the doubly linked node without its

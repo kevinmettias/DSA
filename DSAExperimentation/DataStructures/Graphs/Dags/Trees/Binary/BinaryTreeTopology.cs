@@ -1,4 +1,3 @@
-
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 
 // Mirrors GridTopology exactly: a one-line witness over a node type that already
