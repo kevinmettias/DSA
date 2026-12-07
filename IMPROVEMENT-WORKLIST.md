@@ -48,9 +48,10 @@ commit beside it, as the rest of this file does.
     The hexagonal lattice is done (`9556b18e4`, ARCHITECTURE §17.10): `HexStep` in the library, its six
     neighbors, and hexagonal boards as a `GridRegion` under them, Life's among them. Z^n is done
     (`d77201f63`, ARCHITECTURE §17.10): its vectors, boxes bounded or toroidal, and Moore's and von
-    Neumann's neighborhoods of any range; and Life on Z^n, as Larger than Life (2026-12-07, ARCHITECTURE
-    §17.10); and the triangular grid, no lattice but a grid of up and down triangles with their edge
-    and vertex neighbors (2026-12-07, ARCHITECTURE §17.10). Open: Life on the triangular grid.
+    Neumann's neighborhoods of any range; and Life on Z^n, as Larger than Life (`b27ef1c34`,
+    ARCHITECTURE §17.10); and the triangular grid, no lattice but a grid of up and down triangles with
+    their edge and vertex neighbors (`f375aeaaa`), and Life on it, the box and diamond as distances
+    across vertices and edges (2026-12-07, ARCHITECTURE §17.10). B9 is done.
   - O8 below is this plan's open question.
 - **L3. The games program.** 2026-11-02: "we should also include, go, checkers, connect 4, dominos,
   quatro, pentago, hex, reversi, five in a row, and other popular games that are a matter of logic,
@@ -99,7 +100,7 @@ commit beside it, as the rest of this file does.
     patterns, grid neighborhoods wrapping or not and Merlin's magic square among them, a board's
     solution as a linear system, and `Algorithms/LinearAlgebra` solving linear systems modulo a
     prime. The fewest presses are done (`1ff0c4e0d`, ARCHITECTURE §17.10), the least sum over the
-    null space's combinations, and so are composite numbers of states (2026-12-07, ARCHITECTURE
+    null space's combinations, and so are composite numbers of states (`76473f1ce`, ARCHITECTURE
     §17.10), by the Smith normal form's moves. Mastermind is done as code breaking (`dea68e9f6`,
     ARCHITECTURE §17.10): code spaces with Mastermind, Super Mastermind and Bulls and Cows as
     presets, black-and-white and black-only answers, Knuth's minimax and the first consistent guess,
@@ -167,7 +168,7 @@ commit beside it, as the rest of this file does.
   form of the Mechanisms (Cache, ExpiringSet, SmallestFreeAllocator; its axes and the limits found
   on 2026-12-02 are in L12's recorded objectives and D12-D14), and LC 497 adopting
   PrefixSumSampler. Life on neighborhoods beyond eight steps is done as Larger than Life, in Golly's
-  notation and on Z^n (2026-12-07, ARCHITECTURE §17.10).
+  notation and on Z^n (`b27ef1c34`, ARCHITECTURE §17.10).
 - **L8. One source per fact, the follow-up sweeps — DONE** (approved 2026-11-03). Batch 1, a
   commit per subject: the keypad (LC 17, `48cfc621`), folder paths (LC 1233, `3e410476`, whose
   pairwise baseline no longer builds a string per pair), Zuma (LC 488, `183a831b`), dice (LC
