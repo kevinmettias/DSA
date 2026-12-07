@@ -49,7 +49,8 @@ commit beside it, as the rest of this file does.
     neighbors, and hexagonal boards as a `GridRegion` under them, Life's among them. Z^n is done
     (`d77201f63`, ARCHITECTURE §17.10): its vectors, boxes bounded or toroidal, and Moore's and von
     Neumann's neighborhoods of any range; and Life on Z^n, as Larger than Life (2026-12-07, ARCHITECTURE
-    §17.10). Open: the triangular grid (two orbits of cells, so no lattice), and Life on it.
+    §17.10); and the triangular grid, no lattice but a grid of up and down triangles with their edge
+    and vertex neighbors (2026-12-07, ARCHITECTURE §17.10). Open: Life on the triangular grid.
   - O8 below is this plan's open question.
 - **L3. The games program.** 2026-11-02: "we should also include, go, checkers, connect 4, dominos,
   quatro, pentago, hex, reversi, five in a row, and other popular games that are a matter of logic,
