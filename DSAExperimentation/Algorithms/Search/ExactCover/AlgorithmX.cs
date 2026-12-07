@@ -16,6 +16,13 @@ namespace DSAExperimentation.Algorithms.Search.ExactCover;
 // the first, count them all, or the caller's own. The recursion goes one level per row chosen, and
 // each level covers at least one primary column, so it is no deeper than the primary columns are
 // many.
+//
+// It answers three of the exact cover contracts (owner, 2026-12-06, P2.168): whether a cover exists,
+// one cover, and every cover reached through primary-column choices. It stops once every primary
+// column is covered, so it never adds a row that meets only secondary columns of its own accord, and
+// on a problem with such rows it does not enumerate every row set ExactCover.IsCover accepts: each
+// cover it reports is one the rule accepts, and it counts at most as many (P2.161, P2.162). An
+// exhaustive enumeration that adds the optional rows is a recorded future experiment.
 /// <summary>Finds exact covers by Knuth's Algorithm X over dancing links.</summary>
 public static class AlgorithmX
 {
@@ -42,11 +49,17 @@ public static class AlgorithmX
         return isFound;
     }
 
-    /// <summary>Counts the exact covers of a problem.</summary>
+    /// <summary>
+    /// Counts the exact covers of a problem reached through its primary columns; rows meeting only
+    /// secondary columns are never added on their own account.
+    /// </summary>
     /// <typeparam name="TProblem">The problem.</typeparam>
     /// <param name="problem">The problem, carrying its input.</param>
     /// <param name="chosenRows">Rows every cover counted must contain.</param>
-    /// <returns>How many covers hold the chosen rows.</returns>
+    /// <returns>
+    /// How many such covers hold the chosen rows: every cover the rule accepts when each row meets a
+    /// primary column, and at most that many otherwise.
+    /// </returns>
     /// <exception cref="ArgumentOutOfRangeException">
     /// A chosen row is not one of the problem's, or a row meets a column the problem does not have.
     /// </exception>
@@ -61,7 +74,8 @@ public static class AlgorithmX
     }
 
     /// <summary>
-    /// Hands each exact cover of a problem to a visitor, until the visitor stops the search.
+    /// Hands each exact cover of a problem reached through its primary columns to a visitor, until the
+    /// visitor stops the search.
     /// </summary>
     /// <typeparam name="TProblem">The problem.</typeparam>
     /// <typeparam name="TVisitor">What to do with each cover.</typeparam>

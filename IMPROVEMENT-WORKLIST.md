@@ -13299,7 +13299,12 @@ recorded, not authorized ("L12 recorded objectives").
   - Done when: every assertion of both files is present in the one that stays, mapped one to one in
     this record; the Learning suite passes with the same facts checked.
   - Must not: drop or weaken an assertion.
-- **O10 The exact-cover contracts, documented — SPECIFIED (2026-12-06).**
+- **O10 The exact-cover contracts, documented — DONE (2026-12-06).** Verified: `ExactCover`'s
+  comment keeps the general definition, says it admits secondary-only rows, and names the four
+  contracts a solver chooses among; `AlgorithmX`'s comment says it answers existence, one cover and
+  primary-cover enumeration and not exhaustive enumeration, citing P2.161 and P2.162, and
+  `CountCovers`' and `TrySearch`'s documentation say the covers are those reached through the
+  primary columns; no code changed; the core suite passes.
   - Why: P2.168 Q1's answer.
   - Change: comments only. `ExactCover`/`IsCover` state the general definition; `AlgorithmX` states
     which contracts it answers (existence, one cover, primary-cover enumeration) and that it does

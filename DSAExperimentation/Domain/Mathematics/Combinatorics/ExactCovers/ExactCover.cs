@@ -4,6 +4,12 @@ namespace DSAExperimentation.Domain.Mathematics.Combinatorics.ExactCovers;
 // meets each primary column exactly once and each secondary column at most once. A row listed
 // twice meets its columns twice, so it is no cover. This is the definition, which a search such as
 // Algorithm X finds rows to satisfy; it is checked by counting, once per row's columns.
+//
+// The definition admits a row that meets only secondary columns: it may join a cover or stay out,
+// so covers can differ only in such optional rows. The general model keeps that definition (owner,
+// 2026-12-06, P2.168) rather than narrowing it to one solver, and a solver says which contract it
+// answers: whether a cover exists, one cover, the covers reached through primary-column choices, or
+// every row set this rule accepts.
 /// <summary>The exact cover rule: primary columns met once, secondary at most once.</summary>
 /// <typeparam name="TProblem">The problem, such as a Sudoku grid's.</typeparam>
 public static class ExactCover<TProblem>
