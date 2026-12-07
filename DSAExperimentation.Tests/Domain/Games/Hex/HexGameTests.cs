@@ -59,4 +59,12 @@ public sealed partial class HexGameTests
         Assert.Equal(0, game.Gain(default, 0));
         Assert.Equal(Loss, game.ValueWhenOver(default));
     }
+
+    [Fact]
+    public void Next_AMovePastTheLastEmptyCell_PlacesNothing()
+    {
+        var game = new HexGame(new HexBoard(2));
+
+        Assert.Equal(default, game.Next(default, game.MoveCount(default)));
+    }
 }

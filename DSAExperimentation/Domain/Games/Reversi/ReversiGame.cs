@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Domain.Computing.Binary;
 using DSAExperimentation.Domain.Games.PositionalGames;
 using DSAExperimentation.Domain.Mathematics.GameTheory;
 
@@ -46,12 +47,7 @@ public readonly struct ReversiGame(ReversiBoard board) : IAlternatingGame<Bitboa
             return new BitboardPosition(state.Opponent, state.Mover, IsLost: false);
         }
 
-        for (var skipped = 0; skipped < move; skipped++)
-        {
-            moves &= moves - 1;
-        }
-
-        var cell = BitOperations.TrailingZeroCount(moves);
+        var cell = RankSelect.Select(moves, move);
         var flips = board.Flips(state.Mover, state.Opponent, cell);
         var mover = state.Mover | flips | (1UL << cell);
 

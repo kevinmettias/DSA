@@ -21,6 +21,10 @@ public sealed partial class PentagoGameTests
         Assert.Equal(Cells * TurnsPerCell, Game.MoveCount(default));
 
     [Fact]
+    public void Next_AMovePastTheLastEmptyCell_PlacesNothing() =>
+        Assert.Equal(default, Game.Next(default, Game.MoveCount(default)));
+
+    [Fact]
     public void Next_PlacesThenTurnsBothPlayersMarbles()
     {
         // The mover's marble goes on cell 0, then block 0 turns clockwise: cell 0 to 2 and the

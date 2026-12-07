@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Domain.Computing.Binary;
 using DSAExperimentation.Domain.Mathematics.GameTheory;
 
 namespace DSAExperimentation.Domain.Games.PositionalGames.InARow.Quarto;
@@ -83,20 +84,8 @@ public readonly struct QuartoGame<TShape> : IAlternatingGame<QuartoPosition, int
 
     private static int EmptyCells(ulong occupied) => MnkGame<TShape>.CellCount - BitOperations.PopCount(occupied);
 
-    private static int NthPieceLeft(ulong used, int ordinal) => NthClearBit(used, ordinal);
+    // The pieces left and the empty cells are the clear bits of their masks, in order.
+    private static int NthPieceLeft(ulong used, int ordinal) => RankSelect.Select(~used, ordinal);
 
-    private static int NthEmptyCell(ulong occupied, int ordinal) => NthClearBit(occupied, ordinal);
-
-    // The ordinal-th clear bit, counting from bit 0.
-    private static int NthClearBit(ulong mask, int ordinal)
-    {
-        var clear = ~mask;
-
-        for (var skipped = 0; skipped < ordinal; skipped++)
-        {
-            clear &= clear - 1;
-        }
-
-        return BitOperations.TrailingZeroCount(clear);
-    }
+    private static int NthEmptyCell(ulong occupied, int ordinal) => RankSelect.Select(~occupied, ordinal);
 }

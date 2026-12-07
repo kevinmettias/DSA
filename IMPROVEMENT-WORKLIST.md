@@ -14090,7 +14090,10 @@ investigations and eventual measurements.
     `HexGame.Next`, `PentagoGame.Next`, `QuartoGame.NthClearBit` (a select over the complement) and
     `ReversiGame.Next`. They are left to that session, which has been told `RankSelect` exists; two
     (Hex, Pentago) keep the selected bit as a mask, so their out-of-range move would need a guard
-    before the swap.
+    before the swap. Migrated by that session the same day: all four read `RankSelect.Select`, Quarto's
+    two clear-bit selects as `Select(~mask, ordinal)`, and Hex and Pentago guard the out-of-range move
+    so it still places nothing (`1UL << 64` would be `1UL`); the games' tests, the 3x3 Hex, 4x4 Reversi
+    and 2x2 Quarto solves among them, pass unchanged.
 - **The reusable workspace surface and its lifecycle rule - DONE (2026-12-07, round 8, H3), G5's
   recommended option (a), `ShortestPath` first.**
   - `ShortestPath.Dijkstra`'s workspace overload: every piece of the search's state is the caller's -

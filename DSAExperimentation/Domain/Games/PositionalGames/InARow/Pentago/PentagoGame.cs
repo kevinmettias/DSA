@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Domain.Computing.Binary;
 using DSAExperimentation.Domain.Mathematics.GameTheory;
 
 namespace DSAExperimentation.Domain.Games.PositionalGames.InARow.Pentago;
@@ -37,14 +38,9 @@ public readonly struct PentagoGame<TShape> : IAlternatingGame<BitboardPosition, 
     /// <returns>The position after the move, from the opponent's side.</returns>
     public BitboardPosition Next(BitboardPosition state, int move)
     {
-        var empty = ~state.Claimed & FullBoard;
-
-        for (var skipped = 0; skipped < move / MovesPerCell; skipped++)
-        {
-            empty &= empty - 1;
-        }
-
-        var mover = state.Mover | (empty & (ulong)-(long)empty);
+        // A move past the last empty cell selects no bit and places no marble.
+        var cell = RankSelect.Select(~state.Claimed & FullBoard, move / MovesPerCell);
+        var mover = state.Mover | (cell < MaskCells ? 1UL << cell : 0);
         var opponent = state.Opponent;
 
         if (!PentagoRules<TShape>.HasLine(mover))

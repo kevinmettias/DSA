@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Domain.Computing.Binary;
 using DSAExperimentation.Domain.Mathematics.GameTheory;
 
 namespace DSAExperimentation.Domain.Games.Hex;
@@ -36,12 +37,9 @@ public readonly struct HexGame(HexBoard board) : IAlternatingGame<HexPosition, i
     {
         var empty = ~state.Occupied & (board.CellCount == MaskCells ? ulong.MaxValue : (1UL << board.CellCount) - 1);
 
-        for (var skipped = 0; skipped < move; skipped++)
-        {
-            empty &= empty - 1;
-        }
-
-        var stone = empty & (ulong)-(long)empty;
+        // A move past the last empty cell selects no bit and places no stone.
+        var cell = RankSelect.Select(empty, move);
+        var stone = cell < MaskCells ? 1UL << cell : 0;
 
         return state.ToMove == HexPlayer.Vertical
             ? state with { Vertical = state.Vertical | stone }
