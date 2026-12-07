@@ -30,16 +30,20 @@ profile.
 
 ### What the separation buys
 
-- **Stronger promises let algorithms do less work.** Graph topologies form a refinement chain:
-  `IGraphTopology → IDagTopology → ITreeTopology`. Each tier adds no members, only a stronger
+- **Stronger promises let algorithms do less work.** Graph relations form a refinement chain:
+  `ISuccessors → IDagSuccessors → ITreeSuccessors`. Each tier adds no members, only a stronger
   guarantee. The same fold therefore comes in three tiers. `CheckedFold` accepts any graph and
   defends against cycles at run time, `DagFold` knows there are no cycles and skips that
   defence, and `TreeFold` also skips visited-tracking. Each pays only for the defence its tier
-  doesn't already rule out.
-- **Abstraction without runtime cost.** Topology choices are `struct` witnesses implementing
-  `static abstract` interfaces, for example `Heap<T, TOrder> where TOrder : struct,
-  IHeapOrder<T>`. The JIT specializes each instantiation into direct, non-virtual calls with no
-  boxing.
+  doesn't already rule out. A successor witness is a value carrying its own context, so a vertex
+  can be an integer, a grid cell or a game state rather than a node object. A parallel chain of
+  stateless `static abstract` witnesses (`IGraphTopology → IDagTopology → ITreeTopology`) stays as
+  a C# convenience and forwards into the same algorithms.
+- **Static dispatch, with the remaining cost measured.** Witnesses are `struct` type arguments,
+  for example `Heap<T, TOrder> where TOrder : struct, IHeapOrder<T>`. The JIT specializes each
+  instantiation into direct, non-virtual calls with no boxing. That removes dispatch and
+  allocation overhead, not every cost of generality: what a general form still pays against a
+  specialized one is a benchmark question, not an assumption.
 - **One algorithm, one injected axis.** Dijkstra is A* closed over a zero heuristic, not a
   second implementation.
 - **Complexity is a contract.** The type system can't state that `Heap` is O(log n) only
@@ -49,7 +53,9 @@ profile.
 
 ARCHITECTURE.md also gives a checklist for adding anything. Name the operations and the laws
 first, classify each law (topology witness, open runtime object, precondition, or complexity
-law), and add an interface only when a second implementation exists to justify it. Worked
+law), and add an interface only when it names something the design needs: a law of its own, a
+capability an algorithm requires, or the layer a strategy replaces. A second implementation is the
+usual evidence, and a refinement that adds no capability, guarantee or restriction is folded away. Worked
 examples cover heaps, binary search, union-find, merge sort, DFS, topological sort and
 all-pairs shortest paths.
 
