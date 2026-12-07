@@ -14292,6 +14292,31 @@ investigations and eventual measurements.
     the type they agree, a negative edge included. Load-bearing checks: dropping the detection round
     fails the Bellman-Ford test; letting any candidate replace a known value fails three. Both
     restored byte-identically.
+- **Round 9 close-out (2026-12-07): round 8's open gaps implemented where a recommendation, or a
+  contract-preserving option, existed.**
+  - I1 `FloatingMinPlus` and `ExtendedMinPlus`, G6's options (b) and (c), with round 7's survey
+    corrected: the closure never sees `MinPlus<double>`'s second infinity; `SemiringPathSearch` does.
+  - I2 the connectivity algorithms' workspace overloads: Tarjan, bridges, the topological sort and the
+    component count (G5 (a)).
+  - I3 the semiring search's workspace over a caller-sized indexed heap, `IndexedHeap.Clear`, and
+    bounded execution shown for both single-source searches (G5 (a) and (c)).
+  - I4 `SemiringRelaxation`, Bellman-Ford over a selective semiring. It answers G6's separate question:
+    the numeric forms keep their operators, and the realizations reach both problems through the
+    semiring forms.
+  - Left, each a wait or the owner's:
+    - G6's (d), naming `MinPlus`' non-negative saturating domain: the owner's choice; its comment
+      already states the domain.
+    - A bounded surface for the stacks inside other algorithms and for list results: it needs a
+      caller-supplied output sink, and nothing asks for one yet.
+    - RQ6, RQ4 and a path-compressed transition contract: waits for a consumer.
+    - Every speed question, under the measurement ruling: the trie's key walk through `LabeledWalk`,
+      `PDEP` in the tries and grids, `SemiringPathSearch`'s settled test reading its map, and
+      `ExtendedMinPlus`' wider element against `MinPlus`.
+    - The LeetCode tiers (`RaceCarCommands`' invented bound, publishing `BinaryChildSlot`, P2.8f) and
+      the evidence store, deferred by ruling.
+    - The L12 owner queue and the recorded objectives, each specified only with the owner's
+      go-ahead.
+  The loop stops here.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
