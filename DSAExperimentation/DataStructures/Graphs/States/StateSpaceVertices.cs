@@ -6,14 +6,15 @@ namespace DSAExperimentation.DataStructures.Graphs.States;
 // so a walk's visited set is a bool array keyed by a state's rank and no node stands for a state. The
 // space numbers its states (StateAt) without naming a state's index, so the rank table is built once
 // here and a state's rank is then one lookup. A state the filter leaves out is not a vertex, exactly
-// as StateGraph keeps no node for it, so IndexOf answers -1 for one.
+// as StateGraph keeps no node for it, so IndexOf answers -1 for one. It reads only the numbering, so it
+// takes any IStateUniverse.
 /// <summary>The states a filter keeps, numbered once as a dense vertex universe.</summary>
 /// <typeparam name="TState">One state of the space.</typeparam>
 /// <typeparam name="TSpace">The space, as a struct so its calls are direct.</typeparam>
 /// <typeparam name="TFilter">The filter, as a struct so its calls are direct.</typeparam>
 public readonly struct StateSpaceVertices<TState, TSpace, TFilter> : IDenseVertices<TState>
     where TState : notnull
-    where TSpace : struct, IStateSpace<TState>
+    where TSpace : struct, IStateUniverse<TState>
     where TFilter : struct, IStateFilter<TState>
 {
     private readonly TState[] _states;

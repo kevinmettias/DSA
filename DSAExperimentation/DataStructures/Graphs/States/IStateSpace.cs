@@ -5,27 +5,14 @@ namespace DSAExperimentation.DataStructures.Graphs.States;
 // accelerate-and-reverse. The space numbers its states so the graph can enumerate them, and writes
 // a state's successors into a buffer the builder owns, so no move allocates a list.
 //
-// This is the bounded, enumerable specialization of a state space: a numbered universe and a bound on
-// any state's successors. A search that needs only the states one move away needs neither, and runs
-// over a computed ISuccessors - StateSpaceSuccessors adapts this contract to one.
+// This is the bounded, enumerable specialization of a state space, and since round 7 (G4) it is the
+// two capabilities its readers need, named apart: IStateUniverse, the numbering, and
+// IStateTransitions, the moves with their bound. StateGraph, which builds every node and every edge,
+// needs both; StateSpaceSuccessors asks only for the moves and StateSpaceVertices only for the
+// numbering. A search that needs the states one move away with no bound runs over a computed
+// ISuccessors.
 /// <summary>A finite set of states, numbered, and the moves that lead from one state to others.</summary>
 /// <typeparam name="TState">One state of the space.</typeparam>
-public interface IStateSpace<TState>
+public interface IStateSpace<TState> : IStateUniverse<TState>, IStateTransitions<TState>
 {
-    /// <summary>How many states the space holds.</summary>
-    int StateCount { get; }
-
-    /// <summary>The most successors any one state has, which sizes the buffer moves are written into.</summary>
-    int MaxSuccessors { get; }
-
-    /// <summary>Names one state by its number.</summary>
-    /// <param name="index">The state's number, in [0, <see cref="StateCount"/>).</param>
-    /// <returns>The state numbered <paramref name="index"/>.</returns>
-    TState StateAt(int index);
-
-    /// <summary>Writes the states one move away from a state.</summary>
-    /// <param name="state">The state moved from.</param>
-    /// <param name="successors">Where to write them, at least <see cref="MaxSuccessors"/> long.</param>
-    /// <returns>How many successors were written, from the start of <paramref name="successors"/>.</returns>
-    int WriteSuccessors(TState state, Span<TState> successors);
 }

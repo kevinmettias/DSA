@@ -3067,16 +3067,18 @@ DSAExperimentation.DataStructures.Graphs.ShortestPaths.ByPriorityOrder`2	impleme
 DSAExperimentation.DataStructures.Graphs.ShortestPaths.PriorityBucketKey`1	implements	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IBucketKey`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.SparseArrayChildren`1	implements	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.States.EveryState`1	implements	DSAExperimentation.DataStructures.Graphs.States.IStateFilter`1	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.States.IStateSpace`1	implements	DSAExperimentation.DataStructures.Graphs.States.IStateTransitions`1	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.States.IStateSpace`1	implements	DSAExperimentation.DataStructures.Graphs.States.IStateUniverse`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.States.StateChildren`1	implements	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.States.StateGraph`1	requires	DSAExperimentation.DataStructures.Graphs.States.IStateFilter`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.States.StateGraph`1	requires	DSAExperimentation.DataStructures.Graphs.States.IStateSpace`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.States.StateSpaceSuccessors`3	implements	DSAExperimentation.DataStructures.Graphs.ISuccessors`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.States.StateSpaceSuccessors`3	requires	DSAExperimentation.DataStructures.Graphs.States.IStateFilter`1	Declared	declaration: generic constraint
-DSAExperimentation.DataStructures.Graphs.States.StateSpaceSuccessors`3	requires	DSAExperimentation.DataStructures.Graphs.States.IStateSpace`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.States.StateSpaceSuccessors`3	requires	DSAExperimentation.DataStructures.Graphs.States.IStateTransitions`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.States.StateSpaceVertices`3	implements	DSAExperimentation.DataStructures.Graphs.IDenseVertices`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.States.StateSpaceVertices`3	implements	DSAExperimentation.DataStructures.Graphs.IVertices`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.States.StateSpaceVertices`3	requires	DSAExperimentation.DataStructures.Graphs.States.IStateFilter`1	Declared	declaration: generic constraint
-DSAExperimentation.DataStructures.Graphs.States.StateSpaceVertices`3	requires	DSAExperimentation.DataStructures.Graphs.States.IStateSpace`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.States.StateSpaceVertices`3	requires	DSAExperimentation.DataStructures.Graphs.States.IStateUniverse`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.States.StateTopology`1	implements	DSAExperimentation.DataStructures.Graphs.IGraphTopology`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.StaticGraphSuccessors`3	implements	DSAExperimentation.DataStructures.Graphs.ISuccessors`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.StaticGraphSuccessors`3	requires	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: generic constraint
@@ -3148,6 +3150,8 @@ DSAExperimentation.Domain.Devices.Locks.CombinationLock`2	requires	DSAExperiment
 DSAExperimentation.Domain.Devices.Locks.FourDigitLock	implements	DSAExperimentation.Domain.Devices.Locks.ILockSpec`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Devices.Locks.ILockSpec`1	requires	DSAExperimentation.DataStructures.Associative.Alphabets.IAlphabet	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Devices.Locks.LockTurns`2	implements	DSAExperimentation.DataStructures.Graphs.States.IStateSpace`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Devices.Locks.LockTurns`2	implements	DSAExperimentation.DataStructures.Graphs.States.IStateTransitions`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Devices.Locks.LockTurns`2	implements	DSAExperimentation.DataStructures.Graphs.States.IStateUniverse`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Devices.Locks.LockTurns`2	requires	DSAExperimentation.DataStructures.Associative.Alphabets.IAlphabet	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Devices.Locks.LockTurns`2	requires	DSAExperimentation.Domain.Devices.Locks.ILockSpec`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Devices.Telephone.ClassicNorthAmericanKeypad	implements	DSAExperimentation.Domain.Devices.Telephone.IKeypadLayout	Declared	declaration: implemented interface
@@ -3212,6 +3216,8 @@ DSAExperimentation.Domain.Games.PositionalGames.PositionalGame`1	requires	DSAExp
 DSAExperimentation.Domain.Games.SlidingPuzzle.EightPuzzle	implements	DSAExperimentation.Domain.Games.SlidingPuzzle.IPuzzleBoard	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Games.SlidingPuzzle.FifteenPuzzle	implements	DSAExperimentation.Domain.Games.SlidingPuzzle.IPuzzleBoard	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Games.SlidingPuzzle.PuzzleSlides`1	implements	DSAExperimentation.DataStructures.Graphs.States.IStateSpace`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Games.SlidingPuzzle.PuzzleSlides`1	implements	DSAExperimentation.DataStructures.Graphs.States.IStateTransitions`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Games.SlidingPuzzle.PuzzleSlides`1	implements	DSAExperimentation.DataStructures.Graphs.States.IStateUniverse`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Games.SlidingPuzzle.PuzzleSlides`1	requires	DSAExperimentation.Domain.Games.SlidingPuzzle.IPuzzleBoard	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Games.SlidingPuzzle.SlidingPuzzle`1	requires	DSAExperimentation.Domain.Games.SlidingPuzzle.IPuzzleBoard	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Games.Sudoku.BoxPartition`1	requires	DSAExperimentation.Domain.Games.Sudoku.IBoxPartition`1	Declared	declaration: generic constraint
@@ -11797,7 +11803,8 @@ DSAExperimentation.LeetCode.Solutions.OpenTheLock.OpenTheLockSolution.MinTurnsBy
 DSAExperimentation.LeetCode.Solutions.OpenTheLock.OpenTheLockSolution.MinTurnsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.Properties.HashVertexSet`1	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.OpenTheLock.OpenTheLockSolution.MinTurnsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.Properties.IVertexSet`1	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.OpenTheLock.OpenTheLockSolution.MinTurnsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.IStateFilter`1	Derived	IL reach through the solution tier
-DSAExperimentation.LeetCode.Solutions.OpenTheLock.OpenTheLockSolution.MinTurnsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.IStateSpace`1	Derived	IL reach through the solution tier
+DSAExperimentation.LeetCode.Solutions.OpenTheLock.OpenTheLockSolution.MinTurnsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.IStateTransitions`1	Derived	IL reach through the solution tier
+DSAExperimentation.LeetCode.Solutions.OpenTheLock.OpenTheLockSolution.MinTurnsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.IStateUniverse`1	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.OpenTheLock.OpenTheLockSolution.MinTurnsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.StateGraph`1	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.OpenTheLock.OpenTheLockSolution.MinTurnsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.StateNode`1	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.OpenTheLock.OpenTheLockSolution.MinTurnsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.StateTopology`1	Derived	IL reach through the solution tier
@@ -12521,7 +12528,8 @@ DSAExperimentation.LeetCode.Solutions.RaceCar.RaceCarSolution.MinCommandsByReduc
 DSAExperimentation.LeetCode.Solutions.RaceCar.RaceCarSolution.MinCommandsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.Properties.IVertexSet`1	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.RaceCar.RaceCarSolution.MinCommandsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.EveryState`1	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.RaceCar.RaceCarSolution.MinCommandsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.IStateFilter`1	Derived	IL reach through the solution tier
-DSAExperimentation.LeetCode.Solutions.RaceCar.RaceCarSolution.MinCommandsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.IStateSpace`1	Derived	IL reach through the solution tier
+DSAExperimentation.LeetCode.Solutions.RaceCar.RaceCarSolution.MinCommandsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.IStateTransitions`1	Derived	IL reach through the solution tier
+DSAExperimentation.LeetCode.Solutions.RaceCar.RaceCarSolution.MinCommandsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.IStateUniverse`1	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.RaceCar.RaceCarSolution.MinCommandsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.StateGraph`1	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.RaceCar.RaceCarSolution.MinCommandsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.StateNode`1	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.RaceCar.RaceCarSolution.MinCommandsByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.StateTopology`1	Derived	IL reach through the solution tier
@@ -13550,7 +13558,8 @@ DSAExperimentation.LeetCode.Solutions.SlidingPuzzle.SlidingPuzzleSolution.MinMov
 DSAExperimentation.LeetCode.Solutions.SlidingPuzzle.SlidingPuzzleSolution.MinMovesByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.Properties.IVertexSet`1	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.SlidingPuzzle.SlidingPuzzleSolution.MinMovesByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.EveryState`1	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.SlidingPuzzle.SlidingPuzzleSolution.MinMovesByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.IStateFilter`1	Derived	IL reach through the solution tier
-DSAExperimentation.LeetCode.Solutions.SlidingPuzzle.SlidingPuzzleSolution.MinMovesByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.IStateSpace`1	Derived	IL reach through the solution tier
+DSAExperimentation.LeetCode.Solutions.SlidingPuzzle.SlidingPuzzleSolution.MinMovesByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.IStateTransitions`1	Derived	IL reach through the solution tier
+DSAExperimentation.LeetCode.Solutions.SlidingPuzzle.SlidingPuzzleSolution.MinMovesByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.IStateUniverse`1	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.SlidingPuzzle.SlidingPuzzleSolution.MinMovesByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.StateGraph`1	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.SlidingPuzzle.SlidingPuzzleSolution.MinMovesByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.StateNode`1	Derived	IL reach through the solution tier
 DSAExperimentation.LeetCode.Solutions.SlidingPuzzle.SlidingPuzzleSolution.MinMovesByReduceGraph	uses	DSAExperimentation.DataStructures.Graphs.States.StateTopology`1	Derived	IL reach through the solution tier

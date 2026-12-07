@@ -13888,6 +13888,28 @@ investigations and eventual measurements.
       copies, defers the speed question.
     - (c) Leave the copies: each is three lines and correct; the duplication stays visible in this
       record.
+- **A minimal state-transition contract - DONE (2026-12-07, round 7, G4), the review's "separate
+  local transition, universe enumeration and bounded successor materialization".**
+  - Survey: `IStateSpace` had four members, and its readers split cleanly. `StateSpaceSuccessors`
+    read only `MaxSuccessors` and `WriteSuccessors`; `StateSpaceVertices` only `StateCount` and
+    `StateAt`; `StateGraph` all four. The bound cannot come apart from the writing - it sizes the
+    caller's buffer - so the review's three pieces are two plus `ISuccessors`, the transition with no
+    bound, which already exists. Meanwhile the single contract made implementers state what no
+    search reads: `PuzzleSlides.StateCount` throws from 13 cells, and `RaceCarCommands` (LeetCode
+    tier) invents a position bound to have a count.
+  - Change: `IStateTransitions` (the moves and their bound) and `IStateUniverse` (the numbering);
+    `IStateSpace` now joins the two and declares nothing of its own. `StateSpaceSuccessors` asks for
+    `IStateTransitions` and `StateSpaceVertices` for `IStateUniverse`; `StateGraph` keeps
+    `IStateSpace`. No implementer changed - `LockTurns`, `PuzzleSlides` and `RaceCarCommands` still
+    implement `IStateSpace` - so nothing in the LeetCode tier moved. Behaviour is unchanged.
+  - Tests (`StateSpaceCapabilitiesTests`, 3): a space that states only its moves (double or add
+    seven, modulo 1009) is walked breadth-first through `StateSpaceSuccessors` with a hashed visited
+    set and reaches exactly what a hand-written breadth-first search reaches; its successors come in
+    its own order; a space that only numbers five states is ranked through `StateSpaceVertices`.
+  - Judgment call: implemented rather than only specified, because the split names exactly what the
+    two adapters already read, as the vertex sink did, and settles no question beyond it. Left for
+    the owner: whether `RaceCarCommands` should drop its invented bound and state only its moves (a
+    LeetCode-tier change, deferred).
 
 ### L12 continuous operation (owner, 2026-12-03)
 

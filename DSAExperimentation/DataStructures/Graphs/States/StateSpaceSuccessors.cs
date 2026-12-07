@@ -9,13 +9,15 @@ namespace DSAExperimentation.DataStructures.Graphs.States;
 // The view Successors returns reads the witness's one buffer, so it stays valid only until the next
 // Successors call on the same witness: the breadth-first engine asks for one state's children, reads
 // them, and only then asks the next state, which is the shape the buffer is for.
+//
+// It reads only the space's moves, so it takes any IStateTransitions, numbered or not.
 /// <summary>The kept states one move away, read from a state space into the one buffer it sizes.</summary>
 /// <typeparam name="TState">One state of the space.</typeparam>
 /// <typeparam name="TSpace">The space, as a struct so its calls are direct.</typeparam>
 /// <typeparam name="TFilter">The filter, as a struct so its calls are direct.</typeparam>
 public readonly struct StateSpaceSuccessors<TState, TSpace, TFilter> : ISuccessors<TState, StateChildren<TState>>
     where TState : notnull
-    where TSpace : struct, IStateSpace<TState>
+    where TSpace : struct, IStateTransitions<TState>
     where TFilter : struct, IStateFilter<TState>
 {
     private readonly TSpace _space;
