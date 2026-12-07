@@ -13241,7 +13241,13 @@ recorded, not authorized ("L12 recorded objectives").
     type's behaviour or public signature changes, only its namespace.
   - Must not: split `Reduce` or a traversal, move a type that requires no topology, or rewrite a
     history record's paths.
-- **O7 The constraint-placement test — SPECIFIED (2026-12-06).**
+- **O7 The constraint-placement test — DONE (2026-12-06).** Verified: `AlgorithmTierTests` in
+  `DSAExperimentation.Tests/Architecture/` judges the 48 types under `Algorithms/Graphs/` whose
+  constraints name a graph contract (floor 40), with no semantic precondition declared yet, and
+  passes after O6. Moving `LevelGroupedBreadthFirstTraversal.cs` back to `Graphs/Traversal/BreadthFirst/`
+  failed it with "sits at the graph tier but requires the tree tier", and moving `TopologicalSort.cs`
+  back under `Graphs/Dags/` failed it with "sits at the DAG tier but requires the graph tier"; both
+  files were restored byte-identically (same SHA-256). Every suite passes.
   - Why: the owner's placement answer authorizes it, apart from `DepthLayoutTests`.
   - Change: a test over every type under `Algorithms/Graphs/` that reads the topology tier each
     entry point's constraints require - type-level and method-level, a contract's tier being the

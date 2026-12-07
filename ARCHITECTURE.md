@@ -926,7 +926,11 @@ projects of their own (§17).
   its weakest; independent implementations that exploit different guarantees each live at their own
   tier; a convenience overload or forwarding adapter does not decide placement; and a coherent API
   is not split for the folders' sake, since the concept index states the specialization
-  relationships between its entry points. `Search/` holds the searches over a state space. It holds the Operations not hardwired to one of this repo's
+  relationships between its entry points. `AlgorithmTierTests` holds every type under
+  `Algorithms/Graphs/` to this, reading each entry point's tier off its constraints - a contract
+  counting at the depth of the folder that declares it - and taking a precondition no constraint
+  can state from a table that gives its reason; it judges placement, not correctness, and stays
+  apart from `DepthLayoutTests`. `Search/` holds the searches over a state space. It holds the Operations not hardwired to one of this repo's
   Representations (§13.5).
 - **`Mechanisms/` groups by family** (`Caches/`, `Allocation/`, `Timed/`), the families' own
   refinements beneath (`Allocation/Arenas/`).
