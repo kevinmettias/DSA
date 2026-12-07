@@ -16,9 +16,9 @@ public static partial class Reduce
     /// <returns>The state after every node has been visited.</returns>
     public static TState Binary<TSource, TVertex, TSlots, TOrderStrategy, TAlgebra, TState>(
         TSource source, TVertex root, TState seed)
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
         where TOrderStrategy : struct, IBinaryOrderStrategy<TVertex, TSlots>
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
         => TOrderStrategy.Evaluate<TSource, TAlgebra, TState>(root, seed, source);
@@ -29,9 +29,9 @@ public static partial class Reduce
     /// <returns>The state after every node has been visited.</returns>
     public static TState Binary<TSource, TVertex, TSlots, TOrderStrategy, TAlgebra, TState>(
         TSource source, TVertex root)
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
         where TOrderStrategy : struct, IBinaryOrderStrategy<TVertex, TSlots>
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
         => Binary<TSource, TVertex, TSlots, TOrderStrategy, TAlgebra, TState>(source, root, TAlgebra.Seed);
@@ -43,9 +43,9 @@ public static partial class Reduce
     /// <returns>The state after every node has been visited; <paramref name="seed"/> when there are no roots.</returns>
     public static TState BinaryFromAll<TSource, TVertex, TSlots, TOrderStrategy, TAlgebra, TState>(
         TSource source, IEnumerable<TVertex> roots, TState seed)
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
         where TOrderStrategy : struct, IBinaryOrderStrategy<TVertex, TSlots>
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
         => TOrderStrategy.EvaluateFrom<TSource, TAlgebra, TState>(roots, seed, source);
@@ -56,9 +56,9 @@ public static partial class Reduce
     /// <returns>The state after every node has been visited; the algebra's seed when there are no roots.</returns>
     public static TState BinaryFromAll<TSource, TVertex, TSlots, TOrderStrategy, TAlgebra, TState>(
         TSource source, IEnumerable<TVertex> roots)
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
         where TOrderStrategy : struct, IBinaryOrderStrategy<TVertex, TSlots>
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
         => BinaryFromAll<TSource, TVertex, TSlots, TOrderStrategy, TAlgebra, TState>(source, roots, TAlgebra.Seed);

@@ -33,22 +33,22 @@ internal static class BinaryOrderLaws
     internal static List<string> PreOrderViolations<TVertex, TSlots, TSource>(
         IReadOnlyList<TVertex> sequence, TSource source)
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots> =>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots> =>
         PlacementViolations<TVertex, TSlots, TSource>(sequence, source, NodePlacement.BeforeBoth);
 
     internal static List<string> InOrderViolations<TVertex, TSlots, TSource>(
         IReadOnlyList<TVertex> sequence, TSource source)
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots> =>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots> =>
         PlacementViolations<TVertex, TSlots, TSource>(sequence, source, NodePlacement.Between);
 
     internal static List<string> PostOrderViolations<TVertex, TSlots, TSource>(
         IReadOnlyList<TVertex> sequence, TSource source)
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots> =>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots> =>
         PlacementViolations<TVertex, TSlots, TSource>(sequence, source, NodePlacement.AfterBoth);
 
     internal static List<string> SearchOrderViolations(IReadOnlyList<int> values)
@@ -69,8 +69,8 @@ internal static class BinaryOrderLaws
     private static List<string> PlacementViolations<TVertex, TSlots, TSource>(
         IReadOnlyList<TVertex> sequence, TSource source, NodePlacement placement)
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
     {
         var positions = new Dictionary<TVertex, int>();
 
@@ -109,8 +109,8 @@ internal static class BinaryOrderLaws
     private static List<int> SubtreePositions<TVertex, TSlots, TSource>(
         TSource source, TSlots slots, int slot, Dictionary<TVertex, int> positions)
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
     {
         if (!slots.HasChildIn(slot))
         {
@@ -132,8 +132,8 @@ internal static class BinaryOrderLaws
     private static List<int> Positions<TVertex, TSlots, TSource>(
         TSource source, TVertex root, Dictionary<TVertex, int> positions)
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
     {
         var found = new List<int>();
         var pending = new Stack<TVertex>();

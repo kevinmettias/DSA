@@ -12,7 +12,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 // the same live array, so the sharing is the design, not a defensive copy of a value.
 /// <summary>A heap array slot's two children, by position, read live from the array.</summary>
 /// <typeparam name="Element">The heap array's element type.</typeparam>
-internal readonly struct HeapArraySlots<Element>(HeapArray<Element> storage, int index) : IChildSlots<int>
+internal readonly struct HeapArraySlots<Element>(HeapArray<Element> storage, int index) : IBinaryChildSlots<int>
 {
     private const string SlotsOfABinaryNode = "A binary node has two child slots, 0 and 1.";
 
@@ -22,8 +22,8 @@ internal readonly struct HeapArraySlots<Element>(HeapArray<Element> storage, int
     /// <inheritdoc/>
     public int ChildIn(int slot) => slot switch
     {
-        0 => HeapArrayIndex.LeftChild(index),
-        1 => HeapArrayIndex.LeftChild(index) + 1,
+        BinaryChildSlot.Left => HeapArrayIndex.LeftChild(index),
+        BinaryChildSlot.Right => HeapArrayIndex.LeftChild(index) + 1,
         _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, SlotsOfABinaryNode),
     };
 }

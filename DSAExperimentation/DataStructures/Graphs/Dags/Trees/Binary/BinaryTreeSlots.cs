@@ -7,7 +7,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 /// <summary>A <see cref="BinaryTreeNode{TValue}"/> seen by its two child slots.</summary>
 /// <param name="node">The node whose slots to read and write.</param>
 public readonly struct BinaryTreeSlots<TValue>(BinaryTreeNode<TValue> node)
-    : IMutableChildSlots<BinaryTreeNode<TValue>>
+    : IMutableBinaryChildSlots<BinaryTreeNode<TValue>>
 {
     private const string SlotsOfABinaryNode = "A binary node has two child slots, 0 and 1.";
 
@@ -17,8 +17,8 @@ public readonly struct BinaryTreeSlots<TValue>(BinaryTreeNode<TValue> node)
     /// <inheritdoc/>
     public BinaryTreeNode<TValue>? ChildIn(int slot) => slot switch
     {
-        0 => node.Left,
-        1 => node.Right,
+        BinaryChildSlot.Left => node.Left,
+        BinaryChildSlot.Right => node.Right,
         _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, SlotsOfABinaryNode),
     };
 
@@ -27,10 +27,10 @@ public readonly struct BinaryTreeSlots<TValue>(BinaryTreeNode<TValue> node)
     {
         switch (slot)
         {
-            case 0:
+            case BinaryChildSlot.Left:
                 node.Left = child;
                 break;
-            case 1:
+            case BinaryChildSlot.Right:
                 node.Right = child;
                 break;
             default:

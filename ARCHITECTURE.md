@@ -171,7 +171,7 @@ another, and each answers a question the chain's one question cannot, so none is
 ```text
 IPredecessors<TVertex,TParents>                    the reverse question; its tree form is IParentStep<TVertex>
 IWeightedSuccessors<TVertex,TEdges,TEdgeData>      the edge-aware question, no tier refinement yet
-IChildSlots<TVertex> -> IMutableChildSlots<...>    positional children; the writer adds the member
+IBinaryChildSlots<TVertex> -> IMutableBinaryChildSlots<...>    positional children; the writer adds the member
 IBinarySplit<TVertex>                              a full binary tree's two children or none
 ```
 
@@ -205,8 +205,8 @@ IBinarySplit<TVertex>                              a full binary tree's two chil
   projects it onto plain successors through `EdgeTargets`, and
   [`StaticWeightedSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/StaticWeightedSuccessors.cs)
   is the adapter every existing weighted witness reaches the instance shape by.
-- [`IChildSlots.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/IChildSlots.cs) and
-  [`IMutableChildSlots.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/IMutableChildSlots.cs) —
+- [`IBinaryChildSlots.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/IBinaryChildSlots.cs) and
+  [`IMutableBinaryChildSlots.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/IMutableBinaryChildSlots.cs) —
   children by slot 0 and slot 1 rather than by rank, presence stated by `HasChildIn` beside
   `ChildIn`'s value (a dense value vertex has no null to return), so a right-only node keeps its
   position where `BinaryTreeChildren`'s compaction loses it; the writer adds `SetChildIn`, so a
@@ -215,7 +215,7 @@ IBinarySplit<TVertex>                              a full binary tree's two chil
   is the compacting bridge to every n-ary engine, slot 0 before slot 1. `BinaryTreeSlots` and
   `BinaryTrieSlots` are its two views (§13.9).
   [`SlotTreeSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/SlotTreeSuccessors.cs) lifts a slots witness to the tree tier
-  through that view, and [`IChildSlotsSource.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/IChildSlotsSource.cs) makes each vertex's
+  through that view, and [`IBinaryChildSlotsSource.cs`](DSAExperimentation/DataStructures/Graphs/Dags/Trees/IBinaryChildSlotsSource.cs) makes each vertex's
   slot view, so the bridge stays a constrained direct call with no delegate. Over
   `BinaryTreeSlotsSource` it is the dedicated binary tree's successor value in phase 3's comparison
   (P3.1-W1).
@@ -1078,7 +1078,7 @@ co-locates with it:
 | `Graphs/Adjacency/` | `AdjacencyNode`, `AdjacencyTopology`, `WeightedAdjacencyNode`, `WeightedAdjacencyTopology` — the general-graph sibling of `RootedTreeNode`/`RootedTreeTopology`, graph tier only: an adjacency list promises no acyclicity, so a DAG or tree witness over it is written by the caller who can vouch for one. A LeetCode problem whose node is exactly this shape uses it through a per-file `using` alias that keeps the problem's own name (`using CourseNode = …AdjacencyNode;`), and the file that wires the edges says what an edge means there, since that is the caller's reading of the list, not a property of the node |
 | `Graphs/Automata/` | `SuffixAutomaton`, `SuffixAutomatonState`; each suffix structure implements the substring-index contracts it answers well (`Capabilities/SubstringIndexes/`), as does the suffix tree, the one trie with compressed edges (`Graphs/Dags/Trees/Tries/`); `AhoCorasick`, `AhoCorasickNode`, `AhoCorasickMatch` — witness-less, for §13.8's reasons; reviewed against the substring-index contracts and kept apart from them (§13.12); `ILabeledTransitionLookup` and `ILabeledTransitionStore` — the weakest capabilities a trie, an automaton and a DFA share: from a state, the state a label leads to, or none, and the store's construction half, the target created when the label leads nowhere; `TrieTransitionLookup` reads a trie node's store and the internal `AhoCorasickTransitionLookup` reads the automaton's map, so one walker steps both without naming either node layout (the architecture review of 2026-12-04, its automata discussion) |
 | `Graphs/Dags/` | `IDagTopology` (§3.2); `IDagSuccessors`, the successor contract's acyclic refinement, with its static adapter `StaticDagSuccessors` |
-| `Graphs/Dags/Trees/` | `ITreeTopology`; `ITreeSuccessors`, the DAG successor contract's unique-ancestry refinement, with `StaticTreeSuccessors`; the child slots `IChildSlots`/`IMutableChildSlots` with `ChildSlotsChildren`, and the slots-to-tree bridge `SlotTreeSuccessors` with `IChildSlotsSource` (§3.2); `IParentStep`, a vertex's one parent or none (§13.13); `OffsetChildren`, the slice-of-a-flat-table children view the array-and-index tree witnesses return (§13.7); the walk up a parent chain (`ParentChain`, `IChainAlgebra`) over any `IParentStep`, here rather than in `Algorithms/` because the Fenwick tree's operations are that walk and this tier may not read `Algorithms/`; the rooted tree (`RootedTreeNode`, `RootedTreeTopology`, `ParentArrayTree`, `EdgeListTree`, `PreOrderTour`, `PreOrderLowestCommonAncestor`) and a parent array's witnesses `ParentArraySuccessors` and `ParentArrayVertices`, validated at construction. `EdgeListTree` roots LeetCode's undirected edge list with a breadth-first walk, returning the parent array `ParentArrayTree` reads and, for each node, the index of the edge that joins it to its parent - the one thing a parent array cannot recover. `PreOrderTour` lays a `RootedTreeNode` tree out in pre-order, so every subtree is one contiguous range of positions; `PreOrderLowestCommonAncestor` reads ancestors off that layout with one range minimum, O(log n) per query after O(n) preparation. It is hardwired to the tour, so it lives here rather than beside `Algorithms/Graphs/Dags/Trees/Ancestry/LowestCommonAncestor`, which is generic over `ITreeTopology` (§13.5) |
+| `Graphs/Dags/Trees/` | `ITreeTopology`; `ITreeSuccessors`, the DAG successor contract's unique-ancestry refinement, with `StaticTreeSuccessors`; the child slots `IBinaryChildSlots`/`IMutableBinaryChildSlots` with `ChildSlotsChildren`, and the slots-to-tree bridge `SlotTreeSuccessors` with `IBinaryChildSlotsSource` (§3.2); `IParentStep`, a vertex's one parent or none (§13.13); `OffsetChildren`, the slice-of-a-flat-table children view the array-and-index tree witnesses return (§13.7); the walk up a parent chain (`ParentChain`, `IChainAlgebra`) over any `IParentStep`, here rather than in `Algorithms/` because the Fenwick tree's operations are that walk and this tier may not read `Algorithms/`; the rooted tree (`RootedTreeNode`, `RootedTreeTopology`, `ParentArrayTree`, `EdgeListTree`, `PreOrderTour`, `PreOrderLowestCommonAncestor`) and a parent array's witnesses `ParentArraySuccessors` and `ParentArrayVertices`, validated at construction. `EdgeListTree` roots LeetCode's undirected edge list with a breadth-first walk, returning the parent array `ParentArrayTree` reads and, for each node, the index of the edge that joins it to its parent - the one thing a parent array cannot recover. `PreOrderTour` lays a `RootedTreeNode` tree out in pre-order, so every subtree is one contiguous range of positions; `PreOrderLowestCommonAncestor` reads ancestors off that layout with one range minimum, O(log n) per query after O(n) preparation. It is hardwired to the tour, so it lives here rather than beside `Algorithms/Graphs/Dags/Trees/Ancestry/LowestCommonAncestor`, which is generic over `ITreeTopology` (§13.5) |
 | `Graphs/Dags/Trees/Binary/` | The binary tree: `BinaryTreeNode`, `BinaryTreeChildren`, `BinaryTreeSlots`, `BinaryTreeSlotsSource`, `BinaryTreeTopology`, `ChildSide`, `IBinaryChildLinks`, `InOrderTraversal`, `IInOrderHooks`; the neutral binary-tree form (`BinaryTreeForm`, validated once at construction, and its dense universe `BinaryTreeFormVertices`), from which phase 3's four derivations are built outside the timed code (§21.2, §21.9); and the cutting fold over a full binary tree (`BinaryCutFold`, `IBinaryCutAlgebra`), over any `IBinarySplit` (a full binary tree's two children or none, §13.10), which the segment tree's operations are |
 | `Graphs/Dags/Trees/Binary/Search/` | The binary search trees: `BinarySearchTree`, `Treap` (the plain search tree with a random priority per node and the heap order, rotating through the shared primitive), `OrderStatisticTreap` (the treap augmented with subtree sizes, answering selection and rank), `IntervalSearchTree` (closed intervals with a subtree maximum end, answering overlap queries), `LeftLeaningRedBlackTree` (red-black balance in its insert-only left-leaning form), `AvlTree` (the deterministic height-balanced configuration, rebalancing through the same rotations), `BinaryTreeRotations` (the left and right rotations every balancing configuration shares, generic over `IBinaryChildLinks` so a configuration's own node class rotates too), `FindClosest` |
 | `Graphs/Dags/Trees/Binary/Segment/` | `SegmentTree` and its array, build, index and range helpers; the one tree in two configurations (§13.10): `SegmentTree<Element, TUpdate, TOperation, TAction>`, abstract, and the two that derive from it, `SegmentTree<Element, TOperation>` with the trivial action (`NoAction`, whose update type `NoUpdate` has one value) and `SegmentTree<Element, TUpdate, TOperation>` with `TOperation`'s own; the action contract `IRangeAction`, and `IRangeUpdateOperation`, a monoid and its action in one witness, with `RangeAddSumOperation` and `RangeAssignMaxOperation` (§11.4); its build, point update, query and range update are `BinaryCutFold` algebras over its arena's split, `SegmentRangeSplit` (internal, as `SegmentRange` is), and the indexed view `SegmentTreeSuccessors` with `SegmentTreeVertices` is laid out by the same split |
@@ -1709,15 +1709,15 @@ LC 421's solution at 5,000 values 3,168,768 bytes on both sides.
 
 The slots are also the family's positional surface. `BinarySlots` reads a child by its digit, and
 `BinaryTreeSlots` reads and writes `BinaryTreeNode`'s `Left`/`Right` by slot, so both give
-`IChildSlots` the same two positions a binary node actually has — a right-only node's child is slot
+`IBinaryChildSlots` the same two positions a binary node actually has — a right-only node's child is slot
 1, where `BinaryTreeChildren`'s compaction puts it at position 0. Presence is `HasChildIn` beside
 the value, which is why a dense value vertex's slots (a heap array's indices) can state a leaf: an
 `int` slot has no null, so the old null-only shape reported two phantom children for every leaf.
 The split is the point: a
 `BinaryTrieSlots` view implements only the read contract, because a trie child is made through the
 store's `GetOrAddChildFor`, never assigned into a slot, while `BinaryTreeSlots` implements the
-mutable one because in-place rewriters set a node's children. A walker constrained on `IChildSlots`
-takes either view and cannot write; `IMutableChildSlots` is the builder's capability, and
+mutable one because in-place rewriters set a node's children. A walker constrained on `IBinaryChildSlots`
+takes either view and cannot write; `IMutableBinaryChildSlots` is the builder's capability, and
 `ChildSlotsChildren` compacts a slots view back to `IChildren` for every n-ary engine, slot 0 before
 slot 1. `SlotTreeSuccessors` carries that compaction to the tree tier and adds no check: the tree
 promise it presents is the nodes', kept by construction for a tree `BinaryTreeForm.ToBinaryTreeNode`
@@ -1733,7 +1733,7 @@ the dedicated tree's `SlotTreeSuccessors` is the fourth (§21.6, P3.1-W2).
 The binary tier is the one order the tree tier cannot state: in-order needs a child's slot, which
 the compacted children drop. `IBinaryOrderStrategy` is that tier's order axis and
 `InOrderSlotReduceOrder` its in-order, both reading each node's slots from the same
-`IChildSlotsSource` that `SlotTreeSuccessors` holds, and `Reduce.Binary`/`Reduce.BinaryFromAll` are
+`IBinaryChildSlotsSource` that `SlotTreeSuccessors` holds, and `Reduce.Binary`/`Reduce.BinaryFromAll` are
 its entry points. It adds no visit guard: the source must present a tree. Pre-order and post-order
 stay the tree tier's depth-first `Enter` and `Exit` over `SlotTreeSuccessors`. Each phase-3
 derivation reaches the algorithm tiers its witness declares, and the compiler refuses the rest

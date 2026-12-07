@@ -9,7 +9,7 @@ namespace DSAExperimentation.Tests.Algorithms.Graphs.Reducing.Fixtures;
 // configuration names it as a type argument.
 /// <summary>Makes the <see cref="BinaryTreeFormSlots{TValue}"/> view of a form node.</summary>
 /// <param name="form">The form whose nodes' slots to view.</param>
-public readonly struct FormSlotsSource(BinaryTreeForm<int> form) : IChildSlotsSource<int, BinaryTreeFormSlots<int>>
+public readonly struct FormSlotsSource(BinaryTreeForm<int> form) : IBinaryChildSlotsSource<int, BinaryTreeFormSlots<int>>
 {
     /// <inheritdoc/>
     public BinaryTreeFormSlots<int> SlotsOf(int vertex) => new(form, vertex);

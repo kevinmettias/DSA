@@ -4,9 +4,9 @@ namespace DSAExperimentation.Tests.Algorithms.Graphs.Reducing.Fixtures;
 
 // A defective slot view that reports every right slot empty, dropping each right subtree: the
 // negative fixture the permutation law exists to catch.
-internal readonly struct RightDroppedSlots<TVertex, TSlots>(TSlots inner) : IChildSlots<TVertex>
+internal readonly struct RightDroppedSlots<TVertex, TSlots>(TSlots inner) : IBinaryChildSlots<TVertex>
     where TVertex : notnull
-    where TSlots : struct, IChildSlots<TVertex>
+    where TSlots : struct, IBinaryChildSlots<TVertex>
 {
     public bool HasChildIn(int slot) => slot == 0 && inner.HasChildIn(0);
 

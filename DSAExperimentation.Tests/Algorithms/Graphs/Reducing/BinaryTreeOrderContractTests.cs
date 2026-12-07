@@ -11,8 +11,8 @@ namespace DSAExperimentation.Tests.Algorithms.Graphs.Reducing;
 // matrix's separate check.
 public abstract class BinaryTreeOrderContractTests<TVertex, TSlots, TSource>
     where TVertex : notnull
-    where TSlots : struct, IChildSlots<TVertex>
-    where TSource : struct, IChildSlotsSource<TVertex, TSlots>
+    where TSlots : struct, IBinaryChildSlots<TVertex>
+    where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
 {
     protected abstract TSource Source { get; }
 

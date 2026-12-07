@@ -7,9 +7,9 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 /// <summary>Makes the slot view of a vertex.</summary>
 /// <typeparam name="TVertex">The node type whose slots these are.</typeparam>
 /// <typeparam name="TSlots">The slot witness made for one vertex.</typeparam>
-public interface IChildSlotsSource<TVertex, TSlots>
+public interface IBinaryChildSlotsSource<TVertex, TSlots>
     where TVertex : notnull
-    where TSlots : struct, IChildSlots<TVertex>
+    where TSlots : struct, IBinaryChildSlots<TVertex>
 {
     /// <summary>Returns the slot view of one vertex.</summary>
     /// <param name="vertex">The vertex whose slots to view.</param>

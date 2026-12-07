@@ -67,10 +67,10 @@ public sealed partial class BinaryTreeSlotsTests
     // A writer constrained on the mutable contract compiles: the compile-time gate that keeps a
     // reader from depending on the structure being writable.
     private static void WriteLeft<TValue, TSlots>(TSlots slots, BinaryTreeNode<TValue> child)
-        where TSlots : struct, IMutableChildSlots<BinaryTreeNode<TValue>>
+        where TSlots : struct, IMutableBinaryChildSlots<BinaryTreeNode<TValue>>
         => slots.SetChildIn(0, child);
 
     private static BinaryTreeNode<TValue>? ReadLeft<TValue, TSlots>(TSlots slots)
-        where TSlots : struct, IChildSlots<BinaryTreeNode<TValue>>
+        where TSlots : struct, IBinaryChildSlots<BinaryTreeNode<TValue>>
         => slots.ChildIn(0);
 }

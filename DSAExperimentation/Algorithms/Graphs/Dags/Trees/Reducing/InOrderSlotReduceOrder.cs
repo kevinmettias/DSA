@@ -18,11 +18,11 @@ namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Reducing;
 /// <typeparam name="TSlots">One node's slot view.</typeparam>
 public readonly struct InOrderSlotReduceOrder<TVertex, TSlots> : IBinaryOrderStrategy<TVertex, TSlots>
     where TVertex : notnull
-    where TSlots : struct, IChildSlots<TVertex>
+    where TSlots : struct, IBinaryChildSlots<TVertex>
 {
-    private const int LeftSlot = 0;
+    private const int LeftSlot = BinaryChildSlot.Left;
 
-    private const int RightSlot = 1;
+    private const int RightSlot = BinaryChildSlot.Right;
 
     private const string PresenceLawMessage = "An in-order walk read a slot whose HasChildIn answered true and whose ChildIn answered null.";
 
@@ -51,7 +51,7 @@ public readonly struct InOrderSlotReduceOrder<TVertex, TSlots> : IBinaryOrderStr
     // Each root's tree in turn, over the one state.
     private static TState VisitEach<TSource, TAlgebra, TState, TStopCheck>(
         IEnumerable<TVertex> roots, TState state, TSource source)
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
         where TStopCheck : struct, IStopCheck
     {
@@ -73,7 +73,7 @@ public readonly struct InOrderSlotReduceOrder<TVertex, TSlots> : IBinaryOrderStr
     // as InOrderReduceOrder's Visit is: a helper per section would be one more frame per level.
     private static TState Visit<TSource, TAlgebra, TState, TStopCheck>(
         TVertex node, int depth, TState state, TSource source)
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
         where TStopCheck : struct, IStopCheck
     {
@@ -104,7 +104,7 @@ public readonly struct InOrderSlotReduceOrder<TVertex, TSlots> : IBinaryOrderStr
         return state;
     }
 
-    // HasChildIn has just answered true, so the read is the child: IChildSlots' law. A witness that
+    // HasChildIn has just answered true, so the read is the child: IBinaryChildSlots' law. A witness that
     // answers null here breaks it, and the walk says so rather than skip a subtree, as
     // ChildSlotsChildren does on the same read.
     private static TVertex Present(TSlots slots, int slot) =>

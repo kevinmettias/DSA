@@ -2,7 +2,7 @@ using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.Reducing.Fixtures;
 
-// Reads the child in a slot whose HasChildIn has answered true - IChildSlots' law - and fails loudly
+// Reads the child in a slot whose HasChildIn has answered true - IBinaryChildSlots' law - and fails loudly
 // if the witness breaks it, rather than let a test helper skip a subtree in silence.
 internal static class SlotReads
 {
@@ -10,7 +10,7 @@ internal static class SlotReads
 
     internal static TVertex ChildIn<TVertex, TSlots>(TSlots slots, int slot)
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex> =>
+        where TSlots : struct, IBinaryChildSlots<TVertex> =>
         slots.ChildIn(slot) is { } child ? child : MissingChild<TVertex>();
 
     private static TVertex MissingChild<TVertex>() => throw new InvalidOperationException(PresenceLawMessage);

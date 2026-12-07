@@ -8,7 +8,7 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // view, BinaryTreeFormSlots, and this only constructs it per vertex, as BinaryTreeSlotsSource does
 // for the dedicated node.
 internal readonly struct BinaryTreeFormSlotsSource(BinaryTreeForm<int> form)
-    : IChildSlotsSource<int, BinaryTreeFormSlots<int>>
+    : IBinaryChildSlotsSource<int, BinaryTreeFormSlots<int>>
 {
     public BinaryTreeFormSlots<int> SlotsOf(int vertex) => new(form, vertex);
 }

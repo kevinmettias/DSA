@@ -41,6 +41,6 @@ public sealed partial class BinaryTrieSlotsTests
         Assert.Throws<ArgumentOutOfRangeException>(() => new BinaryTrieSlots<BitTrieNode>(new BitTrieNode()).ChildIn(2));
 
     private static BitTrieNode? ReadSlot<TSlots>(TSlots slots, int slot)
-        where TSlots : struct, IChildSlots<BitTrieNode>
+        where TSlots : struct, IBinaryChildSlots<BitTrieNode>
         => slots.ChildIn(slot);
 }

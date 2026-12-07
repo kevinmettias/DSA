@@ -13670,6 +13670,29 @@ investigations and eventual measurements.
     every suite passes.
   - Must not: change a slot implementation's behaviour, generalize to k slots, or touch the LeetCode
     tiers.
+  - **DONE (2026-12-07), option (a), on the owner's "address all that you can and implement".**
+    `IChildSlots`, `IMutableChildSlots` and `IChildSlotsSource` are now `IBinaryChildSlots`,
+    `IMutableBinaryChildSlots` and `IBinaryChildSlotsSource` (files moved, every library, test and
+    benchmark reference renamed; history keeps the old names). The two positions and their count are
+    `BinaryChildSlot.Left`, `.Right` and `.Count`, used by the four implementers' switches,
+    `ChildSlotsChildren` and `InOrderSlotReduceOrder` in place of 0 and 1.
+    `BinaryChildSlotsContractTests` holds `BinaryTreeSlots`, `BinaryTreeFormSlots`, `HeapArraySlots`
+    and `BinaryTrieSlots` to accepting exactly the two slots and refusing -1, 2, `int.MaxValue` and
+    `int.MinValue` with `ArgumentOutOfRangeException` (reading, presence, and `SetChildIn` for the
+    writable view). No slot implementation's behaviour changed. Two deviations from the
+    specification's letter, both forced:
+    - The constants sit on a class of their own, not on the read contract: a generic interface's
+      constants can be named only with its type arguments (`IBinaryChildSlots<int>.LeftSlot`), which
+      every consumer would have to spell.
+    - `BinaryChildSlot` is internal. As public constants of 0, 1 and 2 whose names share Left, Right,
+      Slot or Child, §17.5's one-source rule (`SharedValueCopyTests`) made them the source of eighteen
+      LeetCode-tier and benchmark constants. A few really are the same fact (heap-index arithmetic's
+      two children: `FindElementsInAContaminatedBinaryTree`'s `ChildIndexMultiplier` and
+      `RightChildOffset`, `CountGoodNodesInBinaryTreeBenchmarks.RightChildIndexOffset`, and the
+      allowed `NumberOfWaysToReorderArrayToGetSameBST.BinaryChildCount`), most a different fact
+      sharing a word (a game's left move, an interval's left end). Publishing them needs those
+      constants read from the library or allowed, a LeetCode-tier change the owner has deferred.
+      Every implementer and consumer today is in the library or its tests.
 - **AR2.4 The quad tree's topology witness — SPECIFIED (2026-12-06) for the owner's review.**
   - Why: the owner authorized specifying it. The quad tree is the one structure in §3.4 that no
     general engine reaches.

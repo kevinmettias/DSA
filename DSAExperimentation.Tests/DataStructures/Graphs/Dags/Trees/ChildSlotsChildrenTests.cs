@@ -38,14 +38,14 @@ public sealed partial class ChildSlotsChildrenTests
         public int Id { get; } = id;
     }
 
-    private readonly struct RightOnly : IChildSlots<TestVertex>
+    private readonly struct RightOnly : IBinaryChildSlots<TestVertex>
     {
         public bool HasChildIn(int slot) => slot == 1;
 
         public TestVertex? ChildIn(int slot) => slot == 1 ? new TestVertex(2) : null;
     }
 
-    private readonly struct BothSlots : IChildSlots<TestVertex>
+    private readonly struct BothSlots : IBinaryChildSlots<TestVertex>
     {
         public bool HasChildIn(int slot) => true;
 
@@ -53,7 +53,7 @@ public sealed partial class ChildSlotsChildrenTests
     }
 
     // A dense value vertex: absence is -1, stated by HasChildIn, because an int slot has no null.
-    private readonly struct DenseSlots(int left, int right) : IChildSlots<int>
+    private readonly struct DenseSlots(int left, int right) : IBinaryChildSlots<int>
     {
         public bool HasChildIn(int slot) => slot switch
         {

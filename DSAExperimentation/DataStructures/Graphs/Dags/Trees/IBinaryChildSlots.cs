@@ -10,18 +10,23 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 // exactly when the slot holds a child, and ChildIn's value is meaningful only when it is true. A
 // reference vertex still answers null for an absent slot; a value vertex answers a placeholder the
 // caller must not read.
+//
+// Binary by contract, not by documentation alone (AR2.3, owner 2026-12-06): the name says so, the two
+// positions are BinaryChildSlot.Left and BinaryChildSlot.Right, and every implementer refuses any other
+// slot with ArgumentOutOfRangeException, which BinaryChildSlotsContractTests holds each of them to. It
+// is not a general positional contract: none exists until a consumer needs one (the owner's AR2.2).
 /// <summary>One binary node's children by their two positions, with presence stated beside the value.</summary>
 /// <typeparam name="TVertex">The node type whose slots these are.</typeparam>
-public interface IChildSlots<TVertex>
+public interface IBinaryChildSlots<TVertex>
     where TVertex : notnull
 {
     /// <summary>Reports whether a slot holds a child.</summary>
-    /// <param name="slot">The slot, 0 or 1.</param>
+    /// <param name="slot">The slot, <see cref="BinaryChildSlot.Left"/> or <see cref="BinaryChildSlot.Right"/>.</param>
     /// <returns>True when the slot holds a child; false when it is empty.</returns>
     bool HasChildIn(int slot);
 
     /// <summary>Returns the child in a slot, meaningful only when <see cref="HasChildIn"/> answers true.</summary>
-    /// <param name="slot">The slot, 0 or 1.</param>
+    /// <param name="slot">The slot, <see cref="BinaryChildSlot.Left"/> or <see cref="BinaryChildSlot.Right"/>.</param>
     /// <returns>The child in that slot; null for an empty slot of a reference vertex.</returns>
     TVertex? ChildIn(int slot);
 }

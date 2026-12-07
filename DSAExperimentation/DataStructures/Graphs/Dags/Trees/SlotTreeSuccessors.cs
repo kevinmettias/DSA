@@ -16,8 +16,8 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 public readonly struct SlotTreeSuccessors<TVertex, TSlots, TSource>(TSource source)
     : ITreeSuccessors<TVertex, ChildSlotsChildren<TVertex, TSlots>>
     where TVertex : notnull
-    where TSlots : struct, IChildSlots<TVertex>
-    where TSource : struct, IChildSlotsSource<TVertex, TSlots>
+    where TSlots : struct, IBinaryChildSlots<TVertex>
+    where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
 {
     /// <inheritdoc/>
     public ChildSlotsChildren<TVertex, TSlots> Successors(TVertex vertex) => new(source.SlotsOf(vertex));

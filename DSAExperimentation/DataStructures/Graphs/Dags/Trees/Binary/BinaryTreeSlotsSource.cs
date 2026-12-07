@@ -5,7 +5,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 /// <summary>Makes the <see cref="BinaryTreeSlots{TValue}"/> view of a node.</summary>
 /// <typeparam name="TValue">The value each node holds.</typeparam>
 public readonly struct BinaryTreeSlotsSource<TValue>
-    : IChildSlotsSource<BinaryTreeNode<TValue>, BinaryTreeSlots<TValue>>
+    : IBinaryChildSlotsSource<BinaryTreeNode<TValue>, BinaryTreeSlots<TValue>>
 {
     /// <inheritdoc/>
     public BinaryTreeSlots<TValue> SlotsOf(BinaryTreeNode<TValue> vertex) => new(vertex);

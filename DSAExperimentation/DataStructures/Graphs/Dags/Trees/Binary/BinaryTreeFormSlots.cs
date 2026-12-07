@@ -11,7 +11,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 /// <typeparam name="TValue">The value each node holds.</typeparam>
 /// <param name="form">The form the node belongs to.</param>
 /// <param name="node">The node's index within the form.</param>
-public readonly struct BinaryTreeFormSlots<TValue>(BinaryTreeForm<TValue> form, int node) : IChildSlots<int>
+public readonly struct BinaryTreeFormSlots<TValue>(BinaryTreeForm<TValue> form, int node) : IBinaryChildSlots<int>
 {
     private const string SlotsOfAFormNode = "A form node has two child slots: 0 for its left child, 1 for its right.";
 
@@ -21,8 +21,8 @@ public readonly struct BinaryTreeFormSlots<TValue>(BinaryTreeForm<TValue> form, 
     /// <inheritdoc/>
     public int ChildIn(int slot) => slot switch
     {
-        0 => form.LeftSlotOf(node),
-        1 => form.RightSlotOf(node),
+        BinaryChildSlot.Left => form.LeftSlotOf(node),
+        BinaryChildSlot.Right => form.RightSlotOf(node),
         _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, SlotsOfAFormNode),
     };
 }

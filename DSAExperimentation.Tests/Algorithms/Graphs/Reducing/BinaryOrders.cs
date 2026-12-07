@@ -12,32 +12,32 @@ internal static class BinaryOrders
 {
     internal static List<TVertex> PreOrder<TVertex, TSlots, TSource>(TSource source, TVertex root)
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots> =>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots> =>
         Reduce.Tree<
             SlotTreeSuccessors<TVertex, TSlots, TSource>, TVertex, ChildSlotsChildren<TVertex, TSlots>,
             DepthFirstReduceOrder<TVertex>, EnteredListReduceAlgebra<TVertex>, List<TVertex>>(new(source), root, []);
 
     internal static List<TVertex> PostOrder<TVertex, TSlots, TSource>(TSource source, TVertex root)
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots> =>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots> =>
         Reduce.Tree<
             SlotTreeSuccessors<TVertex, TSlots, TSource>, TVertex, ChildSlotsChildren<TVertex, TSlots>,
             DepthFirstReduceOrder<TVertex>, ExitedListReduceAlgebra<TVertex>, List<TVertex>>(new(source), root, []);
 
     internal static List<TVertex> InOrder<TVertex, TSlots, TSource>(TSource source, TVertex root)
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots> =>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots> =>
         Reduce.Binary<
             TSource, TVertex, TSlots, InOrderSlotReduceOrder<TVertex, TSlots>,
             EnteredListReduceAlgebra<TVertex>, List<TVertex>>(source, root, []);
 
     internal static int Height<TVertex, TSlots, TSource>(TSource source, TVertex root)
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots> =>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots> =>
         Reduce.Binary<
             TSource, TVertex, TSlots, InOrderSlotReduceOrder<TVertex, TSlots>,
             MaxDepthReduceAlgebra<TVertex>, int>(source, root);
@@ -46,8 +46,8 @@ internal static class BinaryOrders
     // down to them. A test-side reference, not an order under test.
     internal static int Diameter<TVertex, TSlots, TSource>(TSource source, TVertex root)
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
     {
         var best = 0;
         HeightThroughSlots<TVertex, TSlots, TSource>(source, root, ref best);
@@ -57,8 +57,8 @@ internal static class BinaryOrders
 
     private static int HeightThroughSlots<TVertex, TSlots, TSource>(TSource source, TVertex node, ref int best)
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
     {
         var slots = source.SlotsOf(node);
         var left = EdgesBelow<TVertex, TSlots, TSource>(source, slots, 0, ref best);
@@ -71,8 +71,8 @@ internal static class BinaryOrders
     // The edges from a node down through one slot to the deepest node beneath it; none for an empty slot.
     private static int EdgesBelow<TVertex, TSlots, TSource>(TSource source, TSlots slots, int slot, ref int best)
         where TVertex : notnull
-        where TSlots : struct, IChildSlots<TVertex>
-        where TSource : struct, IChildSlotsSource<TVertex, TSlots>
+        where TSlots : struct, IBinaryChildSlots<TVertex>
+        where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
     {
         if (!slots.HasChildIn(slot))
         {
