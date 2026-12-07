@@ -305,6 +305,10 @@ public static class MinesweeperInference
 
     // One part's complete placements, counted by how many mines each holds: in all, and with each of
     // the part's cells mined.
+    //
+    // The counts are longs, widened to BigInteger only when combined, and stay exact in any run that
+    // finishes: each count rises by one per placement the search visits, so passing long.MaxValue would
+    // take some 9.2e18 visits of one part (the review of cc92615f asked that the bound be stated).
     private sealed class PartCounts(int[] part)
     {
         // _holding[k]: placements of k mines; _holdingAndMining[j][k]: those of them mining the part's j-th cell.

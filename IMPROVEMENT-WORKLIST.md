@@ -14318,6 +14318,121 @@ investigations and eventual measurements.
       go-ahead.
   The loop stops here.
 
+- **The review of cc92615f (2026-12-07), verified against the code.** An external review of the
+  branch at `cc92615f`, 65 commits after `6e42a528`. Its progress table matches the ledger (rounds 6
+  to 9). Its ten findings, each checked:
+  1. *Quad-tree identity* - confirmed and pinned. `QuadTreeNode` is a record, so equal subtrees are
+     equal values. The tree tier keeps no visited set and enters every occurrence
+     (`EqualQuadrants_AreEachEntered`), but the same tree walked by `Reduce.Graph` with a default
+     `HashVertexSet` enters two nodes for a root over four equal leaves, and five with a set built on
+     `ReferenceEqualityComparer` (`EqualQuadrants_AtTheGraphTier_AreOneVertexUnderRecordEquality`, new).
+     The tree tier and the graph tier disagree on what a vertex is unless the caller picks the
+     identity, which today can be done only through the comparer of the `HashSet` or `Dictionary`
+     behind a hashed property map. AR2.4 recorded the effect; the review rightly makes it program
+     B's first case. `QuadTreeNode`'s equality is unchanged, as the review asks.
+  2. *`FloatingMinPlus` closure* - confirmed and pinned. Its domain is finite values and +∞, but
+     `Multiply(-1e308, -1e308)` is -∞, and -∞ extended by its zero is NaN. Its comment had said a
+     finite overflow reads as unreachable, true only upward; it now states the downward case, and
+     `FloatingMinPlus_DownwardOverflow_LeavesTheDomain` pins it as the stated limit. The fix is item
+     6 below.
+  3. *Indexed adjacency is quadratic for some stores* - confirmed; recorded at G7. `HashedChildren`
+     and `HashedNodeChildren` fetch a child by rank in O(k), so a sweep of k children costs O(k^2)
+     entries examined (136 for k = 16, against 16 for one enumeration). Item 2 below.
+  4. *Property storage is graph-specific* - confirmed: `IVertexSet`, `IVertexMap` and `IVertexSink`
+     sit in `Graphs/Properties/`, keyed by vertex, dense through `IDenseVertices`. Item 3.
+  5. *Workspace guarantees differ* - confirmed. The workspace overloads make state reusable and the
+     caller's, but not bounded: Tarjan's still recurses and builds its component lists, a growable
+     heap can grow, and an element like `BigInteger` allocates in arithmetic. Item 5.
+  6. *`SemiringRelaxation` owns its result* - confirmed: `TryFromSource` allocates the
+     `DenseVertexMap` it returns. Item 5.
+  7. *Numeric shortest paths keep overflow limits* - as recorded at G6: `ShortestPath` and
+     `BellmanFord` add unchecked, stated and pinned; the realizations reach both problems through
+     `SemiringPathSearch` and `SemiringRelaxation` (round 9). Item 6 compares them.
+  8. *Minesweeper's counts are bounded longs* - confirmed, and not a limitation in any run that
+     finishes: each part count rises by one per placement visited, so passing `long.MaxValue` takes
+     some 9.2e18 visits. `PartCounts`' comment now states the bound.
+  9. *Placement follows the dependency rule* - agreed; `RankSelect` is the audit's second case
+     (round 8, H2). The review adds separating the bit operation from its hardware realization for
+     XVPE; recorded for program H. No new tier.
+  10. *Domain grows faster than the core* - the counts are the review's (Domain 295 to 382 files,
+     Data Structures 321 to 334, Algorithms 165 to 187). Its recommendation, to slow new Domain models
+     and mine the recent ones for shared abstractions (Lights Out's modular solver is its example of
+     the right direction; Minesweeper's constrained model counting the next), is the owner's call.
+  - **The six research items the review asks to have authorized, specified in its order.** Each
+    for the owner's review; none is implemented.
+    1. *Identity and equality (program B).*
+       - Cases: the quad tree (record equality against occurrence); the generational arenas
+         (`ArenaHandle`: index and generation, a stale handle a distinct identity); `IndexedHeap`
+         (items named by an int index the caller assigns); the vertex property maps (hashed ones by
+         `EqualityComparer<TVertex>.Default` unless the backing collection was built with another
+         comparer; dense ones by `IDenseVertices.IndexOf`).
+       - Question: should identity be a witness chosen where a structure is read - as order is a
+         witness - rather than whatever the vertex type's `Equals` says?
+       - Options: (a) an identity witness type argument on hashed property storage (structural,
+         reference, or an occurrence path), so a graph-tier walk states which identity it walks
+         under, the quad tree first; (b) keep comparers inside the backing collections and state
+         each structure's identity in its comment and in §3.4's table; (c) an occurrence-based
+         representation for the quad tree (a vertex is a path from the root). Recommended: (a),
+         with (c) as the witness the quad tree needs. Its first test is the pinned case.
+       - Must not: change `QuadTreeNode`'s equality or make it a class.
+    2. *Access and enumeration (program B).*
+       - Facts: `IChildren` is `Count` and `Get(index)` with no cost promise. The engines read
+         children by index - the explicit-stack walks keep a resume index per frame, the folds copy
+         into a span. Two stores pay O(k) per index; select-backed views (grids, alphabet slots) pay
+         O(1). A cursor already exists ad hoc: `AlphabetSlotsEnumerator`, and `HashMapLiveEntries`
+         underneath the hashed stores.
+       - Options: (a) a cursor capability - start, advance, current - offered beside `IChildren`,
+         read by the engines that sweep children in order, with indexed access kept for consumers
+         that need a position (in-order slots, resumable frames); (b) the hashed stores cache an
+         array of children per node (memory against time); (c) leave it, the cost stated.
+         Recommended: (a) as an experiment on one engine (the breadth-first reduce) over the hashed
+         trie, against the indexed form, correctness first. Whether it is faster waits for
+         measurement.
+       - Must not: drop `IChildren`, or slow an indexed consumer.
+    3. *General property storage (programs B and C).*
+       - Facts: the three vertex contracts are general in their members and graph-specific only in
+         name and folder. The non-graph identity holders a general form would serve exist: the
+         arenas (occupancy, generations), `IndexedHeap` (positions per item), the schedulers and
+         ECS-style models the program names (not in the code yet).
+       - Options: (a) general keyed contracts in a folder above `Graphs` (a value per key, a set of
+         keys, a sink), with the vertex contracts extending them unchanged, so graph code keeps its
+         names and a non-graph consumer reads the general ones; (b) move and rename the vertex
+         contracts (churn across every graph algorithm); (c) wait for a non-graph consumer.
+         Recommended: (a), entered through the first real non-graph consumer - an arena's occupancy
+         read as a key set is the nearest.
+       - Must not: rename the graph contracts or add a contract with no consumer.
+    4. *Representation and ownership (programs B and C).*
+       - Facts: buffers (`IIndexedBuffer`, `FixedIndexedBuffer`, `GrowableIndexedBuffer`), live views
+         (`HashMapLiveEntries`), stable handles (`ArenaHandle`), packed layouts
+         (`PackedDenseVertexSet`, the tries' layouts) exist. No sparse set exists.
+       - Options: (a) investigate them together through one structure that touches all four: a
+         sparse set over a dense universe (dense iteration over members, O(1) clear, caller-owned
+         arrays) as an `IVertexSet` witness, which tests the buffer, view, handle and layout
+         questions at once; (b) survey only. Recommended: (a).
+    5. *Workspace guarantees (program C).*
+       - The review's five guarantees: reusable; fixed-capacity; allocation-free execution; bounded
+         execution storage; caller-controlled storage. Examples: Dijkstra's workspace overload is
+         reusable and caller-controlled, fixed-capacity only over a fixed heap, and allocation-free
+         only for a non-allocating element; Tarjan's is reusable but recurses and allocates its
+         result lists; `SemiringRelaxation` allocates its result map.
+       - Options: (a) audit every algorithm that has a workspace form against the five and record a
+         table in ARCHITECTURE.md beside the workspace rule, then add a workspace form for
+         `SemiringRelaxation`'s result; (b) the audit alone. Recommended: (a). The table is what the
+         Rust `no_std` port will read.
+    6. *Numeric contract hardening (program D).*
+       - `FloatingMinPlus`' downward overflow (finding 2). Options: (a) refuse it - `Multiply`
+         throws when two finite operands sum to -∞, as `CheckedMinPlus` refuses an unrepresentable
+         sum; (b) restrict the domain to non-negative path sums, which would exclude
+         `SemiringRelaxation`'s negative weights; (c) give -∞ a meaning in an extended arithmetic.
+         Recommended: (a), one test per extension, the domain then closed.
+       - Exact laws against approximate behaviour: the law tests already use exact-sum domains for
+         the floating witness; separate them explicitly - each witness's comment states which of its
+         laws hold exactly, on what domain, and which only up to rounding, and the floating law tests
+         gain a tolerance form over rounded sums. No marker type or attribute (the owner's rule that
+         metadata earns its place).
+       - Then the comparison the review asks for (finding 7): the numeric forms against the
+         realizations on the same problems, correctness first.
+
 ### L12 continuous operation (owner, 2026-12-03)
 
 The owner asked for development to run continuously for days at a time, like the mod manager's

@@ -3,6 +3,7 @@ using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics;
 using DSAExperimentation.Algorithms.Graphs.Folding;
 using DSAExperimentation.Algorithms.Graphs.Reducing;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad;
+using DSAExperimentation.DataStructures.Graphs.Properties;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Quad;
 
@@ -134,6 +135,25 @@ public sealed class QuadTreeSuccessorsTests
         Assert.Equal(root.TopLeft, root.BottomRight);
         AssertEachNodeEnteredOnce(Reduce.Tree<QuadTreeSuccessors, QuadTreeNode, QuadTreeChildren, DepthFirstReduceOrder<QuadTreeNode>, Recording, List<QuadTreeNode>>(
             default, root, []), 5);
+    }
+
+    // Program B's first identity case, pinned as the stated behaviour (the review of cc92615f): the same
+    // tree walked at the graph tier keeps a visited set, and a hashed one takes the record's equality for
+    // vertex identity, so the four equal leaves are one vertex and the walk enters two nodes, not five.
+    // A set keyed by reference gives each occurrence its own identity again. The tree tier and the graph
+    // tier disagree on what a vertex is unless the caller chooses the identity.
+    [Fact]
+    public void EqualQuadrants_AtTheGraphTier_AreOneVertexUnderRecordEquality()
+    {
+        var root = Internal(Leaf(true), Leaf(true), Leaf(true), Leaf(true));
+
+        var byValue = Reduce.Graph<QuadTreeSuccessors, QuadTreeNode, QuadTreeChildren, DepthFirstReduceOrder<QuadTreeNode>, Recording, List<QuadTreeNode>, HashVertexSet<QuadTreeNode>>(
+            default, root, [], new HashVertexSet<QuadTreeNode>());
+        var byOccurrence = Reduce.Graph<QuadTreeSuccessors, QuadTreeNode, QuadTreeChildren, DepthFirstReduceOrder<QuadTreeNode>, Recording, List<QuadTreeNode>, HashVertexSet<QuadTreeNode>>(
+            default, root, [], new HashVertexSet<QuadTreeNode>(new HashSet<QuadTreeNode>(ReferenceEqualityComparer.Instance)));
+
+        Assert.Equal(2, byValue.Count);
+        AssertEachNodeEnteredOnce(byOccurrence, 5);
     }
 
     private static void AssertEachNodeEnteredOnce(List<QuadTreeNode> entered, int size)
