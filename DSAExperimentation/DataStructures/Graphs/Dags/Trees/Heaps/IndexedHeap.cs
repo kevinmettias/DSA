@@ -40,6 +40,20 @@ public sealed class IndexedHeap<TPriority, TOrder>
     /// <summary>The number of keys in the heap.</summary>
     public int Count { get; private set; }
 
+    /// <summary>How many distinct keys the heap can hold: the keys are 0 through <c>Capacity - 1</c>.</summary>
+    public int Capacity => _positionOf.Length;
+
+    /// <summary>Removes every key, in O(n) for the n keys held; the capacity stays.</summary>
+    public void Clear()
+    {
+        for (var position = 0; position < Count; position++)
+        {
+            _positionOf[_keyAt[position]] = Absent;
+        }
+
+        Count = 0;
+    }
+
     /// <summary>Decides whether a key is in the heap.</summary>
     /// <param name="key">A key from 0 below the capacity.</param>
     /// <returns>true when the key is held; otherwise false.</returns>

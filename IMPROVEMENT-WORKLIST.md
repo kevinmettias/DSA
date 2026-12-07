@@ -14239,6 +14239,36 @@ investigations and eventual measurements.
     refused. Load-bearing checks: removing the sort's emptiness guard fails the refusal test; dropping
     the Tarjan test's between-run clear of the discovery-index map fails it, so the overload uses the
     caller's map. Both restored byte-identically.
+- **The semiring search's workspace, and bounded execution for both single-source searches - DONE
+  (2026-12-07, round 9, I3), G5's option (a) for `SemiringPathSearch` and option (c).** Resolves
+  G5's "not covered by any option yet" for the search's indexed heap.
+  - `SemiringPathSearch.FromSource(weighted, vertices, source, frontier, best)` takes the caller's
+    `IndexedHeap`, sized once for the universe, and its best-value map. The map doubles as the settled
+    set: a vertex is settled exactly when it is popped, which is when its value is written. So the
+    separate settled array is gone, and the search's whole state is the two pieces. A frontier holding
+    keys, or one whose capacity is below the universe's count, is refused. The allocating overload runs
+    the same body; its answers are unchanged, and its settled test now reads the map (an index lookup)
+    where it read an array - unmeasured, and only tests read the search.
+  - `IndexedHeap` gains `Capacity` and `Clear` (O(n) in the keys held). The workspace rule needs that
+    reset after a search that throws: a `CheckedMinPlus` sum the type cannot hold leaves keys on the
+    heap.
+  - Bounded execution (option (c)) needed no new surface for these two searches. The semiring search's
+    heap has its capacity fixed at construction. Dijkstra's workspace overload takes any
+    `IPriorityQueue`, so a `DaryHeap` over a `FixedIndexedBuffer` of one slot per edge plus one bounds
+    it: a search pushes once for the source and at most once per relaxation. With stamped maps, neither
+    search allocates once warm. ARCHITECTURE.md's workspace paragraph says so.
+  - Not covered: the stacks inside other algorithms (`DepthFirstSearch`'s explicit stack, Tarjan's
+    component stack) and results that are lists, which a bounded surface would take as caller-supplied
+    output sinks - program C's next question.
+  - Tests (`SemiringPathSearchWorkspaceTests` 4, `ShortestPathWorkspaceTests` +1, `IndexedHeapTests`
+    +1): one heap and one stamped map serve a search from each of 30 vertices with the allocating
+    overload's values; once warm, 30 searches of each kind stay within a 1 KiB allocation allowance; a
+    one-slot buffer refuses Dijkstra's second push (`InvalidOperationException`); a checked search that
+    throws leaves a key on the heap, and once both pieces are cleared the same workspace answers the
+    next search exactly; a holding or too-small frontier is refused; `Clear` empties a heap for every
+    key's reuse. Load-bearing checks: removing the capacity refusal fails the refusal test; a `Clear`
+    that forgets positions fails the clear test and the throw-then-clear test. Both restored
+    byte-identically.
 
 ### L12 continuous operation (owner, 2026-12-03)
 

@@ -61,6 +61,35 @@ public sealed class IndexedHeapTests
         }
     }
 
+    // Clear (round 9, I3) empties a heap whatever it holds - the state a search that threw leaves behind -
+    // so every key can be pushed again, and the capacity stays.
+    [Fact]
+    public void IndexedHeap_Clear_EmptiesItForReuse()
+    {
+        var heap = new IndexedHeap<int, MinHeapOrder<int>>(Capacity);
+        for (var key = 0; key < Capacity; key += 3)
+        {
+            heap.Push(key, Capacity - key);
+        }
+
+        _ = heap.TryPop(out _, out _);
+        heap.Clear();
+
+        Assert.Equal(0, heap.Count);
+        Assert.Equal(Capacity, heap.Capacity);
+        Assert.All(Enumerable.Range(0, Capacity), key => Assert.False(heap.Contains(key)));
+        Assert.False(heap.TryPop(out _, out _));
+
+        for (var key = 0; key < Capacity; key++)
+        {
+            heap.Push(key, key);
+        }
+
+        Assert.True(heap.TryPop(out var first, out _));
+        Assert.Equal(0, first);
+        Assert.Equal(Capacity - 1, heap.Count);
+    }
+
     [Fact]
     public void IndexedHeap_Misuse_IsRefused()
     {

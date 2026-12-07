@@ -16,11 +16,17 @@ namespace DSAExperimentation.Algorithms.Graphs.Paths;
 // always. ShortestPath's numeric Dijkstra is the specialized form of this for min-plus over INumber
 // weights; AlgebraicPathClosure answers every pair at once where this answers one source.
 //
-// Each call allocates its own state - the best-value map, the indexed heap and the settled array - so
-// a caller cannot yet supply a reusable workspace (the L12 workspace objective).
+// A vertex is settled when it is popped, which is exactly when its best value is written, so the
+// best-value map is also the settled set: a vertex with a value is never entered again. The search's
+// whole state is that map and the indexed heap. The allocating overload makes both per call; the
+// workspace overload (round 9, I3; the ledger's G5, options (a) and (c)) takes both from the caller - the
+// heap sized once for the universe, a fixed bound, so a search with a stamped map allocates nothing.
 /// <summary>Single-source best path values over a selective semiring: shortest, widest or reachable, by one search.</summary>
 public static class SemiringPathSearch
 {
+    private const string FrontierNotEmptyMessage = "The frontier must start empty.";
+    private const string FrontierTooSmallMessage = "The frontier's capacity must cover every index of the universe.";
+
     /// <summary>Finds every vertex's best path value from the source under the semiring.</summary>
     /// <param name="weighted">The graph's adjacency, each edge carrying its semiring value.</param>
     /// <param name="vertices">The universe that numbers every vertex the search can reach.</param>
@@ -35,13 +41,70 @@ public static class SemiringPathSearch
         where TEdges : struct, IEdges<TVertex, Element>
     {
         var best = new DenseVertexMap<TVertex, Element, TVertices>(vertices);
-        var frontier = new IndexedHeap<Element, SemiringOrder<TSemiring, Element>>(vertices.Count);
-        var settled = new bool[vertices.Count];
+        Search<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, DenseVertexMap<TVertex, Element, TVertices>>(
+            weighted, vertices, source, new IndexedHeap<Element, SemiringOrder<TSemiring, Element>>(vertices.Count), best);
+
+        return best;
+    }
+
+    // The workspace form: the frontier and the best values are the caller's. ARCHITECTURE.md's workspace
+    // rule applies: the heap starts empty and covers the universe's indices, or it is refused, and the map
+    // starts with no value set; on return the heap is empty again and the map holds every reached
+    // vertex's best value until the caller clears it; after a search that throws - a CheckedMinPlus sum
+    // the type cannot hold - both are unspecified until cleared (IndexedHeap.Clear, the map's own reset).
+    /// <summary>
+    /// Fills a caller-supplied map with every vertex's best path value from the source under the semiring, drawing
+    /// candidates from a caller-supplied indexed heap.
+    /// </summary>
+    /// <param name="weighted">The graph's adjacency, each edge carrying its semiring value.</param>
+    /// <param name="vertices">The universe that numbers every vertex the search can reach.</param>
+    /// <param name="source">The vertex every path starts at, whose value is the semiring's One.</param>
+    /// <param name="frontier">An empty indexed heap whose capacity covers the universe, which the search fills and empties.</param>
+    /// <param name="best">
+    /// A map with no value set, which the search fills: each vertex the source reaches gets its best path value, and
+    /// an unreached vertex stays unset. It doubles as the settled set, so it must be readable.
+    /// </param>
+    /// <exception cref="ArgumentNullException"><paramref name="frontier"/> is null.</exception>
+    /// <exception cref="ArgumentException">
+    /// <paramref name="frontier"/> holds keys, or its capacity is below the universe's vertex count.
+    /// </exception>
+    public static void FromSource<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, TBest>(
+        TWeighted weighted, TVertices vertices, TVertex source, IndexedHeap<Element, SemiringOrder<TSemiring, Element>> frontier, TBest best)
+        where TSemiring : struct, ISelectiveSemiring<Element>
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, Element>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, Element>
+        where TBest : struct, IVertexMap<TVertex, Element>
+    {
+        ArgumentNullException.ThrowIfNull(frontier);
+
+        if (frontier.Count != 0)
+        {
+            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
+        }
+
+        if (frontier.Capacity < vertices.Count)
+        {
+            throw new ArgumentException(FrontierTooSmallMessage, nameof(frontier));
+        }
+
+        Search<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, TBest>(weighted, vertices, source, frontier, best);
+    }
+
+    private static void Search<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, TBest>(
+        TWeighted weighted, TVertices vertices, TVertex source, IndexedHeap<Element, SemiringOrder<TSemiring, Element>> frontier, TBest best)
+        where TSemiring : struct, ISelectiveSemiring<Element>
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, Element>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, Element>
+        where TBest : struct, IVertexMap<TVertex, Element>
+    {
         frontier.Push(vertices.IndexOf(source), TSemiring.One);
 
         while (frontier.TryPop(out var index, out var value))
         {
-            settled[index] = true;
             var vertex = vertices.VertexAt(index);
             best.Set(vertex, value);
 
@@ -50,13 +113,14 @@ public static class SemiringPathSearch
             for (var i = 0; i < edges.Count; i++)
             {
                 var (edgeValue, neighbor) = edges.Get(i);
-                var next = vertices.IndexOf(neighbor);
 
-                if (settled[next])
+                // A vertex with a best value was popped, so it is settled and never entered again.
+                if (best.TryGetValue(neighbor, out _))
                 {
                     continue;
                 }
 
+                var next = vertices.IndexOf(neighbor);
                 var candidate = TSemiring.Multiply(value, edgeValue);
 
                 // Zero is no path at all - an edge that annihilates, or a min-plus sum past the type - so
@@ -76,7 +140,5 @@ public static class SemiringPathSearch
                 }
             }
         }
-
-        return best;
     }
 }
