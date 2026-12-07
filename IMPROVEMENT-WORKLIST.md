@@ -14269,6 +14269,29 @@ investigations and eventual measurements.
     key's reuse. Load-bearing checks: removing the capacity refusal fails the refusal test; a `Clear`
     that forgets positions fails the clear test and the throw-then-clear test. Both restored
     byte-identically.
+- **Bellman-Ford's algebra, and G6's separate question answered - DONE (2026-12-07, round 9, I4).**
+  The question: whether `ShortestPath` and `BellmanFord` take their arithmetic from a semiring
+  witness, so that a checked realization reaches them. No option was recorded, so this round took the
+  one that changes no existing contract.
+  - Answer: both keep their weight type's own operators, with the unchecked limit stated and pinned.
+    The semiring reaches the same two problems through their algebraic forms instead.
+    `SemiringPathSearch` was already Dijkstra over any selective semiring. The new
+    `SemiringRelaxation.TryFromSource` (`Algorithms/Graphs/Paths/`) is Bellman-Ford over one: rounds
+    of relaxation by Add and Multiply, the universe's count less one of them, ending early when a round
+    improves nothing, then one more round whose improvement reports a cycle that improves a path
+    (under min-plus, a negative cycle). So `CheckedMinPlus` and `ExtendedMinPlus` refuse the sums
+    the numeric forms wrap, and `ExtendedMinPlus` over `BigInteger` holds every sum.
+  - Why not change them: their signatures take `TWeight : INumber` with no witness, so a semiring
+    parameter would change every public overload and every caller. Their loops are the measured hot
+    paths, and measurement is deferred.
+  - Tests (`SemiringRelaxationTests` 2, `ShortestPathNumericLimitTests` +2): over min-plus with
+    negative edges, 60 random graphs give `BellmanFord`'s verdict, both verdicts occurring, and its
+    distances whenever there is no negative cycle; over max-min it always converges to
+    `SemiringPathSearch`'s widest values. On a path one past `int.MaxValue`, `ShortestPath` and
+    `BellmanFord` report `int.MinValue` while both semiring forms over `CheckedMinPlus` throw. Within
+    the type they agree, a negative edge included. Load-bearing checks: dropping the detection round
+    fails the Bellman-Ford test; letting any candidate replace a known value fails three. Both
+    restored byte-identically.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
