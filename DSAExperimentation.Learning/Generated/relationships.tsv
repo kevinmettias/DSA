@@ -3135,6 +3135,7 @@ DSAExperimentation.DataStructures.Sequences.Text.SuffixArrayIndex	implements	DSA
 DSAExperimentation.DataStructures.Sequences.Text.SuffixArrayIndex	implements	DSAExperimentation.DataStructures.Capabilities.SubstringIndexes.ISubstringIndex	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Computing.Paths.DomainNames	implements	DSAExperimentation.Domain.Computing.Paths.IPathNotation	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Computing.Paths.FolderPaths	implements	DSAExperimentation.Domain.Computing.Paths.IPathNotation	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Computing.Paths.JavaPackageNames	implements	DSAExperimentation.Domain.Computing.Paths.IPathNotation	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Computing.Paths.NamePath`1	requires	DSAExperimentation.Domain.Computing.Paths.IPathNotation	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Computing.Paths.WindowsPaths	implements	DSAExperimentation.Domain.Computing.Paths.IPathNotation	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Devices.Compass.CompassRose`1	requires	DSAExperimentation.Domain.Devices.Compass.ICompassPoints	Declared	declaration: generic constraint
