@@ -13146,6 +13146,59 @@ P3.4 was specified when phase 3's arms did, and it runs before the phase-4 audit
 Measurement pending (phase 4): empty until P4.2 builds LC 104's derived strategies and their
 generated class; P4.2 names `MaximumDepthOfBinaryTreeCatalogBenchmarks` here when its arms exist.
 
+### L12 owner decisions of 2026-12-06: work items
+
+The owner's answers to four owner-queue entries raised by the external reviews of 2f68b5bc and
+fcd6508b, each specified here and authorized by that answer. They change no phase's order: phases 4
+to 7 and the 2026-12-04 directive stand, and the research objectives the reviews raised stay
+recorded, not authorized ("L12 recorded objectives").
+
+- **O1 Fold `IIndexedSequence` into `IMutableRandomAccessSequence` — SPECIFIED (2026-12-06).**
+  - Why: the owner's answer, and §21.9's rule that a refinement adds a capability, guarantee or
+    restriction, which `IIndexedSequence` does not.
+  - Change: `MergeSort` constrains on `IMutableRandomAccessSequence`; `ArrayIndexedSequence` and
+    `DynamicArrayIndexedSequence` implement it directly and keep their names; every solution, test
+    and benchmark naming `IIndexedSequence` retargets; `IIndexedSequence.cs` goes; §11.1 becomes the
+    fold's record, its former reasoning moved to ARCHITECTURE-HISTORY.md; every other mention in
+    ARCHITECTURE.md follows; the index is regenerated.
+  - Done when: no source names `IIndexedSequence`; the build and every suite pass; the generated
+    index and pages are fresh.
+  - Must not: change `MergeSort`'s behaviour, or a witness's name or members.
+- **O2 `BipartiteCheck` and `TopologicalSort` on the successor chain — SPECIFIED (2026-12-06).**
+  - Why: the owner's answer, and §3.2's one-body rule.
+  - Change: each gets one body over the successor chain (`ISuccessors` with the universe it
+    needs; `IDagSuccessors` for the sort), and every existing static overload forwards through
+    `StaticGraphSuccessors` or `StaticDagSuccessors`, as `ConnectedComponents` does.
+  - Done when: neither file calls `GetChildren`; every existing test passes unchanged; a new test
+    runs each on a successor-chain witness over value vertices.
+  - Must not: remove or rename a public overload, or change an answer or its order.
+- **O3 `IFoldEvaluationStrategy` on the successor chain — SPECIFIED (2026-12-06).**
+  - Why: as O2; the strategy interface is the fold family's last static-only surface.
+  - Change: the strategy's member evaluates over an `ITreeSuccessors` value and a vertex root;
+    `IterativeFoldEvaluation` and `RecursiveFoldEvaluation` implement it in one body each; callers
+    holding a static witness forward through `StaticTreeSuccessors`.
+  - Done when: no fold-family member constrains on `ITreeTopology` except an overload that
+    forwards; every suite passes; the fold benchmarks' arms answer as before.
+  - Must not: change a fold's result or combine order, or drop a reference-node entry point.
+- **O4 `represents` in the concept index — SPECIFIED (2026-12-06).**
+  - Why: the owner's answer, and §21.4's definition.
+  - Change: a curated `Relationship.Represents(witness, structure, interpretation, source)`; the
+    interpretation travels with the relationship, appears in its generated row, and is required
+    where one structure has several representing witnesses. Rows for the witnesses the 2026-12-06
+    measurement named - the heap array's tree, the Fenwick tree's query and update forests, the
+    trie's tree topology and transition store - and `composes` rows for the parts that hold their
+    storage. A witness `typeof` cannot reach from the learning project (`HeapArraySuccessors` is
+    internal, as its storage is) is reached by granting the learning project the library's
+    internals, as the test projects already have them.
+  - Done when: the generated index holds the rows with their interpretations; a test refuses a
+    `represents` row without an interpretation; the learning and core suites pass.
+  - Must not: derive `represents` rows by guessing from code, or make an internal witness public.
+- **O5 Measure the static adapters — RECORDED (2026-12-06) for the next measurement pass.** A
+  static witness through `StaticGraphSuccessors` and `StaticTreeSuccessors` against the same graph
+  through a successor-chain witness, on a traversal and a fold, in two passes and an A/A (§21.5).
+  It joins the next measurement pass (P3.4's, deferred by the 2026-12-04 directive) and does not run
+  before it.
+
 ### L12 continuous operation (owner, 2026-12-03)
 
 The owner asked for development to run continuously for days at a time, like the mod manager's
@@ -13196,6 +13249,8 @@ recommendation. The loop works on other items meanwhile.
   checked builder plus an unsafe-by-omission read-only root type. Recommendation: (a) now — phase 2
   proceeds on it — and (b) when phase 7's search-tree family redesigns the node, where the rewriters
   are already being reworked.
+  (2026-12-06: those builders validate the tree they return, but the nodes stay mutable, so the
+  promise holds when built and afterwards rests on whoever mutates them - §21.7.)
 - **The root-array validation: `ParentArrayTree.Build` versus two cyclic catalog cases — ANSWERED
   2026-12-04.** (The answer's work is item P2.5-W3, DONE; its validated `Build` landed as
   `7eb6e2e1`.) The owner chose none of the options as written. The cases stay, and each problem
@@ -13517,7 +13572,7 @@ recommendation. The loop works on other items meanwhile.
   present); (b) treat the directive's list as exhaustive, so P2.8c is re-audited or re-run when the
   tiers resume; (c) amend the directive's list to name P2.8c. Recommendation: (a).
 
-- **Fold `IIndexedSequence` into `IMutableRandomAccessSequence`?** What: `IIndexedSequence<Element>`
+- **Fold `IIndexedSequence` into `IMutableRandomAccessSequence`? — ANSWERED 2026-12-06.** What: `IIndexedSequence<Element>`
   (`DataStructures/Sequences/`) is an empty refinement of `IMutableRandomAccessSequence<Element>`. It
   adds no member, and both laws its comment states - constant-time `Get` and `Set`, and a store
   behind a reference so every copy of a struct witness sees each write - are already stated by
@@ -13536,8 +13591,11 @@ recommendation. The loop works on other items meanwhile.
   marker); (b) keep it and give it a law of its own, which means adding one, since none exists
   today; (c) keep it as it is and reword §11.1 to say it is kept for the sorting domain's name
   alone. Recommendation: (a).
+  **Answered 2026-12-06: (a).** The owner folds it, with the rule that a refinement must introduce
+  a meaningful capability, guarantee or restriction (§21.9); the work is O1.
 
-- **Begin Rust reconstruction of mature families before the C# library stabilizes?** What: the
+- **Begin Rust reconstruction of mature families before the C# library stabilizes? — ANSWERED
+  2026-12-06.** What: the
   external review of 2f68b5bc recommends studying and reconstructing sufficiently mature families in
   Rust now, so that translating them informs the C# library's remaining decisions instead of
   following them. Why: §21.8's order (owner, 2026-12-03) develops the C# library fully before any
@@ -13547,8 +13605,11 @@ recommendation. The loop works on other items meanwhile.
   amend §21.8 to say so; (c) begin Rust work across the families now. Recommendation: (b) - the C#
   reference and §21.8's division of labour stay, while translation feedback reaches the families
   whose design is settled enough to learn from it; (a) costs nothing if that feedback can wait.
+  **Answered 2026-12-06:** kept apart from the loop. No AI-directed Rust port is authorized, §21.8's
+  order stands for the loop, and the owner's own educational reconstruction is the owner's schedule
+  (§21.8).
 
-- **What does `represents` mean in the concept index?** What: §21.4 lists `represents` among the
+- **What does `represents` mean in the concept index? — ANSWERED 2026-12-06.** What: §21.4 lists `represents` among the
   twelve relationships and `RelationshipKind` declares it, but nothing defines it, no
   `Relationship` factory builds it and no row uses it. The external review of 2f68b5bc (its §10A)
   asks the index to carry the relations the depth layout cannot: a heap's tree, order,
@@ -13568,8 +13629,11 @@ recommendation. The loop works on other items meanwhile.
   array representing a heap). Recommendation: (a) - the kind already exists unused, its ends are
   compiler-checked, and each witness's own `implements` rows then name the contract it presents
   the structure under.
+  **Answered 2026-12-06: (a),** with the distinctions §21.4 now states (implements, composes,
+  refines, represents, reduces to, uses) and, where several witnesses represent one structure, the
+  interpretation each presents; the work is O4.
 
-- **Keep the static graph chain beside the successor chain?** What: §3.2 states the three graph
+- **Keep the static graph chain beside the successor chain? — ANSWERED 2026-12-06.** What: §3.2 states the three graph
   promises twice, as static abstract witnesses (`IGraphTopology`, `IDagTopology`, `ITreeTopology`)
   and as successor values (`ISuccessors`, `IDagSuccessors`, `ITreeSuccessors`), joined by the
   `Static*Successors` adapters. The external review of 2f68b5bc names consolidating them its
@@ -13588,6 +13652,10 @@ recommendation. The loop works on other items meanwhile.
   pattern); (b) retire the static chain - rewrite the nine static witnesses as successor values,
   drop the adapters and every static overload, and migrate every solution and benchmark that names
   a static witness; (c) leave it as it is. Recommendation: (a).
+  **Answered 2026-12-06: (a), qualified.** The successor chain is the common implementation surface
+  (§3.2). The static chain is C#'s authoring convenience: no duplicated bodies, no static twin
+  required for a new successor-chain contract, no obligation on Rust to reproduce it, and the
+  adapters' cost is measured rather than assumed. The work is O2, O3 and O5.
 
 ### L12 loop decisions
 

@@ -141,7 +141,8 @@ ITreeSuccessors<TVertex,TChildren> + the ITreeTopology promise, for the instance
 - `StaticGraphSuccessors`/`StaticDagSuccessors`/`StaticTreeSuccessors` in the same folder carry any
   static witness onto the instance path by forwarding `Successors` to `GetChildren`. They hold
   nothing, and the engines' struct constraint on the successor value lets the JIT inline the
-  forward, so the retarget costs no adapter frame (§21.6 phase 2).
+  forward, so the retarget is expected to cost no adapter frame (§21.6 phase 2) - an expectation
+  the measurement pass checks, not a premise (owner, 2026-12-06).
 - [`IVertices.cs`](DSAExperimentation/DataStructures/Graphs/IVertices.cs) —
   every vertex a topology has, as a value carrying its own context, and
   [`IDenseVertices.cs`](DSAExperimentation/DataStructures/Graphs/IDenseVertices.cs) —
@@ -151,6 +152,15 @@ ITreeSuccessors<TVertex,TChildren> + the ITreeTopology promise, for the instance
 - [`Grids/GridSuccessors.cs`](DSAExperimentation/DataStructures/Graphs/Grids/GridSuccessors.cs) is
   the first witness of the successor shape: it holds the board, and its vertex `GridCell` is a
   value, so a grid walk needs no node object at all (§13.3).
+
+**Engines are written on the successor chain (owner, 2026-12-06).** The successor chain is the
+common surface every graph engine is written on, in one body. The static chain is C#'s authoring
+convenience for a stateless witness over reference nodes, and it reaches the engines through the
+adapters above. No engine keeps a second body for the static chain, a new successor-chain contract
+gets no static twin for symmetry's sake, and a Rust realization need not reproduce the static chain:
+it keeps its place in C# by convenience or measured performance alone. The three static-only
+bodies left at the decision - `BipartiteCheck`, `TopologicalSort` and `IFoldEvaluationStrategy` -
+move onto the successor chain (L12 items O2 and O3).
 
 Four further capabilities sit beside the successor chain rather than under it. None implies
 another, and each answers a question the chain's one question cannot, so none is a tier of it:
@@ -5234,6 +5244,17 @@ class of its evidence:
 | Measured | benchmark results |
 | Proposed | unimplemented reductions and potential applicability |
 
+The kinds that say how one type stands to another stay distinct (owner, 2026-12-06). A type
+**implements** a contract it provides. A part a structure holds **composes** it: `Heap` composes
+its `HeapArray`. A concept or contract that strengthens another's guarantees **refines** it. A
+witness **represents** a structure when it presents that structure through a particular model or
+contract without the structure holding that model: the Fenwick tree's query forest and update
+forest are two witnesses representing one tree, and neither forest is materialized. Where several
+witnesses represent one structure, each row records the interpretation it presents, so the two
+forests are told apart although both implement `ITreeSuccessors`, and each witness's own
+`implements` rows name its contract. **Reduces to** reformulates one computation in terms of
+another, and **uses** records a dependence.
+
 A type implementing `ITreeTopology` declares a tree guarantee; it does not prove the implementation
 keeps acyclicity and unique ancestry, which only a contract test verifies. Potential applicability,
 such as Number of Islands being solvable by union-find where no strategy uses it, is a proposed
@@ -5465,7 +5486,13 @@ and an interview-specialized one that drops the machinery the problem does not n
 against the shared cases; then compare them with the C# library's and with an AI port, explaining
 each deviation. Some applications of each family stay unseen until a delayed transfer assessment
 (owner's plan as the external review of 2026-12-06 records it, refining the earlier "minimal
-solution in C# and in Rust, then a second strategy").
+solution in C# and in Rust, then a second strategy"). Strategy selection precedes problem
+selection (owner, 2026-12-06): the strategies to study are chosen first and problems are chosen to
+exercise them, so the hand-studied curriculum is a representative subset of the research corpus.
+It favours canonical applications, representative variations, abstraction outliers, alternative
+reductions, and compositions that teach something new. A problem is revisited when a newly studied
+concept gives it a meaningfully different approach; minor implementation variants are not each
+reconstructed by hand.
 
 A concept page names two kinds of invariant. **Structural invariants** are what a structure
 guarantees about its relationships at rest: acyclicity, unique ancestry, the heap order. §2's
@@ -5481,8 +5508,16 @@ says which, since the claim's type is the same in all three (the external review
 | Realization | Meaning | Witnesses |
 | --- | --- | --- |
 | Construction-preserved | The representation cannot express the violation | `HeapArraySuccessors` (index arithmetic), `SegmentTreeSuccessors` (the arena built from the leaf count), `FenwickQueryTreeSuccessors`/`FenwickUpdateTreeSuccessors` (parent steps), a trie built through its own operations (a node's public child store aside) |
-| Validated | A check establishes it for a defined lifetime, here the witness's | `BinaryTreeForm` (validated and copied once) and the witnesses derived from it, `ParentArraySuccessors`, `ParentArrayTree.Build` |
-| Trusted | The caller's precondition | `BinaryTreeTopology` over a hand-wired `BinaryTreeNode` (D15), `RootedTreeTopology` over a hand-built `RootedTreeNode`, whose `Children` list is public |
+| Validated | A check establishes it for as long as what it checked cannot change | `BinaryTreeForm` (validated and copied once, its arrays unreachable through its API) and the witnesses derived from it, `ParentArraySuccessors` (its tables built once) |
+| Trusted | The caller's precondition | `BinaryTreeTopology` over a hand-wired `BinaryTreeNode` (D15), `RootedTreeTopology` over a hand-built `RootedTreeNode`, whose `Children` list is public, and both over nodes a validating builder produced, once those nodes are mutated |
+
+A validation lasts only while what it checked cannot change, so a validated constructor does not
+make a mutable representation invariant-preserving (owner, 2026-12-06). The nodes
+`BinaryTreeForm.ToBinaryTreeNode` and `ParentArrayTree.Build` produce are valid when built - the
+form was validated, and `Build` checks that every node reaches the root - but `Left`, `Right` and
+`Children` stay publicly mutable, so from then on each mutation must preserve validity and the
+claim rests on whoever mutates. An implicit arithmetic topology is construction-preserved within
+its valid vertex domain, the indices its count or size admits.
 
 An adapter that adds no check - `StaticDagSuccessors`, `StaticTreeSuccessors`, `SlotTreeSuccessors` -
 carries whichever realization the witness it adapts has. A witness that cannot realize a tier claims
@@ -5514,7 +5549,11 @@ semantics stated in language-neutral terms). Then the owner ports it to Rust by 
 the system-level specification. Only the work that needs the Rust side or XVPE follows that port:
 cross-language cases, records and comparisons, language realizations in the index, per-language
 frontiers, workloads derived from XVPE's consumers, and XVPE baselines. The development loop
-neither specifies nor implements that work, and the owner opens it once the port exists.
+neither specifies nor implements that work, and the owner opens it once the port exists. The
+boundary holds for the loop whatever the owner studies (owner, 2026-12-06): no AI-directed Rust
+port is authorized, and the owner's own educational reconstruction of a family in Rust (§21.7) is
+the owner's schedule, kept apart from the loop and no commitment to the current C# design as the
+final Rust one.
 
 The computational model is language-neutral — laws, invariants, capabilities, strategy contracts,
 specialization relationships and reductions — and C# is its first realization, Rust the first
@@ -5614,6 +5653,11 @@ history, and each points here.
   concept index and the experiments need such contracts in order to say what relates to what. A
   second implementation is still the usual evidence. A contract with one implementation and no law,
   capability or strategy surface to name stays speculative cost and is still refused.
+- **A refinement must add something (owner, 2026-12-06).** A refining contract introduces at least
+  one meaningful capability, guarantee or restriction. One that adds none - an empty marker kept
+  for a domain's name or a historical owner - is folded into the contract it refines. §13's
+  law-or-member rule says where a refinement lives; this rule says whether it exists.
+  `IIndexedSequence` is folded under it (L12 item O1).
 - **Representation contracts may be shared where the laws are shared (§4, §5 step 5).** Two domains
   share a contract when their structures satisfy the same laws at the call sites that rely on them,
   checked against those call sites (§8). Binary child slots shared by binary trees, binary tries and

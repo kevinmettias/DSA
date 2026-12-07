@@ -1,11 +1,11 @@
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 
-// ITreeTopology, not merely IDagTopology, so a fold needs no revisit-tracking. For a
-// tree ParentArrayTree.Build made, the claim is validated: a parent array gives every
-// node exactly one parent, and Build checks that every node reaches the root. Children
-// is a public list, though, so for a tree a caller wires by hand the claim is the
-// caller's precondition - the question D15 asks of BinaryTreeNode (ARCHITECTURE.md
-// §21.7, realizations of a structural invariant).
+// ITreeTopology, not merely IDagTopology, so a fold needs no revisit-tracking. A tree
+// ParentArrayTree.Build made is valid when built: a parent array gives every node exactly
+// one parent, and Build checks that every node reaches the root. Children is a public
+// list, though, so the validation lasts only until the first mutation; after it, and for a
+// tree a caller wires by hand, the claim is the caller's precondition - the question D15
+// asks of BinaryTreeNode (ARCHITECTURE.md §21.7, realizations of a structural invariant).
 /// <summary>
 /// The tree topology witness for <see cref="RootedTreeNode"/>, whose children are the ones its child list holds.
 /// </summary>

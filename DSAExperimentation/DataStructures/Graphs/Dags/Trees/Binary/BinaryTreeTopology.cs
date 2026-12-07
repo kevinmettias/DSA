@@ -4,9 +4,11 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 // carries everything GetChildren needs. It claims ITreeTopology (unique ancestry, no
 // sharing), and the claim is the caller's precondition, not something the node keeps:
 // Left and Right are public setters, so a caller can hang one node under two parents or
-// close a cycle (D15). A tree a BinaryTreeForm built holds the guarantee by construction;
-// a hand-wired BinaryTreeNode holds it only when its builder did, as SlotTreeSuccessors
-// words the same promise.
+// close a cycle (D15). A tree BinaryTreeForm.ToBinaryTreeNode built is valid when built,
+// since the form was validated, and stays valid only while each later assignment keeps it
+// so; a hand-wired BinaryTreeNode holds it only when its builder did, as SlotTreeSuccessors
+// words the same promise (ARCHITECTURE.md §21.7: a validation lasts while what it checked
+// cannot change).
 /// <summary>
 /// The tree topology over <see cref="BinaryTreeNode{TValue}"/>, giving a node's non-null Left and Right.
 /// </summary>
