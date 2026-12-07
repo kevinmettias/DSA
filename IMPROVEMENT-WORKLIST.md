@@ -13779,6 +13779,47 @@ investigations and eventual measurements.
   - Recommendation: keep the general positional contract deferred, as the owner decided; give the
     quad tree its witness (AR2.4) with no positional contract; take up labeled transitions as AR2's
     sixth priority with the trie and the automata as its consumers.
+- **RQ6 The parent direction, surveyed against `IParentStep` (2026-12-07, round 7; read-only).**
+  There are seven spellings, not the five AR1 counted: it missed the union-find forest and the
+  pre-order tour's table.
+
+  | Spelling | Where | The parent is | A root | Read by | Tier |
+  | --- | --- | --- | --- | --- | --- |
+  | `IParentStep.TryParent` | `FenwickQueryTreeParent`, `FenwickUpdateTreeParent` | computed from the position | answers false | `ParentChain.Reduce`; `FenwickForestLayout`, which inverts it to children | forest |
+  | `ICompleteTreeIndex.Parent` | `BinaryHeapIndex`, `DaryHeapIndex` | computed, (i - 1) / d | never asked: a precondition | `DaryHeap`'s sift-up | complete tree |
+  | `HeapArrayIndex.Parent` (static) | the binary heap array | computed, (i - 1) / 2 | never asked | `Heap`'s sift-up; `HeapByTopology` (Algorithms) | complete tree |
+  | `PreOrderTour.ParentOf` | a tour's table, built once | stored | `ParentArrayTree.NoParent` (-1) | `PreOrderLowestCommonAncestor` | tree |
+  | `DisjointSetForest.GetParent`, walked by `DisjointSet.Find` | the union-find forest | stored, rewritten by linking and by path compression during `Find` | names itself | `DisjointSet`, `KeyedDisjointSet` | forest, mutated by reads |
+  | `IPredecessors.Predecessors` | `ReversedSuccessors` | materialized from the forward relation, any number per vertex | an empty view | `BidirectionalDistance`, `RetrogradeAnalysis` | graph |
+  | `DoublyLinkedPredecessors` | a doubly linked list | stored `Previous`, presented as successors | no successor | anything that walks an `ISuccessors` | graph (a caller can link a cycle) |
+
+  - Three root conventions (false, a -1 sentinel, a self-parent) and two places where the root is
+    never asked, because the reader's loop stops first. Only `IParentStep` states a contract; the
+    heap's parent sits on a shape witness beside `FirstChild`, where sift-up already knows it is
+    not at the root, so a `TryParent` there would add a test to a hot loop for no reader.
+  - The union-find forest is the one parent relation its readers change: `Find` compresses the
+    path it walks. `ParentChain` over it would be a `Find` without compression - a correct read,
+    but not what its readers want.
+  - `IPredecessors` and `DoublyLinkedPredecessors` are the graph tier's reverse relation;
+    `IParentStep` is its forest restriction (at most one predecessor). They already meet by tier: an
+    adapter presenting a parent step as a zero-or-one predecessor view would be mechanical, and no
+    algorithm needs it.
+  - Reachable as `IParentStep` with no design change: `PreOrderTour` (a parent unless `NoParent`),
+    `ParentArraySuccessors`' validated array, and the heap indexes (a parent unless position 0). None
+    has a reader that needs the general contract; `PreOrderLowestCommonAncestor` reads the tour's
+    table directly.
+  - **Options for the owner.**
+    - (a) Keep them apart until a reader needs the general contract (recommended). They differ in
+      what their readers rely on - root convention, mutation by reads, multiplicity, cost in a hot
+      loop - and the one generic reader, `ParentChain`, serves the Fenwick forests. The reader to
+      watch for is a generic ancestor query, such as a binary-lifting table or a path-to-root fold
+      over any forest; it would read `IParentStep`, and the stored tree parents would then gain
+      witnesses.
+    - (b) Give `PreOrderTour`, `ParentArraySuccessors` and the heap indexes `IParentStep` witnesses
+      now, beside their own reads: no behaviour change, but four witnesses with no reader (§13.7).
+    - (c) One root convention for all - not recommended: the self-parent is the representation the
+      union-find's `Find` and rank bookkeeping are written against, and the sentinel and the
+      precondition each suit their readers; changing any buys no reader anything.
 
 ### L12 continuous operation (owner, 2026-12-03)
 

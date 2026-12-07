@@ -283,7 +283,8 @@ What the inventory showed when surveyed, and what AR2 investigates in order, is 
 (binary in its name and its two positions named since AR2.3), "two" written seven ways, a d-ary shape
 no general engine reached (AR2.1 gave it successors), a trie that already composes position apart
 from cardinality, one compaction written three times, full-or-none enforced once (the quad tree's is
-checked when read since AR2.4), and the parent direction spelled five ways.
+checked when read since AR2.4), and the parent direction spelled five ways (seven: RQ6's survey adds
+the union-find forest and the pre-order tour's table, with three root conventions among them).
 
 ## 4. Worked example: `DataStructures/Graphs/Dags/Trees/Heaps`
 
