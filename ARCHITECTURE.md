@@ -235,6 +235,55 @@ is the template for "one algorithm, one injected axis, not two parallel implemen
 weighted overloads take any notnull vertex, an int index included. `DataStructures/Graphs/Dags/Trees/Heaps`'s
 `IHeapOrder` uses the same idiom (§4).
 
+### 3.4 Arity: the properties a branching relation carries (AR1)
+
+Arity is not one dimension (owner, 2026-12-06). What the structures below call their arity is
+several properties bundled differently in each, and an algorithm may exploit any of them on its own:
+
+| Property | Variations | What an algorithm may rely on |
+| --- | --- | --- |
+| Branching bound | unbounded, bounded, exact | a fixed-size buffer, an unrolled loop over the children |
+| Configured arity | compile time, construction time, per vertex | the bound as a constant the JIT folds, or a value read once |
+| Occupied degree | the relationships actually present | how many children a vertex has right now, and how that is asked |
+| Positional semantics | distinguished slots, compact enumeration | "the left child" as a position, an absent slot kept visible |
+| Occupancy | full, partial, sparse, full-or-none | that every slot is filled, or that a node has all its children or none |
+| Labeling | positional, keyed, symbolic | finding a child by index, by key, or by a letter or direction |
+| Direction | successor, predecessor, both | reaching a parent as cheaply as a child |
+| Representation | materialized, implicit, computed | children with no storage of their own, from arithmetic or geometry |
+| Ordering | unspecified, positional, sorted | an in-order or letter-order walk with no sort |
+| Mutability | fixed, maintained | a relation that cannot change under a running algorithm |
+
+A vertex's degree is not the arity of a relation. Every relation in this section relates one vertex to
+another, and its branching is how many others a vertex reaches. A relation among k objects at once - a
+hyperedge, a constraint over k cells, such as a positional game's `WinningSets` - is a k-ary relation,
+a different concept that this section does not record.
+
+The inventory below is the maintained reference (AR1, surveyed 2026-12-06). `ArityTableTests` holds
+every type its first column names to a type the library declares, so a rename or a removal fails a
+test instead of leaving the row stale; the concept index may later read these facts through its
+existing relationships, never through a second metadata system.
+
+| Structure and witnesses | Branching bound | Configured arity | Occupied degree | Positional semantics | Occupancy | Labeling | Direction | Representation | Ordering | Mutability |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Binary tree: `BinaryTreeNode`, `BinaryTreeSlots`, `BinaryTreeChildren` | at most 2 | compile time (named `Left`, `Right`) | per slot (`HasChildIn`), or the compacted count | slots; `BinaryTreeChildren` compacts, a right-only child at rank 0 | partial | symbolic (`ChildSide`) or positional | successor | materialized | positional, left first | maintained (setters) |
+| Binary tree form: `BinaryTreeForm`, `BinaryTreeFormSlots` | at most 2 | compile time (two arrays) | per slot (`Absent` is -1) | slots | partial | positional | successor; in-degree at most one validated | materialized | positional | fixed |
+| Binary heap: `Heap`, `HeapArraySlots`, `HeapArraySuccessors` | at most 2 | compile time (`AlgorithmConstants.BranchingFactor`) | per slot (index below the count); the successors' count | slots by index arithmetic; the successors compact | complete tree | positional | both, by arithmetic | implicit; the successors snapshot a table | positional | maintained (push, pop) |
+| d-ary heap: `DaryHeap`, `DaryHeapIndex`, `BinaryHeapIndex`, `ICompleteTreeIndex` | at most d | construction time (`DaryHeapIndex`, d at least 2) or compile time (`BinaryHeapIndex`) | the count against `FirstChild` | slots by index arithmetic | complete tree | positional | both, by arithmetic | implicit | positional | maintained; no successor or slot witness yet (AR2.1) |
+| Word trie: `AlphabetSlots`, `DenseTrieLayout`, `PackedTrieLayout`, `HashedChildren` | at most the alphabet's size, at most 64; unbounded when hashed | compile time (`IAlphabet.Size`; the layout a second type argument) | popcount of the presence mask; the map's count when hashed | slots in the dense layout, compact in the packed one | sparse | symbolic (letter), or keyed when hashed | successor | materialized | sorted (letter order), unspecified when hashed | maintained, insert only |
+| Binary trie: `BinarySlots`, `BinaryTrieSlots`, `TwoFieldBitTrie` | at most 2 | compile time (`BinaryDigits.Size`) | per slot | slots, the digit the slot | partial | symbolic (digit) | successor | materialized | positional, 0 first | maintained, insert only |
+| Grid: `Grid`, `GridChildren`, `GridSuccessors`, `GridNeighbors` | the board's step count, 4 or 8, at most 64 | construction time (the board's step table) | popcount of the open-step mask | compact; a step's identity is dropped | partial (passability) | rank, from symbolic steps | successor | computed from geometry | positional (the step table's order) | follows the board |
+| General graph: `ListChildren`, `OffsetChildren`, `AdjacencyNode`, `ReversedSuccessors` | unbounded | per vertex | the children view's count | compact | not applicable | rank | successor; predecessor through `ReversedSuccessors` | materialized | unspecified (as listed), or as a table's builder orders it | maintained lists, fixed tables |
+| Quad tree: `QuadTreeNode` | exactly 4 or none | compile time (four named quadrants) | no children view | slots | full-or-none, not enforced | symbolic (quadrant) | successor | materialized | positional | fixed (init only); no topology witness |
+| Segment tree: `SegmentTreeSuccessors`, `SegmentRangeSplit` | exactly 2 or none | compile time | the table's count; the split gives both or none | compact; the split's two out parameters | full-or-none, enforced by `IBinarySplit` | rank or positional | successor | materialized arena table, or a computed midpoint | positional, left half first | fixed |
+| Fenwick forests: `FenwickQueryTreeParent`, `FenwickUpdateTreeParent`, `FenwickQueryTreeSuccessors`, `FenwickUpdateTreeSuccessors` | at most one parent; children unbounded | parent computed; the update tree's size at construction | the children table's count | compact | not applicable | rank | predecessor (`IParentStep`); successors inverted from it | computed parent, materialized children | sorted (increasing position) | fixed |
+| Linked list: `LinkedSuccessorsChildren`, `DoublyLinkedPredecessors` | at most 1 | compile time | 0 or 1 | not applicable | partial | not applicable | successor; the reverse links presented as successors | materialized | positional | maintained |
+
+What the inventory shows, and what AR2 investigates in order, is recorded in the ledger's "L12 arity
+research specification": one binary-only positional capability shared by four structures, "two"
+written seven ways, a d-ary shape no general engine reaches, a trie that already composes position apart
+from cardinality, one compaction written three times, full-or-none enforced once, and the parent
+direction spelled five ways.
+
 ## 4. Worked example: `DataStructures/Graphs/Dags/Trees/Heaps`
 
 `Heap` is where the framework meets a structure that is not a graph, and it doesn't transplant

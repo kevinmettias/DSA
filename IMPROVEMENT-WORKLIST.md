@@ -13504,6 +13504,16 @@ access, predecessor enumeration and inverse transitions are not interchangeable 
 implementation follows review of its own specification; AR3 stays deferred; AR4 follows the
 investigations and eventual measurements.
 
+- **AR1 The arity record — DONE (2026-12-06).** ARCHITECTURE.md §3.4 holds the owner's ten
+  properties with what an algorithm may rely on in each, the vertex-degree and relation-arity
+  distinction, and the inventory: twelve rows, each naming its witnesses and giving all ten
+  properties, the ordering column added to the survey from what the code states (letter order for
+  the slot tries, the map's order when hashed, increasing position for the Fenwick children, the step
+  table's order for grids). `ArityTableTests` holds every type the inventory's first column names to
+  a type the library declares and every row to all ten columns filled; renaming `DaryHeapIndex` in the
+  table failed it with that name, and restoring the document byte for byte passed. The concept index
+  may read these facts later through its existing relationships; no attribute was added.
+
 ### L12 continuous operation (owner, 2026-12-03)
 
 The owner asked for development to run continuously for days at a time, like the mod manager's
