@@ -133,7 +133,8 @@ commit beside it, as the rest of this file does.
   the solutions and give each its layer's contract.
 - **L7. The most general form, beyond what is done.** 2026-11-02: "do the most general form for a
   die, and do the same for other things too." Done: dice, keypads, path notations, locks, Life and
-  Sudoku's names. Left: a compass rose of N points (4 and 8 as presets), Java-package path notation,
+  Sudoku's names; the compass rose of any number of points, with 4, 8, 16 and 32 as presets
+  (2026-12-07, ARCHITECTURE §17.10). Left: Java-package path notation,
   the most general form of the Mechanisms (Cache, ExpiringSet, SmallestFreeAllocator; its axes and
   the limits found on 2026-12-02 are in L12's recorded objectives and D12-D14), Life on any
   neighbourhood and boundary (with B9), and LC 497 adopting PrefixSumSampler.
