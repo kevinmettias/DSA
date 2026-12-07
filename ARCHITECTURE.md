@@ -918,8 +918,15 @@ projects of their own (§17).
   `Graphs/Dags/Trees/` when it needs unique ancestry - and what it does is the folder beneath
   (`Graphs/ShortestPaths/`, `Graphs/Dags/Trees/Folding/`). A family whose implementations need
   different tiers splits along them, as the folds do (`Graphs/Folding/`, `Graphs/Dags/Folding/`,
-  `Graphs/Dags/Trees/Folding/`), so the tier an algorithm needs is read off its path. `Search/` holds
-  the searches over a state space. It holds the Operations not hardwired to one of this repo's
+  `Graphs/Dags/Trees/Folding/`), so the tier an algorithm needs is read off its path. The tier is
+  the guarantee its computation requires, not a property it establishes (owner, 2026-12-06):
+  `TopologicalSort` takes any graph and reports whether an ordering exists, so it lives in
+  `Graphs/` although only a DAG has one. A type whose entry points at several tiers run one engine -
+  `Reduce` and the traversals, whose tree entry points only choose an unguarded visit - lives at
+  its weakest; independent implementations that exploit different guarantees each live at their own
+  tier; a convenience overload or forwarding adapter does not decide placement; and a coherent API
+  is not split for the folders' sake, since the concept index states the specialization
+  relationships between its entry points. `Search/` holds the searches over a state space. It holds the Operations not hardwired to one of this repo's
   Representations (§13.5).
 - **`Mechanisms/` groups by family** (`Caches/`, `Allocation/`, `Timed/`), the families' own
   refinements beneath (`Allocation/Arenas/`).
@@ -938,6 +945,17 @@ projects of their own (§17).
   `Scan`, a sequence's running combinations under a monoid, stays with the monoids rather than in
   `Algorithms/Sequences/Scans/`: `PrefixSums` builds on it, and `DataStructures/` reads `Domain/`
   but not `Algorithms/` (§17.2, `LayeringTests`).
+
+**The standing rule (owner, 2026-12-06).** A component's physical depth reflects the guarantees it
+requires, not the properties it establishes, the structures it commonly operates on, or the
+applications it serves; those other relationships are the concept index's (§21.4). In full: a
+component belongs to the narrowest architectural domain that expresses its full generality, at the
+depth of the minimum guarantees its computation requires, and its other mathematical, behavioural
+and representational relationships are expressed apart from its location. The layout serves the
+architecture, not the reverse: an abstraction is first semantically exact, then general (it
+assumes nothing it does not need), composable through narrow contracts, specializable where a
+stronger guarantee removes machinery, and free of unjustified cost, and only then is the source
+layout chosen to communicate those properties.
 
 Folder names are plural families (`Heaps/`, `Stacks/`, `Caches/`), so no namespace shares the name
 of a type it holds. The seven reorgs before this one are recorded in

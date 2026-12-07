@@ -13218,6 +13218,36 @@ recorded, not authorized ("L12 recorded objectives").
   through a successor-chain witness, on a traversal and a fold, in two passes and an A/A (§21.5).
   It joins the next measurement pass (P3.4's, deferred by the 2026-12-04 directive) and does not run
   before it.
+- **O6 Move the eight graph algorithms to the tier they require — SPECIFIED (2026-12-06).**
+  - Why: the owner's placement answer; §13's rule.
+  - Change: `IFoldEvaluationStrategy`, `RecursiveFoldEvaluation`, `IterativeFoldEvaluation` and
+    `TreeFoldRecursion` to `Algorithms/Graphs/Dags/Trees/Folding/` beside `TreeFold`;
+    `IBinaryOrderStrategy` and `InOrderSlotReduceOrder` to `Algorithms/Graphs/Dags/Trees/Reducing/`;
+    `LevelGroupedBreadthFirstTraversal` to `Algorithms/Graphs/Dags/Trees/Traversal/BreadthFirst/`;
+    `Algorithms/Graphs/Dags/TopologicalSort/` (the sort and its ready frontiers) to
+    `Algorithms/Graphs/TopologicalSort/`. Namespaces follow the folders (§13.1); the moved types'
+    own tests move with them; callers gain the `using` they need; `suppressions.json`, §13.3's rows
+    and every current path in ARCHITECTURE.md follow, while history and ledger records keep the
+    paths they were written with. Types that require nothing of a topology stay where they are
+    (`ILevelGroupedHooks`, `FoldStack`, `IFoldAlgebra`), and `Reduce` and the traversals stay at the
+    graph tier: their entry points at both tiers run one engine.
+  - Done when: the build and every suite pass; the index and pages are regenerated and fresh; no
+    type's behaviour or public signature changes, only its namespace.
+  - Must not: split `Reduce` or a traversal, move a type that requires no topology, or rewrite a
+    history record's paths.
+- **O7 The constraint-placement test — SPECIFIED (2026-12-06).**
+  - Why: the owner's placement answer authorizes it, apart from `DepthLayoutTests`.
+  - Change: a test over every type under `Algorithms/Graphs/` that reads the topology tier each
+    entry point's constraints require - type-level and method-level, a contract's tier being the
+    depth of the folder that declares it, so a refined or inherited contract counts at its own
+    depth - takes an entry point's requirement as the strongest tier among its constraints and the
+    type's as the weakest among its non-private entry points, and fails when the folder is deeper
+    or shallower than that. A semantic precondition no constraint can express is declared in the
+    test's own table with its reason and overrides the computed tier; the test names placement, not
+    correctness.
+  - Done when: the test passes after O6; moving one of O6's types back fails it naming the type
+    and both tiers; a sanity floor fails a sweep that judged too few types.
+  - Must not: infer mathematical correctness, or merge with `DepthLayoutTests`.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
@@ -13677,7 +13707,8 @@ recommendation. The loop works on other items meanwhile.
   required for a new successor-chain contract, no obligation on Rust to reproduce it, and the
   adapters' cost is measured rather than assumed. The work is O2, O3 and O5.
 
-- **Does an algorithm's folder name its minimum input tier, or its subject?** What: §13 says an
+- **Does an algorithm's folder name its minimum input tier, or its subject? — ANSWERED
+  2026-12-06.** What: §13 says an
   algorithm lives under the most general shape it needs, so the tier it needs is read off its
   path. The external review of 069d2ef4 named two types that do not match; measured against every
   graph algorithm's constraints (`Generated/relationships.tsv` at `069d2ef44`), eight do.
@@ -13702,6 +13733,13 @@ recommendation. The loop works on other items meanwhile.
   the constraints. A guard on constraints, beside `DepthLayoutTests`' base-list check, would hold
   (a) or (b) mechanically; the review advises keeping the guard narrow, so it waits for the
   answer. Recommendation: (b).
+  **Answered 2026-12-06: (a), with an explicit rule for types at several tiers.** No exception
+  for `TopologicalSort`: a DAG is a condition of its success, not a precondition of calling it, so
+  it moves to the graph tier. A type whose entry points at several tiers run one engine stays at
+  its weakest; independent implementations exploiting different guarantees each go to their own
+  tier; forwarding adapters do not decide placement; a coherent API is not split for symmetry.
+  §13 states the rule and the standing principle behind it. A constraint-placement test is
+  authorized, kept apart from `DepthLayoutTests`' interface check. The work is O6 and O7.
 
 ### L12 loop decisions
 
@@ -21993,7 +22031,8 @@ From the external review of 069d2ef4, recorded and not specified:
   interface's generality reach its implementations.
 - **Machine-readable interpretations.** A `RepresentsAttribute` interpretation is free text, which
   is enough for a descriptive index; the review would give an interpretation a formal form only
-  once it acquires formal semantics, and no universal relationship language before then.
+  once it acquires formal semantics, and no universal relationship language before then (owner,
+  2026-12-06: deferred until a concrete consumer requires one).
 
 Not recorded as work: `ZipFoldAlgebra`'s two pooled buffers per combination, which its comment
 documents and phase 3's deferred measurement (P3.4) compares with the other fold forms. The review's
