@@ -82,8 +82,9 @@ commit beside it, as the rest of this file does.
     their strong play, `9dee5e01` and `a032d25f`; Pentago's rules are done, `f765df813`, its strong
     play open; Quarto's rules are done, `326ad294c`, its strong play open),
     capture (Go, Reversi, checkers; Reversi is done, `f4a8d4b38`, 4x4 solved and larger
-    boards' strong play open; Go's rules are done, 2026-12-07, ARCHITECTURE §17.10, its strong play
-    open; checkers is left), connection (Hex, on union-find), dominoes, Tetris (its well done
+    boards' strong play open; Go's rules are done, `9cb21344b`, its strong play open; checkers'
+    rules are done, 2026-12-07, ARCHITECTURE §17.10, English and international draughts as presets,
+    other rule sets' choices, boards past 64 dark squares and strong play open), connection (Hex, on union-find), dominoes, Tetris (its well done
     `73cbae0f5`; wall kicks and play open), the Rubik cube
     n × n × n (done `599cdd452`, with Schreier-Sims; solving open), Nim,
     Mastermind, Minesweeper and Lights Out. Nim is done as the octal games
@@ -14094,7 +14095,7 @@ investigations and eventual measurements.
     `HexGame.Next`, `PentagoGame.Next`, `QuartoGame.NthClearBit` (a select over the complement) and
     `ReversiGame.Next`. They are left to that session, which has been told `RankSelect` exists; two
     (Hex, Pentago) keep the selected bit as a mask, so their out-of-range move would need a guard
-    before the swap. Migrated by that session the same day: all four read `RankSelect.Select`, Quarto's
+    before the swap. Migrated by that session the same day (`d3e4ddc64`): all four read `RankSelect.Select`, Quarto's
     two clear-bit selects as `Select(~mask, ordinal)`, and Hex and Pentago guard the out-of-range move
     so it still places nothing (`1UL << 64` would be `1UL`); the games' tests, the 3x3 Hex, 4x4 Reversi
     and 2x2 Quarto solves among them, pass unchanged.
