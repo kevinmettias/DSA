@@ -13858,6 +13858,35 @@ investigations and eventual measurements.
       measurement, deferred.
     - (d) A path-compressed transition contract for the suffix tree and a future radix trie - wait
       for a second consumer.
+- **RQ3 The mask compaction, surveyed (2026-12-07, round 7; read-only).** The "nine `PopCount`
+  sites" are three operations, and only two of them compact:
+  - *Count* (the mask's cardinality), nine places: `LetterSet.Count`, `AlphabetSlots.Count`,
+    `GridChildren.Count`, `CellChildren.Count`, `Bitboard256.Count`, `BitboardGame` (twice),
+    `OpenLinesEvaluation` (three). A single `PopCount` call each; nothing to share.
+  - *Rank* (set bits below a position: a present child's slot in a packed array), three places:
+    `PackedTrieLayout.PositionOf`, `CentreFirstColumns` (Algorithms), and `Bitboard256.CountBelow`,
+    which adds a four-word layer over the one-word rank.
+  - *Select* (the position of the k-th set bit: a child's letter or step from its rank), six places,
+    each the same clear-the-lowest-bit loop and a trailing-zero count: `AlphabetSlots` (a child's
+    letter by rank), `DenseTrieLayout.PositionOfRank`, `GridChildren.Get`, `CellChildren.Get`,
+    `BitboardGame.NthSetBit`, and `Bitboard256.NthBit` - the only one with BMI2's `PDEP`, which finds
+    the bit in one instruction where the processor has it.
+  - So select is a real duplication: six copies of one word-level operation across two tiers
+    (DataStructures four, Domain two), with a faster form in one of them; rank's three copies add
+    the third tier, Algorithms. This is the second concrete case the dependency audit said would
+    reopen placement: a helper every copy can read must live in Domain, as `Scan` does.
+  - **Options for the owner.**
+    - (a) A word-level rank and select in `Domain/Computing/Binary/`, beside `BitWidths` (a fact
+      about machine words, as `BitWidths` is), read by every one-word rank and select above;
+      `Bitboard256` keeps its four-word layer on top. Results are identical. Recommended, with `PDEP` included, the
+      choice the library already made for `Bitboard256`; the speed change reaching the trie and
+      grid children views is then measured when measurement reopens, and the plain loop is one line
+      to restore if it loses. Settles the audit's second case by placement, not by changing the four
+      areas.
+    - (b) The same helper without `PDEP`, so no site's speed changes until measurement: removes the
+      copies, defers the speed question.
+    - (c) Leave the copies: each is three lines and correct; the duplication stays visible in this
+      record.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
