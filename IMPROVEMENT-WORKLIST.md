@@ -13268,6 +13268,13 @@ recorded, not authorized ("L12 recorded objectives").
   each strategy gives the same height, size and combine order over both (order compared within a
   strategy, since recursion combines in post-order and the iterative strategy in reverse
   breadth-first order). Every suite passes; the index is regenerated.
+  Removed API surface (recorded 2026-12-06 at the owner's request):
+  `RecursiveFoldEvaluation<TNode>.Evaluate<TTopology, TChildren, TOrder, TOrderedChildren, TAlgebra,
+  TResult>(TNode root, TAlgebra algebra)` and the same member of `IterativeFoldEvaluation<TNode>`.
+  Consumers checked across the solution: the five direct calls in `RecursiveFoldEvaluationTests` (2)
+  and `IterativeFoldEvaluationTests` (3), rewritten; no library type, solution or benchmark called
+  either, and the build would refuse any caller left. `TreeFold`'s reference-node strategy overloads
+  are unchanged and give the same convenience with the null-root check in front.
   - Why: the owner's third answer of the day completes O3: `IFoldEvaluationStrategy<TVertex>` admits
     value vertices, its two implementations do not.
   - Change: `RecursiveFoldEvaluation<TVertex>` and `IterativeFoldEvaluation<TVertex>` take any
@@ -13472,6 +13479,31 @@ specify first (recommended order: (b), which completes an existing structure's r
 engines with no new abstraction; then (a) and (e) together, since the quad tree is the first consumer
 a k-slot view would serve; (c) and (d) after; AR3 waits for measurement).
 
+**Answered 2026-12-06.** AR1 is authorized, as a maintained architectural reference the concept
+index may later consume through its existing relationships, never a second metadata system. Its
+model separates ten properties - branching bound (unbounded, bounded, exact), configured arity
+(compile time, construction time, per vertex), occupied degree (the relationships actually
+present), positional semantics (distinguished slots or compact enumeration), occupancy (full,
+partial, sparse, full-or-none), labeling (positional, keyed, symbolic), direction (successor,
+predecessor, both), representation (materialized, implicit, computed), ordering (unspecified,
+positional, sorted) and mutability (fixed or maintained) - and keeps a vertex's degree apart from
+the arity of a relation itself (four successors is not a relation among four objects). AR2 runs as
+research priorities, not seven interfaces: (1) the d-ary heap's successor witness, (2) a general
+positional-slot capability, (3) the mask-to-rank compaction, (4) parent relationships, (5)
+full-or-none branching, (6) labeled transitions, (7) what a dedicated arity eliminates. AR2.1 - the
+d-ary heap's implicit successor topology over binary, ternary and quaternary heaps, consumed by
+the general engines while the dedicated heap stays - is to be specified for review, and
+`IChildSlots` is not broadened: its documented domain is binary, and a binary view of a d-ary heap
+is legitimate only when its branching factor is guaranteed to be two. AR2.2 investigates general
+positional access after AR2.1, across binary trees, d-ary heaps, quad trees, octrees, tries and
+grids, to find what they share rather than force an integer-slot abstraction. The other findings
+are treated cautiously: duplicated constants are not duplicated concepts until their semantics
+agree; the compactions merge only if bit width, ordering and numeric semantics agree; parent
+access, predecessor enumeration and inverse transitions are not interchangeable by default. The
+`TrieTransitionStore` comment is corrected separately, after confirming the contract. Each AR2
+implementation follows review of its own specification; AR3 stays deferred; AR4 follows the
+investigations and eventual measurements.
+
 ### L12 continuous operation (owner, 2026-12-03)
 
 The owner asked for development to run continuously for days at a time, like the mod manager's
@@ -13580,6 +13612,8 @@ recommendation. The loop works on other items meanwhile.
   `dataset-report` from an upstream source that resolves `main`, so neither the record nor its
   provenance is preserved. P2.8f specifies keeping them, deferred with the LeetCode tiers; the
   differential use of valid inputs with malformed answers is a recorded objective.
+  The deferral to P2.8f is accepted (owner, 2026-12-06): when the tiers reopen, the upstream
+  revision is pinned and each excluded record is kept with its provenance and exclusion reason.
 - **D35 — how does a child-slot view over a dense value vertex state an empty slot, and may
   `IChildSlots` change?** (Renumbered from D16 on 2026-12-04: the deferred list's workload block
   already holds D16 for Concatenated Words, so the later item takes the next free number.) What:
@@ -13876,6 +13910,15 @@ recommendation. The loop works on other items meanwhile.
   `CatalogJudge` never judges a case without a recorded output, so removing its promise cannot
   fail `CatalogCaseTests` - and its record substitutes the promise tests' pinned counts as the
   load-bearing proof; that one deviation is stated here rather than read as the prescribed proof.
+  Why the prescribed proof was ineffective, and why the substitute carries the same obligation
+  (owner's condition, recorded 2026-12-06): P2.8's proof shows a promise is load-bearing by
+  removing it and watching its newly kept cases fail `CatalogCaseTests`. A `NoAnswer` case has no
+  recorded output, so `CatalogJudge` never judges it and removing its promise can change no
+  verdict - the proof would pass with or without the promise and so proves nothing. What the
+  obligation asks of such a case is that the promise is what keeps it out of the judged set; the
+  promise tests pin, over the whole catalog, exactly which cases each promise keeps and excludes,
+  and deleting a promise's check fails those pins and restoring it passes them. That is the same
+  obligation stated where it can fail.
   P2.8c stands beside P2.8a, P2.8d and P2.8e as landed.
 
 - **Fold `IIndexedSequence` into `IMutableRandomAccessSequence`? — ANSWERED 2026-12-06.** What: `IIndexedSequence<Element>`
