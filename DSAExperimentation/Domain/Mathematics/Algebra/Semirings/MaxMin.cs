@@ -6,6 +6,10 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // best of two paths is the wider (Add is the maximum), so a closure over it is the widest-path problem.
 // Zero is the type's minimum, "no capacity", and One its maximum, the unlimited capacity of the empty
 // path. Both operations are idempotent and a cycle can never widen a path, so the closure is exact.
+//
+// Numeric domain: exact for every value between MinValue and MaxValue. A floating-point type has
+// values beyond them - the infinities, where Zero and One stop being identities - and NaN, which
+// Max and Min propagate; neither belongs in a capacity.
 /// <summary>The max-min semiring: Add is the maximum, Multiply is the minimum; capacities of the widest path.</summary>
 /// <typeparam name="Element">An ordered type whose minimum stands for "no capacity" and maximum for "unlimited".</typeparam>
 public readonly struct MaxMin<Element> : ISelectiveSemiring<Element>

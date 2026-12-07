@@ -6,6 +6,11 @@ namespace DSAExperimentation.DataStructures.Graphs;
 // kept separate from IChildren rather than unifying them (with IChildren as the
 // "TEdgeData = Unit" case) - every existing IChildren consumer would otherwise pay
 // to unpack data it never asked for.
+// to unpack data it never asked for.
+//
+// An edge is its data and its target, with no identity of its own: two parallel edges with equal data
+// are indistinguishable to an algorithm reading them. Multigraph, flow and edge-mutation algorithms
+// would need an edge identity this contract does not state.
 /// <summary>An indexed view over one node's edges, each a target node plus data such as a weight.</summary>
 public interface IEdges<TNode, TEdgeData>
 {

@@ -5,7 +5,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Properties;
 // Clear advances the generation in O(1) instead of wiping the array, and the same set serves every run
 // with no reallocation and no O(n) reset. When the generation would overflow, Clear wipes the stamps
 // once and starts again. Copies share the stamps and the generation; the default value holds neither.
-/// <summary>A dense vertex set whose Clear is O(1), by generation stamps, for reuse across runs.</summary>
+/// <summary>A dense vertex set whose Clear is O(1) amortized, by generation stamps, for reuse across runs.</summary>
 /// <typeparam name="TVertex">The vertex type.</typeparam>
 /// <typeparam name="TVertices">The dense universe that numbers the vertices.</typeparam>
 public readonly struct StampedDenseVertexSet<TVertex, TVertices> : IVertexSet<TVertex>
@@ -64,6 +64,9 @@ public readonly struct StampedDenseVertexSet<TVertex, TVertices> : IVertexSet<TV
         return true;
     }
 
-    /// <summary>Empties the set in O(1) by advancing the generation.</summary>
+    /// <summary>
+    /// Empties the set by advancing the generation: O(1), except when the generation wraps and the stamps are
+    /// wiped in O(n).
+    /// </summary>
     public void Clear() => _generation.Advance(_stamps);
 }

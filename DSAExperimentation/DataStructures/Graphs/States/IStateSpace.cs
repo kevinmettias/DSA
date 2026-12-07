@@ -4,6 +4,11 @@ namespace DSAExperimentation.DataStructures.Graphs.States;
 // are direct and inline: a combination lock's wheel turns, a sliding puzzle's slides, a car's
 // accelerate-and-reverse. The space numbers its states so the graph can enumerate them, and writes
 // a state's successors into a buffer the builder owns, so no move allocates a list.
+// a state's successors into a buffer the builder owns, so no move allocates a list.
+//
+// This is the bounded, enumerable specialization of a state space: a numbered universe and a bound on
+// any state's successors. A search that needs only the states one move away needs neither, and runs
+// over a computed ISuccessors - StateSpaceSuccessors adapts this contract to one.
 /// <summary>A finite set of states, numbered, and the moves that lead from one state to others.</summary>
 /// <typeparam name="TState">One state of the space.</typeparam>
 public interface IStateSpace<TState>

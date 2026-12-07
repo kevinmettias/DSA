@@ -1,12 +1,14 @@
 namespace DSAExperimentation.DataStructures.Sequences.Arrays;
 
-// The buffer that does not grow: it fills an array the caller provides and never allocates, so its
+// The buffer that does not grow: it fills an array the caller provides and allocates nothing after its
+// construction - which allocates its one small fill cell, below - so its
 // capacity is the array's length and appending past it throws - the bound the caller chose when sizing
 // the array. Because the caller owns the array, the same buffer can be emptied and reused across runs:
 // a search's frontier or any other algorithm workspace that should cost nothing after the first run.
 //
 // The fill count lives in a small shared cell, not in the struct, so copies of the buffer share both
-// the array and its count. The default value holds neither and throws on first use.
+// the array and its count. The caller owns the elements' storage; the buffer owns that bookkeeping.
+// The default value holds neither and throws on first use.
 /// <summary>An indexed buffer over a caller-provided array, holding at most the array's length.</summary>
 /// <typeparam name="Element">The element type stored.</typeparam>
 public readonly struct FixedIndexedBuffer<Element> : IIndexedBuffer<Element>

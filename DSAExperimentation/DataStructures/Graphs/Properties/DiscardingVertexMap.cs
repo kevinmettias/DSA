@@ -6,6 +6,13 @@ namespace DSAExperimentation.DataStructures.Graphs.Properties;
 // algorithm with an optional per-vertex output - a search's predecessors - takes the map as a type
 // argument, and a caller who does not want the output passes this one, so whether to record is decided
 // by the type at compile time rather than by a null check at every write.
+// by the type at compile time rather than by a null check at every write.
+//
+// It is safe only where the algorithm writes the map and never reads it back. The contract cannot say
+// so - an IVertexMap that retains nothing satisfies the same interface as one that does - so the
+// condition is the caller's: ShortestPath, its one consumer, only ever Sets its predecessors, and its
+// path reconstruction reads the caller's own Dictionary, never this map. Separating writable output
+// from retained storage is a recorded question (the external review of 2026-12-06).
 /// <summary>A vertex map that keeps nothing, for an algorithm output the caller does not want.</summary>
 /// <typeparam name="TVertex">The vertex type.</typeparam>
 /// <typeparam name="TValue">The value type the algorithm would have recorded.</typeparam>

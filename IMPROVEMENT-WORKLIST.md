@@ -22531,6 +22531,49 @@ toward identity, representation and workspace, with no wider authorization and n
   new families (the Algorithms and Other collections rows). Its verification dimensions - laws,
   invariants, observational equivalence, mutation preservation, resource, lifetime and failure
   guarantees, determinism, applicability - extend §21.5.
+- **Addressed without an owner decision (2026-12-06, at the owner's request).** Comments made true and
+  limits pinned, no behaviour changed:
+  - *The numeric-domain audit.* Every algebraic witness's claimed laws were read against its numeric
+    domain, and each now states it. `IMonoid` and `ISemiring` say a witness's laws hold on a stated
+    domain.
+
+    | Witness | Laws hold exactly | Where they fail or are approximate |
+    | --- | --- | --- |
+    | `Addition`, `Multiplication` | fixed-width integers, as arithmetic modulo 2^width (overflow is unchecked); a range sum from wrapped prefix differences is right whenever it fits | floating point: up to rounding |
+    | `Minimum`, `Maximum` | values within MaxValue (MinValue) | a floating type's infinity beyond the identity; NaN acts as the minimum under `CompareTo` |
+    | `BitwiseXor`, `BooleanSemiring` | everywhere | - |
+    | `DirectProduct`, `LexicographicProduct` | where their components' laws hold (and, for the lexicographic product, a cancellative first Multiply, as stated) | - |
+    | `MinPlus` | non-negative values, saturation included (a true distance equal to the maximum reads as unreachable); small values whose sums stay in range | a negative operand at the type's edge breaks associativity; a sum past the minimum reads as unreachable |
+    | `MaxMin` | values between MinValue and MaxValue | a floating type's infinities and NaN |
+    | `MaxTimes` | dyadic probabilities | floating point generally: up to rounding, and underflow reads as no path |
+
+    `SemiringLawTests` was asserting min-plus's laws over a sample with negatives, which passed only
+    because no value sat near the maximum but the maximum itself. It now checks two domains where the
+    laws hold - the original small values, and non-negative values through saturation (`int.MaxValue
+    - 2` to `int.MaxValue`) - and pins the review's counterexample as the stated limit, as P2.162 made
+    the exact-cover boundary a law. Whether min-plus should refuse negative operands, clamp at the
+    minimum, or keep its behaviour is the owner's.
+  - *Stamped clearing.* `StampedDenseVertexMap` and `StampedDenseVertexSet` now call `Clear` O(1)
+    amortized, with the O(n) stamp wipe at the generation's wrap, and the map says its clearing is
+    logical: values stay in place, unreadable, and a reference-typed value stays reachable until
+    overwritten.
+  - *Discarding output.* Audited: `ShortestPath`, its one consumer, only ever `Set`s the predecessors it
+    is given, and its path reconstruction reads the caller's `Dictionary`, so no algorithm reads back a
+    discarding map today. `DiscardingVertexMap`'s comment states the condition the contract cannot.
+  - *Storage and metadata ownership.* `FixedIndexedBuffer`'s comment said it never allocates; it
+    allocates its fill cell at construction. It now says so, and that the caller owns the elements and
+    the buffer its bookkeeping.
+  - *Scratch storage, stated.* `SemiringPathSearch` and `IterativeFoldEvaluation` now say what each
+    call allocates.
+  - *Contracts' limits, stated.* `IStateSpace` names itself the bounded, enumerable specialization and
+    points to `ISuccessors` (through `StateSpaceSuccessors`) for local transitions; `IEdges` says an
+    edge has no identity of its own; `IChildren` says `Get` carries no complexity law, unlike
+    `IRandomAccessSequence`'s.
+- **Still the owner's:** separating readable, writable and retained property contracts;
+  identity-indexed property storage beyond graphs; reusable-workspace and bounded execution surfaces;
+  allocation-free `HashMap` enumeration and live views; a minimal state-transition contract; edge
+  identity; min-plus's behaviour on negative operands; the audit of foundational operations against
+  the tier rules; and every program's ordering beyond the arity sequence.
 
 Not recorded as work: `ZipFoldAlgebra`'s two pooled buffers per combination, which its comment
 documents and phase 3's deferred measurement (P3.4) compares with the other fold forms. The review's

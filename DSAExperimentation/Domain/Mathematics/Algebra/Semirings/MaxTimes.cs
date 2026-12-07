@@ -8,6 +8,10 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // certain empty path. It is selective (Add is the maximum), and extending a path never makes it more
 // likely while every edge value lies in [0, 1], which is the condition SemiringPathSearch needs; a value
 // outside that range is the caller's precondition violation.
+//
+// Numeric domain: over a floating-point type the laws hold only up to rounding - a product of three
+// probabilities can differ in its last bits by grouping, and a long path's value can underflow to 0,
+// reading as no path - so its law tests use dyadic probabilities, whose products are exact.
 /// <summary>The max-times semiring over probabilities: Add is the maximum, Multiply the product; the most reliable path.</summary>
 /// <typeparam name="Element">A numeric type holding probabilities in [0, 1].</typeparam>
 public readonly struct MaxTimes<Element> : ISelectiveSemiring<Element>

@@ -6,6 +6,10 @@ namespace DSAExperimentation.DataStructures.Graphs;
 // non-virtual calls all the way down to the backing storage. No interface
 // dispatch, no boxing, unlike IReadOnlyList<TNode> - Get is a named lookup
 // rather than an indexer precisely so this stays a non-collection contract.
+// rather than an indexer precisely so this stays a non-collection contract.
+//
+// Get carries no complexity law, unlike IRandomAccessSequence's O(1) Get: a view may compute its child
+// (a grid's popcount over its open steps) or walk to it (a hashed trie's rank fetch is O(n)).
 /// <summary>An indexed view over one node's children.</summary>
 public interface IChildren<TNode>
 {

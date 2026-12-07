@@ -10,7 +10,9 @@ namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
 // deep, unbalanced tree the way RecursiveFoldEvaluation's recursion can. Per the
 // purity caveat on IFoldAlgebra, it produces exactly the same result as
 // RecursiveFoldEvaluation for any pure algebra; it's a different way to compute the
-// same fold, not a different traversal order in any way a caller can observe.
+// same fold, not a different traversal order in any way a caller can observe. The
+// price is storage it allocates per call: the discovery queue and order, a child list per
+// node and a result per node in a dictionary - the recursion keeps none of that.
 //
 // IFoldEvaluationStrategy's Evaluate takes the tree as a TSuccessors value (ARCHITECTURE.md
 // §3.2) over any vertex (O8): a reference node arrives through StaticTreeSuccessors, as TreeFold's

@@ -4,15 +4,36 @@ namespace DSAExperimentation.Tests.Domain.Mathematics.Algebra.Semirings;
 
 // The semiring laws a path closure relies on, checked exhaustively over small value sets that include
 // each semiring's Zero: Add a commutative monoid, Multiply a monoid, distribution on both sides and Zero
-// annihilating. Min-plus is held to them with its saturating Zero (int.MaxValue) among the values.
+// annihilating. Min-plus is held to them with its saturating Zero (int.MaxValue) among the values, over
+// two domains where they hold - small values whose sums never leave the type, and non-negative values
+// up to the maximum, where saturation happens - and its limit is pinned where they do not: a negative
+// operand at the type's edge breaks associativity (MinPlus' comment; the review of 2026-12-06).
 public sealed class SemiringLawTests
 {
     private static readonly int[] IntValues = [-3, -1, 0, 1, 2, 5, int.MaxValue];
+    private static readonly int[] NonNegativeThroughSaturation = [0, 1, 2, 5, int.MaxValue - 2, int.MaxValue - 1, int.MaxValue];
     private static readonly int[] CapacityValues = [int.MinValue, -2, 0, 1, 4, int.MaxValue];
     private static readonly bool[] BoolValues = [false, true];
 
     [Fact]
-    public void MinPlus_SatisfiesTheSemiringLaws() => AssertLaws<MinPlus<int>, int>(IntValues);
+    public void MinPlus_SatisfiesTheLaws_WhereNoSumLeavesTheType() => AssertLaws<MinPlus<int>, int>(IntValues);
+
+    // Sums past the maximum saturate to it whichever way they are grouped, so the laws survive saturation
+    // over non-negative values.
+    [Fact]
+    public void MinPlus_SatisfiesTheLaws_OverNonNegativeValuesThroughSaturation() =>
+        AssertLaws<MinPlus<int>, int>(NonNegativeThroughSaturation);
+
+    // The stated limit, not a law: a negative operand at the type's edge. (M - 1) extended by 10 saturates
+    // to M, which -10 cannot bring back, while extending by (10 extended by -10) leaves M - 1.
+    [Fact]
+    public void MinPlus_NegativeOperandAtTheTypesEdge_BreaksAssociativity()
+    {
+        const int nearMaximum = int.MaxValue - 1;
+
+        Assert.Equal(int.MaxValue, MinPlus<int>.Multiply(MinPlus<int>.Multiply(nearMaximum, 10), -10));
+        Assert.Equal(nearMaximum, MinPlus<int>.Multiply(nearMaximum, MinPlus<int>.Multiply(10, -10)));
+    }
 
     [Fact]
     public void MaxMin_SatisfiesTheSemiringLaws() => AssertLaws<MaxMin<int>, int>(CapacityValues);
@@ -40,6 +61,7 @@ public sealed class SemiringLawTests
     public void MinPlus_Multiply_SaturatesInsteadOfOverflowing()
     {
         Assert.Equal(int.MaxValue, MinPlus<int>.Multiply(int.MaxValue - 1, 2));
+        // A sum past the minimum also reads as unreachable: the stated limit of MinPlus' comment.
         Assert.Equal(int.MaxValue, MinPlus<int>.Multiply(int.MinValue, -1));
         Assert.Equal(int.MaxValue, MinPlus<int>.Multiply(int.MaxValue, -5));
     }

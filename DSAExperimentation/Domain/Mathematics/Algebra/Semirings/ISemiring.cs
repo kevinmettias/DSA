@@ -12,6 +12,10 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // path-closure consumer may state further laws it needs (idempotent Add, cycles that cannot improve a
 // path), as AlgebraicPathClosure does.
 //
+// A witness's laws hold on a numeric domain, which it states: finite arithmetic wraps, saturates or
+// rounds, and a law true of the integers or the reals can fail at the type's edges (the external
+// review of 2026-12-06; the audit is in the ledger's L12 recorded objectives).
+//
 // A static-abstract witness, as IMonoid is: each operation is a stateless pure function of its inputs.
 /// <summary>An algebra of two operations - choosing (Add) and extending (Multiply) - with their identities.</summary>
 /// <typeparam name="Element">The value combined: a distance, a capacity, a reachability flag.</typeparam>

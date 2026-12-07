@@ -24,6 +24,10 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 // only one structure needs never joins the chain; it goes in a structure-local refinement, which is
 // what IRangeUpdateOperation is. ARCHITECTURE.md §11.4 has the full argument.
 //
+// A witness's laws hold on a numeric domain, which it states: finite arithmetic wraps, saturates or
+// rounds, and a law true of the integers or the reals can fail at the type's edges (the external
+// review of 2026-12-06; the audit is in the ledger's L12 recorded objectives).
+//
 // A static-abstract witness rather than a runtime object like IComparer<T>: sum, min, max and gcd are
 // as open-ended as any comparer, but each is a stateless pure function whose every input arrives
 // through its member signatures, closed over at the instantiation site - the reason IHeapOrder and

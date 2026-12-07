@@ -4,6 +4,9 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 
 // Identity is Element.MinValue - the mirror image of Minimum<Element>'s reasoning: Combine(MinValue, x)
 // must always resolve to x for a "no overlap" query branch to be invisible to the result.
+// Numeric domain: exact for every value no less than MinValue. A floating-point type has one below it -
+// negative infinity - and Combine(Identity, -infinity) is MinValue, not -infinity, so the identity law
+// fails there.
 /// <summary>
 /// Combines elements by keeping the larger, or the left one on a tie, with <c>Element.MinValue</c> as the identity.
 /// </summary>

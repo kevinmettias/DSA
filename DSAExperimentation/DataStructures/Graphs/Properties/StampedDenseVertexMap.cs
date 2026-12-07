@@ -8,7 +8,13 @@ namespace DSAExperimentation.DataStructures.Graphs.Properties;
 // reuses the arrays as they stand - a stale value is simply not current. As StampedDenseVertexSet does,
 // it wipes the stamps once when the generation would overflow. Copies share the arrays and the
 // generation; the default value holds none of them.
-/// <summary>A dense vertex map whose Clear is O(1), by generation stamps, for reuse across runs.</summary>
+// generation; the default value holds none of them.
+//
+// Clearing is logical, not physical: Clear makes every value unreadable, but leaves it in the array
+// until a later Set overwrites it, so a reference-typed value stays reachable - kept alive - after the
+// run that set it. And Clear is O(1) amortized, not always: once every int.MaxValue - 1 clears the
+// generation wraps and Generation.Advance wipes the stamps, O(n).
+/// <summary>A dense vertex map whose Clear is O(1) amortized, by generation stamps, for reuse across runs.</summary>
 /// <typeparam name="TVertex">The vertex type.</typeparam>
 /// <typeparam name="TValue">The value kept per vertex.</typeparam>
 /// <typeparam name="TVertices">The dense universe that numbers the vertices.</typeparam>
@@ -59,6 +65,9 @@ public readonly struct StampedDenseVertexMap<TVertex, TValue, TVertices> : IVert
         _stamps[index] = _generation.Current;
     }
 
-    /// <summary>Unsets every vertex in O(1) by advancing the generation.</summary>
+    /// <summary>
+    /// Unsets every vertex by advancing the generation: O(1), except when the generation wraps and the stamps
+    /// are wiped in O(n). The values stay in place, unreadable, until overwritten.
+    /// </summary>
     public void Clear() => _generation.Advance(_stamps);
 }
