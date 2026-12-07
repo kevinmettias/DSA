@@ -14089,6 +14089,32 @@ investigations and eventual measurements.
     `ReversiGame.Next`. They are left to that session, which has been told `RankSelect` exists; two
     (Hex, Pentago) keep the selected bit as a mask, so their out-of-range move would need a guard
     before the swap.
+- **The reusable workspace surface and its lifecycle rule - DONE (2026-12-07, round 8, H3), G5's
+  recommended option (a), `ShortestPath` first.**
+  - `ShortestPath.Dijkstra`'s workspace overload: every piece of the search's state is the caller's -
+    the frontier (an `IPriorityQueue`), the distances (`IVertexMap`), the settled set (`IVertexSet`)
+    and the predecessors (`IVertexSink`, so a `DiscardingVertexSink` when no path is wanted). It runs
+    the same `Explore` as the allocating overloads with the exhaustive goal, refuses a frontier that
+    does not start empty (`ArgumentException`, as the frontier overloads already did), and returns
+    nothing: the answer is in the caller's maps.
+  - The lifecycle rule, stated once in ARCHITECTURE.md's property-map paragraph: a supplied map, set
+    or frontier is the caller's; the algorithm presumes it empty unless its contract says it
+    accumulates across calls (`Reduce.Graph`'s visited set does); on return what it filled holds the
+    answer until cleared; after a call that throws every piece is unspecified until cleared; a reset
+    costs what the representation's reset costs (O(1) stamped, O(n) `ClearAndRelease` or a dense
+    array). The allocating overloads stay the convenience surface.
+  - Correction to G5's survey: a caller-supplied frontier already existed - the frontier overloads
+    of Dijkstra and A*, and A*'s `FrontierAndPredecessors` bundle (frontier and predecessor
+    dictionary) - with the distances still allocated inside. The new overload is the first that
+    leaves no per-call allocation in the engine.
+  - Tests (`ShortestPathWorkspaceTests`, 2): one heap and three stamped maps, allocated once, serve
+    a search from each of 30 vertices of a random graph, cleared in O(1) between searches; every
+    search's distances equal the allocating overload's, every recorded predecessor lies on a
+    shortest path, and the frontier ends empty. A frontier holding a candidate is refused.
+    Load-bearing check: removing the emptiness guard fails the refusal test; restored
+    byte-identically.
+  - Left for later items of program C: the connectivity algorithms' and `SemiringPathSearch`'s
+    workspaces (the latter's indexed heap is not a property map), and bounded execution (option (c)).
   - Tests (`RankSelectTests`, 2): rank at every position of 404 words (random densities and the edge
     words) against a bit-by-bit count; select at every rank against the set bits listed, 64 at the
     popcount, for both the deposit and the clearing forms. Load-bearing checks: an off-by-one in the

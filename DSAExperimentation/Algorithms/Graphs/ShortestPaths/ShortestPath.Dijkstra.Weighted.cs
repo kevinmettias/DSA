@@ -138,6 +138,54 @@ public static partial class ShortestPath
             weighted, source, default, search.Frontier, search.Predecessors);
     }
 
+    // The workspace form (round 8, H3; the ledger's G5, option (a)): every piece of the search's state is
+    // the caller's - the frontier, and the distances, settled set and predecessors as property maps - so a
+    // caller running many searches over one graph allocates them once, and a stamped map and set reset
+    // in O(1) between runs. The lifecycle is ARCHITECTURE.md's workspace rule: the frontier and the maps
+    // start empty; the distances and predecessors hold the answer until the caller clears them; after a
+    // search that throws, every piece is unspecified until cleared. The overloads above are the
+    // convenience surface over the same Explore.
+    /// <summary>
+    /// Fills caller-supplied property maps with the shortest distance from the source to every vertex it reaches
+    /// and each reached vertex's predecessor, drawing candidates from a caller-supplied priority queue; correct
+    /// only when no edge weight is negative.
+    /// </summary>
+    /// <param name="weighted">The graph's weighted adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="source">The vertex every distance is measured from.</param>
+    /// <param name="frontier">An empty priority queue draining lowest priority first, which the search fills and empties.</param>
+    /// <param name="distances">
+    /// A map with no value set, which the search fills: each vertex reachable from <paramref name="source"/>, the
+    /// source itself at zero, gets its shortest distance, and an unreached vertex stays unset.
+    /// </param>
+    /// <param name="settled">An empty set, which the search fills with every vertex whose distance it settles.</param>
+    /// <param name="predecessors">
+    /// Receives each reached vertex's predecessor on a shortest path, the source excepted; a
+    /// <see cref="DiscardingVertexSink{TVertex, TValue}"/> when no path is wanted.
+    /// </param>
+    /// <exception cref="ArgumentNullException"><paramref name="frontier"/> is null.</exception>
+    /// <exception cref="ArgumentException"><paramref name="frontier"/> already holds candidates.</exception>
+    public static void Dijkstra<TWeighted, TVertex, TEdges, TWeight, TFrontier, TDistances, TSettled, TPredecessors>(
+        TWeighted weighted, TVertex source, TFrontier frontier, TDistances distances, TSettled settled, TPredecessors predecessors)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where TFrontier : class, IPriorityQueue<(TVertex Node, TWeight Priority), ByPriorityOrder<TVertex, TWeight>>
+        where TDistances : struct, IVertexMap<TVertex, TWeight>
+        where TSettled : struct, IVertexSet<TVertex>
+        where TPredecessors : struct, IVertexSink<TVertex, TVertex>
+    {
+        ArgumentNullException.ThrowIfNull(frontier);
+
+        if (frontier.Count != 0)
+        {
+            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
+        }
+
+        _ = Explore<TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>, TFrontier, TDistances, TSettled, TPredecessors>(
+            weighted, source, default, frontier, new SearchMaps<TDistances, TSettled, TPredecessors>(distances, settled, predecessors));
+    }
+
     // Over a dense universe the search's distances and settled set are a DenseVertexMap and a
     // DenseVertexSet - one array slot per vertex and no hash - and no predecessors are kept. The
     // vertex is any notnull type, so an int-indexed graph runs with no boxing and no dictionary.
