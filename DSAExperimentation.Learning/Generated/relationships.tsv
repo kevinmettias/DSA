@@ -3244,6 +3244,8 @@ DSAExperimentation.Domain.Games.PositionalGames.InARow.Pentago.PentagoRules`1	re
 DSAExperimentation.Domain.Games.PositionalGames.InARow.TicTacToe.TicTacToeBoard	implements	DSAExperimentation.Domain.Games.PositionalGames.InARow.IMnkShape	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Games.PositionalGames.PositionalGame`1	requires	DSAExperimentation.Domain.Games.PositionalGames.IPlacementRule	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Games.PositionalGames.PositionalGame`1	requires	DSAExperimentation.Domain.Games.Turns.ITurnOrder	Declared	declaration: generic constraint
+DSAExperimentation.Domain.Games.Reversi.ReversiGame	implements	DSAExperimentation.Domain.Mathematics.GameTheory.IAlternatingGame`2	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Games.Reversi.ReversiGame	implements	DSAExperimentation.Domain.Mathematics.GameTheory.ITransition`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Games.SlidingPuzzle.EightPuzzle	implements	DSAExperimentation.Domain.Games.SlidingPuzzle.IPuzzleBoard	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Games.SlidingPuzzle.FifteenPuzzle	implements	DSAExperimentation.Domain.Games.SlidingPuzzle.IPuzzleBoard	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Games.SlidingPuzzle.PuzzleSlides`1	implements	DSAExperimentation.DataStructures.Graphs.States.IStateSpace`1	Declared	declaration: implemented interface
