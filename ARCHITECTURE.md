@@ -900,7 +900,9 @@ projects of their own (§17).
   `Graphs/Dags/Trees/Binary/`. A question several shapes answer - a range
   query, a priority queue, a substring index - is a capability in `DataStructures/Capabilities/`,
   since no one shape owns it. The structure's Operations type lives with it when that type is
-  hardwired to the one Representation (§5 step 7, §13.5).
+  hardwired to the one Representation (§5 step 7, §13.5). `DepthLayoutTests` holds every tier to the
+  rule's sharpest form: no library type implements or extends an interface declared in a folder
+  beneath its own, which would make the subfolder hold what its parent refines.
 - **`Algorithms/` mirrors that depth**: an algorithm lives under the most general shape it needs -
   `Sequences/` for a sequence, `Graphs/` for any graph, `Graphs/Dags/` when it needs acyclicity,
   `Graphs/Dags/Trees/` when it needs unique ancestry - and what it does is the folder beneath
