@@ -1,7 +1,6 @@
 using System.Collections.Immutable;
 using DSAExperimentation.Domain.Mathematics.Lattices;
 using DSAExperimentation.Domain.Mathematics.Polyominoes;
-using DSAExperimentation.Tests.Domain.Mathematics.Lattices.Fixtures;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Polyominoes.Fixtures;
 

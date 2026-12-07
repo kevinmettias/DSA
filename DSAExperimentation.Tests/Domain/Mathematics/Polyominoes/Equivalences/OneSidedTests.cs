@@ -1,6 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Lattices;
 using DSAExperimentation.Domain.Mathematics.Polyominoes.Equivalences;
-using DSAExperimentation.Tests.Domain.Mathematics.Lattices.Fixtures;
 
 namespace DSAExperimentation.Tests.Domain.Mathematics.Polyominoes.Equivalences;
 

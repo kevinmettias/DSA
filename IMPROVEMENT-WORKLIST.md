@@ -45,6 +45,9 @@ commit beside it, as the rest of this file does.
     60-68 bytes), so their tests hold them to the presets instead. GridDirections' TODO on other
     lattices stays for B9.
   - **B9, other lattices.** Hex and triangular tilings, Z^n, and Life on them; a plan of its own.
+    The hexagonal lattice is done (2026-12-07, ARCHITECTURE §17.10): `HexStep` in the library, its six
+    neighbors, and hexagonal boards as a `GridRegion` under them, Life's among them. Open: the
+    triangular grid (two orbits of cells, so no lattice) and Z^n.
   - O8 below is this plan's open question.
 - **L3. The games program.** 2026-11-02: "we should also include, go, checkers, connect 4, dominos,
   quatro, pentago, hex, reversi, five in a row, and other popular games that are a matter of logic,
@@ -140,11 +143,11 @@ commit beside it, as the rest of this file does.
   die, and do the same for other things too." Done: dice, keypads, path notations, locks, Life and
   Sudoku's names; the compass rose of any number of points, with 4, 8, 16 and 32 as presets
   (`b7c73bcc7`, ARCHITECTURE §17.10); Java package names as a path notation (`87553e1b3`); Life on
-  any square-lattice neighborhood of up to eight steps and a bounded or toroidal edge (2026-12-07,
-  ARCHITECTURE §17.10). Left: the most general form of the Mechanisms (Cache, ExpiringSet,
-  SmallestFreeAllocator; its axes and the limits found on 2026-12-02 are in L12's recorded
-  objectives and D12-D14), Life on the hexagonal lattice and neighborhoods beyond eight steps (with
-  B9; Larger than Life needs its own notation), and LC 497 adopting PrefixSumSampler.
+  any square-lattice neighborhood of up to eight steps and a bounded or toroidal edge (`ba3d0a42f`,
+  ARCHITECTURE §17.10), and on the hexagonal lattice with B9 (2026-12-07). Left: the most general
+  form of the Mechanisms (Cache, ExpiringSet, SmallestFreeAllocator; its axes and the limits found
+  on 2026-12-02 are in L12's recorded objectives and D12-D14), Life on neighborhoods beyond eight
+  steps (Larger than Life needs its own notation), and LC 497 adopting PrefixSumSampler.
 - **L8. One source per fact, the follow-up sweeps — DONE** (approved 2026-11-03). Batch 1, a
   commit per subject: the keypad (LC 17, `48cfc621`), folder paths (LC 1233, `3e410476`, whose
   pairwise baseline no longer builds a string per pair), Zuma (LC 488, `183a831b`), dice (LC

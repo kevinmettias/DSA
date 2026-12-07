@@ -1,7 +1,6 @@
 using DSAExperimentation.Domain.Mathematics.Lattices;
 using DSAExperimentation.Domain.Mathematics.Polyominoes;
 using DSAExperimentation.Domain.Mathematics.Polyominoes.Equivalences;
-using DSAExperimentation.Tests.Domain.Mathematics.Lattices.Fixtures;
 using DSAExperimentation.Tests.Domain.Mathematics.Polyominoes.Fixtures;
 using Polyomino = DSAExperimentation.Domain.Mathematics.Polyominoes.Polyform<
     DSAExperimentation.Domain.Mathematics.Lattices.GridStep,

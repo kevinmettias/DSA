@@ -59,6 +59,16 @@ public sealed partial class LifeBoardTests
     }
 
     [Fact]
+    public void Step_SeedOnOneOnTheHexagonalGrid_GrowsIntoItsSixNeighbors()
+    {
+        // A 3x3 rhombus in axial coordinates, r as rows: the center touches the cells left and right
+        // of it, above and below it, up and right, and down and left.
+        var board = new LifeBoard<BornOnOne>(new GridRegion(3, 3, wraps: false), HexDirections.AxialNeighbors);
+
+        Assert.Equal(Cells("011", "101", "110"), board.After(Cells("000", "010", "000"), 1));
+    }
+
+    [Fact]
     public void Constructor_MoreThanEightNeighbors_Throws() =>
         Assert.Throws<ArgumentException>(() => new LifeBoard<ConwayLife>(new GridRegion(5, 5, wraps: false), GridDirections.WithinChebyshev(2)));
 

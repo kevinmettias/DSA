@@ -3365,6 +3365,7 @@ DSAExperimentation.Domain.Mathematics.Lattices.GridDirections	requires	DSAExperi
 DSAExperimentation.Domain.Mathematics.Lattices.GridDirections+ChebyshevReach	implements	DSAExperimentation.Domain.Mathematics.Lattices.GridDirections+IReach	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Lattices.GridDirections+ManhattanReach	implements	DSAExperimentation.Domain.Mathematics.Lattices.GridDirections+IReach	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Lattices.GridStep	implements	DSAExperimentation.Domain.Mathematics.Lattices.IPlanarLatticeStep`1	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Mathematics.Lattices.HexStep	implements	DSAExperimentation.Domain.Mathematics.Lattices.IPlanarLatticeStep`1	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Mathematics.Lattices.IPlanarLatticeStep`1	requires	DSAExperimentation.Domain.Mathematics.Lattices.IPlanarLatticeStep`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Lattices.LatticeSymmetry	requires	DSAExperimentation.Domain.Mathematics.Lattices.IPlanarLatticeStep`1	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Mathematics.Metrics.L1Norm	implements	DSAExperimentation.Domain.Mathematics.Metrics.ILpNorm	Declared	declaration: implemented interface
