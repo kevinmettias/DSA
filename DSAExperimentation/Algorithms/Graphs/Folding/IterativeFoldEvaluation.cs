@@ -11,16 +11,16 @@ namespace DSAExperimentation.Algorithms.Graphs.Folding;
 // RecursiveFoldEvaluation for any pure algebra; it's a different way to compute the
 // same fold, not a different traversal order in any way a caller can observe.
 //
-// The public Evaluate keeps IFoldEvaluationStrategy's static-witness signature and
-// carries the witness onto the instance path with StaticTreeSuccessors; the discovery
-// helpers below are the engine internals and take the TSuccessors value.
+// IFoldEvaluationStrategy's Evaluate takes the tree as a TSuccessors value (ARCHITECTURE.md
+// §3.2), and the reference-node Evaluate beside it carries a static witness onto it with
+// StaticTreeSuccessors; the discovery helpers below are the engine internals.
 /// <summary>Evaluates a tree fold without recursion, so a deep tree cannot overflow the stack.</summary>
 public readonly struct IterativeFoldEvaluation<TNode> : IFoldEvaluationStrategy<TNode>
     where TNode : class
 {
-    public static TResult Evaluate<TTopology, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
-        TNode root, TAlgebra algebra)
-        where TTopology : struct, ITreeTopology<TNode, TChildren>
+    public static TResult Evaluate<TSuccessors, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
+        TSuccessors successors, TNode root, TAlgebra algebra)
+        where TSuccessors : struct, ITreeSuccessors<TNode, TChildren>
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
@@ -28,11 +28,21 @@ public readonly struct IterativeFoldEvaluation<TNode> : IFoldEvaluationStrategy<
     {
         var state = new DiscoveryState();
 
-        DiscoverNodes<StaticTreeSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren>(
-            root, default, state);
+        DiscoverNodes<TSuccessors, TChildren, TOrder, TOrderedChildren>(root, successors, state);
 
         return CombineBottomUp<TAlgebra, TResult>(root, state, algebra);
     }
+
+    // The reference-node entry point: a static witness carried onto the successor chain.
+    public static TResult Evaluate<TTopology, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
+        TNode root, TAlgebra algebra)
+        where TTopology : struct, ITreeTopology<TNode, TChildren>
+        where TChildren : struct, IChildren<TNode>
+        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TNode>
+        where TAlgebra : struct, IFoldAlgebra<TNode, TResult>
+        => Evaluate<StaticTreeSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
+            default, root, algebra);
 
     private static void DiscoverNodes<TSuccessors, TChildren, TOrder, TOrderedChildren>(
         TNode root, TSuccessors successors, DiscoveryState state)

@@ -153,8 +153,8 @@ A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics.TreeMetrics` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/Dags/Trees/Metrics/TreeMetrics.cs); reached by 2 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeChildren.cs); reached by 16 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs); reached by 16 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeChildren.cs); reached by 21 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs); reached by 21 enrolled strategies (derived)
 
 ## Experiments
 

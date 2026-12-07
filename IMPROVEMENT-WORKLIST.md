@@ -13181,7 +13181,15 @@ recorded, not authorized ("L12 recorded objectives").
   - Done when: neither file calls `GetChildren`; every existing test passes unchanged; a new test
     runs each on a successor-chain witness over value vertices.
   - Must not: remove or rename a public overload, or change an answer or its order.
-- **O3 `IFoldEvaluationStrategy` on the successor chain — SPECIFIED (2026-12-06).**
+- **O3 `IFoldEvaluationStrategy` on the successor chain — DONE (2026-12-06).** Verified: the
+  interface's one member takes an `ITreeSuccessors` value and a root over `TVertex : notnull`;
+  `RecursiveFoldEvaluation` and `IterativeFoldEvaluation` implement it in one body each and keep a
+  reference-node `Evaluate` that forwards through `StaticTreeSuccessors`, so every existing caller
+  compiles unchanged; `TreeFold`'s strategy overloads forward the same way;
+  `FoldEvaluationStrategySuccessorTests` (3) folds through a successor witness of its own and
+  matches the static path; every suite passes, the fold benchmarks' arms included. The two
+  strategies stay `where TNode : class`, since the reference-node overload names `ITreeTopology`;
+  a value-vertex strategy is not part of this item.
   - Why: as O2; the strategy interface is the fold family's last static-only surface.
   - Change: the strategy's member evaluates over an `ITreeSuccessors` value and a vertex root;
     `IterativeFoldEvaluation` and `RecursiveFoldEvaluation` implement it in one body each; callers

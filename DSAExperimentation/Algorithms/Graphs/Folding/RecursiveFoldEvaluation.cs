@@ -19,6 +19,17 @@ namespace DSAExperimentation.Algorithms.Graphs.Folding;
 public readonly struct RecursiveFoldEvaluation<TNode> : IFoldEvaluationStrategy<TNode>
     where TNode : class
 {
+    public static TResult Evaluate<TSuccessors, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
+        TSuccessors successors, TNode root, TAlgebra algebra)
+        where TSuccessors : struct, ITreeSuccessors<TNode, TChildren>
+        where TChildren : struct, IChildren<TNode>
+        where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TNode>
+        where TAlgebra : struct, IFoldAlgebra<TNode, TResult>
+        => TreeFoldRecursion.Visit<TNode, TSuccessors, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
+            root, successors, algebra, new FoldStack<TResult>());
+
+    // The reference-node entry point: a static witness carried onto the successor chain.
     public static TResult Evaluate<TTopology, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
         TNode root, TAlgebra algebra)
         where TTopology : struct, ITreeTopology<TNode, TChildren>
@@ -26,7 +37,6 @@ public readonly struct RecursiveFoldEvaluation<TNode> : IFoldEvaluationStrategy<
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
         where TAlgebra : struct, IFoldAlgebra<TNode, TResult>
-        => TreeFoldRecursion.Visit<
-            TNode, StaticTreeSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
-            TAlgebra, TResult>(root, default, algebra, new FoldStack<TResult>());
+        => Evaluate<StaticTreeSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
+            default, root, algebra);
 }
