@@ -46,8 +46,10 @@ commit beside it, as the rest of this file does.
     lattices stays for B9.
   - **B9, other lattices.** Hex and triangular tilings, Z^n, and Life on them; a plan of its own.
     The hexagonal lattice is done (`9556b18e4`, ARCHITECTURE §17.10): `HexStep` in the library, its six
-    neighbors, and hexagonal boards as a `GridRegion` under them, Life's among them. Open: the
-    triangular grid (two orbits of cells, so no lattice) and Z^n.
+    neighbors, and hexagonal boards as a `GridRegion` under them, Life's among them. Z^n is done
+    (2026-12-07, ARCHITECTURE §17.10): its vectors, boxes bounded or toroidal, and Moore's and von
+    Neumann's neighborhoods of any range. Open: Life on Z^n, and the triangular grid (two orbits of
+    cells, so no lattice).
   - O8 below is this plan's open question.
 - **L3. The games program.** 2026-11-02: "we should also include, go, checkers, connect 4, dominos,
   quatro, pentago, hex, reversi, five in a row, and other popular games that are a matter of logic,
