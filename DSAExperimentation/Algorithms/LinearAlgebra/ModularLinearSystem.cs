@@ -12,6 +12,13 @@ namespace DSAExperimentation.Algorithms.LinearAlgebra;
 // gives every other by addition. A composite modulus has residues without inverses, so elimination
 // over it needs another method (Hermite or Smith normal form), and this takes a prime only.
 //
+// Of a solvable system's solutions, the one whose residues, read as 0 to p - 1, add up to the least is
+// Lights Out's fewest presses, each residue a button's press count. It is found by trying every
+// combination of the null space's vectors with one solution, p^nullity of them, each reached from the
+// last by adding a vector or a few. That is exact and exponential in the nullity; with two residues it
+// is the least weight in a coset of a linear code, which is NP-hard (Berlekamp, McEliece and van
+// Tilborg, 1978), so no shortcut is exact in general.
+//
 // The matrix is a row per equation and a column per unknown, entries any integers, read modulo the
 // prime; the methods work on a copy, so the caller's matrix stays as it was. A product of two
 // residues fits a long because IModulus bounds the modulus. Elimination costs O(rows x columns x rank).
@@ -50,6 +57,38 @@ public static class ModularLinearSystem<TModulus>
         for (var row = 0; row < pivots.Length; row++)
         {
             solution[pivots[row]] = rows[row][columns];
+        }
+
+        return true;
+    }
+
+    /// <summary>Finds the solution of M x = t modulo the prime whose residues, read as 0 to p - 1, add up to the least, when there is one.</summary>
+    /// <param name="matrix">M: a row per equation, at least one, every row as long as the first.</param>
+    /// <param name="target">t: the right side, one residue per row.</param>
+    /// <param name="solution">A solution with the least sum, the first found of any tied; empty when there is none.</param>
+    /// <returns>Whether the system is solvable.</returns>
+    public static bool TrySolveLeastSum(long[][] matrix, long[] target, out long[] solution)
+    {
+        if (!TrySolve(matrix, target, out var current))
+        {
+            solution = current;
+            return false;
+        }
+
+        var basis = NullSpace(matrix);
+        var digits = new long[basis.Count];
+        var least = current.Sum();
+        solution = [.. current];
+
+        while (Advance(digits, current, basis))
+        {
+            var sum = current.Sum();
+
+            if (sum < least)
+            {
+                least = sum;
+                solution = [.. current];
+            }
         }
 
         return true;
@@ -123,6 +162,30 @@ public static class ModularLinearSystem<TModulus>
         }
 
         return [.. pivots];
+    }
+
+    // One step of an odometer over the null space's coefficients, the solution moved with it: a digit
+    // going up by one adds its basis vector once, and a digit wrapping from p - 1 to 0 adds it a p-th
+    // time, which modulo p is no change from where the digit began. Returns false once every digit has
+    // wrapped, the solution back where it started.
+    private static bool Advance(long[] digits, long[] solution, List<long[]> basis)
+    {
+        for (var digit = 0; digit < digits.Length; digit++)
+        {
+            for (var column = 0; column < solution.Length; column++)
+            {
+                solution[column] = (solution[column] + basis[digit][column]) % TModulus.Value;
+            }
+
+            digits[digit] = (digits[digit] + 1) % TModulus.Value;
+
+            if (digits[digit] != 0)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static void Scale(long[] row, long factor)

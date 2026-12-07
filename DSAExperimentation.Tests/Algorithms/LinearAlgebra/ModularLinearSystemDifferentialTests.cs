@@ -6,7 +6,8 @@ namespace DSAExperimentation.Tests.Algorithms.LinearAlgebra;
 
 // Elimination against enumeration on seeded random systems: with every vector x of up to four
 // residues tried, the system is solvable exactly when some x satisfies it, a returned solution
-// satisfies it, the null space's vectors satisfy M x = 0, and the solutions of M x = 0 number the
+// satisfies it, the least-sum solution satisfies it with the least sum of any x that does, the null
+// space's vectors satisfy M x = 0, and the solutions of M x = 0 number the
 // prime to the power of the null space's size, which is the columns less the rank.
 public sealed partial class ModularLinearSystemDifferentialTests
 {
@@ -36,12 +37,16 @@ public sealed partial class ModularLinearSystemDifferentialTests
             var vectors = AllVectors(columns, prime).ToList();
 
             var solvable = ModularLinearSystem<TModulus>.TrySolve(matrix, target, out var solution);
+            var solutions = vectors.Where(x => Satisfies(matrix, x, target, prime)).ToList();
 
-            Assert.Equal(vectors.Any(x => Satisfies(matrix, x, target, prime)), solvable);
+            Assert.Equal(solutions.Count > 0, solvable);
+            Assert.Equal(solvable, ModularLinearSystem<TModulus>.TrySolveLeastSum(matrix, target, out var least));
 
             if (solvable)
             {
                 Assert.True(Satisfies(matrix, solution, target, prime));
+                Assert.True(Satisfies(matrix, least, target, prime));
+                Assert.Equal(solutions.Min(x => x.Sum()), least.Sum());
             }
 
             var zero = new long[matrix.Length];

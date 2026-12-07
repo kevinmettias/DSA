@@ -10,7 +10,10 @@ namespace DSAExperimentation.Tests.Domain.Games.LightsOut;
 // four ways), the 5x5 board with three states has a null space of three, and Merlin's square has
 // none. Every solution found darkens its board when its presses are played, a board is solvable
 // exactly when it is orthogonal to every quiet pattern, and on 3x3 every one of the 512 boards is
-// reached by exactly one set of presses, found by trying them all.
+// reached by exactly one set of presses, found by trying them all. The fewest presses that darken a
+// board with every light on are 5 on 3x3, 4 on 4x4 and the known 15 on 5x5, and a 2x3 board with three
+// states and every light at 1 takes 4, each count found again by a separate Python program trying
+// every set of presses.
 public sealed partial class LightsOutSolvingTests
 {
     private const int LargestSide = 20;
@@ -78,6 +81,17 @@ public sealed partial class LightsOutSolvingTests
         }
     }
 
+    [Theory]
+    [InlineData(3, 5)]
+    [InlineData(4, 4)]
+    [InlineData(5, 15)]
+    public void TrySolveLeastSum_EveryLightOn_TakesTheFewestPresses(int side, int fewest) =>
+        Assert.Equal(fewest, FewestPressesToDarken<GridPresses, TwoStateLights>(Square(side), lit: 1));
+
+    [Fact]
+    public void TrySolveLeastSum_AThreeStateBoard_TakesTheFewestPresses() =>
+        Assert.Equal(4, FewestPressesToDarken<GridPresses, ThreeStateLights>(new GridPresses(2, 3, GridDirections.Orthogonal, wraps: false), lit: 1));
+
     private static GridPresses Square(int side) => new(side, side, GridDirections.Orthogonal, wraps: false);
 
     private static int NullityOf<TRule, TStates>(TRule rule)
@@ -102,15 +116,37 @@ public sealed partial class LightsOutSolvingTests
 
             if (solvable)
             {
-                for (var button = 0; button < solution.Length; button++)
-                {
-                    for (var press = 0; press < solution[button]; press++)
-                    {
-                        LightsOutRules<TStates>.Press(rule, lights, button);
-                    }
-                }
-
+                Play<TRule, TStates>(rule, lights, solution);
                 Assert.True(LightsOutRules<TStates>.IsDark(lights));
+            }
+        }
+    }
+
+    // Solves the board with every light in the given state for its fewest presses, plays them, checks
+    // the board goes dark, and returns how many presses it took.
+    private static long FewestPressesToDarken<TRule, TStates>(TRule rule, int lit)
+        where TRule : struct, IPressRule
+        where TStates : struct, IPrimeModulus
+    {
+        var lights = Enumerable.Repeat(lit, rule.LightCount).ToArray();
+        var target = LightsOutRules<TStates>.DarkeningTarget(lights);
+
+        Assert.True(ModularLinearSystem<TStates>.TrySolveLeastSum(LightsOutRules<TStates>.PressMatrix(rule), target, out var presses));
+        Play<TRule, TStates>(rule, lights, presses);
+        Assert.True(LightsOutRules<TStates>.IsDark(lights));
+        return presses.Sum();
+    }
+
+    // Presses each button as many times as the presses say.
+    private static void Play<TRule, TStates>(TRule rule, int[] lights, long[] presses)
+        where TRule : struct, IPressRule
+        where TStates : struct, IPrimeModulus
+    {
+        for (var button = 0; button < presses.Length; button++)
+        {
+            for (var press = 0; press < presses[button]; press++)
+            {
+                LightsOutRules<TStates>.Press(rule, lights, button);
             }
         }
     }

@@ -95,7 +95,8 @@ commit beside it, as the rest of this file does.
     Lights Out is done (`146209bd9`, ARCHITECTURE §17.10): any number of light states and any press
     patterns, grid neighborhoods wrapping or not and Merlin's magic square among them, a board's
     solution as a linear system, and `Algorithms/LinearAlgebra` solving linear systems modulo a
-    prime. Open: the fewest presses among a board's solutions, and composite numbers of states,
+    prime. The fewest presses are done (2026-12-07, ARCHITECTURE §17.10), the least sum over the
+    null space's combinations. Open: composite numbers of states,
     which need Hermite or Smith normal form. Mastermind is done as code breaking (`dea68e9f6`,
     ARCHITECTURE §17.10): code spaces with Mastermind, Super Mastermind and Bulls and Cows as
     presets, black-and-white and black-only answers, Knuth's minimax and the first consistent guess,
