@@ -113,6 +113,6 @@ public sealed partial class MinesweeperInferenceTests
         ];
     }
 
-    private static MinesweeperBoard Classic(int rows, int columns) =>
+    internal static MinesweeperBoard Classic(int rows, int columns) =>
         new(new GridRegion(rows, columns, wraps: false), GridDirections.Octilinear);
 }
