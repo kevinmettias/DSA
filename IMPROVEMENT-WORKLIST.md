@@ -13537,6 +13537,17 @@ recommendation. The loop works on other items meanwhile.
   today; (c) keep it as it is and reword §11.1 to say it is kept for the sorting domain's name
   alone. Recommendation: (a).
 
+- **Begin Rust reconstruction of mature families before the C# library stabilizes?** What: the
+  external review of 2f68b5bc recommends studying and reconstructing sufficiently mature families in
+  Rust now, so that translating them informs the C# library's remaining decisions instead of
+  following them. Why: §21.8's order (owner, 2026-12-03) develops the C# library fully before any
+  port, and only work that needs the Rust side follows it, so the suggestion would change an owner
+  decision. Options: (a) keep §21.8's order (no change); (b) allow a family's Rust reconstruction
+  once its contracts and laws have a recorded phase audit, the C# library staying the reference, and
+  amend §21.8 to say so; (c) begin Rust work across the families now. Recommendation: (b) - the C#
+  reference and §21.8's division of labour stay, while translation feedback reaches the families
+  whose design is settled enough to learn from it; (a) costs nothing if that feedback can wait.
+
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
@@ -21679,7 +21690,9 @@ They are not proposed again without a new reason:
 - the table of Domain dimensions;
 - the four levels of extraction.
 
-The top-level layer folders and the wholesale reorganization stay rejected by §21.1 and §21.6.
+The top-level layer folders and the wholesale reorganization stay rejected by §21.1 and §21.6. (The
+depth layout of 2026-12-05, §13, is a different reorganization, made by the owner's ruling: it
+nests families by the contracts they refine and adds no top-level folder per conceptual layer.)
 
 Investigation candidates, recorded and not approved. Each is extracted only if it proves meaningful
 on its own (§21.1), never to shorten a solution, and each problem keeps its formulation:
@@ -21732,6 +21745,42 @@ Learning work beyond phase 1:
   prerequisite policy, activities, assessment and adaptation; executable visualization,
   constraint-perturbation exercises and debugging scenarios built from the repository's real defects
   consume the index and live outside this repository.
+
+From the external review of 2026-12-06 (of `2f68b5bc`), recorded and not specified; each needs the
+owner's go-ahead and a specification like phase 0's before it starts:
+
+- **Arity as a property of a relationship.** `IChildSlots` is binary by design (slots 0 and 1),
+  while `DaryHeap`/`DaryHeapIndex`, the tries' labeled children and the grids' neighborhoods each
+  express arity their own way. The review separates variable, bounded and exact degree, fixed
+  positional slots, computed positions (an implicit d-ary heap), labeled positions (an
+  alphabet-indexed trie) and multidirectional neighborhoods (a grid), and advises studying binary
+  trees, d-ary heaps, tries and grids before introducing any universal arity interface.
+- **Physical and execution models.** Extends the Storage row: caller-owned storage and reusable
+  workspace across the algorithms, not only inside isolated structures - ownership (owned, borrowed,
+  intrusive), allocation (dynamic, fixed, pooled, externally provided), identity (dense, stable,
+  generational, external), workspace (internal, reusable, caller-supplied), layout (contiguous,
+  segmented, AoS, SoA), failure (fallible allocation, exhaustion, invalid handles) and lifetime
+  (temporary, persistent, reusable). §21.8 states the objectives; the implementation and its
+  experiments are outstanding. Concurrency and parallel evaluation stay deferred.
+- **Semirings over the monoid witnesses.** Whether `ISemiring`'s add and multiply can reuse the
+  monoid witnesses (`Minimum`, `Addition` and the rest) without adding type parameters; adopted only
+  if it yields real implementation reuse (the Algebra row).
+- **The documents' shape.** ARCHITECTURE.md (about 5,600 lines) and this ledger (about 22,000) mix
+  current rules, active work, history and evidence. The review suggests separate, independently
+  addressable records for each, keeping every ID and cross-reference.
+- **Learning priorities.** The review's eight: stable language-neutral concept identities,
+  strategy-specific prerequisites and mastery levels, explicit variation signatures, representative
+  strategy selection, language-specific implementation provenance, independent competency evidence,
+  a versioned export to Study Lab, and verified problem generation with constraint transformations.
+  Identities, provenance and the export are the bullet above and competency evidence is Study Lab's;
+  prerequisites, variation signatures, strategy selection and problem generation are new. It also
+  counts the curated coverage as narrow: 27 authored concepts and 12 problem study pages against
+  1,105 solutions.
+
+Not recorded as work: `ZipFoldAlgebra`'s two pooled buffers per combination, which its comment
+documents and phase 3's deferred measurement (P3.4) compares with the other fold forms. The review's
+suggestion to begin Rust reconstruction before the C# library stabilizes is in the L12 owner queue,
+since it would change §21.8's order.
 
 ---
 
