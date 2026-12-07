@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Domain.Computing.Binary;
 using DSAExperimentation.Domain.Mathematics.Lattices;
 
 namespace DSAExperimentation.DataStructures.Graphs.Grids;
@@ -38,19 +39,12 @@ public readonly struct GridChildren<TNodes> : IChildren<GridNode>
     /// <inheritdoc/>
     public GridNode Get(int index)
     {
-        var remaining = _openSteps;
-
-        for (var skipped = 0; skipped < index; skipped++)
-        {
-            remaining &= remaining - 1;
-        }
-
-        if (remaining == 0)
+        if ((uint)index >= (uint)Count)
         {
             throw new IndexOutOfRangeException();
         }
 
-        var (dRow, dCol) = _node.Grid.Steps[BitOperations.TrailingZeroCount(remaining)];
+        var (dRow, dCol) = _node.Grid.Steps[RankSelect.Select(_openSteps, index)];
         return TNodes.NodeAt(_node.Grid, _node.Row + dRow, _node.Col + dCol);
     }
 

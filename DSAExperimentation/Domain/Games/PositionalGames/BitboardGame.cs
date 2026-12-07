@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Numerics;
+using DSAExperimentation.Domain.Computing.Binary;
 using DSAExperimentation.Domain.Mathematics.GameTheory;
 
 namespace DSAExperimentation.Domain.Games.PositionalGames;
@@ -78,15 +79,7 @@ public readonly struct BitboardGame<TPlacement> : IBitboardGame<BitboardPosition
     public int ChoiceOf(BitboardPosition position, int move) =>
         NthSetBit(ChoicesOf(position), move);
 
-    private static int NthSetBit(ulong bits, int index)
-    {
-        for (var skipped = 0; skipped < index; skipped++)
-        {
-            bits &= bits - 1;
-        }
-
-        return BitOperations.TrailingZeroCount(bits);
-    }
+    private static int NthSetBit(ulong bits, int index) => RankSelect.Select(bits, index);
 
     /// <inheritdoc/>
     public BitboardPosition Replay(ReadOnlySpan<int> choices)

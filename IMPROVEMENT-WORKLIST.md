@@ -14063,6 +14063,35 @@ investigations and eventual measurements.
     byte-identically.
   - Not done, the owner's: wiring `ShortestPath` or `BellmanFord` to a semiring witness so the
     checked realization reaches them (G6's separate question).
+- **Word-level rank and select - DONE (2026-12-07, round 8, H2), RQ3's recommended option (a).**
+  `RankSelect` (`Domain/Computing/Binary/`, beside `BitWidths`): `RankBelow(word, position)`, the
+  set bits below a position, and `Select(word, rank)`, the position of the set bit of a given rank -
+  BMI2's `PDEP` where the processor has it, the clear-the-lowest-bit loop otherwise (internal
+  `SelectByClearing`), 64 when the word has no set bit of that rank. Read by all nine one-word sites:
+  rank in `PackedTrieLayout.PositionOf`, `CentreFirstColumns` and `Bitboard256.CountBelow`'s word
+  layer; select in `AlphabetSlots` (a child's letter by rank), `DenseTrieLayout.PositionOfRank`,
+  `GridChildren.Get`, `CellChildren.Get`, `BitboardGame.NthSetBit` and `Bitboard256.NthBit`, whose
+  `PDEP` arm moved into the helper. ARCHITECTURE.md's two `Computing/Binary/` rows name it.
+  - Placement: Domain, as the dependency audit foresaw for this second case; the four areas and the
+    dependency policy are unchanged.
+  - Named `RankSelect`, the standard name for the pair; `WordBits`, the first draft, already meant
+    "bits per word" inside `Bitboard256`.
+  - Behaviour: identical answers within each caller's contract. One change outside a contract: the
+    grid children views' `Get` now refuses a negative index with `IndexOutOfRangeException`, as it
+    already refused an index at or past the count; before, the clearing loop skipped no bits for a
+    negative index and returned the first child.
+  - Speed: the trie layouts, the grid views and `BitboardGame` now select with `PDEP` where they
+    looped; not measured (measurement deferred), and the loop is one line to restore if a pass shows
+    it losing.
+  - Concurrent copies: while this item ran, the other session's games landed four more selects -
+    `HexGame.Next`, `PentagoGame.Next`, `QuartoGame.NthClearBit` (a select over the complement) and
+    `ReversiGame.Next`. They are left to that session, which has been told `RankSelect` exists; two
+    (Hex, Pentago) keep the selected bit as a mask, so their out-of-range move would need a guard
+    before the swap.
+  - Tests (`RankSelectTests`, 2): rank at every position of 404 words (random densities and the edge
+    words) against a bit-by-bit count; select at every rank against the set bits listed, 64 at the
+    popcount, for both the deposit and the clearing forms. Load-bearing checks: an off-by-one in the
+    deposit, then in the clearing loop, each fails a test; restored byte-identically.
 
 ### L12 continuous operation (owner, 2026-12-03)
 

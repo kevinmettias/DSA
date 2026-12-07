@@ -1,4 +1,5 @@
 using System.Numerics;
+using DSAExperimentation.Domain.Computing.Binary;
 
 namespace DSAExperimentation.DataStructures.Graphs.Grids;
 
@@ -37,19 +38,12 @@ public readonly struct CellChildren : IChildren<GridCell>
     /// <inheritdoc/>
     public GridCell Get(int index)
     {
-        var remaining = _openSteps;
-
-        for (var skipped = 0; skipped < index; skipped++)
-        {
-            remaining &= remaining - 1;
-        }
-
-        if (remaining == 0)
+        if ((uint)index >= (uint)Count)
         {
             throw new IndexOutOfRangeException();
         }
 
-        var (dRow, dCol) = _grid.Steps[BitOperations.TrailingZeroCount(remaining)];
+        var (dRow, dCol) = _grid.Steps[RankSelect.Select(_openSteps, index)];
         return new GridCell(_row + dRow, _col + dCol);
     }
 

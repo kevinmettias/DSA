@@ -1,4 +1,4 @@
-using System.Numerics;
+using DSAExperimentation.Domain.Computing.Binary;
 using DSAExperimentation.Domain.Games.PositionalGames;
 using DSAExperimentation.Domain.Games.PositionalGames.InARow;
 using DSAExperimentation.Domain.Mathematics.GameTheory;
@@ -31,7 +31,7 @@ public readonly struct CentreFirstColumns<TShape>(BitboardGame<Gravity<TShape>> 
         {
             if (((open >> column) & 1) != 0)
             {
-                moves[next++] = BitOperations.PopCount(open & ((1UL << column) - 1));
+                moves[next++] = RankSelect.RankBelow(open, column);
             }
         }
     }

@@ -1,4 +1,4 @@
-using System.Numerics;
+using DSAExperimentation.Domain.Computing.Binary;
 
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 
@@ -34,13 +34,6 @@ public readonly struct DenseTrieLayout : ITrieLayout
     /// <returns>The slot of that child's letter.</returns>
     public static int PositionOfRank(ulong present, int rank)
     {
-        var remaining = present;
-
-        for (var skipped = 0; skipped < rank; skipped++)
-        {
-            remaining &= remaining - 1;
-        }
-
-        return BitOperations.TrailingZeroCount(remaining);
+        return RankSelect.Select(present, rank);
     }
 }

@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using DSAExperimentation.DataStructures.Associative.Alphabets;
+using DSAExperimentation.Domain.Computing.Binary;
 
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 
@@ -97,14 +98,7 @@ public struct AlphabetSlots<TAlphabet, TLayout, TValue>
             TrieFailures.ThrowNotAChildRank(rank);
         }
 
-        var mask = _present;
-
-        for (var remaining = rank; remaining > 0; remaining--)
-        {
-            mask &= mask - 1;
-        }
-
-        return TAlphabet.LetterAt((int)BitOperations.TrailingZeroCount(mask));
+        return TAlphabet.LetterAt(RankSelect.Select(_present, rank));
     }
 
     /// <summary>Finds the child under a letter, adding a new one when there is none.</summary>

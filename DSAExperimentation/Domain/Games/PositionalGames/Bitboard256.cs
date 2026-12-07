@@ -1,6 +1,6 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
-using System.Runtime.Intrinsics.X86;
+using DSAExperimentation.Domain.Computing.Binary;
 
 namespace DSAExperimentation.Domain.Games.PositionalGames;
 
@@ -123,7 +123,6 @@ public readonly record struct Bitboard256
     public int CountBelow(int cell)
     {
         var word = cell >> WordShift;
-        var below = (1UL << (cell & BitInWord)) - 1;
         var whole = word switch
         {
             FirstWord => 0,
@@ -132,7 +131,7 @@ public readonly record struct Bitboard256
             _ => Count - BitOperations.PopCount(_fourth),
         };
 
-        return whole + BitOperations.PopCount(WordAt(word) & below);
+        return whole + RankSelect.RankBelow(WordAt(word), cell & BitInWord);
     }
 
     /// <summary>Finds the cell held at a rank: the index-th held cell, lowest first.</summary>
@@ -155,24 +154,8 @@ public readonly record struct Bitboard256
         return (word << WordShift) + NthBit(bits, index);
     }
 
-    // The index-th set bit of a word, lowest first: one instruction where the processor deposits
-    // bits (BMI2's PDEP), otherwise the lower set bits cleared one by one.
-    private static int NthBit(ulong bits, int index)
-    {
-        if (Bmi2.X64.IsSupported)
-        {
-            var deposited = Bmi2.X64.ParallelBitDeposit(1UL << index, bits);
-
-            return BitOperations.TrailingZeroCount(deposited);
-        }
-
-        for (var skipped = 0; skipped < index; skipped++)
-        {
-            bits &= bits - 1;
-        }
-
-        return BitOperations.TrailingZeroCount(bits);
-    }
+    // The index-th set bit of a word, lowest first: RankSelect's select, PDEP where the processor has it.
+    private static int NthBit(ulong bits, int index) => RankSelect.Select(bits, index);
 
     /// <summary>The mask without its lowest cell.</summary>
     /// <returns>The same cells less the lowest; the empty mask stays empty.</returns>

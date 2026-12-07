@@ -1,4 +1,4 @@
-using System.Numerics;
+using DSAExperimentation.Domain.Computing.Binary;
 
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 
@@ -38,9 +38,7 @@ public readonly struct PackedTrieLayout : ITrieLayout
     /// <returns>The count of set bits below bit <paramref name="letter"/>.</returns>
     public static int PositionOf(ulong present, int letter)
     {
-        var below = (1UL << letter) - 1;
-
-        return BitOperations.PopCount(present & below);
+        return RankSelect.RankBelow(present, letter);
     }
 
     /// <summary>The rank itself: children are stored in letter order.</summary>
