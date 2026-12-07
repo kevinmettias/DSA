@@ -6,7 +6,9 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 // drawn from no alphabet small enough to slot. A child is found in O(1) on average, the hash map's own
 // caveat. The map keeps no letter order, but its children can still be enumerated, so a hashed trie
 // has a tree-topology witness; a rank fetch walks the map and is O(n), and the order is the map's
-// (the architecture review of 2026-12-04, its trie discussion).
+// (the architecture review of 2026-12-04, its trie discussion). The walk reads the map's live view,
+// so it copies nothing: until round 7 it read the Values snapshot, which copied every child on each
+// fetch, so sweeping a node's children rank by rank allocated O(n^2).
 /// <summary>A trie node's children keyed by any character, in a hash map.</summary>
 /// <typeparam name="TValue">The value the trie stores under each key.</typeparam>
 public readonly struct HashedChildren<TValue>
@@ -27,7 +29,7 @@ public readonly struct HashedChildren<TValue>
     public TrieNode<HashedChildren<TValue>, TValue> ChildOfRank(int rank)
     {
         var index = 0;
-        foreach (var child in _children.Values)
+        foreach (var (_, child) in _children.LiveEntries)
         {
             if (index == rank)
             {

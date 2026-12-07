@@ -12,7 +12,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 //
 // A child is found in O(1) on average, the hash map's own caveat. The map keeps no letter order, but
 // its children can still be enumerated, so a hashed trie has a tree-topology witness; a rank fetch
-// walks the map and is O(n), and the order is the map's. A walk over every child reads
+// walks the map's live view, O(n) and copying nothing, and the order is the map's. A walk over every child reads
 // Letters or Nodes, each a copy taken when read, in no order. A trie whose edges carry runs of
 // letters splits an edge where a key leaves it partway, and hangs the node that was below the edge
 // under the split, a node that already exists, so the store also puts a given node under a letter
@@ -48,7 +48,7 @@ public readonly struct HashedNodeChildren<TNode>
     public TNode ChildOfRank(int rank)
     {
         var index = 0;
-        foreach (var child in _children.Values)
+        foreach (var (_, child) in _children.LiveEntries)
         {
             if (index == rank)
             {

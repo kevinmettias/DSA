@@ -13993,6 +13993,24 @@ investigations and eventual measurements.
     from a semiring witness (so a checked realization reaches them) or keep `TWeight`'s operators
     with the limit stated. The owner's rule stands either way: non-negative weights are Dijkstra's
     restriction, not min-plus's.
+- **The hashed tries' rank fetch moved onto `HashMap`'s live view - DONE (2026-12-07, round 7, G7).**
+  - Survey: the Tries row named an allocation-free `HashMap` enumeration as what a hashed trie needs
+    for its tree topology. Its topology already existed (`TrieChildren` and `TrieNodeChildren` read
+    `ChildOfRank`), but both hashed stores, `HashedChildren` and `HashedNodeChildren`, answered
+    `ChildOfRank` by walking `_children.Values` - a snapshot that copies every child on each call -
+    so sweeping a node's children rank by rank, which is how a tree walk reads them, cost O(n^2)
+    time and O(n^2) allocation per node.
+  - Change: both walk `_children.LiveEntries` instead. The order is the same - the live view walks
+    the snapshots' bucket-chain order, which `HashMapLiveEntriesTests` holds it to - so every rank
+    names the same child as before; the fetch is still O(n) but copies nothing. Their comments say
+    so. `Letters` and `Nodes` stay snapshots.
+  - Tests (`HashedChildrenRankTests`, 2): each store's ranks name every child once (and
+    `HashedNodeChildren`'s follow its `Nodes` snapshot's order), and 200 fetches stay within a 1 KiB
+    allocation allowance. Load-bearing check: putting `HashedChildren` back on the snapshot walk
+    fails the allocation test; restored byte-identically.
+  - Not changed: the fetch stays O(n) per rank, so a full sweep is still O(n^2) time. A view that
+    walks once for every rank needs a children contract other than indexed `Get` - a question for
+    RQ5's labeled transitions, where the hashed trie is a consumer.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
