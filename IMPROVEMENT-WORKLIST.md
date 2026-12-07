@@ -13670,6 +13670,61 @@ investigations and eventual measurements.
     every suite passes.
   - Must not: change a slot implementation's behaviour, generalize to k slots, or touch the LeetCode
     tiers.
+- **AR2.4 The quad tree's topology witness — SPECIFIED (2026-12-06) for the owner's review.**
+  - Why: the owner authorized specifying it. The quad tree is the one structure in §3.4 that no
+    general engine reaches.
+  - What the code holds: `QuadTreeNode` is LeetCode's shape, a sealed record `(Val, IsLeaf)` with four
+    init-only quadrants. Its full-or-none shape - an internal node has all four, a leaf none - is a
+    convention its builders keep (both in the LeetCode tier) and `QuadTreeGrid.Fill` presumes. Its
+    equality is a record's, structural.
+  - Change:
+    - A stateless successor witness over `QuadTreeNode` (the successor chain, where engines are
+      written, §3.2), with a children view giving an internal node's four quadrants in the fixed order
+      top-left, top-right, bottom-left, bottom-right, and a leaf's none. Because occupancy is
+      full-or-none, a child's rank is its quadrant's position, so the compact view is positional with
+      no further contract; the quadrant's label and its geometry stay the consumer's.
+    - Its realization (§21.7): the tree tier is trusted, the caller's precondition as
+      `BinaryTreeTopology`'s is. Full-or-none is checked where it is read: a node that is not a leaf
+      but lacks a quadrant is refused, an O(1) test per visit that turns `QuadTreeGrid`'s presumption
+      into a refusal (recommended; the alternative is to trust it too).
+    - The witness declares that it represents `QuadTreeNode` as a full-or-none 4-ary tree.
+  - The experiment (correctness only): quad trees built in the tests, folded by `TreeFold` and walked
+    by the reduces. Size, height and leaf count match the construction, every node is visited once,
+    and a fold summing each leaf's painted area equals the grid's area, cross-checked against
+    `QuadTreeGrid.Materialize`, an independent consumer.
+  - Identity, recorded for program B: structurally equal subtrees are one vertex to a hashed visited
+    set or memo. A tree-tier walk keeps none, so it is unaffected. A DAG-tier fold would share results
+    between equal subtrees - sound for a pure fold, in effect hash-consing - but would pay a
+    structural comparison each time. The witness does not change equality.
+  - Must not: change `QuadTreeNode`, its LeetCode builders or solutions; claim the tree tier as
+    validated; introduce a general positional contract.
+- **Positional access and labeled transitions, investigated together (2026-12-06), keeping the
+  owner's six concepts apart.**
+
+  | Structure | Position | Label | Order | Direction | Occupancy | Arity |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Binary tree | two slots | `ChildSide`, naming the positions | left before right; in-order puts the node between | none | partial | at most 2 |
+  | Quad tree | four, a fixed arrangement | quadrants, naming the positions and their regions | top-left, top-right, bottom-left, bottom-right | spatial, a half in each axis | full-or-none | exactly 4 or none |
+  | d-ary heap | computed, `FirstChild` plus k | none | positional | none | complete | at most d |
+  | Word trie | a slot per letter in the dense layout, none in the packed or hashed | the letters, on the transitions | letter order, or none when hashed | none | sparse | the alphabet's size |
+  | Grid | the board's step table | `GridStep`, a direction vector | the table's order | spatial, the step's vector | partial (passability) | the step count |
+  | Automaton | none | symbols, on the transitions | none | none | sparse | variable |
+
+  - Position and label meet only where a label names a fixed position (binary and quad trees). A
+    trie or an automaton has labels without positions; a heap has positions without labels; a grid's
+    labels carry geometry, and its positions are table indices.
+  - Occupancy decides whether a compact enumeration keeps positions. Where it is full or full-or-none
+    (the quad tree, the heap's complete levels), a child's rank is its position. Where it is partial
+    or sparse (a binary tree's right-only child, a grid's blocked steps), compaction drops the
+    position, and only a consumer that needs it pays for keeping it.
+  - So a positional capability earns its place exactly where occupancy is partial and a consumer
+    reads the position: binary in-order today; a grid algorithm whose cost depends on the step taken,
+    if one arrives. The quad tree needs none, given full-or-none; an octree would be the same. A
+    labeled-transition capability serves the sparse labeled relations, the trie's and the automata's,
+    and already exists twice over (the lettered store, the automata's lookup).
+  - Recommendation: keep the general positional contract deferred, as the owner decided; give the
+    quad tree its witness (AR2.4) with no positional contract; take up labeled transitions as AR2's
+    sixth priority with the trie and the automata as its consumers.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
