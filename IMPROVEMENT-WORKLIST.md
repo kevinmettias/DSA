@@ -13369,6 +13369,109 @@ recorded, not authorized ("L12 recorded objectives").
     and both tiers; a sanity floor fails a sweep that judged too few types.
   - Must not: infer mathematical correctness, or merge with `DepthLayoutTests`.
 
+### L12 arity research specification (written 2026-12-06 for the owner's review; not authorized)
+
+The owner's third answer of 2026-12-06 asks for this specification before any arity work: arity as
+the next substantial investigation, through binary trees, d-ary heaps, tries, grids and general
+graphs, along eight dimensions - cardinality (exact, bounded, variable), configuration (compile
+time, run time, per vertex), position (distinguished slots or compact enumeration), occupancy (full,
+partial, sparse), labeling (positional, keyed, symbolic), direction (outgoing, incoming, both),
+representation (stored, implicit, computed) and mutation (fixed or dynamic). The central question:
+can these properties compose independently with topology and be exploited by algorithms without
+unnecessary generality? A binary tree, a binary trie and a binary heap may share positional
+capabilities without sharing their structural contracts. No universal arity abstraction is
+introduced before the existing implementations are investigated and real reuse or specialization is
+found. Nothing below is authorized until the owner answers; measurement stays deferred by the
+2026-12-04 directive.
+
+**What exists (survey of 2026-12-06, read-only, each claim checked against the code).** No library
+identifier names an arity (`Arity`, `MaxChildren`, `Degree`); the bounds that exist are scattered.
+
+| Consumer | Cardinality | Configuration | Position | Occupancy | Labeling | Direction | Representation | Mutation |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Binary tree (`BinaryTreeNode`, `BinaryTreeSlots`, `BinaryTreeForm`) | at most 2 | compile time (named `Left`/`Right`, two arrays) | slots; `BinaryTreeChildren` compacts (a right-only child at rank 0) | partial | symbolic (`ChildSide`) or positional | outgoing | stored | node and slots dynamic; form immutable |
+| Binary heap (`Heap`, `HeapArraySlots`, `HeapArraySuccessors`) | at most 2 | compile time (`AlgorithmConstants.BranchingFactor = 2`) | slots by index arithmetic | complete | positional | both (index arithmetic) | implicit | push and pop |
+| d-ary heap (`DaryHeap`, `DaryHeapIndex`, `ICompleteTreeIndex`) | d per interior node | witness by type argument, d an instance property: compile time for `BinaryHeapIndex`, run time (constructor, d at least 2) for `DaryHeapIndex` | slots by index arithmetic | complete | positional | both | implicit | push and pop |
+| Word trie (`AlphabetSlots`, `HashedChildren`) | at most the alphabet's size (at most 64), or variable when hashed | compile time (`IAlphabet.Size`, static abstract); layout a second type argument (`ITrieLayout`) | dense layout slots, packed layout compact, both with a bitmask | sparse | symbolic (letter) or keyed (hashed) | outgoing | stored | insert only |
+| Binary trie (`BinarySlots`, `BinaryTrieSlots`, `TwoFieldBitTrie`) | at most 2 | compile time (`BinaryDigits.Size`, an inline array) | slots | partial | symbolic (digit) | outgoing | stored | insert only |
+| Grid (`Grid`, `GridChildren`, `GridNeighbors`) | at most the board's step count (4 or 8, at most 64) | run time, per board (`GridStep` tables) | compact (the i-th open step; the step's identity is dropped) | partial (passability) | rank, from symbolic steps | outgoing | computed from geometry | follows the board |
+| General graph (`IChildren`, `ListChildren`, `OffsetChildren`, `IPredecessors`) | variable | per vertex | compact | - | rank | outgoing; incoming through `ReversedSuccessors` | stored | dynamic lists; fixed snapshots |
+| Quad tree (`QuadTreeNode`) | exactly 4 or none | compile time (four named quadrants) | slots | full or none, not enforced | symbolic | outgoing | stored | init-only; no topology witness |
+| Segment tree (`SegmentTreeSuccessors`, `SegmentRangeSplit`) | exactly 2 or none | compile time | compact over an arena; `IBinarySplit` slots | full or none | rank or positional | outgoing | stored table or computed midpoint | fixed |
+| Fenwick forests (`Fenwick*TreeParent`, `Fenwick*TreeSuccessors`) | at most one parent; variable children | parent computed; update tree's size at run time | compact | - | rank | incoming (`IParentStep`); outgoing table inverted from it | computed parent, stored children | fixed |
+| Linked lists (`LinkedSuccessorsChildren`, `DoublyLinkedPredecessors`) | at most 1 | compile time | - | partial | - | outgoing; the reverse links presented as successors | stored | dynamic |
+
+**Findings.**
+- **One positional capability, four structures, a binary bound held only in prose.** `IChildSlots`
+  is implemented by the binary tree, the binary tree form, the heap array and the binary trie, and
+  every implementer accepts slots 0 and 1 alone; the bound appears in the XML documentation, not in
+  the signature. The four test presence differently (null, `Absent = -1`, `index < Count`, the
+  store's lookup), only the binary tree's slots are writable (`IMutableChildSlots`), and only the
+  binary tree and the form have an `IChildSlotsSource`, so the heap array's and the binary trie's
+  slots reach `Reduce.Binary` nowhere in production code.
+- **"Two" is stated seven ways:** `AlgorithmConstants.BranchingFactor`, `BinaryHeapIndex`'s property,
+  `BinaryDigits.Size` and its inline array, a switch on 0 and 1 in four witnesses, `IBinarySplit`'s two
+  out parameters, named members (`Left`/`Right`, `Zero`/`One`), and `ChildSide`.
+- **The d-ary shape lives only in `DaryHeap`.** It has no successor or slot witness, so it reaches no
+  general engine, where `Heap` reaches them through `HeapArraySuccessors`; and the heap array's
+  witnesses are fixed at 2.
+- **Composition already exists in one place:** the trie chooses its alphabet size and its layout
+  (slots or compact) by two independent type arguments - position composed apart from cardinality.
+- **The same mask-and-popcount compaction to rank is written three times** (`AlphabetSlots`,
+  `GridChildren`, `CellChildren`), and the alphabet and the grid cap themselves at 64 independently.
+- **Full-or-none arity is enforced once,** by `IBinarySplit`'s signature; the quad tree's four is not.
+- **The parent direction is spelled five ways:** `IParentStep`, `ICompleteTreeIndex.Parent`,
+  `HeapArrayIndex.Parent`, `IPredecessors` with `ReversedSuccessors`, and `DoublyLinkedPredecessors`,
+  which presents the reverse links as an `ISuccessors`. No binary tree node stores its parent.
+- **Run-time arity occurs twice:** the grid's step table per board and `DaryHeapIndex`.
+- Found along the way, not arity work: `TrieTransitionStore`'s comment says a bit trie's digit store
+  grows through it, but its constraint requires `char` letters, which the bit trie's `int` digits do
+  not meet; the comment or the constraint is wrong.
+
+**Research questions.**
+- **RQ1 Position.** Is the slot capability's binary bound a law to state in the type, or an accident
+  of its first consumers? Would a k-slot view serve the d-ary heap, a dense-layout trie and the quad
+  tree without costing the binary consumers anything, and does a slot-reading algorithm (in-order,
+  `BinaryCutFold`) mean anything beyond two slots?
+- **RQ2 Configuration.** Compile-time arity (`IAlphabet.Size`'s static abstract form) against run-time
+  arity (`DaryHeapIndex`, grid step tables): what each permits, and - when measurement reopens - what
+  each costs.
+- **RQ3 Representation.** Is the mask-and-popcount compaction one reusable view over a presence mask,
+  or three cases that only look alike?
+- **RQ4 Occupancy.** When a structure promises full-or-none arity (segment tree, quad tree, a full
+  binary tree), should the promise be a contract an algorithm can rely on, as `IBinarySplit` is for
+  `BinaryCutFold`?
+- **RQ5 Labeling.** Positional slots, symbolic labels and keyed children against the automata's
+  labeled transitions: one capability at different label types, or separate ones?
+- **RQ6 Direction.** Can the five parent spellings meet in one tree-tier capability (`IParentStep`
+  is the candidate), or do implicit, stored and computed parents need to stay apart?
+- **RQ7 Mutation.** Read and write are already separate slot contracts; trie stores only add. Which
+  algorithms need mutation through a positional capability at all?
+
+**Proposed passes, each specified in full only after the owner's answer.**
+- **AR1 The arity record.** Keep the survey above as a maintained table in ARCHITECTURE.md (§3 or a
+  new subsection), each row naming its witnesses, so a later change cannot make it stale unnoticed;
+  record each structure's arity facts in prose and in the concept index's existing relationships,
+  with no new attribute (the owner's rule that metadata earns its place).
+- **AR2 Candidate reuse, judged one at a time against evidence.** (a) RQ1: a k-slot generalization of
+  the slot capability, prototyped beside the binary one for the d-ary heap and the quad tree, kept
+  only if the binary consumers lose nothing; (b) successor and slot witnesses for `DaryHeap`, so the
+  d-ary shape reaches the general engines as the binary heap does; (c) RQ3: the shared compaction;
+  (d) RQ6: one parent capability; (e) RQ4: a topology witness and a full-or-none contract for the quad
+  tree. Each is a separate item with its own done-when, territory and must-not.
+- **AR3 Measurement.** Compile-time against run-time arity, and slots against compact enumeration,
+  joined to the next measurement pass and run only when the owner reopens measurement.
+- **AR4 The decision record.** What composes independently and what does not, with the evidence;
+  only then the question of any shared arity abstraction.
+
+**Must not:** introduce a universal arity interface before AR4; slow a binary consumer without a
+measured reason; change the LeetCode tiers; run a benchmark while measurement is deferred.
+
+**What the owner is asked to decide:** whether to authorize AR1, and which of AR2's candidates to
+specify first (recommended order: (b), which completes an existing structure's reach to the general
+engines with no new abstraction; then (a) and (e) together, since the quad tree is the first consumer
+a k-slot view would serve; (c) and (d) after; AR3 waits for measurement).
+
 ### L12 continuous operation (owner, 2026-12-03)
 
 The owner asked for development to run continuously for days at a time, like the mod manager's
