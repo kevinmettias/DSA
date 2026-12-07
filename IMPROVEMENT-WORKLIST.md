@@ -13677,6 +13677,32 @@ recommendation. The loop works on other items meanwhile.
   required for a new successor-chain contract, no obligation on Rust to reproduce it, and the
   adapters' cost is measured rather than assumed. The work is O2, O3 and O5.
 
+- **Does an algorithm's folder name its minimum input tier, or its subject?** What: §13 says an
+  algorithm lives under the most general shape it needs, so the tier it needs is read off its
+  path. The external review of 069d2ef4 named two types that do not match; measured against every
+  graph algorithm's constraints (`Generated/relationships.tsv` at `069d2ef44`), eight do.
+  `TopologicalSort` sits under `Graphs/Dags/` but needs only the graph tier, since it accepts any
+  graph in order to report a cycle. Seven need only the tree tier but sit in graph-tier folders:
+  `IFoldEvaluationStrategy`, `RecursiveFoldEvaluation`, `IterativeFoldEvaluation` and
+  `TreeFoldRecursion` in `Graphs/Folding/` (whose §13.3 row calls them machinery every tier
+  shares), `IBinaryOrderStrategy` and `InOrderSlotReduceOrder` in `Graphs/Reducing/`, and
+  `LevelGroupedBreadthFirstTraversal` in `Graphs/Traversal/`. Shallower folders reach the seven
+  only in comments, so each could move without a code change. Four more types (`Reduce` and the
+  breadth-first, depth-first and top-down traversals) carry overloads at both the graph and the
+  tree tier and sit at the weaker, which §13 does not address. Why: §13 is the owner's ruling
+  of 2026-12-05, and the review advises settling the rule before moving any file. Options: (a)
+  minimum input tier for every type - the seven move to tree-tier folders beside their families
+  (`Graphs/Dags/Trees/Folding/` for the fold machinery) and `TopologicalSort` moves to `Graphs/`;
+  (b) minimum input tier with one stated exception - the seven move as in (a), `TopologicalSort`
+  stays under `Dags/` because what it computes exists only for a DAG and it takes a graph only to
+  report that none exists, and §13 says so, adding that a type with overloads at several tiers
+  lives at its weakest (recommended: it keeps the 2026-12-05 rule as the primary classification,
+  names the one real exception, and moves only what moves cleanly); (c) computational subject -
+  every file stays, and §13 is reworded so the path names the family and the tier is read from
+  the constraints. A guard on constraints, beside `DepthLayoutTests`' base-list check, would hold
+  (a) or (b) mechanically; the review advises keeping the guard narrow, so it waits for the
+  answer. Recommendation: (b).
+
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.
@@ -21957,6 +21983,17 @@ owner's go-ahead and a specification like phase 0's before it starts:
   (9) execution and concurrency - parallel evaluation, synchronization, locality; (10) Rust
   replacement experiments on real XVPE workloads. Phase order stays the owner's (phases 4 to 7 as
   recorded, under the 2026-12-04 directive); recording this list reorders nothing.
+
+From the external review of 069d2ef4, recorded and not specified:
+
+- **Fold strategies over value vertices.** Since O3, `IFoldEvaluationStrategy<TVertex>` admits any
+  `TVertex : notnull`, but `RecursiveFoldEvaluation` and `IterativeFoldEvaluation` stay `where
+  TNode : class`, because each keeps a reference-node `Evaluate` naming `ITreeTopology`. A value-vertex
+  strategy (or moving the reference-node entry points out of the strategy types) would let the
+  interface's generality reach its implementations.
+- **Machine-readable interpretations.** A `RepresentsAttribute` interpretation is free text, which
+  is enough for a descriptive index; the review would give an interpretation a formal form only
+  once it acquires formal semantics, and no universal relationship language before then.
 
 Not recorded as work: `ZipFoldAlgebra`'s two pooled buffers per combination, which its comment
 documents and phase 3's deferred measurement (P3.4) compares with the other fold forms. The review's
