@@ -80,8 +80,8 @@ commit beside it, as the rest of this file does.
     Cat and Mouse I (LC 913) is not covered.
   - Then the families: k in a row (Connect Four's and Gomoku's rules are done, `08214dd8`, and
     their strong play, `9dee5e01` and `a032d25f`; Pentago's rules are done, `f765df813`, its strong
-    play open; Quarto is left), capture (Go,
-    Reversi, checkers; Reversi is done, 2026-12-07, ARCHITECTURE §17.10, 4x4 solved and larger
+    play open; Quarto's rules are done, 2026-12-07, ARCHITECTURE §17.10, its strong play open),
+    capture (Go, Reversi, checkers; Reversi is done, `f4a8d4b38`, 4x4 solved and larger
     boards' strong play open), connection (Hex, on union-find), dominoes, Tetris, the Rubik cube
     n × n × n, Nim, Mastermind, Minesweeper and Lights Out. Nim is done as the octal games
     (`bf9a8a60f`, ARCHITECTURE §17.10): the take-and-break codes with Nim, Kayles and Dawson's Kayles
