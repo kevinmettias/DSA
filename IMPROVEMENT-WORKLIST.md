@@ -22728,7 +22728,8 @@ toward identity, representation and workspace, with no wider authorization and n
     points to `ISuccessors` (through `StateSpaceSuccessors`) for local transitions; `IEdges` says an
     edge has no identity of its own; `IChildren` says `Get` carries no complexity law, unlike
     `IRandomAccessSequence`'s.
-- **Still the owner's:** separating readable, writable and retained property contracts;
+- **Still the owner's** (as of 2026-12-06; the sink split and `HashMap`'s live view have since landed,
+  and the round 6 close-out below restates what remains): separating readable, writable and retained property contracts;
   identity-indexed property storage beyond graphs; reusable-workspace and bounded execution surfaces;
   allocation-free `HashMap` enumeration and live views; a minimal state-transition contract; edge
   identity; min-plus's behaviour on negative operands; the audit of foundational operations against
@@ -22853,6 +22854,49 @@ toward identity, representation and workspace, with no wider authorization and n
     several concrete cases before changing the four areas or the dependency policy - is not met, so
     nothing changes. To watch: if program B's sparse storage extracts a shared rank, select or
     compaction primitive, its placement reopens the question with a second real case.
+- **Round 6 close-out (2026-12-07): what "address all that you can and implement" left for the
+  owner.** Landed this round: AR2.3 (binary slot contract), AR2.4 (quad tree witness), the vertex
+  sink separated from retained storage, `HashMap`'s live view, and the stamped map's physical reset
+  (each recorded at its own entry). What remains needs a design decision, a measurement the owner
+  has deferred, or a LeetCode-tier change the owner has deferred. Each with a recommendation:
+  - *Publish `BinaryChildSlot`* (new this round). Internal because, public, §17.5 would make it the
+    source of eighteen LeetCode-tier and benchmark constants. Needs the LeetCode tier reopened:
+    read the genuine copies from the library (heap-index arithmetic's two children) and allow the
+    rest. Recommended: do it with the next LeetCode-tier pass; nothing in the library needs it public.
+  - *AR2's remaining candidates* (each "specified in full only after the owner's answer"):
+    - RQ3, the shared mask compaction: one rank-under-a-mask view for the tries, grids and cells. The
+      dependency audit found that extracting it forces the helper into Domain, as `Scan` was.
+      Recommended: specify it as a Domain bit-rank operation (a fact about machine words, beside
+      `BitWidths`) with the nine `PopCount` sites as its consumers, then decide.
+    - RQ6, one parent capability over the five parent spellings (`IParentStep` the candidate).
+      Recommended: survey the five against `IParentStep` before any change; no consumer is blocked.
+    - RQ5, labeled transitions, with the word trie and the automata as consumers (AR2's sixth
+      priority). Recommended: next, since two lookups already exist and agree in shape.
+    - RQ4's general form: a full-or-none contract an algorithm can rely on, as `IBinarySplit` is for
+      `BinaryCutFold`. The quad tree now checks it when read; no algorithm yet needs it as a type.
+      Recommended: wait for a consumer.
+  - *AR3 measurement and O5's adapter measurement*: deferred with measurement (2026-12-04).
+  - *AR4, the arity decision record*: after AR2 and AR3.
+  - *Computed adjacency for the binary heap*: a comparative question (the owner: the binary
+    implementation is not replaced); it needs measurement.
+  - *Workspace surfaces and lifecycle* (program C): convenience, reusable workspace and bounded
+    execution as three API surfaces, and what a workspace promises after a failed run. A design
+    decision; the stamped map's two resets are the first concrete lifecycle facts.
+  - *Numeric realizations* (program D): which min-plus realizations to build - exact signed values
+    with a distinct infinity, non-negative saturating, checked bounded. Recommended: start with the
+    checked bounded one, which reports exactly the intermediate results the current saturation
+    misreads.
+  - *Property storage beyond graphs* (programs B and C): identity-indexed storage for the
+    non-graph clients the program lists; a readable-properties contract waits for a consumer.
+  - *A minimal state-transition contract*: separating local transition, universe enumeration and
+    bounded successor materialization out of `IStateSpace`.
+  - *Edge identity*: only with a multigraph, flow or edge-mutation algorithm to need it.
+  - *The hashed trie's tree topology*: the Tries row named an allocation-free `HashMap`
+    enumeration as its prerequisite, and `LiveEntries` now is one; `HashedChildren` still fetches a
+    child by rank in O(n). Recommended: take it up with RQ5's labeled transitions, where the
+    hashed trie is a consumer.
+  - *P2.8f* (excluded dataset cases' records): deferred with the LeetCode tiers.
+  - Standing: D15 (retiring `BinaryTreeNode`'s setters) and the rest of the L12 owner queue.
 
 Not recorded as work: `ZipFoldAlgebra`'s two pooled buffers per combination, which its comment
 documents and phase 3's deferred measurement (P3.4) compares with the other fold forms. The review's
