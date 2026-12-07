@@ -2,8 +2,9 @@ using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using DSAExperimentation.Algorithms.Graphs.Folding;
 using DSAExperimentation.Tests.Algorithms.Graphs.Folding.Fixtures;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
 
-namespace DSAExperimentation.Tests.Algorithms.Graphs.Folding;
+namespace DSAExperimentation.Tests.Algorithms.Graphs.Dags.Trees.Folding;
 
 // Evaluate is called directly rather than through TreeFold.Fold, which only adds the
 // null-root check in front of it.

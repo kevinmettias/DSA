@@ -3,7 +3,7 @@ using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.DataStructures.Sequences.Deques.Queues;
 using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
-using DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
+using DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 
 using Children = DSAExperimentation.DataStructures.Graphs.ListChildren<
     DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.TestNode>;
@@ -13,9 +13,9 @@ using Natural = DSAExperimentation.DataStructures.Graphs.NaturalChildOrder<
         DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.TestNode>>;
 using ArrayQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.TestNode>;
 using ArrayStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.TestNode>;
-using TopologicalSortOperations = DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort.TopologicalSort;
+using TopologicalSortOperations = DSAExperimentation.Algorithms.Graphs.TopologicalSort.TopologicalSort;
 
-namespace DSAExperimentation.Tests.Algorithms.Graphs.Dags.TopologicalSort;
+namespace DSAExperimentation.Tests.Algorithms.Graphs.TopologicalSort;
 
 // The release discipline is Kahn's one freedom, so every frontier must give a valid topological
 // order, and the disciplines must be told apart by WHICH order: FIFO reproduces the frontier-free

@@ -1,7 +1,8 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.Algorithms.Graphs.Walking;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
 
-namespace DSAExperimentation.Algorithms.Graphs.Reducing;
+namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Reducing;
 
 // In-order over slots: the left slot's subtree, then the node, then the right slot's subtree, Enter
 // firing between the two subtrees and Exit never, as InOrderReduceOrder does for the dedicated

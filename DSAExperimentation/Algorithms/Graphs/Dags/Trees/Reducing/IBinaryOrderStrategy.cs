@@ -1,6 +1,7 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
 
-namespace DSAExperimentation.Algorithms.Graphs.Reducing;
+namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Reducing;
 
 // The binary tier's order axis (§21.6 phase 3, P3.2). The tree tier's IReduceOrderStrategy walks a
 // successor value's compacted children, which cannot tell a right-only child from a left-only one, so

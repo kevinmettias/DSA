@@ -2,8 +2,9 @@ using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using DSAExperimentation.Algorithms.Graphs.Traversal.BreadthFirst;
 using DSAExperimentation.Tests.Algorithms.Graphs.Traversal.BreadthFirst.Fixtures;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Traversal.BreadthFirst;
 
-namespace DSAExperimentation.Tests.Algorithms.Graphs.Traversal.BreadthFirst;
+namespace DSAExperimentation.Tests.Algorithms.Graphs.Dags.Trees.Traversal.BreadthFirst;
 
 public sealed partial class LevelGroupedBreadthFirstTraversalTests
 {

@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Algorithms.Graphs.Connectivity;
-using DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
+using DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 using EmployeeNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 using EmployeeTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;
 

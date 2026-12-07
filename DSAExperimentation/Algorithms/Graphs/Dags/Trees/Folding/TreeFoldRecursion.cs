@@ -1,7 +1,8 @@
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.Algorithms.Graphs.Folding;
 
-namespace DSAExperimentation.Algorithms.Graphs.Folding;
+namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
 
 // The tree tier's recursive fold - the one body both RecursiveFoldEvaluation and the
 // value-vertex TreeFold entry points run. ITreeSuccessors promises every vertex one

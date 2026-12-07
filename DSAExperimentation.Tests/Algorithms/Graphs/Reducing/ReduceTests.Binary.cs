@@ -1,6 +1,7 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 using DSAExperimentation.Algorithms.Graphs.Reducing;
 using DSAExperimentation.Tests.Algorithms.Graphs.Reducing.Fixtures;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Reducing;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.Reducing;
 

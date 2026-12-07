@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
+using DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 
 using AncestorNode = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyNode;
 using AncestorTopology = DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyTopology;

@@ -1,8 +1,8 @@
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
-using TopologicalSortOperations = DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort.TopologicalSort;
+using TopologicalSortOperations = DSAExperimentation.Algorithms.Graphs.TopologicalSort.TopologicalSort;
 
-namespace DSAExperimentation.Tests.Algorithms.Graphs.Dags.TopologicalSort;
+namespace DSAExperimentation.Tests.Algorithms.Graphs.TopologicalSort;
 
 public sealed partial class TopologicalSortTests
 {

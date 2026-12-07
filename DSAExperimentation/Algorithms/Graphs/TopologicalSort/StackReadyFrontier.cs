@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
 
-namespace DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
+namespace DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 
 // LIFO release: the node readied last is ordered first, so the sort follows one chain of newly
 // released nodes as far as it goes before returning to older ones.

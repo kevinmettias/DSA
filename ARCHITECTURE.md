@@ -1064,19 +1064,21 @@ more than one real implementation - the distinguishing question is substitutabil
 | `Graphs/Bipartiteness/` | `BipartiteCheck` | flat — graph tier only; one body over `ISuccessors`, with a successor-value overload beside the static ones that forward to it |
 | `Graphs/Connectivity/` | `ConnectedComponents`, `StronglyConnectedComponents`, `BridgesAndArticulationPoints` | flat — three algorithms, all on the graph tier; each runs one body over `ISuccessors` and an `IVertices` universe, with the static overloads delegating through `StaticGraphSuccessors` |
 | `Graphs/Dags/Folding/` | `DagFold` | the DAG tier, skipping the cycle check |
-| `Graphs/Dags/TopologicalSort/` | `TopologicalSort`, one body over `ISuccessors`, with successor-value and vertex-universe overloads beside its `IEnumerable` one | flat — only one tier exists (§15) |
 | `Graphs/Dags/Trees/Ancestry/` | `LowestCommonAncestor` | flat — only one tier exists |
-| `Graphs/Dags/Trees/Folding/` | `TreeFold` | the tree tier, skipping the memo |
+| `Graphs/Dags/Trees/Folding/` | `TreeFold`, with the evaluation strategies it runs: `IFoldEvaluationStrategy`, `RecursiveFoldEvaluation`, `IterativeFoldEvaluation` and the recursion `TreeFoldRecursion` | the tree tier, skipping the memo |
 | `Graphs/Dags/Trees/Metrics/` | `DiameterAlgebra`, `HeightAlgebra`, `HeightDiameterState`, `SizeAlgebra`, `TreeMetrics` | tree measures, each a fold algebra |
 | `Graphs/Dags/Trees/Paths/` | `AllRootToLeafPaths` | root-to-leaf enumeration |
+| `Graphs/Dags/Trees/Reducing/` | `IBinaryOrderStrategy`, `InOrderSlotReduceOrder` | the binary order strategies `Reduce.Binary` forwards to, reading slots rather than compacted children (§13.9) |
 | `Graphs/Dags/Trees/Sifting/` | `HeapByTopology` | flat — the heap array's sift derived on `Graphs/Traversal/TopDown`'s walk, sifting up over the parent step `HeapArrayIndex` names and sifting down over `Graphs/Dags/Trees/Heaps/`' heap witness; filed here rather than in `DataStructures/Graphs/Dags/Trees/Heaps/` because it composes an `Algorithms/` engine (§13.5's tier override), beside `Heap`'s hand-written sift (§13.7) |
-| `Graphs/Folding/` | `CheckedFold`, `CycleCheckedFold`, `FoldRecursion`, `FoldStack`, `IFoldAlgebra`, `IFoldEvaluationStrategy`, `IFoldMemo`, `IterativeFoldEvaluation`, `MemoizedFold`, `RecursiveFoldEvaluation`, `TreeFoldRecursion`, `ZipFoldAlgebra` (general tier; `FoldRecursion` is the one recursion the DAG and graph tiers share, with the memo policy as the axis they differ by, while the tree tier's `RecursiveFoldEvaluation` keeps a recursion with nothing to remember, §12.4) | the graph tier and the evaluation machinery every tier shares |
+| `Graphs/Dags/Trees/Traversal/` | `BreadthFirst/LevelGroupedBreadthFirstTraversal` | the tree tier's level-grouped breadth-first walk; its hooks `ILevelGroupedHooks` stay in `Graphs/Traversal/BreadthFirst/`, since they require no topology |
+| `Graphs/Folding/` | `CheckedFold`, `CycleCheckedFold`, `FoldRecursion`, `FoldStack`, `IFoldAlgebra`, `IFoldMemo`, `MemoizedFold`, `ZipFoldAlgebra` (general tier; `FoldRecursion` is the one recursion the DAG and graph tiers share, with the memo policy as the axis they differ by, while the tree tier's `RecursiveFoldEvaluation`, in `Graphs/Dags/Trees/Folding/`, keeps a recursion with nothing to remember, §12.4) | the graph tier, and the algebra and stack every tier's fold reads |
 | `Graphs/Metrics/` | `GraphEccentricity` | eccentricities, diameter and radius of an unweighted graph over a dense universe |
 | `Graphs/MinimumSpanningTrees/` | `MinimumSpanningTree`, with a vertex-universe overload and a weighted-successor instance overload beside its `IEnumerable` one | flat — `Prim` over a dense universe with an `IndexedHeap` frontier (each vertex once, lowered in place), and `KruskalDense` (an index-keyed `DisjointSet` over a dense universe, the same forest without hashing), the alternatives to `Kruskal` over `IWeightedSuccessors`, composing `KeyedDisjointSet` (§10.4) |
 | `Graphs/Paths/` | `AlgebraicPathClosure`, `SemiringPathSearch`, `SemiringOrder` | single-source best paths over any `ISelectiveSemiring` (Dijkstra generalized: shortest, widest or reachable from one search, an `IndexedHeap` ranked by the order the semiring's Add induces, numeric Dijkstra its specialized form); and the semiring path closure (Floyd-Warshall over any `ISemiring`: min-plus shortest paths, which `AllPairsShortestPaths` runs on, max-min widest paths, or-and reachability) |
-| `Graphs/Reducing/` | `BreadthFirstReduceOrder`, `DepthFirstReduceOrder`, `InOrderReduceOrder`, `DistanceMapReduceAlgebra`, `IReduceAlgebra`, `IReduceOrderStrategy`, `NodeCountReduceAlgebra`, `Reduce` (its binary tier in `Reduce.Binary.cs`), `ZipReduceAlgebra`; the binary tier's `IBinaryOrderStrategy` and `InOrderSlotReduceOrder`, which read slots rather than compacted children (§13.9) | flat — order strategy (BFS/DFS) is a separate axis from topology tier |
+| `Graphs/Reducing/` | `BreadthFirstReduceOrder`, `DepthFirstReduceOrder`, `InOrderReduceOrder`, `DistanceMapReduceAlgebra`, `IReduceAlgebra`, `IReduceOrderStrategy`, `NodeCountReduceAlgebra`, `Reduce` (its binary entry points in `Reduce.Binary.cs`, forwarding to the binary order strategies in `Graphs/Dags/Trees/Reducing/`), `ZipReduceAlgebra` | flat — order strategy (BFS/DFS) is a separate axis from topology tier |
 | `Graphs/ShortestPaths/` | `BidirectionalDistance` (point-to-point unweighted distance by searches from both ends over `ISuccessors` and `IPredecessors`, expanding the smaller frontier a level at a time), `IPathHeuristic`, `ZeroHeuristic`, `ManhattanHeuristic`, `ChebyshevHeuristic`, `ShortestPath`, `BellmanFord`, `AllPairsShortestPaths`, `DenseDistanceMatrix` (general edge-weighted tier, §16; `ShortestPath`, `BellmanFord` and `AllPairsShortestPaths` each carry universe and weighted-successor instance overloads beside the static ones, which delegate through `StaticWeightedSuccessors`) + `BreadthFirstDistances` (unweighted, §19.4) + `Grids/{GridShortestPath,GridEarliestArrival,IArrivalRule,WaitInPlaceArrival,ParityBounceArrival}` (grid tier; `GridEarliestArrival` is the time-dependent search, where a move's cost depends on the second it leaves at and a static-abstract `IArrivalRule` prices it) + `Hamming/{HammingDistances,HammingValueDistances}` (Hamming tier, §17.6; the value form answers the same breadth-first distances through `HammingSuccessors`/`HammingVertices` and the generated mutations, §3.2). The Dijkstra and A* overloads in both shapes - topology and weighted instance, split by shape into `ShortestPath.Dijkstra.cs`, `ShortestPath.Dijkstra.Weighted.cs`, `ShortestPath.AStar.cs` and `ShortestPath.AStar.Weighted.cs` beside the engine in `ShortestPath.cs` - can fill a caller's predecessor map beside the distances, the path the distances only measure, and both searches take a caller-chosen frontier in either shape, so a d-ary heap or any priority-queue witness composes into either search, with either search also taking a frontier and a predecessor map together as one `FrontierAndPredecessors` setting, and `ShortestPath.Path` walking a recorded map back into the path it encodes; structure-specific tiers nested beside the general one (§13.1) |
-| `Graphs/Traversal/` | `BreadthFirst/{BreadthFirstTraversal,LevelGroupedBreadthFirstTraversal,IBreadthFirstHooks,ILevelGroupedHooks}`, `DepthFirst/{DepthFirstSearch,DepthFirstTraversal,IDepthFirstHooks}`, `TopDown/{TopDownTraversal,ITopDownHooks,NodePosition}` | by traversal order; `DepthFirstSearch` is the weakest tier (no topology witness at all, a bare `Func`, §12), beside `DepthFirstTraversal` |
+| `Graphs/TopologicalSort/` | `TopologicalSort`, one body over `ISuccessors`, with successor-value and vertex-universe overloads beside its `IEnumerable` one; its ready frontiers `IReadyFrontier`, `QueueReadyFrontier`, `StackReadyFrontier`, `PriorityReadyFrontier` | the graph tier: it takes any graph and reports whether an ordering exists, which only a DAG has (§13, §15) |
+| `Graphs/Traversal/` | `BreadthFirst/{BreadthFirstTraversal,IBreadthFirstHooks,ILevelGroupedHooks}`, `DepthFirst/{DepthFirstSearch,DepthFirstTraversal,IDepthFirstHooks}`, `TopDown/{TopDownTraversal,ITopDownHooks,NodePosition}` | by traversal order; `DepthFirstSearch` is the weakest tier (no topology witness at all, a bare `Func`, §12), beside `DepthFirstTraversal` |
 | `Graphs/Walking/` | `BreadthFirstWalk`, `DepthFirstWalk`, `TopDownWalk`, `IStopCheck`, `AlgebraStopCheck`, `NoStopCheck`, `IVisitGuard`, `SetVisitGuard`, `UnguardedVisit`, `Unit` | flat — the guard tier (tree vs. graph vs. dense universe) is a constructor parameter, not a file split (§13.2), and the stop check a type argument (§19.10) |
 | `NumberTheory/` | `GreatestCommonDivisor`, `GcdOperation`, `LeastCommonMultiple`, `Primality`, `PrimeFactorization`, `PrimeSieve`, `ModularPower`, `ModularInverse`, `FactorialTable<TModulus>`, `IntegerSquareRoot`, `SquareExceeds`, `PascalTriangle` | flat — no topology axis; the integer algorithms are generic over `IBinaryInteger<T>` (int and long each JIT-specialized), except `ModularPower`, which is `long`-only because squaring a residue must stay inside the type. `ModularInverse` and `FactorialTable<TModulus>` take their modulus as a struct witness (`Domain/Mathematics/Modular`'s `IPrimeModulus`), LeetCode's being `LeetCodeModulus` (§17.6) |
 | `Search/Backtracking/` | `Backtrack`, `BacktrackingSteps` | flat — generic over a search state and its steps, no topology axis |
@@ -2255,9 +2257,9 @@ The highest fan-out of the three: `Stack`, `Sequence.DynamicArraySequence`, and
 `Sequence.DynamicArrayIndexedSequence` all compose it, and none calls anything beyond
 `Add`/`Get`/`Set`/`RemoveAt`/`Count`, so the split is invisible to them.
 
-## 15. Worked example: `Algorithms/Graphs/Dags/TopologicalSort`
+## 15. Worked example: `Algorithms/Graphs/TopologicalSort`
 
-`Algorithms/Graphs/Dags/TopologicalSort` fills a gap `Folding/CheckedFold.cs` names explicitly in its own
+`Algorithms/Graphs/TopologicalSort` fills a gap `Folding/CheckedFold.cs` names explicitly in its own
 doc comment: "an iterative, stack-safe DAG fold needs a real topological sort." It sits at the
 untrusted tier `CheckedFold` occupies — generic over `IGraphTopology<TNode,TChildren>`, not
 `IDagTopology`, because Kahn's algorithm's own leftover-in-degree check *is* the cycle check, the
@@ -2268,7 +2270,7 @@ namespace collision.
 
 | File | Axis | Why |
 | --- | --- | --- |
-| [`Algorithms/Graphs/Dags/TopologicalSort/TopologicalSort.cs`](DSAExperimentation/Algorithms/Graphs/Dags/TopologicalSort/TopologicalSort.cs) | Operations | `TrySort` — Kahn's algorithm; composes `ISuccessors`/`IChildren`/`IChildOrder` from `DataStructures/Graphs/` (a static `IGraphTopology` witness forwards through `StaticGraphSuccessors`), owns none of them, needs no new Representation or Topology contract |
+| [`Algorithms/Graphs/TopologicalSort/TopologicalSort.cs`](DSAExperimentation/Algorithms/Graphs/TopologicalSort/TopologicalSort.cs) | Operations | `TrySort` — Kahn's algorithm; composes `ISuccessors`/`IChildren`/`IChildOrder` from `DataStructures/Graphs/` (a static `IGraphTopology` witness forwards through `StaticGraphSuccessors`), owns none of them, needs no new Representation or Topology contract |
 
 ### 15.1 A precondition on the input's completeness, and its asymmetric failure
 
@@ -2302,13 +2304,13 @@ faster sibling for this utility to skip down to, because there's nothing left to
 
 ### 15.3 When an `Algorithms/` folder and its class share a name
 
-`Algorithms/Graphs/Dags/TopologicalSort/TopologicalSort.cs` names its folder and its class identically — the
+`Algorithms/Graphs/TopologicalSort/TopologicalSort.cs` names its folder and its class identically — the
 same shape §10.3 documents for `DataStructures/Graphs/Dags/Trees/Forests/DisjointSet.cs`, and the same C# wrinkle
-results: `TopologicalSortTests.cs` at namespace `DSAExperimentation.Tests.Algorithms.Graphs.Dags.TopologicalSort`
+results: `TopologicalSortTests.cs` at namespace `DSAExperimentation.Tests.Algorithms.Graphs.TopologicalSort`
 can't reference a bare `TopologicalSort` without it resolving to the enclosing namespace segment
 instead of the type, since namespace-member lookup wins over `using` directives. The fix is §10.3's,
 a differently-named alias:
-`using TopologicalSortOperations = DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort.TopologicalSort;`
+`using TopologicalSortOperations = DSAExperimentation.Algorithms.Graphs.TopologicalSort.TopologicalSort;`
 
 The rule behind keeping the name: an `Algorithms/` folder is named for *what the algorithm does*
 (§5 step 6), which usually reads as a broader category than any one class

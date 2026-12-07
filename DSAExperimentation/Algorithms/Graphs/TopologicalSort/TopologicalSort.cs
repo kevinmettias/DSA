@@ -1,7 +1,7 @@
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Properties;
 
-namespace DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
+namespace DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 
 // Kahn's algorithm: repeatedly peel off nodes with no remaining incoming edges. Only
 // the graph tier is required, not the DAG tier's acyclicity promise, because the

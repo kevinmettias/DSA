@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 
-namespace DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
+namespace DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 
 // Priority release: among the ready nodes, the one TPriority ranks highest is ordered next. Because a
 // node only becomes ready by ordering others, choosing the highest-ranked ready node at every step

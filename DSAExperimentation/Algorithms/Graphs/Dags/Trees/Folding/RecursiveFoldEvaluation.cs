@@ -1,7 +1,8 @@
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.Algorithms.Graphs.Folding;
 
-namespace DSAExperimentation.Algorithms.Graphs.Folding;
+namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
 
 // The tree tier's recursive evaluation. ITreeTopology promises every node one parent, so nothing
 // is ever met twice and there is nothing to remember: fold the children in order, Combine, return.

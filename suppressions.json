@@ -810,7 +810,7 @@
     },
     {
       "check": "check-function-cohesion",
-      "path": "DSAExperimentation.Tests/Algorithms/Graphs/Dags/TopologicalSort/TopologicalSortTests.cs",
+      "path": "DSAExperimentation.Tests/Algorithms/Graphs/TopologicalSort/TopologicalSortTests.cs",
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' Each of the 2 tests this entry waives performs one mutation (an add, a removal, a union, a write) and then asserts several independent postconditions of it (Count, the stored value, a second collection's state); the assertions share no local with each other because each reads a different facet of the same mutation, not because the test does two unrelated things. Splitting one assertion per helper function would fragment a single, small, readable test for no reader benefit.",
       "owner": "@kmettias",
       "expires": "2027-05-01"

@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
+using DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 
 // Neighbors holds predecessors, not the original graph's own out-edges: TopologicalSort.TrySort's in-degree
 // bookkeeping needs edges pointing the direction Kahn's algorithm should peel from, and a node

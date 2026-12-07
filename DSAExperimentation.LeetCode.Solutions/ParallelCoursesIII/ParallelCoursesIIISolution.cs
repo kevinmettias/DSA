@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
+using DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 
 namespace DSAExperimentation.LeetCode.Solutions.ParallelCoursesIII;
 

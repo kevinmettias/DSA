@@ -1,8 +1,8 @@
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
-using TopologicalSortOperations = DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort.TopologicalSort;
+using TopologicalSortOperations = DSAExperimentation.Algorithms.Graphs.TopologicalSort.TopologicalSort;
 
-namespace DSAExperimentation.Tests.Algorithms.Graphs.Dags.TopologicalSort;
+namespace DSAExperimentation.Tests.Algorithms.Graphs.TopologicalSort;
 
 // TopologicalSort's one body over the successor chain (ARCHITECTURE.md §3.2), reached with integer vertices
 // and no node objects. Kahn's FIFO release order is fixed, so the expected orderings are exact: the

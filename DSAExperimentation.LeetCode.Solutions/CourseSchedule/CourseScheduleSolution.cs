@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
+using DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 
 // Edges point prerequisite -> dependent course, matching Kahn's algorithm's own in-degree
 // bookkeeping: a course's in-degree is its remaining unresolved prerequisite count.

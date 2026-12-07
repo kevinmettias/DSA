@@ -1,8 +1,9 @@
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.Algorithms.Graphs.Walking;
+using DSAExperimentation.Algorithms.Graphs.Traversal.BreadthFirst;
 
-namespace DSAExperimentation.Algorithms.Graphs.Traversal.BreadthFirst;
+namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Traversal.BreadthFirst;
 
 // Genuinely distinct from BreadthFirstTraversal, not just a
 // convenience wrapper over it: this buffers an entire depth before firing, since a

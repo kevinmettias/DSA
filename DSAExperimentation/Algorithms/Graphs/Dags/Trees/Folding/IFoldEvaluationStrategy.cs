@@ -1,7 +1,8 @@
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.Algorithms.Graphs.Folding;
 
-namespace DSAExperimentation.Algorithms.Graphs.Folding;
+namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
 
 // How to *compute* a fold, not what it means. Interchangeable for every algebra that
 // keeps IFoldAlgebra's one rule - a pure Combine - since the strategies differ only in

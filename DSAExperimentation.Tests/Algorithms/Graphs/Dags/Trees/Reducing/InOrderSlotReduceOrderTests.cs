@@ -1,7 +1,9 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 using DSAExperimentation.Tests.Algorithms.Graphs.Reducing.Fixtures;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Reducing;
+using DSAExperimentation.Tests.Algorithms.Graphs.Reducing;
 
-namespace DSAExperimentation.Tests.Algorithms.Graphs.Reducing;
+namespace DSAExperimentation.Tests.Algorithms.Graphs.Dags.Trees.Reducing;
 
 // The binary tier's in-order over slots, on the dedicated tree's slots and on the form's: both join
 // the binary-tree order suite, and the two negative witnesses - one returning the right slot before

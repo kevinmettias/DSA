@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Reducing;
 
 namespace DSAExperimentation.Algorithms.Graphs.Reducing;
 

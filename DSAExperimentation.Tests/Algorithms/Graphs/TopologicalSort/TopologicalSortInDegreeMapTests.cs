@@ -4,9 +4,9 @@ using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using DenseInDegree = DSAExperimentation.DataStructures.Graphs.Properties.DenseVertexMap<
     DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.TestNode, int,
     DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.ArrayVertices<DSAExperimentation.Tests.DataStructures.Graphs.Fixtures.TestNode>>;
-using TopologicalSortOperations = DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort.TopologicalSort;
+using TopologicalSortOperations = DSAExperimentation.Algorithms.Graphs.TopologicalSort.TopologicalSort;
 
-namespace DSAExperimentation.Tests.Algorithms.Graphs.Dags.TopologicalSort;
+namespace DSAExperimentation.Tests.Algorithms.Graphs.TopologicalSort;
 
 // The in-degree counts in a caller's property map: a DenseVertexMap over the universe must order every
 // random DAG exactly as the hashed universe overload does - both release first-ready, first-out - and

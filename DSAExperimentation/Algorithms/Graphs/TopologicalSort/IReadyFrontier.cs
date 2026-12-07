@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
+namespace DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 
 // Kahn's algorithm is correct under any release discipline: a node whose prerequisites are all ordered
 // may be emitted next, and which ready node goes first is the only freedom the algorithm has. The

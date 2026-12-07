@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures.Sequences.Deques.Queues;
 
-namespace DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
+namespace DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 
 // FIFO release: nodes are ordered in the order they became ready, the classic Kahn frontier.
 /// <summary>A ready frontier that orders nodes first-ready, first-out, over any queue.</summary>

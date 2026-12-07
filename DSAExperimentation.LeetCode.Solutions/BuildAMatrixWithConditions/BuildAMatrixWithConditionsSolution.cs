@@ -1,5 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.Algorithms.Graphs.Dags.TopologicalSort;
+using DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 
 // Edges point "must come first" -> "must come after", the same in-degree-is-
 // unresolved-prerequisite-count shape LeetCode/CourseScheduleII's own CourseNode establishes: a

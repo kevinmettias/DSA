@@ -13218,7 +13218,13 @@ recorded, not authorized ("L12 recorded objectives").
   through a successor-chain witness, on a traversal and a fold, in two passes and an A/A (§21.5).
   It joins the next measurement pass (P3.4's, deferred by the 2026-12-04 directive) and does not run
   before it.
-- **O6 Move the eight graph algorithms to the tier they require — SPECIFIED (2026-12-06).**
+- **O6 Move the eight graph algorithms to the tier they require — DONE (2026-12-06).** Verified:
+  the seven tree-tier types and their tests sit under `Graphs/Dags/Trees/` (`Folding/`, `Reducing/`,
+  `Traversal/BreadthFirst/`), `TopologicalSort` and its four ready frontiers under `Graphs/TopologicalSort/`
+  with its tests; namespaces follow; 15 solutions, the benchmarks and the tests that call them gained a
+  `using` or the renamed namespace, `suppressions.json`'s one path and ARCHITECTURE.md's current
+  paths and §13.3 rows follow; no signature or behaviour changed; the build and every suite pass, and
+  the index and pages are regenerated.
   - Why: the owner's placement answer; §13's rule.
   - Change: `IFoldEvaluationStrategy`, `RecursiveFoldEvaluation`, `IterativeFoldEvaluation` and
     `TreeFoldRecursion` to `Algorithms/Graphs/Dags/Trees/Folding/` beside `TreeFold`;

@@ -83,7 +83,7 @@ internal static class FindAllPossibleRecipesFromGivenSuppliesSolution
     // reaches zero" signal TopologicalSort.cs uses for cycles, reused here for an
     // unsatisfiable raw ingredient.
     //
-    // This is a hand-rolled Kahn's pass rather than Algorithms.Graphs.Dags.TopologicalSort's
+    // This is a hand-rolled Kahn's pass rather than Algorithms.Graphs.TopologicalSort's
     // TrySort: that engine wants every vertex supplied upfront under one uniform
     // IGraphTopology edge relation, with no way to say "some prerequisites are free
     // (supplies) and some can never resolve (unknown ingredients)".

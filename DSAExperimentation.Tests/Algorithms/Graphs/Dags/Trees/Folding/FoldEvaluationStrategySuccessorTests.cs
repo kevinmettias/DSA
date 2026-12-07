@@ -3,8 +3,9 @@ using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using DSAExperimentation.Algorithms.Graphs.Folding;
 using DSAExperimentation.Tests.Algorithms.Graphs.Folding.Fixtures;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
 
-namespace DSAExperimentation.Tests.Algorithms.Graphs.Folding;
+namespace DSAExperimentation.Tests.Algorithms.Graphs.Dags.Trees.Folding;
 
 // IFoldEvaluationStrategy's member is written on the successor chain (ARCHITECTURE.md §3.2). Handed a
 // successor witness of its own - not the static adapter - each strategy folds the sample tree exactly as

@@ -14,6 +14,7 @@ using Dedicated = DSAExperimentation.DataStructures.Graphs.Dags.Trees.SlotTreeSu
 using DedicatedChildren = DSAExperimentation.DataStructures.Graphs.Dags.Trees.ChildSlotsChildren<
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<int>,
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlots<int>>;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Reducing;
 using FormChildren = DSAExperimentation.DataStructures.Graphs.Dags.Trees.ChildSlotsChildren<
     int, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeFormSlots<int>>;
 

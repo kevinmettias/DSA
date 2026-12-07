@@ -4,6 +4,7 @@ using DSAExperimentation.Algorithms.Graphs.Traversal.BreadthFirst;
 using DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst;
 using DSAExperimentation.Tests.Algorithms.Graphs.Traversal.BreadthFirst.Fixtures;
 using DSAExperimentation.Tests.Algorithms.Graphs.Traversal.DepthFirst.Fixtures;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Traversal.BreadthFirst;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.Traversal;
 

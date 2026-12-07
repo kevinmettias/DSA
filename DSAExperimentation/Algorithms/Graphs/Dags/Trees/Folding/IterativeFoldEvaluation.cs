@@ -1,7 +1,8 @@
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.Algorithms.Graphs.Folding;
 
-namespace DSAExperimentation.Algorithms.Graphs.Folding;
+namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
 
 // Discovers every node breadth-first (an explicit queue, not the call stack), then
 // combines bottom-up in reverse discovery order. The breadth-first discovery is
