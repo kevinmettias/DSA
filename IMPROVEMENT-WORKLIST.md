@@ -14213,6 +14213,32 @@ investigations and eventual measurements.
     zero fails three; both restored byte-identically.
   - Not done: G6's (d), naming `MinPlus`' non-negative saturating domain, stays the owner's choice;
     `AllPairsShortestPaths` keeps `MinPlus` (it takes no semiring).
+  - Commit `3af8d8593`.
+- **The connectivity algorithms' workspace overloads - DONE (2026-12-07, round 9, I2), G5's option
+  (a) carried past `ShortestPath`.** Each algorithm's per-vertex state was already property maps,
+  passed inside; each now has a public overload, over a vertex universe in the topology's own child
+  order, that takes them from the caller:
+  - `StronglyConnectedComponents.Tarjan(successors, vertices, discoveryIndex, lowLink, onStack)`: on
+    return the maps hold every vertex's index and low-link, and the on-stack set is empty again.
+  - `BridgesAndArticulationPoints.Find(successors, vertices, discoveryIndex, lowLink)`.
+  - `TopologicalSort.TrySort(successors, vertices, frontier, inDegree, out ordering)`: a frontier
+    holding nodes is refused, as the static frontier overload already did, and it ends every run
+    empty, a refused cycle included. The refusal message became one constant for the two overloads.
+  - `ConnectedComponents.Count(successors, vertices, visited)`: the one whose contract accumulates,
+    as `Reduce.Graph`'s does - a vertex already in the set counts as walked, so its component is
+    neither entered nor counted, and on return every vertex is in it. That is what the shared body
+    always did; the overload states it.
+  - What each run still allocates is its own, not per-vertex: Tarjan's component stack and lists,
+    the bridge and articulation lists (and a set that removes duplicate articulation points), Kahn's
+    distinct vertex list and ordering. ARCHITECTURE.md's workspace paragraph names the four
+    overloads.
+  - Tests (one class each, 7): one set of stamped maps over a shared universe serves 30-40 random
+    graphs, cleared in O(1) between runs, and every result equals the hashed overload's in the same
+    order (random DAGs and cyclic graphs for the sort, both verdicts present); the maps are left as
+    stated; vertices already visited are neither counted nor entered; a non-empty frontier is
+    refused. Load-bearing checks: removing the sort's emptiness guard fails the refusal test; dropping
+    the Tarjan test's between-run clear of the discovery-index map fails it, so the overload uses the
+    caller's map. Both restored byte-identically.
 
 ### L12 continuous operation (owner, 2026-12-03)
 

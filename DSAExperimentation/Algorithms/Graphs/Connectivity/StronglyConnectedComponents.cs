@@ -128,8 +128,36 @@ public static class StronglyConnectedComponents
             successors, Enumerate<TVertex, TVertices>(vertices),
             new(new(vertices), new(vertices), new(vertices), new(), new()));
 
+    // The workspace form (round 9, I2; the ledger's G5, option (a)): the three pieces of per-vertex state
+    // are the caller's, so a caller running Tarjan over many graphs on one universe allocates them once,
+    // and stamped maps and a stamped set reset in O(1) between runs. ARCHITECTURE.md's workspace rule
+    // applies: each starts empty; on return the maps hold every vertex's discovery index and low-link and
+    // the on-stack set is empty again, until the caller clears them; after a run that throws, all three
+    // are unspecified until cleared. The call stack and the component lists are the run's own.
+    /// <summary>
+    /// Finds every strongly connected component by Tarjan's algorithm, keeping the search's per-vertex state in
+    /// caller-supplied property maps, in the topology's own child order.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">Every vertex of the graph, as its own universe.</param>
+    /// <param name="discoveryIndex">A map with no value set, which the search fills with each vertex's discovery index.</param>
+    /// <param name="lowLink">A map with no value set, which the search fills with each vertex's low-link.</param>
+    /// <param name="onStack">An empty set, which the search fills and empties again.</param>
+    /// <returns>The components, each in the order Tarjan drains it, in reverse topological order of the condensation.</returns>
+    public static List<List<TVertex>> Tarjan<TSuccessors, TVertices, TVertex, TChildren, TIndex, TLow, TOnStack>(
+        TSuccessors successors, TVertices vertices, TIndex discoveryIndex, TLow lowLink, TOnStack onStack)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TIndex : struct, IVertexMap<TVertex, int>
+        where TLow : struct, IVertexMap<TVertex, int>
+        where TOnStack : struct, IVertexSet<TVertex>
+        => TarjanCore<TVertex, TSuccessors, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, TIndex, TLow, TOnStack>(
+            successors, Enumerate<TVertex, TVertices>(vertices), new(discoveryIndex, lowLink, onStack, new(), new()));
+
     // The discovery index, low-link and on-stack state are vertex property maps (TIndex, TLow, TOnStack):
-    // hashed for the general overloads, dense for TarjanDense.
+    // hashed for the general overloads, dense for TarjanDense, the caller's for the workspace overload.
     private static List<List<TVertex>> TarjanCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow, TOnStack>(
         TSuccessors successors, IEnumerable<TVertex> nodes, TarjanState<TVertex, TIndex, TLow, TOnStack> state)
         where TVertex : notnull

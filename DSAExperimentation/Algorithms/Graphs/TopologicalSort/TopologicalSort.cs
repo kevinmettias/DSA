@@ -36,6 +36,8 @@ namespace DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 /// <summary>Orders a graph's nodes so each precedes its children, or reports that a cycle prevents it.</summary>
 public static class TopologicalSort
 {
+    private const string FrontierNotEmptyMessage = "The frontier must start empty.";
+
     /// <summary>
     /// Orders the nodes so each precedes all of its children, releasing each node's children in <c>TOrder</c>'s order.
     /// </summary>
@@ -86,7 +88,7 @@ public static class TopologicalSort
     {
         if (frontier.Count != 0)
         {
-            throw new ArgumentException("The frontier must start empty.", nameof(frontier));
+            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
         }
 
         return Sort<
@@ -217,6 +219,43 @@ public static class TopologicalSort
         where TChildren : struct, IChildren<TVertex>
         => TrySort<TSuccessors, TVertices, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren>(
             successors, vertices, out ordering);
+
+    // The workspace form over the successor chain (round 9, I2; the ledger's G5, option (a)): the ready
+    // frontier and the in-degree map are the caller's, so a caller sorting many graphs on one universe
+    // allocates them once, and a stamped map resets in O(1) between runs. ARCHITECTURE.md's workspace rule
+    // applies: both start empty, and a frontier holding nodes is refused; on return the frontier is empty
+    // again - after a refused cycle too - and the map holds each vertex's in-degree left unconsumed (zero
+    // for every ordered vertex), until the caller clears it; after a run that throws, both are
+    // unspecified until cleared.
+    /// <summary>
+    /// Orders a graph's universe topologically by Kahn's algorithm, releasing ready vertices through a
+    /// caller-supplied frontier and counting in-degrees in a caller-supplied property map, in the topology's own
+    /// child order.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">Every vertex of the graph, as its own universe.</param>
+    /// <param name="frontier">An empty ready frontier, whose release discipline picks the order; it ends empty.</param>
+    /// <param name="inDegree">A map with no value set, which the sort fills with in-degrees and consumes.</param>
+    /// <param name="ordering">The vertices in topological order, or as many as precede a cycle.</param>
+    /// <returns>True when every vertex was ordered; false when a cycle blocked some.</returns>
+    /// <exception cref="ArgumentException"><paramref name="frontier"/> already holds vertices.</exception>
+    public static bool TrySort<TSuccessors, TVertices, TVertex, TChildren, TFrontier, TInDegree>(
+        TSuccessors successors, TVertices vertices, TFrontier frontier, TInDegree inDegree, out List<TVertex> ordering)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TFrontier : struct, IReadyFrontier<TVertex>
+        where TInDegree : struct, IVertexMap<TVertex, int>
+    {
+        if (frontier.Count != 0)
+        {
+            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
+        }
+
+        return Sort<TVertex, TSuccessors, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, TFrontier, TInDegree>(
+            successors, Enumerate<TVertex, TVertices>(vertices), frontier, inDegree, out ordering);
+    }
 
     // A universe's indices are its enumeration: one vertex per index below Count, in its order.
     private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)

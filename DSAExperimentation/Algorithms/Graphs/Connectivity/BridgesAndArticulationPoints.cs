@@ -123,8 +123,34 @@ public static class BridgesAndArticulationPoints
             DenseVertexMap<TVertex, int, TVertices>, DenseVertexMap<TVertex, int, TVertices>>(
             successors, Enumerate<TVertex, TVertices>(vertices), new(new(vertices), new(vertices), new(), new()));
 
+    // The workspace form (round 9, I2; the ledger's G5, option (a)): the two pieces of per-vertex state are
+    // the caller's, so a caller searching many graphs on one universe allocates them once, and stamped
+    // maps reset in O(1) between runs. ARCHITECTURE.md's workspace rule applies: both start empty; on
+    // return they hold every vertex's discovery index and low-link until the caller clears them; after a
+    // run that throws, both are unspecified until cleared. The result lists are the run's own.
+    /// <summary>
+    /// Finds every bridge and articulation point of an undirected graph, keeping the search's per-vertex state in
+    /// caller-supplied property maps, in the topology's own child order.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, symmetric for an undirected graph.</param>
+    /// <param name="vertices">Every vertex of the graph, as its own universe.</param>
+    /// <param name="discoveryIndex">A map with no value set, which the search fills with each vertex's discovery index.</param>
+    /// <param name="lowLink">A map with no value set, which the search fills with each vertex's low-link.</param>
+    /// <returns>The bridges as (DFS parent, child) pairs and the articulation points, each listed once.</returns>
+    public static (List<(TVertex A, TVertex B)> Bridges, List<TVertex> ArticulationPoints) Find<
+        TSuccessors, TVertices, TVertex, TChildren, TIndex, TLow>(
+        TSuccessors successors, TVertices vertices, TIndex discoveryIndex, TLow lowLink)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TIndex : struct, IVertexMap<TVertex, int>
+        where TLow : struct, IVertexMap<TVertex, int>
+        => FindCore<TVertex, TSuccessors, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, TIndex, TLow>(
+            successors, Enumerate<TVertex, TVertices>(vertices), new(discoveryIndex, lowLink, new(), new()));
+
     // The discovery index and low-link are vertex property maps (TIndex, TLow): hashed for the general
-    // overloads, dense for FindDense.
+    // overloads, dense for FindDense, the caller's for the workspace overload.
     private static (List<(TVertex A, TVertex B)> Bridges, List<TVertex> ArticulationPoints) FindCore<
         TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow>(
         TSuccessors successors, IEnumerable<TVertex> nodes, LowLinkState<TVertex, TIndex, TLow> state)

@@ -145,8 +145,35 @@ public static class ConnectedComponents
             PackedDenseVertexSet<TVertex, TVertices>>(
             successors, Enumerate<TVertex, TVertices>(vertices), new PackedDenseVertexSet<TVertex, TVertices>(vertices));
 
+    // The caller's visited set (round 9, I2; the ledger's G5, option (a)), so one set serves the counts of
+    // many graphs on one universe, a stamped set reset in O(1) between them. Its contract accumulates, as
+    // Reduce.Graph's visited set does, which ARCHITECTURE.md's workspace rule allows when stated: a vertex
+    // already in the set counts as walked by an earlier call, so its component is neither entered nor
+    // counted; on return every vertex is in the set, until the caller clears it.
+    /// <summary>
+    /// Counts the components of a graph's universe not already walked, sharing the caller's visited set across
+    /// the walks, in the topology's own child order.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency.</param>
+    /// <param name="vertices">Every vertex, as the graph's universe.</param>
+    /// <param name="visited">
+    /// The vertices walked so far, which the walks extend: a component holding one of them is not counted, and on
+    /// return every vertex of the universe is in it.
+    /// </param>
+    /// <returns>How many components the walks entered: the universe's components holding no vertex visited before.</returns>
+    public static int Count<TSuccessors, TVertices, TVertex, TChildren, TOrderStrategy, TVisited>(
+        TSuccessors successors, TVertices vertices, TVisited visited)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertices : struct, IVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
+        where TVisited : struct, IVertexSet<TVertex>
+        => CountCore<TVertex, TSuccessors, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, TOrderStrategy, TVisited>(
+            successors, Enumerate<TVertex, TVertices>(vertices), visited);
+
     // The visited set shared by every walk is a vertex property map (TVisited): hashed for the general
-    // overloads, bit-packed for CountDense.
+    // overloads, bit-packed for CountDense, the caller's for the workspace overload.
     private static int CountCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TOrderStrategy, TVisited>(
         TSuccessors successors, IEnumerable<TVertex> nodes, TVisited visited)
         where TVertex : notnull
