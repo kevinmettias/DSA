@@ -13646,6 +13646,30 @@ investigations and eventual measurements.
   (specification first), complete AR2.1, specify a quad-tree topology witness, investigate
   positional access and labeled transitions together while keeping them distinct, and defer a
   general positional contract until a consumer requires one.
+- **AR2.3 The binary slot contract made explicit — SPECIFIED (2026-12-06) for the owner's review.**
+  - Why: the owner's answer asks that the existing binary-slot guarantee be stated in its contract.
+    Today only `IChildSlots`' XML documentation says slots are 0 or 1; each of its four implementers
+    (`BinaryTreeSlots`, `BinaryTreeFormSlots`, `HeapArraySlots`, `BinaryTrieSlots`) refuses other
+    slots by a switch of its own, and `ChildSlotsChildren` and `InOrderSlotReduceOrder` spell 0 and 1
+    as literals or local constants. The contracts are named in 22 files of the library and its tests
+    (`IChildSlotsSource` in 13, among them the benchmarks' `BinaryTreeFormSlotsSource`).
+  - Options:
+    - (a) Name the guarantee in the type and give its positions names: `IBinaryChildSlots`,
+      `IMutableBinaryChildSlots` and `IBinaryChildSlotsSource`, with the two positions and their
+      count as constants on the read contract (`LeftSlot = 0`, `RightSlot = 1`, `SlotCount = 2`) that
+      the implementers and consumers use in place of literals (recommended: the type then states what
+      it promises, a reader never meets a general-sounding slot contract that accepts two values, and
+      the binary family's own spellings of two become one; the rename is mechanical);
+    - (b) the constants without the rename - smaller, but the name still reads general;
+    - (c) a two-valued position type in place of the int slot, such as `ChildSide` moved up beside the
+      contract - the strongest typing, but it makes a heap's and a binary trie's positions read as
+      sides, merging position with label, which the owner keeps apart. Not recommended.
+  - In every option: a contract test holding each implementer to accepting exactly slots 0 and 1 and
+    refusing -1 and 2, so the guarantee is checked as well as stated.
+  - Done when: the chosen option is in place, the contract test passes over every implementer, and
+    every suite passes.
+  - Must not: change a slot implementation's behaviour, generalize to k slots, or touch the LeetCode
+    tiers.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
