@@ -83,11 +83,16 @@ commit beside it, as the rest of this file does.
     as presets, their Grundy tables, strong play under normal play, and Bouton's closed forms for
     Nim under normal and misere play. Open: the hexadecimal games and Grundy's game, which a code of
     octal digits cannot state, and misere play of octal games beyond Nim, which has no closed form.
-    Lights Out is done (2026-12-07, ARCHITECTURE §17.10): any number of light states and any press
+    Lights Out is done (`146209bd9`, ARCHITECTURE §17.10): any number of light states and any press
     patterns, grid neighborhoods wrapping or not and Merlin's magic square among them, a board's
     solution as a linear system, and `Algorithms/LinearAlgebra` solving linear systems modulo a
     prime. Open: the fewest presses among a board's solutions, and composite numbers of states,
-    which need Hermite or Smith normal form.
+    which need Hermite or Smith normal form. Mastermind is done as code breaking (2026-12-07,
+    ARCHITECTURE §17.10): code spaces with Mastermind, Super Mastermind and Bulls and Cows as
+    presets, black-and-white and black-only answers, Knuth's minimax and the first consistent guess,
+    held to Knuth's published distribution. Open: strategies beyond Knuth's (the expected-size and
+    most-parts rules, an optimal average of 4.34 by Koyama and Lai), and LC 843 reading
+    `ExactMatches`, a solution change to measure.
 - **L4. Element algebra into Domain/Mathematics — DONE** (`a78f0815`). Opted into on 2026-11-02:
   the group laws are mathematics, so they moved to Domain/Mathematics/Algebra under the
   mathematics' names, the owner's ruling of 2026-11-05 (IMonoid, IAbelianGroup, IIntegerModule;
