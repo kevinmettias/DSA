@@ -2833,6 +2833,15 @@ DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RangeFenwickTree`2	i
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RangeFenwickTree`2	requires	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IIntegerModule`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeapIndex	implements	DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ICompleteTreeIndex	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapIndex	implements	DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ICompleteTreeIndex	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapSuccessors`3	implements	DSAExperimentation.DataStructures.Graphs.Dags.IDagSuccessors`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapSuccessors`3	implements	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeSuccessors`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapSuccessors`3	implements	DSAExperimentation.DataStructures.Graphs.ISuccessors`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapSuccessors`3	represents	DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap`4	Declared	declaration: represents attribute, complete d-ary tree
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapSuccessors`3	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ICompleteTreeIndex	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapSuccessors`3	requires	DSAExperimentation.DataStructures.Sequences.Arrays.IIndexedBuffer`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapVertices`2	implements	DSAExperimentation.DataStructures.Graphs.IDenseVertices`1	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapVertices`2	implements	DSAExperimentation.DataStructures.Graphs.IVertices`1	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapVertices`2	requires	DSAExperimentation.DataStructures.Sequences.Arrays.IIndexedBuffer`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap`4	implements	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IPriorityQueue`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap`4	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap`4	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ICompleteTreeIndex	Declared	declaration: generic constraint
@@ -3015,6 +3024,7 @@ DSAExperimentation.DataStructures.Graphs.IGraphTopology`2	requires	DSAExperiment
 DSAExperimentation.DataStructures.Graphs.IPredecessors`2	requires	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.ISuccessors`2	requires	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.IWeightedSuccessors`3	requires	DSAExperimentation.DataStructures.Graphs.IEdges`2	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.IndexRangeChildren	implements	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.ListChildren`1	implements	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.ListEdges`2	implements	DSAExperimentation.DataStructures.Graphs.IEdges`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.NaturalChildOrder`2	implements	DSAExperimentation.DataStructures.Graphs.IChildOrder`3	Declared	declaration: implemented interface

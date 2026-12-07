@@ -51,6 +51,12 @@ public sealed class DaryHeap<Element, TOrder, TTree, TStorage> : IPriorityQueue<
     /// <summary>The number of elements in the heap.</summary>
     public int Count => _store.Count;
 
+    // The heap's complete tree and its positions for the general engines (AR2.1), computed from the
+    // branching factor and read live: right after a push or a pop, not during one.
+    internal DaryHeapSuccessors<Element, TTree, TStorage> Successors => new(_tree, _store);
+
+    internal DaryHeapVertices<Element, TStorage> Vertices => new(_store);
+
     /// <summary>Adds an element to the heap in O(log n).</summary>
     /// <param name="item">The element to add.</param>
     /// <exception cref="InvalidOperationException">A fixed buffer is already at its capacity.</exception>

@@ -13513,8 +13513,27 @@ investigations and eventual measurements.
   a type the library declares and every row to all ten columns filled; renaming `DaryHeapIndex` in the
   table failed it with that name, and restoring the document byte for byte passed. The concept index
   may read these facts later through its existing relationships; no attribute was added.
-- **AR2.1 The d-ary heap's implicit successor topology — SPECIFIED (2026-12-06) for the owner's
-  review; not authorized for implementation until reviewed.**
+- **AR2.1 The d-ary heap's implicit successor topology — DONE (2026-12-06), approved by the owner
+  the same day with further tests.** Verified: `DaryHeapSuccessors` computes a position's children
+  from `TTree.FirstChild` and `BranchingFactor`, cut at the buffer's live count, as an
+  `IndexRangeChildren` (`DataStructures/Graphs/`, a computed run - no existing view served: `OffsetChildren`
+  slices a stored table); `DaryHeapVertices` is the dense universe; both are internal and `DaryHeap`
+  hands them out through `Successors` and `Vertices`; the witness declares that it represents
+  `DaryHeap` as a complete d-ary tree. Its lifetime is stated: live, so right after a push or a pop,
+  and a walk that mutates while it runs is not defined. A position whose first child would pass
+  int.MaxValue has none, found before the arithmetic overflows. `DaryHeapSuccessorsTests` (17) run
+  at d = 2, 3 and 4 over both buffers: depth-first and breadth-first reduces visit every position once
+  (breadth-first in array order), `TreeFold` gives a complete d-ary tree's size and height, every
+  edge keeps the heap order, d = 2 matches `HeapArrayIndex`, and one witness taken before the first
+  push follows six rounds of random pushes and pops; plus the owner's cases - empty and
+  single-element heaps, a partial final level, d = 8 over five elements, positions near int.MaxValue
+  through a buffer that only reports a count, and invalid branching factors. Shifting the first
+  child by one failed 8 of the 17, and restoring the file byte for byte passed them. `IChildSlots`,
+  `Heap` and the binary heap's witnesses are unchanged; §3.4's d-ary row records the witnesses.
+  Comparative question recorded with it (owner, 2026-12-06): whether the binary heap too could use
+  computed adjacency, as this witness does, instead of `HeapArraySuccessors`' table rebuilt after
+  every pop - investigated without replacing the binary implementation, and measured only with AR3.
+  The original specification follows.
   - Why: the owner's first AR2 priority. `DaryHeap` holds a complete d-ary tree in an array but
     exposes no topology, so no general engine reaches it, where the binary `Heap` reaches them
     through `HeapArraySuccessors` (§3.4). That witness snapshots a child table from the count at
