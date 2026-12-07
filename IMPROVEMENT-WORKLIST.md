@@ -12240,6 +12240,16 @@ Reconciliation:
       problem pages list none.
   - Territory: this item only.
   - Done when: the owner answers each question, and the answering slice cites this item.
+  - **Answered 2026-12-06.** Q1, modified: the general exact-cover model keeps its definition - a
+    row set covering every primary column exactly once and every secondary column at most once,
+    which admits rows that meet only secondary columns - and is not narrowed to fit one
+    implementation. The contracts are kept apart: existence, finding one cover, primary-cover
+    enumeration, and exhaustive enumeration of every row set the predicate accepts. Algorithm X as
+    implemented answers the first three and does not enumerate optional secondary-only extensions,
+    so the restriction is documented where it claims enumeration (O10) and the extension-enumerating
+    strategy is recorded as a future experiment. Q2, (a) with qualifications: problem-specific
+    complexity records are authored in the Learning project, starting with the curated vertical
+    slices only (O11); the library keeps its general complexity contracts.
 
 ### L12 phase 3: work items (written 2026-12-03; authorized once phase 2's audit is recorded)
 
@@ -13248,6 +13258,54 @@ recorded, not authorized ("L12 recorded objectives").
   failed it with "sits at the graph tier but requires the tree tier", and moving `TopologicalSort.cs`
   back under `Graphs/Dags/` failed it with "sits at the DAG tier but requires the graph tier"; both
   files were restored byte-identically (same SHA-256). Every suite passes.
+- **O8 Fold strategies over value vertices — SPECIFIED (2026-12-06).**
+  - Why: the owner's third answer of the day completes O3: `IFoldEvaluationStrategy<TVertex>` admits
+    value vertices, its two implementations do not.
+  - Change: `RecursiveFoldEvaluation<TVertex>` and `IterativeFoldEvaluation<TVertex>` take any
+    `TVertex : notnull`, one body each over `ITreeSuccessors`. A type over a value vertex cannot name
+    `ITreeTopology`, whose node is a class, so each strategy's own reference-node `Evaluate` goes;
+    the reference-node convenience stays where callers meet it, `TreeFold`'s strategy overloads,
+    which forward through `StaticTreeSuccessors`. `TreeFold` gains the matching strategy overloads
+    over a successor value and a vertex root.
+  - Done when: both strategies fold a value-vertex tree and the same tree as reference nodes to the
+    same results, tested; every suite passes; the index is regenerated.
+  - Must not: change a fold's result or combine order, or remove `TreeFold`'s reference-node
+    overloads.
+- **O9 One walk over the vertical slices — SPECIFIED (2026-12-06).**
+  - Why: the owner's answer to the walk-test question.
+  - Change: `VerticalSliceWalkTests`' checks move into `SliceWalkTests`, and the former is retired.
+  - Done when: every assertion of both files is present in the one that stays, mapped one to one in
+    this record; the Learning suite passes with the same facts checked.
+  - Must not: drop or weaken an assertion.
+- **O10 The exact-cover contracts, documented — SPECIFIED (2026-12-06).**
+  - Why: P2.168 Q1's answer.
+  - Change: comments only. `ExactCover`/`IsCover` state the general definition; `AlgorithmX` states
+    which contracts it answers (existence, one cover, primary-cover enumeration) and that it does
+    not enumerate optional secondary-only extensions; the P2.161/P2.162 records are cited.
+  - Done when: the comments say so and the core suite passes.
+  - Must not: change either implementation.
+- **O11 Complexity records for the curated vertical slices — SPECIFIED (2026-12-06).**
+  - Why: P2.168 Q2's answer.
+  - Change: an authored record per enrolled strategy of the two vertical slices' problems, in the
+    Learning project: the strategy by resolvable identity (solution type and method, by `typeof`
+    and `nameof`), time and auxiliary space, each variable's definition, the assumptions, the bound's
+    kind (worst-case, expected or amortized), the composed operations' costs, and preparation apart
+    from execution where they differ; rendered on the problem's page.
+  - Done when: every strategy of those problems has a record, a test refuses an unresolvable
+    strategy or a variable used without a definition, the pages are regenerated and fresh, and the
+    Learning suite passes.
+  - Must not: author records beyond the two slices' problems, or move the library's general
+    complexity contracts into Learning.
+- **P2.8f Keep each excluded dataset case's source record and reason — SPECIFIED (2026-12-06), DEFERRED
+  with the LeetCode tiers by the 2026-12-04 directive.**
+  - Why: P2.8b's answer: an excluded case keeps its source record and the reason it was excluded.
+  - Change: the `dataset` command writes each dropped case - slug, reason, input and output as the
+    source gives them - beside the snapshot's cases, and the upstream source is pinned to a revision
+    recorded with them, so the exclusions are reviewable without the network and stable against
+    upstream change.
+  - Done when: the dropped cases and the pinned revision are in the snapshot, the catalog's tests
+    read them, and a re-import against the pinned revision reproduces them.
+  - Must not: widen the typed case representation, or import an excluded case as a judged one.
   - Why: the owner's placement answer authorizes it, apart from `DepthLayoutTests`.
   - Change: a test over every type under `Algorithms/Graphs/` that reads the topology tier each
     entry point's constraints require - type-level and method-level, a contract's tier being the
@@ -13313,6 +13371,9 @@ recommendation. The loop works on other items meanwhile.
   are already being reworked.
   (2026-12-06: those builders validate the tree they return, but the nodes stay mutable, so the
   promise holds when built and afterwards rests on whoever mutates them - §21.7.)
+  **Answered 2026-12-06: (a).** The nodes stay mutable and the tree tier stays the caller's
+  trusted precondition (§21.7). Invariant-preserving mutation is revisited as a strategy of its
+  own when phase 7 redesigns the search-tree node, not as a change to these nodes.
 - **The root-array validation: `ParentArrayTree.Build` versus two cyclic catalog cases — ANSWERED
   2026-12-04.** (The answer's work is item P2.5-W3, DONE; its validated `Build` landed as
   `7eb6e2e1`.) The owner chose none of the options as written. The cases stay, and each problem
@@ -13357,6 +13418,15 @@ recommendation. The loop works on other items meanwhile.
   `minimum-distance-between-bst-nodes` stays dropped for want of a solution; (c) widen the
   declared types (long, decimal) — it changes strategies and the questions' declared shapes, not an
   import decision. Recommendation: (a).
+  **Answered 2026-12-06: (a), modified.** The cases stay out of the typed catalog: their inputs
+  have no value in the question's declared types, which the owner's distinction places outside
+  the valid problem domain (a valid input with a missing or malformed recorded answer would be a
+  potential differential or execution-only case instead; an invalid input is excluded). The
+  typed case representation is not widened for malformed source data. The exclusion must keep
+  the source record and its reason: today a dropped case is regenerated on demand by
+  `dataset-report` from an upstream source that resolves `main`, so neither the record nor its
+  provenance is preserved. P2.8f specifies keeping them, deferred with the LeetCode tiers; the
+  differential use of valid inputs with malformed answers is a recorded objective.
 - **D35 — how does a child-slot view over a dense value vertex state an empty slot, and may
   `IChildSlots` change?** (Renumbered from D16 on 2026-12-04: the deferred list's workload block
   already holds D16 for Concatenated Words, so the later item takes the next free number.) What:
@@ -13544,6 +13614,8 @@ recommendation. The loop works on other items meanwhile.
   review's equivalence and duality, defined and tested, so ratifying keeps the section and the model
   consistent; the five ends are the part to watch, since P1.2 or P1.3 should use a question or
   Domain end only where its item records the relationship that needs it.
+  **Answered 2026-12-06: (a).** `EquivalentTo` and `DualOf` are ratified as distinct
+  relationships, and §21.4's twelve kinds stand.
 - **The loop brief's item table omits P2.7-M.** What: the brief generated at 08:38 on 2026-12-04
   lists every phase-2 item but `P2.7-M`, though the ledger holds it in the phase-2 section as the
   phase's measurement and P2.7-W2 waits on it; it is the only item whose identifier ends in a
@@ -13561,6 +13633,9 @@ recommendation. The loop works on other items meanwhile.
   update every reference, a cosmetic ledger edit that buys nothing else; (c) leave it, since this
   queue and the ledger name the item and every pass reads its chosen item in full. Recommendation:
   (a).
+  **Answered 2026-12-06: (a), when the loop tooling is next rebuilt.** The item-name grammar is
+  widened in the driver then, with regression tests; nothing changes while the loop's tools are
+  missing.
 - **What time limit governs the phase-2 measurement: one hour per item, or three hours per
   measurement pass?** What: "L12 continuous operation" (owner, 2026-12-03) makes "more than an hour
   of BenchmarkDotNet time on one item" an owner decision, while P2.7-M cited "the loop's three-hour
@@ -13601,6 +13676,10 @@ recommendation. The loop works on other items meanwhile.
   outstanding. Recommendation: (a), with the item's three-hour figure named as the pass budget so the
   two rules are not read as one. Until answered the loop reads the rule per pass, and every sub-pass
   it runs stays under an hour.
+  **Answered 2026-12-06: (a), provisionally.** One hour per item and three per pass are
+  execution budgets, not completion deadlines: a measurement unfinished within its budget is
+  kept as pending, never discarded. Measurement itself stays deferred by the 2026-12-04
+  directive.
 - **Two walk tests for the vertical slices: should one be retired?** What:
   `DSAExperimentation.Learning.Tests` carries both
   `VerticalSliceWalkTests.TheTwoSlices_WalkFromTheCodeToThePagesAndBack` (`ae5011c85`) and
@@ -13622,6 +13701,8 @@ recommendation. The loop works on other items meanwhile.
   build); (c) retire `SliceWalkTests` and keep the narrower one (cheapest, but it loses the
   page-versus-curation, all-list and `BinaryTreeFold` checks). Recommendation: (b), in a later pass
   after the owner's word.
+  **Answered 2026-12-06: (b).** The two are consolidated into one walk without losing any
+  assertion or verified fact; the work is O9.
 
 - **Is P2.8c landed? The owner's 2026-12-04 directive names P2.8a, P2.8d and P2.8e as standing, while
   P2.8c's two halves are recorded DONE.** What: P2.8's split records P2.8c
@@ -13633,6 +13714,16 @@ recommendation. The loop works on other items meanwhile.
   (a) treat P2.8c as landed on its records (recommended: both proofs ran and their artifacts are
   present); (b) treat the directive's list as exhaustive, so P2.8c is re-audited or re-run when the
   tiers resume; (c) amend the directive's list to name P2.8c. Recommendation: (a).
+  **Answered 2026-12-06: (a), on the condition that its implementation and both proofs meet
+  the original requirements.** Reconciled with the 2026-12-04 directive the same day: P2.8's
+  done-when holds for P2.8c's two reasons (neither drop reason remains in `DatasetDropReason`,
+  the counts before and after are recorded, every newly kept case is outside its question's
+  promise, and the nine promises and their tests stand at HEAD with every suite passing). The
+  `AnswerNotOfDeclaredType` half ran P2.8's prescribed proof. The `NoAnswer` half could not -
+  `CatalogJudge` never judges a case without a recorded output, so removing its promise cannot
+  fail `CatalogCaseTests` - and its record substitutes the promise tests' pinned counts as the
+  load-bearing proof; that one deviation is stated here rather than read as the prescribed proof.
+  P2.8c stands beside P2.8a, P2.8d and P2.8e as landed.
 
 - **Fold `IIndexedSequence` into `IMutableRandomAccessSequence`? — ANSWERED 2026-12-06.** What: `IIndexedSequence<Element>`
   (`DataStructures/Sequences/`) is an empty refinement of `IMutableRandomAccessSequence<Element>`. It
@@ -22046,6 +22137,14 @@ From the external review of 069d2ef4, recorded and not specified:
   is enough for a descriptive index; the review would give an interpretation a formal form only
   once it acquires formal semantics, and no universal relationship language before then (owner,
   2026-12-06: deferred until a concrete consumer requires one).
+- **Valid inputs with malformed recorded answers** (owner, 2026-12-06, from P2.8b). Input validity
+  and answer validity are separate: a valid input whose recorded answer is missing or malformed
+  could still run as a differential or execution-only case, where strategies are compared with
+  one another rather than with the record. If that needs a harness redesign it waits; it matters
+  most for verified problem generation.
+- **Exhaustive exact-cover enumeration** (owner, 2026-12-06, from P2.168 Q1). A strategy that
+  enumerates every row set the cover predicate accepts, optional secondary-only extensions
+  included, as a future experiment beside Algorithm X's primary-cover enumeration.
 
 Not recorded as work: `ZipFoldAlgebra`'s two pooled buffers per combination, which its comment
 documents and phase 3's deferred measurement (P3.4) compares with the other fold forms. The review's
