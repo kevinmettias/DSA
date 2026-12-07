@@ -11,6 +11,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 // by an identity type, which P2.3's struct-witness decision rules out.
 /// <summary>The complete binary tree a heap array holds, as its node indices' children.</summary>
 /// <typeparam name="Element">The heap array's element type.</typeparam>
+[Represents(typeof(HeapArray<>), "complete binary tree")]
 internal readonly struct HeapArraySuccessors<Element> : ITreeSuccessors<int, OffsetChildren>
 {
     private readonly int[] _children;

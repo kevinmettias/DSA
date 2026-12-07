@@ -6,6 +6,8 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 // unique ancestry. RangeFenwickTree needs no witness of its own: it is FenwickTree over the direct
 // product of a group with itself, so this witness instantiates for its element type.
 /// <summary>The query tree a Fenwick array holds, as its 1-based positions' children.</summary>
+[Represents(typeof(FenwickTree<,>), "query forest")]
+[Represents(typeof(PrefixFenwickTree<,>), "query forest")]
 public readonly struct FenwickQueryTreeSuccessors : ITreeSuccessors<int, OffsetChildren>
 {
     private readonly FenwickForestLayout _layout;

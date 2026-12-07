@@ -8,6 +8,8 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 // It holds only the size, so it is as cheap to pass as the bound the hand-written loop compared with.
 /// <summary>The update tree a Fenwick array holds, as each 1-based position's parent.</summary>
 /// <param name="size">The number of elements the array covers.</param>
+[Represents(typeof(FenwickTree<,>), "update forest")]
+[Represents(typeof(PrefixFenwickTree<,>), "update forest")]
 public readonly struct FenwickUpdateTreeParent(int size) : IParentStep<int>
 {
     /// <inheritdoc/>

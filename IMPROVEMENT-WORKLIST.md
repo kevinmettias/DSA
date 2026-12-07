@@ -13197,19 +13197,22 @@ recorded, not authorized ("L12 recorded objectives").
   - Done when: no fold-family member constrains on `ITreeTopology` except an overload that
     forwards; every suite passes; the fold benchmarks' arms answer as before.
   - Must not: change a fold's result or combine order, or drop a reference-node entry point.
-- **O4 `represents` in the concept index — SPECIFIED (2026-12-06).**
-  - Why: the owner's answer, and §21.4's definition.
-  - Change: a curated `Relationship.Represents(witness, structure, interpretation, source)`; the
-    interpretation travels with the relationship, appears in its generated row, and is required
-    where one structure has several representing witnesses. Rows for the witnesses the 2026-12-06
-    measurement named - the heap array's tree, the Fenwick tree's query and update forests, the
-    trie's tree topology and transition store - and `composes` rows for the parts that hold their
-    storage. A witness `typeof` cannot reach from the learning project (`HeapArraySuccessors` is
-    internal, as its storage is) is reached by granting the learning project the library's
-    internals, as the test projects already have them.
-  - Done when: the generated index holds the rows with their interpretations; a test refuses a
-    `represents` row without an interpretation; the learning and core suites pass.
-  - Must not: derive `represents` rows by guessing from code, or make an internal witness public.
+- **O4 `represents` in the concept index — DONE (2026-12-06), by the owner's second answer.**
+  Starting it showed the first specification did not fit the index: curated relationships render
+  only on concept and problem pages, and `relationships.tsv` holds only what the code states. The
+  owner chose, from that and a curated alternative, the declaration in code: a library-owned
+  `RepresentsAttribute`, `typeof` for the structure, a named interpretation, repeatable, internal
+  witnesses kept internal, Declared evidence, the generated index as the one derived output, no
+  run-time role, and no attribute for any other kind until a concrete need justifies one.
+  Verified: `RepresentsAttribute` sits at `DataStructures/`'s root; the heap array's tree
+  (`HeapArraySuccessors`), the Fenwick forests (both successor witnesses and both parent steps, for
+  `FenwickTree` and `PrefixFenwickTree`) and the trie's tree and transition witnesses declare it;
+  `DeclaredRelationships` writes one Declared row per declaration, the interpretation verbatim in
+  the source, and refuses a declaration with no interpretation, a structure outside the library or
+  a repeat; `RepresentsDeclarationsTests` (9) cover direction, interpretation, multiple
+  declarations, the refusals and the internal witness; the index and pages are regenerated and
+  fresh; every suite passes. Not in it: a `composes` row for `Heap` holding its `HeapArray`, which
+  §21.4 assigns to composition analysis as Derived evidence, not to a declaration.
 - **O5 Measure the static adapters — RECORDED (2026-12-06) for the next measurement pass.** A
   static witness through `StaticGraphSuccessors` and `StaticTreeSuccessors` against the same graph
   through a successor-chain witness, on a traversal and a fold, in two passes and an A/A (§21.5).

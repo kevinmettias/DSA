@@ -7,6 +7,8 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 //
 // The step only ever lowers a position, so whether a parent exists needs no size: the struct is empty.
 /// <summary>The query tree a Fenwick array holds, as each 1-based position's parent.</summary>
+[Represents(typeof(FenwickTree<,>), "query forest")]
+[Represents(typeof(PrefixFenwickTree<,>), "query forest")]
 public readonly struct FenwickQueryTreeParent : IParentStep<int>
 {
     /// <inheritdoc/>

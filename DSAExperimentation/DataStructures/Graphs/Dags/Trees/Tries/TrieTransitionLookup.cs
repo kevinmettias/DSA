@@ -9,6 +9,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 /// <summary>A trie node's labeled transitions, read through its child store.</summary>
 /// <typeparam name="TStore">The node's lettered child store.</typeparam>
 /// <typeparam name="TValue">The value the trie stores under each key.</typeparam>
+[Represents(typeof(Trie<,,,>), "labeled transition system")]
 public readonly struct TrieTransitionLookup<TStore, TValue>
     : ILabeledTransitionLookup<TrieNode<TStore, TValue>, char>
     where TStore : struct, ILetteredTrieChildStore<TStore, TrieNode<TStore, TValue>, char>

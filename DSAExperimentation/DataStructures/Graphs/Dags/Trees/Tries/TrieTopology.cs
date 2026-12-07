@@ -8,6 +8,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 /// <summary>The tree-topology witness of a trie whose child store can be enumerated.</summary>
 /// <typeparam name="TStore">The trie's enumerated child store.</typeparam>
 /// <typeparam name="TValue">The value the trie stores under each key.</typeparam>
+[Represents(typeof(Trie<,,,>), "tree")]
 public readonly struct TrieTopology<TStore, TValue> : ITreeTopology<TrieNode<TStore, TValue>, TrieChildren<TStore, TValue>>
     where TStore : struct, IEnumeratedTrieChildStore<TStore, TrieNode<TStore, TValue>>
 {

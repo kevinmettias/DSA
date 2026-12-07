@@ -995,7 +995,7 @@ co-locates with it:
 
 | Folder | Holds |
 | --- | --- |
-| (root) | `AlgorithmConstants`, `ArrayGrowth`, `RangeBounds` — constants and checks read by more than one structure, at the lowest tier that reads them (§17.6a) |
+| (root) | `AlgorithmConstants`, `ArrayGrowth`, `RangeBounds` — constants and checks read by more than one structure, at the lowest tier that reads them (§17.6a); `RepresentsAttribute`, the declaration a witness makes of the structure it presents (§21.4) |
 | `Associative/` | `HashMapStorage`, `HashMapEntry`, `HashMap` (§14.2); `IParetoOrder`, `ParetoFrontier` — the candidate-dominance family's partial-order member: the set of candidates no other dominates, with the order as a static witness; equality refuses a candidate, removal does not resurrect, and transitivity is the caller's law (the architecture review of 2026-12-04, its candidate dominance); `Set` — composes `HashMap<T,bool>` (§4.1) |
 | `Associative/Alphabets/` | `IAlphabet`, `LetterRun`, `LetterTable`, `ILetterSet`, `LetterSet` — an alphabet as an index scheme, each letter in a dense slot, with presets as struct witnesses; its two layouts, a run of character codes and letters spelled out in order; and a named subset of an alphabet's letters as a mask over its slots (§19.6). The presets are Domain's |
 | `Associative/Intervals/` | `IntervalSet` — the one sanctioned upward reference, to `Algorithms/Sequences/Searching` (§17.6a) |
@@ -5254,6 +5254,14 @@ witnesses represent one structure, each row records the interpretation it presen
 forests are told apart although both implement `ITreeSuccessors`, and each witness's own
 `implements` rows name its contract. **Reduces to** reformulates one computation in terms of
 another, and **uses** records a dependence.
+
+A witness declares what it represents in the code itself, with the library's `RepresentsAttribute`
+(owner, 2026-12-06): `[Represents(typeof(FenwickTree<,>), "query forest")]` names the structure
+through `typeof` and the interpretation by name, and may repeat. The generated index reads each
+declaration as a Declared row from the witness to the structure, the interpretation in its source.
+The attribute is descriptive metadata: nothing reads it at run time, an internal witness stays
+internal, and it claims the relationship, not its correctness, which contract tests establish. No
+other kind has an attribute; one is added only for a fact the code cannot already state.
 
 A type implementing `ITreeTopology` declares a tree guarantee; it does not prove the implementation
 keeps acyclicity and unique ancestry, which only a contract test verifies. Potential applicability,
