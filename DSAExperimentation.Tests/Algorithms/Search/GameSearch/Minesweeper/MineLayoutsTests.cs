@@ -11,10 +11,13 @@ namespace DSAExperimentation.Tests.Algorithms.Search.GameSearch.Minesweeper;
 // untouched cells when none of it is left for them or all of them are needed, a total no layout has
 // is reported, an untouched expert board has C(480, 99) layouts with C(479, 98) on each cell, and on
 // random small boards, at the true total and one either side, the counts are those found by trying
-// every layout of that many mines on the hidden cells.
+// every layout of that many mines on the hidden cells. Forty separate 1s along a line, each between
+// two hidden cells, make forty independent pairs: 2^40 layouts, each cell mined in 2^39, counted at
+// once because each pair is searched alone, where searching them together would try 2^40 placements.
 public sealed partial class MineLayoutsTests
 {
     private const int RandomBoards = 300;
+    private const int SeparatePairs = 40;
 
     // Decimal places a probability must match: a double's rounding, not the counts', is all that differs.
     private const int Digits = 12;
@@ -78,6 +81,19 @@ public sealed partial class MineLayoutsTests
             (BinomialRow.Exact(cells)[expert.Mines], BinomialRow.Exact(cells - 1)[expert.Mines - 1]),
             (layouts.Count, layouts.WithMineAt(cells - 1)));
         Assert.Equal(expert.Density, layouts.Probability(0), Digits);
+    }
+
+    [Fact]
+    public void TryCount_ManySeparatePairs_CountsEachPairAlone()
+    {
+        // 1 x 120: a revealed 1 at every third cell from the second, so hidden cells 3j and 3j + 2 are
+        // the j-th 1's two neighbors and no other number's; one mine per pair, forty in all.
+        var cells = 3 * SeparatePairs;
+        var revealed = Enumerable.Range(0, cells).Select(cell => cell % 3 == 1).ToArray();
+        var clues = revealed.Select(isRevealed => isRevealed ? 1 : 0).ToArray();
+
+        Assert.True(MinesweeperInference.TryCount(MinesweeperInferenceTests.Classic(1, cells), revealed, clues, SeparatePairs, out var layouts));
+        Assert.Equal((BigInteger.Pow(2, SeparatePairs), BigInteger.Pow(2, SeparatePairs - 1)), (layouts.Count, layouts.WithMineAt(0)));
     }
 
     [Fact]

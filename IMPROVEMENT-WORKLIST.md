@@ -116,7 +116,8 @@ commit beside it, as the rest of this file does.
     the rules on any lattice board and neighborhood, Windows' levels, and exact inference of certain
     mines and safe cells by backtracking over the frontier. With the mine total, every layout is
     counted, each cell's exact chance and the cells the mines left decide (`391c68623`, ARCHITECTURE
-    §17.10). Open: searching the frontier's independent parts apart. Dominoes wait on the owner: a double-n set forms one
+    §17.10), each independent part of the frontier searched apart (2026-12-07, ARCHITECTURE §17.10).
+    Dominoes wait on the owner: a double-n set forms one
     ring exactly when n is even, an Eulerian circuit, and building it would be the first algorithm
     needing edge identity, which is program A's question.
 - **L4. Element algebra into Domain/Mathematics — DONE** (`a78f0815`). Opted into on 2026-11-02:

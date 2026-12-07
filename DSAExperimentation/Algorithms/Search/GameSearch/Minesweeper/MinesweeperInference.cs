@@ -12,9 +12,12 @@ namespace DSAExperimentation.Algorithms.Search.GameSearch.Minesweeper;
 // too, a placement of k mines leaves the rest to the untouched cells, which take them in
 // C(untouched, total - k) ways, so the layouts of the whole board are counted exactly, and each cell's
 // share of them, which decides untouched cells as well (none left, or all of them mines) and weighs
-// every cell's chance (MineLayouts). This is exact, and exponential in the frontier at worst: deciding
-// whether numbers can be satisfied at all is NP-complete (Kaye, 2000), so no shortcut is exact in
-// general. Independent parts of the frontier are searched together, not apart.
+// every cell's chance (MineLayouts). The frontier falls into parts no number joins, and each part is
+// searched alone and its placements counted by the mines they hold; the parts' placements combine
+// freely, so the whole frontier's counts are the parts' convolved, and a cell's counts are its part's
+// convolved with the others'. A board of many separate clusters costs the sum of their searches, not
+// the product. This is exact, and exponential in the largest part at worst: deciding whether numbers
+// can be satisfied at all is NP-complete (Kaye, 2000), so no shortcut is exact in general.
 /// <summary>Finds which hidden cells a Minesweeper board's revealed numbers prove safe or mined, and with its mine total counts every layout, by backtracking over the frontier.</summary>
 public static class MinesweeperInference
 {
@@ -70,8 +73,8 @@ public static class MinesweeperInference
         return !layouts.Count.IsZero;
     }
 
-    // The backtracking state: the frontier in order, each number's constraint, and the complete
-    // placements counted by how many mines they hold, in all and with each frontier cell mined.
+    // The backtracking state: the frontier in order, each number's constraint, the frontier's parts,
+    // and the complete placements counted by how many mines they hold, in all and with each cell mined.
     private sealed class FrontierSearch
     {
         private readonly List<int> _frontier = [];
@@ -79,7 +82,8 @@ public static class MinesweeperInference
         private readonly List<Constraint> _constraints = [];
         private readonly List<int>[] _constraintsOf;
         private readonly bool[] _assignment;
-        private readonly PlacementCounts _counts;
+        private readonly List<int[]> _parts;
+        private FrontierCounts _counts;
 
         public FrontierSearch(MinesweeperBoard board, ReadOnlySpan<bool> revealed, ReadOnlySpan<int> clues)
         {
@@ -118,10 +122,37 @@ public static class MinesweeperInference
             }
 
             _assignment = new bool[_frontier.Count];
-            _counts = new PlacementCounts(_frontier.Count);
+            _parts = Parts();
+            _counts = FrontierCounts.None(_frontier.Count);
         }
 
-        public bool Run() => _constraints.All(IsSatisfiable) && Place(0);
+        // Searches each part alone, then combines their counts; false, every count zero, when the
+        // numbers allow no placement.
+        public bool Run()
+        {
+            if (!_constraints.All(IsSatisfiable))
+            {
+                return false;
+            }
+
+            var counts = new List<PartCounts>(_parts.Count);
+
+            foreach (var part in _parts)
+            {
+                var partCounts = new PartCounts(part);
+                Place(part, 0, partCounts);
+
+                if (partCounts.IsEmpty)
+                {
+                    return false;
+                }
+
+                counts.Add(partCounts);
+            }
+
+            _counts = FrontierCounts.Combine(counts, _frontier.Count);
+            return true;
+        }
 
         // A cell off the frontier is touched by no number, so the numbers alone prove nothing about it.
         public CellCertainty Certainty(int cell)
@@ -132,12 +163,9 @@ public static class MinesweeperInference
             }
 
             var mined = _counts.Mining(index);
-            return (mined, _counts.All - mined) switch
-            {
-                (0, _) => CellCertainty.Safe,
-                (_, 0) => CellCertainty.Mine,
-                _ => CellCertainty.Undetermined,
-            };
+            return mined.IsZero ? CellCertainty.Safe
+                : mined == _counts.All ? CellCertainty.Mine
+                : CellCertainty.Undetermined;
         }
 
         // The whole board's layouts of the given total: each placement of k mines on the frontier
@@ -185,16 +213,54 @@ public static class MinesweeperInference
             return withMine;
         }
 
-        // Tries both values for the next frontier cell; returns whether any complete placement followed.
-        private bool Place(int index)
+        // The frontier's parts: the cells joined through the numbers that touch them, each part's
+        // indexes rising, by breadth-first search.
+        private List<int[]> Parts()
         {
-            if (index == _frontier.Count)
+            var part = new int[_frontier.Count];
+            Array.Fill(part, -1);
+            var parts = new List<int[]>();
+
+            for (var start = 0; start < _frontier.Count; start++)
             {
-                _counts.Add(_assignment);
-                return true;
+                if (part[start] >= 0)
+                {
+                    continue;
+                }
+
+                var members = new List<int> { start };
+                part[start] = parts.Count;
+
+                for (var next = 0; next < members.Count; next++)
+                {
+                    foreach (var neighbor in _constraintsOf[members[next]].SelectMany(constraint => _constraints[constraint].Members))
+                    {
+                        if (part[neighbor] < 0)
+                        {
+                            part[neighbor] = parts.Count;
+                            members.Add(neighbor);
+                        }
+                    }
+                }
+
+                members.Sort();
+                parts.Add([.. members]);
             }
 
-            var found = false;
+            return parts;
+        }
+
+        // Tries both values for the part's next cell, in rising order, counting each complete
+        // placement of the part.
+        private void Place(int[] part, int position, PartCounts counts)
+        {
+            if (position == part.Length)
+            {
+                counts.Add(_assignment);
+                return;
+            }
+
+            var index = part[position];
 
             foreach (var mine in (ReadOnlySpan<bool>)[true, false])
             {
@@ -202,15 +268,14 @@ public static class MinesweeperInference
 
                 if (_constraintsOf[index].All(constraint => IsStillSatisfiable(constraint, index)))
                 {
-                    found |= Place(index + 1);
+                    Place(part, position + 1, counts);
                 }
             }
-
-            return found;
         }
 
-        // With the frontier placed up to and including assigned, the number can still be met: the
-        // mines placed do not exceed it, and the members still open could make up the rest.
+        // With the part placed up to and including assigned, the number can still be met: the mines
+        // placed do not exceed it, and the members still open could make up the rest. A number's
+        // members all lie in one part, placed in rising order, so a member below assigned is placed.
         private bool IsStillSatisfiable(int constraint, int assigned)
         {
             var (members, clue) = _constraints[constraint];
@@ -238,34 +303,105 @@ public static class MinesweeperInference
         private readonly record struct Constraint(int[] Members, int Clue);
     }
 
-    // The complete placements on a frontier, counted by how many mines each holds: in all, and with
-    // each frontier cell mined.
-    private sealed class PlacementCounts(int frontier)
+    // One part's complete placements, counted by how many mines each holds: in all, and with each of
+    // the part's cells mined.
+    private sealed class PartCounts(int[] part)
     {
-        // _holding[k]: placements of k mines; _holdingAndMining[i][k]: those of them mining cell i.
-        private readonly long[] _holding = new long[frontier + 1];
-        private readonly long[][] _holdingAndMining = [.. Enumerable.Range(0, frontier).Select(_ => new long[frontier + 1])];
+        // _holding[k]: placements of k mines; _holdingAndMining[j][k]: those of them mining the part's j-th cell.
+        private readonly long[] _holding = new long[part.Length + 1];
+        private readonly long[][] _holdingAndMining = [.. part.Select(_ => new long[part.Length + 1])];
 
-        public long All => _holding.Sum();
+        public int[] Cells => part;
 
-        public long Holding(int mines) => _holding[mines];
+        public bool IsEmpty => _holding.All(count => count == 0);
 
-        public long HoldingAndMining(int mines, int index) => _holdingAndMining[index][mines];
+        public BigInteger[] Holding => [.. _holding.Select(count => new BigInteger(count))];
 
-        public long Mining(int index) => _holdingAndMining[index].Sum();
+        public BigInteger[] HoldingAndMining(int position) => [.. _holdingAndMining[position].Select(count => new BigInteger(count))];
 
         public void Add(bool[] assignment)
         {
-            var mines = assignment.AsSpan().Count(true);
+            var mines = part.Count(cell => assignment[cell]);
             _holding[mines]++;
 
-            for (var index = 0; index < assignment.Length; index++)
+            for (var position = 0; position < part.Length; position++)
             {
-                if (assignment[index])
+                if (assignment[part[position]])
                 {
-                    _holdingAndMining[index][mines]++;
+                    _holdingAndMining[position][mines]++;
                 }
             }
+        }
+    }
+
+    // The whole frontier's placements, counted by how many mines each holds, in all and with each cell
+    // mined: a part's placements go with any of the others', so the counts are the parts' convolved,
+    // and a cell's are its part's convolved with every other part's, each part's neighbors on either
+    // side convolved once, from the left and from the right.
+    private sealed class FrontierCounts
+    {
+        private readonly BigInteger[] _holding;
+        private readonly BigInteger[][] _holdingAndMining;
+
+        private FrontierCounts(BigInteger[] holding, BigInteger[][] holdingAndMining)
+        {
+            _holding = holding;
+            _holdingAndMining = holdingAndMining;
+        }
+
+        public BigInteger All => _holding.Aggregate(BigInteger.Zero, BigInteger.Add);
+
+        public static FrontierCounts None(int frontier) =>
+            new(new BigInteger[frontier + 1], [.. Enumerable.Range(0, frontier).Select(_ => new BigInteger[frontier + 1])]);
+
+        public static FrontierCounts Combine(List<PartCounts> parts, int frontier)
+        {
+            var before = new BigInteger[parts.Count + 1][];
+            var after = new BigInteger[parts.Count + 1][];
+            before[0] = [BigInteger.One];
+            after[parts.Count] = [BigInteger.One];
+
+            for (var part = 0; part < parts.Count; part++)
+            {
+                before[part + 1] = Convolve(before[part], parts[part].Holding);
+                after[parts.Count - part - 1] = Convolve(after[parts.Count - part], parts[parts.Count - part - 1].Holding);
+            }
+
+            var holdingAndMining = new BigInteger[frontier][];
+
+            for (var part = 0; part < parts.Count; part++)
+            {
+                var others = Convolve(before[part], after[part + 1]);
+
+                for (var position = 0; position < parts[part].Cells.Length; position++)
+                {
+                    holdingAndMining[parts[part].Cells[position]] = Convolve(others, parts[part].HoldingAndMining(position));
+                }
+            }
+
+            return new FrontierCounts(before[parts.Count], holdingAndMining);
+        }
+
+        public BigInteger Holding(int mines) => _holding[mines];
+
+        public BigInteger HoldingAndMining(int mines, int index) => _holdingAndMining[index][mines];
+
+        public BigInteger Mining(int index) => _holdingAndMining[index].Aggregate(BigInteger.Zero, BigInteger.Add);
+
+        // The counts of a sum of two independent choices: entry k adds left[i] right[k - i] over i.
+        private static BigInteger[] Convolve(BigInteger[] left, BigInteger[] right)
+        {
+            var sum = new BigInteger[left.Length + right.Length - 1];
+
+            for (var i = 0; i < left.Length; i++)
+            {
+                for (var j = 0; j < right.Length; j++)
+                {
+                    sum[i + j] += left[i] * right[j];
+                }
+            }
+
+            return sum;
         }
     }
 }
