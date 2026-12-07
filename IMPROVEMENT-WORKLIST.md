@@ -48,8 +48,8 @@ commit beside it, as the rest of this file does.
     The hexagonal lattice is done (`9556b18e4`, ARCHITECTURE §17.10): `HexStep` in the library, its six
     neighbors, and hexagonal boards as a `GridRegion` under them, Life's among them. Z^n is done
     (2026-12-07, ARCHITECTURE §17.10): its vectors, boxes bounded or toroidal, and Moore's and von
-    Neumann's neighborhoods of any range. Open: Life on Z^n, and the triangular grid (two orbits of
-    cells, so no lattice).
+    Neumann's neighborhoods of any range; and Life on Z^n, as Larger than Life (2026-12-07, ARCHITECTURE
+    §17.10). Open: the triangular grid (two orbits of cells, so no lattice), and Life on it.
   - O8 below is this plan's open question.
 - **L3. The games program.** 2026-11-02: "we should also include, go, checkers, connect 4, dominos,
   quatro, pentago, hex, reversi, five in a row, and other popular games that are a matter of logic,
@@ -164,8 +164,9 @@ commit beside it, as the rest of this file does.
   any square-lattice neighborhood of up to eight steps and a bounded or toroidal edge (`754af6576`,
   ARCHITECTURE §17.10), and on the hexagonal lattice with B9 (`9556b18e4`). Left: the most general
   form of the Mechanisms (Cache, ExpiringSet, SmallestFreeAllocator; its axes and the limits found
-  on 2026-12-02 are in L12's recorded objectives and D12-D14), Life on neighborhoods beyond eight
-  steps (Larger than Life needs its own notation), and LC 497 adopting PrefixSumSampler.
+  on 2026-12-02 are in L12's recorded objectives and D12-D14), and LC 497 adopting
+  PrefixSumSampler. Life on neighborhoods beyond eight steps is done as Larger than Life, in Golly's
+  notation and on Z^n (2026-12-07, ARCHITECTURE §17.10).
 - **L8. One source per fact, the follow-up sweeps — DONE** (approved 2026-11-03). Batch 1, a
   commit per subject: the keypad (LC 17, `48cfc621`), folder paths (LC 1233, `3e410476`, whose
   pairwise baseline no longer builds a string per pair), Zuma (LC 488, `183a831b`), dice (LC

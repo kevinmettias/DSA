@@ -10,7 +10,8 @@ namespace DSAExperimentation.Domain.Games.Life;
 // neighborhood's four (GridDirections.Orthogonal) for the von Neumann rules, or any other table; and
 // the board's edge is the lattice's GridRegion, beyond which a bounded board has no cells, or across
 // which a torus wraps. A rulestring's counts are digits from 0 to 8, so a neighborhood of more than
-// eight steps, as Larger than Life's range-2 boxes are, is outside the B/S notation and refused. This
+// eight steps, as Larger than Life's range-2 boxes are, is outside the B/S notation and refused here;
+// LargerThanLifeBoard counts those, in Golly's notation for them. This
 // is the automaton's meaning, one generation computed from the last; faster ways to compute it, bit-
 // parallel or memoized, would be strategies held to it.
 /// <summary>A Life-like automaton on a finite board, bounded or toroidal, with any neighborhood of up to eight steps.</summary>
