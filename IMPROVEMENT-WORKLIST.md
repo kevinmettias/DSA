@@ -14046,6 +14046,23 @@ investigations and eventual measurements.
   - Still deferred by the owner's rulings: measurement (AR3, O5, the heap's computed adjacency),
     the LeetCode tiers (P2.8f), and the evidence store.
   The loop that drove this round stops here: nothing further is implementable without a decision.
+- **A checked min-plus realization - DONE (2026-12-07, round 8, H1), G6's recommended option (a).**
+  `CheckedMinPlus<Element>` (`Domain/Mathematics/Algebra/Semirings/`), for `IBinaryInteger`
+  elements: the same minimum and addition as `MinPlus`, zero still `Element.MaxValue`, but a finite
+  sum past either end of the type, or one landing exactly on the maximum, throws
+  `OverflowException` instead of reading as unreachable. Every value it returns is exact, negative
+  operands included; the laws hold wherever both sides return, and the review's counterexample
+  throws on the grouping `MinPlus` answers wrongly. Integers only, since `checked` does nothing for a
+  floating type (that realization, infinity as zero, is G6's option (b), not built).
+  `MinPlus` is unchanged; ARCHITECTURE.md's Semirings row names both.
+  - Tests: the semiring laws over the small signed values and over long values with the zero among
+    them; each refusal (past the maximum, onto it, past the minimum) and the exact neighbours; the
+    counterexample; `AlgebraicPathClosure` over random graphs agrees with `MinPlus` where sums fit,
+    and refuses a two-edge path whose length the type cannot hold, where `MinPlus` reads it as
+    unreachable. Load-bearing check: dropping the onto-the-maximum refusal fails a test; restored
+    byte-identically.
+  - Not done, the owner's: wiring `ShortestPath` or `BellmanFord` to a semiring witness so the
+    checked realization reaches them (G6's separate question).
 
 ### L12 continuous operation (owner, 2026-12-03)
 

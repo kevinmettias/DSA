@@ -83,6 +83,46 @@ public sealed class AlgebraicPathClosureTests
         }
     }
 
+    // The checked realization closes to the same shortest paths wherever no sum leaves the type: on these
+    // small weights it and the saturating one agree everywhere.
+    [Fact]
+    public void Close_OverCheckedMinPlus_AgreesWithMinPlusWhereSumsFit()
+    {
+        var random = new Random(Seed);
+
+        for (var graph = 0; graph < GraphCount; graph++)
+        {
+            var edges = RandomEdges(random);
+            var saturating = Matrix<MinPlus<int>, int>(edges, (from, to) => edges[(from, to)]);
+            var checkedMatrix = Matrix<CheckedMinPlus<int>, int>(edges, (from, to) => edges[(from, to)]);
+
+            AlgebraicPathClosure.Close<MinPlus<int>, int>(saturating);
+            AlgebraicPathClosure.Close<CheckedMinPlus<int>, int>(checkedMatrix);
+
+            Assert.Equal(saturating, checkedMatrix);
+        }
+    }
+
+    // A path whose length the type cannot hold: the saturating closure reads it as unreachable, the
+    // checked closure refuses it.
+    [Fact]
+    public void Close_OverCheckedMinPlus_RefusesAPathTooLongForTheType()
+    {
+        var saturating = Chain(MinPlus<int>.Zero);
+        AlgebraicPathClosure.Close<MinPlus<int>, int>(saturating);
+
+        Assert.Equal(MinPlus<int>.Zero, saturating[0, 2]);
+        Assert.Throws<OverflowException>(() => AlgebraicPathClosure.Close<CheckedMinPlus<int>, int>(Chain(CheckedMinPlus<int>.Zero)));
+    }
+
+    // Three vertices in a line, 0 to 1 at one less than the maximum and 1 to 2 at ten.
+    private static int[,] Chain(int unreachable) => new[,]
+    {
+        { 0, int.MaxValue - 1, unreachable },
+        { unreachable, 0, 10 },
+        { unreachable, unreachable, 0 },
+    };
+
     [Fact]
     public void Close_NonSquareMatrix_Throws()
         => Assert.Throws<ArgumentException>(() => AlgebraicPathClosure.Close<BooleanSemiring, bool>(new bool[2, 3]));

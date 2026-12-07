@@ -78,6 +78,39 @@ public sealed class SemiringLawTests
         Assert.Equal(int.MaxValue, MinPlus<int>.Multiply(int.MaxValue, -5));
     }
 
+    // The checked realization keeps the laws over the same small signed values min-plus keeps them on,
+    // and over long values with the unreachable zero among them.
+    [Fact]
+    public void CheckedMinPlus_SatisfiesTheLaws_WhereEverySumFits()
+    {
+        AssertLaws<CheckedMinPlus<int>, int>(IntValues);
+        AssertLaws<CheckedMinPlus<long>, long>([-1_000_000_000_000, -7, 0, 3, 1_000_000_000_000, long.MaxValue]);
+    }
+
+    // Where min-plus saturates, the checked one refuses: a finite sum past either end, or one landing on
+    // the unreachable marker itself. Extending an unreachable distance stays unreachable.
+    [Fact]
+    public void CheckedMinPlus_RefusesAFiniteSumTheTypeCannotHold()
+    {
+        Assert.Throws<OverflowException>(() => CheckedMinPlus<int>.Multiply(int.MaxValue - 1, 10));
+        Assert.Throws<OverflowException>(() => CheckedMinPlus<int>.Multiply(int.MaxValue - 1, 1));
+        Assert.Throws<OverflowException>(() => CheckedMinPlus<int>.Multiply(int.MinValue, -1));
+        Assert.Equal(int.MaxValue - 1, CheckedMinPlus<int>.Multiply(int.MaxValue - 2, 1));
+        Assert.Equal(CheckedMinPlus<int>.Zero, CheckedMinPlus<int>.Multiply(CheckedMinPlus<int>.Zero, -5));
+        Assert.Equal(CheckedMinPlus<int>.Zero, CheckedMinPlus<int>.Multiply(-5, CheckedMinPlus<int>.Zero));
+    }
+
+    // The review's counterexample under the checked realization: the grouping min-plus answers wrongly
+    // throws instead, and the one that fits answers exactly.
+    [Fact]
+    public void CheckedMinPlus_TheReviewsCounterexample_RefusesRatherThanAnswersWrongly()
+    {
+        const int nearMaximum = int.MaxValue - 1;
+
+        Assert.Throws<OverflowException>(() => CheckedMinPlus<int>.Multiply(CheckedMinPlus<int>.Multiply(nearMaximum, 10), -10));
+        Assert.Equal(nearMaximum, CheckedMinPlus<int>.Multiply(nearMaximum, CheckedMinPlus<int>.Multiply(10, -10)));
+    }
+
     private static void AssertLaws<TSemiring, Element>(Element[] values)
         where TSemiring : struct, ISemiring<Element>
     {
