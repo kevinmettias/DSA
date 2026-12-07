@@ -47,6 +47,18 @@ public sealed class SemiringLawTests
 
     // Distance-then-hops pairs over the product's carrier: both components finite, or the pair Zero. A
     // pair with exactly one Zero component is not an element - Multiply collapses it and never makes one.
+    // For a floating element a sum past the maximum becomes infinity rather than the zero, so
+    // unreachability has two values (MinPlus' comment): the stated limit, not a law.
+    [Fact]
+    public void MinPlus_FloatingSumPastTheMaximum_IsInfinityNotTheZero()
+    {
+        var sum = MinPlus<double>.Multiply(1e308, 1e308);
+
+        Assert.Equal(double.PositiveInfinity, sum);
+        Assert.NotEqual(MinPlus<double>.Zero, sum);
+        Assert.Equal(MinPlus<double>.Zero, MinPlus<double>.Multiply(double.MaxValue, 1));
+    }
+
     [Fact]
     public void LexicographicMinPlusPair_SatisfiesTheSemiringLaws()
     {

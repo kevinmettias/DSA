@@ -21,6 +21,12 @@ namespace DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 // otherwise - a settled node could still have a cheaper path through an edge this
 // hasn't relaxed yet - and nothing here checks it; it's on the caller's TEdges.
 //
+// Path sums must also fit TWeight: a relaxation adds with the type's own operator, unchecked, so an
+// integer sum past TWeight.MaxValue wraps negative and reads as a shorter path than every real one
+// (ShortestPathNumericLimitTests pins it); a floating sum past the maximum becomes infinity, which
+// still orders after every finite distance. Choosing a checked or saturating arithmetic is the
+// numeric-realization objective's, not this loop's.
+//
 // The adjacency arrives as a TWeighted value, the instance shape of IEdgeTopology, so
 // a weighted topology that carries its context can reach the same body; the static
 // overloads hand the engines default(StaticWeightedSuccessors<...>). The weighted

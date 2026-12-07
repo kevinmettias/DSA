@@ -14,6 +14,12 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // saturates to M and stays M when extended by -10, while (M - 1) extended by (10 extended by -10) is
 // M - 1, so associativity fails. A sum that passes the minimum also saturates to M, so a very short
 // path reads as unreachable. Both are pinned by SemiringLawTests as the stated limit, not as a law.
+//
+// For a floating Element, checked() has no effect: a sum past the maximum by more than rounding
+// becomes positive infinity, not Zero, so unreachability then has two values and a reader testing
+// equality with Zero - AllPairsShortestPaths' ToDistances does - takes the infinite one for a
+// reachable pair. Also pinned by SemiringLawTests; a realization with infinity as its zero is the
+// numeric-realization objective's (the ledger's G6).
 /// <summary>The min-plus semiring: Add is the minimum, Multiply is addition saturating at the type's maximum.</summary>
 /// <typeparam name="Element">A numeric type whose maximum value stands for an unreachable distance.</typeparam>
 public readonly struct MinPlus<Element> : ISelectiveSemiring<Element>

@@ -13957,6 +13957,42 @@ investigations and eventual measurements.
       needs the workspace rule first.
     - Not covered by any option yet: state that is not per-vertex (`SemiringPathSearch`'s indexed heap,
       a frontier queue), which (a) leaves allocating until a frontier workspace is designed.
+- **Numeric realizations of min-plus, specified (2026-12-07, round 7, G6; program D).**
+  - Today: one realization, `MinPlus<Element>` over any `INumber` with `IMinMaxValue`, whose zero
+    is `Element.MaxValue` and whose `Multiply` saturates through `checked` and a caught
+    `OverflowException`. Read by `AllPairsShortestPaths` (both overloads, through
+    `AlgebraicPathClosure`) and by tests. `ShortestPath` and `BellmanFord` do not use it: each adds
+    with `TWeight`'s own operator.
+  - Two limits found and stated this round (comments made true and pinned by tests, no behaviour
+    changed):
+    - For a floating element, `checked` does nothing, so a sum past the maximum becomes positive
+      infinity, not the zero: unreachability then has two values, and `AllPairsShortestPaths`'
+      `ToDistances`, which tests equality with `MaxValue`, would report such a pair as reachable at
+      distance infinity. Pinned in `SemiringLawTests`.
+    - `ShortestPath`'s relaxation and `BellmanFord`'s add unchecked, so an integer path sum past the
+      type wraps: in Dijkstra a sum past `int.MaxValue` is reported as a large negative distance,
+      below every real one. Their non-negative-weight precondition was stated; this one was not.
+      Pinned in `ShortestPathNumericLimitTests` (wrapping past the type, exact within it).
+  - **Candidate realizations** (the owner's list), each a semiring witness beside `MinPlus`, none
+    replacing it:
+    - (a) Checked bounded (recommended first): `Multiply` reports an unrepresentable finite sum -
+      throws `OverflowException` - instead of reading it as unreachable; zero stays `MaxValue`. The
+      laws then hold exactly wherever it returns, negative operands included, and the one thing the
+      current saturation misreads becomes a refusal. Cheapest: the current body minus the catch.
+    - (b) Floating with infinity as its zero, for `IFloatingPointIeee754` elements: zero is
+      positive infinity, `Multiply` is plain addition (IEEE already keeps infinity absorbing), and
+      NaN is a stated precondition. Removes the two-value unreachability above.
+    - (c) Exact signed values with a distinct infinity: an element pairing a finite value with an
+      infinity flag, so every finite value is a real distance (the maximum included) - a wider
+      element, so its cost waits for measurement.
+    - (d) Non-negative saturating: what `MinPlus` already is on its stated domain; naming it as such
+      (a domain check on construction or a doc-only distinction) is the owner's choice.
+    - Wrapping arithmetic is the owner's "generally unsuitable", and the pinned Dijkstra limit shows
+      why.
+  - Separately for the owner: whether `ShortestPath` and `BellmanFord` should take their arithmetic
+    from a semiring witness (so a checked realization reaches them) or keep `TWeight`'s operators
+    with the limit stated. The owner's rule stands either way: non-negative weights are Dijkstra's
+    restriction, not min-plus's.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
