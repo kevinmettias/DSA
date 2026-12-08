@@ -3906,6 +3906,13 @@
       "reason": "The nine declarations are the chained table's storage mechanics that need no comparer - the count and version, bucket indexing and heads, entry reads and value writes, insertion, unlinking, Clear (added for the property-map contract, program S, R5) and the live walk's step - one internal type HashMap delegates to, split from it by the comparer, not by responsibility.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-boolean-predicate",
+      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Properties/ProbingTableTests.cs",
+      "reason": "Same is the member IVertexIdentity names; the test's identity implements it and cannot rename it, as every identity witness in the library implements it under that name.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
   ]
 }

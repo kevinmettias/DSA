@@ -3298,6 +3298,12 @@ DSAExperimentation.DataStructures.Graphs.Properties.IdentityComparer`2	requires	
 DSAExperimentation.DataStructures.Graphs.Properties.PackedDenseVertexSet`2	implements	DSAExperimentation.DataStructures.Capabilities.Properties.IPropertySet`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Properties.PackedDenseVertexSet`2	implements	DSAExperimentation.DataStructures.Graphs.Properties.IVertexSet`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Properties.PackedDenseVertexSet`2	requires	DSAExperimentation.DataStructures.Graphs.IDenseVertices`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.Properties.ProbingTable`3	requires	DSAExperimentation.DataStructures.Graphs.Properties.IVertexIdentity`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.Properties.ProbingVertexMap`3	implements	DSAExperimentation.DataStructures.Capabilities.Properties.IPropertyMap`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Properties.ProbingVertexMap`3	implements	DSAExperimentation.DataStructures.Capabilities.Properties.IPropertySink`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Properties.ProbingVertexMap`3	implements	DSAExperimentation.DataStructures.Graphs.Properties.IVertexMap`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Properties.ProbingVertexMap`3	implements	DSAExperimentation.DataStructures.Graphs.Properties.IVertexSink`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Properties.ProbingVertexMap`3	requires	DSAExperimentation.DataStructures.Graphs.Properties.IVertexIdentity`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Properties.ReferenceIdentity`1	implements	DSAExperimentation.DataStructures.Graphs.Properties.IVertexIdentity`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Properties.SparseDenseVertexSet`2	implements	DSAExperimentation.DataStructures.Capabilities.Properties.IPropertySet`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Properties.SparseDenseVertexSet`2	implements	DSAExperimentation.DataStructures.Graphs.Properties.IVertexSet`1	Declared	declaration: implemented interface

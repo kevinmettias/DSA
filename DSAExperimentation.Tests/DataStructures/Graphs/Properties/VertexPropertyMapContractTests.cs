@@ -66,6 +66,7 @@ public sealed class VertexPropertyMapContractTests
     {
         AssertMapModel(new HashVertexMap<int, int>());
         AssertMapModel(new HashMapVertexMap<int, int>());
+        AssertMapModel(new ProbingVertexMap<int, int, StructuralIdentity<int>>());
         AssertMapModel(new HashVertexMap<int, int, StructuralIdentity<int>>());
         AssertMapModel(new DenseVertexMap<int, int, ArrayVertices<int>>(Universe));
         AssertMapModel(new StampedDenseVertexMap<int, int, ArrayVertices<int>>(Universe));
@@ -76,6 +77,7 @@ public sealed class VertexPropertyMapContractTests
     {
         AssertDefaultIsAValue(new HashVertexMap<int, int>());
         AssertDefaultIsAValue(new HashMapVertexMap<int, int>());
+        AssertDefaultIsAValue(new ProbingVertexMap<int, int, StructuralIdentity<int>>());
         AssertDefaultIsAValue(new DenseVertexMap<int, int, ArrayVertices<int>>(Universe));
         AssertDefaultIsAValue(new StampedDenseVertexMap<int, int, ArrayVertices<int>>(Universe));
     }

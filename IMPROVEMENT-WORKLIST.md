@@ -15161,7 +15161,7 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       | Fully composed | implemented | `ComposedHeap` |
       | Dedicated maintenance | implemented | `DaryHeap` |
       | Dedicated shape, maintenance open | excluded | the shape lives inside each sift: eliminating it with the maintenance still a witness means a second, binary-only maintenance surface for every sift - a parameter for configurability. `DaryHeap` bound to binary against `BinaryHeap` already isolates the shape once the sift is dedicated |
-      | Dedicated storage, others open | candidate | a contiguous-buffer refinement of `IIndexedBuffer` exposing a span, with the sifts running over the span: the storage abstraction leaves the hot path for every contiguous storage at once, answering whether the storage witness defeats bounds-check elimination; segmented storage stays on the general path |
+      | Dedicated storage, others open | excluded until item M (revised 2026-12-08) | first listed as a candidate (a contiguous-buffer refinement of `IIndexedBuffer` exposing a span, the sifts running over it). On designing it: every sift is written against `IIndexedBuffer`, so eliminating the storage with the maintenance left open needs a span-based maintenance surface - a second copy of each of the four sifts, the same coupling that excludes the shape row. It is justified only if measurement shows the storage witness defeats bounds-check elimination; `Heap` against `BinaryHeap` over a fixed buffer already isolates the storage once shape and sift are dedicated |
       | Dedicated ordering, others open | excluded | eliminating the order fixes the element type, so it cannot leave the composition's other axes open; `Heap<int, MinHeapOrder<int>>` against `IntMinBinaryHeap` isolates the order with every other axis equal |
       | `BinaryHeap` | implemented | |
       | `Heap` | implemented | rung 5, order open |
@@ -15184,7 +15184,10 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     - *Associative storage.* Prerequisite: a map contract shared by `HashMap` and the property contracts
       (S1) - **built 2026-12-08: `HashMap.Clear` and the `HashMapVertexMap` witness under `IVertexMap`
       (ARCHITECTURE.md's decision log)**. Then candidates: open addressing beside chaining, and equality as a static witness beside the
-      runtime comparer, each a realization behind the contract.
+      runtime comparer, each a realization behind the contract. **Open addressing built 2026-12-08
+      (`ProbingVertexMap` over `ProbingTable`); the static equality witness already existed as
+      `IVertexIdentity`, which the probing map and `HashVertexMap<…, TIdentity>` share, so it needed no
+      new arm.**
     - *State-space search.* Candidates: symmetry reduction as the transposition table's identity;
       `Backtrack` and `BranchAndBound` with static witnesses in place of their delegates (today composed at
       run time, by delegate); a bounded table's replacement policy. Algorithm X's column choice and storage
