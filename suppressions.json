@@ -3962,6 +3962,62 @@
       "reason": "Two findings, neither a hidden module: the shared prefix Remember is the method under test, which the test-naming convention puts first; and the public declarations counted include the members of a private test identity whose names IVertexIdentity fixes.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-composition-over-inheritance",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/IRightToLeftBinaryTree.cs",
+      "reason": "The two supertypes are the composite's meaning, not inherited behavior: an interface carries no implementation, and IRightToLeftBinaryTree adds no member because it is a named substitution boundary (ARCHITECTURE 21.10) - the one type a consumer such as RightToLeftBinaryTreeViews is constrained on, so that a configured positional graph, a configured bounded tree and the dedicated tree can each be swapped in under one name and measured. Replacing the requirement with two separate constraints would remove the boundary the owner asked for (2026-12-08): a consumer would name the parts, and nothing would state that a type satisfies the whole.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-value-sharing",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/RightToLeftBinaryTree.cs",
+      "reason": "As HeapArraySuccessors.cs's waiver states: P2.3's decision makes every capability witness a struct, and this one carries the tree's left and right arrays, copied from the caller's at construction and never written again, so every copy shares an answer nobody changes and the defect the rule names - a write through one copy seen by another - cannot be written. A reference type would make each consumer call a shared-generic class witness instead of a direct constrained call, the cost the dedicated arm of the IRightToLeftBinaryTree experiment exists to avoid.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Binary/RightToLeftBinaryTreeTests.cs",
+      "reason": "The shared prefix is RightToLeftBinaryTree: the test class, named after the type it tests, and the tests of the type's constructor, which the test-naming convention (Method_Scenario_Expected) names first and C# names every constructor after its type (recorded as Nomos issue N5, as BinarySearchTree.cs's waiver states); the rule's own document names a test prefix as the case not to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Bounded/BoundedTreeTests.cs",
+      "reason": "The shared prefix is BoundedTree: the test class, named after the type it tests, and the tests of the type's constructor, which the test-naming convention (Method_Scenario_Expected) names first and C# names every constructor after its type (recorded as Nomos issue N5, as BinarySearchTree.cs's waiver states); the rule's own document names a test prefix as the case not to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Positional/PositionalGraphTests.cs",
+      "reason": "The shared prefix is PositionalGraph: the test class, named after the type it tests, and the tests of the type's constructor, which the test-naming convention (Method_Scenario_Expected) names first and C# names every constructor after its type (recorded as Nomos issue N5, as BinarySearchTree.cs's waiver states); the rule's own document names a test prefix as the case not to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Positional/PositionalGraphAsRightToLeftBinaryTreeTests.cs",
+      "reason": "The shared prefix is PositionalGraphAsRightToLeftBinaryTree: the test class, named after the type it tests, and the tests of the type's constructor, which the test-naming convention (Method_Scenario_Expected) names first and C# names every constructor after its type (recorded as Nomos issue N5, as BinarySearchTree.cs's waiver states); the rule's own document names a test prefix as the case not to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/TreeShapeCheckTests.cs",
+      "reason": "The shared prefix RootOf is the one method under test, which the test-naming convention puts first; the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Algorithms/Graphs/Dags/Trees/RightToLeftBinaryTreeViewsTests.cs",
+      "reason": "The shared prefix Right joins the test class, named after RightToLeftBinaryTreeViews, and the tests of its RightSide method, which the test-naming convention puts first; the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
-  ]
+]
 }

@@ -4691,16 +4691,45 @@ values unless that measures slower than making and unmaking moves. The foundatio
   reaches the same value. Four mutations were each killed - a recall that ignored which position the slot
   holds failed the search itself as well as the table's tests; a fifth, sending every position to slot 0,
   survives, since values never depend on where a position lands, only how much is remembered.
-- **The right-to-left binary tree, mapped (the directive's worked example, 2026-12-08).** The directive's
-  `IRightToLeftBinaryTree` - one composite contract over general, tree and dedicated binary
-  implementations - is realized here by composition, with no named interface added: binary topology is the
-  structural contract `IBinaryChildSlots` (slot 0 and slot 1 as positions, refused otherwise), held to one
-  suite over the linked, arena, implicit-heap and trie representations; right-to-left is the injected
-  mirrored view, under which the binary order-contract suite checks that mirroring keeps size, height and
-  diameter, reverses in-order and is an involution; and general graph against DAG against tree against
-  binary over one logical tree is §13.7's tier matrix, whose cells must agree and whose absent cells do not
-  compile. A named composite would add a boundary nothing consumes; the directive's own rule keeps it out
-  until one does.
+- **The right-to-left binary tree, a named composite (the directive's worked example, 2026-12-08; built
+  at the owner's correction).** A first pass recorded the example as realized by composition with no
+  named interface, reasoning that a named composite adds a boundary nothing consumes. The owner corrected
+  it: the named interface is the strategy surface, the one type that a fully configurable graph, a tree
+  configurable in arity and order, and a dedicated tree with nothing to configure all satisfy, so that
+  their costs can be compared under one meaning; the composite earns its name as that boundary, with no
+  member of its own (§21.10). Built:
+  - *Contracts.* `IBinaryTree<TVertex, TChildren, TSlots>`, a tree whose vertices expose their two slots
+    (`ITreeSuccessors` and `IBinaryChildSlotsSource`); `IRightToLeftTree<TVertex, TChildren>`, a tree whose
+    own enumeration is right to left - a structural promise, told apart from the injected `IChildOrder`;
+    and `IRightToLeftBinaryTree<TVertex, TChildren, TSlots>`, their composite, whose law joins the two:
+    the children view holds the right slot's child first, then the left.
+  - *Arms, from general to dedicated.* `PositionalGraphAsRightToLeftBinaryTree` configures
+    `PositionalGraph`, a compressed graph of position-labelled edges with topology, arity and order all
+    open (`PositionalGraphSuccessors<TOrder, TOrdered>` is graph tier only): it checks at construction
+    that every position is 0 or 1 and that the edges form a rooted tree, forwards to the general witness
+    under `ReverseChildOrder`, and reads a slot by scanning the vertex's edges for its position.
+    `BoundedTreeAsRightToLeftBinaryTree` configures `BoundedTree<BinaryArity>`, a tree whose arity is a
+    static `IArity` witness and whose order is injected (`BoundedTreeSuccessors<TArity, TOrder, TOrdered>`):
+    topology eliminated, arity and order bound. `RightToLeftBinaryTree` is two child arrays with every
+    dimension eliminated: right then left by construction, nothing configurable. The two configurations
+    are the adapters §21.10 counts as the general arms' cost - C# cannot make a general witness closed over
+    the reverse order implement the composite, so a struct declares it and forwards.
+  - *Consumer.* `RightToLeftBinaryTreeViews`: the right side view (a level walk keeping each level's first
+    vertex) and reverse in-order (an explicit stack down each right spine, read through the slots), one
+    body each, constrained on the composite alone.
+  - *Verification.* `RightToLeftBinaryTreeContractTests`, one abstract suite over random relabelled trees,
+    run by all three arms: the children order, the slots, slot 2 refused, and both views equal to
+    recursive models; the arms share one shape check, `TreeShapeCheck.RootOf`. Ten mutations were each
+    killed: the dedicated children reading left first; the positional slots matching the wrong position;
+    the bounded slots swapping left and right; the bounded children skipping the last position; the right
+    side keeping a level's last vertex; reverse in-order descending the left spine; the shape check
+    skipping reachability; the positional graph allowing a repeated position; and the dedicated and the
+    bounded trees keeping the caller's arrays, which a later write would change under a checked shape.
+  - *Configuration status at this boundary:* three arms verified; none measured. Record,
+    `PositionalGraphAsRightToLeftBinaryTree` to `RightToLeftBinaryTree`: replaces the positional graph
+    configured as a right-to-left binary tree under `IRightToLeftBinaryTree`; proof obligation, the
+    contract suite; resource change, compressed offsets, targets and positions with a slot scan, against
+    two arrays read directly; performance evidence deferred with every measurement.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

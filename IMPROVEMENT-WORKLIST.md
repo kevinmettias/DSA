@@ -15147,9 +15147,9 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       consumer's second child at `2p + 3`; the consumer pushing a child before popping its parent's entry;
       `BinaryHeap.ElementAt` reading through a stale count. A mutation that only reorders equal elements
       must survive the contract suite, showing it fixes no ties.
-    - Follow-on in the binary-tree family, not specified here: §21.10's right-to-left binary tree, a
-      composite of `IBinaryChildSlotsSource` and an enumeration-order guarantee the structure promises,
-      against `IChildOrder` as an injected policy.
+    - Follow-on in the binary-tree family: §21.10's right-to-left binary tree, a composite of
+      `IBinaryChildSlotsSource` and an enumeration-order guarantee the structure promises, against
+      `IChildOrder` as an injected policy - built 2026-12-08 (R5's last entry below).
   - **R5 (2026-12-08): the meaningful missing intermediate strategies, family by family.** Each candidate
     names the question it answers; exclusions name their reason (§21.10's configuration statuses). Nothing
     here is built; each candidate needs a specification and the owner's go-ahead, and none waits on
@@ -15232,8 +15232,15 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     - *Balance and augmentation as policies of one balanced-tree composition* - needs a design
       specification: the five trees fuse balance, augmentation and node layout differently, and the policy
       boundaries are the decision, not the implementation.
-    - *The directive's right-to-left binary tree* - realized by composition (ARCHITECTURE.md's decision
-      log): no named composite until something consumes one.
+    - *The directive's right-to-left binary tree* - first disposed of as realized by composition, with no
+      named composite until something consumed one. **Reversed at the owner's correction (2026-12-08):**
+      named interfaces are how implementations of one meaning are compared, so the composite is the
+      strategy surface and needs no further consumer to justify it. Built: `IRightToLeftBinaryTree`
+      (over `IBinaryTree` and `IRightToLeftTree`), its three arms - a positional graph with topology,
+      arity and order open, a bounded tree with arity and order open, and the dedicated tree - with the
+      two general arms' configurations as their adapters, `RightToLeftBinaryTreeViews` as the one
+      consumer, and one contract suite run by all three (ARCHITECTURE.md's decision log, which replaces
+      the earlier entry). Measurement deferred.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

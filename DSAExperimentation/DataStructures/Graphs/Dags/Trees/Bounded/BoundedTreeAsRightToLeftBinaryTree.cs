@@ -1,0 +1,24 @@
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using ReversedBoundedChildren = DSAExperimentation.DataStructures.Graphs.ReversedChildren<int, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded.BoundedTreeChildren<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded.BinaryArity>>;
+
+namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded;
+
+// A bounded tree configured as a right-to-left binary tree (program S; the partially specialized arm): the
+// arity bound to BinaryArity and the order to ReverseChildOrder, the tree's own position-scanning children
+// view and the reversing view kept, so the configuration states the contract over the general bounded-tree
+// machinery rather than replacing it. C# cannot make BoundedTreeSuccessors implement IRightToLeftBinaryTree
+// for these type arguments alone, so this struct declares it and forwards; the forwarding is part of the arm's
+// cost (ARCHITECTURE 21.10).
+/// <summary>A binary bounded tree whose children enumerate right to left, stating IRightToLeftBinaryTree.</summary>
+/// <param name="tree">The binary bounded tree.</param>
+public readonly struct BoundedTreeAsRightToLeftBinaryTree(BoundedTree<BinaryArity> tree)
+    : IRightToLeftBinaryTree<int, ReversedBoundedChildren, BoundedTreeSlots>
+{
+    private readonly BoundedTreeSuccessors<BinaryArity, ReverseChildOrder<int, BoundedTreeChildren<BinaryArity>>, ReversedBoundedChildren> _successors = new(tree);
+
+    /// <inheritdoc/>
+    public ReversedBoundedChildren Successors(int vertex) => _successors.Successors(vertex);
+
+    /// <inheritdoc/>
+    public BoundedTreeSlots SlotsOf(int vertex) => new(tree, vertex);
+}
