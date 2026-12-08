@@ -16,7 +16,8 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad;
 // Identity is the record's: two structurally equal subtrees are equal values. A tree-tier walk keeps no
 // visited set or memo, so it visits both; a DAG-tier walk keyed on equality would take them for one
 // vertex - sound for a pure fold, in effect hash-consing, but paying a structural comparison per
-// lookup. The witness leaves QuadTreeNode's equality as it is.
+// lookup. The witness leaves QuadTreeNode's equality as it is. A walk that must count every place a
+// subtree hangs, shared or not, reads QuadTreeOccurrenceSuccessors, whose vertices are identified by path.
 /// <summary>A quad tree as a tree successor topology: each internal node's four quadrants, and a leaf's none.</summary>
 [Represents(typeof(QuadTreeNode), "full-or-none 4-ary tree")]
 public readonly struct QuadTreeSuccessors : ITreeSuccessors<QuadTreeNode, QuadTreeChildren>

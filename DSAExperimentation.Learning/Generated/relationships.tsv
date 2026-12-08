@@ -2920,6 +2920,11 @@ DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentArrayVertices	implemen
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.IChainAlgebra`2	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeChildren	implements	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeOccurrenceChildren	implements	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeOccurrenceSuccessors	implements	DSAExperimentation.DataStructures.Graphs.Dags.IDagSuccessors`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeOccurrenceSuccessors	implements	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeSuccessors`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeOccurrenceSuccessors	implements	DSAExperimentation.DataStructures.Graphs.ISuccessors`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeOccurrenceSuccessors	represents	DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeNode	Declared	declaration: represents attribute, tree of occurrences, identified by path
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeSuccessors	implements	DSAExperimentation.DataStructures.Graphs.Dags.IDagSuccessors`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeSuccessors	implements	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeSuccessors`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeSuccessors	implements	DSAExperimentation.DataStructures.Graphs.ISuccessors`2	Declared	declaration: implemented interface

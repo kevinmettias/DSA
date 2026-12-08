@@ -14392,12 +14392,22 @@ investigations and eventual measurements.
         reference while the tree tier enters it four times; telling occurrences apart needs a vertex
         that carries its position. Pinned by `ASharedQuadrant_IsOneVertexByReference_AndFourOccurrencesToTheTreeTier`;
         it waits for a consumer that shares subtrees (a hash-consed quad DAG).
+      - Option (c) built (2026-12-07, the owner's loop over the review: the recommendation named it):
+        `QuadTreePath` and `QuadTreeOccurrence` (a node at a path, equal by path) with
+        `QuadTreeOccurrenceSuccessors`/`QuadTreeOccurrenceChildren`, the tree of occurrences. A shared leaf
+        is five occurrences to a graph-tier walk; hash-consed random quad trees are walked occurrence by
+        occurrence, each leaf's path its painted square (`QuadTreeOccurrenceTests`, 9); five mutations
+        killed (ARCHITECTURE.md's decision log).
       - Tests: the witness forms join the property-map model tests; `VertexIdentityTests` (3) over a
         record type - set membership, map values and hash consistency under each witness; the quad
         tree's two identity tests. Load-bearing check: reference identity falling back to `Equals`
         fails a test; restored byte-identically.
       - Not done, for later items: the generational arenas' and `IndexedHeap`'s identities are read in
         item 3, where general keyed storage meets them.
+      - Done (2026-12-07): both identities stated (ARCHITECTURE.md's property-map paragraph); no contract,
+        since an arena issues its own keys and `IndexedHeap`'s are dense ints. `ArenaHandleIdentityTests`
+        (3) pins handles keying general property storage: state for a removed value never reaches the
+        value reusing its slot, and a slot-only identity witness leaks it.
     2. *Access and enumeration (program B).*
        - Facts: `IChildren` is `Count` and `Get(index)` with no cost promise. The engines read
          children by index - the explicit-stack walks keep a resume index per frame, the folds copy
@@ -23675,6 +23685,18 @@ toward identity, representation and workspace, with no wider authorization and n
     several concrete cases before changing the four areas or the dependency policy - is not met, so
     nothing changes. To watch: if program B's sparse storage extracts a shared rank, select or
     compaction primitive, its placement reopens the question with a second real case.
+  - Cases since (2026-12-07; the review of cc92615f, finding 9: keep collecting concrete cases):
+    - `RankSelect` (`Domain/Computing/Binary/`, round 8 H2): the second forced case, as foreseen -
+      its readers span all three tiers, so Domain is the only home all can read.
+    - Cardinality model counting: the constraint in `Domain/Mathematics/Constraints/`, its counter in
+      `Algorithms/Search/ModelCounting/` reading `DisjointSet` and `BinomialRow`, Minesweeper reading
+      both - the exact-cover split (problem in Domain, solver in Algorithms). Natural, not forced.
+    - Go's walks: `Domain/Games/Go` now reads `Algorithms/Graphs` and `DataStructures/Graphs/Grids`,
+      peers reading peers with no folder cycle (the layering guard passes). Natural.
+    - The quad tree's occurrences sit in `DataStructures/.../Quad/` beside the node. Natural.
+    - Tally: two forced (`Scan`, `RankSelect`), none new. The owner's threshold of several is not met;
+      the four areas and the dependency policy stay. Program H keeps the review's other point, the
+      bit operation apart from its hardware realization (`RankSelect`'s PDEP and portable paths).
 - **Round 6 close-out (2026-12-07): what "address all that you can and implement" left for the
   owner.** Landed this round: AR2.3 (binary slot contract), AR2.4 (quad tree witness), the vertex
   sink separated from retained storage, `HashMap`'s live view, and the stamped map's physical reset
