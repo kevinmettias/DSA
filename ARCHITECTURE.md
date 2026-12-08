@@ -4541,6 +4541,41 @@ values unless that measures slower than making and unmaking moves. The foundatio
   it is a refinement of the contract (`IOrderStatisticSet`), not a specialization that removes machinery.
   The evidence is the closest-nodes experiment, which flattens a search tree once and bisects it per query
   against a rescan per query; the per-query tree descent it lacks is the arm the measurement round adds.
+- **The folds' four remaining records, written as implementation records (S17, 2026-12-08).** S1 named
+  four records missing from the walks and folds: graph to tree reduce, recursive to bounded, indexed to
+  cursor, and reference to value identity. Each varies how one computation is realized - the topology
+  tier it trusts, how it evaluates, how it reads children, how it names a vertex - and none changes what is
+  computed, so under §21.10's rule that semantic and implementation variation are kept apart they are not
+  Learning concepts, whose records connect computations (S15 and S16 added two). They are recorded here,
+  the home Program S gives implementation records, each with §21.10's fields:
+  - *Graph reduce to tree reduce.* Replaces `Reduce.Graph` over a tree topology. Guarantee added: unique
+    ancestry (`ITreeSuccessors`; the tree laws `TreeSuccessorsContractTests` holds every witness to).
+    Removed: the visited set and its membership test per edge (`SetVisitGuard` becomes `UnguardedVisit`).
+    Bound: the topology tier; open: the order, the algebra, the representation. Proof obligation: the
+    witness keeps the tree laws. Fails when false: a shared vertex is reduced twice and a cycle never ends.
+    Resource change: no O(V) set and no hashing per visit. Evidence: `VisitGuardBenchmarks`, the same
+    reduce entered through both tiers.
+  - *Recursive to bounded.* Replaces the depth-first reduce whose state is the call stack. Guarantee
+    added: a stated frame capacity (`BoundedStack`). Removed: the call stack as storage; added: explicit
+    `WalkFrame`s holding a frame cursor. Bound: the evaluation; open: the order, the cursor, the guard and
+    the storage. Proof obligation: the same visit order as the recursion, and exhaustion reported as a
+    `RunOutcome` rather than an overflow. Resource change: storage bounded by the capacity, allocation-free
+    over a fixed buffer (the workspace table's `BoundedReduce`, `TarjanBounded` and `FindBounded` rows).
+    Evidence: `BoundedReduceTests`; the folds' unbounded explicit form is S10's.
+  - *Indexed to cursor.* Replaces reading a vertex's children by index under the walks (C1) and the folds
+    (S14). Guarantee added: the children view is resumable (`IResumableChildren`). Removed: the per-child
+    index read, O(i) over a hashed view. Bound: the access; open: the cursor's representation (resumed,
+    carried, materialized). Proof obligation: a cursor gives the children in the order `Get` names them.
+    Resource change: O(k) instead of O(k^2) per vertex over a hashed trie. Evidence: `SweepReduceTests` and
+    `TreeFoldTests.FoldByCursor`.
+  - *Reference to value identity.* Replaces the reference-node overloads (a class node, a static topology
+    through `StaticTreeSuccessors`) with the successor chain's value vertices. Guarantee added: a vertex
+    is a value whose equality is its identity. Removed: the node object per vertex and its references.
+    Bound: the identity; open: the representation behind the successor value. Proof obligation: distinct
+    vertices compare unequal under the default comparer, which dense universes and arena handles keep.
+    Resource change: no node allocation per vertex over an implicit tree. Evidence:
+    `ArrayTreeWalkBenchmarks`, one fold over class nodes and over a parent array's ids.
+  With these, every record S1 found missing is written, at the level where it belongs.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

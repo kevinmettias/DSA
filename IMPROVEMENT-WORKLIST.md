@@ -15045,6 +15045,12 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     follow-ons: the folds' four records (graph to tree reduce, recursive to bounded, indexed to cursor,
     reference to value identity), each needing concepts at both ends, and the closest-nodes experiment's
     missing tree-descent arm for the measurement round.
+  - **S17 (2026-12-08): the four remaining records, as implementation records.** Graph to tree reduce,
+    recursive to bounded, indexed to cursor, and reference to value identity vary realization, not the
+    computation, so they are recorded in ARCHITECTURE.md's decision log with §21.10's fields and their
+    evidence, not as Learning concepts. Every record S1 found missing is now written. What remains of
+    Program S is what the owner deferred: measurement (item M, which admits the experiment arms the
+    records name) and the hardware rung.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
