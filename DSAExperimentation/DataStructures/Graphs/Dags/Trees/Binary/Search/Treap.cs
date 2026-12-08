@@ -1,3 +1,5 @@
+using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
+
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 
 // The review's search-tree family (the architecture review of 2026-12-04): a treap is the plain BST
@@ -16,7 +18,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 // delete - and the rotations are the shared primitive's.
 /// <summary>A search tree ordered by a comparer and kept balanced by random priorities, via shared rotations.</summary>
 /// <typeparam name="TValue">The value type, ordered by a comparer.</typeparam>
-public sealed class Treap<TValue>
+public sealed class Treap<TValue> : IRemovableOrderedSet<TValue>
     where TValue : IComparable<TValue>
 {
     private readonly IComparer<TValue> _comparer;
@@ -180,6 +182,26 @@ public sealed class Treap<TValue>
 
         right.Left = Merge(left, right.Left);
         return right;
+    }
+
+    /// <inheritdoc/>
+    public bool TryGetMinimum(out TValue value)
+    {
+        var node = SearchTreeExtremes.Leftmost(_root);
+
+        // presumption: allow -- value is only meaningful when this returns true, the TryGet contract.
+        value = node is null ? default! : node.Value;
+        return node is not null;
+    }
+
+    /// <inheritdoc/>
+    public bool TryGetMaximum(out TValue value)
+    {
+        var node = SearchTreeExtremes.Rightmost(_root);
+
+        // presumption: allow -- value is only meaningful when this returns true, the TryGet contract.
+        value = node is null ? default! : node.Value;
+        return node is not null;
     }
 
     private sealed class TreapNode(TValue value, int priority) : IBinaryChildLinks<TreapNode>

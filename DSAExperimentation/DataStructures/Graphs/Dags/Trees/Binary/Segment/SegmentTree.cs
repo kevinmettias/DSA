@@ -50,7 +50,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 /// </typeparam>
 /// <typeparam name="TOperation">The monoid every node combines its children with.</typeparam>
 /// <typeparam name="TAction">How a range update acts on combined values.</typeparam>
-public abstract class SegmentTree<Element, TUpdate, TOperation, TAction> : IRangeQuery<Element>
+public abstract class SegmentTree<Element, TUpdate, TOperation, TAction> : IPointAssignRangeQuery<Element>
     where TOperation : struct, IMonoid<Element>
     where TAction : struct, IRangeAction<Element, TUpdate>
 {

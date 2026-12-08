@@ -1,3 +1,5 @@
+using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
+
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 
 // No new Topology witness, and no Representation change beyond reusing
@@ -33,7 +35,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 // shape as HeapArray's O(1)-Get assumption (§8) or BinarySearch's sortedness
 // precondition (§9.1). Self-balancing is out of scope here.
 /// <summary>A binary search tree of distinct values ordered by a comparer, with no self-balancing.</summary>
-public sealed class BinarySearchTree<TValue>
+public sealed class BinarySearchTree<TValue> : IRemovableOrderedSet<TValue>
     where TValue : IComparable<TValue>
 {
     private readonly IComparer<TValue> _comparer;
@@ -229,5 +231,25 @@ public sealed class BinarySearchTree<TValue>
         }
 
         return node;
+    }
+
+    /// <inheritdoc/>
+    public bool TryGetMinimum(out TValue value)
+    {
+        var node = SearchTreeExtremes.Leftmost(_root);
+
+        // presumption: allow -- value is only meaningful when this returns true, the TryGet contract.
+        value = node is null ? default! : node.Value;
+        return node is not null;
+    }
+
+    /// <inheritdoc/>
+    public bool TryGetMaximum(out TValue value)
+    {
+        var node = SearchTreeExtremes.Rightmost(_root);
+
+        // presumption: allow -- value is only meaningful when this returns true, the TryGet contract.
+        value = node is null ? default! : node.Value;
+        return node is not null;
     }
 }

@@ -28,7 +28,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 /// <summary>
 /// A Fenwick tree over an abelian group operation that adds to one element or combines a range in O(log n).
 /// </summary>
-public sealed class FenwickTree<Element, TOperation> : IRangeQuery<Element>
+public sealed class FenwickTree<Element, TOperation> : IPointAddRangeQuery<Element>
     where TOperation : struct, IAbelianGroup<Element>
 {
     private const string IndexOutOfBoundsMessage = "Index was outside the bounds of the Fenwick tree.";

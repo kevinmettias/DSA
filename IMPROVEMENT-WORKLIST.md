@@ -14930,6 +14930,18 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     `SemiringPathSearchByKeyTests` (3), and the suite's 15 new configurations; mutations killed (see the
     decision log). Left: rungs 1 and 8, the general walk as a maintenance, Prim and decrease-key Dijkstra
     onto the contract, meld, measurement.
+  - **S3 built (2026-12-08): the range family's dedicated rung.** `SumSegmentTree` and `SumFenwickTree`
+    beside the general trees; `IPointAssignRangeQuery` and `IPointAddRangeQuery` as their boundaries;
+    `RangeFrontierContractTests` (point assignment over three structures, point addition over three, every
+    range of a fixed sequence over seven - `SparseTable` under minimum only - the dedicated Fenwick build
+    against the general one, argument refusals). Left: rungs 1, 5 and 8; `GcdOperation`'s under-declared
+    laws; an update contract across assignment and accumulation; measurement.
+  - **S4 built (2026-12-08): the ordered sets' contracts (B6 reopened).** `IOrderedSet`,
+    `IRemovableOrderedSet`, `IOrderStatisticSet` in `DataStructures/Capabilities/OrderedSets/`; each tree
+    declares its level and answers minimum and maximum through `SearchTreeExtremes`;
+    `OrderedSetContractTests` replaces the delegate law test (renamed from `OrderedSetLawTests`). Left: a
+    static order witness beside the runtime comparer, a general balanced-tree composition with balance and
+    augmentation policies, and the folds' records (S5).
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

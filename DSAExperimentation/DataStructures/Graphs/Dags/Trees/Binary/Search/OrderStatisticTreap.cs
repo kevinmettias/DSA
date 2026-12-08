@@ -1,3 +1,5 @@
+using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
+
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 
 // The review's search-tree family (the architecture review of 2026-12-04) lists the order-statistic
@@ -11,7 +13,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 // two nodes are refreshed together immediately after.
 /// <summary>A search tree with random priorities and subtree sizes, answering rank and selection queries.</summary>
 /// <typeparam name="TValue">The value type, ordered by a comparer.</typeparam>
-public sealed class OrderStatisticTreap<TValue>
+public sealed class OrderStatisticTreap<TValue> : IOrderStatisticSet<TValue>
     where TValue : IComparable<TValue>
 {
     private readonly IComparer<TValue> _comparer;
@@ -226,6 +228,26 @@ public sealed class OrderStatisticTreap<TValue>
         right.Left = Merge(left, right.Left);
         right.Size = 1 + SizeOf(right.Left) + SizeOf(right.Right);
         return right;
+    }
+
+    /// <inheritdoc/>
+    public bool TryGetMinimum(out TValue value)
+    {
+        var node = SearchTreeExtremes.Leftmost(_root);
+
+        // presumption: allow -- value is only meaningful when this returns true, the TryGet contract.
+        value = node is null ? default! : node.Value;
+        return node is not null;
+    }
+
+    /// <inheritdoc/>
+    public bool TryGetMaximum(out TValue value)
+    {
+        var node = SearchTreeExtremes.Rightmost(_root);
+
+        // presumption: allow -- value is only meaningful when this returns true, the TryGet contract.
+        value = node is null ? default! : node.Value;
+        return node is not null;
     }
 
     private sealed class TreapNode(TValue value, int priority) : IBinaryChildLinks<TreapNode>
