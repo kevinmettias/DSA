@@ -193,6 +193,22 @@ removal is a different policy (`RecursiveFoldEvaluation`) handed to the same fol
 The `MemoizedFold` cache and its dictionary; the fold's memory is the recursion stack and its result
 stack, nothing retained per node.
 
+### The replaced contract
+
+The DAG fold's result over a tree: on any `ITreeTopology`, `TreeFold.Fold` answers what `DagFold.Fold`
+answers, under the same `IFoldAlgebra`.
+
+### The dimensions bound and left open
+
+Bound: the topology tier, from a DAG to a tree. Left open: the representation and identity, the child
+order, the evaluation (recursive or iterative, `IFoldEvaluationStrategy`) and the algebra. Eliminated:
+the memo, whose storage the DAG fold chose by overload.
+
+### The resource change
+
+The O(n) memo and its lookup per node leave; what remains is O(height) call frames and the open path's
+child results.
+
 ### Specialization: Graph fold to DAG fold
 
 - from: Graph fold
@@ -243,6 +259,23 @@ compile time, with no run-time check.
 
 The `CycleCheckedFold` cycle-detection policy, its separate in-progress ledger, and the `TryFold`
 success-or-failure result channel.
+
+### The replaced contract
+
+The checked fold's result over an acyclic topology: on any `IDagTopology`, `DagFold.Fold` answers what
+`CheckedFold.TryFold` answers when it reports no cycle, under the same `IFoldAlgebra`.
+
+### The dimensions bound and left open
+
+Bound: the topology tier, from any graph to a DAG. Left open: the representation and identity (a static
+topology or a value successor witness), the child order, the algebra, and the memo's storage (hashed, or
+dense over a universe, by overload). Evaluation is recursive on both sides, so it is neither bound nor
+open here.
+
+### The resource change
+
+The in-progress set and its insert and remove per node leave - O(V) less auxiliary state - and so does
+the success-or-failure channel; the memo of completed results, O(V), stays.
 
 ## Implementations
 

@@ -211,6 +211,22 @@ would overflow. `TotalBefore(0)` is the identity, and the contract refuses an en
 The tree, its node shape, and the query's decomposition; what remains is the algebra, the totals
 array, and the two indexes a range names.
 
+### The replaced contract
+
+`IRangeQuery` over a sequence that never changes: `PrefixSums` answers every range the segment tree, the
+Fenwick tree or the sparse table answers for a fixed sequence, under an abelian group.
+
+### The dimensions bound and left open
+
+Bound: the algebra, strengthened from a monoid to an abelian group, and the workload, to no updates.
+Left open: the element type and the group. Eliminated: the tree, its decomposition of a range, and the
+update path.
+
+### The resource change
+
+Count + 1 running totals in place of a tree's partial aggregates, a linear build, and an O(1) query - an
+inversion and a combination - at the cost of all updates.
+
 ### Specialization: Tree fold to Range aggregation
 
 - from: Tree fold
@@ -269,6 +285,24 @@ children.
 The children view and the fold's result stack: two children come back as a pair, and `Combine` takes
 two values rather than a span, so a fold over the arena is two straight-line calls per node it descends
 into.
+
+### The replaced contract
+
+A tree fold over the segment tree's witnesses computing one range's monoid combination: `SegmentTree`
+answers it through `IRangeQuery.Query`, and a point update through `IPointAssignRangeQuery.Update`, where
+the general fold would refold the whole range each time.
+
+### The dimensions bound and left open
+
+Bound: the topology, to the full binary midpoint tree over a fixed-length sequence, and the algebra's
+shape, to a monoid combining two children. Left open: the element type, the monoid, and the range action
+(none, or one with tags). Eliminated: the children view, the fold's result stack and the general
+recursion, replaced by `BinaryCutFold`.
+
+### The resource change
+
+Every node's result is kept, about 4n of them in the arena, in exchange for O(log n) queries and updates
+where a fold per query would cost O(n).
 
 ## Implementations
 

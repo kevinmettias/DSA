@@ -67,8 +67,11 @@ path is not the root's value.
 
 ## General implementation
 
-There is no separate binary-tree fold type: `TreeFold.Fold` instantiated with `BinaryTreeTopology<T>`
-and `BinaryTreeChildren<T>` is this tier, and `BinaryTreeTopology.GetChildren` returns the present
+Two forms. `BinarySlotFold.Fold` (since program S's S5) reads a node's two slots through
+`IBinaryChildSlots` - any binary representation a slots source reaches - and hands an
+`IBinarySlotFoldAlgebra` the left and right results by name, an absent slot standing for the algebra's
+empty value, so it keeps the slot identity the compacted form loses. And `TreeFold.Fold` instantiated
+with `BinaryTreeTopology<T>` and `BinaryTreeChildren<T>` is this tier too, and `BinaryTreeTopology.GetChildren` returns the present
 slots left before right. A solution either writes the recursion against `BinaryTreeNode.Left` and
 `.Right` directly, which is the hand-written form, or calls `TreeMetrics` - `Height`, `Diameter` - which
 are `TreeFold`s over the same topology. `BinaryTreeChildren` computes its count and its indexed child
@@ -145,20 +148,89 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Specialization records
 
-- none
+### Specialization: Tree fold to Binary-tree fold
+
+- from: Tree fold
+- to: Binary-tree fold
+- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`
+- implementations realizing Binary-tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.BinarySlotFold`
+- evidence: DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks
+
+### The guarantee added
+
+Every node has at most two children, each in a named position, left or right (`IBinaryChildSlots`), so a
+node's result can be stated from exactly two child results.
+
+### The state and operations removed
+
+The children view and its compaction of absent slots, the span the general algebra receives, and the
+fold's stack of child results: a node's two results come back as two values.
+
+### The proof obligation
+
+The slots source must answer each vertex's two positions truthfully - `HasChildIn` true exactly for an
+occupied slot - which every implementer of the slot contract is held to by its contract suite; the
+algebra's empty value must be what an absent subtree contributes.
+
+### What fails when the guarantee is false
+
+A node with more than two children cannot be stated through two slots, so the fold never sees the extra
+ones; and an algebra whose empty value is not neutral for its combination reports a wrong result for every
+node with a missing side.
+
+### The complexity changed
+
+None asymptotically: each node is folded once, O(n) time, with one recursion frame per level, O(height).
+Per node the span, its length test and the result-stack writes go.
+
+### The kind of specialization
+
+A parameter fixed - arity bound to two - and a representation chosen, positional slots in place of a
+compacted child list.
+
+### How each property is realized
+
+By static policy: the slots source and the algebra are struct type arguments, and the two positions are
+constants, so each call is direct.
+
+### The abstractions eliminated
+
+The children view, the span-shaped `IFoldAlgebra`, and the evaluation strategy's result stack; what
+remains is the slots source and the two-argument algebra.
+
+### The replaced contract
+
+`TreeFold.Fold` over a binary topology, for every algebra the two-slot form can state - which includes
+those the compacted form cannot, such as an algebra that tells a lone left child from a lone right one.
+
+### The dimensions bound and left open
+
+Bound: the arity, to two named positions. Left open: the representation, through the slots source (linked
+nodes, value vertices), and the algebra. Eliminated: the child order (left precedes right by position),
+the evaluation strategy (recursive only) and the children view.
+
+### The resource change
+
+No result stack and no span per node; the recursion depth is the tree's height, as for the recursive tree
+fold.
 
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
+- `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.BinarySlotFold` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics.TreeMetrics` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/Dags/Trees/Metrics/TreeMetrics.cs); reached by 2 enrolled strategies (derived)
 - `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeChildren.cs); reached by 21 enrolled strategies (derived)
 - `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs); reached by 21 enrolled strategies (derived)
 
 ## Experiments
 
-- none
+- `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.BinaryFoldOverSlots` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandFusedProduct` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.IncrementalCombination` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.MaterializedProjections` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.ProjectedChildViews` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
 
 ## Problems
 

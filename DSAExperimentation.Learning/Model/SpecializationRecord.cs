@@ -2,11 +2,12 @@ namespace DSAExperimentation.Learning.Model;
 
 // A specialization record (ARCHITECTURE 21.4): why one implementation differs from another, not only
 // that the two are related. C# carries what the compiler can check - the two concept ends, the
-// implementations on each side and the evidence the record rests on; the eight aspects (the guarantee
+// implementations on each side and the evidence the record rests on; the aspects (the guarantee
 // added, the state and operations removed, the proof obligation, what fails when the guarantee is
-// false, the complexity changed, the kind of specialization, how each property is realized and the
-// abstractions eliminated) are prose in the To concept's Markdown, under the heading ConceptDocuments
-// pairs with this record, so no explanation is stored as a C# string.
+// false, the complexity changed, the kind of specialization, how each property is realized, the
+// abstractions eliminated, and since ARCHITECTURE 21.10 the replaced contract, the dimensions bound and
+// left open, and the resource change) are prose in the To concept's Markdown, under the heading
+// ConceptDocuments pairs with this record, so no explanation is stored as a C# string.
 internal sealed record SpecializationRecord
 {
     private const string ConceptEndMessage =

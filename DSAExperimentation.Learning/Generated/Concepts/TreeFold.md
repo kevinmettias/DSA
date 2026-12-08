@@ -204,6 +204,88 @@ removal is a different policy (`RecursiveFoldEvaluation`) handed to the same fol
 The `MemoizedFold` cache and its dictionary; the fold's memory is the recursion stack and its result
 stack, nothing retained per node.
 
+### The replaced contract
+
+The DAG fold's result over a tree: on any `ITreeTopology`, `TreeFold.Fold` answers what `DagFold.Fold`
+answers, under the same `IFoldAlgebra`.
+
+### The dimensions bound and left open
+
+Bound: the topology tier, from a DAG to a tree. Left open: the representation and identity, the child
+order, the evaluation (recursive or iterative, `IFoldEvaluationStrategy`) and the algebra. Eliminated:
+the memo, whose storage the DAG fold chose by overload.
+
+### The resource change
+
+The O(n) memo and its lookup per node leave; what remains is O(height) call frames and the open path's
+child results.
+
+### Specialization: Tree fold to Binary-tree fold
+
+- from: Tree fold
+- to: Binary-tree fold
+- implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`
+- implementations realizing Binary-tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.BinarySlotFold`
+- evidence: DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks
+
+### The guarantee added
+
+Every node has at most two children, each in a named position, left or right (`IBinaryChildSlots`), so a
+node's result can be stated from exactly two child results.
+
+### The state and operations removed
+
+The children view and its compaction of absent slots, the span the general algebra receives, and the
+fold's stack of child results: a node's two results come back as two values.
+
+### The proof obligation
+
+The slots source must answer each vertex's two positions truthfully - `HasChildIn` true exactly for an
+occupied slot - which every implementer of the slot contract is held to by its contract suite; the
+algebra's empty value must be what an absent subtree contributes.
+
+### What fails when the guarantee is false
+
+A node with more than two children cannot be stated through two slots, so the fold never sees the extra
+ones; and an algebra whose empty value is not neutral for its combination reports a wrong result for every
+node with a missing side.
+
+### The complexity changed
+
+None asymptotically: each node is folded once, O(n) time, with one recursion frame per level, O(height).
+Per node the span, its length test and the result-stack writes go.
+
+### The kind of specialization
+
+A parameter fixed - arity bound to two - and a representation chosen, positional slots in place of a
+compacted child list.
+
+### How each property is realized
+
+By static policy: the slots source and the algebra are struct type arguments, and the two positions are
+constants, so each call is direct.
+
+### The abstractions eliminated
+
+The children view, the span-shaped `IFoldAlgebra`, and the evaluation strategy's result stack; what
+remains is the slots source and the two-argument algebra.
+
+### The replaced contract
+
+`TreeFold.Fold` over a binary topology, for every algebra the two-slot form can state - which includes
+those the compacted form cannot, such as an algebra that tells a lone left child from a lone right one.
+
+### The dimensions bound and left open
+
+Bound: the arity, to two named positions. Left open: the representation, through the slots source (linked
+nodes, value vertices), and the algebra. Eliminated: the child order (left precedes right by position),
+the evaluation strategy (recursive only) and the children view.
+
+### The resource change
+
+No result stack and no span per node; the recursion depth is the tree's height, as for the recursive tree
+fold.
+
 ### Specialization: Tree fold to Range aggregation
 
 - from: Tree fold
@@ -263,6 +345,24 @@ The children view and the fold's result stack: two children come back as a pair,
 two values rather than a span, so a fold over the arena is two straight-line calls per node it descends
 into.
 
+### The replaced contract
+
+A tree fold over the segment tree's witnesses computing one range's monoid combination: `SegmentTree`
+answers it through `IRangeQuery.Query`, and a point update through `IPointAssignRangeQuery.Update`, where
+the general fold would refold the whole range each time.
+
+### The dimensions bound and left open
+
+Bound: the topology, to the full binary midpoint tree over a fixed-length sequence, and the algebra's
+shape, to a monoid combining two children. Left open: the element type, the monoid, and the range action
+(none, or one with tags). Eliminated: the children view, the fold's result stack and the general
+recursion, replaced by `BinaryCutFold`.
+
+### The resource change
+
+Every node's result is kept, about 4n of them in the arena, in exchange for O(log n) queries and updates
+where a fold per query would cost O(n).
+
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled
@@ -274,6 +374,11 @@ strategies whose code reaches it, or both.
 ## Experiments
 
 - `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks.SegmentTreeQuery` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks.ArrayRescan`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.BinaryFoldOverSlots` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandFusedProduct` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.IncrementalCombination` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.MaterializedProjections` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.ProjectedChildViews` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks.HandWrittenRecursion`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.DagTier` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.TreeTier`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.GraphTier` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks.TreeTier`: no measured row
 

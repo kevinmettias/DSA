@@ -1147,7 +1147,7 @@ more than one real implementation - the distinguishing question is substitutabil
 | `Graphs/Connectivity/` | `ConnectedComponents`, `StronglyConnectedComponents`, `BridgesAndArticulationPoints`; their bounded forms `TarjanBounded` and `FindBounded` (with `TarjanMaps`, `LowLinkMaps`, `LowLinkFrame`), each resource the caller's and bounded apart (C2) | flat — three algorithms, all on the graph tier; each runs one body over `ISuccessors` and an `IVertices` universe, with the static overloads delegating through `StaticGraphSuccessors` |
 | `Graphs/Dags/Folding/` | `DagFold` | the DAG tier, skipping the cycle check |
 | `Graphs/Dags/Trees/Ancestry/` | `LowestCommonAncestor` | flat — only one tier exists |
-| `Graphs/Dags/Trees/Folding/` | `TreeFold`, with the evaluation strategies it runs: `IFoldEvaluationStrategy`, `RecursiveFoldEvaluation`, `IterativeFoldEvaluation` and the recursion `TreeFoldRecursion` | the tree tier, skipping the memo |
+| `Graphs/Dags/Trees/Folding/` | `TreeFold`, with the evaluation strategies it runs: `IFoldEvaluationStrategy`, `RecursiveFoldEvaluation`, `IterativeFoldEvaluation` and the recursion `TreeFoldRecursion`; `BinarySlotFold` and `IBinarySlotFoldAlgebra`, the binary-tree fold as a library rung - arity bound to two named slots read through `IBinaryChildSlots`, the two child results passed by name, no children view or span (S5) | the tree tier, skipping the memo |
 | `Graphs/Dags/Trees/Metrics/` | `DiameterAlgebra`, `HeightAlgebra`, `HeightDiameterState`, `SizeAlgebra`, `TreeMetrics` | tree measures, each a fold algebra |
 | `Graphs/Dags/Trees/Paths/` | `AllRootToLeafPaths` | root-to-leaf enumeration |
 | `Graphs/Dags/Trees/Reducing/` | `IBinaryOrderStrategy`, `InOrderSlotReduceOrder`; `SweepReduce` | the binary order strategies `Reduce.Binary` forwards to, reading slots rather than compacted children (§13.9); a breadth-first tree reduce that reads children through a view's cursor rather than its indexes, the cursor experiment's engine |
@@ -4279,6 +4279,21 @@ values unless that measures slower than making and unmaking moves. The foundatio
   mutations were each killed (both dedicated trees' boundaries and builds, the rightmost walk, a tree's
   minimum). Left: a static order witness for the trees beside their runtime comparers; the range family's
   rungs 1, 5 and 8; measurement.
+- **The fold family: records name what they replace, and the binary rung moves into the library (S5,
+  2026-12-08).** §21.10 asks every specialization record for the layer it replaces; the Learning project's
+  records carried §21.4's eight aspects. Three more are now required of every record by its test - the
+  replaced contract, the dimensions bound and left open, and the resource change - and all six existing
+  records (graph to DAG fold, DAG to tree fold, tree fold to range aggregation, range aggregation to prefix
+  difference, and the two boundary searches) carry them. The binary-tree fold existed in the library only
+  as `TreeFold` over a binary topology, which compacts absent slots away, and as a benchmark-tier form;
+  `BinarySlotFold` makes it a rung (arity bound to two named slots, the children view, span and result
+  stack eliminated, representation and algebra open), the fold-form experiment's slot arm now runs it, and
+  the tree fold's seventh record states the specialization in all eleven aspects. It agrees with
+  `TreeFold` on height and size and with a hand recursion on sums over random trees, and only it can tell a
+  lone left child from a lone right one; three mutations were each killed, the swapped sides only by that
+  position-sensitive test. Left for the folds: an iterative DAG fold (the DAG tier is recursive only),
+  caller-supplied fold workspace, cursor access in the folds, and the records the inventory found missing
+  (graph to tree reduce, recursive to bounded, indexed to cursor, reference to value identity).
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

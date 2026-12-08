@@ -171,6 +171,22 @@ stated in prose and never encoded.
 The stored sorted sequence, its random-access witness, its indexing and its comparer; what remains is
 two integer bounds and a rule.
 
+### The replaced contract
+
+The monotone boundary search over a stored sorted sequence: where no sequence is stored, the answer search
+finds the same boundary of a monotone feasibility rule over an integer interval.
+
+### The dimensions bound and left open
+
+Bound: the domain, to an integer interval given by its two bounds. Left open: the feasibility rule, the
+caller's monotone predicate. Eliminated: the stored sequence, its random-access witness, its indexing and
+its comparer.
+
+### The resource change
+
+No storage at all - the sequence is never materialized - and O(log(range)) rule evaluations, each as
+costly as the caller's rule.
+
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled

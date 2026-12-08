@@ -182,3 +182,19 @@ removal is a different policy (`RecursiveFoldEvaluation`) handed to the same fol
 
 The `MemoizedFold` cache and its dictionary; the fold's memory is the recursion stack and its result
 stack, nothing retained per node.
+
+### The replaced contract
+
+The DAG fold's result over a tree: on any `ITreeTopology`, `TreeFold.Fold` answers what `DagFold.Fold`
+answers, under the same `IFoldAlgebra`.
+
+### The dimensions bound and left open
+
+Bound: the topology tier, from a DAG to a tree. Left open: the representation and identity, the child
+order, the evaluation (recursive or iterative, `IFoldEvaluationStrategy`) and the algebra. Eliminated:
+the memo, whose storage the DAG fold chose by overload.
+
+### The resource change
+
+The O(n) memo and its lookup per node leave; what remains is O(height) call frames and the open path's
+child results.

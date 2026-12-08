@@ -123,7 +123,7 @@ public sealed partial class ConceptDocumentsTests
     }
 
     [Fact]
-    public void EveryLearningSpecializationRecord_CarriesTheEightAspectsAsSubsections()
+    public void EveryLearningSpecializationRecord_CarriesTheElevenAspectsAsSubsections()
     {
         var findings = AspectFindings();
         var report = string.Join(Environment.NewLine, findings);
@@ -143,6 +143,11 @@ public sealed partial class ConceptDocumentsTests
             "The kind of specialization",
             "How each property is realized",
             "The abstractions eliminated",
+
+            // ARCHITECTURE 21.10 (owner, 2026-12-08): a record names the layer it replaces.
+            "The replaced contract",
+            "The dimensions bound and left open",
+            "The resource change",
         ];
         var folder = LearningConceptsFolder();
 

@@ -186,3 +186,21 @@ children.
 The children view and the fold's result stack: two children come back as a pair, and `Combine` takes
 two values rather than a span, so a fold over the arena is two straight-line calls per node it descends
 into.
+
+### The replaced contract
+
+A tree fold over the segment tree's witnesses computing one range's monoid combination: `SegmentTree`
+answers it through `IRangeQuery.Query`, and a point update through `IPointAssignRangeQuery.Update`, where
+the general fold would refold the whole range each time.
+
+### The dimensions bound and left open
+
+Bound: the topology, to the full binary midpoint tree over a fixed-length sequence, and the algebra's
+shape, to a monoid combining two children. Left open: the element type, the monoid, and the range action
+(none, or one with tags). Eliminated: the children view, the fold's result stack and the general
+recursion, replaced by `BinaryCutFold`.
+
+### The resource change
+
+Every node's result is kept, about 4n of them in the arena, in exchange for O(log n) queries and updates
+where a fold per query would cost O(n).

@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
 using DSAExperimentation.Algorithms.Graphs.Folding;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
@@ -25,29 +26,24 @@ internal static class BinaryTreeFoldForms
         return (1 + Math.Max(left.Height, right.Height), 1 + left.Size + right.Size);
     }
 
-    // The binary form: a recursion over P2.4's slots that combines the two child results directly, so
-    // there is no span of children at all - an absent slot is the component's empty value.
+    // The binary form: the library's binary slot fold (BinarySlotFold, program S's S5, promoted from this
+    // tier) combining the two child results directly, so there is no span of children at all - an absent
+    // slot is the component's empty value. The arm now measures the library rung, not a benchmark copy.
     public static (int Height, int Size) BySlots<THeight, TSize>(BinaryTreeNode<int> node)
         where THeight : struct, IBinaryFoldAlgebra
         where TSize : struct, IBinaryFoldAlgebra
-    {
-        var slots = new BinaryTreeSlots<int>(node);
-        var left = SlotResult<THeight, TSize>(slots, 0);
-        var right = SlotResult<THeight, TSize>(slots, 1);
+        => BinarySlotFold.Fold<BinaryTreeSlotsSource<int>, BinaryTreeNode<int>, BinaryTreeSlots<int>, SlotProduct<THeight, TSize>, (int Height, int Size)>(
+            default, node);
 
-        return (default(THeight).Combine(left.Height, right.Height), default(TSize).Combine(left.Size, right.Size));
-    }
-
-    private static (int Height, int Size) SlotResult<THeight, TSize>(BinaryTreeSlots<int> slots, int slot)
+    // The height-and-size product as the slot fold's algebra: each component combines its two halves.
+    private readonly struct SlotProduct<THeight, TSize> : IBinarySlotFoldAlgebra<BinaryTreeNode<int>, (int Height, int Size)>
         where THeight : struct, IBinaryFoldAlgebra
         where TSize : struct, IBinaryFoldAlgebra
     {
-        if (slots.ChildIn(slot) is { } child)
-        {
-            return BySlots<THeight, TSize>(child);
-        }
+        public static (int Height, int Size) Empty => (default(THeight).Empty, default(TSize).Empty);
 
-        return (default(THeight).Empty, default(TSize).Empty);
+        public static (int Height, int Size) Combine(BinaryTreeNode<int> node, (int Height, int Size) left, (int Height, int Size) right) =>
+            (default(THeight).Combine(left.Height, right.Height), default(TSize).Combine(left.Size, right.Size));
     }
 
     // A read-only view of one half of the children's result pairs, indexed in place.

@@ -225,6 +225,22 @@ stated in prose and never encoded.
 The stored sorted sequence, its random-access witness, its indexing and its comparer; what remains is
 two integer bounds and a rule.
 
+### The replaced contract
+
+The monotone boundary search over a stored sorted sequence: where no sequence is stored, the answer search
+finds the same boundary of a monotone feasibility rule over an integer interval.
+
+### The dimensions bound and left open
+
+Bound: the domain, to an integer interval given by its two bounds. Left open: the feasibility rule, the
+caller's monotone predicate. Eliminated: the stored sequence, its random-access witness, its indexing and
+its comparer.
+
+### The resource change
+
+No storage at all - the sequence is never materialized - and O(log(range)) rule evaluations, each as
+costly as the caller's rule.
+
 ### Specialization: Monotone boundary search to Lower bound over a sorted array
 
 - from: Monotone boundary search
@@ -274,6 +290,22 @@ inlined per element type, and the sort order is the caller's precondition on the
 
 The `IMonotonePredicate` rule abstraction and the two-bound integer interval; what remains is a
 random-access sequence witness and a comparer.
+
+### The replaced contract
+
+The monotone boundary search over an integer interval: where the predicate is "the element at the probe
+is not less than the target" over a sorted array, the lower bound answers the same boundary.
+
+### The dimensions bound and left open
+
+Bound: the predicate, to a comparison with the target, and the domain, to a stored array's indices. Left
+open: the sequence witness, the comparer and the element type. Eliminated: the predicate abstraction and
+the two-bound integer interval.
+
+### The resource change
+
+No predicate call per probe - an element read and a comparison instead - and no change in the O(log n)
+probes or the O(1) auxiliary state.
 
 ## Implementations
 

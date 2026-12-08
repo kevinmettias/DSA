@@ -165,3 +165,20 @@ compile time, with no run-time check.
 
 The `CycleCheckedFold` cycle-detection policy, its separate in-progress ledger, and the `TryFold`
 success-or-failure result channel.
+
+### The replaced contract
+
+The checked fold's result over an acyclic topology: on any `IDagTopology`, `DagFold.Fold` answers what
+`CheckedFold.TryFold` answers when it reports no cycle, under the same `IFoldAlgebra`.
+
+### The dimensions bound and left open
+
+Bound: the topology tier, from any graph to a DAG. Left open: the representation and identity (a static
+topology or a value successor witness), the child order, the algebra, and the memo's storage (hashed, or
+dense over a universe, by overload). Evaluation is recursive on both sides, so it is neither bound nor
+open here.
+
+### The resource change
+
+The in-progress set and its insert and remove per node leave - O(V) less auxiliary state - and so does
+the success-or-failure channel; the memo of completed results, O(V), stays.

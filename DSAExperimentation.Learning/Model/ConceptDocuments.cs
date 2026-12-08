@@ -5,7 +5,7 @@ namespace DSAExperimentation.Learning.Model;
 // reading one rule rather than two.
 //
 // A specialization record's prose is a heading, `Specialization: <From.Title> to <To.Title>`, in the
-// To concept's document, with the eight aspects of ARCHITECTURE 21.4 as its subsections. The heading
+// To concept's document, with the aspects of ARCHITECTURE 21.4 and 21.10 as its subsections. The heading
 // is written and read through this one class, so a future page writer and this pairing check cannot
 // come to read different formats.
 internal static class ConceptDocuments

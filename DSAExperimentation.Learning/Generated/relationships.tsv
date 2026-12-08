@@ -70,6 +70,9 @@ DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry.LowestCommonAncestor	re
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry.LowestCommonAncestor	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeTopology`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry.LowestCommonAncestor	requires	DSAExperimentation.DataStructures.Graphs.IChildOrder`3	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry.LowestCommonAncestor	requires	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.BinarySlotFold	requires	DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IBinarySlotFoldAlgebra`2	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.BinarySlotFold	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.IBinaryChildSlotsSource`2	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.BinarySlotFold	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.IBinaryChildSlots`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IFoldEvaluationStrategy`1	requires	DSAExperimentation.Algorithms.Graphs.Folding.IFoldAlgebra`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IFoldEvaluationStrategy`1	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeSuccessors`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IFoldEvaluationStrategy`1	requires	DSAExperimentation.DataStructures.Graphs.IChildOrder`3	Declared	declaration: generic constraint

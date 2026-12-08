@@ -178,6 +178,22 @@ would overflow. `TotalBefore(0)` is the identity, and the contract refuses an en
 The tree, its node shape, and the query's decomposition; what remains is the algebra, the totals
 array, and the two indexes a range names.
 
+### The replaced contract
+
+`IRangeQuery` over a sequence that never changes: `PrefixSums` answers every range the segment tree, the
+Fenwick tree or the sparse table answers for a fixed sequence, under an abelian group.
+
+### The dimensions bound and left open
+
+Bound: the algebra, strengthened from a monoid to an abelian group, and the workload, to no updates.
+Left open: the element type and the group. Eliminated: the tree, its decomposition of a range, and the
+update path.
+
+### The resource change
+
+Count + 1 running totals in place of a tree's partial aggregates, a linear build, and an O(1) query - an
+inversion and a combination - at the cost of all updates.
+
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled

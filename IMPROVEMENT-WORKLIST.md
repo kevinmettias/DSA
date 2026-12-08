@@ -14942,6 +14942,13 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     `OrderedSetContractTests` replaces the delegate law test (renamed from `OrderedSetLawTests`). Left: a
     static order witness beside the runtime comparer, a general balanced-tree composition with balance and
     augmentation policies, and the folds' records (S5).
+  - **S5 built (2026-12-08): the fold family's records and binary rung.** Every Learning specialization
+    record now carries three more required aspects (the replaced contract, the dimensions bound and left
+    open, the resource change), all six existing records updated; `BinarySlotFold` and
+    `IBinarySlotFoldAlgebra` in `Algorithms/Graphs/Dags/Trees/Folding/`, the fold-form benchmark's slot arm
+    running it, and the tree fold's record to the binary-tree fold (`TreeFold.ToBinaryTreeFold`).
+    `BinarySlotFoldTests` (2). Left: an iterative DAG fold, caller-supplied fold workspace, cursor access
+    in the folds, the missing records (S1's fold findings), and state-space search's frontier (S6).
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
