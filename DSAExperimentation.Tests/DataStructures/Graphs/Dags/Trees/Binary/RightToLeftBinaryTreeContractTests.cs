@@ -6,12 +6,12 @@ using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Binary;
 
 // The right-to-left binary tree's laws (IRightToLeftBinaryTree; program S, the owner's directive of
-// 2026-12-08), held by every implementation of it - a general positional graph configured as one, a binary
-// bounded tree with its order bound, and the dedicated tree - each built from the same random binary trees,
-// their vertex labels shuffled so the root is not always 0. For every vertex the children view holds the right
-// child first and then the left, each only when present, and the slots hold the model's left and right; a slot
-// other than 0 or 1 is refused. The one consumer written against the contract reads from each the model's right
-// side view and reverse in-order.
+// 2026-12-08), held by every implementation of it - a general positional graph configured as one, a positional
+// DAG configured as one, a binary bounded tree with its order bound, and the dedicated tree - each built from the
+// same random binary trees, their vertex labels shuffled so the root is not always 0. For every vertex the
+// children view holds the right child first and then the left, each only when present, and the slots hold the
+// model's left and right; a slot other than 0 or 1 is refused. The one consumer written against the contract
+// reads from each the model's right side view and reverse in-order.
 public abstract class RightToLeftBinaryTreeContractTests<TTree, TChildren, TSlots>
     where TTree : struct, IRightToLeftBinaryTree<int, TChildren, TSlots>
     where TChildren : struct, IChildren<int>

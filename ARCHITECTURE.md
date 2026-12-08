@@ -1096,7 +1096,7 @@ co-locates with it:
 | (root) | `AlgorithmConstants`, `ArrayGrowth`, `RangeBounds` — constants and checks read by more than one structure, at the lowest tier that reads them (§17.6a); `RepresentsAttribute`, the declaration a witness makes of the structure it presents (§21.4) |
 | `Associative/` | `HashMapStorage`, `HashMapEntry`, `HashMap`, `HashMapLiveEntries`, `HashMapLiveEntriesEnumerator` (§14.2), and `HashMapPosition`, the live walk's place as a plain value that `HashMap.TryAdvance` resumes, the step shared with the ref-struct enumerator (C1); `IParetoOrder`, `ParetoFrontier` — the candidate-dominance family's partial-order member: the set of candidates no other dominates, with the order as a static witness; equality refuses a candidate, removal does not resurrect, and transitivity is the caller's law (the architecture review of 2026-12-04, its candidate dominance); `Set` — composes `HashMap<T,bool>` (§4.1) |
 | `Associative/Alphabets/` | `IAlphabet`, `LetterRun`, `LetterTable`, `ILetterSet`, `LetterSet` — an alphabet as an index scheme, each letter in a dense slot, with presets as struct witnesses; its two layouts, a run of character codes and letters spelled out in order; and a named subset of an alphabet's letters as a mask over its slots (§19.6). The presets are Domain's |
-| `Associative/Intervals/` | `IntervalSet` — the one sanctioned upward reference, to `Algorithms/Sequences/Searching` (§17.6a) |
+| `Associative/Intervals/` | `IntervalSet` — a sanctioned upward reference, to `Algorithms/Sequences/Searching` (§17.6a) |
 | `Capabilities/PriorityQueues/` | `IPriorityQueue`, the priority-queue question every heap answers, with its orders `IHeapOrder`, `MinHeapOrder`, `MaxHeapOrder`; `BucketQueue` with `IBucketKey` and `IdentityBucketKey`, the queue over bounded integer priorities, which is not a heap; `IIndexedPriorityQueue`, the decrease-key queue over keys, each held once, that `IndexedHeap` and `KeyedIndexedHeap` satisfy (S2); `IMeldablePriorityQueue`, a queue that absorbs another of its own kind, which the three linked heaps satisfy (S11) |
 | `Capabilities/Properties/` | `IPropertySink`, `IPropertyMap`, `IPropertySet` — identity-indexed storage apart from graphs: a value per key written, a value per key retained, a set of keys; the graph tier's `IVertexSink`, `IVertexMap` and `IVertexSet` extend them unchanged, so their hashed, dense and stamped witnesses serve a computation with no graph too - `Memoizer`'s caller-supplied memo first (the review of cc92615f, item 3) |
 | `Capabilities/RangeQueries/` | `IRangeQuery` — the range-query family's shared question: a fixed-length sequence's combined value over an inclusive range; `SegmentTree` (both configurations), `FenwickTree` and `RangeFenwickTree` answer it, each keeping its own decomposition and algebra (the architecture review of 2026-12-04, its range-query section); `IPointAssignRangeQuery` and `IPointAddRangeQuery`, the range query with point assignment (`SegmentTree`, `SumSegmentTree`) and with point accumulation (`FenwickTree`, `SumFenwickTree`), the boundaries a general structure configured for addition and its dedicated rung are verified under (S3) |
@@ -1106,11 +1106,14 @@ co-locates with it:
 | `Graphs/Cursors/` | `IFrameCursor` and its four strategies, the place a traversal frame keeps in a node's children: `IndexedFrameCursor` (view and index, what the recursive walk keeps), `ResumedFrameCursor` (only a resumable position, the view re-read per step), `CarriedFrameCursor` (view and position as one value), `MaterializedFrameCursor` (the children copied per node, the allocating reference strategy) — compared on one engine, `BoundedReduce` (C1) |
 | `Graphs/Adjacency/` | `AdjacencyNode`, `AdjacencyTopology`, `WeightedAdjacencyNode`, `WeightedAdjacencyTopology` — the general-graph sibling of `RootedTreeNode`/`RootedTreeTopology`, graph tier only: an adjacency list promises no acyclicity, so a DAG or tree witness over it is written by the caller who can vouch for one. A LeetCode problem whose node is exactly this shape uses it through a per-file `using` alias that keeps the problem's own name (`using CourseNode = …AdjacencyNode;`), and the file that wires the edges says what an edge means there, since that is the caller's reading of the list, not a property of the node |
 | `Graphs/Automata/` | `SuffixAutomaton`, `SuffixAutomatonState`; each suffix structure implements the substring-index contracts it answers well (`Capabilities/SubstringIndexes/`), as does the suffix tree, the one trie with compressed edges (`Graphs/Dags/Trees/Tries/`); `AhoCorasick`, `AhoCorasickNode`, `AhoCorasickMatch` — witness-less, for §13.8's reasons; reviewed against the substring-index contracts and kept apart from them (§13.12); `ILabeledTransitionLookup` and `ILabeledTransitionStore` — the weakest capabilities a trie, an automaton and a DFA share: from a state, the state a label leads to, or none, and the store's construction half, the target created when the label leads nowhere; `TrieTransitionLookup` reads a trie node's store, the internal `AhoCorasickTransitionLookup` reads the automaton's map, and the internal `SuffixAutomatonTransitions` reads the suffix automaton's per-state maps, its states being indices - the contract asks `TState : notnull` and answers in the Try form, so a value state can say "none" (round 8, H4) - and one walker, `LabeledWalk`, steps all three without naming a node layout; the suffix automaton's substring test walks through it (the architecture review of 2026-12-04, its automata discussion) |
+| `Graphs/Positional/` | `PositionalGraph`, a compressed graph whose out-edges carry their positions, with `PositionalChildren`, `PositionalSlots`, `PositionalGraphVertices` and the graph-tier witness `PositionalGraphSuccessors` under an injected order; `PositionalGraphAsRightToLeftBinaryTree`, the right-to-left binary tree's graph-derived arm (§17.10's decision log) |
 | `Graphs/Dags/` | `IDagTopology` (§3.2); `IDagSuccessors`, the successor contract's acyclic refinement, with its static adapter `StaticDagSuccessors` |
-| `Graphs/Dags/Trees/` | `ITreeTopology`; `ITreeSuccessors`, the DAG successor contract's unique-ancestry refinement, with `StaticTreeSuccessors`; the child slots `IBinaryChildSlots`/`IMutableBinaryChildSlots` with `ChildSlotsChildren`, and the slots-to-tree bridge `SlotTreeSuccessors` with `IBinaryChildSlotsSource` (§3.2); `IParentStep`, a vertex's one parent or none (§13.13); `OffsetChildren`, the slice-of-a-flat-table children view the array-and-index tree witnesses return (§13.7); the walk up a parent chain (`ParentChain`, `IChainAlgebra`) over any `IParentStep`, here rather than in `Algorithms/` because the Fenwick tree's operations are that walk and this tier may not read `Algorithms/`; the rooted tree (`RootedTreeNode`, `RootedTreeTopology`, `ParentArrayTree`, `EdgeListTree`, `PreOrderTour`, `PreOrderLowestCommonAncestor`) and a parent array's witnesses `ParentArraySuccessors` and `ParentArrayVertices`, validated at construction. `EdgeListTree` roots LeetCode's undirected edge list with a breadth-first walk, returning the parent array `ParentArrayTree` reads and, for each node, the index of the edge that joins it to its parent - the one thing a parent array cannot recover. `PreOrderTour` lays a `RootedTreeNode` tree out in pre-order, so every subtree is one contiguous range of positions; `PreOrderLowestCommonAncestor` reads ancestors off that layout with one range minimum, O(log n) per query after O(n) preparation. It is hardwired to the tour, so it lives here rather than beside `Algorithms/Graphs/Dags/Trees/Ancestry/LowestCommonAncestor`, which is generic over `ITreeTopology` (§13.5) |
-| `Graphs/Dags/Trees/Binary/` | The binary tree: `BinaryTreeNode`, `BinaryTreeChildren`, `BinaryTreeSlots`, `BinaryTreeSlotsSource`, `BinaryTreeTopology`, `ChildSide`, `IBinaryChildLinks`, `InOrderTraversal`, `IInOrderHooks`; the neutral binary-tree form (`BinaryTreeForm`, validated once at construction, and its dense universe `BinaryTreeFormVertices`), from which phase 3's four derivations are built outside the timed code (§21.2, §21.9); and the cutting fold over a full binary tree (`BinaryCutFold`, `IBinaryCutAlgebra`), over any `IBinarySplit` (a full binary tree's two children or none, §13.10), which the segment tree's operations are |
+| `Graphs/Dags/Positional/` | `PositionalDag`, a positional graph proved acyclic when made - a sanctioned upward reference, to `Algorithms/Graphs/TopologicalSort` (§17.6a) - with its DAG-tier witness `PositionalDagSuccessors`; `PositionalDagAsRightToLeftBinaryTree`, the right-to-left binary tree's DAG-derived arm |
+| `Graphs/Dags/Trees/` | `ITreeTopology`; `ITreeSuccessors`, the DAG successor contract's unique-ancestry refinement, with `StaticTreeSuccessors`; the child slots `IBinaryChildSlots`/`IMutableBinaryChildSlots` with `ChildSlotsChildren`, and the slots-to-tree bridge `SlotTreeSuccessors` with `IBinaryChildSlotsSource` (§3.2); `IParentStep`, a vertex's one parent or none (§13.13); `OffsetChildren`, the slice-of-a-flat-table children view the array-and-index tree witnesses return (§13.7); the walk up a parent chain (`ParentChain`, `IChainAlgebra`) over any `IParentStep`, here rather than in `Algorithms/` because the Fenwick tree's operations are that walk and this tier may not read `Algorithms/`; the rooted tree (`RootedTreeNode`, `RootedTreeTopology`, `ParentArrayTree`, `EdgeListTree`, `PreOrderTour`, `PreOrderLowestCommonAncestor`) and a parent array's witnesses `ParentArraySuccessors` and `ParentArrayVertices`, validated at construction. `EdgeListTree` roots LeetCode's undirected edge list with a breadth-first walk, returning the parent array `ParentArrayTree` reads and, for each node, the index of the edge that joins it to its parent - the one thing a parent array cannot recover. `PreOrderTour` lays a `RootedTreeNode` tree out in pre-order, so every subtree is one contiguous range of positions; `PreOrderLowestCommonAncestor` reads ancestors off that layout with one range minimum, O(log n) per query after O(n) preparation. It is hardwired to the tour, so it lives here rather than beside `Algorithms/Graphs/Dags/Trees/Ancestry/LowestCommonAncestor`, which is generic over `ITreeTopology` (§13.5); `IRightToLeftTree`, a tree whose own enumeration is right to left, and `TreeShapeCheck`, the rooted-tree check the right-to-left binary tree's arms share, with `RootOfAcyclic` for an arm whose DAG already proved acyclicity; `BinaryChildSlotConstants`, the binary slot views' shared refusal |
+| `Graphs/Dags/Trees/Binary/` | The binary tree: `BinaryTreeNode`, `BinaryTreeChildren`, `BinaryTreeSlots`, `BinaryTreeSlotsSource`, `BinaryTreeTopology`, `ChildSide`, `IBinaryChildLinks`, `InOrderTraversal`, `IInOrderHooks`; the neutral binary-tree form (`BinaryTreeForm`, validated once at construction, and its dense universe `BinaryTreeFormVertices`), from which phase 3's four derivations are built outside the timed code (§21.2, §21.9); and the cutting fold over a full binary tree (`BinaryCutFold`, `IBinaryCutAlgebra`), over any `IBinarySplit` (a full binary tree's two children or none, §13.10), which the segment tree's operations are; the right-to-left binary tree (program S, §17.10's decision log): `IBinaryTree` and `IRightToLeftBinaryTree`, the named composite its four arms satisfy, and the dedicated arm `RightToLeftBinaryTree` with `RightToLeftBinaryChildren` and `RightToLeftBinarySlots` |
 | `Graphs/Dags/Trees/Binary/Search/` | The binary search trees: `BinarySearchTree`, `Treap` (the plain search tree with a random priority per node and the heap order, rotating through the shared primitive), `OrderStatisticTreap` (the treap augmented with subtree sizes, answering selection and rank), `IntervalSearchTree` (closed intervals with a subtree maximum end, answering overlap queries), `LeftLeaningRedBlackTree` (red-black balance in its insert-only left-leaning form), `AvlTree` (the deterministic height-balanced configuration, rebalancing through the same rotations; since S12 `AvlTree<TValue, TComparer>` over a struct comparer, the one-argument tree its run-time-comparer configuration), `BinaryTreeRotations` (the left and right rotations every balancing configuration shares, generic over `IBinaryChildLinks` so a configuration's own node class rotates too), `FindClosest`; `SearchTreeExtremes`, the leftmost and rightmost node over any `IBinaryChildLinks` node, through which every tree answers `IOrderedSet`'s extremes (S4) |
 | `Graphs/Dags/Trees/Binary/Segment/` | `SegmentTree` and its array, build, index and range helpers; the one tree in two configurations (§13.10): `SegmentTree<Element, TUpdate, TOperation, TAction>`, abstract, and the two that derive from it, `SegmentTree<Element, TOperation>` with the trivial action (`NoAction`, whose update type `NoUpdate` has one value) and `SegmentTree<Element, TUpdate, TOperation>` with `TOperation`'s own; the action contract `IRangeAction`, and `IRangeUpdateOperation`, a monoid and its action in one witness, with `RangeAddSumOperation` and `RangeAssignMaxOperation` (§11.4); its build, point update, query and range update are `BinaryCutFold` algebras over its arena's split, `SegmentRangeSplit` (internal, as `SegmentRange` is), and the indexed view `SegmentTreeSuccessors` with `SegmentTreeVertices` is laid out by the same split |
+| `Graphs/Dags/Trees/Bounded/` | `BoundedTree`, a tree whose arity is a static `IArity` witness (`BinaryArity`), with `BoundedTreeChildren`, `BoundedTreeSlots` and the tree-tier witness `BoundedTreeSuccessors` under an injected order; `BoundedTreeAsRightToLeftBinaryTree`, the right-to-left binary tree's tree-derived arm |
 | `Graphs/Dags/Trees/Forests/` | Many-rooted trees defined by a parent step. `FenwickArray`, `FenwickIndex`, `FenwickTree`, `RangeFenwickTree` and `PrefixFenwickTree` — the one Fenwick tree, its range configuration and its prefix-only configuration over a commutative monoid, the tree over the direct product of its group with itself; `FenwickIndex` steps through the two trees the array holds implicitly (§13.13), and every configuration's update and prefix query are `ParentChain` walks up those trees' parent steps beside them, with `FenwickCombineAlgebra` and `FenwickPrefixAlgebra` saying what a node does to the walk; the Fenwick witnesses: the parent steps `FenwickUpdateTreeParent` and `FenwickQueryTreeParent` that the tree's own walks climb, the successor views `FenwickUpdateTreeSuccessors` and `FenwickQueryTreeSuccessors` built from them, and `FenwickVertices`; `RangeFenwickTree` needs no witness of its own, being `FenwickTree` over a product group; `DisjointSetForest`, `DisjointSet` (§10); `KeyedDisjointSet` — composes `DisjointSet` and `HashMap` (§10.4) |
 | `Graphs/Dags/Trees/Heaps/` | The heap-ordered trees: `HeapArrayIndex`, `HeapArray`, `Heap` (§4), `DaryHeap`, `IndexedHeap`, `KeyedIndexedHeap` (`IndexedHeap`'s law over keys of any type, each key's position and priority in caller-chosen property maps, B4), the heap family's frontier (S2): `ComposedHeap` (order, shape, storage and maintenance all open), `IHeapMaintenance` with `SwapSift`, `HoleSift` and `BottomUpSift` (and `Algorithms/Graphs/Dags/Trees/Sifting/`' `WalkSift`, the general walk, S9), and `BinaryHeap` (binary shape and sift by hand, storage and order open), `PairingHeap`, `LeftistHeap`, `SkewHeap`, `ICompleteTreeIndex` with `BinaryHeapIndex` and `DaryHeapIndex`; the heap array's complete tree as `HeapArraySuccessors`, `HeapArraySlots` and `HeapArrayVertices` (internal, as the storage is) |
 | `Graphs/Dags/Trees/Quad/` | The quad tree: `QuadTreeNode`, `QuadTreeGrid`; `QuadTreeSuccessors` and `QuadTreeChildren`, its full-or-none 4-ary tree as a successor topology (AR2.4); `QuadTreePath`, `QuadTreeOccurrence`, `QuadTreeOccurrenceSuccessors` and `QuadTreeOccurrenceChildren`, the same tree as a tree of occurrences, a vertex a node at its path and identified by the path, so a subtree shared by value or by reference is one vertex per place it hangs (program B's first item, option (c)) |
@@ -1147,6 +1150,7 @@ more than one real implementation - the distinguishing question is substitutabil
 | `Graphs/Bipartiteness/` | `BipartiteCheck` | flat — graph tier only; one body over `ISuccessors`, with a successor-value overload beside the static ones that forward to it |
 | `Graphs/Connectivity/` | `ConnectedComponents`, `StronglyConnectedComponents`, `BridgesAndArticulationPoints`; their bounded forms `TarjanBounded` and `FindBounded` (with `TarjanMaps`, `LowLinkMaps`, `LowLinkFrame`), each resource the caller's and bounded apart (C2) | flat — three algorithms, all on the graph tier; each runs one body over `ISuccessors` and an `IVertices` universe, with the static overloads delegating through `StaticGraphSuccessors` |
 | `Graphs/Dags/Folding/` | `DagFold` | the DAG tier, skipping the cycle check; `Fold` recursive, `FoldIteratively` over an explicit frame stack (S10) |
+| `Graphs/Dags/Trees/` | `RightToLeftBinaryTreeViews` | the tree tier: the right side view and reverse in-order, one body each over any `IRightToLeftBinaryTree` (§17.10's decision log) |
 | `Graphs/Dags/Trees/Ancestry/` | `LowestCommonAncestor` | flat — only one tier exists |
 | `Graphs/Dags/Trees/Folding/` | `TreeFold`, with the evaluation strategies it runs: `IFoldEvaluationStrategy`, `RecursiveFoldEvaluation`, `IterativeFoldEvaluation` and the recursion `TreeFoldRecursion`, and `TreeFold.FoldByCursor`, the tree walked over `FoldIteration`'s frames with any frame cursor (S14); `BinarySlotFold` and `IBinarySlotFoldAlgebra`, the binary-tree fold as a library rung - arity bound to two named slots read through `IBinaryChildSlots`, the two child results passed by name, no children view or span (S5) | the tree tier, skipping the memo |
 | `Graphs/Dags/Trees/Metrics/` | `DiameterAlgebra`, `HeightAlgebra`, `HeightDiameterState`, `SizeAlgebra`, `TreeMetrics` | tree measures, each a fold algebra |
@@ -2986,12 +2990,15 @@ SetVisitGuard is internal too, so outside code cannot construct
 one"*, which stops being true the moment its consumers are a different assembly. Splitting would
 force that surface public or thread a dozen `InternalsVisibleTo` attributes through the tree.
 
-Second, one upward edge is **intended**: `IntervalSet` (a Representation) composes
+Second, two upward edges are **intended**: `IntervalSet` (a Representation) composes
 `BinarySearch.LowerBound` through a private `IRandomAccessSequence` view rather than carrying a
-second bisection loop, and its doc comment defends that as sanctioned reuse. A `ProjectReference`
-cannot express "this one edge, for this reason"; the test's allow-list can. An entry names the file
-*and* the one namespace it may reach — `IntervalSet.cs` → `DSAExperimentation.Algorithms.Sequences.Searching`
-— so any other upward reference from that file still fails. A companion test fails once the
+second bisection loop, and `PositionalDag` (program S's DAG-derived arm, 2026-12-08) proves its graph
+acyclic with `TopologicalSort.TrySort` rather than carrying a second Kahn peeling; each type's doc
+comment defends its edge as sanctioned reuse. A `ProjectReference` cannot express "this one edge, for
+this reason"; the test's allow-list can. An entry names the file *and* the one namespace it may reach —
+`IntervalSet.cs` → `DSAExperimentation.Algorithms.Sequences.Searching`, `PositionalDag.cs` →
+`DSAExperimentation.Algorithms.Graphs.TopologicalSort` — so any other upward reference from that file
+still fails. A companion test fails once the
 file's code no longer names that namespace, so an entry cannot outlive its edge.
 
 The test reads each file's code, with comments and string literals blanked, not only its `using`
@@ -4694,8 +4701,8 @@ values unless that measures slower than making and unmaking moves. The foundatio
 - **The right-to-left binary tree, a named composite (the directive's worked example, 2026-12-08; built
   at the owner's correction).** A first pass recorded the example as realized by composition with no
   named interface, reasoning that a named composite adds a boundary nothing consumes. The owner corrected
-  it: the named interface is the strategy surface, the one type that a fully configurable graph, a tree
-  configurable in arity and order, and a dedicated tree with nothing to configure all satisfy, so that
+  it: the named interface is the strategy surface, the one type that a fully configurable graph, a DAG, a
+  tree configurable in arity and order, and a dedicated tree with nothing to configure all satisfy, so that
   their costs can be compared under one meaning; the composite earns its name as that boundary, with no
   member of its own (§21.10). Built:
   - *Contracts.* `IBinaryTree<TVertex, TChildren, TSlots>`, a tree whose vertices expose their two slots
@@ -4703,33 +4710,62 @@ values unless that measures slower than making and unmaking moves. The foundatio
     own enumeration is right to left - a structural promise, told apart from the injected `IChildOrder`;
     and `IRightToLeftBinaryTree<TVertex, TChildren, TSlots>`, their composite, whose law joins the two:
     the children view holds the right slot's child first, then the left.
-  - *Arms, from general to dedicated.* `PositionalGraphAsRightToLeftBinaryTree` configures
-    `PositionalGraph`, a compressed graph of position-labelled edges with topology, arity and order all
-    open (`PositionalGraphSuccessors<TOrder, TOrdered>` is graph tier only): it checks at construction
-    that every position is 0 or 1 and that the edges form a rooted tree, forwards to the general witness
-    under `ReverseChildOrder`, and reads a slot by scanning the vertex's edges for its position.
-    `BoundedTreeAsRightToLeftBinaryTree` configures `BoundedTree<BinaryArity>`, a tree whose arity is a
-    static `IArity` witness and whose order is injected (`BoundedTreeSuccessors<TArity, TOrder, TOrdered>`):
-    topology eliminated, arity and order bound. `RightToLeftBinaryTree` is two child arrays with every
-    dimension eliminated: right then left by construction, nothing configurable. The two configurations
-    are the adapters §21.10 counts as the general arms' cost - C# cannot make a general witness closed over
-    the reverse order implement the composite, so a struct declares it and forwards.
+  - *Arms, from general to dedicated - one per derivation path.* Graph-derived:
+    `PositionalGraphAsRightToLeftBinaryTree` configures `PositionalGraph`, a compressed graph of
+    position-labelled edges with topology, arity and order all open (`PositionalGraphSuccessors<TOrder,
+    TOrdered>` is graph tier only); it checks at construction that every position is 0 or 1 and that the
+    edges form a rooted tree, forwards to the general witness under `ReverseChildOrder`, and reads a slot by
+    scanning the vertex's edges for its position. DAG-derived: `PositionalDagAsRightToLeftBinaryTree`
+    configures `PositionalDag`, the same graph proved acyclic when it is made by the library's topological
+    sort, whose witness `PositionalDagSuccessors` states the DAG tier over the same reads; the configuration
+    checks positions, single parents and one root, and skips the reachability walk
+    (`TreeShapeCheck.RootOfAcyclic`). Tree-derived: `BoundedTreeAsRightToLeftBinaryTree` configures
+    `BoundedTree<BinaryArity>`, a tree whose arity is a static `IArity` witness and whose order is injected
+    (`BoundedTreeSuccessors<TArity, TOrder, TOrdered>`): topology eliminated, arity and order bound.
+    Dedicated: `RightToLeftBinaryTree`, two child arrays with every dimension eliminated - right then left
+    by construction, nothing configurable. The three configurations are the adapters §21.10 counts as the
+    general arms' cost: C# cannot make a general witness closed over the reverse order implement the
+    composite, so a struct declares it and forwards.
   - *Consumer.* `RightToLeftBinaryTreeViews`: the right side view (a level walk keeping each level's first
     vertex) and reverse in-order (an explicit stack down each right spine, read through the slots), one
     body each, constrained on the composite alone.
+  - *Representation against algorithm.* `BinaryTreeDerivationMatrixTests` crosses the representations
+    with the algorithm tiers on one tree with lone children on both sides: the positional graph under its
+    natural order reaches only the graph column, the DAG the graph and DAG columns, the bounded tree three,
+    and the four arms all four including the binary slot reduce; every reachable cell agrees, in its row's
+    child order, and an unreachable one does not compile.
   - *Verification.* `RightToLeftBinaryTreeContractTests`, one abstract suite over random relabelled trees,
-    run by all three arms: the children order, the slots, slot 2 refused, and both views equal to
-    recursive models; the arms share one shape check, `TreeShapeCheck.RootOf`. Ten mutations were each
-    killed: the dedicated children reading left first; the positional slots matching the wrong position;
-    the bounded slots swapping left and right; the bounded children skipping the last position; the right
-    side keeping a level's last vertex; reverse in-order descending the left spine; the shape check
-    skipping reachability; the positional graph allowing a repeated position; and the dedicated and the
-    bounded trees keeping the caller's arrays, which a later write would change under a checked shape.
-  - *Configuration status at this boundary:* three arms verified; none measured. Record,
-    `PositionalGraphAsRightToLeftBinaryTree` to `RightToLeftBinaryTree`: replaces the positional graph
-    configured as a right-to-left binary tree under `IRightToLeftBinaryTree`; proof obligation, the
-    contract suite; resource change, compressed offsets, targets and positions with a slot scan, against
-    two arrays read directly; performance evidence deferred with every measurement.
+    run by all four arms: the children order, the slots, slot 2 refused, and both views equal to recursive
+    models. Eighteen mutations were each killed: the dedicated children reading left first; the positional
+    slots matching the wrong position; the bounded slots swapping left and right; the bounded children
+    skipping the last position; the right side keeping a level's last vertex; reverse in-order descending
+    the left spine; the shape check skipping reachability; the positional graph allowing a repeated
+    position; the dedicated and the bounded trees keeping the caller's arrays, which a later write would
+    change under a checked shape; the acyclic root walking reachability after all; the DAG accepting a
+    cycle; the DAG configuration skipping its shape check; the positional arity check accepting
+    position 2; the DAG's vertex universe missing its last vertex; and, in the benchmarks, the minimal
+    right side reading left first, the minimal reverse in-order skipping left subtrees, and the workload's
+    edges swapping positions.
+  - *Benchmarks, written and harness-verified, not run.* `RightToLeftBinaryTreeRightSideBenchmarks`
+    (children-view access) and `RightToLeftBinaryTreeReverseInOrderBenchmarks` (slot access) run the one
+    consumer over the four arms against a problem-minimal baseline over two arrays (`RightSideOverArrays`,
+    `ReverseInOrderOverArrays`, rung 7: the same walk, no contract, no views, input trusted);
+    `RightToLeftBinaryTreeConstructionBenchmarks` times each arm's construction from its own input form,
+    apart from the readings, because that is where the arms' checks differ. Balanced and skewed trees of
+    1,000 and 100,000 vertices; every walk is iterative.
+  - *Records, one per derivation path into the dedicated tree.* Graph-derived: binds topology, arity and
+    order by checking them once at configuration (ranges, single parents, one root, reachability, positions
+    0 and 1); keeps the edge sort into compressed runs, the reversing view and a slot scan per slot read.
+    DAG-derived: adds acyclicity, proved by the DAG's topological sort when it is built; removes the
+    reachability walk from the configuration's check; keeps every read the graph-derived arm makes, and
+    states the DAG tier, so a DAG engine skips the recursion-stack check - the check moved upstream rather
+    than disappearing, which the construction benchmark charges. Tree-derived: topology eliminated (the
+    bounded tree checks the full shape when built), arity a compile-time `Degree`; removes the edge sort and
+    the slot scan - a slot is an index; keeps the injected order's reversing view. Dedicated: removes the
+    reversing view and every policy - the children view is two fields read right then left, a slot is a
+    field; keeps the full shape check at construction. Problem-minimal: removes the contract, the views and
+    the construction check; it trusts its input, the narrower contract §21.10's rung 7 allows. Proof
+    obligation for every arm, the contract suite; configuration status, four arms verified, none measured.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -6815,6 +6851,23 @@ for phase 5's experiment infrastructure, which discovers, tests and measures the
   machinery for it. Binding is not eliminating - `Graph<TreeTopology, BinaryArity, Order>`, a tree
   generic in arity and order, a binary tree generic in order, and a dedicated right-to-left binary tree
   are four implementations - and whether the compiler erases the difference is what is measured.
+- **An implementation satisfies its contract, not the abstractions the contract was generalized
+  through (owner, 2026-12-08).** Configuration, implementation and behavioural contract are three
+  surfaces: the configuration need not be uniform across implementations, the contract must be. A
+  general implementation exposes its degrees of freedom as parameters; a specialized one fixes or
+  eliminates any of them and is never made to accept an arity witness, a topology policy or a no-op
+  balance it was written to remove, so a property can stay in the contract with no field, parameter or
+  operation realizing it - encoded in the representation instead. Uniformity of semantics, not of
+  implementation: equivalent implementations share the contract's suite, specialization records say
+  what each derivation removes and adds, and benchmarks say what it costs. It follows that
+  generalization and specialization coexist as interchangeable strategies rather than successive
+  refactors - a dedicated implementation never replaces the general one it specializes, because the
+  comparison is the point - and that how general a representation is and how general the algorithm
+  run over it is are separate choices: a binary tree derived from a graph need not run a graph
+  algorithm. The right-to-left binary tree is the built example (§17.10's decision log): the dedicated
+  `RightToLeftBinaryTree` takes no `IArity` or `IChildOrder`, the positional graph takes topology,
+  arity and order, all four arms satisfy `IRightToLeftBinaryTree`, and `BinaryTreeDerivationMatrixTests`
+  crosses their representations with every algorithm tier each declares.
 - **Every meaningful replacement boundary is a surface,** at every level: a primitive (rank and select,
   hashing, copying), storage, access, representation, a maintenance operation (sifting, rotation), a
   computational operation (relaxation, partitioning, aggregation), an algorithm, a data structure, a

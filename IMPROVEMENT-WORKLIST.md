@@ -15241,6 +15241,26 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       two general arms' configurations as their adapters, `RightToLeftBinaryTreeViews` as the one
       consumer, and one contract suite run by all three (ARCHITECTURE.md's decision log, which replaces
       the earlier entry). Measurement deferred.
+  - **An older strategy-surface conversation, checked against the repository (owner, 2026-12-08).** The
+    owner passed on an earlier conversation's ideas in case some were never built. Most were: the eight
+    rungs and the open, bound and eliminated dimensions (§21.10); specialization records with their kinds
+    and the four ways a property is realized (§21.4); the height example as the fold tiers, `CheckedFold`
+    to `DagFold` to `TreeFold` to `BinarySlotFold`, each with a StrategySwaps benchmark; §13.7's tier
+    matrix over one form's witnesses. Built now, under the right-to-left binary tree (ARCHITECTURE.md's
+    decision log): the DAG-derived arm (`PositionalDag`, `PositionalDagSuccessors`,
+    `PositionalDagAsRightToLeftBinaryTree`, `TreeShapeCheck.RootOfAcyclic`), so the four derivation paths
+    the conversation names - graph, DAG, tree, dedicated - each have an arm; `BinaryTreeDerivationMatrixTests`,
+    the representation-by-algorithm matrix over those genuinely different representations; three benchmark
+    classes separating construction from the two readings, against a problem-minimal baseline; a record per
+    derivation path; and §21.10's rule that an implementation satisfies its contract, not the abstractions
+    the contract was generalized through. Not built, with reasons: a separate experiments project (the
+    experiment declarations and their discovery are phase 5's, and §21.10 runs surface work through the
+    library meanwhile); the interview derivation procedure (the LeetCode tier is deferred, and each concept
+    page's Derivation section already carries the reasoning); a trusted-input variant of each arm as a
+    parameter (the problem-minimal baseline already measures trusted input, and a parameter only for
+    configurability is ruled out); random and sparse tree shapes for the workloads (balanced and skewed
+    bound depth; a third shape waits for a question it answers); and the complete tree's height without a
+    traversal, `floor(log2 n) + 1`, which no consumer needs yet.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

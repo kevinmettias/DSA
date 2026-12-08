@@ -4008,7 +4008,7 @@
     {
       "check": "check-responsibility-extraction",
       "path": "DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/TreeShapeCheckTests.cs",
-      "reason": "The shared prefix RootOf is the one method under test, which the test-naming convention puts first; the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
+      "reason": "The shared prefix Root joins the tests of the two methods under test, RootOf and RootOfAcyclic, which the test-naming convention puts first; the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
@@ -4016,6 +4016,41 @@
       "check": "check-responsibility-extraction",
       "path": "DSAExperimentation.Tests/Algorithms/Graphs/Dags/Trees/RightToLeftBinaryTreeViewsTests.cs",
       "reason": "The shared prefix Right joins the test class, named after RightToLeftBinaryTreeViews, and the tests of its RightSide method, which the test-naming convention puts first; the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Dags/Positional/PositionalDagTests.cs",
+      "reason": "The shared prefix is PositionalDag: the test class, named after the type it tests, and the tests of the type's constructor, which the test-naming convention (Method_Scenario_Expected) names first and C# names every constructor after its type (recorded as Nomos issue N5, as BinarySearchTree.cs's waiver states); the rule's own document names a test prefix as the case not to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Dags/Positional/PositionalDagAsRightToLeftBinaryTreeTests.cs",
+      "reason": "The shared prefix is PositionalDagAsRightToLeftBinaryTree: the test class, named after the type it tests, and the tests of the type's constructor, which the test-naming convention (Method_Scenario_Expected) names first and C# names every constructor after its type (recorded as Nomos issue N5, as BinarySearchTree.cs's waiver states); the rule's own document names a test prefix as the case not to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-records-for-data",
+      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Dags/Positional/PositionalDagSuccessorsTests.cs",
+      "reason": "DiamondAsDag is a configuration of the abstract DagSuccessorsContractTests suite, an xUnit test class it must derive from to run the suite's facts, and C# forbids a record from inheriting a non-record class (CS8864) - the reason BenchmarkScope.cs's waiver gives for an attribute. Its two overrides are the suite's inputs, not data the class carries.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-constant-placement",
+      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Fixtures/LoneChildBinaryTree.cs",
+      "reason": "Two findings, one misreading: this file is the type of its own the rule's remedy asks for - a test fixture whose whole subject is one binary tree and the values each algorithm tier answers on it, read by BinaryTreeDerivationMatrixTests and nothing else. The nine values are one fact, the tree and its answers, which SearchTreeForms states the same way for the binary tier's suite; splitting the answers from the tree they are answers about would make a reader join two files to check one row.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-class-size",
+      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeDerivationMatrixTests.cs",
+      "reason": "The class is one matrix - rows of representations against columns of algorithm tiers - kept in one class so that a cell a row cannot reach reads against the cells it can. The two clusters the rule sees are the rows built through the positional graph and bounded tree helpers and the dedicated row, which reads the fixture's arrays directly; the class holds no state for them to share. BinaryTreeTierMatrixTests, the same shape over one form's witnesses, passes only because an instance field joins its rows.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     }

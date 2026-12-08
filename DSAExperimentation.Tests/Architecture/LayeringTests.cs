@@ -12,7 +12,8 @@ namespace DSAExperimentation.Tests.Architecture;
 // visit guards stay `internal` behind public entry points (see IVisitGuard's own
 // doc comment) - and one upward edge is
 // genuinely intended - IntervalSet composes BinarySearch rather than duplicating
-// its bisection loop. A ProjectReference cannot say "this one edge, for this
+// its bisection loop, and PositionalDag composes TopologicalSort rather than
+// duplicating Kahn's peeling. A ProjectReference cannot say "this one edge, for this
 // reason"; the allow-list below can.
 public sealed partial class LayeringTests
 {
@@ -43,6 +44,10 @@ public sealed partial class LayeringTests
             "IntervalSet keeps its intervals sorted and locates candidates with BinarySearch.LowerBound "
             + "through a private IRandomAccessSequence view, rather than carrying a second bisection loop. "
             + "Documented in the type's own doc comment.",
+        [new("DataStructures/Graphs/Dags/Positional/PositionalDag.cs", "DSAExperimentation.Algorithms.Graphs.TopologicalSort")] =
+            "PositionalDag proves its graph acyclic with TopologicalSort.TrySort, Kahn's peeling over the graph's "
+            + "successors, rather than carrying a second acyclicity check beside the library's. Documented in the "
+            + "type's own doc comment.",
     };
 
     // A name in a tier namespace, wherever code writes one: in a using directive of any kind, or

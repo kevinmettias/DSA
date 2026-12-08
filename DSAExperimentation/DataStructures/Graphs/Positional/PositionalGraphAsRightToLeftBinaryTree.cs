@@ -14,8 +14,6 @@ namespace DSAExperimentation.DataStructures.Graphs.Positional;
 public readonly struct PositionalGraphAsRightToLeftBinaryTree
     : IRightToLeftBinaryTree<int, ReversedPositionalChildren, PositionalSlots>
 {
-    private const string NotBinaryMessage = "A binary tree's vertices hold children only at positions 0 and 1.";
-
     private readonly PositionalGraph _graph;
     private readonly PositionalGraphSuccessors<ReverseChildOrder<int, PositionalChildren>, ReversedPositionalChildren> _successors;
 
@@ -28,7 +26,8 @@ public readonly struct PositionalGraphAsRightToLeftBinaryTree
     public PositionalGraphAsRightToLeftBinaryTree(PositionalGraph graph)
     {
         ArgumentNullException.ThrowIfNull(graph);
-        Root = TreeShapeCheck.RootOf(graph.VertexCount, BinaryEdgesOf(graph));
+        var edges = PositionalBinaryEdges.Of(graph, nameof(graph));
+        Root = TreeShapeCheck.RootOf(graph.VertexCount, edges);
         _graph = graph;
         _successors = new(graph);
     }
@@ -38,25 +37,4 @@ public readonly struct PositionalGraphAsRightToLeftBinaryTree
 
     /// <inheritdoc/>
     public PositionalSlots SlotsOf(int vertex) => new(_graph, vertex);
-
-    // The graph's edges, refused unless every one sits at position 0 or 1.
-    private static IReadOnlyList<(int Parent, int Child)> BinaryEdgesOf(PositionalGraph graph)
-    {
-        var edges = new List<(int Parent, int Child)>();
-
-        for (var vertex = 0; vertex < graph.VertexCount; vertex++)
-        {
-            for (var index = 0; index < graph.OutDegreeOf(vertex); index++)
-            {
-                if (graph.PositionOf(vertex, index) is not (BinaryChildSlot.Left or BinaryChildSlot.Right))
-                {
-                    throw new ArgumentException(NotBinaryMessage, nameof(graph));
-                }
-
-                edges.Add((vertex, graph.TargetOf(vertex, index)));
-            }
-        }
-
-        return edges;
-    }
 }
