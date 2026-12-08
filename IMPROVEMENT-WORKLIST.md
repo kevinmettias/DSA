@@ -14995,6 +14995,13 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     measurement shows the portable form leaves performance unused (`RankSelect`'s PDEP is the instance).
     Neither stays on the follow-on list. Left of the follow-ons: a static order witness for the trees,
     caller-supplied fold workspace, cursor access in the folds, the folds' remaining records.
+  - **S12 built (2026-12-08): the search trees' order as a dimension.** `AvlTree<TValue, TComparer>`
+    (`TComparer : struct, IComparer<TValue>`) is the engine; `NaturalOrderComparer` (static) and
+    `RuntimeComparer` (any comparer object) in `DataStructures/Capabilities/OrderedSets/`; the one-argument
+    `AvlTree` is the engine over `RuntimeComparer`, unchanged for callers. The AVL tree represents the
+    family; the other four keep their comparers until item M. Verified in the ordered-set suite and
+    `AvlTreeTests`; five mutations killed. Left of the follow-ons: caller-supplied fold workspace, cursor
+    access in the folds, the folds' remaining records (each needs new Learning concepts at both ends).
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

@@ -1,4 +1,5 @@
 using System.Reflection;
+using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Binary.Search;
@@ -6,11 +7,21 @@ namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Binary.Searc
 // The review's search-tree family, the AVL configuration: deterministic height balance through the
 // shared rotations. The map laws and the height bound are what make it AVL rather than a plain BST;
 // the invariant fact holds every stored height to its subtree, which the sorted input cannot see
-// because it takes only single rotations.
+// because it takes only single rotations. Since S12 the one-argument tree is the two-argument engine
+// over a run-time comparer, so the invariant reads the engine's root through it; and a struct order of
+// the test's own, descending, and the one-argument tree given a descending comparer object, answer as a
+// sorted set under the reversed comparer, extremes included.
 public sealed partial class AvlTreeTests
 {
+    private const int Seed = 2026;
+    private const int Operations = 3000;
+    private const int Values = 200;
+
+    private static readonly FieldInfo TreeField =
+        RequiredField(typeof(AvlTree<int>), BindingFlags.NonPublic | BindingFlags.Instance, "_tree");
+
     private static readonly FieldInfo RootField =
-        RequiredField(typeof(AvlTree<int>), BindingFlags.NonPublic | BindingFlags.Instance, "_root");
+        RequiredField(TreeField.FieldType, BindingFlags.NonPublic | BindingFlags.Instance, "_root");
 
     private static readonly Type NodeType = RootField.FieldType;
 
@@ -141,6 +152,79 @@ public sealed partial class AvlTreeTests
         }
     }
 
+    [Fact]
+    public void AStructOrderAndAComparerObject_AnswerAsTheSortedSetUnderTheSameOrder()
+    {
+        var descending = Comparer<int>.Create((left, right) => right.CompareTo(left));
+        var tree = new AvlTree<int, Descending>(default);
+        var byObject = new AvlTree<int>(descending);
+        var model = new SortedSet<int>(descending);
+        var random = new Random(Seed);
+
+        for (var operation = 0; operation < Operations; operation++)
+        {
+            var value = random.Next(Values);
+
+            switch (random.Next(3))
+            {
+                case 0:
+                    var removed = model.Remove(value);
+                    Assert.Equal(removed, tree.TryDelete(value));
+                    Assert.Equal(removed, byObject.TryDelete(value));
+                    break;
+                case 1:
+                    tree.Insert(value);
+                    byObject.Insert(value);
+                    model.Add(value);
+                    break;
+                default:
+                    Assert.Equal(model.Contains(value), tree.Has(value));
+                    Assert.Equal(model.Contains(value), byObject.Has(value));
+                    break;
+            }
+
+            AssertExtremes(model, tree);
+            AssertExtremes(model, byObject);
+        }
+    }
+
+    private static void AssertExtremes(SortedSet<int> model, IOrderedSet<int> set)
+    {
+        Assert.Equal(model.Count > 0, set.TryGetMinimum(out var minimum));
+        Assert.Equal(model.Count > 0, set.TryGetMaximum(out var maximum));
+
+        if (model.Count > 0)
+        {
+            Assert.Equal(model.Min, minimum);
+            Assert.Equal(model.Max, maximum);
+        }
+    }
+
+    [Fact]
+    public void TheStructComparers_AgreeWithTheDefaultComparer()
+    {
+        var random = new Random(Seed + 1);
+        var strings = new[] { null, "", "a", "ab", "b", "B" };
+
+        for (var trial = 0; trial < Operations; trial++)
+        {
+            var (left, right) = (random.Next(-Values, Values), random.Next(-Values, Values));
+            Assert.Equal(Math.Sign(Comparer<int>.Default.Compare(left, right)), Math.Sign(default(NaturalOrderComparer<int>).Compare(left, right)));
+        }
+
+        foreach (var left in strings)
+        {
+            foreach (var right in strings)
+            {
+                var expected = Math.Sign(Comparer<string>.Default.Compare(left, right));
+                Assert.Equal(expected, Math.Sign(default(NaturalOrderComparer<string>).Compare(left, right)));
+                Assert.Equal(expected, Math.Sign(new RuntimeComparer<string>(Comparer<string>.Default).Compare(left, right)));
+            }
+        }
+
+        Assert.Throws<ArgumentNullException>(() => new RuntimeComparer<int>(null!));
+    }
+
     private static FieldInfo RequiredField(Type type, BindingFlags flags, string name) =>
         type.GetField(name, flags)
         ?? throw new InvalidOperationException($"{type.Name} no longer declares the private field {name}.");
@@ -150,7 +234,7 @@ public sealed partial class AvlTreeTests
         ?? throw new InvalidOperationException($"{type.Name} no longer declares the property {name}.");
 
     private static int AssertStoredHeights(AvlTree<int> tree) =>
-        AssertStoredHeights(RootField.GetValue(tree));
+        AssertStoredHeights(RootField.GetValue(TreeField.GetValue(tree)));
 
     private static int AssertStoredHeights(object? node)
     {
@@ -199,5 +283,11 @@ public sealed partial class AvlTreeTests
         Array.Copy(values, 0, rest, 0, index);
         Array.Copy(values, index + 1, rest, index, values.Length - index - 1);
         return rest;
+    }
+
+    // Larger values first: a static order the library does not ship, so the order dimension is shown open.
+    private readonly struct Descending : IComparer<int>
+    {
+        public int Compare(int x, int y) => y.CompareTo(x);
     }
 }

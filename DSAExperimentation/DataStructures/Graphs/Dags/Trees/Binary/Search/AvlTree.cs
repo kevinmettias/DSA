@@ -15,14 +15,18 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 // Rotations rewrite links only, so the nodes each rotation rewires have their heights refreshed
 // immediately after - the demoted node before the promoted one - the same augmentation discipline
 // P2.43 states for sizes.
+//
+// The order is a dimension of its own (program S, S12): this tree is AvlTree<TValue, TComparer> with the
+// order bound to RuntimeComparer, a comparer object consulted through an interface call per comparison,
+// as it always was. The two-argument tree takes the order as a struct comparer type argument, so a static
+// order - NaturalOrderComparer, the value's own CompareTo - gets its own instantiation with the comparison
+// inlined, while balance, node layout and the rotations stay one implementation.
 /// <summary>A comparer-ordered search tree kept balanced by heights and the shared rotations.</summary>
 /// <typeparam name="TValue">The value type, ordered by a comparer.</typeparam>
 public sealed class AvlTree<TValue> : IRemovableOrderedSet<TValue>
     where TValue : IComparable<TValue>
 {
-    private readonly IComparer<TValue> _comparer;
-    private AvlNode? _root;
-    private int _count;
+    private readonly AvlTree<TValue, RuntimeComparer<TValue>> _tree;
 
     /// <summary>Creates an empty tree ordered by the value's own comparison.</summary>
     public AvlTree()
@@ -32,7 +36,48 @@ public sealed class AvlTree<TValue> : IRemovableOrderedSet<TValue>
 
     /// <summary>Creates an empty tree ordered by a comparer.</summary>
     /// <param name="comparer">The order the search tree keeps.</param>
-    public AvlTree(IComparer<TValue> comparer) => _comparer = comparer;
+    public AvlTree(IComparer<TValue> comparer) => _tree = new(new RuntimeComparer<TValue>(comparer));
+
+    /// <summary>The number of values in the tree.</summary>
+    public int Count => _tree.Count;
+
+    /// <summary>The root's height, one for a single node and zero for an empty tree.</summary>
+    public int Height => _tree.Height;
+
+    /// <summary>Adds a value, unless the tree already holds one its comparer finds equal.</summary>
+    /// <param name="value">The value to add.</param>
+    public void Insert(TValue value) => _tree.Insert(value);
+
+    /// <summary>Tells whether the tree holds a value its comparer finds equal.</summary>
+    /// <param name="value">The value to look for.</param>
+    /// <returns>true when it is present; false otherwise.</returns>
+    public bool Has(TValue value) => _tree.Has(value);
+
+    /// <summary>Removes a value the comparer finds equal, keeping the heights balanced.</summary>
+    /// <param name="value">The value to remove.</param>
+    /// <returns>true when a value was removed; false when the tree held none.</returns>
+    public bool TryDelete(TValue value) => _tree.TryDelete(value);
+
+    /// <inheritdoc/>
+    public bool TryGetMinimum(out TValue value) => _tree.TryGetMinimum(out value);
+
+    /// <inheritdoc/>
+    public bool TryGetMaximum(out TValue value) => _tree.TryGetMaximum(out value);
+}
+
+/// <summary>An AVL tree whose order is a struct comparer type argument, so a static order compiles inline.</summary>
+/// <typeparam name="TValue">The value type.</typeparam>
+/// <typeparam name="TComparer">The order, a struct comparer: NaturalOrderComparer, RuntimeComparer or any other.</typeparam>
+public sealed class AvlTree<TValue, TComparer> : IRemovableOrderedSet<TValue>
+    where TComparer : struct, IComparer<TValue>
+{
+    private readonly TComparer _comparer;
+    private AvlNode? _root;
+    private int _count;
+
+    /// <summary>Creates an empty tree ordered by a comparer.</summary>
+    /// <param name="comparer">The order the search tree keeps; a static order's default value.</param>
+    public AvlTree(TComparer comparer) => _comparer = comparer;
 
     /// <summary>The number of values in the tree.</summary>
     public int Count => _count;

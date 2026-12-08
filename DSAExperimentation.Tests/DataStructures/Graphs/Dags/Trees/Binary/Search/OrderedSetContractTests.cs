@@ -7,7 +7,8 @@ namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Binary.Searc
 // delegates before the contracts existed). Under random inserts and lookups every one of the five search
 // trees answers as a sorted set does, extremes included (IOrderedSet); the four with deletion do so under
 // deletions too (IRemovableOrderedSet); and the order-statistic treap's Select and RankOf agree with the
-// model's order (IOrderStatisticSet).
+// model's order (IOrderStatisticSet). The AVL tree is held twice, under its run-time comparer and under
+// a static one (S12).
 public abstract class OrderedSetContractTests
 {
     protected const int Seed = 2026;
@@ -97,6 +98,12 @@ public sealed class BinarySearchTreeOrderedSetContract : RemovableOrderedSetCont
 public sealed class AvlTreeOrderedSetContract : RemovableOrderedSetContractTests
 {
     protected override IOrderedSet<int> Create() => new AvlTree<int>();
+}
+
+// The order bound statically (S12): the same AVL engine over a struct comparer, the comparison inlined.
+public sealed class AvlTreeNaturalOrderOrderedSetContract : RemovableOrderedSetContractTests
+{
+    protected override IOrderedSet<int> Create() => new AvlTree<int, NaturalOrderComparer<int>>(default);
 }
 
 public sealed class TreapOrderedSetContract : RemovableOrderedSetContractTests
