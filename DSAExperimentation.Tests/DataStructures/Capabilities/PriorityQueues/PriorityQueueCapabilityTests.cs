@@ -163,6 +163,14 @@ public sealed partial class PriorityQueueCapabilityTests
             new ComposedHeap<int, MaxHeapOrder<int>, BinaryHeapIndex, SegmentedIndexedBuffer<int>, BottomUpSift>(new BinaryHeapIndex(), new());
     }
 
+    // The general walk as a maintenance (S2's last strategy), at a quaternary shape: the arity S1 found the
+    // walk welded away from.
+    public sealed class ComposedHeapWalkSiftByMaximum : PriorityQueueContractTests<MaxHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() =>
+            new ComposedHeap<int, MaxHeapOrder<int>, DaryHeapIndex, GrowableIndexedBuffer<int>, WalkSift>(new DaryHeapIndex(Quaternary), new());
+    }
+
     public sealed class BinaryHeapByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
     {
         protected override IPriorityQueue<int, MinHeapOrder<int>> Create() =>

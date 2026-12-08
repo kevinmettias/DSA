@@ -14972,6 +14972,12 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     `IIdempotentMonoid` (over the non-negative integers, its domain); the law test and a sparse-table
     range-gcd test hold it; two mutations killed. The range-gcd solutions are not migrated (LeetCode tier
     deferred).
+  - **S9 built (2026-12-08): the general walk as a maintenance, finishing S2 (b).** `WalkSift` in
+    `Algorithms/Graphs/Dags/Trees/Sifting/`, swapped through `ComposedHeap` over any shape and storage;
+    in `HeapMaintenanceTests` (the fourth sift, and `HeapByTopology` among the rungs) and the
+    priority-queue suite (quaternary, by maximum); four mutations killed. Left of the follow-ons: rungs 1
+    and 8, a static order witness for the trees, meld, the folds' remaining records (an iterative DAG
+    fold, caller-supplied fold workspace, cursor access in the folds).
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
