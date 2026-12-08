@@ -14470,6 +14470,23 @@ investigations and eventual measurements.
          sparse set over a dense universe (dense iteration over members, O(1) clear, caller-owned
          arrays) as an `IVertexSet` witness, which tests the buffer, view, handle and layout
          questions at once; (b) survey only. Recommended: (a).
+    - **Item 4, representation and ownership - DONE (2026-12-07), option (a).** `SparseDenseVertexSet`
+      (`Graphs/Properties/`), the sparse set of Briggs and Torczon over a dense universe, as one
+      structure answering the four questions together: buffers - its two arrays may be the caller's,
+      and need no clearing, since a member is recognized only by a sparse slot pointing into the packed
+      prefix at a dense slot pointing back; views - its members read in dense order (`Count`,
+      `MemberAt`) without scanning the universe, which the byte-per-vertex and bit-per-vertex sets
+      cannot give; handles - a member's dense position is stable until a removal moves the last member
+      into the hole, stated in its comment; layout - two ints per vertex, bought for O(1) clear with no
+      generation and iteration over members only. It is an `IVertexSet` (so an `IPropertySet`), and
+      copies share one set, the count behind a reference.
+      - Tests: it joins the vertex-set model test; `SparseDenseVertexSetTests` (4): over arrays filled
+        with garbage it answers as a set model through 3,000 random adds, removes and clears and lists
+        exactly the model's members; a clear leaves both arrays untouched; copies share the set; a short
+        array is refused. Load-bearing check: dropping the back-pointer test fails three tests; restored
+        byte-identically.
+      - Left: a stable-handle variant (removal by tombstone or by generation, as the arenas do) waits
+        for a consumer that keeps positions across removals.
     5. *Workspace guarantees (program C).*
        - The review's five guarantees: reusable; fixed-capacity; allocation-free execution; bounded
          execution storage; caller-controlled storage. Examples: Dijkstra's workspace overload is

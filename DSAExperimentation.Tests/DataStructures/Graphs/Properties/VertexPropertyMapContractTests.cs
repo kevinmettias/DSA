@@ -26,6 +26,7 @@ public sealed class VertexPropertyMapContractTests
         AssertSetModel(new DenseVertexSet<int, ArrayVertices<int>>(Universe));
         AssertSetModel(new StampedDenseVertexSet<int, ArrayVertices<int>>(Universe));
         AssertSetModel(new PackedDenseVertexSet<int, ArrayVertices<int>>(Universe));
+        AssertSetModel(new SparseDenseVertexSet<int, ArrayVertices<int>>(Universe));
     }
 
     // The packed set over a universe spanning several 64-bit words, so the word index and the bit within
