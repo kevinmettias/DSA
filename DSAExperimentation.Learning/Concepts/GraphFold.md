@@ -104,17 +104,19 @@ means nothing; the walk unwinds at once, so no later sibling is visited and noth
 is combined. The caller reads the boolean, not the result, when it is false. A `Combine` that is not
 pure can make the fold's value depend on evaluation order, since a different strategy calls `Combine`
 in a different order; an algebra whose state is a value field loses it to the copy threaded down the
-recursion. A very deep acyclic graph overflows the call stack, because the graph tier is recursive
-only - an iterative graph fold would need a real topological sort, which this tier does not build. The
-memo and the path set each grow with the number of reachable nodes, so memory is O(V).
+recursion. A very deep acyclic graph overflows the call stack under `TryFold`; `TryFoldIteratively`
+replays the same depth-first walk over an explicit frame stack, meeting a cycle where the recursion
+would, so depth costs a frame array instead. The memo and the path set each grow with the number of
+reachable nodes, so memory is O(V).
 
 ## Deviations
 
 The graph tier offers no throwing `Fold` that returns a value directly: whether the structure is
 cyclic is exactly what a caller of this tier does not know, so the success channel cannot be presumed
-away - a library choice rather than a mathematical limit. It also has no stack-safe evaluation
-strategy, unlike the tree tier, because the reverse breadth-first order an iterative fold could rely
-on is valid only for a tree; a DAG edge can skip a level. The larger deviation is mathematical: a
+away - a library choice rather than a mathematical limit. Its stack-safe evaluation is not the tree
+tier's: the reverse breadth-first order that strategy relies on is valid only for a tree, since a DAG
+edge can skip a level, so the iterative form replays the depth-first post-order instead. The larger
+deviation is mathematical: a
 cycle whose algebra has a well-defined least fixed point could in principle be folded to that fixed
 point, and the library deliberately does not attempt it, treating a cycle as failure. An application
 that needs a value under a cycle must state the fixed-point iteration itself, outside this fold.

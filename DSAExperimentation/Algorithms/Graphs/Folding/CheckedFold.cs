@@ -21,11 +21,11 @@ namespace DSAExperimentation.Algorithms.Graphs.Folding;
 // cyclic path is combined - and the result is meaningful only when TryFold returns true,
 // the TryGetValue/TryParse out-parameter convention.
 //
-// Deliberately recursive-only, no separate evaluation strategy the way TreeFold
-// has: an iterative, stack-safe DAG fold needs a real topological sort. Reverse
-// BFS-discovery order - what IterativeFoldEvaluation relies on - is only a valid
-// combine order for trees; a DAG edge can skip levels and break it. That's a
-// genuine follow-up, not something to fold in here.
+// TryFoldIteratively (program S, S10) runs the same policy over FoldIteration, the recursion's walk with
+// an explicit frame stack, so a graph too deep for the call stack is still folded or found cyclic. No
+// topological sort is needed after all: reverse breadth-first discovery, IterativeFoldEvaluation's order,
+// is a valid combine order only for trees, since a DAG edge can skip levels, but the frame stack replays
+// the depth-first post-order, which is one - and meets a cycle exactly where the recursion would.
 /// <summary>Folds a possibly cyclic graph, combining shared nodes once and failing on a cycle.</summary>
 public static class CheckedFold
 {
@@ -211,4 +211,51 @@ public static class CheckedFold
         => TryFold<
             TSuccessors, TVertices, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
             TAlgebra, TResult>(successors, vertices, root, algebra, out result);
+
+    /// <summary>
+    /// Tries to fold a graph held as a topology value without recursion, so a deep graph cannot overflow the stack,
+    /// with the given algebra and <c>TOrder</c>'s child order.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The vertex to fold from, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <param name="result">The folded result, what <c>TryFold</c> gives; valid only when this returns true.</param>
+    /// <returns>False when a cycle is reachable from <paramref name="root"/>; true otherwise.</returns>
+    public static bool TryFoldIteratively<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra, out TResult result)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+    {
+        var memo = new CycleCheckedFold<TVertex, TResult, HashVertexMap<TVertex, TResult>, HashVertexSet<TVertex>>(new(), new());
+
+        result = FoldIteration.Visit<
+            TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, CycleCheckedFold<TVertex, TResult, HashVertexMap<TVertex, TResult>, HashVertexSet<TVertex>>, TAlgebra, TResult>(
+            root, successors, memo, algebra, new FoldStack<TResult>());
+
+        return !memo.Aborted;
+    }
+
+    // In the topology's own child order.
+    /// <summary>
+    /// Tries to fold a graph held as a topology value without recursion, so a deep graph cannot overflow the stack,
+    /// with the given algebra and the topology's own child order.
+    /// </summary>
+    /// <param name="successors">The graph's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The vertex to fold from, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <param name="result">The folded result, what <c>TryFold</c> gives; valid only when this returns true.</param>
+    /// <returns>False when a cycle is reachable from <paramref name="root"/>; true otherwise.</returns>
+    public static bool TryFoldIteratively<TSuccessors, TVertex, TChildren, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra, out TResult result)
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+        => TryFoldIteratively<
+            TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
+            TAlgebra, TResult>(successors, root, algebra, out result);
 }

@@ -14,6 +14,11 @@ namespace DSAExperimentation.Algorithms.Graphs.Dags.Folding;
 // stack-overflows or hangs, the same way RecursiveFoldEvaluation would on a non-tree
 // ITreeTopology - CheckedFold is the checked fallback for when you can't vouch for
 // acyclicity yourself.
+//
+// Evaluation is a dimension of its own (program S, S10): FoldIteratively runs the same policy over
+// FoldIteration, the recursion's walk with an explicit frame stack, so a DAG too deep for the call stack
+// still folds - the same TryRecall, TryOpen, Combine and Close sequence, the same result, each vertex
+// combined once.
 /// <summary>Folds a graph its topology promises is acyclic, combining a shared descendant only once.</summary>
 public static class DagFold
 {
@@ -156,6 +161,92 @@ public static class DagFold
         where TChildren : struct, IChildren<TVertex>
         where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
         => Fold<
+            TSuccessors, TVertices, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
+            TAlgebra, TResult>(successors, vertices, root, algebra);
+
+    /// <summary>
+    /// Folds a DAG held as a topology value without recursion, so a deep DAG cannot overflow the stack, with the given
+    /// algebra and <c>TOrder</c>'s child order.
+    /// </summary>
+    /// <param name="successors">The DAG's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The vertex to fold from, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <returns>The folded result for <paramref name="root"/>, what <c>Fold</c> returns.</returns>
+    public static TResult FoldIteratively<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra)
+        where TSuccessors : struct, IDagSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+        => FoldIteration.Visit<
+            TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, MemoizedFold<TVertex, TResult, HashVertexMap<TVertex, TResult>>, TAlgebra, TResult>(
+            root, successors, new MemoizedFold<TVertex, TResult, HashVertexMap<TVertex, TResult>>(new()), algebra, new FoldStack<TResult>());
+
+    // In the topology's own child order.
+    /// <summary>
+    /// Folds a DAG held as a topology value without recursion, so a deep DAG cannot overflow the stack, with the given
+    /// algebra and the topology's own child order.
+    /// </summary>
+    /// <param name="successors">The DAG's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The vertex to fold from, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <returns>The folded result for <paramref name="root"/>, what <c>Fold</c> returns.</returns>
+    public static TResult FoldIteratively<TSuccessors, TVertex, TChildren, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra)
+        where TSuccessors : struct, IDagSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+        => FoldIteratively<
+            TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
+            TAlgebra, TResult>(successors, root, algebra);
+
+    /// <summary>
+    /// Folds a DAG over a dense universe without recursion, memoizing each vertex's result in its own array slot, with
+    /// the given algebra and <c>TOrder</c>'s child order.
+    /// </summary>
+    /// <param name="successors">The DAG's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">The universe that numbers every vertex the fold can reach.</param>
+    /// <param name="root">The vertex to fold from, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <returns>The folded result for <paramref name="root"/>, what <c>Fold</c> returns.</returns>
+    public static TResult FoldIteratively<TSuccessors, TVertices, TVertex, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
+        TSuccessors successors, TVertices vertices, TVertex root, TAlgebra algebra)
+        where TSuccessors : struct, IDagSuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+        => FoldIteration.Visit<
+            TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren,
+            MemoizedFold<TVertex, TResult, DenseVertexMap<TVertex, TResult, TVertices>>, TAlgebra, TResult>(
+            root, successors,
+            new MemoizedFold<TVertex, TResult, DenseVertexMap<TVertex, TResult, TVertices>>(
+                new DenseVertexMap<TVertex, TResult, TVertices>(vertices)),
+            algebra, new FoldStack<TResult>());
+
+    // In the topology's own child order.
+    /// <summary>
+    /// Folds a DAG over a dense universe without recursion, memoizing each vertex's result in its own array slot, with
+    /// the given algebra and the topology's own child order.
+    /// </summary>
+    /// <param name="successors">The DAG's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">The universe that numbers every vertex the fold can reach.</param>
+    /// <param name="root">The vertex to fold from, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <returns>The folded result for <paramref name="root"/>, what <c>Fold</c> returns.</returns>
+    public static TResult FoldIteratively<TSuccessors, TVertices, TVertex, TChildren, TAlgebra, TResult>(
+        TSuccessors successors, TVertices vertices, TVertex root, TAlgebra algebra)
+        where TSuccessors : struct, IDagSuccessors<TVertex, TChildren>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+        => FoldIteratively<
             TSuccessors, TVertices, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
             TAlgebra, TResult>(successors, vertices, root, algebra);
 }

@@ -1145,7 +1145,7 @@ more than one real implementation - the distinguishing question is substitutabil
 | `Geometry/` | `ConvexHull` | flat — points in the plane have no topology to be generic over; tier 2 because it composes `Sequences/Sorting/MergeSort`, the reasoning that put `HammingDistances` in `Algorithms/` (§17.6) |
 | `Graphs/Bipartiteness/` | `BipartiteCheck` | flat — graph tier only; one body over `ISuccessors`, with a successor-value overload beside the static ones that forward to it |
 | `Graphs/Connectivity/` | `ConnectedComponents`, `StronglyConnectedComponents`, `BridgesAndArticulationPoints`; their bounded forms `TarjanBounded` and `FindBounded` (with `TarjanMaps`, `LowLinkMaps`, `LowLinkFrame`), each resource the caller's and bounded apart (C2) | flat — three algorithms, all on the graph tier; each runs one body over `ISuccessors` and an `IVertices` universe, with the static overloads delegating through `StaticGraphSuccessors` |
-| `Graphs/Dags/Folding/` | `DagFold` | the DAG tier, skipping the cycle check |
+| `Graphs/Dags/Folding/` | `DagFold` | the DAG tier, skipping the cycle check; `Fold` recursive, `FoldIteratively` over an explicit frame stack (S10) |
 | `Graphs/Dags/Trees/Ancestry/` | `LowestCommonAncestor` | flat — only one tier exists |
 | `Graphs/Dags/Trees/Folding/` | `TreeFold`, with the evaluation strategies it runs: `IFoldEvaluationStrategy`, `RecursiveFoldEvaluation`, `IterativeFoldEvaluation` and the recursion `TreeFoldRecursion`; `BinarySlotFold` and `IBinarySlotFoldAlgebra`, the binary-tree fold as a library rung - arity bound to two named slots read through `IBinaryChildSlots`, the two child results passed by name, no children view or span (S5) | the tree tier, skipping the memo |
 | `Graphs/Dags/Trees/Metrics/` | `DiameterAlgebra`, `HeightAlgebra`, `HeightDiameterState`, `SizeAlgebra`, `TreeMetrics` | tree measures, each a fold algebra |
@@ -1153,7 +1153,7 @@ more than one real implementation - the distinguishing question is substitutabil
 | `Graphs/Dags/Trees/Reducing/` | `IBinaryOrderStrategy`, `InOrderSlotReduceOrder`; `SweepReduce` | the binary order strategies `Reduce.Binary` forwards to, reading slots rather than compacted children (§13.9); a breadth-first tree reduce that reads children through a view's cursor rather than its indexes, the cursor experiment's engine |
 | `Graphs/Dags/Trees/Sifting/` | `HeapByTopology`, `WalkSift` | flat — the heap array's sift derived on `Graphs/Traversal/TopDown`'s walk, sifting up over the parent step `HeapArrayIndex` names and sifting down over `Graphs/Dags/Trees/Heaps/`' heap witness, and the same walk as an `IHeapMaintenance` over any complete tree and buffer, its children from `DaryHeapSuccessors`, which `ComposedHeap` swaps against the hand-written sifts (S9); filed here rather than in `DataStructures/Graphs/Dags/Trees/Heaps/` because it composes an `Algorithms/` engine (§13.5's tier override), beside `Heap`'s hand-written sift (§13.7) |
 | `Graphs/Dags/Trees/Traversal/` | `BreadthFirst/LevelGroupedBreadthFirstTraversal` | the tree tier's level-grouped breadth-first walk; its hooks `ILevelGroupedHooks` stay in `Graphs/Traversal/BreadthFirst/`, since they require no topology |
-| `Graphs/Folding/` | `CheckedFold`, `CycleCheckedFold`, `FoldRecursion`, `FoldStack`, `IFoldAlgebra`, `IFoldMemo`, `MemoizedFold`, `ZipFoldAlgebra` (general tier; `FoldRecursion` is the one recursion the DAG and graph tiers share, with the memo policy as the axis they differ by, while the tree tier's `RecursiveFoldEvaluation`, in `Graphs/Dags/Trees/Folding/`, keeps a recursion with nothing to remember, §12.4) | the graph tier, and the algebra and stack every tier's fold reads |
+| `Graphs/Folding/` | `CheckedFold`, `CycleCheckedFold`, `FoldRecursion`, `FoldIteration`, `FoldStack`, `IFoldAlgebra`, `IFoldMemo`, `MemoizedFold`, `ZipFoldAlgebra` (general tier; `FoldRecursion` is the one recursion the DAG and graph tiers share, with the memo policy as the axis they differ by, and `FoldIteration` the same walk with its stack explicit, their evaluation dimension (S10), while the tree tier's `RecursiveFoldEvaluation`, in `Graphs/Dags/Trees/Folding/`, keeps a recursion with nothing to remember, §12.4) | the graph tier, and the algebra and stack every tier's fold reads |
 | `Graphs/Metrics/` | `GraphEccentricity` | eccentricities, diameter and radius of an unweighted graph over a dense universe |
 | `Graphs/MinimumSpanningTrees/` | `MinimumSpanningTree`, with a vertex-universe overload and a weighted-successor instance overload beside its `IEnumerable` one | flat — `Prim` over a dense universe with an `IndexedHeap` frontier (each vertex once, lowered in place), or any `IIndexedPriorityQueue` keyed by the universe's index the caller supplies (S7), and `KruskalDense` (an index-keyed `DisjointSet` over a dense universe, the same forest without hashing), the alternatives to `Kruskal` over `IWeightedSuccessors`, composing `KeyedDisjointSet` (§10.4) |
 | `Graphs/Paths/` | `AlgebraicPathClosure`, `SemiringPathSearch`, `SemiringRelaxation`, `SemiringOrder` | single-source best paths over any `ISelectiveSemiring` (Dijkstra generalized: shortest, widest or reachable from one search, an `IndexedHeap` ranked by the order the semiring's Add induces - or any `IIndexedPriorityQueue`, keyed by the universe's index or by the vertices themselves - numeric Dijkstra its specialized form; and Bellman-Ford generalized, rounds of relaxation that accept an edge improving a path - a negative one under min-plus - and report a cycle that does, numeric `BellmanFord` its specialized form; the numeric forms keep their weights' own operators, so a checked or exact realization reaches these problems through the semiring forms); and the semiring path closure (Floyd-Warshall over any `ISemiring`: min-plus shortest paths, which `AllPairsShortestPaths` runs on, max-min widest paths, or-and reachability) |
@@ -2397,8 +2397,10 @@ The highest fan-out of the three: `Stack`, `Sequence.DynamicArraySequence`, and
 
 ## 15. Worked example: `Algorithms/Graphs/TopologicalSort`
 
-`Algorithms/Graphs/TopologicalSort` fills a gap `Folding/CheckedFold.cs` names explicitly in its own
-doc comment: "an iterative, stack-safe DAG fold needs a real topological sort." It sits at the
+`Algorithms/Graphs/TopologicalSort` fills a gap `Folding/CheckedFold.cs` named explicitly in its own
+doc comment: "an iterative, stack-safe DAG fold needs a real topological sort." (S10 retired that
+comment: the iterative fold replays the depth-first post-order with an explicit frame stack and needs
+no separate sort; the topological sort stands on its own uses.) It sits at the
 untrusted tier `CheckedFold` occupies — generic over `IGraphTopology<TNode,TChildren>`, not
 `IDagTopology`, because Kahn's algorithm's own leftover-in-degree check *is* the cycle check, the
 same law `CheckedFold` resolves this way. That tier choice alone would not need a section —
@@ -4376,6 +4378,28 @@ values unless that measures slower than making and unmaking moves. The foundatio
   only, the upward walk stopping below the root, and a step writing only the child. Status: verified; the
   like-for-like comparison - the walk against the hand sifts with shape, storage and order held equal - is
   possible as an arm of the heap-sift experiment, not admitted until item M.
+- **The memoizing folds' evaluation dimension (S10, 2026-12-08).** S5 left an iterative DAG fold: the
+  tree tier has two evaluation strategies, while the DAG and graph tiers ran only `FoldRecursion`, so a DAG
+  or graph deeper than the call stack could not be folded, and `CheckedFold`'s comment held that an
+  iterative form would need a topological sort, since reverse breadth-first discovery is wrong once an
+  edge skips a level. `FoldIteration` needs none: it is the recursion with its stack made explicit - a
+  frame holds the vertex, its ordered children, the next child and where its children's results begin on
+  the shared `FoldStack` - so it replays the depth-first post-order and makes exactly the recursion's
+  `TryRecall`, `TryOpen`, `Combine` and `Close` calls under any memo policy, a cycle under
+  `CycleCheckedFold` ending the walk where the recursion would. `DagFold.FoldIteratively` (hashed and dense
+  memo) and `CheckedFold.TryFoldIteratively` (hashed) expose it. Its record: replaces `FoldRecursion` under
+  the memoizing tiers' contract (each reachable vertex combined once, after its children, children in
+  `TOrder`); binds nothing new, keeping the topology tier, memo, order and algebra open; eliminates the
+  call stack as the walk's storage; resource change: depth no longer bounded by the thread's stack, at the
+  cost of a frame array per call. Statuses: verified against the recursion on random DAGs (result and
+  Combine calls, hashed and dense) and random graphs with cycles (verdict and calls), on a ladder whose
+  path count shows each rung combined once, and on a 200,000-vertex chain, open and closed into a cycle;
+  not measured. Five mutations were each killed: children reversed, a cycle not ending the walk, a vertex
+  never closed, a vertex combining every result since the root, a finished child folded again. The last
+  two first ended in timeouts, the unmemoized ladder of sixty rungs refolding exponentially, until the
+  ladder was cut to thirty, so a lost memo fails the call count at once. Left: the dense form of
+  `TryFoldIteratively` and the reference-node entry points, which no caller has asked for, and
+  caller-supplied fold workspace.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

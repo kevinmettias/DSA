@@ -14978,6 +14978,13 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     priority-queue suite (quaternary, by maximum); four mutations killed. Left of the follow-ons: rungs 1
     and 8, a static order witness for the trees, meld, the folds' remaining records (an iterative DAG
     fold, caller-supplied fold workspace, cursor access in the folds).
+  - **S10 built (2026-12-08): the memoizing folds' iterative evaluation.** `FoldIteration` (internal) is
+    `FoldRecursion` with an explicit frame stack, the same memo calls under any policy;
+    `DagFold.FoldIteratively` (hashed, dense) and `CheckedFold.TryFoldIteratively` (hashed);
+    `IterativeMemoizedFoldTests` (4); five mutations killed. Left of the follow-ons: rungs 1 and 8, a
+    static order witness for the trees, meld, caller-supplied fold workspace, cursor access in the folds,
+    the folds' remaining records (graph to tree reduce, recursive to bounded, indexed to cursor, reference
+    to value identity).
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

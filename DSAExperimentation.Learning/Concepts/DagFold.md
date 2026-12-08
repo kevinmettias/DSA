@@ -66,8 +66,10 @@ only remembers completed results.
 every open, and stores each result on close, so the abort check after each child folds away in the
 instantiation. The recursion, the result stack and the static dispatch are the graph tier's, shared
 unchanged; the only difference between the two entry points is the policy the recursion receives.
-Because the tier is recursive only, its memory beyond the memo is the call stack and the fold's
-result stack.
+`DagFold.FoldIteratively` hands the same policy to `FoldIteration.Visit`, the recursion with its stack
+made explicit: a frame per open vertex holding its ordered children, the next child and where its
+children's results begin, so the walk makes the recursion's calls in the recursion's order while its
+memory beyond the memo is a frame array and the result stack rather than the call stack.
 
 ## Specialization axes
 
@@ -84,16 +86,17 @@ If the acyclicity promise is false, a node on a cycle re-enters itself with no i
 it, so the recursion either never terminates or overflows the stack. This is the documented cost of
 trusting the guarantee, and the graph tier is the fallback for a caller who cannot vouch for it. A
 `Combine` that is not pure makes the fold's value depend on how it was computed, though this tier has
-only one evaluation strategy, so the dependence is invisible until an iterative variant is added. The
-memo grows with the number of distinct reachable nodes, and the call stack grows with the longest
-path, so a deep DAG can overflow it just as a deep tree can.
+two evaluation strategies that call it in the same order, so the dependence stays invisible between
+them. The memo grows with the number of distinct reachable nodes; under `Fold` the call stack grows
+with the longest path, so a deep DAG can overflow it just as a deep tree can, while `FoldIteratively`
+grows a frame array instead.
 
 ## Deviations
 
-The DAG fold cannot be made iterative the way the tree fold can: reverse breadth-first discovery order
-is a valid combine order only for a tree, because a DAG edge may skip a level, so a stack-safe DAG
-fold would need a real topological sort that this tier does not build - a library limit rather than a
-mathematical one. The tier is also reachable only through an `IDagTopology` witness: a caller with a
+The DAG fold is not made iterative the way the tree fold is: reverse breadth-first discovery order is a
+valid combine order only for a tree, because a DAG edge may skip a level. Its iterative form instead
+replays the recursion's depth-first post-order with an explicit frame stack, which is a topological
+order of what it reaches, so no separate sort is built. The tier is also reachable only through an `IDagTopology` witness: a caller with a
 structure it believes acyclic but cannot express at the type level must use the graph tier and pay
 for the check, or introduce a witness type. No slice problem reduces to this tier directly; its
 sharing-and-trust shape is exercised by the tier comparison rather than by a problem.
