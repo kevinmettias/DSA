@@ -40,7 +40,7 @@ namespace DSAExperimentation.Algorithms.Graphs.Connectivity;
 // silently absent from the result - there is no reverse-adjacency contract anywhere in
 // Graph/Contracts that could notice a missing one.
 /// <summary>Strongly connected components of a directed graph, by Tarjan's algorithm.</summary>
-public static class StronglyConnectedComponents
+public static partial class StronglyConnectedComponents
 {
     /// <summary>Finds the nodes' strongly connected components, in <c>TOrder</c>'s child order.</summary>
     /// <param name="nodes">The nodes to search from; every component they reach is found.</param>

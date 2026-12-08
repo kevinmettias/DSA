@@ -14701,6 +14701,14 @@ program: identity, representation, access and resource ownership. The owner's de
     and `DepthFirstGraph` over `BoundedDepthFirstWalk`. Partial result: the reduce so far, the open path
     on the stack, every entered node having had a frame. Tests `BoundedReduceTests` (8),
     `BoundedStackTests` (4), `HashMapPositionTests` (4); seven mutations killed. Next: Tarjan, then bridges.
+  - **Tarjan and bridges built (2026-12-07).** `TarjanBounded` (frames and component stack as two
+    `BoundedStack`s with their own capacities, `TarjanMaps`, a component-number sink; outcome names the
+    stack that ran out; components written before a stop are whole) and `FindBounded` (`LowLinkFrame`,
+    `LowLinkMaps`, bridges and articulation points into caller sets; everything written is true). Tests
+    `TarjanBoundedTests` (6, one checking a run over fixed buffers and dense maps allocates nothing),
+    `BridgesBoundedTests` (4); eleven mutations killed. C2's three named
+    consumers are done; the workspace guarantees table rates them. Left: a bounded form of the other
+    recursive engines (the folds, `CheckedFold`), each when a consumer needs it.
 - **M. A targeted measurement pass (prepared 2026-12-07; not to be run until measurement reopens).**
   | Experiment | Question |
   | --- | --- |

@@ -286,6 +286,29 @@ from cardinality, one compaction written three times, full-or-none enforced once
 checked when read since AR2.4), and the parent direction spelled five ways (seven: RQ6's survey adds
 the union-find forest and the pre-order tour's table, with three root conventions among them).
 
+### 3.5 Access: how a branching relation is read (C1)
+
+Arity says how many children a node has and where; access says how a consumer reaches them, and how
+long the place it reached can be kept. The two are separate axes (the owner's decision of 2026-12-07,
+program B's first development item): an access capability is what a view promises, and a cursor's
+storage lifetime is a property of how that promise is realized, not of the capability.
+
+| Capability | What it promises | Where it is stated | Lifetime of the place reached |
+| --- | --- | --- | --- |
+| Indexed | the i-th child, by position | `IChildren.Get` | a plain index, kept anywhere; no cost promise |
+| Random access | indexed, in O(1) | no contract: a fact of the witness (arrays, select-backed grid and slot views) | as indexed |
+| Sequential | every child in one pass | `ICursorChildren.Sweep`, `IChildCursor` | the cursor may be a ref struct, alive only on the stack |
+| Resumable | a pass suspended and taken up again | `IResumableChildren` (`Start`, `TryNext`), `HashMapPosition` | a plain value, kept in a frame, an array, a field |
+| Positional | a distinguished slot (left, right, a quadrant) | `IBinaryChildSlots`; `QuadTreeChildren` under full-or-none | the slot's name |
+| Bidirectional | advance and retreat | none: no consumer yet | - |
+
+Every view is at least indexed; the others are specializations a view offers where its representation
+makes them cheaper or more meaningful, and an engine takes the weakest it needs. What a traversal keeps
+between visits is a strategy over these (`IFrameCursor`): an index (indexed), a resumable position
+alone or with its view (resumable), or a copy of the children (materialized, the allocating reference
+strategy). The same order holds across all of them - `Get(0)` to `Get(Count - 1)` - so an engine may
+switch access without changing what it computes, which `BoundedReduceTests` holds four strategies to.
+
 ## 4. Worked example: `DataStructures/Graphs/Dags/Trees/Heaps`
 
 `Heap` is where the framework meets a structure that is not a graph, and it doesn't transplant
@@ -1120,7 +1143,7 @@ more than one real implementation - the distinguishing question is substitutabil
 | --- | --- | --- |
 | `Geometry/` | `ConvexHull` | flat — points in the plane have no topology to be generic over; tier 2 because it composes `Sequences/Sorting/MergeSort`, the reasoning that put `HammingDistances` in `Algorithms/` (§17.6) |
 | `Graphs/Bipartiteness/` | `BipartiteCheck` | flat — graph tier only; one body over `ISuccessors`, with a successor-value overload beside the static ones that forward to it |
-| `Graphs/Connectivity/` | `ConnectedComponents`, `StronglyConnectedComponents`, `BridgesAndArticulationPoints` | flat — three algorithms, all on the graph tier; each runs one body over `ISuccessors` and an `IVertices` universe, with the static overloads delegating through `StaticGraphSuccessors` |
+| `Graphs/Connectivity/` | `ConnectedComponents`, `StronglyConnectedComponents`, `BridgesAndArticulationPoints`; their bounded forms `TarjanBounded` and `FindBounded` (with `TarjanMaps`, `LowLinkMaps`, `LowLinkFrame`), each resource the caller's and bounded apart (C2) | flat — three algorithms, all on the graph tier; each runs one body over `ISuccessors` and an `IVertices` universe, with the static overloads delegating through `StaticGraphSuccessors` |
 | `Graphs/Dags/Folding/` | `DagFold` | the DAG tier, skipping the cycle check |
 | `Graphs/Dags/Trees/Ancestry/` | `LowestCommonAncestor` | flat — only one tier exists |
 | `Graphs/Dags/Trees/Folding/` | `TreeFold`, with the evaluation strategies it runs: `IFoldEvaluationStrategy`, `RecursiveFoldEvaluation`, `IterativeFoldEvaluation` and the recursion `TreeFoldRecursion` | the tree tier, skipping the memo |
@@ -1426,6 +1449,9 @@ property a caller can rely on, and each workspace form is recorded against them:
 | `BridgesAndArticulationPoints` (index, low-link) | yes | no | no | the call stack, the graph's depth | partly | the recursion and the result lists |
 | `ConnectedComponents` count (visited set) | yes | no | no | each walk's frontier | partly | each walk's own stack or queue |
 | `Reduce.Graph` (visited set, accumulating) | yes | no | no | the walk's frontier | partly | the walk's own stack or queue |
+| `BoundedReduce` (frames, visited set; C2) | yes | yes (the frames' stated capacity) | yes over a fixed buffer and a resumed, carried or indexed cursor | the frames' capacity, exhaustion reported | yes | nothing |
+| `StronglyConnectedComponents.TarjanBounded` (frames, component stack, maps, sink; C2) | yes | yes (each stack's own capacity) | yes over fixed buffers, dense maps and a non-allocating sink and cursor | each stack's capacity, which one ran out reported | yes | nothing |
+| `BridgesAndArticulationPoints.FindBounded` (frames, maps, two sets; C2) | yes | yes (the frames' capacity) | over fixed frames and dense maps, all but the output sets' growth | the frames' capacity, exhaustion reported | yes | nothing |
 
 The element matters as much as the storage: `ExtendedMinPlus` over `BigInteger` allocates in arithmetic,
 so no realization over it is allocation-free whatever its workspace.
@@ -4121,6 +4147,22 @@ values unless that measures slower than making and unmaking moves. The foundatio
   materialized one does. Seven mutations (exit depth, entering without a frame, the early stop's
   clear, the position's version check, the capacity test, the materialized copy, the graph root's
   marking) were each killed. The recursive reduce is unchanged; the speed comparison is item M's.
+- **Tarjan and bridges under bounded execution (C2's second and third consumers, 2026-12-07).**
+  `StronglyConnectedComponents.TarjanBounded` runs Tarjan over a caller's `BoundedStack` of frames and a
+  separate `BoundedStack` for its component stack, each with its own capacity as the owner asked, the
+  per-vertex state in `TarjanMaps`, and each vertex's component number written to a sink in drain order
+  in place of the list of lists; a vertex opens only when both stacks have room, and the outcome names
+  the one that ran out (`FramesExhausted`, `WorkStackExhausted`). They genuinely run out apart: a hub
+  with back edges fills the component stack while the frames stay two deep. Every component written
+  before a stop is a whole component of the graph, since a component drains only after everything
+  reachable from its root has finished. `BridgesAndArticulationPoints.FindBounded` needs no stack of
+  its own: `LowLinkFrame`s carry what the recursive calls kept in locals (parent, the parent-edge skip,
+  a root's tree children), `LowLinkMaps` the per-vertex state, and the output goes to two caller sets,
+  the bridges keyed by the edge - a non-graph key the general property contracts serve. Everything it
+  writes before running out is a true bridge or articulation point. Against the recursive forms on 300
+  random graphs each (multigraphs with parallel edges and self-loops for bridges) both agree exactly
+  with room, and write only true results without; eleven mutations were each killed. The recursive
+  forms are unchanged.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
