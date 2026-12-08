@@ -1,5 +1,6 @@
 using DSAExperimentation.DataStructures;
 using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.DataStructures.Graphs.Cursors;
 
 namespace DSAExperimentation.Algorithms.Graphs.Folding;
 
@@ -18,15 +19,20 @@ namespace DSAExperimentation.Algorithms.Graphs.Folding;
 // policy that refuses a vertex and aborts - CycleCheckedFold on reaching a vertex still on the path -
 // ends the walk at once, its partial results dropped, as the recursion unwinds; one that refused without
 // aborting would hand the parent the algebra's Empty, as the recursion does.
+//
+// How a frame keeps its place in a vertex's children is the access dimension (program S, S14): a frame
+// holds an IFrameCursor, a type argument. The memoizing tiers' ordered forms pass OrderedFrameCursor, the
+// children in TOrder read by index; the cursor forms pass any cursor C1 built - a resumed or carried
+// position, for a view whose index read costs O(i), such as a hashed trie's - so the walk reads each
+// vertex's children in one pass rather than rank by rank.
 internal static class FoldIteration
 {
-    internal static TResult Visit<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TMemo, TAlgebra, TResult>(
+    internal static TResult Visit<TVertex, TSuccessors, TChildren, TCursor, TMemo, TAlgebra, TResult>(
         TVertex root, TSuccessors successors, TMemo memo, TAlgebra algebra, FoldStack<TResult> stack)
         where TVertex : notnull
         where TSuccessors : struct, ISuccessors<TVertex, TChildren>
         where TChildren : struct, IChildren<TVertex>
-        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TVertex>
+        where TCursor : struct, IFrameCursor<TCursor, TVertex, TSuccessors, TChildren>
         where TMemo : struct, IFoldMemo<TVertex, TResult>
         where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
     {
@@ -41,23 +47,23 @@ internal static class FoldIteration
         }
 
         var bottom = stack.Top;
-        var walk = new Walk<TVertex, TOrderedChildren, TResult>(stack);
-        walk.Push(new(root, TOrder.Apply(successors.Successors(root)), bottom, 0));
+        var walk = new Walk<TVertex, TCursor, TResult>(stack);
+        walk.Push(new(root, TCursor.Open(successors, root), bottom));
         var result = algebra.Empty;
 
         while (walk.Count > 0)
         {
-            if (walk.Top.Next < walk.Top.Children.Count)
+            var step = Advance<TVertex, TSuccessors, TChildren, TCursor, TMemo, TAlgebra, TResult>(successors, memo, algebra, walk);
+
+            if (step == Step.Aborted)
             {
-                if (!TryAdvance<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TMemo, TAlgebra, TResult>(successors, memo, algebra, walk))
-                {
-                    stack.PopTo(bottom);
-                    return algebra.Empty;
-                }
+                stack.PopTo(bottom);
+                return algebra.Empty;
             }
-            else
+
+            if (step == Step.Exhausted)
             {
-                result = Finish<TVertex, TOrderedChildren, TMemo, TAlgebra, TResult>(memo, algebra, walk);
+                result = Finish<TVertex, TCursor, TMemo, TAlgebra, TResult>(memo, algebra, walk);
             }
         }
 
@@ -65,21 +71,26 @@ internal static class FoldIteration
     }
 
     // Takes the top frame's next child: a finished one's result is recalled, an unopened one becomes the new
-    // top frame, and one the memo refuses ends the walk if the refusal aborts, else contributes Empty. False
-    // means the walk aborted.
-    private static bool TryAdvance<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TMemo, TAlgebra, TResult>(
-        TSuccessors successors, TMemo memo, TAlgebra algebra, Walk<TVertex, TOrderedChildren, TResult> walk)
+    // top frame, and one the memo refuses ends the walk if the refusal aborts, else contributes Empty. When
+    // the frame has no child left, says so and changes nothing.
+    private static Step Advance<TVertex, TSuccessors, TChildren, TCursor, TMemo, TAlgebra, TResult>(
+        TSuccessors successors, TMemo memo, TAlgebra algebra, Walk<TVertex, TCursor, TResult> walk)
         where TVertex : notnull
         where TSuccessors : struct, ISuccessors<TVertex, TChildren>
         where TChildren : struct, IChildren<TVertex>
-        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
-        where TOrderedChildren : struct, IChildren<TVertex>
+        where TCursor : struct, IFrameCursor<TCursor, TVertex, TSuccessors, TChildren>
         where TMemo : struct, IFoldMemo<TVertex, TResult>
         where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
     {
         var frame = walk.Top;
-        var child = frame.Children.Get(frame.Next);
-        walk.Top = frame.Advanced();
+        var cursor = frame.Cursor;
+
+        if (!cursor.TryNext(successors, frame.Vertex, out var child))
+        {
+            return Step.Exhausted;
+        }
+
+        walk.Top = new(frame.Vertex, cursor, frame.Start);
 
         if (memo.TryRecall(child, out var childResult))
         {
@@ -87,24 +98,24 @@ internal static class FoldIteration
         }
         else if (memo.TryOpen(child))
         {
-            walk.Push(new(child, TOrder.Apply(successors.Successors(child)), walk.Stack.Top, 0));
+            walk.Push(new(child, TCursor.Open(successors, child), walk.Stack.Top));
         }
         else if (memo.Aborted)
         {
-            return false;
+            return Step.Aborted;
         }
         else
         {
             walk.Stack.Push(algebra.Empty);
         }
 
-        return true;
+        return Step.Advanced;
     }
 
     // Combines the top frame's vertex over the results its children pushed, closes it in the memo, and hands
     // the result to its parent's frame, if it has one.
-    private static TResult Finish<TVertex, TOrderedChildren, TMemo, TAlgebra, TResult>(
-        TMemo memo, TAlgebra algebra, Walk<TVertex, TOrderedChildren, TResult> walk)
+    private static TResult Finish<TVertex, TCursor, TMemo, TAlgebra, TResult>(
+        TMemo memo, TAlgebra algebra, Walk<TVertex, TCursor, TResult> walk)
         where TVertex : notnull
         where TMemo : struct, IFoldMemo<TVertex, TResult>
         where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
@@ -123,37 +134,42 @@ internal static class FoldIteration
         return result;
     }
 
-    // One level of the walk: the vertex, its children in TOrder, where their results begin on the fold
-    // stack, and the next child to fold. Advancing replaces the frame rather than changing it.
-    private readonly struct Frame<TVertex, TOrderedChildren>(TVertex vertex, TOrderedChildren children, int start, int next)
+    // What taking a frame's next child came to.
+    private enum Step
+    {
+        Advanced,
+        Exhausted,
+        Aborted,
+    }
+
+    // One level of the walk: the vertex, the cursor keeping its place in the vertex's children, and where the
+    // children's results begin on the fold stack. Advancing replaces the frame with one holding the moved
+    // cursor rather than changing it.
+    private readonly struct Frame<TVertex, TCursor>(TVertex vertex, TCursor cursor, int start)
     {
         public TVertex Vertex { get; } = vertex;
 
-        public TOrderedChildren Children { get; } = children;
+        public TCursor Cursor { get; } = cursor;
 
         public int Start { get; } = start;
-
-        public int Next { get; } = next;
-
-        public Frame<TVertex, TOrderedChildren> Advanced() => new(Vertex, Children, Start, Next + 1);
     }
 
     // The open frames on one growable array, with the result stack they index into.
-    private sealed class Walk<TVertex, TOrderedChildren, TResult>(FoldStack<TResult> stack)
+    private sealed class Walk<TVertex, TCursor, TResult>(FoldStack<TResult> stack)
     {
-        private Frame<TVertex, TOrderedChildren>[] _frames = new Frame<TVertex, TOrderedChildren>[ArrayGrowth.InitialCapacity];
+        private Frame<TVertex, TCursor>[] _frames = new Frame<TVertex, TCursor>[ArrayGrowth.InitialCapacity];
 
         public FoldStack<TResult> Stack { get; } = stack;
 
         public int Count { get; private set; }
 
-        public Frame<TVertex, TOrderedChildren> Top
+        public Frame<TVertex, TCursor> Top
         {
             get => _frames[Count - 1];
             set => _frames[Count - 1] = value;
         }
 
-        public void Push(Frame<TVertex, TOrderedChildren> frame)
+        public void Push(Frame<TVertex, TCursor> frame)
         {
             if (Count == _frames.Length)
             {

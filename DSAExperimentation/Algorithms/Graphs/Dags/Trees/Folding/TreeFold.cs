@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.DataStructures.Graphs.Cursors;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.Algorithms.Graphs.Folding;
 
@@ -254,4 +255,26 @@ public static class TreeFold
         where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
         => Fold<TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, TAlgebra, TResult>(
             successors, root, algebra, workspace);
+
+    // The cursor form (program S, S14): the tree walked over FoldIteration's explicit frames, each keeping its
+    // place in a vertex's children with a frame cursor. A resumed or carried position reads a view whose index
+    // read costs O(i) - a hashed trie's - in one pass per vertex, where Fold's recursion reads it rank by rank,
+    // O(k^2) for k children; and a tree too deep for the call stack still folds. Children come in the order
+    // the cursor gives them, which for every cursor C1 built is Get(0) to Get(Count - 1).
+    /// <summary>
+    /// Folds a tree held as a topology value without recursion, reading each vertex's children through a frame cursor.
+    /// </summary>
+    /// <param name="successors">The tree's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The root vertex, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <returns>The folded result for <paramref name="root"/>.</returns>
+    public static TResult FoldByCursor<TSuccessors, TVertex, TChildren, TCursor, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TCursor : struct, IFrameCursor<TCursor, TVertex, TSuccessors, TChildren>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+        => FoldIteration.Visit<TVertex, TSuccessors, TChildren, TCursor, UnmemoizedFold<TVertex, TResult>, TAlgebra, TResult>(
+            root, successors, default, algebra, new FoldStack<TResult>());
 }

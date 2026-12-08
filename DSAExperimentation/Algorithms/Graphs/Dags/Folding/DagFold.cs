@@ -181,7 +181,7 @@ public static class DagFold
         where TOrderedChildren : struct, IChildren<TVertex>
         where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
         => FoldIteration.Visit<
-            TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, MemoizedFold<TVertex, TResult, HashVertexMap<TVertex, TResult>>, TAlgebra, TResult>(
+            TVertex, TSuccessors, TChildren, OrderedFrameCursor<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>, MemoizedFold<TVertex, TResult, HashVertexMap<TVertex, TResult>>, TAlgebra, TResult>(
             root, successors, new MemoizedFold<TVertex, TResult, HashVertexMap<TVertex, TResult>>(new()), algebra, new FoldStack<TResult>());
 
     // In the topology's own child order.
@@ -222,7 +222,7 @@ public static class DagFold
         where TOrderedChildren : struct, IChildren<TVertex>
         where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
         => FoldIteration.Visit<
-            TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren,
+            TVertex, TSuccessors, TChildren, OrderedFrameCursor<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>,
             MemoizedFold<TVertex, TResult, DenseVertexMap<TVertex, TResult, TVertices>>, TAlgebra, TResult>(
             root, successors,
             new MemoizedFold<TVertex, TResult, DenseVertexMap<TVertex, TResult, TVertices>>(

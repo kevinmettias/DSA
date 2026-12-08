@@ -233,7 +233,7 @@ public static class CheckedFold
         var memo = new CycleCheckedFold<TVertex, TResult, HashVertexMap<TVertex, TResult>, HashVertexSet<TVertex>>(new(), new());
 
         result = FoldIteration.Visit<
-            TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, CycleCheckedFold<TVertex, TResult, HashVertexMap<TVertex, TResult>, HashVertexSet<TVertex>>, TAlgebra, TResult>(
+            TVertex, TSuccessors, TChildren, OrderedFrameCursor<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>, CycleCheckedFold<TVertex, TResult, HashVertexMap<TVertex, TResult>, HashVertexSet<TVertex>>, TAlgebra, TResult>(
             root, successors, memo, algebra, new FoldStack<TResult>());
 
         return !memo.Aborted;

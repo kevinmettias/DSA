@@ -3836,6 +3836,27 @@
       "reason": "TryFold and TryFoldIteratively (program S, S10) build the same cycle-checked memo and differ only in the engine they hand it, FoldRecursion or FoldIteration. Sharing the body would need the engine as a type argument - an internal evaluation interface and two wrapper structs - for two call sites, each wrapper a new five-parameter member; the duplication is the two evaluations' one line of difference, stated where a reader compares them.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-test-coverage",
+      "path": "DSAExperimentation/Algorithms/Graphs/Folding/FoldIteration.cs",
+      "reason": "Top and Push belong to Walk, a private class nested in FoldIteration that only Visit's own helpers use; the coverage standard exempts private functions, and the check counts these because Walk declares them public within its private scope. Visit, the file's one non-private member, is named by FoldIterationTests.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-mutable-struct",
+      "path": "DSAExperimentation/Algorithms/Graphs/Folding/OrderedFrameCursor.cs",
+      "reason": "OrderedFrameCursor implements IFrameCursor, whose TryNext advances the cursor in place by contract (C1): a traversal frame stores its cursor by value and writes it back after each step, which is what lets frames live in one array with no allocation per vertex. IndexedFrameCursor, ResumedFrameCursor and CarriedFrameCursor are mutable for the same reason; the one mutable field is the next child's index, private.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/Algorithms/Graphs/Folding/OrderedFrameCursor.cs",
+      "reason": "The default! is the TryGetValue/TryParse out-parameter contract of IFrameCursor.TryNext: the child is meaningful only when it returns true, and past the last child there is none. Heap.cs's waiver states the same contract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
   ]
 }

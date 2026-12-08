@@ -15017,6 +15017,16 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     every applicable phase run over the changed files with `--include-tests --advisory --json`, findings
     kept on lines changed since the program's base. Left of the follow-ons: cursor access in the folds and
     the folds' remaining records (each needs new Learning concepts at both ends).
+  - **S14 built (2026-12-08): the folds' access dimension.** `FoldIteration`'s frame is a frame cursor;
+    `OrderedFrameCursor` keeps the ordered forms as they were; `TreeFold.FoldByCursor` folds a tree with
+    any C1 cursor through `UnmemoizedFold`, one pass per vertex over a hashed trie's children. Three
+    mutations killed. Two findings about the code standards for the owner: the coverage check wants a
+    companion `FooTests` class naming each member as an underscore segment of a test's name, and judges
+    coverage only over the whole tree, which it refuses in this repository because five files defeat
+    its C# parser: `SweepReduce.cs`, `ICursorChildren.cs`, two solutions' helpers, and
+    `BinaryTreeFoldForms.cs`, which did not parse before S5 either. A file-scoped sweep therefore judges
+    coverage only against the test files it is given. Left of the follow-ons: the folds' remaining records
+    (each needs new Learning concepts at both ends) and a DAG-tier cursor form when a consumer appears.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
