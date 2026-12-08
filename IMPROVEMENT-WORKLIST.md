@@ -14566,6 +14566,15 @@ investigations and eventual measurements.
        (variables, at-most/exactly-k constraints, a component split reading `ConnectedComponents`, a
        weighted count per part, a convolution) with Minesweeper as its first consumer, the exact-cover
        solvers (`AlgorithmX`, `DancingLinks`) as its nearest neighbours.
+       - Done (2026-12-07, owner: "extract Minesweeper's model counting as a general family"):
+         `BooleanCardinalityConstraint` (`Domain/Mathematics/Constraints/`; exactly, at most, at least,
+         between, a member listed twice counted twice) and `CardinalityModelCounting`/`CardinalityModels`
+         (`Algorithms/Search/ModelCounting/`): parts by `DisjointSet` (a constraint is a hyperedge, so no
+         adjacency for `ConnectedComponents` is built), per-part backtracking with bounds pruning and
+         long counts by weight, prefix/suffix convolution, free variables completed by binomials when a
+         total is asked. `MinesweeperInference` states the board as constraints and reads its answers
+         off the counts, its tests unchanged. Brute-force agreement on 400 random systems; seven
+         mutations killed (ARCHITECTURE.md's decision log).
     2. *Go's groups and liberties* (`Domain/Games/Go/GoBoard.cs`): a flood fill of its own (a `HashSet`
        and a list) for a stone's group, its liberties, the dead groups, and area scoring's empty regions.
        Each is a connected component of a colour on the board's grid - what the grid successor
