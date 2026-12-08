@@ -131,15 +131,17 @@ public sealed class SemiringLawTests
         Assert.Equal(FloatingMinPlus<float>.Zero, FloatingMinPlus<float>.Multiply(float.MaxValue, float.MaxValue));
     }
 
-    // The stated limit, not a law (the review of cc92615f): two finite negative operands overflow to
-    // negative infinity, outside the realization's own domain, and extending that by its zero is NaN.
+    // The domain is closed (the review of cc92615f): two finite negative operands whose sum would overflow
+    // to negative infinity are refused, as an -∞ operand is, while a large negative sum that still fits is
+    // answered.
     [Fact]
-    public void FloatingMinPlus_DownwardOverflow_LeavesTheDomain()
+    public void FloatingMinPlus_DownwardOverflow_IsRefused()
     {
-        var sum = FloatingMinPlus<double>.Multiply(-1e308, -1e308);
-
-        Assert.Equal(double.NegativeInfinity, sum);
-        Assert.True(double.IsNaN(FloatingMinPlus<double>.Multiply(sum, FloatingMinPlus<double>.Zero)));
+        Assert.Throws<OverflowException>(() => FloatingMinPlus<double>.Multiply(-1e308, -1e308));
+        Assert.Throws<OverflowException>(() => FloatingMinPlus<float>.Multiply(float.MinValue, float.MinValue));
+        Assert.Throws<OverflowException>(() => FloatingMinPlus<double>.Multiply(double.NegativeInfinity, 1));
+        Assert.True(double.IsFinite(FloatingMinPlus<double>.Multiply(-1e308, -1e307)));
+        Assert.Equal(double.MinValue, FloatingMinPlus<double>.Multiply(double.MinValue, 0));
     }
 
     // The exact realization over small integers with both infinities, and over BigInteger at magnitudes

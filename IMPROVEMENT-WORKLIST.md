@@ -14470,6 +14470,14 @@ investigations and eventual measurements.
          sum; (b) restrict the domain to non-negative path sums, which would exclude
          `SemiringRelaxation`'s negative weights; (c) give -∞ a meaning in an extended arithmetic.
          Recommended: (a), one test per extension, the domain then closed.
+         **DONE (2026-12-07), option (a), taken ahead of items 3 to 5 as the review's second priority.**
+         `FloatingMinPlus.Multiply` refuses a sum that overflows downward to -∞ with
+         `OverflowException` (an -∞ operand the same way), so the domain - finite values and +∞ - is
+         closed under both operations; NaN stays the caller's precondition. Its comment states the
+         refusal, and the pinned limit became `FloatingMinPlus_DownwardOverflow_IsRefused` (double and
+         float, an -∞ operand, a large negative sum that still fits answered). One test of the sum per
+         extension, unmeasured. Load-bearing check: removing the refusal fails the test; restored
+         byte-identically. The rest of item 6 (exact against approximate laws, the comparison) remains.
        - Exact laws against approximate behaviour: the law tests already use exact-sum domains for
          the floating witness; separate them explicitly - each witness's comment states which of its
          laws hold exactly, on what domain, and which only up to rounding, and the floating law tests

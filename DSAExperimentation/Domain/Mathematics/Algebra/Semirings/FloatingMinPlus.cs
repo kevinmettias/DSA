@@ -9,23 +9,27 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // the type's maximum rounds to +∞, which is Zero, where MinPlus over a floating type reads such a sum as
 // a second, reachable infinity beside its MaxValue zero.
 //
-// Numeric domain: finite values and +∞. NaN and -∞ are the caller's precondition violations, unchecked:
-// NaN propagates through both operations, and -∞ extended by +∞ is NaN, so with either among the values
-// the laws fail. Over the domain the laws hold up to rounding - floating addition is not associative in
+// Numeric domain: finite values and +∞. NaN is the caller's precondition violation, unchecked: it
+// propagates through both operations, so with it among the values the laws fail; -∞ is refused (below).
+// Over the domain the laws hold up to rounding - floating addition is not associative in
 // its last bits - and exactly where every sum is exact (small integers, dyadic fractions), as the law
 // tests use. A finite sum that overflows upward is read as unreachable, the floating form of MinPlus'
 // saturation; CheckedMinPlus is the integer realization that refuses one instead.
 //
-// The domain is not closed under Multiply (the review of cc92615f): a finite sum that overflows
-// downward - two large negative operands, -1e308 extended by -1e308 - is -∞, which the domain excludes,
-// and extending that by the zero gives NaN. SemiringLawTests pins it as the stated limit, not a law.
-// Which way to close it - refusing a downward overflow, restricting path sums to the non-negative, or
-// an extended arithmetic that gives -∞ a meaning - is the ledger's numeric-hardening item.
+// Closed under Multiply (the review of cc92615f, its numeric-contract correction): a finite sum that
+// overflows downward - two large negative operands, -1e308 extended by -1e308 - would be -∞, which the
+// domain excludes, so Multiply refuses it with OverflowException, as CheckedMinPlus refuses an
+// unrepresentable integer sum. Before the refusal the sum escaped the domain, and extending it by the
+// zero gave NaN. The cost is one test of the sum per extension; an -∞ operand, already outside the
+// domain, is refused the same way, and NaN stays the caller's precondition.
 /// <summary>The min-plus semiring over an IEEE 754 type: Add is the minimum, Multiply addition, Zero positive infinity.</summary>
 /// <typeparam name="Element">A floating-point type whose positive infinity stands for an unreachable distance.</typeparam>
 public readonly struct FloatingMinPlus<Element> : ISelectiveSemiring<Element>
     where Element : IFloatingPointIeee754<Element>
 {
+    private const string DownwardOverflowMessage =
+        "The sum of these distances overflows downward to negative infinity, which the min-plus domain excludes.";
+
     /// <summary>Positive infinity, standing for an unreachable distance.</summary>
     public static Element Zero => Element.PositiveInfinity;
 
@@ -38,12 +42,20 @@ public readonly struct FloatingMinPlus<Element> : ISelectiveSemiring<Element>
     /// <returns>The smaller.</returns>
     public static Element Add(Element left, Element right) => Element.Min(left, right);
 
-    /// <summary>
-    /// The sum of two distances: <see cref="Zero"/> when either is unreachable or the sum overflows upward; negative
-    /// infinity, outside the domain, when it overflows downward.
-    /// </summary>
+    /// <summary>The sum of two distances: <see cref="Zero"/> when either is unreachable or the sum overflows upward.</summary>
     /// <param name="left">The distance extended.</param>
     /// <param name="right">The distance it is extended by.</param>
     /// <returns>The sum, rounded; positive infinity when either distance is unreachable.</returns>
-    public static Element Multiply(Element left, Element right) => left + right;
+    /// <exception cref="OverflowException">The sum overflows downward to negative infinity, outside the domain.</exception>
+    public static Element Multiply(Element left, Element right)
+    {
+        var sum = left + right;
+
+        if (Element.IsNegativeInfinity(sum))
+        {
+            throw new OverflowException(DownwardOverflowMessage);
+        }
+
+        return sum;
+    }
 }
