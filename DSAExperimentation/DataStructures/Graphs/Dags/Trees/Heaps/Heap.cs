@@ -15,13 +15,20 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 // binary arithmetic, the swap sift and its own array, all written by hand - while the order stays open as
 // TOrder, so it is not a rung-6 heap: no library heap eliminates the order.
 /// <summary>A binary heap that yields its highest-priority element first, ranked by <c>TOrder</c>.</summary>
-public sealed class Heap<Element, TOrder> : IPriorityQueue<Element, TOrder>
+public sealed class Heap<Element, TOrder> : ICompleteTreeHeap<Element, TOrder, BinaryHeapIndex>
     where TOrder : struct, IHeapOrder<Element>
 {
     private readonly HeapArray<Element> _store = new();
 
     /// <summary>The number of elements in the heap.</summary>
     public int Count => _store.Count;
+
+    /// <inheritdoc/>
+    public Element ElementAt(int position)
+    {
+        QueueWorkspace.RequirePosition(position, _store.Count);
+        return _store.Get(position);
+    }
 
     /// <summary>Adds an element to the heap in O(log n).</summary>
     /// <param name="item">The element to add.</param>

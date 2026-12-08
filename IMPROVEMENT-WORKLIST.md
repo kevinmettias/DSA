@@ -15083,8 +15083,13 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     The "Allocation tests steadied" entry above states the JIT cause as fact; this entry supersedes it.
     The Nomos issues (N1 to N8) are recorded in their own section below, with the five files, minimal
     reproductions checked against grammar v0.23.5 and v0.24.0, and the prototyped remedy.
-  - **R4 specified (2026-12-08; awaiting the owner's go-ahead to build): the binary-heap composite
-    contract.** The milestone the owner named, in the heap family: one narrowly defined composite contract
+  - **R4 specified (2026-12-08) and built (2026-12-08, under the strategy-surfaces directive's loop,
+    which authorizes developing the heap frontier and names the dedicated binary min-heap): the
+    binary-heap composite contract.** Built as specified, with one addition the lint pass asked for:
+    `QueueWorkspace.RequirePosition`, the shared refusal behind every `ElementAt`. Verification and the
+    mutations are in ARCHITECTURE.md's decision log; three waivers with reasons (`HeapTreeSelection`'s
+    private nested order, N6; a deliberate `null!` and a test-name prefix in its tests). The dedicated
+    storage row R5 marks as a candidate is the next heap arm. The milestone the owner named, in the heap family: one narrowly defined composite contract
     that a fully configurable implementation, independently partially specialized ones and a completely
     dedicated one all satisfy, with one consumer written once against it and unchanged across all of them.
     - The contract. `ICompleteTreeHeap<Element, TOrder, TTree> : IPriorityQueue<Element, TOrder>` (new, in

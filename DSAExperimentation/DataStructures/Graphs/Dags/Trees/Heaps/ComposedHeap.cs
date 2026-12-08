@@ -13,15 +13,16 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 // with the maintenance written in (the swap sift), BinaryHeap writes the binary shape and its sift by hand
 // over open storage and order, and Heap writes everything by hand over its own array. All satisfy
 // IPriorityQueue, the substitution boundary they are verified and, when measurement reopens, compared
-// under; with the swap sift this heap leaves DaryHeap's array after every operation, which its tests
-// check.
+// under, and ICompleteTreeHeap over their shape - configured binary, the narrower binary-heap contract
+// they share with the dedicated IntMinBinaryHeap (program S, R4); with the swap sift this heap leaves
+// DaryHeap's array after every operation, which its tests check.
 /// <summary>An array heap whose order, shape, storage and maintenance are each a type argument.</summary>
 /// <typeparam name="Element">The element type.</typeparam>
 /// <typeparam name="TOrder">The static priority order.</typeparam>
 /// <typeparam name="TTree">The complete tree's shape.</typeparam>
 /// <typeparam name="TStorage">The buffer holding the elements level by level.</typeparam>
 /// <typeparam name="TMaintenance">The sift that restores heap order.</typeparam>
-public sealed class ComposedHeap<Element, TOrder, TTree, TStorage, TMaintenance> : IPriorityQueue<Element, TOrder>
+public sealed class ComposedHeap<Element, TOrder, TTree, TStorage, TMaintenance> : ICompleteTreeHeap<Element, TOrder, TTree>
     where TOrder : struct, IHeapOrder<Element>
     where TTree : struct, ICompleteTreeIndex
     where TStorage : struct, IIndexedBuffer<Element>
@@ -49,8 +50,12 @@ public sealed class ComposedHeap<Element, TOrder, TTree, TStorage, TMaintenance>
         _store = storage;
     }
 
-    // The elements in heap order, for the tests that hold the strategies to one array.
-    internal Element ElementAt(int position) => _store.Get(position);
+    /// <inheritdoc/>
+    public Element ElementAt(int position)
+    {
+        QueueWorkspace.RequirePosition(position, _store.Count);
+        return _store.Get(position);
+    }
 
     /// <inheritdoc/>
     public void Push(Element item)

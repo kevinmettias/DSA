@@ -22,7 +22,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 /// <typeparam name="TOrder">The static priority ordering: minimum-first or maximum-first.</typeparam>
 /// <typeparam name="TTree">The complete-tree shape: binary, ternary, or any wider arity.</typeparam>
 /// <typeparam name="TStorage">The buffer holding the tree's nodes level by level: growable, or fixed and caller-owned.</typeparam>
-public sealed class DaryHeap<Element, TOrder, TTree, TStorage> : IPriorityQueue<Element, TOrder>
+public sealed class DaryHeap<Element, TOrder, TTree, TStorage> : ICompleteTreeHeap<Element, TOrder, TTree>
     where TOrder : struct, IHeapOrder<Element>
     where TTree : struct, ICompleteTreeIndex
     where TStorage : struct, IIndexedBuffer<Element>
@@ -48,6 +48,13 @@ public sealed class DaryHeap<Element, TOrder, TTree, TStorage> : IPriorityQueue<
 
     /// <summary>The number of elements in the heap.</summary>
     public int Count => _store.Count;
+
+    /// <inheritdoc/>
+    public Element ElementAt(int position)
+    {
+        QueueWorkspace.RequirePosition(position, _store.Count);
+        return _store.Get(position);
+    }
 
     // The heap's complete tree and its positions for the general engines (AR2.1), computed from the
     // branching factor and read live: right after a push or a pop, not during one.

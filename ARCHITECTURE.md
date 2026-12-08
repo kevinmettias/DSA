@@ -4231,7 +4231,7 @@ values unless that measures slower than making and unmaking moves. The foundatio
   | 5 partially specialized | `BinaryHeap` | open | eliminated (binary) | open | eliminated (swap) |
   | 5, most specialized (order open) | `Heap` | open | eliminated | eliminated (`HeapArray`) | eliminated |
   | 5, linked (order open) | `PairingHeap`, `LeftistHeap`, `SkewHeap` | open | linked | nodes | merge |
-  | 6 fully specialized | none: a dedicated minimum binary heap would be the first | eliminated | eliminated | eliminated | eliminated |
+  | 6 fully specialized | `IntMinBinaryHeap` (R4) | eliminated (`<` on int) | eliminated | eliminated (`int[]`) | eliminated |
   | 7 problem-minimal | 0-1 BFS's deque, Dial's `BucketQueue` | - | - | - | - |
   | 1, 8 | none | | | | |
 
@@ -4592,6 +4592,25 @@ values unless that measures slower than making and unmaking moves. The foundatio
   candidate (does the storage witness defeat bounds-check elimination); shape eliminated with the
   maintenance open, and the order eliminated inside the composition, are excluded with their reasons;
   the dedicated minimum binary heap, the family's first rung 6, isolates the order against `Heap`.
+  **Built (R4, 2026-12-08, at the directive's loop):** `ICompleteTreeHeap` in
+  `DataStructures/Capabilities/PriorityQueues/`; `ComposedHeap` and `DaryHeap` declare it over their shape,
+  `BinaryHeap` and `Heap` over `BinaryHeapIndex`, each with a public `ElementAt` (the first two had an
+  internal one for the sift tests); `IntMinBinaryHeap` is the dedicated heap; `HeapTreeSelection.Best` is the
+  consumer, one body over all of them. Configuration status at the binary boundary: fourteen
+  configurations verified by `CompleteTreeHeapContractTests` (the composed heap under four sifts over two
+  storages each, `DaryHeap`, `BinaryHeap` over fixed and segmented storage, `Heap` under both orders, the
+  dedicated heap); none measured; d-ary arms excluded from this experiment by the type, not by a test.
+  Record, `Heap` to `IntMinBinaryHeap`: replaces `Heap<int, MinHeapOrder<int>>` under the binary-heap
+  contract; binds the element type to int, which lets it eliminate the order witness and `HeapArray`'s list
+  and accessors, keeping the swap sift and the tie rule, so the pair differs in the order and that list
+  alone; nothing remains open; proof obligation, that `<` agrees with `MinHeapOrder<int>` and the sift
+  keeps `Heap`'s tie rule, checked by leaving `Heap`'s array after every operation of random scripts;
+  resource change, a doubled `int[]` in place of a `List<int>`, no witness calls; evidence waits for item M.
+  Six mutations were each killed (the dedicated sift comparing the wrong way, its `ElementAt` off by one,
+  its pop leaving the last slot counted, the consumer skipping a second child, the consumer offering
+  children before taking their parent, a stale count in `BinaryHeap.ElementAt`); a mutation that only
+  changes which equal child is taken survived the contract suite, showing it fixes no ties, and was
+  killed by the dedicated heap's array-for-array test.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

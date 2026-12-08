@@ -176,4 +176,10 @@ public sealed partial class PriorityQueueCapabilityTests
         protected override IPriorityQueue<int, MinHeapOrder<int>> Create() =>
             new BinaryHeap<int, MinHeapOrder<int>, GrowableIndexedBuffer<int>>(new());
     }
+
+    // The dedicated minimum binary heap (program S, R4): every axis eliminated, the order among them.
+    public sealed class IntMinBinaryHeapByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MinHeapOrder<int>> Create() => new IntMinBinaryHeap();
+    }
 }

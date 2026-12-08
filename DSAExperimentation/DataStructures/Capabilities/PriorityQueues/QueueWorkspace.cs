@@ -9,6 +9,7 @@ internal static class QueueWorkspace
     internal const string FrontierNotEmptyMessage = "The frontier must start empty.";
     internal const string BufferNotEmptyMessage = "The heap's buffer must start empty.";
     internal const string SelfMeldMessage = "A heap cannot meld with itself.";
+    internal const string PositionOutsideHeapMessage = "The position must lie inside the heap.";
 
     // Refuses a caller's frontier that already holds entries.
     internal static void RequireEmptyFrontier(int count, string parameterName)
@@ -16,6 +17,15 @@ internal static class QueueWorkspace
         if (count != 0)
         {
             throw new ArgumentException(FrontierNotEmptyMessage, parameterName);
+        }
+    }
+
+    // Refuses a position outside a heap's complete tree, which ICompleteTreeHeap.ElementAt reads.
+    internal static void RequirePosition(int position, int count)
+    {
+        if ((uint)position >= (uint)count)
+        {
+            throw new ArgumentOutOfRangeException(nameof(position), position, PositionOutsideHeapMessage);
         }
     }
 }

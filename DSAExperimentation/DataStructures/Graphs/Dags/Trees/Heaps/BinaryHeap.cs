@@ -19,7 +19,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 /// <typeparam name="Element">The element type.</typeparam>
 /// <typeparam name="TOrder">The static priority order.</typeparam>
 /// <typeparam name="TStorage">The buffer holding the elements level by level.</typeparam>
-public sealed class BinaryHeap<Element, TOrder, TStorage> : IPriorityQueue<Element, TOrder>
+public sealed class BinaryHeap<Element, TOrder, TStorage> : ICompleteTreeHeap<Element, TOrder, BinaryHeapIndex>
     where TOrder : struct, IHeapOrder<Element>
     where TStorage : struct, IIndexedBuffer<Element>
 {
@@ -41,8 +41,12 @@ public sealed class BinaryHeap<Element, TOrder, TStorage> : IPriorityQueue<Eleme
         _store = storage;
     }
 
-    // The elements in heap order, for the tests that hold it to the composed heap's array.
-    internal Element ElementAt(int position) => _store.Get(position);
+    /// <inheritdoc/>
+    public Element ElementAt(int position)
+    {
+        QueueWorkspace.RequirePosition(position, _store.Count);
+        return _store.Get(position);
+    }
 
     /// <inheritdoc/>
     public void Push(Element item)
