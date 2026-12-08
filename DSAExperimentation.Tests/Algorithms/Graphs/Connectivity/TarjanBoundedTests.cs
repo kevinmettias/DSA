@@ -100,10 +100,16 @@ public sealed class TarjanBoundedTests
         var successors = new IntSuccessors(adjacency);
         var universe = new IndexVertices(LargeGraph);
 
+        // The least of three measured runs: the tiered JIT can charge a recompilation to the thread during
+        // one of them when the suite runs in parallel, while an allocation of the run's own would show in all.
         _ = FixedRun(successors, universe, out _);
-        _ = FixedRun(successors, universe, out var allocated);
+        var least = Enumerable.Range(0, 3).Min(measured =>
+        {
+            _ = FixedRun(successors, universe, out var allocated);
+            return allocated;
+        });
 
-        Assert.InRange(allocated, 0, AllocationAllowance);
+        Assert.InRange(least, 0, AllocationAllowance);
     }
 
     // A run whose every resource is made beforehand - dense maps, fixed buffers, a dense sink - with the

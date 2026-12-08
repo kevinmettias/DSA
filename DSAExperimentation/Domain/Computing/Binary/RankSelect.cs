@@ -14,6 +14,13 @@ namespace DSAExperimentation.Domain.Computing.Binary;
 // Select uses BMI2's parallel bit deposit where the processor has it - one instruction, the choice
 // Bitboard256 had already made for its own copy - and the clearing loop otherwise. Both give the same
 // answer, which RankSelectTests holds them to.
+//
+// Four layers, named for program H and kept as they are (the owner, 2026-12-07): the mathematical
+// operation (rank and select, the methods' contracts); the algorithmic realization (clearing the lowest
+// bit k times, SelectByClearing; binary subdivision would be another); the hardware realization (population
+// count, parallel bit deposit); and the selection between them (Bmi2.X64.IsSupported, read here). No
+// dispatch framework is built over them in this prototype; a strategy surface comes when an experiment
+// needs to compare the realizations apart (the ledger's item M).
 /// <summary>Rank and select within one 64-bit word.</summary>
 public static class RankSelect
 {

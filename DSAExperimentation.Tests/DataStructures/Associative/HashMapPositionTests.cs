@@ -4,7 +4,8 @@ namespace DSAExperimentation.Tests.DataStructures.Associative;
 
 // The live view's walk as a stored value (C1): a position resumed step by step visits the entries the
 // live view visits, in its order; copies of a position advance independently; resuming after a key was
-// added throws, as the live walk does, while replacing a value does not and is read.
+// added throws, as the live walk does, while replacing a value does not and is read. A position is scoped
+// to the map that started it (B2): another map refuses it, and refuses the default position.
 public sealed class HashMapPositionTests
 {
     private const int Keys = 200;
@@ -73,6 +74,37 @@ public sealed class HashMapPositionTests
 
         Assert.True(map.TryAdvance(ref position, out var key, out var value));
         Assert.Equal((nextKey, -1), (key, value));
+    }
+
+    [Fact]
+    public void AnotherMapsPosition_IsRefused()
+    {
+        var first = Filled();
+        var second = Filled();
+        var position = first.StartPosition();
+        _ = second.StartPosition();
+
+        Assert.Throws<InvalidOperationException>(() => second.TryAdvance(ref position, out _, out _));
+    }
+
+    [Fact]
+    public void TheDefaultPosition_IsRefused()
+    {
+        var map = Filled();
+        _ = map.StartPosition();
+        var position = default(HashMapPosition);
+
+        Assert.Throws<InvalidOperationException>(() => map.TryAdvance(ref position, out _, out _));
+    }
+
+    // A map that never started a position has no scope yet, and still refuses the default position.
+    [Fact]
+    public void TheDefaultPosition_IsRefused_EvenByAMapThatNeverStartedOne()
+    {
+        var map = new HashMap<int, int>();
+        var position = default(HashMapPosition);
+
+        Assert.Throws<InvalidOperationException>(() => map.TryAdvance(ref position, out _, out _));
     }
 
     private static HashMap<int, int> Filled()

@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using DSAExperimentation.DataStructures.Capabilities.Identity;
 
 namespace DSAExperimentation.DataStructures.Associative;
 
@@ -18,6 +19,12 @@ public sealed class HashMap<TKey, TValue>
     // its code is shared across every reference type and Default would be no more direct.
     private readonly IEqualityComparer<TKey>? _comparer;
     private readonly HashMapStorage<TKey, TValue> _storage = new();
+
+    private const string ForeignPositionMessage = "The position was not started on this map.";
+
+    // The scope id stamped on the positions this map starts (program B, B2), assigned on the first
+    // StartPosition so a map that is never walked by position never takes one; 0 until then.
+    private int _scope;
 
     /// <summary>How many entries the map holds.</summary>
     public int Count => _storage.Count;
@@ -69,16 +76,23 @@ public sealed class HashMap<TKey, TValue>
 
     /// <summary>The position before the map's first entry, from which a resumable walk starts.</summary>
     /// <returns>A position that <see cref="TryAdvance"/> moves through the entries, in the live view's order.</returns>
-    public HashMapPosition StartPosition() => new(_storage.Version);
+    public HashMapPosition StartPosition() => new(Scope(), _storage.Version);
 
     /// <summary>Moves a stored position to the next entry and reads it, as the live view's walk would.</summary>
     /// <param name="position">The position, advanced in place; a copy kept elsewhere is not moved.</param>
     /// <param name="key">The entry's key, or the default when the walk has ended.</param>
     /// <param name="value">The entry's value as the map holds it now, or the default when the walk has ended.</param>
     /// <returns>True while an entry remains; false at the end.</returns>
-    /// <exception cref="InvalidOperationException">A key was added or removed since the position was started.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// A key was added or removed since the position was started, or the position was started on another map.
+    /// </exception>
     public bool TryAdvance(ref HashMapPosition position, out TKey key, out TValue value)
     {
+        if (_scope == 0 || position.Scope != _scope)
+        {
+            throw new InvalidOperationException(ForeignPositionMessage);
+        }
+
         if (!_storage.TryAdvance(ref position, out var index))
         {
             // presumption: allow -- key and value are only meaningful when this returns true, the
@@ -240,4 +254,15 @@ public sealed class HashMap<TKey, TValue>
         typeof(TKey).IsValueType && _comparer is null
             ? EqualityComparer<TKey>.Default.Equals(stored, key)
             : _comparer!.Equals(stored, key);
+
+    // This map's scope id, assigned on first use; a race between two first uses settles on one id.
+    private int Scope()
+    {
+        if (_scope == 0)
+        {
+            _ = Interlocked.CompareExchange(ref _scope, ScopeIssuer.Next(), 0);
+        }
+
+        return _scope;
+    }
 }

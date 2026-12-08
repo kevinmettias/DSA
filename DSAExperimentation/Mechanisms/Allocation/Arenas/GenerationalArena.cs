@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures;
+using DSAExperimentation.DataStructures.Capabilities.Identity;
 using DSAExperimentation.Mechanisms.Allocation;
 
 namespace DSAExperimentation.Mechanisms.Allocation.Arenas;
@@ -29,6 +30,9 @@ public sealed class GenerationalArena<Element, TSlots>
     private const int FirstGeneration = 1;
 
     private readonly TSlots _slots;
+
+    // This arena's scope id, stamped on every handle it issues and required of every handle it resolves.
+    private readonly int _scope = ScopeIssuer.Next();
     private Element[] _values = [];
     private int[] _generations = [];
     private bool[] _occupied = [];
@@ -57,7 +61,7 @@ public sealed class GenerationalArena<Element, TSlots>
         _occupied[index] = true;
         Count++;
 
-        handle = new ArenaHandle(index, _generations[index]);
+        handle = new ArenaHandle(index, _generations[index], _scope);
         return true;
     }
 
@@ -122,7 +126,8 @@ public sealed class GenerationalArena<Element, TSlots>
     public bool Contains(ArenaHandle handle) => Resolves(handle);
 
     private bool Resolves(ArenaHandle handle)
-        => (uint)handle.Index < (uint)_occupied.Length
+        => handle.Scope == _scope
+           && (uint)handle.Index < (uint)_occupied.Length
            && _occupied[handle.Index]
            && _generations[handle.Index] == handle.Generation;
 

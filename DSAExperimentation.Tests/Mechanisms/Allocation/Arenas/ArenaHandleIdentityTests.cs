@@ -13,7 +13,9 @@ namespace DSAExperimentation.Tests.Mechanisms.Allocation.Arenas;
 // slot and its generation - ArenaHandle's own record equality, StructuralIdentity - so state kept beside
 // the arena for a removed value never reaches the value that reuses its slot, in a hashed map or set.
 // Keyed by the slot alone, the same storage hands the old value's state to the new one: the dangling-
-// index bug the generation exists to prevent, here in the storage rather than the arena.
+// index bug the generation exists to prevent, here in the storage rather than the arena. A handle is
+// also scoped to its arena (B2): one arena never resolves another's handle, even at the same slot and
+// generation, and the default handle resolves in none.
 public sealed class ArenaHandleIdentityTests
 {
     [Fact]
@@ -42,6 +44,46 @@ public sealed class ArenaHandleIdentityTests
 
         Assert.False(marked.Contains(fresh));
         Assert.True(marked.Contains(stale));
+    }
+
+    [Fact]
+    public void AnotherArenasHandle_AtTheSameSlotAndGeneration_ResolvesNowhere()
+    {
+        var first = new StringArena(new SmallestFree(0));
+        var second = new StringArena(new SmallestFree(0));
+        Assert.True(first.TryInsert("first's", out var firsts));
+        Assert.True(second.TryInsert("second's", out var seconds));
+        Assert.Equal((firsts.Index, firsts.Generation), (seconds.Index, seconds.Generation));
+        Assert.NotEqual(firsts, seconds);
+
+        Assert.False(second.TryGet(firsts, out _));
+        Assert.False(second.Contains(firsts));
+        Assert.False(second.TrySet(firsts, "overwritten"));
+        Assert.False(second.Remove(firsts));
+        Assert.True(second.TryGet(seconds, out var kept));
+        Assert.Equal("second's", kept);
+    }
+
+    [Fact]
+    public void AnotherDenseArenasHandle_ResolvesNowhere()
+    {
+        var first = new DenseGenerationalArena<string, SmallestFree>(new SmallestFree(0));
+        var second = new DenseGenerationalArena<string, SmallestFree>(new SmallestFree(0));
+        Assert.True(first.TryInsert("first's", out var firsts));
+        Assert.True(second.TryInsert("second's", out _));
+
+        Assert.False(second.TryGet(firsts, out _));
+        Assert.False(second.Remove(firsts));
+        Assert.Equal(1, second.Count);
+    }
+
+    [Fact]
+    public void TheDefaultHandle_ResolvesInNoArena()
+    {
+        var arena = new StringArena(new SmallestFree(0));
+        Assert.True(arena.TryInsert("held", out _));
+
+        Assert.False(arena.TryGet(default, out _));
     }
 
     // A value inserted and removed, and another inserted into the slot it freed: the two handles share

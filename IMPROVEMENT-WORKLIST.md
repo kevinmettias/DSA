@@ -14709,6 +14709,88 @@ program: identity, representation, access and resource ownership. The owner's de
     `BridgesBoundedTests` (4); eleven mutations killed. C2's three named
     consumers are done; the workspace guarantees table rates them. Left: a bounded form of the other
     recursive engines (the folds, `CheckedFold`), each when a consumer needs it.
+- **B2. Identity and addressing (program B, the owner's development order item 02; 2026-12-07).**
+  - Survey, by the owner's five questions:
+    - *Equality* - chosen where state is kept: `IVertexIdentity` witnesses (structural, reference),
+      `QuadTreeOccurrence` (by path), a dense universe's index, `ArenaHandle`'s record equality.
+    - *Resolution* - from a name to what it names: `GenerationalArena.TryGet`, `IDenseVertices.IndexOf`
+      and `VertexAt`, `HashMap.TryGetValue`, `IndexedHeap`'s key to position.
+    - *Invalidation* - when a name stops naming: a removed value's handle goes stale by generation; a
+      live walk or `HashMapPosition` by the storage's version once a key changes; a stamped map's
+      values by the epoch at `Clear`; a sparse set member's dense position when a removal moves the
+      last member into its hole.
+    - *Relocation* - a value moving while its name holds: `DenseGenerationalArena` moves the last value
+      into a removed one's place and repoints its handle; `HashMap` regrowth moves entries (positions
+      are invalidated rather than followed); `SparseDenseVertexSet`'s swap-remove.
+    - *Scope* - the gap. A handle, a position or an index means something only in the structure that
+      issued it, and nothing checks that: an `ArenaHandle` from one arena resolves in another of the
+      same type, silently, to whatever holds that slot and generation; a `HashMapPosition` from one map
+      walks another's storage, to a wrong entry or an index exception.
+  - Options for scope: (a) the issuer stamps its names with its own scope - a per-instance id - and
+    refuses a foreign one at resolution (4 bytes per name, one comparison per resolve); (b) a phantom
+    type parameter per issuer type, which separates arenas of different declared types at compile
+    time but not two instances of one type; (c) state scope as the caller's precondition.
+    Recommended: (a) where a foreign name returns wrong data silently - arena handles and hash map
+    positions - and (c) where the scope is already a type argument or the caller's own (dense indexes
+    taken through a universe, `IndexedHeap`'s caller-assigned keys, occurrence paths within one tree).
+  - Must not: change what a name resolves to inside its own issuer; make the default handle resolve.
+  - **Built (2026-12-07), option (a) where recommended.** `ScopeIssuer` (`DataStructures/Capabilities/
+    Identity/`); `ArenaHandle` gains `Scope`, stamped by the arena (also the dense arena, which composes
+    it) and required at resolution; `HashMapPosition` carries its map's scope, assigned lazily on the
+    map's first `StartPosition`, and `HashMap.TryAdvance` refuses a foreign or default position. Tests in
+    `ArenaHandleIdentityTests` (+3) and `HashMapPositionTests` (+3); three mutations killed. Left:
+    invalidation and relocation are surveyed and already handled where they occur; no further change is
+    recommended until a consumer needs one (a relocating store whose names must follow, such as a
+    compacting arena with external references).
+- **B3. Storage and views (program B, the owner's development order item 03; 2026-12-07).**
+  - Survey:
+    - *Dense and sparse* - dense: `DenseVertexMap`/`Set` (a slot per universe vertex),
+      `PackedDenseVertexSet` (a bit each), the stamped forms, `DenseGenerationalArena` (values packed);
+      sparse: the hashed maps and sets, `SparseDenseVertexSet` (dense members over a sparse index),
+      `GenerationalArena` (slots with holes).
+    - *Contiguous* - `DynamicArray`, `HeapArray`, `FixedIndexedBuffer`, `GrowableIndexedBuffer`,
+      `CircularBuffer` (a ring, its capacity a witness), `CursorSequence` (a gap buffer, two arrays).
+    - *Segmented* - none. Every growable buffer doubles and copies, so growth relocates every element
+      (B2's relocation) and a large buffer needs one contiguous block.
+    - *Ownership and borrowing* - caller-owned arrays (`FixedIndexedBuffer`, `SparseDenseVertexSet`),
+      caller-supplied workspaces under ARCHITECTURE's lifecycle rule, borrowed views (`HashMapLiveEntries`
+      and spans, ref structs the compiler keeps on the stack), and struct witnesses whose copies share one
+      storage. Borrowing is checked only where a ref struct carries it; elsewhere it is stated.
+  - Options: (a) a segmented witness of `IIndexedBuffer` - fixed-size chunks allocated as the buffer
+    grows, an index split into chunk and offset by shift and mask, growth adding a chunk and never moving
+    an element - read by everything that takes a buffer (`DaryHeap`, `BoundedStack`); (b) survey only.
+    Recommended: (a), the contract's third witness with a third growth law beside fixed and doubling.
+  - Must not: change the existing buffers or what a consumer computes over them.
+- **B4. General property storage through non-graph consumers (program B, item 04; 2026-12-07).**
+  - Facts: the general contracts (`IPropertySink`, `IPropertyMap`, `IPropertySet`) serve every graph
+    algorithm and one non-graph consumer, `Memoizer`; B2 added edge-keyed bridge sets and handle-keyed
+    storage. `IndexedHeap` keeps per-key state - each key's heap position and priority - in arrays
+    indexed by dense int keys, so its three users (`ShortestPath.DijkstraByDecreaseKey`,
+    `MinimumSpanningTree`, `SemiringPathSearch`) need a dense universe and translate each vertex to an
+    index first.
+  - Options: (a) a keyed indexed heap whose per-key position and priority live in caller-chosen
+    `IPropertyMap`s - hashed for any key type, dense over a universe, stamped for reuse - its keys in an
+    `IIndexedBuffer`, beside `IndexedHeap`, which stays for dense int keys; (b) rewrite `IndexedHeap` in
+    place (churn through three users); (c) leave it.
+    Recommended: (a), a data structure whose per-key state is the general contracts' first non-graph,
+    non-memo consumer; it holds the same law as `IndexedHeap` (each key once, its priority updated in
+    place) and is held to it by a model test against `IndexedHeap`.
+  - Must not: change `IndexedHeap` or its users; add a contract.
+- **B6. Associative and ordered structures (program B, item 06; 2026-12-07; survey).**
+  - Facts: five ordered sets - `BinarySearchTree`, `AvlTree`, `LeftLeaningRedBlackTree`, `Treap`,
+    `OrderStatisticTreap` - each with `Insert` and `Has`, four with `TryDelete` (the left-leaning
+    red-black tree has no deletion), one with order statistics (`Select`, `RankOf`); no contract
+    names what they share, and each takes its order as a runtime `IComparer`, where the heaps take
+    theirs as a static witness (`IHeapOrder`). The hashed map takes an `IEqualityComparer`; the tries
+    state `IPrefixMap`; the property contracts are maps by key with no order. No map is ordered: the
+    search trees hold values, not key-value pairs.
+  - Questions for its specification, in order: (1) one ordered-set contract over the five, with a law
+    suite (a sorted-set model) as the first consumer, and order statistics as its refinement; (2) the
+    order as a static witness, as the heaps' is, beside the comparer forms; (3) an ordered map (keys
+    with values) only when a consumer asks; (4) how the hashed and ordered capabilities relate to the
+    property contracts (a key set is a property set; an ordered set adds order).
+  - Recommended first step, when reached in the owner's order: (1), since five witnesses already share
+    the members and no consumer can be written against them today.
 - **M. A targeted measurement pass (prepared 2026-12-07; not to be run until measurement reopens).**
   | Experiment | Question |
   | --- | --- |

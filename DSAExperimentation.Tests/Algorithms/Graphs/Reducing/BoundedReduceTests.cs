@@ -153,7 +153,11 @@ public sealed class BoundedReduceTests
         return run.State;
     }
 
-    // Bytes allocated by a counting walk over a fixed buffer, after a warm-up run.
+    // Bytes allocated by a counting walk over a fixed buffer, after a warm-up run: the least of three
+    // measured runs, since the tiered JIT can charge a recompilation to the thread during one of them
+    // when the suite runs in parallel, while an allocation per node would show in every run.
+    private const int MeasuredRuns = 3;
+
     private static long CountingAllocation<TCursor>(Node root)
         where TCursor : struct, IFrameCursor<TCursor, Node, HashedTrieSuccessors<int>, HashedTrieChildren<int>>
     {
@@ -161,12 +165,17 @@ public sealed class BoundedReduceTests
             new FixedIndexedBuffer<WalkFrame<Node, TCursor>>(new WalkFrame<Node, TCursor>[LongestWord + 1]), LongestWord + 1);
 
         _ = Count<TCursor>(root, frames);
-        var before = GC.GetAllocatedBytesForCurrentThread();
-        var run = Count<TCursor>(root, frames);
-        var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        var least = long.MaxValue;
 
-        Assert.Equal(RunOutcome.Completed, run.Outcome);
-        return allocated;
+        for (var measured = 0; measured < MeasuredRuns; measured++)
+        {
+            var before = GC.GetAllocatedBytesForCurrentThread();
+            var run = Count<TCursor>(root, frames);
+            least = Math.Min(least, GC.GetAllocatedBytesForCurrentThread() - before);
+            Assert.Equal(RunOutcome.Completed, run.Outcome);
+        }
+
+        return least;
     }
 
     private static BoundedRun<int> Count<TCursor>(Node root, BoundedStack<WalkFrame<Node, TCursor>, FixedIndexedBuffer<WalkFrame<Node, TCursor>>> frames)

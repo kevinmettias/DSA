@@ -1188,7 +1188,7 @@ beneath for generational handles), `Timed/` (entries that lapse: deadlines, expi
 | Folder | Holds |
 | --- | --- |
 | `Allocation/` | `SegmentPool`, `PoolSegment` — variable-length workspaces rented from one caller-provided buffer, the free space managed by an `IContiguousAllocator` type argument (its first consumer: first-fit or best-fit); the pool tracks live segments, so a stale or invented segment is refused rather than aliasing another renter's memory; `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set; implements `Allocation/IAllocator` for a growable universe; `IAllocator`, `BoundedAllocator`, `IContiguousAllocator`, `FirstFitContiguousAllocator`, `BestFitContiguousAllocator` — the allocation family's relations: the smallest free identity of a fixed pool, refusing once every identity is held; and runs of consecutive identities with exact release and neighbour coalescing, the two selection strategies taking different runs for one call sequence (the architecture review of 2026-12-04) |
-| `Allocation/Arenas/` | `GenerationalArena`, `DenseGenerationalArena`, `ArenaHandle` — values in reusable slots named by (slot, generation) handles that go stale when their value is removed, so a stale handle never reaches the value that reuses its slot; the slot choice is an `IAllocator<int>` type argument (smallest-free packs low, bounded caps the arena); the dense form composes a GenerationalArena of packed positions, keeping the values contiguous for iteration and repointing the moved value's handle on each swap-removal |
+| `Allocation/Arenas/` | `GenerationalArena`, `DenseGenerationalArena`, `ArenaHandle` — values in reusable slots named by (slot, generation) handles that go stale when their value is removed, each handle scoped to the arena that issued it so no other arena resolves it (B2), so a stale handle never reaches the value that reuses its slot; the slot choice is an `IAllocator<int>` type argument (smallest-free packs low, bounded caps the arena); the dense form composes a GenerationalArena of packed positions, keeping the values contiguous for iteration and repointing the moved value's handle on each swap-removal |
 | `Caches/` | `ICache`, `CacheConstants`, `LruCache`, `LfuCache`, `IEvictionPolicy`, `FifoEvictionPolicy`, `RandomEvictionPolicy`, `MruEvictionPolicy`, `PolicyCache` (§13.7); `TtlCache` — a key-value map whose entries lapse a fixed time after they were last set, over the shared `TimedEntries` store (the hash map for values, one deadline per life); an entry lapsing forgets its key, `Remove` forgets one early, `Purge` forgets every lapsed entry on demand, and setting a key again restarts its life (the architecture review of 2026-12-04, its Mechanisms family); `IdleCache` — the expiration family's idle configuration beside `TtlCache`: the same `TimedEntries` store with one rule changed, a read restarting the life, so an entry lapses a fixed time after its last use or set; a lapsed entry forgets its key, `Remove` forgets one early, and `Purge` forgets every lapsed entry on demand (the architecture review of 2026-12-04, its Mechanisms family) |
 | `Navigation/` | `NavigationHistory` — back-and-forward navigation over a linear history (browser history, undo and redo): a visit discards the items ahead and becomes current; kept in an `ICursorSequence` type argument, the contract's first consumer, because its two witnesses trade exactly the costs navigation spends (two stacks: O(1) visits, O(k) moves; index-backed: O(1) moves, O(n) visits) |
 | `RateLimiters/` | `SlidingWindowLimiter`, `TokenBucketLimiter` — the family's two configurations: at most a fixed number of admissions in any window of a fixed length (a ring of one slot per moment), and a token bucket refilled at a fixed rate with a burst capacity, its fractional progress carried - behavior the same admit script tells apart (the architecture review of 2026-12-04, its Mechanisms family) |
@@ -1420,7 +1420,9 @@ four by reference, and a leaf object shared by all four quadrants one by referen
 The other identity cases program B names fix theirs in their own key types: an `ArenaHandle` is its slot and
 generation (record equality, so hashed storage keyed by handles keeps a removed value's state from the value
 that reuses its slot, where keying by the slot alone leaks it - `ArenaHandleIdentityTests`), and
-`IndexedHeap`'s keys are dense ints the caller assigns, the dense storage's identity. Each
+`IndexedHeap`'s keys are dense ints the caller assigns, the dense storage's identity. A name is also scoped
+to its issuer (B2): an `ArenaHandle` carries its arena's scope id and a `HashMapPosition` its map's, from
+`ScopeIssuer` (`DataStructures/Capabilities/Identity/`), and an issuer refuses a name carrying another's. Each
 witness is a struct whose storage is behind a reference, so copies threaded through a recursion share
 one state and every call is a constrained call. The walks' graph-safe guard is one `SetVisitGuard`
 over the set contract - the hashed and dense guards that each kept their own storage are gone - and
@@ -4163,6 +4165,19 @@ values unless that measures slower than making and unmaking moves. The foundatio
   random graphs each (multigraphs with parallel edges and self-loops for bridges) both agree exactly
   with room, and write only true results without; eleven mutations were each killed. The recursive
   forms are unchanged.
+- **Names scoped to their issuer (B2, the owner's development order item 02, 2026-12-07).** The survey
+  of identity and addressing (equality, resolution, invalidation, relocation, scope; the ledger's B2)
+  found scope unchecked: an `ArenaHandle` from one arena resolved in another of the same type, silently,
+  to whatever held that slot and generation, and a `HashMapPosition` from one map walked another's
+  storage. Both now carry their issuer's scope id from `ScopeIssuer` (a process-wide counter from 1, so
+  a default name belongs to no issuer), and resolution refuses a foreign one: an arena answers as for a
+  stale handle, a map throws. An arena takes its id when made; a map takes one on its first
+  `StartPosition`, so a map never walked by position - a trie node's - pays nothing. Dense indexes,
+  `IndexedHeap`'s keys and occurrence paths keep scope as the caller's precondition, where it is already
+  a type argument or the caller's own. Three mutations (each check, and the default position on a map
+  that never started one) were each killed; the last survived until that case was tested. The
+  allocation tests now take the least of three measured runs, after one failed once in the parallel
+  suite with 4520 bytes charged to the thread, which the tiered JIT can do during a run.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

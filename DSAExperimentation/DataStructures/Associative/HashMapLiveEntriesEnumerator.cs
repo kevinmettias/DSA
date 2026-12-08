@@ -17,7 +17,7 @@ public ref struct HashMapLiveEntriesEnumerator<TKey, TValue>
     internal HashMapLiveEntriesEnumerator(HashMapStorage<TKey, TValue>? storage)
     {
         _storage = storage;
-        _position = new HashMapPosition(storage?.Version ?? 0);
+        _position = new HashMapPosition(0, storage?.Version ?? 0);
     }
 
     /// <summary>Gets the entry the walk stands on, its value as the map holds it now.</summary>
