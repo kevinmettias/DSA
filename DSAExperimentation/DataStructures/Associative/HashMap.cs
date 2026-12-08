@@ -67,6 +67,33 @@ public sealed class HashMap<TKey, TValue>
     /// </summary>
     public HashMapLiveEntries<TKey, TValue> LiveEntries => new(_storage);
 
+    /// <summary>The position before the map's first entry, from which a resumable walk starts.</summary>
+    /// <returns>A position that <see cref="TryAdvance"/> moves through the entries, in the live view's order.</returns>
+    public HashMapPosition StartPosition() => new(_storage.Version);
+
+    /// <summary>Moves a stored position to the next entry and reads it, as the live view's walk would.</summary>
+    /// <param name="position">The position, advanced in place; a copy kept elsewhere is not moved.</param>
+    /// <param name="key">The entry's key, or the default when the walk has ended.</param>
+    /// <param name="value">The entry's value as the map holds it now, or the default when the walk has ended.</param>
+    /// <returns>True while an entry remains; false at the end.</returns>
+    /// <exception cref="InvalidOperationException">A key was added or removed since the position was started.</exception>
+    public bool TryAdvance(ref HashMapPosition position, out TKey key, out TValue value)
+    {
+        if (!_storage.TryAdvance(ref position, out var index))
+        {
+            // presumption: allow -- key and value are only meaningful when this returns true, the
+            // TryGetValue out-parameter contract this mirrors.
+            key = default!;
+            value = default!;
+            return false;
+        }
+
+        var entry = _storage.Entry(index);
+        key = entry.Key;
+        value = entry.Value;
+        return true;
+    }
+
     public HashMap()
         : this(EqualityComparer<TKey>.Default)
     {

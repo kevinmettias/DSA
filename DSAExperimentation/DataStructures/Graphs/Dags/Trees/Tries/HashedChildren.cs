@@ -29,6 +29,17 @@ public readonly struct HashedChildren<TValue>
     /// <returns>A cursor at the first child.</returns>
     public HashedChildrenCursor<TValue> Sweep() => new(_children.LiveEntries.GetEnumerator());
 
+    /// <summary>The position before the first child, for a walk that stores its place and resumes it (C1).</summary>
+    /// <returns>A position <see cref="TryNext"/> moves through the children in <see cref="ChildOfRank"/>'s order.</returns>
+    public HashMapPosition Start() => _children.StartPosition();
+
+    /// <summary>Moves a stored position to the next child; adding or removing a child since it started throws.</summary>
+    /// <param name="position">The position, advanced in place.</param>
+    /// <param name="child">The next child, or null when none is left.</param>
+    /// <returns>True while a child remains.</returns>
+    public bool TryNext(ref HashMapPosition position, out TrieNode<HashedChildren<TValue>, TValue> child) =>
+        _children.TryAdvance(ref position, out _, out child);
+
     /// <summary>Fetches the child of a given rank in the map's enumeration order, walking the map.</summary>
     /// <param name="rank">The child's rank, from 0 below <see cref="Count"/>.</param>
     /// <returns>The child of that rank.</returns>

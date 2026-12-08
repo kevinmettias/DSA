@@ -13,6 +13,9 @@ internal sealed class HashMapStorage<TKey, TValue>
 {
     private const double MaxLoadFactor = 0.75;
 
+    private const string KeysChangedMessage =
+        "The map's keys changed during the walk; a live view's walk lasts only until a key is added or removed.";
+
     private int[] _buckets = CreateEmptyBuckets(ArrayGrowth.InitialCapacity);
     private HashMapEntry<TKey, TValue>[] _entries = new HashMapEntry<TKey, TValue>[ArrayGrowth.InitialCapacity];
     private int _entryCount;
@@ -156,5 +159,37 @@ internal sealed class HashMapStorage<TKey, TValue>
         _entries[index] = _entries[index] with { Key = default!, Value = default!, Next = _freeListHead };
         _freeListHead = index;
         _freeCount++;
+    }
+
+    // One step of a live walk, shared by the enumerator and HashMap.TryAdvance: bucket by bucket, each
+    // bucket's chain in turn, the order SnapshotEntries and Grow read. False at the end; throws once the
+    // keys have changed since the walk began.
+    public bool TryAdvance(ref HashMapPosition position, out int entry)
+    {
+        if (position.Version != _version)
+        {
+            throw new InvalidOperationException(KeysChangedMessage);
+        }
+
+        entry = position.EntryPlusOne - 1;
+
+        if (entry >= 0)
+        {
+            entry = _entries[entry].Next;
+        }
+
+        while (entry < 0)
+        {
+            if (position.NextBucket == _buckets.Length)
+            {
+                position.EntryPlusOne = 0;
+                return false;
+            }
+
+            entry = _buckets[position.NextBucket++];
+        }
+
+        position.EntryPlusOne = entry + 1;
+        return true;
     }
 }

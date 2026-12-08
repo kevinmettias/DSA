@@ -14668,6 +14668,14 @@ program: identity, representation, access and resource ownership. The owner's de
     `IChildren`. First consumer: an explicit-frame depth-first reduce (shared with C2) over the hashed
     trie, entering the same nodes at the same depths in the same order as `DepthFirstWalk`.
   - Must not: drop indexed access or the ref-struct cursor; box or heap-allocate per cursor.
+  - **Built (2026-12-07), all three options on one engine, correctness half.** `HashMapPosition` and
+    `HashMap.TryAdvance` (the live walk's state as a value, the enumerator now sharing the step);
+    `IResumableChildren`, offered by `HashedTrieChildren`; `IFrameCursor` with `IndexedFrameCursor`,
+    `ResumedFrameCursor` (b), `CarriedFrameCursor` (a) and `MaterializedFrameCursor` (c), in
+    `DataStructures/Graphs/Cursors/`. The engine is C2's `BoundedReduce`. Every strategy enters and
+    exits as the recursive walk over 40 random hashed tries; over a fixed buffer (b) and (a) allocate
+    nothing per node and (c) does. Left: resumable views beyond the hashed trie (linked successors,
+    computed neighbourhoods), bidirectional access (no consumer), and the speed comparison (item M).
 - **C2. Bounded execution for recursive algorithms (program C; specification authorized
   2026-12-07).**
   - Facts: `DepthFirstWalk`, Tarjan (`StronglyConnectedComponents`) and `BridgesAndArticulationPoints`
@@ -14687,6 +14695,12 @@ program: identity, representation, access and resource ownership. The owner's de
   - First consumers, in order: the depth-first reduce (C1's engine), Tarjan, bridges.
   - Must not: replace or slow the recursive forms (they stay, a legitimate strategy); merge the DFS
     frames and Tarjan's component stack; throw where exhaustion can be reported.
+  - **First consumer built (2026-12-07): the depth-first reduce.** `BoundedStack` (a caller's
+    `IIndexedBuffer` with a stated capacity, `TryPush` refusing past it), `WalkFrame`, `RunOutcome`
+    (`Completed`, `FramesExhausted`, `WorkStackExhausted`) and `BoundedRun`; `BoundedReduce.DepthFirstTree`
+    and `DepthFirstGraph` over `BoundedDepthFirstWalk`. Partial result: the reduce so far, the open path
+    on the stack, every entered node having had a frame. Tests `BoundedReduceTests` (8),
+    `BoundedStackTests` (4), `HashMapPositionTests` (4); seven mutations killed. Next: Tarjan, then bridges.
 - **M. A targeted measurement pass (prepared 2026-12-07; not to be run until measurement reopens).**
   | Experiment | Question |
   | --- | --- |
