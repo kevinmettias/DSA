@@ -48,6 +48,18 @@ public sealed class HashMapLiveEntriesTests
     }
 
     [Fact]
+    public void Clearing_EndsAWalk()
+    {
+        var map = MapOf(1, 2, 3);
+        var walk = map.LiveEntries.GetEnumerator();
+
+        Assert.True(walk.MoveNext());
+        map.Clear();
+
+        Assert.True(Throws(ref walk));
+    }
+
+    [Fact]
     public void AddingAKey_EndsAWalk()
     {
         var map = MapOf(1, 2, 3);

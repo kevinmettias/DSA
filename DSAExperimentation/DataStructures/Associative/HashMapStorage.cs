@@ -192,4 +192,16 @@ internal sealed class HashMapStorage<TKey, TValue>
         position.EntryPlusOne = entry + 1;
         return true;
     }
+
+    // Empties the map in place, keeping both arrays so a reused map does not reallocate. The version moves on,
+    // so a live walk begun before the clear stops rather than reading the slots it emptied.
+    public void Clear()
+    {
+        _version++;
+        Array.Fill(_buckets, -1);
+        Array.Clear(_entries, 0, _entryCount);
+        _entryCount = 0;
+        _freeListHead = -1;
+        _freeCount = 0;
+    }
 }

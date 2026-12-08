@@ -3885,6 +3885,27 @@
       "reason": "The null! passes a literal null on purpose: the test shows that the constructor refuses a null sequence with ArgumentNullException. ProcessIndependentStringComparerTests.cs's waiver states the same case.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Associative/HashMap.cs",
+      "reason": "The ten public declarations are one map's surface: membership, lookup, store, removal, Clear (which the property-map contract asks of every map, program S, R5), the count, the key and value snapshots, and the live walk and its positions. They share one storage and one comparer; splitting them would fragment one cohesive type, as Deque.cs's waiver states for its surface.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Graphs/Properties/HashMapVertexMap.cs",
+      "reason": "The declarations sharing the prefix are the struct and its constructors, and C# names every constructor after its type, so a type with two constructors always shows the prefix (recorded as Nomos issue N5), as BinarySearchTree.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Associative/HashMapStorage.cs",
+      "reason": "The nine declarations are the chained table's storage mechanics that need no comparer - the count and version, bucket indexing and heads, entry reads and value writes, insertion, unlinking, Clear (added for the property-map contract, program S, R5) and the live walk's step - one internal type HashMap delegates to, split from it by the comparer, not by responsibility.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
   ]
 }

@@ -181,6 +181,9 @@ public sealed class HashMap<TKey, TValue>
         return false;
     }
 
+    /// <summary>Removes every key, keeping the map's arrays for reuse; a live walk begun before it ends.</summary>
+    public void Clear() => _storage.Clear();
+
     /// <summary>Removes a key and its value, if the map holds the key.</summary>
     /// <param name="key">The key to remove.</param>
     /// <returns>True when the key was present and is now removed; false when the map did not hold it.</returns>

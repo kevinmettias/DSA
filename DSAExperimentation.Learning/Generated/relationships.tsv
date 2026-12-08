@@ -3271,6 +3271,10 @@ DSAExperimentation.DataStructures.Graphs.Properties.DenseVertexSet`2	implements	
 DSAExperimentation.DataStructures.Graphs.Properties.DenseVertexSet`2	requires	DSAExperimentation.DataStructures.Graphs.IDenseVertices`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Properties.DiscardingVertexSink`2	implements	DSAExperimentation.DataStructures.Capabilities.Properties.IPropertySink`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Properties.DiscardingVertexSink`2	implements	DSAExperimentation.DataStructures.Graphs.Properties.IVertexSink`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Properties.HashMapVertexMap`2	implements	DSAExperimentation.DataStructures.Capabilities.Properties.IPropertyMap`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Properties.HashMapVertexMap`2	implements	DSAExperimentation.DataStructures.Capabilities.Properties.IPropertySink`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Properties.HashMapVertexMap`2	implements	DSAExperimentation.DataStructures.Graphs.Properties.IVertexMap`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Properties.HashMapVertexMap`2	implements	DSAExperimentation.DataStructures.Graphs.Properties.IVertexSink`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap`2	implements	DSAExperimentation.DataStructures.Capabilities.Properties.IPropertyMap`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap`2	implements	DSAExperimentation.DataStructures.Capabilities.Properties.IPropertySink`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap`2	implements	DSAExperimentation.DataStructures.Graphs.Properties.IVertexMap`2	Declared	declaration: implemented interface

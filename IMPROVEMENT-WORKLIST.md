@@ -15182,7 +15182,8 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       Candidate, larger: balance and augmentation as policies of one balanced-tree composition, against the
       dedicated trees (S4). Waiting for item M: the static order witness beyond `AvlTree` (S12).
     - *Associative storage.* Prerequisite: a map contract shared by `HashMap` and the property contracts
-      (S1). Then candidates: open addressing beside chaining, and equality as a static witness beside the
+      (S1) - **built 2026-12-08: `HashMap.Clear` and the `HashMapVertexMap` witness under `IVertexMap`
+      (ARCHITECTURE.md's decision log)**. Then candidates: open addressing beside chaining, and equality as a static witness beside the
       runtime comparer, each a realization behind the contract.
     - *State-space search.* Candidates: symmetry reduction as the transposition table's identity;
       `Backtrack` and `BranchAndBound` with static witnesses in place of their delegates (today composed at

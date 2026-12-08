@@ -65,6 +65,7 @@ public sealed class VertexPropertyMapContractTests
     public void VertexMap_EveryWitness_AnswersAsADictionaryModel()
     {
         AssertMapModel(new HashVertexMap<int, int>());
+        AssertMapModel(new HashMapVertexMap<int, int>());
         AssertMapModel(new HashVertexMap<int, int, StructuralIdentity<int>>());
         AssertMapModel(new DenseVertexMap<int, int, ArrayVertices<int>>(Universe));
         AssertMapModel(new StampedDenseVertexMap<int, int, ArrayVertices<int>>(Universe));
@@ -74,6 +75,7 @@ public sealed class VertexPropertyMapContractTests
     public void VertexMap_DefaultValueSet_IsTellableFromNeverSet()
     {
         AssertDefaultIsAValue(new HashVertexMap<int, int>());
+        AssertDefaultIsAValue(new HashMapVertexMap<int, int>());
         AssertDefaultIsAValue(new DenseVertexMap<int, int, ArrayVertices<int>>(Universe));
         AssertDefaultIsAValue(new StampedDenseVertexMap<int, int, ArrayVertices<int>>(Universe));
     }
