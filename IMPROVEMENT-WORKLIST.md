@@ -15083,6 +15083,110 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     The "Allocation tests steadied" entry above states the JIT cause as fact; this entry supersedes it.
     The Nomos issues (N1 to N8) are recorded in their own section below, with the five files, minimal
     reproductions checked against grammar v0.23.5 and v0.24.0, and the prototyped remedy.
+  - **R4 specified (2026-12-08; awaiting the owner's go-ahead to build): the binary-heap composite
+    contract.** The milestone the owner named, in the heap family: one narrowly defined composite contract
+    that a fully configurable implementation, independently partially specialized ones and a completely
+    dedicated one all satisfy, with one consumer written once against it and unchanged across all of them.
+    - The contract. `ICompleteTreeHeap<Element, TOrder, TTree> : IPriorityQueue<Element, TOrder>` (new, in
+      `DataStructures/Capabilities/PriorityQueues/`), `TTree : struct, ICompleteTreeIndex`, adds one member,
+      `Element ElementAt(int position)` for `0 <= position < Count`, read-only, and two laws: the elements
+      at positions `0 .. Count - 1` are exactly the held multiset (completeness), and for every position
+      `p > 0`, `TOrder.HasPriority(ElementAt(p), ElementAt(default(TTree).Parent(p)))` is false (heap order over the
+      shape's arithmetic), so `ElementAt(0)` is what `TryPeek` reads. It is a structural guarantee, not an
+      injected policy (§21.10): the queue promises its own topology. It fixes no tie-breaking and no exact
+      array, so the four sifts stay substitutable. **The narrow boundary is the closed instance
+      `ICompleteTreeHeap<Element, TOrder, BinaryHeapIndex>`** - priority queue, binary topology and heap order.
+      No named `IBinaryHeap` alias is added: C# cannot make `ComposedHeap<…, TTree, …>` implement it only
+      when `TTree` is binary, so the alias would force adapters onto the generic arms, the compatibility
+      layer the owner ruled out; the closed constructed interface is the same boundary with none.
+    - The arms, each declaring the contract on its own type, no adapter: `ComposedHeap` (all four axes
+      open; binary when configured over `BinaryHeapIndex`), `DaryHeap` (maintenance eliminated),
+      `BinaryHeap` (shape and maintenance eliminated), `Heap` (shape, maintenance and storage eliminated;
+      order open), and a new dedicated minimum binary heap over `int`, `IntMinBinaryHeap` (in
+      `DataStructures/Graphs/Dags/Trees/Heaps/`): its own `int[]`, the shifts and the swap sift written in,
+      and `<` in place of an order witness - every axis eliminated - declaring
+      `ICompleteTreeHeap<int, MinHeapOrder<int>, BinaryHeapIndex>`: the contract names the order the heap
+      realizes without the heap calling it. The rows R5 finds meaningful join later as further arms.
+    - The consumer. `HeapTreeSelection.Best<THeap, Element, TOrder>(THeap heap, int k)` (new, beside
+      `HeapSelection` in `Algorithms/Sequences/Selection/`), constrained to the binary instance: the k
+      elements the heap would release first, in that order, without changing it, in O(k log k), by a
+      best-first walk of the heap's tree from position 0 with an auxiliary queue of (element, position)
+      pairs ordered by `TOrder` on the element. It needs exactly what the composite adds - a heap-ordered
+      binary topology readable in place - and nothing an arm could not provide. A quaternary `DaryHeap`
+      does not satisfy the binary instance, so the compiler, not a test, shows the boundary is narrow.
+    - Territory: the new contract, heap and consumer files; `ComposedHeap.cs`, `DaryHeap.cs`,
+      `BinaryHeap.cs`, `Heap.cs` (the declaration and `ElementAt` only); new
+      `DSAExperimentation.Tests/DataStructures/Capabilities/PriorityQueues/CompleteTreeHeapContractTests.cs`,
+      `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Heaps/IntMinBinaryHeapTests.cs`,
+      `DSAExperimentation.Tests/Algorithms/Sequences/Selection/HeapTreeSelectionTests.cs`; the dedicated heap
+      added to `PriorityQueueCapabilityTests`' configurations; the heap rung table and configuration
+      statuses in ARCHITECTURE.md's decision log; a specialization record from `Heap` to the dedicated heap
+      (order eliminated) in the decision log, not as a Learning concept, since it varies realization; this
+      item.
+    - Done when: the contract suite holds every arm - `ComposedHeap` under each of its four sifts over two
+      storages, `DaryHeap`, `BinaryHeap` over fixed and segmented storage, `Heap`, `IntMinBinaryHeap` - to
+      both laws after every operation of seeded random push and pop scripts, and to `ElementAt(0)` matching
+      `TryPeek`; `HeapTreeSelection` over every arm returns what sorting a copy of the model returns for
+      every k from 0 to past `Count`, and leaves `ElementAt` at every position unchanged; the consumer's
+      source is one method body with no arm-specific branch; the dedicated heap passes the existing
+      `IPriorityQueue` suite and releases exactly what `Heap<int, MinHeapOrder<int>>` releases under random
+      scripts; the build is clean and the seven suites pass; lint clean on changed lines or waived with
+      reasons.
+    - Must not: wrap or adapt any arm to fit; change `IPriorityQueue`, any heap's existing members or any
+      existing consumer of the heaps; fix tie-breaking or a particular array in the contract; let
+      `ElementAt` mutate or expose storage; add parameters to make a heap configurable; admit d-ary arms to
+      this experiment; measure anything (item M admits the arms to the measurement round); touch the
+      LeetCode tier.
+    - Proof: mutations each killed, then restored byte-identically - the dedicated heap's sift comparing
+      with `>` at one site; its `ElementAt` off by one; its pop leaving the last slot counted; the
+      consumer's second child at `2p + 3`; the consumer pushing a child before popping its parent's entry;
+      `BinaryHeap.ElementAt` reading through a stale count. A mutation that only reorders equal elements
+      must survive the contract suite, showing it fixes no ties.
+    - Follow-on in the binary-tree family, not specified here: §21.10's right-to-left binary tree, a
+      composite of `IBinaryChildSlotsSource` and an enumeration-order guarantee the structure promises,
+      against `IChildOrder` as an injected policy.
+  - **R5 (2026-12-08): the meaningful missing intermediate strategies, family by family.** Each candidate
+    names the question it answers; exclusions name their reason (§21.10's configuration statuses). Nothing
+    here is built; each candidate needs a specification and the owner's go-ahead, and none waits on
+    measurement to be specified.
+    - *Heaps*, the owner's table of eight rows:
+
+      | Row | Status | Reason |
+      | --- | --- | --- |
+      | Fully composed | implemented | `ComposedHeap` |
+      | Dedicated maintenance | implemented | `DaryHeap` |
+      | Dedicated shape, maintenance open | excluded | the shape lives inside each sift: eliminating it with the maintenance still a witness means a second, binary-only maintenance surface for every sift - a parameter for configurability. `DaryHeap` bound to binary against `BinaryHeap` already isolates the shape once the sift is dedicated |
+      | Dedicated storage, others open | candidate | a contiguous-buffer refinement of `IIndexedBuffer` exposing a span, with the sifts running over the span: the storage abstraction leaves the hot path for every contiguous storage at once, answering whether the storage witness defeats bounds-check elimination; segmented storage stays on the general path |
+      | Dedicated ordering, others open | excluded | eliminating the order fixes the element type, so it cannot leave the composition's other axes open; `Heap<int, MinHeapOrder<int>>` against `IntMinBinaryHeap` isolates the order with every other axis equal |
+      | `BinaryHeap` | implemented | |
+      | `Heap` | implemented | rung 5, order open |
+      | Dedicated minimum binary heap | specified (R4) | rung 6, the family's first; also the order-isolating pair above |
+
+    - *Folds.* Candidate: a dedicated rung between `BinaryCutFold` and a tree fold over segment-tree
+      witnesses (S1's missing rung 6), answering what the general fold costs on the range family's own
+      shape. Waiting for a consumer: a DAG-tier cursor form (S14). Excluded here: a hand-memoized DAG arm
+      (rung 7, LeetCode tier, deferred).
+    - *Range aggregation.* Candidate, the most informative: an iterative bottom-up monoid segment tree
+      (algebra open, point update, no range action). `SegmentTree` against `SumSegmentTree` changes the
+      evaluation and the algebra at once; this arm separates them, answering the owner's question whether
+      one dimension's specialization gives most of the benefit. Candidate: a range-add point-query form
+      and an update contract across assignment and accumulation (S3's left list).
+    - *Ordered sets and search trees.* Candidate: a realization that is not a tree (a skip list) under
+      `IOrderedSet`'s suite, testing that the contract is realization-independent as R1's page now says.
+      Candidate, larger: balance and augmentation as policies of one balanced-tree composition, against the
+      dedicated trees (S4). Waiting for item M: the static order witness beyond `AvlTree` (S12).
+    - *Associative storage.* Prerequisite: a map contract shared by `HashMap` and the property contracts
+      (S1). Then candidates: open addressing beside chaining, and equality as a static witness beside the
+      runtime comparer, each a realization behind the contract.
+    - *State-space search.* Candidates: symmetry reduction as the transposition table's identity;
+      `Backtrack` and `BranchAndBound` with static witnesses in place of their delegates (today composed at
+      run time, by delegate); a bounded table's replacement policy. Algorithm X's column choice and storage
+      wait for a consumer beyond exact cover.
+    - *Strategy discovery and experiment generation* stay phase 5's.
+  - **Study Lab's realization views (owner, 2026-12-08, eventually):** S17's implementation records, and the
+    rung tables of the decision log, belong in the index's export beside the Learning records, so Study
+    Lab can show an implementation-realization view even where no new concept is warranted. Recorded with
+    the export objective (L12 recorded objectives); not built.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
@@ -23887,8 +23991,9 @@ Learning work beyond phase 1:
   strategies by marginal learning value, with unseen problems reserved for transfer exercises;
 - what the index publishes to Study Lab (the owner's study application) and other consumers,
   versioned with the repository: concept
-  identities, relationships, reductions, specialization records, strategy roles, verification and
-  benchmark evidence, and language realizations. Study Lab owns competency identities,
+  identities, relationships, reductions, specialization records (the Learning records and the
+  decision log's implementation records and rung tables, owner 2026-12-08), strategy roles,
+  verification and benchmark evidence, and language realizations. Study Lab owns competency identities,
   prerequisite policy, activities, assessment and adaptation; executable visualization,
   constraint-perturbation exercises and debugging scenarios built from the repository's real defects
   consume the index and live outside this repository.

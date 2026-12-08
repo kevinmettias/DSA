@@ -4579,6 +4579,19 @@ values unless that measures slower than making and unmaking moves. The foundatio
     Resource change: no node allocation per vertex over an implicit tree. Evidence:
     `ArrayTreeWalkBenchmarks`, one fold over class nodes and over a parent array's ids.
   With these, every record S1 found missing is written, at the level where it belongs.
+- **A composite contract as the substitution boundary, and the frontier's branches (owner's review,
+  2026-12-08; specified, not built).** The heap family's next experiment (IMPROVEMENT-WORKLIST.md, R4)
+  compares a fully composed heap, three partially specialized ones and a dedicated one at a boundary
+  narrower than `IPriorityQueue`: `ICompleteTreeHeap<Element, TOrder, TTree>` adds the read-only
+  positional view of the heap's own tree and two laws, completeness and heap order over the shape's
+  arithmetic, and its closed instance over `BinaryHeapIndex` is the binary-heap contract. The decision
+  worth keeping is what is not added: a named `IBinaryHeap` would need adapters on the generic heaps,
+  since C# cannot implement an interface only for some type arguments, so the closed constructed
+  interface is the boundary and no arm is wrapped. The inventory of the frontier's other branches (R5)
+  keeps only the rows that answer a question: storage eliminated with shape and maintenance open is a
+  candidate (does the storage witness defeat bounds-check elimination); shape eliminated with the
+  maintenance open, and the order eliminated inside the composition, are excluded with their reasons;
+  the dedicated minimum binary heap, the family's first rung 6, isolates the order against `Heap`.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
