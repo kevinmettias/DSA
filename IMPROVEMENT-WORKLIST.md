@@ -15191,7 +15191,12 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       new arm.**
     - *State-space search.* Candidates: symmetry reduction as the transposition table's identity;
       `Backtrack` and `BranchAndBound` with static witnesses in place of their delegates (today composed at
-      run time, by delegate); a bounded table's replacement policy. Algorithm X's column choice and storage
+      run time, by delegate) - **built 2026-12-08: `IBacktrackingRules` and `IBranchAndBoundRules`, the
+      engines generic over them, the delegate steps one configuration (ARCHITECTURE.md's decision log)**.
+      Symmetry reduction, scoped the same day, is not an identity witness alone: `TableEntry` carries the
+      best move and moves are numbered per position, so a symmetric table needs a game-specific witness
+      mapping positions to a canonical one and moves through the same symmetry; it needs a specification
+      naming the first game (an m,n,k board's dihedral group is the natural one); a bounded table's replacement policy. Algorithm X's column choice and storage
       wait for a consumer beyond exact cover.
     - *Strategy discovery and experiment generation* stay phase 5's.
   - **Study Lab's realization views (owner, 2026-12-08, eventually):** S17's implementation records, and the

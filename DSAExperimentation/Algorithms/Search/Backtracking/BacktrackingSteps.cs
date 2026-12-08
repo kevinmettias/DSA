@@ -29,4 +29,17 @@ public readonly record struct BacktrackingSteps<TState, TChoice>(
     Func<TState, IEnumerable<TChoice>> Candidates,
     Action<TState, TChoice> Choose,
     Action<TState, TChoice> Unchoose,
-    Func<TState, bool> OnSolution);
+    Func<TState, bool> OnSolution) : IBacktrackingRules<TState, TChoice>
+{
+    // The steps as rules (program S, R5): the run-time-composed configuration of the rules-generic engine,
+    // each rule a call through its delegate. The members are explicit because the delegates carry the names.
+    bool IBacktrackingRules<TState, TChoice>.ShouldStopAt(TState state) => OnSolution(state);
+
+    bool IBacktrackingRules<TState, TChoice>.IsSolution(TState state) => IsSolution(state);
+
+    IEnumerable<TChoice> IBacktrackingRules<TState, TChoice>.Candidates(TState state) => Candidates(state);
+
+    void IBacktrackingRules<TState, TChoice>.Choose(TState state, TChoice choice) => Choose(state, choice);
+
+    void IBacktrackingRules<TState, TChoice>.Unchoose(TState state, TChoice choice) => Unchoose(state, choice);
+}

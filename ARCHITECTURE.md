@@ -4662,6 +4662,22 @@ values unless that measures slower than making and unmaking moves. The foundatio
   survives: the lanes buy speed, not correctness, and the base list alone is a correct ordered set.
   Configuration status: verified under the removable contract with the default and a reversed comparer;
   not measured. The balanced-tree composition with balance and augmentation as policies stays a candidate.
+- **Backtracking and branch and bound gain a rules surface (R5, 2026-12-08).** S1 found `Backtrack` and
+  `BranchAndBound` open only to delegates, so every configuration was composed at run time - rung 1 by
+  shape, in library code - and none could be compiled into the engine. `IBacktrackingRules` and
+  `IBranchAndBoundRules` are the two searches' rules as contracts, instance structs carrying the problem's
+  input as an alternating game's rules do, and each engine gains a form generic over them (rung 2).
+  `BacktrackingSteps` and `BranchAndBoundSteps` implement the contracts by calling their delegates, so the
+  delegate entry points forward to the generic engines and every existing caller - the LeetCode tier's
+  among them - is unchanged: the delegate steps are now one configuration of the engine, not the engine.
+  The backtracking stop hook is `ShouldStopAt` on the contract (the steps' `OnSolution`); the seed is
+  `TryGetInitialSolution`. Verified by a queens rules struct counting the boards of four to seven exactly
+  as the delegate steps do and stopping at the first solution when asked, and a stepped-cost rules struct
+  finding the delegate steps' optimum with and without a seed; five mutations were each killed. Symmetry
+  reduction in game search was scoped and not built: a transposition entry carries the best move, and an
+  alternating game numbers its moves per position, so recalling a position through its mirror needs a
+  game-specific witness that maps moves as well as positions - a specification item, not a composition of
+  the existing identity witnesses.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

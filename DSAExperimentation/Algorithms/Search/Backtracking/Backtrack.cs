@@ -60,23 +60,42 @@ public static class Backtrack
     /// </returns>
     public static bool TrySearch<TState, TChoice>(TState state, BacktrackingSteps<TState, TChoice> steps)
         where TState : class
+        => TrySearch<TState, TChoice, BacktrackingSteps<TState, TChoice>>(state, steps);
+
+    /// <summary>
+    /// Backtracks from a state under a rules type the engine compiles in, handing each solution to its
+    /// ShouldStopAt until it returns true (program S, R5: the statically composed form; the delegate steps are
+    /// one rules type).
+    /// </summary>
+    /// <typeparam name="TState">The mutable state the rules change and restore.</typeparam>
+    /// <typeparam name="TChoice">One choice the search can make from a state.</typeparam>
+    /// <typeparam name="TRules">The rules, an instance struct carrying the problem's input.</typeparam>
+    /// <param name="state">The state the rules mutate; Unchoose has restored it by the time this returns.</param>
+    /// <param name="rules">The rules to run.</param>
+    /// <returns>
+    /// True when ShouldStopAt returned true and stopped the search; false when every path was explored.
+    /// </returns>
+    public static bool TrySearch<TState, TChoice, TRules>(TState state, TRules rules)
+        where TState : class
+        where TRules : struct, IBacktrackingRules<TState, TChoice>
     {
-        if (steps.IsSolution(state) && steps.OnSolution(state))
+        if (rules.IsSolution(state) && rules.ShouldStopAt(state))
         {
             return true;
         }
 
-        return TryEachCandidate(state, steps);
+        return TryEachCandidate<TState, TChoice, TRules>(state, rules);
     }
 
-    private static bool TryEachCandidate<TState, TChoice>(TState state, BacktrackingSteps<TState, TChoice> steps)
+    private static bool TryEachCandidate<TState, TChoice, TRules>(TState state, TRules rules)
         where TState : class
+        where TRules : struct, IBacktrackingRules<TState, TChoice>
     {
-        foreach (var choice in steps.Candidates(state))
+        foreach (var choice in rules.Candidates(state))
         {
-            steps.Choose(state, choice);
-            var stopped = TrySearch(state, steps);
-            steps.Unchoose(state, choice);
+            rules.Choose(state, choice);
+            var stopped = TrySearch<TState, TChoice, TRules>(state, rules);
+            rules.Unchoose(state, choice);
 
             if (stopped)
             {

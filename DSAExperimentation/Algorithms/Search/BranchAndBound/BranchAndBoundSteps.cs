@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace DSAExperimentation.Algorithms.Search.BranchAndBound;
 
 // The rules a branch-and-bound search reads, grouped the way BacktrackingSteps groups a backtracking
@@ -23,11 +25,34 @@ public readonly record struct BranchAndBoundSteps<TState, TScore>(
     Func<TState, bool> IsComplete,
     Func<TState, TScore> Evaluate,
     Func<TState, TScore> Bound,
-    Func<TState, IEnumerable<TState>> Expand)
+    Func<TState, IEnumerable<TState>> Expand) : IBranchAndBoundRules<TState, TScore>
 {
     /// <summary>
     /// A complete state whose objective seeds the incumbent before the search runs; null to start
     /// from the objective type's maximum.
     /// </summary>
     public Func<TState>? InitialSolution { get; init; }
+
+    // The steps as rules (program S, R5): the run-time-composed configuration of the rules-generic engine.
+    // The members are explicit because the delegates carry the names.
+    bool IBranchAndBoundRules<TState, TScore>.TryGetInitialSolution([MaybeNullWhen(false)] out TState solution)
+    {
+        if (InitialSolution is { } seed)
+        {
+            solution = seed();
+            return true;
+        }
+
+        solution = default;
+        return false;
+    }
+
+    bool IBranchAndBoundRules<TState, TScore>.IsComplete(TState state) => IsComplete(state);
+
+    TScore IBranchAndBoundRules<TState, TScore>.Evaluate(TState state) => Evaluate(state);
+
+    TScore IBranchAndBoundRules<TState, TScore>.Bound(TState state) => Bound(state);
+
+    IEnumerable<TState> IBranchAndBoundRules<TState, TScore>.Expand(TState state) => Expand(state);
+
 }

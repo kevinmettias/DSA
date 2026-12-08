@@ -71,61 +71,104 @@ public static class BranchAndBound
         where TState : notnull
         where TScore : IComparable<TScore>, IMinMaxValue<TScore>
         where TFrontier : class, IPriorityQueue<(TState State, TScore Bound), ByPriorityOrder<TState, TScore>>
+        => Search<TState, TScore, TFrontier, BranchAndBoundSteps<TState, TScore>>(start, steps, frontier);
+
+    /// <summary>
+    /// Finds the complete state with the lowest objective reachable from a start state, under a rules type
+    /// the engine compiles in (program S, R5: the statically composed form; the delegate steps are one rules
+    /// type), drawing candidates from a caller-chosen priority queue.
+    /// </summary>
+    /// <typeparam name="TState">The state type.</typeparam>
+    /// <typeparam name="TScore">The objective's type, smaller being better.</typeparam>
+    /// <typeparam name="TFrontier">The priority-queue witness the search draws partial states from.</typeparam>
+    /// <typeparam name="TRules">The rules, an instance struct carrying the problem's input.</typeparam>
+    /// <param name="start">The state the search starts from, partial or complete.</param>
+    /// <param name="rules">The search's rules and its optional initial solution.</param>
+    /// <param name="frontier">An empty priority queue the search fills with candidate (state, bound) pairs.</param>
+    /// <returns>The best complete state reached, or that none was.</returns>
+    /// <exception cref="ArgumentException">
+    /// The rules name an initial solution that is not complete, or the frontier already holds candidates.
+    /// </exception>
+    public static BranchAndBoundResult<TState, TScore> Search<TState, TScore, TFrontier, TRules>(
+        TState start,
+        TRules rules,
+        TFrontier frontier)
+        where TState : notnull
+        where TScore : IComparable<TScore>, IMinMaxValue<TScore>
+        where TFrontier : class, IPriorityQueue<(TState State, TScore Bound), ByPriorityOrder<TState, TScore>>
+        where TRules : struct, IBranchAndBoundRules<TState, TScore>
     {
-        if (frontier.Count != 0)
-        {
-            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
-        }
+        QueueWorkspace.RequireEmptyFrontier(frontier.Count, nameof(frontier));
+        var seeded = Seeded<TState, TScore, TRules>(start, rules);
+        frontier.Push((start, rules.Bound(start)));
 
-        var incumbent = TScore.MaxValue;
-        // The start state stands in until a complete one is found; the result's Solution is only
-        // meaningful when Found is true, so the placeholder is never read as an answer.
-        var best = start;
-        var found = false;
+        return Drain<TState, TScore, TFrontier, TRules>(rules, frontier, seeded);
+    }
 
-        if (steps.InitialSolution is { } seed)
-        {
-            var initial = seed();
-
-            if (!steps.IsComplete(initial))
-            {
-                throw new ArgumentException(IncompleteInitialSolutionMessage, nameof(steps));
-            }
-
-            incumbent = steps.Evaluate(initial);
-            best = initial;
-            found = true;
-        }
-
-        frontier.Push((start, steps.Bound(start)));
-
+    // Draws partial states lowest bound first, skipping any whose bound cannot beat the incumbent, keeping a
+    // complete state that improves on it and expanding the rest.
+    private static BranchAndBoundResult<TState, TScore> Drain<TState, TScore, TFrontier, TRules>(
+        TRules rules, TFrontier frontier, Incumbent<TState, TScore> best)
+        where TState : notnull
+        where TScore : IComparable<TScore>, IMinMaxValue<TScore>
+        where TFrontier : class, IPriorityQueue<(TState State, TScore Bound), ByPriorityOrder<TState, TScore>>
+        where TRules : struct, IBranchAndBoundRules<TState, TScore>
+    {
         while (frontier.TryPop(out var next))
         {
-            if (next.Bound.CompareTo(incumbent) >= 0)
+            if (next.Bound.CompareTo(best.Objective) >= 0)
             {
                 continue;
             }
 
-            if (steps.IsComplete(next.State))
+            if (rules.IsComplete(next.State))
             {
-                var objective = steps.Evaluate(next.State);
-
-                if (objective.CompareTo(incumbent) < 0)
-                {
-                    incumbent = objective;
-                    best = next.State;
-                    found = true;
-                }
-
+                best = Kept<TState, TScore, TRules>(rules, next.State, best);
                 continue;
             }
 
-            foreach (var child in steps.Expand(next.State))
+            foreach (var child in rules.Expand(next.State))
             {
-                frontier.Push((child, steps.Bound(child)));
+                frontier.Push((child, rules.Bound(child)));
             }
         }
 
-        return new BranchAndBoundResult<TState, TScore>(found, incumbent, best);
+        return new BranchAndBoundResult<TState, TScore>(best.Found, best.Objective, best.Best);
     }
+
+    // The better of the incumbent and a complete state, which replaces it only when its objective is strictly lower.
+    private static Incumbent<TState, TScore> Kept<TState, TScore, TRules>(TRules rules, TState complete, Incumbent<TState, TScore> best)
+        where TScore : IComparable<TScore>, IMinMaxValue<TScore>
+        where TRules : struct, IBranchAndBoundRules<TState, TScore>
+    {
+        var objective = rules.Evaluate(complete);
+        var improves = objective.CompareTo(best.Objective) < 0;
+
+        return improves ? new Incumbent<TState, TScore>(objective, complete, true) : best;
+    }
+
+    // The incumbent the search starts from: the rules' initial solution when they name one, which must be
+    // complete; otherwise the objective type's maximum, with the start state standing in as the best until a
+    // complete one is found - the result's Solution is only meaningful when Found is true, so the placeholder
+    // is never read as an answer.
+    private static Incumbent<TState, TScore> Seeded<TState, TScore, TRules>(TState start, TRules rules)
+        where TState : notnull
+        where TScore : IComparable<TScore>, IMinMaxValue<TScore>
+        where TRules : struct, IBranchAndBoundRules<TState, TScore>
+    {
+        if (!rules.TryGetInitialSolution(out var initial))
+        {
+            return new(TScore.MaxValue, start, false);
+        }
+
+        if (!rules.IsComplete(initial))
+        {
+            throw new ArgumentException(IncompleteInitialSolutionMessage, nameof(rules));
+        }
+
+        return new(rules.Evaluate(initial), initial, true);
+    }
+
+    // The best complete state found so far and its objective; Best is only an answer when Found is true.
+    private readonly record struct Incumbent<TState, TScore>(TScore Objective, TState Best, bool Found);
 }
