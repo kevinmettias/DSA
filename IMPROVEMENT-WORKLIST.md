@@ -14581,6 +14581,11 @@ investigations and eventual measurements.
        witnesses and `ConnectedComponents`/`Reduce.Graph` already compute. Recommended: express them
        through a grid successor witness filtered by colour, with the engine's visited set, when the Go
        model is next touched.
+       - Done (2026-12-07, owner: "express Go's flood fill through the grid walks"): each color's points
+         a `Grid` by `Grid.Where`, made once per color; groups by `Reduce.Graph`, dead groups and empty
+         regions by `ConnectedComponents.ReduceEach` with value states, liberties and borders as open
+         neighbors on another color's grid. Go tests unchanged; agreement with a plain flood fill on 300
+         random boards; seven mutations killed (ARCHITECTURE.md's decision log).
     3. *Knuth's minimax for code breaking*: a partition-minimizing guess over a hypothesis set. The
        information-reduction step is general (twenty questions, adaptive testing); one consumer so far,
        so recorded, not specified.

@@ -1,19 +1,35 @@
-using DSAExperimentation.Domain.Mathematics.Lattices;
+using DSAExperimentation.Algorithms.Graphs.Connectivity;
+using DSAExperimentation.Algorithms.Graphs.Reducing;
+using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.DataStructures.Graphs.Grids;
 
 namespace DSAExperimentation.Domain.Games.Go;
 
 // A Go board as an immutable value: a side by side grid of points, numbered row by row, each empty or
-// holding a stone, points joined to their four orthogonal neighbors (Mathematics/Lattices'
-// GridRegion, bounded). A group is a largest set of same-colored stones joined through one another,
-// and its liberties are the empty points next to any of them. Placing a stone or removing groups
-// returns a new board, so a game can keep every position it has passed through, as positional
-// superko asks. Two boards are equal when every point holds the same, which is what a position is
-// under positional superko.
+// holding a stone, points joined to their four orthogonal neighbors on a bounded board. A group is a
+// largest set of same-colored stones joined through one another, and its liberties are the empty
+// points next to any of them. Placing a stone or removing groups returns a new board, so a game can
+// keep every position it has passed through, as positional superko asks. Two boards are equal when
+// every point holds the same, which is what a position is under positional superko.
+//
+// Every search here is a walk the graph library already makes (the review of cc92615f, finding 10,
+// where the board had flood fills of its own). The points holding one color - Black, White or empty -
+// are a Grid whose open cells are exactly those points (Grid.Where), made once per color since the
+// board never changes: a group is a component of a stone color's grid, an empty region one of the
+// empty grid's, and Reduce.Graph and ConnectedComponents.ReduceEach walk them. What a walk folds in
+// about the other colors is read off their grids too: a stone's liberties are its open neighbors on
+// the empty grid, and the colors an empty region borders are whether its points have open neighbors
+// on either stone grid.
 /// <summary>A Go board: stones on points, groups and their liberties, and area scoring.</summary>
 public sealed class GoBoard : IEquatable<GoBoard>
 {
-    private readonly GridRegion _region;
+    // Empty, Black and White: what a point can hold, and so how many color grids there are.
+    private const int ColorCount = 3;
+
     private readonly GoStone[] _points;
+
+    // Each color's grid, by GoStone's value, made the first time a walk needs it.
+    private readonly Grid?[] _colorGrids = new Grid?[ColorCount];
 
     /// <summary>Makes an empty board.</summary>
     /// <param name="side">The board's side, one or more; 19, 13 and 9 are the common ones.</param>
@@ -24,12 +40,12 @@ public sealed class GoBoard : IEquatable<GoBoard>
 
     private GoBoard(int side, GoStone[] points)
     {
-        _region = new GridRegion(side, side, wraps: false);
+        Side = side;
         _points = points;
     }
 
     /// <summary>The board's side.</summary>
-    public int Side => _region.Rows;
+    public int Side { get; }
 
     /// <summary>How many points the board has: the side squared.</summary>
     public int PointCount => _points.Length;
@@ -55,26 +71,13 @@ public sealed class GoBoard : IEquatable<GoBoard>
     /// <returns>Every point of the stone's group, the stone's first.</returns>
     public List<int> GroupOf(int point)
     {
-        var color = _points[point];
-        var group = new List<int> { point };
-        var seen = new HashSet<int> { point };
-        var neighbors = new List<int>(GridDirections.Orthogonal.Length);
+        var successors = ColorSuccessors(_points[point]);
+        var collected = new PointCollector(Side, []);
 
-        for (var index = 0; index < group.Count; index++)
-        {
-            neighbors.Clear();
-            _region.AddNeighbors(group[index], GridDirections.Orthogonal, neighbors);
-
-            foreach (var neighbor in neighbors)
-            {
-                if (_points[neighbor] == color && seen.Add(neighbor))
-                {
-                    group.Add(neighbor);
-                }
-            }
-        }
-
-        return group;
+        return Reduce.Graph<
+            GridSuccessors, GridVertices, GridCell, CellChildren, NaturalChildOrder<GridCell, CellChildren>, CellChildren,
+            BreadthFirstReduceOrder<GridCell>, CollectPoints, PointCollector>(
+            successors, new GridVertices(ColorGrid(_points[point])), CellOf(point), collected).Points;
     }
 
     /// <summary>Counts the liberties of the group a stone belongs to.</summary>
@@ -82,14 +85,17 @@ public sealed class GoBoard : IEquatable<GoBoard>
     /// <returns>How many empty points touch the group.</returns>
     public int LibertiesOf(int point)
     {
-        var liberties = new HashSet<int>();
-        var neighbors = new List<int>(GridDirections.Orthogonal.Length);
+        var empty = ColorSuccessors(GoStone.Empty);
+        var liberties = new HashSet<GridCell>();
 
         foreach (var stone in GroupOf(point))
         {
-            neighbors.Clear();
-            _region.AddNeighbors(stone, GridDirections.Orthogonal, neighbors);
-            liberties.UnionWith(neighbors.Where(neighbor => _points[neighbor] == GoStone.Empty));
+            var open = empty.Successors(CellOf(stone));
+
+            for (var index = 0; index < open.Count; index++)
+            {
+                liberties.Add(open.Get(index));
+            }
         }
 
         return liberties.Count;
@@ -100,15 +106,16 @@ public sealed class GoBoard : IEquatable<GoBoard>
     /// <returns>A new board without them; this board itself when none has died.</returns>
     public GoBoard WithoutDeadGroups(GoStone color)
     {
-        var dead = new HashSet<int>();
+        var groups = ConnectedComponents.ReduceEach<
+            GridSuccessors, GridVertices, GridCell, CellChildren, BreadthFirstReduceOrder<GridCell>, JudgeLiberty, GroupLiberty>(
+            ColorSuccessors(color), new GridVertices(ColorGrid(color)), new GroupLiberty(ColorSuccessors(GoStone.Empty), null, false));
+        var dead = new List<int>();
 
-        for (var point = 0; point < PointCount; point++)
+        foreach (var group in groups)
         {
-            var inAGroupNotYetJudged = _points[point] == color && !dead.Contains(point);
-
-            if (inAGroupNotYetJudged && LibertiesOf(point) == 0)
+            if (!group.HasLiberty)
             {
-                dead.UnionWith(GroupOf(point));
+                dead.AddRange(GroupOf(PointOf(group.First!.Value)));
             }
         }
 
@@ -138,23 +145,21 @@ public sealed class GoBoard : IEquatable<GoBoard>
             _points.Count(point => point == GoStone.White) + whiteTerritory);
     }
 
-    // The empty points each color alone reaches, region by region.
+    // The empty points each color alone reaches, region by region: each empty region's size and the
+    // stone colors it borders, a region of the empty grid reduced at a time.
     private (int Black, int White) Territory()
     {
+        var regions = ConnectedComponents.ReduceEach<
+            GridSuccessors, GridVertices, GridCell, CellChildren, BreadthFirstReduceOrder<GridCell>, MeasureRegion, EmptyRegion>(
+            ColorSuccessors(GoStone.Empty), new GridVertices(ColorGrid(GoStone.Empty)),
+            new EmptyRegion(ColorSuccessors(GoStone.Black), ColorSuccessors(GoStone.White), 0, false, false));
         var black = 0;
         var white = 0;
-        var counted = new bool[PointCount];
 
-        for (var point = 0; point < PointCount; point++)
+        foreach (var region in regions)
         {
-            if (_points[point] != GoStone.Empty || counted[point])
-            {
-                continue;
-            }
-
-            var (size, borders) = EmptyRegion(point, counted);
-            black += borders == GoStone.Black ? size : 0;
-            white += borders == GoStone.White ? size : 0;
+            black += region.TouchesBlack && !region.TouchesWhite ? region.Size : 0;
+            white += region.TouchesWhite && !region.TouchesBlack ? region.Size : 0;
         }
 
         return (black, white);
@@ -185,41 +190,62 @@ public sealed class GoBoard : IEquatable<GoBoard>
         return new GoStone[side * side];
     }
 
-    // The empty region through a point, marked counted, and the one color it borders: Black or
-    // White when it touches only that color, Empty when it touches both or neither.
-    private (int Size, GoStone Borders) EmptyRegion(int start, bool[] counted)
+    // The grid whose open cells are the points holding a color.
+    private Grid ColorGrid(GoStone color) =>
+        _colorGrids[(int)color] ??= Grid.Where(new GridSize(Side, Side), new HoldsColor(_points, Side, color));
+
+    private GridSuccessors ColorSuccessors(GoStone color) => new(ColorGrid(color));
+
+    private GridCell CellOf(int point) => new(point / Side, point % Side);
+
+    private int PointOf(GridCell cell) => (cell.Row * Side) + cell.Col;
+
+    // Opens the points holding one color.
+    private readonly struct HoldsColor(GoStone[] points, int side, GoStone color) : IGridCellFilter
     {
-        var region = new List<int> { start };
-        var neighbors = new List<int>(GridDirections.Orthogonal.Length);
-        var touchesBlack = false;
-        var touchesWhite = false;
-        counted[start] = true;
+        public bool CanEnter(int row, int col) => points[(row * side) + col] == color;
+    }
 
-        for (var index = 0; index < region.Count; index++)
+    // The points a walk reaches, in the order it reaches them.
+    private readonly record struct PointCollector(int Side, List<int> Points);
+
+    private readonly struct CollectPoints : IReduceAlgebra<GridCell, PointCollector>
+    {
+        public static PointCollector Seed => new(0, []);
+
+        public static PointCollector Enter(PointCollector state, GridCell node, int depth)
         {
-            neighbors.Clear();
-            _region.AddNeighbors(region[index], GridDirections.Orthogonal, neighbors);
-
-            foreach (var neighbor in neighbors)
-            {
-                touchesBlack |= _points[neighbor] == GoStone.Black;
-                touchesWhite |= _points[neighbor] == GoStone.White;
-
-                if (_points[neighbor] == GoStone.Empty && !counted[neighbor])
-                {
-                    counted[neighbor] = true;
-                    region.Add(neighbor);
-                }
-            }
+            state.Points.Add((node.Row * state.Side) + node.Col);
+            return state;
         }
+    }
 
-        var borders = (touchesBlack, touchesWhite) switch
-        {
-            (true, false) => GoStone.Black,
-            (false, true) => GoStone.White,
-            _ => GoStone.Empty,
-        };
+    // A group's first stone and whether any of its stones has an empty neighbor: a value, so each group
+    // reduced from the seed keeps its own.
+    private readonly record struct GroupLiberty(GridSuccessors Empty, GridCell? First, bool HasLiberty);
 
-        return (region.Count, borders);
+    private readonly struct JudgeLiberty : IReduceAlgebra<GridCell, GroupLiberty>
+    {
+        public static GroupLiberty Seed => default;
+
+        public static GroupLiberty Enter(GroupLiberty state, GridCell node, int depth) =>
+            state with { First = state.First ?? node, HasLiberty = state.HasLiberty || state.Empty.Successors(node).Count > 0 };
+    }
+
+    // An empty region's size and whether it touches each stone color: a value, so each region reduced
+    // from the seed keeps its own.
+    private readonly record struct EmptyRegion(GridSuccessors Black, GridSuccessors White, int Size, bool TouchesBlack, bool TouchesWhite);
+
+    private readonly struct MeasureRegion : IReduceAlgebra<GridCell, EmptyRegion>
+    {
+        public static EmptyRegion Seed => default;
+
+        public static EmptyRegion Enter(EmptyRegion state, GridCell node, int depth) =>
+            state with
+            {
+                Size = state.Size + 1,
+                TouchesBlack = state.TouchesBlack || state.Black.Successors(node).Count > 0,
+                TouchesWhite = state.TouchesWhite || state.White.Successors(node).Count > 0,
+            };
     }
 }

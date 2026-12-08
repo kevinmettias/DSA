@@ -3260,6 +3260,10 @@ DSAExperimentation.Domain.Games.Draughts.DraughtsRules`1+CaptureSearch	requires	
 DSAExperimentation.Domain.Games.Draughts.DraughtsRules`1+Side	requires	DSAExperimentation.Domain.Games.Draughts.IDraughtsRules	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Games.Draughts.EnglishDraughts	implements	DSAExperimentation.Domain.Games.Draughts.IDraughtsRules	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Games.Draughts.InternationalDraughts	implements	DSAExperimentation.Domain.Games.Draughts.IDraughtsRules	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Games.Go.GoBoard+CollectPoints	implements	DSAExperimentation.Algorithms.Graphs.Reducing.IReduceAlgebra`2	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Games.Go.GoBoard+HoldsColor	implements	DSAExperimentation.DataStructures.Graphs.Grids.IGridCellFilter	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Games.Go.GoBoard+JudgeLiberty	implements	DSAExperimentation.Algorithms.Graphs.Reducing.IReduceAlgebra`2	Declared	declaration: implemented interface
+DSAExperimentation.Domain.Games.Go.GoBoard+MeasureRegion	implements	DSAExperimentation.Algorithms.Graphs.Reducing.IReduceAlgebra`2	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Games.Go.GoGame`1	requires	DSAExperimentation.Domain.Games.Go.IGoRules	Declared	declaration: generic constraint
 DSAExperimentation.Domain.Games.Go.SimpleKoRules	implements	DSAExperimentation.Domain.Games.Go.IGoRules	Declared	declaration: implemented interface
 DSAExperimentation.Domain.Games.Go.TrompTaylorRules	implements	DSAExperimentation.Domain.Games.Go.IGoRules	Declared	declaration: implemented interface
