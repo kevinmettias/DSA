@@ -1399,6 +1399,30 @@ have `Clear`, so one map serves many runs of an algorithm: `StampedDenseVertexSe
 O(1) by advancing a generation stamp, which is how `GraphEccentricity` runs a breadth-first search from every vertex
 with one reused workspace and no per-search reset. A caller can own that workspace too: an algorithm whose state is property maps (and a frontier) takes them as arguments, and the rule for them is stated once here. A supplied map, set or frontier is the caller's; the algorithm presumes it empty unless its contract says it accumulates across calls, as `Reduce.Graph`'s visited set does (vertices walked by earlier calls are not entered again); when the algorithm returns, what it filled holds the answer until the caller clears it; after a call that throws, every piece is unspecified until cleared; and a reset costs what the representation's reset costs - O(1) for a stamped map or set, O(n) for `ClearAndRelease` or a plain dense array. `ShortestPath.Dijkstra`'s workspace overload, `ZeroOneBreadthFirstDistances.From`'s void overload, the connectivity algorithms' workspace overloads (`StronglyConnectedComponents.Tarjan` and `BridgesAndArticulationPoints.Find` over the caller's discovery-index and low-link maps, `TopologicalSort.TrySort` over the caller's ready frontier and in-degree map, and `ConnectedComponents.Count` over the caller's visited set, which accumulates as `Reduce.Graph`'s does) and `SemiringPathSearch.FromSource`'s (the caller's indexed heap and best-value map, the map doubling as the settled set) are the reusable surface; bounded execution is the same surface over fixed storage - the indexed heap's capacity is fixed at construction, and Dijkstra's workspace overload runs over a `DaryHeap` on a `FixedIndexedBuffer` of one slot per edge plus one, every push a search can make - so once warm neither search allocates; the allocating overloads stay the convenience surface over the same body. That reset is logical: the stamped map's `Clear` leaves each value in place, unreadable, so `ClearAndRelease` is its physical reset, dropping the values as well (O(n) when the value type holds references). A computation that only writes a per-vertex output asks for `IVertexSink`, which promises no read-back; `IVertexMap` is retained storage over it, and `DiscardingVertexSink`, which keeps nothing, is a sink and not a map, so `ShortestPath`'s predecessors take either a recording map or the discarding sink and the compiler refuses the sink wherever reads are required. `PackedDenseVertexSet` is the packed representation of the dense set, one bit per vertex in 64-bit words where `DenseVertexSet` spends a byte: the same contract over another layout, chosen by naming a different type argument.
 
+Reusable is not bounded (the review of cc92615f, item 5). Five resource guarantees are kept apart, each a
+property a caller can rely on, and each workspace form is recorded against them:
+
+- *Reusable*: state allocated once serves later runs after a reset.
+- *Fixed-capacity*: the state's capacity is set before the run and cannot grow during it.
+- *Allocation-free execution*: the run allocates nothing on the managed heap.
+- *Bounded execution storage*: every piece of temporary storage the run needs has a stated bound.
+- *Caller-controlled storage*: the caller supplies the storage and owns its lifetime.
+
+| Workspace form | Reusable | Fixed-capacity | Allocation-free | Bounded storage | Caller-controlled | What the run still owns |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ShortestPath.Dijkstra` (frontier and three maps) | yes | only over a fixed frontier | only over a fixed frontier and a non-allocating element | frontier at most one entry per relaxed edge | yes | nothing |
+| `SemiringPathSearch` (indexed heap and best map) | yes | yes (heap sized for the universe) | yes over a stamped map and a non-allocating element | the universe | yes | nothing |
+| `SemiringRelaxation` (best map) | yes | yes (a dense map over the universe) | yes over a stamped map and a non-allocating element | the universe | yes | nothing |
+| `ZeroOneBreadthFirstDistances.From` (deque and distances) | yes | only over a fixed deque | only over a fixed deque | deque at most one entry per relaxed edge | yes | nothing |
+| `TopologicalSort` (frontier and in-degree map) | yes | only over a fixed frontier | no | the universe | partly | the sorted list it returns |
+| `StronglyConnectedComponents.Tarjan` (index, low-link, on-stack) | yes | no | no | the call stack, the graph's depth | partly | the recursion and the component lists |
+| `BridgesAndArticulationPoints` (index, low-link) | yes | no | no | the call stack, the graph's depth | partly | the recursion and the result lists |
+| `ConnectedComponents` count (visited set) | yes | no | no | each walk's frontier | partly | each walk's own stack or queue |
+| `Reduce.Graph` (visited set, accumulating) | yes | no | no | the walk's frontier | partly | the walk's own stack or queue |
+
+The element matters as much as the storage: `ExtendedMinPlus` over `BigInteger` allocates in arithmetic,
+so no realization over it is allocation-free whatever its workspace.
+
 The two tier contracts are laws, not labels: `TreeSuccessorsContractTests` and
 `DagSuccessorsContractTests` hold every library witness to them over a whole graph. The DAG law is
 that a depth-first walk tracking its current path never re-enters a vertex on it; the tree laws add

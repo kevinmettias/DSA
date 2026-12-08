@@ -41,27 +41,61 @@ public static class SemiringRelaxation
         where TEdges : struct, IEdges<TVertex, Element>
     {
         best = new DenseVertexMap<TVertex, Element, TVertices>(vertices);
-        best.Set(source, TSemiring.One);
 
-        for (var round = 0; round < vertices.Count - 1; round++)
-        {
-            if (!TryRelaxAll<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element>(weighted, vertices, best))
-            {
-                return true;
-            }
-        }
-
-        return !TryRelaxAll<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element>(weighted, vertices, best);
+        return TryFromSource<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, DenseVertexMap<TVertex, Element, TVertices>>(
+            weighted, vertices, source, best);
     }
 
-    // One round over every vertex's edges, in the universe's order; true when any value improved.
-    private static bool TryRelaxAll<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element>(
-        TWeighted weighted, TVertices vertices, DenseVertexMap<TVertex, Element, TVertices> best)
+    // The workspace form (the review of cc92615f, finding 6 and item 5): the result is the caller's map, so a
+    // caller relaxing from many sources over one universe allocates it once, and a stamped map resets in
+    // O(1) between runs. Rounds of relaxation need no other storage - no frontier, no settled set - so over a
+    // stamped map and an element that does not allocate the whole run allocates nothing: reusable,
+    // fixed-capacity, allocation-free and caller-controlled, in ARCHITECTURE.md's terms. The workspace rule
+    // applies: the map starts empty; on return it holds the answer until cleared; after a run that throws
+    // (a CheckedMinPlus sum the type cannot hold) it is unspecified until cleared.
+    /// <summary>
+    /// Finds every vertex's best path value from the source under the semiring, by rounds of relaxation, into a
+    /// caller-supplied map.
+    /// </summary>
+    /// <param name="weighted">The graph's adjacency, each edge carrying its semiring value.</param>
+    /// <param name="vertices">The universe that numbers every vertex of the graph; only its vertices' edges are relaxed.</param>
+    /// <param name="source">The vertex every path starts at, whose value is the semiring's One.</param>
+    /// <param name="best">
+    /// A map with no value set, which the search fills: each vertex the source reaches gets its best path value,
+    /// and an unreached vertex stays unset. Not final when the method returns false.
+    /// </param>
+    /// <returns>True when no cycle reachable from the source improves a path; false when one does.</returns>
+    public static bool TryFromSource<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, TBest>(
+        TWeighted weighted, TVertices vertices, TVertex source, TBest best)
         where TSemiring : struct, ISelectiveSemiring<Element>
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, Element>
         where TVertices : struct, IDenseVertices<TVertex>
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, Element>
+        where TBest : struct, IVertexMap<TVertex, Element>
+    {
+        best.Set(source, TSemiring.One);
+
+        for (var round = 0; round < vertices.Count - 1; round++)
+        {
+            if (!TryRelaxAll<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, TBest>(weighted, vertices, best))
+            {
+                return true;
+            }
+        }
+
+        return !TryRelaxAll<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, TBest>(weighted, vertices, best);
+    }
+
+    // One round over every vertex's edges, in the universe's order; true when any value improved.
+    private static bool TryRelaxAll<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, TBest>(
+        TWeighted weighted, TVertices vertices, TBest best)
+        where TSemiring : struct, ISelectiveSemiring<Element>
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, Element>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, Element>
+        where TBest : struct, IVertexMap<TVertex, Element>
     {
         var improved = false;
 
@@ -79,7 +113,7 @@ public static class SemiringRelaxation
             for (var i = 0; i < edges.Count; i++)
             {
                 var (edgeValue, neighbor) = edges.Get(i);
-                improved |= TryImprove<TSemiring, TVertices, TVertex, Element>(best, neighbor, TSemiring.Multiply(value, edgeValue));
+                improved |= TryImprove<TSemiring, TVertex, Element, TBest>(best, neighbor, TSemiring.Multiply(value, edgeValue));
             }
         }
 
@@ -87,11 +121,11 @@ public static class SemiringRelaxation
     }
 
     // Zero is no path at all - an edge that annihilates - so it never reaches the vertex.
-    private static bool TryImprove<TSemiring, TVertices, TVertex, Element>(
-        DenseVertexMap<TVertex, Element, TVertices> best, TVertex vertex, Element candidate)
+    private static bool TryImprove<TSemiring, TVertex, Element, TBest>(
+        TBest best, TVertex vertex, Element candidate)
         where TSemiring : struct, ISelectiveSemiring<Element>
-        where TVertices : struct, IDenseVertices<TVertex>
         where TVertex : notnull
+        where TBest : struct, IVertexMap<TVertex, Element>
     {
         if (EqualityComparer<Element>.Default.Equals(candidate, TSemiring.Zero))
         {

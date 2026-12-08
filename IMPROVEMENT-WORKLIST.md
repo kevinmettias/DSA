@@ -14480,6 +14480,23 @@ investigations and eventual measurements.
          table in ARCHITECTURE.md beside the workspace rule, then add a workspace form for
          `SemiringRelaxation`'s result; (b) the audit alone. Recommended: (a). The table is what the
          Rust `no_std` port will read.
+    - **Item 5, workspace guarantees, and finding 6 - DONE (2026-12-07), option (a).** ARCHITECTURE.md,
+      after the workspace rule, now keeps the review's five guarantees apart - reusable, fixed-capacity,
+      allocation-free execution, bounded execution storage, caller-controlled storage - and rates every
+      workspace form against them in a table, with what each run still owns: Dijkstra's and the 0-1
+      search's are bounded only over a fixed frontier; the semiring search and relaxation are fixed and
+      allocation-free over a stamped map and a non-allocating element; the topological sort, Tarjan,
+      bridges, the component count and `Reduce.Graph` still own their recursion, walk frontiers or
+      result lists. It notes that the element matters as much as the storage (`BigInteger` allocates).
+      - Finding 6: `SemiringRelaxation.TryFromSource` gains a workspace overload filling a caller's
+        `IVertexMap`; the allocating overload now forwards to it with a fresh dense map. Rounds of
+        relaxation keep no other state, so over a stamped map the run allocates nothing.
+      - Tests (`SemiringRelaxationWorkspaceTests`, 2): one stamped map serves a relaxation from each
+        of 24 vertices, every run's values and verdict equal to the allocating overload's; a hundred
+        runs over it stay within a 1 KiB allocation allowance. Load-bearing check: a relaxation that
+        never writes its improvement fails both suites' tests; restored byte-identically.
+      - Left: bounded forms for the recursive and list-producing algorithms (they need caller-supplied
+        output sinks and explicit stacks; nothing asks yet).
     6. *Numeric contract hardening (program D).*
        - `FloatingMinPlus`' downward overflow (finding 2). Options: (a) refuse it - `Multiply`
          throws when two finite operands sum to -∞, as `CheckedMinPlus` refuses an unrepresentable
