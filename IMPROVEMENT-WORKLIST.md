@@ -14949,6 +14949,17 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     running it, and the tree fold's record to the binary-tree fold (`TreeFold.ToBinaryTreeFold`).
     `BinarySlotFoldTests` (2). Left: an iterative DAG fold, caller-supplied fold workspace, cursor access
     in the folds, the missing records (S1's fold findings), and state-space search's frontier (S6).
+  - **S6 built (2026-12-08): state-space search's surface.** `GameTreeSearch` (`Value`,
+    `BestMoveByDeepening`) opens the depth-limited search's five axes to callers; the cutoff and table
+    witnesses, `TableEntry` and `ScoreBound` are public (`CanAnswer`, `SearchWindow` and the engine
+    internal); `PropertyMapTranspositionTable` puts a table on any `IPropertyMap`. `Negamax` and
+    `AlphaBeta` stay as the partly bound configurations they were. The rung table and statuses are in
+    ARCHITECTURE.md's decision log. `GameTreeSearchTests` (4; six mutations killed by it alone). Left:
+    symmetry reduction as the table's identity, a bounded table's replacement policy, `Backtrack` and
+    `BranchAndBound` with witnesses in place of delegates, Algorithm X's column choice and storage, and
+    the program's cross-family follow-ons (rungs 1 and 8, a static order witness for the trees, Prim and
+    decrease-key Dijkstra onto `IIndexedPriorityQueue`, meld, the general walk as a maintenance,
+    `GcdOperation`'s laws, the folds' remaining records).
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
