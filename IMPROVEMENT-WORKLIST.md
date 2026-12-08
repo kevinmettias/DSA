@@ -15216,6 +15216,24 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     implementation) is not yet in the index: deriving it needs the suites' configurations read from the
     test assembly, which the learning project does not reference, and a curated list would be the parallel
     catalog the strategy-surfaces directive rules out.
+  - **R5's remaining candidates, disposed of (2026-12-08, the directive's loop re-run).** After the bounded
+    transposition table, what R5 left needs a decision rather than more building:
+    - *An update contract across assignment and accumulation* - declined. Assignment and accumulation are
+      different semantics (a range sum after an assignment and after an addition differ), and the directive
+      holds that variations which change semantics are not held to one contract; the boundary they share,
+      the range query, is `IRangeQuery`, which both refinements already declare.
+    - *A range-add point-query form* - deferred to a consumer: `RangeFenwickTree` and `SegmentTree` with its
+      range action already answer it as a range update and a one-element query, so a contract of its own
+      waits for an algorithm written against exactly that capability.
+    - *A dedicated rung between `BinaryCutFold` and a tree fold over segment-tree witnesses* - deferred to a
+      consumer; nothing folds a segment tree through the general fold today, so the comparison has no arm.
+    - *Symmetry reduction* - needs a specification naming the first game and its symmetry group (scoped
+      under R5's state-space entry: positions and moves both map through the symmetry).
+    - *Balance and augmentation as policies of one balanced-tree composition* - needs a design
+      specification: the five trees fuse balance, augmentation and node layout differently, and the policy
+      boundaries are the decision, not the implementation.
+    - *The directive's right-to-left binary tree* - realized by composition (ARCHITECTURE.md's decision
+      log): no named composite until something consumes one.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
