@@ -14446,6 +14446,22 @@ investigations and eventual measurements.
          Recommended: (a), entered through the first real non-graph consumer - an arena's occupancy
          read as a key set is the nearest.
        - Must not: rename the graph contracts or add a contract with no consumer.
+    - **Item 3, general property storage - DONE (2026-12-07), option (a).** `IPropertySink`,
+      `IPropertyMap` and `IPropertySet` in `DataStructures/Capabilities/Properties/` - the vertex
+      contracts' members, moved up and keyed by any `TKey`. `IVertexSink`, `IVertexMap` and `IVertexSet`
+      now extend them and declare nothing of their own, so every graph algorithm keeps its names and
+      every witness (hashed, dense, stamped, packed, discarding) serves the general contracts unchanged.
+      The first non-graph consumer: `Memoizer.Memoize<TState, TResult, TMemo>` over a caller's
+      `IPropertyMap` - a dense map memoizes an int state space into an array, and a stamped one is
+      reused across unrelated queries with an O(1) clear. The memo may hold earlier results of the same
+      recurrence and accumulates, the one stated exception to the workspace rule's "starts empty".
+      ARCHITECTURE.md gains the `Capabilities/Properties/` row.
+      - Tests (`PropertyMapMemoTests`, 3): hashed, dense and stamped memos give the default memo's
+        answer (C(22, 11) lattice paths); a memo kept across calls computes nothing it holds; a stamped
+        memo cleared between queries recomputes from nothing. Load-bearing check: a memo run that never
+        reads the memo fails a test; restored byte-identically.
+      - Left: the arenas' and `IndexedHeap`'s keys reading the general contracts, and general names for
+        the witnesses and for `IDenseVertices` - each when a non-graph consumer needs it.
     4. *Representation and ownership (programs B and C).*
        - Facts: buffers (`IIndexedBuffer`, `FixedIndexedBuffer`, `GrowableIndexedBuffer`), live views
          (`HashMapLiveEntries`), stable handles (`ArenaHandle`), packed layouts

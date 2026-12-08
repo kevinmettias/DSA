@@ -1,3 +1,5 @@
+using DSAExperimentation.DataStructures.Capabilities.Properties;
+
 namespace DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
 // Not an IFoldAlgebra over DagFold, though a memoized recurrence is a fold over its
@@ -89,6 +91,32 @@ public static class Memoizer
         return run.Replay(start, run);
     }
 
+    // The memo as the caller's property map (the review of cc92615f, item 3): identity-indexed storage
+    // with no graph, so a hashed, dense or stamped map serves - a dense map over an int state space
+    // memoizes into an array, and a stamped one clears in O(1) between unrelated queries. The memo may
+    // already hold results: a state found there is not recomputed, so a memo kept across calls of the same
+    // recurrence accumulates, which is its contract's one exception to the workspace rule that a supplied
+    // map starts empty. A memo filled by a different recurrence answers wrongly; that is the caller's to
+    // keep apart.
+    /// <summary>Runs a recurrence from a start state, caching results in a caller-supplied property map.</summary>
+    /// <param name="start">The state whose result is wanted.</param>
+    /// <param name="recurrence">The recurrence to run; a cycle among its states overflows the stack.</param>
+    /// <param name="memo">
+    /// The cache: results it already holds are reused, and every state computed is added. Empty, or filled
+    /// only by earlier calls of this same recurrence.
+    /// </param>
+    /// <returns>The result <paramref name="recurrence"/> gives for <paramref name="start"/>.</returns>
+    public static TResult Memoize<TState, TResult, TMemo>(
+        TState start,
+        IRecurrence<TState, TResult> recurrence,
+        TMemo memo)
+        where TState : notnull
+        where TMemo : struct, IPropertyMap<TState, TResult>
+    {
+        var run = new MapMemoRun<TState, TResult, TMemo>(memo, recurrence);
+        return run.Replay(start, run);
+    }
+
     // The recursion a recurrence is handed: it owns the cache, and its Replay passes
     // `this` on to the next level, so the recursion is this object all the way down.
     // That is also why `rest` goes unread here - a run is already the recursion, and
@@ -108,6 +136,28 @@ public static class Memoizer
 
             var computed = recurrence.Replay(state, this);
             cache[state] = computed;
+
+            return computed;
+        }
+    }
+
+    // MemoRun over the caller's property map: the same recursion, the cache read and written through the
+    // map's contract.
+    private sealed class MapMemoRun<TState, TResult, TMemo>(
+        TMemo memo,
+        IRecurrence<TState, TResult> recurrence) : IRecurrence<TState, TResult>
+        where TState : notnull
+        where TMemo : struct, IPropertyMap<TState, TResult>
+    {
+        public TResult Replay(TState state, IRecurrence<TState, TResult> rest)
+        {
+            if (memo.TryGetValue(state, out var cached))
+            {
+                return cached;
+            }
+
+            var computed = recurrence.Replay(state, this);
+            memo.Set(state, computed);
 
             return computed;
         }
