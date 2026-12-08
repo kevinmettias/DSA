@@ -14761,6 +14761,10 @@ program: identity, representation, access and resource ownership. The owner's de
     an element - read by everything that takes a buffer (`DaryHeap`, `BoundedStack`); (b) survey only.
     Recommended: (a), the contract's third witness with a third growth law beside fixed and doubling.
   - Must not: change the existing buffers or what a consumer computes over them.
+  - **Built (2026-12-07), option (a).** `SegmentedIndexedBuffer` and its storage in
+    `DataStructures/Sequences/Arrays/`; `SegmentedIndexedBufferTests` (10: a list model at three chunk
+    sizes, growth moving nothing, chunk reuse and a non-allocating refill, `DaryHeap` and `BoundedStack`
+    over it, the size bounds); four mutations killed. Left: whether its access cost matters (item M).
 - **B4. General property storage through non-graph consumers (program B, item 04; 2026-12-07).**
   - Facts: the general contracts (`IPropertySink`, `IPropertyMap`, `IPropertySet`) serve every graph
     algorithm and one non-graph consumer, `Memoizer`; B2 added edge-keyed bridge sets and handle-keyed

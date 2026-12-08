@@ -1120,7 +1120,7 @@ co-locates with it:
 | `Graphs/States/` | `IStateSpace` and the two capabilities it joins, `IStateUniverse` (the numbering) and `IStateTransitions` (the moves and their bound); `IStateFilter`, `EveryState`, `StateNode`, `StateTopology`, `StateGraph`, and the value-vertex witnesses `StateChildren`, `StateSpaceSuccessors` and `StateSpaceVertices` (§13.7). A state space numbers its states and writes a state's successors into a buffer; `StateSpaceSuccessors` reads only the moves and `StateSpaceVertices` only the numbering, so a space too large to number can still be searched; `StateGraph` makes the explicit graph of the states a filter keeps, which a breadth-first walk then searches. `StateSpaceSuccessors` writes a state's kept moves into the one buffer the space sizes, dropping every successor the same filter left out, and `StateSpaceVertices` numbers those kept states once as a dense universe, so a walk over the two keeps no node per state, no per-state successor list and no built graph, and its visited set is a `bool[]` keyed by a state's rank. The spaces are Domain models' to state: a combination lock's turns (`LockTurns`), a sliding puzzle's slides (`PuzzleSlides`) |
 | `Sequences/` | `IRandomAccessSequence`, `ArraySequence`, `DynamicArraySequence`, `OffsetSequence`, `MatrixSequence`, `IMutableRandomAccessSequence`, `ArrayIndexedSequence`, `DynamicArrayIndexedSequence` (§9, §11, §13.6) |
 | `Sequences/Aggregates/` | `SparseTable` — power-of-two blocks answering an inclusive range in O(1) after O(n log n) preparation, for an idempotent monoid: the family's fourth decomposition, query-only (the architecture review of 2026-12-04, its range-query section); `PrefixSums`, `MatrixPrefixSums` — consume `Domain/Mathematics/Algebra`'s `IAbelianGroup` (§19.2); `PrefixSums` answers `IRangeQuery` as the family's prefix-interval decomposition |
-| `Sequences/Arrays/` | `ContiguousGroupBuffer`, `ContiguousGroupBufferStorage` (§14.1); `DynamicArrayStorage`, `DynamicArray` (§14.3) |
+| `Sequences/Arrays/` | `ContiguousGroupBuffer`, `ContiguousGroupBufferStorage` (§14.1); `DynamicArrayStorage`, `DynamicArray` (§14.3); `IIndexedBuffer` and its three witnesses by growth law - `FixedIndexedBuffer` (never grows), `GrowableIndexedBuffer` (doubles and copies), `SegmentedIndexedBuffer` with `SegmentedIndexedBufferStorage` (adds a fixed-size chunk and moves no element, B3) |
 | `Sequences/Circular/` | `CircularBuffer`, `IBufferCapacity`, `UnboundedCapacity`, `BoundedCapacity` — the wraparound structure the queue family configures, with its capacity a witness (§20) |
 | `Sequences/Cursors/` | `CursorSequence` — a sequence edited and read at a cursor between two `DynamicArray`s, the composition `Stack` makes with a cursor in place of LIFO (§4.1). LC 2296's text editor uses it; LC 1472's browser history declined it, measured, because its jumps of k pages cost O(k) transfers here against an index's O(1), which `ArrayCursorSequence` now supplies under the shared `ICursorSequence` capability |
 | `Sequences/Deques/` | `Deque`, `BoundedDeque` — `CircularBuffer` unbounded and bounded (§20) |
@@ -4178,6 +4178,15 @@ values unless that measures slower than making and unmaking moves. The foundatio
   that never started one) were each killed; the last survived until that case was tested. The
   allocation tests now take the least of three measured runs, after one failed once in the parallel
   suite with 4520 bytes charged to the thread, which the tiered JIT can do during a run.
+- **A segmented buffer (B3, the owner's development order item 03, 2026-12-07).** The storage survey
+  (dense and sparse, contiguous and segmented, ownership and borrowing; the ledger's B3) found no
+  segmented representation: every growable buffer doubles and copies, relocating every element.
+  `SegmentedIndexedBuffer` is `IIndexedBuffer`'s third witness: chunks of 2^k elements, an index split by
+  shift and mask, growth adding a chunk and moving nothing, chunks kept for reuse. `DaryHeap` and
+  `BoundedStack` run over it unchanged, which the tests show by sorting with a d-ary heap over it and
+  over the doubling buffer. Growth leaves earlier chunks the same arrays; a refill allocates nothing.
+  Four mutations (the offset mask, a chunk moved on growth, chunks reallocated on refill, the chunk
+  size bound) were each killed; the third survived until the refill's allocation was measured.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
