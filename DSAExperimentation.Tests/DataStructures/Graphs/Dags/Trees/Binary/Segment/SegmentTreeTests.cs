@@ -292,16 +292,17 @@ public sealed partial class SegmentTreeTests
     }
 
     // Bytes the calling thread allocates while making one object, kept alive until it is counted.
-    // The first pass loads and compiles what make() runs; the last pass is the one returned.
+    // The first pass loads and compiles what make() runs; the least pass is the one returned, since noise -
+    // a recompilation the tiered JIT charges to the thread - can only add to a pass, never take away.
     private static long AllocatedBy(Func<object> make)
     {
-        var allocated = 0L;
+        var allocated = long.MaxValue;
 
         for (var pass = 0; pass < Allocation.Passes; pass++)
         {
             var before = GC.GetAllocatedBytesForCurrentThread();
             var made = make();
-            allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+            allocated = Math.Min(allocated, GC.GetAllocatedBytesForCurrentThread() - before);
             GC.KeepAlive(made);
         }
 

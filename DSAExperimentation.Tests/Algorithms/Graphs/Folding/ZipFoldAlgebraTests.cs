@@ -60,15 +60,26 @@ public sealed partial class ZipFoldAlgebraTests
         (int, int)[] children = [(2, 2), (3, 3)];
         _ = Combine(children);
 
-        var before = GC.GetAllocatedBytesForCurrentThread();
-        for (var call = 0; call < RepeatedCalls; call++)
+        // The least of three measured batches: the tiered JIT can charge a recompilation to the thread during
+        // one of them when the suite runs in parallel, while a real allocation would show in every batch.
+        var least = long.MaxValue;
+
+        for (var batch = 0; batch < MeasuredBatches; batch++)
         {
-            _ = Combine(children);
+            var before = GC.GetAllocatedBytesForCurrentThread();
+
+            for (var call = 0; call < RepeatedCalls; call++)
+            {
+                _ = Combine(children);
+            }
+
+            least = Math.Min(least, GC.GetAllocatedBytesForCurrentThread() - before);
         }
 
-        Assert.True(GC.GetAllocatedBytesForCurrentThread() - before < AllocationAllowanceBytes);
+        Assert.True(least < AllocationAllowanceBytes);
     }
 
     private const int RepeatedCalls = 10_000;
     private const int AllocationAllowanceBytes = 1024;
+    private const int MeasuredBatches = 3;
 }

@@ -22,6 +22,7 @@ public sealed partial class FoldWorkspaceTests
     private const int MostEdges = 90;
     private const int Runs = 50;
     private const int AllocationAllowanceBytes = 1024;
+    private const int MeasuredBatches = 3;
     private const long Modulus = 1_000_000_007;
 
     [Fact]
@@ -83,18 +84,27 @@ public sealed partial class FoldWorkspaceTests
         TreeFold.Fold<ImplicitBinaryTree, int, RangeChildren, Signature, long>(tree, 0, default, workspace);
         DagFold.Fold<Ladder, int, RangeChildren, StampedDenseVertexMap<int, long, Identity>, Signature, long>(ladder, 0, default, memo, workspace);
 
-        var before = GC.GetAllocatedBytesForCurrentThread();
+        // The least of three measured batches: the tiered JIT can charge a recompilation to the thread during
+        // one of them when the suite runs in parallel, while an allocation per run would show in every batch.
+        var least = long.MaxValue;
 
-        for (var run = 0; run < Runs; run++)
+        for (var batch = 0; batch < MeasuredBatches; batch++)
         {
-            TreeFold.Fold<ImplicitBinaryTree, int, RangeChildren, Signature, long>(tree, 0, default, workspace);
-            memo.Clear();
-            DagFold.Fold<Ladder, int, RangeChildren, StampedDenseVertexMap<int, long, Identity>, Signature, long>(ladder, 0, default, memo, workspace);
+            var warm = GC.GetAllocatedBytesForCurrentThread();
+
+            for (var run = 0; run < Runs; run++)
+            {
+                TreeFold.Fold<ImplicitBinaryTree, int, RangeChildren, Signature, long>(tree, 0, default, workspace);
+                memo.Clear();
+                DagFold.Fold<Ladder, int, RangeChildren, StampedDenseVertexMap<int, long, Identity>, Signature, long>(ladder, 0, default, memo, workspace);
+            }
+
+            least = Math.Min(least, GC.GetAllocatedBytesForCurrentThread() - warm);
         }
 
-        Assert.True(GC.GetAllocatedBytesForCurrentThread() - before < AllocationAllowanceBytes);
+        Assert.True(least < AllocationAllowanceBytes);
 
-        before = GC.GetAllocatedBytesForCurrentThread();
+        var before = GC.GetAllocatedBytesForCurrentThread();
 
         for (var run = 0; run < Runs; run++)
         {

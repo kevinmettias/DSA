@@ -1,20 +1,21 @@
 namespace DSAExperimentation.Tests.DataStructures.Sequences.Linked.Fixtures;
 
-// What one object takes on the heap, read off the thread's allocation count: the last of a few
-// passes, so the first can JIT the factory, the way SegmentTreeTests reads its arenas.
+// What one object takes on the heap, read off the thread's allocation count: the least of a few
+// passes, so the first can JIT the factory and a recompilation charged to one pass cannot inflate the
+// answer, the way SegmentTreeTests reads its arenas.
 internal static class Allocations
 {
     private const int Passes = 3;
 
     public static long BytesOf(Func<object> make)
     {
-        long allocated = 0;
+        var allocated = long.MaxValue;
 
         for (var pass = 0; pass < Passes; pass++)
         {
             var before = GC.GetAllocatedBytesForCurrentThread();
             var made = make();
-            allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+            allocated = Math.Min(allocated, GC.GetAllocatedBytesForCurrentThread() - before);
             GC.KeepAlive(made);
         }
 

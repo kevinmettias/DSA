@@ -14,6 +14,7 @@ public sealed class HashMapLiveEntriesTests
     private const int CheckEvery = 97;
     private const int RepeatedWalks = 1000;
     private const int AllocationAllowanceBytes = 1024;
+    private const int MeasuredBatches = 3;
 
     [Fact]
     public void LiveEntries_MatchTheSnapshotsAndTheModel()
@@ -140,15 +141,25 @@ public sealed class HashMapLiveEntriesTests
         var map = MapOf([.. Enumerable.Range(0, KeyRange)]);
         var total = SumKeys(map);
 
-        var before = GC.GetAllocatedBytesForCurrentThread();
-        for (var walk = 0; walk < RepeatedWalks; walk++)
+        // The least of three measured batches: the tiered JIT can charge a recompilation to the thread during
+        // one of them when the suite runs in parallel, while a real allocation would show in every batch.
+        var least = long.MaxValue;
+
+        for (var batch = 0; batch < MeasuredBatches; batch++)
         {
-            total += SumKeys(map);
+            var walked = GC.GetAllocatedBytesForCurrentThread();
+
+            for (var walk = 0; walk < RepeatedWalks; walk++)
+            {
+                total += SumKeys(map);
+            }
+
+            least = Math.Min(least, GC.GetAllocatedBytesForCurrentThread() - walked);
         }
 
-        Assert.True(GC.GetAllocatedBytesForCurrentThread() - before < AllocationAllowanceBytes);
+        Assert.True(least < AllocationAllowanceBytes);
 
-        before = GC.GetAllocatedBytesForCurrentThread();
+        var before = GC.GetAllocatedBytesForCurrentThread();
         total += map.Keys.Sum();
         Assert.True(GC.GetAllocatedBytesForCurrentThread() - before >= KeyRange * sizeof(int));
         Assert.NotEqual(0, total);

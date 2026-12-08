@@ -18,6 +18,7 @@ public sealed class SemiringRelaxationWorkspaceTests
     private const int Seed = 2026;
     private const int Runs = 100;
     private const int AllocationAllowanceBytes = 1024;
+    private const int MeasuredBatches = 3;
 
     private static readonly ArrayVertices<int> Universe = new([.. Enumerable.Range(0, VertexCount)]);
 
@@ -53,14 +54,24 @@ public sealed class SemiringRelaxationWorkspaceTests
         var best = new StampedDenseVertexMap<int, int, ArrayVertices<int>>(Universe);
         Run(graph, best, 0);
 
-        var before = GC.GetAllocatedBytesForCurrentThread();
-        for (var run = 0; run < Runs; run++)
+        // The least of three measured batches: the tiered JIT can charge a recompilation to the thread during
+        // one of them when the suite runs in parallel, while an allocation per run would show in every batch.
+        var least = long.MaxValue;
+
+        for (var batch = 0; batch < MeasuredBatches; batch++)
         {
-            best.Clear();
-            Run(graph, best, run % VertexCount);
+            var before = GC.GetAllocatedBytesForCurrentThread();
+
+            for (var run = 0; run < Runs; run++)
+            {
+                best.Clear();
+                Run(graph, best, run % VertexCount);
+            }
+
+            least = Math.Min(least, GC.GetAllocatedBytesForCurrentThread() - before);
         }
 
-        Assert.True(GC.GetAllocatedBytesForCurrentThread() - before < AllocationAllowanceBytes);
+        Assert.True(least < AllocationAllowanceBytes);
     }
 
     private static bool Run(IntGraph graph, StampedDenseVertexMap<int, int, ArrayVertices<int>> best, int source) =>

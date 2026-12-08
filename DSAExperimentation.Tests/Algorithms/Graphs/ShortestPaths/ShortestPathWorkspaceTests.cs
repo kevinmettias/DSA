@@ -25,6 +25,7 @@ public sealed class ShortestPathWorkspaceTests
     private const int MaxWeight = 9;
     private const int Seed = 2026;
     private const int AllocationAllowanceBytes = 1024;
+    private const int MeasuredBatches = 3;
 
     private static readonly ArrayVertices<int> Universe = new([.. Enumerable.Range(0, VertexCount)]);
 
@@ -83,15 +84,25 @@ public sealed class ShortestPathWorkspaceTests
         var settled = new StampedDenseVertexSet<int, ArrayVertices<int>>(Universe);
         Bounded(graph, 0, frontier, distances, settled);
 
-        var before = GC.GetAllocatedBytesForCurrentThread();
-        for (var source = 0; source < VertexCount; source++)
+        // The least of three measured batches: the tiered JIT can charge a recompilation to the thread during
+        // one of them when the suite runs in parallel, while a real allocation would show in every batch.
+        var least = long.MaxValue;
+
+        for (var batch = 0; batch < MeasuredBatches; batch++)
         {
-            distances.Clear();
-            settled.Clear();
-            Bounded(graph, source, frontier, distances, settled);
+            var before = GC.GetAllocatedBytesForCurrentThread();
+
+            for (var source = 0; source < VertexCount; source++)
+            {
+                distances.Clear();
+                settled.Clear();
+                Bounded(graph, source, frontier, distances, settled);
+            }
+
+            least = Math.Min(least, GC.GetAllocatedBytesForCurrentThread() - before);
         }
 
-        Assert.True(GC.GetAllocatedBytesForCurrentThread() - before < AllocationAllowanceBytes);
+        Assert.True(least < AllocationAllowanceBytes);
 
         var branching = Enumerable.Range(0, VertexCount)
             .First(vertex => adjacency[vertex].Select(edge => edge.Target).Where(target => target != vertex).Distinct().Count() >= 2);

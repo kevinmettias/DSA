@@ -15027,6 +15027,11 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     `BinaryTreeFoldForms.cs`, which did not parse before S5 either. A file-scoped sweep therefore judges
     coverage only against the test files it is given. Left of the follow-ons: the folds' remaining records
     (each needs new Learning concepts at both ends) and a DAG-tier cursor form when a consumer appears.
+  - **Allocation tests steadied (2026-12-08):** two upper-bound allocation tests failed once each in the
+    parallel suite and passed alone (`SemiringRelaxationWorkspaceTests`, `ZipFoldAlgebraTests`): a
+    recompilation the tiered JIT charges to the thread lands in the measured window. Every allocation
+    measurement in the tests now reads the least of three batches or passes - noise only adds bytes - as
+    `BoundedReduceTests` and `TarjanBoundedTests` already did; the suite then passed three runs in a row.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

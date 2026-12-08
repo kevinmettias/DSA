@@ -23,6 +23,7 @@ public sealed class SemiringPathSearchWorkspaceTests
     private const int MaxWeight = 9;
     private const int Seed = 2026;
     private const int AllocationAllowanceBytes = 1024;
+    private const int MeasuredBatches = 3;
 
     private static readonly ArrayVertices<int> Universe = new([.. Enumerable.Range(0, VertexCount)]);
 
@@ -58,14 +59,24 @@ public sealed class SemiringPathSearchWorkspaceTests
         var best = new StampedBest(Universe);
         Search<MinPlus<int>>(graph, 0, frontier, best);
 
-        var before = GC.GetAllocatedBytesForCurrentThread();
-        for (var source = 0; source < VertexCount; source++)
+        // The least of three measured batches: the tiered JIT can charge a recompilation to the thread during
+        // one of them when the suite runs in parallel, while an allocation per run would show in every batch.
+        var least = long.MaxValue;
+
+        for (var batch = 0; batch < MeasuredBatches; batch++)
         {
-            best.Clear();
-            Search<MinPlus<int>>(graph, source, frontier, best);
+            var before = GC.GetAllocatedBytesForCurrentThread();
+
+            for (var source = 0; source < VertexCount; source++)
+            {
+                best.Clear();
+                Search<MinPlus<int>>(graph, source, frontier, best);
+            }
+
+            least = Math.Min(least, GC.GetAllocatedBytesForCurrentThread() - before);
         }
 
-        Assert.True(GC.GetAllocatedBytesForCurrentThread() - before < AllocationAllowanceBytes);
+        Assert.True(least < AllocationAllowanceBytes);
     }
 
     // 0 to 1 and 0 to 2 near the maximum, then 2 to 3 at ten: the checked sum throws mid-search, with

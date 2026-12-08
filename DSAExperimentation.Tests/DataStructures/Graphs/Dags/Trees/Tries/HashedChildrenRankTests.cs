@@ -11,6 +11,7 @@ public sealed class HashedChildrenRankTests
     private const int ChildCount = 40;
     private const int Sweeps = 200;
     private const int AllocationAllowanceBytes = 1024;
+    private const int MeasuredBatches = 3;
 
     [Fact]
     public void HashedChildren_RanksCoverEveryChildOnce_AndAllocateNothing()
@@ -42,14 +43,23 @@ public sealed class HashedChildrenRankTests
     private static long SweepAllocations(Func<object> fetch)
     {
         _ = fetch();
-        var before = GC.GetAllocatedBytesForCurrentThread();
+        // The least of three measured batches: the tiered JIT can charge a recompilation to the thread during
+        // one of them when the suite runs in parallel, while a real allocation would show in every batch.
+        var least = long.MaxValue;
 
-        for (var sweep = 0; sweep < Sweeps; sweep++)
+        for (var batch = 0; batch < MeasuredBatches; batch++)
         {
-            _ = fetch();
+            var before = GC.GetAllocatedBytesForCurrentThread();
+
+            for (var sweep = 0; sweep < Sweeps; sweep++)
+            {
+                _ = fetch();
+            }
+
+            least = Math.Min(least, GC.GetAllocatedBytesForCurrentThread() - before);
         }
 
-        return GC.GetAllocatedBytesForCurrentThread() - before;
+        return least;
     }
 
     // A node class of the test's own, which is what HashedNodeChildren exists for.
