@@ -25,7 +25,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 /// <typeparam name="TKeys">The buffer holding the keys in heap order.</typeparam>
 /// <typeparam name="TPositions">Each key's position in the heap.</typeparam>
 /// <typeparam name="TPriorities">Each key's priority.</typeparam>
-public sealed class KeyedIndexedHeap<TKey, TPriority, TOrder, TKeys, TPositions, TPriorities>
+public sealed class KeyedIndexedHeap<TKey, TPriority, TOrder, TKeys, TPositions, TPriorities> : IIndexedPriorityQueue<TKey, TPriority, TOrder>
     where TKey : notnull
     where TOrder : struct, IHeapOrder<TPriority>
     where TKeys : struct, IIndexedBuffer<TKey>

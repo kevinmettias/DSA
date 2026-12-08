@@ -1,4 +1,5 @@
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Properties;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
@@ -21,6 +22,12 @@ namespace DSAExperimentation.Algorithms.Graphs.Paths;
 // whole state is that map and the indexed heap. The allocating overload makes both per call; the
 // workspace overload (round 9, I3; the ledger's G5, options (a) and (c)) takes both from the caller - the
 // heap sized once for the universe, a fixed bound, so a search with a stamped map allocates nothing.
+//
+// The frontier is a strategy surface (program S, S2): the search is written once against
+// IIndexedPriorityQueue and a keying that turns a vertex into its frontier key. The dense overloads key by
+// the universe's index over IndexedHeap, as before; FromSourceByKey keys a vertex by itself, so a graph
+// whose vertices have no dense numbering runs over a KeyedIndexedHeap on hashed maps, or any other
+// implementation of the contract.
 /// <summary>Single-source best path values over a selective semiring: shortest, widest or reachable, by one search.</summary>
 public static class SemiringPathSearch
 {
@@ -41,8 +48,10 @@ public static class SemiringPathSearch
         where TEdges : struct, IEdges<TVertex, Element>
     {
         var best = new DenseVertexMap<TVertex, Element, TVertices>(vertices);
-        Search<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, DenseVertexMap<TVertex, Element, TVertices>>(
-            weighted, vertices, source, new IndexedHeap<Element, SemiringOrder<TSemiring, Element>>(vertices.Count), best);
+        Search<TSemiring, TWeighted, TVertex, TEdges, Element, int, DenseKeying<TVertex, TVertices>,
+            IndexedHeap<Element, SemiringOrder<TSemiring, Element>>, DenseVertexMap<TVertex, Element, TVertices>>(
+            weighted, new DenseKeying<TVertex, TVertices>(vertices), source,
+            new IndexedHeap<Element, SemiringOrder<TSemiring, Element>>(vertices.Count), best);
 
         return best;
     }
@@ -89,23 +98,62 @@ public static class SemiringPathSearch
             throw new ArgumentException(FrontierTooSmallMessage, nameof(frontier));
         }
 
-        Search<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, TBest>(weighted, vertices, source, frontier, best);
+        Search<TSemiring, TWeighted, TVertex, TEdges, Element, int, DenseKeying<TVertex, TVertices>,
+            IndexedHeap<Element, SemiringOrder<TSemiring, Element>>, TBest>(
+            weighted, new DenseKeying<TVertex, TVertices>(vertices), source, frontier, best);
     }
 
-    private static void Search<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, TBest>(
-        TWeighted weighted, TVertices vertices, TVertex source, IndexedHeap<Element, SemiringOrder<TSemiring, Element>> frontier, TBest best)
+    // The keyed form (S2): no universe; each vertex is its own frontier key, so the frontier is any
+    // IIndexedPriorityQueue over vertices - a KeyedIndexedHeap on hashed maps for a vertex type with no dense
+    // numbering. The workspace rule applies as for the dense form: the frontier starts empty and the map
+    // with no value set, and on return the frontier is empty again.
+    /// <summary>
+    /// Fills a caller-supplied map with every vertex's best path value from the source under the semiring, drawing
+    /// candidates from a caller-supplied indexed priority queue keyed by the vertices themselves.
+    /// </summary>
+    /// <param name="weighted">The graph's adjacency, each edge carrying its semiring value.</param>
+    /// <param name="source">The vertex every path starts at, whose value is the semiring's One.</param>
+    /// <param name="frontier">An empty queue keyed by vertex, which the search fills and empties.</param>
+    /// <param name="best">A map with no value set, which the search fills; it doubles as the settled set.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="frontier"/> is null.</exception>
+    /// <exception cref="ArgumentException"><paramref name="frontier"/> holds keys.</exception>
+    public static void FromSourceByKey<TSemiring, TWeighted, TVertex, TEdges, Element, TFrontier, TBest>(
+        TWeighted weighted, TVertex source, TFrontier frontier, TBest best)
         where TSemiring : struct, ISelectiveSemiring<Element>
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, Element>
-        where TVertices : struct, IDenseVertices<TVertex>
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, Element>
+        where TFrontier : IIndexedPriorityQueue<TVertex, Element, SemiringOrder<TSemiring, Element>>
         where TBest : struct, IVertexMap<TVertex, Element>
     {
-        frontier.Push(vertices.IndexOf(source), TSemiring.One);
+        ArgumentNullException.ThrowIfNull(frontier);
 
-        while (frontier.TryPop(out var index, out var value))
+        if (frontier.Count != 0)
         {
-            var vertex = vertices.VertexAt(index);
+            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
+        }
+
+        Search<TSemiring, TWeighted, TVertex, TEdges, Element, TVertex, SelfKeying<TVertex>, TFrontier, TBest>(
+            weighted, default, source, frontier, best);
+    }
+
+    // The search over any frontier and keying: a vertex becomes a frontier key and back through TKeying.
+    private static void Search<TSemiring, TWeighted, TVertex, TEdges, Element, TKey, TKeying, TFrontier, TBest>(
+        TWeighted weighted, TKeying keying, TVertex source, TFrontier frontier, TBest best)
+        where TSemiring : struct, ISelectiveSemiring<Element>
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, Element>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, Element>
+        where TKey : notnull
+        where TKeying : struct, IFrontierKeying<TVertex, TKey>
+        where TFrontier : IIndexedPriorityQueue<TKey, Element, SemiringOrder<TSemiring, Element>>
+        where TBest : struct, IVertexMap<TVertex, Element>
+    {
+        frontier.Push(keying.KeyOf(source), TSemiring.One);
+
+        while (frontier.TryPop(out var key, out var value))
+        {
+            var vertex = keying.VertexOf(key);
             best.Set(vertex, value);
 
             var edges = weighted.Successors(vertex);
@@ -120,7 +168,7 @@ public static class SemiringPathSearch
                     continue;
                 }
 
-                var next = vertices.IndexOf(neighbor);
+                var next = keying.KeyOf(neighbor);
                 var candidate = TSemiring.Multiply(value, edgeValue);
 
                 // Zero is no path at all - an edge that annihilates, or a min-plus sum past the type - so

@@ -7,10 +7,14 @@ namespace DSAExperimentation.Tests.DataStructures.Capabilities.PriorityQueues;
 
 // Every IPriorityQueue witness - Heap's hand-written sift, DaryHeap's walk over a complete-tree shape
 // and HeapByTopology's general walk - answers the contract's laws under both orders; and witnesses
-// that rank by the same order release the same sequence of priorities from the same pushes.
+// that rank by the same order release the same sequence of priorities from the same pushes. Since S2
+// (program S, 2026-12-08) the suite covers every implementation the inventory found outside it: both
+// linked heaps under both orders, a quaternary shape, and the segmented buffer - and the composed heap
+// under two sifts and the partially specialized binary heap.
 public sealed partial class PriorityQueueCapabilityTests
 {
     private const int Ternary = 3;
+    private const int Quaternary = 4;
 
     private static readonly int[] Pushes = [4, 1, 7, 1, 9, 0, 6];
 
@@ -109,5 +113,59 @@ public sealed partial class PriorityQueueCapabilityTests
     {
         protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() =>
             new DaryHeap<int, MaxHeapOrder<int>, BinaryHeapIndex, GrowableIndexedBuffer<int>>(new BinaryHeapIndex(), new());
+    }
+
+    public sealed class LeftistHeapByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MinHeapOrder<int>> Create() => new LeftistHeap<int, MinHeapOrder<int>>();
+    }
+
+    public sealed class LeftistHeapByMaximum : PriorityQueueContractTests<MaxHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() => new LeftistHeap<int, MaxHeapOrder<int>>();
+    }
+
+    public sealed class SkewHeapByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MinHeapOrder<int>> Create() => new SkewHeap<int, MinHeapOrder<int>>();
+    }
+
+    public sealed class SkewHeapByMaximum : PriorityQueueContractTests<MaxHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() => new SkewHeap<int, MaxHeapOrder<int>>();
+    }
+
+    public sealed class QuaternaryDaryHeapByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MinHeapOrder<int>> Create() =>
+            new DaryHeap<int, MinHeapOrder<int>, DaryHeapIndex, GrowableIndexedBuffer<int>>(new DaryHeapIndex(Quaternary), new());
+    }
+
+    // Over chunks of four, so the model replay crosses many chunk boundaries.
+    public sealed class SegmentedBufferQuaternaryDaryHeapByMaximum : PriorityQueueContractTests<MaxHeapOrder<int>>
+    {
+        private const int ChunkBits = 2;
+
+        protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() =>
+            new DaryHeap<int, MaxHeapOrder<int>, DaryHeapIndex, SegmentedIndexedBuffer<int>>(
+                new DaryHeapIndex(Quaternary), new SegmentedIndexedBuffer<int>(ChunkBits));
+    }
+
+    public sealed class ComposedHeapHoleSiftByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MinHeapOrder<int>> Create() =>
+            new ComposedHeap<int, MinHeapOrder<int>, DaryHeapIndex, GrowableIndexedBuffer<int>, HoleSift>(new DaryHeapIndex(Ternary), new());
+    }
+
+    public sealed class ComposedHeapBottomUpSiftByMaximum : PriorityQueueContractTests<MaxHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() =>
+            new ComposedHeap<int, MaxHeapOrder<int>, BinaryHeapIndex, SegmentedIndexedBuffer<int>, BottomUpSift>(new BinaryHeapIndex(), new());
+    }
+
+    public sealed class BinaryHeapByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MinHeapOrder<int>> Create() =>
+            new BinaryHeap<int, MinHeapOrder<int>, GrowableIndexedBuffer<int>>(new());
     }
 }

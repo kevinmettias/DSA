@@ -14919,6 +14919,17 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
   Then the range family (dedicated sum segment tree and hand-written Fenwick restored as rung-6 arms
   beside the general ones; `SparseTable` in the shared suite), the associative family (the ordered-set
   contract; a static order witness), and the folds (records with bound and open dimensions).
+  - **S2 built (2026-12-08): (a) to (e).** (a) The `IPriorityQueue` suite covers both linked heaps, a
+    quaternary shape, the segmented buffer, `ComposedHeap` and `BinaryHeap`. (b) `IHeapMaintenance` with
+    `SwapSift`, `HoleSift` and `BottomUpSift`, swapped through `ComposedHeap` (all four dimensions open);
+    the three leave the same array after every operation. (c) `IIndexedPriorityQueue`, satisfied by
+    `IndexedHeap` and `KeyedIndexedHeap` under one contract suite; `SemiringPathSearch` written against it
+    and a keying, with `FromSourceByKey` for vertices without a dense numbering. (d) `BinaryHeap`. (e) The
+    rung table, configuration statuses and records in ARCHITECTURE.md's decision log. Tests:
+    `HeapMaintenanceTests` (7), `IndexedPriorityQueueContractTests` (4 configurations, 12),
+    `SemiringPathSearchByKeyTests` (3), and the suite's 15 new configurations; mutations killed (see the
+    decision log). Left: rungs 1 and 8, the general walk as a maintenance, Prim and decrease-key Dijkstra
+    onto the contract, meld, measurement.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

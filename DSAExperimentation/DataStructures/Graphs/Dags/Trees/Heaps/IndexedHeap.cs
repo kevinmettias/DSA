@@ -8,13 +8,14 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 // Dijkstra's textbook forms ask of their queue: the frontier holds each vertex once, at its best known
 // priority, so it never grows past the vertex count and never carries a stale entry to skip.
 //
-// It is not a witness of IPriorityQueue: that relation releases every element pushed, duplicates
+// It is the dense-key implementation of IIndexedPriorityQueue (S2), beside KeyedIndexedHeap for keys of
+// any type. It is not a witness of IPriorityQueue: that relation releases every element pushed, duplicates
 // included, while this one keeps one priority per key and an update replaces it. The order is the static
 // TOrder over the priority, as for every heap here.
 /// <summary>A binary heap over integer keys, each held once, whose priorities can be updated in place.</summary>
 /// <typeparam name="TPriority">The priority each key is ranked by.</typeparam>
 /// <typeparam name="TOrder">The static priority ordering: minimum-first or maximum-first.</typeparam>
-public sealed class IndexedHeap<TPriority, TOrder>
+public sealed class IndexedHeap<TPriority, TOrder> : IIndexedPriorityQueue<int, TPriority, TOrder>
     where TOrder : struct, IHeapOrder<TPriority>
 {
     private const int Absent = -1;
