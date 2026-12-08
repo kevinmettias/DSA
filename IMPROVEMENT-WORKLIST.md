@@ -14818,6 +14818,112 @@ program: identity, representation, access and resource ownership. The owner's de
   Each keeps matched workloads, an explicit measurement scope, an A/A comparison, the correctness
   evidence beside the numbers, and inconclusive results recorded as such.
 
+### Program S: strategy surfaces and the specialization frontier (owner, 2026-12-08)
+
+The owner made strategy-surface development a cross-cutting L12 program beside A to H (ARCHITECTURE
+§21.10): every program explores its dimensions as surfaces and what is gained when they are removed,
+and phase 5's experiment infrastructure later discovers, tests and measures them. The owner's rulings:
+- Interfaces: §21.9's two rules are widened. A named intersection that adds no member or law is
+  justified as a substitution boundary or specialization target; maximize composability, not interface
+  count; a structural guarantee is told apart from an injected policy.
+- Every specialization record names the layer it replaces, the dimensions bound and still open, and the
+  state, operations and abstractions removed; configurations carry a status (possible, compatible,
+  implemented, admitted, verified, measured, excluded).
+- Do not create every possible implementation or add parameters only to make a family configurable:
+  each strategy is a meaningful computational, representational or experimental alternative.
+- Measurements stay deferred; the architecture and correctness work does not wait for them.
+- Order: first a read-only inventory of the main library; then the specialization frontiers of
+  representative families - folds, heaps, range aggregation, associative structures.
+- **S1. The inventory (read-only; started 2026-12-08).** For each area: the generic families and the
+  dimensions their parameters open; closed configurations exercised; partially specialized and
+  dedicated implementations; replacement contracts; experiments and specialization records; missing
+  surfaces (coupled dimensions); missing frontier comparisons.
+- **S1 findings (2026-12-08; four read-only surveys, their key claims spot-checked).** Rungs as §21.10
+  numbers them: 1 runtime-composed, 2 statically composed, 3 partially bound, 4 closed, 5 partially
+  specialized, 6 fully specialized, 7 problem-minimal, 8 hardware-specific.
+  - *Folds, reduces and walks.* Generic families: `TreeFold` (representation and identity through a
+    static or value witness, child order, evaluation recursive or iterative, algebra), `DagFold` and
+    `CheckedFold` (memo by overload, recursive only), `Reduce.Tree/Graph` (order strategy, algebra with
+    early stop, caller visited set), `Reduce.Binary`, `BoundedReduce` (frame cursor, caller frames),
+    `SweepReduce`, `BinaryCutFold`, the traversals. Partially specialized: `TreeFoldRecursion` (memo
+    removed), `InOrderReduceOrder` (representation and arity removed), `InOrderSlotReduceOrder`,
+    `BinaryCutFold`. Dedicated: `InOrderTraversal`, `ParentChain`, `Memoizer`, hand-written problem arms.
+    Contracts: `IFoldAlgebra`, `IFoldEvaluationStrategy`, `IReduceOrderStrategy`, `IFrameCursor`,
+    `IChildOrder`, the successor suites; no shared suite for the fold engines or reduce orders.
+    Experiments: fold tiers, recursive against iterative, binary fold forms, tree representations,
+    reduce orders, visit guards; several without baseline rows. Records: graph to DAG fold, DAG to tree
+    fold, tree fold to segment tree. Coupled: evaluation open only at the tree tier (`DagFold` overflowed
+    on a 3,000-deep skewed tree); fold workspace always internal; cursor access tied to order and tier,
+    and exclusive of `IChildOrder`; no library binary fold over slots; folds return the root only;
+    `InOrderReduceOrder` ignores its successor and order arguments. Missing rungs: 1 everywhere; 5 for
+    memo removal and in-order forms; 6 between `BinaryCutFold` and a tree fold over segment-tree
+    witnesses; 7 for the DAG problems (no hand-memoized arm); 8.
+  - *Heaps and priority queues.* Families: `DaryHeap` (order, shape, storage; arity compile-time only
+    when binary), `KeyedIndexedHeap`, `BucketQueue`. `Heap` is written by hand, not a closed `DaryHeap`;
+    `HeapByTopology` is the general derivation; `IndexedHeap` is `KeyedIndexedHeap`'s dense dedicated
+    form; the linked heaps are dedicated and share no meld engine. `IPriorityQueue` has a shared suite,
+    but `LeftistHeap`, `SkewHeap`, a quaternary `DaryHeap` and the segmented buffer are not in it. No
+    contract names a decrease-key queue (`IndexedHeap` and `KeyedIndexedHeap` share none) or meld. One
+    experiment: hand sift against the general walk (about 88x to 260x). Coupled: sifting cannot be
+    swapped without the class; the general walk is welded to binary arity and `HeapArray`; the
+    decrease-key frontier is hard-wired to `IndexedHeap` in Prim, decrease-key Dijkstra and the
+    semiring search; every frontier parameter is `class`-constrained, excluding struct frontiers.
+    Missing rungs: 1; 3 (arity, storage and map sweeps); 4 against `Heap` (correctness only); 5 (a
+    dedicated sift over open storage); 6 except `Heap`; 7 (0-1 BFS and Dial unbenchmarked); 8. No
+    specialization record for heaps.
+  - *Range aggregation.* Families: `SegmentTree` (monoid, range action), `FenwickTree` (abelian group),
+    `PrefixFenwickTree`, `RangeFenwickTree` (a product group), `SparseTable` (idempotent), `PrefixSums`,
+    `MatrixPrefixSums`, `Scan`. **No dedicated rung exists:** `LazySegmentTree` was merged into
+    `SegmentTree` (§13.10) and the hand-written Fenwick loops and two-tree range form were replaced
+    (§13.13), so §21.10's own example, a dedicated sum segment tree beside the monoid tree configured
+    for addition, has nothing to stand on. `IRangeQuery` is the one shared contract (`SparseTable` not in
+    its suite; no update or prefix contract). `SparseTable` and `PrefixFenwickTree` have no consumers.
+    Coupled: storage tied to decomposition; evaluation not swappable (no direct-arithmetic arm); update
+    kinds tied to structures; no range-add point-query form; `DirectProduct` only for groups, so
+    solutions keep parallel min and max trees; `GcdOperation` declared only a monoid. Missing rungs: 1;
+    3 and 4 (no structure-against-structure comparisons beyond two); 6; 8.
+  - *Associative and ordered.* Families: `HashMap` (equality as a runtime comparer; chaining, load
+    factor, growth fixed), `Set` (over `HashMap`), `ParetoFrontier` (static dominance order), the tries
+    (key reading, letter, child store, payload; alphabet and layout), the hashed and dense vertex maps
+    (identity witness or universe). Dedicated against configured: `ArrayNodeTrie` against the prefix
+    sets, `TwoFieldBitTrie` against `BitTrieSet`, `PooledCountedBitTrie` against the counted multiset,
+    the dense vertex maps against the hashed. No shared contract: the five ordered sets (B6's law test
+    instead), `IntervalSet` against `IntervalSearchTree`, `HashMap` and `Set` (no interface at all, not
+    the property contracts). Coupled: the trees take a runtime `IComparer` and require `IComparable` -
+    where heaps, windows, Pareto and identity use static witnesses; equality split between
+    `IEqualityComparer` and `IVertexIdentity`; balance, augmentation and node layout fused per tree;
+    trie stores tied to the node payload. Missing rungs: balancing policies never compared; no store or
+    hash comparison as a strategy swap; no rung 1.
+  - *State-space search.* `DepthLimitedSearch` opens cutoff, transposition, ordering and evaluation
+    internally, but the public surface fixes three configurations; memo engines over `IRecurrence`
+    (hashed, dense, any `IPropertyMap`, tabulations) have a differential suite; `Backtrack` and
+    `BranchAndBound` take delegates only; Algorithm X fixes column choice and storage; symmetry
+    reduction is absent from game search. No specialization records for search.
+  - *Across the library.* (1) Rung 1 is absent everywhere and rung 8 nearly so (only `RankSelect`'s
+    PDEP). (2) No configuration has a recorded status. (3) The Learning project's
+    `SpecializationRecord` holds the two ends, the implementations and the evidence; it has no field
+    for the replaced contract, and its prose aspects lack the bound and open dimensions §21.10 asks for;
+    records exist for six concepts only (folds, range aggregation, monotone search), none for heaps,
+    associative structures or search. (4) Substitution boundaries that the revised §21.9 now justifies
+    and that are missing: an ordered set, an indexed (decrease-key) priority queue, meld, a map shared
+    by `HashMap` and the property contracts, prefix and update contracts for range structures, an
+    overlap contract for the two interval structures. (5) Order as a runtime comparer and as a static
+    witness coexists without a comparison.
+- **S2. The heap family's frontier (next; §21.10's worked example).** In order: (a) the shared
+  `IPriorityQueue` suite configured for every implementation (both linked heaps, quaternary, segmented
+  storage); (b) sifting as a surface - a maintenance witness swapped without changing storage, order or
+  arity, with the current swap sift, a hole sift and the general walk over `DaryHeapSuccessors`; (c) an
+  indexed priority queue contract that `IndexedHeap` and `KeyedIndexedHeap` satisfy; (d) a partially
+  specialized binary heap (dedicated binary arithmetic, open storage and order) between a closed
+  `DaryHeap` and `Heap`; (e) the configuration statuses and specialization records for the family.
+  Then the range family (dedicated sum segment tree and hand-written Fenwick restored as rung-6 arms
+  beside the general ones; `SparseTable` in the shared suite), the associative family (the ordered-set
+  contract; a static order witness), and the folds (records with bound and open dimensions).
+- **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
+  (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
+  sets share - and against which a general and a dedicated ordered set are compared - is justified.
+  Reopened for S's associative family.
+
 ### L12 continuous operation (owner, 2026-12-03)
 
 The owner asked for development to run continuously for days at a time, like the mod manager's

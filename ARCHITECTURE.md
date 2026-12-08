@@ -6205,12 +6205,20 @@ history, and each points here.
   an algorithm requires (§5 steps 1 and 2), or the exact layer a strategy replaces (§17.5, L6). The
   concept index and the experiments need such contracts in order to say what relates to what. A
   second implementation is still the usual evidence. A contract with one implementation and no law,
-  capability or strategy surface to name stays speculative cost and is still refused.
+  capability or strategy surface to name stays speculative cost and is still refused. Widened by the
+  owner on 2026-12-08 (§21.10): an interface is justified when it states an independently meaningful
+  capability, a mathematical or behavioural guarantee, a refinement, a meaningful intersection of
+  existing capabilities, a strategy substitution boundary, or a specialization target against which
+  several implementations are verified and compared.
 - **A refinement must add something (owner, 2026-12-06).** A refining contract introduces at least
   one meaningful capability, guarantee or restriction. One that adds none - an empty marker kept
   for a domain's name or a historical owner - is folded into the contract it refines. §13's
   law-or-member rule says where a refinement lives; this rule says whether it exists.
-  `IIndexedSequence` was folded under it (L12 item O1).
+  `IIndexedSequence` was folded under it (L12 item O1). Revised by the owner on 2026-12-08 (§21.10): a
+  named intersection that adds no member or law is no longer an empty marker when it fixes a common
+  substitution boundary - one contract that a general composition, a partly specialized and a
+  dedicated implementation all satisfy, so they can be verified and compared under it. Only a marker
+  kept for a name or a historical owner, standing for no such boundary, is still folded.
 - **Representation contracts may be shared where the laws are shared (§4, §5 step 5).** Two domains
   share a contract when their structures satisfy the same laws at the call sites that rely on them,
   checked against those call sites (§8). Binary child slots shared by binary trees, binary tries and
@@ -6227,3 +6235,81 @@ history, and each points here.
   five witnesses sit beside their structures under `Graphs/Dags/Trees/` (§13.7), sharing the one `OffsetChildren` view,
   and the structures and their recursions are unchanged; P2.6-W2 derived the heap's sift on the
   general walk beside the hand-written one (`HeapByTopology`, §13.7).
+
+### 21.10 Strategy surfaces and the specialization frontier (owner, 2026-12-08)
+
+Strategy surfaces are one of the library's central concerns, not a later benchmarking feature. The
+objective was always to find each computation's most general useful formulation, its independently
+configurable dimensions, and the whole frontier between fully composed and dedicated implementations.
+Topology, arity, identity, representation, access, algebra, workspace and execution are the dimensions
+along which specialization happens; a strategy surface is how one of them is exposed, combined and
+investigated; a specialization experiment says which parts of that space are worth keeping. So
+strategy-surface work runs through every program (L12's program S, beside A to H) rather than waiting
+for phase 5's experiment infrastructure, which discovers, tests and measures the surfaces later.
+
+- **The frontier has eight rungs, and is a graph, not a ladder.** (1) Runtime-composed: chosen during
+  execution, an experimental comparison surface only. (2) Fully statically composed: every meaningful
+  representation, policy and strategy injected. (3) Partially bound: some dimensions fixed, others
+  open. (4) Closed: every parameter chosen, the general implementation unchanged. (5) Partially
+  specialized: selected general components replaced by dedicated ones, others kept. (6) Fully
+  specialized library implementation: the contract implemented directly, with no generalized
+  machinery it does not need. (7) Problem-minimal: one application's exact requirements, possibly a
+  narrower contract. (8) Hardware-specific: an instruction set, memory hierarchy or execution model.
+  Several paths lead from the general form to a dedicated one, each removing different machinery.
+- **A dimension is open, bound or eliminated.** Open: the caller configures it. Bound: a strategy is
+  chosen but its abstraction remains (a closed generic argument). Eliminated: the implementation has no
+  machinery for it. Binding is not eliminating - `Graph<TreeTopology, BinaryArity, Order>`, a tree
+  generic in arity and order, a binary tree generic in order, and a dedicated right-to-left binary tree
+  are four implementations - and whether the compiler erases the difference is what is measured.
+- **Every meaningful replacement boundary is a surface,** at every level: a primitive (rank and select,
+  hashing, copying), storage, access, representation, a maintenance operation (sifting, rotation), a
+  computational operation (relaxation, partitioning, aggregation), an algorithm, a data structure, a
+  mechanism, a whole solution. A surface names what is replaceable and the contract that must not
+  change - heap sifting swapped without touching storage, order or arity; whole heaps compared without
+  forcing one onto the other's sifting.
+- **Surfaces compose hierarchically.** A shortest-path search is a frontier (topology, storage, order,
+  sifting), property storage (density, reset, identity, ownership), a path algebra (relaxation,
+  numeric realization, overflow policy) and successor access (explicit or implicit, indexed or cursor);
+  each part may be general, partly specialized or dedicated independently of the others, and no
+  component keeps an abstraction only because the computation around it is general.
+- **What is compared must be named,** as §21.2 already requires: an alternative reduction, algorithm,
+  representation, evaluation, structural specialization, algebra, semantic policy, resource strategy,
+  hardware or language realization. Implementations of one behaviour are held to one result; a
+  dedicated sum segment tree replaces a monoid segment tree configured for addition, not every
+  configuration of it.
+- **Configurations have a status,** because the Cartesian product of a family's dimensions is not the
+  set of valid ones, and a compiler accepting the type arguments proves nothing (a traversal engine can
+  accept an algebra that lacks the exit events it needs): possible, compatible (requirements and
+  guarantees agree), implemented, admitted (selected for an experiment), verified (to a stated level),
+  measured, excluded (with the reason recorded).
+- **A specialization record names the layer it replaces.** Beside §21.4's fields it gives the replaced
+  contract, the bound and the remaining open dimensions, the added guarantees, the removed state,
+  operations and abstractions, the proof obligation, the resource change and the performance evidence.
+  Records are extended across the library, not kept mainly for the folds.
+- **Contracts form a refinement graph, and interfaces are cheap where they mark a boundary.** The
+  standing principle: maximize the composability of independently meaningful capabilities, not the
+  number of interfaces. Small contracts for capabilities, properties and guarantees refine along
+  independent dimensions; an algorithm states the intersection it needs through generic constraints,
+  and a named composite exists when it is a concept of its own, recurs, adds a law (a binary search
+  tree's key order constrains positions), or fixes a substitution boundary against which a general, a
+  partly specialized and a dedicated implementation are verified and compared (§21.9 as revised). A
+  structural guarantee is told apart from an injected policy: right-to-left traversal is a child order
+  an algorithm injects (`IChildOrder`) unless the structure itself promises that enumeration. C# does
+  not make an implementation of both parents an implementation of their named composite; a general
+  form provides it by declaration or adapter, and an adapter is part of that arm's cost (§21.2).
+- **Three graphs are developed together:** the contract graph (capabilities, intersections,
+  refinements, guarantees), the implementation graph (general compositions, partial specializations,
+  dedicated realizations), and the experiment graph (equivalent implementations, controlled
+  substitutions, measured costs). An experiment selects implementations satisfying one shared contract
+  and investigates their differences. Greatest useful generality in contracts, greatest possible
+  specialization in implementations.
+- **The method for every substantive family:** discover the general computation (meaning, operations,
+  laws); identify the dimensions that genuinely vary; establish the surfaces and their replacement
+  contracts; build composable implementations without speculative parameters; explore partial
+  specialization (bind some dimensions, replace some components); keep dedicated implementations;
+  verify compatible compositions, alone and combined; measure the frontier (deferred under the current
+  ruling); record the findings. Each program explores what happens when its dimensions are removed, not
+  only how to expose more of them.
+- **Learning.** A structure is studied vertically (general contract to dedicated implementation),
+  horizontally (independently studied parts combined), by alternative reductions, and by realization
+  (language, memory, execution, hardware); Study Lab's exercises can be drawn from these relationships.
