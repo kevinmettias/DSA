@@ -19,8 +19,6 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 public sealed class PairingHeap<Element, TOrder> : IMeldablePriorityQueue<Element, TOrder, PairingHeap<Element, TOrder>>
     where TOrder : struct, IHeapOrder<Element>
 {
-    private const string SelfMeldMessage = "A heap cannot meld with itself.";
-
     private readonly List<Node> _pairs = [];
     private Node? _root;
 
@@ -81,7 +79,7 @@ public sealed class PairingHeap<Element, TOrder> : IMeldablePriorityQueue<Elemen
 
         if (ReferenceEquals(other, this))
         {
-            throw new ArgumentException(SelfMeldMessage, nameof(other));
+            throw new ArgumentException(QueueWorkspace.SelfMeldMessage, nameof(other));
         }
 
         _root = Link(_root, other._root);

@@ -19,7 +19,7 @@ namespace DSAExperimentation.Tests.Algorithms.Graphs.Paths;
 // (S7) runs keyed by the universe's index over a KeyedIndexedHeap on stamped dense maps, with the same
 // frontier and a stamped best-value map reused for every graph, and finds the same values again; it too
 // refuses a frontier that already holds a key.
-public sealed class SemiringPathSearchByKeyTests
+public sealed partial class SemiringPathSearchByKeyTests
 {
     private const int VertexCount = 25;
     private const int EdgeCount = 70;

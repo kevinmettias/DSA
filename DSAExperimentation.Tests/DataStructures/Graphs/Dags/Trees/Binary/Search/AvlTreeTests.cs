@@ -153,39 +153,58 @@ public sealed partial class AvlTreeTests
     }
 
     [Fact]
-    public void AStructOrderAndAComparerObject_AnswerAsTheSortedSetUnderTheSameOrder()
+    public void AStructOrderAndAComparer_AnswerAsTheSortedSetUnderTheSameOrder()
     {
         var descending = Comparer<int>.Create((left, right) => right.CompareTo(left));
         var tree = new AvlTree<int, Descending>(default);
-        var byObject = new AvlTree<int>(descending);
+        var byComparer = new AvlTree<int>(descending);
         var model = new SortedSet<int>(descending);
         var random = new Random(Seed);
 
-        for (var operation = 0; operation < Operations; operation++)
+        for (var step = 0; step < Operations; step++)
         {
-            var value = random.Next(Values);
+            var (operation, value) = ((SetOperation)random.Next(3), random.Next(Values));
+            var expected = Expected(model, operation, value);
 
-            switch (random.Next(3))
-            {
-                case 0:
-                    var removed = model.Remove(value);
-                    Assert.Equal(removed, tree.TryDelete(value));
-                    Assert.Equal(removed, byObject.TryDelete(value));
-                    break;
-                case 1:
-                    tree.Insert(value);
-                    byObject.Insert(value);
-                    model.Add(value);
-                    break;
-                default:
-                    Assert.Equal(model.Contains(value), tree.Has(value));
-                    Assert.Equal(model.Contains(value), byObject.Has(value));
-                    break;
-            }
-
+            Assert.Equal(expected, Applied(tree, operation, value));
+            Assert.Equal(expected, Applied(byComparer, operation, value));
+            Assert.Equal(model.Count, tree.Count);
+            Assert.Equal(model.Count, byComparer.Count);
             AssertExtremes(model, tree);
-            AssertExtremes(model, byObject);
+            AssertExtremes(model, byComparer);
         }
+    }
+
+    // What the sorted set answers for an operation, applying it: whether a value was removed, true for an
+    // insert, whether a value is held.
+    private static bool Expected(SortedSet<int> model, SetOperation operation, int value)
+    {
+        if (operation == SetOperation.Remove)
+        {
+            return model.Remove(value);
+        }
+
+        if (operation == SetOperation.Insert)
+        {
+            model.Add(value);
+            return true;
+        }
+
+        return model.Contains(value);
+    }
+
+    // What a tree answers for the same operation, applying it.
+    private static bool Applied(IRemovableOrderedSet<int> set, SetOperation operation, int value) => operation switch
+    {
+        SetOperation.Remove => set.TryDelete(value),
+        SetOperation.Insert => Inserted(set, value),
+        _ => set.Has(value),
+    };
+
+    private static bool Inserted(IRemovableOrderedSet<int> set, int value)
+    {
+        set.Insert(value);
+        return true;
     }
 
     private static void AssertExtremes(SortedSet<int> model, IOrderedSet<int> set)
@@ -288,6 +307,13 @@ public sealed partial class AvlTreeTests
     // Larger values first: a static order the library does not ship, so the order dimension is shown open.
     private readonly struct Descending : IComparer<int>
     {
-        public int Compare(int x, int y) => y.CompareTo(x);
+        public int Compare(int left, int right) => right.CompareTo(left);
+    }
+
+    private enum SetOperation
+    {
+        Remove,
+        Insert,
+        Look,
     }
 }

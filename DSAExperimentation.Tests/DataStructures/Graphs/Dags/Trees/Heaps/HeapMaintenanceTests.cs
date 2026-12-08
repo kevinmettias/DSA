@@ -13,7 +13,7 @@ namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Heaps;
 // open), HeapByTopology (the walk welded to binary arity and HeapArray) and Heap (all by hand) release the
 // same elements in the same order - ties included, which shows they break ties by one rule, the first of
 // the highest-priority children.
-public sealed class HeapMaintenanceTests
+public sealed partial class HeapMaintenanceTests
 {
     private const int Seed = 2026;
     private const int Operations = 3000;

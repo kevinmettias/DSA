@@ -42,38 +42,13 @@ public readonly struct HoleSift : IHeapMaintenance
         where TStorage : struct, IIndexedBuffer<Element>
     {
         var held = store.Get(index);
+        var best = HeapChildren.HighestPriority<Element, TOrder, TTree, TStorage>(tree, store, index);
 
-        while (true)
+        while (best >= 0 && TOrder.HasPriority(store.Get(best), held))
         {
-            var best = -1;
-            var bestValue = held;
-            var first = tree.FirstChild(index);
-
-            for (var offset = 0; offset < tree.BranchingFactor; offset++)
-            {
-                var child = first + offset;
-
-                if (child >= store.Count)
-                {
-                    break;
-                }
-
-                var value = store.Get(child);
-
-                if (TOrder.HasPriority(value, bestValue))
-                {
-                    best = child;
-                    bestValue = value;
-                }
-            }
-
-            if (best < 0)
-            {
-                break;
-            }
-
-            store.Set(index, bestValue);
+            store.Set(index, store.Get(best));
             index = best;
+            best = HeapChildren.HighestPriority<Element, TOrder, TTree, TStorage>(tree, store, index);
         }
 
         store.Set(index, held);

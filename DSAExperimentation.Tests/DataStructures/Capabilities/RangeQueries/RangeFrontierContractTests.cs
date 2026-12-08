@@ -14,7 +14,7 @@ namespace DSAExperimentation.Tests.DataStructures.Capabilities.RangeQueries;
 // and over a fixed sequence, every structure whose algebra the workload allows (IRangeQuery) - SparseTable
 // only under minimum, since it needs an idempotent operation. The dedicated Fenwick tree's linear build
 // leaves the slots the general tree's element-by-element build leaves, read through every prefix.
-public sealed class RangeFrontierContractTests
+public sealed partial class RangeFrontierContractTests
 {
     private const int Seed = 2026;
     private const int Length = 37;
@@ -113,21 +113,21 @@ public sealed class RangeFrontierContractTests
         Assert.Throws<ArgumentOutOfRangeException>(() => fenwick.Query(0, 4));
     }
 
-    private static (IPointAssignRangeQuery<int>, Func<int, int, int>) Assigning(string name, int[] values) => name switch
+    private static (IPointAssignRangeQuery<int> Structure, Func<int, int, int> Combine) Assigning(string name, int[] values) => name switch
     {
         "SegmentTreeSum" => (new SegmentTree<int, Addition<int>>(values), Sum),
         "SumSegmentTree" => (new SumSegmentTree<int>(values), Sum),
         _ => (new SegmentTree<int, Minimum<int>>(values), Math.Min),
     };
 
-    private static (IPointAddRangeQuery<int>, Func<int, int, int>) Adding(string name, int[] values) => name switch
+    private static (IPointAddRangeQuery<int> Structure, Func<int, int, int> Combine) Adding(string name, int[] values) => name switch
     {
         "FenwickTreeSum" => (new FenwickTree<int, Addition<int>>(values), Sum),
         "SumFenwickTree" => (new SumFenwickTree<int>(values), Sum),
         _ => (new FenwickTree<int, BitwiseXor<int>>(values), (a, b) => a ^ b),
     };
 
-    private static (IRangeQuery<int>, Func<int, int, int>) Static(string name, int[] values) => name switch
+    private static (IRangeQuery<int> Structure, Func<int, int, int> Combine) Static(string name, int[] values) => name switch
     {
         "SegmentTreeSum" or "SumSegmentTree" => Assigning(name, values),
         "FenwickTreeSum" or "SumFenwickTree" => Adding(name, values),

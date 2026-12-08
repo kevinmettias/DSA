@@ -15009,6 +15009,14 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     implementation contract asks for. Running it over the files changed since 38c7d2fef found 173 findings
     on changed lines (library and tests); the next step brings the library's to zero or to waivers with
     reasons, and the cheap test ones with them.
+  - **Lint debt cleared (2026-12-08):** library findings on Program S's changed lines are none (fixed, or
+    waived in `suppressions.json` with reasons matching standing waivers); `QueueWorkspace` and
+    `HeapChildren` remove the repeated refusals and the repeated child scan. The tests keep 48 advisory
+    findings (undocumented nested configurations, long test methods), the kinds the older suites carry.
+    The sweep's recipe: `check.exe` built from the standards repository into `F:/build`, every check of
+    every applicable phase run over the changed files with `--include-tests --advisory --json`, findings
+    kept on lines changed since the program's base. Left of the follow-ons: cursor access in the folds and
+    the folds' remaining records (each needs new Learning concepts at both ends).
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

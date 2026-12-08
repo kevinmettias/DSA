@@ -1,5 +1,6 @@
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Properties;
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 
 namespace DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 
@@ -36,8 +37,6 @@ namespace DSAExperimentation.Algorithms.Graphs.TopologicalSort;
 /// <summary>Orders a graph's nodes so each precedes its children, or reports that a cycle prevents it.</summary>
 public static class TopologicalSort
 {
-    private const string FrontierNotEmptyMessage = "The frontier must start empty.";
-
     /// <summary>
     /// Orders the nodes so each precedes all of its children, releasing each node's children in <c>TOrder</c>'s order.
     /// </summary>
@@ -88,7 +87,7 @@ public static class TopologicalSort
     {
         if (frontier.Count != 0)
         {
-            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
+            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
         }
 
         return Sort<
@@ -250,7 +249,7 @@ public static class TopologicalSort
     {
         if (frontier.Count != 0)
         {
-            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
+            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
         }
 
         return Sort<TVertex, TSuccessors, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, TFrontier, TInDegree>(

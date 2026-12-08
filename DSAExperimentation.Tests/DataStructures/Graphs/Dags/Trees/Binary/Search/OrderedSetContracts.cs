@@ -1,0 +1,67 @@
+using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
+
+namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Binary.Search;
+
+// The ordered sets' configurations, each running its contract's suite: the five search trees, the AVL tree
+// under both its run-time and its static order (S12).
+public static partial class OrderedSetContracts
+{
+    public sealed class BinarySearchTreeOrderedSetContract : RemovableOrderedSetContractTests
+    {
+        protected override IOrderedSet<int> Create() => new BinarySearchTree<int>();
+    }
+
+    public sealed class AvlTreeOrderedSetContract : RemovableOrderedSetContractTests
+    {
+        protected override IOrderedSet<int> Create() => new AvlTree<int>();
+    }
+
+    // The order bound statically (S12): the same AVL engine over a struct comparer, the comparison inlined.
+    public sealed class AvlTreeNaturalOrderOrderedSetContract : RemovableOrderedSetContractTests
+    {
+        protected override IOrderedSet<int> Create() => new AvlTree<int, NaturalOrderComparer<int>>(default);
+    }
+
+    public sealed class TreapOrderedSetContract : RemovableOrderedSetContractTests
+    {
+        protected override IOrderedSet<int> Create() => new Treap<int>(new Random(Seed));
+    }
+
+    public sealed class LeftLeaningRedBlackTreeOrderedSetContract : OrderedSetContractTests
+    {
+        protected override IOrderedSet<int> Create() => new LeftLeaningRedBlackTree<int>();
+    }
+
+    public sealed class OrderStatisticTreapOrderedSetContract : RemovableOrderedSetContractTests
+    {
+        [Fact]
+        public void SelectAndRankOf_FollowTheModelsOrder()
+        {
+            IOrderStatisticSet<int> set = new OrderStatisticTreap<int>(new Random(Seed));
+            var model = new SortedSet<int>();
+            var random = new Random(Seed + 2);
+
+            for (var operation = 0; operation < Operations; operation++)
+            {
+                var value = random.Next(Values);
+
+                if (random.Next(3) == 0)
+                {
+                    Assert.Equal(model.Remove(value), set.TryDelete(value));
+                }
+                else
+                {
+                    set.Insert(value);
+                    model.Add(value);
+                }
+            }
+
+            var ordered = model.ToArray();
+            Assert.Equal(ordered, Enumerable.Range(0, set.Count).Select(set.Select));
+            Assert.All(Enumerable.Range(0, Values), value => Assert.Equal(ordered.Count(held => held < value), set.RankOf(value)));
+        }
+
+        protected override IOrderedSet<int> Create() => new OrderStatisticTreap<int>(new Random(Seed));
+    }
+}

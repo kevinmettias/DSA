@@ -31,7 +31,6 @@ namespace DSAExperimentation.Algorithms.Search.BranchAndBound;
 public static class BranchAndBound
 {
     private const string IncompleteInitialSolutionMessage = "The initial solution the steps name is not complete.";
-    private const string FrontierNotEmptyMessage = "The frontier must start empty.";
 
     /// <summary>Finds the complete state with the lowest objective reachable from a start state.</summary>
     /// <typeparam name="TState">The state type.</typeparam>
@@ -75,7 +74,7 @@ public static class BranchAndBound
     {
         if (frontier.Count != 0)
         {
-            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
+            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
         }
 
         var incumbent = TScore.MaxValue;

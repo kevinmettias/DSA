@@ -8,7 +8,7 @@ namespace DSAExperimentation.Tests.Algorithms.Graphs.Dags.Trees.Folding;
 // trees it computes what TreeFold over the binary topology computes for height and size, and what a hand
 // recursion computes for a sum; and where TreeFold's compacted children cannot tell a lone left child from
 // a lone right one, it can: a position-sensitive serialization of each tree matches the hand-written one.
-public sealed class BinarySlotFoldTests
+public sealed partial class BinarySlotFoldTests
 {
     private const int Seed = 2026;
     private const int Trees = 300;
@@ -63,7 +63,9 @@ public sealed class BinarySlotFoldTests
             var parent = nodes[random.Next(nodes.Count)];
             var child = new BinaryTreeNode<int>(random.Next(100));
 
-            if (parent.Left is null && (parent.Right is not null || random.Next(2) == 0))
+            var leftWhenFree = parent.Right is not null || random.Next(2) == 0;
+
+            if (parent.Left is null && leftWhenFree)
             {
                 parent.Left = child;
             }
@@ -82,9 +84,25 @@ public sealed class BinarySlotFoldTests
         return root;
     }
 
-    private static int HandSum(BinaryTreeNode<int>? node) => node is null ? 0 : node.Value + HandSum(node.Left) + HandSum(node.Right);
+    private static int HandSum(BinaryTreeNode<int>? node)
+    {
+        if (node is null)
+        {
+            return 0;
+        }
 
-    private static string HandShape(BinaryTreeNode<int>? node) => node is null ? "." : $"({HandShape(node.Left)} {node.Value} {HandShape(node.Right)})";
+        return node.Value + HandSum(node.Left) + HandSum(node.Right);
+    }
+
+    private static string HandShape(BinaryTreeNode<int>? node)
+    {
+        if (node is null)
+        {
+            return ".";
+        }
+
+        return $"({HandShape(node.Left)} {node.Value} {HandShape(node.Right)})";
+    }
 
     private readonly struct Height : IBinarySlotFoldAlgebra<BinaryTreeNode<int>, int>
     {

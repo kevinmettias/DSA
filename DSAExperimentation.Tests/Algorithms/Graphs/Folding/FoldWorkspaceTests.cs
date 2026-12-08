@@ -14,7 +14,7 @@ namespace DSAExperimentation.Tests.Algorithms.Graphs.Folding;
 // own fold. Over successors that allocate nothing, folds on a warm workspace allocate nothing, where the
 // allocating overloads allocate a result stack each. A fold whose algebra throws leaves entries on the
 // workspace yet serves the next fold correctly, and Clear drops them; a null workspace is refused.
-public sealed class FoldWorkspaceTests
+public sealed partial class FoldWorkspaceTests
 {
     private const int Seed = 2026;
     private const int Trials = 100;
@@ -74,7 +74,7 @@ public sealed class FoldWorkspaceTests
     }
 
     [Fact]
-    public void OnAWarmWorkspace_FoldsAllocateNothing_WhereTheAllocatingOverloadsDo()
+    public void OnAWarmWorkspace_FoldsAllocateNothing_WhereTheAllocatingOverloadsAllocate()
     {
         var workspace = new FoldWorkspace<long>();
         var memo = new StampedDenseVertexMap<int, long, Identity>(new Identity(VertexCount));
@@ -229,7 +229,14 @@ public sealed class FoldWorkspaceTests
     {
         public long Empty => 0;
 
-        public long Combine(int node, ReadOnlySpan<long> children) =>
-            node == vertex ? throw new InvalidOperationException() : default(Signature).Combine(node, children);
+        public long Combine(int node, ReadOnlySpan<long> children)
+        {
+            if (node == vertex)
+            {
+                throw new InvalidOperationException();
+            }
+
+            return default(Signature).Combine(node, children);
+        }
     }
 }

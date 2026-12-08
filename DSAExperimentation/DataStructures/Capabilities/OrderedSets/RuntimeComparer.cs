@@ -5,20 +5,20 @@ namespace DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 // one configuration among the static ones. Each comparison is the interface call through the object it
 // always was; the struct only lets the runtime choice and the static choices share one tree.
 /// <summary>A comparer object carried as a struct comparer, the run-time configuration of a search tree's order.</summary>
-/// <typeparam name="T">The value type.</typeparam>
-public readonly struct RuntimeComparer<T> : IComparer<T>
+/// <typeparam name="TValue">The value type.</typeparam>
+public readonly struct RuntimeComparer<TValue> : IComparer<TValue>
 {
-    private readonly IComparer<T> _comparer;
+    private readonly IComparer<TValue> _comparer;
 
     /// <summary>Carries a comparer object.</summary>
     /// <param name="comparer">The order to compare by.</param>
     /// <exception cref="ArgumentNullException"><paramref name="comparer"/> is null.</exception>
-    public RuntimeComparer(IComparer<T> comparer)
+    public RuntimeComparer(IComparer<TValue> comparer)
     {
         ArgumentNullException.ThrowIfNull(comparer);
         _comparer = comparer;
     }
 
     /// <inheritdoc/>
-    public int Compare(T? x, T? y) => _comparer.Compare(x, y);
+    public int Compare(TValue? left, TValue? right) => _comparer.Compare(left, right);
 }

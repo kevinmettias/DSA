@@ -71,10 +71,7 @@ public static partial class ShortestPath
     {
         ArgumentNullException.ThrowIfNull(frontier);
 
-        if (frontier.Count != 0)
-        {
-            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
-        }
+        QueueWorkspace.RequireEmptyFrontier(frontier.Count, nameof(frontier));
 
         var distances = new DenseVertexMap<TVertex, TWeight, TVertices>(vertices);
         var settled = new bool[vertices.Count];
@@ -93,24 +90,29 @@ public static partial class ShortestPath
                 var (weight, neighbor) = edges.Get(i);
                 var next = vertices.IndexOf(neighbor);
 
-                if (settled[next])
+                if (!settled[next])
                 {
-                    continue;
-                }
-
-                var candidate = distance + weight;
-
-                if (!frontier.Contains(next))
-                {
-                    frontier.Push(next, candidate);
-                }
-                else if (candidate < frontier.PriorityOf(next))
-                {
-                    frontier.Update(next, candidate);
+                    OfferDistance<TWeight, TFrontier>(frontier, next, distance + weight);
                 }
             }
         }
 
         return distances;
+    }
+
+    // An unsettled vertex enters the frontier at the candidate distance, or is lowered to it when the candidate
+    // beats its best known one.
+    private static void OfferDistance<TWeight, TFrontier>(TFrontier frontier, int vertex, TWeight candidate)
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where TFrontier : class, IIndexedPriorityQueue<int, TWeight, MinHeapOrder<TWeight>>
+    {
+        if (!frontier.Contains(vertex))
+        {
+            frontier.Push(vertex, candidate);
+        }
+        else if (candidate < frontier.PriorityOf(vertex))
+        {
+            frontier.Update(vertex, candidate);
+        }
     }
 }

@@ -4475,6 +4475,24 @@ values unless that measures slower than making and unmaking moves. The foundatio
   fold ignoring the workspace, the caller's memo left empty, and `Clear` dropping nothing; the last two
   survived the first draft, whose memo check read only entries that existed and which never looked at
   the stack after `Clear`.
+- **Program S brought to the code standards (2026-12-08).** S2 to S13 landed without the code-standards
+  sweep the implementation contract asks for. Run over the 78 C# files they changed, every check of every
+  phase that applies to this repository found 174 findings on changed lines, 86 in library code. The
+  library's are now none: most were fixed and the rest waived where this repository already waives the
+  same shape. Fixed: the frontier, buffer and self-meld refusals, a private constant repeated in eleven
+  files, now `QueueWorkspace`'s, with the searches' emptiness check one call; the sifts' unbounded loops,
+  one primitive (`HeapChildren.HighestPriority`, the first of a position's highest-priority children) now
+  serving the swap, hole and bottom-up sifts, each loop stating its end, and `BinaryHeap` its own binary
+  form; `FoldIteration`'s mutable frame and unbounded loop, the frame now replaced on advance and the step
+  split into `TryAdvance` and `Finish`; Prim's growth and the decrease-key offer extracted; the new types'
+  single-letter names, member order, restated docs, conditional arms and literals. Waived, each with its
+  reason in `suppressions.json`: the five- and six-axis signatures (as `AlphaBeta` and `FoldRecursion`
+  are), the TryGet `default!` (as `Heap` is), `Contains` as the membership name, the class-and-constructor
+  prefix the responsibility check counts as a hidden module, and two loops whose split would only move the
+  finding into a parameter count. In the tests, which the gate does not judge, the cheap findings went with
+  them: partial classes, three suites' configurations nested in a container as `PriorityQueueCapabilityTests`
+  nests its own, a switch's arms extracted, clearer names. Three mutations of the new shared pieces were
+  each killed, and every suite passes unchanged in count.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

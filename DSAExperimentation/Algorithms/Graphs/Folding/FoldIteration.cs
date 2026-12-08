@@ -41,83 +41,126 @@ internal static class FoldIteration
         }
 
         var bottom = stack.Top;
-        var frames = new Frames<TVertex, TOrderedChildren>();
-        frames.Push(new(root, TOrder.Apply(successors.Successors(root)), bottom));
+        var walk = new Walk<TVertex, TOrderedChildren, TResult>(stack);
+        walk.Push(new(root, TOrder.Apply(successors.Successors(root)), bottom, 0));
+        var result = algebra.Empty;
 
-        while (true)
+        while (walk.Count > 0)
         {
-            ref var frame = ref frames.Top;
-
-            if (frame.Next < frame.Children.Count)
+            if (walk.Top.Next < walk.Top.Children.Count)
             {
-                var child = frame.Children.Get(frame.Next);
-                frame.Next++;
-
-                if (memo.TryRecall(child, out var childResult))
-                {
-                    stack.Push(childResult);
-                }
-                else if (memo.TryOpen(child))
-                {
-                    // The push may move the frames, so the reference above is not used again this turn.
-                    frames.Push(new(child, TOrder.Apply(successors.Successors(child)), stack.Top));
-                }
-                else if (memo.Aborted)
+                if (!TryAdvance<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TMemo, TAlgebra, TResult>(successors, memo, algebra, walk))
                 {
                     stack.PopTo(bottom);
                     return algebra.Empty;
                 }
-                else
-                {
-                    stack.Push(algebra.Empty);
-                }
-
-                continue;
             }
-
-            var vertex = frame.Vertex;
-            var result = algebra.Combine(vertex, stack.Since(frame.Start));
-            stack.PopTo(frame.Start);
-            memo.Close(vertex, result);
-            frames.Pop();
-
-            if (frames.Count == 0)
+            else
             {
-                return result;
+                result = Finish<TVertex, TOrderedChildren, TMemo, TAlgebra, TResult>(memo, algebra, walk);
             }
-
-            stack.Push(result);
         }
+
+        return result;
     }
 
-    // One level of the walk: the vertex, its children in TOrder, the next to fold, and where their results
-    // begin on the fold stack.
-    private struct Frame<TVertex, TOrderedChildren>(TVertex vertex, TOrderedChildren children, int start)
+    // Takes the top frame's next child: a finished one's result is recalled, an unopened one becomes the new
+    // top frame, and one the memo refuses ends the walk if the refusal aborts, else contributes Empty. False
+    // means the walk aborted.
+    private static bool TryAdvance<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TMemo, TAlgebra, TResult>(
+        TSuccessors successors, TMemo memo, TAlgebra algebra, Walk<TVertex, TOrderedChildren, TResult> walk)
+        where TVertex : notnull
+        where TSuccessors : struct, ISuccessors<TVertex, TChildren>
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TMemo : struct, IFoldMemo<TVertex, TResult>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
     {
-        public readonly TVertex Vertex = vertex;
-        public readonly TOrderedChildren Children = children;
-        public readonly int Start = start;
-        public int Next;
+        var frame = walk.Top;
+        var child = frame.Children.Get(frame.Next);
+        walk.Top = frame.Advanced();
+
+        if (memo.TryRecall(child, out var childResult))
+        {
+            walk.Stack.Push(childResult);
+        }
+        else if (memo.TryOpen(child))
+        {
+            walk.Push(new(child, TOrder.Apply(successors.Successors(child)), walk.Stack.Top, 0));
+        }
+        else if (memo.Aborted)
+        {
+            return false;
+        }
+        else
+        {
+            walk.Stack.Push(algebra.Empty);
+        }
+
+        return true;
     }
 
-    // The open frames, on one growable array read by reference, so advancing a frame's child cursor
-    // writes it in place.
-    private sealed class Frames<TVertex, TOrderedChildren>
+    // Combines the top frame's vertex over the results its children pushed, closes it in the memo, and hands
+    // the result to its parent's frame, if it has one.
+    private static TResult Finish<TVertex, TOrderedChildren, TMemo, TAlgebra, TResult>(
+        TMemo memo, TAlgebra algebra, Walk<TVertex, TOrderedChildren, TResult> walk)
+        where TVertex : notnull
+        where TMemo : struct, IFoldMemo<TVertex, TResult>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
     {
-        private Frame<TVertex, TOrderedChildren>[] _items = new Frame<TVertex, TOrderedChildren>[ArrayGrowth.InitialCapacity];
+        var frame = walk.Top;
+        var result = algebra.Combine(frame.Vertex, walk.Stack.Since(frame.Start));
+        walk.Stack.PopTo(frame.Start);
+        memo.Close(frame.Vertex, result);
+        walk.Pop();
+
+        if (walk.Count > 0)
+        {
+            walk.Stack.Push(result);
+        }
+
+        return result;
+    }
+
+    // One level of the walk: the vertex, its children in TOrder, where their results begin on the fold
+    // stack, and the next child to fold. Advancing replaces the frame rather than changing it.
+    private readonly struct Frame<TVertex, TOrderedChildren>(TVertex vertex, TOrderedChildren children, int start, int next)
+    {
+        public TVertex Vertex { get; } = vertex;
+
+        public TOrderedChildren Children { get; } = children;
+
+        public int Start { get; } = start;
+
+        public int Next { get; } = next;
+
+        public Frame<TVertex, TOrderedChildren> Advanced() => new(Vertex, Children, Start, Next + 1);
+    }
+
+    // The open frames on one growable array, with the result stack they index into.
+    private sealed class Walk<TVertex, TOrderedChildren, TResult>(FoldStack<TResult> stack)
+    {
+        private Frame<TVertex, TOrderedChildren>[] _frames = new Frame<TVertex, TOrderedChildren>[ArrayGrowth.InitialCapacity];
+
+        public FoldStack<TResult> Stack { get; } = stack;
 
         public int Count { get; private set; }
 
-        public ref Frame<TVertex, TOrderedChildren> Top => ref _items[Count - 1];
+        public Frame<TVertex, TOrderedChildren> Top
+        {
+            get => _frames[Count - 1];
+            set => _frames[Count - 1] = value;
+        }
 
         public void Push(Frame<TVertex, TOrderedChildren> frame)
         {
-            if (Count == _items.Length)
+            if (Count == _frames.Length)
             {
-                Array.Resize(ref _items, _items.Length * ArrayGrowth.GrowthFactor);
+                Array.Resize(ref _frames, _frames.Length * ArrayGrowth.GrowthFactor);
             }
 
-            _items[Count] = frame;
+            _frames[Count] = frame;
             Count++;
         }
 
@@ -125,7 +168,7 @@ internal static class FoldIteration
         public void Pop()
         {
             Count--;
-            _items[Count] = default;
+            _frames[Count] = default;
         }
     }
 }

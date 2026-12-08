@@ -32,7 +32,6 @@ namespace DSAExperimentation.Algorithms.Graphs.Paths;
 /// <summary>Single-source best path values over a selective semiring: shortest, widest or reachable, by one search.</summary>
 public static class SemiringPathSearch
 {
-    private const string FrontierNotEmptyMessage = "The frontier must start empty.";
     private const string FrontierTooSmallMessage = "The frontier's capacity must cover every index of the universe.";
 
     /// <summary>Finds every vertex's best path value from the source under the semiring.</summary>
@@ -89,10 +88,7 @@ public static class SemiringPathSearch
     {
         ArgumentNullException.ThrowIfNull(frontier);
 
-        if (frontier.Count != 0)
-        {
-            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
-        }
+        QueueWorkspace.RequireEmptyFrontier(frontier.Count, nameof(frontier));
 
         if (frontier.Capacity < vertices.Count)
         {
@@ -130,10 +126,7 @@ public static class SemiringPathSearch
     {
         ArgumentNullException.ThrowIfNull(frontier);
 
-        if (frontier.Count != 0)
-        {
-            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
-        }
+        QueueWorkspace.RequireEmptyFrontier(frontier.Count, nameof(frontier));
 
         Search<TSemiring, TWeighted, TVertex, TEdges, Element, int, DenseKeying<TVertex, TVertices>, TFrontier, TBest>(
             weighted, new DenseKeying<TVertex, TVertices>(vertices), source, frontier, best);
@@ -164,10 +157,7 @@ public static class SemiringPathSearch
     {
         ArgumentNullException.ThrowIfNull(frontier);
 
-        if (frontier.Count != 0)
-        {
-            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
-        }
+        QueueWorkspace.RequireEmptyFrontier(frontier.Count, nameof(frontier));
 
         Search<TSemiring, TWeighted, TVertex, TEdges, Element, TVertex, SelfKeying<TVertex>, TFrontier, TBest>(
             weighted, default, source, frontier, best);

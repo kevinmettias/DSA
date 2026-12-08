@@ -27,8 +27,6 @@ public sealed class DaryHeap<Element, TOrder, TTree, TStorage> : IPriorityQueue<
     where TTree : struct, ICompleteTreeIndex
     where TStorage : struct, IIndexedBuffer<Element>
 {
-    private const string StorageMessage = "The heap's buffer must start empty.";
-
     private readonly TTree _tree;
 
     private readonly TStorage _store;
@@ -41,7 +39,7 @@ public sealed class DaryHeap<Element, TOrder, TTree, TStorage> : IPriorityQueue<
     {
         if (storage.Count != 0)
         {
-            throw new ArgumentException(StorageMessage, nameof(storage));
+            throw new ArgumentException(QueueWorkspace.BufferNotEmptyMessage, nameof(storage));
         }
 
         _tree = tree;

@@ -29,40 +29,27 @@ public readonly struct BottomUpSift : IHeapMaintenance
         where TTree : struct, ICompleteTreeIndex
         where TStorage : struct, IIndexedBuffer<Element>
     {
-        var held = store.Get(index);
         var leaf = index;
 
-        // Down to a leaf along the first of each level's highest-priority children.
-        while (true)
+        // Down to a leaf along the first of each level's highest-priority children, comparing children only.
+        for (var next = HeapChildren.HighestPriority<Element, TOrder, TTree, TStorage>(tree, store, leaf); next >= 0;
+             next = HeapChildren.HighestPriority<Element, TOrder, TTree, TStorage>(tree, store, leaf))
         {
-            var first = tree.FirstChild(leaf);
-
-            if (first >= store.Count)
-            {
-                break;
-            }
-
-            var best = first;
-
-            for (var offset = 1; offset < tree.BranchingFactor; offset++)
-            {
-                var child = first + offset;
-
-                if (child >= store.Count)
-                {
-                    break;
-                }
-
-                if (TOrder.HasPriority(store.Get(child), store.Get(best)))
-                {
-                    best = child;
-                }
-            }
-
-            leaf = best;
+            leaf = next;
         }
 
-        // Back up to the deepest node on the path that strictly outranks the held element.
+        PlaceOnPath<Element, TOrder, TTree, TStorage>(tree, store, index, leaf);
+    }
+
+    // Puts the element at the start in its place on the path from the start down to the leaf: back up to the
+    // deepest node on the path that strictly outranks it, then shift the path from the start's child down to
+    // that node up one level and put the element there.
+    private static void PlaceOnPath<Element, TOrder, TTree, TStorage>(TTree tree, TStorage store, int index, int leaf)
+        where TOrder : struct, IHeapOrder<Element>
+        where TTree : struct, ICompleteTreeIndex
+        where TStorage : struct, IIndexedBuffer<Element>
+    {
+        var held = store.Get(index);
         var stop = leaf;
 
         while (stop != index && !TOrder.HasPriority(store.Get(stop), held))
@@ -70,7 +57,6 @@ public readonly struct BottomUpSift : IHeapMaintenance
             stop = tree.Parent(stop);
         }
 
-        // Shift the path from the start's child down to the stop up one level, and put the element there.
         var carried = held;
 
         while (stop != index)

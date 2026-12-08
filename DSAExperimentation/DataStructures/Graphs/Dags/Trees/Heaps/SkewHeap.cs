@@ -16,8 +16,6 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 public sealed class SkewHeap<Element, TOrder> : IMeldablePriorityQueue<Element, TOrder, SkewHeap<Element, TOrder>>
     where TOrder : struct, IHeapOrder<Element>
 {
-    private const string SelfMeldMessage = "A heap cannot meld with itself.";
-
     private Node? _root;
 
     /// <summary>The number of elements in the heap.</summary>
@@ -63,17 +61,14 @@ public sealed class SkewHeap<Element, TOrder> : IMeldablePriorityQueue<Element, 
         return true;
     }
 
-    /// <summary>Melds another heap into this one, emptying it.</summary>
-    /// <param name="other">The heap whose elements join this one; it is left empty, and may not be this heap.</param>
-    /// <exception cref="ArgumentNullException"><paramref name="other"/> is null.</exception>
-    /// <exception cref="ArgumentException"><paramref name="other"/> is this heap, which merging with itself would empty.</exception>
+    /// <inheritdoc/>
     public void Meld(SkewHeap<Element, TOrder> other)
     {
         ArgumentNullException.ThrowIfNull(other);
 
         if (ReferenceEquals(other, this))
         {
-            throw new ArgumentException(SelfMeldMessage, nameof(other));
+            throw new ArgumentException(QueueWorkspace.SelfMeldMessage, nameof(other));
         }
 
         _root = Merge(_root, other._root);

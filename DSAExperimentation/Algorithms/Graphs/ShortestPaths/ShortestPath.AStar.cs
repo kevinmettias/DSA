@@ -101,7 +101,7 @@ public static partial class ShortestPath
     {
         if (frontier.Count != 0)
         {
-            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
+            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
         }
 
         var distances = Explore<
@@ -141,7 +141,7 @@ public static partial class ShortestPath
 
         if (search.Frontier.Count != 0)
         {
-            throw new ArgumentException(FrontierNotEmptyMessage, nameof(search));
+            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(search));
         }
 
         var distances = Explore<

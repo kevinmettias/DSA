@@ -54,7 +54,6 @@ namespace DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 /// </summary>
 public static partial class ShortestPath
 {
-    private const string FrontierNotEmptyMessage = "The frontier must start empty.";
     private const string NoPredecessorChainMessage = "The predecessor map holds no chain from the target back to the source.";
 
     /// <summary>

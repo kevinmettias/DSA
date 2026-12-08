@@ -91,7 +91,7 @@ public static partial class ShortestPath
     {
         if (frontier.Count != 0)
         {
-            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
+            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
         }
 
         return Explore<TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>, TFrontier>(
@@ -131,7 +131,7 @@ public static partial class ShortestPath
 
         if (search.Frontier.Count != 0)
         {
-            throw new ArgumentException(FrontierNotEmptyMessage, nameof(search));
+            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(search));
         }
 
         return Explore<TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>, TFrontier>(
@@ -179,7 +179,7 @@ public static partial class ShortestPath
 
         if (frontier.Count != 0)
         {
-            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
+            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
         }
 
         _ = Explore<TWeighted, TVertex, TEdges, TWeight, ExhaustiveGoal<TVertex, TWeight>, TFrontier, TDistances, TSettled, TPredecessors>(

@@ -23,9 +23,10 @@ public sealed class BinaryHeap<Element, TOrder, TStorage> : IPriorityQueue<Eleme
     where TOrder : struct, IHeapOrder<Element>
     where TStorage : struct, IIndexedBuffer<Element>
 {
-    private const string StorageMessage = "The heap's buffer must start empty.";
-
     private readonly TStorage _store;
+
+    /// <inheritdoc/>
+    public int Count => _store.Count;
 
     /// <summary>Creates an empty heap over a buffer.</summary>
     /// <param name="storage">An empty buffer the heap fills; a fixed one bounds how many elements it holds.</param>
@@ -34,14 +35,11 @@ public sealed class BinaryHeap<Element, TOrder, TStorage> : IPriorityQueue<Eleme
     {
         if (storage.Count != 0)
         {
-            throw new ArgumentException(StorageMessage, nameof(storage));
+            throw new ArgumentException(QueueWorkspace.BufferNotEmptyMessage, nameof(storage));
         }
 
         _store = storage;
     }
-
-    /// <inheritdoc/>
-    public int Count => _store.Count;
 
     // The elements in heap order, for the tests that hold it to the composed heap's array.
     internal Element ElementAt(int position) => _store.Get(position);
@@ -98,32 +96,37 @@ public sealed class BinaryHeap<Element, TOrder, TStorage> : IPriorityQueue<Eleme
     private void SiftDown()
     {
         var index = 0;
-        var count = _store.Count;
+        var best = HighestOf(index);
 
-        while (true)
+        while (best != index)
         {
-            var left = (index << 1) + 1;
-            var right = left + 1;
-            var best = index;
-
-            if (left < count && TOrder.HasPriority(_store.Get(left), _store.Get(best)))
-            {
-                best = left;
-            }
-
-            if (right < count && TOrder.HasPriority(_store.Get(right), _store.Get(best)))
-            {
-                best = right;
-            }
-
-            if (best == index)
-            {
-                return;
-            }
-
             Swap(index, best);
             index = best;
+            best = HighestOf(index);
         }
+    }
+
+    // The highest-priority of a position and its two children, by binary arithmetic: a child replaces the
+    // best so far only when it strictly outranks it, so the position itself wins every tie and the left
+    // child a tie with the right.
+    private int HighestOf(int index)
+    {
+        var count = _store.Count;
+        var left = (index << 1) + 1;
+        var right = left + 1;
+        var best = index;
+
+        if (left < count && TOrder.HasPriority(_store.Get(left), _store.Get(best)))
+        {
+            best = left;
+        }
+
+        if (right < count && TOrder.HasPriority(_store.Get(right), _store.Get(best)))
+        {
+            best = right;
+        }
+
+        return best;
     }
 
     private void Swap(int first, int second)

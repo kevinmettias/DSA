@@ -4,21 +4,21 @@ namespace DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 // taking it as a type argument gets its own instantiation, where the comparison inlines to the value's
 // own CompareTo rather than an interface call through a stored IComparer. It is the BCL's IComparer
 // contract, not a new interface: the trees' order dimension is exactly what IComparer already names, so
-// binding it statically needs only a struct implementation of it. Nulls order as Comparer<T>.Default
+// binding it statically needs only a struct implementation of it. Nulls order as Comparer<TValue>.Default
 // orders them, first, so the two agree on every value.
 /// <summary>The value's own ordering as a struct comparer, for search trees that take their order as a type argument.</summary>
-/// <typeparam name="T">The value type, which orders itself.</typeparam>
-public readonly struct NaturalOrderComparer<T> : IComparer<T>
-    where T : IComparable<T>
+/// <typeparam name="TValue">The value type, which orders itself.</typeparam>
+public readonly struct NaturalOrderComparer<TValue> : IComparer<TValue>
+    where TValue : IComparable<TValue>
 {
     /// <inheritdoc/>
-    public int Compare(T? x, T? y)
+    public int Compare(TValue? left, TValue? right)
     {
-        if (x is null)
+        if (left is null)
         {
-            return y is null ? 0 : -1;
+            return right is null ? 0 : -1;
         }
 
-        return y is null ? 1 : x.CompareTo(y);
+        return right is null ? 1 : left.CompareTo(right);
     }
 }

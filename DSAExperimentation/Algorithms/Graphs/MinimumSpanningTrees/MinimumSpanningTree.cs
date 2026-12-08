@@ -49,7 +49,6 @@ namespace DSAExperimentation.Algorithms.Graphs.MinimumSpanningTrees;
 /// <summary>Kruskal's minimum spanning tree, a forest when the graph is disconnected.</summary>
 public static class MinimumSpanningTree
 {
-    private const string FrontierNotEmptyMessage = "The frontier must start empty.";
 
     /// <summary>Finds a minimum spanning forest of the vertices, one tree per connected component.</summary>
     /// <param name="vertices">Every vertex of the graph; an edge reaching a vertex outside them is left out.</param>
@@ -230,40 +229,47 @@ public static class MinimumSpanningTree
     {
         ArgumentNullException.ThrowIfNull(frontier);
 
-        if (frontier.Count != 0)
-        {
-            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
-        }
+        QueueWorkspace.RequireEmptyFrontier(frontier.Count, nameof(frontier));
 
-        var inTree = new bool[vertices.Count];
-        var joinedFrom = new int[vertices.Count];
-        var spanningEdges = new List<(TVertex A, TVertex B, TWeight Weight)>();
+        var state = new PrimState<TVertex, TWeight, TFrontier>(frontier, new bool[vertices.Count], new int[vertices.Count], []);
 
         for (var root = 0; root < vertices.Count; root++)
         {
-            if (inTree[root])
+            if (!state.InTree[root])
             {
-                continue;
-            }
-
-            inTree[root] = true;
-            Relax<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(weighted, vertices, root, new PrimState<TWeight, TFrontier>(frontier, inTree, joinedFrom));
-
-            while (frontier.TryPop(out var joined, out var weight))
-            {
-                inTree[joined] = true;
-                spanningEdges.Add((vertices.VertexAt(joinedFrom[joined]), vertices.VertexAt(joined), weight));
-                Relax<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(weighted, vertices, joined, new PrimState<TWeight, TFrontier>(frontier, inTree, joinedFrom));
+                Grow<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(weighted, vertices, root, state);
             }
         }
 
-        return spanningEdges;
+        return state.Edges;
+    }
+
+    // Grows one tree from a root not yet in any: the root joins, then the cheapest edge leaving the tree, again
+    // and again, until no edge leaves it - one component's spanning tree.
+    private static void Grow<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(
+        TWeighted weighted, TVertices vertices, int root, PrimState<TVertex, TWeight, TFrontier> state)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : IComparable<TWeight>
+        where TFrontier : class, IIndexedPriorityQueue<int, TWeight, MinHeapOrder<TWeight>>
+    {
+        state.InTree[root] = true;
+        Relax<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(weighted, vertices, root, state);
+
+        while (state.Frontier.TryPop(out var joined, out var weight))
+        {
+            state.InTree[joined] = true;
+            state.Edges.Add((vertices.VertexAt(state.JoinedFrom[joined]), vertices.VertexAt(joined), weight));
+            Relax<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(weighted, vertices, joined, state);
+        }
     }
 
     // Offers every edge leaving a newly joined vertex to the frontier: a vertex outside the tree enters at
     // the edge's weight, or is lowered to it when the edge is cheaper than its current best.
     private static void Relax<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(
-        TWeighted weighted, TVertices vertices, int from, PrimState<TWeight, TFrontier> state)
+        TWeighted weighted, TVertices vertices, int from, PrimState<TVertex, TWeight, TFrontier> state)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
         where TVertices : struct, IDenseVertices<TVertex>
         where TVertex : notnull
@@ -278,27 +284,37 @@ public static class MinimumSpanningTree
             var (weight, neighbor) = edges.Get(i);
             var to = vertices.IndexOf(neighbor);
 
-            if (state.InTree[to])
+            if (!state.InTree[to])
             {
-                continue;
-            }
-
-            if (!state.Frontier.Contains(to))
-            {
-                state.Frontier.Push(to, weight);
-                state.JoinedFrom[to] = from;
-            }
-            else if (weight.CompareTo(state.Frontier.PriorityOf(to)) < 0)
-            {
-                state.Frontier.Update(to, weight);
-                state.JoinedFrom[to] = from;
+                Offer(state, to, weight, from);
             }
         }
     }
 
-    // The search's three pieces of state, bundled so a relaxation names one parameter.
-    private readonly record struct PrimState<TWeight, TFrontier>(
-        TFrontier Frontier, bool[] InTree, int[] JoinedFrom)
+    // A vertex outside the tree enters the frontier at the edge's weight, or is lowered to it when the edge is
+    // cheaper than its current best; either way the edge's tree end becomes the vertex it would join from.
+    private static void Offer<TVertex, TWeight, TFrontier>(PrimState<TVertex, TWeight, TFrontier> state, int to, TWeight weight, int from)
+        where TVertex : notnull
+        where TWeight : IComparable<TWeight>
+        where TFrontier : class, IIndexedPriorityQueue<int, TWeight, MinHeapOrder<TWeight>>
+    {
+        if (!state.Frontier.Contains(to))
+        {
+            state.Frontier.Push(to, weight);
+            state.JoinedFrom[to] = from;
+        }
+        else if (weight.CompareTo(state.Frontier.PriorityOf(to)) < 0)
+        {
+            state.Frontier.Update(to, weight);
+            state.JoinedFrom[to] = from;
+        }
+    }
+
+    // The search's state - the frontier, which vertices are in a tree, where each would join from, and the
+    // edges taken - bundled so a step names one parameter.
+    private readonly record struct PrimState<TVertex, TWeight, TFrontier>(
+        TFrontier Frontier, bool[] InTree, int[] JoinedFrom, List<(TVertex A, TVertex B, TWeight Weight)> Edges)
+        where TVertex : notnull
         where TWeight : IComparable<TWeight>
         where TFrontier : class, IIndexedPriorityQueue<int, TWeight, MinHeapOrder<TWeight>>;
 

@@ -15,7 +15,7 @@ namespace DSAExperimentation.Tests.Algorithms.Graphs.Folding;
 // calls, a cycle ending both walks at the same vertex, and the same result when there is no cycle. A
 // chain far deeper than the call stack allows is folded, and, closed into a cycle at its end, found
 // cyclic.
-public sealed class IterativeMemoizedFoldTests
+public sealed partial class IterativeMemoizedFoldTests
 {
     private const int Seed = 2026;
     private const int Graphs = 200;
@@ -34,7 +34,7 @@ public sealed class IterativeMemoizedFoldTests
 
         for (var graph = 0; graph < Graphs; graph++)
         {
-            var dag = new Dag(RandomAdjacency(random, acyclic: true));
+            var dag = new Dag(RandomAdjacency(random, keeps: (from, to) => to > from));
             var (recursiveCalls, iterativeCalls, denseCalls) = (new CallCount(), new CallCount(), new CallCount());
             var root = random.Next(VertexCount);
 
@@ -72,7 +72,7 @@ public sealed class IterativeMemoizedFoldTests
 
         for (var graph = 0; graph < Graphs; graph++)
         {
-            var successors = new Graph(RandomAdjacency(random, acyclic: false));
+            var successors = new Graph(RandomAdjacency(random, keeps: (_, _) => true));
             var (recursiveCalls, iterativeCalls) = (new CallCount(), new CallCount());
             var root = random.Next(VertexCount);
 
@@ -103,9 +103,9 @@ public sealed class IterativeMemoizedFoldTests
         Assert.False(CheckedFold.TryFoldIteratively<Chain, int, ListChildren<int>, Height, int>(new Chain(closed: true), 0, default, out _));
     }
 
-    // Edges to higher-numbered vertices only for a DAG, anywhere for a graph; repeated edges kept, so a
-    // vertex can be its parent's child twice.
-    private static List<int>[] RandomAdjacency(Random random, bool acyclic)
+    // Random edges the predicate keeps - to higher-numbered vertices only for a DAG, any for a graph; repeated
+    // edges kept, so a vertex can be its parent's child twice.
+    private static List<int>[] RandomAdjacency(Random random, Func<int, int, bool> keeps)
     {
         var adjacency = Enumerable.Range(0, VertexCount).Select(_ => new List<int>()).ToArray();
 
@@ -114,7 +114,7 @@ public sealed class IterativeMemoizedFoldTests
             var from = random.Next(VertexCount);
             var to = random.Next(VertexCount);
 
-            if (!acyclic || to > from)
+            if (keeps(from, to))
             {
                 adjacency[from].Add(to);
             }
@@ -141,8 +141,15 @@ public sealed class IterativeMemoizedFoldTests
     // 0 -> 1 -> ... -> the last vertex, which, closed, points back to 0.
     private readonly struct Chain(bool closed) : IDagSuccessors<int, ListChildren<int>>
     {
-        public ListChildren<int> Successors(int vertex) =>
-            vertex + 1 < DeepChain ? new([vertex + 1]) : new(closed ? [0] : []);
+        public ListChildren<int> Successors(int vertex)
+        {
+            if (vertex + 1 < DeepChain)
+            {
+                return new([vertex + 1]);
+            }
+
+            return closed ? new([0]) : new([]);
+        }
     }
 
     // The chain's universe, each vertex its own index: ArrayVertices scans linearly, which a chain this long

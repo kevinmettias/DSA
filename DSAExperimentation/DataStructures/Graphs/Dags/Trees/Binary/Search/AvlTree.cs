@@ -28,6 +28,12 @@ public sealed class AvlTree<TValue> : IRemovableOrderedSet<TValue>
 {
     private readonly AvlTree<TValue, RuntimeComparer<TValue>> _tree;
 
+    /// <summary>The number of values in the tree.</summary>
+    public int Count => _tree.Count;
+
+    /// <summary>The root's height, one for a single node and zero for an empty tree.</summary>
+    public int Height => _tree.Height;
+
     /// <summary>Creates an empty tree ordered by the value's own comparison.</summary>
     public AvlTree()
         : this(Comparer<TValue>.Default)
@@ -38,12 +44,6 @@ public sealed class AvlTree<TValue> : IRemovableOrderedSet<TValue>
     /// <param name="comparer">The order the search tree keeps.</param>
     public AvlTree(IComparer<TValue> comparer) => _tree = new(new RuntimeComparer<TValue>(comparer));
 
-    /// <summary>The number of values in the tree.</summary>
-    public int Count => _tree.Count;
-
-    /// <summary>The root's height, one for a single node and zero for an empty tree.</summary>
-    public int Height => _tree.Height;
-
     /// <summary>Adds a value, unless the tree already holds one its comparer finds equal.</summary>
     /// <param name="value">The value to add.</param>
     public void Insert(TValue value) => _tree.Insert(value);
@@ -53,9 +53,7 @@ public sealed class AvlTree<TValue> : IRemovableOrderedSet<TValue>
     /// <returns>true when it is present; false otherwise.</returns>
     public bool Has(TValue value) => _tree.Has(value);
 
-    /// <summary>Removes a value the comparer finds equal, keeping the heights balanced.</summary>
-    /// <param name="value">The value to remove.</param>
-    /// <returns>true when a value was removed; false when the tree held none.</returns>
+    /// <inheritdoc/>
     public bool TryDelete(TValue value) => _tree.TryDelete(value);
 
     /// <inheritdoc/>
@@ -269,9 +267,15 @@ public sealed class AvlTree<TValue, TComparer> : IRemovableOrderedSet<TValue>
     {
         var node = SearchTreeExtremes.Leftmost(_root);
 
-        // presumption: allow -- value is only meaningful when this returns true, the TryGet contract.
-        value = node is null ? default! : node.Value;
-        return node is not null;
+        if (node is null)
+        {
+            // The TryGet contract: value means nothing when this returns false.
+            value = default!;
+            return false;
+        }
+
+        value = node.Value;
+        return true;
     }
 
     /// <inheritdoc/>
@@ -279,9 +283,15 @@ public sealed class AvlTree<TValue, TComparer> : IRemovableOrderedSet<TValue>
     {
         var node = SearchTreeExtremes.Rightmost(_root);
 
-        // presumption: allow -- value is only meaningful when this returns true, the TryGet contract.
-        value = node is null ? default! : node.Value;
-        return node is not null;
+        if (node is null)
+        {
+            // The TryGet contract: value means nothing when this returns false.
+            value = default!;
+            return false;
+        }
+
+        value = node.Value;
+        return true;
     }
 
     private sealed class AvlNode(TValue value) : IBinaryChildLinks<AvlNode>

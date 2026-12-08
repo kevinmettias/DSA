@@ -36,33 +36,13 @@ public readonly struct SwapSift : IHeapMaintenance
         where TTree : struct, ICompleteTreeIndex
         where TStorage : struct, IIndexedBuffer<Element>
     {
-        while (true)
+        var best = HeapChildren.HighestPriority<Element, TOrder, TTree, TStorage>(tree, store, index);
+
+        while (best >= 0 && TOrder.HasPriority(store.Get(best), store.Get(index)))
         {
-            var best = index;
-            var first = tree.FirstChild(index);
-
-            for (var offset = 0; offset < tree.BranchingFactor; offset++)
-            {
-                var child = first + offset;
-
-                if (child >= store.Count)
-                {
-                    break;
-                }
-
-                if (TOrder.HasPriority(store.Get(child), store.Get(best)))
-                {
-                    best = child;
-                }
-            }
-
-            if (best == index)
-            {
-                return;
-            }
-
             Swap<Element, TStorage>(store, index, best);
             index = best;
+            best = HeapChildren.HighestPriority<Element, TOrder, TTree, TStorage>(tree, store, index);
         }
     }
 

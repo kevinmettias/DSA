@@ -238,9 +238,15 @@ public sealed class BinarySearchTree<TValue> : IRemovableOrderedSet<TValue>
     {
         var node = SearchTreeExtremes.Leftmost(_root);
 
-        // presumption: allow -- value is only meaningful when this returns true, the TryGet contract.
-        value = node is null ? default! : node.Value;
-        return node is not null;
+        if (node is null)
+        {
+            // The TryGet contract: value means nothing when this returns false.
+            value = default!;
+            return false;
+        }
+
+        value = node.Value;
+        return true;
     }
 
     /// <inheritdoc/>
@@ -248,8 +254,14 @@ public sealed class BinarySearchTree<TValue> : IRemovableOrderedSet<TValue>
     {
         var node = SearchTreeExtremes.Rightmost(_root);
 
-        // presumption: allow -- value is only meaningful when this returns true, the TryGet contract.
-        value = node is null ? default! : node.Value;
-        return node is not null;
+        if (node is null)
+        {
+            // The TryGet contract: value means nothing when this returns false.
+            value = default!;
+            return false;
+        }
+
+        value = node.Value;
+        return true;
     }
 }

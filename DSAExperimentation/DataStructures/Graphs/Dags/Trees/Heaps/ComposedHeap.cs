@@ -27,11 +27,12 @@ public sealed class ComposedHeap<Element, TOrder, TTree, TStorage, TMaintenance>
     where TStorage : struct, IIndexedBuffer<Element>
     where TMaintenance : struct, IHeapMaintenance
 {
-    private const string StorageMessage = "The heap's buffer must start empty.";
-
     private readonly TTree _tree;
 
     private readonly TStorage _store;
+
+    /// <inheritdoc/>
+    public int Count => _store.Count;
 
     /// <summary>Creates an empty heap over a shape and a buffer.</summary>
     /// <param name="tree">The shape witness, carrying the branching factor for a wide tree.</param>
@@ -41,15 +42,12 @@ public sealed class ComposedHeap<Element, TOrder, TTree, TStorage, TMaintenance>
     {
         if (storage.Count != 0)
         {
-            throw new ArgumentException(StorageMessage, nameof(storage));
+            throw new ArgumentException(QueueWorkspace.BufferNotEmptyMessage, nameof(storage));
         }
 
         _tree = tree;
         _store = storage;
     }
-
-    /// <inheritdoc/>
-    public int Count => _store.Count;
 
     // The elements in heap order, for the tests that hold the strategies to one array.
     internal Element ElementAt(int position) => _store.Get(position);

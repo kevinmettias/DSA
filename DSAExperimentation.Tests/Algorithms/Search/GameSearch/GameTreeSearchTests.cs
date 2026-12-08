@@ -11,7 +11,7 @@ namespace DSAExperimentation.Tests.Algorithms.Search.GameSearch;
 // the combinations no public entry point reached before, plain negamax with a table and alpha-beta with a
 // property-map table - and iterative deepening reaches the same value under each. A property-map table
 // cleared between games is reused across them.
-public sealed class GameTreeSearchTests
+public sealed partial class GameTreeSearchTests
 {
     private const int Seed = 2026;
     private const int Rows = 60;

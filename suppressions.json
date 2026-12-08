@@ -3661,6 +3661,181 @@
       "reason": "A dense universe is a struct by design: DenseVisitGuard and IDenseVertices are struct type arguments of the walk engines, so the guard's IndexOf is a direct call. The two references are the rank table and the rank-ordered states array, both built once by the constructor and never written again, so every copy shares an answer nobody changes and the defect the rule names cannot be written; the immutable-snapshot alternative would preserve the same sharing under a second copy.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-parameter-count",
+      "path": "DSAExperimentation/Algorithms/Search/GameSearch/GameTreeSearch.cs",
+      "reason": "GameTreeSearch is the depth-limited search with every axis chosen by the caller (program S, S6), so each of its six parameters is an independent axis, as AlphaBeta's five are: the game's rules, the static evaluation, the move ordering, the transposition table, the position and the depth. The cutoff rule is the sixth axis and is a type argument only. The first four are struct witnesses compiled into each configuration's own code; grouping them would move the same type arguments onto a record at every call and name no concept the search has - DepthLimitedSearch is that grouping, internal.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-parameter-count",
+      "path": "DSAExperimentation/Algorithms/Graphs/Folding/FoldIteration.cs",
+      "reason": "FoldIteration.Visit is FoldRecursion.Visit with its stack made explicit (program S, S10) and carries the same five things for the same reason: the root, the adjacency value, the memo policy, the algebra and the result stack, each an independent axis the memoizing tiers choose. The two must keep one signature so the tiers choose their evaluation by naming the engine, and FoldRecursion's waiver states why the five do not group.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-parameter-count",
+      "path": "DSAExperimentation/Algorithms/Graphs/Dags/Folding/DagFold.cs",
+      "reason": "The workspace form (program S, S13) takes the adjacency value, the root and the algebra the allocating form takes, plus the two pieces ARCHITECTURE's workspace rule hands to the caller: the memo, which is the fold's output as well as its state, and the result stack, which is scratch. The memo's type is open (any IVertexMap) while the stack is not, and a caller reads the memo after the call, so bundling them would hide the output inside a scratch object; SemiringPathSearch's workspace forms keep the same two apart for the same reason.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-parameter-count",
+      "path": "DSAExperimentation/Algorithms/Graphs/Paths/SemiringPathSearch.cs",
+      "reason": "The workspace forms take the adjacency value, the universe or keying, the source, and the two pieces ARCHITECTURE's workspace rule hands to the caller: the frontier, scratch the search leaves empty, and the best-value map, the search's output and its settled set. The private Search threads the same five to one loop. The map is read after the call while the frontier is reused, so bundling them would hide the output inside the scratch; each is an independent axis with its own type argument.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-function-size",
+      "path": "DSAExperimentation/Algorithms/Graphs/Paths/SemiringPathSearch.cs",
+      "reason": "Search is the one loop the dense and keyed forms share: pop, settle, and relax each edge against the best map, the keying and the frontier together. A helper for the relaxation would take all five of the loop's pieces as parameters, the parameter-count finding moved rather than removed, and would split the settle-then-relax step whose order is the algorithm's correctness argument (a vertex with a best value is settled).",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-boolean-predicate",
+      "path": "DSAExperimentation/DataStructures/Capabilities/PriorityQueues/IIndexedPriorityQueue.cs",
+      "reason": "Contains is the membership name every BCL collection and IndexedHeap, which predates the contract, already use; the contract names the shared surface of IndexedHeap and KeyedIndexedHeap (program S, S2), and Prim, decrease-key Dijkstra and the semiring search call it. Renaming it on the contract would rename a public member of both heaps and their callers for a question every C# reader already reads as yes or no.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Search/AvlTree.cs",
+      "reason": "Each default! is the TryGetValue/TryParse out-parameter contract of TryGetMinimum and TryGetMaximum (IOrderedSet): the value is meaningful only when the method returns true, and an empty tree has no value to give. Heap.cs's waiver states the same contract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Search/BinarySearchTree.cs",
+      "reason": "Each default! is the TryGetValue/TryParse out-parameter contract of TryGetMinimum and TryGetMaximum (IOrderedSet): the value is meaningful only when the method returns true, and an empty tree has no value to give. Heap.cs's waiver states the same contract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Search/LeftLeaningRedBlackTree.cs",
+      "reason": "Each default! is the TryGetValue/TryParse out-parameter contract of TryGetMinimum and TryGetMaximum (IOrderedSet): the value is meaningful only when the method returns true, and an empty tree has no value to give. Heap.cs's waiver states the same contract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Search/OrderStatisticTreap.cs",
+      "reason": "Each default! is the TryGetValue/TryParse out-parameter contract of TryGetMinimum and TryGetMaximum (IOrderedSet): the value is meaningful only when the method returns true, and an empty tree has no value to give. Heap.cs's waiver states the same contract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Search/Treap.cs",
+      "reason": "Each default! is the TryGetValue/TryParse out-parameter contract of TryGetMinimum and TryGetMaximum (IOrderedSet): the value is meaningful only when the method returns true, and an empty tree has no value to give. Heap.cs's waiver states the same contract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/BinaryHeap.cs",
+      "reason": "The default! is the TryGetValue/TryParse out-parameter contract of TryPeek and TryPop (IPriorityQueue): the element is meaningful only when the method returns true, and an empty heap has none. Heap.cs's waiver states the same contract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/ComposedHeap.cs",
+      "reason": "The default! is the TryGetValue/TryParse out-parameter contract of TryPeek and TryPop (IPriorityQueue): the element is meaningful only when the method returns true, and an empty heap has none. Heap.cs's waiver states the same contract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/Algorithms/Graphs/Dags/Trees/Folding/BinarySlotFold.cs",
+      "reason": "ChildIn(slot)! is read only in the branch of the conditional whose condition, HasChildIn(slot), has just said the slot holds a child - the pairing IBinaryChildSlots documents, HasChildIn the presence test and ChildIn the read - so the promise is the guard in the same expression rather than an assumption.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Search/BinarySearchTree.cs",
+      "reason": "The declarations sharing the prefix are the class and its constructors, and C# names every constructor after its class, so a class with two constructors always shows the class name three times; the shared prefix is the language's rule for constructors, not a hidden module to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Search/LeftLeaningRedBlackTree.cs",
+      "reason": "The declarations sharing the prefix are the class and its constructors, and C# names every constructor after its class, so a class with two constructors always shows the class name three times; the shared prefix is the language's rule for constructors, not a hidden module to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Search/OrderStatisticTreap.cs",
+      "reason": "The declarations sharing the prefix are the class and its constructors, and C# names every constructor after its class, so a class with two constructors always shows the class name three times; the shared prefix is the language's rule for constructors, not a hidden module to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Segment/SegmentTree.cs",
+      "reason": "The declarations sharing the prefix are the class and its constructors, and C# names every constructor after its class, so a class with two constructors always shows the class name three times; the shared prefix is the language's rule for constructors, not a hidden module to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/FenwickTree.cs",
+      "reason": "The declarations sharing the prefix are the class and its constructors, and C# names every constructor after its class, so a class with two constructors always shows the class name three times; the shared prefix is the language's rule for constructors, not a hidden module to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Sequences/Aggregates/SumFenwickTree.cs",
+      "reason": "The declarations sharing the prefix are the class and its constructors, and C# names every constructor after its class, so a class with two constructors always shows the class name three times; the shared prefix is the language's rule for constructors, not a hidden module to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Sequences/Aggregates/SumSegmentTree.cs",
+      "reason": "The declarations sharing the prefix are the class and its constructors, and C# names every constructor after its class, so a class with two constructors always shows the class name three times; the shared prefix is the language's rule for constructors, not a hidden module to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Search/AvlTree.cs",
+      "reason": "AvlTree.cs holds the AVL engine, AvlTree<TValue, TComparer>, and its run-time-comparer configuration, AvlTree<TValue>, which forwards each member to the engine (program S, S12); the second class adds no responsibility, so the doubled public surface and the shared Avl and Try prefixes are one tree's members counted twice, plus constructors C# names after their class. SegmentTree.cs keeps its two arities in one file the same way.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-function-size",
+      "path": "DSAExperimentation/Algorithms/Graphs/Folding/FoldIteration.cs",
+      "reason": "Visit is FoldRecursion.Visit's walk with its stack made explicit, and keeps the recursion's three steps in its own body - recall or open the root, set up the frames, run the loop that advances or finishes the top frame - with each step's work already in TryAdvance and Finish. FoldRecursion's function-size waiver states why the walk stays one method; splitting the setup from the loop would hand the frames and the bottom of the result stack between two methods for no reader's benefit.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-function-size",
+      "path": "DSAExperimentation/Algorithms/Graphs/ShortestPaths/ShortestPath.DecreaseKey.cs",
+      "reason": "DijkstraByDecreaseKey's body is the algorithm: pop the nearest vertex, settle it, and offer each unsettled neighbour its candidate distance, the offer itself already OfferDistance. A helper for the per-edge step would take the frontier, the settled array, the universe, the popped distance and the edges, moving the finding into a parameter-count one, and would split the settle-then-relax order the algorithm's correctness rests on.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-intrafile-duplication",
+      "path": "DSAExperimentation/Algorithms/Graphs/Folding/CheckedFold.cs",
+      "reason": "TryFold and TryFoldIteratively (program S, S10) build the same cycle-checked memo and differ only in the engine they hand it, FoldRecursion or FoldIteration. Sharing the body would need the engine as a type argument - an internal evaluation interface and two wrapper structs - for two call sites, each wrapper a new five-parameter member; the duplication is the two evaluations' one line of difference, stated where a reader compares them.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
   ]
 }

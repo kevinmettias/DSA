@@ -9,7 +9,7 @@ namespace DSAExperimentation.DataStructures.Sequences.Aggregates;
 // linear-time build, no group witness and no engine. It replaces FenwickTree configured for Addition under
 // IPointAddRangeQuery, against which both are verified.
 //
-// Its specialization record: replaces FenwickTree<T, Addition<T>> under IPointAddRangeQuery; binds the
+// Its specialization record: replaces FenwickTree<Element, Addition<Element>> under IPointAddRangeQuery; binds the
 // algebra to addition and eliminates its witness and the ParentChain evaluation (its parent-step and
 // algebra structs); keeps the element type open (any INumber) and the decomposition (the same two implicit
 // trees); added guarantee used: subtraction inverts addition, so a range is a difference of prefixes;
@@ -18,16 +18,19 @@ namespace DSAExperimentation.DataStructures.Sequences.Aggregates;
 // of the elements in (i - lowbit(i), i], kept by Add and established by the build's carry to the parent.
 // Evidence is the shared contract suite; measurement waits for item M.
 /// <summary>A Fenwick tree dedicated to point additions and range sums, its low-bit loops written by hand.</summary>
-/// <typeparam name="T">The numeric element type.</typeparam>
-public sealed class SumFenwickTree<T> : IPointAddRangeQuery<T>
-    where T : INumber<T>
+/// <typeparam name="Element">The numeric element type.</typeparam>
+public sealed class SumFenwickTree<Element> : IPointAddRangeQuery<Element>
+    where Element : INumber<Element>
 {
     private const string IndexOutOfBoundsMessage = "Index was outside the bounds of the sum Fenwick tree.";
     private const string RangeOutOfBoundsMessage = "Range was outside the bounds of the sum Fenwick tree, or left exceeded right.";
 
     // One-based: slot i holds the sum of elements i - lowbit(i) + 1 through i; slot 0 is unused.
-    private readonly T[] _slots;
+    private readonly Element[] _slots;
     private readonly int _count;
+
+    /// <inheritdoc/>
+    public int Count => _count;
 
     /// <summary>Creates a tree over a sequence of zeros.</summary>
     /// <param name="count">The sequence's length, at least 0.</param>
@@ -36,13 +39,13 @@ public sealed class SumFenwickTree<T> : IPointAddRangeQuery<T>
     {
         ArgumentOutOfRangeException.ThrowIfNegative(count);
         _count = count;
-        _slots = new T[count + 1];
-        Array.Fill(_slots, T.Zero);
+        _slots = new Element[count + 1];
+        Array.Fill(_slots, Element.Zero);
     }
 
     /// <summary>Creates a tree over a sequence, built in linear time by carrying each slot to its parent.</summary>
     /// <param name="initial">The sequence.</param>
-    public SumFenwickTree(IReadOnlyList<T> initial)
+    public SumFenwickTree(IReadOnlyList<Element> initial)
         : this(initial.Count)
     {
         for (var slot = 1; slot <= _count; slot++)
@@ -58,10 +61,7 @@ public sealed class SumFenwickTree<T> : IPointAddRangeQuery<T>
     }
 
     /// <inheritdoc/>
-    public int Count => _count;
-
-    /// <inheritdoc/>
-    public void Add(int index, T delta)
+    public void Add(int index, Element delta)
     {
         RangeBounds.ValidateIndex(index, _count, IndexOutOfBoundsMessage);
 
@@ -75,23 +75,23 @@ public sealed class SumFenwickTree<T> : IPointAddRangeQuery<T>
     /// <param name="index">The last position summed.</param>
     /// <returns>The prefix sum.</returns>
     /// <exception cref="ArgumentOutOfRangeException">The position is outside the sequence.</exception>
-    public T PrefixQuery(int index)
+    public Element PrefixQuery(int index)
     {
         RangeBounds.ValidateIndex(index, _count, IndexOutOfBoundsMessage);
         return Prefix(index + 1);
     }
 
     /// <inheritdoc/>
-    public T Query(int left, int right)
+    public Element Query(int left, int right)
     {
         RangeBounds.ValidateRange(left, right, _count, RangeOutOfBoundsMessage);
         return Prefix(right + 1) - Prefix(left);
     }
 
     // The sum of the first `length` elements.
-    private T Prefix(int length)
+    private Element Prefix(int length)
     {
-        var sum = T.Zero;
+        var sum = Element.Zero;
 
         for (var slot = length; slot > 0; slot -= slot & -slot)
         {

@@ -26,7 +26,7 @@ namespace DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths;
 // an independent search with a stale-entry skip and no decrease-key, as does the closed form over a fresh
 // IndexedHeap; distances are unique, so the order equal priorities pop in cannot matter. A frontier the
 // search leaves empty is reused for every source of a graph, and one already holding a key is refused.
-public sealed class DecreaseKeyFrontierTests
+public sealed partial class DecreaseKeyFrontierTests
 {
     private const int VertexCount = 30;
     private const int GraphCount = 40;
