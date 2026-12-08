@@ -1,3 +1,4 @@
+using DSAExperimentation.Algorithms.NumberTheory;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 
@@ -14,6 +15,9 @@ public sealed partial class AlgebraLawTests
     private static readonly int[] Integers = [-4, -1, 0, 1, 2, 7];
 
     private static readonly int[] Bits = [0, 1, 2, 5, 255];
+
+    // The gcd's domain is the non-negative integers, where 0 is its identity and it is idempotent.
+    private static readonly int[] NonNegatives = [0, 1, 2, 6, 12, 18, 35];
 
     [Fact]
     public void Addition_HoldsTheIntegerModuleLaws()
@@ -46,6 +50,14 @@ public sealed partial class AlgebraLawTests
         AssertMonoidLaws<int, Maximum<int>>(Integers);
         AssertCommutativeLaws<int, Maximum<int>>(Integers);
         AssertIdempotentLaws<int, Maximum<int>>(Integers);
+    }
+
+    [Fact]
+    public void Gcd_HoldsTheIdempotentCommutativeMonoidLaws()
+    {
+        AssertMonoidLaws<int, GcdOperation<int>>(NonNegatives);
+        AssertCommutativeLaws<int, GcdOperation<int>>(NonNegatives);
+        AssertIdempotentLaws<int, GcdOperation<int>>(NonNegatives);
     }
 
     [Fact]

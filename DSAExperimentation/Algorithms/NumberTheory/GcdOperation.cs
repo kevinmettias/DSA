@@ -9,8 +9,14 @@ namespace DSAExperimentation.Algorithms.NumberTheory;
 // family but composes an Algorithms primitive, GreatestCommonDivisor, so it sits here beside that
 // primitive rather than in DataStructures/ElementAlgebra, which no Algorithms type may be imported
 // into. Never negative, for GreatestCommonDivisor's reason.
+//
+// It declares every law it has (program S, S8; S1 found it declared only a monoid): commutative, and
+// idempotent, gcd(x, x) = x - both, like the identity, over its domain, the non-negative integers, since a
+// negative x combines to |x|. The idempotence admits it to SparseTable, whose overlapping halves answer a
+// range gcd in O(1) a query after an O(n log n) build, and the commutativity to the prefix-only
+// structures; the law tests hold it to all three.
 /// <summary>The gcd as a combine operation, with identity 0, for range-gcd queries.</summary>
-public readonly struct GcdOperation<Element> : IMonoid<Element>
+public readonly struct GcdOperation<Element> : ICommutativeMonoid<Element>, IIdempotentMonoid<Element>
     where Element : IBinaryInteger<Element>
 {
     public static Element Identity => Element.Zero;

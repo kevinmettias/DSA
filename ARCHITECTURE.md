@@ -4351,6 +4351,16 @@ values unless that measures slower than making and unmaking moves. The foundatio
   distance, and Prim's lowering forgetting the new parent. The first draft held Dijkstra's frontier form
   only to its own closed form, which now shares its body, so the raise mutation survived until the lazy
   Dijkstra became the reference.
+- **The gcd declares the laws it has (S8, 2026-12-08).** S1 found `GcdOperation` declared only a
+  monoid, though the gcd is commutative and idempotent, so the sparse table (which needs an idempotent
+  operation) and the prefix-only structures (a commutative one) could not take it. It now declares
+  `ICommutativeMonoid` and `IIdempotentMonoid`, both holding over its domain, the non-negative integers,
+  as its identity already did - a negative x combines to |x|. The law tests hold it to all three over
+  non-negative samples, and on every range of random sequences the sparse table answers what the segment
+  tree and a fold answer. Status: the sparse table over the gcd moves from excluded to verified; the
+  range-gcd solutions keep their segment trees (LeetCode-tier changes are deferred). Two mutations were
+  each killed: idempotence broken, and commutativity broken by halving the gcd when the left argument is
+  the larger.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

@@ -14968,6 +14968,10 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     holds on the keyed form; it is lifted only if item M measures the shared instantiation as a cost.
     Left of the follow-ons: rungs 1 and 8, a static order witness for the trees, meld, the general walk
     as a maintenance, `GcdOperation`'s laws, the folds' remaining records.
+  - **S8 built (2026-12-08): the gcd's laws.** `GcdOperation` declares `ICommutativeMonoid` and
+    `IIdempotentMonoid` (over the non-negative integers, its domain); the law test and a sparse-table
+    range-gcd test hold it; two mutations killed. The range-gcd solutions are not migrated (LeetCode tier
+    deferred).
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
