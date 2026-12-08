@@ -12,6 +12,13 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad;
 // add nothing but a structural comparison of whole subtrees; two occurrences compare as positions, as two
 // int vertices do. Hashed property storage under the vertex type's own equality (StructuralIdentity, or
 // the one-argument forms) therefore keeps occurrence identity with no witness of its own.
+//
+// Scope (the owner's qualification, 2026-12-07): this is the finite tree unfolded from a quad tree
+// whose nodes share subtrees - a DAG. Over relationships with a cycle, a node reachable from itself,
+// the unfolding is infinite: every lap is a new path, so occurrence identity gives a walk no
+// termination of its own, and a walk ends only when QuadTreePath refuses a step past depth 31. The cost
+// over the node forms: an occurrence carries its path (three ints) beside the node reference, and
+// hashed storage hashes and compares the path instead of the reference.
 /// <summary>A quad tree node at a position: a vertex of the tree of occurrences, identified by its path.</summary>
 public readonly struct QuadTreeOccurrence : IEquatable<QuadTreeOccurrence>
 {

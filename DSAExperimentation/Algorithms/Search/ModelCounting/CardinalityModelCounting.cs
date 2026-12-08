@@ -250,9 +250,12 @@ public static class CardinalityModelCounting
     // One part's complete assignments, counted by how many of its variables each makes true: in all,
     // and with each of the part's variables true.
     //
-    // The counts are longs, widened to BigInteger only when combined, and stay exact in any run that
-    // finishes: each count rises by one per assignment the search visits, so passing long.MaxValue would
-    // take some 9.2e18 visits of one part (the review of cc92615f asked that the bound be stated).
+    // The counts are longs, widened to BigInteger only when combined. Exactness is within that domain,
+    // not unrestricted (the owner's qualification, 2026-12-07): each count rises by one per assignment
+    // the search visits, so passing long.MaxValue would take some 9.2e18 visits of one part, and the
+    // increments are checked, so a run that got there would be refused with OverflowException rather
+    // than wrap to a wrong count - exact or refused, as CheckedMinPlus is. Counting a part in big
+    // integers throughout is the unrestricted strategy, recorded for when a part could reach the bound.
     private sealed class PartCounts(int[] part)
     {
         // _holding[k]: assignments making k true; _holdingWithTrue[j][k]: those of them with the part's j-th variable true.
@@ -279,13 +282,13 @@ public static class CardinalityModelCounting
                 }
             }
 
-            _holding[trueCount]++;
+            _holding[trueCount] = checked(_holding[trueCount] + 1);
 
             for (var position = 0; position < part.Length; position++)
             {
                 if (assignment[part[position]])
                 {
-                    _holdingWithTrue[position][trueCount]++;
+                    _holdingWithTrue[position][trueCount] = checked(_holdingWithTrue[position][trueCount] + 1);
                 }
             }
         }

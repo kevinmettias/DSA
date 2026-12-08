@@ -61,6 +61,19 @@ commit beside it, as the rest of this file does.
   with L5 and approved on 2026-11-05: the two interleave, games with no LeetCode problem get strong
   play of their own beyond the generic solvers, and game states are functional unless measured
   slower than make/unmake. The plan folds in L2's B3, B4 and B9.
+  - **Direction (owner, 2026-12-07, after the review of cc92615f): change the emphasis, not the
+    scope.** Game models continue; the priority moves from adding games to finding the computation
+    beneath them - connectivity, constraint propagation and incremental state (Go, Hex,
+    Minesweeper); symmetry, group actions and canonical forms (the cube, permutation puzzles);
+    neighborhood operators, synchronous evaluation and locality (Life, cellular automata); reversible
+    transitions, search and state representation (chess, draughts, Reversi); spatial indexing,
+    transformations and occupancy (Tetris, polyforms); information reduction and candidate
+    elimination (Mastermind); algebraic systems, optimization and decomposition (Lights Out). Add a
+    domain when it brings a new mathematical rule, computational requirement or specialization
+    opportunity. A second consumer is useful evidence for extracting a computation, not a
+    requirement when the computation already has an independently meaningful general form
+    (Minesweeper's counting was extracted on that ground). A session building models reads this
+    first; the other DSA session (dsa-26) was no longer running to be told directly.
   - Foundations first. Done (`0b7cf7f0`): the game contract (Domain/Mathematics/GameTheory),
     memoized negamax and Sprague-Grundy (Algorithms/Search/GameSearch), with Nim Game, Stone Game III
     and Divisor Game adopting them; then (`bf24d183`) Stone Game I, II, IV, VII and VIII, Predict
@@ -14601,6 +14614,92 @@ investigations and eventual measurements.
        so recorded, not specified.
   - The review's recommendation to slow new Domain models while these are mined is the owner's call;
     the other session builds the models.
+
+### Program B continued: the owner's decisions after the review of cc92615f (2026-12-07)
+
+The review's implementation work is complete enough to move from isolated corrections to the next
+program: identity, representation, access and resource ownership. The owner's decisions:
+
+- **Game models** - emphasis changed, not scope (recorded at L3).
+- **Cursor access** - a first-class research direction of program B; item C1 below is authorized.
+  What matters is suspending, retaining and resuming traversal state, and the distinction between
+  an access capability and its cursor's storage lifetime, more than any C# mechanism.
+- **Bounded recursive algorithms** - specification authorized; item C2 below. Recursion is one
+  realization of state management, not a property of the algorithm.
+- **`RankSelect`** - keep the portable and hardware realizations as they are. The layers are named
+  for program H, with no dispatch framework in the prototype: the mathematical operation (rank and
+  select), the algorithmic realization (clearing bits, `SelectByClearing`; binary subdivision), the
+  hardware realization (population count, PDEP) and the selection (`Bmi2.X64.IsSupported`). A strategy
+  surface is introduced only when a concrete experiment needs one.
+- **Measurement** - the moratorium stays; item M below is prepared and not run.
+- **Qualifications** - occurrence identity is the finite tree unfolded from shared subtrees, with no
+  termination over cyclic relationships (a walk ends only at `QuadTreePath`'s depth-31 refusal) and
+  a stated cost: three ints per occurrence, the path hashed instead of a reference
+  (`QuadTreeOccurrence`'s comment). The model counter's longs are exact within their domain, not
+  unrestricted; its per-part increments are now checked, so past the bound a run is refused rather
+  than wrong, and a big-integer part count is recorded as the unrestricted strategy.
+- **Development order from here:** (1) resumable access and cursors; (2) identity and addressing -
+  scope, equality, resolution, invalidation, relocation; (3) storage and views - dense and sparse,
+  contiguous and segmented, ownership and borrowing; (4) general property storage through
+  meaningful non-graph consumers; (5) bounded execution - explicit stacks, reusable workspaces,
+  output sinks, failure semantics; (6) associative and ordered structures - shared map capabilities,
+  equality, hashing, ordering, indexing. Preserve existing implementations; no speculative universal
+  contracts.
+
+- **C1. Resumable access and cursors (program B; authorized 2026-12-07).**
+  - Facts: `IChildren` is `Count` and `Get(index)` with no cost promise - indexed access, random
+    access where `Get` is O(1). `ICursorChildren` (item 2) adds a sequential sweep whose cursor may be
+    a ref struct, so it cannot live in a heap frame. `IBinaryChildSlots` is positional access. Nothing
+    is resumable: `DepthFirstWalk` recurses on the call stack and re-reads a child by index after each
+    return, O(k) per read over `HashedChildren`, so a hashed node of k children costs O(k^2) per visit;
+    `DepthFirstSearch.Traverse` pushes successors rather than positions. No consumer needs
+    bidirectional access yet.
+  - Capabilities, as the owner lists them: indexed, sequential, resumable, bidirectional, random
+    access, positional. Capability and storage lifetime are separate axes: a sequential cursor that
+    is a ref struct is the same capability as one that is a plain value, with a shorter lifetime.
+  - Options, all three to be built and compared for correctness (speed waits for item M):
+    (a) a plain value-type cursor a frame can hold - the view and a position together;
+    (b) a cursor state the representation resumes - the frame keeps only a small value (a position),
+    and the view, re-read from the node, advances it: `Start()` and `TryNext(ref state, out child)`;
+    (c) materialized adjacency - a node's children copied once into frame-owned storage, the reference
+    strategy.
+  - Recommended: (b) as the resumable capability, since the frame holds only the position and the
+    representation keeps its meaning, with (a) as an adapter over it and (c) as a strategy over any
+    `IChildren`. First consumer: an explicit-frame depth-first reduce (shared with C2) over the hashed
+    trie, entering the same nodes at the same depths in the same order as `DepthFirstWalk`.
+  - Must not: drop indexed access or the ref-struct cursor; box or heap-allocate per cursor.
+- **C2. Bounded execution for recursive algorithms (program C; specification authorized
+  2026-12-07).**
+  - Facts: `DepthFirstWalk`, Tarjan (`StronglyConnectedComponents`) and `BridgesAndArticulationPoints`
+    recurse on the C# stack, as deep as the graph. Tarjan also keeps a component stack - a BCL
+    `Stack<TVertex>` named `CallStack`, though it is not the call stack - and builds `List<List<>>`
+    output; bridges builds result lists. Per-vertex state is already caller-suppliable (round 9, I2).
+  - Resources to control apart, as the owner lists them: execution frames (explicit capacity),
+    per-vertex state (property storage), algorithm-specific stacks (their own capacity and lifetime),
+    output (caller storage or sinks), exhaustion (explicit failure and partial-result semantics).
+  - Options: (a) an explicit-stack strategy beside each recursive form: frames in a caller-supplied
+    `IIndexedBuffer` with a stated capacity, each algorithm-specific stack supplied separately with
+    its own capacity, output to a sink, and a run that reports exhaustion as an outcome value - which
+    resource ran out - with the partial result defined (what has been emitted is final; the property
+    maps are unspecified until cleared); (b) one workspace object bundling every resource.
+    Recommended: (a). The owner's instruction rules out (b) as a default: Tarjan's frames and its
+    component stack are different things.
+  - First consumers, in order: the depth-first reduce (C1's engine), Tarjan, bridges.
+  - Must not: replace or slow the recursive forms (they stay, a legitimate strategy); merge the DFS
+    frames and Tarjan's component stack; throw where exhaustion can be reported.
+- **M. A targeted measurement pass (prepared 2026-12-07; not to be run until measurement reopens).**
+  | Experiment | Question |
+  | --- | --- |
+  | Static topology adapters | Does the adapter disappear in compilation? |
+  | D-ary heap adjacency | What does computed topology cost? |
+  | Binary heap adjacency | Computed relationships against maintained tables |
+  | Cursor traversal (item 2, C1) | Does removing repeated indexing speed a traversal? |
+  | `RankSelect` | Portable clearing against PDEP |
+  | Stamped property storage | Reset cost against memory and access overhead |
+  | Reusable workspace | Which allocation and initialization costs are removed? |
+  | Min-plus realizations | The cost of each numeric guarantee |
+  Each keeps matched workloads, an explicit measurement scope, an A/A comparison, the correctness
+  evidence beside the numbers, and inconclusive results recorded as such.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
