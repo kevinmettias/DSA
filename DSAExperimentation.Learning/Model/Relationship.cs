@@ -125,6 +125,18 @@ internal readonly record struct Relationship
             EvidenceClass.Declared,
             source);
 
+    // A curated statement (owner, 2026-12-08): a contract - an interface of the library - states a concept in
+    // code, its operations and the laws its contract suite holds implementations to. The concept is knowledge,
+    // the contract is code, and this relationship is what connects them without collapsing one into the other.
+    // Evidence is declared: both ends are checked at compile time, and the claim that the interface states the
+    // concept is the curation's. The source is the interface's own file.
+    internal static Relationship States(Type contract, Type concept, string source) =>
+        Stated(RelationshipEnd.LibraryType(RequireContract(contract)), concept, source);
+
+    // A curated statement whose contract is a Domain model, as the algebraic laws' are.
+    internal static Relationship StatesDomain(Type contract, Type concept, string source) =>
+        Stated(RelationshipEnd.DomainModel(RequireContract(contract)), concept, source);
+
     // A curated implementation whose type is a Domain model: the constraint capabilities live in
     // Domain/Mathematics/Constraints rather than a library tier, and a concept page's implementations
     // section states them the same way.
@@ -195,6 +207,25 @@ internal readonly record struct Relationship
         }
     }
 
+
+    private static Relationship Stated(RelationshipEnd contract, Type concept, string source) =>
+        new(
+            new RelationshipStatement(contract, RelationshipKind.States, RelationshipEnd.Concept(concept)),
+            EvidenceClass.Declared,
+            source);
+
+    // Only an interface states a contract; a class or struct implements one.
+    private static Type RequireContract(Type contract)
+    {
+        ArgumentNullException.ThrowIfNull(contract);
+
+        if (!contract.IsInterface)
+        {
+            throw new ArgumentException($"{contract.FullName} is not an interface, so it states no contract.", nameof(contract));
+        }
+
+        return contract;
+    }
 
     private static Relationship ConceptPair(Type from, RelationshipKind kind, Type to, string source) =>
         new(

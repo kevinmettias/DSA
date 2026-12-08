@@ -115,6 +115,31 @@ public sealed partial class ConceptPageRendererTests
     public void ACuratedImplementationNothingReaches_StatesOnlyItsRelationshipSource() =>
         AssertRendered("`Curated.Unreached` — named by the curated implementation relationship (curated source)\n");
 
+    [Fact]
+    public void AContract_NamesItsSourceTheTypesImplementingItAndTheContractsRefiningIt()
+    {
+        AssertRendered("- `Example.IContract` — stated in `contract source`\n");
+        AssertRendered("  - implemented by `Example.Implementation`\n");
+        AssertRendered("  - refined by `Example.IRefinement`\n");
+    }
+
+    [Fact]
+    public void AContract_ComesBeforeTheImplementations()
+    {
+        var contract = Rendered.Value.IndexOf("## Contract", StringComparison.Ordinal);
+        var implementations = Rendered.Value.IndexOf("## Implementations", StringComparison.Ordinal);
+
+        Assert.InRange(contract, 0, implementations);
+    }
+
+    [Fact]
+    public void AConceptNoContractStates_HasNoContractSection()
+    {
+        var rendered = ConceptPageRenderer.Render(FixturePage() with { Contracts = [] }, RefreshCommand);
+
+        Assert.DoesNotContain("## Contract", rendered, StringComparison.Ordinal);
+    }
+
     private static void AssertRendered(string fragment) =>
         Assert.Contains(fragment, Rendered.Value, StringComparison.Ordinal);
 
@@ -145,6 +170,10 @@ public sealed partial class ConceptPageRendererTests
                     ProbeConcept.ProbeSpecialization,
                     Heading(),
                     ConceptSections.BodyUnder(SpecializedProbeDocument(), Heading())),
+            ],
+            Contracts =
+            [
+                new ContractView("Example.IContract", "contract source", ["Example.Implementation"], ["Example.IRefinement"]),
             ],
             Implementations =
             [

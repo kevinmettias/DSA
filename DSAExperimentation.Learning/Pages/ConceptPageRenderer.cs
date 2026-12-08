@@ -30,6 +30,7 @@ internal static class ConceptPageRenderer
         AppendAuthoredSections(text, page.AuthoredSections);
         AppendRelated(text, page.Related);
         AppendSpecializations(text, page.Specializations);
+        AppendContracts(text, page.Contracts);
         AppendImplementations(text, page.Implementations);
         AppendExperiments(text, page.Experiments);
         AppendApplications(text, page.Applications);
@@ -132,6 +133,36 @@ internal static class ConceptPageRenderer
 
     private static string IdentitiesOf(IReadOnlyList<RelationshipEnd> ends) =>
         ends.Count == 0 ? "none stated" : string.Join(", ", ends.Select(end => $"`{end.Identity}`"));
+
+    // A concept with no stating contract gets no section, so a concept whose code is not one interface reads as
+    // it did; each contract names its source, the types implementing it and the contracts refining it.
+    private static void AppendContracts(StringBuilder text, IReadOnlyList<ContractView> contracts)
+    {
+        if (contracts.Count == 0)
+        {
+            return;
+        }
+
+        text.Append("## Contract").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        text.Append("The interface that states this concept in code, named by the curated states relationship, and")
+            .Append(LearningConstants.LineFeed);
+        text.Append("what the index derives from the code about it: the library types declaring it among their")
+            .Append(LearningConstants.LineFeed);
+        text.Append("interfaces, and the contracts that refine it.").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+
+        foreach (var contract in contracts)
+        {
+            text.Append("- `").Append(contract.Identity).Append("` — stated in `").Append(contract.Source).Append('`')
+                .Append(LearningConstants.LineFeed);
+            text.Append("  - implemented by ").Append(Listed(contract.Implementations)).Append(LearningConstants.LineFeed);
+            text.Append("  - refined by ").Append(Listed(contract.Refinements)).Append(LearningConstants.LineFeed);
+        }
+
+        text.Append(LearningConstants.LineFeed);
+    }
+
+    private static string Listed(IReadOnlyList<string> identities) =>
+        identities.Count == 0 ? "none declared" : string.Join(", ", identities.Select(identity => $"`{identity}`"));
 
     private static void AppendImplementations(StringBuilder text, IReadOnlyList<ImplementationView> implementations)
     {

@@ -30,6 +30,7 @@ internal static class ConceptPageBuilder
             AuthoredSections = ConceptSections.BodiesOf(document),
             Related = RelatedOf(conceptType),
             Specializations = specializations,
+            Contracts = ContractsOf(conceptType, index),
             Implementations = ImplementationsOf(conceptType, specializations, index),
             Experiments = ExperimentsOf(specializations, index, measurements),
             Applications = ConceptApplications.Of(conceptType),
@@ -114,6 +115,37 @@ internal static class ConceptPageBuilder
                 index.Count(row => row.Kind == RelationshipKind.Uses && row.To == identity),
                 curated.GetValueOrDefault(identity))),
         ];
+    }
+
+    // The contracts the curation says state the concept, each with what the index derives from the code: the
+    // types whose declared interfaces include it, split into the classes and structs that implement it and
+    // the interfaces that refine it.
+    private static IReadOnlyList<ContractView> ContractsOf(Type conceptType, IReadOnlyList<IndexRow> index) =>
+    [
+        .. CuratedRelationships.All
+            .Where(relationship => relationship.Kind == RelationshipKind.States && relationship.To.Type == conceptType)
+            .Select(relationship => ContractOf(relationship, index)),
+    ];
+
+    private static ContractView ContractOf(Relationship statement, IReadOnlyList<IndexRow> index)
+    {
+        var contract = statement.From.Identity;
+        var implementers = index
+            .Where(row => row.Kind == RelationshipKind.Implements
+                && row.Evidence == EvidenceClass.Declared
+                && row.Source == DeclaredRelationships.InterfaceSource
+                && row.To == contract)
+            .Select(row => row.From)
+            .Distinct(StringComparer.Ordinal)
+            .Order(StringComparer.Ordinal)
+            .ToList();
+        var assembly = statement.From.Type.Assembly;
+
+        return new ContractView(
+            contract,
+            statement.Source,
+            [.. implementers.Where(identity => assembly.GetType(identity) is not { IsInterface: true })],
+            [.. implementers.Where(identity => assembly.GetType(identity) is { IsInterface: true })]);
     }
 
     private static IReadOnlyList<(string Arm, string Baseline, DateOnly? Measured)> ExperimentsOf(

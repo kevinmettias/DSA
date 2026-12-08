@@ -139,6 +139,16 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - none
 
+## Contract
+
+The interface that states this concept in code, named by the curated states relationship, and
+what the index derives from the code about it: the library types declaring it among their
+interfaces, and the contracts that refine it.
+
+- `DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid`1` — stated in `DSAExperimentation/Domain/Mathematics/Algebra/Monoids/IMonoid.cs`
+  - implemented by `DSAExperimentation.Algorithms.NumberTheory.GcdOperation`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.RangeAddSumOperation`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.RangeAssignMaxOperation`1`, `DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition`1`, `DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.BitwiseXor`1`, `DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.DirectProduct`4`, `DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Permutations.SymmetricGroup`1`, `DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum`1`, `DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum`1`, `DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Multiplication`1`
+  - refined by `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.IRangeUpdateOperation`2`, `DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IAbelianGroup`1`, `DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IGroup`1`, `DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.IIntegerModule`1`, `DSAExperimentation.Domain.Mathematics.Algebra.Monoids.ICommutativeMonoid`1`, `DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IIdempotentMonoid`1`
+
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled

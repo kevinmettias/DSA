@@ -155,6 +155,16 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - none
 
+## Contract
+
+The interface that states this concept in code, named by the curated states relationship, and
+what the index derives from the code about it: the library types declaring it among their
+interfaces, and the contracts that refine it.
+
+- `DSAExperimentation.Algorithms.Search.DynamicProgramming.IRecurrence`2` — stated in `DSAExperimentation/Algorithms/Search/DynamicProgramming/IRecurrence.cs`
+  - implemented by `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer+DenseMemoRun`1`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer+MapMemoRun`3`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer+MemoRun`2`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation+RingRun`1`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation+TableRun`1`, `DSAExperimentation.Algorithms.Search.GameSearch.Negamax+BestReply`3`, `DSAExperimentation.Algorithms.Search.GameSearch.SpragueGrundy+ExcludedOptions`2`
+  - refined by none declared
+
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled

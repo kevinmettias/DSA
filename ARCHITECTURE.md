@@ -6276,7 +6276,15 @@ forest are two witnesses representing one tree, and neither forest is materializ
 witnesses represent one structure, each row records the interpretation it presents, so the two
 forests are told apart although both implement `ITreeSuccessors`, and each witness's own
 `implements` rows name its contract. **Reduces to** reformulates one computation in terms of
-another, and **uses** records a dependence.
+another, and **uses** records a dependence. A contract **states** a concept (owner, 2026-12-08, the
+thirteenth kind): the concept is knowledge, the interface that states its operations and laws is code,
+and the relationship connects them without collapsing either into the other - `IPriorityQueue` states
+the priority queue, `ICompleteTreeHeap` the binary heap, `IOrderedSet` the ordered set. It is curated in
+`Relationships/ContractStatements.cs`, since no interface says which concept it states, and a concept
+whose computation is not one interface has none rather than a guess. The concept page's Contract section
+then derives the rest from the code: the library types declaring the contract among their interfaces and
+the contracts refining it, so a page leads from a concept through its contract to every implementation
+with no second list to keep.
 
 A witness declares what it represents in the code itself, with the library's `RepresentsAttribute`
 (owner, 2026-12-06): `[Represents(typeof(FenwickTree<,>), "query forest")]` names the structure
@@ -6807,3 +6815,28 @@ for phase 5's experiment infrastructure, which discovers, tests and measures the
 - **Learning.** A structure is studied vertically (general contract to dedicated implementation),
   horizontally (independently studied parts combined), by alternative reductions, and by realization
   (language, memory, execution, hardware); Study Lab's exercises can be drawn from these relationships.
+
+### 21.11 What the repository knows, and in what form (owner, 2026-12-08)
+
+The owner's knowledge-architecture guidance separates knowledge as information from knowledge as executable
+semantics: information that changes independently of the implementation is data, behaviour that
+interprets or executes it is code, and the two are connected, not collapsed. Applied here:
+
+- **Four levels, each where it belongs.** Descriptive knowledge is the concept pages' Markdown and the
+  type comments. Structured knowledge is the concept index: concepts, variations, specialization records
+  and the qualified relationships between them and the code (§21.4). Formal knowledge is the laws the
+  contracts state and the contract suites check - a monoid's associativity, a heap's order, an ordered
+  set's sorted model. Executable knowledge is the library itself, with its benchmarks as measurement.
+- **Connected, not collapsed.** A concept, the contract that states it, the implementations that realize
+  the contract, the suites that verify them and the benchmarks that measure them are separate things joined
+  by relationships, most derived from the code (interfaces, constraints, IL reach, measurements) and the
+  rest curated with compile-checked ends. A concept page is a view over those joins.
+- **Concept identity stays a type** (owner, 2026-12-08): the guidance would make concepts plain records,
+  but here a concept type gives the curated relationships compile-checked ends, so a rename breaks the
+  build rather than a link; the repository keeps that and does not migrate.
+- **What the repository does not own.** It holds no knowledge database, no learner record beyond P1.6's
+  interim practice log, no question generation and no scholarly claims: Study Lab consumes the index's
+  export and owns activities and learner evidence, and claims about history and sources belong to KWB.
+  The repository's contribution is executable mechanisms, the contracts and
+  laws that state them, the evidence that verifies and measures them, and the index that connects them to
+  the concepts they realize.

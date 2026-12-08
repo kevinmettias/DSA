@@ -4,7 +4,7 @@ using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Index;
 
-// How a relationship kind is written in the generated file: ARCHITECTURE 21.4 spells the twelve kinds
+// How a relationship kind is written in the generated file: ARCHITECTURE 21.4 spells the thirteen kinds
 // as lowercase words ("reduces to", "benchmarked against"), and the enum's own member names differ
 // only in their capitalisation, so the file's column is derived from the one list of kinds rather
 // than kept as a second table that could drift.

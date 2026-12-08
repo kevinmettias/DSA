@@ -23,6 +23,7 @@ public sealed partial class RelationshipKindTextTests
                 "benchmarked against",
                 "equivalent to",
                 "dual of",
+                "states",
             ],
             Enum.GetValues<RelationshipKind>().Select(RelationshipKindText.Of));
 }

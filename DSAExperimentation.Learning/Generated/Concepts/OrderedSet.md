@@ -200,6 +200,16 @@ allocation per value. The
 closest-nodes experiment measures a flattened tree bisected per query against a rescan per query; the
 per-query tree descent it lacks is the arm the measurement round adds.
 
+## Contract
+
+The interface that states this concept in code, named by the curated states relationship, and
+what the index derives from the code about it: the library types declaring it among their
+interfaces, and the contracts that refine it.
+
+- `DSAExperimentation.DataStructures.Capabilities.OrderedSets.IOrderedSet`1` — stated in `DSAExperimentation/DataStructures/Capabilities/OrderedSets/IOrderedSet.cs`
+  - implemented by `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.BinarySearchTree`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.LeftLeaningRedBlackTree`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.OrderStatisticTreap`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Treap`1`, `DSAExperimentation.DataStructures.Sequences.Linked.SkipList`1`
+  - refined by `DSAExperimentation.DataStructures.Capabilities.OrderedSets.IOrderStatisticSet`1`, `DSAExperimentation.DataStructures.Capabilities.OrderedSets.IRemovableOrderedSet`1`
+
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled

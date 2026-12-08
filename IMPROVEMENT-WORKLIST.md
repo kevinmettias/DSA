@@ -15203,6 +15203,17 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     rung tables of the decision log, belong in the index's export beside the Learning records, so Study
     Lab can show an implementation-realization view even where no new concept is warranted. Recorded with
     the export objective (L12 recorded objectives); not built.
+  - **Knowledge architecture (owner, 2026-12-08).** The owner's guidance on knowledge as data versus
+    executable semantics, scoped by the owner to this repository and with no migration of concept identity:
+    ARCHITECTURE §21.11 maps its four levels onto the concept pages, the concept index, the contracts and
+    suites, and the library, and states what the repository does not own. Its one concrete gap here was
+    the missing connection from a concept to the contract that states it: §21.4 gains a thirteenth kind,
+    states, curated for the nine concepts whose statement is one interface (`ContractStatements`), and
+    every such concept page gains a Contract section listing, from the code, the types implementing the
+    contract and the contracts refining it. The verification link (which suite verifies which
+    implementation) is not yet in the index: deriving it needs the suites' configurations read from the
+    test assembly, which the learning project does not reference, and a curated list would be the parallel
+    catalog the strategy-surfaces directive rules out.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

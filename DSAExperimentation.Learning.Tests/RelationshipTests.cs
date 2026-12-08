@@ -1,3 +1,6 @@
+using PriorityQueueConcept = DSAExperimentation.Learning.Concepts.PriorityQueue;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Learning.Tests.Concepts;
@@ -228,7 +231,31 @@ public sealed partial class RelationshipTests
     }
 
     [Fact]
-    public void RelationshipKinds_AreExactlySectionsTwelve() =>
+    public void States_AContractAndAConcept_StatesTheContractAsFrom()
+    {
+        var relationship = Relationship.States(typeof(IPriorityQueue<,>), typeof(PriorityQueueConcept), Source);
+
+        Assert.Equal(RelationshipEndKind.LibraryType, relationship.From.Kind);
+        Assert.Equal(typeof(PriorityQueueConcept), relationship.To.Type);
+        Assert.Equal(RelationshipKind.States, relationship.Kind);
+        Assert.Equal(EvidenceClass.Declared, relationship.Evidence);
+    }
+
+    [Fact]
+    public void StatesDomain_ADomainContractAndAConcept_StatesTheModelAsFrom()
+    {
+        var relationship = Relationship.StatesDomain(typeof(IMonoid<>), typeof(AlgebraicLaw), Source);
+
+        Assert.Equal(RelationshipEndKind.DomainModel, relationship.From.Kind);
+        Assert.Equal(RelationshipKind.States, relationship.Kind);
+    }
+
+    [Fact]
+    public void States_AClassInPlaceOfAnInterface_IsRefused() =>
+        Assert.Throws<ArgumentException>(() => Relationship.States(typeof(Reduce), typeof(TreeFold), Source));
+
+    [Fact]
+    public void RelationshipKinds_AreExactlySectionsThirteen() =>
         Assert.Equal(
             [
                 "Refines",
@@ -243,6 +270,7 @@ public sealed partial class RelationshipTests
                 "BenchmarkedAgainst",
                 "EquivalentTo",
                 "DualOf",
+                "States",
             ],
             Enum.GetNames<RelationshipKind>());
 

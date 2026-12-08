@@ -190,6 +190,16 @@ None in storage - the same n array slots; per operation the witness calls and th
 heap-sift experiment measures the dedicated sift against the general top-down walk over the same binary
 array.
 
+## Contract
+
+The interface that states this concept in code, named by the curated states relationship, and
+what the index derives from the code about it: the library types declaring it among their
+interfaces, and the contracts that refine it.
+
+- `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IPriorityQueue`2` — stated in `DSAExperimentation/DataStructures/Capabilities/PriorityQueues/IPriorityQueue.cs`
+  - implemented by `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Sifting.HeapByTopology`2`, `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.BucketQueue`3`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeap`3`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap`5`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap`4`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IntMinBinaryHeap`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.LeftistHeap`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SkewHeap`2`
+  - refined by `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.ICompleteTreeHeap`3`, `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IMeldablePriorityQueue`3`
+
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled

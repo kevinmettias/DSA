@@ -141,6 +141,16 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - none
 
+## Contract
+
+The interface that states this concept in code, named by the curated states relationship, and
+what the index derives from the code about it: the library types declaring it among their
+interfaces, and the contracts that refine it.
+
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.IPrefixSet` — stated in `DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/IPrefixSet.cs`
+  - implemented by `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PrefixSet`1`
+  - refined by none declared
+
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled
