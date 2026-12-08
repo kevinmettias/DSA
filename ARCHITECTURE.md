@@ -1154,7 +1154,7 @@ more than one real implementation - the distinguishing question is substitutabil
 | `Graphs/Dags/Trees/Reducing/` | `IBinaryOrderStrategy`, `InOrderSlotReduceOrder`; `SweepReduce` | the binary order strategies `Reduce.Binary` forwards to, reading slots rather than compacted children (§13.9); a breadth-first tree reduce that reads children through a view's cursor rather than its indexes, the cursor experiment's engine |
 | `Graphs/Dags/Trees/Sifting/` | `HeapByTopology`, `WalkSift` | flat — the heap array's sift derived on `Graphs/Traversal/TopDown`'s walk, sifting up over the parent step `HeapArrayIndex` names and sifting down over `Graphs/Dags/Trees/Heaps/`' heap witness, and the same walk as an `IHeapMaintenance` over any complete tree and buffer, its children from `DaryHeapSuccessors`, which `ComposedHeap` swaps against the hand-written sifts (S9); filed here rather than in `DataStructures/Graphs/Dags/Trees/Heaps/` because it composes an `Algorithms/` engine (§13.5's tier override), beside `Heap`'s hand-written sift (§13.7) |
 | `Graphs/Dags/Trees/Traversal/` | `BreadthFirst/LevelGroupedBreadthFirstTraversal` | the tree tier's level-grouped breadth-first walk; its hooks `ILevelGroupedHooks` stay in `Graphs/Traversal/BreadthFirst/`, since they require no topology |
-| `Graphs/Folding/` | `CheckedFold`, `CycleCheckedFold`, `FoldRecursion`, `FoldIteration`, `FoldStack`, `IFoldAlgebra`, `IFoldMemo`, `MemoizedFold`, `ZipFoldAlgebra` (general tier; `FoldRecursion` is the one recursion the DAG and graph tiers share, with the memo policy as the axis they differ by, and `FoldIteration` the same walk with its stack explicit, their evaluation dimension (S10), while the tree tier's `RecursiveFoldEvaluation`, in `Graphs/Dags/Trees/Folding/`, keeps a recursion with nothing to remember, §12.4) | the graph tier, and the algebra and stack every tier's fold reads |
+| `Graphs/Folding/` | `CheckedFold`, `CycleCheckedFold`, `FoldRecursion`, `FoldIteration`, `FoldStack`, `FoldWorkspace` (the result stack a caller lends a fold, S13), `IFoldAlgebra`, `IFoldMemo`, `MemoizedFold`, `ZipFoldAlgebra` (general tier; `FoldRecursion` is the one recursion the DAG and graph tiers share, with the memo policy as the axis they differ by, and `FoldIteration` the same walk with its stack explicit, their evaluation dimension (S10), while the tree tier's `RecursiveFoldEvaluation`, in `Graphs/Dags/Trees/Folding/`, keeps a recursion with nothing to remember, §12.4) | the graph tier, and the algebra and stack every tier's fold reads |
 | `Graphs/Metrics/` | `GraphEccentricity` | eccentricities, diameter and radius of an unweighted graph over a dense universe |
 | `Graphs/MinimumSpanningTrees/` | `MinimumSpanningTree`, with a vertex-universe overload and a weighted-successor instance overload beside its `IEnumerable` one | flat — `Prim` over a dense universe with an `IndexedHeap` frontier (each vertex once, lowered in place), or any `IIndexedPriorityQueue` keyed by the universe's index the caller supplies (S7), and `KruskalDense` (an index-keyed `DisjointSet` over a dense universe, the same forest without hashing), the alternatives to `Kruskal` over `IWeightedSuccessors`, composing `KeyedDisjointSet` (§10.4) |
 | `Graphs/Paths/` | `AlgebraicPathClosure`, `SemiringPathSearch`, `SemiringRelaxation`, `SemiringOrder` | single-source best paths over any `ISelectiveSemiring` (Dijkstra generalized: shortest, widest or reachable from one search, an `IndexedHeap` ranked by the order the semiring's Add induces - or any `IIndexedPriorityQueue`, keyed by the universe's index or by the vertices themselves - numeric Dijkstra its specialized form; and Bellman-Ford generalized, rounds of relaxation that accept an edge improving a path - a negative one under min-plus - and report a cycle that does, numeric `BellmanFord` its specialized form; the numeric forms keep their weights' own operators, so a checked or exact realization reaches these problems through the semiring forms); and the semiring path closure (Floyd-Warshall over any `ISemiring`: min-plus shortest paths, which `AllPairsShortestPaths` runs on, max-min widest paths, or-and reachability) |
@@ -1456,6 +1456,8 @@ property a caller can rely on, and each workspace form is recorded against them:
 | `BoundedReduce` (frames, visited set; C2) | yes | yes (the frames' stated capacity) | yes over a fixed buffer and a resumed, carried or indexed cursor | the frames' capacity, exhaustion reported | yes | nothing |
 | `StronglyConnectedComponents.TarjanBounded` (frames, component stack, maps, sink; C2) | yes | yes (each stack's own capacity) | yes over fixed buffers, dense maps and a non-allocating sink and cursor | each stack's capacity, which one ran out reported | yes | nothing |
 | `BridgesAndArticulationPoints.FindBounded` (frames, maps, two sets; C2) | yes | yes (the frames' capacity) | over fixed frames and dense maps, all but the output sets' growth | the frames' capacity, exhaustion reported | yes | nothing |
+| `TreeFold.Fold` (result stack; S13) | yes | no (grows to the deepest fold) | yes once warm, over non-allocating successors and algebra | the call stack, the tree's depth | partly | the recursion |
+| `DagFold.Fold` (memo and result stack; S13) | yes | yes over a dense memo | yes once warm, over a stamped memo and non-allocating successors | the call stack, the longest path | partly | the recursion |
 
 The element matters as much as the storage: `ExtendedMinPlus` over `BigInteger` allocates in arithmetic,
 so no realization over it is allocation-free whatever its workspace.
@@ -4450,6 +4452,29 @@ values unless that measures slower than making and unmaking moves. The foundatio
   each killed: the natural order reversed, nulls ordered last, a null comparer accepted, the comparer
   object ignored by the one-argument tree, and that tree forwarding the wrong extreme. The fourth would
   have survived the first draft, which never gave the one-argument tree a comparer of its own.
+- **The folds' reusable workspace (S13, 2026-12-08).** §21 gives an algorithm up to three surfaces -
+  one that owns its workspace, one that accepts a reusable one, one bounded by caller storage - and the
+  workspace table recorded every search and connectivity algorithm but no fold: each fold built its result
+  stack per call, and the memoizing tier its memo, so a consumer folding many roots rebuilt both each time.
+  `FoldWorkspace<TResult>` lends a fold the result stack; a fold pushes onto it and pops back to where it
+  began, so it is left as found and keeps the capacity the deepest fold grew it to. `TreeFold.Fold` takes
+  one; `DagFold.Fold` takes one with a caller's memo, any `IVertexMap`, presumed empty and filled with every
+  reached vertex's result, so each sub-DAG's fold is readable after the call, and a stamped map clears it in
+  O(1) between roots. Its record: replaces the per-call stack and memo under the same fold contract; opens
+  the workspace dimension (internal or caller-lent) and, for the DAG tier, the memo's representation, which
+  the allocating overloads fix to a hashed or a dense map; resource change: allocation-free once warm over
+  non-allocating successors and algebra and a stamped memo, where the allocating overloads allocate a
+  stack (and memo) each. The table gains the two rows. A fold that throws leaves entries behind that a later
+  fold does not read - each works from the top it found - and `Clear` drops them. Statuses: verified that
+  one workspace serves a tree fold of every random tree and one workspace and memo a DAG fold from every
+  vertex, the memo holding each reached vertex's own fold, that warm folds allocate under the repository's
+  1 KiB allowance where the allocating overload exceeds it, and that a throwing fold leaves the workspace
+  serving; not measured. Left: the iterative evaluation's frames, typed by vertex and children, which the
+  workspace does not hold, and `CheckedFold`, whose memo and path set would take it past the parameter
+  limit without a combined state type no caller has asked for. Four mutations were each killed: each
+  fold ignoring the workspace, the caller's memo left empty, and `Clear` dropping nothing; the last two
+  survived the first draft, whose memo check read only entries that existed and which never looked at
+  the stack after `Clear`.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

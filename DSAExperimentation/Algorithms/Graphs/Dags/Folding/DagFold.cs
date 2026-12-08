@@ -249,4 +249,57 @@ public static class DagFold
         => FoldIteratively<
             TSuccessors, TVertices, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
             TAlgebra, TResult>(successors, vertices, root, algebra);
+
+    // The workspace form (program S, S13): the memo and the result stack are the caller's. The memo is presumed
+    // empty - a stamped map clears in O(1) between folds - and on return holds every reached vertex's result,
+    // so each sub-DAG's fold is readable as well as the root's.
+    /// <summary>
+    /// Folds a DAG held as a topology value into a caller's memo on a caller's reusable workspace, with the given
+    /// algebra and <c>TOrder</c>'s child order.
+    /// </summary>
+    /// <param name="successors">The DAG's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The vertex to fold from, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <param name="memo">A map with no value set, which the fold fills with every reached vertex's result.</param>
+    /// <param name="workspace">The result stack the fold borrows and leaves as it found it.</param>
+    /// <returns>The folded result for <paramref name="root"/>.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="workspace"/> is null.</exception>
+    public static TResult Fold<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren, TMemo, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra, TMemo memo, FoldWorkspace<TResult> workspace)
+        where TSuccessors : struct, IDagSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TMemo : struct, IVertexMap<TVertex, TResult>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+    {
+        ArgumentNullException.ThrowIfNull(workspace);
+
+        return FoldRecursion.Visit<
+            TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, MemoizedFold<TVertex, TResult, TMemo>, TAlgebra, TResult>(
+            root, successors, new MemoizedFold<TVertex, TResult, TMemo>(memo), algebra, workspace.Stack);
+    }
+
+    // In the topology's own child order.
+    /// <summary>
+    /// Folds a DAG held as a topology value into a caller's memo on a caller's reusable workspace, with the given
+    /// algebra and the topology's own child order.
+    /// </summary>
+    /// <param name="successors">The DAG's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The vertex to fold from, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <param name="memo">A map with no value set, which the fold fills with every reached vertex's result.</param>
+    /// <param name="workspace">The result stack the fold borrows and leaves as it found it.</param>
+    /// <returns>The folded result for <paramref name="root"/>.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="workspace"/> is null.</exception>
+    public static TResult Fold<TSuccessors, TVertex, TChildren, TMemo, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra, TMemo memo, FoldWorkspace<TResult> workspace)
+        where TSuccessors : struct, IDagSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TMemo : struct, IVertexMap<TVertex, TResult>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+        => Fold<TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, TMemo, TAlgebra, TResult>(
+            successors, root, algebra, memo, workspace);
 }

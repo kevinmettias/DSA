@@ -15002,6 +15002,13 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     family; the other four keep their comparers until item M. Verified in the ordered-set suite and
     `AvlTreeTests`; five mutations killed. Left of the follow-ons: caller-supplied fold workspace, cursor
     access in the folds, the folds' remaining records (each needs new Learning concepts at both ends).
+  - **S13 built (2026-12-08): the folds' reusable workspace.** `FoldWorkspace<TResult>` (the result stack
+    a fold borrows); `TreeFold.Fold` and `DagFold.Fold` (with a caller's memo) take it; the workspace
+    table gains both rows. `FoldWorkspaceTests` (5); four mutations killed.
+  - **Lint debt found (2026-12-08):** Program S's commits were landed without the code-standards sweep the
+    implementation contract asks for. Running it over the files changed since 38c7d2fef found 173 findings
+    on changed lines (library and tests); the next step brings the library's to zero or to waivers with
+    reasons, and the cheap test ones with them.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

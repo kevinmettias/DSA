@@ -66,6 +66,7 @@ DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold	requires	DSAExperiment
 DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold	requires	DSAExperimentation.DataStructures.Graphs.IChildOrder`3	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold	requires	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold	requires	DSAExperimentation.DataStructures.Graphs.IDenseVertices`1	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold	requires	DSAExperimentation.DataStructures.Graphs.Properties.IVertexMap`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry.LowestCommonAncestor	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeSuccessors`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry.LowestCommonAncestor	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeTopology`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry.LowestCommonAncestor	requires	DSAExperimentation.DataStructures.Graphs.IChildOrder`3	Declared	declaration: generic constraint

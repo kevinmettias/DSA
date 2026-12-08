@@ -208,4 +208,50 @@ public static class TreeFold
         => Fold<
             TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
             TStrategy, TAlgebra, TResult>(successors, root, algebra);
+
+    // The workspace form (program S, S13): the result stack is the caller's, so repeated folds reuse it.
+    /// <summary>
+    /// Folds a tree held as a topology value on a caller's reusable workspace, with the given algebra and
+    /// <c>TOrder</c>'s child order.
+    /// </summary>
+    /// <param name="successors">The tree's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The root vertex, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <param name="workspace">The result stack the fold borrows and leaves as it found it.</param>
+    /// <returns>The folded result for <paramref name="root"/>.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="workspace"/> is null.</exception>
+    public static TResult Fold<TSuccessors, TVertex, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra, FoldWorkspace<TResult> workspace)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
+        where TOrderedChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+    {
+        ArgumentNullException.ThrowIfNull(workspace);
+
+        return TreeFoldRecursion.Visit<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TAlgebra, TResult>(
+            root, successors, algebra, workspace.Stack);
+    }
+
+    // In the topology's own child order.
+    /// <summary>
+    /// Folds a tree held as a topology value on a caller's reusable workspace, with the given algebra and the
+    /// topology's own child order.
+    /// </summary>
+    /// <param name="successors">The tree's adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="root">The root vertex, which is always visited.</param>
+    /// <param name="algebra">The algebra that combines each vertex with its children's results.</param>
+    /// <param name="workspace">The result stack the fold borrows and leaves as it found it.</param>
+    /// <returns>The folded result for <paramref name="root"/>.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="workspace"/> is null.</exception>
+    public static TResult Fold<TSuccessors, TVertex, TChildren, TAlgebra, TResult>(
+        TSuccessors successors, TVertex root, TAlgebra algebra, FoldWorkspace<TResult> workspace)
+        where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
+        where TVertex : notnull
+        where TChildren : struct, IChildren<TVertex>
+        where TAlgebra : struct, IFoldAlgebra<TVertex, TResult>
+        => Fold<TSuccessors, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, TAlgebra, TResult>(
+            successors, root, algebra, workspace);
 }
