@@ -4528,6 +4528,19 @@ values unless that measures slower than making and unmaking moves. The foundatio
   families' rungs stay where Program S put them, in each dedicated type's comment and this log; a concept
   enters the Learning project when it is a concept of its own, as the priority queue is. Left: the ordered
   sets' concept and its order-statistic record, and the folds' four records S1 named.
+- **The ordered sets' record in the Learning project (S16, 2026-12-08).** `OrderedSet` joins the
+  boundary-maintenance family's study order after the general monotone search: the sorted domain kept
+  searchable through insertions and deletions, its contracts `IOrderedSet` and its refinements, its
+  implementations the five search trees, with two variations (order statistics, rolling extremes). Its
+  record runs to `LowerBoundSearch`, the concept a stored sorted array already specializes the monotone
+  search to: once the set stops changing, its in-order walk lays it out as a sorted array searched by
+  bisection, dropping the nodes, links, balance fields and rotations. The record's eleven aspects are on the
+  lower-bound page beside the monotone search's; the replaced contract is `IOrderedSet`'s membership and
+  lower-bound reading over a set that no longer changes, not the removable contract. An order-statistic
+  record was weighed and not written: augmenting the tree with subtree sizes adds state and operations, so
+  it is a refinement of the contract (`IOrderStatisticSet`), not a specialization that removes machinery.
+  The evidence is the closest-nodes experiment, which flattens a search tree once and bisects it per query
+  against a rescan per query; the per-query tree descent it lacks is the arm the measurement round adds.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

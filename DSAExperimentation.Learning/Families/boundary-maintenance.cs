@@ -13,5 +13,5 @@ internal sealed record BoundaryMaintenanceFamily : FamilyDefinition
     public override string Title => "Boundary maintenance";
 
     public override IReadOnlyList<Type> StudyOrder =>
-        [typeof(MonotoneBoundarySearch), typeof(LowerBoundSearch), typeof(AnswerSearch), typeof(SlidingWindowMaintenance)];
+        [typeof(MonotoneBoundarySearch), typeof(OrderedSet), typeof(LowerBoundSearch), typeof(AnswerSearch), typeof(SlidingWindowMaintenance)];
 }

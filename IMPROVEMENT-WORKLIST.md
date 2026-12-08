@@ -15038,6 +15038,13 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     every generated page refreshed (`index`, `pages`, `study`). Left of the follow-ons: an ordered-set
     concept and its order-statistic record, and the folds' four records (graph to tree reduce, recursive
     to bounded, indexed to cursor, reference to value identity), each needing concepts at both ends.
+  - **S16 built (2026-12-08): the ordered sets' Learning record.** Concept `OrderedSet` (two variations) in
+    the boundary-maintenance study order; the record `OrderedSet.ToLowerBoundSearch` (a set that stops
+    changing becomes a sorted array searched by bisection), its eleven aspects on the lower-bound page. The
+    order-statistic augmentation is recorded as a contract refinement, not a specialization. Left of the
+    follow-ons: the folds' four records (graph to tree reduce, recursive to bounded, indexed to cursor,
+    reference to value identity), each needing concepts at both ends, and the closest-nodes experiment's
+    missing tree-descent arm for the measurement round.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

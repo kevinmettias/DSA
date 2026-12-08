@@ -158,6 +158,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
+### [Ordered set](../Concepts/OrderedSet.md)
+
+- attempts: 0
+- no attempts recorded
+
 ### [Prefix difference](../Concepts/PrefixDifference.md)
 
 - attempts: 0

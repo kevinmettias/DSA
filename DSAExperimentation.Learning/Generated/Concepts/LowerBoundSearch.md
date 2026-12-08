@@ -187,6 +187,71 @@ the two-bound integer interval.
 No predicate call per probe - an element read and a comparison instead - and no change in the O(log n)
 probes or the O(1) auxiliary state.
 
+### Specialization: Ordered set to Lower bound over a sorted array
+
+- from: Ordered set
+- to: Lower bound over a sorted array
+- implementations realizing Ordered set: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Treap`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.LeftLeaningRedBlackTree`1`
+- implementations realizing Lower bound over a sorted array: `DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch`
+- evidence: DSAExperimentation.Benchmarks.ProblemSolutions.ClosestNodesQueriesInABinarySearchTreeBenchmarks
+
+### The guarantee added
+
+The set stops changing once it is built, so its sorted order can be laid out once in a contiguous array and
+every later question asked of that array.
+
+### The state and operations removed
+
+The tree's nodes, their two links each and the balance field - height, priority or colour - and with them
+insert, delete and every rotation; what remains is one array and the bisection.
+
+### The proof obligation
+
+The array must hold exactly the set's values in the set's order, which an in-order walk of a valid search
+tree produces, and every search must use the comparer the set was ordered under.
+
+### What fails when the guarantee is false
+
+A value inserted after the array is built is missing from every answer, and one deleted is still reported;
+an insertion into the array itself costs O(n) shifts, the cost the tree existed to avoid.
+
+### The complexity changed
+
+A question stays O(log n) comparisons, but the build becomes one O(n) walk where the tree's was
+O(n log n) insertions, and updates are no longer supported at all.
+
+### The kind of specialization
+
+A guarantee added - no updates after construction - that lets the representation change, from a linked
+balanced tree to an implicit sorted sequence.
+
+### How each property is realized
+
+By construction: the in-order walk realizes the order once, and the bisection's half-open window and
+overflow-safe midpoint realize the search; no balance scheme or comparer object is needed beyond the one
+comparison per probe.
+
+### The abstractions eliminated
+
+The node type, the balance scheme and its rotations, and the removable and order-statistic contracts; what
+remains is a random-access sequence and the comparison.
+
+### The replaced contract
+
+`IOrderedSet`'s membership and its lower-bound reading over a set that no longer changes - not the
+removable contract, whose deletions the array cannot answer cheaply.
+
+### The dimensions bound and left open
+
+Bound: mutability, to none; the representation, to a sorted array. Left open: the comparer and the
+element type. Eliminated: the balance scheme, the node layout and the augmentation.
+
+### The resource change
+
+From n nodes with two links and a balance field each to n contiguous values; no allocation per value. The
+closest-nodes experiment measures a flattened tree bisected per query against a rescan per query; the
+per-query tree descent it lacks is the arm the measurement round adds.
+
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled
@@ -196,6 +261,7 @@ strategies whose code reaches it, or both.
 
 ## Experiments
 
+- `DSAExperimentation.Benchmarks.ProblemSolutions.ClosestNodesQueriesInABinarySearchTreeBenchmarks.InOrderBinarySearch` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.ClosestNodesQueriesInABinarySearchTreeBenchmarks.LinearScanPerQuery`: no measured row
 - `DSAExperimentation.Benchmarks.ProblemSolutions.SearchInsertPositionBenchmarks.BinarySearchLowerBound` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.SearchInsertPositionBenchmarks.LinearScan`: no measured row
 
 ## Problems

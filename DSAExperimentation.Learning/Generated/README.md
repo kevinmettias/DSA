@@ -23,6 +23,7 @@ lists, keys and progress: [the study views](Study/README.md).
 ## [Boundary maintenance](Study/path-boundary-maintenance.md)
 
 - [Monotone boundary search](Concepts/MonotoneBoundarySearch.md)
+- [Ordered set](Concepts/OrderedSet.md)
 - [Lower bound over a sorted array](Concepts/LowerBoundSearch.md)
 - [Answer search over an integer range](Concepts/AnswerSearch.md)
 - [Sliding-window maintenance](Concepts/SlidingWindowMaintenance.md)

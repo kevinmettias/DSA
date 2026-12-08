@@ -7,7 +7,8 @@ namespace DSAExperimentation.Learning.Concepts;
 // element is not less than the target. It is the specialization of MonotoneBoundarySearch that fixes
 // the ordered sequence to a stored sorted array and the predicate to one comparison, so its library
 // implementation is BinarySearch.LowerBound. It declares no variations: it is the specialization
-// concept a record points at, and the problems stay grouped under MonotoneBoundarySearch's
+// concept two records point at - from MonotoneBoundarySearch, and from OrderedSet once the set stops
+// changing (program S, S16) - and the problems stay grouped under MonotoneBoundarySearch's
 // ExplicitSortedSequence variation.
 internal sealed record LowerBoundSearch : Concept
 {
