@@ -4678,6 +4678,29 @@ values unless that measures slower than making and unmaking moves. The foundatio
   alternating game numbers its moves per position, so recalling a position through its mirror needs a
   game-specific witness that maps moves as well as positions - a specification item, not a composition of
   the existing identity witnesses.
+- **A bounded transposition table and its replacement policy (R5, 2026-12-08).** The two tables the
+  search had are unbounded (the dictionary, and any property map), so the resource dimension a game engine
+  lives with - a table of fixed size - and the surface it opens, which entry stays when two positions want
+  one slot, were absent. `BoundedTranspositionTable<TState, TScore, TIdentity, TReplacement>` is a
+  power-of-two array of slots under a static identity, recalling only for the very position a slot holds;
+  `ITableReplacement` is the policy, consulted only when two different positions collide (the same
+  position's newer search always replaces its older one, as `ITranspositionTable` promises), with
+  `AlwaysReplace` and `DeeperReplaces` the two classic policies. The table only saves work, so its proof is
+  that the search's values do not depend on it: a four-slot table, evicting constantly, finds plain
+  negamax's value at every depth under both policies and both cutoff rules, and iterative deepening
+  reaches the same value. Four mutations were each killed - a recall that ignored which position the slot
+  holds failed the search itself as well as the table's tests; a fifth, sending every position to slot 0,
+  survives, since values never depend on where a position lands, only how much is remembered.
+- **The right-to-left binary tree, mapped (the directive's worked example, 2026-12-08).** The directive's
+  `IRightToLeftBinaryTree` - one composite contract over general, tree and dedicated binary
+  implementations - is realized here by composition, with no named interface added: binary topology is the
+  structural contract `IBinaryChildSlots` (slot 0 and slot 1 as positions, refused otherwise), held to one
+  suite over the linked, arena, implicit-heap and trie representations; right-to-left is the injected
+  mirrored view, under which the binary order-contract suite checks that mirroring keeps size, height and
+  diameter, reverses in-order and is an involution; and general graph against DAG against tree against
+  binary over one logical tree is §13.7's tier matrix, whose cells must agree and whose absent cells do not
+  compile. A named composite would add a boundary nothing consumes; the directive's own rule keeps it out
+  until one does.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

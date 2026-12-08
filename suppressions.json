@@ -3941,6 +3941,27 @@
       "reason": "Two findings, neither a hidden module: the shared prefix TrySearch is the one method under test, which the test-naming convention puts first; and the public declarations counted are the members of two private test fixtures - a queens board and its rules struct, whose five members IBacktrackingRules names.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-value-sharing",
+      "path": "DSAExperimentation/Algorithms/Search/GameSearch/BoundedTranspositionTable.cs",
+      "reason": "The table is a struct around its slot arrays on purpose, as TranspositionTable is around its dictionary: the depth-limited search takes the table as a type argument constrained to struct, so its calls compile in, and every copy the search makes must use the one table, which shared arrays give.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-boolean-predicate",
+      "path": "DSAExperimentation.Tests/Algorithms/Search/GameSearch/BoundedTranspositionTableTests.cs",
+      "reason": "Same is the member IVertexIdentity names; the test's colliding identity implements it and cannot rename it, as ProbingTableTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Algorithms/Search/GameSearch/BoundedTranspositionTableTests.cs",
+      "reason": "Two findings, neither a hidden module: the shared prefix Remember is the method under test, which the test-naming convention puts first; and the public declarations counted include the members of a private test identity whose names IVertexIdentity fixes.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
   ]
 }
