@@ -15,6 +15,11 @@ namespace DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 // the general engine and this is the specialized form, for a dense universe only. Both settle vertices
 // in the same order and give the same distances; non-negative weights are the caller's precondition, as
 // for every Dijkstra here.
+//
+// The frontier is a dimension of its own (program S, S7): the second form takes any empty
+// IIndexedPriorityQueue keyed by the universe's index - IndexedHeap with its arrays, KeyedIndexedHeap with
+// its per-key state in caller-chosen property maps - and the first is that form closed over a fresh
+// IndexedHeap, as it always was.
 public static partial class ShortestPath
 {
     /// <summary>
@@ -35,9 +40,43 @@ public static partial class ShortestPath
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        => DijkstraByDecreaseKey<TWeighted, TVertices, TVertex, TEdges, TWeight, IndexedHeap<TWeight, MinHeapOrder<TWeight>>>(
+            weighted, vertices, source, new IndexedHeap<TWeight, MinHeapOrder<TWeight>>(vertices.Count));
+
+    /// <summary>
+    /// Finds the shortest distance from the source to every vertex it reaches by decrease-key Dijkstra over a dense
+    /// universe, drawing vertices from a caller-supplied indexed priority queue; correct only when no edge weight is
+    /// negative.
+    /// </summary>
+    /// <param name="weighted">The graph's weighted adjacency, as a value carrying whatever context it needs.</param>
+    /// <param name="vertices">The universe that numbers every vertex the search can reach.</param>
+    /// <param name="source">The vertex every distance is measured from.</param>
+    /// <param name="frontier">
+    /// An empty queue that accepts every index of the universe as a key, which the search fills and leaves empty.
+    /// </param>
+    /// <returns>
+    /// A map giving each vertex reachable from <paramref name="source"/>, the source itself at zero, its shortest
+    /// distance; a vertex the source does not reach has no value.
+    /// </returns>
+    /// <exception cref="ArgumentNullException"><paramref name="frontier"/> is null.</exception>
+    /// <exception cref="ArgumentException"><paramref name="frontier"/> holds keys.</exception>
+    public static DenseVertexMap<TVertex, TWeight, TVertices> DijkstraByDecreaseKey<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(
+        TWeighted weighted, TVertices vertices, TVertex source, TFrontier frontier)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+        where TFrontier : class, IIndexedPriorityQueue<int, TWeight, MinHeapOrder<TWeight>>
     {
+        ArgumentNullException.ThrowIfNull(frontier);
+
+        if (frontier.Count != 0)
+        {
+            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
+        }
+
         var distances = new DenseVertexMap<TVertex, TWeight, TVertices>(vertices);
-        var frontier = new IndexedHeap<TWeight, MinHeapOrder<TWeight>>(vertices.Count);
         var settled = new bool[vertices.Count];
         frontier.Push(vertices.IndexOf(source), TWeight.Zero);
 

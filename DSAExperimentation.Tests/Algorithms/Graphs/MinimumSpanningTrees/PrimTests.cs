@@ -1,7 +1,14 @@
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using DSAExperimentation.Algorithms.Graphs.MinimumSpanningTrees;
 
+using HashedFrontier = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.KeyedIndexedHeap<
+    int, int, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<int>,
+    DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<int>,
+    DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<int, int>,
+    DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<int, int>>;
 using IntEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, int>;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.MinimumSpanningTrees;
@@ -9,7 +16,9 @@ namespace DSAExperimentation.Tests.Algorithms.Graphs.MinimumSpanningTrees;
 // Prim against Kruskal, the strategy it is an alternative to: on random undirected graphs, connected or
 // not, with tied weights, both forests have the same edge count and the same total weight (ties may pick
 // different edges), and every edge Prim returns is a real edge of the graph at its real weight, with no
-// cycle among them.
+// cycle among them. The frontier is a dimension of its own (program S, S7): a caller-supplied
+// IndexedHeap, reused across graphs, and a KeyedIndexedHeap over hashed maps each grow a forest that holds
+// to the same, and a frontier already holding a key is refused.
 public sealed class PrimTests
 {
     private const int VertexCount = 25;
@@ -32,11 +41,50 @@ public sealed class PrimTests
             var prim = MinimumSpanningTree.Prim<IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, universe);
             var kruskal = MinimumSpanningTree.Kruskal<IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, universe);
 
-            Assert.Equal(kruskal.Count, prim.Count);
-            Assert.Equal(kruskal.Sum(edge => edge.Weight), prim.Sum(edge => edge.Weight));
-            Assert.All(prim, edge => Assert.Contains((edge.Weight, edge.B), adjacency[edge.A]));
-            AssertAcyclic(prim);
+            AssertSpansLikeKruskal(adjacency, kruskal, prim);
         }
+    }
+
+    [Fact]
+    public void Prim_EveryIndexedFrontier_MatchesKruskalsCountAndWeightWithValidAcyclicEdges()
+    {
+        var random = new Random(Seed + 1);
+        var universe = new ArrayVertices<int>([.. Enumerable.Range(0, VertexCount)]);
+        var reused = new IndexedHeap<int, MinHeapOrder<int>>(VertexCount);
+
+        for (var graph = 0; graph < GraphCount; graph++)
+        {
+            var adjacency = RandomUndirected(random);
+            var weighted = new IntGraph(adjacency);
+            var kruskal = MinimumSpanningTree.Kruskal<IntGraph, ArrayVertices<int>, int, IntEdges, int>(weighted, universe);
+
+            AssertSpansLikeKruskal(adjacency, kruskal, PrimThrough(weighted, universe, reused));
+            AssertSpansLikeKruskal(adjacency, kruskal, PrimThrough(weighted, universe, new HashedFrontier(new(), new(), new())));
+            Assert.Equal(0, reused.Count);
+        }
+    }
+
+    [Fact]
+    public void Prim_FrontierAlreadyHoldingAKey_IsRefused()
+    {
+        var universe = new ArrayVertices<int>([.. Enumerable.Range(0, VertexCount)]);
+        var frontier = new IndexedHeap<int, MinHeapOrder<int>>(VertexCount);
+        frontier.Push(0, 1);
+
+        Assert.Throws<ArgumentException>(() => PrimThrough(new IntGraph(RandomUndirected(new Random(Seed))), universe, frontier));
+    }
+
+    private static List<(int A, int B, int Weight)> PrimThrough<TFrontier>(IntGraph weighted, ArrayVertices<int> universe, TFrontier frontier)
+        where TFrontier : class, IIndexedPriorityQueue<int, int, MinHeapOrder<int>> =>
+        MinimumSpanningTree.Prim<IntGraph, ArrayVertices<int>, int, IntEdges, int, TFrontier>(weighted, universe, frontier);
+
+    private static void AssertSpansLikeKruskal(
+        List<(int Weight, int Target)>[] adjacency, List<(int A, int B, int Weight)> kruskal, List<(int A, int B, int Weight)> prim)
+    {
+        Assert.Equal(kruskal.Count, prim.Count);
+        Assert.Equal(kruskal.Sum(edge => edge.Weight), prim.Sum(edge => edge.Weight));
+        Assert.All(prim, edge => Assert.Contains((edge.Weight, edge.B), adjacency[edge.A]));
+        AssertAcyclic(prim);
     }
 
     // Kruskal over a dense universe unions by index in an array disjoint set; it sorts the same candidates

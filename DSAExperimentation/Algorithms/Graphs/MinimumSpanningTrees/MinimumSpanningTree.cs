@@ -49,6 +49,8 @@ namespace DSAExperimentation.Algorithms.Graphs.MinimumSpanningTrees;
 /// <summary>Kruskal's minimum spanning tree, a forest when the graph is disconnected.</summary>
 public static class MinimumSpanningTree
 {
+    private const string FrontierNotEmptyMessage = "The frontier must start empty.";
+
     /// <summary>Finds a minimum spanning forest of the vertices, one tree per connected component.</summary>
     /// <param name="vertices">Every vertex of the graph; an edge reaching a vertex outside them is left out.</param>
     /// <returns>The forest's edges, each as its two ends and its weight.</returns>
@@ -185,7 +187,9 @@ public static class MinimumSpanningTree
     // when a cheaper one appears, so the heap never exceeds the vertex count - O(E log V) - where Kruskal
     // sorts every edge. A disconnected graph yields a spanning forest, one tree per component, as
     // Kruskal's does; like Kruskal it expects an undirected graph stored as symmetric adjacency. Ties
-    // may choose different edges from Kruskal's, but the total weight is the same.
+    // may choose different edges from Kruskal's, but the total weight is the same. The frontier is a
+    // dimension of its own (program S, S7): the second form takes any empty IIndexedPriorityQueue keyed by
+    // the universe's index, and this one is that form closed over a fresh IndexedHeap, as it always was.
     /// <summary>
     /// Finds a minimum spanning forest by Prim's algorithm over a dense universe, growing each tree by its
     /// cheapest outgoing edge.
@@ -200,8 +204,37 @@ public static class MinimumSpanningTree
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : IComparable<TWeight>
+        => Prim<TWeighted, TVertices, TVertex, TEdges, TWeight, IndexedHeap<TWeight, MinHeapOrder<TWeight>>>(
+            weighted, vertices, new IndexedHeap<TWeight, MinHeapOrder<TWeight>>(vertices.Count));
+
+    /// <summary>
+    /// Finds a minimum spanning forest by Prim's algorithm over a dense universe, growing each tree by its
+    /// cheapest outgoing edge drawn from a caller-supplied indexed priority queue.
+    /// </summary>
+    /// <param name="weighted">The graph's weighted adjacency, symmetric for an undirected graph.</param>
+    /// <param name="vertices">Every vertex, as a universe whose index is each vertex's identity.</param>
+    /// <param name="frontier">
+    /// An empty queue that accepts every index of the universe as a key, which the search fills and leaves empty.
+    /// </param>
+    /// <returns>The forest's edges, each as (the vertex already in the tree, the vertex it joined, the edge's weight).</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="frontier"/> is null.</exception>
+    /// <exception cref="ArgumentException"><paramref name="frontier"/> holds keys.</exception>
+    public static List<(TVertex A, TVertex B, TWeight Weight)> Prim<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(
+        TWeighted weighted, TVertices vertices, TFrontier frontier)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : IComparable<TWeight>
+        where TFrontier : class, IIndexedPriorityQueue<int, TWeight, MinHeapOrder<TWeight>>
     {
-        var frontier = new IndexedHeap<TWeight, MinHeapOrder<TWeight>>(vertices.Count);
+        ArgumentNullException.ThrowIfNull(frontier);
+
+        if (frontier.Count != 0)
+        {
+            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
+        }
+
         var inTree = new bool[vertices.Count];
         var joinedFrom = new int[vertices.Count];
         var spanningEdges = new List<(TVertex A, TVertex B, TWeight Weight)>();
@@ -214,13 +247,13 @@ public static class MinimumSpanningTree
             }
 
             inTree[root] = true;
-            Relax<TWeighted, TVertices, TVertex, TEdges, TWeight>(weighted, vertices, root, new PrimState<TWeight>(frontier, inTree, joinedFrom));
+            Relax<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(weighted, vertices, root, new PrimState<TWeight, TFrontier>(frontier, inTree, joinedFrom));
 
             while (frontier.TryPop(out var joined, out var weight))
             {
                 inTree[joined] = true;
                 spanningEdges.Add((vertices.VertexAt(joinedFrom[joined]), vertices.VertexAt(joined), weight));
-                Relax<TWeighted, TVertices, TVertex, TEdges, TWeight>(weighted, vertices, joined, new PrimState<TWeight>(frontier, inTree, joinedFrom));
+                Relax<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(weighted, vertices, joined, new PrimState<TWeight, TFrontier>(frontier, inTree, joinedFrom));
             }
         }
 
@@ -229,13 +262,14 @@ public static class MinimumSpanningTree
 
     // Offers every edge leaving a newly joined vertex to the frontier: a vertex outside the tree enters at
     // the edge's weight, or is lowered to it when the edge is cheaper than its current best.
-    private static void Relax<TWeighted, TVertices, TVertex, TEdges, TWeight>(
-        TWeighted weighted, TVertices vertices, int from, PrimState<TWeight> state)
+    private static void Relax<TWeighted, TVertices, TVertex, TEdges, TWeight, TFrontier>(
+        TWeighted weighted, TVertices vertices, int from, PrimState<TWeight, TFrontier> state)
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
         where TVertices : struct, IDenseVertices<TVertex>
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : IComparable<TWeight>
+        where TFrontier : class, IIndexedPriorityQueue<int, TWeight, MinHeapOrder<TWeight>>
     {
         var edges = weighted.Successors(vertices.VertexAt(from));
 
@@ -263,9 +297,10 @@ public static class MinimumSpanningTree
     }
 
     // The search's three pieces of state, bundled so a relaxation names one parameter.
-    private readonly record struct PrimState<TWeight>(
-        IndexedHeap<TWeight, MinHeapOrder<TWeight>> Frontier, bool[] InTree, int[] JoinedFrom)
-        where TWeight : IComparable<TWeight>;
+    private readonly record struct PrimState<TWeight, TFrontier>(
+        TFrontier Frontier, bool[] InTree, int[] JoinedFrom)
+        where TWeight : IComparable<TWeight>
+        where TFrontier : class, IIndexedPriorityQueue<int, TWeight, MinHeapOrder<TWeight>>;
 
     // A universe's indices are its enumeration: one vertex per index below Count, in its order.
     private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)

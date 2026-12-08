@@ -14960,6 +14960,14 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     the program's cross-family follow-ons (rungs 1 and 8, a static order witness for the trees, Prim and
     decrease-key Dijkstra onto `IIndexedPriorityQueue`, meld, the general walk as a maintenance,
     `GcdOperation`'s laws, the folds' remaining records).
+  - **S7 built (2026-12-08): the decrease-key frontier opened.** Prim, decrease-key Dijkstra and the
+    semiring search's dense form each take any `IIndexedPriorityQueue` keyed by the universe's index; the
+    closed forms delegate over a fresh `IndexedHeap`. `DecreaseKeyFrontierTests` (3), two facts in
+    `PrimTests`, three in `SemiringPathSearchByKeyTests`; six mutations killed (ARCHITECTURE.md's decision
+    log). The `class` frontier constraint S1 counted as coupling is kept, with its reason, and now also
+    holds on the keyed form; it is lifted only if item M measures the shared instantiation as a cost.
+    Left of the follow-ons: rungs 1 and 8, a static order witness for the trees, meld, the general walk
+    as a maintenance, `GcdOperation`'s laws, the folds' remaining records.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

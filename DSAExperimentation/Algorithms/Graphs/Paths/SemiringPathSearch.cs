@@ -25,9 +25,10 @@ namespace DSAExperimentation.Algorithms.Graphs.Paths;
 //
 // The frontier is a strategy surface (program S, S2): the search is written once against
 // IIndexedPriorityQueue and a keying that turns a vertex into its frontier key. The dense overloads key by
-// the universe's index over IndexedHeap, as before; FromSourceByKey keys a vertex by itself, so a graph
-// whose vertices have no dense numbering runs over a KeyedIndexedHeap on hashed maps, or any other
-// implementation of the contract.
+// the universe's index over IndexedHeap, as before, and the dense frontier form (S7) over any queue keyed
+// by that index - a KeyedIndexedHeap on stamped dense maps, say, cleared in O(1) between searches;
+// FromSourceByKey keys a vertex by itself, so a graph whose vertices have no dense numbering runs over a
+// KeyedIndexedHeap on hashed maps, or any other implementation of the contract.
 /// <summary>Single-source best path values over a selective semiring: shortest, widest or reachable, by one search.</summary>
 public static class SemiringPathSearch
 {
@@ -103,6 +104,41 @@ public static class SemiringPathSearch
             weighted, new DenseKeying<TVertex, TVertices>(vertices), source, frontier, best);
     }
 
+    // The dense frontier form (S7): keyed by the universe's index, like the workspace form, over any
+    // IIndexedPriorityQueue that accepts every index as a key. The workspace rule applies as for the
+    // workspace form; a queue with no capacity to compare is refused only when it holds keys.
+    /// <summary>
+    /// Fills a caller-supplied map with every vertex's best path value from the source under the semiring, drawing
+    /// candidates from a caller-supplied indexed priority queue keyed by the universe's index.
+    /// </summary>
+    /// <param name="weighted">The graph's adjacency, each edge carrying its semiring value.</param>
+    /// <param name="vertices">The universe that numbers every vertex the search can reach.</param>
+    /// <param name="source">The vertex every path starts at, whose value is the semiring's One.</param>
+    /// <param name="frontier">An empty queue that accepts every index of the universe as a key, which the search fills and empties.</param>
+    /// <param name="best">A map with no value set, which the search fills; it doubles as the settled set.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="frontier"/> is null.</exception>
+    /// <exception cref="ArgumentException"><paramref name="frontier"/> holds keys.</exception>
+    public static void FromSource<TSemiring, TWeighted, TVertices, TVertex, TEdges, Element, TFrontier, TBest>(
+        TWeighted weighted, TVertices vertices, TVertex source, TFrontier frontier, TBest best)
+        where TSemiring : struct, ISelectiveSemiring<Element>
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, Element>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, Element>
+        where TFrontier : class, IIndexedPriorityQueue<int, Element, SemiringOrder<TSemiring, Element>>
+        where TBest : struct, IVertexMap<TVertex, Element>
+    {
+        ArgumentNullException.ThrowIfNull(frontier);
+
+        if (frontier.Count != 0)
+        {
+            throw new ArgumentException(FrontierNotEmptyMessage, nameof(frontier));
+        }
+
+        Search<TSemiring, TWeighted, TVertex, TEdges, Element, int, DenseKeying<TVertex, TVertices>, TFrontier, TBest>(
+            weighted, new DenseKeying<TVertex, TVertices>(vertices), source, frontier, best);
+    }
+
     // The keyed form (S2): no universe; each vertex is its own frontier key, so the frontier is any
     // IIndexedPriorityQueue over vertices - a KeyedIndexedHeap on hashed maps for a vertex type with no dense
     // numbering. The workspace rule applies as for the dense form: the frontier starts empty and the map
@@ -123,7 +159,7 @@ public static class SemiringPathSearch
         where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, Element>
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, Element>
-        where TFrontier : IIndexedPriorityQueue<TVertex, Element, SemiringOrder<TSemiring, Element>>
+        where TFrontier : class, IIndexedPriorityQueue<TVertex, Element, SemiringOrder<TSemiring, Element>>
         where TBest : struct, IVertexMap<TVertex, Element>
     {
         ArgumentNullException.ThrowIfNull(frontier);
@@ -146,7 +182,7 @@ public static class SemiringPathSearch
         where TEdges : struct, IEdges<TVertex, Element>
         where TKey : notnull
         where TKeying : struct, IFrontierKeying<TVertex, TKey>
-        where TFrontier : IIndexedPriorityQueue<TKey, Element, SemiringOrder<TSemiring, Element>>
+        where TFrontier : class, IIndexedPriorityQueue<TKey, Element, SemiringOrder<TSemiring, Element>>
         where TBest : struct, IVertexMap<TVertex, Element>
     {
         frontier.Push(keying.KeyOf(source), TSemiring.One);
