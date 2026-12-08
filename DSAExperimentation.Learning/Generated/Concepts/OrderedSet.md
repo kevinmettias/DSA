@@ -12,7 +12,7 @@ searches made dynamic: where a sorted array is searched by bisection and rebuilt
 ordered set changes and stays searchable. The concept is the contract, not a structure: balanced search
 trees are one family of realizations, skip lists and B-trees others. The library states it as
 `IOrderedSet` - insert, membership and the two extremes - refined by `IRemovableOrderedSet` (delete) and
-`IOrderStatisticSet` (select and rank), and realizes it with search trees only.
+`IOrderStatisticSet` (select and rank), and realizes it with five search trees and a skip list.
 
 ## Mathematical foundations
 
@@ -75,8 +75,9 @@ answers select and rank as well. The balanced trees share `BinaryTreeRotations`,
 the extremes through `SearchTreeExtremes`. The order is a dimension of `AvlTree<TValue, TComparer>`, whose
 comparer is a struct type argument - `NaturalOrderComparer` compiles the value's own comparison inline,
 `RuntimeComparer` carries a comparer object - while the other trees take a comparer object. One contract
-suite holds every tree to a sorted-set model under random inserts, deletes and lookups, extremes included;
-a realization that is not a tree would be held by the same suite.
+suite holds every tree to a sorted-set model under random inserts, deletes and lookups, extremes included,
+and holds `SkipList` - a sorted linked list whose nodes stand in random express lanes, balanced by random
+heights rather than by restructuring - to the same model under the removable contract.
 
 ## Specialization axes
 
@@ -97,8 +98,9 @@ a rotation reports wrong ranks while membership still works.
 
 ## Deviations
 
-The library realizes the contract with search trees only; a skip list or B-tree would be another
-realization under the same contracts and suite, not another concept. The left-leaning red-black tree is
+Beside the search trees the library has one realization that is not a tree, `SkipList`, held by the
+same contract suite - the evidence that the contract does not depend on a tree; a B-tree would be another
+realization under the same contracts, not another concept. The left-leaning red-black tree is
 insert-only in the library, so it satisfies `IOrderedSet` and not the removable contract. The trees take
 the order as a comparer object except the AVL tree, which takes it as a type argument; the AVL tree
 represents the family for that dimension until measurement shows whether the others should follow. A hash

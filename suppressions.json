@@ -3913,6 +3913,27 @@
       "reason": "Same is the member IVertexIdentity names; the test's identity implements it and cannot rename it, as every identity witness in the library implements it under that name.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/DataStructures/Sequences/Linked/SkipList.cs",
+      "reason": "Two kinds of default!, each stating its invariant: the head sentinel's value, which no search reads because every comparison is with a node after the head; and TryGetMinimum's and TryGetMaximum's out value, meaningful only when they return true (IOrderedSet), as AvlTree.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Sequences/Linked/SkipList.cs",
+      "reason": "Two shared prefixes, neither a hidden module: Skip, the class and its two constructors, which C# names after the class (recorded as Nomos issue N5, as BinarySearchTree.cs's waiver states); and Try, the TryDelete, TryGetMinimum and TryGetMaximum the ordered-set contracts name, the BCL's Try idiom.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Linked/SkipListTests.cs",
+      "reason": "The shared prefix is Try, from the members under test - TryDelete, TryGetMinimum, TryGetMaximum, the ordered-set contracts' names - which the test-naming convention puts first (Method_Scenario_Expected); the rule's own document names a test prefix as the case not to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
   ]
 }

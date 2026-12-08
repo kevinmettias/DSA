@@ -15178,7 +15178,8 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       one dimension's specialization gives most of the benefit. Candidate: a range-add point-query form
       and an update contract across assignment and accumulation (S3's left list).
     - *Ordered sets and search trees.* Candidate: a realization that is not a tree (a skip list) under
-      `IOrderedSet`'s suite, testing that the contract is realization-independent as R1's page now says.
+      `IOrderedSet`'s suite, testing that the contract is realization-independent as R1's page now says -
+      **built 2026-12-08 as `SkipList` (ARCHITECTURE.md's decision log)**.
       Candidate, larger: balance and augmentation as policies of one balanced-tree composition, against the
       dedicated trees (S4). Waiting for item M: the static order witness beyond `AvlTree` (S12).
     - *Associative storage.* Prerequisite: a map contract shared by `HashMap` and the property contracts

@@ -1,10 +1,12 @@
 using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
+using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Binary.Search;
 
 // The ordered sets' configurations, each running its contract's suite: the five search trees, the AVL tree
-// under both its run-time and its static order (S12).
+// under both its run-time and its static order (S12), and the skip list, a realization that is not a tree
+// (R5).
 public static partial class OrderedSetContracts
 {
     public sealed class BinarySearchTreeOrderedSetContract : RemovableOrderedSetContractTests
@@ -26,6 +28,13 @@ public static partial class OrderedSetContracts
     public sealed class TreapOrderedSetContract : RemovableOrderedSetContractTests
     {
         protected override IOrderedSet<int> Create() => new Treap<int>(new Random(Seed));
+    }
+
+    // Not a tree (R5): a sorted linked list with random express lanes, under the same removable contract.
+    /// <summary>The skip list under the removable ordered-set contract.</summary>
+    public sealed class SkipListOrderedSetContract : RemovableOrderedSetContractTests
+    {
+        protected override IOrderedSet<int> Create() => new SkipList<int>(new Random(Seed));
     }
 
     public sealed class LeftLeaningRedBlackTreeOrderedSetContract : OrderedSetContractTests

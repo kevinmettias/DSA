@@ -1129,7 +1129,7 @@ co-locates with it:
 | `Sequences/Deques/Monotonic/` | `IWindowOrder`, `MaxWindowOrder`, `MinWindowOrder`, `MonotonicDeque` — composes the unbounded `CircularBuffer` (§19.1, §20); `MinMaxWindow` — one `MonotonicDeque` per order (§19.1) |
 | `Sequences/Deques/Queues/` | `Queue`, `BoundedQueue` — `CircularBuffer` unbounded and bounded, restricted to FIFO's ends (§20) |
 | `Sequences/Deques/Stacks/` | `Stack` — composes `DynamicArray` (§4.1); `BoundedStack`, a stack over a caller's `IIndexedBuffer` with a stated capacity, `TryPush` refusing past it so an algorithm can report which stack ran out (C2) |
-| `Sequences/Linked/` | `DoublyLinkedList`, `DoublyLinkedListNode`, the one linked node with `Previous` added (§13.7, §13.11); `LinkedNode` — the one linked node: a value and the forward link every list has, from which the singly, doubly and random-pointer nodes derive; `CycleDetection`, Floyd's walk over the forward link alone (§13.11); `LinkedSuccessors`, the forward links as a graph-tier successor topology, so a graph engine walks any linked configuration, and `DoublyLinkedPredecessors`, the doubly linked list's reverse links as their own graph-tier view (a caller may link a node back into its own list, so neither claims the tree tier), and `RandomPointerSuccessors`, the random-pointer list's path plus reference edges at the graph tier (§13.11); `SinglyLinkedListNode`, `RandomLinkedListNode`, the one linked node with `Random` added (§13.7, §13.11) |
+| `Sequences/Linked/` | `SkipList` and `SkipListNode`, an ordered set that is not a tree (R5); `DoublyLinkedList`, `DoublyLinkedListNode`, the one linked node with `Previous` added (§13.7, §13.11); `LinkedNode` — the one linked node: a value and the forward link every list has, from which the singly, doubly and random-pointer nodes derive; `CycleDetection`, Floyd's walk over the forward link alone (§13.11); `LinkedSuccessors`, the forward links as a graph-tier successor topology, so a graph engine walks any linked configuration, and `DoublyLinkedPredecessors`, the doubly linked list's reverse links as their own graph-tier view (a caller may link a node back into its own list, so neither claims the tree tier), and `RandomPointerSuccessors`, the random-pointer list's path plus reference edges at the graph tier (§13.11); `SinglyLinkedListNode`, `RandomLinkedListNode`, the one linked node with `Random` added (§13.7, §13.11) |
 | `Sequences/Text/` | `SuffixArray`, `SuffixArrayIndex` (the array kept with its text, for pattern queries), `LongestCommonPrefixQueries` (a range minimum beside the array); `RollingHash`, `RollingHashLane`, `RollingHashValue` |
 
 **`Algorithms/`** mirrors `DataStructures/`'s depth (owner ruling 2026-12-05): an algorithm lives
@@ -4649,6 +4649,19 @@ values unless that measures slower than making and unmaking moves. The foundatio
   both leave a probe with no empty slot to stop at); a fifth, sending every key to slot 0, survives: the
   table's correctness does not depend on the hash, only its probe lengths do, which is measurement's
   question.
+- **An ordered set that is not a tree (R5, 2026-12-08).** R1 rewrote the ordered-set page to define the
+  concept by its contract, with balanced search trees one family of realizations; the library had only
+  trees, so nothing showed the contract was independent of them. `SkipList` - a sorted linked list whose
+  nodes stand in random express lanes, a lane higher with probability one half, searched in expected
+  O(log n) - satisfies `IRemovableOrderedSet` and runs the ordered-set contract suite unchanged beside the
+  five trees. It has no rotation, balance field or parent; its balance comes from heights that do not
+  depend on the values, so the expected bound holds for any order of updates. The order is a comparer
+  object, as the treap's is, and the heights come from the caller's `Random`, so a run is reproducible.
+  Four mutations were each killed (deletion unlinking only the base lane, duplicates kept, lanes stepping
+  onto equal members, the maximum walk stopping a lane early); a fifth, every tower of height one,
+  survives: the lanes buy speed, not correctness, and the base list alone is a correct ordered set.
+  Configuration status: verified under the removable contract with the default and a reversed comparer;
+  not measured. The balanced-tree composition with balance and augmentation as policies stays a candidate.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

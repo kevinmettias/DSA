@@ -8,9 +8,9 @@ namespace DSAExperimentation.Learning.Concepts;
 // The ordered set (ARCHITECTURE 21.4; program S, S16): a set of distinct values under a total order kept
 // through insertions and deletions, answering membership and its least and greatest members. It is the
 // boundary-maintenance family's dynamic sorted domain; its contracts are IOrderedSet and its refinements.
-// Search trees are one family of realizations - the library's only one (BinarySearchTree, AvlTree, Treap,
-// LeftLeaningRedBlackTree, OrderStatisticTreap) - beside skip lists, B-trees and, once it stops changing,
-// a sorted array, which the record below reaches.
+// Search trees are one family of realizations (BinarySearchTree, AvlTree, Treap, LeftLeaningRedBlackTree,
+// OrderStatisticTreap); SkipList is the library's one that is not a tree; B-trees are another, and once the
+// set stops changing a sorted array, which the record below reaches.
 internal sealed record OrderedSet : Concept
 {
     public override string Title => "Ordered set";
