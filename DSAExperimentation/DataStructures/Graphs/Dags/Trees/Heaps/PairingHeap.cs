@@ -16,9 +16,11 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 /// <summary>A pointer-based heap that yields its highest-priority element first and melds with another in O(1).</summary>
 /// <typeparam name="Element">The element type stored.</typeparam>
 /// <typeparam name="TOrder">The static priority ordering: minimum-first or maximum-first.</typeparam>
-public sealed class PairingHeap<Element, TOrder> : IPriorityQueue<Element, TOrder>
+public sealed class PairingHeap<Element, TOrder> : IMeldablePriorityQueue<Element, TOrder, PairingHeap<Element, TOrder>>
     where TOrder : struct, IHeapOrder<Element>
 {
+    private const string SelfMeldMessage = "A heap cannot meld with itself.";
+
     private readonly List<Node> _pairs = [];
     private Node? _root;
 
@@ -71,12 +73,15 @@ public sealed class PairingHeap<Element, TOrder> : IPriorityQueue<Element, TOrde
 
     /// <summary>Moves every element of another heap into this one in O(1), leaving the other empty.</summary>
     /// <param name="other">The heap to absorb; it may not be this heap.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="other"/> is null.</exception>
     /// <exception cref="ArgumentException"><paramref name="other"/> is this heap.</exception>
     public void Meld(PairingHeap<Element, TOrder> other)
     {
+        ArgumentNullException.ThrowIfNull(other);
+
         if (ReferenceEquals(other, this))
         {
-            throw new ArgumentException("A heap cannot meld with itself.", nameof(other));
+            throw new ArgumentException(SelfMeldMessage, nameof(other));
         }
 
         _root = Link(_root, other._root);

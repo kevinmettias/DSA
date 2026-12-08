@@ -2835,6 +2835,9 @@ DSAExperimentation.DataStructures.Capabilities.PriorityQueues.BucketQueue`3	impl
 DSAExperimentation.DataStructures.Capabilities.PriorityQueues.BucketQueue`3	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IBucketKey`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Capabilities.PriorityQueues.BucketQueue`3	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IIndexedPriorityQueue`3	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IMeldablePriorityQueue`3	implements	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IPriorityQueue`2	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IMeldablePriorityQueue`3	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IMeldablePriorityQueue`3	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IMeldablePriorityQueue`3	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IPriorityQueue`2	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IdentityBucketKey	implements	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IBucketKey`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder`1	implements	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: implemented interface
@@ -3034,12 +3037,15 @@ DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.KeyedIndexedHeap`6	imp
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.KeyedIndexedHeap`6	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.KeyedIndexedHeap`6	requires	DSAExperimentation.DataStructures.Capabilities.Properties.IPropertyMap`2	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.KeyedIndexedHeap`6	requires	DSAExperimentation.DataStructures.Sequences.Arrays.IIndexedBuffer`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.LeftistHeap`2	implements	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IMeldablePriorityQueue`3	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.LeftistHeap`2	implements	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IPriorityQueue`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.LeftistHeap`2	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.LeftistHeap`2+Node	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap`2	implements	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IMeldablePriorityQueue`3	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap`2	implements	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IPriorityQueue`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap`2	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap`2+Node	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SkewHeap`2	implements	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IMeldablePriorityQueue`3	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SkewHeap`2	implements	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IPriorityQueue`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SkewHeap`2	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SkewHeap`2+Node	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint

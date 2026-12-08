@@ -36,7 +36,7 @@ public sealed partial class SkewHeapTests
     }
 
     [Fact]
-    public void MergeWith_JoinsBothHeapsAndEmptiesTheOther()
+    public void Meld_JoinsBothHeapsAndEmptiesTheOther()
     {
         var first = new SkewHeap<int, MinHeapOrder<int>>();
         var second = new SkewHeap<int, MinHeapOrder<int>>();
@@ -51,7 +51,7 @@ public sealed partial class SkewHeapTests
             second.Push(value);
         }
 
-        first.MergeWith(second);
+        first.Meld(second);
 
         Assert.Equal(6, first.Count);
         Assert.Equal(0, second.Count);

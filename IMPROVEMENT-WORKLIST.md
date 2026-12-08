@@ -14985,6 +14985,16 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     static order witness for the trees, meld, caller-supplied fold workspace, cursor access in the folds,
     the folds' remaining records (graph to tree reduce, recursive to bounded, indexed to cursor, reference
     to value identity).
+  - **S11 built (2026-12-08): meld under one contract.** `IMeldablePriorityQueue<Element, TOrder, TSelf>`
+    in `DataStructures/Capabilities/PriorityQueues/`; the three linked heaps satisfy it, `MergeWith`
+    renamed `Meld`; `MeldablePriorityQueueContractTests` (four laws, six configurations). The contract
+    found a defect: a leftist or skew heap merged with itself emptied itself; both now refuse, and the
+    pairing heap refuses a null partner. Five mutations killed, both restored self-merges among them.
+  - **Rungs 1 and 8 decided (2026-12-08):** rung 1 is an experiment arm by §21.2's rule ("dispatch
+    measured, never library code") and enters each family with item M; rung 8 enters a family only when
+    measurement shows the portable form leaves performance unused (`RankSelect`'s PDEP is the instance).
+    Neither stays on the follow-on list. Left of the follow-ons: a static order witness for the trees,
+    caller-supplied fold workspace, cursor access in the folds, the folds' remaining records.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

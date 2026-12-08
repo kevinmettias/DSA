@@ -36,7 +36,7 @@ public sealed partial class LeftistHeapTests
     }
 
     [Fact]
-    public void MergeWith_JoinsBothHeapsAndEmptiesTheOther()
+    public void Meld_JoinsBothHeapsAndEmptiesTheOther()
     {
         var first = new LeftistHeap<int, MinHeapOrder<int>>();
         var second = new LeftistHeap<int, MinHeapOrder<int>>();
@@ -51,7 +51,7 @@ public sealed partial class LeftistHeapTests
             second.Push(value);
         }
 
-        first.MergeWith(second);
+        first.Meld(second);
 
         Assert.Equal(6, first.Count);
         Assert.Equal(0, second.Count);

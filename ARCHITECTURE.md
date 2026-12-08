@@ -330,6 +330,7 @@ the element type alone — no representation parameter at all, a strictly simple
 | `DataStructures/Graphs/Dags/Trees/Heaps/HeapArray.cs` | Representation | The growable backing store |
 | `DataStructures/Graphs/Dags/Trees/Heaps/Heap.cs` | Operations | `Push`/`TryPop`/`TryPeek` — the sift walk that combines the arithmetic and the comparison; owns neither on its own |
 | `DataStructures/Capabilities/PriorityQueues/IPriorityQueue.cs` | Operations | The priority-queue relation a consumer is written against: insert, read the highest-priority element, remove it |
+| `DataStructures/Capabilities/PriorityQueues/IMeldablePriorityQueue.cs` | Operations | Meld, the refinement the linked heaps share: absorb another queue of the same kind, leaving it empty, refusing itself |
 | `DataStructures/Graphs/Dags/Trees/Heaps/ICompleteTreeIndex.cs` | Topology | The complete tree's shape as positions over a flat array — the axis whose binary case is d = 2 |
 | `DataStructures/Graphs/Dags/Trees/Heaps/BinaryHeapIndex.cs`, `DaryHeapIndex.cs` | Topology | The binary and general d-ary witnesses of the shape contract |
 | `DataStructures/Graphs/Dags/Trees/Heaps/DaryHeap.cs` | Operations | The same sift walk over any complete-tree shape; `Heap` is its binary configuration, and both satisfy `IPriorityQueue<T, TOrder>` |
@@ -1096,7 +1097,7 @@ co-locates with it:
 | `Associative/` | `HashMapStorage`, `HashMapEntry`, `HashMap`, `HashMapLiveEntries`, `HashMapLiveEntriesEnumerator` (§14.2), and `HashMapPosition`, the live walk's place as a plain value that `HashMap.TryAdvance` resumes, the step shared with the ref-struct enumerator (C1); `IParetoOrder`, `ParetoFrontier` — the candidate-dominance family's partial-order member: the set of candidates no other dominates, with the order as a static witness; equality refuses a candidate, removal does not resurrect, and transitivity is the caller's law (the architecture review of 2026-12-04, its candidate dominance); `Set` — composes `HashMap<T,bool>` (§4.1) |
 | `Associative/Alphabets/` | `IAlphabet`, `LetterRun`, `LetterTable`, `ILetterSet`, `LetterSet` — an alphabet as an index scheme, each letter in a dense slot, with presets as struct witnesses; its two layouts, a run of character codes and letters spelled out in order; and a named subset of an alphabet's letters as a mask over its slots (§19.6). The presets are Domain's |
 | `Associative/Intervals/` | `IntervalSet` — the one sanctioned upward reference, to `Algorithms/Sequences/Searching` (§17.6a) |
-| `Capabilities/PriorityQueues/` | `IPriorityQueue`, the priority-queue question every heap answers, with its orders `IHeapOrder`, `MinHeapOrder`, `MaxHeapOrder`; `BucketQueue` with `IBucketKey` and `IdentityBucketKey`, the queue over bounded integer priorities, which is not a heap; `IIndexedPriorityQueue`, the decrease-key queue over keys, each held once, that `IndexedHeap` and `KeyedIndexedHeap` satisfy (S2) |
+| `Capabilities/PriorityQueues/` | `IPriorityQueue`, the priority-queue question every heap answers, with its orders `IHeapOrder`, `MinHeapOrder`, `MaxHeapOrder`; `BucketQueue` with `IBucketKey` and `IdentityBucketKey`, the queue over bounded integer priorities, which is not a heap; `IIndexedPriorityQueue`, the decrease-key queue over keys, each held once, that `IndexedHeap` and `KeyedIndexedHeap` satisfy (S2); `IMeldablePriorityQueue`, a queue that absorbs another of its own kind, which the three linked heaps satisfy (S11) |
 | `Capabilities/Properties/` | `IPropertySink`, `IPropertyMap`, `IPropertySet` — identity-indexed storage apart from graphs: a value per key written, a value per key retained, a set of keys; the graph tier's `IVertexSink`, `IVertexMap` and `IVertexSet` extend them unchanged, so their hashed, dense and stamped witnesses serve a computation with no graph too - `Memoizer`'s caller-supplied memo first (the review of cc92615f, item 3) |
 | `Capabilities/RangeQueries/` | `IRangeQuery` — the range-query family's shared question: a fixed-length sequence's combined value over an inclusive range; `SegmentTree` (both configurations), `FenwickTree` and `RangeFenwickTree` answer it, each keeping its own decomposition and algebra (the architecture review of 2026-12-04, its range-query section); `IPointAssignRangeQuery` and `IPointAddRangeQuery`, the range query with point assignment (`SegmentTree`, `SumSegmentTree`) and with point accumulation (`FenwickTree`, `SumFenwickTree`), the boundaries a general structure configured for addition and its dedicated rung are verified under (S3) |
 | `Capabilities/OrderedSets/` | `IOrderedSet` (membership and the least and greatest members), `IRemovableOrderedSet`, `IOrderStatisticSet` — the substitution boundaries the five search trees satisfy, verified under one contract suite against a sorted-set model (S4) |
@@ -4400,6 +4401,32 @@ values unless that measures slower than making and unmaking moves. The foundatio
   ladder was cut to thirty, so a lost memo fails the call count at once. Left: the dense form of
   `TryFoldIteratively` and the reference-node entry points, which no caller has asked for, and
   caller-supplied fold workspace.
+- **Meld under one contract (S11, 2026-12-08).** S1 found meld on all three linked heaps under no
+  contract and two names - `PairingHeap.Meld` (link two roots, O(1)), `LeftistHeap.MergeWith` and
+  `SkewHeap.MergeWith` (merge the right spines, O(log n) worst case and amortized) - so the operation that
+  distinguishes the linked heaps from the array ones could not be compared or held to one meaning.
+  `IMeldablePriorityQueue<Element, TOrder, TSelf>` refines `IPriorityQueue` with `Meld(TSelf)`: the partner
+  is the implementing type, since melding needs its representation. The laws - this queue releases the
+  union in order, the other is left empty and usable, a null partner and the queue itself are refused -
+  are one contract suite over the three heaps under both orders. Holding them to it found a defect: a
+  leftist or skew heap merged with itself merged its tree with itself and then cleared the partner's root,
+  its own, emptying the heap silently, where the pairing heap refused; both now refuse, and the pairing
+  heap refuses a null partner as the others did. `MergeWith` is renamed `Meld`, its callers only tests.
+  Status: verified for the three heaps; the meld comparison (O(1) link against spine merges) is possible
+  as an experiment, not admitted until item M. Five mutations were each killed: the self-merge restored
+  in the leftist and in the skew heap, the pairing heap accepting a null partner or leaving its count,
+  and the skew heap leaving the partner's tree.
+- **Rungs 1 and 8 decided rather than left open (2026-12-08).** Every family's rung table so far ends
+  "1, 8: none", and the follow-on lists carried both. Rung 1 is runtime composition, and §21.2 already
+  fixes where it lives: "dispatch measured, never library code". Its whole content is the cost of the
+  dispatch, so a rung-1 configuration is an arm of an experiment - an interface-typed call path beside
+  the generic one - and it enters each family with item M, in the experiment graph rather than the
+  implementation graph. Rung 8 is a hardware realization, and its only justification is performance the
+  portable form leaves unused; unlike a dedicated rung such as `SumSegmentTree`, which removes stated
+  machinery whose absence a test can see, a hardware rung has no observable difference to verify beyond
+  agreeing with the portable form. So a family gains one when measurement shows the portable form leaves
+  something unused, and `RankSelect`'s PDEP selection remains the one instance. Neither is a gap in the
+  frontiers S2 to S11 developed; both wait for item M by rule.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
