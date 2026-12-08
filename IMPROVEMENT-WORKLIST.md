@@ -14412,6 +14412,28 @@ investigations and eventual measurements.
          trie, against the indexed form, correctness first. Whether it is faster waits for
          measurement.
        - Must not: drop `IChildren`, or slow an indexed consumer.
+    - **Item 2, access and enumeration - DONE as the recommended experiment (2026-12-07), option (a),
+      correctness half.** A cursor capability beside indexed access: `IChildCursor<TNode>` (one
+      `TryNext`) and `ICursorChildren<TNode, TCursor> : IChildren<TNode>` (`Sweep()`, the children in
+      the same order as their indexes), in `Graphs/`; the cursor may be a ref struct (`allows ref
+      struct`). The hashed trie offers it: `HashedChildren.Sweep()` returns `HashedChildrenCursor`, a ref
+      struct over the map's live view (adding or removing a child mid-sweep ends it), and
+      `HashedTrieSuccessors` - the hashed trie's first successor witness - gives
+      `HashedTrieChildren`, which answers both `Get` (the O(k) rank walk) and `Sweep` (one pass). One
+      engine reads the cursor: `SweepReduce.BreadthFirst` (`Algorithms/Graphs/Dags/Trees/Reducing/`, tree
+      tier, `Enter` with the early stop), entering the same nodes at the same depths in the same order
+      as `Reduce.Tree`'s breadth-first order over the indexes, with k cursor steps per node where the
+      indexed walk makes k fetches of O(k) each.
+      - Indexed access stays the general contract and no existing engine changed; the cursor is the
+        specialization an engine that only sweeps can take.
+      - Tests (`SweepReduceTests`, 4): over 40 random hashed tries the sweep and the indexed walk enter
+        identical (node, depth) sequences; a node's sweep gives its 26 children in rank order; adding a
+        child mid-sweep ends it; an algebra that stops early stops the sweep at three. Load-bearing
+        check: a wrong child depth in the engine fails the equivalence test; restored byte-identically.
+      - Left: the speed comparison (measurement deferred); cursors for other views (linked successors,
+        computed neighbourhoods) and depth-first engines, whose frames would hold a cursor instead of an
+        index - a ref-struct cursor cannot be kept in a heap frame, so they need a cursor that is not
+        one; and whether any engine should prefer the cursor automatically.
     3. *General property storage (programs B and C).*
        - Facts: the three vertex contracts are general in their members and graph-specific only in
          name and folder. The non-graph identity holders a general form would serve exist: the

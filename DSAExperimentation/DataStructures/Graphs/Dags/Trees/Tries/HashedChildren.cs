@@ -22,6 +22,13 @@ public readonly struct HashedChildren<TValue>
     /// <summary>Gets how many children the node has.</summary>
     public int Count => _children.Count;
 
+    /// <summary>
+    /// Starts a one-pass sweep over the children, in the order <see cref="ChildOfRank"/> numbers them; adding or
+    /// removing a child during the sweep ends it.
+    /// </summary>
+    /// <returns>A cursor at the first child.</returns>
+    public HashedChildrenCursor<TValue> Sweep() => new(_children.LiveEntries.GetEnumerator());
+
     /// <summary>Fetches the child of a given rank in the map's enumeration order, walking the map.</summary>
     /// <param name="rank">The child's rank, from 0 below <see cref="Count"/>.</param>
     /// <returns>The child of that rank.</returns>
