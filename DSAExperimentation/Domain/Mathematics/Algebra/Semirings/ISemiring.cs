@@ -16,6 +16,13 @@ namespace DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 // rounds, and a law true of the integers or the reals can fail at the type's edges (the external
 // review of 2026-12-06; the audit is in the ledger's L12 recorded objectives).
 //
+// Each witness also says which of its laws hold exactly and which only up to rounding (the review of
+// cc92615f, item 6). The integer realizations - MinPlus on its stated domain, CheckedMinPlus,
+// ExtendedMinPlus - are exact wherever they return. The floating ones keep the selective laws and
+// both distributive laws exactly, since rounding is monotone and choosing only selects, but extend
+// associatively only up to rounding: FloatingMinPlus' and MaxTimes' tests assert each law the way it
+// holds, exactly on exact-sum samples and within a few units in the last place over random values.
+//
 // A static-abstract witness, as IMonoid is: each operation is a stateless pure function of its inputs.
 /// <summary>An algebra of two operations - choosing (Add) and extending (Multiply) - with their identities.</summary>
 /// <typeparam name="Element">The value combined: a distance, a capacity, a reachability flag.</typeparam>

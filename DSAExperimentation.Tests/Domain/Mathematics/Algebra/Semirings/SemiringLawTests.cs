@@ -205,6 +205,46 @@ public sealed class SemiringLawTests
             AffinelyExtendedReal<TNumber>.PositiveInfinity,
         ];
 
+    // Exact laws against approximate ones (the review of cc92615f, item 6), over random doubles rather
+    // than exact-sum samples: the minimum's laws, the identities, the zero's absorption and both
+    // distributive laws hold exactly, because rounding is monotone and Add only selects; Multiply's
+    // associativity holds only up to rounding - within a few units in the last place of the sum's scale -
+    // and the test states which is which by asserting each the way it holds.
+    [Fact]
+    public void FloatingMinPlus_OverRandomDoubles_KeepsEachLawExactlyOrUpToRounding()
+    {
+        var random = new Random(2026);
+        var associativityMissedExactly = 0;
+
+        for (var trial = 0; trial < 20_000; trial++)
+        {
+            double Draw() => (random.NextDouble() - 0.5) * 2e6;
+            var (a, b, c) = (Draw(), Draw(), Draw());
+
+            Assert.Equal(FloatingMinPlus<double>.Add(a, b), FloatingMinPlus<double>.Add(b, a));
+            Assert.Equal(FloatingMinPlus<double>.Add(FloatingMinPlus<double>.Add(a, b), c), FloatingMinPlus<double>.Add(a, FloatingMinPlus<double>.Add(b, c)));
+            Assert.Equal(a, FloatingMinPlus<double>.Multiply(a, FloatingMinPlus<double>.One));
+            Assert.Equal(FloatingMinPlus<double>.Zero, FloatingMinPlus<double>.Multiply(a, FloatingMinPlus<double>.Zero));
+            Assert.Equal(
+                FloatingMinPlus<double>.Multiply(a, FloatingMinPlus<double>.Add(b, c)),
+                FloatingMinPlus<double>.Add(FloatingMinPlus<double>.Multiply(a, b), FloatingMinPlus<double>.Multiply(a, c)));
+            Assert.Equal(
+                FloatingMinPlus<double>.Multiply(FloatingMinPlus<double>.Add(a, b), c),
+                FloatingMinPlus<double>.Add(FloatingMinPlus<double>.Multiply(a, c), FloatingMinPlus<double>.Multiply(b, c)));
+
+            var left = FloatingMinPlus<double>.Multiply(FloatingMinPlus<double>.Multiply(a, b), c);
+            var right = FloatingMinPlus<double>.Multiply(a, FloatingMinPlus<double>.Multiply(b, c));
+            var scale = Math.Max(Math.Abs(a) + Math.Abs(b) + Math.Abs(c), 1);
+
+            var unitInTheLastPlace = Math.BitIncrement(scale) - scale;
+
+            Assert.True(Math.Abs(left - right) <= 4 * unitInTheLastPlace);
+            associativityMissedExactly += left == right ? 0 : 1;
+        }
+
+        Assert.True(associativityMissedExactly > 0, "random doubles should show associativity holding only up to rounding");
+    }
+
     private static void AssertLaws<TSemiring, Element>(Element[] values)
         where TSemiring : struct, ISemiring<Element>
     {

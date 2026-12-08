@@ -14528,6 +14528,17 @@ investigations and eventual measurements.
          float, an -∞ operand, a large negative sum that still fits answered). One test of the sum per
          extension, unmeasured. Load-bearing check: removing the refusal fails the test; restored
          byte-identically. The rest of item 6 (exact against approximate laws, the comparison) remains.
+       **The rest of item 6 and finding 7 - DONE (2026-12-07).** Exact against approximate: `ISemiring`'s
+       comment now says which laws each realization keeps exactly and which only up to rounding, and
+       `FloatingMinPlus_OverRandomDoubles_KeepsEachLawExactlyOrUpToRounding` asserts each law the way it
+       holds over 20,000 random triples - the selective laws, the identities, the zero and both
+       distributive laws exactly (rounding is monotone, choosing only selects), Multiply's associativity
+       within four units in the last place, and at least one triple where it misses exactly, so the
+       test cannot pass by accident. The comparison (finding 7): `NumericRealizationComparisonTests`
+       holds Dijkstra, Bellman-Ford and the semiring search and relaxation under the saturating and
+       checked min-plus to identical distances over 20 random graphs, and shows on one two-edge path
+       past `int.MaxValue` how they part - the numeric forms wrap to a negative distance, the saturating
+       realization leaves the far vertex unreached, the checked one throws.
        - Exact laws against approximate behaviour: the law tests already use exact-sum domains for
          the floating witness; separate them explicitly - each witness's comment states which of its
          laws hold exactly, on what domain, and which only up to rounding, and the floating law tests
@@ -14535,6 +14546,37 @@ investigations and eventual measurements.
          metadata earns its place).
        - Then the comparison the review asks for (finding 7): the numeric forms against the
          realizations on the same problems, correctness first.
+
+- **Finding 10: a cross-domain generalization survey of the recent models (2026-12-07; read-only).**
+  Where each new model's computation lives, and whether it reads shared machinery:
+  - Reading general machinery already (the review's Lights Out pattern): Lights Out on
+    `ModularLinearSystem` and `ResidueRingLinearSystem` (`Algorithms/LinearAlgebra/`); the cube on
+    `StabilizerChain` (`Algorithms/PermutationGroups/`); the octal, hexadecimal and Grundy's games on
+    `SpragueGrundy` and `RetrogradeAnalysis`; Tetris and the polyomino counts on `PolyformGrowth` and
+    the polyomino equivalences; Hex on `DisjointSet`; Larger than Life on the lattice models
+    (`Z^n`, the triangular grid); Mastermind and Bulls and Cows on a `CodeBreaker` with guess strategies,
+    `KnuthMinimax` among them.
+  - Computation written inside its game, where a general family would serve:
+    1. *Minesweeper's inference* (`Algorithms/Search/GameSearch/Minesweeper/MinesweeperInference.cs`):
+       boolean variables under cardinality constraints, the constraint graph split into independent
+       parts, each part's satisfying assignments counted by weight with backtracking and pruning, the
+       parts' count vectors convolved, and conditional counts per variable. Every step is general - the
+       parts are connected components, the convolution is a polynomial product, the counting is
+       constrained model counting. Recommended: specify a cardinality-constraint counting family
+       (variables, at-most/exactly-k constraints, a component split reading `ConnectedComponents`, a
+       weighted count per part, a convolution) with Minesweeper as its first consumer, the exact-cover
+       solvers (`AlgorithmX`, `DancingLinks`) as its nearest neighbours.
+    2. *Go's groups and liberties* (`Domain/Games/Go/GoBoard.cs`): a flood fill of its own (a `HashSet`
+       and a list) for a stone's group, its liberties, the dead groups, and area scoring's empty regions.
+       Each is a connected component of a colour on the board's grid - what the grid successor
+       witnesses and `ConnectedComponents`/`Reduce.Graph` already compute. Recommended: express them
+       through a grid successor witness filtered by colour, with the engine's visited set, when the Go
+       model is next touched.
+    3. *Knuth's minimax for code breaking*: a partition-minimizing guess over a hypothesis set. The
+       information-reduction step is general (twenty questions, adaptive testing); one consumer so far,
+       so recorded, not specified.
+  - The review's recommendation to slow new Domain models while these are mined is the owner's call;
+    the other session builds the models.
 
 ### L12 continuous operation (owner, 2026-12-03)
 
