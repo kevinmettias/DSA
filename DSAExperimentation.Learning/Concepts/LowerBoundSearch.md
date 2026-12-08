@@ -178,8 +178,9 @@ every later question asked of that array.
 
 ### The state and operations removed
 
-The tree's nodes, their two links each and the balance field - height, priority or colour - and with them
-insert, delete and every rotation; what remains is one array and the bisection.
+Insert and delete, and whatever a dynamic realization keeps to support them - in the library's search
+trees the nodes, their two links each and the balance field (height, priority or colour), and every
+rotation; what remains is one array and the bisection.
 
 ### The proof obligation
 
@@ -198,8 +199,8 @@ O(n log n) insertions, and updates are no longer supported at all.
 
 ### The kind of specialization
 
-A guarantee added - no updates after construction - that lets the representation change, from a linked
-balanced tree to an implicit sorted sequence.
+A guarantee added - no updates after construction - that lets the representation change, from a dynamic
+realization (the library's linked balanced trees) to an implicit sorted sequence.
 
 ### How each property is realized
 
@@ -209,8 +210,8 @@ comparison per probe.
 
 ### The abstractions eliminated
 
-The node type, the balance scheme and its rotations, and the removable and order-statistic contracts; what
-remains is a random-access sequence and the comparison.
+The removable and order-statistic contracts and, from the search-tree realizations, the node type, the
+balance scheme and its rotations; what remains is a random-access sequence and the comparison.
 
 ### The replaced contract
 
@@ -224,6 +225,7 @@ element type. Eliminated: the balance scheme, the node layout and the augmentati
 
 ### The resource change
 
-From n nodes with two links and a balance field each to n contiguous values; no allocation per value. The
+From the search trees' n nodes with two links and a balance field each to n contiguous values; no
+allocation per value. The
 closest-nodes experiment measures a flattened tree bisected per query against a rescan per query; the
 per-query tree descent it lacks is the arm the measurement round adds.

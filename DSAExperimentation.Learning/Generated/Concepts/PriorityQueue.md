@@ -134,12 +134,13 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ### The guarantee added
 
-Every position of the complete tree has at most two children, at `2i + 1` and `2i + 2`, so a position's
-relatives are computed by shifts and a sift compares two children per level.
+Every node of the complete tree has at most two children. In the array realization a node's relatives are
+then at `(i - 1) >> 1`, `2i + 1` and `2i + 2`, computed by shifts, and a sift compares two children per
+level.
 
 ### The state and operations removed
 
-The shape witness and its calls, the maintenance witness and its calls, and the loop over a position's d
+The shape witness and its calls, the maintenance witness and its calls, and the loop over a node's d
 children: a level of the descent is two comparisons written out.
 
 ### The proof obligation
@@ -171,7 +172,7 @@ written code for what was bound: the shifts and the two-child comparison are in 
 ### The abstractions eliminated
 
 `ICompleteTreeIndex` and `IHeapMaintenance` leave the binary heap; `IIndexedBuffer` and `IHeapOrder`
-remain. `Heap` eliminates the storage abstraction as well.
+remain. `Heap` eliminates the storage abstraction as well; the order remains in both.
 
 ### The replaced contract
 

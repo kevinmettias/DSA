@@ -4229,8 +4229,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
   | 4 closed | `ComposedHeap<int, MinHeapOrder<int>, BinaryHeapIndex, FixedIndexedBuffer<int>, SwapSift>` | bound | bound | bound | bound |
   | 5 partially specialized | `DaryHeap` | open | open | open | eliminated (swap) |
   | 5 partially specialized | `BinaryHeap` | open | eliminated (binary) | open | eliminated (swap) |
-  | 6 fully specialized | `Heap` | open | eliminated | eliminated (`HeapArray`) | eliminated |
-  | 6 fully specialized, linked | `PairingHeap`, `LeftistHeap`, `SkewHeap` | open | linked | nodes | merge |
+  | 5, most specialized (order open) | `Heap` | open | eliminated | eliminated (`HeapArray`) | eliminated |
+  | 5, linked (order open) | `PairingHeap`, `LeftistHeap`, `SkewHeap` | open | linked | nodes | merge |
+  | 6 fully specialized | none: a dedicated minimum binary heap would be the first | eliminated | eliminated | eliminated | eliminated |
   | 7 problem-minimal | 0-1 BFS's deque, Dial's `BucketQueue` | - | - | - | - |
   | 1, 8 | none | | | | |
 
@@ -4242,7 +4243,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
   Records: `DaryHeap` from `ComposedHeap` binds the maintenance to the swap sift and eliminates its
   abstraction, keeping order, shape and storage open; `BinaryHeap` additionally eliminates the shape
   witness (proof: its unrolled test takes the d-ary loop's child at d = 2, checked array for array);
-  `Heap` additionally eliminates the storage abstraction; `HoleSift` and `BottomUpSift` replace the
+  `Heap` additionally eliminates the storage abstraction and keeps the order open - the most specialized
+  heap along shape, storage and maintenance, not a rung 6, as the table first said (corrected after the
+  owner's review of 2026-12-08); `HoleSift` and `BottomUpSift` replace the
   maintenance alone, removing writes and comparisons respectively, with the same resulting array as the
   proof obligation, checked; `IndexedHeap` from `KeyedIndexedHeap` eliminates key identity to a dense
   index and the maps to arrays. Eleven mutations were each killed: six in the sifts and heaps (two of

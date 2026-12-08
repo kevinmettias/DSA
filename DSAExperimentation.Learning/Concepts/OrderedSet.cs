@@ -6,22 +6,24 @@ using DSAExperimentation.Learning.Model;
 namespace DSAExperimentation.Learning.Concepts;
 
 // The ordered set (ARCHITECTURE 21.4; program S, S16): a set of distinct values under a total order kept
-// through insertions and deletions, answering membership and its least and greatest members by comparison
-// along one root-to-leaf path of a search tree. It is the boundary-maintenance family's dynamic sorted
-// domain; its contracts are IOrderedSet and its refinements, and its general implementations the search
-// trees (BinarySearchTree, AvlTree, Treap, LeftLeaningRedBlackTree, OrderStatisticTreap).
+// through insertions and deletions, answering membership and its least and greatest members. It is the
+// boundary-maintenance family's dynamic sorted domain; its contracts are IOrderedSet and its refinements.
+// Search trees are one family of realizations - the library's only one (BinarySearchTree, AvlTree, Treap,
+// LeftLeaningRedBlackTree, OrderStatisticTreap) - beside skip lists, B-trees and, once it stops changing,
+// a sorted array, which the record below reaches.
 internal sealed record OrderedSet : Concept
 {
     public override string Title => "Ordered set";
 
     public override IReadOnlyList<ConceptFamily> Families => [ConceptFamily.BoundaryMaintenance];
 
-    // Each node carries its subtree's size, so the k-th smallest and a value's rank are found along one path.
+    // The set also answers the k-th smallest member and a member's rank; a search tree answers both along one
+    // path by carrying each subtree's size.
     public static Variation OrderStatistics { get; } = new()
     {
         Concept = typeof(OrderedSet),
         Title = "Order statistics",
-        Change = "each node carries its subtree's size, so the k-th smallest value and a value's rank are found along one path",
+        Change = "the set also answers the k-th smallest member and a value's rank, which a search tree finds along one path by carrying each subtree's size",
     };
 
     // The least and greatest held are read while any member may be inserted or removed.

@@ -10,6 +10,10 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 // No throwing Peek/Pop convenience: whether the heap is empty is state an external
 // caller can't always know in advance, so TryPeek/TryPop are the only public surface
 // for it, forcing callers onto the return-value form instead of a try/catch.
+//
+// On ARCHITECTURE 21.10's frontier it is the most specialized heap along shape, storage and maintenance -
+// binary arithmetic, the swap sift and its own array, all written by hand - while the order stays open as
+// TOrder, so it is not a rung-6 heap: no library heap eliminates the order.
 /// <summary>A binary heap that yields its highest-priority element first, ranked by <c>TOrder</c>.</summary>
 public sealed class Heap<Element, TOrder> : IPriorityQueue<Element, TOrder>
     where TOrder : struct, IHeapOrder<Element>

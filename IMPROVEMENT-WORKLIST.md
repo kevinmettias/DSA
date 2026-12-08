@@ -15051,6 +15051,27 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     evidence, not as Learning concepts. Every record S1 found missing is now written. What remains of
     Program S is what the owner deferred: measurement (item M, which admits the experiment arms the
     records name) and the hardware rung.
+  - **Owner review of 2026-12-08 (of `42d8a985`) and what it authorizes.** The owner separates Program S's
+    authorized work being complete from the frontier being developed: S stays a continuous method, not a
+    closed refactoring, with the heap family as its reference (not a decomposition imposed on unrelated
+    families). Authorized next: (R1) correct the mathematical versus implementation distinctions in the
+    Learning narratives; (R2) record the qualifications of the allocation tests and of lint coverage; (R3)
+    record the Nomos tooling issues for Nomos's own track; (R4) specify the next composite-contract
+    experiment; (R5) inventory the meaningful missing intermediate strategies, not every combination.
+    Rulings: measurement stays deferred; no unnecessary compatibility layers; valid C# is not rewritten to
+    suit an incomplete parser (two such rewrites, made and verified for the earlier "fix the five files"
+    request, were discarded uncommitted); the 28 Program S waivers are retained provisionally - neither
+    made permanent nor widened to families. The milestone the owner names: a fully configurable
+    implementation, several independently partially specialized ones and a completely dedicated one all
+    satisfying one narrowly defined composite contract without consumer changes.
+  - **R1 built (2026-12-08): concept kept apart from realization.** The binary heap is defined as a
+    heap-ordered complete binary tree, its level-order array named the usual realization; `Heap` is
+    described as the most specialized heap along shape, storage and maintenance with the order still open -
+    in its page, its type comment and the decision log's rung table, which had listed it as rung 6 (no
+    library heap is rung 6; a dedicated minimum binary heap would be the first). The ordered set is defined
+    by its contract and the comparison lower bound, with balanced search trees one family of realizations
+    beside skip lists and B-trees; its record's removed state is named as the search trees'. Both family
+    narratives follow. Generated pages refreshed; the library and Learning suites pass.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
