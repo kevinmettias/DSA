@@ -2946,6 +2946,9 @@ DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.HeapArray`1	implements
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap`2	implements	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IPriorityQueue`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap`2	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IndexedHeap`2	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.KeyedIndexedHeap`6	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.KeyedIndexedHeap`6	requires	DSAExperimentation.DataStructures.Capabilities.Properties.IPropertyMap`2	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.KeyedIndexedHeap`6	requires	DSAExperimentation.DataStructures.Sequences.Arrays.IIndexedBuffer`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.LeftistHeap`2	implements	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IPriorityQueue`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.LeftistHeap`2	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.LeftistHeap`2+Node	requires	DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IHeapOrder`1	Declared	declaration: generic constraint

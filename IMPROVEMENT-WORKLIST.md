@@ -14780,6 +14780,11 @@ program: identity, representation, access and resource ownership. The owner's de
     non-memo consumer; it holds the same law as `IndexedHeap` (each key once, its priority updated in
     place) and is held to it by a model test against `IndexedHeap`.
   - Must not: change `IndexedHeap` or its users; add a contract.
+  - **Built (2026-12-07), option (a).** `KeyedIndexedHeap` beside `IndexedHeap`; `KeyedIndexedHeapTests`
+    (4: a model run against `IndexedHeap` over hashed and dense maps, exact including ties; a decrease-key
+    Dijkstra over string vertices against relaxation; the refusals and `Clear`; a non-empty buffer
+    refused); five mutations killed. Left: moving a library user onto it (`DijkstraByDecreaseKey` over a
+    non-dense universe) when one is wanted.
 - **B6. Associative and ordered structures (program B, item 06; 2026-12-07; survey).**
   - Facts: five ordered sets - `BinarySearchTree`, `AvlTree`, `LeftLeaningRedBlackTree`, `Treap`,
     `OrderStatisticTreap` - each with `Insert` and `Has`, four with `TryDelete` (the left-leaning
@@ -14793,8 +14798,12 @@ program: identity, representation, access and resource ownership. The owner's de
     order as a static witness, as the heaps' is, beside the comparer forms; (3) an ordered map (keys
     with values) only when a consumer asks; (4) how the hashed and ordered capabilities relate to the
     property contracts (a key set is a property set; an ordered set adds order).
-  - Recommended first step, when reached in the owner's order: (1), since five witnesses already share
-    the members and no consumer can be written against them today.
+  - Recommended first step, revised (2026-12-07): no contract yet. Five witnesses share the members, but
+    nothing in the library is written against them, so a contract now is the speculative kind the owner
+    cautioned against; the shared law is held by a test instead. Done: `OrderedSetLawTests` (6: the four
+    deletable sets and the left-leaning red-black tree against a sorted-set model, the order-statistic
+    treap's `Select` and `RankOf` against the model's order; a mutated `RankOf` fails it). The contract,
+    a static order witness and an ordered map wait for a consumer.
 - **M. A targeted measurement pass (prepared 2026-12-07; not to be run until measurement reopens).**
   | Experiment | Question |
   | --- | --- |
