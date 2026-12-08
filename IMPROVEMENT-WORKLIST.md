@@ -15171,8 +15171,9 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       witnesses (S1's missing rung 6), answering what the general fold costs on the range family's own
       shape. Waiting for a consumer: a DAG-tier cursor form (S14). Excluded here: a hand-memoized DAG arm
       (rung 7, LeetCode tier, deferred).
-    - *Range aggregation.* Candidate, the most informative: an iterative bottom-up monoid segment tree
-      (algebra open, point update, no range action). `SegmentTree` against `SumSegmentTree` changes the
+    - *Range aggregation.* Candidate, the most informative - **built 2026-12-08 as `BottomUpSegmentTree`
+      (rung 5; ARCHITECTURE.md's decision log has the verification and mutations)**: an iterative bottom-up
+      monoid segment tree (algebra open, point update, no range action). `SegmentTree` against `SumSegmentTree` changes the
       evaluation and the algebra at once; this arm separates them, answering the owner's question whether
       one dimension's specialization gives most of the benefit. Candidate: a range-add point-query form
       and an update contract across assignment and accumulation (S3's left list).

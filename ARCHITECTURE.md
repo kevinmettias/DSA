@@ -1121,7 +1121,7 @@ co-locates with it:
 | `Graphs/ShortestPaths/` | `ByPriorityOrder` (§13.2) |
 | `Graphs/States/` | `IStateSpace` and the two capabilities it joins, `IStateUniverse` (the numbering) and `IStateTransitions` (the moves and their bound); `IStateFilter`, `EveryState`, `StateNode`, `StateTopology`, `StateGraph`, and the value-vertex witnesses `StateChildren`, `StateSpaceSuccessors` and `StateSpaceVertices` (§13.7). A state space numbers its states and writes a state's successors into a buffer; `StateSpaceSuccessors` reads only the moves and `StateSpaceVertices` only the numbering, so a space too large to number can still be searched; `StateGraph` makes the explicit graph of the states a filter keeps, which a breadth-first walk then searches. `StateSpaceSuccessors` writes a state's kept moves into the one buffer the space sizes, dropping every successor the same filter left out, and `StateSpaceVertices` numbers those kept states once as a dense universe, so a walk over the two keeps no node per state, no per-state successor list and no built graph, and its visited set is a `bool[]` keyed by a state's rank. The spaces are Domain models' to state: a combination lock's turns (`LockTurns`), a sliding puzzle's slides (`PuzzleSlides`) |
 | `Sequences/` | `IRandomAccessSequence`, `ArraySequence`, `DynamicArraySequence`, `OffsetSequence`, `MatrixSequence`, `IMutableRandomAccessSequence`, `ArrayIndexedSequence`, `DynamicArrayIndexedSequence` (§9, §11, §13.6) |
-| `Sequences/Aggregates/` | `SparseTable` — power-of-two blocks answering an inclusive range in O(1) after O(n log n) preparation, for an idempotent monoid: the family's fourth decomposition, query-only (the architecture review of 2026-12-04, its range-query section); `PrefixSums`, `MatrixPrefixSums` — consume `Domain/Mathematics/Algebra`'s `IAbelianGroup` (§19.2); `PrefixSums` answers `IRangeQuery` as the family's prefix-interval decomposition; `SumSegmentTree` and `SumFenwickTree`, the dedicated rungs restored beside the general trees (S3): point assignment and range sums over an iterative bottom-up 2n tree, and point additions and range sums by hand-written low-bit loops with a linear build, each algebra fixed to addition over any `INumber` |
+| `Sequences/Aggregates/` | `SparseTable` — power-of-two blocks answering an inclusive range in O(1) after O(n log n) preparation, for an idempotent monoid: the family's fourth decomposition, query-only (the architecture review of 2026-12-04, its range-query section); `PrefixSums`, `MatrixPrefixSums` — consume `Domain/Mathematics/Algebra`'s `IAbelianGroup` (§19.2); `PrefixSums` answers `IRangeQuery` as the family's prefix-interval decomposition; `SumSegmentTree` and `SumFenwickTree`, the dedicated rungs restored beside the general trees (S3): point assignment and range sums over an iterative bottom-up 2n tree, and point additions and range sums by hand-written low-bit loops with a linear build, each algebra fixed to addition over any `INumber`; `BottomUpSegmentTree`, the same 2n tree over any monoid in sequence order (R5) |
 | `Sequences/Arrays/` | `ContiguousGroupBuffer`, `ContiguousGroupBufferStorage` (§14.1); `DynamicArrayStorage`, `DynamicArray` (§14.3); `IIndexedBuffer` and its three witnesses by growth law - `FixedIndexedBuffer` (never grows), `GrowableIndexedBuffer` (doubles and copies), `SegmentedIndexedBuffer` with `SegmentedIndexedBufferStorage` (adds a fixed-size chunk and moves no element, B3) |
 | `Sequences/Circular/` | `CircularBuffer`, `IBufferCapacity`, `UnboundedCapacity`, `BoundedCapacity` — the wraparound structure the queue family configures, with its capacity a witness (§20) |
 | `Sequences/Cursors/` | `CursorSequence` — a sequence edited and read at a cursor between two `DynamicArray`s, the composition `Stack` makes with a cursor in place of LIFO (§4.1). LC 2296's text editor uses it; LC 1472's browser history declined it, measured, because its jumps of k pages cost O(k) transfers here against an index's O(1), which `ArrayCursorSequence` now supplies under the shared `ICursorSequence` capability |
@@ -4271,9 +4271,10 @@ values unless that measures slower than making and unmaking moves. The foundatio
   | 2 statically composed | `SegmentTree<E, U, Op, Action>` (element, monoid, range action open) | `FenwickTree<E, Group>` |
   | 3 partially bound | `SegmentTree<E, Op>` (action bound to none) | `RangeFenwickTree<E, Module>` (the product group) |
   | 4 closed | `SegmentTree<int, Addition<int>>` | `FenwickTree<int, Addition<int>>` |
+  | 5 partially specialized | `BottomUpSegmentTree<E, Monoid>` (R5: action, recursion and arena eliminated; algebra open; 2n slots) | none |
   | 6 fully specialized | `SumSegmentTree<T>` (algebra, action, recursion and arena eliminated; 2n slots) | `SumFenwickTree<T>` (algebra and engine eliminated) |
   | 7 problem-minimal | the solutions' hand-written prefix arrays, square-root blocks | |
-  | 1, 5, 8 | none | none |
+  | 1, 8 | none | none |
 
   Statuses: compatible combinations follow the algebra each structure demands (monoid for the segment
   tree, abelian group for range Fenwick queries, idempotent monoid for the sparse table); verified are the
@@ -4286,7 +4287,16 @@ values unless that measures slower than making and unmaking moves. The foundatio
   `SearchTreeExtremes`, and the delegate-bound law test is now one contract suite in three layers. Six
   mutations were each killed (both dedicated trees' boundaries and builds, the rightmost walk, a tree's
   minimum). Left: a static order witness for the trees beside their runtime comparers; the range family's
-  rungs 1, 5 and 8; measurement.
+  rungs 1, 5 and 8; measurement. **Rung 5 built (R5, 2026-12-08):** `BottomUpSegmentTree` takes
+  `SumSegmentTree`'s decomposition and evaluation and leaves the algebra open, so the general-to-dedicated
+  step splits into two that can be told apart - the machinery eliminated with the algebra held, then the
+  algebra eliminated with the machinery held. The dedicated tree's query adds its two boundaries into one
+  sum, which only commutativity allows; the rung keeps a left and a right part and combines them in
+  sequence order, so it reads a non-commutative monoid correctly. Verified in the range suite under
+  addition and minimum, and under permutations of four points (`SymmetricGroup`) against `SegmentTree` and
+  a left-to-right composition. Five mutations were each killed; the sixth, collapsing the two parts into
+  one accumulator as the dedicated tree does, survives every integer test and is killed only by the
+  permutation test, which is therefore load-bearing. Record in the type's comment.
 - **The fold family: records name what they replace, and the binary rung moves into the library (S5,
   2026-12-08).** §21.10 asks every specialization record for the layer it replaces; the Learning project's
   records carried §21.4's eight aspects. Three more are now required of every record by its test - the

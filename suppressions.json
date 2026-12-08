@@ -3878,6 +3878,13 @@
       "reason": "The shared prefix is Best, the one method under test, which the test-naming convention puts first in every test name (Method_Scenario_Expected); the rule's own document names a test prefix as the case not to extract.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Aggregates/BottomUpSegmentTreeTests.cs",
+      "reason": "The null! passes a literal null on purpose: the test shows that the constructor refuses a null sequence with ArgumentNullException. ProcessIndependentStringComparerTests.cs's waiver states the same case.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
   ]
 }

@@ -9,7 +9,8 @@ namespace DSAExperimentation.Tests.DataStructures.Capabilities.RangeQueries;
 
 // The range family's frontier (program S, S3), each rung held to the contract it substitutes under, against
 // a plain array: under random point assignments and range queries, SegmentTree over addition and over
-// minimum and the dedicated SumSegmentTree (IPointAssignRangeQuery); under random point additions and range
+// minimum, the partially specialized BottomUpSegmentTree over both (R5), and the dedicated SumSegmentTree
+// (IPointAssignRangeQuery); under random point additions and range
 // queries, FenwickTree over addition and over xor and the dedicated SumFenwickTree (IPointAddRangeQuery);
 // and over a fixed sequence, every structure whose algebra the workload allows (IRangeQuery) - SparseTable
 // only under minimum, since it needs an idempotent operation. The dedicated Fenwick tree's linear build
@@ -21,11 +22,13 @@ public sealed partial class RangeFrontierContractTests
     private const int Operations = 2000;
     private const int MaxValue = 50;
 
-    public static TheoryData<string> AssignStructures => ["SegmentTreeSum", "SumSegmentTree", "SegmentTreeMin"];
+    public static TheoryData<string> AssignStructures =>
+        ["SegmentTreeSum", "BottomUpSegmentTreeSum", "SumSegmentTree", "SegmentTreeMin", "BottomUpSegmentTreeMin"];
 
     public static TheoryData<string> AddStructures => ["FenwickTreeSum", "SumFenwickTree", "FenwickTreeXor"];
 
-    public static TheoryData<string> StaticStructures => ["SegmentTreeSum", "SumSegmentTree", "FenwickTreeSum", "SumFenwickTree", "PrefixSums", "SegmentTreeMin", "SparseTableMin"];
+    public static TheoryData<string> StaticStructures =>
+        ["SegmentTreeSum", "BottomUpSegmentTreeSum", "SumSegmentTree", "FenwickTreeSum", "SumFenwickTree", "PrefixSums", "SegmentTreeMin", "BottomUpSegmentTreeMin", "SparseTableMin"];
 
     [Theory]
     [MemberData(nameof(AssignStructures))]
@@ -117,6 +120,8 @@ public sealed partial class RangeFrontierContractTests
     {
         "SegmentTreeSum" => (new SegmentTree<int, Addition<int>>(values), Sum),
         "SumSegmentTree" => (new SumSegmentTree<int>(values), Sum),
+        "BottomUpSegmentTreeSum" => (new BottomUpSegmentTree<int, Addition<int>>(values), Sum),
+        "BottomUpSegmentTreeMin" => (new BottomUpSegmentTree<int, Minimum<int>>(values), Math.Min),
         _ => (new SegmentTree<int, Minimum<int>>(values), Math.Min),
     };
 
@@ -129,7 +134,7 @@ public sealed partial class RangeFrontierContractTests
 
     private static (IRangeQuery<int> Structure, Func<int, int, int> Combine) Static(string name, int[] values) => name switch
     {
-        "SegmentTreeSum" or "SumSegmentTree" => Assigning(name, values),
+        "SegmentTreeSum" or "SumSegmentTree" or "BottomUpSegmentTreeSum" or "BottomUpSegmentTreeMin" => Assigning(name, values),
         "FenwickTreeSum" or "SumFenwickTree" => Adding(name, values),
         "PrefixSums" => (new PrefixSums<int, Addition<int>>(values), Sum),
         "SegmentTreeMin" => Assigning(name, values),
