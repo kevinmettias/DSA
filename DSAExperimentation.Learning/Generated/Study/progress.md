@@ -83,6 +83,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - attempts: 0
 - no attempts recorded
 
+### [Binary heap](../Concepts/BinaryHeap.md)
+
+- attempts: 0
+- no attempts recorded
+
 ### [Binary-tree fold](../Concepts/BinaryTreeFold.md)
 
 - attempts: 0
@@ -159,6 +164,11 @@ Complexity and alternatives, and transfer to unseen applications, have no column
 - no attempts recorded
 
 ### [Prefix key index](../Concepts/PrefixKeyIndex.md)
+
+- attempts: 0
+- no attempts recorded
+
+### [Priority queue](../Concepts/PriorityQueue.md)
 
 - attempts: 0
 - no attempts recorded

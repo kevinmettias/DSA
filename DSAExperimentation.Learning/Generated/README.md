@@ -11,6 +11,8 @@ lists, keys and progress: [the study views](Study/README.md).
 ## [Frontier exploration](Study/path-frontier-exploration.md)
 
 - [Frontier exploration](Concepts/FrontierExploration.md)
+- [Priority queue](Concepts/PriorityQueue.md)
+- [Binary heap](Concepts/BinaryHeap.md)
 - [Shortest-path relaxation](Concepts/ShortestPathRelaxation.md)
 
 ## [Dependency evaluation](Study/path-dependency-evaluation.md)

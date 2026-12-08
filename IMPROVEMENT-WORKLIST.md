@@ -15032,6 +15032,12 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     recompilation the tiered JIT charges to the thread lands in the measured window. Every allocation
     measurement in the tests now reads the least of three batches or passes - noise only adds bytes - as
     `BoundedReduceTests` and `TarjanBoundedTests` already did; the suite then passed three runs in a row.
+  - **S15 built (2026-12-08): the heap family's Learning record.** Concepts `PriorityQueue` (three
+    variations) and `BinaryHeap` in the frontier-exploration family's study order; the record
+    `PriorityQueue.ToBinaryHeap` with its eleven aspects on the binary heap's page; the family's prose and
+    every generated page refreshed (`index`, `pages`, `study`). Left of the follow-ons: an ordered-set
+    concept and its order-statistic record, and the folds' four records (graph to tree reduce, recursive
+    to bounded, indexed to cursor, reference to value identity), each needing concepts at both ends.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

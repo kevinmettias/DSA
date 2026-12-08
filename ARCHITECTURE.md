@@ -4513,6 +4513,21 @@ values unless that measures slower than making and unmaking moves. The foundatio
   tests sit in the companion classes the coverage standard names (`TreeFoldTests`, `FoldIterationTests`,
   `OrderedFrameCursorTests`, `UnmemoizedFoldTests`), each member leading a test's name. Left: a cursor
   form for the DAG tier, which waits for a DAG over hashed adjacency to fold.
+- **The heap family's record in the Learning project (S15, 2026-12-08).** S1 found the Learning
+  project's specialization records - the machine-checked, concept-level ones §21.4 defines and S5 extended
+  to §21.10's eleven aspects - only for the folds, range aggregation and the boundary searches, none for
+  heaps, ordered sets or search; §21.10 asks that records be extended across the library, not kept mainly
+  for the folds. Two concepts join the frontier-exploration family's study order, between the general
+  loop and the weighted search: `PriorityQueue` (the contract every heap answers, with three variations
+  naming what a queue is used to keep - bounded selection, merged streams, keyed priorities) and
+  `BinaryHeap` (arity bound to two). The record `PriorityQueue.ToBinaryHeap` names the composed and d-ary
+  heaps on one side, `BinaryHeap` and `Heap` on the other, and the heap-sift experiment as evidence; the
+  binary heap's page states it in all eleven aspects, among them the replaced contract (the general heap's
+  binary configurations only) and the dimensions bound (shape, maintenance) and left open (storage,
+  order). The family's prose now reads four concepts in that order. Code-level records for the other
+  families' rungs stay where Program S put them, in each dedicated type's comment and this log; a concept
+  enters the Learning project when it is a concept of its own, as the priority queue is. Left: the ordered
+  sets' concept and its order-statistic record, and the folds' four records S1 named.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
