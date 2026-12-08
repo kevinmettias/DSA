@@ -6334,6 +6334,22 @@ look instructive.
   so in its scope, so the difference it reports is the search, storage or other part that varies.
   When the experiment compares implementations of the rule itself, the rule's computation is part
   of each arm. Domain is never a place to hide the work a comparison claims to measure.
+- **An allocation test states what it establishes (owner, 2026-12-08).** Five verifications answer
+  different questions: the least allocation across warmed runs is the best observed steady state; the
+  most across controlled runs is an observed upper bound under those conditions; a cold run measures
+  initialization and first allocations; structural analysis says whether the code has an allocation
+  path at all; a fixed-capacity contract test says what happens when supplied resources run out. The
+  repository's "allocates nothing" tests read the least of three warmed batches against a small
+  allowance, so they establish the first and catch a steady per-run allocation regression; they do not
+  prove allocation-free execution, since an allocation that recurs only now and then (pool
+  replenishment, occasional workspace growth) can be absent from the least batch. Their names keep the
+  short form and this rule is what it means. The one-off noise the batches absorb is plausibly a
+  tiered-JIT recompilation charged to the thread; that cause is not independently established.
+- **A lint verdict over code the linter could not read is incomplete, not clean.** Repository-wide test
+  coverage is not established while the coverage check refuses the whole tree (it cannot parse five
+  files, IMPROVEMENT-WORKLIST.md's Nomos issues), and a coverage run scoped to some files attributes only
+  against the test files it was given. Passing every test suite does not stand in for either. Valid C#
+  is not rewritten to suit an incomplete parser; the parser is fixed on Nomos's own track.
 
 ### 21.6 The order of work
 

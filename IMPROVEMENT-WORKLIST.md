@@ -15072,10 +15072,91 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     by its contract and the comparison lower bound, with balanced search trees one family of realizations
     beside skip lists and B-trees; its record's removed state is named as the search trees'. Both family
     narratives follow. Generated pages refreshed; the library and Learning suites pass.
+  - **R2 and R3 built (2026-12-08): the qualifications and the Nomos issues.** ARCHITECTURE §21.5 gains two
+    rules: what an allocation test establishes (the owner's five verifications; the "allocates nothing"
+    tests read the least of three warmed batches, the best observed steady state, which catches a steady
+    per-run regression but cannot prove allocation-free execution, an intermittent allocation being able
+    to hide in the least batch; the tiered-JIT cause is plausible, not established), and that a lint
+    verdict over unread code is incomplete, not clean (repository-wide coverage is not established; a
+    scoped coverage run attributes only against the tests it is given; passing suites stand in for
+    neither). The twelve allocation measurements' comments say the same, the tests themselves unchanged.
+    The "Allocation tests steadied" entry above states the JIT cause as fact; this entry supersedes it.
+    The Nomos issues (N1 to N8) are recorded in their own section below, with the five files, minimal
+    reproductions checked against grammar v0.23.5 and v0.24.0, and the prototyped remedy.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
   Reopened for S's associative family.
+
+### Nomos tooling issues, for Nomos's own track (recorded 2026-12-08)
+
+Found while linting Program S and recorded at the owner's direction for Nomos's separate development
+(the standards repository keeps its own work ledger, which this repository does not edit). DSA keeps its
+valid C# as it is; each issue is Nomos's to fix. Observed with Nomos at `8747db1c`, `check.exe` built from
+`./cmd/check`; DSA targets net10.0, whose default language version is C# 14.
+
+- **N1. The C# grammar cannot read current C#, so five DSA files are unread.** Nomos parses C# with
+  `github.com/tree-sitter/tree-sitter-c-sharp` v0.23.5 and refuses any tree with an ERROR node
+  (`csharpsource.Parse_CSharp`). Three constructs fail, each valid C#:
+
+  | Construct (language version) | DSA file and line | v0.23.5 | v0.24.0 |
+  | --- | --- | --- | --- |
+  | `allows ref struct` anti-constraint (C# 13) | `DataStructures/Graphs/ICursorChildren.cs:11`, `Algorithms/Graphs/Dags/Trees/Reducing/SweepReduce.cs:27`, `Benchmarks/StrategySwaps/BinaryTreeFoldForms.cs:63, 162, 180` | ERROR at `allows` | ERROR at `allows` |
+  | null-conditional assignment, `a?.Next = b` (C# 14) | `LeetCode.Solutions/FlattenAMultilevelDoublyLinkedList/MultilevelListNotation.cs:53` | ERROR | reads |
+  | list-pattern slice with a subpattern, `[x, .. var rest]` (C# 11) | `LeetCode.Solutions/ParseLispExpression/ParseLispExpressionPromise.cs:174` | ERROR, MISSING | reads |
+
+  Minimal reproductions, each checked against both grammar versions:
+
+      interface ICursor { }
+      interface IView<TCursor> where TCursor : ICursor, allows ref struct { }
+      interface IAlone<TCursor> where TCursor : allows ref struct { }
+
+      class Node { public Node? Next; }
+      static class A { static void M(Node? a, Node b) { a?.Next = b; } }
+
+      static class B { static string M(string s) => s is ['-', .. var rest] ? rest : s; }
+
+  The anti-constraint is load-bearing, not incidental: `HashedChildrenCursor` and the fold-form views
+  `Heights` and `Sizes` are ref structs used as those type arguments, so removing it does not compile. A
+  remedy, prototyped outside both repositories: upgrade to v0.24.0 for the second and third constructs, and
+  for the first blank `, allows ref struct` to spaces of the same length before parsing, as
+  `primary_Branch` already blanks inactive preprocessor branches; with the grammar at v0.23.5 that made all
+  three DSA files parse, offsets unchanged. The standalone form (`where T : allows ref struct`) still
+  fails under that blanking and needs its own rule or grammar support.
+- **N2. Parse failure is not coverage failure, and the whole-tree refusal is right.** `check-test-coverage`
+  over the tree reports `could not read` for the five files and `REFUSING TO JUDGE`, exit 2 - an explicit
+  incomplete result, which DSA records as "repository-wide coverage not established" (ARCHITECTURE §21.5),
+  not as a coverage defect in those files.
+- **N3. A scoped coverage run gives findings without saying its corpus is partial.** Given a directory and
+  its tests (for example the heaps and their tests: 38 files judged, 55 findings), the check attributes only
+  against the test files passed and prints no notice that the rest of the tree was not consulted - the very
+  inference the whole-tree refusal declines to make. It should say that the corpus is partial, or refuse
+  in the same way.
+- **N4. A per-file check with one unreadable file in a batch exits 0 with an empty findings array.** For
+  example `check-function-size --json` over `ICursorChildren.cs` and `IChildCursor.cs`, strict mode: exit 0,
+  stdout `[]`, the skipped file reported only on stderr ("1 file(s) failed to parse"). A consumer of the
+  JSON or the exit code reads that as clean. When every file fails, the check does say `LOOKED AT NOTHING`
+  and exit 2; a partly read batch should be marked incomplete in the machine-readable result too.
+- **N5. Constructor names are counted as a shared prefix.** `check-responsibility-extraction` counts a class
+  and its constructors as declarations sharing a name prefix, so any class with two constructors trips it.
+  Waived per file with that reason (`BinarySearchTree`, `LeftLeaningRedBlackTree`, `OrderStatisticTreap`,
+  `SegmentTree`, `FenwickTree`, `SumFenwickTree`, `SumSegmentTree`).
+- **N6. Effective accessibility ignores an enclosing private type.** `check-test-coverage` treats public
+  members of a private nested class (`Walk.Top` and `Walk.Push` in `FoldIteration`) as public promises,
+  though nothing outside the file can reach them. Waived for `FoldIteration.cs`.
+- **N7. A guarded `default!` in a `Try` method is not understood.** `check-presumption` flags the `out`
+  value a `TryGetMinimum`, `TryGetMaximum`, `TryPeek` or `TryPop` writes when it returns false - the BCL's
+  `TryGetValue` contract - and a `ChildIn(slot)!` read only under `HasChildIn(slot)`. Waived for the five
+  ordered sets, `BinaryHeap`, `ComposedHeap` and `BinarySlotFold`.
+- **N8. A cursor that is mutable by contract looks like an accidentally mutable value object.**
+  `check-mutable-struct` flags `OrderedFrameCursor`, a struct whose `TryNext` advances it in place because
+  `IFrameCursor` requires that (C1). It should tell a value type that implements a cursor or enumerator
+  contract from one that only happens to be mutable. Waived for `OrderedFrameCursor.cs`.
+
+The waivers behind N5 to N8 are provisional (owner, 2026-12-08): they keep their expiry, are not made
+permanent and are not widened to families; each is removed when Nomos's rule understands the case. Not a
+Nomos defect but a gap in the tooling around it: no built `check.exe` ships, and the personal sweep
+wrappers have no source, so a session builds `check.exe` itself (recorded in the Program S lint entries).
 
 ### L12 continuous operation (owner, 2026-12-03)
 

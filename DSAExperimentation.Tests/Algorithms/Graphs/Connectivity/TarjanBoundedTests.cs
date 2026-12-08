@@ -100,8 +100,10 @@ public sealed class TarjanBoundedTests
         var successors = new IntSuccessors(adjacency);
         var universe = new IndexVertices(LargeGraph);
 
-        // The least of three measured runs: the tiered JIT can charge a recompilation to the thread during
-        // one of them when the suite runs in parallel, while an allocation of the run's own would show in all.
+        // The least of three warmed runs: the best observed steady state, not a proof of none (ARCHITECTURE
+        // 21.5). An allocation in every run fails it; one that recurs only now and then can hide in the least
+        // run. Taking the least absorbs one-off noise seen in the parallel suite, plausibly a tiered-JIT
+        // recompilation.
         _ = FixedRun(successors, universe, out _);
         var least = Enumerable.Range(0, 3).Min(measured =>
         {

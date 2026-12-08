@@ -43,8 +43,9 @@ public sealed class HashedChildrenRankTests
     private static long SweepAllocations(Func<object> fetch)
     {
         _ = fetch();
-        // The least of three measured batches: the tiered JIT can charge a recompilation to the thread during
-        // one of them when the suite runs in parallel, while a real allocation would show in every batch.
+        // The least of three warmed batches: the best observed steady state, not a proof of none (ARCHITECTURE
+        // 21.5). An allocation in every run fails it; one that recurs only now and then can hide in the least
+        // batch. Batching absorbs one-off noise seen in the parallel suite, plausibly a tiered-JIT recompilation.
         var least = long.MaxValue;
 
         for (var batch = 0; batch < MeasuredBatches; batch++)

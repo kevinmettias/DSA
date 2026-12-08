@@ -103,8 +103,9 @@ public sealed class SegmentedIndexedBufferTests
         Assert.Equal("w99", buffer.Get(99));
     }
 
-    // Refilling reuses every chunk, so it allocates nothing: the least of three refills, since the tiered JIT
-    // can charge a recompilation to the thread during one of them.
+    // Refilling reuses every chunk, so no refill should allocate: the least of three refills is the best
+    // observed steady state, not a proof of none (ARCHITECTURE 21.5), and absorbs one-off noise seen in the
+    // parallel suite, plausibly a tiered-JIT recompilation.
     [Fact]
     public void Refilling_AllocatesNothing()
     {

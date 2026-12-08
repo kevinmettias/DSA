@@ -154,8 +154,10 @@ public sealed class BoundedReduceTests
     }
 
     // Bytes allocated by a counting walk over a fixed buffer, after a warm-up run: the least of three
-    // measured runs, since the tiered JIT can charge a recompilation to the thread during one of them
-    // when the suite runs in parallel, while an allocation per node would show in every run.
+    // measured runs, the best observed steady state and not a proof of none (ARCHITECTURE 21.5). An
+    // allocation per node shows in every run and fails it; one that recurs only now and then can hide in the
+    // least run. Taking the least absorbs one-off noise seen in the parallel suite, plausibly a tiered-JIT
+    // recompilation.
     private const int MeasuredRuns = 3;
 
     private static long CountingAllocation<TCursor>(Node root)
