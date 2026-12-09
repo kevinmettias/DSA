@@ -1,0 +1,61 @@
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
+using DSAExperimentation.Mechanisms.Caches;
+
+namespace DSAExperimentation.Tests.Mechanisms.Caches;
+
+// The ranked policy on its own: the victim is the key under the least (count, tick) rank, a use reranks a key one
+// count higher, a removed key's rank leaves the set, and a policy holding no rank refuses to name a key. The contract
+// and lifecycle suites hold it inside the cache.
+public sealed partial class RankedLfuPolicyTests
+{
+    [Fact]
+    public void SelectVictim_EqualCounts_IsTheLeastRecent() => Assert.Equal(1, Inserted(new(), 1, 2).SelectVictim());
+
+    [Fact]
+    public void OnAccess_TheLeastRecent_MakesTheOtherTheVictim()
+    {
+        var policy = Inserted(new(), 1, 2);
+
+        policy.OnAccess(1);
+
+        Assert.Equal(2, policy.SelectVictim());
+    }
+
+    [Fact]
+    public void OnRemove_AKey_TakesItsRankOutOfTheSet()
+    {
+        var ranks = new AvlTree<(long Count, long Tick)>();
+        var policy = Inserted(ranks, 1, 2);
+
+        policy.OnRemove(1);
+
+        Assert.Equal(1, ranks.Count);
+    }
+
+    [Fact]
+    public void OnInsert_AfterEveryKeyLeft_IsTheOnlyVictim()
+    {
+        var policy = Inserted(new(), 1);
+        policy.SelectVictim();
+
+        policy.OnInsert(5);
+
+        Assert.Equal(5, policy.SelectVictim());
+    }
+
+    [Fact]
+    public void SelectVictim_NoKeyHeld_IsRefused() =>
+        Assert.Throws<InvalidOperationException>(() => new RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>(new()).SelectVictim());
+
+    private static RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>> Inserted(AvlTree<(long Count, long Tick)> ranks, params int[] keys)
+    {
+        var policy = new RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>(ranks);
+
+        foreach (var key in keys)
+        {
+            policy.OnInsert(key);
+        }
+
+        return policy;
+    }
+}

@@ -33,6 +33,16 @@ public sealed class PolicyCacheLifecycleTests
         => AssertFollowsModel(new PolicyCache<int, int, StampedLruPolicy<int, AvlTree<long>>>(Capacity, new(new AvlTree<long>())), new LruModel());
 
     [Fact]
+    public void BucketLfu_UnderRandomSetsReadsAndRemovals_EvictsAsTheFrequencyModel()
+        => AssertFollowsModel(new PolicyCache<int, int, LfuEvictionPolicy<int>>(Capacity, new()), new LfuModel());
+
+    [Fact]
+    public void RankedLfu_UnderRandomSetsReadsAndRemovals_EvictsAsTheFrequencyModel()
+        => AssertFollowsModel(
+            new PolicyCache<int, int, RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>>(Capacity, new(new AvlTree<(long Count, long Tick)>())),
+            new LfuModel());
+
+    [Fact]
     public void Random_UnderRandomSetsReadsAndRemovals_EvictsExactlyOnePresentKey()
     {
         var cache = new PolicyCache<int, int, RandomEvictionPolicy<int>>(Capacity, new RandomEvictionPolicy<int>(new Random(Seed)));
@@ -80,6 +90,8 @@ public sealed class PolicyCacheLifecycleTests
         AssertForgetsRemovedKeys(new MruEvictionPolicy<int>());
         AssertForgetsRemovedKeys(new LruEvictionPolicy<int>());
         AssertForgetsRemovedKeys(new StampedLruPolicy<int, AvlTree<long>>(new AvlTree<long>()));
+        AssertForgetsRemovedKeys(new LfuEvictionPolicy<int>());
+        AssertForgetsRemovedKeys(new RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>(new AvlTree<(long Count, long Tick)>()));
         AssertForgetsRemovedKeys(new RandomEvictionPolicy<int>(new Random(Seed)));
     }
 
@@ -206,6 +218,40 @@ public sealed class PolicyCacheLifecycleTests
         }
 
         public bool Remove(int key) => _order.Remove(key);
+    }
+
+    // Use counts and last-use ticks of the present keys; a new key is used once, a set of a held key or a read adds a
+    // use, and the victim has the fewest uses, the least recent among equals.
+    private sealed class LfuModel : IEvictionModel
+    {
+        private readonly Dictionary<int, (int Uses, long Tick)> _entries = [];
+        private long _tick;
+
+        public int Count => _entries.Count;
+
+        public bool Contains(int key) => _entries.ContainsKey(key);
+
+        public int Victim() => _entries.MinBy(pair => pair.Value).Key;
+
+        public void OnSet(int key, bool isNew)
+        {
+            if (!isNew)
+            {
+                OnUse(key);
+                return;
+            }
+
+            if (_entries.Count == Capacity)
+            {
+                _entries.Remove(Victim());
+            }
+
+            _entries[key] = (1, ++_tick);
+        }
+
+        public void OnUse(int key) => _entries[key] = (_entries[key].Uses + 1, ++_tick);
+
+        public bool Remove(int key) => _entries.Remove(key);
     }
 
     // Use order of the present keys, most recent last; a set or a read is a use, the least recent is the victim.

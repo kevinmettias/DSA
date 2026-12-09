@@ -1,3 +1,4 @@
+using DSAExperimentation.DataStructures.Capabilities.Ancestry;
 using ParentPositionTree = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<
     int, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<int>>;
 
@@ -29,10 +30,13 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 /// <summary>
 /// Answers lowest-common-ancestor queries over a <see cref="PreOrderTour"/> in O(log n) each, after O(n) preparation.
 /// </summary>
-public sealed class PreOrderLowestCommonAncestor
+public sealed class PreOrderLowestCommonAncestor : ILowestCommonAncestors
 {
     private readonly PreOrderTour _tour;
     private readonly ParentPositionTree _parentPositions;
+
+    /// <inheritdoc/>
+    public int Count => _tour.NodeCount;
 
     public PreOrderLowestCommonAncestor(PreOrderTour tour)
     {
@@ -64,7 +68,7 @@ public sealed class PreOrderLowestCommonAncestor
     // At each position, the position of that node's parent. The root's slot keeps 0, its own
     // position: no query reads it, since a query's range starts one past the earlier of two
     // positions.
-    private static int[] ParentPositions(PreOrderTour tour)
+    internal static int[] ParentPositions(PreOrderTour tour)
     {
         var parentPositionAt = new int[tour.NodeCount];
 

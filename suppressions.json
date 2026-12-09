@@ -4627,6 +4627,48 @@
       "reason": "Contains and Remove are members of the file's private IEvictionModel, mirroring the collection verbs (HashSet.Contains, List.Remove) the models wrap; every model implements them, as DesignHashSet's waiver states for a Contains its interface declares.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Capabilities/Ancestry/LowestCommonAncestorsContractTests.cs",
+      "reason": "The shared prefix Find is ILowestCommonAncestors' query under test, held over three trees: the test-naming convention (Method_Scenario_Expected) puts the member under test first, and the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/Mechanisms/Caches/ScanLfuCache.cs",
+      "reason": "TryGetValue's default! is the standard out-parameter contract, the same as LruCache.cs's and ScanLruCache.cs's; named inline as a `presumption: allow` comment.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/Mechanisms/Caches/LfuEvictionPolicy.cs",
+      "reason": "The shared prefix On is IEvictionPolicy's own vocabulary - OnAccess, OnInsert and OnRemove are the members the contract declares and every policy implements, as LruEvictionPolicy.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/Mechanisms/Caches/RankedLfuPolicy.cs",
+      "reason": "The shared prefix On is IEvictionPolicy's own vocabulary - OnAccess, OnInsert and OnRemove are the members the contract declares and every policy implements, as LruEvictionPolicy.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Mechanisms/Caches/LfuEvictionPolicyTests.cs",
+      "reason": "The shared prefix On names IEvictionPolicy's members under test, which the test-naming convention (Method_Scenario_Expected) puts first, as LruEvictionPolicyTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Mechanisms/Caches/RankedLfuPolicyTests.cs",
+      "reason": "The shared prefix On names IEvictionPolicy's members under test, which the test-naming convention (Method_Scenario_Expected) puts first, as LruEvictionPolicyTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

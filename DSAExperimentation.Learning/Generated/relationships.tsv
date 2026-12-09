@@ -72,6 +72,7 @@ DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold	requires	DSAExperiment
 DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold	requires	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold	requires	DSAExperimentation.DataStructures.Graphs.IDenseVertices`1	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold	requires	DSAExperimentation.DataStructures.Graphs.Properties.IVertexMap`2	Declared	declaration: generic constraint
+DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry.AncestryReadings	requires	DSAExperimentation.DataStructures.Capabilities.Ancestry.ILowestCommonAncestors	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry.LowestCommonAncestor	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeSuccessors`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry.LowestCommonAncestor	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeTopology`2	Declared	declaration: generic constraint
 DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry.LowestCommonAncestor	requires	DSAExperimentation.DataStructures.Graphs.IChildOrder`3	Declared	declaration: generic constraint
@@ -2890,6 +2891,14 @@ DSAExperimentation.Benchmarks.StrategySwaps.KruskalPartitionBenchmarks.ForestNai
 DSAExperimentation.Benchmarks.StrategySwaps.KruskalPartitionBenchmarks.QuickFindLabels	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.KruskalPartitionBenchmarks.StandardDisjointSet	Declared	declaration: Benchmark baseline
 DSAExperimentation.Benchmarks.StrategySwaps.KruskalPartitionBenchmarks.Reachability	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.KruskalPartitionBenchmarks.StandardDisjointSet	Declared	declaration: Benchmark baseline
 DSAExperimentation.Benchmarks.StrategySwaps.KruskalPartitionBenchmarks.SignedSizes	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.KruskalPartitionBenchmarks.StandardDisjointSet	Declared	declaration: Benchmark baseline
+DSAExperimentation.Benchmarks.StrategySwaps.LfuCacheImplementationBenchmarks.BucketPolicy	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.LfuCacheImplementationBenchmarks.Dedicated	Declared	declaration: Benchmark baseline
+DSAExperimentation.Benchmarks.StrategySwaps.LfuCacheImplementationBenchmarks.RanksInAvlTree	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.LfuCacheImplementationBenchmarks.Dedicated	Declared	declaration: Benchmark baseline
+DSAExperimentation.Benchmarks.StrategySwaps.LfuCacheImplementationBenchmarks.RanksInSkipList	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.LfuCacheImplementationBenchmarks.Dedicated	Declared	declaration: Benchmark baseline
+DSAExperimentation.Benchmarks.StrategySwaps.LfuCacheImplementationBenchmarks.ScannedArrays	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.LfuCacheImplementationBenchmarks.Dedicated	Declared	declaration: Benchmark baseline
+DSAExperimentation.Benchmarks.StrategySwaps.LowestCommonAncestorBenchmarks.Climbing	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.LowestCommonAncestorBenchmarks.PreOrderSegmentTree	Declared	declaration: Benchmark baseline
+DSAExperimentation.Benchmarks.StrategySwaps.LowestCommonAncestorBenchmarks.JumpPointers	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.LowestCommonAncestorBenchmarks.PreOrderSegmentTree	Declared	declaration: Benchmark baseline
+DSAExperimentation.Benchmarks.StrategySwaps.LowestCommonAncestorBenchmarks.TourOverBottomUpSegmentTree	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.LowestCommonAncestorBenchmarks.PreOrderSegmentTree	Declared	declaration: Benchmark baseline
+DSAExperimentation.Benchmarks.StrategySwaps.LowestCommonAncestorBenchmarks.TourOverSparseTable	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.LowestCommonAncestorBenchmarks.PreOrderSegmentTree	Declared	declaration: Benchmark baseline
 DSAExperimentation.Benchmarks.StrategySwaps.LruCacheImplementationBenchmarks.LinkedPolicy	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.LruCacheImplementationBenchmarks.Dedicated	Declared	declaration: Benchmark baseline
 DSAExperimentation.Benchmarks.StrategySwaps.LruCacheImplementationBenchmarks.ScannedArrays	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.LruCacheImplementationBenchmarks.Dedicated	Declared	declaration: Benchmark baseline
 DSAExperimentation.Benchmarks.StrategySwaps.LruCacheImplementationBenchmarks.StampsInAvlTree	benchmarked against	DSAExperimentation.Benchmarks.StrategySwaps.LruCacheImplementationBenchmarks.Dedicated	Declared	declaration: Benchmark baseline
@@ -3275,6 +3284,7 @@ DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded.BoundedTreeSuccessor
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded.BoundedTree`1	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded.IArity	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.ChildSlotsChildren`2	implements	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.ChildSlotsChildren`2	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.IBinaryChildSlots`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.ClimbingAncestors	implements	DSAExperimentation.DataStructures.Capabilities.Ancestry.ILowestCommonAncestors	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet	implements	DSAExperimentation.DataStructures.Capabilities.Partitions.IDisjointSets	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickCombineAlgebra`2	implements	DSAExperimentation.DataStructures.Graphs.Dags.Trees.IChainAlgebra`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickCombineAlgebra`2	requires	DSAExperimentation.Domain.Mathematics.Algebra.Monoids.IMonoid`1	Declared	declaration: generic constraint
@@ -3439,6 +3449,7 @@ DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeSuccessors`2	requires	D
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeTopology`2	implements	DSAExperimentation.DataStructures.Graphs.Dags.IDagTopology`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeTopology`2	implements	DSAExperimentation.DataStructures.Graphs.IGraphTopology`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeTopology`2	requires	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.JumpPointerAncestors	implements	DSAExperimentation.DataStructures.Capabilities.Ancestry.ILowestCommonAncestors	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.OffsetChildren	implements	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentArraySuccessors	implements	DSAExperimentation.DataStructures.Graphs.Dags.IDagSuccessors`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentArraySuccessors	implements	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeSuccessors`2	Declared	declaration: implemented interface
@@ -3447,6 +3458,7 @@ DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentArrayVertices	implemen
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentArrayVertices	implements	DSAExperimentation.DataStructures.Graphs.IVertices`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.IChainAlgebra`2	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentChain	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.IParentStep`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.PreOrderLowestCommonAncestor	implements	DSAExperimentation.DataStructures.Capabilities.Ancestry.ILowestCommonAncestors	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeChildren	implements	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeOccurrenceChildren	implements	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad.QuadTreeOccurrenceSuccessors	implements	DSAExperimentation.DataStructures.Graphs.Dags.IDagSuccessors`2	Declared	declaration: implemented interface
@@ -3470,6 +3482,8 @@ DSAExperimentation.DataStructures.Graphs.Dags.Trees.StaticTreeSuccessors`3	imple
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.StaticTreeSuccessors`3	implements	DSAExperimentation.DataStructures.Graphs.ISuccessors`2	Declared	declaration: implemented interface
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.StaticTreeSuccessors`3	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeTopology`2	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.StaticTreeSuccessors`3	requires	DSAExperimentation.DataStructures.Graphs.IChildren`1	Declared	declaration: generic constraint
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors`1	implements	DSAExperimentation.DataStructures.Capabilities.Ancestry.ILowestCommonAncestors	Declared	declaration: implemented interface
+DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors`1	requires	DSAExperimentation.DataStructures.Capabilities.RangeQueries.IRangeQuery`1	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlotsEnumerator`3	requires	DSAExperimentation.DataStructures.Associative.Alphabets.IAlphabet	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlotsEnumerator`3	requires	DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.ITrieLayout	Declared	declaration: generic constraint
 DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots`3	implements	DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.IEnumeratedTrieChildStore`2	Declared	declaration: implemented interface
@@ -16409,12 +16423,17 @@ DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator	implements	DSAExp
 DSAExperimentation.Mechanisms.Caches.CacheReadings	requires	DSAExperimentation.Mechanisms.Caches.ICache`2	Declared	declaration: generic constraint
 DSAExperimentation.Mechanisms.Caches.FifoEvictionPolicy`1	implements	DSAExperimentation.Mechanisms.Caches.IEvictionPolicy`1	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Caches.LfuCache`2	implements	DSAExperimentation.Mechanisms.Caches.ICache`2	Declared	declaration: implemented interface
+DSAExperimentation.Mechanisms.Caches.LfuEvictionPolicy`1	implements	DSAExperimentation.Mechanisms.Caches.IEvictionPolicy`1	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Caches.LruCache`2	implements	DSAExperimentation.Mechanisms.Caches.ICache`2	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Caches.LruEvictionPolicy`1	implements	DSAExperimentation.Mechanisms.Caches.IEvictionPolicy`1	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Caches.MruEvictionPolicy`1	implements	DSAExperimentation.Mechanisms.Caches.IEvictionPolicy`1	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Caches.PolicyCache`3	implements	DSAExperimentation.Mechanisms.Caches.ICache`2	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Caches.PolicyCache`3	requires	DSAExperimentation.Mechanisms.Caches.IEvictionPolicy`1	Declared	declaration: generic constraint
 DSAExperimentation.Mechanisms.Caches.RandomEvictionPolicy`1	implements	DSAExperimentation.Mechanisms.Caches.IEvictionPolicy`1	Declared	declaration: implemented interface
+DSAExperimentation.Mechanisms.Caches.RankedLfuPolicy`2	implements	DSAExperimentation.Mechanisms.Caches.IEvictionPolicy`1	Declared	declaration: implemented interface
+DSAExperimentation.Mechanisms.Caches.RankedLfuPolicy`2	requires	DSAExperimentation.DataStructures.Capabilities.OrderedSets.IRemovableOrderedSet`1	Declared	declaration: generic constraint
+DSAExperimentation.Mechanisms.Caches.RankedLfuPolicy`2+Ledger	requires	DSAExperimentation.DataStructures.Capabilities.OrderedSets.IRemovableOrderedSet`1	Declared	declaration: generic constraint
+DSAExperimentation.Mechanisms.Caches.ScanLfuCache`2	implements	DSAExperimentation.Mechanisms.Caches.ICache`2	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Caches.ScanLruCache`2	implements	DSAExperimentation.Mechanisms.Caches.ICache`2	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Caches.StampedLruPolicy`2	implements	DSAExperimentation.Mechanisms.Caches.IEvictionPolicy`1	Declared	declaration: implemented interface
 DSAExperimentation.Mechanisms.Caches.StampedLruPolicy`2	requires	DSAExperimentation.DataStructures.Capabilities.OrderedSets.IRemovableOrderedSet`1	Declared	declaration: generic constraint

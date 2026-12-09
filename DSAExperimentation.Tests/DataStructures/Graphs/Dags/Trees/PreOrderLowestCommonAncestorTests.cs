@@ -24,6 +24,22 @@ public sealed partial class PreOrderLowestCommonAncestorTests
         Assert.Equal(0, ancestors.Find(0, 0));
     }
 
+    // Each position's parent's position; the root's slot keeps 0.
+    [Fact]
+    public void ParentPositions_TheSample_AreEachPositionsParentsPosition()
+    {
+        var nodes = ParentArrayTree.Build(SampleParents);
+        var tour = PreOrderTour.Build(nodes[0], nodes.Length);
+
+        var positions = PreOrderLowestCommonAncestor.ParentPositions(tour);
+
+        Assert.All(Enumerable.Range(1, nodes.Length - 1), position =>
+            Assert.Equal(tour.PositionOf(tour.ParentOf(tour.NodeAt(position))), positions[position]));
+    }
+
+    [Fact]
+    public void Count_IsTheToursNodes() => Assert.Equal(SampleParents.Length, BuildAncestors(SampleParents).Count);
+
     [Fact]
     public void Find_SameNodeTwice_ReturnsThatNode()
     {
