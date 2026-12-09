@@ -5707,7 +5707,15 @@ values unless that measures slower than making and unmaking moves. The foundatio
     anti-correlated, through `ParetoReadings` against the scanned list.
   - *Records.* Scanned list under any order to the staircase: adds the knowledge that the order is the product of two
     totally ordered objectives, so a sort by one orders the frontier by the other, replacing a comparison with every
-    resident by a binary search. Not yet run.
+    resident by a binary search.
+  - *Measured, two passes (2026-12-09, runs 19 and 20).* Ratios to the scanned list, independent points then
+    anti-correlated, at 1,000 and 10,000 points. The first pass read the staircase at 0.48 and 0.69 on independent
+    points and allocating an eighth of the list's memory - but the list's drop of dominated residents was a
+    `RemoveAll` whose closure captured each offer, the expiring set's accident again. With the drop compacting in
+    place, the second pass reads the two arms level on independent points, 0.79 and 1.03, each allocating only its
+    output: a skyline of a few dozen points is as cheap to scan as to search. On anti-correlated points, where the
+    skyline holds a large share of the stream, the staircase reads 0.13 and 0.05 - twenty times faster at 10,000, the
+    binary search against a scan of every resident. The specialization's win is the workload's shape, not its size.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -7929,3 +7937,43 @@ families, five patterns recur; each names the entries it rests on.
   cost by the number of uses.
 
 How these move with the hardware and the runtime - the eighth rung - is not yet measured.
+
+### 21.13 What the later measurements add (runs 9 to 18, 2026-12-09)
+
+Ten more runs measured the families §17.10's decision log added after §21.12 - disjoint sets in one array, meld,
+least-recently and least-frequently used eviction, lowest common ancestors, expiring sets, deadline schedules, and
+bounded deques and queues, and the Pareto frontier. They bear out §21.12's five patterns and add six more, each again resting on one pass.
+
+- **A hard-wired component can be the slow part.** Fixing a component by hand fixes whatever it was: the hard-wired
+  lowest-common-ancestor tour, built on the recursive segment tree, reads 6 to 9 times slower than the same technique
+  over the sparse table and twice as slow as over the bottom-up segment tree; `DisjointSet`'s accessor layer made it
+  slower than the forest composed under its own policies; and the deadline schedule's fixed binary heap is matched by
+  the skew heap through the general arm. Hard-wiring pays only when it fixes the best component.
+- **An incidental choice can outweigh the design.** Three arms measured their accidents before their structure: the
+  randomized meldable heap ran two to five times slower than its peers until its seeded `System.Random` became a
+  three-shift coin, after which it sat among them; the scanned expiring set allocated 1.7 MB from a closure its count
+  built each call, and allocated what the queue of lives does once the count compacted in place; and the one-array
+  disjoint-set forest paid a store per find its compression did not need; and the scanned Pareto frontier's
+  per-offer closure made the staircase look twice as fast on small skylines, where without it the two tie. Each was found by reading the measurement
+  against the design, settled by the machine code where the code was the question, fixed, and measured again - and one
+  gap, the one-array forest's remaining 12 to 34 percent with equivalent machine code, is recorded as open.
+- **Dedication pays when the knowledge changes the complexity, not only the storage.** The ring of deadline buckets,
+  which knows the horizon, reads 0.38 to 0.63 of the binary heap; the queue of lives, which knows the lifetime is
+  fixed, runs two to four times faster than lives in an ordered set; the bucketed caches beat ranks in an ordered set
+  six- to twelve-fold; the Pareto staircase, which knows the order is two objectives, runs twenty times faster than
+  the scanned list once the skyline is large. Where the knowledge only fixes the storage - a bounded deque's array against any deque with a
+  cap - it pays 12 to 30 percent.
+- **Splitting a fused structure costs the boundary, about a third.** The dedicated caches keep one map and their order
+  together; the same components split into a cache and a policy read 1.30 to 1.35 for LRU and 1.06 to 1.32 for LFU,
+  every use looking its key up twice.
+- **The problem-minimal arm's win reverses with size.** The scanned LFU arrays run four times faster than the bucketed
+  cache at capacity 16 and thirteen times slower at 1,024; the climb answers ancestors at 0.06 of the tour on a shallow
+  tree and 27 times slower on a chain; the scanned expiring set reads 0.80 at a short lifetime and 9.12 at a long one,
+  the scanned deadline list 0.88 and 7.68. The crossover is the experiment's finding, not a flaw of either arm.
+- **Nodes cost memory wherever they appear, and dedication is not automatically lean.** Heaps of nodes behind the
+  deadline schedule allocate 5.5 times the array heap's memory, ordered-set policies six to seven times the caches',
+  linked and block deques ten times the array's - yet the dedicated LFU cache allocates the most of its family at a
+  small capacity, a new bucket list for every count a hot key reaches, where the scanned arrays allocate nothing.
+
+What remains open is the eighth rung - how these move with the hardware and the runtime - and the one-array forest's
+gap.

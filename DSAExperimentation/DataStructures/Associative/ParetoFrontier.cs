@@ -60,9 +60,25 @@ public sealed class ParetoFrontier<TCandidate, TOrder> : IParetoFrontier<TCandid
             }
         }
 
-        _frontier.RemoveAll(resident => TOrder.IsDominantOver(candidate, resident));
+        DropDominatedBy(candidate);
         _frontier.Add(candidate);
         return true;
+    }
+
+    // Compacts the residents the candidate does not dominate to the front in place, so an offer allocates nothing.
+    private void DropDominatedBy(TCandidate candidate)
+    {
+        var kept = 0;
+
+        for (var position = 0; position < _frontier.Count; position++)
+        {
+            if (!TOrder.IsDominantOver(candidate, _frontier[position]))
+            {
+                _frontier[kept++] = _frontier[position];
+            }
+        }
+
+        _frontier.RemoveRange(kept, _frontier.Count - kept);
     }
 
     /// <summary>Tells whether a candidate equal to the given one is held.</summary>
