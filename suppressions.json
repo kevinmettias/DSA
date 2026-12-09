@@ -4508,6 +4508,20 @@
       "reason": "The harness of one experiment: one test per arm, named for the arm it holds to the baseline, so a failing arm names itself; the public surface is those tests, the baseline's and the setup's, and the step counts they share, as DisjointSetsBenchmarksTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-value-sharing",
+      "path": "DSAExperimentation/DataStructures/Sequences/SegmentedIndexedSequence.cs",
+      "reason": "The segments are shared by every copy on purpose: IMutableRandomAccessSequence's aliasing law asks that a Set through one copy be seen by every other, which ArrayIndexedSequence and DynamicArrayIndexedSequence meet by holding their storage by reference in the same way, and MutableSequenceContractTests holds this one to it.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Cursors/GapBufferCursorSequenceTests.cs",
+      "reason": "One test per member of ICursorSequence, each named for the member it holds, plus the growth past the first capacity: the nine public declarations are those eight tests and the class, as the indexed priority queues' unit tests are.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

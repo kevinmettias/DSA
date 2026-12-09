@@ -1133,11 +1133,11 @@ co-locates with it:
 | `Graphs/Properties/` | `IVertexSet`, `IVertexMap` and their hash, dense, stamped and packed witnesses (and `HashMapVertexMap`, the library's own chained `HashMap` as a map witness, and `ProbingVertexMap` over the open-addressing `ProbingTable`, R5), with the sparse set `SparseDenseVertexSet`; `IVertexSink`, the write-only output a map extends, and `DiscardingVertexSink`; `IVertexIdentity` with `StructuralIdentity` and `ReferenceIdentity`, the identity a hashed set or map keeps (`HashVertexSet<TVertex, TIdentity>`, `HashVertexMap<TVertex, TValue, TIdentity>`): what an algorithm keeps or produces per vertex, and which vertices count as one, apart from how it is stored (§13.7) |
 | `Graphs/ShortestPaths/` | `ByPriorityOrder` (§13.2) |
 | `Graphs/States/` | `IStateSpace` and the two capabilities it joins, `IStateUniverse` (the numbering) and `IStateTransitions` (the moves and their bound); `IStateFilter`, `EveryState`, `StateNode`, `StateTopology`, `StateGraph`, and the value-vertex witnesses `StateChildren`, `StateSpaceSuccessors` and `StateSpaceVertices` (§13.7). A state space numbers its states and writes a state's successors into a buffer; `StateSpaceSuccessors` reads only the moves and `StateSpaceVertices` only the numbering, so a space too large to number can still be searched; `StateGraph` makes the explicit graph of the states a filter keeps, which a breadth-first walk then searches. `StateSpaceSuccessors` writes a state's kept moves into the one buffer the space sizes, dropping every successor the same filter left out, and `StateSpaceVertices` numbers those kept states once as a dense universe, so a walk over the two keeps no node per state, no per-state successor list and no built graph, and its visited set is a `bool[]` keyed by a state's rank. The spaces are Domain models' to state: a combination lock's turns (`LockTurns`), a sliding puzzle's slides (`PuzzleSlides`) |
-| `Sequences/` | `IRandomAccessSequence`, `ArraySequence`, `DynamicArraySequence`, `OffsetSequence`, `MatrixSequence`, `IMutableRandomAccessSequence`, `ArrayIndexedSequence`, `DynamicArrayIndexedSequence` (§9, §11, §13.6) |
+| `Sequences/` | `IRandomAccessSequence`, `ArraySequence`, `DynamicArraySequence`, `OffsetSequence`, `MatrixSequence`, `IMutableRandomAccessSequence`, `ArrayIndexedSequence`, `DynamicArrayIndexedSequence` (§9, §11, §13.6); `ListIndexedSequence` and `SegmentedIndexedSequence`, the list and segmented arms of the mutable contract (program S) |
 | `Sequences/Aggregates/` | `SparseTable` — power-of-two blocks answering an inclusive range in O(1) after O(n log n) preparation, for an idempotent monoid: the family's fourth decomposition, query-only (the architecture review of 2026-12-04, its range-query section); `PrefixSums`, `MatrixPrefixSums` — consume `Domain/Mathematics/Algebra`'s `IAbelianGroup` (§19.2); `PrefixSums` answers `IRangeQuery` as the family's prefix-interval decomposition; `SumSegmentTree` and `SumFenwickTree`, the dedicated rungs restored beside the general trees (S3): point assignment and range sums over an iterative bottom-up 2n tree, and point additions and range sums by hand-written low-bit loops with a linear build, each algebra fixed to addition over any `INumber`; `BottomUpSegmentTree`, the same 2n tree over any monoid in sequence order (R5); the rectangle-query arms (program S): `RowPrefixSums`, prefix sums a row at a time, `RowRangeQueries` and `RowPointAddRangeQueries`, any one-dimensional range query a row at a time with its type injected, and `MatrixScan`, the problem-minimal scan, with the internal `MatrixShape` they and the trees check bounds against; the range-add arms (program S): `DifferenceTrees`, two difference sequences in any point-add range query, `SumRangeFenwickTree`, the same written by hand, and `RangeAddArray`, the plain array; the sliding-window arms (program S): `TwoStackWindow`, two stacks of running totals under any monoid, and `ScanWindow`, every key combined at each peek; the point-add arms (program S): `PointAssignAsPointAdd`, any point-assign range query made to accumulate, `SqrtBlocks`, square-root decomposition, and `PointAddArray`, the plain array |
 | `Sequences/Arrays/` | `ContiguousGroupBuffer`, `ContiguousGroupBufferStorage` (§14.1); `DynamicArrayStorage`, `DynamicArray` (§14.3); `IIndexedBuffer` and its three witnesses by growth law - `FixedIndexedBuffer` (never grows), `GrowableIndexedBuffer` (doubles and copies), `SegmentedIndexedBuffer` with `SegmentedIndexedBufferStorage` (adds a fixed-size chunk and moves no element, B3) |
 | `Sequences/Circular/` | `CircularBuffer`, `IBufferCapacity`, `UnboundedCapacity`, `BoundedCapacity` — the wraparound structure the queue family configures, with its capacity a witness (§20) |
-| `Sequences/Cursors/` | `CursorSequence` — a sequence edited and read at a cursor between two `DynamicArray`s, the composition `Stack` makes with a cursor in place of LIFO (§4.1). LC 2296's text editor uses it; LC 1472's browser history declined it, measured, because its jumps of k pages cost O(k) transfers here against an index's O(1), which `ArrayCursorSequence` now supplies under the shared `ICursorSequence` capability |
+| `Sequences/Cursors/` | `CursorSequence` — a sequence edited and read at a cursor between two `DynamicArray`s, the composition `Stack` makes with a cursor in place of LIFO (§4.1). LC 2296's text editor uses it; LC 1472's browser history declined it, measured, because its jumps of k pages cost O(k) transfers here against an index's O(1), which `ArrayCursorSequence` now supplies under the shared `ICursorSequence` capability; `GapBufferCursorSequence`, one array with a gap at the cursor, the editor's own structure (program S) |
 | `Sequences/Deques/` | `Deque`, `BoundedDeque` — `CircularBuffer` unbounded and bounded (§20); `LinkedDeque`; `TwoStackDeque`, `BlockDeque` and `ShiftingDeque`, the composed, chunked and problem-minimal arms; all held to one deque contract suite (program S) |
 | `Sequences/Deques/Monotonic/` | `IWindowOrder`, `MaxWindowOrder`, `MinWindowOrder`, `MonotonicDeque` — composes the unbounded `CircularBuffer` (§19.1, §20); `MinMaxWindow` — one `MonotonicDeque` per order (§19.1); `MonotonicDeque` states `IWindowAggregate` (program S) |
 | `Sequences/Deques/Queues/` | `Queue`, `BoundedQueue` — `CircularBuffer` unbounded and bounded, restricted to FIFO's ends (§20); `LinkedQueue`; the general and composed arms of `IQueue` (program S, §17.10's decision log): `DequeAsQueue`, any deque restricted to a queue, and `StackPairQueue`, a queue composed from any two stacks |
@@ -5365,7 +5365,11 @@ values unless that measures slower than making and unmaking moves. The foundatio
     killed: the compressed runs counting each edge one slot early and placing every source in one slot, and the scan
     keeping the edges that leave elsewhere.
   - *Benchmarks.* `PredecessorImplementationBenchmarks`, bidirectional search between seeded pairs with each arm as
-    the backward relation, building it in every row. Not yet run.
+    the backward relation, building it in every row.
+  - *Measured, one pass (2026-12-09).* Ratios to the reversal into lists at 4,000 vertices (1,000 in parentheses):
+    the compressed runs 0.59 (0.46) at half the memory, the symmetric relation's own successors 0.12 (0.24), the scan
+    44.1 (9.8). The general arm wins outright where its law holds: an undirected graph's predecessors are its
+    successors, and answering from them builds nothing, so the cost of a reverse relation is the cost of building one.
 
 - **Deques given more representations (2026-12-08).** `IDeque` had two implementations, the circular buffer and
   the linked list, though every queue and stack restriction (`DequeAsQueue`, `DequeAsStack`) is generic in it - so
@@ -5380,7 +5384,38 @@ values unless that measures slower than making and unmaking moves. The foundatio
     once a test grew the map past its first two blocks at both ends, since the contract's scripts never filled them -
     and letting go of a block still holding items; and the shifting list popping its front from the back.
   - *Benchmarks.* Each joins `QueueImplementationBenchmarks` and `StackImplementationBenchmarks` through the
-    restrictions, and `DequeImplementationBenchmarks` runs all five through one seeded script over both ends. Not yet run.
+    restrictions, and `DequeImplementationBenchmarks` runs all five through one seeded script over both ends.
+  - *Measured, one pass (2026-12-09).* Over both ends, ratios to the circular buffer at 100,000 steps (1,000 in
+    parentheses): the two stacks 0.92 (0.84), the blocks 1.06 (1.17), the linked list 1.57 (2.91) at 3.7 times the
+    memory, the shifting list 225 (4.1). Restricted to a queue, against the direct queue at 100,000: the two stacks
+    1.06, the blocks 1.13, the shifting list 675; restricted to a stack, the two stacks 1.03, the blocks 1.14 and the
+    shifting list 1.01. The composed two-stack deque is the fastest representation in every use, and each restriction
+    picks its own loser: the shifting list ties the best as a stack, where only its back is used, and is the worst by
+    far as a queue.
+
+- **Mutable random-access sequences given more storage (2026-12-08).** `IMutableRandomAccessSequence` had two
+  implementations, both array-backed, and no contract suite across them, though merge sort's general overload takes
+  any of them. Built:
+  - *Arms.* `ListIndexedSequence`, the BCL list read and written in place - what a caller holding a `List<T>` passes
+    without copying. `SegmentedIndexedSequence`, the elements in power-of-two segments, an index split by a shift and
+    a mask - two reads per access in exchange for no single allocation as large as the sequence.
+  - *Verification.* `MutableSequenceContractTests` over all four, seeded values crossing several segments: reads,
+    seeded writes, a copy's write seen by the original, and merge sort through the general overload. Three mutations were each killed: the segments read with half the mask and copied
+    from half the stride, and the list writing every value to its first place.
+  - *Benchmarks.* `MergeSortSequenceBenchmarks`, merge sort over one seeded array through its dedicated array
+    overload and through the general overload over each sequence. Not yet run.
+
+- **The cursor sequence given the editor's own structure (2026-12-08).** `ICursorSequence` had two implementations
+  at opposite corners - two stacks that edit in O(1) and move in O(k), an indexed store that moves in O(1) and edits
+  in O(n) - and was checked by one fixed script. Built:
+  - *Arm.* `GapBufferCursorSequence`: one array with a gap at the cursor, an edit writing into or widening the gap
+    and a move copying elements across it, so both cost only as far as the cursor goes, with one array where the two
+    stacks keep two lists.
+  - *Verification.* `CursorSequenceLawTests`, seeded edit scripts against a list model with a cursor index over all
+    three, every count and element checked after every edit and each removal's and move's reach against the model's.
+    Three mutations were each killed: the gap closing one short on a move left, growth dropping what follows the
+    cursor, and a move right reaching past the end.
+  - *Benchmarks.* `CursorSequenceImplementationBenchmarks`, one seeded editing session through all three. Not yet run.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
