@@ -5774,6 +5774,12 @@ values unless that measures slower than making and unmaking moves. The foundatio
     8.06 and 7.06: its build is a stable comparison sort of the edges, allocating as it goes, where the compressed
     runs count in one pass, and each vertex then pays a binary search for its run. The minimal storage is not the
     minimal work.
+  - *The walk alone (2026-12-09, run 24).* `GraphWalkBenchmarks` builds each representation in setup and times only
+    the walk. The compressed runs walk level with the arrays, 1.05 and 0.94: their advantage above is the build - one
+    counting pass into two arrays against a list per vertex copied to an array - and the memory, not the reading. The
+    node graph walks at 1.50 and 1.42, a larger share of its cost than the build-and-walk rows showed; the sorted edge
+    list at 10.30 and 6.54, two binary searches a vertex against one offset read, so its cost is the walk as much as
+    the sort; and the bit matrix at 10.34 and 21.20, each vertex scanning its whole row.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
