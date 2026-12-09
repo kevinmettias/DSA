@@ -6,8 +6,8 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
 // The expiring-set experiment (program S; ARCHITECTURE 21.10): one seeded script of sets, renewals and counts, time
 // advancing up to two units a command, replayed through ExpiryReadings over every implementation of IExpiringSet - the
-// queue of lives (the baseline, ExpiringSet), the cache's deadline queue (TtlSet), lives in an AVL tree and in a skip list,
-// and the scanned list - at a short lifetime, where few keys live at once, and a long one, where most of the universe
+// queue of lives (the baseline, ExpiringSet), the cache's deadline queue (TtlSet), lives in any deadline queue - the
+// binary heap, the bucketed ring and the scan - lives in an AVL tree and in a skip list, and the scanned list - at a short lifetime, where few keys live at once, and a long one, where most of the universe
 // does. Each row builds its set inside the timed call; the scanned list costs the live keys a command, which bounds
 // the sizes.
 public class ExpiringSetImplementationBenchmarks
@@ -39,6 +39,21 @@ public class ExpiringSetImplementationBenchmarks
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int[] DeadlineCacheLives() => ExpiryReadings.CountsOf<TtlSet<int>, int>(new TtlSet<int>(TimeToLive), _script);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public int[] LivesInDeadlineHeap() =>
+        ExpiryReadings.CountsOf<QueueExpirySet<int, DeadlineQueue<int>>, int>(new(TimeToLive, new()), _script);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public int[] LivesInBuckets() =>
+        ExpiryReadings.CountsOf<QueueExpirySet<int, BucketedDeadlineQueue<int>>, int>(new(TimeToLive, new(TimeToLive)), _script);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public int[] LivesInScannedDeadlines() =>
+        ExpiryReadings.CountsOf<QueueExpirySet<int, ScanDeadlineQueue<int>>, int>(new(TimeToLive, new()), _script);
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]

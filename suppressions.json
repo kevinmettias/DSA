@@ -4851,6 +4851,20 @@
       "reason": "The shared Try prefix is the member under test: the test-naming convention (Method_Scenario_Expected) puts the member first, as WindowReadingsTests.cs's waiver states, and the arena's surface is TryInsert, TryGet and TrySet.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/ExpiringSetImplementationBenchmarks.cs",
+      "reason": "One controlled-substitution experiment, as BinaryTreeRepresentationBenchmarks.cs's waiver states: the shared Lives prefix names where the lives are kept - in a deadline heap, buckets, a scanned deadline queue, an AVL tree or a skip list - one row per container.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/ExpiringSetImplementationBenchmarksTests.cs",
+      "reason": "The harness of one experiment, as DisjointSetsBenchmarksTests.cs's waiver states: one test per arm, named for the arm it holds to the baseline; the Lives prefix is each container the lives are kept in.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }
