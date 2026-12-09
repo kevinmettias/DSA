@@ -1,3 +1,4 @@
+using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
 
 namespace DSAExperimentation.DataStructures.Sequences.Aggregates;
@@ -17,12 +18,10 @@ namespace DSAExperimentation.DataStructures.Sequences.Aggregates;
 // Rows arrive as a jagged array, the shape the problems hand over. A ragged matrix is refused, because
 // a short row has no answer for a rectangle that reaches past its end.
 /// <summary>Running totals of a fixed matrix under a group operation, for O(1) rectangle queries.</summary>
-public sealed class MatrixPrefixSums<Element, TOperation>
+public sealed class MatrixPrefixSums<Element, TOperation> : IRectangleQuery<Element>
     where TOperation : struct, IAbelianGroup<Element>
 {
-    private const string RaggedRowsMessage = "Every row must hold as many values as the first.";
     private const string EndOutOfBoundsMessage = "An end was outside [0, RowCount] or [0, ColumnCount] for these prefix sums.";
-    private const string RectangleOutOfBoundsMessage = "Rectangle was outside the bounds of these prefix sums, or a side was reversed.";
 
     // _totals[rowEnd, columnEnd] is the combined value of the first rowEnd rows' first columnEnd values;
     // one row and one column larger than the matrix, both of them Identity.
@@ -36,7 +35,7 @@ public sealed class MatrixPrefixSums<Element, TOperation>
 
     public MatrixPrefixSums(Element[][] rows)
     {
-        var columnCount = ColumnCountOf(rows);
+        var columnCount = MatrixShape.Of(rows).ColumnCount;
         _totals = new Element[rows.Length + 1, columnCount + 1];
 
         for (var column = 0; column <= columnCount; column++)
@@ -46,23 +45,8 @@ public sealed class MatrixPrefixSums<Element, TOperation>
 
         for (var row = 0; row < rows.Length; row++)
         {
-            if (rows[row].Length != columnCount)
-            {
-                throw new ArgumentException(RaggedRowsMessage, nameof(rows));
-            }
-
             AddRow(row, rows[row]);
         }
-    }
-
-    private static int ColumnCountOf(Element[][] rows)
-    {
-        if (rows.Length == 0)
-        {
-            return 0;
-        }
-
-        return rows[0].Length;
     }
 
     // Each total is the one above it combined with this row's running total up to the same column.
@@ -100,15 +84,9 @@ public sealed class MatrixPrefixSums<Element, TOperation>
     /// <exception cref="ArgumentOutOfRangeException">A side is reversed or reaches outside the matrix.</exception>
     public Element Query(int top, int left, int bottom, int right)
     {
-        ValidateRectangle(top, left, bottom, right);
+        new MatrixShape(RowCount, ColumnCount).ValidateRectangle(top, left, bottom, right);
 
         return CombineRectangle(top, left, bottom, right);
-    }
-
-    private void ValidateRectangle(int top, int left, int bottom, int right)
-    {
-        RangeBounds.ValidateRange(top, bottom, RowCount, RectangleOutOfBoundsMessage);
-        RangeBounds.ValidateRange(left, right, ColumnCount, RectangleOutOfBoundsMessage);
     }
 
     private Element CombineRectangle(int top, int left, int bottom, int right)

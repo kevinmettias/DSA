@@ -15305,8 +15305,9 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       witnesses), finds seven more families with no shared contract and real alternatives, ranked: substring
       equality (**built 2026-12-08** as the longest common prefix it follows from, `ICommonPrefixQueries`, with the
       suffix array's range minimum injected) (`RollingHash`, probabilistic, against `LongestCommonPrefixQueries`, exact, and a naive
-      comparison); two-dimensional range sums (`MatrixPrefixSums`, static, against a 2-D Fenwick tree and a
-      naive sum); keyed disjoint sets (`KeyedDisjointSet` against a dictionary-of-parents forest); interval overlap
+      comparison); two-dimensional range sums (**built 2026-12-08** as `IRectangleQuery` and
+      `IPointAddRectangleQuery`: `MatrixPrefixSums` and a 2-D Fenwick tree, dedicated, the rows composed both fixed
+      and through an injected row type, and a scan); keyed disjoint sets (`KeyedDisjointSet` against a dictionary-of-parents forest); interval overlap
       (`IntervalSet` and `IntervalSearchTree` with a sorted scan); multi-pattern matching (`AhoCorasick` against
       per-pattern search); the sliding-window extremum (`MonotonicDeque` and `MinMaxWindow` against a sparse table
       and a heap); and spatial range queries (the quad tree against grid buckets and a scan).
