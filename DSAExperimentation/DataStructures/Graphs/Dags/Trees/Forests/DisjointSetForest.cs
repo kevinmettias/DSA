@@ -1,9 +1,8 @@
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 
-// Concrete, not behind an interface - there is exactly one disjoint-set representation
-// today. See ARCHITECTURE.md §5: an interface here would be the same speculative
-// abstraction IChildren's own doc comment warns against, since no second implementation
-// exists yet to justify one.
+// DisjointSet's own storage, internal to it. The substitution boundary is IDisjointSets, which
+// DisjointSet states over this forest and UnionFindForest, QuickFind and ReachabilityPartition state
+// over their own representations (program S); this forest's accessors serve the hard-coded arm alone.
 //
 // Fixed-size at construction, unlike every other Collections/** representation
 // (HeapArray/DynamicArray/HashMap all start empty and grow): a disjoint-set forest's

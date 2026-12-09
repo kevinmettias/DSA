@@ -1,4 +1,6 @@
 
+using DSAExperimentation.DataStructures.Capabilities.Partitions;
+
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 
 // Find/Union run in O(a(n)) amortized time (inverse Ackermann, effectively constant for
@@ -12,10 +14,11 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 // Unlike Heap<T,TOrder>'s IHeapOrder, there is no injected linking-policy witness here:
 // union-by-rank vs. union-by-size vs. naive linking never changes which partition
 // Find/IsConnected report for a given sequence of calls - only tree height, and therefore
-// amortized cost, degrades silently with no compiler error and no failing correctness
-// test to catch a worse policy. Rank-guided linking is hardcoded as the standard
-// combination rather than a swappable strategy for that reason - and Union's contract never
-// names the representative; MergeInto's does.
+// amortized cost. Rank-guided linking with full compression is hardcoded as the standard
+// combination, so this is IDisjointSets' dedicated arm (program S); the other combinations are
+// UnionFindForest's, compared under the same contract, where a policy's height bound is a test
+// (DepthOf) rather than a silent degradation. Union's contract never names the representative;
+// MergeInto's does.
 //
 // Ids are dense integers in [0, Count) assigned by the caller before any Find/Union
 // call - an unchecked-by-this-type precondition the same shape as BinarySearch's
@@ -24,7 +27,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 /// <summary>
 /// A partition of the ids 0 to Count - 1 into disjoint sets, each id starting alone, that can be merged and queried.
 /// </summary>
-public sealed class DisjointSet
+public sealed class DisjointSet : IDisjointSets
 {
     private readonly DisjointSetForest _forest;
 

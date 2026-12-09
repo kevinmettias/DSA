@@ -15269,11 +15269,11 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     form, binary over linked nodes, dedicated), and its parents `IBinaryTree` and `IRightToLeftTree` have
     implementations of their own. An inventory of every public interface under `DataStructures/` and its
     implementers ranks the families still short of that, contract by contract:
-    - *Disjoint sets* - no contract at all: `DisjointSetForest.cs` declines one because "there is exactly one
-      disjoint-set representation today", the reasoning the owner overruled. Planned: `IDisjointSets` with a
-      reachability partition over a growing graph (graph-general), a union-find forest with its linking and
-      compression injected (composed), quick-find over a label array (dedicated, the other trade-off), and
-      the existing rank-and-compression `DisjointSet` (hard-coded); a consumer and the contract suite.
+    - *Disjoint sets* - **built 2026-12-08** (ARCHITECTURE.md's decision log): `IDisjointSets` with the
+      reachability partition (graph-general), `UnionFindForest` under injected linking and compression
+      (composed), `QuickFind` (dedicated, the other trade-off) and `DisjointSet` (hard-coded); the consumer
+      `PartitionReadings`, the contract suite over seven configurations, the policies' height bounds as
+      tests, and a benchmark class not yet run.
     - *Order statistics* - `IOrderStatisticSet` has one implementation, `OrderStatisticTreap`. Candidates: a
       Fenwick tree over a bounded universe (dedicated to small integer keys), a sorted array (contiguous), and
       the balance-and-augmentation composition R5 left needing a design specification.
