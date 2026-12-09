@@ -4228,6 +4228,41 @@
       "reason": "As the entry for DSAExperimentation.Benchmarks.Tests states, the metric's premise is that a type's methods and fields cluster around state they share, and an xUnit fixture has none: each test reads its own example's pairs and sentences, LC 737's three examples and a length mismatch, through one helper that runs the reading over every arm. The clusters are the examples, and splitting them would put one reading's cases in several classes.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-abbreviations",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Spatial/PointKdTree.cs",
+      "reason": "k-d is the name the structure has in the literature (Bentley's k-d tree, the k-dimensional binary search tree), as m,n,k is the game family's in MnkGame.cs's waiver and Lp the norm family's in LpNorm.cs's: it abbreviates no word a reader would look for, and a spelled-out name would hide the structure from anyone who knows it by name.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-abbreviations",
+      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Binary/Spatial/PointKdTreeTests.cs",
+      "reason": "Named for PointKdTree, as check-test-coverage requires; k-d is the structure's literature name, not an abbreviation - see PointKdTree.cs's own waiver.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-abbreviations",
+      "path": "DSAExperimentation.Tests/DataStructures/Capabilities/Spatial/PointRectangleCountsContracts.cs",
+      "reason": "The configuration KdTree runs the contract suite over PointKdTree; k-d is the structure's literature name - see PointKdTree.cs's own waiver.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-abbreviations",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/SpatialCountImplementationBenchmarks.cs",
+      "reason": "The arm KdTree measures PointKdTree; k-d is the structure's literature name - see PointKdTree.cs's own waiver.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-abbreviations",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/SpatialCountImplementationBenchmarksTests.cs",
+      "reason": "Each harness test names the arm it holds to the k-d tree baseline, so a failing arm names itself; k-d is the structure's literature name - see PointKdTree.cs's own waiver.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

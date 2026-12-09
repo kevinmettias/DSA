@@ -15310,15 +15310,35 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       and through an injected row type, and a scan); keyed disjoint sets (**built 2026-12-08** as `IKeyedDisjointSets`: `KeyedDisjointSet`, the indexed partition
       over any map and any disjoint sets, a dictionary-of-parents forest and member lists); interval overlap
       (**built 2026-12-08** as `IIntervalOverlaps`: `IntervalSet` and the interval search tree, coverage counts in
-      any range-add structure, and a scanned list); multi-pattern matching (`AhoCorasick` against
-      per-pattern search); the sliding-window extremum (**built 2026-12-08** as `IWindowAggregate`: the monotonic
+      any range-add structure, and a scanned list); multi-pattern matching (**built 2026-12-08** as
+      `IMultiPatternMatcher`: the automaton, one search per pattern under any of three searches, length buckets
+      under a rolling hash, and the naive comparison); the sliding-window extremum (**built 2026-12-08** as `IWindowAggregate`: the monotonic
       deque, two stacks under any monoid, a heap with lazy deletion and a scan; a sparse table answers fixed
-      sequences, not windows that slide over a stream, so it is no arm); and spatial range queries (the quad tree against grid buckets and a scan).
+      sequences, not windows that slide over a stream, so it is no arm); and spatial range queries (**built 2026-12-08** as `IPointRectangleCounts`: a k-d tree, grid
+      buckets, counts in any point-add rectangle query and a list - all new, since the quad tree the inventory
+      named builds LC 427's grid and indexes no points).
     - *Range additions* - found while building interval overlap, whose coverage arm needed a range-update
       contract to be general over: `RangeFenwickTree` and the lazy segment tree answered it with no boundary.
       **Built 2026-12-08** as `IRangeAddRangeQuery`, with the difference trees over any point-add structure, a
       dedicated sum range tree and a plain array.
     Disjoint sets first; each family lands as its own verified step.
+    - *Contracts with too few arms* - a third inventory (2026-12-08), of every interface under `DataStructures/`
+      counted by its implementing types, an implementer of a derived interface counting toward each interface it
+      extends. Most with fewer than three are strategies a structure takes - algebras, orders, hooks, layouts,
+      identities, capacities, state spaces - not structures to derive. The data-structure contracts short of arms,
+      ranked by how far a new arm reaches:
+      1. `IPointAddRangeQuery` (the Fenwick tree and the dedicated sum tree): the rectangle family's general rows,
+         the range-add family's difference trees and, through them, the interval family's coverage all inject it,
+         so each arm added here multiplies across three families. Candidates: the segment tree configured for
+         point additions, square-root blocks, and a plain array.
+      2. `IIndexedPriorityQueue` (the indexed heap and the keyed indexed heap): Dijkstra and Prim consume it; an
+         array scanned for the minimum, O(V) a pop and O(1) a decrease, is the dense-graph arm, and an indexed d-ary
+         heap with its arity injected the general one.
+      3. `IMaxXorSet` and `IXorMultiset` (two bit tries each): no scan and no sorted array to measure the tries
+         against.
+      4. `ILocatingSubstringIndex` (the suffix array and the suffix tree): no direct scan of the text.
+      `IBoundedDeque` keeps one implementation as the general structure of its family, `IPredecessors` waits for a
+      consumer, and `IDeque` and `IMutableRandomAccessSequence` were measured with the queue family.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

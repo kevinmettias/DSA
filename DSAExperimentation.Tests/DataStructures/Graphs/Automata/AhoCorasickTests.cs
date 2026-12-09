@@ -1,3 +1,4 @@
+using DSAExperimentation.DataStructures.Capabilities.PatternSets;
 using DSAExperimentation.DataStructures.Graphs.Automata;
 using AhoCorasickAutomaton = DSAExperimentation.DataStructures.Graphs.Automata.AhoCorasick;
 
@@ -14,9 +15,9 @@ public sealed partial class AhoCorasickTests
 
         Assert.Equal(
             [
-                new AhoCorasickMatch(1, 1), // "she"
-                new AhoCorasickMatch(Fixtures.UshersHeEndIndex, 0), // "he"
-                new AhoCorasickMatch(Fixtures.UshersHersEndIndex, Fixtures.UshersHersPatternIndex), // "hers"
+                new PatternMatch(1, 1), // "she"
+                new PatternMatch(Fixtures.UshersHeEndIndex, 0), // "he"
+                new PatternMatch(Fixtures.UshersHersEndIndex, Fixtures.UshersHersPatternIndex), // "hers"
             ],
             matches);
     }
@@ -33,13 +34,20 @@ public sealed partial class AhoCorasickTests
 
         Assert.Equal(
             [
-                new AhoCorasickMatch(1, Fixtures.AhishersHisPatternIndex), // "his"
-                new AhoCorasickMatch(Fixtures.AhishersSheEndIndex, 0), // "she"
-                new AhoCorasickMatch(Fixtures.AhishersHeEndIndex, 1), // "he"
-                new AhoCorasickMatch(Fixtures.AhishersHersEndIndex, Fixtures.AhishersHersPatternIndex), // "hers"
+                new PatternMatch(1, Fixtures.AhishersHisPatternIndex), // "his"
+                new PatternMatch(Fixtures.AhishersSheEndIndex, 0), // "she"
+                new PatternMatch(Fixtures.AhishersHeEndIndex, 1), // "he"
+                new PatternMatch(Fixtures.AhishersHersEndIndex, Fixtures.AhishersHersPatternIndex), // "hers"
             ],
             matches);
     }
+
+    [Fact]
+    public void PatternCount_IsThePatternsGivenDuplicatesIncluded() =>
+        Assert.Equal(2, new AhoCorasickAutomaton([Fixtures.Ab, Fixtures.Ab]).PatternCount);
+
+    [Fact]
+    public void PatternLength_IsEachPatternsLength() => Assert.Equal(Fixtures.Ab.Length, new AhoCorasickAutomaton([Fixtures.Ab]).PatternLength(0));
 
     [Fact]
     public void FindAll_DuplicatePatterns_ReportsEachOccurrenceIndependently()
@@ -48,7 +56,7 @@ public sealed partial class AhoCorasickTests
 
         var matches = automaton.FindAll(Fixtures.Ab);
 
-        Assert.Equal([new AhoCorasickMatch(0, 0), new AhoCorasickMatch(0, 1)], matches);
+        Assert.Equal([new PatternMatch(0, 0), new PatternMatch(0, 1)], matches);
     }
 
     // Mixed empty/non-empty pattern set: the empty pattern must match at every insertion point
@@ -63,10 +71,10 @@ public sealed partial class AhoCorasickTests
 
         Assert.Equal(
             [
-                new AhoCorasickMatch(0, 1), // ""
-                new AhoCorasickMatch(1, 0), // "a"
-                new AhoCorasickMatch(1, 1), // ""
-                new AhoCorasickMatch(Fixtures.BaSearchText.Length, 1), // ""
+                new PatternMatch(0, 1), // ""
+                new PatternMatch(1, 0), // "a"
+                new PatternMatch(1, 1), // ""
+                new PatternMatch(Fixtures.BaSearchText.Length, 1), // ""
             ],
             matches);
     }
@@ -79,7 +87,7 @@ public sealed partial class AhoCorasickTests
         var matches = automaton.FindAll(Fixtures.Ab);
 
         Assert.Equal(
-            [new AhoCorasickMatch(0, 0), new AhoCorasickMatch(1, 0), new AhoCorasickMatch(Fixtures.Ab.Length, 0)],
+            [new PatternMatch(0, 0), new PatternMatch(1, 0), new PatternMatch(Fixtures.Ab.Length, 0)],
             matches);
     }
 
@@ -110,7 +118,7 @@ public sealed partial class AhoCorasickTests
 
         var matches = automaton.FindAll(string.Empty);
 
-        Assert.Equal([new AhoCorasickMatch(0, 1)], matches);
+        Assert.Equal([new PatternMatch(0, 1)], matches);
     }
 
     [Fact]
@@ -124,7 +132,7 @@ public sealed partial class AhoCorasickTests
 
         var matches = automaton.FindAll(Fixtures.MixedCaseText);
 
-        Assert.Equal([new AhoCorasickMatch(1, 0)], matches);
+        Assert.Equal([new PatternMatch(1, 0)], matches);
     }
 
     [Fact]

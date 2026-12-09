@@ -1,3 +1,5 @@
+using DSAExperimentation.DataStructures.Capabilities.PatternSets;
+
 namespace DSAExperimentation.DataStructures.Graphs.Automata;
 
 // Builds a multi-pattern matching automaton once from a set of patterns (a constructor argument,
@@ -20,10 +22,13 @@ namespace DSAExperimentation.DataStructures.Graphs.Automata;
 /// <summary>
 /// A matcher built once from a set of patterns that finds every occurrence of any of them in a text in one pass.
 /// </summary>
-public sealed class AhoCorasick
+public sealed class AhoCorasick : IMultiPatternMatcher
 {
     private readonly AhoCorasickNode _root;
     private readonly List<int> _patternLengths = new();
+
+    /// <inheritdoc/>
+    public int PatternCount => _patternLengths.Count;
 
     public AhoCorasick(IEnumerable<string> patterns)
         : this(patterns, EqualityComparer<char>.Default)
@@ -99,6 +104,9 @@ public sealed class AhoCorasick
         }
     }
 
+    /// <inheritdoc/>
+    public int PatternLength(int patternIndex) => _patternLengths[patternIndex];
+
     // O(text.Length + matches found): one GoTo transition per character (amortized O(1) via the
     // failure-link fallback, the same amortized argument PrefixFunctionSearch.Advance already
     // relies on) plus one OutputLink-chain walk per position, which only ever touches real match
@@ -112,9 +120,9 @@ public sealed class AhoCorasick
     /// </summary>
     /// <param name="text">The text to scan, compared with the automaton's character comparer.</param>
     /// <returns>The matches in ascending order of start, then of pattern index; empty when no pattern occurs.</returns>
-    public List<AhoCorasickMatch> FindAll(ReadOnlySpan<char> text)
+    public List<PatternMatch> FindAll(ReadOnlySpan<char> text)
     {
-        var matches = new List<AhoCorasickMatch>();
+        var matches = new List<PatternMatch>();
         ReportMatchesAt(_root, 0, matches);
 
         var current = _root;
@@ -125,28 +133,25 @@ public sealed class AhoCorasick
             ReportMatchesAt(current, i + 1, matches);
         }
 
-        matches.Sort(CompareByStartThenPatternIndex);
+        matches.Sort(PatternMatch.CompareByStartThenPattern);
         return matches;
     }
 
-    private void ReportMatchesAt(AhoCorasickNode node, int consumedCount, List<AhoCorasickMatch> matches)
+    private void ReportMatchesAt(AhoCorasickNode node, int consumedCount, List<PatternMatch> matches)
     {
         for (var output = node; output is not null; output = output.OutputLink)
         {
             foreach (var patternIndex in output.PatternIndices)
             {
-                matches.Add(new AhoCorasickMatch(consumedCount - _patternLengths[patternIndex], patternIndex));
+                matches.Add(new PatternMatch(consumedCount - _patternLengths[patternIndex], patternIndex));
             }
         }
     }
 
-    private static int CompareByStartThenPatternIndex(AhoCorasickMatch left, AhoCorasickMatch right)
-        => left.Start != right.Start ? left.Start.CompareTo(right.Start) : left.PatternIndex.CompareTo(right.PatternIndex);
-
     // EstablishFailureAndOutputLink, RequireChild, and GoTo are each shared by two or more distinct
     // callers above (BuildFailureAndOutputLinks/LinkChildren; LinkChildren/FindAll), placed here
     // last for that reason - contrast Insert/BuildFailureAndOutputLinks/LinkChildren/FindAll/
-    // ReportMatchesAt/CompareByStartThenPatternIndex above, each with exactly one caller, placed
+    // ReportMatchesAt above, each with exactly one caller, placed
     // immediately after it in DFS call order.
     private static void EstablishFailureAndOutputLink(AhoCorasickNode node, AhoCorasickNode fail)
     {
