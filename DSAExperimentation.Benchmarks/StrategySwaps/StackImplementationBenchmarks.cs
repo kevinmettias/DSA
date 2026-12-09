@@ -42,5 +42,17 @@ public class StackImplementationBenchmarks
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
+    public List<int> DequeAsStackOverTwoStacks() => SequenceRuns.OfStack(new DequeAsStack<int, TwoStackDeque<int>>(new TwoStackDeque<int>()), _script);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public List<int> DequeAsStackOverBlocks() => SequenceRuns.OfStack(new DequeAsStack<int, BlockDeque<int>>(new BlockDeque<int>()), _script);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public List<int> DequeAsStackOverShifting() => SequenceRuns.OfStack(new DequeAsStack<int, ShiftingDeque<int>>(new ShiftingDeque<int>()), _script);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
     public List<int> Bounded() => SequenceRuns.OfStack(new BoundedStack<int, FixedIndexedBuffer<int>>(new(new int[_script.Length]), _script.Length), _script);
 }

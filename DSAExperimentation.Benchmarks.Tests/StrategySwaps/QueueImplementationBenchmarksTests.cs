@@ -81,6 +81,35 @@ public sealed partial class QueueImplementationBenchmarksTests
         Assert.Equal(harness.DirectOverQueue(), harness.StackPairOverLinkedStacks());
     }
 
+    public static TheoryData<int> DequeStepCounts { get; } = [1_000, 100_000];
+
+    [Theory]
+    [MemberData(nameof(DequeStepCounts))]
+    public void DequeAsQueueOverTwoStacks_AnswersTheDirectBaseline(int steps)
+    {
+        var harness = BuildHarness(steps);
+
+        Assert.Equal(harness.DirectOverQueue(), harness.DequeAsQueueOverTwoStacks());
+    }
+
+    [Theory]
+    [MemberData(nameof(DequeStepCounts))]
+    public void DequeAsQueueOverBlocks_AnswersTheDirectBaseline(int steps)
+    {
+        var harness = BuildHarness(steps);
+
+        Assert.Equal(harness.DirectOverQueue(), harness.DequeAsQueueOverBlocks());
+    }
+
+    [Theory]
+    [MemberData(nameof(DequeStepCounts))]
+    public void DequeAsQueueOverShifting_AnswersTheDirectBaseline(int steps)
+    {
+        var harness = BuildHarness(steps);
+
+        Assert.Equal(harness.DirectOverQueue(), harness.DequeAsQueueOverShifting());
+    }
+
     private static QueueImplementationBenchmarks BuildHarness(int steps)
     {
         var harness = new QueueImplementationBenchmarks { Steps = steps };

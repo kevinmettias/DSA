@@ -15344,7 +15344,8 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
          `HashedTextIndex`, the text's rolling hashes answering every substring-index contract; before, there was no
          direct reading of the text.
       `IBoundedDeque` keeps one implementation as the general structure of its family, `IPredecessors` waits for a
-      consumer, and `IDeque` and `IMutableRandomAccessSequence` were measured with the queue family.
+      consumer, and `IDeque` and `IMutableRandomAccessSequence` were measured with the queue family; `IDeque`
+      gained a two-stack, a block and a shifting arm on 2026-12-08, each a queue and a stack through the restrictions.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

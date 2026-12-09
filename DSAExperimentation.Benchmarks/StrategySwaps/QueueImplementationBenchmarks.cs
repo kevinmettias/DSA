@@ -43,6 +43,18 @@ public class QueueImplementationBenchmarks
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
+    public List<int> DequeAsQueueOverTwoStacks() => SequenceRuns.OfQueue(new DequeAsQueue<int, TwoStackDeque<int>>(new TwoStackDeque<int>()), _script);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public List<int> DequeAsQueueOverBlocks() => SequenceRuns.OfQueue(new DequeAsQueue<int, BlockDeque<int>>(new BlockDeque<int>()), _script);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public List<int> DequeAsQueueOverShifting() => SequenceRuns.OfQueue(new DequeAsQueue<int, ShiftingDeque<int>>(new ShiftingDeque<int>()), _script);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
     public List<int> StackPairOverArrayStacks() => SequenceRuns.OfQueue(new StackPairQueue<int, DsaStack>(new DsaStack(), new DsaStack()), _script);
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]

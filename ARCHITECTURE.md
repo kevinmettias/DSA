@@ -1138,7 +1138,7 @@ co-locates with it:
 | `Sequences/Arrays/` | `ContiguousGroupBuffer`, `ContiguousGroupBufferStorage` (§14.1); `DynamicArrayStorage`, `DynamicArray` (§14.3); `IIndexedBuffer` and its three witnesses by growth law - `FixedIndexedBuffer` (never grows), `GrowableIndexedBuffer` (doubles and copies), `SegmentedIndexedBuffer` with `SegmentedIndexedBufferStorage` (adds a fixed-size chunk and moves no element, B3) |
 | `Sequences/Circular/` | `CircularBuffer`, `IBufferCapacity`, `UnboundedCapacity`, `BoundedCapacity` — the wraparound structure the queue family configures, with its capacity a witness (§20) |
 | `Sequences/Cursors/` | `CursorSequence` — a sequence edited and read at a cursor between two `DynamicArray`s, the composition `Stack` makes with a cursor in place of LIFO (§4.1). LC 2296's text editor uses it; LC 1472's browser history declined it, measured, because its jumps of k pages cost O(k) transfers here against an index's O(1), which `ArrayCursorSequence` now supplies under the shared `ICursorSequence` capability |
-| `Sequences/Deques/` | `Deque`, `BoundedDeque` — `CircularBuffer` unbounded and bounded (§20); `LinkedDeque`; both held to one deque contract suite (program S) |
+| `Sequences/Deques/` | `Deque`, `BoundedDeque` — `CircularBuffer` unbounded and bounded (§20); `LinkedDeque`; `TwoStackDeque`, `BlockDeque` and `ShiftingDeque`, the composed, chunked and problem-minimal arms; all held to one deque contract suite (program S) |
 | `Sequences/Deques/Monotonic/` | `IWindowOrder`, `MaxWindowOrder`, `MinWindowOrder`, `MonotonicDeque` — composes the unbounded `CircularBuffer` (§19.1, §20); `MinMaxWindow` — one `MonotonicDeque` per order (§19.1); `MonotonicDeque` states `IWindowAggregate` (program S) |
 | `Sequences/Deques/Queues/` | `Queue`, `BoundedQueue` — `CircularBuffer` unbounded and bounded, restricted to FIFO's ends (§20); `LinkedQueue`; the general and composed arms of `IQueue` (program S, §17.10's decision log): `DequeAsQueue`, any deque restricted to a queue, and `StackPairQueue`, a queue composed from any two stacks |
 | `Sequences/Deques/Stacks/` | `Stack` — composes `DynamicArray` (§4.1); `BoundedStack`, a stack over a caller's `IIndexedBuffer` with a stated capacity, `TryPush` refusing past it so an algorithm can report which stack ran out (C2); `LinkedStack`; `DequeAsStack`, any deque restricted to a stack, the general arm of `IStack` (program S) |
@@ -5366,6 +5366,21 @@ values unless that measures slower than making and unmaking moves. The foundatio
     keeping the edges that leave elsewhere.
   - *Benchmarks.* `PredecessorImplementationBenchmarks`, bidirectional search between seeded pairs with each arm as
     the backward relation, building it in every row. Not yet run.
+
+- **Deques given more representations (2026-12-08).** `IDeque` had two implementations, the circular buffer and
+  the linked list, though every queue and stack restriction (`DequeAsQueue`, `DequeAsStack`) is generic in it - so
+  each deque added is a queue and a stack as well. Built:
+  - *Arms.* Composed: `TwoStackDeque`, the front and back halves as two lists, the older half of one reversed onto
+    the other when it runs out - amortized O(1) with no wraparound arithmetic. Chunked: `BlockDeque`, items in
+    fixed-size blocks reached through a map that alone is copied and re-centred, the layout of C++'s `std::deque`;
+    no item moves once placed, and an emptied block is let go. Problem-minimal: `ShiftingDeque`, one list whose
+    front operations shift every item.
+  - *Verification.* The deque contract suite runs all five. Five mutations were each killed: the two stacks moving
+    the older half unreversed and peeking the far side's newest item; the blocks re-centring one position off - only
+    once a test grew the map past its first two blocks at both ends, since the contract's scripts never filled them -
+    and letting go of a block still holding items; and the shifting list popping its front from the back.
+  - *Benchmarks.* Each joins `QueueImplementationBenchmarks` and `StackImplementationBenchmarks` through the
+    restrictions, and `DequeImplementationBenchmarks` runs all five through one seeded script over both ends. Not yet run.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
