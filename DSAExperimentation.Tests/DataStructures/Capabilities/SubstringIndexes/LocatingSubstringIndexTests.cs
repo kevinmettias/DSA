@@ -1,5 +1,6 @@
 using DSAExperimentation.DataStructures.Capabilities.SubstringIndexes;
 using DSAExperimentation.Tests.DataStructures.Capabilities.SubstringIndexes.Fixtures;
+using HashedTextIndex = DSAExperimentation.DataStructures.Sequences.Text.HashedTextIndex;
 using SuffixArrayIndex = DSAExperimentation.DataStructures.Sequences.Text.SuffixArrayIndex;
 using SuffixTreeStructure =
     DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.SuffixTree;
@@ -16,6 +17,7 @@ public sealed partial class LocatingSubstringIndexTests
         {
             ["suffix array"] = text => new SuffixArrayIndex(text),
             ["suffix tree"] = text => new SuffixTreeStructure(text),
+            ["hashed text"] = text => new HashedTextIndex(text),
         };
 
     public static TheoryData<string, string> Cases =>

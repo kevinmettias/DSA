@@ -1,5 +1,6 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.Domain.Science.Dna;
+using HashedTextIndex = DSAExperimentation.DataStructures.Sequences.Text.HashedTextIndex;
 using SuffixArrayIndex = DSAExperimentation.DataStructures.Sequences.Text.SuffixArrayIndex;
 using SuffixAutomatonStructure = DSAExperimentation.DataStructures.Graphs.Automata.SuffixAutomaton;
 using SuffixTreeStructure =
@@ -12,7 +13,9 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // building the index itself. The suffix array searches in O(m log n) per pattern over two int
 // arrays and the text; the tree and the automaton walk in O(m), each node through a hash map. Half
 // the patterns are drawn from the text and half at random from the same four letters, so most of
-// the long random ones are absent and end their walk or search early.
+// the long random ones are absent and end their walk or search early. Program S adds the hashed text, no suffix
+// structure at all: the text's rolling prefix hashes, every query a slide over the text and the longest repeat a
+// binary search over its length.
 //
 // The arms are named for what each structure is: the suffixes sorted, the trie of them compressed,
 // and the minimal automaton of the text's substrings. Each arm calls its concrete type, so each
@@ -32,6 +35,7 @@ public class SubstringIndexBenchmarks
     private SuffixArrayIndex _suffixArray = null!;
     private SuffixTreeStructure _suffixTree = null!;
     private SuffixAutomatonStructure _suffixAutomaton = null!;
+    private HashedTextIndex _hashedText = null!;
 
     [Params(
         SubstringIndexQuery.HasSubstring,
@@ -51,6 +55,7 @@ public class SubstringIndexBenchmarks
         _suffixArray = new SuffixArrayIndex(_text);
         _suffixTree = new SuffixTreeStructure(_text);
         _suffixAutomaton = new SuffixAutomatonStructure(_text);
+        _hashedText = new HashedTextIndex(_text);
     }
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
@@ -85,6 +90,17 @@ public class SubstringIndexBenchmarks
         SubstringIndexQuery.FindLongestRepeat => _suffixAutomaton.FindLongestRepeat().Length,
         SubstringIndexQuery.Build =>
             new SuffixAutomatonStructure(_text).CountOccurrences(string.Empty),
+        _ => Unsupported(),
+    };
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public long HashedText() => Query switch
+    {
+        SubstringIndexQuery.HasSubstring => CountPresent(_hashedText),
+        SubstringIndexQuery.CountOccurrences => SumOccurrences(_hashedText),
+        SubstringIndexQuery.FindLongestRepeat => _hashedText.FindLongestRepeat().Length,
+        SubstringIndexQuery.Build => new HashedTextIndex(_text).CountOccurrences(string.Empty),
         _ => Unsupported(),
     };
 
@@ -168,6 +184,33 @@ public class SubstringIndexBenchmarks
         }
 
         return present;
+    }
+
+    private long CountPresent(HashedTextIndex index)
+    {
+        long present = 0;
+
+        foreach (var pattern in _patterns)
+        {
+            if (index.HasSubstring(pattern))
+            {
+                present++;
+            }
+        }
+
+        return present;
+    }
+
+    private long SumOccurrences(HashedTextIndex index)
+    {
+        long occurrences = 0;
+
+        foreach (var pattern in _patterns)
+        {
+            occurrences += index.CountOccurrences(pattern);
+        }
+
+        return occurrences;
     }
 
     private long SumOccurrences(SuffixArrayIndex index)

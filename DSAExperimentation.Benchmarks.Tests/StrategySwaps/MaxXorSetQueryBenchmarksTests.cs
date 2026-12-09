@@ -18,6 +18,22 @@ public sealed partial class MaxXorSetQueryBenchmarksTests
     public void TwoFields_ValuesOverEveryNonNegativeInt_SumsMaxXorsThatEachSetBitThirty() =>
         Assert.InRange(BuildHarness().TwoFields(), SmallestValueCount * LeastMaxXor, SmallestValueCount * (long)int.MaxValue);
 
+    [Fact]
+    public void Scanned_AnswersTheTwoFieldTrie()
+    {
+        var harness = BuildHarness();
+
+        Assert.Equal(harness.TwoFields(), harness.Scanned());
+    }
+
+    [Fact]
+    public void Sorted_AnswersTheTwoFieldTrie()
+    {
+        var harness = BuildHarness();
+
+        Assert.Equal(harness.TwoFields(), harness.Sorted());
+    }
+
     private static MaxXorSetQueryBenchmarks BuildHarness()
     {
         var harness = new MaxXorSetQueryBenchmarks { ValueCount = SmallestValueCount };

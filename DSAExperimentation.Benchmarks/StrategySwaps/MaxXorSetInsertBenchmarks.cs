@@ -1,4 +1,5 @@
 using DSAExperimentation.Benchmarks.Fixtures;
+using DSAExperimentation.DataStructures.Associative.Bitwise;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
@@ -9,7 +10,8 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // how many they hold, so the ratio is the insert walk, two named fields against indexed child
 // slots, and nothing else. The sizes are LC 2932's bound on n and LC 2935's, the two problems that
 // pick between these sets. The hand-specialized set is the baseline, as LC 208's textbook trie is
-// (ARCHITECTURE 17.5): what a LeetCode answer writes without this repository.
+// (ARCHITECTURE 17.5): what a LeetCode answer writes without this repository. Program S adds the two sets without a
+// trie: the hash set, one insert per value, and the sorted array, an O(n) shift per value.
 public class MaxXorSetInsertBenchmarks
 {
     private const int RandomSeed = 139; // ARCHITECTURE 13.9, where the two sets are compared
@@ -29,6 +31,14 @@ public class MaxXorSetInsertBenchmarks
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int IndexedSlots() => Fill<BitTrieSet>();
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public int Scanned() => Fill<ScanXorSet>();
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public int Sorted() => Fill<SortedXorSet>();
 
     // The one fill, compiled once for each set: each set is a struct, so each call is direct.
     private int Fill<TSet>()

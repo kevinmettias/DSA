@@ -57,5 +57,10 @@ public class RectangleQueryImplementationBenchmarks
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
+    public int[][] RowsOfSqrtBlocks() =>
+        RectangleReadings.BlockTotals<RowPointAddRangeQueries<int, Addition<int>, SqrtBlocks<int, Addition<int>>>, int>(new(_workload.Matrix, row => new(row)), Radius);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
     public int[][] Scan() => RectangleReadings.BlockTotals<MatrixScan<int, Addition<int>>, int>(new(_workload.Matrix), Radius);
 }

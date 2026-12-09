@@ -97,6 +97,15 @@ public sealed partial class RectangleQueryImplementationBenchmarksTests
         Assert.Equal(harness.MatrixPrefix(), harness.Scan());
     }
 
+    [Theory]
+    [MemberData(nameof(Workloads))]
+    public void RowsOfSqrtBlocks_AnswersTheMatrixPrefixSums(int side, int radius)
+    {
+        var harness = BuildHarness(side, radius);
+
+        Assert.Equal(harness.MatrixPrefix(), harness.RowsOfSqrtBlocks());
+    }
+
     private static RectangleQueryImplementationBenchmarks BuildHarness(int side, int radius)
     {
         var harness = new RectangleQueryImplementationBenchmarks { Side = side, Radius = radius };

@@ -50,5 +50,11 @@ public class IntervalOverlapImplementationBenchmarks
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
+    public bool[] CoverageInDifferenceTrees() =>
+        IntervalReadings.AcceptedBookings(
+            new CoverageOverlaps<DifferenceTrees<long, SumFenwickTree<long>>>(_workload.Universe, length => new(length, count => new(count))), _workload.Bookings);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
     public bool[] Listed() => IntervalReadings.AcceptedBookings(new IntervalList<int>(), _workload.Bookings);
 }

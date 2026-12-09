@@ -50,5 +50,12 @@ public class SpatialCountImplementationBenchmarks
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
+    public int[] CountsInSqrtBlockRows() =>
+        SpatialCountRun.Of(
+            new GridCounts<RowPointAddRangeQueries<int, Addition<int>, SqrtBlocks<int, Addition<int>>>>(SpatialCountWorkload.Side, SpatialCountWorkload.Side, rows => new(rows, row => new(row))),
+            _workload);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
     public int[] Listed() => SpatialCountRun.Of(new PointList(), _workload);
 }

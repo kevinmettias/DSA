@@ -1,4 +1,5 @@
 using DSAExperimentation.Benchmarks.Fixtures;
+using DSAExperimentation.DataStructures.Associative.Bitwise;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
@@ -12,7 +13,8 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // run the same script and answer the sum of those answers, so the ratio is the layer's walks and
 // node layout and nothing else. Values and sizes are LC 2935's, the largest of the users' bounds;
 // the window holds a quarter of them. The hand-specialized multiset is the baseline, as
-// TwoFieldBitTrie is in MaxXorSetQueryBenchmarks.
+// TwoFieldBitTrie is in MaxXorSetQueryBenchmarks. Program S adds the two multisets without a trie: the list of
+// copies scanned, and the sorted array whose prefixes are runs split by binary search.
 public class XorMultisetBenchmarks
 {
     private const int RandomSeed = 1803; // LC problem number, the range count's
@@ -39,6 +41,14 @@ public class XorMultisetBenchmarks
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public long LinkedNodes() => Slide<CountedBitTrieMultiset>();
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public long ScannedList() => Slide<ScanXorMultiset>();
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public long SortedArray() => Slide<SortedXorMultiset>();
 
     // The one script, compiled once for each multiset: each is a struct, so each call is direct.
     private long Slide<TSet>()

@@ -4354,6 +4354,55 @@
       "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' BestChildOrSelf finds the children's range and then the best of the node and its children over that range; the loop reads both, so the clusters are one search, and splitting the range out would put a two-line helper between a sift-down and its comparison.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-test-coverage",
+      "path": "DSAExperimentation/DataStructures/Associative/Bitwise/ScanXorSet.cs",
+      "reason": "ScanXorSet's Count, Empty, Insert, HasKey, HasPrefix and TryMaxXor are held to IMaxXorSet's contract by MaxXorSetContractTests, the layer's one contract suite, whose every fact ScanXorSetTests inherits, as BitTrieSet.cs's and TwoFieldBitTrie.cs's waivers state; the check does not follow an inherited test to the type its subclass names.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-test-coverage",
+      "path": "DSAExperimentation/DataStructures/Associative/Bitwise/SortedXorSet.cs",
+      "reason": "SortedXorSet's Count, Empty, Insert, HasKey, HasPrefix and TryMaxXor are held to IMaxXorSet's contract by MaxXorSetContractTests, the layer's one contract suite, whose every fact SortedXorSetTests inherits, as BitTrieSet.cs's and TwoFieldBitTrie.cs's waivers state; the check does not follow an inherited test to the type its subclass names.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-test-coverage",
+      "path": "DSAExperimentation/DataStructures/Associative/Bitwise/ScanXorMultiset.cs",
+      "reason": "ScanXorMultiset's Count, Empty, Insert, TryRemove, TryMaxXor and CountXorBelow are held to IXorMultiset's contract by XorMultisetContractTests, the layer's one contract suite, whose every fact ScanXorMultisetTests inherits, as CountedBitTrieMultiset.cs's and PooledCountedBitTrieMultiset.cs's waivers state; the check does not follow an inherited test to the type its subclass names.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-test-coverage",
+      "path": "DSAExperimentation/DataStructures/Associative/Bitwise/SortedXorMultiset.cs",
+      "reason": "SortedXorMultiset's Count, Empty, Insert, TryRemove, TryMaxXor and CountXorBelow are held to IXorMultiset's contract by XorMultisetContractTests, the layer's one contract suite, whose every fact SortedXorMultisetTests inherits, as CountedBitTrieMultiset.cs's and PooledCountedBitTrieMultiset.cs's waivers state; the check does not follow an inherited test to the type its subclass names.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/PointAddRectangleQueryBenchmarksTests.cs",
+      "reason": "The harness of one experiment: one test per arm, named for the arm it holds to the baseline, so a failing arm names itself; the public surface is those tests, the baseline's and the setup's, and the workloads they share, as DisjointSetsBenchmarksTests.cs's waiver states. The cross-family composition rows (program S) added the arm that took it past eight.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/RangeAddImplementationBenchmarksTests.cs",
+      "reason": "The harness of one experiment: one test per arm, named for the arm it holds to the baseline, so a failing arm names itself; the public surface is those tests, the baseline's and the setup's, and the workloads they share, as DisjointSetsBenchmarksTests.cs's waiver states. The cross-family composition rows (program S) added the arm that took it past eight.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/SpatialCountImplementationBenchmarksTests.cs",
+      "reason": "The harness of one experiment: one test per arm, named for the arm it holds to the baseline, so a failing arm names itself; the public surface is those tests, the baseline's and the setup's, and the workloads they share, as DisjointSetsBenchmarksTests.cs's waiver states. The cross-family composition rows (program S) added the arm that took it past eight.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

@@ -68,6 +68,15 @@ public sealed partial class SpatialCountImplementationBenchmarksTests
         Assert.Equal(harness.KdTree(), harness.Listed());
     }
 
+    [Theory]
+    [MemberData(nameof(PointCounts))]
+    public void CountsInSqrtBlockRows_AnswersTheKdTree(int points)
+    {
+        var harness = BuildHarness(points);
+
+        Assert.Equal(harness.KdTree(), harness.CountsInSqrtBlockRows());
+    }
+
     private static SpatialCountImplementationBenchmarks BuildHarness(int points)
     {
         var harness = new SpatialCountImplementationBenchmarks { Points = points };

@@ -40,6 +40,11 @@ public class RangeAddImplementationBenchmarks
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
+    public long[] DifferencesInSqrtBlocks() =>
+        RangeAddRun.Of(new DifferenceTrees<long, SqrtBlocks<long, Addition<long>>>(_workload.Length, length => new(new long[length])), _workload);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
     public long[] SumRangeFenwick() => RangeAddRun.Of(new SumRangeFenwickTree<long>(_workload.Length), _workload);
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]

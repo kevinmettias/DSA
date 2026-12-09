@@ -14,6 +14,22 @@ public sealed partial class MaxXorSetInsertBenchmarksTests
     public void TwoFields_DistinctValues_HoldsEveryOne() =>
         Assert.Equal(SmallestValueCount, BuildHarness().TwoFields());
 
+    [Fact]
+    public void Scanned_HoldsWhatTheTwoFieldTrieHolds()
+    {
+        var harness = BuildHarness();
+
+        Assert.Equal(harness.TwoFields(), harness.Scanned());
+    }
+
+    [Fact]
+    public void Sorted_HoldsWhatTheTwoFieldTrieHolds()
+    {
+        var harness = BuildHarness();
+
+        Assert.Equal(harness.TwoFields(), harness.Sorted());
+    }
+
     private static MaxXorSetInsertBenchmarks BuildHarness()
     {
         var harness = new MaxXorSetInsertBenchmarks { ValueCount = SmallestValueCount };

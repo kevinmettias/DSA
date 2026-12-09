@@ -27,6 +27,22 @@ public sealed partial class XorMultisetBenchmarksTests
             (SmallestValueCount * (ValueBound - 1))
                 + (SmallestValueCount * (SmallestValueCount / WindowShare)));
 
+    [Fact]
+    public void ScannedList_AnswersThePooledArrays()
+    {
+        var harness = BuildHarness();
+
+        Assert.Equal(harness.PooledArrays(), harness.ScannedList());
+    }
+
+    [Fact]
+    public void SortedArray_AnswersThePooledArrays()
+    {
+        var harness = BuildHarness();
+
+        Assert.Equal(harness.PooledArrays(), harness.SortedArray());
+    }
+
     private static XorMultisetBenchmarks BuildHarness()
     {
         var harness = new XorMultisetBenchmarks { ValueCount = SmallestValueCount };

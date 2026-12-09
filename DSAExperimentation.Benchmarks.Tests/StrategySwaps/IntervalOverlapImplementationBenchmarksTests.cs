@@ -73,6 +73,15 @@ public sealed partial class IntervalOverlapImplementationBenchmarksTests
         Assert.Equal(harness.Merged(), harness.Listed());
     }
 
+    [Theory]
+    [MemberData(nameof(Counts))]
+    public void CoverageInDifferenceTrees_AnswersTheMergedSet(int count)
+    {
+        var harness = BuildHarness(count);
+
+        Assert.Equal(harness.Merged(), harness.CoverageInDifferenceTrees());
+    }
+
     private static IntervalOverlapImplementationBenchmarks BuildHarness(int count)
     {
         var harness = new IntervalOverlapImplementationBenchmarks { Bookings = count };

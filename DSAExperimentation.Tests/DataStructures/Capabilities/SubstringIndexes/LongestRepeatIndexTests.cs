@@ -1,5 +1,6 @@
 using DSAExperimentation.DataStructures.Capabilities.SubstringIndexes;
 using DSAExperimentation.Tests.DataStructures.Capabilities.SubstringIndexes.Fixtures;
+using HashedTextIndex = DSAExperimentation.DataStructures.Sequences.Text.HashedTextIndex;
 using SuffixArrayStructure = DSAExperimentation.DataStructures.Sequences.Text.SuffixArray;
 using SuffixAutomatonStructure = DSAExperimentation.DataStructures.Graphs.Automata.SuffixAutomaton;
 using SuffixTreeStructure =
@@ -20,6 +21,7 @@ public sealed partial class LongestRepeatIndexTests
     {
         ["suffix array"] = text => new SuffixArrayStructure(text),
         ["suffix tree"] = text => new SuffixTreeStructure(text),
+        ["hashed text"] = text => new HashedTextIndex(text),
         ["suffix automaton"] = text => new SuffixAutomatonStructure(text),
     };
 

@@ -68,6 +68,15 @@ public sealed partial class RangeAddImplementationBenchmarksTests
         Assert.Equal(harness.RangeFenwick(), harness.PlainArray());
     }
 
+    [Theory]
+    [MemberData(nameof(Lengths))]
+    public void DifferencesInSqrtBlocks_AnswersTheRangeFenwickTree(int length)
+    {
+        var harness = BuildHarness(length);
+
+        Assert.Equal(harness.RangeFenwick(), harness.DifferencesInSqrtBlocks());
+    }
+
     private static RangeAddImplementationBenchmarks BuildHarness(int length)
     {
         var harness = new RangeAddImplementationBenchmarks { Length = length };

@@ -15336,9 +15336,12 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
          over any shape and the scanned queue. Dijkstra and Prim consume it; an
          array scanned for the minimum, O(V) a pop and O(1) a decrease, is the dense-graph arm, and an indexed d-ary
          heap with its arity injected the general one.
-      3. `IMaxXorSet` and `IXorMultiset` (two bit tries each): no scan and no sorted array to measure the tries
+      3. `IMaxXorSet` and `IXorMultiset` (two bit tries each) - **built 2026-12-08**, each with a sorted array and a
+         scan; before, there was no scan and no sorted array to measure the tries
          against.
-      4. `ILocatingSubstringIndex` (the suffix array and the suffix tree): no direct scan of the text.
+      4. `ILocatingSubstringIndex` (the suffix array and the suffix tree) - **built 2026-12-08** as
+         `HashedTextIndex`, the text's rolling hashes answering every substring-index contract; before, there was no
+         direct reading of the text.
       `IBoundedDeque` keeps one implementation as the general structure of its family, `IPredecessors` waits for a
       consumer, and `IDeque` and `IMutableRandomAccessSequence` were measured with the queue family.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative

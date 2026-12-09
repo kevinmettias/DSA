@@ -38,5 +38,17 @@ public class PointAddRectangleQueryBenchmarks
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
+    public int[] RowsOfSqrtBlocks() =>
+        RectangleQueryRun.Of(new RowPointAddRangeQueries<int, Addition<int>, SqrtBlocks<int, Addition<int>>>(_workload.Matrix, row => new(row)), _workload);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public int[] RowsOfAccumulatingSumSegmentTrees() =>
+        RectangleQueryRun.Of(
+            new RowPointAddRangeQueries<int, Addition<int>, PointAssignAsPointAdd<int, Addition<int>, SumSegmentTree<int>>>(_workload.Matrix, row => new(new(row))),
+            _workload);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
     public int[] Scan() => RectangleQueryRun.Of(new MatrixScan<int, Addition<int>>(_workload.Matrix), _workload);
 }

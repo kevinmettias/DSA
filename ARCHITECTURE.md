@@ -1097,6 +1097,7 @@ co-locates with it:
 | `Associative/` | `HashMapStorage`, `HashMapEntry`, `HashMap`, `HashMapLiveEntries`, `HashMapLiveEntriesEnumerator` (§14.2), and `HashMapPosition`, the live walk's place as a plain value that `HashMap.TryAdvance` resumes, the step shared with the ref-struct enumerator (C1); `IParetoOrder`, `ParetoFrontier` — the candidate-dominance family's partial-order member: the set of candidates no other dominates, with the order as a static witness; equality refuses a candidate, removal does not resurrect, and transitivity is the caller's law (the architecture review of 2026-12-04, its candidate dominance); `Set` — composes `HashMap<T,bool>` (§4.1); since program S `HashMap` states `IPropertyMap` and `Set` `IPropertySet`, beside `SortedArrayMap` (ordered, contiguous, no hash; what `SortedPrefixMap` composes) and `AssociationList` (a linear scan, the problem-minimal map) |
 | `Associative/Alphabets/` | `IAlphabet`, `LetterRun`, `LetterTable`, `ILetterSet`, `LetterSet` — an alphabet as an index scheme, each letter in a dense slot, with presets as struct witnesses; its two layouts, a run of character codes and letters spelled out in order; and a named subset of an alphabet's letters as a mask over its slots (§19.6). The presets are Domain's |
 | `Associative/Intervals/` | `IntervalSet` — a sanctioned upward reference, to `Algorithms/Sequences/Searching` (§17.6a); `CoverageOverlaps`, coverage counts in any range-add range query, and `IntervalList`, the scanned list, the interval-overlap family's general and problem-minimal arms (program S) |
+| `Associative/Bitwise/` | `SortedXorSet` and `SortedXorMultiset`, values sorted as unsigned bit patterns, each prefix a contiguous run; `ScanXorSet` and `ScanXorMultiset`, scanned - the XOR set's and multiset's arms without a trie (program S) |
 | `Associative/Spatial/` | `GridBuckets`, points bucketed into square cells; `GridCounts`, each cell's count in any point-add rectangle query over a bounded grid; `PointList`, the points scanned — the range-counting family's hashing, general and problem-minimal arms (program S) |
 | `Associative/Prefixes/` | `SortedPrefixMap`, a prefix map with no tree - its keys sorted, a prefix a binary-search range - and `PrefixClosureMap`, every prefix of every key hashed, the problem-minimal arm (program S, §17.10's decision log) |
 | `Capabilities/PriorityQueues/` | `IPriorityQueue`, the priority-queue question every heap answers, with its orders `IHeapOrder`, `MinHeapOrder`, `MaxHeapOrder`; `BucketQueue` with `IBucketKey` and `IdentityBucketKey`, the queue over bounded integer priorities, which is not a heap; `IIndexedPriorityQueue`, the decrease-key queue over keys, each held once, that `IndexedHeap` and `KeyedIndexedHeap` satisfy (S2), and since the third inventory `IndexedTreeHeap` and `ScanIndexedQueue`; `IMeldablePriorityQueue`, a queue that absorbs another of its own kind, which the three linked heaps satisfy (S11) |
@@ -1143,7 +1144,7 @@ co-locates with it:
 | `Sequences/Deques/Stacks/` | `Stack` — composes `DynamicArray` (§4.1); `BoundedStack`, a stack over a caller's `IIndexedBuffer` with a stated capacity, `TryPush` refusing past it so an algorithm can report which stack ran out (C2); `LinkedStack`; `DequeAsStack`, any deque restricted to a stack, the general arm of `IStack` (program S) |
 | `Sequences/Linked/` | `SkipList` and `SkipListNode`, an ordered set that is not a tree (R5); `DoublyLinkedList`, `DoublyLinkedListNode`, the one linked node with `Previous` added (§13.7, §13.11); `LinkedNode` — the one linked node: a value and the forward link every list has, from which the singly, doubly and random-pointer nodes derive; `CycleDetection`, Floyd's walk over the forward link alone (§13.11); `LinkedSuccessors`, the forward links as a graph-tier successor topology, so a graph engine walks any linked configuration, and `DoublyLinkedPredecessors`, the doubly linked list's reverse links as their own graph-tier view (a caller may link a node back into its own list, so neither claims the tree tier), and `RandomPointerSuccessors`, the random-pointer list's path plus reference edges at the graph tier (§13.11); `SinglyLinkedListNode`, `RandomLinkedListNode`, the one linked node with `Random` added (§13.7, §13.11) |
 | `Sequences/Sorted/` | `SortedArraySet`, an order-statistic set held as one sorted array, a rank an index - the contiguous arm of `IOrderStatisticSet` (program S, §17.10's decision log) |
-| `Sequences/Text/` | `SuffixArray`, `SuffixArrayIndex` (the array kept with its text, for pattern queries), `LongestCommonPrefixQueries` (a range minimum beside the array, its type injected); `RollingHash`, `RollingHashLane`, `RollingHashValue`; `HashedCommonPrefix` and `DirectCommonPrefix`, the common-prefix contract's hashed and problem-minimal arms (program S); `LengthBucketMatcher` and `NaivePatternMatcher`, the multi-pattern contract's hashed and problem-minimal arms (program S) |
+| `Sequences/Text/` | `SuffixArray`, `SuffixArrayIndex` (the array kept with its text, for pattern queries), `LongestCommonPrefixQueries` (a range minimum beside the array, its type injected); `RollingHash`, `RollingHashLane`, `RollingHashValue`; `HashedCommonPrefix` and `DirectCommonPrefix`, the common-prefix contract's hashed and problem-minimal arms (program S); `LengthBucketMatcher` and `NaivePatternMatcher`, the multi-pattern contract's hashed and problem-minimal arms (program S); `HashedTextIndex`, the substring-index contracts answered from the text's rolling hashes alone (program S) |
 
 **`Algorithms/`** mirrors `DataStructures/`'s depth (owner ruling 2026-12-05): an algorithm lives
 under the most general shape it needs - `Sequences/` for those over a sequence, `Graphs/` for any
@@ -5257,7 +5258,13 @@ values unless that measures slower than making and unmaking moves. The foundatio
     whole and stopping the head one short; the array stopping before the right end; and the inversion reading
     counting equal values.
   - *Benchmarks.* `PointAddImplementationBenchmarks`, one addition and one range sum per position through all
-    seven. Not yet run.
+    seven.
+  - *Measured, one pass (2026-12-08).* Ratios to the Fenwick tree at 16,000 positions (1,000 in parentheses): the
+    dedicated sum Fenwick tree 0.91 (0.81); made to accumulate, the segment tree 10.2 (18.3), the dedicated sum
+    segment tree 2.64 (2.94) and the bottom-up tree 2.62 (2.98); the square-root blocks 2.31 (2.98); the plain array
+    49.0 (10.3). Dedicating the Fenwick tree pays a tenth to a fifth. Accumulating through a point-assign tree costs
+    a read and an assignment where the Fenwick tree adds once, and the general recursive segment tree pays most for
+    it; the iterative trees cost under three times, level with the square-root blocks' O(sqrt n) query.
 
 - **Decrease-key queues given more arms (the third inventory, 2026-12-08).** `IIndexedPriorityQueue` had two
   implementations, the binary `IndexedHeap` over dense keys and `KeyedIndexedHeap` over any keys, though Dijkstra
@@ -5272,7 +5279,55 @@ values unless that measures slower than making and unmaking moves. The foundatio
     skipping the last child and its update never rising; the scan skipping the second held key and its pop
     leaving the moved key's place stale.
   - *Benchmarks.* `DecreaseKeyFrontierBenchmarks`, Dijkstra by decrease-key over one seeded graph of 2,000 vertices,
-    sparse and dense, with every dense-key frontier. Not yet run.
+    sparse and dense, with every dense-key frontier.
+  - *Measured, one pass (2026-12-08).* Ratios to the binary `IndexedHeap` at 256 edges per vertex (4 in
+    parentheses): the general tree heap over the binary shape 1.02 (1.19), over a 4-ary shape 0.98 (1.08), over a
+    16-ary shape 0.97 (1.17); the scanned queue 1.14 (4.04). The injection costs up to a fifth on the sparse graph,
+    where the frontier is most of the work, and almost nothing on the dense one, where reading edges is; there the
+    wider trees edge past the dedicated binary heap. The scanned frontier, the textbook choice for a dense graph,
+    does not win even at 256 edges per vertex: most relaxations improve nothing, so decrease-keys stay few and every
+    pop's O(V) scan is not repaid.
+
+- **XOR sets and multisets given arms without a trie (the third inventory, 2026-12-08).** `IMaxXorSet` and
+  `IXorMultiset` had two implementations each, all bit tries - the one trie through its views and the
+  hand-specialized `TwoFieldBitTrie` and `PooledCountedBitTrie` - so nothing measured a trie against leaving the
+  tree. Built:
+  - *Arms.* Implicit trie: `SortedXorSet`, the values in one array sorted as unsigned bit patterns, where every
+    prefix is one contiguous run - the trie's subtrees laid out in order with no nodes - so a maximum XOR narrows the
+    run one bit at a time by binary search, O(32 log n) against the trie's O(32), in one array of n ints where the
+    trie keeps up to 32n nodes. Problem-minimal: `ScanXorSet`, a hash set scanned for every prefix and maximum XOR.
+    For the multiset, `SortedXorMultiset` keeps duplicates side by side, a run's length being the count a counted
+    trie keeps at a node, so a count below a limit walks the bits as the trie does; `ScanXorMultiset` scans a list of
+    copies. All four live in `Associative/Bitwise/`, structs with a static `Empty`, as the contracts ask.
+  - *Verification.* Each inherits its contract's suite, `MaxXorSetContractTests` or `XorMultisetContractTests`,
+    the suites the tries meet. Eleven mutations
+    were each killed: the scanned set maximising the value instead of its XOR, and accepting a larger prefix for a
+    matching one - only once a test asked a prefix below every held one; the shared runs wanting the matching bit and
+    comparing signed; the sorted set keeping duplicates and starting a prefix at the value itself; the scanned
+    multiset removing nothing and counting at the limit; and the sorted multiset not counting the run whose bit
+    matches, following it under a set limit bit, and removing absent values.
+  - *Benchmarks.* The set arms join `MaxXorSetQueryBenchmarks` and `MaxXorSetInsertBenchmarks`, the multiset arms
+    `XorMultisetBenchmarks`, beside the tries.
+    Not yet run.
+
+- **Substring indexes given an arm without a suffix structure (the third inventory, 2026-12-08).** The substring
+  index contracts had three implementations, all suffix structures - the array, the tree and the automaton - so
+  nothing measured building one against reading the text directly. Built:
+  - *Arm.* `HashedTextIndex` (`Sequences/Text/`): the text's rolling prefix hashes and nothing more, stating the
+    counting, locating and longest-repeat contracts - a pattern found by sliding its hash over the text, O(n) a
+    query, and the longest repeat by binary search over its length with each length's windows hashed, O(n log n).
+    Its build is one pass.
+  - *Verification.* The four substring-index contract tests run it beside the suffix structures. Four mutations were each killed: the slide
+    missing the last window, the empty pattern not found at the end, the repeat search never recording a window, and
+    its binary search skipping a length.
+  - *Benchmarks.* It joins `SubstringIndexBenchmarks` as a fourth arm. Not yet run.
+
+- **Cross-family composition rows (2026-12-08).** The general arms take other families' contracts as type arguments,
+  so the new arms of one family are new configurations of another without code of their own. Rows added to the
+  existing experiments: the rectangle family's general rows over square-root blocks and over the sum segment tree
+  made to accumulate; the difference trees over square-root blocks; coverage counts in the difference trees, a
+  composition two families deep; and the range counter's grid counts in rows of square-root blocks. Each is held to
+  its experiment's baseline by the experiment's harness. Not yet run.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

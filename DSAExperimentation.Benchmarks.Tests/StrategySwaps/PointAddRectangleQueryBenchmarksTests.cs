@@ -64,6 +64,24 @@ public sealed partial class PointAddRectangleQueryBenchmarksTests
         Assert.Equal(harness.MatrixFenwick(), harness.MatrixFenwick());
     }
 
+    [Theory]
+    [MemberData(nameof(Sides))]
+    public void RowsOfSqrtBlocks_AnswersTheMatrixFenwickTree(int side)
+    {
+        var harness = BuildHarness(side);
+
+        Assert.Equal(harness.MatrixFenwick(), harness.RowsOfSqrtBlocks());
+    }
+
+    [Theory]
+    [MemberData(nameof(Sides))]
+    public void RowsOfAccumulatingSumSegmentTrees_AnswersTheMatrixFenwickTree(int side)
+    {
+        var harness = BuildHarness(side);
+
+        Assert.Equal(harness.MatrixFenwick(), harness.RowsOfAccumulatingSumSegmentTrees());
+    }
+
     private static PointAddRectangleQueryBenchmarks BuildHarness(int side)
     {
         var harness = new PointAddRectangleQueryBenchmarks { Side = side };

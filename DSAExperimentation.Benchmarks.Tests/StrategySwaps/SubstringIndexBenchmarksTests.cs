@@ -26,6 +26,15 @@ public sealed partial class SubstringIndexBenchmarksTests
             (harness.CompressedSuffixTree(), harness.MinimalSuffixAutomaton()));
     }
 
+    [Theory]
+    [MemberData(nameof(Queries))]
+    public void HashedText_EveryQuery_AnswersTheSuffixArray(SubstringIndexQuery query)
+    {
+        var harness = BuildHarness(query);
+
+        Assert.Equal(harness.SortedSuffixArray(), harness.HashedText());
+    }
+
     [Fact]
     public void SortedSuffixArray_HasSubstring_CountsThePatternsTheTextHolds() =>
         Assert.Equal(
