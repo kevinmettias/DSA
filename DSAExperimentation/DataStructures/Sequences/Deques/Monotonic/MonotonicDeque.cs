@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+using DSAExperimentation.DataStructures.Capabilities.Windows;
 using DSAExperimentation.DataStructures.Sequences.Circular;
 
 namespace DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
@@ -21,7 +23,7 @@ namespace DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
 /// <summary>
 /// A deque of (position, key) entries whose front is a sliding window's extremum, in amortized O(1) per step.
 /// </summary>
-public sealed class MonotonicDeque<Key, TOrder>
+public sealed class MonotonicDeque<Key, TOrder> : IWindowAggregate<Key>
     where TOrder : struct, IWindowOrder<Key>
 {
     private readonly CircularBuffer<(int Position, Key Key), UnboundedCapacity> _entries = new(default);
@@ -54,6 +56,22 @@ public sealed class MonotonicDeque<Key, TOrder>
     /// <param name="front">The front entry, newest on a tie, or <c>default</c> when the deque is empty.</param>
     /// <returns>true when the deque holds an entry; false when it is empty.</returns>
     public bool TryPeekFront(out (int Position, Key Key) front) => _entries.TryPeekFront(out front);
+
+    // The window's extremum alone, as IWindowAggregate asks it (program S): the front's key, which no later key
+    // dominates.
+    public bool TryPeek([MaybeNullWhen(false)] out Key aggregate)
+    {
+        if (!_entries.TryPeekFront(out var front))
+        {
+            aggregate = default;
+
+            return false;
+        }
+
+        aggregate = front.Key;
+
+        return true;
+    }
 
     /// <summary>Removes the front entry, the extremum of the keys still held.</summary>
     /// <param name="front">The removed entry, newest on a tie, or <c>default</c> when the deque is empty.</param>

@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using DSAExperimentation.DataStructures.Associative;
+using DSAExperimentation.DataStructures.Capabilities.Partitions;
 using DSAExperimentation.DataStructures.Sequences.Arrays;
 using DisjointSetOperations = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet;
 
@@ -58,10 +59,15 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 // same shape HashMap.cs's own doc comment names for why it has no throwing Get. The
 // construction-time key universe above and a query-time key here are two different sets:
 // a key can be legitimately unknown to a query even though the type itself never grows.
+//
+// Its specialization record (program S): replaces IndexedDisjointSets<TKey, HashMapVertexMap<TKey, int>,
+// DisjointSet> under IKeyedDisjointSets; binds the numbering map to HashMap and the partition to DisjointSet, so
+// each lookup and each find is a direct call rather than one through a type argument; keeps the numbering and the
+// forest; resource change: none in storage; proof obligation: the contract suite both run.
 /// <summary>
 /// Disjoint sets over keys fixed at construction, whose operations report an unknown key rather than throw.
 /// </summary>
-public sealed class KeyedDisjointSet<TKey>
+public sealed class KeyedDisjointSet<TKey> : IKeyedDisjointSets<TKey>
 {
     private readonly HashMap<TKey, int> _index;
     private readonly DynamicArray<TKey> _keysById;

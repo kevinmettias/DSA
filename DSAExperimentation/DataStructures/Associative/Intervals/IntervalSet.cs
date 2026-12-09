@@ -1,6 +1,7 @@
 using DSAExperimentation.DataStructures.Sequences;
 using DSAExperimentation.DataStructures.Sequences.Arrays;
 using DSAExperimentation.Algorithms.Sequences.Searching;
+using DSAExperimentation.DataStructures.Capabilities.Intervals;
 
 namespace DSAExperimentation.DataStructures.Associative.Intervals;
 
@@ -32,7 +33,7 @@ namespace DSAExperimentation.DataStructures.Associative.Intervals;
 /// <summary>
 /// A sorted set of disjoint intervals, each added interval merging with every interval it overlaps or touches.
 /// </summary>
-public sealed class IntervalSet<TKey>
+public sealed class IntervalSet<TKey> : IIntervalOverlaps<TKey>
 {
     private readonly DynamicArray<(TKey Start, TKey End)> _intervals = new();
     private readonly IComparer<TKey> _comparer;

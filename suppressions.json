@@ -4130,6 +4130,104 @@
       "reason": "The shared prefix Query is the contract member under test: the test-naming convention (Method_Scenario_Expected) puts the member under test first, and the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Associative/Intervals/IntervalList.cs",
+      "reason": "The declarations sharing the prefix are the class and its constructors, and C# names every constructor after its class, so a class with two constructors always shows the class name three times; the shared prefix is the language's rule for constructors, not a hidden module to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Associative/Intervals/IntervalSet.cs",
+      "reason": "The declarations sharing the prefix are the class and its constructors, and C# names every constructor after its class, so a class with two constructors always shows the class name three times; the shared prefix is the language's rule for constructors, not a hidden module to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/KeyedDisjointSet.cs",
+      "reason": "The declarations sharing the prefix are the class and its constructors, and C# names every constructor after its class, so a class with two constructors always shows the class name three times; the shared prefix is the language's rule for constructors, not a hidden module to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/RangeFenwickTree.cs",
+      "reason": "The declarations sharing the prefix are the class, its two constructors and RangeAdd, the member IRangeAddRangeQuery names: C# names every constructor after its class, so the class name shows three times by the language's rule, and the fourth is the contract's own word.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Sequences/Aggregates/RangeAddArray.cs",
+      "reason": "The declarations sharing the prefix are the class, its constructor and RangeAdd, the member IRangeAddRangeQuery names: C# names a constructor after its class, and the third is the contract's own word, so the prefix is the language's rule and the contract's, not a hidden module to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/KeyedDisjointSetsBenchmarks.cs",
+      "reason": "One controlled-substitution experiment, not several responsibilities, as BinaryTreeRepresentationBenchmarks.cs's waiver states: one class with one arm per implementation of IKeyedDisjointSets, sharing the workload and parameters so the rows read against each other in one report. The shared Indexed prefix names the five configurations of the one general arm, IndexedDisjointSets, each over a different map or partition, and the public surface is those arms, the baseline, the setup and the parameters BenchmarkDotNet requires public.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/KeyedDisjointSetsBenchmarksTests.cs",
+      "reason": "The harness of one experiment: one test per arm, named for the arm it holds to the baseline, so a failing arm names itself - the shared Indexed prefix is the general arm's five configurations, and the public surface is those tests, the baseline's and the setup's, and the workloads they share, as DisjointSetsBenchmarksTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/IntervalOverlapImplementationBenchmarks.cs",
+      "reason": "One controlled-substitution experiment, not several responsibilities, as BinaryTreeRepresentationBenchmarks.cs's waiver states: one class with one arm per implementation of IIntervalOverlaps, sharing the workload and parameters so the rows read against each other in one report. The shared Coverage prefix names the three configurations of the one general arm, CoverageOverlaps, each over a different range-add structure, and the public surface is those arms, the baseline, the setup and the parameters BenchmarkDotNet requires public.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/IntervalOverlapImplementationBenchmarksTests.cs",
+      "reason": "The harness of one experiment: one test per arm, named for the arm it holds to the baseline, so a failing arm names itself - the shared Coverage prefix is the general arm's three configurations, and the public surface is those tests, the baseline's and the setup's, and the workloads they share, as DisjointSetsBenchmarksTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Capabilities/Partitions/KeyedDisjointSetsContractTests.cs",
+      "reason": "The shared prefix Try is the contract's own - TryFind and TryUnion, the keyed members that answer an unknown key rather than refusing it: the test-naming convention (Method_Scenario_Expected) puts the member under test first, and the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states. The nine public declarations are the contract's five members tested, each from the cases its law names.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Capabilities/RangeQueries/RangeAddRangeQueryContractTests.cs",
+      "reason": "The declarations sharing the prefix are the suite, named for the contract it holds, and the two tests of RangeAdd, the contract member under test: the test-naming convention (Method_Scenario_Expected) puts the member under test first, and the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Algorithms/Partitions/KeyedPartitionReadingsTests.cs",
+      "reason": "The shared prefix IsSimilar is the reading under test: the test-naming convention (Method_Scenario_Expected) puts the member under test first, and the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Algorithms/Sequences/SlidingWindow/WindowReadingsTests.cs",
+      "reason": "The shared prefix AggregatesOf is the reading under test: the test-naming convention (Method_Scenario_Expected) puts the member under test first, and the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-class-size",
+      "path": "DSAExperimentation.Tests/Algorithms/Partitions/KeyedPartitionReadingsTests.cs",
+      "reason": "As the entry for DSAExperimentation.Benchmarks.Tests states, the metric's premise is that a type's methods and fields cluster around state they share, and an xUnit fixture has none: each test reads its own example's pairs and sentences, LC 737's three examples and a length mismatch, through one helper that runs the reading over every arm. The clusters are the examples, and splitting them would put one reading's cases in several classes.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

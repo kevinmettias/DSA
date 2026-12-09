@@ -20,6 +20,16 @@ public sealed partial class MonotonicDequeTests
         Assert.False(new MonotonicDeque<int, MaxWindowOrder<int>>().TryPeekFront(out _));
 
     [Fact]
+    public void TryPeek_AfterPushes_IsTheFrontKeyAlone()
+    {
+        var deque = new MonotonicDeque<int, MaxWindowOrder<int>>();
+        deque.Push(0, 4);
+        deque.Push(1, 2);
+
+        Assert.True(deque.TryPeek(out var maximum) && maximum == 4);
+    }
+
+    [Fact]
     public void Push_SmallerKeyAfterLarger_KeepsTheLargerAtTheFront()
     {
         var deque = new MonotonicDeque<int, MaxWindowOrder<int>>();

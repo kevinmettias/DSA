@@ -15307,10 +15307,17 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       suffix array's range minimum injected) (`RollingHash`, probabilistic, against `LongestCommonPrefixQueries`, exact, and a naive
       comparison); two-dimensional range sums (**built 2026-12-08** as `IRectangleQuery` and
       `IPointAddRectangleQuery`: `MatrixPrefixSums` and a 2-D Fenwick tree, dedicated, the rows composed both fixed
-      and through an injected row type, and a scan); keyed disjoint sets (`KeyedDisjointSet` against a dictionary-of-parents forest); interval overlap
-      (`IntervalSet` and `IntervalSearchTree` with a sorted scan); multi-pattern matching (`AhoCorasick` against
-      per-pattern search); the sliding-window extremum (`MonotonicDeque` and `MinMaxWindow` against a sparse table
-      and a heap); and spatial range queries (the quad tree against grid buckets and a scan).
+      and through an injected row type, and a scan); keyed disjoint sets (**built 2026-12-08** as `IKeyedDisjointSets`: `KeyedDisjointSet`, the indexed partition
+      over any map and any disjoint sets, a dictionary-of-parents forest and member lists); interval overlap
+      (**built 2026-12-08** as `IIntervalOverlaps`: `IntervalSet` and the interval search tree, coverage counts in
+      any range-add structure, and a scanned list); multi-pattern matching (`AhoCorasick` against
+      per-pattern search); the sliding-window extremum (**built 2026-12-08** as `IWindowAggregate`: the monotonic
+      deque, two stacks under any monoid, a heap with lazy deletion and a scan; a sparse table answers fixed
+      sequences, not windows that slide over a stream, so it is no arm); and spatial range queries (the quad tree against grid buckets and a scan).
+    - *Range additions* - found while building interval overlap, whose coverage arm needed a range-update
+      contract to be general over: `RangeFenwickTree` and the lazy segment tree answered it with no boundary.
+      **Built 2026-12-08** as `IRangeAddRangeQuery`, with the difference trees over any point-add structure, a
+      dedicated sum range tree and a plain array.
     Disjoint sets first; each family lands as its own verified step.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
