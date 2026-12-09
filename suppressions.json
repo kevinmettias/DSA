@@ -4767,6 +4767,20 @@
       "reason": "The shared prefix Try names the contract members under test, which the test-naming convention (Method_Scenario_Expected) puts first, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/SlidingWindowLimiterBenchmarks.cs",
+      "reason": "One controlled-substitution experiment, as BinaryTreeRepresentationBenchmarks.cs's waiver states: the shared Log prefix names the general arm, SlidingWindowLogLimiter, over each bounded queue it keeps its log in, as the Forest prefix names UnionFindForest's configurations in DisjointSetsBenchmarks.cs's waiver.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/SlidingWindowLimiterBenchmarksTests.cs",
+      "reason": "The harness of one experiment, as DisjointSetsBenchmarksTests.cs's waiver states: one test per arm; the Log prefix is the general arm over each bounded queue.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

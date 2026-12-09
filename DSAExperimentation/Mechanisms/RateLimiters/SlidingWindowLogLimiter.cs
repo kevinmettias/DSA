@@ -20,7 +20,7 @@ namespace DSAExperimentation.Mechanisms.RateLimiters;
 /// bounded queue whose capacity is the limit.
 /// </summary>
 /// <typeparam name="TLog">The bounded queue holding admission moments, oldest first.</typeparam>
-public sealed class SlidingWindowLogLimiter<TLog>
+public sealed class SlidingWindowLogLimiter<TLog> : ISlidingWindowLimiter
     where TLog : class, IBoundedQueue<int>
 {
     private const string WindowMessage = "A window must be at least one unit long.";

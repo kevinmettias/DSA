@@ -12,7 +12,7 @@ namespace DSAExperimentation.Mechanisms.RateLimiters;
 /// <param name="limit">How many events a window admits, at least 1.</param>
 /// <param name="windowLength">How long the window is, in the caller's time units, at least 1.</param>
 /// <exception cref="ArgumentOutOfRangeException"><paramref name="limit"/> or <paramref name="windowLength"/> is below 1.</exception>
-public sealed class SlidingWindowLimiter(int limit, int windowLength)
+public sealed class SlidingWindowLimiter(int limit, int windowLength) : ISlidingWindowLimiter
 {
     private const string LimitMessage = "A limiter must admit at least one event per window.";
     private const string WindowMessage = "A window must be at least one unit long.";
