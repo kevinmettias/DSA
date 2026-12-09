@@ -1,5 +1,6 @@
 using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
+using DSAExperimentation.DataStructures.Sequences.Arrays;
 using DSAExperimentation.DataStructures.Sequences.Linked;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Binary.Search;
@@ -9,22 +10,26 @@ namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Binary.Searc
 // (R5).
 public static partial class OrderedSetContracts
 {
+    /// <summary>The unbalanced search tree.</summary>
     public sealed class BinarySearchTreeOrderedSetContract : RemovableOrderedSetContractTests
     {
         protected override IOrderedSet<int> Create() => new BinarySearchTree<int>();
     }
 
+    /// <summary>The AVL tree over its runtime comparer.</summary>
     public sealed class AvlTreeOrderedSetContract : RemovableOrderedSetContractTests
     {
         protected override IOrderedSet<int> Create() => new AvlTree<int>();
     }
 
     // The order bound statically (S12): the same AVL engine over a struct comparer, the comparison inlined.
+    /// <summary>The AVL tree with its order a struct comparer.</summary>
     public sealed class AvlTreeNaturalOrderOrderedSetContract : RemovableOrderedSetContractTests
     {
         protected override IOrderedSet<int> Create() => new AvlTree<int, NaturalOrderComparer<int>>(default);
     }
 
+    /// <summary>The treap.</summary>
     public sealed class TreapOrderedSetContract : RemovableOrderedSetContractTests
     {
         protected override IOrderedSet<int> Create() => new Treap<int>(new Random(Seed));
@@ -32,16 +37,25 @@ public static partial class OrderedSetContracts
 
     // Not a tree (R5): a sorted linked list with random express lanes, under the same removable contract.
     /// <summary>The skip list under the removable ordered-set contract.</summary>
+    /// <summary>The skip list.</summary>
     public sealed class SkipListOrderedSetContract : RemovableOrderedSetContractTests
     {
         protected override IOrderedSet<int> Create() => new SkipList<int>(new Random(Seed));
     }
 
+    /// <summary>The sorted array, the problem-minimal arm.</summary>
+    public sealed class SortedArrayOrderedSetContract : RemovableOrderedSetContractTests
+    {
+        protected override IOrderedSet<int> Create() => new SortedArraySet<int>();
+    }
+
+    /// <summary>The left-leaning red-black tree, insertions only.</summary>
     public sealed class LeftLeaningRedBlackTreeOrderedSetContract : OrderedSetContractTests
     {
         protected override IOrderedSet<int> Create() => new LeftLeaningRedBlackTree<int>();
     }
 
+    /// <summary>The order-statistic treap.</summary>
     public sealed class OrderStatisticTreapOrderedSetContract : RemovableOrderedSetContractTests
     {
         [Fact]
