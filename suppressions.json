@@ -4522,6 +4522,41 @@
       "reason": "One test per member of ICursorSequence, each named for the member it holds, plus the growth past the first capacity: the nine public declarations are those eight tests and the class, as the indexed priority queues' unit tests are.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/BinomialHeap.cs",
+      "reason": "Each default! is the standard TryGetValue/TryParse out-parameter contract of TryPeek and TryPop (IPriorityQueue): the value is meaningful only when the method returns true, and an empty queue has no element to give. Heap.cs's waiver states the same contract, and each site carries the inline `presumption: allow` comment.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/RandomizedMeldableHeap.cs",
+      "reason": "Each default! is the standard TryGetValue/TryParse out-parameter contract of TryPeek and TryPop (IPriorityQueue): the value is meaningful only when the method returns true, and an empty queue has no element to give. Heap.cs's waiver states the same contract, and each site carries the inline `presumption: allow` comment.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/ScanMeldQueue.cs",
+      "reason": "Each default! is the standard TryGetValue/TryParse out-parameter contract of TryPeek and TryPop (IPriorityQueue): the value is meaningful only when the method returns true, and an empty queue has no element to give. Heap.cs's waiver states the same contract, and each site carries the inline `presumption: allow` comment.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/MeldImplementationBenchmarks.cs",
+      "reason": "One controlled-substitution experiment, not several responsibilities, as BinaryTreeRepresentationBenchmarks.cs's waiver states: one class with one arm per implementation of IMeldablePriorityQueue, sharing the runs and parameters so the rows read against each other in one report. The public surface is those seven arms, the setup and the two parameters BenchmarkDotNet requires to be public.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/MeldImplementationBenchmarksTests.cs",
+      "reason": "The harness of one experiment, as DisjointSetsBenchmarksTests.cs's waiver states: one test per arm, named for the arm it holds to the pairing heap, so a failing arm names itself; the public surface is those tests, the baseline's and the setup's, and the two data sources they share.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

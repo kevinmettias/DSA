@@ -10,7 +10,8 @@ namespace DSAExperimentation.Tests.DataStructures.Capabilities.PriorityQueues;
 // that rank by the same order release the same sequence of priorities from the same pushes. Since S2
 // (program S, 2026-12-08) the suite covers every implementation the inventory found outside it: both
 // linked heaps under both orders, a quaternary shape, and the segmented buffer - and the composed heap
-// under two sifts and the partially specialized binary heap.
+// under two sifts and the partially specialized binary heap - and since the meld family's arms the binomial and
+// randomized heaps, the array heap made meldable, and the scanned list.
 public sealed partial class PriorityQueueCapabilityTests
 {
     private const int Ternary = 3;
@@ -181,5 +182,25 @@ public sealed partial class PriorityQueueCapabilityTests
     public sealed class IntMinBinaryHeapByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
     {
         protected override IPriorityQueue<int, MinHeapOrder<int>> Create() => new IntMinBinaryHeap();
+    }
+
+    public sealed class BinomialHeapByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MinHeapOrder<int>> Create() => new BinomialHeap<int, MinHeapOrder<int>>();
+    }
+
+    public sealed class RandomizedMeldableHeapByMaximum : PriorityQueueContractTests<MaxHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() => new RandomizedMeldableHeap<int, MaxHeapOrder<int>>();
+    }
+
+    public sealed class QueueAsMeldableOverHeapByMinimum : PriorityQueueContractTests<MinHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MinHeapOrder<int>> Create() => new QueueAsMeldable<int, MinHeapOrder<int>, Heap<int, MinHeapOrder<int>>>();
+    }
+
+    public sealed class ScanMeldQueueByMaximum : PriorityQueueContractTests<MaxHeapOrder<int>>
+    {
+        protected override IPriorityQueue<int, MaxHeapOrder<int>> Create() => new ScanMeldQueue<int, MaxHeapOrder<int>>();
     }
 }
