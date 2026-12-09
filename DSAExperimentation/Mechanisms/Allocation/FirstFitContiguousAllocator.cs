@@ -5,7 +5,7 @@ namespace DSAExperimentation.Mechanisms.Allocation;
 /// <summary>Hands out the earliest free run long enough for a request.</summary>
 /// <param name="capacity">How many identities the universe holds, at least 1.</param>
 /// <exception cref="ArgumentOutOfRangeException"><paramref name="capacity"/> is below 1.</exception>
-public sealed class FirstFitContiguousAllocator(int capacity) : IContiguousAllocator
+public sealed class FirstFitContiguousAllocator(int capacity) : IFirstFitContiguousAllocator
 {
     private readonly ContiguousFreeRuns _runs = new(capacity);
 

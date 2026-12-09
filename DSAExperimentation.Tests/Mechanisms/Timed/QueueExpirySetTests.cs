@@ -44,5 +44,23 @@ public sealed partial class QueueExpirySetTests
         Assert.Equal(0, set.CountAlive(5));
     }
 
+    [Fact]
+    public void Set_ADeadlineTheQueueRefuses_LeavesTheSetUnchanged()
+    {
+        var set = new QueueExpirySet<int, BucketedDeadlineQueue<int>>(5, new(2));
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => set.Set(1, 0));
+        Assert.Equal(0, set.CountAlive(0));
+    }
+
+    [Fact]
+    public void Constructor_AQueueHoldingALife_Throws()
+    {
+        var lives = new DeadlineQueue<int>();
+        lives.Schedule(1, 3, 0);
+
+        Assert.Throws<ArgumentException>(() => new QueueExpirySet<int, DeadlineQueue<int>>(5, lives));
+    }
+
     private static QueueExpirySet<int, DeadlineQueue<int>> Create() => new(5, new());
 }

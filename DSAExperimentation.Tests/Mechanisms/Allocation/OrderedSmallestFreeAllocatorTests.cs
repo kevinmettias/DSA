@@ -32,5 +32,14 @@ public sealed partial class OrderedSmallestFreeAllocatorTests
         Assert.False(allocator.TryRelease(2));
     }
 
+    [Fact]
+    public void Constructor_ASetHoldingANumber_Throws()
+    {
+        var set = new AvlTree<int>();
+        set.Insert(3);
+
+        Assert.Throws<ArgumentException>(() => new OrderedSmallestFreeAllocator<AvlTree<int>>(0, set));
+    }
+
     private static OrderedSmallestFreeAllocator<AvlTree<int>> Create(int first) => new(first, new());
 }

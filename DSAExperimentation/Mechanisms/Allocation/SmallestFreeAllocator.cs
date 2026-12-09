@@ -17,34 +17,60 @@ namespace DSAExperimentation.Mechanisms.Allocation;
 // once. The numbers handed out are dense, so the flags are an array, doubled as far as the largest
 // number released: a hash set of the released numbers cost LC 1845's seat manager 63-77% of its time
 // and 5-11 times its allocation, and a DynamicArray grown one flag at a time 25-39%.
+//
+// The universe runs from the first number through int.MaxValue (the 2026-12-09 review): the counter is
+// a long, so it can stand one past the last number, and an allocation with no number released and the
+// counter past the end refuses instead of wrapping to int.MinValue. A first number of 0 or more keeps
+// every offset from the first within an int.
 /// <summary>Hands out the smallest whole number not currently held, from a first number upward.</summary>
-/// <param name="first">The smallest number it hands out.</param>
-public sealed class SmallestFreeAllocator(int first) : IAllocator<int>
+public sealed class SmallestFreeAllocator : ISmallestFreeAllocator
 {
+    private const string ExhaustedMessage = "Every number from the first through int.MaxValue is held.";
+
     private readonly Heap<int, MinHeapOrder<int>> _releasedInOrder = new();
-    private readonly int _first = first;
+    private readonly int _first;
     private bool[] _isReleasedByOffset = [];
-    private int _nextFresh = first;
+    private long _nextFresh;
+
+    /// <summary>Creates the allocator with no number held, handing out numbers from a first one upward.</summary>
+    /// <param name="first">The smallest number it hands out, 0 or more.</param>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="first"/> is negative.</exception>
+    public SmallestFreeAllocator(int first)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(first);
+        (_first, _nextFresh) = (first, first);
+    }
 
     /// <summary>Hands out the smallest number not currently held, which is then held.</summary>
     /// <returns>The number handed out.</returns>
+    /// <exception cref="InvalidOperationException">Every number from the first through int.MaxValue is held.</exception>
     public int Allocate()
     {
-        if (_releasedInOrder.TryPop(out var released))
+        if (!TryAllocate(out var number))
         {
-            _isReleasedByOffset[released - _first] = false;
-            return released;
+            throw new InvalidOperationException(ExhaustedMessage);
         }
 
-        return _nextFresh++;
+        return number;
     }
 
-    /// <summary>Hands out the smallest number not currently held, always succeeding because its universe grows.</summary>
-    /// <param name="number">The number handed out.</param>
-    /// <returns>Always true: a growable universe is never exhausted.</returns>
+    /// <summary>Hands out the smallest number not currently held, refusing only once every number through int.MaxValue is held.</summary>
+    /// <param name="number">The number handed out when one is free; otherwise 0.</param>
+    /// <returns>true when a number was handed out; false, changing nothing, when every number of the universe is held.</returns>
     public bool TryAllocate(out int number)
     {
-        number = Allocate();
+        if (_releasedInOrder.TryPop(out number))
+        {
+            _isReleasedByOffset[number - _first] = false;
+            return true;
+        }
+
+        if (_nextFresh > int.MaxValue)
+        {
+            return false;
+        }
+
+        number = (int)_nextFresh++;
         return true;
     }
 

@@ -5,13 +5,22 @@ namespace DSAExperimentation.Mechanisms.Allocation;
 // The smallest-free rule with nothing but flags (program S; the problem-minimal arm of smallest-free allocation): one
 // held flag per number handed out so far, an allocation scanning them from the first for the lowest one clear - O(held)
 // a step, with no heap, set or counter beyond the flags' own length. It wins while the lowest free number stays low.
+// The universe is SmallestFreeAllocator's: from the first number, 0 or more, through int.MaxValue, then refusal.
 /// <summary>Hands out the smallest whole number not held, scanning a flag per number.</summary>
-/// <param name="first">The smallest number it hands out.</param>
-public sealed class ScanSmallestFreeAllocator(int first) : IAllocator<int>
+public sealed class ScanSmallestFreeAllocator : ISmallestFreeAllocator
 {
-    private readonly int _first = first;
+    private readonly int _first;
     private bool[] _isHeldByOffset = [];
     private int _issued;
+
+    /// <summary>Creates the allocator with no number held, handing out numbers from a first one upward.</summary>
+    /// <param name="first">The smallest number it hands out, 0 or more.</param>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="first"/> is negative.</exception>
+    public ScanSmallestFreeAllocator(int first)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(first);
+        _first = first;
+    }
 
     /// <inheritdoc/>
     public bool TryAllocate(out int number)
@@ -21,6 +30,13 @@ public sealed class ScanSmallestFreeAllocator(int first) : IAllocator<int>
         while (offset < _issued && _isHeldByOffset[offset])
         {
             offset++;
+        }
+
+        // Every issued offset lies inside the universe, so only the next never-issued one can carry past int.MaxValue.
+        if (offset > int.MaxValue - _first)
+        {
+            number = 0;
+            return false;
         }
 
         Hold(offset);

@@ -1210,7 +1210,7 @@ beneath for generational handles), `Timed/` (entries that lapse: deadlines, expi
 
 | Folder | Holds |
 | --- | --- |
-| `Allocation/` | `SegmentPool`, `PoolSegment` — variable-length workspaces rented from one caller-provided buffer, the free space managed by an `IContiguousAllocator` type argument (its first consumer: first-fit or best-fit); the pool tracks live segments, so a stale or invented segment is refused rather than aliasing another renter's memory; `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set; implements `Allocation/IAllocator` for a growable universe; `QueueSmallestFreeAllocator`, `OrderedSmallestFreeAllocator`, `ScanSmallestFreeAllocator`, `AllocationReadings` — the same rule with its released numbers in any minimum-first priority queue or any removable ordered set, the scanned flags as its problem-minimal arm, and the seat-manager replay they are measured under (program S); `CellScanContiguousAllocator`, `SizeIndexedBestFitAllocator`, `ContiguousReadings` — first-fit by a scan of one flag per identity, best-fit with the free runs indexed by size in any order-statistic set and merged by boundary tags, and the memory replay they are measured under (program S); `IAllocator`, `BoundedAllocator`, `IContiguousAllocator`, `FirstFitContiguousAllocator`, `BestFitContiguousAllocator` — the allocation family's relations: the smallest free identity of a fixed pool, refusing once every identity is held; and runs of consecutive identities with exact release and neighbour coalescing, the two selection strategies taking different runs for one call sequence (the architecture review of 2026-12-04) |
+| `Allocation/` | `SegmentPool`, `PoolSegment` — variable-length workspaces rented from one caller-provided buffer, the free space managed by an `IContiguousAllocator` type argument (its first consumer: first-fit or best-fit); the pool tracks live segments, so a stale or invented segment is refused rather than aliasing another renter's memory; `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set; implements `ISmallestFreeAllocator` over the numbers from its first through `int.MaxValue`; `ISmallestFreeAllocator`, `IFirstFitContiguousAllocator`, `IBestFitContiguousAllocator` — the refinements that name the selection rule a consumer or law suite relies on: the least free identity, the earliest free run long enough, the shortest such run (the review of 2026-12-09, §21.14); `QueueSmallestFreeAllocator`, `OrderedSmallestFreeAllocator`, `ScanSmallestFreeAllocator`, `AllocationReadings` — the same rule with its released numbers in any minimum-first priority queue or any removable ordered set, the scanned flags as its problem-minimal arm, and the seat-manager replay they are measured under (program S); `CellScanContiguousAllocator`, `SizeIndexedBestFitAllocator`, `ContiguousReadings` — first-fit by a scan of one flag per identity, best-fit with the free runs indexed by size in any order-statistic set and merged by boundary tags, and the memory replay they are measured under (program S); `IAllocator`, `BoundedAllocator`, `IContiguousAllocator`, `FirstFitContiguousAllocator`, `BestFitContiguousAllocator` — the allocation family's relations: the smallest free identity of a fixed pool, refusing once every identity is held; and runs of consecutive identities with exact release and neighbour coalescing, the two selection strategies taking different runs for one call sequence (the architecture review of 2026-12-04) |
 | `Allocation/Arenas/` | `IGenerationalArena`, the handle relation every arena states, `FreeListArena`, its dedicated arm with the free slots threaded through one array, `ArenaGenerations`, the generation rule they share, and `ArenaReadings`, the entity churn they are measured under (program S); `GenerationalArena`, `DenseGenerationalArena`, `ArenaHandle` — values in reusable slots named by (slot, generation) handles that go stale when their value is removed, each handle scoped to the arena that issued it so no other arena resolves it (B2), so a stale handle never reaches the value that reuses its slot; the slot choice is an `IAllocator<int>` type argument (smallest-free packs low, bounded caps the arena); the dense form composes a GenerationalArena of packed positions, keeping the values contiguous for iteration and repointing the moved value's handle on each swap-removal |
 | `Caches/` | `ICache`, `CacheConstants`, `LruCache`, `LfuCache`, `IEvictionPolicy`, `FifoEvictionPolicy`, `RandomEvictionPolicy`, `MruEvictionPolicy`, `PolicyCache` (§13.7); the least-recently-used arms (program S): `LruEvictionPolicy`, the linked recency order as a policy, `StampedLruPolicy`, uses stamped in any ordered set, and `ScanLruCache`, scanned arrays; the least-frequently-used arms: `LfuEvictionPolicy`, the frequency buckets as a policy, `RankedLfuPolicy`, ranks in any ordered set, and `ScanLfuCache`; `CacheReadings`, a read-through cache's hits (LC 146) over any `ICache`, the cache contract's consumer; `TtlCache` — a key-value map whose entries lapse a fixed time after they were last set, over the shared `TimedEntries` store (the hash map for values, one deadline per life); an entry lapsing forgets its key, `Remove` forgets one early, `Purge` forgets every lapsed entry on demand, and setting a key again restarts its life (the architecture review of 2026-12-04, its Mechanisms family); `IdleCache` — the expiration family's idle configuration beside `TtlCache`: the same `TimedEntries` store with one rule changed, a read restarting the life, so an entry lapses a fixed time after its last use or set; a lapsed entry forgets its key, `Remove` forgets one early, and `Purge` forgets every lapsed entry on demand (the architecture review of 2026-12-04, its Mechanisms family) |
 | `Navigation/` | `NavigationHistory` — back-and-forward navigation over a linear history (browser history, undo and redo): a visit discards the items ahead and becomes current; kept in an `ICursorSequence` type argument, the contract's first consumer, because its two witnesses trade exactly the costs navigation spends (two stacks: O(1) visits, O(k) moves; index-backed: O(1) moves, O(n) visits) |
@@ -5937,6 +5937,40 @@ values unless that measures slower than making and unmaking moves. The foundatio
     family's finding again: specializing the injected component pays. The scanned flags read 0.90 at 64 and 57.71 at
     16,384, and the dense arena, whose packed values a churn never iterates, 1.35 and 1.48 with 1.7 times the memory.
 
+- **Contracts made exact, exhaustion refused and compositions checked (the review of 2026-12-09).** A review of
+  27b7bafa3 found five places where a contract promised more, or less, than its arms and suites assumed. Each was
+  confirmed against the code, then:
+  - *Selection rules named.* `IAllocator` promises a free identity, while the smallest-free law suite,
+    `AllocationReadings` and the allocation benchmark's agreement between arms rely on the least one.
+    `ISmallestFreeAllocator` names that law, as `IAbelianGroup` and `IRightToLeftTree` name theirs: the four growable
+    arms and `BoundedAllocator` state it, and the law suite and the replay ask for it. `IFirstFitContiguousAllocator`
+    and `IBestFitContiguousAllocator` do the same for contiguous runs, and `ContiguousAllocatorLawTests` reads its
+    model's rule from the contract an arm's type states, where each configuration had declared it beside the type.
+  - *Exhaustion refused.* The growable smallest-free arms advanced an `int` counter, so from a first number of
+    `int.MaxValue` the second allocation handed out `int.MinValue`. Their universe is now the first number, 0 or more,
+    through `int.MaxValue`: the counter is a `long`, `TryAllocate` refuses once every number is held, and
+    `SmallestFreeAllocator.Allocate` throws. A first number below 0 is refused, which keeps every offset within an `int`.
+  - *Bounds stated.* `IGenerationalArena` said a removed handle stays stale and resolves only in its own arena; the
+    generations wrap after `int.MaxValue - 1` reuses of a slot and the scope ids after 2^32 - 1 arenas. The contract
+    states both bounds now; which stronger guarantee it should promise is the owner's question (IMPROVEMENT-WORKLIST,
+    L12 owner queue).
+  - *Compositions checked.* `QueueExpirySet` recorded a key's expiry before scheduling its life, so a bucketed queue
+    whose horizon is shorter than the life threw and left a key counted alive with no life to end it; it schedules
+    first now. It, `QueueSmallestFreeAllocator`, `OrderedSmallestFreeAllocator` and `SizeIndexedBestFitAllocator`
+    refuse a component that is not empty. §21.14 states the rule.
+  - *Costs follow the component.* `SizeIndexedBestFitAllocator` claimed O(log runs) whatever its set, where over the
+    sorted array each insert shifts O(runs); it and the ordered smallest-free arm state their cost in their
+    components' operations now.
+  - *Verification.* New laws over all thirteen smallest-free configurations: allocating past `int.MaxValue` refuses
+    until a number is released, and a negative first number is refused; and over all five contiguous configurations,
+    a type states exactly one selection rule. New per-class tests: a component that is not empty is refused, a refused
+    deadline leaves the expiring set unchanged, and `Allocate` throws past the end. Eighteen mutations were each
+    killed: the four exhaustion checks, the four negative-first checks, `Allocate` never throwing, the four emptiness
+    checks, the expiring set recording before it schedules, and four arms stating the other rule or both.
+  - *Not measured.* Each fresh allocation compares the counter once more, in every smallest-free arm alike; runs 26
+    and 28, which measured those arms and the arenas over them, came before it, and like every figure in this log
+    they are exploratory measurements (§21.14).
+
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
 
@@ -8200,3 +8234,43 @@ bounded deques and queues, and the Pareto frontier. They bear out §21.12's five
 
 What remains open is the eighth rung - how these move with the hardware and the runtime - and the one-array forest's
 gap.
+
+### 21.14 Exact contracts, valid compositions and the standing of the measurements (the review of 2026-12-09)
+
+A review of 27b7bafa3 read the strategy surfaces for exactness rather than breadth; §17.10's decision log records what
+it found and what changed. Four rules follow for every family.
+
+- **A suite that relies on more than its contract says names the refinement.** When a law suite, a consumer or the
+  agreement between a benchmark's arms depends on behaviour the shared contract leaves open - which free identity,
+  which free run - the stronger promise becomes a named contract that adds a law and no member (`ISmallestFreeAllocator`,
+  `IFirstFitContiguousAllocator`, `IBestFitContiguousAllocator`, as `IAbelianGroup` and `IRightToLeftTree` before
+  them); the arms state it, and the suite reads its model from it. A refinement is named because something relies on
+  it, not because a policy exists: arms whose answers differ by design, which nothing relies on, stay under the shared
+  contract and on their benchmark's list of incomparable answers.
+- **A bound a representation imposes is a refusal or a stated limit, never a silent wrap.** A universe ends where its
+  number type does, and an allocation past the end refuses through the Try the contract already has. Where an arm
+  keeps a wrap on purpose - a slot's generation, a scope id - the contract states the bound rather than promising
+  permanence.
+- **An injected component has requirements the generic constraint does not check.** An arm states what it needs of a
+  component - its starting state, its configuration, its order - and checks at construction whatever the component's
+  contract can answer, such as emptiness through `Count`. What the contract cannot answer, such as a deadline queue's
+  horizon or an ordered set's comparer, stays documented, and the arm orders its own steps so that a component's
+  refusal leaves the arm unchanged. The arms already assume the component is theirs alone from construction; a caller
+  that keeps mutating it has broken that precondition.
+- **A general arm's cost is stated in its component's operations.** Each configuration derives its own bound; the
+  general arm does not quote the bound of its best configuration.
+
+The figures in §17.10's runs 1 to 29 and in §21.12 and §21.13 are **exploratory measurements**: one BenchmarkDotNet
+pass each, some taken while tests ran, none under §21.5's two passes and A/A. They carry different weight:
+
+| Result | Standing |
+| --- | --- |
+| A ratio the code explains - the summing ring re-adding its window on every request, a scan that is quadratic where the alternative is linear, a closure allocated on every call | Holds on the mechanism; the figure illustrates it |
+| A large ratio between different algorithms - the bucketed caches against ranks in an ordered set, the Pareto staircase against the scanned frontier | Strong; worth one confirming pass |
+| A modest gain - the int-specialized heap's 19 to 36 percent, the free-list arena's halving, dedication's tenth to a fifth | A hypothesis until reproduced under §21.5 |
+| A ratio within a few percent of 1 - "the injection costs nothing", the general allocator over the same heap at 0.92 to 1.04 | Not established: equivalence needs the A/A's variability, which no run measured |
+
+Allocated bytes are BenchmarkDotNet's allocation per operation, not retained memory or peak working set, so the memory
+statements in §21.12 and §21.13 are allocation statements. Reproduction is selective - the results that bear on the
+architecture first, not all 67 strategy-swap classes - and belongs to the phase-end measurement pass (owner ruling
+20862446).

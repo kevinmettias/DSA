@@ -65,6 +65,15 @@ public sealed partial class SmallestFreeAllocatorTests
         3,
     };
 
+    [Fact]
+    public void Allocate_PastTheLargestInt_Throws()
+    {
+        var allocator = new Allocator(int.MaxValue);
+        allocator.Allocate();
+
+        Assert.Throws<InvalidOperationException>(() => allocator.Allocate());
+    }
+
     private static Allocator AllocatorHolding(int count)
     {
         var allocator = new Allocator(First);

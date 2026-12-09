@@ -53,5 +53,14 @@ public sealed partial class SizeIndexedBestFitAllocatorTests
     [Fact]
     public void Capacity_IsTheUniverseItWasGiven() => Assert.Equal(9, Create(9).Capacity);
 
+    [Fact]
+    public void Constructor_ASetHoldingARun_Throws()
+    {
+        var set = new SortedArraySet<long>();
+        set.Insert(1);
+
+        Assert.Throws<ArgumentException>(() => new SizeIndexedBestFitAllocator<SortedArraySet<long>>(4, set));
+    }
+
     private static SizeIndexedBestFitAllocator<SortedArraySet<long>> Create(int capacity) => new(capacity, new());
 }

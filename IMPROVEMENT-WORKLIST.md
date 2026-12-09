@@ -15957,6 +15957,23 @@ recommendation. The loop works on other items meanwhile.
   §13 states the rule and the standing principle behind it. A constraint-placement test is
   authorized, kept apart from `DepthLayoutTests`' interface check. The work is O6 and O7.
 
+- **Which identity guarantee should `IGenerationalArena` promise?** What: a removed handle stays
+  stale only until its slot has been reused `int.MaxValue - 1` more times (`ArenaGenerations`
+  wraps the generation back to 1), and a handle resolves only in its own arena while fewer than
+  2^32 - 1 arenas have been made in the process (`ScopeIssuer`'s shared counter wraps). Until the
+  review of 2026-12-09 the contract promised permanence; it states both bounds now (§17.10's
+  decision log, §21.14). Why it is the owner's: each stronger guarantee costs something different,
+  and XVPE's entity identity and deterministic replay inherit the choice. Options: (a) keep the
+  bounds, stated - no cost, and no test reaches a window of 2^31 reuses; (b) retire a slot whose
+  generation is exhausted, never reissuing it - permanence for one slot per 2^31 removals from it,
+  at one compare per removal; (c) a 64-bit generation - the window beyond reach, at four bytes
+  more per slot and per handle; (d) a scope the caller supplies, the process-wide counter one
+  supplier among others - no shared state, replayable identities, and a scope collision becomes
+  the caller's to prevent. Recommendation: (b) for generations, the cheapest route to the original
+  promise, built as an arm beside the wrapping arenas so the benchmark measures it; and (d) for
+  scopes, because a process-wide counter cannot belong to a bare-metal or replayed identity model.
+  Nothing is started until the owner answers.
+
 ### L12 loop decisions
 
 Decisions the loop made within §21 and the existing rulings: date, decision, one-line reason.

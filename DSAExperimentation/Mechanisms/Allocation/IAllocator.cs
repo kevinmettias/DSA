@@ -4,8 +4,10 @@ namespace DSAExperimentation.Mechanisms.Allocation;
 // separates a resource allocator's axes: the universe it draws from (bounded or growable), the
 // identity it hands out, the selection rule, the availability representation and the allocation unit.
 // This contract states the relation those axes share: hand out an identity that is not currently
-// held, and take a held one back. A growable universe never refuses an allocation; a bounded one
-// refuses once every identity is held, so allocation is a Try for both.
+// held, and take a held one back. Either kind of universe refuses once every identity in it is held: a
+// bounded one at its capacity, a growable one only at the end of its number type's range - so
+// allocation is a Try for both. Which free identity is handed out is no part of this contract;
+// ISmallestFreeAllocator is the refinement that names it.
 /// <summary>Hands out identities not currently held and takes held ones back.</summary>
 /// <typeparam name="TNumber">The identity an allocation hands out.</typeparam>
 public interface IAllocator<TNumber>

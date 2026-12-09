@@ -6,7 +6,7 @@ namespace DSAExperimentation.Mechanisms.Allocation;
 // start handed out is first-fit's own - with no list of free runs, no merging on release and no search beyond the walk:
 // O(capacity) a request against the run list's O(runs), and O(length) a release.
 /// <summary>Hands out the earliest free run long enough for a request, scanning a flag per identity.</summary>
-public sealed class CellScanContiguousAllocator : IContiguousAllocator
+public sealed class CellScanContiguousAllocator : IFirstFitContiguousAllocator
 {
     private const int NoRun = 0;
 

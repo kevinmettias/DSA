@@ -25,5 +25,14 @@ public sealed partial class QueueSmallestFreeAllocatorTests
     [Fact]
     public void TryRelease_ANumberNeverIssued_IsFalse() => Assert.False(Create(0).TryRelease(0));
 
+    [Fact]
+    public void Constructor_AQueueHoldingANumber_Throws()
+    {
+        var queue = new PairingHeap<int, MinHeapOrder<int>>();
+        queue.Push(3);
+
+        Assert.Throws<ArgumentException>(() => new QueueSmallestFreeAllocator<PairingHeap<int, MinHeapOrder<int>>>(0, queue));
+    }
+
     private static QueueSmallestFreeAllocator<PairingHeap<int, MinHeapOrder<int>>> Create(int first) => new(first, new());
 }

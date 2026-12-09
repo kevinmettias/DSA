@@ -3,11 +3,15 @@ using DSAExperimentation.Mechanisms.Allocation;
 namespace DSAExperimentation.Tests.Mechanisms.Allocation;
 
 // The contiguous laws over IContiguousAllocator (the review's allocation family; program S), run by every arm under the
-// rule it states: a seeded stream of requests and releases - of runs the model holds, of pairs that may or may not name
-// one, and of free-count questions - must answer exactly as a model of the stated rules: the free runs are the maximal
-// stretches of unallocated identities; first-fit takes the earliest run long enough and best-fit the smallest such run,
-// the earlier start on a length tie; a release succeeds only for the start and length a request was given, and the
-// neighbours merge again. Two universes: a small one that fills and refuses often, and a larger one that fragments.
+// rule its type states: a seeded stream of requests and releases - of runs the model holds, of pairs that may or may not
+// name one, and of free-count questions - must answer exactly as a model of the stated rules: the free runs are the
+// maximal stretches of unallocated identities; first-fit takes the earliest run long enough and best-fit the smallest
+// such run, the earlier start on a length tie; a release succeeds only for the start and length a request was given, and
+// the neighbours merge again. Two universes: a small one that fills and refuses often, and a larger one that fragments.
+//
+// The rule is read from the contract the arm's type states - IFirstFitContiguousAllocator or IBestFitContiguousAllocator
+// (the 2026-12-09 review) - not declared beside it, so a configuration cannot be checked against a rule its type does
+// not promise its consumers.
 public abstract class ContiguousAllocatorLawTests<TAllocator>
     where TAllocator : IContiguousAllocator
 {
@@ -18,18 +22,15 @@ public abstract class ContiguousAllocatorLawTests<TAllocator>
     private const int SmallSeed = 31415;
     private const int LargeSeed = 27182;
 
-    /// <summary>The selection rule an arm states.</summary>
-    protected enum Fit
+    // The selection rule an arm's type states.
+    private enum Fit
     {
-        /// <summary>The earliest free run long enough.</summary>
         First,
-
-        /// <summary>The smallest free run long enough, the earlier start on a tie.</summary>
         Best,
     }
 
-    /// <summary>The rule this configuration states.</summary>
-    protected abstract Fit Rule { get; }
+    [Fact]
+    public void Type_StatesExactlyOneSelectionRule() => Assert.NotEqual(IsFirstFit, IsBestFit);
 
     [Fact]
     public void Steps_ASmallUniverse_AnswerAsTheRuleModel() => AssertDifferential(SmallCapacity, SmallSeed);
@@ -39,10 +40,14 @@ public abstract class ContiguousAllocatorLawTests<TAllocator>
 
     protected abstract TAllocator Create(int capacity);
 
+    private static bool IsFirstFit => typeof(TAllocator).IsAssignableTo(typeof(IFirstFitContiguousAllocator));
+
+    private static bool IsBestFit => typeof(TAllocator).IsAssignableTo(typeof(IBestFitContiguousAllocator));
+
     private void AssertDifferential(int capacity, int seed)
     {
         var allocator = Create(capacity);
-        var model = new ContiguousModel(capacity, Rule);
+        var model = new ContiguousModel(capacity, IsBestFit ? Fit.Best : Fit.First);
         var random = new Random(seed);
 
         for (var op = 0; op < OpCount; op++)

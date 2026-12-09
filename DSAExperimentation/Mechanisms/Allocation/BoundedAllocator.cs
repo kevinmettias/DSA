@@ -13,10 +13,10 @@ namespace DSAExperimentation.Mechanisms.Allocation;
 //
 // The flags cover the whole universe, so unlike SmallestFreeAllocator's they never grow; a released
 // identity is always below the next never-issued one, so the heap's root, when there is one, is the
-// smallest free identity outright.
+// smallest free identity outright. It states ISmallestFreeAllocator over that bounded universe.
 /// <summary>Hands out the smallest free identity of a fixed pool, refusing once every identity is held.</summary>
 /// <param name="capacity">How many identities the universe holds, at least 1.</param>
-public sealed class BoundedAllocator(int capacity) : IAllocator<int>
+public sealed class BoundedAllocator(int capacity) : ISmallestFreeAllocator
 {
     private readonly Heap<int, MinHeapOrder<int>> _releasedInOrder = new();
     private readonly bool[] _isReleasedByNumber = capacity >= 1

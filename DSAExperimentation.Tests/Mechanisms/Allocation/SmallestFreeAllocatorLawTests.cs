@@ -2,11 +2,13 @@ using DSAExperimentation.Mechanisms.Allocation;
 
 namespace DSAExperimentation.Tests.Mechanisms.Allocation;
 
-// The smallest-free laws over IAllocator (program S), run by every arm: seeded streams of allocations and of releases of
-// held, released and never-issued numbers answer exactly as a sorted-set model of the rule - an allocation hands out the
-// smallest number not held, from the first upward, and a release succeeds exactly for a number issued and still held.
+// The smallest-free laws over ISmallestFreeAllocator (program S), run by every arm: seeded streams of allocations and of
+// releases of held, released and never-issued numbers answer exactly as a sorted-set model of the rule - an allocation
+// hands out the smallest number not held, from the first upward, and a release succeeds exactly for a number issued and
+// still held. The universe ends at int.MaxValue, where an allocation refuses instead of wrapping (the 2026-12-09 review),
+// and starts at a first number of 0 or more.
 public abstract class SmallestFreeAllocatorLawTests<TAllocator>
-    where TAllocator : IAllocator<int>
+    where TAllocator : ISmallestFreeAllocator
 {
     private const int Streams = 40;
     private const int StepsPerStream = 300;
@@ -35,6 +37,22 @@ public abstract class SmallestFreeAllocatorLawTests<TAllocator>
         Assert.True(allocator.TryRelease(number));
         Assert.False(allocator.TryRelease(number));
     }
+
+    [Fact]
+    public void TryAllocate_PastTheLargestInt_RefusesUntilANumberIsReleased()
+    {
+        var allocator = Create(int.MaxValue - 1);
+        allocator.TryAllocate(out var nextToLast);
+        allocator.TryAllocate(out var last);
+
+        Assert.Equal((int.MaxValue - 1, int.MaxValue), (nextToLast, last));
+        Assert.Equal((false, 0), (allocator.TryAllocate(out var refused), refused));
+        Assert.True(allocator.TryRelease(int.MaxValue));
+        Assert.Equal((true, int.MaxValue), (allocator.TryAllocate(out var again), again));
+    }
+
+    [Fact]
+    public void Create_ANegativeFirstNumber_Throws() => Assert.Throws<ArgumentOutOfRangeException>(() => Create(-1));
 
     protected abstract TAllocator Create(int first);
 

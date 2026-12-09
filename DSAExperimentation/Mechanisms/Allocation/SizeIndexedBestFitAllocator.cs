@@ -4,16 +4,25 @@ namespace DSAExperimentation.Mechanisms.Allocation;
 
 // Best-fit by search instead of scan (program S; the general arm of contiguous allocation): every free run keyed by its
 // length and then its start, packed into one long, in an injected IOrderStatisticSet - so the smallest run long enough,
-// the earlier start on a tie, is the member at the rank of (length, 0), one RankOf and one Select, O(log runs) against
-// the run list's O(runs). Merging on release needs no ordered index at all: boundary tags - the length of the free run
-// starting at each identity and the start of the free run ending at each - find both neighbours in O(1).
+// the earlier start on a tie, is the member at the rank of (length, 0), found by one RankOf and one Select. Merging on
+// release needs no ordered index at all: boundary tags - the length of the free run starting at each identity and the
+// start of the free run ending at each - find both neighbours in O(1).
+//
+// The bound is the injected set's (the 2026-12-09 review): a request costs one RankOf, one Select, one delete and at most
+// one insert; a release at most two deletes and one insert, plus the O(1) tags. Over the order-statistic treap each is
+// expected O(log runs), so a step is too; over the sorted array the searches are O(log runs) but each insert or delete
+// shifts O(runs) elements, so a step is O(runs) - the run list's bound, which run 27 still measured it beating.
+// The set must start empty, which the constructor checks. It must also order its members by long's own ascending order,
+// shortest run first; a set built with another comparer breaks the search, and no member of the contract exposes the
+// comparer, so that requirement stays a documented one the constructor cannot check.
 /// <summary>Hands out the smallest free run long enough for a request, its free runs indexed by size in any order-statistic set.</summary>
 /// <typeparam name="TBySize">The order-statistic set holding each free run's packed length and start, empty.</typeparam>
-public sealed class SizeIndexedBestFitAllocator<TBySize> : IContiguousAllocator
+public sealed class SizeIndexedBestFitAllocator<TBySize> : IBestFitContiguousAllocator
     where TBySize : class, IOrderStatisticSet<long>
 {
     private const int NoRun = -1;
     private const int StartBits = 32;
+    private const string NotEmptyMessage = "The order-statistic set must start empty.";
 
     private readonly TBySize _freeBySize;
     private readonly int[] _freeLengthByStart;
@@ -30,10 +39,17 @@ public sealed class SizeIndexedBestFitAllocator<TBySize> : IContiguousAllocator
     /// <param name="capacity">How many identities the universe holds, at least 1.</param>
     /// <param name="freeBySize">The order-statistic set the free runs are indexed in, empty.</param>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="capacity"/> is below 1.</exception>
+    /// <exception cref="ArgumentException"><paramref name="freeBySize"/> is not empty.</exception>
     public SizeIndexedBestFitAllocator(int capacity, TBySize freeBySize)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(capacity, 1);
         ArgumentNullException.ThrowIfNull(freeBySize);
+
+        if (freeBySize.Count != 0)
+        {
+            throw new ArgumentException(NotEmptyMessage, nameof(freeBySize));
+        }
+
         (_freeBySize, Capacity, FreeCount) = (freeBySize, capacity, capacity);
         (_freeLengthByStart, _freeStartByLast, _heldLengthByStart) = (new int[capacity], new int[capacity], new int[capacity]);
         Array.Fill(_freeStartByLast, NoRun);
