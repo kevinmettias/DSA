@@ -1113,7 +1113,7 @@ co-locates with it:
 | `Capabilities/SubstringIndexes/` | `ISubstringIndex`, `ICountingSubstringIndex`, `ILocatingSubstringIndex`, `ILongestRepeatIndex`, `SubstringOccurrence` — the substring-index contracts, split by capability (§13.12); `ICommonPrefixQueries`, the longest common prefix of two suffixes of one text, with `CommonPrefixConstants` (program S, §17.10's decision log) |
 | `Graphs/` | `IGraphTopology`, `IEdgeTopology`, `EdgeTopologyAsGraphTopology`, the successor contract `ISuccessors` with its static adapter, the vertex universe's `IVertices`/`IDenseVertices`, and the capabilities beside it — `IPredecessors` with `ReversedSuccessors`, `IWeightedSuccessors` with its projection and static adapter (§3.2); the children and edge lists `IChildren` and `IEdges` and the child order `IChildOrder`, with their witnesses (§3.1); `IChildCursor` and `ICursorChildren`, the one-pass sweep a children view may offer beside its indexes, for a view whose fetch by index is a walk (the cursor experiment, the review of cc92615f's item 2); `IResumableChildren`, enumeration resumed from a stored plain-value position, the same order with no stack-only lifetime (C1): what every graph structure and algorithm starts from; `DenseRangeVertices`, the integers 0 to a count as a dense universe |
 | `Graphs/Cursors/` | `IFrameCursor` and its four strategies, the place a traversal frame keeps in a node's children: `IndexedFrameCursor` (view and index, what the recursive walk keeps), `ResumedFrameCursor` (only a resumable position, the view re-read per step), `CarriedFrameCursor` (view and position as one value), `MaterializedFrameCursor` (the children copied per node, the allocating reference strategy) — compared on one engine, `BoundedReduce` (C1) |
-| `Graphs/Adjacency/` | `AdjacencyNode`, `AdjacencyTopology`, `WeightedAdjacencyNode`, `WeightedAdjacencyTopology` — the general-graph sibling of `RootedTreeNode`/`RootedTreeTopology`, graph tier only: an adjacency list promises no acyclicity, so a DAG or tree witness over it is written by the caller who can vouch for one. A LeetCode problem whose node is exactly this shape uses it through a per-file `using` alias that keeps the problem's own name (`using CourseNode = …AdjacencyNode;`), and the file that wires the edges says what an edge means there, since that is the caller's reading of the list, not a property of the node; the integer-vertex weighted representations (program S): `WeightedAdjacencyArray`, one growable list of (weight, target) pairs per vertex - the type three test files used to declare privately - and `CompressedWeightedGraph` with `CompressedWeightedEdges` and its witness `CompressedWeightedSuccessors`, every edge in two parallel arrays |
+| `Graphs/Adjacency/` | `AdjacencyNode`, `AdjacencyTopology`, `WeightedAdjacencyNode`, `WeightedAdjacencyTopology` — the general-graph sibling of `RootedTreeNode`/`RootedTreeTopology`, graph tier only: an adjacency list promises no acyclicity, so a DAG or tree witness over it is written by the caller who can vouch for one. A LeetCode problem whose node is exactly this shape uses it through a per-file `using` alias that keeps the problem's own name (`using CourseNode = …AdjacencyNode;`), and the file that wires the edges says what an edge means there, since that is the caller's reading of the list, not a property of the node; the integer-vertex weighted representations (program S): `WeightedAdjacencyArray`, one growable list of (weight, target) pairs per vertex - the type three test files used to declare privately - and `CompressedWeightedGraph` with `CompressedWeightedEdges` and its witness `CompressedWeightedSuccessors`, every edge in two parallel arrays; `CompressedPredecessors`, the reverse relation in the same layout (program S) |
 | `Graphs/Automata/` | `SuffixAutomaton`, `SuffixAutomatonState`; each suffix structure implements the substring-index contracts it answers well (`Capabilities/SubstringIndexes/`), as does the suffix tree, the one trie with compressed edges (`Graphs/Dags/Trees/Tries/`); `AhoCorasick`, `AhoCorasickNode` — witness-less, for §13.8's reasons; reviewed against the substring-index contracts and kept apart from them (§13.12), and stating the multi-pattern contract instead, its matches the contract's `PatternMatch` (program S); `ILabeledTransitionLookup` and `ILabeledTransitionStore` — the weakest capabilities a trie, an automaton and a DFA share: from a state, the state a label leads to, or none, and the store's construction half, the target created when the label leads nowhere; `TrieTransitionLookup` reads a trie node's store, the internal `AhoCorasickTransitionLookup` reads the automaton's map, and the internal `SuffixAutomatonTransitions` reads the suffix automaton's per-state maps, its states being indices - the contract asks `TState : notnull` and answers in the Try form, so a value state can say "none" (round 8, H4) - and one walker, `LabeledWalk`, steps all three without naming a node layout; the suffix automaton's substring test walks through it (the architecture review of 2026-12-04, its automata discussion) |
 | `Graphs/Positional/` | `PositionalGraph`, a compressed graph whose out-edges carry their positions, with `PositionalChildren`, `PositionalSlots`, `PositionalGraphVertices` and the graph-tier witness `PositionalGraphSuccessors` under an injected order; `PositionalGraphAsRightToLeftBinaryTree`, the right-to-left binary tree's graph-derived arm (§17.10's decision log) |
 | `Graphs/Dags/` | `IDagTopology` (§3.2); `IDagSuccessors`, the successor contract's acyclic refinement, with its static adapter `StaticDagSuccessors` |
@@ -5308,7 +5308,13 @@ values unless that measures slower than making and unmaking moves. The foundatio
     matches, following it under a set limit bit, and removing absent values.
   - *Benchmarks.* The set arms join `MaxXorSetQueryBenchmarks` and `MaxXorSetInsertBenchmarks`, the multiset arms
     `XorMultisetBenchmarks`, beside the tries.
-    Not yet run.
+  - *Measured, one pass (2026-12-08).* Another heavy process ran beside this pass, which ran about twice as slow in absolute terms as runs
+    5 and 6 on unchanged code, so only its ratios within a class are read. Ratios to the hand-specialized trie at 50,000 values (50 in
+    parentheses): maximum-XOR queries over the sorted array 1.38 (1.31) and the scan 135 (0.72); filling the sorted
+    array 1.03 (0.12) and the hash set 0.03 (0.08). The multiset at 20,000 values (500): the sorted array 3.90 (1.90),
+    the scan 26.4 (0.66). The sorted array is the memory arm: 512 KB against the trie's 25.7 MB for the set, 64 KB
+    against 3.2 MB for the multiset - a fiftieth - for a third to three times the time. The scan wins every small set
+    and loses by two orders of magnitude at scale.
 
 - **Substring indexes given an arm without a suffix structure (the third inventory, 2026-12-08).** The substring
   index contracts had three implementations, all suffix structures - the array, the tree and the automaton - so
@@ -5320,14 +5326,46 @@ values unless that measures slower than making and unmaking moves. The foundatio
   - *Verification.* The four substring-index contract tests run it beside the suffix structures. Four mutations were each killed: the slide
     missing the last window, the empty pattern not found at the end, the repeat search never recording a window, and
     its binary search skipping a length.
-  - *Benchmarks.* It joins `SubstringIndexBenchmarks` as a fourth arm. Not yet run.
+  - *Benchmarks.* It joins `SubstringIndexBenchmarks` as a fourth arm.
+  - *Measured, one pass (2026-12-08).* Another heavy process ran beside this pass, which ran about twice as slow in absolute terms as runs
+    5 and 6 on unchanged code, so only its ratios within a class are read. Ratios to the suffix array at 100,000 letters (1,000 in
+    parentheses): building 0.04 (0.08), presence for a thousand patterns 2,256 (67.6), counting 3,072 (60.2), the
+    longest repeat 1,825 (669) with 148 MB allocated. The trade is clean: building nothing is twelve to twenty-five
+    times cheaper than building any suffix structure, and every query then pays a pass over the text, so a text
+    asked a handful of times should not be indexed and one asked a thousand times must be.
 
 - **Cross-family composition rows (2026-12-08).** The general arms take other families' contracts as type arguments,
   so the new arms of one family are new configurations of another without code of their own. Rows added to the
   existing experiments: the rectangle family's general rows over square-root blocks and over the sum segment tree
   made to accumulate; the difference trees over square-root blocks; coverage counts in the difference trees, a
   composition two families deep; and the range counter's grid counts in rows of square-root blocks. Each is held to
-  its experiment's baseline by the experiment's harness. Not yet run.
+  its experiment's baseline by the experiment's harness.
+  - *Measured, one pass (2026-12-08).* Another heavy process ran beside this pass, which ran about twice as slow in absolute terms as runs
+    5 and 6 on unchanged code, so only its ratios within a class are read. Coverage counts in the difference trees over sum Fenwick
+    trees, two families deep, run 0.19 (0.29 at 1,000 bookings) of the merged interval set, beside 0.17 (0.27) for
+    the dedicated sum range tree: the deepest composition costs a tenth over the dedicated component. Rows of
+    square-root blocks beat Fenwick rows where rectangles are short - 2.86 of the matrix prefix sums at radius 1 and
+    side 256, against 3.65 for the fixed Fenwick rows - and lose where they are tall (52.6 against 28.3 at radius 16),
+    their O(1) update unused by a static reading. Dynamically they trail the Fenwick rows (6.37 against 3.42 at side
+    256), as does the accumulating sum segment tree (5.11); the difference trees over square-root blocks run 7.7 of
+    the range Fenwick tree; and the range counter's grid counts in rows of square-root blocks 0.19 of the k-d tree at
+    16,000 points, against 0.10 over Fenwick rows.
+
+- **The reverse relation given arms (2026-12-08).** `IPredecessors` had one implementation, `ReversedSuccessors`,
+  and the worklist recorded it as waiting for a consumer; `BidirectionalDistance` had since become one, taking its
+  backward relation as a type argument. Built:
+  - *Arms.* Dedicated: `CompressedPredecessors` (`Graphs/Adjacency/`), every edge's source in one array grouped by
+    target, answering with the `OffsetChildren` slice every array-and-index witness returns. General:
+    `SuccessorsAsPredecessors`, any symmetric successor relation answering the reverse question itself, nothing
+    built - its law holds only for an undirected graph, which a caller states. Problem-minimal: `ScannedPredecessors`,
+    every edge scanned at each question.
+  - *Verification.* `PredecessorsContractTests` over the four, seeded undirected multigraphs with loops and repeated
+    edges, every vertex's predecessors against every edge's source into it; and `BidirectionalDistanceArmsTests`,
+    the consumer over every arm against the reversal. Three mutations were each
+    killed: the compressed runs counting each edge one slot early and placing every source in one slot, and the scan
+    keeping the edges that leave elsewhere.
+  - *Benchmarks.* `PredecessorImplementationBenchmarks`, bidirectional search between seeded pairs with each arm as
+    the backward relation, building it in every row. Not yet run.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -7507,3 +7545,45 @@ interprets or executes it is code, and the two are connected, not collapsed. App
   The repository's contribution is executable mechanisms, the contracts and
   laws that state them, the evidence that verifies and measures them, and the index that connects them to
   the concepts they realize.
+
+### 21.12 What the frontier measurements say (2026-12-08)
+
+Program S has measured the frontier in many families (§17.10's decision log carries each entry's
+figures, one pass each on this machine, so a single ratio is evidence, not proof). Read across
+families, five patterns recur; each names the entries it rests on.
+
+- **Injection costs little, and less as the work around it grows.** A component reached through a
+  type argument rather than called directly costs nothing to a fifth when the component is a struct or
+  its work dominates: the keyed partition over the composition's own map and partition runs level with
+  the hand composition, the general tree heap over the binary shape costs 2% on a dense graph and 19%
+  on a sparse one, Fenwick rows through the general rectangle arm 5-14%. It costs most where the
+  injected call is small and frequent and the component a reference type whose generic code is shared:
+  the general rectangle rows over prefix sums run 1.20-1.30 times the fixed composition.
+- **What fills a slot matters more than whether the slot is injected.** A general composition over
+  good components often beats a dedicated structure built for the job: coverage counts in a Fenwick
+  tree answer a calendar six times faster than the merged interval set, grid counts in the rectangle
+  family's Fenwick tree count points twenty-five times faster than the k-d tree, two stacks under the
+  maximum monoid outrun the monotonic deque by up to two times, and the keyed partition over the BCL
+  dictionary and the composed forest beats the hand-written `KeyedDisjointSet` by a fifth to a third.
+  Swapping the component inside a general arm - the chained hash map for the dictionary, the general
+  Fenwick tree for the dedicated sum tree - moves the cost more than removing the generality.
+- **Dedicating pays modestly, when it pays.** Writing a structure by hand for its one algebra gains a
+  tenth to a fifth at best (the sum Fenwick tree 0.81-0.91 of the general tree), sometimes nothing (the
+  sum range Fenwick tree 0.96 at 16,000 and 1.24 at 1,000, against the general tree over its product
+  group), and once lost (the hard-coded `DisjointSet`, whose extra accessor layer made it slower than
+  the forest composed under its own policies). The dedicated arm's value is as often its memory or its
+  simplicity as its speed.
+- **The problem-minimal arm wins small or benign inputs outright.** Comparing characters answers a
+  random text's common prefixes a hundred times faster than any index; comparing every pattern at every
+  position beats the automaton at ten patterns; scanning a nine-cell block beats every composed
+  rectangle structure; an association list ties hashing at sixteen keys and a scanned window ties the
+  deque at width eight. Which arm wins is the workload's to decide, which is why every experiment
+  carries a size or shape parameter.
+- **Memory and allocation diverge more than time.** The sorted prefix map holds a twenty-seventh of the
+  dense-slot trie's memory at twice its time; the sparse table buys 30-45% over the segment tree with half
+  again the memory; coverage counts spend eleven times the merged set's memory to be six times faster;
+  and composing single-pattern searches allocated 3 GB a run, the rolling-hash search hashing the text
+  again for every pattern. A composition that reuses a component written for one use can multiply its
+  cost by the number of uses.
+
+How these move with the hardware and the runtime - the eighth rung - is not yet measured.

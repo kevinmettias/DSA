@@ -15291,7 +15291,8 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     - *Graph capabilities* - `IWeightedSuccessors` **built 2026-12-08** (ARCHITECTURE.md's decision log): the
       weighted adjacency array (three private test copies made one) and the compressed weighted graph, with
       Kruskal's partition made a strategy so the disjoint-sets arms are measured inside it. `IPredecessors`
-      waits for a consumer: nothing in `Algorithms/` reads predecessors through it yet.
+      **built 2026-12-08** once `BidirectionalDistance` read it: the compressed reverse runs, a symmetric relation's
+      own successors and a scan beside `ReversedSuccessors`.
     - Already spanning the frontier, or policies rather than structures: priority queues (R4), range
       queries, substring indexes, vertex maps and sets, caches (`PolicyCache` to `LruCache`), and the policy
       interfaces (`IHeapOrder`, `IArity`, `IChildOrder`, `IAlphabet`), which are strategies a structure

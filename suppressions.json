@@ -4403,6 +4403,20 @@
       "reason": "The harness of one experiment: one test per arm, named for the arm it holds to the baseline, so a failing arm names itself; the public surface is those tests, the baseline's and the setup's, and the workloads they share, as DisjointSetsBenchmarksTests.cs's waiver states. The cross-family composition rows (program S) added the arm that took it past eight.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-primary-constructor",
+      "path": "DSAExperimentation/DataStructures/Graphs/Adjacency/CompressedPredecessors.cs",
+      "reason": "The constructor is private on purpose: the offsets and sources must be built by Of, whose type parameters - the forward relation and its children view - a constructor cannot take, and a primary constructor would be public with the type, letting any two arrays stand for a reverse relation.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-value-sharing",
+      "path": "DSAExperimentation/DataStructures/Graphs/Adjacency/CompressedPredecessors.cs",
+      "reason": "The arrays are built once by Of and only read afterwards, and copies share them by design, for the reason ReversedSuccessors' own comment gives: the witness is handed about by value and there is one reverse relation, not one per copy.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }
