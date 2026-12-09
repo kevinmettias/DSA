@@ -15277,9 +15277,12 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     - *Order statistics* - `IOrderStatisticSet` has one implementation, `OrderStatisticTreap`. Candidates: a
       Fenwick tree over a bounded universe (dedicated to small integer keys), a sorted array (contiguous), and
       the balance-and-augmentation composition R5 left needing a design specification.
-    - *Queues, stacks and deques* - `IBoundedQueue` and `IBoundedDeque` have one each, `IQueue` and `IDeque`
-      two. The missing end is the general one: a deque restricted to a queue or a stack, a configuration
-      that removes capability rather than adding any.
+    - *Queues, stacks and deques* - **built 2026-12-08** (ARCHITECTURE.md's decision log): `DequeAsQueue`
+      and `DequeAsStack` (general), `StackPairQueue` (composed from any two stacks), one contract suite per
+      interface replacing six per-implementation capability files, the topological sort's frontiers as the
+      consumer, and two benchmark classes not yet run; `BoundedDequeAsBoundedQueue` gives `IBoundedQueue` its
+      general arm under a bounded-queue suite. `IBoundedDeque` keeps one implementation: it is the general
+      structure of its family, as `IDeque` is of its own.
     - *Prefix sets and maps* - `IPrefixSet` and `IPrefixMap` have one each, the trie. Candidates: a sorted
       array answering a prefix as a range (no tree), and a set of every prefix (problem-minimal).
     - *Graph capabilities* - `IPredecessors` (only the computed reverse) and `IWeightedSuccessors` (only the

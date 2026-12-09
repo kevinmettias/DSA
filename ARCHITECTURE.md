@@ -1129,10 +1129,10 @@ co-locates with it:
 | `Sequences/Arrays/` | `ContiguousGroupBuffer`, `ContiguousGroupBufferStorage` (§14.1); `DynamicArrayStorage`, `DynamicArray` (§14.3); `IIndexedBuffer` and its three witnesses by growth law - `FixedIndexedBuffer` (never grows), `GrowableIndexedBuffer` (doubles and copies), `SegmentedIndexedBuffer` with `SegmentedIndexedBufferStorage` (adds a fixed-size chunk and moves no element, B3) |
 | `Sequences/Circular/` | `CircularBuffer`, `IBufferCapacity`, `UnboundedCapacity`, `BoundedCapacity` — the wraparound structure the queue family configures, with its capacity a witness (§20) |
 | `Sequences/Cursors/` | `CursorSequence` — a sequence edited and read at a cursor between two `DynamicArray`s, the composition `Stack` makes with a cursor in place of LIFO (§4.1). LC 2296's text editor uses it; LC 1472's browser history declined it, measured, because its jumps of k pages cost O(k) transfers here against an index's O(1), which `ArrayCursorSequence` now supplies under the shared `ICursorSequence` capability |
-| `Sequences/Deques/` | `Deque`, `BoundedDeque` — `CircularBuffer` unbounded and bounded (§20) |
+| `Sequences/Deques/` | `Deque`, `BoundedDeque` — `CircularBuffer` unbounded and bounded (§20); `LinkedDeque`; both held to one deque contract suite (program S) |
 | `Sequences/Deques/Monotonic/` | `IWindowOrder`, `MaxWindowOrder`, `MinWindowOrder`, `MonotonicDeque` — composes the unbounded `CircularBuffer` (§19.1, §20); `MinMaxWindow` — one `MonotonicDeque` per order (§19.1) |
-| `Sequences/Deques/Queues/` | `Queue`, `BoundedQueue` — `CircularBuffer` unbounded and bounded, restricted to FIFO's ends (§20) |
-| `Sequences/Deques/Stacks/` | `Stack` — composes `DynamicArray` (§4.1); `BoundedStack`, a stack over a caller's `IIndexedBuffer` with a stated capacity, `TryPush` refusing past it so an algorithm can report which stack ran out (C2) |
+| `Sequences/Deques/Queues/` | `Queue`, `BoundedQueue` — `CircularBuffer` unbounded and bounded, restricted to FIFO's ends (§20); `LinkedQueue`; the general and composed arms of `IQueue` (program S, §17.10's decision log): `DequeAsQueue`, any deque restricted to a queue, and `StackPairQueue`, a queue composed from any two stacks |
+| `Sequences/Deques/Stacks/` | `Stack` — composes `DynamicArray` (§4.1); `BoundedStack`, a stack over a caller's `IIndexedBuffer` with a stated capacity, `TryPush` refusing past it so an algorithm can report which stack ran out (C2); `LinkedStack`; `DequeAsStack`, any deque restricted to a stack, the general arm of `IStack` (program S) |
 | `Sequences/Linked/` | `SkipList` and `SkipListNode`, an ordered set that is not a tree (R5); `DoublyLinkedList`, `DoublyLinkedListNode`, the one linked node with `Previous` added (§13.7, §13.11); `LinkedNode` — the one linked node: a value and the forward link every list has, from which the singly, doubly and random-pointer nodes derive; `CycleDetection`, Floyd's walk over the forward link alone (§13.11); `LinkedSuccessors`, the forward links as a graph-tier successor topology, so a graph engine walks any linked configuration, and `DoublyLinkedPredecessors`, the doubly linked list's reverse links as their own graph-tier view (a caller may link a node back into its own list, so neither claims the tree tier), and `RandomPointerSuccessors`, the random-pointer list's path plus reference edges at the graph tier (§13.11); `SinglyLinkedListNode`, `RandomLinkedListNode`, the one linked node with `Random` added (§13.7, §13.11) |
 | `Sequences/Text/` | `SuffixArray`, `SuffixArrayIndex` (the array kept with its text, for pattern queries), `LongestCommonPrefixQueries` (a range minimum beside the array); `RollingHash`, `RollingHashLane`, `RollingHashValue` |
 
@@ -4838,6 +4838,31 @@ values unless that measures slower than making and unmaking moves. The foundatio
     Forest under rank and compression to `DisjointSet`: removes the policy parameters, keeps every
     operation. Forest to quick-find: trades the parent climb for one read and pays a universe-wide relabel
     per union. Configuration status: seven configurations verified, none measured.
+
+- **Queues and stacks with their general and composed ends (the owner's direction, 2026-12-08).** `IQueue`
+  had the circular and linked queues, `IStack` the array, linked and bounded stacks - every one written
+  directly - and no contract suite: each implementation repeated the same laws in a capability test file
+  of its own. Built:
+  - *Arms.* General: `DequeAsQueue<Element, TDeque>` and `DequeAsStack<Element, TDeque>`, any `IDeque`
+    restricted - configurations that remove capability and add none, the representation open (the
+    circular or the linked deque) - and `BoundedDequeAsBoundedQueue`, any `IBoundedDeque` restricted to a
+    bounded queue, under its own bounded-queue suite. Composed: `StackPairQueue<Element, TStack>`, a queue from any two
+    `IStack`s, the inbox moved across only when the outbox is empty, O(1) amortized - a queue built from
+    another contract's implementations, the classic interview derivation. Dedicated: the existing queues and
+    stacks.
+  - *Consumer.* The topological sort, whose FIFO frontier already took any `IQueue` and LIFO frontier any
+    `IStack`: `ReadyFrontierArmsTests` runs it over every implementation of each.
+  - *Verification.* One contract suite per interface (`QueueContractTests`, `StackContractTests`,
+    `DequeContractTests`), seeded random scripts checked against the BCL's queue, stack and a linked list
+    after every step, replacing the six per-implementation capability files whose laws they cover. Five
+    mutations were each killed: either restriction reading the wrong end, the bounded one pushing at the
+    front, and the stack pair refilling a non-empty outbox or accepting a non-empty stack.
+  - *Benchmarks, harness-verified, not yet run.* `QueueImplementationBenchmarks` and
+    `StackImplementationBenchmarks`: one script of insertions and removals through one generic loop over
+    every arm, against the same loop written directly over `Queue` or `Stack`.
+  - *Records.* Deque to queue or stack: removes the unused ends, keeps the deque's representation and one
+    forwarding call. Two stacks to a queue: adds the transfer, which reverses arrival order once per element;
+    removes a buffer of its own. Configuration status: six queue and five stack configurations verified.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
