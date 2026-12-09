@@ -18,6 +18,7 @@ using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using DSAExperimentation.Algorithms.Search.ExactCover;
 using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Algorithms.Sequences.SlidingWindow;
+using DSAExperimentation.DataStructures.Capabilities.Prefixes;
 using RetrogradeConcept = DSAExperimentation.Learning.Concepts.RetrogradeAnalysis;
 using RetrogradeEngine = DSAExperimentation.Algorithms.Search.GameSearch.RetrogradeAnalysis;
 
@@ -120,9 +121,9 @@ internal static class LibraryImplementations
             typeof(PrefixKeyIndex),
             "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/Trie.cs"),
         Relationship.Implements(
-            typeof(PrefixSet<>),
+            typeof(PrefixMapAsPrefixSet<>),
             typeof(PrefixKeyIndex),
-            "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/PrefixSet.cs"),
+            "DSAExperimentation/DataStructures/Capabilities/Prefixes/PrefixMapAsPrefixSet.cs"),
         Relationship.Implements(
             typeof(SuffixTree),
             typeof(SuffixTextIndex),

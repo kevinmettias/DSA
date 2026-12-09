@@ -15274,23 +15274,41 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       (composed), `QuickFind` (dedicated, the other trade-off) and `DisjointSet` (hard-coded); the consumer
       `PartitionReadings`, the contract suite over seven configurations, the policies' height bounds as
       tests, and a benchmark class not yet run.
-    - *Order statistics* - `IOrderStatisticSet` has one implementation, `OrderStatisticTreap`. Candidates: a
-      Fenwick tree over a bounded universe (dedicated to small integer keys), a sorted array (contiguous), and
-      the balance-and-augmentation composition R5 left needing a design specification.
+    - *Order statistics* - **built 2026-12-08** (ARCHITECTURE.md's decision log): `SortedArraySet`
+      (contiguous) and `FenwickOrderStatisticSet` (value-domain specialized) beside the treap, one contract
+      suite, the consumer `OrderStatisticReadings`, a benchmark class not yet run. Open: the
+      balance-and-augmentation composition, still needing its design specification.
     - *Queues, stacks and deques* - **built 2026-12-08** (ARCHITECTURE.md's decision log): `DequeAsQueue`
       and `DequeAsStack` (general), `StackPairQueue` (composed from any two stacks), one contract suite per
       interface replacing six per-implementation capability files, the topological sort's frontiers as the
       consumer, and two benchmark classes not yet run; `BoundedDequeAsBoundedQueue` gives `IBoundedQueue` its
       general arm under a bounded-queue suite. `IBoundedDeque` keeps one implementation: it is the general
       structure of its family, as `IDeque` is of its own.
-    - *Prefix sets and maps* - `IPrefixSet` and `IPrefixMap` have one each, the trie. Candidates: a sorted
-      array answering a prefix as a range (no tree), and a set of every prefix (problem-minimal).
-    - *Graph capabilities* - `IPredecessors` (only the computed reverse) and `IWeightedSuccessors` (only the
-      static adapter); a stored parent array and a weighted adjacency list are the dedicated ends.
+    - *Prefix sets and maps* - **built 2026-12-08** (ARCHITECTURE.md's decision log): the contracts moved to
+      `Capabilities/Prefixes/`; `EdgeMapTrie` (graph-general storage), `SortedPrefixMap` (no tree),
+      `PrefixClosureMap` (problem-minimal) beside the trie's three stores; `PrefixMapAsPrefixSet` for every
+      map; the consumer `PrefixReadings`; a benchmark class not yet run.
+    - *Graph capabilities* - `IWeightedSuccessors` **built 2026-12-08** (ARCHITECTURE.md's decision log): the
+      weighted adjacency array (three private test copies made one) and the compressed weighted graph, with
+      Kruskal's partition made a strategy so the disjoint-sets arms are measured inside it. `IPredecessors`
+      waits for a consumer: nothing in `Algorithms/` reads predecessors through it yet.
     - Already spanning the frontier, or policies rather than structures: priority queues (R4), range
       queries, substring indexes, vertex maps and sets, caches (`PolicyCache` to `LruCache`), and the policy
       interfaces (`IHeapOrder`, `IArity`, `IChildOrder`, `IAlphabet`), which are strategies a structure
       takes, not structures to be derived.
+    - *Maps and sets* - found after the first inventory, which listed only interfaces: `HashMap` and `Set` stated
+      no contract. **Built 2026-12-08**: `Set` states `IPropertySet`, `HashMap` reaches `IPropertyMap` through its adapter; `SortedArrayMap` and
+      `AssociationList` join the hash, open-addressing and direct-addressing maps under one contract suite; the
+      consumer `MapReadings`; a benchmark class not yet run.
+    - *Structures with no contract at all* - a second inventory, of public classes and structs that name no
+      interface (58, most of them views, enumerators, nodes, or graph representations reached through their
+      witnesses), finds seven more families with no shared contract and real alternatives, ranked: substring
+      equality (`RollingHash`, probabilistic, against `LongestCommonPrefixQueries`, exact, and a naive
+      comparison); two-dimensional range sums (`MatrixPrefixSums`, static, against a 2-D Fenwick tree and a
+      naive sum); keyed disjoint sets (`KeyedDisjointSet` against a dictionary-of-parents forest); interval overlap
+      (`IntervalSet` and `IntervalSearchTree` with a sorted scan); multi-pattern matching (`AhoCorasick` against
+      per-pattern search); the sliding-window extremum (`MonotonicDeque` and `MinMaxWindow` against a sparse table
+      and a heap); and spatial range queries (the quad tree against grid buckets and a scan).
     Disjoint sets first; each family lands as its own verified step.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered

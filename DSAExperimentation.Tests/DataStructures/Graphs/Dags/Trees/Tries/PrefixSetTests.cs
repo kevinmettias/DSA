@@ -1,11 +1,14 @@
+using DSAExperimentation.DataStructures.Associative.Prefixes;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+using DSAExperimentation.DataStructures.Capabilities.Prefixes;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Tries;
 
 // IPrefixSet's contract, written once and run over every set that implements it. Each class that
-// derives from this one names a set to build, and inherits every fact: here the one trie's set view
-// under both slot layouts and the hashed store, and in DSAExperimentation.LeetCode.Solutions.Tests
+// derives from this one names a set to build, and inherits every fact: here every prefix map's set view -
+// the trie under both slot layouts and the hashed store, the edge-map trie, the sorted array and the prefix
+// closure - and in DSAExperimentation.LeetCode.Solutions.Tests
 // LC 208's hand-written trie, the strategy that specializes this layer (ARCHITECTURE §17.5). In each,
 // a seeded script of adds and lookups must answer as a HashSet of the same keys does. The keys are
 // lowercase English words, which every one of those sets takes.
@@ -134,17 +137,32 @@ public abstract partial class PrefixSetTests
     public sealed class OverDenseSlots : PrefixSetTests
     {
         protected override IPrefixSet CreateSet() =>
-            new PrefixSet<AlphabetSlots<EnglishLowercase, DenseTrieLayout, bool>>(new());
+            new PrefixMapAsPrefixSet<Trie<AlphabetSlots<EnglishLowercase, DenseTrieLayout, bool>, bool>>(new());
     }
 
     public sealed class OverPackedSlots : PrefixSetTests
     {
         protected override IPrefixSet CreateSet() =>
-            new PrefixSet<AlphabetSlots<EnglishLowercase, PackedTrieLayout, bool>>(new());
+            new PrefixMapAsPrefixSet<Trie<AlphabetSlots<EnglishLowercase, PackedTrieLayout, bool>, bool>>(new());
     }
 
     public sealed class OverHashedChildren : PrefixSetTests
     {
-        protected override IPrefixSet CreateSet() => new PrefixSet<HashedChildren<bool>>(new());
+        protected override IPrefixSet CreateSet() => new PrefixMapAsPrefixSet<Trie<HashedChildren<bool>, bool>>(new());
+    }
+
+    public sealed class OverEdgeMapTrie : PrefixSetTests
+    {
+        protected override IPrefixSet CreateSet() => new PrefixMapAsPrefixSet<EdgeMapTrie<bool>>(new());
+    }
+
+    public sealed class OverSortedArray : PrefixSetTests
+    {
+        protected override IPrefixSet CreateSet() => new PrefixMapAsPrefixSet<SortedPrefixMap<bool>>(new());
+    }
+
+    public sealed class OverPrefixClosure : PrefixSetTests
+    {
+        protected override IPrefixSet CreateSet() => new PrefixMapAsPrefixSet<PrefixClosureMap<bool>>(new());
     }
 }

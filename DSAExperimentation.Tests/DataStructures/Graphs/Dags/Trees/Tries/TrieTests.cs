@@ -1,14 +1,16 @@
+using DSAExperimentation.DataStructures.Associative.Prefixes;
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.Domain.Mathematics.Numerals;
 using DSAExperimentation.Domain.Science.Dna;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 using DSAExperimentation.Tests.DataStructures.Associative.Alphabets.Fixtures;
 using DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Tries.Fixtures;
+using DSAExperimentation.DataStructures.Capabilities.Prefixes;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Tries;
 
-// IPrefixMap's contract, run over every configuration of the word trie: the slot store under both
-// layouts and the hashed store. Each fact holds for every configuration, and in each a seeded script of
+// IPrefixMap's contract, run over every implementation (program S): the word trie under the slot store in both
+// layouts and the hashed store, the edge-map trie, the sorted array and the prefix closure. Each fact holds for every configuration, and in each a seeded script of
 // sets and lookups must answer as a dictionary of the same keys does, so a store that answers wrongly
 // anywhere a map can see shows up here. What only one store promises is checked beside the contract: the characters each takes, and
 // the slot store over other alphabets (case folded, a table alphabet with a letter out of code order,
@@ -22,7 +24,8 @@ public sealed partial class TrieTests
     private const int ScriptSeed = 208;
     private const int LongestScriptKey = 6;
 
-    public static TheoryData<string> Configurations => [nameof(DenseTrieLayout), nameof(PackedTrieLayout), nameof(HashedChildren<int>)];
+    public static TheoryData<string> Configurations =>
+        [nameof(DenseTrieLayout), nameof(PackedTrieLayout), nameof(HashedChildren<int>), nameof(EdgeMapTrie<int>), nameof(SortedPrefixMap<int>), nameof(PrefixClosureMap<int>)];
 
     [Theory]
     [MemberData(nameof(Configurations))]
@@ -235,6 +238,9 @@ public sealed partial class TrieTests
     {
         nameof(DenseTrieLayout) => new Trie<AlphabetSlots<EnglishLowercase, DenseTrieLayout, int>, int>(),
         nameof(PackedTrieLayout) => new Trie<AlphabetSlots<EnglishLowercase, PackedTrieLayout, int>, int>(),
+        nameof(EdgeMapTrie<int>) => new EdgeMapTrie<int>(),
+        nameof(SortedPrefixMap<int>) => new SortedPrefixMap<int>(),
+        nameof(PrefixClosureMap<int>) => new PrefixClosureMap<int>(),
         _ => new Trie<HashedChildren<int>, int>(),
     };
 

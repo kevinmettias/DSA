@@ -8,6 +8,7 @@ using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
+using DSAExperimentation.DataStructures.Capabilities.Prefixes;
 using BinaryHeapConcept = DSAExperimentation.Learning.Concepts.BinaryHeap;
 using PriorityQueueConcept = DSAExperimentation.Learning.Concepts.PriorityQueue;
 
@@ -44,7 +45,7 @@ internal static class ContractStatements
         Relationship.States(
             typeof(IPrefixSet),
             typeof(PrefixKeyIndex),
-            "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/IPrefixSet.cs"),
+            "DSAExperimentation/DataStructures/Capabilities/Prefixes/IPrefixSet.cs"),
         Relationship.States(
             typeof(IRecurrence<,>),
             typeof(MemoizedRecurrence),

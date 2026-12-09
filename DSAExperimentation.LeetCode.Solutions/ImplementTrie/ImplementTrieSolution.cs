@@ -1,16 +1,23 @@
 using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
-using DenseWords = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PrefixSet<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
-        DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout,
+using DSAExperimentation.DataStructures.Capabilities.Prefixes;
+using DenseWords = DSAExperimentation.DataStructures.Capabilities.Prefixes.PrefixMapAsPrefixSet<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+            DSAExperimentation.Domain.Language.English.EnglishLowercase,
+            DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout,
+            bool>,
         bool>>;
-using HashedWords = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PrefixSet<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.HashedChildren<bool>>;
-using PackedWords = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PrefixSet<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
-        DSAExperimentation.Domain.Language.English.EnglishLowercase,
-        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
+using HashedWords = DSAExperimentation.DataStructures.Capabilities.Prefixes.PrefixMapAsPrefixSet<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.HashedChildren<bool>,
+        bool>>;
+using PackedWords = DSAExperimentation.DataStructures.Capabilities.Prefixes.PrefixMapAsPrefixSet<
+    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<
+        DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<
+            DSAExperimentation.Domain.Language.English.EnglishLowercase,
+            DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout,
+            bool>,
         bool>>;
 
 namespace DSAExperimentation.LeetCode.Solutions.ImplementTrie;

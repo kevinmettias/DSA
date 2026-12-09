@@ -10,6 +10,7 @@ using HashedFrontier = DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps
     DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<int, int>,
     DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<int, int>>;
 using IntEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, int>;
+using IntGraph = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyArray<int>;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.MinimumSpanningTrees;
 
@@ -151,10 +152,5 @@ public sealed class PrimTests
         }
 
         return adjacency;
-    }
-
-    private readonly struct IntGraph(List<(int Weight, int Target)>[] adjacency) : IWeightedSuccessors<int, IntEdges, int>
-    {
-        public IntEdges Successors(int vertex) => new(adjacency[vertex]);
     }
 }

@@ -4,6 +4,7 @@ using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using IntEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, int>;
+using IntGraph = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyArray<int>;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.Paths;
 
@@ -88,10 +89,5 @@ public sealed class NumericRealizationComparisonTests
         }
 
         return adjacency;
-    }
-
-    private readonly struct IntGraph(List<(int Weight, int Target)>[] adjacency) : IWeightedSuccessors<int, IntEdges, int>
-    {
-        public IntEdges Successors(int vertex) => new(adjacency[vertex]);
     }
 }

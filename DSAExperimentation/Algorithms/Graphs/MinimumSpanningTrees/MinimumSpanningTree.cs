@@ -1,3 +1,4 @@
+using DSAExperimentation.DataStructures.Capabilities.Partitions;
 using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
@@ -49,6 +50,8 @@ namespace DSAExperimentation.Algorithms.Graphs.MinimumSpanningTrees;
 /// <summary>Kruskal's minimum spanning tree, a forest when the graph is disconnected.</summary>
 public static class MinimumSpanningTree
 {
+    private const string UniverseMismatchMessage = "The disjoint sets must cover exactly the universe's indices.";
+
 
     /// <summary>Finds a minimum spanning forest of the vertices, one tree per connected component.</summary>
     /// <param name="vertices">Every vertex of the graph; an edge reaching a vertex outside them is left out.</param>
@@ -107,11 +110,39 @@ public static class MinimumSpanningTree
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : IComparable<TWeight>
+        => KruskalDense<TWeighted, TVertices, TVertex, TEdges, TWeight, DisjointSet>(weighted, vertices, new DisjointSet(vertices.Count));
+
+    // Kruskal over a dense universe with its components a strategy (program S): any IDisjointSets the caller
+    // makes empty over the universe's indices - the hard-coded DisjointSet the overload above passes, the
+    // union-find forest under any policies, quick-find or the reachability partition - so the partition
+    // structure inside a real algorithm is a measured surface. Every implementation accepts the same edges in the
+    // same order, since only the partition's answers decide.
+    /// <summary>
+    /// Finds a minimum spanning forest by Kruskal's algorithm over a dense universe, tracking components in the
+    /// caller's disjoint sets.
+    /// </summary>
+    /// <param name="weighted">The graph's weighted adjacency, symmetric for an undirected graph.</param>
+    /// <param name="vertices">Every vertex, as a universe whose index is each vertex's identity.</param>
+    /// <param name="components">Disjoint sets over the universe's indices, every index in a set of its own.</param>
+    /// <returns>The forest's edges, in the order Kruskal accepts them.</returns>
+    /// <exception cref="ArgumentException">The disjoint sets do not cover exactly the universe.</exception>
+    public static List<(TVertex A, TVertex B, TWeight Weight)> KruskalDense<TWeighted, TVertices, TVertex, TEdges, TWeight, TSets>(
+        TWeighted weighted, TVertices vertices, TSets components)
+        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
+        where TVertices : struct, IDenseVertices<TVertex>
+        where TVertex : notnull
+        where TEdges : struct, IEdges<TVertex, TWeight>
+        where TWeight : IComparable<TWeight>
+        where TSets : IDisjointSets
     {
+        if (components.Count != vertices.Count)
+        {
+            throw new ArgumentException(UniverseMismatchMessage, nameof(components));
+        }
+
         var candidates = CollectEdges<TWeighted, TVertex, TEdges, TWeight>(weighted, [.. Enumerate<TVertex, TVertices>(vertices)]);
         candidates.Sort((left, right) => left.Weight.CompareTo(right.Weight));
 
-        var components = new DisjointSet(vertices.Count);
         var spanningEdges = new List<(TVertex A, TVertex B, TWeight Weight)>();
 
         foreach (var edge in candidates)

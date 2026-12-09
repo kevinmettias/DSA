@@ -8,6 +8,7 @@ using DSAExperimentation.Domain.Mathematics.Algebra.Semirings;
 using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 using IntEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<int, int>;
 using StringEdges = DSAExperimentation.DataStructures.Graphs.ListEdges<string, int>;
+using IntGraph = DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyArray<int>;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.Paths;
 
@@ -144,10 +145,6 @@ public sealed partial class SemiringPathSearchByKeyTests
         return adjacency;
     }
 
-    private readonly struct IntGraph(List<(int Weight, int Target)>[] adjacency) : IWeightedSuccessors<int, IntEdges, int>
-    {
-        public IntEdges Successors(int vertex) => new(adjacency[vertex]);
-    }
 
     // The same adjacency read with string vertices, so no dense numbering is available to the search.
     private readonly struct NamedGraph(List<(int Weight, int Target)>[] adjacency) : IWeightedSuccessors<string, StringEdges, int>

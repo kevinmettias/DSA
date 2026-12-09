@@ -1,3 +1,4 @@
+using DSAExperimentation.DataStructures.Capabilities.Properties;
 namespace DSAExperimentation.DataStructures.Associative;
 
 // Backed by HashMap<Element,bool> the same way java.util.HashSet is backed by
@@ -6,7 +7,8 @@ namespace DSAExperimentation.DataStructures.Associative;
 /// <summary>
 /// An unordered set of distinct elements, with average constant-time adds, removals and membership tests.
 /// </summary>
-public sealed class Set<Element>
+public sealed class Set<Element> : IPropertySet<Element>
+    where Element : notnull
 {
     private readonly HashMap<Element, bool> _items;
 
@@ -62,4 +64,15 @@ public sealed class Set<Element>
     /// <param name="item">The element to remove.</param>
     /// <returns>True when the element was removed; false when the set did not contain it.</returns>
     public bool TryRemove(Element item) => _items.TryRemove(item);
+
+    /// <summary>Removes every member.</summary>
+    public void Clear() => _items.Clear();
+
+    // The property-set contract under its own names (program S), so the hash set is one implementation of
+    // IPropertySet beside the vertex sets.
+    bool IPropertySet<Element>.Contains(Element key) => Has(key);
+
+    bool IPropertySet<Element>.Add(Element key) => TryAdd(key);
+
+    bool IPropertySet<Element>.Remove(Element key) => TryRemove(key);
 }

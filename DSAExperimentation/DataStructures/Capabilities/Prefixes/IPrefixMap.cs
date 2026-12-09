@@ -1,4 +1,4 @@
-namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+namespace DSAExperimentation.DataStructures.Capabilities.Prefixes;
 
 // The map a trie is to its callers: values stored under string keys, and whether any stored key starts
 // with a prefix. Every configuration of Trie<TStore, TValue> implements it, and so may a hand-written

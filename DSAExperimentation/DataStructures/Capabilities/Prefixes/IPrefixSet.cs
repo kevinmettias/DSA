@@ -1,8 +1,9 @@
-namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+namespace DSAExperimentation.DataStructures.Capabilities.Prefixes;
 
-// The set a trie is to a caller that keeps keys and no values, as LC 208 keeps its words. The one trie
-// is one through PrefixSet, its view of a map to bool, and a hand-written trie that keeps only an
-// end-of-word mark may implement it too, so one contract suite holds them all to the same answers and
+// The set a trie is to a caller that keeps keys and no values, as LC 208 keeps its words. Every prefix map
+// is one through PrefixMapAsPrefixSet, its view of a map to bool - the trie, the edge-map trie, the sorted
+// array and the prefix closure (program S) - and a hand-written trie that keeps only an end-of-word mark may
+// implement it too, so one contract suite holds them all to the same answers and
 // a strategy benchmark compares them (the owner's ruling of 2026-11-02, ARCHITECTURE §17.5). It is not
 // IPrefixMap with the values dropped by convention: a trie that keeps no values should not have to
 // invent one to meet a map's contract.
