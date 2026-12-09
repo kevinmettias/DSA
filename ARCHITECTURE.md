@@ -5647,8 +5647,13 @@ values unless that measures slower than making and unmaking moves. The foundatio
     is skipped without the recorded expiry `TtlSet`'s cache compares. The deadline family's arms become expiring-set
     configurations - the binary heap, the bucketed ring with a horizon of one life, the priority queue over a pairing
     heap and the scan - in the law suite, and the heap, the ring and the scan in the benchmark. Three mutations were
-    each killed: the purge dropping renewed keys, a renewal reviving a lapsed key, and a life one unit short. Not yet
-    run.
+    each killed: the purge dropping renewed keys, a renewal reviving a lapsed key, and a life one unit short.
+    Measured (run 29, 2026-12-09), against the queue of lives at lifetimes 8 and 1,024: over the binary heap the
+    general arm reads 1.48 and 2.46 where `TtlSet`, the same heap inside a TTL cache with a value map and a recorded
+    life per entry, reads 1.79 and 2.53 - the cache's layers cost 17 percent at the short lifetime and nothing at the
+    long one. The bucketed ring reads 1.80 and then 1.78, the best queue at 1,024, where a heap pays O(log n) for each
+    of many pending lives and the ring O(1). The scanned deadline queue reads 1.43 at 8, few lives pending, and 17.08
+    at 1,024. The scanned list stays the fastest arm at 8, 0.70, and the queue of lives the fastest at 1,024.
 
 - **Deadline schedules given a general and a minimal arm, a consumer and a benchmark (2026-12-09).** `IDeadlineQueue` had
   the binary heap and the ring of buckets, each tested alone, and nothing measured. Built:
