@@ -1210,7 +1210,7 @@ beneath for generational handles), `Timed/` (entries that lapse: deadlines, expi
 
 | Folder | Holds |
 | --- | --- |
-| `Allocation/` | `SegmentPool`, `PoolSegment` — variable-length workspaces rented from one caller-provided buffer, the free space managed by an `IContiguousAllocator` type argument (its first consumer: first-fit or best-fit); the pool tracks live segments, so a stale or invented segment is refused rather than aliasing another renter's memory; `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set; implements `Allocation/IAllocator` for a growable universe; `IAllocator`, `BoundedAllocator`, `IContiguousAllocator`, `FirstFitContiguousAllocator`, `BestFitContiguousAllocator` — the allocation family's relations: the smallest free identity of a fixed pool, refusing once every identity is held; and runs of consecutive identities with exact release and neighbour coalescing, the two selection strategies taking different runs for one call sequence (the architecture review of 2026-12-04) |
+| `Allocation/` | `SegmentPool`, `PoolSegment` — variable-length workspaces rented from one caller-provided buffer, the free space managed by an `IContiguousAllocator` type argument (its first consumer: first-fit or best-fit); the pool tracks live segments, so a stale or invented segment is refused rather than aliasing another renter's memory; `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set; implements `Allocation/IAllocator` for a growable universe; `QueueSmallestFreeAllocator`, `OrderedSmallestFreeAllocator`, `ScanSmallestFreeAllocator`, `AllocationReadings` — the same rule with its released numbers in any minimum-first priority queue or any removable ordered set, the scanned flags as its problem-minimal arm, and the seat-manager replay they are measured under (program S); `IAllocator`, `BoundedAllocator`, `IContiguousAllocator`, `FirstFitContiguousAllocator`, `BestFitContiguousAllocator` — the allocation family's relations: the smallest free identity of a fixed pool, refusing once every identity is held; and runs of consecutive identities with exact release and neighbour coalescing, the two selection strategies taking different runs for one call sequence (the architecture review of 2026-12-04) |
 | `Allocation/Arenas/` | `GenerationalArena`, `DenseGenerationalArena`, `ArenaHandle` — values in reusable slots named by (slot, generation) handles that go stale when their value is removed, each handle scoped to the arena that issued it so no other arena resolves it (B2), so a stale handle never reaches the value that reuses its slot; the slot choice is an `IAllocator<int>` type argument (smallest-free packs low, bounded caps the arena); the dense form composes a GenerationalArena of packed positions, keeping the values contiguous for iteration and repointing the moved value's handle on each swap-removal |
 | `Caches/` | `ICache`, `CacheConstants`, `LruCache`, `LfuCache`, `IEvictionPolicy`, `FifoEvictionPolicy`, `RandomEvictionPolicy`, `MruEvictionPolicy`, `PolicyCache` (§13.7); the least-recently-used arms (program S): `LruEvictionPolicy`, the linked recency order as a policy, `StampedLruPolicy`, uses stamped in any ordered set, and `ScanLruCache`, scanned arrays; the least-frequently-used arms: `LfuEvictionPolicy`, the frequency buckets as a policy, `RankedLfuPolicy`, ranks in any ordered set, and `ScanLfuCache`; `CacheReadings`, a read-through cache's hits (LC 146) over any `ICache`, the cache contract's consumer; `TtlCache` — a key-value map whose entries lapse a fixed time after they were last set, over the shared `TimedEntries` store (the hash map for values, one deadline per life); an entry lapsing forgets its key, `Remove` forgets one early, `Purge` forgets every lapsed entry on demand, and setting a key again restarts its life (the architecture review of 2026-12-04, its Mechanisms family); `IdleCache` — the expiration family's idle configuration beside `TtlCache`: the same `TimedEntries` store with one rule changed, a read restarting the life, so an entry lapses a fixed time after its last use or set; a lapsed entry forgets its key, `Remove` forgets one early, and `Purge` forgets every lapsed entry on demand (the architecture review of 2026-12-04, its Mechanisms family) |
 | `Navigation/` | `NavigationHistory` — back-and-forward navigation over a linear history (browser history, undo and redo): a visit discards the items ahead and becomes current; kept in an `ICursorSequence` type argument, the contract's first consumer, because its two witnesses trade exactly the costs navigation spends (two stacks: O(1) visits, O(k) moves; index-backed: O(1) moves, O(n) visits) |
@@ -5798,7 +5798,43 @@ values unless that measures slower than making and unmaking moves. The foundatio
     corners (`LimiterShape`) - a window of 16 with a limit of 1,024 and a window of 4,096 with a limit of 16 - against
     the ring.
   - *Records.* The log to the ring: replaces moments held per admission with a count held per moment, trading O(limit)
-    memory and amortized O(1) decisions for O(window) of each. Not yet run.
+    memory and amortized O(1) decisions for O(window) of each. Measured (run 25, 2026-12-09), against the ring:
+    at a window of 16 with a limit of 1,024 the fixed-array and bounded-deque logs run at 0.69 (553 and 548 us
+    to 800 us), and the linked queue with a cap ties at 1.01 while allocating 1.6 MB to the others' 50 KB, a
+    node per admission spending what dropping the sum saved. At a window of 4,096 with a limit of 16 the ring
+    takes 95.7 ms to the logs' 93-109 us, about a thousandth: 50,000 requests each summing 4,096 slots, 0.47 ns
+    a slot, the O(window) decision its comment states. There the bounded deque runs 1.18 times the fixed array,
+    its two-ended indexing the whole difference. What the ring loses is the sum, not the slots: a ring that
+    kept a running total, dropping each slot as its moment left the window, would decide in amortized O(1)
+    and is the arm this measurement asks for next.
+
+- **Smallest-free allocation over any released-number container (2026-12-09).** `SmallestFreeAllocator` and
+  `BoundedAllocator` both fix the library's binary heap for the numbers released below the counter, beside a flag
+  array; the rule never needed that heap, only a minimum, and it was never measured against another container or
+  against no container at all. Built:
+  - *Contract.* `IAllocator<int>`, already stated by both: an allocation hands out the smallest number not held, from
+    the first upward; a release succeeds exactly for a number issued and still held.
+  - *Configurations.* The dedicated allocator; the bounded one; `QueueSmallestFreeAllocator<TQueue>`, the general
+    arm over any minimum-first `IPriorityQueue<int, MinHeapOrder<int>>` - the library's binary heap, so the arm's
+    boundary is measured over the dedicated allocator's own component, and the int-specialized, pairing, skew,
+    binomial and leftist heaps; `OrderedSmallestFreeAllocator<TSet>`, over any `IRemovableOrderedSet<int>`, whose
+    membership answers the released question so it keeps no flags - the AVL tree, treap, skip list, sorted array and
+    unbalanced search tree; and `ScanSmallestFreeAllocator`, the problem-minimal arm, one held flag a number and a
+    scan from the first for the lowest clear one, O(held) an allocation with no container at all.
+  - *Consumer.* `AllocationReadings` (`Mechanisms/Allocation/`): LC 1845's seat manager, a script of reservations and
+    releases replayed, the reserved numbers answered in order.
+  - *Verification.* `SmallestFreeAllocatorLawTests` over thirteen configurations against a sorted-set model, at seeded
+    first numbers with releases of held, released and never-issued numbers. Four mutations were each killed: the
+    queue arm accepting a double release, the ordered arm leaving the minimum in the set, the scan's release keeping
+    the hold, and the reading dropping its reservations.
+  - *Benchmarks.* `SmallestFreeAllocatorBenchmarks`: a 65,536-step seeded script at 32 and 2,048 seats - every seat
+    reserved, then rounds that leave every seat held between them - under two release patterns
+    (`AllocationShape`): one seat released and reserved straight back, which keeps the container all but empty and
+    makes the scan's walk to the hole the whole cost, and half the seats released at once, which fills it. Against
+    the dedicated allocator: the bounded one, the queue arm over the same heap, the int-specialized heap and the
+    pairing heap, the ordered arm over the AVL tree and the sorted array, and the scan.
+  - *Records.* The queue arm over the same heap to the dedicated allocator: the boundary alone. The ordered arm:
+    flags traded for membership queries. The scan: every container traded for a walk. Not yet run.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

@@ -4781,6 +4781,41 @@
       "reason": "The harness of one experiment, as DisjointSetsBenchmarksTests.cs's waiver states: one test per arm; the Log prefix is the general arm over each bounded queue.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/SmallestFreeAllocatorBenchmarks.cs",
+      "reason": "One controlled-substitution experiment, as BinaryTreeRepresentationBenchmarks.cs's waiver states: one row per arm of the smallest-free rule; the Queue prefix names the general arm, QueueSmallestFreeAllocator, over each of three priority queues, and the Ordered prefix the ordered-set arm.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/SmallestFreeAllocatorBenchmarksTests.cs",
+      "reason": "The harness of one experiment, as DisjointSetsBenchmarksTests.cs's waiver states: one test per arm, named for the arm it holds to the baseline; the Queue prefix is the general arm over each priority queue.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/QueueSmallestFreeAllocatorTests.cs",
+      "reason": "The shared Try prefix is the member under test: the test-naming convention (Method_Scenario_Expected) puts the member first, as WindowReadingsTests.cs's waiver states, and an allocator's whole surface is TryAllocate and TryRelease, so every test of it shares the prefix.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/OrderedSmallestFreeAllocatorTests.cs",
+      "reason": "The shared Try prefix is the member under test: the test-naming convention (Method_Scenario_Expected) puts the member first, as WindowReadingsTests.cs's waiver states, and an allocator's whole surface is TryAllocate and TryRelease, so every test of it shares the prefix.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/ScanSmallestFreeAllocatorTests.cs",
+      "reason": "The shared Try prefix is the member under test: the test-naming convention (Method_Scenario_Expected) puts the member first, as WindowReadingsTests.cs's waiver states, and an allocator's whole surface is TryAllocate and TryRelease, so every test of it shares the prefix.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }
