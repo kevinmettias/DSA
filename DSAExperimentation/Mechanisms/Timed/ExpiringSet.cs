@@ -14,8 +14,6 @@ namespace DSAExperimentation.Mechanisms.Timed;
 public sealed class ExpiringSet<TKey> : IExpiringSet<TKey>
     where TKey : notnull
 {
-    private const string TimeRunsBackwardsMessage = "Time must not run backwards.";
-
     private readonly HashMap<TKey, int> _expiryByKey = new();
     private readonly DataStructures.Sequences.Deques.Queues.Queue<(TKey Key, int Expiry)> _livesByExpiry = new();
     private readonly int _timeToLive;
@@ -85,7 +83,7 @@ public sealed class ExpiringSet<TKey> : IExpiringSet<TKey>
     {
         if (now < _latest)
         {
-            throw new ArgumentOutOfRangeException(nameof(now), now, TimeRunsBackwardsMessage);
+            throw new ArgumentOutOfRangeException(nameof(now), now, TimedConstants.TimeRunsBackwardsMessage);
         }
 
         _latest = now;

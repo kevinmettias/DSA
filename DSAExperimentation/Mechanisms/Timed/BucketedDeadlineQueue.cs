@@ -15,7 +15,6 @@ namespace DSAExperimentation.Mechanisms.Timed;
 /// <typeparam name="TItem">The scheduled item's type.</typeparam>
 public sealed class BucketedDeadlineQueue<TItem> : IDeadlineQueue<TItem>
 {
-    private const string TimeRunsBackwardsMessage = "Time must not run backwards.";
     private const string BeforeNowMessage = "A deadline must not precede the time it is scheduled at.";
     private const string BeyondHorizonMessage = "A deadline must lie inside the queue's horizon.";
 
@@ -108,7 +107,7 @@ public sealed class BucketedDeadlineQueue<TItem> : IDeadlineQueue<TItem>
     {
         if (now < _latest)
         {
-            throw new ArgumentOutOfRangeException(nameof(now), now, TimeRunsBackwardsMessage);
+            throw new ArgumentOutOfRangeException(nameof(now), now, TimedConstants.TimeRunsBackwardsMessage);
         }
 
         var end = Math.Min((long)now, (long)_latest + _capacity);

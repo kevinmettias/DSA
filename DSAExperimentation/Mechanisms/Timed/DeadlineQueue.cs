@@ -16,8 +16,6 @@ namespace DSAExperimentation.Mechanisms.Timed;
 /// <typeparam name="TItem">The scheduled item's type.</typeparam>
 public sealed class DeadlineQueue<TItem> : IDeadlineQueue<TItem>
 {
-    private const string TimeRunsBackwardsMessage = "Time must not run backwards.";
-
     private readonly Heap<DeadlineEntry<TItem>, DeadlineOrder<TItem>> _entries = new();
     private long _nextSequence;
     private int _latest = int.MinValue;
@@ -62,7 +60,7 @@ public sealed class DeadlineQueue<TItem> : IDeadlineQueue<TItem>
     {
         if (now < _latest)
         {
-            throw new ArgumentOutOfRangeException(nameof(now), now, TimeRunsBackwardsMessage);
+            throw new ArgumentOutOfRangeException(nameof(now), now, TimedConstants.TimeRunsBackwardsMessage);
         }
 
         _latest = now;
