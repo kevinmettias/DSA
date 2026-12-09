@@ -6,7 +6,7 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
 // The sliding-window limiter experiment (program S; ARCHITECTURE 21.10): one seeded stream of request moments, a few
 // requests a moment, through RateLimitReadings over every implementation of ISlidingWindowLimiter - the ring of slots
-// (the baseline, SlidingWindowLimiter) and the log of admission moments in the fixed-array queue, the bounded deque
+// (the baseline, SlidingWindowLimiter), the ring keeping a running total, and the log of admission moments in the fixed-array queue, the bounded deque
 // restricted to a queue and the linked queue with a cap - at the two corners of the tradeoff their comments describe.
 // Each row builds its limiter inside the timed call.
 public class SlidingWindowLimiterBenchmarks
@@ -61,6 +61,10 @@ public class SlidingWindowLimiterBenchmarks
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public bool[] Ring() => RateLimitReadings.AdmittedOf(new SlidingWindowLimiter(_limit, _window), _moments);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public bool[] RunningTotalRing() => RateLimitReadings.AdmittedOf(new RunningTotalRingLimiter(_limit, _window), _moments);
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]

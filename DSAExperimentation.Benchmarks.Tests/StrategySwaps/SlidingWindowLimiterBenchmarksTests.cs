@@ -25,6 +25,15 @@ public sealed partial class SlidingWindowLimiterBenchmarksTests
 
     [Theory]
     [MemberData(nameof(Shapes))]
+    public void RunningTotalRing_AnswersTheRing(LimiterShape shape)
+    {
+        var harness = BuildHarness(shape);
+
+        Assert.Equal(harness.Ring(), harness.RunningTotalRing());
+    }
+
+    [Theory]
+    [MemberData(nameof(Shapes))]
     public void LogInFixedArray_AnswersTheRing(LimiterShape shape)
     {
         var harness = BuildHarness(shape);

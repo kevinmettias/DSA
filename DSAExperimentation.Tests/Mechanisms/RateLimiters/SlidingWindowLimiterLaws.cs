@@ -5,6 +5,7 @@ using DSAExperimentation.Mechanisms.RateLimiters;
 namespace DSAExperimentation.Tests.Mechanisms.RateLimiters;
 
 // The sliding-window configurations, each running SlidingWindowLimiterLawTests (program S): the ring of per-moment slots,
+// summed on each call or kept as a running total,
 // and the log of admission moments in three bounded queues - the fixed array, the bounded deque restricted to a queue,
 // and the linked queue with a cap.
 public static partial class SlidingWindowLimiterLaws
@@ -13,6 +14,12 @@ public static partial class SlidingWindowLimiterLaws
     public sealed class Ring : SlidingWindowLimiterLawTests<SlidingWindowLimiter>
     {
         protected override SlidingWindowLimiter Create(int limit, int windowLength) => new(limit, windowLength);
+    }
+
+    /// <summary>The ring with its window's admissions kept as a running total.</summary>
+    public sealed class RunningTotalRing : SlidingWindowLimiterLawTests<RunningTotalRingLimiter>
+    {
+        protected override RunningTotalRingLimiter Create(int limit, int windowLength) => new(limit, windowLength);
     }
 
     /// <summary>The log in the fixed-array bounded queue.</summary>
