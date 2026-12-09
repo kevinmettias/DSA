@@ -40,6 +40,12 @@ public sealed partial class RightToLeftBinaryTreeWorkloadTests
         Assert.Equal(BalancedEdges, RightToLeftBinaryTreeWorkload.Build(BinaryTreeShape.Balanced, SmallTree).Edges);
 
     [Fact]
+    public void Build_Values_AreTheLabels() => Assert.Equal(Enumerable.Range(0, NodeCount), Balanced().Values);
+
+    [Fact]
+    public void Build_Form_HoldsTheChildArrays() => Assert.Equal(Balanced().Left[0], Balanced().Form.LeftSlotOf(0));
+
+    [Fact]
     public void VertexCount_IsTheNodeCount() => Assert.Equal(NodeCount, Balanced().VertexCount);
 
     private static RightToLeftBinaryTreeWorkload Balanced() => RightToLeftBinaryTreeWorkload.Build(BinaryTreeShape.Balanced, NodeCount);

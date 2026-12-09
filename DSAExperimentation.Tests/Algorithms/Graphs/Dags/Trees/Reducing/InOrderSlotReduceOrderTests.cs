@@ -15,7 +15,7 @@ public sealed partial class InOrderSlotReduceOrderTests
     public void Evaluate_FormSearchTree_EntersTheValuesAscending()
     {
         var form = SearchTreeForms.SearchTree();
-        var order = BinaryOrders.InOrder<int, BinaryTreeFormSlots<int>, FormSlotsSource>(new FormSlotsSource(form), form.Root);
+        var order = BinaryOrders.InOrder<int, BinaryTreeFormSlots<int>, BinaryTreeFormSlotsSource<int>>(new BinaryTreeFormSlotsSource<int>(form), form.Root);
 
         Assert.Equal(SearchTreeForms.SearchTreeInOrder, order.Select(form.ValueAt));
     }
@@ -24,8 +24,8 @@ public sealed partial class InOrderSlotReduceOrderTests
     public void Evaluate_RightBeforeLeftWitness_FailsTheSearchOrderLaw()
     {
         var form = SearchTreeForms.SearchTree();
-        var swapped = new MirroredSource<int, BinaryTreeFormSlots<int>, FormSlotsSource>(new FormSlotsSource(form));
-        var order = BinaryOrders.InOrder<int, MirroredSlots<int, BinaryTreeFormSlots<int>>, MirroredSource<int, BinaryTreeFormSlots<int>, FormSlotsSource>>(
+        var swapped = new MirroredSource<int, BinaryTreeFormSlots<int>, BinaryTreeFormSlotsSource<int>>(new BinaryTreeFormSlotsSource<int>(form));
+        var order = BinaryOrders.InOrder<int, MirroredSlots<int, BinaryTreeFormSlots<int>>, MirroredSource<int, BinaryTreeFormSlots<int>, BinaryTreeFormSlotsSource<int>>>(
             swapped, form.Root);
 
         Assert.NotEmpty(BinaryOrderLaws.SearchOrderViolations([.. order.Select(form.ValueAt)]));
@@ -35,8 +35,8 @@ public sealed partial class InOrderSlotReduceOrderTests
     public void Evaluate_WitnessDroppingASubtree_FailsThePermutationLaw()
     {
         var form = SearchTreeForms.SearchTree();
-        var dropped = new RightDroppedSource<int, BinaryTreeFormSlots<int>, FormSlotsSource>(new FormSlotsSource(form));
-        var order = BinaryOrders.InOrder<int, RightDroppedSlots<int, BinaryTreeFormSlots<int>>, RightDroppedSource<int, BinaryTreeFormSlots<int>, FormSlotsSource>>(
+        var dropped = new RightDroppedSource<int, BinaryTreeFormSlots<int>, BinaryTreeFormSlotsSource<int>>(new BinaryTreeFormSlotsSource<int>(form));
+        var order = BinaryOrders.InOrder<int, RightDroppedSlots<int, BinaryTreeFormSlots<int>>, RightDroppedSource<int, BinaryTreeFormSlots<int>, BinaryTreeFormSlotsSource<int>>>(
             dropped, form.Root);
 
         Assert.NotEmpty(BinaryOrderLaws.PermutationViolations(order, form.Count));
@@ -58,11 +58,11 @@ public sealed partial class InOrderSlotReduceOrderTests
         private static BinaryTreeNode<int> BuildRoot() => SearchTreeForms.SearchTree().ToBinaryTreeNode();
     }
 
-    public sealed class OverForm : BinaryTreeOrderContractTests<int, BinaryTreeFormSlots<int>, FormSlotsSource>
+    public sealed class OverForm : BinaryTreeOrderContractTests<int, BinaryTreeFormSlots<int>, BinaryTreeFormSlotsSource<int>>
     {
         private readonly BinaryTreeForm<int> _form = SearchTreeForms.SearchTree();
 
-        protected override FormSlotsSource Source => new(_form);
+        protected override BinaryTreeFormSlotsSource<int> Source => new(_form);
 
         protected override int Root => _form.Root;
 

@@ -15,8 +15,8 @@ public sealed partial class ReduceTests
         var form = SearchTreeForms.SearchTree();
 
         var order = Reduce.Binary<
-            FormSlotsSource, int, BinaryTreeFormSlots<int>, InOrderSlotReduceOrder<int, BinaryTreeFormSlots<int>>,
-            EnteredListReduceAlgebra<int>, List<int>>(new FormSlotsSource(form), form.Root);
+            BinaryTreeFormSlotsSource<int>, int, BinaryTreeFormSlots<int>, InOrderSlotReduceOrder<int, BinaryTreeFormSlots<int>>,
+            EnteredListReduceAlgebra<int>, List<int>>(new BinaryTreeFormSlotsSource<int>(form), form.Root);
 
         Assert.Equal(SearchTreeForms.SearchTreeInOrder, order.Select(form.ValueAt));
     }

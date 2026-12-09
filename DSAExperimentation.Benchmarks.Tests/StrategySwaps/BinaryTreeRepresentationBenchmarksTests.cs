@@ -41,8 +41,8 @@ public sealed partial class BinaryTreeRepresentationBenchmarksTests
         var form = BinaryTreeRepresentationForms.Build(shape, nodeCount);
 
         var overForm = Reduce.Binary<
-            BinaryTreeFormSlotsSource, int, BinaryTreeFormSlots<int>, InOrderSlotReduceOrder<int, BinaryTreeFormSlots<int>>,
-            EnteredValues<int>, List<int>>(new BinaryTreeFormSlotsSource(form), form.Root, []).Select(form.ValueAt);
+            BinaryTreeFormSlotsSource<int>, int, BinaryTreeFormSlots<int>, InOrderSlotReduceOrder<int, BinaryTreeFormSlots<int>>,
+            EnteredValues<int>, List<int>>(new BinaryTreeFormSlotsSource<int>(form), form.Root, []).Select(form.ValueAt);
         var overDedicated = Reduce.Binary<
             BinaryTreeSlotsSource<int>, BinaryTreeNode<int>, BinaryTreeSlots<int>,
             InOrderSlotReduceOrder<BinaryTreeNode<int>, BinaryTreeSlots<int>>,

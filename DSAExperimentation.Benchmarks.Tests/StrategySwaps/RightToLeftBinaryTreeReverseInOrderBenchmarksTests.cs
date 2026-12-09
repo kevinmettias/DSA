@@ -70,6 +70,24 @@ public sealed partial class RightToLeftBinaryTreeReverseInOrderBenchmarksTests
 
     // The skewed chain of right children reads backwards. The balanced tree is complete in array order, so its
     // reverse in-order is the recursion over the right child, the vertex and the left child, shallow there.
+    [Theory]
+    [MemberData(nameof(Workloads))]
+    public void SlotTreeOverForm_AnswersTheHandWrittenBaseline(BinaryTreeShape shape, int nodeCount)
+    {
+        var harness = BuildHarness(shape, nodeCount);
+
+        Assert.Equal(harness.HandWrittenOverArrays(), harness.SlotTreeOverForm());
+    }
+
+    [Theory]
+    [MemberData(nameof(Workloads))]
+    public void SlotTreeOverLinkedNodes_AnswersTheHandWrittenBaseline(BinaryTreeShape shape, int nodeCount)
+    {
+        var harness = BuildHarness(shape, nodeCount);
+
+        Assert.Equal(harness.HandWrittenOverArrays(), harness.SlotTreeOverLinkedNodes());
+    }
+
     private static List<int> ExpectedReverseInOrder(BinaryTreeShape shape, int nodeCount)
     {
         if (shape == BinaryTreeShape.Skewed)

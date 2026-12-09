@@ -71,6 +71,24 @@ public sealed partial class RightToLeftBinaryTreeRightSideBenchmarksTests
     // The skewed chain has one vertex per level. The balanced tree is complete in array order: a level starting at
     // vertex f holds f to 2f, so its rightmost vertex is 2f, or the last vertex on a level the count cuts short,
     // and the next level starts at 2f + 1.
+    [Theory]
+    [MemberData(nameof(Workloads))]
+    public void SlotTreeOverForm_AnswersTheHandWrittenBaseline(BinaryTreeShape shape, int nodeCount)
+    {
+        var harness = BuildHarness(shape, nodeCount);
+
+        Assert.Equal(harness.HandWrittenOverArrays(), harness.SlotTreeOverForm());
+    }
+
+    [Theory]
+    [MemberData(nameof(Workloads))]
+    public void SlotTreeOverLinkedNodes_AnswersTheHandWrittenBaseline(BinaryTreeShape shape, int nodeCount)
+    {
+        var harness = BuildHarness(shape, nodeCount);
+
+        Assert.Equal(harness.HandWrittenOverArrays(), harness.SlotTreeOverLinkedNodes());
+    }
+
     private static List<int> ExpectedRightSide(BinaryTreeShape shape, int nodeCount)
     {
         if (shape == BinaryTreeShape.Skewed)

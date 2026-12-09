@@ -35,6 +35,14 @@ public sealed partial class RightToLeftBinaryTreeConstructionBenchmarksTests
     [MemberData(nameof(Workloads))]
     public void PositionalGraphConfigured_FindsVertexZeroAsTheRoot(BinaryTreeShape shape, int nodeCount) => Assert.Equal(0, BuildHarness(shape, nodeCount).PositionalGraphConfigured());
 
+    [Theory]
+    [MemberData(nameof(Workloads))]
+    public void SlotTreeOverForm_FindsVertexZeroAsTheRoot(BinaryTreeShape shape, int nodeCount) => Assert.Equal(0, BuildHarness(shape, nodeCount).SlotTreeOverForm());
+
+    [Theory]
+    [MemberData(nameof(Workloads))]
+    public void SlotTreeOverLinkedNodes_FindsVertexZeroAsTheRoot(BinaryTreeShape shape, int nodeCount) => Assert.Equal(0, BuildHarness(shape, nodeCount).SlotTreeOverLinkedNodes());
+
     private static RightToLeftBinaryTreeConstructionBenchmarks BuildHarness(BinaryTreeShape shape, int nodeCount)
     {
         var harness = new RightToLeftBinaryTreeConstructionBenchmarks { Shape = shape, NodeCount = nodeCount };

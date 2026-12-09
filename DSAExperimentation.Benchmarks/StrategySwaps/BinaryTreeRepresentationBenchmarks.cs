@@ -121,8 +121,8 @@ public class BinaryTreeRepresentationBenchmarks
     [Benchmark]
     public (int Height, int Size) BinaryTierOverFormSlots() =>
         Reduce.Binary<
-            BinaryTreeFormSlotsSource, int, BinaryTreeFormSlots<int>, InOrderSlotReduceOrder<int, BinaryTreeFormSlots<int>>,
-            HeightAndSizeReduceAlgebra<int>, (int Height, int Size)>(new BinaryTreeFormSlotsSource(_form), _form.Root);
+            BinaryTreeFormSlotsSource<int>, int, BinaryTreeFormSlots<int>, InOrderSlotReduceOrder<int, BinaryTreeFormSlots<int>>,
+            HeightAndSizeReduceAlgebra<int>, (int Height, int Size)>(new BinaryTreeFormSlotsSource<int>(_form), _form.Root);
 
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]

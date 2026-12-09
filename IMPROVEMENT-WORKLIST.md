@@ -15261,6 +15261,34 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     configurability is ruled out); random and sparse tree shapes for the workloads (balanced and skewed
     bound depth; a third shape waits for a question it answers); and the complete tree's height without a
     traversal, `floor(log2 n) + 1`, which no consumer needs yet.
+  - **Every data structure under the same treatment (owner, 2026-12-08).** The owner's direction after the
+    right-to-left binary tree: a named contract should have many implementations - one built from the most
+    general structure with the needed policies injected, others general up to the DAG, the tree or the
+    family's own shape, and a hard-coded one - all held to one contract suite, read by one consumer, and
+    compared by benchmarks. The right-to-left binary tree now has six (graph, DAG, tree, binary over the arena
+    form, binary over linked nodes, dedicated), and its parents `IBinaryTree` and `IRightToLeftTree` have
+    implementations of their own. An inventory of every public interface under `DataStructures/` and its
+    implementers ranks the families still short of that, contract by contract:
+    - *Disjoint sets* - no contract at all: `DisjointSetForest.cs` declines one because "there is exactly one
+      disjoint-set representation today", the reasoning the owner overruled. Planned: `IDisjointSets` with a
+      reachability partition over a growing graph (graph-general), a union-find forest with its linking and
+      compression injected (composed), quick-find over a label array (dedicated, the other trade-off), and
+      the existing rank-and-compression `DisjointSet` (hard-coded); a consumer and the contract suite.
+    - *Order statistics* - `IOrderStatisticSet` has one implementation, `OrderStatisticTreap`. Candidates: a
+      Fenwick tree over a bounded universe (dedicated to small integer keys), a sorted array (contiguous), and
+      the balance-and-augmentation composition R5 left needing a design specification.
+    - *Queues, stacks and deques* - `IBoundedQueue` and `IBoundedDeque` have one each, `IQueue` and `IDeque`
+      two. The missing end is the general one: a deque restricted to a queue or a stack, a configuration
+      that removes capability rather than adding any.
+    - *Prefix sets and maps* - `IPrefixSet` and `IPrefixMap` have one each, the trie. Candidates: a sorted
+      array answering a prefix as a range (no tree), and a set of every prefix (problem-minimal).
+    - *Graph capabilities* - `IPredecessors` (only the computed reverse) and `IWeightedSuccessors` (only the
+      static adapter); a stored parent array and a weighted adjacency list are the dedicated ends.
+    - Already spanning the frontier, or policies rather than structures: priority queues (R4), range
+      queries, substring indexes, vertex maps and sets, caches (`PolicyCache` to `LruCache`), and the policy
+      interfaces (`IHeapOrder`, `IArity`, `IChildOrder`, `IAlphabet`), which are strategies a structure
+      takes, not structures to be derived.
+    Disjoint sets first; each family lands as its own verified step.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

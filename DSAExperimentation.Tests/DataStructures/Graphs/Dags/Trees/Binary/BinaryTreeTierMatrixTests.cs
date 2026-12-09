@@ -59,8 +59,8 @@ public sealed partial class BinaryTreeTierMatrixTests
         Assert.Equal(
             DedicatedBinaryAnswer(),
             Reduce.Binary<
-                FormSlotsSource, int, BinaryTreeFormSlots<int>, InOrderSlotReduceOrder<int, BinaryTreeFormSlots<int>>,
-                EnteredListReduceAlgebra<int>, List<int>>(new FormSlotsSource(_form), _form.Root, []).Select(_form.ValueAt));
+                BinaryTreeFormSlotsSource<int>, int, BinaryTreeFormSlots<int>, InOrderSlotReduceOrder<int, BinaryTreeFormSlots<int>>,
+                EnteredListReduceAlgebra<int>, List<int>>(new BinaryTreeFormSlotsSource<int>(_form), _form.Root, []).Select(_form.ValueAt));
 
     // The reference answers each tier gives on the dedicated tree, built from the same form.
     [Fact]
