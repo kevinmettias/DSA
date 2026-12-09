@@ -16,7 +16,7 @@ namespace DSAExperimentation.Mechanisms.Allocation.Arenas;
 /// <summary>Values packed contiguously for iteration, each named by a generational handle that survives the packing.</summary>
 /// <typeparam name="Element">The value type held.</typeparam>
 /// <typeparam name="TSlots">The allocator that chooses each handle's slot.</typeparam>
-public sealed class DenseGenerationalArena<Element, TSlots>
+public sealed class DenseGenerationalArena<Element, TSlots> : IGenerationalArena<Element>
     where TSlots : class, IAllocator<int>
 {
     private readonly GenerationalArena<int, TSlots> _positions;

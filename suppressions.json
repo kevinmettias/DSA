@@ -4816,6 +4816,41 @@
       "reason": "The shared Next prefix is the member under test: the test-naming convention (Method_Scenario_Expected) puts the member first, as WindowReadingsTests.cs's waiver states, and RunLengths has no other member.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-boolean-predicate",
+      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/IGenerationalArena.cs",
+      "reason": "`Remove` and `Contains` are not this file's to rename: GenerationalArena and DenseGenerationalArena already declare them, the BCL's ICollection names for a bool removal and membership test, and IGenerationalArena states that existing surface, as DesignHashSetSolution.cs's waiver allows for a declared Contains.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-boolean-predicate",
+      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/FreeListArena.cs",
+      "reason": "`Remove` and `Contains` are not this file's to rename: GenerationalArena and DenseGenerationalArena already declare them, the BCL's ICollection names for a bool removal and membership test, and IGenerationalArena states that existing surface, as DesignHashSetSolution.cs's waiver allows for a declared Contains.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/FreeListArena.cs",
+      "reason": "The Try prefix is the TryGetValue idiom of the arena surface GenerationalArena already declares (TryInsert, TryGet, TrySet), as CircularBuffer.cs's waiver allows - not a hidden module.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/FreeListArena.cs",
+      "reason": "TryGet's default! is the standard TryGetValue out-parameter contract, meaningful only when it returns true, and Remove's clears a vacated slot that is unreachable until reused, only dropping a reference for the GC - the same two GenerationalArena carries, as Heap.cs's waiver records.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/Arenas/FreeListArenaTests.cs",
+      "reason": "The shared Try prefix is the member under test: the test-naming convention (Method_Scenario_Expected) puts the member first, as WindowReadingsTests.cs's waiver states, and the arena's surface is TryInsert, TryGet and TrySet.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

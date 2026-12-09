@@ -24,11 +24,9 @@ namespace DSAExperimentation.Mechanisms.Allocation.Arenas;
 /// <summary>Values held in reusable slots and named by generational handles that go stale when their value is removed.</summary>
 /// <typeparam name="Element">The value type held.</typeparam>
 /// <typeparam name="TSlots">The allocator that chooses which free slot a new value takes.</typeparam>
-public sealed class GenerationalArena<Element, TSlots>
+public sealed class GenerationalArena<Element, TSlots> : IGenerationalArena<Element>
     where TSlots : class, IAllocator<int>
 {
-    private const int FirstGeneration = 1;
-
     private readonly TSlots _slots;
 
     // This arena's scope id, stamped on every handle it issues and required of every handle it resolves.
@@ -114,7 +112,7 @@ public sealed class GenerationalArena<Element, TSlots>
         // reference for the GC, not a correctness need.
         _values[index] = default!;
         _occupied[index] = false;
-        _generations[index] = _generations[index] == int.MaxValue ? FirstGeneration : _generations[index] + 1;
+        _generations[index] = ArenaGenerations.After(_generations[index]);
         Count--;
         _ = _slots.TryRelease(index);
         return true;
@@ -140,10 +138,8 @@ public sealed class GenerationalArena<Element, TSlots>
         }
 
         var length = Math.Max(index + 1, Math.Max(ArrayGrowth.InitialCapacity, _occupied.Length * ArrayGrowth.GrowthFactor));
-        var start = _occupied.Length;
         Array.Resize(ref _values, length);
         Array.Resize(ref _occupied, length);
-        Array.Resize(ref _generations, length);
-        Array.Fill(_generations, FirstGeneration, start, length - start);
+        ArenaGenerations.Grow(ref _generations, length);
     }
 }

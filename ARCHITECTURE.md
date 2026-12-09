@@ -1211,7 +1211,7 @@ beneath for generational handles), `Timed/` (entries that lapse: deadlines, expi
 | Folder | Holds |
 | --- | --- |
 | `Allocation/` | `SegmentPool`, `PoolSegment` — variable-length workspaces rented from one caller-provided buffer, the free space managed by an `IContiguousAllocator` type argument (its first consumer: first-fit or best-fit); the pool tracks live segments, so a stale or invented segment is refused rather than aliasing another renter's memory; `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set; implements `Allocation/IAllocator` for a growable universe; `QueueSmallestFreeAllocator`, `OrderedSmallestFreeAllocator`, `ScanSmallestFreeAllocator`, `AllocationReadings` — the same rule with its released numbers in any minimum-first priority queue or any removable ordered set, the scanned flags as its problem-minimal arm, and the seat-manager replay they are measured under (program S); `CellScanContiguousAllocator`, `SizeIndexedBestFitAllocator`, `ContiguousReadings` — first-fit by a scan of one flag per identity, best-fit with the free runs indexed by size in any order-statistic set and merged by boundary tags, and the memory replay they are measured under (program S); `IAllocator`, `BoundedAllocator`, `IContiguousAllocator`, `FirstFitContiguousAllocator`, `BestFitContiguousAllocator` — the allocation family's relations: the smallest free identity of a fixed pool, refusing once every identity is held; and runs of consecutive identities with exact release and neighbour coalescing, the two selection strategies taking different runs for one call sequence (the architecture review of 2026-12-04) |
-| `Allocation/Arenas/` | `GenerationalArena`, `DenseGenerationalArena`, `ArenaHandle` — values in reusable slots named by (slot, generation) handles that go stale when their value is removed, each handle scoped to the arena that issued it so no other arena resolves it (B2), so a stale handle never reaches the value that reuses its slot; the slot choice is an `IAllocator<int>` type argument (smallest-free packs low, bounded caps the arena); the dense form composes a GenerationalArena of packed positions, keeping the values contiguous for iteration and repointing the moved value's handle on each swap-removal |
+| `Allocation/Arenas/` | `IGenerationalArena`, the handle relation every arena states, `FreeListArena`, its dedicated arm with the free slots threaded through one array, `ArenaGenerations`, the generation rule they share, and `ArenaReadings`, the entity churn they are measured under (program S); `GenerationalArena`, `DenseGenerationalArena`, `ArenaHandle` — values in reusable slots named by (slot, generation) handles that go stale when their value is removed, each handle scoped to the arena that issued it so no other arena resolves it (B2), so a stale handle never reaches the value that reuses its slot; the slot choice is an `IAllocator<int>` type argument (smallest-free packs low, bounded caps the arena); the dense form composes a GenerationalArena of packed positions, keeping the values contiguous for iteration and repointing the moved value's handle on each swap-removal |
 | `Caches/` | `ICache`, `CacheConstants`, `LruCache`, `LfuCache`, `IEvictionPolicy`, `FifoEvictionPolicy`, `RandomEvictionPolicy`, `MruEvictionPolicy`, `PolicyCache` (§13.7); the least-recently-used arms (program S): `LruEvictionPolicy`, the linked recency order as a policy, `StampedLruPolicy`, uses stamped in any ordered set, and `ScanLruCache`, scanned arrays; the least-frequently-used arms: `LfuEvictionPolicy`, the frequency buckets as a policy, `RankedLfuPolicy`, ranks in any ordered set, and `ScanLfuCache`; `CacheReadings`, a read-through cache's hits (LC 146) over any `ICache`, the cache contract's consumer; `TtlCache` — a key-value map whose entries lapse a fixed time after they were last set, over the shared `TimedEntries` store (the hash map for values, one deadline per life); an entry lapsing forgets its key, `Remove` forgets one early, `Purge` forgets every lapsed entry on demand, and setting a key again restarts its life (the architecture review of 2026-12-04, its Mechanisms family); `IdleCache` — the expiration family's idle configuration beside `TtlCache`: the same `TimedEntries` store with one rule changed, a read restarting the life, so an entry lapses a fixed time after its last use or set; a lapsed entry forgets its key, `Remove` forgets one early, and `Purge` forgets every lapsed entry on demand (the architecture review of 2026-12-04, its Mechanisms family) |
 | `Navigation/` | `NavigationHistory` — back-and-forward navigation over a linear history (browser history, undo and redo): a visit discards the items ahead and becomes current; kept in an `ICursorSequence` type argument, the contract's first consumer, because its two witnesses trade exactly the costs navigation spends (two stacks: O(1) visits, O(k) moves; index-backed: O(1) moves, O(n) visits) |
 | `RateLimiters/` | `ISlidingWindowLimiter`, the sliding-window rule its limiters state, and `RateLimitReadings`, its consumer (program S); `RunningTotalRingLimiter`, the ring with its window's admissions kept as a running total, amortized O(1) a decision (program S); `SlidingWindowLimiter`, `TokenBucketLimiter` — the family's two configurations: at most a fixed number of admissions in any window of a fixed length (a ring of one slot per moment), and a token bucket refilled at a fixed rate with a burst capacity, its fractional progress carried - behavior the same admit script tells apart (the architecture review of 2026-12-04, its Mechanisms family) |
@@ -5821,7 +5821,11 @@ values unless that measures slower than making and unmaking moves. The foundatio
   - *The running total (2026-12-09).* Built as asked: `RunningTotalRingLimiter`, the ring's slots with the window's
     admissions held as a total - moving time on clears the slots of the moments that left the window, at most a
     window of them, and takes their admissions off. It joins the law suite and the benchmark; three mutations were
-    each killed: a total that never expires, one that never counts, and a clearing one moment short. Not yet run.
+    each killed: a total that never expires, one that never counts, and a clearing one moment short. Measured (run 27,
+    2026-12-09): at a window of 16 with a limit of 1,024 it is the fastest arm, 0.33 of the summing ring against the
+    logs' 0.70 and 0.74 - the sum was most of the ring's cost even across 16 slots. At a window of 4,096 with a limit
+    of 16 it takes 170 us to the summing ring's 111.6 ms, but 1.5 to 1.7 times the logs' 98 to 116 us: it still
+    clears a slot for every moment time moves on, where a log of 16 admissions touches only what it holds.
 
 - **Smallest-free allocation over any released-number container (2026-12-09).** `SmallestFreeAllocator` and
   `BoundedAllocator` both fix the library's binary heap for the numbers released below the counter, beside a flag
@@ -5882,7 +5886,37 @@ values unless that measures slower than making and unmaking moves. The foundatio
     `ArmAgreement` lists the class among the benchmarks whose arms answer differently by design, and its own harness
     holds the arms of each rule to one another.
   - *Records.* The cell scan to the run list: drops the runs for a walk over every cell. The size index to the run
-    list: trades a scan of every run for two searches. Not yet run.
+    list: trades a scan of every run for two searches.
+  - *Measured, one pass (run 27, 2026-12-09).* Against first-fit over the run list, at 1,024 and 16,384 identities,
+    small runs then mixed. The cell scan reads 4.34 and 4.09, then 17.40 and 23.57: the walk over every cell grows
+    with the universe where the run list grows only with its fragments. Within best-fit, whose arms answer alike, the
+    size index over the sorted array is the fastest arm - 0.87 and 0.82 of the run list at 1,024, 0.56 and 0.61 at
+    16,384, where it also beats first-fit at 0.61 - and over the treap 1.37 and 1.35 at 1,024, with 2.2 times the
+    memory in nodes, drawing level at 16,384, 1.00 and 0.97. The contiguous array that lost to balanced trees as an
+    ordered set at 10,000 members wins here, because a size index holds only the free runs, never more than half
+    the identities.
+
+- **Generational arenas under one contract (2026-12-09).** `GenerationalArena` already took its slot allocator as a
+  type argument and `DenseGenerationalArena` packed its values behind one, but the two shared a surface - insert, read,
+  write, remove and test by handle - under no contract, and neither had been measured. Built:
+  - *Contract.* `IGenerationalArena<Element>`: a handle resolves exactly while its value is held, reads what was last
+    written through it, goes stale for good at its removal even once its slot is reused, and resolves in no other
+    arena. Which slot a value occupies is each arena's own choice. Both arenas state it, and share the generation
+    rule through `ArenaGenerations`, which replaced the general arena's copy of it.
+  - *Configurations.* The general arena over three growable slot allocators - the smallest-free allocator, its
+    general arm over the int heap and the scanned flags, so the allocation family's arms become arena
+    configurations - the dense arena, and `FreeListArena`, the dedicated arm: no allocator and no occupancy flags,
+    one array holding the next free slot or a held marker, an insertion popping the most recently freed slot.
+  - *Consumer.* `ArenaReadings` (`Mechanisms/Allocation/Arenas/`): an entity store's churn, spawns and despawns with
+    one live entity read and rewritten each step, answered as a checksum every arm must agree on.
+  - *Verification.* `GenerationalArenaLawTests` over the five configurations against a dictionary model of live and
+    stale handles. Five mutations were each killed: the free list keeping a removed slot's generation, never reusing
+    a freed slot, and resolving a handle at any generation; the generation rule wrapping to zero; and the reading
+    despawning without swapping the last handle into place.
+  - *Benchmarks.* `GenerationalArenaBenchmarks`: 100,000 seeded steps around a population of 64 and of 16,384,
+    against the arena over the smallest-free allocator.
+  - *Records.* The free list to the general arena: drops the allocator, its heap and the occupancy flags for one
+    threaded array. Not yet run.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
