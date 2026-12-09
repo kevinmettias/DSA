@@ -5765,7 +5765,15 @@ values unless that measures slower than making and unmaking moves. The foundatio
     vertices, each representation built and walked inside the timed call, against the arrays per vertex.
   - *Records.* Arrays per vertex to compressed runs: adds that the graph is fixed, laying every run into one array.
     Compressed runs to the sorted edge list: drops the offsets for a binary search. Arrays to the bit matrix: trades
-    space linear in the edges for space quadratic in the vertices and O(1) edge tests. Not yet run.
+    space linear in the edges for space quadratic in the vertices and O(1) edge tests.
+  - *Measured, one pass (2026-12-09, run 23).* Ratios to the arrays per vertex, each representation built and walked,
+    at 1,000 and 10,000 vertices. The compressed runs read 0.49 and 0.59 and hold a fifth of the arrays' memory (51 KB
+    against 238 KB at 1,000): one array of targets and one of offsets, where the arrays keep an object per vertex. The
+    node graph reads 1.14 and 1.19, a pointer per child. The bit matrix reads 1.84 at 1,000 while holding less than
+    the arrays (137 KB), and 7.37 at 10,000 with 12.4 MB - the square of the vertex count. The sorted edge list reads
+    8.06 and 7.06: its build is a stable comparison sort of the edges, allocating as it goes, where the compressed
+    runs count in one pass, and each vertex then pays a binary search for its run. The minimal storage is not the
+    minimal work.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -8024,8 +8032,9 @@ bounded deques and queues, and the Pareto frontier. They bear out §21.12's five
   the scanned deadline list 0.88 and 7.68. The crossover is the experiment's finding, not a flaw of either arm.
 - **Nodes cost memory wherever they appear, and dedication is not automatically lean.** Heaps of nodes behind the
   deadline schedule allocate 5.5 times the array heap's memory, ordered-set policies six to seven times the caches',
-  linked and block deques ten times the array's - yet the dedicated LFU cache allocates the most of its family at a
-  small capacity, a new bucket list for every count a hot key reaches, where the scanned arrays allocate nothing.
+  linked and block deques ten times the array's, and the graph's arrays per vertex five times the compressed runs' -
+  yet the dedicated LFU cache allocates the most of its family at a small capacity, a new bucket list for every count
+  a hot key reaches, where the scanned arrays allocate nothing.
 
 What remains open is the eighth rung - how these move with the hardware and the runtime - and the one-array forest's
 gap.
