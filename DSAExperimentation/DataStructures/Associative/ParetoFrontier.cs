@@ -1,3 +1,5 @@
+using DSAExperimentation.DataStructures.Capabilities.Frontiers;
+
 namespace DSAExperimentation.DataStructures.Associative;
 
 // The review's candidate-dominance family (the architecture review of 2026-12-04, its candidate
@@ -23,7 +25,7 @@ namespace DSAExperimentation.DataStructures.Associative;
 /// </summary>
 /// <typeparam name="TCandidate">The candidate type.</typeparam>
 /// <typeparam name="TOrder">The partial order that decides dominance, a struct composed in.</typeparam>
-public sealed class ParetoFrontier<TCandidate, TOrder>
+public sealed class ParetoFrontier<TCandidate, TOrder> : IParetoFrontier<TCandidate>
     where TOrder : struct, IParetoOrder<TCandidate>
 {
     private readonly List<TCandidate> _frontier = [];

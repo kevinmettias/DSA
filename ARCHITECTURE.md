@@ -1094,7 +1094,7 @@ co-locates with it:
 | Folder | Holds |
 | --- | --- |
 | (root) | `AlgorithmConstants`, `ArrayGrowth`, `RangeBounds` — constants and checks read by more than one structure, at the lowest tier that reads them (§17.6a); `RepresentsAttribute`, the declaration a witness makes of the structure it presents (§21.4) |
-| `Associative/` | `HashMapStorage`, `HashMapEntry`, `HashMap`, `HashMapLiveEntries`, `HashMapLiveEntriesEnumerator` (§14.2), and `HashMapPosition`, the live walk's place as a plain value that `HashMap.TryAdvance` resumes, the step shared with the ref-struct enumerator (C1); `IParetoOrder`, `ParetoFrontier` — the candidate-dominance family's partial-order member: the set of candidates no other dominates, with the order as a static witness; equality refuses a candidate, removal does not resurrect, and transitivity is the caller's law (the architecture review of 2026-12-04, its candidate dominance); `Set` — composes `HashMap<T,bool>` (§4.1); since program S `HashMap` states `IPropertyMap` and `Set` `IPropertySet`, beside `SortedArrayMap` (ordered, contiguous, no hash; what `SortedPrefixMap` composes) and `AssociationList` (a linear scan, the problem-minimal map) |
+| `Associative/` | `HashMapStorage`, `HashMapEntry`, `HashMap`, `HashMapLiveEntries`, `HashMapLiveEntriesEnumerator` (§14.2), and `HashMapPosition`, the live walk's place as a plain value that `HashMap.TryAdvance` resumes, the step shared with the ref-struct enumerator (C1); `IParetoOrder`, `ParetoFrontier` — the candidate-dominance family's partial-order member: the set of candidates no other dominates, with the order as a static witness; `StaircaseFrontier`, the frontier of two minimized objectives as a sorted staircase, and `MinimizeBothOrder`, its order (program S); equality refuses a candidate, removal does not resurrect, and transitivity is the caller's law (the architecture review of 2026-12-04, its candidate dominance); `Set` — composes `HashMap<T,bool>` (§4.1); since program S `HashMap` states `IPropertyMap` and `Set` `IPropertySet`, beside `SortedArrayMap` (ordered, contiguous, no hash; what `SortedPrefixMap` composes) and `AssociationList` (a linear scan, the problem-minimal map) |
 | `Associative/Alphabets/` | `IAlphabet`, `LetterRun`, `LetterTable`, `ILetterSet`, `LetterSet` — an alphabet as an index scheme, each letter in a dense slot, with presets as struct witnesses; its two layouts, a run of character codes and letters spelled out in order; and a named subset of an alphabet's letters as a mask over its slots (§19.6). The presets are Domain's |
 | `Associative/Intervals/` | `IntervalSet` — a sanctioned upward reference, to `Algorithms/Sequences/Searching` (§17.6a); `CoverageOverlaps`, coverage counts in any range-add range query, and `IntervalList`, the scanned list, the interval-overlap family's general and problem-minimal arms (program S) |
 | `Associative/Bitwise/` | `SortedXorSet` and `SortedXorMultiset`, values sorted as unsigned bit patterns, each prefix a contiguous run; `ScanXorSet` and `ScanXorMultiset`, scanned - the XOR set's and multiset's arms without a trie (program S) |
@@ -1108,6 +1108,7 @@ co-locates with it:
 | `Capabilities/Intervals/` | `IIntervalOverlaps` — closed intervals added and asked whether any overlaps a given one (program S): `IntervalSet`, `IntervalSearchTreeOverlaps`, `CoverageOverlaps` and `IntervalList` state it |
 | `Capabilities/Partitions/` | `IDisjointSets` — a fixed universe split into sets that only merge, the substitution boundary of the disjoint-sets family (program S): `ReachabilityPartition`, `UnionFindForest` under any linking and compression, `QuickFind` and `DisjointSet` state it; `DisjointSetsConstants`, their shared refusal; `IKeyedDisjointSets`, the same question asked by key, a key outside the universe answered rather than refused (`IndexedDisjointSets`, `KeyedDisjointSet`, `ParentMapForest`, `MemberListPartition`) |
 | `Capabilities/Ancestry/` | `ILowestCommonAncestors` - lowest-common-ancestor queries over a rooted tree's dense node ids, the substitution boundary of the ancestry family (program S): `PreOrderLowestCommonAncestor`, `TourAncestors`, `JumpPointerAncestors` and `ClimbingAncestors` satisfy it |
+| `Capabilities/Frontiers/` | `IParetoFrontier` - the candidates no other offered candidate dominates, the substitution boundary of the frontier family (program S): `ParetoFrontier` and `StaircaseFrontier` satisfy it |
 | `Capabilities/PatternSets/` | `IMultiPatternMatcher` and its answer `PatternMatch` — every occurrence of a fixed set of patterns in a text (program S): `AhoCorasick`, `PerPatternMatcher`, `LengthBucketMatcher` and `NaivePatternMatcher` state it |
 | `Capabilities/Prefixes/` | `IPrefixMap` and `IPrefixSet`, string keys with prefix queries, moved here from `Tries/` once implementations without a tree arrived (program S); `PrefixMapAsPrefixSet`, any prefix map seen as a set |
 | `Capabilities/OrderedSets/` | `IOrderedSet` (membership and the least and greatest members), `IRemovableOrderedSet`, `IOrderStatisticSet` — the substitution boundaries the five search trees satisfy, verified under one contract suite against a sorted-set model (S4); `NaturalOrderComparer` and `RuntimeComparer`, the order dimension's static and run-time configurations as struct `IComparer`s (S12) |
@@ -1183,7 +1184,7 @@ more than one real implementation - the distinguishing question is substitutabil
 | `NumberTheory/` | `GreatestCommonDivisor`, `GcdOperation`, `LeastCommonMultiple`, `Primality`, `PrimeFactorization`, `PrimeSieve`, `ModularPower`, `ModularInverse`, `ExtendedEuclid`, `FactorialTable<TModulus>`, `IntegerSquareRoot`, `SquareExceeds`, `PascalTriangle`, `BinomialRow` | flat — no topology axis; the integer algorithms are generic over `IBinaryInteger<T>` (int and long each JIT-specialized), except `ModularPower`, which is `long`-only because squaring a residue must stay inside the type, and `BinomialRow`, one row of Pascal's triangle as exact big integers for rows past the 66 `PascalTriangle`'s longs hold, the rolling row its complexity law names. `ModularInverse` and `FactorialTable<TModulus>` take their modulus as a struct witness (`Domain/Mathematics/Modular`'s `IPrimeModulus`), LeetCode's being `LeetCodeModulus` (§17.6) |
 | `PermutationGroups/` | `StabilizerChain` | flat — no topology axis; a permutation group known from its generators, held as Sims's stabilizer chain built by Knuth's formulation of Schreier-Sims: each level's orbit and a representative for each point of it, so the order is the product of the orbit sizes (a `BigInteger`) and membership a sift. The cube's group of 43,252,003,274,489,856,000 elements is held in a few hundred permutations (`Domain/Games/TwistyPuzzles`) |
 | `Partitions/` | `PartitionReadings`, `KeyedPartitionReadings` | flat — no topology axis; the component count and the first redundant edge, one body each over any `IDisjointSets`, and sentence similarity over any `IKeyedDisjointSets` (§17.10's decision log) |
-| `Associative/` | `MapReadings`, `IntervalReadings` | flat — no topology axis; the pair summing to a target (LC 1) over any `IPropertyMap`, and a calendar's accepted bookings (LC 729) over any `IIntervalOverlaps` (§17.10's decision log) |
+| `Associative/` | `MapReadings`, `IntervalReadings`, `ParetoReadings` | flat — no topology axis; the pair summing to a target (LC 1) over any `IPropertyMap`, and a calendar's accepted bookings (LC 729) over any `IIntervalOverlaps` (§17.10's decision log) |
 | `Prefixes/` | `PrefixReadings` | flat — no topology axis; the shortest root of a word (LC 648's replacement) over any `IPrefixSet` (§17.10's decision log) |
 | `Search/Backtracking/` | `Backtrack`, `BacktrackingSteps` | flat — generic over a search state and its steps, no topology axis |
 | `Search/BranchAndBound/` | `BranchAndBound`, `BranchAndBoundSteps`, `BranchAndBoundResult` | flat — generic over a state and its objective, no topology axis; a best-bound-first frontier of any priority-queue witness - the binary heap by default - each partial state carrying an admissible lower bound, and an incumbent that a state whose bound cannot beat is discarded with; the bound's admissibility and the space's finiteness are the caller's unchecked laws (the architecture review of 2026-12-04, its graph exploration passage) |
@@ -5506,6 +5507,14 @@ values unless that measures slower than making and unmaking moves. The foundatio
     runs: each heap seeds its own `System.Random`, whose seeded generator is the legacy one, costly to build and to
     draw from, so the row measures its coin as much as its merge. The leftist and skew heaps allocate the least (200 KB),
     one node per element; the binomial heap's list of slots adds 68 KB.
+  - *The coin replaced (2026-12-09).* The randomized heap's coin is now a 32-bit xorshift held in the heap - three
+    shifts and three xors a flip, nothing allocated - so its row measures the merge rather than the generator. Its
+    `Height` test holds the new coin's balance as it held the old one's, and two mutations were each killed: the coin
+    always landing one way, and the merge always descending left.
+  - *Measured again with the new coin (2026-12-09, run 18).* The randomized heap reads 1.28, 0.90, 1.36 and 1.26
+    against the pairing heap - melded at 16 runs, drained at 16, melded at 512, drained at 512 - where it had read 4.60,
+    2.13, 5.03 and 2.23, and allocates 200 KB at 512 runs, the leftist and skew heaps' amount, where it had allocated
+    356 KB. The generator was the cost: with a coin of three shifts, the coin-chosen merge sits among the path merges.
 
 - **Least-recently-used eviction given its composed, general and minimal arms (2026-12-09).** `PolicyCache` composes
   any `IEvictionPolicy`, but LRU - the rule the dedicated `LruCache` hard-wires - was not among its policies, so the
@@ -5671,7 +5680,34 @@ values unless that measures slower than making and unmaking moves. The foundatio
   - *Benchmarks.* `BoundedDequeImplementationBenchmarks` (window maxima) and `BoundedQueueImplementationBenchmarks`
     (moving averages), 100,000 seeded values at windows 8 and 1,024, against the fixed arrays.
   - *Records.* Any deque or queue with a cap to the fixed array: adds the bound, so the storage is allocated once at
-    exactly the capacity and the cap is the array's own length. Not yet run.
+    exactly the capacity and the cap is the array's own length.
+  - *Measured, one pass (2026-12-09, run 18).* Window maxima, ratios to the fixed array at widths 8 and 1,024: the
+    capped circular buffer 1.20 and 1.21, the shifting list 1.14 and 1.20, the two stacks 1.40 and 1.24, the blocks
+    1.82 and 1.57 and the linked list 1.62 and 1.58 - those two allocating 4.2 and 4.3 MB at width 8 against the
+    array's 391 KB, a block or node for pushes the array writes in place. Moving averages, at windows 8 and 1,024: the
+    fixed-array deque restricted to a queue 1.14 and 1.12, the capped circular queue 1.30 and 1.24, the two stacks 2.14
+    and 1.74, and the linked queue 6.60 and 2.41 with five times the memory. Knowing the bound pays 12 to 30 percent
+    over the cheapest capped arm, and nothing in memory against the array-backed ones: the cap's cost is the growable
+    structure's indirection, not its allocation.
+
+- **The Pareto frontier under one contract (2026-12-09).** `ParetoFrontier` answered alone and under no contract, a
+  list scanned under any partial order. Built:
+  - *Contract.* `IParetoFrontier` (`Capabilities/Frontiers/`): `Count`, `TryAdd` and `HasCandidate`, with the law that
+    an offer enters exactly when no held candidate dominates or equals it and drops what it dominates. Removal stays
+    off the contract: it restores nothing the removed candidate had dominated.
+  - *Arms.* General, and problem-minimal too: `ParetoFrontier`, which states the contract, compares an arrival with
+    every resident under an order it knows nothing about. Dedicated: `StaircaseFrontier`, for two minimized
+    objectives - with the order fixed, the frontier sorted by X has strictly falling Y, so a binary search finds the
+    one point that could dominate an arrival and the points it dominates are one run after it. `MinimizeBothOrder`,
+    the order both are measured under, moves from the frontier tests into the library.
+  - *Consumer.* `ParetoReadings` (`Algorithms/Associative/`): a skyline's size after each arrival of a stream.
+  - *Verification.* `ParetoFrontierContractTests` over both arms against a brute-force skyline of a seeded stream with
+    repeats, with equal and dominated points refused. Six mutations were each killed: the staircase admitting a point its predecessor ties in Y, keeping a stair on the arrival's own X, stopping its dropped run one stair short, and searching past an equal X; the order requiring strictness in both objectives; and the reading reporting each size before the offer.
+  - *Benchmarks.* `ParetoFrontierImplementationBenchmarks`: 1,000 and 10,000 seeded points, independent and
+    anti-correlated, through `ParetoReadings` against the scanned list.
+  - *Records.* Scanned list under any order to the staircase: adds the knowledge that the order is the product of two
+    totally ordered objectives, so a sort by one orders the frontier by the other, replacing a comparison with every
+    resident by a binary search. Not yet run.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

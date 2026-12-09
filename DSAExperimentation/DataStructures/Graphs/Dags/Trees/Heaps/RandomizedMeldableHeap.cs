@@ -6,7 +6,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 // leftist and skew heaps' merge with neither a stored rank nor an unconditional swap. The higher root stands above
 // and the other heap merges into one of its two children, chosen by a coin, which keeps every path's expected length
 // O(log n) whatever the sequence of operations - the balance is the coin's, where the leftist heap's is a rank and
-// the skew heap's a swap. The coin is a seeded generator, so a run is reproducible, and Height reads the longest
+// the skew heap's a swap. The coin is a fixed-seed xorshift, so a run is reproducible, and Height reads the longest
 // path, so the coin's balance is a test rather than a promise.
 /// <summary>A mergeable heap whose merge descends into a child chosen at random, expected O(log n).</summary>
 /// <typeparam name="Element">The element type stored in the heap.</typeparam>
@@ -14,9 +14,15 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 public sealed class RandomizedMeldableHeap<Element, TOrder> : IMeldablePriorityQueue<Element, TOrder, RandomizedMeldableHeap<Element, TOrder>>
     where TOrder : struct, IHeapOrder<Element>
 {
-    private const int CoinSeed = 1997;
+    // A nonzero start for the coin's xorshift state; the same for every heap, so a run is reproducible.
+    private const uint CoinSeed = 1997;
 
-    private readonly Random _coin = new(CoinSeed);
+    // The xorshift generator's shifts (Marsaglia's 13, 17, 5 triple for 32 bits).
+    private const int FirstShift = 13;
+    private const int SecondShift = 17;
+    private const int ThirdShift = 5;
+
+    private uint _coin = CoinSeed;
 
     private Node? _root;
 
@@ -121,7 +127,7 @@ public sealed class RandomizedMeldableHeap<Element, TOrder> : IMeldablePriorityQ
     // The lower heap merges into the child of the upper root that the coin picks.
     private void MergeIntoChild(Node upper, Node lower)
     {
-        if (_coin.Next(AlgorithmConstants.BranchingFactor) == 0)
+        if (IsHeads())
         {
             upper.Left = Merge(upper.Left, lower);
         }
@@ -129,6 +135,16 @@ public sealed class RandomizedMeldableHeap<Element, TOrder> : IMeldablePriorityQ
         {
             upper.Right = Merge(upper.Right, lower);
         }
+    }
+
+    // One flip of the coin: a 32-bit xorshift step, its lowest bit the side. It costs three shifts and three xors and
+    // allocates nothing, where a seeded System.Random is the legacy generator - built per heap, and slow to draw from.
+    private bool IsHeads()
+    {
+        _coin ^= _coin << FirstShift;
+        _coin ^= _coin >> SecondShift;
+        _coin ^= _coin << ThirdShift;
+        return (_coin & 1) == 0;
     }
 
     private sealed class Node(Element value)

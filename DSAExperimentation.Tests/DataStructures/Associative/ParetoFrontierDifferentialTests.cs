@@ -1,5 +1,4 @@
 using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.Tests.DataStructures.Associative.Fixtures;
 
 namespace DSAExperimentation.Tests.DataStructures.Associative;
 
