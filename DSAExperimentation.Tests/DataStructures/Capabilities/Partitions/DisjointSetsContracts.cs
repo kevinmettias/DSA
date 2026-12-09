@@ -5,7 +5,8 @@ namespace DSAExperimentation.Tests.DataStructures.Capabilities.Partitions;
 
 // The disjoint sets' configurations, each running DisjointSetsContractTests (program S), from most general to
 // hard-coded: the reachability partition over a growing graph; the union-find forest under the standard pair and
-// under the pairs that weaken one dimension or both; quick-find; and DisjointSet.
+// under the pairs that weaken one dimension or both; the forest in one array, its roots holding their sizes;
+// quick-find; and DisjointSet.
 public static partial class DisjointSetsContracts
 {
     /// <summary>The components of the graph of unions.</summary>
@@ -26,6 +27,12 @@ public static partial class DisjointSetsContracts
         protected override UnionFindForest<LinkBySize, PathHalving> Create(int count) => new(count);
     }
 
+    /// <summary>The forest under size and full compression, the one-array forest's pair composed.</summary>
+    public sealed class ForestBySizeFullyCompressed : DisjointSetsContractTests<UnionFindForest<LinkBySize, FullCompression>>
+    {
+        protected override UnionFindForest<LinkBySize, FullCompression> Create(int count) => new(count);
+    }
+
     /// <summary>The forest under rank with no compression.</summary>
     public sealed class ForestByRankUncompressed : DisjointSetsContractTests<UnionFindForest<LinkByRank, NoCompression>>
     {
@@ -36,6 +43,12 @@ public static partial class DisjointSetsContracts
     public sealed class ForestNaiveUncompressed : DisjointSetsContractTests<UnionFindForest<LinkNaively, NoCompression>>
     {
         protected override UnionFindForest<LinkNaively, NoCompression> Create(int count) => new(count);
+    }
+
+    /// <summary>Size and full compression in one array, each root holding its negated size.</summary>
+    public sealed class SignedSizes : DisjointSetsContractTests<SignedSizeForest>
+    {
+        protected override SignedSizeForest Create(int count) => new(count);
     }
 
     /// <summary>Every element labelled with its set.</summary>

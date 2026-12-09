@@ -6,16 +6,18 @@ namespace DSAExperimentation.Benchmarks.Tests.StrategySwaps;
 // at most one edge fewer than the vertex count, and every other partition accepts exactly its edges.
 public sealed partial class KruskalPartitionBenchmarksTests
 {
+    public static TheoryData<int> VertexCounts { get; } = new() { 500, 2_000 };
+
     [Theory]
-    [InlineData(500)]
-    [InlineData(2_000)]
+    [MemberData(nameof(VertexCounts))]
     public void StandardDisjointSet_AcceptsFewerEdgesThanVertices(int vertexCount) =>
         Assert.True(BuildHarness(vertexCount).StandardDisjointSet().Count < vertexCount);
 
-    [Fact]
-    public void Setup_CalledAgain_RebuildsTheSameGraph()
+    [Theory]
+    [MemberData(nameof(VertexCounts))]
+    public void Setup_CalledAgain_RebuildsTheSameGraph(int vertexCount)
     {
-        var harness = BuildHarness(500);
+        var harness = BuildHarness(vertexCount);
         var first = harness.StandardDisjointSet();
         harness.Setup();
 
@@ -23,8 +25,7 @@ public sealed partial class KruskalPartitionBenchmarksTests
     }
 
     [Theory]
-    [InlineData(500)]
-    [InlineData(2_000)]
+    [MemberData(nameof(VertexCounts))]
     public void ForestBySizeHalved_AcceptsTheStandardEdges(int vertexCount)
     {
         var harness = BuildHarness(vertexCount);
@@ -33,8 +34,7 @@ public sealed partial class KruskalPartitionBenchmarksTests
     }
 
     [Theory]
-    [InlineData(500)]
-    [InlineData(2_000)]
+    [MemberData(nameof(VertexCounts))]
     public void ForestNaiveUncompressed_AcceptsTheStandardEdges(int vertexCount)
     {
         var harness = BuildHarness(vertexCount);
@@ -43,8 +43,16 @@ public sealed partial class KruskalPartitionBenchmarksTests
     }
 
     [Theory]
-    [InlineData(500)]
-    [InlineData(2_000)]
+    [MemberData(nameof(VertexCounts))]
+    public void SignedSizes_AcceptsTheStandardEdges(int vertexCount)
+    {
+        var harness = BuildHarness(vertexCount);
+
+        Assert.Equal(harness.StandardDisjointSet(), harness.SignedSizes());
+    }
+
+    [Theory]
+    [MemberData(nameof(VertexCounts))]
     public void QuickFindLabels_AcceptsTheStandardEdges(int vertexCount)
     {
         var harness = BuildHarness(vertexCount);
@@ -53,8 +61,7 @@ public sealed partial class KruskalPartitionBenchmarksTests
     }
 
     [Theory]
-    [InlineData(500)]
-    [InlineData(2_000)]
+    [MemberData(nameof(VertexCounts))]
     public void Reachability_AcceptsTheStandardEdges(int vertexCount)
     {
         var harness = BuildHarness(vertexCount);

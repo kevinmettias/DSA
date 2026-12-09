@@ -5,8 +5,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
 // The disjoint-sets experiment (program S; ARCHITECTURE 21.10): one script of unions and queries run over every
 // implementation of IDisjointSets through one generic loop - the reachability partition over a growing graph, the
-// union-find forest under four policy pairs, quick-find and the hard-coded DisjointSet - against the same loop
-// written directly over DisjointSet, the baseline, so the contract's own dispatch is a row of its own. Each arm
+// union-find forest under five policy pairs, the forest in one array with its roots holding their sizes (beside the
+// composed pair it fuses, size and full compression, so the row isolates the representation), quick-find and the
+// hard-coded DisjointSet - against the same loop written directly over DisjointSet, the baseline, so the contract's
+// own dispatch is a row of its own. Each arm
 // builds its structure from the element count, so construction is in every row. The chain script is the union
 // order that builds a path under naive linking. Quick-find relabels and the reachability partition walks a whole
 // component on every find, so both grow quadratically; the sizes stay where they finish.
@@ -38,6 +40,14 @@ public class DisjointSetsBenchmarks
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public bool[] ForestBySizeHalved() => DisjointSetsRun.Of(new UnionFindForest<LinkBySize, PathHalving>(_workload.Count), _workload);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public bool[] ForestBySizeFullyCompressed() => DisjointSetsRun.Of(new UnionFindForest<LinkBySize, FullCompression>(_workload.Count), _workload);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public bool[] SignedSizes() => DisjointSetsRun.Of(new SignedSizeForest(_workload.Count), _workload);
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]

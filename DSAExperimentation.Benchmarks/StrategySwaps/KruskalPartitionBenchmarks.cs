@@ -8,8 +8,8 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
 // The disjoint-sets family measured inside a real algorithm (program S; ARCHITECTURE 21.10): Kruskal over one
 // compressed weighted graph with its partition a strategy - the hard-coded DisjointSet (the baseline), the
-// union-find forest under size and halving and under naive linking with no compression, quick-find and the
-// reachability partition. The sort of the candidate edges is the same in every row; what differs is the partition
+// union-find forest under size and halving and under naive linking with no compression, the forest in one array
+// with its roots holding their sizes, quick-find and the reachability partition. The sort of the candidate edges is the same in every row; what differs is the partition
 // each IsConnected and Union reaches. Quick-find and the reachability partition grow quadratically, which bounds
 // the sizes.
 public class KruskalPartitionBenchmarks
@@ -39,6 +39,12 @@ public class KruskalPartitionBenchmarks
     public List<(int A, int B, int Weight)> ForestNaiveUncompressed() =>
         MinimumSpanningTree.KruskalDense<CompressedWeightedSuccessors<int>, DenseRangeVertices, int, CompressedWeightedEdges<int>, int, UnionFindForest<LinkNaively, NoCompression>>(
             new(_workload.Compressed), new(_workload.VertexCount), new UnionFindForest<LinkNaively, NoCompression>(_workload.VertexCount));
+
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public List<(int A, int B, int Weight)> SignedSizes() =>
+        MinimumSpanningTree.KruskalDense<CompressedWeightedSuccessors<int>, DenseRangeVertices, int, CompressedWeightedEdges<int>, int, SignedSizeForest>(
+            new(_workload.Compressed), new(_workload.VertexCount), new SignedSizeForest(_workload.VertexCount));
 
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]

@@ -64,6 +64,24 @@ public sealed partial class DisjointSetsBenchmarksTests
 
     [Theory]
     [MemberData(nameof(Workloads))]
+    public void ForestBySizeFullyCompressed_AnswersTheDirectBaseline(UnionScript script, int count)
+    {
+        var harness = BuildHarness(script, count);
+
+        Assert.Equal(harness.DirectOverDisjointSet(), harness.ForestBySizeFullyCompressed());
+    }
+
+    [Theory]
+    [MemberData(nameof(Workloads))]
+    public void SignedSizes_AnswersTheDirectBaseline(UnionScript script, int count)
+    {
+        var harness = BuildHarness(script, count);
+
+        Assert.Equal(harness.DirectOverDisjointSet(), harness.SignedSizes());
+    }
+
+    [Theory]
+    [MemberData(nameof(Workloads))]
     public void ForestByRankUncompressed_AnswersTheDirectBaseline(UnionScript script, int count)
     {
         var harness = BuildHarness(script, count);
