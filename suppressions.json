@@ -4795,6 +4795,27 @@
       "reason": "The shared Try prefix is the member under test: the test-naming convention (Method_Scenario_Expected) puts the member first, as WindowReadingsTests.cs's waiver states, and an allocator's whole surface is TryAllocate and TryRelease, so every test of it shares the prefix.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/SizeIndexedBestFitAllocatorTests.cs",
+      "reason": "The shared Try prefix is the member under test: the test-naming convention (Method_Scenario_Expected) puts the member first, as WindowReadingsTests.cs's waiver states, and a contiguous allocator's behavior is TryAllocate and TryRelease.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/ContiguousAllocatorLawTests.cs",
+      "reason": "The model's TryAllocate and TryRelease restate the contract it checks, and TryHeldRun follows the same Try-out convention, as CircularBuffer.cs's waiver allows: the prefix is the TryGetValue idiom, not a hidden module.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/RunLengthsTests.cs",
+      "reason": "The shared Next prefix is the member under test: the test-naming convention (Method_Scenario_Expected) puts the member first, as WindowReadingsTests.cs's waiver states, and RunLengths has no other member.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

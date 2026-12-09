@@ -1,4 +1,5 @@
 using DSAExperimentation.Benchmarks.ProblemSolutions;
+using DSAExperimentation.Benchmarks.StrategySwaps;
 
 namespace DSAExperimentation.Benchmarks.Tests;
 
@@ -53,6 +54,8 @@ internal static class ArmAgreement
             "LeetCode accepts any valid BST without the key, and one arm rebuilds a balanced tree where the other deletes in place.",
         [typeof(InsertIntoABinarySearchTreeBenchmarks)] =
             "LeetCode accepts any valid tree, and each arm answers with the root of the different tree it builds.",
+        [typeof(ContiguousAllocatorBenchmarks)] =
+            "First-fit and best-fit are two selection rules that hand out different starts for the same requests; the arms of each rule agree, which ContiguousAllocatorBenchmarksTests holds.",
     };
 
     private const string RandomDraw =

@@ -1210,7 +1210,7 @@ beneath for generational handles), `Timed/` (entries that lapse: deadlines, expi
 
 | Folder | Holds |
 | --- | --- |
-| `Allocation/` | `SegmentPool`, `PoolSegment` — variable-length workspaces rented from one caller-provided buffer, the free space managed by an `IContiguousAllocator` type argument (its first consumer: first-fit or best-fit); the pool tracks live segments, so a stale or invented segment is refused rather than aliasing another renter's memory; `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set; implements `Allocation/IAllocator` for a growable universe; `QueueSmallestFreeAllocator`, `OrderedSmallestFreeAllocator`, `ScanSmallestFreeAllocator`, `AllocationReadings` — the same rule with its released numbers in any minimum-first priority queue or any removable ordered set, the scanned flags as its problem-minimal arm, and the seat-manager replay they are measured under (program S); `IAllocator`, `BoundedAllocator`, `IContiguousAllocator`, `FirstFitContiguousAllocator`, `BestFitContiguousAllocator` — the allocation family's relations: the smallest free identity of a fixed pool, refusing once every identity is held; and runs of consecutive identities with exact release and neighbour coalescing, the two selection strategies taking different runs for one call sequence (the architecture review of 2026-12-04) |
+| `Allocation/` | `SegmentPool`, `PoolSegment` — variable-length workspaces rented from one caller-provided buffer, the free space managed by an `IContiguousAllocator` type argument (its first consumer: first-fit or best-fit); the pool tracks live segments, so a stale or invented segment is refused rather than aliasing another renter's memory; `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set; implements `Allocation/IAllocator` for a growable universe; `QueueSmallestFreeAllocator`, `OrderedSmallestFreeAllocator`, `ScanSmallestFreeAllocator`, `AllocationReadings` — the same rule with its released numbers in any minimum-first priority queue or any removable ordered set, the scanned flags as its problem-minimal arm, and the seat-manager replay they are measured under (program S); `CellScanContiguousAllocator`, `SizeIndexedBestFitAllocator`, `ContiguousReadings` — first-fit by a scan of one flag per identity, best-fit with the free runs indexed by size in any order-statistic set and merged by boundary tags, and the memory replay they are measured under (program S); `IAllocator`, `BoundedAllocator`, `IContiguousAllocator`, `FirstFitContiguousAllocator`, `BestFitContiguousAllocator` — the allocation family's relations: the smallest free identity of a fixed pool, refusing once every identity is held; and runs of consecutive identities with exact release and neighbour coalescing, the two selection strategies taking different runs for one call sequence (the architecture review of 2026-12-04) |
 | `Allocation/Arenas/` | `GenerationalArena`, `DenseGenerationalArena`, `ArenaHandle` — values in reusable slots named by (slot, generation) handles that go stale when their value is removed, each handle scoped to the arena that issued it so no other arena resolves it (B2), so a stale handle never reaches the value that reuses its slot; the slot choice is an `IAllocator<int>` type argument (smallest-free packs low, bounded caps the arena); the dense form composes a GenerationalArena of packed positions, keeping the values contiguous for iteration and repointing the moved value's handle on each swap-removal |
 | `Caches/` | `ICache`, `CacheConstants`, `LruCache`, `LfuCache`, `IEvictionPolicy`, `FifoEvictionPolicy`, `RandomEvictionPolicy`, `MruEvictionPolicy`, `PolicyCache` (§13.7); the least-recently-used arms (program S): `LruEvictionPolicy`, the linked recency order as a policy, `StampedLruPolicy`, uses stamped in any ordered set, and `ScanLruCache`, scanned arrays; the least-frequently-used arms: `LfuEvictionPolicy`, the frequency buckets as a policy, `RankedLfuPolicy`, ranks in any ordered set, and `ScanLfuCache`; `CacheReadings`, a read-through cache's hits (LC 146) over any `ICache`, the cache contract's consumer; `TtlCache` — a key-value map whose entries lapse a fixed time after they were last set, over the shared `TimedEntries` store (the hash map for values, one deadline per life); an entry lapsing forgets its key, `Remove` forgets one early, `Purge` forgets every lapsed entry on demand, and setting a key again restarts its life (the architecture review of 2026-12-04, its Mechanisms family); `IdleCache` — the expiration family's idle configuration beside `TtlCache`: the same `TimedEntries` store with one rule changed, a read restarting the life, so an entry lapses a fixed time after its last use or set; a lapsed entry forgets its key, `Remove` forgets one early, and `Purge` forgets every lapsed entry on demand (the architecture review of 2026-12-04, its Mechanisms family) |
 | `Navigation/` | `NavigationHistory` — back-and-forward navigation over a linear history (browser history, undo and redo): a visit discards the items ahead and becomes current; kept in an `ICursorSequence` type argument, the contract's first consumer, because its two witnesses trade exactly the costs navigation spends (two stacks: O(1) visits, O(k) moves; index-backed: O(1) moves, O(n) visits) |
@@ -5733,7 +5733,7 @@ values unless that measures slower than making and unmaking moves. The foundatio
     already states `IRemovableOrderedSet` through `IOrderStatisticSet` and takes any comparer. The copy, its tests
     and its waivers are removed; the suite, the consumer test, the benchmark and the allocation family use the
     existing class, and its own mutations are proved against the ordered-set suite. Run 22's sorted-array
-    figures below were taken on the copy; run 26 measures the existing class.
+    figures below were taken on the copy; run 26's, after them, on the existing class.
   - *Consumer.* `OrderedSetReadings` (`Algorithms/Associative/`): the spread between the least and greatest held value
     after each insertion or deletion of a stream (LC 2034's extremes).
   - *Verification.* The sorted array joins the removable ordered-set suite against its sorted-set model, and the
@@ -5751,6 +5751,11 @@ values unless that measures slower than making and unmaking moves. The foundatio
     and at 10,000 its shifts read 2.66 and 2.79; the treap reads 1.42 random and 0.84 ascending, the skip list 1.95
     and 2.26 with 1.6 times the memory. Balance pays only against the order that defeats its absence, and the array's
     contiguity pays until the shifts outgrow it.
+  - *Measured again (run 26, 2026-12-09), on the existing class; the pass overlapped a test run and several rows
+    carry errors of 10 to 17 percent.* The sorted array reads 0.84 random and 0.33 ascending at 1,000 and 1.80 and
+    1.42 at 10,000 - run 22's verdict, fastest at 1,000 and overtaken at 10,000, at magnitudes neither pass pins down
+    alone. The rest keep run 22's order: the unbalanced tree 0.67 and 0.76 random against 12.96 and 68.28 ascending,
+    the treap 0.63 to 1.20, the skip list 1.71 to 2.57.
 
 - **Unweighted graph representations under one walk (2026-12-09).** The weighted graph had two representations measured
   under Kruskal and Prim; the unweighted graph had the node graph and nothing to compare it with under `ISuccessors`.
@@ -5844,7 +5849,40 @@ values unless that measures slower than making and unmaking moves. The foundatio
     the dedicated allocator: the bounded one, the queue arm over the same heap, the int-specialized heap and the
     pairing heap, the ordered arm over the AVL tree and the sorted array, and the scan.
   - *Records.* The queue arm over the same heap to the dedicated allocator: the boundary alone. The ordered arm:
-    flags traded for membership queries. The scan: every container traded for a walk. Not yet run.
+    flags traded for membership queries. The scan: every container traded for a walk.
+  - *Measured, one pass (run 26, 2026-12-09; its first half overlapped a test run).* Ratios to the dedicated
+    allocator at 32 and 2,048 seats, one hole and then half released. The bounded allocator and the general arm over
+    the same binary heap run level with it, 0.92 to 1.04: the queue boundary costs nothing measurable. The
+    int-specialized heap is the fastest container arm everywhere, 0.64 to 0.81 - specializing the component pays
+    where abstracting over it cost nothing. The pairing heap reads 1.17 to 1.59 and the AVL tree 1.55 to 2.32, both
+    allocating 3.5 times the memory, a node per release; the sorted array 1.22 to 1.89 at the heaps' memory. The
+    scan's cost is the walk to the lowest hole: 2.54 at 32 seats with one hole and 41.7 at 2,048, yet with half of
+    32 seats released it is the fastest arm of all, 0.53 - a walk over 32 flags beats a heap's pops - and 5.25 at
+    2,048.
+
+- **Contiguous allocation scanned, searched and replayed (2026-12-09).** `FirstFitContiguousAllocator` and
+  `BestFitContiguousAllocator` share one list of free runs, scanned on every request, and were checked against a
+  model but never measured. Built:
+  - *Contract.* `IContiguousAllocator`, already stated by both, with its selection rule as each arm's own law.
+  - *Configurations.* First-fit over the run list, and `CellScanContiguousAllocator`, its problem-minimal arm - one
+    held flag per identity and one length per start, a request walking the flags for the first free stretch long
+    enough, which is first-fit's own start; best-fit over the run list, and `SizeIndexedBestFitAllocator<TBySize>`,
+    the general arm - each free run's length and start packed into a long in any `IOrderStatisticSet<long>`, the
+    best run the member at the rank of (length, 0), with boundary tags finding a release's free neighbours in O(1) -
+    over the order-statistic treap and the sorted array.
+  - *Consumer.* `ContiguousReadings` (`Mechanisms/Allocation/`): LC 2502's memory allocator, requests stamped with
+    an owner and frees of every run an owner holds, the starts, refusals and freed units answered.
+  - *Verification.* The differential model test became `ContiguousAllocatorLawTests`, its seeds kept, over the five
+    configurations at two universes, each against its own rule. Five mutations were each killed: the cell scan
+    counting held cells, its release ignoring the length, the size index skipping runs of exactly the length asked,
+    the merge dropping the following run, and the reading counting only an owner's last run.
+  - *Benchmarks.* `ContiguousAllocatorBenchmarks`: 20,000 seeded steps, one owner per eight identities so demand
+    passes capacity, at 1,024 and 16,384 identities under small runs and under small runs with one in sixteen
+    large (`RunLengthShape`), against first-fit over the run list. The two rules hand out different starts, so
+    `ArmAgreement` lists the class among the benchmarks whose arms answer differently by design, and its own harness
+    holds the arms of each rule to one another.
+  - *Records.* The cell scan to the run list: drops the runs for a walk over every cell. The size index to the run
+    list: trades a scan of every run for two searches. Not yet run.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

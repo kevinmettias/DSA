@@ -2,34 +2,47 @@ using DSAExperimentation.Mechanisms.Allocation;
 
 namespace DSAExperimentation.Tests.Mechanisms.Allocation;
 
-// A differential test of the contiguous strategies (the review's allocation family): a seeded stream
-// of requests and releases - of runs the model holds, of pairs that may or may not name one, and of
-// free-count questions - must answer exactly as a model of the stated rules: the free runs are the
-// maximal stretches of unallocated identities; first-fit takes the earliest run long enough and
-// best-fit the smallest such run, the earlier start on a length tie; a release succeeds only for the
-// start and length a request was given, and the neighbours merge again.
-public sealed partial class ContiguousAllocatorModelTests
+// The contiguous laws over IContiguousAllocator (the review's allocation family; program S), run by every arm under the
+// rule it states: a seeded stream of requests and releases - of runs the model holds, of pairs that may or may not name
+// one, and of free-count questions - must answer exactly as a model of the stated rules: the free runs are the maximal
+// stretches of unallocated identities; first-fit takes the earliest run long enough and best-fit the smallest such run,
+// the earlier start on a length tie; a release succeeds only for the start and length a request was given, and the
+// neighbours merge again. Two universes: a small one that fills and refuses often, and a larger one that fragments.
+public abstract class ContiguousAllocatorLawTests<TAllocator>
+    where TAllocator : IContiguousAllocator
 {
-    private const int Capacity = 8;
-
+    private const int SmallCapacity = 8;
+    private const int LargeCapacity = 64;
     private const int OpCount = 300;
+    private const int LongestRequest = 6;
+    private const int SmallSeed = 31415;
+    private const int LargeSeed = 27182;
 
-    [Fact]
-    public void FirstFit_AgreesWithItsModel() =>
-        AssertDifferential(
-            new FirstFitContiguousAllocator(Capacity),
-            new ContiguousModel(Capacity, Fit.First),
-            seed: 31415);
-
-    [Fact]
-    public void BestFit_AgreesWithItsModel() =>
-        AssertDifferential(
-            new BestFitContiguousAllocator(Capacity),
-            new ContiguousModel(Capacity, Fit.Best),
-            seed: 27182);
-
-    private static void AssertDifferential(IContiguousAllocator allocator, ContiguousModel model, int seed)
+    /// <summary>The selection rule an arm states.</summary>
+    protected enum Fit
     {
+        /// <summary>The earliest free run long enough.</summary>
+        First,
+
+        /// <summary>The smallest free run long enough, the earlier start on a tie.</summary>
+        Best,
+    }
+
+    /// <summary>The rule this configuration states.</summary>
+    protected abstract Fit Rule { get; }
+
+    [Fact]
+    public void Steps_ASmallUniverse_AnswerAsTheRuleModel() => AssertDifferential(SmallCapacity, SmallSeed);
+
+    [Fact]
+    public void Steps_ALargerUniverse_AnswerAsTheRuleModel() => AssertDifferential(LargeCapacity, LargeSeed);
+
+    protected abstract TAllocator Create(int capacity);
+
+    private void AssertDifferential(int capacity, int seed)
+    {
+        var allocator = Create(capacity);
+        var model = new ContiguousModel(capacity, Rule);
         var random = new Random(seed);
 
         for (var op = 0; op < OpCount; op++)
@@ -37,13 +50,13 @@ public sealed partial class ContiguousAllocatorModelTests
             switch (random.Next(0, 4))
             {
                 case 0:
-                    Allocate(allocator, model, random.Next(1, 6));
+                    Allocate(allocator, model, random.Next(1, LongestRequest));
                     break;
                 case 1:
                     ReleaseKnownRun(allocator, model, random);
                     break;
                 case 2:
-                    Release(allocator, model, random.Next(Capacity), random.Next(1, 6));
+                    Release(allocator, model, random.Next(capacity), random.Next(1, LongestRequest));
                     break;
                 default:
                     Assert.Equal(model.FreeCount, allocator.FreeCount);
@@ -52,7 +65,7 @@ public sealed partial class ContiguousAllocatorModelTests
         }
     }
 
-    private static void Allocate(IContiguousAllocator allocator, ContiguousModel model, int length)
+    private static void Allocate(TAllocator allocator, ContiguousModel model, int length)
     {
         var modelAllocated = model.TryAllocate(length, out var expectedStart);
         var allocatorAllocated = allocator.TryAllocate(length, out var actualStart);
@@ -65,7 +78,7 @@ public sealed partial class ContiguousAllocatorModelTests
         }
     }
 
-    private static void ReleaseKnownRun(IContiguousAllocator allocator, ContiguousModel model, Random random)
+    private static void ReleaseKnownRun(TAllocator allocator, ContiguousModel model, Random random)
     {
         if (model.TryHeldRun(random.Next(model.Count), out var start, out var length) == false)
         {
@@ -75,14 +88,8 @@ public sealed partial class ContiguousAllocatorModelTests
         Release(allocator, model, start, length);
     }
 
-    private static void Release(IContiguousAllocator allocator, ContiguousModel model, int start, int length) =>
+    private static void Release(TAllocator allocator, ContiguousModel model, int start, int length) =>
         Assert.Equal(model.TryRelease(start, length), allocator.TryRelease(start, length));
-
-    private enum Fit
-    {
-        First,
-        Best,
-    }
 
     private sealed class ContiguousModel(int capacity, Fit fit)
     {
@@ -151,38 +158,55 @@ public sealed partial class ContiguousAllocatorModelTests
         // The first or best free run long enough, earlier start on a length tie.
         private int Choose(int length)
         {
-            var bestStart = -1;
-            var bestLength = int.MaxValue;
+            if (_fit == Fit.First)
+            {
+                return FirstLongEnough(length);
+            }
 
+            return SmallestLongEnough(length);
+        }
+
+        private int FirstLongEnough(int length)
+        {
             for (var candidate = 0; candidate < _capacity; candidate++)
             {
-                // Only a run's first identity names the run; a later candidate would offer the
-                // run's tail as if it were a smaller run starting there.
-                if (candidate > 0 && !_allocated[candidate - 1])
-                {
-                    continue;
-                }
-
-                var runLength = RunLengthAt(candidate);
-
-                if (runLength < length)
-                {
-                    continue;
-                }
-
-                if (_fit == Fit.First)
+                if (RunLengthStartingAt(candidate) >= length)
                 {
                     return candidate;
                 }
+            }
 
-                if (runLength < bestLength)
+            return -1;
+        }
+
+        // The smallest run long enough; scanning upward keeps the earlier start on a tie.
+        private int SmallestLongEnough(int length)
+        {
+            var (bestStart, bestLength) = (-1, int.MaxValue);
+
+            for (var candidate = 0; candidate < _capacity; candidate++)
+            {
+                var runLength = RunLengthStartingAt(candidate);
+
+                if (runLength >= length && runLength < bestLength)
                 {
-                    bestStart = candidate;
-                    bestLength = runLength;
+                    (bestStart, bestLength) = (candidate, runLength);
                 }
             }
 
             return bestStart;
+        }
+
+        // The maximal free run the candidate starts, or zero when it starts none. Only a run's first identity names the
+        // run; a later candidate would offer the run's tail as if it were a smaller run starting there.
+        private int RunLengthStartingAt(int candidate)
+        {
+            if (candidate > 0 && !_allocated[candidate - 1])
+            {
+                return 0;
+            }
+
+            return RunLengthAt(candidate);
         }
 
         // The maximal free run starting exactly at the candidate, or zero when it is allocated.
