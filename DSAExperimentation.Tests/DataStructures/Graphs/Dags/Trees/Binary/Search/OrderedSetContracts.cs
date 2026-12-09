@@ -1,7 +1,7 @@
 using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
 using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.DataStructures.Sequences.Sorted;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Binary.Search;
 

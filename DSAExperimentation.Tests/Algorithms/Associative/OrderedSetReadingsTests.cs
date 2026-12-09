@@ -1,5 +1,5 @@
 using DSAExperimentation.Algorithms.Associative;
-using DSAExperimentation.DataStructures.Sequences.Arrays;
+using DSAExperimentation.DataStructures.Sequences.Sorted;
 
 namespace DSAExperimentation.Tests.Algorithms.Associative;
 

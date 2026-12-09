@@ -4748,27 +4748,6 @@
       "expires": "2027-05-01"
     },
     {
-      "check": "check-presumption",
-      "path": "DSAExperimentation/DataStructures/Sequences/Arrays/SortedArraySet.cs",
-      "reason": "Each default! is the TryGetValue/TryParse out-parameter contract of TryGetMinimum and TryGetMaximum (IOrderedSet): the value is meaningful only when the method returns true, and an empty set has no value to give, as the search trees' waivers state.",
-      "owner": "@kmettias",
-      "expires": "2027-05-01"
-    },
-    {
-      "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation/DataStructures/Sequences/Arrays/SortedArraySet.cs",
-      "reason": "'Try' is the attempt-returns-success convention of the BCL (TryParse, TryGetValue), not a hidden module: TryDelete, TryGetMinimum and TryGetMaximum are the members the ordered-set contracts declare, as CircularBuffer.cs's waiver states.",
-      "owner": "@kmettias",
-      "expires": "2027-05-01"
-    },
-    {
-      "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Arrays/SortedArraySetTests.cs",
-      "reason": "The shared prefix Try names the contract members under test, which the test-naming convention (Method_Scenario_Expected) puts first, as SkipListTests.cs's waiver states.",
-      "owner": "@kmettias",
-      "expires": "2027-05-01"
-    },
-    {
       "check": "check-responsibility-extraction",
       "path": "DSAExperimentation.Benchmarks/StrategySwaps/SlidingWindowLimiterBenchmarks.cs",
       "reason": "One controlled-substitution experiment, as BinaryTreeRepresentationBenchmarks.cs's waiver states: the shared Log prefix names the general arm, SlidingWindowLogLimiter, over each bounded queue it keeps its log in, as the Forest prefix names UnionFindForest's configurations in DisjointSetsBenchmarks.cs's waiver.",
