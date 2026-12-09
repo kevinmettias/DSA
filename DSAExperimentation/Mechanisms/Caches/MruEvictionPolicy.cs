@@ -27,8 +27,6 @@ namespace DSAExperimentation.Mechanisms.Caches;
 public readonly struct MruEvictionPolicy<TKey> : IEvictionPolicy<TKey>
     where TKey : notnull
 {
-    private const string NoVictimMessage = "The eviction policy holds no key to give up.";
-
     // Keys in use order, oldest first; the last entry is the most recently used.
     private readonly List<TKey> _recency = [];
     private readonly HashMap<TKey, int> _indexByKey = new();
@@ -93,7 +91,7 @@ public readonly struct MruEvictionPolicy<TKey> : IEvictionPolicy<TKey>
     {
         if (_recency.Count == 0)
         {
-            throw new InvalidOperationException(NoVictimMessage);
+            throw new InvalidOperationException(CacheConstants.NoVictimMessage);
         }
 
         var last = _recency.Count - 1;

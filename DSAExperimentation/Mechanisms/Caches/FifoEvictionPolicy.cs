@@ -17,8 +17,6 @@ namespace DSAExperimentation.Mechanisms.Caches;
 public readonly struct FifoEvictionPolicy<TKey> : IEvictionPolicy<TKey>
     where TKey : notnull
 {
-    private const string NoVictimMessage = "The eviction policy holds no key to give up.";
-
     private readonly Ledger _ledger = new();
 
     /// <summary>Creates a policy with no key recorded.</summary>
@@ -59,7 +57,7 @@ public readonly struct FifoEvictionPolicy<TKey> : IEvictionPolicy<TKey>
             }
         }
 
-        throw new InvalidOperationException(NoVictimMessage);
+        throw new InvalidOperationException(CacheConstants.NoVictimMessage);
     }
 
     private sealed class Ledger

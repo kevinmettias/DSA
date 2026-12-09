@@ -38,7 +38,9 @@ public sealed class SignedSizeForest : IDisjointSets
             root = _entry[root];
         }
 
-        for (var next = element; next != root;)
+        // Stops at the element already pointing at the root, as FullCompression does, so no find stores a link it
+        // would leave unchanged.
+        for (var next = element; next != root && _entry[next] != root;)
         {
             var above = _entry[next];
             _entry[next] = root;

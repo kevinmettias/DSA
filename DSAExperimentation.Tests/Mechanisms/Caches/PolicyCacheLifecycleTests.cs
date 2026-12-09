@@ -1,3 +1,4 @@
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 using DSAExperimentation.Mechanisms.Caches;
 
 namespace DSAExperimentation.Tests.Mechanisms.Caches;
@@ -22,6 +23,14 @@ public sealed class PolicyCacheLifecycleTests
     [Fact]
     public void Mru_UnderRandomSetsReadsAndRemovals_EvictsAsTheRecencyModel()
         => AssertFollowsModel(new PolicyCache<int, int, MruEvictionPolicy<int>>(Capacity, new()), new MruModel());
+
+    [Fact]
+    public void LinkedLru_UnderRandomSetsReadsAndRemovals_EvictsAsTheRecencyModel()
+        => AssertFollowsModel(new PolicyCache<int, int, LruEvictionPolicy<int>>(Capacity, new()), new LruModel());
+
+    [Fact]
+    public void StampedLru_UnderRandomSetsReadsAndRemovals_EvictsAsTheRecencyModel()
+        => AssertFollowsModel(new PolicyCache<int, int, StampedLruPolicy<int, AvlTree<long>>>(Capacity, new(new AvlTree<long>())), new LruModel());
 
     [Fact]
     public void Random_UnderRandomSetsReadsAndRemovals_EvictsExactlyOnePresentKey()
@@ -69,6 +78,8 @@ public sealed class PolicyCacheLifecycleTests
     {
         AssertForgetsRemovedKeys(new FifoEvictionPolicy<int>());
         AssertForgetsRemovedKeys(new MruEvictionPolicy<int>());
+        AssertForgetsRemovedKeys(new LruEvictionPolicy<int>());
+        AssertForgetsRemovedKeys(new StampedLruPolicy<int, AvlTree<long>>(new AvlTree<long>()));
         AssertForgetsRemovedKeys(new RandomEvictionPolicy<int>(new Random(Seed)));
     }
 
@@ -195,6 +206,36 @@ public sealed class PolicyCacheLifecycleTests
         }
 
         public bool Remove(int key) => _order.Remove(key);
+    }
+
+    // Use order of the present keys, most recent last; a set or a read is a use, the least recent is the victim.
+    private sealed class LruModel : IEvictionModel
+    {
+        private readonly List<int> _recency = [];
+
+        public int Count => _recency.Count;
+
+        public bool Contains(int key) => _recency.Contains(key);
+
+        public int Victim() => _recency[0];
+
+        public void OnSet(int key, bool isNew)
+        {
+            if (isNew && _recency.Count == Capacity)
+            {
+                _recency.RemoveAt(0);
+            }
+
+            OnUse(key);
+        }
+
+        public void OnUse(int key)
+        {
+            _recency.Remove(key);
+            _recency.Add(key);
+        }
+
+        public bool Remove(int key) => _recency.Remove(key);
     }
 
     // Use order of the present keys, most recent last; a set or a read is a use, the most recent is the victim.

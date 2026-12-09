@@ -1,0 +1,63 @@
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
+using DSAExperimentation.Mechanisms.Caches;
+
+namespace DSAExperimentation.Tests.Mechanisms.Caches;
+
+// The stamped policy on its own: the victim is the key under the least stamp, a use restamps a key past every other,
+// a removed key's stamp leaves the set, and a policy holding no stamp refuses to name a key. The contract and
+// lifecycle suites hold it inside the cache.
+public sealed partial class StampedLruPolicyTests
+{
+    [Fact]
+    public void SelectVictim_AfterInserts_IsTheEarliest() => Assert.Equal(1, Inserted(1, 2, 3).SelectVictim());
+
+    [Fact]
+    public void OnAccess_TheEarliest_MakesTheNextTheVictim()
+    {
+        var policy = Inserted(1, 2, 3);
+
+        policy.OnAccess(1);
+
+        Assert.Equal(2, policy.SelectVictim());
+    }
+
+    [Fact]
+    public void OnRemove_TheEarliest_TakesItsStampOutOfTheSet()
+    {
+        var stamps = new AvlTree<long>();
+        var policy = Inserted(stamps, 1, 2);
+
+        policy.OnRemove(1);
+
+        Assert.Equal(1, stamps.Count);
+    }
+
+    [Fact]
+    public void OnInsert_AfterEveryKeyLeft_IsTheOnlyVictim()
+    {
+        var policy = Inserted(1);
+        policy.SelectVictim();
+
+        policy.OnInsert(5);
+
+        Assert.Equal(5, policy.SelectVictim());
+    }
+
+    [Fact]
+    public void SelectVictim_NoKeyHeld_IsRefused() =>
+        Assert.Throws<InvalidOperationException>(() => new StampedLruPolicy<int, AvlTree<long>>(new AvlTree<long>()).SelectVictim());
+
+    private static StampedLruPolicy<int, AvlTree<long>> Inserted(params int[] keys) => Inserted(new AvlTree<long>(), keys);
+
+    private static StampedLruPolicy<int, AvlTree<long>> Inserted(AvlTree<long> stamps, params int[] keys)
+    {
+        var policy = new StampedLruPolicy<int, AvlTree<long>>(stamps);
+
+        foreach (var key in keys)
+        {
+            policy.OnInsert(key);
+        }
+
+        return policy;
+    }
+}

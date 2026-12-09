@@ -7,4 +7,6 @@ namespace DSAExperimentation.Mechanisms.Caches;
 internal static class CacheConstants
 {
     public const string InvalidCapacityMessage = "Capacity must be at least 1.";
+
+    public const string NoVictimMessage = "The eviction policy holds no key to give up.";
 }

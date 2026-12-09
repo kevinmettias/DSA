@@ -1210,7 +1210,7 @@ beneath for generational handles), `Timed/` (entries that lapse: deadlines, expi
 | --- | --- |
 | `Allocation/` | `SegmentPool`, `PoolSegment` — variable-length workspaces rented from one caller-provided buffer, the free space managed by an `IContiguousAllocator` type argument (its first consumer: first-fit or best-fit); the pool tracks live segments, so a stale or invented segment is refused rather than aliasing another renter's memory; `SmallestFreeAllocator` — hands out the smallest whole number not currently held, from a first one upward, and takes back the ones it holds; LC 1845's seats, LC 2336's infinite set; implements `Allocation/IAllocator` for a growable universe; `IAllocator`, `BoundedAllocator`, `IContiguousAllocator`, `FirstFitContiguousAllocator`, `BestFitContiguousAllocator` — the allocation family's relations: the smallest free identity of a fixed pool, refusing once every identity is held; and runs of consecutive identities with exact release and neighbour coalescing, the two selection strategies taking different runs for one call sequence (the architecture review of 2026-12-04) |
 | `Allocation/Arenas/` | `GenerationalArena`, `DenseGenerationalArena`, `ArenaHandle` — values in reusable slots named by (slot, generation) handles that go stale when their value is removed, each handle scoped to the arena that issued it so no other arena resolves it (B2), so a stale handle never reaches the value that reuses its slot; the slot choice is an `IAllocator<int>` type argument (smallest-free packs low, bounded caps the arena); the dense form composes a GenerationalArena of packed positions, keeping the values contiguous for iteration and repointing the moved value's handle on each swap-removal |
-| `Caches/` | `ICache`, `CacheConstants`, `LruCache`, `LfuCache`, `IEvictionPolicy`, `FifoEvictionPolicy`, `RandomEvictionPolicy`, `MruEvictionPolicy`, `PolicyCache` (§13.7); `TtlCache` — a key-value map whose entries lapse a fixed time after they were last set, over the shared `TimedEntries` store (the hash map for values, one deadline per life); an entry lapsing forgets its key, `Remove` forgets one early, `Purge` forgets every lapsed entry on demand, and setting a key again restarts its life (the architecture review of 2026-12-04, its Mechanisms family); `IdleCache` — the expiration family's idle configuration beside `TtlCache`: the same `TimedEntries` store with one rule changed, a read restarting the life, so an entry lapses a fixed time after its last use or set; a lapsed entry forgets its key, `Remove` forgets one early, and `Purge` forgets every lapsed entry on demand (the architecture review of 2026-12-04, its Mechanisms family) |
+| `Caches/` | `ICache`, `CacheConstants`, `LruCache`, `LfuCache`, `IEvictionPolicy`, `FifoEvictionPolicy`, `RandomEvictionPolicy`, `MruEvictionPolicy`, `PolicyCache` (§13.7); the least-recently-used arms (program S): `LruEvictionPolicy`, the linked recency order as a policy, `StampedLruPolicy`, uses stamped in any ordered set, and `ScanLruCache`, scanned arrays; `CacheReadings`, a read-through cache's hits (LC 146) over any `ICache`, the cache contract's consumer; `TtlCache` — a key-value map whose entries lapse a fixed time after they were last set, over the shared `TimedEntries` store (the hash map for values, one deadline per life); an entry lapsing forgets its key, `Remove` forgets one early, `Purge` forgets every lapsed entry on demand, and setting a key again restarts its life (the architecture review of 2026-12-04, its Mechanisms family); `IdleCache` — the expiration family's idle configuration beside `TtlCache`: the same `TimedEntries` store with one rule changed, a read restarting the life, so an entry lapses a fixed time after its last use or set; a lapsed entry forgets its key, `Remove` forgets one early, and `Purge` forgets every lapsed entry on demand (the architecture review of 2026-12-04, its Mechanisms family) |
 | `Navigation/` | `NavigationHistory` — back-and-forward navigation over a linear history (browser history, undo and redo): a visit discards the items ahead and becomes current; kept in an `ICursorSequence` type argument, the contract's first consumer, because its two witnesses trade exactly the costs navigation spends (two stacks: O(1) visits, O(k) moves; index-backed: O(1) moves, O(n) visits) |
 | `RateLimiters/` | `SlidingWindowLimiter`, `TokenBucketLimiter` — the family's two configurations: at most a fixed number of admissions in any window of a fixed length (a ring of one slot per moment), and a token bucket refilled at a fixed rate with a burst capacity, its fractional progress carried - behavior the same admit script tells apart (the architecture review of 2026-12-04, its Mechanisms family) |
 | `Timed/` | `IExpiringSet`, `ExpiringSet`, `TtlSet` — the expiration family's set relation and its two configurations: the FIFO of lives (LC 1797's authentication manager) and the deadline-queue TTL map over the cache's machinery; `IDeadlineQueue`, `DeadlineQueue`, `BucketedDeadlineQueue`, `DeadlineEntry`, `DeadlineOrder` — the deadline family's two configurations: arbitrary per-item deadlines on a priority queue, earliest due first with the scheduling sequence breaking ties, and a bounded-horizon ring of buckets with amortized constant-time scheduling and taking, beside `ExpiringSet`'s FIFO form; `TimedEntries` (internal) — the expiration family's shared machinery behind `TtlCache` and `IdleCache`: the hash map for values, one deadline per life, and the saturated expiry, stale-life skip and purge written once, the explicit `Purge` exposing it on demand; the two caches differ only in which read renews (the architecture review of 2026-12-04, its Mechanisms family); `LeaseSet` — one holder per key for a fixed lease length, renewable while held and releasable early, composed over the TTL cache (the architecture review of 2026-12-04, its Mechanisms family) |
@@ -4895,7 +4895,17 @@ values unless that measures slower than making and unmaking moves. The foundatio
     for a root. Benchmarks: both rows join `DisjointSetsBenchmarks`, and the one-array forest joins
     `KruskalPartitionBenchmarks`. Records: forest under size and full compression to the one-array forest adds the
     knowledge that only roots carry a weight and only children a parent, removes the weight array, and keeps every
-    operation. Not yet run.
+    operation.
+  - *Measured, one pass (2026-12-09, run 12).* Ratios to the direct loop over `DisjointSet`, random pairs and the chain
+    at 1,000 and 4,000 elements. The composed forest under rank and full compression held its earlier ratios, 0.63 and
+    0.69 on random pairs and 0.55 and 0.52 on the chain (the random-pairs rows ran while a stray process competed for
+    the machine for two minutes, and read as the earlier pass did). The one-array forest allocated 5.0 KB and 19.6 KB
+    against the composed pair's 9.0 KB and 35.3 KB, but ran slower than that pair: 0.74, 0.81, 0.64 and 0.74 against
+    0.62, 0.58, 0.51 and 0.54. The difference was not the representation. Its compression loop rewrote every element
+    up to the root, the one already pointing there included - a store on nearly every find - where `FullCompression`
+    stops a step short; the loop now stops where the forest's does, so the two rows differ by representation alone,
+    to be measured again. In Kruskal the one-array forest read 0.91 and 1.00 against `DisjointSet`, the forest under
+    size and halving 0.87 and 0.96.
 
 - **Queues and stacks with their general and composed ends (the owner's direction, 2026-12-08).** `IQueue`
   had the circular and linked queues, `IStack` the array, linked and bounded stacks - every one written
@@ -5477,7 +5487,42 @@ values unless that measures slower than making and unmaking moves. The foundatio
   - *Records.* Any priority queue to a dedicated meldable heap: adds the representation, so a meld links roots or
     merges a path instead of moving elements, and removes the moves. Leftist or skew heap to the randomized heap:
     replaces the rank or the swap with a coin. The binomial forest trades the pairing heap's deferred work for a
-    bound on every meld. The scanned list removes every structure and pays O(n) a pop. Not yet run.
+    bound on every meld. The scanned list removes every structure and pays O(n) a pop.
+  - *Measured, one pass (2026-12-09, run 12).* Ratios to the pairing heap at 16 and 512 runs of eight. Melded alone -
+    pushes and melds - the pairing heap's O(1) link is the fastest heap: the leftist 1.50 and 1.44, the skew 1.46 and
+    1.56, the binomial 1.36 and 1.45, while the scanned list, which appends, reads 0.88 and 0.95. Moving elements costs
+    the general arm 3.46 and then 21.78 as the queues grow. Drained as well, the order changes: the skew heap reads
+    1.07 and then 0.91, faster than the pairing heap at 512 runs, the leftist 0.93 and 1.18, the binomial 1.17 and 1.74,
+    the general arm 1.48 and 3.04, and the scanned list's O(n) pop 3.22 and then 28.94. The randomized heap is slowest
+    of the heaps in every row, 2.13 to 5.03, and allocates the most, 356 KB against the pairing heap's 220 KB at 512
+    runs: each heap seeds its own `System.Random`, whose seeded generator is the legacy one, costly to build and to
+    draw from, so the row measures its coin as much as its merge. The leftist and skew heaps allocate the least (200 KB),
+    one node per element; the binomial heap's list of slots adds 68 KB.
+
+- **Least-recently-used eviction given its composed, general and minimal arms (2026-12-09).** `PolicyCache` composes
+  any `IEvictionPolicy`, but LRU - the rule the dedicated `LruCache` hard-wires - was not among its policies, so the
+  dedicated cache had nothing to be compared against under its own rule. Built:
+  - *Arms.* Composed: `LruEvictionPolicy`, the dedicated cache's own `HashMap` and `DoublyLinkedList` behind the policy
+    interface, so `PolicyCache` over it differs from `LruCache` only by keeping the map and the order apart - every use
+    looks its key up twice. General: `StampedLruPolicy<TKey, TStamps>`, each use stamped with the next tick in an
+    injected `IRemovableOrderedSet<long>` and the victim the key under the least stamp, so the ordered-set family's AVL
+    tree, treap and skip list become the cache family's configurations. Problem-minimal: `ScanLruCache`, parallel
+    arrays of keys, values and last-use ticks, every call a scan.
+  - *Consumer.* `CacheReadings` (`Mechanisms/Caches/`, beside the caches, since the Algorithms tier may not read
+    Mechanisms): the hits a read-through cache scores over a request trace (LC 146), a miss loading and setting its key.
+  - *Verification.* `LruCacheContractTests` over six configurations - stamps in the three ordered sets, the linked
+    policy, `LruCache` and the scanned arrays - holds each to a recency model under a seeded stream of sets and reads,
+    count checked after every call, with a read refreshing a key and a capacity below one refused.
+    `PolicyCacheLifecycleTests` holds both new policies to the lifecycle law under removals as well, and to never
+    naming a removed key; the victim message FIFO and MRU each declared now lives in `CacheConstants`, the four
+    policies sharing it. Six mutations were each killed: the linked policy leaving a used key where it was, the stamped policy naming the newest stamp and keeping a used key's old stamp beside its new one, the scanned arrays evicting the most recent slot and not refreshing a read, and the reading counting no hits.
+  - *Benchmarks.* `LruCacheImplementationBenchmarks`: 50,000 seeded requests, four in five on a hot set half the
+    capacity and the rest anywhere in a universe eight times it, at capacities 16 and 1,024, every arm through
+    `CacheReadings` against `LruCache`.
+  - *Records.* `PolicyCache` over the linked policy to `LruCache`: fuses the policy's map into the cache's, removing
+    one lookup per use and the policy boundary. Stamped policy to linked policy: replaces an ordered set's O(log n)
+    restamp with an O(1) relink, which needs the knowledge that a use always moves its key to one end. Scanned arrays:
+    remove both structures and pay O(capacity) a call. Not yet run.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
