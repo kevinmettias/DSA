@@ -4102,6 +4102,13 @@
       "reason": "The shared prefix FirstRedundantEdge is the reading under test: the test-naming convention (Method_Scenario_Expected) puts the member under test first, and the rule's own document names a test prefix as the case not to extract, as SkipListTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Sequences/Text/LongestCommonPrefixQueries.cs",
+      "reason": "The shared prefix Longest joins the class, named for the question it answers, its constructor, which C# names after the class (recorded as Nomos issue N5, as BinarySearchTree.cs's waiver states), and LongestCommonPrefix, the member ICommonPrefixQueries names - one subject, the query, spelled three times by the language and the contract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

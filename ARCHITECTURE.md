@@ -4920,6 +4920,12 @@ values unless that measures slower than making and unmaking moves. The foundatio
     it changes the cost and not the answer - and a test counting the key queries asked now kills it.
   - *Benchmarks, harness-verified, not yet run.* `PrefixMapImplementationBenchmarks`: seeded words stored
     and probes answered by every map through one generic loop, the dense-slot trie the baseline.
+  - *Measured, one pass (2026-12-08).* Ratios to the dense-slot trie at 10,000 words (1,000 in parentheses),
+    allocation in brackets: packed slots 0.46 (0.85) [0.27], hashed children 1.78 (2.23) [1.10], the edge map
+    0.98 (2.62) [0.40], the prefix closure 1.07 (1.98) [0.45], the sorted array 2.34 (2.15) [0.04]. The trie's
+    own store decides more than leaving the tree does: packed slots beat every other arm on time and memory both,
+    and hashing a store per node costs more than one shared edge table; the sorted array trades a little over
+    twice the time for a twenty-seventh of the memory.
   - *Records.* Trie to edge map: removes the per-node child store, keeps the tree; each step hashes a pair
     into one shared table. Trie to sorted array: removes the tree; a set shifts every later key, a query is
     a binary search and one comparison. Trie to prefix closure: removes the tree and the walk; memory grows
@@ -4940,6 +4946,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
     sorted array ranking one high, and the Fenwick select taking the boundary.
   - *Benchmarks, harness-verified, not yet run.* `OrderStatisticImplementationBenchmarks`: seeded values
     inserted with periodic Select and RankOf, the treap the baseline.
+  - *Measured, one pass (2026-12-08).* Ratios to the treap at 20,000 values (1,000 in parentheses): the sorted
+    array 0.83 (0.69), the Fenwick counts 0.17 (0.13). Specializing by value domain wins by six to eight times;
+    the sorted array's O(n) shifts still beat the treap's pointer-chasing O(log n) at twenty thousand.
   - *Records.* Treap to sorted array: removes the tree and its sizes; trades O(log n) updates for O(n) shifts
     and O(1) selection. Treap to Fenwick counts: removes the tree and the comparisons; adds a count per value
     of the universe, so memory follows the universe, not the set. Not built: the balance-and-augmentation
@@ -4964,6 +4973,13 @@ values unless that measures slower than making and unmaking moves. The foundatio
     each killed: the compressed offsets shifted a vertex, and Kruskal accepting disjoint sets of the wrong size.
   - *Benchmarks, harness-verified, not yet run.* `KruskalPartitionBenchmarks`, Kruskal over one compressed graph
     under each partition; `WeightedRepresentationBenchmarks`, Kruskal and Prim over each representation.
+  - *Measured, one pass (2026-12-08).* Kruskal at 2,000 vertices (500 in parentheses), ratios to the standard
+    `DisjointSet`: the forest under size and halving 0.94 (0.95), naive linking 6.8 (3.2), quick-find 2.9 (1.9),
+    the reachability partition 2,161 (617), allocating 2.8 GB a run. Inside the algorithm the composed forest's
+    34-47% lead over `DisjointSet` shrinks to 5-6%: sorting the candidate edges dominates, so a component's
+    difference is diluted by the work around it. Representations, ratios to the adjacency array at 50,000
+    vertices: Kruskal over the compressed runs 1.01, Prim 0.95 over them against 0.59 over the lists - the
+    representation barely shows where an algorithm's own work dominates.
 
 - **Maps and sets under the property contracts (the owner's direction, 2026-12-08).** `HashMap` and `Set` stated
   no contract, though `HashMap` already had `IPropertyMap`'s members and `Set` `IPropertySet`'s under other
@@ -4982,6 +4998,30 @@ values unless that measures slower than making and unmaking moves. The foundatio
     were each killed: the association list never matching, and the sorted map inserting at the front.
   - *Benchmarks, harness-verified, not yet run.* `PropertyMapImplementationBenchmarks`: a frequency count from a
     handful of keys up, where hashing's fixed cost can lose to a scan.
+  - *Measured, one pass (2026-12-08).* Ratios to the chained `HashMap` at 4,096 steps (256; 16): the BCL
+    dictionary 0.55 (0.81; 0.73), open addressing 0.57 (0.67; 0.61), direct addressing 0.10 (0.16; 0.18), the
+    sorted array 12.3 (3.9; 2.0), the association list 109 (11; 1.11). The library's chained map is the slowest
+    hash table, both alternatives beating it by a third to a half; direct addressing, the key's domain made the
+    index, wins by five to ten times; and the association list draws level with hashing only at a handful of
+    keys.
+
+- **The longest common prefix under one contract (the owner's direction, 2026-12-08).**
+  `LongestCommonPrefixQueries` declined a contract as "the one structure that answers this query naturally", and
+  hard-coded a segment tree for its range minimum though its own comment named the sparse table as the other
+  choice. Built:
+  - *Contract.* `ICommonPrefixQueries` (`Capabilities/SubstringIndexes/`): the longest common prefix of two
+    suffixes of one text, from which substring equality and a text's period follow.
+  - *Arms.* Composed: `LongestCommonPrefixQueries<TRangeMinimum>`, the suffix array with its range minimum a type
+    argument - a segment tree or a sparse table, both the library's. Probabilistic: `HashedCommonPrefix`, the
+    rolling hash searched by length. Problem-minimal: `DirectCommonPrefix`, the characters compared.
+  - *Consumer.* `PeriodReadings.SmallestDividingPeriodOf` (`Algorithms/Sequences/StringMatching/`), LC 459.
+  - *Verification.* `CommonPrefixContractTests` over the four, every pair of positions of seeded two-letter
+    texts against a direct count. Four mutations were each killed: the hashed search keeping the wrong half,
+    the direct comparison reading past the end, the suffix array including one neighbour too many, and the
+    period reading not requiring the period to divide the length - the last only once a text whose period
+    does not divide it (abcab) was among the cases.
+  - *Benchmarks, harness-verified, not yet run.* `CommonPrefixImplementationBenchmarks`: random and periodic texts,
+    preparation in every row.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

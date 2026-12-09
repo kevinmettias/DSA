@@ -15303,7 +15303,8 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     - *Structures with no contract at all* - a second inventory, of public classes and structs that name no
       interface (58, most of them views, enumerators, nodes, or graph representations reached through their
       witnesses), finds seven more families with no shared contract and real alternatives, ranked: substring
-      equality (`RollingHash`, probabilistic, against `LongestCommonPrefixQueries`, exact, and a naive
+      equality (**built 2026-12-08** as the longest common prefix it follows from, `ICommonPrefixQueries`, with the
+      suffix array's range minimum injected) (`RollingHash`, probabilistic, against `LongestCommonPrefixQueries`, exact, and a naive
       comparison); two-dimensional range sums (`MatrixPrefixSums`, static, against a 2-D Fenwick tree and a
       naive sum); keyed disjoint sets (`KeyedDisjointSet` against a dictionary-of-parents forest); interval overlap
       (`IntervalSet` and `IntervalSearchTree` with a sorted scan); multi-pattern matching (`AhoCorasick` against

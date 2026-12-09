@@ -1,4 +1,6 @@
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 using DSAExperimentation.DataStructures.Sequences.Text;
+using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
 using DSAExperimentation.Tests.DataStructures.Capabilities.SubstringIndexes.Fixtures;
 using SuffixArrayStructure = DSAExperimentation.DataStructures.Sequences.Text.SuffixArray;
 
@@ -43,6 +45,9 @@ public sealed partial class LongestCommonPrefixQueriesTests
         Assert.Throws<ArgumentOutOfRangeException>(
             () => Build(Banana).LongestCommonPrefix(position, 0));
 
-    private static LongestCommonPrefixQueries Build(string text) =>
-        new(new SuffixArrayStructure(text));
+    [Fact]
+    public void Length_IsTheTextsLength() => Assert.Equal(Banana.Length, Build(Banana).Length);
+
+    private static LongestCommonPrefixQueries<SegmentTree<int, Minimum<int>>> Build(string text) =>
+        new(new SuffixArrayStructure(text), values => new(values));
 }
