@@ -1139,9 +1139,9 @@ co-locates with it:
 | `Sequences/Arrays/` | `ContiguousGroupBuffer`, `ContiguousGroupBufferStorage` (§14.1); `DynamicArrayStorage`, `DynamicArray` (§14.3); `IIndexedBuffer` and its three witnesses by growth law - `FixedIndexedBuffer` (never grows), `GrowableIndexedBuffer` (doubles and copies), `SegmentedIndexedBuffer` with `SegmentedIndexedBufferStorage` (adds a fixed-size chunk and moves no element, B3) |
 | `Sequences/Circular/` | `CircularBuffer`, `IBufferCapacity`, `UnboundedCapacity`, `BoundedCapacity` — the wraparound structure the queue family configures, with its capacity a witness (§20) |
 | `Sequences/Cursors/` | `CursorSequence` — a sequence edited and read at a cursor between two `DynamicArray`s, the composition `Stack` makes with a cursor in place of LIFO (§4.1). LC 2296's text editor uses it; LC 1472's browser history declined it, measured, because its jumps of k pages cost O(k) transfers here against an index's O(1), which `ArrayCursorSequence` now supplies under the shared `ICursorSequence` capability; `GapBufferCursorSequence`, one array with a gap at the cursor, the editor's own structure (program S) |
-| `Sequences/Deques/` | `Deque`, `BoundedDeque` — `CircularBuffer` unbounded and bounded (§20); `LinkedDeque`; `TwoStackDeque`, `BlockDeque` and `ShiftingDeque`, the composed, chunked and problem-minimal arms; all held to one deque contract suite (program S) |
+| `Sequences/Deques/` | `Deque`, `BoundedDeque` — `CircularBuffer` unbounded and bounded (§20); `CappedDeque`, any deque with a cap, the bounded deque's general arm (program S); `LinkedDeque`; `TwoStackDeque`, `BlockDeque` and `ShiftingDeque`, the composed, chunked and problem-minimal arms; all held to one deque contract suite (program S) |
 | `Sequences/Deques/Monotonic/` | `IWindowOrder`, `MaxWindowOrder`, `MinWindowOrder`, `MonotonicDeque` — composes the unbounded `CircularBuffer` (§19.1, §20); `MinMaxWindow` — one `MonotonicDeque` per order (§19.1); `MonotonicDeque` states `IWindowAggregate` (program S) |
-| `Sequences/Deques/Queues/` | `Queue`, `BoundedQueue` — `CircularBuffer` unbounded and bounded, restricted to FIFO's ends (§20); `LinkedQueue`; the general and composed arms of `IQueue` (program S, §17.10's decision log): `DequeAsQueue`, any deque restricted to a queue, and `StackPairQueue`, a queue composed from any two stacks |
+| `Sequences/Deques/Queues/` | `Queue`, `BoundedQueue` — `CircularBuffer` unbounded and bounded, restricted to FIFO's ends (§20); `CappedQueue`, any queue with a cap, the bounded queue's general arm (program S); `LinkedQueue`; the general and composed arms of `IQueue` (program S, §17.10's decision log): `DequeAsQueue`, any deque restricted to a queue, and `StackPairQueue`, a queue composed from any two stacks |
 | `Sequences/Deques/Stacks/` | `Stack` — composes `DynamicArray` (§4.1); `BoundedStack`, a stack over a caller's `IIndexedBuffer` with a stated capacity, `TryPush` refusing past it so an algorithm can report which stack ran out (C2); `LinkedStack`; `DequeAsStack`, any deque restricted to a stack, the general arm of `IStack` (program S) |
 | `Sequences/Linked/` | `SkipList` and `SkipListNode`, an ordered set that is not a tree (R5); `DoublyLinkedList`, `DoublyLinkedListNode`, the one linked node with `Previous` added (§13.7, §13.11); `LinkedNode` — the one linked node: a value and the forward link every list has, from which the singly, doubly and random-pointer nodes derive; `CycleDetection`, Floyd's walk over the forward link alone (§13.11); `LinkedSuccessors`, the forward links as a graph-tier successor topology, so a graph engine walks any linked configuration, and `DoublyLinkedPredecessors`, the doubly linked list's reverse links as their own graph-tier view (a caller may link a node back into its own list, so neither claims the tree tier), and `RandomPointerSuccessors`, the random-pointer list's path plus reference edges at the graph tier (§13.11); `SinglyLinkedListNode`, `RandomLinkedListNode`, the one linked node with `Random` added (§13.7, §13.11) |
 | `Sequences/Sorted/` | `SortedArraySet`, an order-statistic set held as one sorted array, a rank an index - the contiguous arm of `IOrderStatisticSet` (program S, §17.10's decision log) |
@@ -1197,7 +1197,7 @@ more than one real implementation - the distinguishing question is substitutabil
 | `Sequences/Scans/` | `ExceptSelf` | flat — each position's combination of every other value from one prefix and one suffix scan (`Scan`, in `Domain/Mathematics/Algebra/Monoids/`), so a monoid suffices: the product of all but one with no division |
 | `Sequences/Searching/` | `BinarySearch`, `SearchRange`, `NearestBoundary` (§19.7), `MonotonePredicateSearch`, `IMonotonePredicate` (§9.6), `CompressedCoordinates` (§19.3) | flat — no topology axis at all; `BinarySearch` is generic over `Sequence.IRandomAccessSequence<T>` (§13.6), `MonotonePredicateSearch` over a rule on an integer interval (§9.6) |
 | `Sequences/Selection/` | `HeapSelection`, `OrderStatisticReadings` | flat — top-k selection over any `IPriorityQueue`: the queue holds the best k with the worst on top, O(n log k); its queue-free overload runs a `DaryHeap` over a `FixedIndexedBuffer` of exactly k slots, and a caller may pass one heap over one array to select repeatedly without allocating |; the running k-th smallest and the ranks on arrival over any `IOrderStatisticSet` (program S)
-| `Sequences/SlidingWindow/` | `SlidingWindowSteps`, `SlidingWindowResult`, `SlidingWindowSearch`, `WindowReadings` (every full window's aggregate over any `IWindowAggregate`, program S) | flat — generic over a sequence's item and a caller's mutable window state, no topology axis; the boundary-maintenance family's window sweeps, each removing a left edge only when the condition forces it, with the monotonicity law each one needs stated and unchecked (the architecture review of 2026-12-04, its boundary maintenance table) |
+| `Sequences/SlidingWindow/` | `SlidingWindowSteps`, `SlidingWindowResult`, `SlidingWindowSearch`, `WindowReadings` (every full window's aggregate over any `IWindowAggregate`, program S), `BoundedDequeReadings` (window maxima over any `IBoundedDeque`) and `BoundedQueueReadings` (moving averages over any `IBoundedQueue`) | flat — generic over a sequence's item and a caller's mutable window state, no topology axis; the boundary-maintenance family's window sweeps, each removing a left edge only when the condition forces it, with the monotonicity law each one needs stated and unchecked (the architecture review of 2026-12-04, its boundary maintenance table) |
 | `Sequences/Sorting/` | `MergeSort`, `SortBounds`; `MeldReadings`, k runs merged by melding, the meld contract's consumer (program S) | flat — no topology axis at all, generic over `IMutableRandomAccessSequence<T>` instead (§13.6) |
 | `Sequences/StringMatching/` | `PrefixFunctionSearch`, `ZFunction`, `RollingHashSearch`, `Manacher`, `PeriodReadings`; `IPatternSearch` with its witnesses `PrefixFunctionPatternSearch`, `ZFunctionPatternSearch` and `RollingHashPatternSearch`, `PerPatternMatcher` (one search per pattern, stating `IMultiPatternMatcher`) and `PatternSetReadings` (program S) | flat — over a `ReadOnlySpan<char>` with an optional `IEqualityComparer<char>`, no topology axis and no Representation of this repo's own |
 
@@ -5623,7 +5623,10 @@ values unless that measures slower than making and unmaking moves. The foundatio
     2.16 and in the skip list 3.45. At 1,024 the queue of lives leads by more: the TTL cache's set 2.59, the AVL tree
     3.29, the skip list 4.12 and the scanned list 8.28. The ordered sets allocate four times the queue's memory, a node
     per life. The scanned list allocated 1.7 MB in both rows, which nothing in its design needs: each count's
-    `RemoveAll` captured `now` in a new closure. Its count now compacts the list in place, to be measured again.
+    `RemoveAll` captured `now` in a new closure. Its count now compacts the list in place.
+  - *Measured again after the fix (2026-12-09, run 17).* The scanned list reads 0.80 at lifetime 8, faster than
+    before, and allocates 322 KB, the queue of lives' own amount, where it had allocated 1.7 MB; at 1,024 it reads 9.12.
+    The other arms held their ratios within three percent.
 
 - **Deadline schedules given a general and a minimal arm, a consumer and a benchmark (2026-12-09).** `IDeadlineQueue` had
   the binary heap and the ring of buckets, each tested alone, and nothing measured. Built:
@@ -5642,7 +5645,33 @@ values unless that measures slower than making and unmaking moves. The foundatio
     through `DeadlineReadings` against the fixed binary heap.
   - *Records.* Any priority queue to the fixed binary heap: fixes the component, nothing else. Binary heap to the
     buckets: adds the knowledge that every deadline lies within a bounded horizon, replacing O(log n) ordering with a
-    ring swept in time order. The scanned list removes every structure and pays the pending timers a take. Not yet run.
+    ring swept in time order. The scanned list removes every structure and pays the pending timers a take.
+  - *Measured, one pass (2026-12-09, run 17).* Ratios to the fixed binary heap at horizons 16 and 1,024. The ring of
+    buckets, the dedicated arm, reads 0.63 and 0.38 - the one design here whose cost does not grow with the horizon.
+    Through the general arm the skew heap reads 0.96, faster than the binary heap at the short horizon, and the
+    pairing heap 1.03, both 1.22 to 1.26 at the long one and each allocating 2.9 MB against the array heap's 0.5 MB,
+    a node per entry; the binomial heap reads 1.34 and 2.71. The scanned list reads 0.88 at 16, where few timers are
+    pending, and 7.68 at 1,024.
+
+- **Bounded deques and queues given a general arm, consumers and benchmarks (2026-12-09).** `IBoundedDeque` had one
+  implementation, the fixed-capacity circular buffer, and no contract suite; `IBoundedQueue` had the fixed array and the
+  bounded deque restricted to it. Built:
+  - *Arms.* `CappedDeque<Element, TDeque>` and `CappedQueue<Element, TQueue>`: any deque or queue with a count cap that
+    refuses a push once it holds the capacity, so the circular buffer, the two stacks, the blocks, the linked list and
+    the shifting list become bounded deques, and the circular queue, the linked queue and the two stacks restricted to
+    a queue become bounded queues. The fixed arrays are the dedicated arms: knowing the bound, they allocate exactly
+    that much once and never grow.
+  - *Consumers.* `BoundedDequeReadings` (`Algorithms/Sequences/SlidingWindow/`): each window's maximum (LC 239) by the
+    monotonic deque of positions, the expired position leaving before the new one enters so a deque bounded to the
+    window's width suffices; `BoundedQueueReadings`: the moving average of a stream (LC 346), a full window giving up
+    its oldest value first.
+  - *Verification.* `BoundedDequeContractTests`, new, over six configurations - the fixed array and the five capped
+    deques - against a list model under seeded scripts at both ends, refusals checked at the capacity; the existing
+    `BoundedQueueContractTests` gains the three capped queues. Six mutations were each killed: the capped deque and the capped queue each admitting one more than the capacity, the capped deque's front push ignoring the cap, the window maxima popping the larger value and dropping an expired position a step late, and the moving average never giving up its oldest value.
+  - *Benchmarks.* `BoundedDequeImplementationBenchmarks` (window maxima) and `BoundedQueueImplementationBenchmarks`
+    (moving averages), 100,000 seeded values at windows 8 and 1,024, against the fixed arrays.
+  - *Records.* Any deque or queue with a cap to the fixed array: adds the bound, so the storage is allocated once at
+    exactly the capacity and the cap is the array's own length. Not yet run.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

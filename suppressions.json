@@ -4683,6 +4683,62 @@
       "reason": "TryTake's default! is the standard out-parameter contract (IDeadlineQueue's TryTake, as DeadlineQueue's): the item is meaningful only when the method returns true, as Heap.cs's waiver states; named inline as a `presumption: allow` comment.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Sequences/Deques/CappedDeque.cs",
+      "reason": "'Try' is the attempt-returns-success convention of the BCL (TryParse, TryGetValue), not a hidden module: these are the members the contract declares, as CircularBuffer.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Sequences/Deques/Queues/CappedQueue.cs",
+      "reason": "'Try' is the attempt-returns-success convention of the BCL (TryParse, TryGetValue), not a hidden module: these are the members the contract declares, as CircularBuffer.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Deques/CappedDequeTests.cs",
+      "reason": "The shared prefix Try names the contract members under test, which the test-naming convention (Method_Scenario_Expected) puts first, as SkipListTests.cs's waiver states. The public surface is one test per member the bounded deque declares, as UnionFindForestTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Deques/Queues/CappedQueueTests.cs",
+      "reason": "The shared prefix Try names the contract members under test, which the test-naming convention (Method_Scenario_Expected) puts first, as SkipListTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/BoundedDequeImplementationBenchmarks.cs",
+      "reason": "One controlled-substitution experiment, as BinaryTreeRepresentationBenchmarks.cs's waiver states: the shared Capped prefix names the general arm over each deque or queue it caps, as the Forest prefix names UnionFindForest's configurations in DisjointSetsBenchmarks.cs's waiver.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/BoundedQueueImplementationBenchmarks.cs",
+      "reason": "One controlled-substitution experiment, as BinaryTreeRepresentationBenchmarks.cs's waiver states: the shared Capped prefix names the general arm over each deque or queue it caps, as the Forest prefix names UnionFindForest's configurations in DisjointSetsBenchmarks.cs's waiver.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/BoundedDequeImplementationBenchmarksTests.cs",
+      "reason": "The harness of one experiment, as DisjointSetsBenchmarksTests.cs's waiver states: one test per arm; the Capped prefix is the general arm over each structure it caps.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/BoundedQueueImplementationBenchmarksTests.cs",
+      "reason": "The harness of one experiment, as DisjointSetsBenchmarksTests.cs's waiver states: one test per arm; the Capped prefix is the general arm over each structure it caps.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }
