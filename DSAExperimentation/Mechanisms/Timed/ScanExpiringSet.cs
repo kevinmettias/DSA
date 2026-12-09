@@ -58,7 +58,18 @@ public sealed class ScanExpiringSet<TKey> : IExpiringSet<TKey>
     public int CountAlive(int now)
     {
         Advance(now);
-        _lives.RemoveAll(life => life.Expiry <= now);
+        var kept = 0;
+
+        // Compacts the living entries to the front in place, so a count allocates nothing.
+        for (var position = 0; position < _lives.Count; position++)
+        {
+            if (_lives[position].Expiry > now)
+            {
+                _lives[kept++] = _lives[position];
+            }
+        }
+
+        _lives.RemoveRange(kept, _lives.Count - kept);
         return _lives.Count;
     }
 

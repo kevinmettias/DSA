@@ -4669,6 +4669,20 @@
       "reason": "The shared prefix On names IEvictionPolicy's members under test, which the test-naming convention (Method_Scenario_Expected) puts first, as LruEvictionPolicyTests.cs's waiver states.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/Mechanisms/Timed/PriorityDeadlineQueue.cs",
+      "reason": "TryTake's default! is the standard out-parameter contract (IDeadlineQueue's TryTake, as DeadlineQueue's): the item is meaningful only when the method returns true, as Heap.cs's waiver states; named inline as a `presumption: allow` comment.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/Mechanisms/Timed/ScanDeadlineQueue.cs",
+      "reason": "TryTake's default! is the standard out-parameter contract (IDeadlineQueue's TryTake, as DeadlineQueue's): the item is meaningful only when the method returns true, as Heap.cs's waiver states; named inline as a `presumption: allow` comment.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }
