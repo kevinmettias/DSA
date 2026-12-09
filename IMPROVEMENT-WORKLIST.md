@@ -15327,11 +15327,13 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       extends. Most with fewer than three are strategies a structure takes - algebras, orders, hooks, layouts,
       identities, capacities, state spaces - not structures to derive. The data-structure contracts short of arms,
       ranked by how far a new arm reaches:
-      1. `IPointAddRangeQuery` (the Fenwick tree and the dedicated sum tree): the rectangle family's general rows,
+      1. `IPointAddRangeQuery` (the Fenwick tree and the dedicated sum tree) - **built 2026-12-08**: any
+         point-assign tree made to accumulate, square-root blocks and a plain array: the rectangle family's general rows,
          the range-add family's difference trees and, through them, the interval family's coverage all inject it,
          so each arm added here multiplies across three families. Candidates: the segment tree configured for
          point additions, square-root blocks, and a plain array.
-      2. `IIndexedPriorityQueue` (the indexed heap and the keyed indexed heap): Dijkstra and Prim consume it; an
+      2. `IIndexedPriorityQueue` (the indexed heap and the keyed indexed heap) - **built 2026-12-08**: the tree heap
+         over any shape and the scanned queue. Dijkstra and Prim consume it; an
          array scanned for the minimum, O(V) a pop and O(1) a decrease, is the dense-graph arm, and an indexed d-ary
          heap with its arity injected the general one.
       3. `IMaxXorSet` and `IXorMultiset` (two bit tries each): no scan and no sorted array to measure the tries

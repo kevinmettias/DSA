@@ -11,7 +11,8 @@ namespace DSAExperimentation.Tests.DataStructures.Capabilities.RangeQueries;
 // a plain array: under random point assignments and range queries, SegmentTree over addition and over
 // minimum, the partially specialized BottomUpSegmentTree over both (R5), and the dedicated SumSegmentTree
 // (IPointAssignRangeQuery); under random point additions and range
-// queries, FenwickTree over addition and over xor and the dedicated SumFenwickTree (IPointAddRangeQuery);
+// queries, FenwickTree over addition and over xor, the dedicated SumFenwickTree, the point-assign trees made to
+// accumulate, the square-root blocks under addition and minimum, and the plain array (IPointAddRangeQuery);
 // and over a fixed sequence, every structure whose algebra the workload allows (IRangeQuery) - SparseTable
 // only under minimum, since it needs an idempotent operation. The dedicated Fenwick tree's linear build
 // leaves the slots the general tree's element-by-element build leaves, read through every prefix.
@@ -25,7 +26,8 @@ public sealed partial class RangeFrontierContractTests
     public static TheoryData<string> AssignStructures =>
         ["SegmentTreeSum", "BottomUpSegmentTreeSum", "SumSegmentTree", "SegmentTreeMin", "BottomUpSegmentTreeMin"];
 
-    public static TheoryData<string> AddStructures => ["FenwickTreeSum", "SumFenwickTree", "FenwickTreeXor"];
+    public static TheoryData<string> AddStructures =>
+        ["FenwickTreeSum", "SumFenwickTree", "FenwickTreeXor", "AccumulatingSegmentTreeSum", "AccumulatingSumSegmentTree", "AccumulatingBottomUpMin", "SqrtBlocksSum", "SqrtBlocksMin", "PointAddArraySum"];
 
     public static TheoryData<string> StaticStructures =>
         ["SegmentTreeSum", "BottomUpSegmentTreeSum", "SumSegmentTree", "FenwickTreeSum", "SumFenwickTree", "PrefixSums", "SegmentTreeMin", "BottomUpSegmentTreeMin", "SparseTableMin"];
@@ -129,6 +131,12 @@ public sealed partial class RangeFrontierContractTests
     {
         "FenwickTreeSum" => (new FenwickTree<int, Addition<int>>(values), Sum),
         "SumFenwickTree" => (new SumFenwickTree<int>(values), Sum),
+        "AccumulatingSegmentTreeSum" => (new PointAssignAsPointAdd<int, Addition<int>, SegmentTree<int, Addition<int>>>(new(values)), Sum),
+        "AccumulatingSumSegmentTree" => (new PointAssignAsPointAdd<int, Addition<int>, SumSegmentTree<int>>(new(values)), Sum),
+        "AccumulatingBottomUpMin" => (new PointAssignAsPointAdd<int, Minimum<int>, BottomUpSegmentTree<int, Minimum<int>>>(new(values)), Math.Min),
+        "SqrtBlocksSum" => (new SqrtBlocks<int, Addition<int>>(values), Sum),
+        "SqrtBlocksMin" => (new SqrtBlocks<int, Minimum<int>>(values), Math.Min),
+        "PointAddArraySum" => (new PointAddArray<int, Addition<int>>(values), Sum),
         _ => (new FenwickTree<int, BitwiseXor<int>>(values), (a, b) => a ^ b),
     };
 

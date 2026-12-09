@@ -4263,6 +4263,97 @@
       "reason": "Each harness test names the arm it holds to the k-d tree baseline, so a failing arm names itself; k-d is the structure's literature name - see PointKdTree.cs's own waiver.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/IndexedTreeHeap.cs",
+      "reason": "TryPeek's default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true), the same member Heap.cs and IndexedHeap have; IIndexedPriorityQueue declares the out parameter without MaybeNullWhen, so the implementation cannot annotate it, and the presumption is named inline.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/ScanIndexedQueue.cs",
+      "reason": "TryPeek's default! is the standard TryGetValue/TryParse out-parameter contract (only meaningful when the method returns true), the same member Heap.cs and IndexedHeap have; IIndexedPriorityQueue declares the out parameter without MaybeNullWhen, so the implementation cannot annotate it, and the presumption is named inline.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/IndexedTreeHeap.cs",
+      "reason": "The nine public declarations are IIndexedPriorityQueue's eight members - Count, Contains, PriorityOf, Push, Update, TryPeek, TryPop, Clear - and the constructor: one queue's surface, the contract IndexedHeap states, which a split would only scatter.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/ScanIndexedQueue.cs",
+      "reason": "The nine public declarations are IIndexedPriorityQueue's eight members - Count, Contains, PriorityOf, Push, Update, TryPeek, TryPop, Clear - and the constructor: one queue's surface, the contract IndexedHeap states, which a split would only scatter.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Heaps/IndexedTreeHeapTests.cs",
+      "reason": "One test per member of IIndexedPriorityQueue, each named for the member it holds, so a failing member names itself: the nine public declarations are those eight tests and the class.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Heaps/ScanIndexedQueueTests.cs",
+      "reason": "One test per member of IIndexedPriorityQueue, each named for the member it holds, so a failing member names itself: the nine public declarations are those eight tests and the class.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/DecreaseKeyFrontierBenchmarks.cs",
+      "reason": "One controlled-substitution experiment, not several responsibilities, as BinaryTreeRepresentationBenchmarks.cs's waiver states: one class with one arm per implementation of the dense-key IIndexedPriorityQueue, sharing the workload and parameters so the rows read against each other in one report. The shared TreeHeap prefix names the three shapes of the one general arm, IndexedTreeHeap, and the public surface is those arms, the baseline, the setup and the parameters BenchmarkDotNet requires public.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/DecreaseKeyFrontierBenchmarksTests.cs",
+      "reason": "The harness of one experiment: one test per arm, named for the arm it holds to the baseline, so a failing arm names itself - the shared TreeHeap prefix is the general arm's three shapes, and the public surface is those tests, the baseline's and the setup's, and the workloads they share, as DisjointSetsBenchmarksTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/PointAddImplementationBenchmarks.cs",
+      "reason": "One controlled-substitution experiment, not several responsibilities, as BinaryTreeRepresentationBenchmarks.cs's waiver states: one class with one arm per implementation of IPointAddRangeQuery, sharing the workload and parameters so the rows read against each other in one report. The shared Accumulating prefix names the three configurations of the one general arm, PointAssignAsPointAdd, each over a different point-assign tree, and the public surface is those arms, the baseline, the setup and the parameters BenchmarkDotNet requires public.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/PointAddImplementationBenchmarksTests.cs",
+      "reason": "The harness of one experiment: one test per arm, named for the arm it holds to the baseline, so a failing arm names itself - the shared Accumulating prefix is the general arm's three configurations, and the public surface is those tests, the baseline's and the setup's, and the workloads they share, as DisjointSetsBenchmarksTests.cs's waiver states.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-boolean-predicate",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/IndexedTreeHeap.cs",
+      "reason": "`Contains` is not this file's to choose: it is declared by `IIndexedPriorityQueue`, which IndexedHeap and KeyedIndexedHeap implement under the same name, and every finding this covers is this class implementing that interface member, as DesignHashSetSolution.cs's waiver states for its own contract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-boolean-predicate",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/ScanIndexedQueue.cs",
+      "reason": "`Contains` is not this file's to choose: it is declared by `IIndexedPriorityQueue`, which IndexedHeap and KeyedIndexedHeap implement under the same name, and every finding this covers is this class implementing that interface member, as DesignHashSetSolution.cs's waiver states for its own contract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-function-cohesion",
+      "path": "DSAExperimentation/DataStructures/Graphs/Dags/Trees/Heaps/IndexedTreeHeap.cs",
+      "reason": "check-function-cohesion's own doc calls this rule advisory: 'two clusters over different locals may still be one idea, and extraction has a cost that can outweigh the gain.' BestChildOrSelf finds the children's range and then the best of the node and its children over that range; the loop reads both, so the clusters are one search, and splitting the range out would put a two-line helper between a sift-down and its comparison.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

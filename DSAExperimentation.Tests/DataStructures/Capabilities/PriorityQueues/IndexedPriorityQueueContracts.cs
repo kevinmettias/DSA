@@ -8,7 +8,8 @@ using DSAExperimentation.Tests.DataStructures.Graphs.Fixtures;
 namespace DSAExperimentation.Tests.DataStructures.Capabilities.PriorityQueues;
 
 // The decrease-key queue's configurations, each running IndexedPriorityQueueContractTests: IndexedHeap under
-// both orders, and KeyedIndexedHeap over hashed and over stamped dense maps.
+// both orders, KeyedIndexedHeap over hashed and over stamped dense maps, the general tree heap over binary and
+// 4-ary shapes, and the scanned queue under both orders (program S).
 public static partial class IndexedPriorityQueueContracts
 {
     public sealed class IndexedHeapByMinimumContract : IndexedPriorityQueueContractTests<MinHeapOrder<int>>
@@ -19,6 +20,32 @@ public static partial class IndexedPriorityQueueContracts
     public sealed class IndexedHeapByMaximumContract : IndexedPriorityQueueContractTests<MaxHeapOrder<int>>
     {
         protected override IIndexedPriorityQueue<int, int, MaxHeapOrder<int>> Create() => new IndexedHeap<int, MaxHeapOrder<int>>(Keys);
+    }
+
+    /// <summary>The general tree heap over the binary shape.</summary>
+    public sealed class TreeHeapOverBinaryShapeContract : IndexedPriorityQueueContractTests<MinHeapOrder<int>>
+    {
+        protected override IIndexedPriorityQueue<int, int, MinHeapOrder<int>> Create() => new IndexedTreeHeap<int, MinHeapOrder<int>, BinaryHeapIndex>(Keys, default);
+    }
+
+    /// <summary>The general tree heap over a 4-ary shape.</summary>
+    public sealed class TreeHeapOverFourAryShapeContract : IndexedPriorityQueueContractTests<MaxHeapOrder<int>>
+    {
+        private const int Arity = 4;
+
+        protected override IIndexedPriorityQueue<int, int, MaxHeapOrder<int>> Create() => new IndexedTreeHeap<int, MaxHeapOrder<int>, DaryHeapIndex>(Keys, new(Arity));
+    }
+
+    /// <summary>The scanned queue under the minimum order.</summary>
+    public sealed class ScanIndexedQueueByMinimumContract : IndexedPriorityQueueContractTests<MinHeapOrder<int>>
+    {
+        protected override IIndexedPriorityQueue<int, int, MinHeapOrder<int>> Create() => new ScanIndexedQueue<int, MinHeapOrder<int>>(Keys);
+    }
+
+    /// <summary>The scanned queue under the maximum order.</summary>
+    public sealed class ScanIndexedQueueByMaximumContract : IndexedPriorityQueueContractTests<MaxHeapOrder<int>>
+    {
+        protected override IIndexedPriorityQueue<int, int, MaxHeapOrder<int>> Create() => new ScanIndexedQueue<int, MaxHeapOrder<int>>(Keys);
     }
 
     public sealed class KeyedIndexedHeapOverHashedMapsContract : IndexedPriorityQueueContractTests<MinHeapOrder<int>>
