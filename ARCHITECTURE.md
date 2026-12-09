@@ -5580,6 +5580,11 @@ values unless that measures slower than making and unmaking moves. The foundatio
     fastest arm there, and 5.27 and 26.97 on the chain, where every pair climbs its depth. Memory orders the arms the
     other way: the climb holds 157 KB at 10,000 nodes, the bottom-up segment tree 196 KB, the hard-wired tour 274 KB,
     and the sparse table and jump pointers, each a table of logarithmic height, 640 and 667 KB.
+  - *The same component injected (2026-12-09, run 21).* A sixth configuration runs the general tour over the very
+    recursive segment tree the hard-wired arm fixes. It reads 1.00, 0.97, 0.99 and 1.01 against the hard-wired tour,
+    with the same allocation: injecting the component through a type argument and a build delegate costs nothing
+    measurable, so the hard-wired arm's whole deficit - 2 to 9 times against the other two components, which this pass
+    reproduced within a few percent - is the component it chose, not the hard-wiring.
 
 - **Least-frequently-used eviction given its composed, general and minimal arms (2026-12-09).** The LRU entry's gap,
   repeated for the other rule `PolicyCache` could not express: `LfuCache` hard-wires frequency buckets with nothing to
@@ -7948,7 +7953,9 @@ bounded deques and queues, and the Pareto frontier. They bear out §21.12's five
   lowest-common-ancestor tour, built on the recursive segment tree, reads 6 to 9 times slower than the same technique
   over the sparse table and twice as slow as over the bottom-up segment tree; `DisjointSet`'s accessor layer made it
   slower than the forest composed under its own policies; and the deadline schedule's fixed binary heap is matched by
-  the skew heap through the general arm. Hard-wiring pays only when it fixes the best component.
+  the skew heap through the general arm. Running the general tour over the hard-wired tour's own segment tree reads
+  0.97 to 1.01 of it: the injection costs nothing, and the deficit is all the component. Hard-wiring pays only when
+  it fixes the best component.
 - **An incidental choice can outweigh the design.** Three arms measured their accidents before their structure: the
   randomized meldable heap ran two to five times slower than its peers until its seeded `System.Random` became a
   three-shift coin, after which it sat among them; the scanned expiring set allocated 1.7 MB from a closure its count

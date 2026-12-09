@@ -1,3 +1,4 @@
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
@@ -19,6 +20,12 @@ public static partial class LowestCommonAncestorsContracts
     public sealed class TourOverBottomUpSegmentTree : LowestCommonAncestorsContractTests<TourAncestors<BottomUpSegmentTree<int, Minimum<int>>>>
     {
         protected override TourAncestors<BottomUpSegmentTree<int, Minimum<int>>> Create(PreOrderTour tour) => new(tour, positions => new(positions));
+    }
+
+    /// <summary>The tour's range minimum in the recursive segment tree the hard-wired tour fixes, injected.</summary>
+    public sealed class TourOverRecursiveSegmentTree : LowestCommonAncestorsContractTests<TourAncestors<SegmentTree<int, Minimum<int>>>>
+    {
+        protected override TourAncestors<SegmentTree<int, Minimum<int>>> Create(PreOrderTour tour) => new(tour, positions => new(positions));
     }
 
     /// <summary>The tour hard-wired to its segment tree.</summary>

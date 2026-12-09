@@ -4739,6 +4739,13 @@
       "reason": "The harness of one experiment, as DisjointSetsBenchmarksTests.cs's waiver states: one test per arm; the Capped prefix is the general arm over each structure it caps.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/LowestCommonAncestorBenchmarksTests.cs",
+      "reason": "The harness of one experiment, as DisjointSetsBenchmarksTests.cs's waiver states: one test per arm, named for the arm it holds to the baseline; the Tour prefix is the general arm, TourAncestors, over each of its three range minima.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

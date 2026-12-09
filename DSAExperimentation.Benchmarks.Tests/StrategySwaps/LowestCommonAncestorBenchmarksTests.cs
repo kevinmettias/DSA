@@ -33,6 +33,15 @@ public sealed partial class LowestCommonAncestorBenchmarksTests
 
     [Theory]
     [MemberData(nameof(Workloads))]
+    public void TourOverRecursiveSegmentTree_AnswersTheBaseline(RootedTreeShape shape, int nodes)
+    {
+        var harness = BuildHarness(shape, nodes);
+
+        Assert.Equal(harness.PreOrderSegmentTree(), harness.TourOverRecursiveSegmentTree());
+    }
+
+    [Theory]
+    [MemberData(nameof(Workloads))]
     public void TourOverSparseTable_AnswersTheBaseline(RootedTreeShape shape, int nodes)
     {
         var harness = BuildHarness(shape, nodes);

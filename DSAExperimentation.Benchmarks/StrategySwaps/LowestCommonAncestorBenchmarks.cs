@@ -1,4 +1,5 @@
 using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
@@ -7,8 +8,9 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
 // The lowest-common-ancestor experiment (program S; ARCHITECTURE 21.10): one seeded list of node pairs, one per node,
 // measured through AncestryReadings over every implementation of ILowestCommonAncestors - the tour hard-wired to its
-// segment tree (the baseline, PreOrderLowestCommonAncestor), the tour's range minimum in a sparse table and in a
-// bottom-up segment tree, the jump pointers, and the climb - over a shallow random tree and a chain. The tour is laid
+// segment tree (the baseline, PreOrderLowestCommonAncestor), the tour's range minimum in that same recursive segment
+// tree injected - which isolates the hard-wiring from the component - and in a sparse table and a bottom-up segment
+// tree, the jump pointers, and the climb - over a shallow random tree and a chain. The tour is laid
 // out in setup; each row prepares its structure from it inside the timed call. The climb costs a chain's depth a pair,
 // which bounds the sizes.
 public class LowestCommonAncestorBenchmarks
@@ -48,6 +50,11 @@ public class LowestCommonAncestorBenchmarks
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public int[] PreOrderSegmentTree() => AncestryReadings.DistancesOf(new PreOrderLowestCommonAncestor(_tour), _tour, _pairs);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public int[] TourOverRecursiveSegmentTree() =>
+        AncestryReadings.DistancesOf(new TourAncestors<SegmentTree<int, Minimum<int>>>(_tour, positions => new(positions)), _tour, _pairs);
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
