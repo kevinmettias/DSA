@@ -15595,6 +15595,43 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       - The tests are three classes: `PositionSymmetryLawTests` (five laws over five boards),
         `SymmetricTranspositionTableTests` and `SymmetricTableSearchTests`. That is 33 cases. Lint is clean with five
         waivers, each with its reason.
+  - **R8 specified (2026-12-10): the general ends ARCHITECTURE §21.15 still lists as missing, family by family.** The
+    frontier audit, as R6 left it, names five families with no general end: deques, the cursor sequence, substring
+    indexes, property maps and rate limiting. The strategy-surfaces directive asks for a general implementation only
+    where it is a meaningful alternative, never a parameter added for configurability, so each family is decided here,
+    with its reason.
+    - *Rate limiting - it already has one; the record is corrected.* `SlidingWindowLogLimiter<TLog>` keeps its admission
+      moments in any `IBoundedQueue`, so the sliding-window policy's general end exists - the log over any bounded
+      queue - with the two rings as its dedicated arms. The token-bucket policy has two representations of one law, the
+      bucket and GCRA, not a composition of parts, so it has no general end to build. §21.15's list drops rate limiting.
+    - *Deques - to build.* `TwoStackDeque<Element>` keeps its halves in two `List`s, while `StackPairQueue` composes the
+      queue from any two `IStack`s. The deque over any stacks is the same composition one contract up, and the two-list
+      deque becomes its eliminating rung. The split that refills an empty side needs only stack operations: pop the
+      other side onto a spare stack, push the older half across, push the rest back - each element moving O(1) times
+      amortized. Arm: `StackTripleDeque<Element, TStack>` (two halves and a spare, all injected), held to the `IDeque`
+      contract suite (`DequeContracts`) and to the queue and stack suites through `DequeAsQueue` and `DequeAsStack`, in
+      configurations over `Stack`, `LinkedStack` and a deque restricted to a stack; `DequeImplementationBenchmarks`
+      gains it beside the two-list deque, harness-verified, not run.
+    - *The cursor sequence - possible, not built.* `GetBeforeCursor` reads by index, so its halves need random access,
+      not only a stack's end. A general form over any growable random-access sequence would offer `DynamicArray`
+      against a segmented buffer, an alternative in storage alone, which item M would have to show matters before an
+      arm is worth adding.
+    - *Substring indexes - none meaningful.* The suffix array, the suffix tree and the hashed text are different
+      algorithms over one text, not compositions of parts. The one composition that exists, the common-prefix queries
+      over an injected range minimum, belongs to `ICommonPrefixQueries`, which already has it.
+    - *Property maps - none beyond what exists.* The hashed, probing and dense maps already share the static identity
+      witness `IVertexIdentity`. Their storages are each the map's own algorithm (chaining, open addressing, a direct
+      array), so a storage parameter would add configurability without a new alternative.
+    - Territory: `DataStructures/Sequences/Deques/StackTripleDeque.cs`; its configurations in the deque, queue and stack
+      contract suites; its arm in `DequeImplementationBenchmarks` and that class's harness; §21.15's sentence, §13's
+      row for `Sequences/Deques/` and §17.10's decision log; this item.
+    - Done when: the deque passes the three suites over each stack configuration; over a seeded script of pushes and
+      pops at both ends, an instrumented stack shows each element moved a bounded number of times in total; the build
+      is clean, the suites pass, lint is clean on changed lines or waived with reasons.
+    - Must not: change `TwoStackDeque`, `StackPairQueue` or the contracts; add a cursor-sequence, substring-index or
+      property-map arm; measure.
+    - Proof: mutations killed and restored byte-identically - the split moving the newer half; the split leaving the
+      spare's elements unrestored; a pop at an empty end taking the other end's element.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
