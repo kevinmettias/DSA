@@ -13294,7 +13294,7 @@ second and third are written out by hand, once per consumer:
     coverage prose.
   - Done when: the generated table agrees with the declarations, and a configuration whose status
     claims "measured" names the run that measured it and whether that run is exploratory or established
-    under §21.5 (§21.14's table; §21.16 and §21.17 record what runs 30 and 31 established).
+    under §21.5 (§21.14's table; §21.16 to §21.18 record what runs 30 to 32 established).
 
 - **P5.5 The registration law for the library — SPECIFIED.**
   - Change: a test admits a fixture configuration through a declaration alone and observes its law

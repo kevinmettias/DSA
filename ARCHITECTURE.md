@@ -5221,6 +5221,12 @@ values unless that measures slower than making and unmaking moves. The foundatio
     tree 0.85 (4.45) [51], the scanned list 14.1 (4.6). The general arm wins: counting coverage in a Fenwick tree
     over the bounded universe beats both structures built for intervals, the merged array paying O(n) shifts per
     insertion. It pays in memory, its counts spanning the universe where the others hold only the bookings.
+  - *Reproduced, and separated by stage (run 32, §21.18).* Built and used, both passes read the record again: the
+    tree 0.31 (0.75 to 0.83), coverage in the range Fenwick tree 0.16 to 0.17 (0.66), the scanned list 15 to 16 (4.4
+    to 4.8). Asked alone, over calendars filled in setup (`IntervalOverlapUseBenchmarks`), the tree reads 1.07 to
+    1.17 - slower than the merged array, its lead built and used being the merged array's insertions - while coverage
+    in a Fenwick tree still reads 0.26 to 0.29: the general arm wins on questions too, not only by sparing the merged
+    array its shifts.
 
 - **Sliding windows under one contract (the owner's direction, 2026-12-08).** `MonotonicDeque` was the one
   sliding-window structure, and it serves only a combination that picks one of its arguments, so a window sum or
@@ -5613,14 +5619,23 @@ values unless that measures slower than making and unmaking moves. The foundatio
     segment tree. What the hard-wired arm fixed was its component, the recursive segment tree, and the generic arm
     over the other two components beats it - the component in the slot decides, not whether the slot is open. The
     jump pointers read 0.16, 0.25, 0.34 and 0.36; the climb reads 0.06 and 0.14 on the shallow random tree, the
-    fastest arm there, and 5.27 and 26.97 on the chain, where every pair climbs its depth. Memory orders the arms the
-    other way: the climb holds 157 KB at 10,000 nodes, the bottom-up segment tree 196 KB, the hard-wired tour 274 KB,
-    and the sparse table and jump pointers, each a table of logarithmic height, 640 and 667 KB.
+    fastest arm there, and 5.27 and 26.97 on the chain, where every pair climbs its depth. Allocation orders the arms
+    the other way: a call that prepares and answers allocates 157 KB over the climb at 10,000 nodes, 196 KB over the
+    bottom-up segment tree, 274 KB over the hard-wired tour, and 640 and 667 KB over the sparse table and jump
+    pointers, each a table of logarithmic height - the reading's own depths and answers included, so these are not
+    what each structure holds (§21.14).
   - *The same component injected (2026-12-09, run 21).* A sixth configuration runs the general tour over the very
     recursive segment tree the hard-wired arm fixes. It reads 1.00, 0.97, 0.99 and 1.01 against the hard-wired tour,
     with the same allocation: injecting the component through a type argument and a build delegate costs nothing
     measurable, so the hard-wired arm's whole deficit - 2 to 9 times against the other two components, which this pass
     reproduced within a few percent - is the component it chose, not the hard-wiring.
+  - *Reproduced, and separated by stage (run 32, §21.18).* Used alone, every arm prepared in setup
+    (`LowestCommonAncestorUseBenchmarks`), the hard-wired tour is still the slowest tour, its preparation 3 to 10
+    percent of its time, so its deficit is the recursive tree's queries; the injected recursive tree reads 0.99 to
+    1.05, the sparse table 0.05 to 0.08, its O(n log n) build half to three quarters of what it costs built and used,
+    and the climb 0.06 and 0.16 on the random tree, its lead and its chain's 27-fold loss both its queries.
+    *Correction:* the bottom-up segment tree on a chain of 1,000 nodes reads 0.17 to 0.24 built and used and 0.18
+    alone, not the 0.47 above; the other three workloads read again.
 
 - **Least-frequently-used eviction given its composed, general and minimal arms (2026-12-09).** The LRU entry's gap,
   repeated for the other rule `PolicyCache` could not express: `LfuCache` hard-wires frequency buckets with nothing to
@@ -5831,10 +5846,10 @@ values unless that measures slower than making and unmaking moves. The foundatio
     Compressed runs to the sorted edge list: drops the offsets for a binary search. Arrays to the bit matrix: trades
     space linear in the edges for space quadratic in the vertices and O(1) edge tests.
   - *Measured, one pass (2026-12-09, run 23).* Ratios to the arrays per vertex, each representation built and walked,
-    at 1,000 and 10,000 vertices. The compressed runs read 0.49 and 0.59 and hold a fifth of the arrays' memory (51 KB
-    against 238 KB at 1,000): one array of targets and one of offsets, where the arrays keep an object per vertex. The
-    node graph reads 1.14 and 1.19, a pointer per child. The bit matrix reads 1.84 at 1,000 while holding less than
-    the arrays (137 KB), and 7.37 at 10,000 with 12.4 MB - the square of the vertex count. The sorted edge list reads
+    at 1,000 and 10,000 vertices. The compressed runs read 0.49 and 0.59 and allocate a fifth of the arrays' memory
+    (51 KB against 238 KB at 1,000): one array of targets and one of offsets, where the arrays keep an object per
+    vertex. The node graph reads 1.14 and 1.19, a pointer per child. The bit matrix reads 1.84 at 1,000 while
+    allocating less than the arrays (137 KB), and 7.37 at 10,000 with 12.4 MB - the square of the vertex count. The sorted edge list reads
     8.06 and 7.06: its build is a stable comparison sort of the edges, allocating as it goes, where the compressed
     runs count in one pass, and each vertex then pays a binary search for its run. The minimal storage is not the
     minimal work.
@@ -6189,8 +6204,8 @@ values unless that measures slower than making and unmaking moves. The foundatio
   - *Verification.* Each harness holds every arm to its baseline; the ancestry twin's baseline also answers what the
     build-and-use class's does, and the interval twin's probes both overlap and miss. `BenchmarkArmsTests` covers
     both by construction. No library code changes.
-  - *Benchmarks.* To be measured beside their build-and-use classes, so that the two readings come from one machine
-    state.
+  - *Benchmarks.* Measured in run 32 beside their build-and-use classes, so that the two readings come from one
+    machine state; §21.18 gives each claim's standing.
 - **The balanced-tree composition: balance and augmentation as policies (R6, 2026-12-10).** §21.15's frontier audit
   found the ordered sets and order statistics without a general end, and R5 had left the composition waiting for its
   policy boundaries; IMPROVEMENT-WORKLIST's R6 decided them and this entry records what was built.
@@ -8507,7 +8522,7 @@ families, five patterns recur; each names the entries it rests on.
   rectangle structure; an association list ties hashing at sixteen keys and a scanned window ties the
   deque at width eight. Which arm wins is the workload's to decide, which is why every experiment
   carries a size or shape parameter.
-- **Memory and allocation diverge more than time.** The sorted prefix map holds a twenty-seventh of the
+- **Memory and allocation diverge more than time.** The sorted prefix map allocates a twenty-seventh of the
   dense-slot trie's memory at twice its time; the sparse table buys 30-45% over the segment tree with half
   again the memory; coverage counts spend eleven times the merged set's memory to be six times faster;
   and composing single-pattern searches allocated 3 GB a run, the rolling-hash search hashing the text
@@ -8595,10 +8610,12 @@ pass each, some taken while tests ran, none under §21.5's two passes and A/A. T
 | A ratio within a few percent of 1 - "the injection costs nothing", the general allocator over the same heap at 0.92 to 1.04 | Not established: equivalence needs the A/A's variability, which no run measured |
 
 Allocated bytes are BenchmarkDotNet's allocation per operation, not retained memory or peak working set, so the memory
-statements in §21.12 and §21.13 are allocation statements. Reproduction is selective - the results that bear on the
+statements in §21.12 and §21.13 are allocation statements, and so is every memory figure a family entry of the
+decision log (§17.10) reads from a benchmark - "half the memory", "3.7 times the memory", "512 KB against 25.7 MB":
+what one timed call allocates, the garbage it leaves included, in the stages that row times. Reproduction is selective - the results that bear on the
 architecture first, not all 67 strategy-swap classes. A ratio between arms needs no before and after, so it is
 reproduced at one commit, two passes and an A/A (run 30 onward); a claim about a change still belongs to the phase-end
-measurement pass (owner ruling 20862446). §21.16 and §21.17 record what the first two such passes established.
+measurement pass (owner ruling 20862446). §21.16 to §21.18 record what the first three such passes established.
 
 ### 21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)
 
@@ -8612,7 +8629,7 @@ next three. Where each stands:
 | Dimension | Its independent dimensions are identified | Named per family, as each entry's configurations; not yet gathered across families - phase 5's contract graph is where they are declared |
 | Frontier | General, intermediate and dedicated realizations are explored | Audited on 2026-12-10, below |
 | Composition | Strategies are combined across families | The cross-family rows of 2026-12-08 and the general arms over other families' contracts: allocators over heaps and ordered sets, arenas over allocators, expiring sets over deadline queues, best fit over order-statistic sets, prefix queries over range minima |
-| Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); runs 30 and 31 reproduced twenty-one classes under §21.5, and §21.16 and §21.17 give each claim's standing |
+| Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); runs 30 to 32 reproduced twenty-five classes under §21.5, and §21.16 to §21.18 give each claim's standing |
 | Discovery | A new implementation is admitted declaratively | Not reached: every arm is enumerated by hand in its law configurations, its benchmark class and its harness. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
 
 **The frontier audit (2026-12-10).** Each family entry was read for its arms' rungs (§21.10). Rungs 2, 4, 6 and 7 -
@@ -8641,7 +8658,7 @@ walked but 0.94 walked (runs 23 and 24). So:
   `SpatialCountImplementationBenchmarks` - and two on the border, `IntervalOverlapImplementationBenchmarks` and
   `LowestCommonAncestorBenchmarks`. The five each have a use-only twin, `<Family>UseBenchmarks` (§17.10, "use-only
   twins"), and since 2026-12-10 so do the two on the border (§17.10, "use-only twins for the two border classes");
-  until a pass measures those two, their ratios stay build-and-use readings.
+  runs 31 and 32 read every twin beside its class (§21.17, §21.18).
 - Destruction, in a managed runtime, is the collector's, and shows only as allocation; allocation is neither retained
   memory nor peak working set (§21.14). A structure's retained size is its own measurement, a heap reading after
   construction, and no family has one yet.
@@ -8754,3 +8771,45 @@ What run 31 changes:
 
 Both passes' logs are kept at `F:/build/opus/bdn-rtl/repro/pass2/`, with `bdn-ab report`'s reading of them beside
 (`report2.txt`); every figure above comes from that report.
+
+### 21.18 What the border twins say (run 32, 2026-12-10)
+
+Run 32 is the third pass under §21.5: the two border classes' use-only twins (§17.10, "use-only twins for the two
+border classes") at 0da3b2b53, each beside its build-and-use class, each class read twice by `bdn-ab run -aa`. The
+baseline moved within 4 percent in both ancestry classes and within 6 percent in the interval build-and-use class; in
+the interval twin it moved 1 percent at 10,000 bookings and 36 percent at 1,000, where every row was flagged noisy, so
+the twin is read at 10,000 only. In the ancestry build-and-use class the chain of 1,000 nodes was disturbed in the
+second pass - its fast rows rose 36 to 48 percent while the baseline rose 3 - so that workload's built-and-used
+figures are the first pass's. Run 14's four figures per arm are, in order, a random tree of 1,000 and of 10,000 nodes
+and a chain of 1,000 and of 10,000.
+
+| Exploratory claim | Run 32's two readings | Standing |
+| --- | --- | --- |
+| The hard-wired tour is the slowest of the tour's configurations (run 14) | Built and used, the tour over every other range minimum beats it and the same recursive tree injected is level; used alone, the same. Its preparation is 3 to 10 percent of its built-and-used time | **Established, and attributed**: the recursive segment tree's queries are the deficit, not its build |
+| Injecting the component costs nothing measurable (run 21: 0.97 to 1.01) | Built and used 0.97 to 1.01; used alone 0.99 to 1.05 | Level within this class's spread; "nothing" is not resolved below about 5 percent |
+| The sparse table reads 0.11 to 0.19 | Built and used 0.12 to 0.19; used alone 0.05 to 0.08 | **Established, separated**: on queries it is 13 to 20 times faster than the hard-wired tour, and its O(n log n) build is half to three quarters of its own built-and-used time |
+| The bottom-up segment tree reads 0.42 to 0.55 | Built and used 0.46 to 0.53 on three workloads and 0.17 on the chain of 1,000; used alone 0.40 to 0.56 and 0.18 | Established on three workloads; **corrected** on the chain of 1,000, which reads 0.17 to 0.24 where run 14 read 0.47 |
+| The jump pointers read 0.16 to 0.36 | Built and used 0.16 to 0.36; used alone 0.11 to 0.32 | Established; the table's build is at most a third of their time |
+| The climb is fastest on the shallow tree (0.06 and 0.14) and loses by 5 and 27 times on the chain | Built and used 0.067 to 0.072 and 0.14 to 0.15, 4.7 to 4.8 and 25.7 to 25.9; used alone 0.062 to 0.064 and 0.16 to 0.17, 5.5 and 27.5 to 28.1 | **Established**: both its lead and its loss are its queries; it has almost nothing to build |
+| The interval search tree reads 0.31 at 10,000 bookings (0.75 at 1,000) | Built and used 0.31 (0.75 to 0.83); asked alone 1.07 to 1.17 | **True of build and use only**: on questions it is slower than the merged array; its lead is the merged array's insertions |
+| Coverage counts in a Fenwick tree beat both interval structures (0.17), the merged array paying O(n) shifts per insertion | Built and used 0.16 to 0.18 (0.23 to 0.66); asked alone 0.26 to 0.29 | **Established, and widened**: the counts also answer questions in about a quarter of the merged array's time, so the lead is not only its insertions. Of the merged array's 3.9 ms built and used, questions against the finished calendar take 857 µs; most of the rest is insertion |
+| The lazy segment tree's coverage reads 0.85 (4.45 at 1,000) | Built and used 0.73 to 0.75 (4.1 to 4.4); asked alone 1.49 to 1.61 | Its lead at 10,000 is the merged array's insertions; on questions it trails |
+| The scanned list reads 14.1 (4.6) | Built and used 14.9 to 15.8 (4.4 to 4.8); asked alone 98 to 102 | Established. Asked alone it allocates 97 bytes a question - `IntervalList.HasOverlap` hands `List.Exists` a capturing lambda, a closure and a delegate each call |
+
+What run 32 changes:
+
+- **The interval family's ranking reverses between stages, as the common prefixes' did.** Built and used, the
+  interval search tree beats the merged sorted array threefold; asked alone it trails it. The calendar's cost is
+  the merged array's O(n) insertion, and a structure's place in this family depends on how many questions each
+  insertion pays for.
+- **The general arm's lead survives the stage split.** Coverage counts in a Fenwick tree beat the merged array on
+  questions alone too, two prefix sums against a binary search over merged intervals - the review's finding A again:
+  a general composition over a better component.
+- **The ancestry family's deficits are query costs.** The hard-wired tour loses on the recursive segment tree's
+  queries, not its build; the climb's lead and loss are both its climbing; only the sparse table's figures move much
+  between stages, its O(n log n) build being most of what it costs to build and use.
+- **One recorded figure was wrong.** The bottom-up segment tree at a chain of 1,000 nodes reads 0.17 to 0.24, not
+  0.47; the family entry carries the correction.
+
+Both passes' logs are kept at `F:/build/opus/bdn-rtl/repro/pass3/`, with `bdn-ab report`'s reading of them beside
+(`report3.txt`); every figure above comes from that report.
