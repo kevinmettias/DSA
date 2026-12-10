@@ -68,6 +68,17 @@ public abstract class ExpiringSetLawTests<TSet>
         Assert.Throws<ArgumentOutOfRangeException>(() => set.Set(2, 2));
     }
 
+    // A life that would end past int.MaxValue ends at int.MaxValue rather than wrapping to a negative time and ending at
+    // once (the audit after the 2026-12-09 review).
+    [Fact]
+    public void Set_NearTheEndOfTheIntRange_LivesUntilItsLastMoment()
+    {
+        var set = Create(TimeToLive);
+        set.Set(7, int.MaxValue - 1);
+
+        Assert.Equal((1, 0), (set.CountAlive(int.MaxValue - 1), set.CountAlive(int.MaxValue)));
+    }
+
     protected abstract TSet Create(int timeToLive);
 
     private static void RenewIfAlive(Dictionary<int, int> expiries, int key, int now, bool alive)

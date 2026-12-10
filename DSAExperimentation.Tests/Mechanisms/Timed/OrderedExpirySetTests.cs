@@ -37,4 +37,13 @@ public sealed partial class OrderedExpirySetTests
     [Fact]
     public void OrderedExpirySet_ALifetimeBelowOne_IsRefused() =>
         Assert.Throws<ArgumentOutOfRangeException>(() => new OrderedExpirySet<int, AvlTree<(int Expiry, long Sequence)>>(0, new()));
+
+    [Fact]
+    public void Constructor_ASetHoldingALife_Throws()
+    {
+        var lives = new AvlTree<(int Expiry, long Sequence)>();
+        lives.Insert((5, 0));
+
+        Assert.Throws<ArgumentException>(() => new OrderedExpirySet<int, AvlTree<(int Expiry, long Sequence)>>(4, lives));
+    }
 }

@@ -47,6 +47,15 @@ public sealed partial class RankedLfuPolicyTests
     public void SelectVictim_NoKeyHeld_IsRefused() =>
         Assert.Throws<InvalidOperationException>(() => new RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>(new()).SelectVictim());
 
+    [Fact]
+    public void Constructor_ASetHoldingARank_Throws()
+    {
+        var ranks = new AvlTree<(long Count, long Tick)>();
+        ranks.Insert((1, 0));
+
+        Assert.Throws<ArgumentException>(() => new RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>(ranks));
+    }
+
     private static RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>> Inserted(AvlTree<(long Count, long Tick)> ranks, params int[] keys)
     {
         var policy = new RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>(ranks);

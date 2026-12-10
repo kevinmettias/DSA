@@ -5971,6 +5971,37 @@ values unless that measures slower than making and unmaking moves. The foundatio
     and 28, which measured those arms and the arenas over them, came before it, and like every figure in this log
     they are exploratory measurements (§21.14).
 
+- **Every injected component audited for composition validity (the review of 2026-12-09, its composition program).**
+  §21.14's third rule, applied beyond the allocation family: 72 types take a component instance through a type
+  parameter. Most are views over an immutable universe or stateless struct witnesses - vertex universes, children
+  views, state filters, fold algebras - where no starting state, ownership or refusal arises. About twenty take a
+  stateful component, and each was read for what it requires and whether a refusal can leave it half-changed:
+  - *Documented "empty", now checked.* `PriorityDeadlineQueue`, `OrderedExpirySet`, `RankedLfuPolicy`,
+    `StampedLruPolicy`, `CappedDeque`, `CappedQueue` and the three topological-sort ready frontiers said their
+    component must start empty and did not look. Each now refuses a component whose `Count` is not 0. The one with a
+    wrong answer behind it was `OrderedExpirySet`: a life already in the injected set had no key, so the purge that
+    reached it removed `default(TKey)` - for `int` keys, the real key 0.
+  - *Required, but not checkable through the component's contract.* `PolicyCache`'s policy (IEvictionPolicy has no
+    count), `IndexedDisjointSets`' map (IPropertyMap has none) and the generational arenas' slot allocator (IAllocator
+    cannot say what it holds) state the requirement and leave it to the caller; the policies built over an ordered
+    set check that set themselves.
+  - *Owned, not required empty.* `DequeAsQueue`, `DequeAsStack`, `BoundedDequeAsBoundedQueue` and
+    `PointAssignAsPointAdd` are adapters that take over their component as it is and say so.
+  - *Already sound.* `SegmentPool` checks its allocator's capacity and emptiness, `SlidingWindowLogLimiter` its log's
+    emptiness, `NavigationHistory` its sequence's, and the heaps over injected storage theirs; `SegmentPool` and
+    `SlidingWindowLogLimiter`, whose components can refuse, let them refuse before changing anything of their own.
+  - *Bounds made one rule.* The expiring-set arms disagreed about a life that would end past `int.MaxValue`: `TtlSet`
+    and `QueueExpirySet` saturated, while `ExpiringSet`, `OrderedExpirySet` and `ScanExpiringSet` added in `int` and
+    wrapped to a negative time, ending the life at once. `ExpiryTimes.After` is now every arm's rule, `IExpiringSet`
+    states it, and a law holds every configuration to it. The limiters and deadline queues already computed in `long`.
+  - *Verification.* New: the saturation law over every expiring-set configuration, a constructor test for each
+    newly checked arm, per-class tests naming each ready frontier's members, and `ExpiryTimesTests`. Ten mutations
+    were each killed: the saturation removed, and each of the nine emptiness checks.
+  - *CI.* The workload-fingerprint test bounded its two whole-corpus passes at five minutes, and CI run 48354020328
+    timed out while still progressing. One pass takes 102 s on the development machine, 49 s of it in
+    `SubstringIndexBenchmarks`' four identical preparations at 100,000 letters. The bound guards a hang, not speed, so
+    it is fifteen minutes now, its reason beside it.
+
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
 

@@ -20,13 +20,22 @@ public readonly struct StampedLruPolicy<TKey, TStamps> : IEvictionPolicy<TKey>
     where TKey : notnull
     where TStamps : class, IRemovableOrderedSet<long>
 {
+    private const string NotEmptyMessage = "The ordered set of stamps must start empty.";
+
     private readonly Ledger _ledger;
 
     /// <summary>Creates a policy with no key recorded, stamping uses in an empty ordered set.</summary>
     /// <param name="stamps">The ordered set the stamps are kept in, empty.</param>
+    /// <exception cref="ArgumentException"><paramref name="stamps"/> is not empty.</exception>
     public StampedLruPolicy(TStamps stamps)
     {
         ArgumentNullException.ThrowIfNull(stamps);
+
+        if (stamps.Count != 0)
+        {
+            throw new ArgumentException(NotEmptyMessage, nameof(stamps));
+        }
+
         _ledger = new Ledger(stamps);
     }
 

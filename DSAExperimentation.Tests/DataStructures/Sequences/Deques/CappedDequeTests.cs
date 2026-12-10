@@ -70,4 +70,13 @@ public sealed partial class CappedDequeTests
 
     [Fact]
     public void CappedDeque_ACapacityBelowOne_IsRefused() => Assert.Throws<ArgumentOutOfRangeException>(() => new CappedDeque<int, TwoStackDeque<int>>(0, new()));
+
+    [Fact]
+    public void CappedDeque_ADequeHoldingAnItem_IsRefused()
+    {
+        var items = new TwoStackDeque<int>();
+        items.PushBack(1);
+
+        Assert.Throws<ArgumentException>(() => new CappedDeque<int, TwoStackDeque<int>>(2, items));
+    }
 }

@@ -43,4 +43,13 @@ public sealed partial class CappedQueueTests
 
     [Fact]
     public void CappedQueue_ACapacityBelowOne_IsRefused() => Assert.Throws<ArgumentOutOfRangeException>(() => new CappedQueue<int, LinkedQueue<int>>(0, new()));
+
+    [Fact]
+    public void CappedQueue_AQueueHoldingAnItem_IsRefused()
+    {
+        var items = new LinkedQueue<int>();
+        items.Enqueue(1);
+
+        Assert.Throws<ArgumentException>(() => new CappedQueue<int, LinkedQueue<int>>(2, items));
+    }
 }

@@ -89,7 +89,7 @@ public sealed class QueueExpirySet<TKey, TLives> : IExpiringSet<TKey>
     // changes nothing - an expiry that would pass the int's end saturating.
     private void Start(TKey key, int now)
     {
-        var expiry = (int)Math.Min((long)now + _timeToLive, int.MaxValue);
+        var expiry = ExpiryTimes.After(now, _timeToLive);
         _lives.Schedule(key, expiry, now);
         _expiryByKey.Set(key, expiry);
     }

@@ -20,8 +20,14 @@ public sealed partial class WorkloadFingerprintTests
     private const string ErrorPrefix = WorkloadFingerprint.ErrorMarker + ":";
 
     private const int ExitSuccess = 0;
-    private const int TimeoutMilliseconds = 300_000;
     private const int FingerprintLength = 16;
+
+    // A guard against a hung process, not a speed requirement. One pass took 102 s on the 16-core
+    // development machine (2026-12-09), 49 s of it in SubstringIndexBenchmarks' four identical
+    // preparations at 100,000 letters; on a shared CI runner the two passes at once, beside the rest
+    // of the suite, outgrew the earlier five minutes once (run 48354020328) while still progressing.
+    private const int TimeoutMinutes = 15;
+    private const int MillisecondsPerMinute = 60_000;
 
     // Classes measured to build a different workload in each process. Each is a D item in
     // IMPROVEMENT-WORKLIST.md; removing its entry is how a fix is proved. They share one cause: the
@@ -123,7 +129,7 @@ public sealed partial class WorkloadFingerprintTests
     }
 
     // Both processes run at once: each is a complete pass over the corpus, and running them one after
-    // the other would double a test whose bound is five minutes.
+    // the other would double the test's time.
     private static Process Start(string outputPath)
     {
         var start = new ProcessStartInfo(DotnetHost())
@@ -142,11 +148,11 @@ public sealed partial class WorkloadFingerprintTests
 
     private static void WaitFor(Process process, string order, string outputPath)
     {
-        if (!process.WaitForExit(TimeoutMilliseconds))
+        if (!process.WaitForExit(TimeoutMinutes * MillisecondsPerMinute))
         {
             Kill(process);
             Assert.Fail(
-                $"The {order} fingerprint process did not finish within five minutes; its last line was '{LastLineOf(outputPath)}'.");
+                $"The {order} fingerprint process did not finish within {TimeoutMinutes} minutes; its last line was '{LastLineOf(outputPath)}'.");
         }
 
         var error = process.StandardError.ReadToEnd();

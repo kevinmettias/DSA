@@ -12,6 +12,8 @@ namespace DSAExperimentation.Mechanisms.Timed;
 public sealed class PriorityDeadlineQueue<TItem, TQueue> : IDeadlineQueue<TItem>
     where TQueue : class, IPriorityQueue<DeadlineEntry<TItem>, DeadlineOrder<TItem>>
 {
+    private const string NotEmptyMessage = "The priority queue must start empty.";
+
     private readonly TQueue _entries;
     private long _nextSequence;
     private int _latest = int.MinValue;
@@ -21,9 +23,16 @@ public sealed class PriorityDeadlineQueue<TItem, TQueue> : IDeadlineQueue<TItem>
 
     /// <summary>Creates an empty schedule over an empty priority queue.</summary>
     /// <param name="entries">The priority queue the entries are kept in, empty.</param>
+    /// <exception cref="ArgumentException"><paramref name="entries"/> is not empty.</exception>
     public PriorityDeadlineQueue(TQueue entries)
     {
         ArgumentNullException.ThrowIfNull(entries);
+
+        if (entries.Count != 0)
+        {
+            throw new ArgumentException(NotEmptyMessage, nameof(entries));
+        }
+
         _entries = entries;
     }
 

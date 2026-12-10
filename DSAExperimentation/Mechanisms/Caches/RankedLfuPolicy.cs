@@ -19,13 +19,22 @@ public readonly struct RankedLfuPolicy<TKey, TRanks> : IEvictionPolicy<TKey>
     where TKey : notnull
     where TRanks : class, IRemovableOrderedSet<(long Count, long Tick)>
 {
+    private const string NotEmptyMessage = "The ordered set of ranks must start empty.";
+
     private readonly Ledger _ledger;
 
     /// <summary>Creates a policy with no key recorded, ranking keys in an empty ordered set.</summary>
     /// <param name="ranks">The ordered set the ranks are kept in, empty.</param>
+    /// <exception cref="ArgumentException"><paramref name="ranks"/> is not empty.</exception>
     public RankedLfuPolicy(TRanks ranks)
     {
         ArgumentNullException.ThrowIfNull(ranks);
+
+        if (ranks.Count != 0)
+        {
+            throw new ArgumentException(NotEmptyMessage, nameof(ranks));
+        }
+
         _ledger = new Ledger(ranks);
     }
 

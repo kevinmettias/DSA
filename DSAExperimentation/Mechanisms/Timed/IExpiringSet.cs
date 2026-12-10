@@ -5,7 +5,8 @@ namespace DSAExperimentation.Mechanisms.Timed;
 // fixed time later, a live key can have its life restarted, and a count lets every lapsed key go -
 // each call naming the moment, never reading a clock (§17.6c). Stating it lets the FIFO-of-lives and
 // deadline-queue configurations answer the same script with different costs, which is what the tests
-// compare.
+// compare. A life that would end past int.MaxValue ends at int.MaxValue instead of wrapping (the audit
+// after the 2026-12-09 review): every arm takes the end from ExpiryTimes, and a law holds them to it.
 /// <summary>A set of keys that each lapse a fixed time after their life last started.</summary>
 /// <typeparam name="TKey">The key type.</typeparam>
 public interface IExpiringSet<TKey>

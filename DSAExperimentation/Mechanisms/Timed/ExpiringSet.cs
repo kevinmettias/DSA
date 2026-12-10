@@ -91,7 +91,7 @@ public sealed class ExpiringSet<TKey> : IExpiringSet<TKey>
 
     private void StartLife(TKey key, int now)
     {
-        var expiry = now + _timeToLive;
+        var expiry = ExpiryTimes.After(now, _timeToLive);
 
         _expiryByKey.Set(key, expiry);
         _livesByExpiry.Enqueue((key, expiry));

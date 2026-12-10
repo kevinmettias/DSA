@@ -15,6 +15,8 @@ public sealed class OrderedExpirySet<TKey, TLives> : IExpiringSet<TKey>
     where TKey : notnull
     where TLives : class, IRemovableOrderedSet<(int Expiry, long Sequence)>
 {
+    private const string NotEmptyMessage = "The ordered set of lives must start empty.";
+
     private readonly TLives _lives;
     private readonly HashMap<TKey, (int Expiry, long Sequence)> _lifeOf = new();
     private readonly HashMap<long, TKey> _keyOf = new();
@@ -26,10 +28,17 @@ public sealed class OrderedExpirySet<TKey, TLives> : IExpiringSet<TKey>
     /// <param name="timeToLive">How long a key lives after its life starts, at least 1.</param>
     /// <param name="lives">The ordered set the lives are kept in, empty.</param>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="timeToLive"/> is below 1.</exception>
+    /// <exception cref="ArgumentException"><paramref name="lives"/> is not empty.</exception>
     public OrderedExpirySet(int timeToLive, TLives lives)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(timeToLive, 1);
         ArgumentNullException.ThrowIfNull(lives);
+
+        if (lives.Count != 0)
+        {
+            throw new ArgumentException(NotEmptyMessage, nameof(lives));
+        }
+
         (_timeToLive, _lives) = (timeToLive, lives);
     }
 
@@ -89,7 +98,7 @@ public sealed class OrderedExpirySet<TKey, TLives> : IExpiringSet<TKey>
             _keyOf.TryRemove(old.Sequence);
         }
 
-        var life = (now + _timeToLive, _nextSequence++);
+        var life = (ExpiryTimes.After(now, _timeToLive), _nextSequence++);
         _lives.Insert(life);
         _lifeOf.Set(key, life);
         _keyOf.Set(life.Item2, key);

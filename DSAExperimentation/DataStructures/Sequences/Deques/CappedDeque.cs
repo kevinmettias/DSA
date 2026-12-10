@@ -10,6 +10,8 @@ namespace DSAExperimentation.DataStructures.Sequences.Deques;
 public sealed class CappedDeque<Element, TDeque> : IBoundedDeque<Element>
     where TDeque : class, IDeque<Element>
 {
+    private const string NotEmptyMessage = "The deque must start empty.";
+
     private readonly TDeque _items;
     private readonly int _capacity;
 
@@ -23,10 +25,17 @@ public sealed class CappedDeque<Element, TDeque> : IBoundedDeque<Element>
     /// <param name="capacity">The most items the deque may hold, at least 1.</param>
     /// <param name="items">The deque the items are kept in, empty.</param>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="capacity"/> is below 1.</exception>
+    /// <exception cref="ArgumentException"><paramref name="items"/> is not empty.</exception>
     public CappedDeque(int capacity, TDeque items)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(capacity, 1);
         ArgumentNullException.ThrowIfNull(items);
+
+        if (items.Count != 0)
+        {
+            throw new ArgumentException(NotEmptyMessage, nameof(items));
+        }
+
         (_capacity, _items) = (capacity, items);
     }
 

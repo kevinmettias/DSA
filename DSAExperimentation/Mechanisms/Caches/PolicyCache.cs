@@ -10,6 +10,11 @@ namespace DSAExperimentation.Mechanisms.Caches;
 //
 // A hash map plus a policy, no linked list of its own: the order a policy needs is the policy's
 // business, which is what keeps this cache independent of any one eviction rule.
+//
+// The policy must start recording no key and belong to this cache alone (the audit after the
+// 2026-12-09 review): a key it already recorded would be named as a victim the cache does not hold.
+// IEvictionPolicy exposes no count, so this requirement is stated rather than checked; the policies
+// built over an ordered set check that set's emptiness themselves.
 /// <summary>
 /// A fixed-capacity key-value cache whose eviction policy is composed in rather than built in.
 /// </summary>

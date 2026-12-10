@@ -47,6 +47,15 @@ public sealed partial class StampedLruPolicyTests
     public void SelectVictim_NoKeyHeld_IsRefused() =>
         Assert.Throws<InvalidOperationException>(() => new StampedLruPolicy<int, AvlTree<long>>(new AvlTree<long>()).SelectVictim());
 
+    [Fact]
+    public void Constructor_ASetHoldingAStamp_Throws()
+    {
+        var stamps = new AvlTree<long>();
+        stamps.Insert(1);
+
+        Assert.Throws<ArgumentException>(() => new StampedLruPolicy<int, AvlTree<long>>(stamps));
+    }
+
     private static StampedLruPolicy<int, AvlTree<long>> Inserted(params int[] keys) => Inserted(new AvlTree<long>(), keys);
 
     private static StampedLruPolicy<int, AvlTree<long>> Inserted(AvlTree<long> stamps, params int[] keys)

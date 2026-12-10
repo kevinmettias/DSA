@@ -10,6 +10,8 @@ namespace DSAExperimentation.DataStructures.Sequences.Deques.Queues;
 public sealed class CappedQueue<Element, TQueue> : IBoundedQueue<Element>
     where TQueue : class, IQueue<Element>
 {
+    private const string NotEmptyMessage = "The queue must start empty.";
+
     private readonly TQueue _items;
     private readonly int _capacity;
 
@@ -23,10 +25,17 @@ public sealed class CappedQueue<Element, TQueue> : IBoundedQueue<Element>
     /// <param name="capacity">The most items the queue may hold, at least 1.</param>
     /// <param name="items">The queue the items are kept in, empty.</param>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="capacity"/> is below 1.</exception>
+    /// <exception cref="ArgumentException"><paramref name="items"/> is not empty.</exception>
     public CappedQueue(int capacity, TQueue items)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(capacity, 1);
         ArgumentNullException.ThrowIfNull(items);
+
+        if (items.Count != 0)
+        {
+            throw new ArgumentException(NotEmptyMessage, nameof(items));
+        }
+
         (_capacity, _items) = (capacity, items);
     }
 

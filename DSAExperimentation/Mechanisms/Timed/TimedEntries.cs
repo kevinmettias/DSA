@@ -104,7 +104,7 @@ internal sealed class TimedEntries<TKey, TValue>
 
     // An expiry saturates rather than wrapping: a time so close to the int's end that the life would
     // overflow lives until the end of time instead of lapsing at once.
-    private int ExpiryOf(int now) => (int)Math.Min((long)now + _timeToLive, int.MaxValue);
+    private int ExpiryOf(int now) => ExpiryTimes.After(now, _timeToLive);
 
     private readonly record struct Life(TKey Key, int Expiry);
 }

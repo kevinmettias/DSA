@@ -32,11 +32,11 @@ public sealed class ScanExpiringSet<TKey> : IExpiringSet<TKey>
 
         if (position == NotHeld)
         {
-            _lives.Add((key, now + _timeToLive));
+            _lives.Add((key, ExpiryTimes.After(now, _timeToLive)));
             return;
         }
 
-        _lives[position] = (key, now + _timeToLive);
+        _lives[position] = (key, ExpiryTimes.After(now, _timeToLive));
     }
 
     /// <inheritdoc/>
@@ -50,7 +50,7 @@ public sealed class ScanExpiringSet<TKey> : IExpiringSet<TKey>
             return false;
         }
 
-        _lives[position] = (key, now + _timeToLive);
+        _lives[position] = (key, ExpiryTimes.After(now, _timeToLive));
         return true;
     }
 

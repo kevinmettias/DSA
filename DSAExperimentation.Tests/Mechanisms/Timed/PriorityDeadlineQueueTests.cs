@@ -29,4 +29,13 @@ public sealed partial class PriorityDeadlineQueueTests
 
     [Fact]
     public void Count_OfANewSchedule_IsZero() => Assert.Equal(0, new PriorityDeadlineQueue<int, SkewHeap<DeadlineEntry<int>, DeadlineOrder<int>>>(new()).Count);
+
+    [Fact]
+    public void Constructor_AQueueAnotherScheduleFilled_Throws()
+    {
+        var entries = new SkewHeap<DeadlineEntry<int>, DeadlineOrder<int>>();
+        new PriorityDeadlineQueue<int, SkewHeap<DeadlineEntry<int>, DeadlineOrder<int>>>(entries).Schedule(1, 3, 0);
+
+        Assert.Throws<ArgumentException>(() => new PriorityDeadlineQueue<int, SkewHeap<DeadlineEntry<int>, DeadlineOrder<int>>>(entries));
+    }
 }
