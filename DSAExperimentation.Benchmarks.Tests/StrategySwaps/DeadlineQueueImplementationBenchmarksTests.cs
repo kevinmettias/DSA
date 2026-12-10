@@ -55,6 +55,15 @@ public sealed partial class DeadlineQueueImplementationBenchmarksTests
 
     [Theory]
     [MemberData(nameof(Horizons))]
+    public void BinaryHeapEntries_FiresInTheBaselinesOrder(int horizon)
+    {
+        var harness = BuildHarness(horizon);
+
+        Assert.Equal(harness.BinaryHeapFixed(), harness.BinaryHeapEntries());
+    }
+
+    [Theory]
+    [MemberData(nameof(Horizons))]
     public void Buckets_FiresInTheBaselinesOrder(int horizon)
     {
         var harness = BuildHarness(horizon);

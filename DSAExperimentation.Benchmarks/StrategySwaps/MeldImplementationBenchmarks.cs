@@ -7,7 +7,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // The meld experiment (program S; ARCHITECTURE 21.10): seeded runs merged through MeldReadings over every
 // implementation of IMeldablePriorityQueue - the pairing heap (the baseline, whose meld links two roots), the leftist,
 // skew and randomized heaps (which merge along a path), the binomial heap (binary addition), the array heap made
-// meldable by moving the smaller queue's elements, and the scanned list. Each row creates its queues inside the timed
+// meldable by moving the smaller queue's elements, the pairing heap made meldable the same way, and the scanned list.
+// The two moving arms price the meld strategy and the heap apart (the review of 2026-12-09, its intermediate rungs):
+// the pairing heap moving elements differs from the baseline by the strategy alone, and from the array heap moving
+// elements by the heap alone. Each row creates its queues inside the timed
 // call, so construction is in every row. Melded stops at the one queue the tournament leaves; Merged drains it too.
 // The scanned list pops in O(n), which bounds the sizes.
 public class MeldImplementationBenchmarks
@@ -54,6 +57,10 @@ public class MeldImplementationBenchmarks
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public int[] ArrayHeapMovingElements() => Run<QueueAsMeldable<int, MinHeapOrder<int>, Heap<int, MinHeapOrder<int>>>>();
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public int[] PairingHeapMovingElements() => Run<QueueAsMeldable<int, MinHeapOrder<int>, PairingHeap<int, MinHeapOrder<int>>>>();
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]

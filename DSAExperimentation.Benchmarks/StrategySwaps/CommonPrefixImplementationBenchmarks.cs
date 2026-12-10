@@ -7,8 +7,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
 // The common-prefix experiment (program S; ARCHITECTURE 21.10): every implementation of ICommonPrefixQueries built
 // from one text and asked as many pairs as the text has characters, through one generic loop - the suffix array
-// under a segment tree (the baseline) and under a sparse table, the rolling hash searched by length, and the
-// direct comparison. Preparation is in every row, so the suffix array's O(n log n) build stands against the direct
+// under a segment tree (the baseline), under the bottom-up segment tree and under a sparse table, the rolling hash
+// searched by length, and the direct comparison. The bottom-up tree keeps the baseline's O(log n) query and drops its
+// recursion, so it separates the sparse table's O(1) query from leaving the recursive tree (the review of 2026-12-09,
+// its intermediate rungs). Preparation is in every row, so the suffix array's O(n log n) build stands against the direct
 // comparison's none; the periodic text is where the direct comparison's long scans show.
 public class CommonPrefixImplementationBenchmarks
 {
@@ -27,6 +29,12 @@ public class CommonPrefixImplementationBenchmarks
     [Benchmark(Baseline = true)]
     public int[] SuffixArrayOverSegmentTree() =>
         CommonPrefixRun.Of(new LongestCommonPrefixQueries<SegmentTree<int, Minimum<int>>>(new SuffixArray(_workload.Text), values => new(values)), _workload);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public int[] SuffixArrayOverBottomUpTree() =>
+        CommonPrefixRun.Of(
+            new LongestCommonPrefixQueries<BottomUpSegmentTree<int, Minimum<int>>>(new SuffixArray(_workload.Text), values => new(values)), _workload);
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]

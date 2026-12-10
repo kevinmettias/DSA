@@ -36,6 +36,15 @@ public sealed partial class CommonPrefixImplementationBenchmarksTests
 
     [Theory]
     [MemberData(nameof(Workloads))]
+    public void SuffixArrayOverBottomUpTree_AnswersTheSegmentTree(TextShape shape, int length)
+    {
+        var harness = BuildHarness(shape, length);
+
+        Assert.Equal(harness.SuffixArrayOverSegmentTree(), harness.SuffixArrayOverBottomUpTree());
+    }
+
+    [Theory]
+    [MemberData(nameof(Workloads))]
     public void SuffixArrayOverSparseTable_AnswersTheSegmentTree(TextShape shape, int length)
     {
         var harness = BuildHarness(shape, length);

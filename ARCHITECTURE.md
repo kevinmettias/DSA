@@ -6083,6 +6083,51 @@ values unless that measures slower than making and unmaking moves. The foundatio
     checksum of it. The pair is measured in the reproduction pass (§21.5): composed against fused is the ratio run 28
     could not give.
 
+- **Three intermediate rungs built where a ratio mixed two causes (the review of 2026-12-09, its priority 3).** The
+  review asked for an audit of meaningful missing intermediate strategies, not another class per conceivable
+  implementation. Read family by family (§21.15), three families compared a general arm with the baseline while
+  changing two things at once:
+  - *Meld.* `ArrayHeapMovingElements` changed the meld strategy and the heap together, so its 3.46 and 21.78 melded
+    were credited to moving elements without separating the array heap. `PairingHeapMovingElements`,
+    `QueueAsMeldable` over the baseline's own `PairingHeap`, differs from the baseline by the strategy alone and from
+    the array-heap arm by the heap alone.
+  - *Deadline schedules.* `DeadlineQueue` is the general queue with the binary heap fixed, but that pair was never
+    measured, so the skew heap's 0.96 and the pairing heap's 1.03 at the short horizon mixed the boundary with the heap.
+    `BinaryHeapEntries`, `PriorityDeadlineQueue` over `Heap<DeadlineEntry, DeadlineOrder>`, prices the boundary.
+  - *Common prefixes.* The sparse table's 0.57 mixed its O(1) query with leaving the recursive segment tree; the
+    lowest common ancestors read the bottom-up tree at 0.42 to 0.55 of the recursive one under the same technique.
+    `SuffixArrayOverBottomUpTree` keeps the O(log n) query without the recursion.
+  - *Not built.* The sliding windows' two-stack arm is credited with "compare-and-evict" against a monotonic deque that
+    also carries circular-buffer storage; the same technique over `BoundedDeque` exists only as a reading in another
+    class, whose ratios cannot be compared across classes. It stays a candidate until the window contract has an arm
+    over bounded storage.
+  - *Verification.* No new code: each arm is a configuration of existing types, added to its family's contract suite
+    (`MeldablePriorityQueueContracts` under both orders, `DeadlineQueueLaws`, `CommonPrefixContracts`) and to its
+    benchmark's harness, which holds it to the baseline's answers. The suites already prove their laws by mutation.
+  - *Benchmarks.* Each arm joins its family's class and is measured in run 31, the second reproduction pass (§21.5).
+
+- **Use-only twins for the five classes whose records lean on construction (the review of 2026-12-09, its lifecycle
+  stages).** §21.15's rule: a conclusion about use, drawn from a row that also times construction, needs a twin that
+  times use alone. Each twin keeps its build-and-use class's workload and arms, builds every structure once in
+  `[GlobalSetup]`, and times only the use, its arms scoped `Execution | Output`:
+  - `CommonPrefixUseBenchmarks`: the queries alone, over one shared suffix array, for the suffix array under the
+    segment tree, the bottom-up tree and the sparse table, the rolling hash and the direct comparison.
+  - `MultiPatternUseBenchmarks`: `FindAll` alone over the automaton, the three per-pattern searches, the length
+    buckets and the naive matcher - the share behind "at ten patterns comparing every one beats building the
+    automaton".
+  - `PredecessorUseBenchmarks`: the bidirectional searches alone, the forward successors and each reverse relation
+    built ahead - the share behind "the cost of a reverse relation is the cost of building one".
+  - `RectangleQueryUseBenchmarks`: the block totals alone over all nine implementations - the share behind the matrix
+    Fenwick tree's O(n log^2 n) build.
+  - `SpatialCountUseBenchmarks`: the counts alone over counters given every point in setup. Its build-and-use class
+    interleaves additions and counts, so this one answers a different question - counts over the full set - and the
+    difference between them is the build and the additions together.
+  - *Verification.* Each twin's harness holds its arms to its baseline, and, where the question is the same, the
+    baseline to the build-and-use class's own answer; `BenchmarkArmsTests` holds every arm to exact agreement. No
+    library code changes.
+  - *Benchmarks.* Measured in run 31 beside their build-and-use classes, so that the two readings come
+    from one machine state.
+
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
 
@@ -8384,5 +8429,57 @@ pass each, some taken while tests ran, none under §21.5's two passes and A/A. T
 
 Allocated bytes are BenchmarkDotNet's allocation per operation, not retained memory or peak working set, so the memory
 statements in §21.12 and §21.13 are allocation statements. Reproduction is selective - the results that bear on the
-architecture first, not all 67 strategy-swap classes - and belongs to the phase-end measurement pass (owner ruling
-20862446).
+architecture first, not all 67 strategy-swap classes. A ratio between arms needs no before and after, so it is
+reproduced at one commit, two passes and an A/A (run 30 onward); a claim about a change still belongs to the phase-end
+measurement pass (owner ruling 20862446).
+
+### 21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)
+
+The review told seven levels of coverage apart, and read the library as strong in the first two and partial in the
+next three. Where each stands:
+
+| Level | Meaning | Where the library stands |
+| --- | --- | --- |
+| Family | The family has several implementations | Every family the three inventories found has two or more, most four to seven (§17.10's decision log) |
+| Contract | They share a meaningful substitution boundary | Each family's arms state one contract held by one law suite; where a suite relied on more, the refinement is named (§21.14) |
+| Dimension | Its independent dimensions are identified | Named per family, as each entry's configurations; not yet gathered across families - phase 5's contract graph is where they are declared |
+| Frontier | General, intermediate and dedicated realizations are explored | Audited on 2026-12-10, below |
+| Composition | Strategies are combined across families | The cross-family rows of 2026-12-08 and the general arms over other families' contracts: allocators over heaps and ordered sets, arenas over allocators, expiring sets over deadline queues, best fit over order-statistic sets, prefix queries over range minima |
+| Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); reproduction under §21.5 begins with run 30 |
+| Discovery | A new implementation is admitted declaratively | Not reached: every arm is enumerated by hand in its law configurations, its benchmark class and its harness. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
+
+**The frontier audit (2026-12-10).** Each family entry was read for its arms' rungs (§21.10). Rungs 2, 4, 6 and 7 -
+the fully composed arm, its closed configurations, the dedicated and the problem-minimal arm - appear almost
+everywhere. Rung 5, a general arm over a dedicated component, appears wherever the arm's slot can take one. Rung 3, a
+class with some dimensions bound and others open, is rare (`RowPrefixSums`, `KeyedDisjointSet`, `DeadlineQueue`), and
+no missing rung-3 class would separate two causes a measurement now mixes, so none is proposed. The gap that recurs
+is the general arm over the baseline's own component: it prices a composition boundary alone, as the keyed disjoint
+sets, the lowest common ancestors' run 21 and the smallest-free allocator did, and three families lacked it (§17.10,
+"three intermediate rungs"). Seven families have no general end - deques, the cursor sequence, substring indexes,
+ordered sets, order statistics, property maps and rate limiting - and so no intermediate to add until a general form
+exists; for ordered sets and order statistics that form is the augmented-tree composition (R5).
+
+**Lifecycle stages are separate surfaces.** Construction, mutation, query, repeated execution and destruction cost
+differently, and a representation can lead on one and trail on another: the compressed graph reads 0.59 built and
+walked but 0.94 walked (runs 23 and 24). So:
+
+- A benchmark's timed body says which stages it holds - `BenchmarkScope`'s `Preparation` flag already says whether
+  construction is inside it - and a record reading a ratio names the stage the ratio speaks to.
+- A conclusion about use, drawn from a row that also times construction, needs a use-only twin first, as
+  `GraphWalkBenchmarks` is to `GraphRepresentationBenchmarks`. The audit found five classes whose records already
+  lean on construction - `PredecessorImplementationBenchmarks`, `MultiPatternImplementationBenchmarks`,
+  `CommonPrefixImplementationBenchmarks`, `RectangleQueryImplementationBenchmarks` and
+  `SpatialCountImplementationBenchmarks` - and two on the border, `IntervalOverlapImplementationBenchmarks` and
+  `LowestCommonAncestorBenchmarks`. The five each have a use-only twin, `<Family>UseBenchmarks` (§17.10, "use-only
+  twins"); the two on the border do not yet, and their ratios stay build-and-use readings.
+- Destruction, in a managed runtime, is the collector's, and shows only as allocation; allocation is neither retained
+  memory nor peak working set (§21.14). A structure's retained size is its own measurement, a heap reading after
+  construction, and no family has one yet.
+
+The review's priorities 6 and 8 - storage, ownership, locality and bounded workspaces; hardware and execution surfaces
+(§21.10's rung 8) - stay recorded objectives (IMPROVEMENT-WORKLIST, "L12 recorded objectives": Storage, Portability):
+the review asked for a consolidation round first, not another sweep. Its priority 7 - specialization records the
+index and Study Lab can read - is phase 5's P5.4, which writes each configuration's rung, role and status into
+`relationships.tsv` and generates the coverage table above from the declarations; today the index derives `uses`,
+`implements`, `requires`, `represents` and `benchmarked against`, and no specialization relation, so the records stay
+the decision log's prose until P5.0's questions are answered.

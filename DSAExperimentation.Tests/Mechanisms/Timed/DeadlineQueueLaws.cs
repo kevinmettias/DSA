@@ -4,10 +4,16 @@ using DSAExperimentation.Mechanisms.Timed;
 namespace DSAExperimentation.Tests.Mechanisms.Timed;
 
 // The deadline-schedule configurations, each running DeadlineQueueLawTests (program S), from general to dedicated to
-// minimal: the entries in a pairing heap, a skew heap and a binomial heap, the library's binary heap (DeadlineQueue),
-// the ring of buckets over the horizon, and the scanned list.
+// minimal: the entries in the library's binary heap, a pairing heap, a skew heap and a binomial heap, the binary heap
+// fixed (DeadlineQueue), the ring of buckets over the horizon, and the scanned list.
 public static partial class DeadlineQueueLaws
 {
+    /// <summary>The entries in the library's binary heap, behind the general queue.</summary>
+    public sealed class BinaryHeapEntries : DeadlineQueueLawTests<PriorityDeadlineQueue<int, Heap<DeadlineEntry<int>, DeadlineOrder<int>>>>
+    {
+        protected override PriorityDeadlineQueue<int, Heap<DeadlineEntry<int>, DeadlineOrder<int>>> Create(int horizon) => new(new());
+    }
+
     /// <summary>The entries in a pairing heap.</summary>
     public sealed class PairingHeapEntries : DeadlineQueueLawTests<PriorityDeadlineQueue<int, PairingHeap<DeadlineEntry<int>, DeadlineOrder<int>>>>
     {

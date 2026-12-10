@@ -5,9 +5,11 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
 // The deadline experiment (program S; ARCHITECTURE 21.10): one seeded timer script - each timer due within the horizon
 // of its moment, moments advancing up to two units a timer - replayed through DeadlineReadings over every
-// implementation of IDeadlineQueue: the library's binary heap fixed (the baseline, DeadlineQueue), the entries in a
-// pairing, skew and binomial heap, the ring of buckets over the horizon, and the scanned list, at a short horizon and
-// a long one. Each row builds its queue inside the timed call; the scanned list costs the pending timers a take, which
+// implementation of IDeadlineQueue: the library's binary heap fixed (the baseline, DeadlineQueue), the entries in the
+// same binary heap behind the general queue, the entries in a pairing, skew and binomial heap, the ring of buckets over
+// the horizon, and the scanned list, at a short horizon and a long one. The general queue over the baseline's own heap
+// prices the boundary alone (the review of 2026-12-09, its intermediate rungs), so the other heaps' ratios to it are
+// the heap's. Each row builds its queue inside the timed call; the scanned list costs the pending timers a take, which
 // bounds the sizes.
 public class DeadlineQueueImplementationBenchmarks
 {
@@ -37,6 +39,11 @@ public class DeadlineQueueImplementationBenchmarks
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public List<int> BinaryHeapFixed() => DeadlineReadings.FiredOf<DeadlineQueue<int>, int>(new DeadlineQueue<int>(), _timers);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public List<int> BinaryHeapEntries() =>
+        DeadlineReadings.FiredOf<PriorityDeadlineQueue<int, Heap<DeadlineEntry<int>, DeadlineOrder<int>>>, int>(new(new()), _timers);
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]

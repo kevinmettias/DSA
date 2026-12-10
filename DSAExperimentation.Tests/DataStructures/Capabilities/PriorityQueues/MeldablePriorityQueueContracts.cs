@@ -5,7 +5,8 @@ namespace DSAExperimentation.Tests.DataStructures.Capabilities.PriorityQueues;
 
 // Meld's configurations, each running MeldablePriorityQueueContractTests under both orders: the three linked heaps
 // it was written for, and since the meld family's arms (program S) the binomial and randomized heaps, the array heap
-// made meldable by moving elements, and the scanned list.
+// made meldable by moving elements, the pairing heap made meldable the same way (the review of 2026-12-09), and the
+// scanned list.
 public static partial class MeldablePriorityQueueContracts
 {
     /// <summary>The pairing heap, linking two roots, by minimum.</summary>
@@ -72,6 +73,20 @@ public static partial class MeldablePriorityQueueContracts
     public sealed class ArrayHeapMovingElementsMeldByMinimum : MeldablePriorityQueueContractTests<QueueAsMeldable<int, MinHeapOrder<int>, Heap<int, MinHeapOrder<int>>>, MinHeapOrder<int>>
     {
         protected override QueueAsMeldable<int, MinHeapOrder<int>, Heap<int, MinHeapOrder<int>>> Create() => new();
+    }
+
+    /// <summary>The pairing heap made meldable by moving the smaller queue's elements, by minimum.</summary>
+    public sealed class PairingHeapMovingElementsMeldByMinimum
+        : MeldablePriorityQueueContractTests<QueueAsMeldable<int, MinHeapOrder<int>, PairingHeap<int, MinHeapOrder<int>>>, MinHeapOrder<int>>
+    {
+        protected override QueueAsMeldable<int, MinHeapOrder<int>, PairingHeap<int, MinHeapOrder<int>>> Create() => new();
+    }
+
+    /// <summary>The pairing heap made meldable by moving the smaller queue's elements, by maximum.</summary>
+    public sealed class PairingHeapMovingElementsMeldByMaximum
+        : MeldablePriorityQueueContractTests<QueueAsMeldable<int, MaxHeapOrder<int>, PairingHeap<int, MaxHeapOrder<int>>>, MaxHeapOrder<int>>
+    {
+        protected override QueueAsMeldable<int, MaxHeapOrder<int>, PairingHeap<int, MaxHeapOrder<int>>> Create() => new();
     }
 
     /// <summary>The array heap made meldable by moving the smaller queue's elements, by maximum.</summary>
