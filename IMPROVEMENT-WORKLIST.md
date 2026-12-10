@@ -15319,7 +15319,8 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     - *A dedicated rung between `BinaryCutFold` and a tree fold over segment-tree witnesses* - deferred to a
       consumer; nothing folds a segment tree through the general fold today, so the comparison has no arm.
     - *Symmetry reduction* - needs a specification naming the first game and its symmetry group (scoped
-      under R5's state-space entry: positions and moves both map through the symmetry).
+      under R5's state-space entry: positions and moves both map through the symmetry). **Specified 2026-12-10 as
+      R7, below.**
     - *Balance and augmentation as policies of one balanced-tree composition* - needs a design
       specification: the five trees fuse balance, augmentation and node layout differently, and the policy
       boundaries are the decision, not the implementation. **Specified 2026-12-10 as R6, below.**
@@ -15527,6 +15528,58 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       - The order-statistic benchmark's composed treap runs over the treap's comparer object, so it differs from the
         baseline only in the composition. The composed AVL arm uses the struct comparer.
       - Lint is clean on changed lines with 14 waivers, each with its reason, listed in the decision log.
+  - **R7 specified (2026-12-10): symmetry reduction as the transposition table's identity.** S6 left symmetry
+    reduction open, and R5 scoped why it is more than an identity witness: `TableEntry` carries the best move, and moves
+    are numbered per position, so a table shared by symmetric positions must map positions to a canonical one and the
+    remembered move through the same symmetry. R5 named the first game: an m,n,k board under its dihedral group. It is
+    specified so it can be built under the strategy-surfaces directive, as R4 and R6 were: a surface of an existing
+    family (the transposition table, S6), no new semantics for any game.
+    - *What the code fixes.* `BitboardGame` numbers move m as the m-th open choice, lowest bit first, so the image of a
+      move under a symmetry is a different ordinal in the image position: the choice's cell maps to a cell, whose rank
+      among the image's open choices is the image move. Mapping a move therefore needs the position it is played in.
+      `DepthLimitedSearch` uses a remembered move only to order moves, so a wrong move map slows a search without
+      changing a value: no value test can see it, and the law below must.
+    - *The boundary.* `IPositionSymmetry<TState>`, a static witness in `Algorithms/Search/GameSearch/` beside
+      `ITranspositionTable`: `Order` (the group's size, symmetry 0 the identity), `Apply(state, symmetry)`,
+      `Inverse(symmetry)`, `MapMove(state, move, symmetry)` (the move of `Apply(state, symmetry)` that is the image of
+      `move` in `state`), and `Canonical(state, out symmetry)` (one representative of the state's orbit, and a symmetry
+      taking the state to it). Laws: a group action (`Apply(s, 0) == s`; `Apply(Apply(s, g), Inverse(g)) == s`);
+      canonical invariance (`Canonical(Apply(s, g))` is `Canonical(s)` for every g) and attainment
+      (`Apply(s, symmetry) == Canonical(s, out symmetry)`); and move equivariance against the game,
+      `game.Next(Apply(s, g), MapMove(s, m, g)) == Apply(game.Next(s, m), g)`. That last law, with the game's own
+      invariance (`MoveCount`, terminal status and static evaluation unchanged by every g), is a property of a game and
+      a group together, so the suite checks it per configured game, not per witness.
+    - *The arm.* `SymmetricTranspositionTable<TState, TScore, TTable, TSymmetry> : ITranspositionTable`, over any table:
+      `TryRecall` canonicalizes, recalls, and maps the remembered move back with the inverse symmetry; `Remember` maps
+      the move into the canonical frame and stores under the canonical state. Depth, value and bound pass unchanged,
+      which the game's invariance licenses. `-1`, no move, maps to itself.
+    - *Witnesses.* In `Domain/Games/PositionalGames/InARow/`, each over an `IMnkShape`: `BoardSymmetries<TShape>`, the
+      free-placement board's - the dihedral group of the square (eight) when columns equal rows, of the rectangle (four)
+      otherwise - as per-shape cell permutation tables; and `GravityMirror<TShape>` (two), since gravity survives only
+      the reflection across the vertical axis, (r, c) to (r, Columns - 1 - c). Every board numbers its cells row by row
+      from the top left (`MnkGame`, `Gravity`), so one cell table serves both placements, and under gravity the choices
+      are the top row's cells, which the mirror maps to top-row cells. A position maps both masks through the table
+      and keeps `IsLost`.
+    - *Statuses.* Possible, not specified: Reversi under the square's group, Gomoku past 64 cells (`InARowGame`), Go.
+      Excluded for now: Hex, whose board symmetry exchanges the players' colours, outside a symmetry that fixes the
+      mover. Measurement deferred (the table's size and the search's time are item M's).
+    - Territory: the contract and the table in `Algorithms/Search/GameSearch/`; the two witnesses in
+      `Domain/Games/PositionalGames/InARow/`; new tests in `DSAExperimentation.Tests/Algorithms/Search/GameSearch/`
+      beside `GameTreeSearchTests` (the contract suite over the witnesses on seeded reachable positions, the per-game
+      laws, the search's values); ARCHITECTURE.md's decision log and §13's rows; this item. No change to `TableEntry`,
+      `ITranspositionTable`, `DepthLimitedSearch`, `GameTreeSearch` or any game.
+    - Done when: the witnesses satisfy every law over seeded reachable positions of tic-tac-toe, a 4,4,4 board, a
+      rectangular board and a small gravity board; `GameTreeSearch.Value` with the symmetric table equals the value with
+      the plain table and with none on each (tic-tac-toe a draw); after a solve, a counting table the test supplies beneath
+      the symmetric one holds no two entries that are images of each other, and fewer entries than the same counting
+      table used plainly; the build is clean, the suites pass, lint is clean on changed lines or waived with reasons.
+    - Must not: change the shared search or the table entry; assume a game's invariance without its test; give the
+      table a symmetry the game does not have (gravity's vertical flip, a rectangle's quarter turn); measure.
+    - Proof: each mutation killed, then restored byte-identically - `Apply` transposing a rectangle; `Inverse` returning
+      its argument (killed on the square, whose quarter turns are not involutions; it survives the rectangle and the
+      mirror, whose every element is one, which the record states); `Canonical` returning the state unchanged (killed by
+      invariance, invisible to every value test); `MapMove` returning the move unchanged (killed by equivariance,
+      invisible to every value test). The two invisible mutations are the reason the laws are tested apart from values.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
