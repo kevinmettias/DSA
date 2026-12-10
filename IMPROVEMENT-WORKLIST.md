@@ -15437,7 +15437,7 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       `IBoundedDeque` keeps one implementation as the general structure of its family, `IPredecessors` waits for a
       consumer, and `IDeque` and `IMutableRandomAccessSequence` were measured with the queue family; `IDeque`
       gained a two-stack, a block and a shifting arm on 2026-12-08, each a queue and a stack through the restrictions.
-  - **R6 specified (2026-12-10): the balanced-tree composition, balance and augmentation as policies.** The general
+  - **R6 specified and built (2026-12-10): the balanced-tree composition, balance and augmentation as policies.** The general
     end ARCHITECTURE §21.15 finds missing for ordered sets and order statistics, which R5 left waiting for its policy
     boundaries. It falls under the owner's direction of 2026-12-08 above (every data structure under the same
     treatment: one implementation built from the most general structure with the needed policies injected, beside
@@ -15513,6 +15513,20 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       putting the larger priority on top. One mutation must survive the contract suites and fall only to the height
       bound: every repair returning its node unchanged. Balance buys depth, not correctness, as the skip list's lanes
       do.
+    - *Built (2026-12-10)* as specified; ARCHITECTURE.md's decision log ("the balanced-tree composition") has the
+      verification, the mutations, the rung table and the records, §13 a row for `Search/Composed/`, and §21.15 the
+      general end it adds. Where the build differs from the text above:
+      - The test file is several. `ComposedSearchTreeTests` (two partial files) and `ComposedOrderStatisticTreeTests`
+        hold the structural facts, and each policy, the rotator, the splice and both augmentations have their own
+        tests, named for the member under test as §18 asks. That is 66 cases with the contract configurations.
+      - The surviving mutation, `HeightBalance` never repairing, passes every contract suite. It falls to the three
+        structural facts that read shape - the balance walk, the height match with `AvlTree`, the sorted-input bound -
+        and to two of the policy's own repair tests, not to the height bound alone.
+      - `Select` refuses (`InvalidOperationException`) when an augmentation's counts break `ICountingAugmentation`'s
+        law and send the descent past a leaf. The text did not specify this case.
+      - The order-statistic benchmark's composed treap runs over the treap's comparer object, so it differs from the
+        baseline only in the composition. The composed AVL arm uses the struct comparer.
+      - Lint is clean on changed lines with 14 waivers, each with its reason, listed in the decision log.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

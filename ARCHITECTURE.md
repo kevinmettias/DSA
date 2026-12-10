@@ -1123,6 +1123,7 @@ co-locates with it:
 | `Graphs/Dags/Trees/` | `ITreeTopology`; `ITreeSuccessors`, the DAG successor contract's unique-ancestry refinement, with `StaticTreeSuccessors`; the child slots `IBinaryChildSlots`/`IMutableBinaryChildSlots` with `ChildSlotsChildren`, and the slots-to-tree bridge `SlotTreeSuccessors` with `IBinaryChildSlotsSource` (§3.2); `IParentStep`, a vertex's one parent or none (§13.13); `OffsetChildren`, the slice-of-a-flat-table children view the array-and-index tree witnesses return (§13.7); the walk up a parent chain (`ParentChain`, `IChainAlgebra`) over any `IParentStep`, here rather than in `Algorithms/` because the Fenwick tree's operations are that walk and this tier may not read `Algorithms/`; the rooted tree (`RootedTreeNode`, `RootedTreeTopology`, `ParentArrayTree`, `EdgeListTree`, `PreOrderTour`, `PreOrderLowestCommonAncestor`) and a parent array's witnesses `ParentArraySuccessors` and `ParentArrayVertices`, validated at construction. `EdgeListTree` roots LeetCode's undirected edge list with a breadth-first walk, returning the parent array `ParentArrayTree` reads and, for each node, the index of the edge that joins it to its parent - the one thing a parent array cannot recover. `PreOrderTour` lays a `RootedTreeNode` tree out in pre-order, so every subtree is one contiguous range of positions; `PreOrderLowestCommonAncestor` reads ancestors off that layout with one range minimum, O(log n) per query after O(n) preparation. It is hardwired to the tour, so it lives here rather than beside `Algorithms/Graphs/Dags/Trees/Ancestry/LowestCommonAncestor`, which is generic over `ITreeTopology` (§13.5); the ancestry family's arms (program S) stand beside it: `TourAncestors`, the same tour over any range minimum, `JumpPointerAncestors`, binary lifting, and `ClimbingAncestors`, the plain climb, with the internal `TourDepths` they share; `IRightToLeftTree`, a tree whose own enumeration is right to left, and `TreeShapeCheck`, the rooted-tree check the right-to-left binary tree's arms share, with `RootOfAcyclic` for an arm whose DAG already proved acyclicity; `BinaryChildSlotConstants`, the binary slot views' shared refusal |
 | `Graphs/Dags/Trees/Binary/` | The binary tree: `BinaryTreeNode`, `BinaryTreeChildren`, `BinaryTreeSlots`, `BinaryTreeSlotsSource`, `BinaryTreeTopology`, `ChildSide`, `IBinaryChildLinks`, `InOrderTraversal`, `IInOrderHooks`; the neutral binary-tree form (`BinaryTreeForm`, validated once at construction, and its dense universe `BinaryTreeFormVertices`), from which phase 3's four derivations are built outside the timed code (§21.2, §21.9); and the cutting fold over a full binary tree (`BinaryCutFold`, `IBinaryCutAlgebra`), over any `IBinarySplit` (a full binary tree's two children or none, §13.10), which the segment tree's operations are; the right-to-left binary tree (program S, §17.10's decision log): `IBinaryTree` and `IRightToLeftBinaryTree`, the named composite its six arms satisfy, the binary-tree-general arms `SlotTreeAsBinaryTree` and `SlotTreeAsRightToLeftBinaryTree` over any slots source, the form's slots source `BinaryTreeFormSlotsSource`, and the dedicated arm `RightToLeftBinaryTree` with `RightToLeftBinaryChildren` and `RightToLeftBinarySlots` |
 | `Graphs/Dags/Trees/Binary/Search/` | The binary search trees: `BinarySearchTree`, `Treap` (the plain search tree with a random priority per node and the heap order, rotating through the shared primitive), `OrderStatisticTreap` (the treap augmented with subtree sizes, answering selection and rank), `IntervalSearchTree` (closed intervals with a subtree maximum end, answering overlap queries), `LeftLeaningRedBlackTree` (red-black balance in its insert-only left-leaning form), `AvlTree` (the deterministic height-balanced configuration, rebalancing through the same rotations; since S12 `AvlTree<TValue, TComparer>` over a struct comparer, the one-argument tree its run-time-comparer configuration), `BinaryTreeRotations` (the left and right rotations every balancing configuration shares, generic over `IBinaryChildLinks` so a configuration's own node class rotates too), `FindClosest`; `SearchTreeExtremes`, the leftmost and rightmost node over any `IBinaryChildLinks` node, through which every tree answers `IOrderedSet`'s extremes (S4); `IntervalSearchTreeOverlaps`, the interval search tree stated as `IIntervalOverlaps` (program S) |
+| `Graphs/Dags/Trees/Binary/Search/Composed/` | The composed search tree (program S, R6): `ComposedSearchTree`, one binary search tree whose order (a struct comparer), balance and augmentation are type arguments, stating `IRemovableOrderedSet`, and `ComposedOrderStatisticTree`, the same engine over a counting augmentation, stating `IOrderStatisticSet`; `ISearchTreeBalance`, the balance policy - a fresh leaf's word, the repair after a change below a node, the removal of a found node - with `NoBalance`, `HeightBalance` (AVL) and `PriorityBalance` (the treap); `ISearchTreeRotator`, the rotations and refresh the engine lends a policy, so the policy decides and the engine rewires; `ISubtreeAugmentation`, a monoid lifted from the value, and `ICountingAugmentation`, with `NoAugmentation` over `EmptySummary` and `SubtreeSize`; `SearchTreeNode`, the one node layout with an `int` balance word; `SuccessorSplice`, removal by the successor for the policies that remove that way. The dedicated trees in `Search/` are its eliminating rungs |
 | `Graphs/Dags/Trees/Binary/Segment/` | `SegmentTree` and its array, build, index and range helpers; the one tree in two configurations (§13.10): `SegmentTree<Element, TUpdate, TOperation, TAction>`, abstract, and the two that derive from it, `SegmentTree<Element, TOperation>` with the trivial action (`NoAction`, whose update type `NoUpdate` has one value) and `SegmentTree<Element, TUpdate, TOperation>` with `TOperation`'s own; the action contract `IRangeAction`, and `IRangeUpdateOperation`, a monoid and its action in one witness, with `RangeAddSumOperation` and `RangeAssignMaxOperation` (§11.4); its build, point update, query and range update are `BinaryCutFold` algebras over its arena's split, `SegmentRangeSplit` (internal, as `SegmentRange` is), and the indexed view `SegmentTreeSuccessors` with `SegmentTreeVertices` is laid out by the same split; `LazySumSegmentTree`, the lazy configuration under range-add, range-sum stated as `IRangeAddRangeQuery` (program S) |
 | `Graphs/Dags/Trees/Binary/Spatial/` | `PointKdTree` — a two-dimensional tree splitting alternately by x and y, each subtree keeping its size and bounding box, the range-counting family's dedicated arm (program S) |
 | `Graphs/Dags/Trees/Bounded/` | `BoundedTree`, a tree whose arity is a static `IArity` witness (`BinaryArity`), with `BoundedTreeChildren`, `BoundedTreeSlots` and the tree-tier witness `BoundedTreeSuccessors` under an injected order; `BoundedTreeAsRightToLeftBinaryTree`, the right-to-left binary tree's tree-derived arm, and `BoundedTreeAsRightToLeftTree`, a right-to-left tree at any arity |
@@ -6190,6 +6191,66 @@ values unless that measures slower than making and unmaking moves. The foundatio
     both by construction. No library code changes.
   - *Benchmarks.* To be measured beside their build-and-use classes, so that the two readings come from one machine
     state.
+- **The balanced-tree composition: balance and augmentation as policies (R6, 2026-12-10).** §21.15's frontier audit
+  found the ordered sets and order statistics without a general end, and R5 had left the composition waiting for its
+  policy boundaries; IMPROVEMENT-WORKLIST's R6 decided them and this entry records what was built.
+  - *Boundaries.* `ISearchTreeBalance` owns a fresh leaf's `int` word, the repair of a node one of whose children
+    changed, and the removal of a found node. Removal is the policy's: AVL splices the successor, while the treap must
+    merge, since a splice keeps heap order but pairs the successor's value with a priority known to be smaller than its
+    own. The rotation is the engine's: a repair asks `ISearchTreeRotator`, whose rotations rewire through
+    `BinaryTreeRotations` and refresh both nodes, the demoted one first, so the refresh discipline the five trees each
+    restate lives once. `ISubtreeAugmentation<TValue, TSummary> : IMonoid<TSummary>` adds `Lift`; a node's summary is
+    `Combine(Combine(left, Lift(value)), right)`, a monoid because a rotation regroups the in-order sequence without
+    reordering it. `ICountingAugmentation` adds `CountOf`, the one reading rank and selection need.
+  - *Arms.* `ComposedSearchTree<TValue, TComparer, TBalance, TAugment, TSummary>` (`IRemovableOrderedSet`) and
+    `ComposedOrderStatisticTree` over it (`IOrderStatisticSet`, `Select` and `RankOf` as descents by `CountOf`); the
+    policies `NoBalance`, `HeightBalance` and `PriorityBalance`; the augmentations `NoAugmentation` (over
+    `EmptySummary`) and `SubtreeSize`; one node, `SearchTreeNode`; `SuccessorSplice` shared by the two policies that
+    remove by the successor. `Select` refuses when an augmentation's counts break the counting law and run the descent
+    past a leaf.
+  - *Rungs (§21.10).* `ComposedSearchTree` is rung 2, its order, balance and augmentation open and the node layout
+    fixed. Each closed configuration the suites run is rung 4. `AvlTree<TValue, TComparer>` is rung 5: balance,
+    augmentation and layout written in, the order open. `BinarySearchTree`, `Treap`, `OrderStatisticTreap` and the
+    one-argument `AvlTree` are rung 5 the same way, with the order open as a comparer object. AVL with sizes, rank and
+    selection in a guaranteed O(log n), has no dedicated rung.
+  - *Statuses.* Verified: the six removable configurations (each balance with each augmentation) and the two
+    order-statistic ones (treap and AVL with sizes). Excluded: a red-black policy (the left-leaning tree's deletion
+    repairs top-down, outside a repair-on-the-way-up boundary), a weight-balanced policy (its balance would read the
+    size summary, coupling the dimensions) and the interval tree (duplicate starts and a payload: no ordered set).
+    Possible: a product summary such as a size with a sum. Measured: none.
+  - *Equivalences.* Under `HeightBalance` the tree takes `AvlTree`'s height after every step of one script, its repair
+    and successor removal being `AvlTree`'s exactly. Under `PriorityBalance` it draws one priority per value it adds, as
+    `Treap` does, so one seed gives both the same priorities and the same shape; the benchmark pairs below are therefore
+    like for like. The engine recurses once per level, as `AvlTree` does, so its depth is the tree's height:
+    `NoBalance` on 10,000 ascending operations ran within the default stack in the Debug harness tests.
+  - *Verification.* 66 test cases: the removable contract suite over the six configurations
+    (`OrderedSetContracts.Composed.cs`, 12) and the order-statistic suite over the two (6); `ComposedSearchTreeTests`
+    (8: each policy's invariant after every step of a seeded script - strictly increasing values, exact sizes, exact
+    heights within one of each other, heap order - the height match, the treap's draws, the sorted-input bound
+    `AvlTree`'s tests use, the default treap policy's refusal, the plain readings); `ComposedOrderStatisticTreeTests`
+    (4); and per-type tests of the three policies, the rotator, the splice and both augmentations (36), the size's
+    monoid laws among them.
+  - *Mutations,* each killed and restored byte-identically. AVL's double rotation taken on the outer grandchild (ten
+    tests, the contract suites among them, since the inner rotation meets a missing child); the treap's repair
+    comparing priorities with `>` (three: the heap-order walk and two repair tests - the ordered-set laws hold under
+    it); the rotator refreshing the promoted node before the demoted one (eight); `SubtreeSize.Lift` returning 0
+    (sixteen); `RankOf` counting an equal member as below (three); the treap's merge putting the larger priority on
+    top (two). One mutation survives every contract suite, as R6 requires: `HeightBalance` never repairing. Only the
+    structural tests kill it - the balance walk, the height match, the sorted-input bound and two repair tests -
+    because balance buys depth, not correctness.
+  - *Benchmarks, harness-verified, not run.* `OrderedSetImplementationBenchmarks` gains `ComposedAvlTree`,
+    `ComposedUnbalancedTree` and `ComposedTreap`, each beside the dedicated tree it configures and under that tree's
+    comparer (the struct comparer for AVL, the comparer object for the other two, the treap from the same seed), so
+    each pair differs only in the composition; `OrderStatisticImplementationBenchmarks` gains `ComposedTreap`, against
+    the baseline the same way, and `ComposedAvl`.
+  - *Records.* Composed tree to `AvlTree<TValue, TComparer>`: removes the balance and augmentation type arguments,
+    the rotator's indirection and the node's summary field, keeping the order open. Composed tree to `Treap`, and the
+    composed order-statistic tree to `OrderStatisticTreap`: the same, with the order a comparer object; the
+    order-statistic treap keeps the size summary written in. Each pair is measurable as the benchmark rows above.
+  - *Lint.* No finding on changed lines: the code fixes the cheap ones, and 14 waivers give reasons for the rest. They
+    cover the out-flag recursion, kept as `AvlTree`'s so the benchmark pair differs only in the composition; the TryGet
+    `default!`; the contract's `Try` names; coverage through the shared contract suites; one-experiment benchmark
+    classes; member-first test names; a deliberate null; and a two-facet test.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -8518,9 +8579,11 @@ class with some dimensions bound and others open, is rare (`RowPrefixSums`, `Key
 no missing rung-3 class would separate two causes a measurement now mixes, so none is proposed. The gap that recurs
 is the general arm over the baseline's own component: it prices a composition boundary alone, as the keyed disjoint
 sets, the lowest common ancestors' run 21 and the smallest-free allocator did, and three families lacked it (§17.10,
-"three intermediate rungs"). Seven families have no general end - deques, the cursor sequence, substring indexes,
+"three intermediate rungs"). Seven families had no general end - deques, the cursor sequence, substring indexes,
 ordered sets, order statistics, property maps and rate limiting - and so no intermediate to add until a general form
-exists; for ordered sets and order statistics that form is the augmented-tree composition (R5).
+exists. Ordered sets and order statistics gained theirs the same day: the composed search tree, with balance and
+augmentation as policies (R6; §17.10, "the balanced-tree composition"), of which the five dedicated trees are the
+eliminating rungs. Five families remain without one.
 
 **Lifecycle stages are separate surfaces.** Construction, mutation, query, repeated execution and destruction cost
 differently, and a representation can lead on one and trail on another: the compressed graph reads 0.59 built and

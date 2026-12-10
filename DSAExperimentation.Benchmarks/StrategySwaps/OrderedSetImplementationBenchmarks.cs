@@ -1,6 +1,7 @@
 using DSAExperimentation.Algorithms.Associative;
 using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed;
 using DSAExperimentation.DataStructures.Sequences.Linked;
 using DSAExperimentation.DataStructures.Sequences.Sorted;
 
@@ -11,7 +12,9 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // tree with its order a struct comparer, the unbalanced search tree, the treap, the skip list and the sorted array -
 // with values drawn at random and in ascending order, the order that degenerates the unbalanced tree into a list. Each
 // row builds its set inside the timed call; the unbalanced tree and the sorted array cost O(n) an ascending operation,
-// which bounds the sizes.
+// which bounds the sizes. The composed search tree (R6) runs as three configurations, each beside the dedicated tree it
+// configures and under that tree's comparer - AVL over the struct comparer, the unbalanced tree and the treap over the
+// comparer object, the treap from the same seed - so each pair differs only in the composition.
 public class OrderedSetImplementationBenchmarks
 {
     private const int Seed = 2034;
@@ -76,4 +79,26 @@ public class OrderedSetImplementationBenchmarks
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public long[] SortedArray() => OrderedSetReadings.SpreadsAfterEach(new SortedArraySet<int>(), _operations);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public long[] ComposedAvlTree() =>
+        OrderedSetReadings.SpreadsAfterEach(
+            new ComposedSearchTree<int, NaturalOrderComparer<int>, HeightBalance, NoAugmentation<int>, EmptySummary>(default, default),
+            _operations);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public long[] ComposedUnbalancedTree() =>
+        OrderedSetReadings.SpreadsAfterEach(
+            new ComposedSearchTree<int, RuntimeComparer<int>, NoBalance, NoAugmentation<int>, EmptySummary>(new(Comparer<int>.Default), default),
+            _operations);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public long[] ComposedTreap() =>
+        OrderedSetReadings.SpreadsAfterEach(
+            new ComposedSearchTree<int, RuntimeComparer<int>, PriorityBalance, NoAugmentation<int>, EmptySummary>(
+                new(Comparer<int>.Default), new PriorityBalance(new Random(TreeSeed))),
+            _operations);
 }

@@ -75,6 +75,33 @@ public sealed partial class OrderedSetImplementationBenchmarksTests
         Assert.Equal(harness.AvlTree(), harness.SortedArray());
     }
 
+    [Theory]
+    [MemberData(nameof(Workloads))]
+    public void ComposedAvlTree_AnswersTheAvlTree(InsertionOrder order, int operations)
+    {
+        var harness = BuildHarness(order, operations);
+
+        Assert.Equal(harness.AvlTree(), harness.ComposedAvlTree());
+    }
+
+    [Theory]
+    [MemberData(nameof(Workloads))]
+    public void ComposedUnbalancedTree_AnswersTheAvlTree(InsertionOrder order, int operations)
+    {
+        var harness = BuildHarness(order, operations);
+
+        Assert.Equal(harness.AvlTree(), harness.ComposedUnbalancedTree());
+    }
+
+    [Theory]
+    [MemberData(nameof(Workloads))]
+    public void ComposedTreap_AnswersTheAvlTree(InsertionOrder order, int operations)
+    {
+        var harness = BuildHarness(order, operations);
+
+        Assert.Equal(harness.AvlTree(), harness.ComposedTreap());
+    }
+
     private static OrderedSetImplementationBenchmarks BuildHarness(InsertionOrder order, int operations)
     {
         var harness = new OrderedSetImplementationBenchmarks { Order = order, Operations = operations };
