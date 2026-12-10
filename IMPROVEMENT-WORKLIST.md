@@ -13214,6 +13214,97 @@ P3.4 was specified when phase 3's arms did, and it runs before the phase-4 audit
 Measurement pending (phase 4): empty until P4.2 builds LC 104's derived strategies and their
 generated class; P4.2 names `MaximumDepthOfBinaryTreeCatalogBenchmarks` here when its arms exist.
 
+### L12 phase 5: work items (written 2026-12-09; specified, not authorized)
+
+**Not started: phase 5 follows phase 4, which the owner's 2026-12-04 directive deferred with the
+LeetCode tiers.** The review of 2026-12-09 asked for this specification now, "using the completed
+families as evidence", with its prerequisites resolved before implementation. The prerequisites are
+P5.0's three questions; every item after it waits for their answers and for the phase's authorization.
+
+Phase 5 connects the three graphs §21.10 and §21.11 describe: the contract graph (capabilities,
+refinements, the laws each adds), the implementation graph (general arms, their bound configurations
+and dedicated rungs) and the experiment graph (configurations admitted to a comparison, their
+workloads and their evidence). Today the first is declared in code and indexed
+(`DSAExperimentation.Learning/Generated/relationships.tsv`: implements, requires, uses), while the
+second and third are written out by hand, once per consumer:
+
+- *A configuration is spelled out three to five times.* `QueueSmallestFreeAllocator<IntMinBinaryHeap>`
+  appears in two law files and two benchmark classes; `SizeIndexedBestFitAllocator<SortedArraySet<long>>`
+  and `QueueExpirySet<int, BucketedDeadlineQueue<int>>` each in a law file, a benchmark class and a
+  per-class test; `FreeListArena` in five files.
+- *Admitting one general arm touched eight files* (41d3fb03b): the arm and its tests, the law
+  configurations, the benchmark arms and their harness test, the records, the index and the waivers.
+- *Eleven law files list configurations by hand* (`*Laws.cs`, a nested class per configuration with
+  its `Create`), and 67 strategy-swap classes list their arms by hand, a `[Benchmark]` method each.
+- *Comparability lives apart from both:* `ArmAgreement.IncomparableAnswers` names the benchmarks whose
+  arms differ by design, and a configuration's status (§21.10's seven) is recorded nowhere but prose.
+
+- **P5.0 Prerequisites — OPEN, for the owner.**
+  - *Sequencing.* May phase 5's library slice (P5.1 to P5.5, strategy-swap families only) start
+    before phase 4, whose LeetCode-tier work stays deferred? Phase 5's catalog half (one model behind
+    `CatalogStrategy`'s reflection and the benchmark generator's Roslyn pass) and its repeat of P4.3's
+    registration test stay behind phase 4 either way. Recommendation: yes for the library slice; it
+    touches no LeetCode tier and no catalog file.
+  - *Declaration format.* (a) Attributes on one declaration class per family, read by a source
+    generator - the repository already declares scopes this way (`BenchmarkScopeGenerator`); (b) a
+    static C# table the generator parses as syntax; (c) an external TSV. Recommendation: (a); the
+    configurations are closed generic types the compiler checks, and an attribute keeps each beside
+    its construction.
+  - *Where declarations live.* Tests and Benchmarks both consume them and neither may see the other,
+    so a declaration assembly referenced by both (it references `DSAExperimentation` only), with the
+    generator emitting into each consumer. Recommendation: `DSAExperimentation.Experiments`.
+
+- **P5.1 Configuration declarations — SPECIFIED.**
+  - Why: the evidence above; each family's configurations are one fact written in several places.
+  - Change: one declaration per family naming the contract its configurations state
+    (`ISmallestFreeAllocator`, `IContiguousAllocator` with its fit refinement, `IExpiringSet<int>`, ...),
+    each configuration's name, closed type, construction, rung (§21.10's eight), role (dedicated,
+    general, partially bound, problem-minimal), status with its reason when excluded, and whether its
+    answers are comparable with the baseline's. Start with the allocation, arena, timed and cache
+    families, whose arms map one to one onto configurations.
+  - Territory: the new declaration assembly, its generator project, and the declarations of the
+    families named. No library type changes.
+  - Done when: every configuration of those families is declared once, and the declared set equals
+    the set their law files and benchmark classes list today, checked by a test that reads both.
+  - Must not: introduce runtime reflection or interface dispatch into any timed arm; change any
+    configuration's construction; declare a configuration the current suites do not run.
+
+- **P5.2 Law configurations generated — SPECIFIED.**
+  - Change: the generator emits each family's nested configuration classes (`Laws.<Name>`, deriving
+    the family's law suite, `Create` from the declaration) in place of the hand-written `*Laws.cs`.
+  - Done when: each replaced family's test names are unchanged (fully qualified, so history compares),
+    its test count per configuration is unchanged, and a mutation of one arm still fails exactly the
+    configurations over that arm.
+  - Must not: weaken or drop a law; generate a configuration whose status is excluded.
+
+- **P5.3 Strategy-swap arms generated — SPECIFIED.**
+  - Change: for a family whose benchmark arms are one per configuration, the generator emits the arms
+    from the declarations - each calling the family's consumer (`AllocationReadings`, `ExpiryReadings`,
+    `ArenaReadings`, ...) with the concrete type, as the hand-written arms do - and the baseline arm and
+    the comparability flag come from the declaration, retiring that family's `ArmAgreement` entry.
+  - Done when: BenchmarkDotNet's case list for each replaced class is identical (names, parameters,
+    baseline), and an A/A between the hand-written and generated builds over those classes is inside
+    the A/A's own variability (§21.5) - the generation moved nothing it measures.
+  - Must not: change what an arm's timed body calls; change a workload or its fingerprint.
+
+- **P5.4 Status and coverage exported — SPECIFIED.**
+  - Change: the Learning index reads the declarations and writes each configuration's status, rung and
+    role into `relationships.tsv` and a per-family coverage table over the review's levels (family,
+    contract, dimension, frontier, composition, experimental, discovery), replacing the hand-kept
+    coverage prose.
+  - Done when: the generated table agrees with the declarations, and a configuration whose status
+    claims "measured" names the run that measured it and whether that run is exploratory or established
+    under §21.5 (§21.14's table).
+
+- **P5.5 The registration law for the library — SPECIFIED.**
+  - Change: a test admits a fixture configuration through a declaration alone and observes its law
+    suite and its benchmark arm appear, with no other file edited.
+  - Done when: that test passes, and the next configuration the library gains is admitted that way.
+  - Must not: count a declaration that needs a hand-written test or arm as admitted.
+
+Measurement: P5.3 changes the source of timed code, not its body, so its A/A is the phase's
+measurement pass; nothing else in the phase is timed.
+
 ### L12 owner decisions of 2026-12-06: work items
 
 The owner's answers to four owner-queue entries raised by the external reviews of 2f68b5bc and
@@ -15973,6 +16064,13 @@ recommendation. The loop works on other items meanwhile.
   promise, built as an arm beside the wrapping arenas so the benchmark measures it; and (d) for
   scopes, because a process-wide counter cannot belong to a bare-metal or replayed identity model.
   Nothing is started until the owner answers.
+
+- **Phase 5's prerequisites: may its library slice precede phase 4, in which declaration format, and in
+  which assembly?** What, why and the options are P5.0 under "L12 phase 5: work items" (written
+  2026-12-09 at the review's request, from the completed families' evidence). Recommendation: the
+  library slice may start before phase 4; attributes on one declaration class per family; a
+  `DSAExperimentation.Experiments` assembly referenced by the tests and the benchmarks. Nothing in
+  phase 5 is started until the owner answers and authorizes the phase.
 
 ### L12 loop decisions
 
