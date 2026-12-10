@@ -52,6 +52,15 @@ public sealed partial class GenerationalArenaBenchmarksTests
 
     [Theory]
     [MemberData(nameof(Populations))]
+    public void FreeListSlots_AnswersTheFusedFreeList(int population)
+    {
+        var harness = BuildHarness(population);
+
+        Assert.Equal(harness.FreeList(), harness.FreeListSlots());
+    }
+
+    [Theory]
+    [MemberData(nameof(Populations))]
     public void Dense_AnswersTheBaseline(int population)
     {
         var harness = BuildHarness(population);

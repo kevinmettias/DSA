@@ -6,7 +6,8 @@ namespace DSAExperimentation.Tests.Mechanisms.Allocation.Arenas;
 
 // The arena configurations, each running GenerationalArenaLawTests (program S): the arena over three growable slot
 // allocators - the smallest-free allocator, its general arm over the int heap, and the scanned flags - the first again
-// under the retiring generation rule, the dense arena, and the free-list arena with no allocator.
+// under the retiring generation rule, the arena over the free-list allocator, the dense arena, and the free-list arena
+// with no allocator - the same rule fused into its slot array.
 public static partial class GenerationalArenaLaws
 {
     /// <summary>The arena over the smallest-free allocator.</summary>
@@ -33,6 +34,12 @@ public static partial class GenerationalArenaLaws
     {
         protected override GenerationalArena<int, SmallestFreeAllocator, RetiringGenerations> Create() =>
             new(new SmallestFreeAllocator(0));
+    }
+
+    /// <summary>The arena over the free-list allocator: the free-list arena's rule, composed.</summary>
+    public sealed class FreeListSlots : GenerationalArenaLawTests<GenerationalArena<int, FreeListAllocator, WrappingGenerations>>
+    {
+        protected override GenerationalArena<int, FreeListAllocator, WrappingGenerations> Create() => new(new FreeListAllocator());
     }
 
     /// <summary>The dense arena over the smallest-free allocator.</summary>

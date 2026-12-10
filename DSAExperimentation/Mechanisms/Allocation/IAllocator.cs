@@ -6,7 +6,8 @@ namespace DSAExperimentation.Mechanisms.Allocation;
 // This contract states the relation those axes share: hand out an identity that is not currently
 // held, and take a held one back. Either kind of universe refuses once every identity in it is held: a
 // bounded one at its capacity, a growable one only at the end of its number type's range - so
-// allocation is a Try for both. Which free identity is handed out is no part of this contract;
+// allocation is a Try for both. Which free identity is handed out is no part of this contract, and AllocatorLawTests
+// holds every allocator to exactly this much;
 // ISmallestFreeAllocator is the refinement that names it.
 /// <summary>Hands out identities not currently held and takes held ones back.</summary>
 /// <typeparam name="TNumber">The identity an allocation hands out.</typeparam>

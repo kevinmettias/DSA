@@ -4886,6 +4886,13 @@
       "reason": "The shared TryAdmit prefix is the member under test, as ScanSmallestFreeAllocatorTests.cs's waiver states for its Try prefix: the test-naming convention (Method_Scenario_Expected) puts the member first, and a token-bucket limiter's whole surface is TryAdmit, so each law of ITokenBucketLimiter (the review of 2026-12-09) - GCRA's answers, the burst-plus-rate bound, the wait after an idle spell and refused backward time - is a test of it.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/FreeListAllocatorTests.cs",
+      "reason": "The shared Try prefix is the member under test, as ScanSmallestFreeAllocatorTests.cs's waiver states: the test-naming convention (Method_Scenario_Expected) puts the member first, and an allocator's whole surface is TryAllocate and TryRelease, so every test of the free list's own rule (the review of 2026-12-09) shares the prefix.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

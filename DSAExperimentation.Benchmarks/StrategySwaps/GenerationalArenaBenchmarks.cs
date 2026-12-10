@@ -9,8 +9,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // rewritten every step - through ArenaReadings over every implementation of IGenerationalArena: the arena over the
 // smallest-free allocator (the baseline), over the int heap's general arm and over the scanned flags; the same baseline
 // under the retiring generation rule, which differs from it by one compare per removal (the review of 2026-12-09, its
-// identity strategies); the dense arena over the smallest-free allocator; and the free-list arena, with no allocator at
-// all. Each row builds its arena inside the timed call.
+// identity strategies); the arena over the free-list allocator; the dense arena over the smallest-free allocator; and
+// the free-list arena, with no allocator at all. The free-list pair hands out the same slots by the same rule, once
+// composed and once fused into the slot array, so it measures the composition boundary alone. Each row builds its arena
+// inside the timed call.
 public class GenerationalArenaBenchmarks
 {
     private const int Seed = 4111;
@@ -86,6 +88,11 @@ public class GenerationalArenaBenchmarks
     [Benchmark]
     public long RetiringSmallestFreeSlots() =>
         ArenaReadings.ChecksumOf(new GenerationalArena<int, SmallestFreeAllocator, RetiringGenerations>(new SmallestFreeAllocator(0)), _script);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public long FreeListSlots() =>
+        ArenaReadings.ChecksumOf(new GenerationalArena<int, FreeListAllocator, WrappingGenerations>(new FreeListAllocator()), _script);
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]

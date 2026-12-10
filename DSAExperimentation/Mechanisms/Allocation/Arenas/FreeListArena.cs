@@ -7,7 +7,8 @@ namespace DSAExperimentation.Mechanisms.Allocation.Arenas;
 // allocator and no occupancy flags - one array holds, for a free slot, the next free slot, and for a held one a marker,
 // so the free slots form a stack whose head an insertion pops and a removal pushes. Which slot a value lands in is the
 // most recently freed one, not the smallest; a handle's meaning does not depend on it, so the laws hold unchanged.
-// GenerationalArena is the same arena with the slot choice injected as an IAllocator and the occupancy kept apart.
+// GenerationalArena is the same arena with the slot choice injected as an IAllocator and the occupancy kept apart;
+// over FreeListAllocator it hands out exactly these slots, so the pair isolates the cost of the composition boundary.
 // Its generations wrap (ArenaGenerations); its handles' scope is the process-wide issuer's or one the caller supplies.
 /// <summary>Holds values in reusable slots named by generational handles, its free slots kept as a stack in one array.</summary>
 /// <typeparam name="Element">The values the arena holds.</typeparam>
