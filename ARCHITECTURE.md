@@ -5079,6 +5079,12 @@ values unless that measures slower than making and unmaking moves. The foundatio
     text two suffixes share almost nothing, so the problem-minimal comparison answers a hundred times faster than
     any index; only a text with long repeats makes the index pay, and then the hash, not the exact suffix array,
     is fastest. The sparse table buys its 30-45% over the segment tree with half again the memory.
+  - *Reproduced, and separated by stage (run 31, §21.17).* The bottom-up tree in the same slot,
+    `SuffixArrayOverBottomUpTree`, reads 0.74 to 0.82 built and used, so about a fifth of the sparse table's lead is
+    leaving the recursion. Used alone (`CommonPrefixUseBenchmarks`), the sparse table answers in 0.03 to 0.07 of the
+    segment tree's time and the bottom-up tree in 0.34 to 0.54, while the rolling hash reads 1.49 to 2.11 - slower
+    than every suffix-array arm. The hash's lead on periodic text is its cheap build; the ranking reverses between
+    the stages.
 
 - **Rectangle queries under one contract (the owner's direction, 2026-12-08).** `MatrixPrefixSums` answered a
   matrix's rectangle totals with no contract, though a rectangle composes from the one-dimensional range queries
@@ -5120,6 +5126,14 @@ values unless that measures slower than making and unmaking moves. The foundatio
     scan beats every composed arm at radius 1, where a block is nine cells, while the two-dimensional Fenwick
     tree, built by adding each cell, pays O(n log^2 n) to build where the prefix sums pay O(n) and loses the static
     reading by eighteen times though it wins the dynamic one by three.
+  - *Reproduced, with two corrections (run 31, §21.17).* The two-dimensional Fenwick tree reads 18.6 to 19.3 built
+    and used at side 256 and 18.3 to 19.7 used alone (`RectangleQueryUseBenchmarks`): its static loss is the query,
+    four O(log^2 n) prefix reads against four array reads, not the O(n log^2 n) build, which is about a third of
+    its time as the prefix sums' build is of theirs. The scan's lead at radius 1 holds only built and used at side
+    256 (1.32 to 1.36 against the fixed row sums' 1.38 to 1.44); at side 64, and used alone everywhere, the fixed
+    row sums answer faster (1.33 to 1.40 against 1.87 to 1.96). The injection's cost over prefix sums is 1.24 to
+    1.27 at radius 1, as above, but 1.40 to 1.68 at radius 16; over Fenwick rows 1.05 to 1.16, and the dedicated
+    sum tree in the slot brings the general rows level with the fixed composition, 0.92 to 1.06.
 
 - **Keyed disjoint sets under one contract (the owner's direction, 2026-12-08).** `KeyedDisjointSet` was the one
   partition over keys, composing the chained hash map and `DisjointSet` by hand, so none of the six integer
@@ -5257,6 +5271,10 @@ values unless that measures slower than making and unmaking moves. The foundatio
     lengths and the text is hashed once. Composing single-pattern searches costs the most: the rolling-hash search
     hashes the whole text again for every pattern, allocating 3 GB a run at a thousand patterns - the price of
     reusing a search that was written for one pattern.
+  - *Correction (run 31, §21.17).* The naive comparison beats the automaton's matching, not its build: used alone
+    (`MultiPatternUseBenchmarks`) it reads 0.64 at ten patterns in both passes, against 0.57 and 0.58 built and used,
+    and the automaton built and used takes about the time it takes used alone. "Beats building the automaton" above
+    is wrong in its reason; the ratios stand.
 
 - **Orthogonal range counting under one contract (the owner's direction, 2026-12-08).** The second inventory named
   the quad tree as this family's existing structure, but `Graphs/Dags/Trees/Quad/` builds LC 427's grid quad tree
@@ -5283,6 +5301,11 @@ values unless that measures slower than making and unmaking moves. The foundatio
     grid answers each rectangle in O(log^2) whatever the points, where the unbalanced k-d tree's depth grows with
     them. Its build over the whole grid is fixed, so at a thousand points it loses to the row compositions, whose
     build is cheaper.
+  - *Reproduced (run 31, §21.17).* Every ratio above reads again within 3 percent: counts in the two-dimensional
+    Fenwick tree 0.041 at 16,000 points and 1.66 to 1.67 at 1,000, the row compositions 0.07 and 0.47 to 0.58.
+    Counting alone over every point added in setup (`SpatialCountUseBenchmarks`), the two-dimensional tree answers
+    in 0.043 to 0.044 of the k-d tree's time and the rows in 0.30 to 0.31, so its loss at a thousand points
+    is the fixed build, as stated.
 
 - **Point additions given more arms (the third inventory, 2026-12-08).** `IPointAddRangeQuery` had two
   implementations, the Fenwick tree and its dedicated sum rung, though the rectangle rows, the difference trees
@@ -5413,6 +5436,11 @@ values unless that measures slower than making and unmaking moves. The foundatio
     the compressed runs 0.59 (0.46) at half the memory, the symmetric relation's own successors 0.12 (0.24), the scan
     44.1 (9.8). The general arm wins outright where its law holds: an undirected graph's predecessors are its
     successors, and answering from them builds nothing, so the cost of a reverse relation is the cost of building one.
+  - *Reproduced (run 31, §21.17).* Built and used, the compressed runs read 0.59 to 0.76, the symmetric reading 0.12
+    to 0.36 and the scan 14 to 41. Used alone (`PredecessorUseBenchmarks`), walking the compressed runs or the
+    symmetric reading is level with walking the reversed lists (0.82 to 1.31, the baseline moving 10 to 13 percent),
+    and the reversed lists' walk is a third of their built-and-walked time at 1,000 vertices and an eighth at 4,000.
+    The conclusion holds.
 
 - **Deques given more representations (2026-12-08).** `IDeque` had two implementations, the circular buffer and
   the linked list, though every queue and stack restriction (`DequeAsQueue`, `DequeAsStack`) is generic in it - so
@@ -5515,6 +5543,10 @@ values unless that measures slower than making and unmaking moves. The foundatio
     against the pairing heap - melded at 16 runs, drained at 16, melded at 512, drained at 512 - where it had read 4.60,
     2.13, 5.03 and 2.23, and allocates 200 KB at 512 runs, the leftist and skew heaps' amount, where it had allocated
     356 KB. The generator was the cost: with a coin of three shifts, the coin-chosen merge sits among the path merges.
+  - *Reproduced (run 31, §21.17).* Moving elements over the pairing heap itself - `PairingHeapMovingElements`, the
+    rung that changes the strategy alone - reads 4.8 to 5.4 melded at 16 runs and 18 to 20 at 512, the array heap
+    under the same strategy 3.1 to 3.5 and 20.6 to 22.5. The 3.46 and 21.78 above are the meld strategy's, not the
+    array heap's.
 
 - **Least-recently-used eviction given its composed, general and minimal arms (2026-12-09).** `PolicyCache` composes
   any `IEvictionPolicy`, but LRU - the rule the dedicated `LruCache` hard-wires - was not among its policies, so the
@@ -5679,6 +5711,10 @@ values unless that measures slower than making and unmaking moves. The foundatio
     pairing heap 1.03, both 1.22 to 1.26 at the long one and each allocating 2.9 MB against the array heap's 0.5 MB,
     a node per entry; the binomial heap reads 1.34 and 2.71. The scanned list reads 0.88 at 16, where few timers are
     pending, and 7.68 at 1,024.
+  - *Reproduced (run 31, §21.17).* `BinaryHeapEntries`, the general queue over the baseline's own heap, reads 1.01
+    at horizon 16 and 1.03 to 1.05 at 1,024, the baseline moving within 2 percent: the composition boundary costs
+    3 to 5 percent at the long horizon and is level at the short one. Net of it, the skew heap's lead at 16 (0.89 to
+    0.93) is the heap's own, and the pairing heap (1.02 to 1.06) is level.
 
 - **Bounded deques and queues given a general arm, consumers and benchmarks (2026-12-09).** `IBoundedDeque` had one
   implementation, the fixed-capacity circular buffer, and no contract suite; `IBoundedQueue` had the fixed array and the
@@ -6104,7 +6140,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
   - *Verification.* No new code: each arm is a configuration of existing types, added to its family's contract suite
     (`MeldablePriorityQueueContracts` under both orders, `DeadlineQueueLaws`, `CommonPrefixContracts`) and to its
     benchmark's harness, which holds it to the baseline's answers. The suites already prove their laws by mutation.
-  - *Benchmarks.* Each arm joins its family's class and is measured in run 31, the second reproduction pass (§21.5).
+  - *Benchmarks.* Each arm joins its family's class; run 31, the second reproduction pass (§21.17), measured them:
+    the meld strategy, not the heap, is the cost; the deadline queue's boundary costs 3 to 5 percent at the long
+    horizon; leaving the recursion is about a fifth of the sparse table's lead.
 
 - **Use-only twins for the five classes whose records lean on construction (the review of 2026-12-09, its lifecycle
   stages).** §21.15's rule: a conclusion about use, drawn from a row that also times construction, needs a twin that
@@ -6114,7 +6152,7 @@ values unless that measures slower than making and unmaking moves. The foundatio
     segment tree, the bottom-up tree and the sparse table, the rolling hash and the direct comparison.
   - `MultiPatternUseBenchmarks`: `FindAll` alone over the automaton, the three per-pattern searches, the length
     buckets and the naive matcher - the share behind "at ten patterns comparing every one beats building the
-    automaton".
+    automaton", which run 31 corrected: the comparison beats the automaton's matching, not its build.
   - `PredecessorUseBenchmarks`: the bidirectional searches alone, the forward successors and each reverse relation
     built ahead - the share behind "the cost of a reverse relation is the cost of building one".
   - `RectangleQueryUseBenchmarks`: the block totals alone over all nine implementations - the share behind the matrix
@@ -6126,7 +6164,7 @@ values unless that measures slower than making and unmaking moves. The foundatio
     baseline to the build-and-use class's own answer; `BenchmarkArmsTests` holds every arm to exact agreement. No
     library code changes.
   - *Benchmarks.* Measured in run 31 beside their build-and-use classes, so that the two readings come
-    from one machine state.
+    from one machine state; §21.17 gives each claim's standing.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -8431,7 +8469,7 @@ Allocated bytes are BenchmarkDotNet's allocation per operation, not retained mem
 statements in §21.12 and §21.13 are allocation statements. Reproduction is selective - the results that bear on the
 architecture first, not all 67 strategy-swap classes. A ratio between arms needs no before and after, so it is
 reproduced at one commit, two passes and an A/A (run 30 onward); a claim about a change still belongs to the phase-end
-measurement pass (owner ruling 20862446).
+measurement pass (owner ruling 20862446). §21.16 and §21.17 record what the first two such passes established.
 
 ### 21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)
 
@@ -8445,7 +8483,7 @@ next three. Where each stands:
 | Dimension | Its independent dimensions are identified | Named per family, as each entry's configurations; not yet gathered across families - phase 5's contract graph is where they are declared |
 | Frontier | General, intermediate and dedicated realizations are explored | Audited on 2026-12-10, below |
 | Composition | Strategies are combined across families | The cross-family rows of 2026-12-08 and the general arms over other families' contracts: allocators over heaps and ordered sets, arenas over allocators, expiring sets over deadline queues, best fit over order-statistic sets, prefix queries over range minima |
-| Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); reproduction under §21.5 begins with run 30 |
+| Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); runs 30 and 31 reproduced twenty-one classes under §21.5, and §21.16 and §21.17 give each claim's standing |
 | Discovery | A new implementation is admitted declaratively | Not reached: every arm is enumerated by hand in its law configurations, its benchmark class and its harness. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
 
 **The frontier audit (2026-12-10).** Each family entry was read for its arms' rungs (§21.10). Rungs 2, 4, 6 and 7 -
@@ -8483,3 +8521,104 @@ index and Study Lab can read - is phase 5's P5.4, which writes each configuratio
 `relationships.tsv` and generates the coverage table above from the declarations; today the index derives `uses`,
 `implements`, `requires`, `represents` and `benchmarked against`, and no specialization relation, so the records stay
 the decision log's prose until P5.0's questions are answered.
+
+### 21.16 What reproduction says (run 30, 2026-12-10)
+
+Run 30 is the first pass under §21.5 since the frontier work began: nine classes, chosen because a record's conclusion
+rests on them, each read twice at bdb6fa663 by `bdn-ab run -aa` - the smallest-free allocator, the generational
+arenas, both caches, the lowest common ancestors, both rate-limiting classes and the two graph classes. The machine
+was a desktop under its ordinary load (a browser, the editor and its language server, about a sixth of the CPU) with no
+build or test run beside it. The two passes run identical code, so how far the baseline itself moves between them is
+the variability a conclusion has to clear. It moved by up to 5 percent in the LRU cache, the rate limiter and the
+sliding window, and by -17 to +24 percent in the noisiest rows (the arena at 16,384, the smallest-free allocator's
+sparse workloads, the LFU cache at 1,024). A ratio is kept only where both readings clear its class's spread.
+
+| Exploratory claim | Run 30's two readings | Standing |
+| --- | --- | --- |
+| The smallest-free allocator over the int-specialized heap beats the dedicated allocator (0.64 to 0.81, run 26) | 0.58 to 0.89, below 1 in all eight | **Established**: specializing the component outweighs dedicating the composition |
+| The general allocator over the dedicated allocator's own heap is level (0.92 to 1.04) | 0.92 to 1.12; one workload's two readings differ by 20 percent | **Not established**: consistent with level, but this machine cannot resolve a difference below about 10 percent |
+| The pairing heap and the ordered AVL tree are slower in that slot | Pairing 1.04 to 2.43, slower in seven of eight; AVL 1.34 to 2.16 in all eight | Established in direction; the size is not |
+| The free-list rule halves the arena's cost (run 28) | Fused 0.32 to 0.47, composed over `FreeListAllocator` 0.37 to 0.55 | **Established** |
+| Composing the free list costs the arena something | The composed arm reads about 0.05 above the fused one, inside the spread | **Unresolved** |
+| The arena over the int heap is a little faster; the retiring rule costs nothing; dense slots cost more | 0.84 to 0.89; 0.88 to 1.05; 1.20 to 1.52 | Established; consistent with level; established |
+| The LRU cache composed from a store and an eviction policy pays for the lookup the boundary repeats | 1.27 to 1.35 at capacities 16 and 1,024, the spread within 5 percent | **Established**: the composition boundary's redundant work is about 30 percent |
+| The LFU cache composed the same way | 0.99 to 1.08 at 16; 1.14 to 1.36 at 1,024, where the baseline moved 19 percent | Level at 16; **unresolved** at 1,024 |
+| Ordered-set caches lose by a large factor; scanned arrays win only at 16 | Stamps and ranks 1.86 to 14.4; scans 0.27 to 1.14 at 16, 11 to 17 at 1,024 | Established |
+| The Euler tour generic over its range-minimum component costs nothing over the hard-wired tour (run 21) | 0.93 to 1.03 over the same component | **Not established below 5 percent**: consistent with level |
+| The component in that slot decides | Sparse table 0.12 to 0.18; bottom-up tree 0.20 to 0.55 | **Established** |
+| Climbing to the ancestor is quadratic on chains | 4.95 and 5.2 at 1,000; 25.4 and 25.5 at 10,000 | Established, and the mechanism explains it |
+| GCRA and the token bucket (first measurement) | GCRA 0.09 to 0.19 of the bucket in all eight, the spread within 4 percent | **Established**: one policy, two representations, 5 to 11 times apart |
+| The summing ring's cost is its repeated summation (run 27) | The running total 0.34 and 0.35 at the short window, 0.0016 and 0.0017 at the long one (about 154 us against 97 ms) | **Established**, and the mechanism explains it |
+| The admission logs beat the running total at the long window | 90 to 104 us against 154 us in both passes | Established |
+| The compressed graph's lead, built and walked, is its build (runs 23 and 24) | Built and walked 0.51 to 0.60; walked alone 0.95 to 1.07 | **Established**: the representation leads on construction and is level on use |
+| The node graph, the sorted edge list and the bit matrix trail the arrays | Built and walked 1.17 to 1.20, 7.3 to 8.9, and 1.85 to 7.3; walked alone 1.42 to 1.53, 6.65 to 11.7, and 10.5 to 18.5 | Established |
+
+What the reproduction changes:
+
+- **The review's §4A finding is established twice.** Specializing the component beats dedicating the composition in
+  the smallest-free allocator, and the component in the slot decides the lowest common ancestor. That the general
+  composition itself costs nothing is not established in either family: both read level, but level here means within
+  the 5 to 10 percent this machine resolves. A claim of equivalence needs a quieter machine or more passes, and stays a
+  hypothesis until it has them.
+- **Redundant work at a composition boundary is established once.** The LRU cache pays about 30 percent for it, well
+  outside its spread. The LFU cache at 1,024 and the arena's composed free list sit inside theirs, so those two
+  boundaries stay unpriced.
+- **A representation of one policy can matter as much as a change of algorithm.** GCRA and the token bucket admit the
+  same requests 5 to 11 times apart; what differs in their code is the bucket's 64-bit division and remainder on every
+  request against GCRA's comparison and addition.
+- **Lifecycle stages separate as §21.15 says.** The compressed graph's lead is construction, reproduced on both sides.
+- **Allocation is deterministic.** Every class allocated the same bytes in both passes - the sorted edge list's build
+  differs by 430 bytes in 2.7 MB - so the allocation figures are exact, and remain allocation, not retained memory
+  (§21.14).
+
+Both passes' logs are kept at `F:/build/opus/bdn-rtl/repro/pass1/`, with `bdn-ab report`'s reading of them beside
+(`report1.txt`); every figure above comes from that report.
+
+### 21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)
+
+Run 31 is the second pass under §21.5: twelve classes at 0da2b35e1, each read twice by `bdn-ab run -aa` on the same
+machine and load as run 30 - the three families given an intermediate rung (§17.10, "three intermediate rungs") and
+the five use-only twins (§21.15), each twin beside its build-and-use class so the two readings come from one machine
+state. The baseline moved within 2 percent in the deadline queues and the rectangle and spatial build-and-use
+classes, within 6 percent in both string families and the rectangle twin, by 4 to 13 percent in the two predecessor
+classes, and by -13 to +8 percent in the meld rows. A ratio is kept only where both readings clear its class's spread.
+
+| Exploratory claim | Run 31's two readings | Standing |
+| --- | --- | --- |
+| Melding by moving elements costs 3.46 at 16 runs and 21.78 at 512 (run 12, over the array heap) | Over the baseline's own pairing heap 4.8 to 5.4 and 18 to 20 melded; over the array heap 3.1 to 3.5 and 20.6 to 22.5 | **Established, and attributed**: the meld strategy is the cost; the heap under it is not |
+| The general deadline queue over the baseline's own heap (never measured) | 1.01 in both passes at horizon 16; 1.03 to 1.05 at 1,024 | **Established at 1,024**: the composition boundary costs 3 to 5 percent; at 16, level within 1 percent |
+| The skew heap leads in the deadline slot at the short horizon (0.96, run 17) | 0.89 to 0.93 at 16; 1.13 to 1.16 at 1,024 | Established as the heap's own lead, net of the boundary; it trails at the long horizon |
+| The pairing heap in that slot (1.03) | 1.02 to 1.06 at 16; 1.22 to 1.25 at 1,024 | Level at 16 once the boundary is priced; slower at 1,024 |
+| The sparse table buys 30 to 45 percent over the suffix array's segment tree | Built and used: the bottom-up tree in the same slot 0.74 to 0.82, the sparse table 0.58 to 0.81. Used alone: 0.34 to 0.54 and 0.03 to 0.07 | **Established, separated**: leaving the recursion saves about a fifth built and used and half to two thirds used; the O(1) query is 15 to 33 times faster used, and its O(n log n) build is most of what the built-and-used row read |
+| On periodic text the hash, not the exact suffix array, is fastest (0.51 and 0.54) | Built and used 0.52 to 0.72; used alone 1.49 to 2.11 | **True of build and use only**: the hash's lead is its cheap build; on queries it is slower than every suffix-array arm |
+| At ten patterns, comparing every one beats building the automaton (2026-12-08) | Built and used 0.57 and 0.58; used alone 0.64 in both passes, the automaton's build a negligible share of its time | **Corrected**: the naive comparison beats the automaton's matching, not its build |
+| Composing single-pattern searches costs the most | Built and used and used alone alike: the prefix function 1.6 to 2.2 at ten patterns and 42 to 46 at a thousand, the rolling hash 13 to 14 and 332 to 412 | Established; the cost is the searches, not their preparation |
+| The cost of a reverse relation is the cost of building one (predecessors) | Built and used: the compressed runs 0.59 to 0.76, the symmetric reading 0.12 to 0.36, the scan 14 to 41. Used alone: the compressed runs 0.82 to 1.08, the symmetric reading 0.98 to 1.31, the scan 41 to 364; the reversed lists walked alone take a third of their built-and-walked time at 1,000 vertices and an eighth at 4,000 | **Established**: walking any built relation is level within this class's spread (the baseline moved 10 to 13 percent), so the built-and-used differences are construction |
+| The two-dimensional Fenwick tree loses the static reading by eighteen times, paying O(n log^2 n) to build where the prefix sums pay O(n) | Built and used 18.6 to 19.3 at side 256; used alone 18.3 to 19.7 | **Corrected**: the loss is the query - four O(log^2 n) prefix reads against four array reads; each build is about a third of its arm's time, so the ratio does not move between stages |
+| The general rows over prefix sums cost 1.20 to 1.30 times the fixed composition in every workload | Built and used 1.24 to 1.27 at radius 1 and 1.40 to 1.68 at radius 16; used alone 1.15 to 1.55 | **Established at radius 1**; larger where blocks are wide. The cost is the query's, as recorded |
+| Over Fenwick rows the injection costs 1.05 to 1.14, and the dedicated sum tree in the slot recovers it | 1.05 to 1.16 built and used, 1.01 to 1.16 used alone; over the sum tree 0.92 to 1.06 and 0.97 to 1.18 of the fixed rows | Established; the recovery is to level, not beyond |
+| The problem-minimal scan beats every composed arm at radius 1 | Built and used, 1.32 to 1.36 against the fixed row sums' 1.38 to 1.44 at side 256 but 1.33 to 1.34 against 1.21 to 1.23 at 64; used alone 1.87 to 1.96 against 1.33 to 1.40 | **Not established**: it leads only built and used at side 256, by having nothing to build |
+| Counts in the two-dimensional Fenwick tree beat the k-d tree by twenty-five times at 16,000 points | 0.041 in both passes; the row compositions 0.070 to 0.075, the grid buckets 0.58 to 0.59, the list 7.2 to 7.5 | **Established**: every ratio in the record reads again within 3 percent |
+| At 1,000 points the same counts lose to the row compositions because the whole grid's build is fixed | Built and used 1.66 to 1.67 against the rows' 0.47 to 0.58; counting alone over every point 0.043 to 0.044 against 0.30 to 0.31 | **Established**: used alone the two-dimensional tree answers fastest at both sizes, so its loss at 1,000 is the build |
+
+What run 31 changes:
+
+- **Three intermediate rungs separate causes that one ratio had mixed.** The meld strategy, not the heap, is the cost
+  of moving elements; the deadline queue's composition boundary is 3 to 5 percent at the long horizon and level at the
+  short one; leaving the recursion is about a fifth of the sparse table's lead. Each changes one dimension against the
+  baseline's own component - the review's controlled substitution - and each is now a reading, not an inference.
+- **Lifecycle stages can reverse a ranking, not only shift it.** The rolling hash leads the suffix array built and used
+  and trails every suffix-array arm used alone; the sparse table answers 15 to 33 times faster used, though built and
+  used it barely passes the bottom-up tree on periodic text. Which strategy to choose depends on how many queries pay
+  for the build, and a build-and-use row alone cannot say.
+- **Three records gave the wrong reason for a right ratio.** The naive multi-pattern comparison beats the automaton's
+  matching, not its build; the two-dimensional Fenwick tree loses the static rectangle reading on its queries, not
+  its build; the scan's lead at radius 1 is having nothing to build. Each record now carries its correction. The
+  reverse relation's "its cost is the cost of building one" and the spatial counts' "its build over the whole grid is
+  fixed" are the two build attributions the twins confirmed.
+- **The injection's cost is a query cost, and its size is the workload's.** Over prefix-sum rows it is 1.24 to 1.27 at
+  radius 1 and up to 1.68 at radius 16, over Fenwick rows 1.05 to 1.16 throughout, and the dedicated component in the
+  slot brings the general rows level. The record's single range was one workload's.
+
+Both passes' logs are kept at `F:/build/opus/bdn-rtl/repro/pass2/`, with `bdn-ab report`'s reading of them beside
+(`report2.txt`); every figure above comes from that report.
