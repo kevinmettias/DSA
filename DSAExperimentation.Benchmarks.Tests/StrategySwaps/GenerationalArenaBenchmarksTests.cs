@@ -43,6 +43,15 @@ public sealed partial class GenerationalArenaBenchmarksTests
 
     [Theory]
     [MemberData(nameof(Populations))]
+    public void RetiringSmallestFreeSlots_AnswersTheBaseline(int population)
+    {
+        var harness = BuildHarness(population);
+
+        Assert.Equal(harness.SmallestFreeSlots(), harness.RetiringSmallestFreeSlots());
+    }
+
+    [Theory]
+    [MemberData(nameof(Populations))]
     public void Dense_AnswersTheBaseline(int population)
     {
         var harness = BuildHarness(population);

@@ -7,9 +7,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // The generational arena experiment (program S; ARCHITECTURE 21.10): one seeded entity churn - the population held near a
 // target, spawning three times in four below it and despawning three times in four above it, one live entity read and
 // rewritten every step - through ArenaReadings over every implementation of IGenerationalArena: the arena over the
-// smallest-free allocator (the baseline), over the int heap's general arm and over the scanned flags; the dense arena
-// over the smallest-free allocator; and the free-list arena, with no allocator at all. Each row builds its arena inside
-// the timed call.
+// smallest-free allocator (the baseline), over the int heap's general arm and over the scanned flags; the same baseline
+// under the retiring generation rule, which differs from it by one compare per removal (the review of 2026-12-09, its
+// identity strategies); the dense arena over the smallest-free allocator; and the free-list arena, with no allocator at
+// all. Each row builds its arena inside the timed call.
 public class GenerationalArenaBenchmarks
 {
     private const int Seed = 4111;
@@ -68,18 +69,23 @@ public class GenerationalArenaBenchmarks
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark(Baseline = true)]
     public long SmallestFreeSlots() =>
-        ArenaReadings.ChecksumOf(new GenerationalArena<int, SmallestFreeAllocator>(new SmallestFreeAllocator(0)), _script);
+        ArenaReadings.ChecksumOf(new GenerationalArena<int, SmallestFreeAllocator, WrappingGenerations>(new SmallestFreeAllocator(0)), _script);
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public long QueueSlots() =>
         ArenaReadings.ChecksumOf(
-            new GenerationalArena<int, QueueSmallestFreeAllocator<IntMinBinaryHeap>>(new(0, new())), _script);
+            new GenerationalArena<int, QueueSmallestFreeAllocator<IntMinBinaryHeap>, WrappingGenerations>(new(0, new())), _script);
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
     public long ScannedSlots() =>
-        ArenaReadings.ChecksumOf(new GenerationalArena<int, ScanSmallestFreeAllocator>(new ScanSmallestFreeAllocator(0)), _script);
+        ArenaReadings.ChecksumOf(new GenerationalArena<int, ScanSmallestFreeAllocator, WrappingGenerations>(new ScanSmallestFreeAllocator(0)), _script);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public long RetiringSmallestFreeSlots() =>
+        ArenaReadings.ChecksumOf(new GenerationalArena<int, SmallestFreeAllocator, RetiringGenerations>(new SmallestFreeAllocator(0)), _script);
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]

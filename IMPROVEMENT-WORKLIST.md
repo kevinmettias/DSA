@@ -16063,7 +16063,11 @@ recommendation. The loop works on other items meanwhile.
   the caller's to prevent. Recommendation: (b) for generations, the cheapest route to the original
   promise, built as an arm beside the wrapping arenas so the benchmark measures it; and (d) for
   scopes, because a process-wide counter cannot belong to a bare-metal or replayed identity model.
-  Nothing is started until the owner answers.
+  (2026-12-09, later: the review asked that the strategies be investigated, so the arms now exist without
+  deciding this - `RetiringGenerations` as the general arena's generation rule, beside
+  `WrappingGenerations`, and a caller's scope in a second constructor of every arena; §17.10's decision
+  log. A 64-bit generation, option (c), needs a wider handle and is not built. What remains the owner's is
+  which of them `IGenerationalArena` itself promises, and whether the dedicated arenas follow.)
 
 - **Phase 5's prerequisites: may its library slice precede phase 4, in which declaration format, and in
   which assembly?** What, why and the options are P5.0 under "L12 phase 5: work items" (written

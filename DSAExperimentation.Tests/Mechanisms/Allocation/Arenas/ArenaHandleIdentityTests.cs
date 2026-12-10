@@ -4,7 +4,8 @@ using DSAExperimentation.Mechanisms.Allocation.Arenas;
 using SmallestFree = DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator;
 
 using StringArena = DSAExperimentation.Mechanisms.Allocation.Arenas.GenerationalArena<
-    string, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator>;
+    string, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator,
+    DSAExperimentation.Mechanisms.Allocation.Arenas.WrappingGenerations>;
 
 namespace DSAExperimentation.Tests.Mechanisms.Allocation.Arenas;
 

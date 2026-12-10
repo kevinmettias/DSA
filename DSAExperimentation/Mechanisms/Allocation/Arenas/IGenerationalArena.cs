@@ -10,8 +10,10 @@ namespace DSAExperimentation.Mechanisms.Allocation.Arenas;
 // review). Staleness lasts until the slot has been reused int.MaxValue - 1 more times: a slot's generation then wraps
 // back to 1 (ArenaGenerations), and a handle that old would match again. Scoping lasts while fewer than 2^32 - 1 arenas
 // have been made in the process: the scope ids then wrap (ScopeIssuer), and two arenas that far apart could share one.
-// A strategy that retires an exhausted slot, refuses at exhaustion, widens the generation or takes the scope from the
-// caller would remove a bound; which one this contract should promise is an open decision, not an arm's detail.
+// Two strategies remove those bounds where an arm offers them: the general arena's RetiringGenerations retires a spent
+// slot instead of wrapping (over a bounded allocator that ends in refusal), and every arena takes a scope from its
+// caller in place of the shared counter. A wider generation would need a wider handle and is not built. Which guarantee
+// this contract itself should promise is an open decision, not an arm's detail.
 /// <summary>Holds values in reusable slots, each named by a handle that resolves exactly while its value is held.</summary>
 /// <typeparam name="Element">The values the arena holds.</typeparam>
 public interface IGenerationalArena<Element>

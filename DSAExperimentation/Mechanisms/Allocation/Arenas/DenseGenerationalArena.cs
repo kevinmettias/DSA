@@ -12,20 +12,28 @@ namespace DSAExperimentation.Mechanisms.Allocation.Arenas;
 // array stays dense - O(1), at the price that removal reorders the values.
 //
 // The trade against GenerationalArena: iteration touches only live values, and lookups pay one extra
-// indirection (handle to position, position to value).
+// indirection (handle to position, position to value). Its handles are its inner arena's, so they wrap
+// as that arena's generations do, and their scope is the process-wide issuer's or one the caller supplies.
 /// <summary>Values packed contiguously for iteration, each named by a generational handle that survives the packing.</summary>
 /// <typeparam name="Element">The value type held.</typeparam>
 /// <typeparam name="TSlots">The allocator that chooses each handle's slot.</typeparam>
 public sealed class DenseGenerationalArena<Element, TSlots> : IGenerationalArena<Element>
     where TSlots : class, IAllocator<int>
 {
-    private readonly GenerationalArena<int, TSlots> _positions;
+    private readonly GenerationalArena<int, TSlots, WrappingGenerations> _positions;
     private readonly List<Element> _values = [];
     private readonly List<ArenaHandle> _owners = [];
 
-    /// <summary>Creates an empty arena over a slot allocator.</summary>
+    /// <summary>Creates an empty arena over a slot allocator, its handles scoped by the process-wide issuer.</summary>
     /// <param name="slots">An allocator with no slot held, handing out slots from 0 upward.</param>
-    public DenseGenerationalArena(TSlots slots) => _positions = new GenerationalArena<int, TSlots>(slots);
+    public DenseGenerationalArena(TSlots slots) => _positions = new GenerationalArena<int, TSlots, WrappingGenerations>(slots);
+
+    /// <summary>Creates an empty arena over a slot allocator, its handles stamped with a scope the caller supplies.</summary>
+    /// <param name="slots">An allocator with no slot held, handing out slots from 0 upward.</param>
+    /// <param name="scope">The scope every handle carries, not 0; no other live arena should share it.</param>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="scope"/> is 0, the default handle's scope.</exception>
+    public DenseGenerationalArena(TSlots slots, int scope) =>
+        _positions = new GenerationalArena<int, TSlots, WrappingGenerations>(slots, scope);
 
     /// <summary>How many values the arena holds.</summary>
     public int Count => _values.Count;

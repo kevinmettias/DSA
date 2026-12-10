@@ -4865,6 +4865,20 @@
       "reason": "The harness of one experiment, as DisjointSetsBenchmarksTests.cs's waiver states: one test per arm, named for the arm it holds to the baseline; the Lives prefix is each container the lives are kept in.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/GenerationalArena.cs",
+      "reason": "The three declarations the shared prefix counts are the type and its two constructors - one scoping handles by the process-wide issuer, one by a scope the caller supplies (the review of 2026-12-09, its caller-defined identity scopes). A constructor bears its type's name, so any type with two constructors meets the count; the prefix names the one subject, and there is no hidden module to extract.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/Mechanisms/Allocation/Arenas/GenerationalArenaTests.Scope.cs",
+      "reason": "The shared Constructor prefix is the member under test, as ScanSmallestFreeAllocatorTests.cs's waiver states for its Try prefix: the test-naming convention (Method_Scenario_Expected) puts the member first, and these three tests are the caller-scope constructor's three promises (the review of 2026-12-09): it stamps every handle, it replays to equal handles, and it refuses scope 0.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

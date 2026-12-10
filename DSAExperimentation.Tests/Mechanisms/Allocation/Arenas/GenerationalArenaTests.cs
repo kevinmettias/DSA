@@ -3,14 +3,15 @@ using DSAExperimentation.Mechanisms.Allocation.Arenas;
 using SmallestFree = DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator;
 
 using StringArena = DSAExperimentation.Mechanisms.Allocation.Arenas.GenerationalArena<
-    string, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator>;
+    string, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator,
+    DSAExperimentation.Mechanisms.Allocation.Arenas.WrappingGenerations>;
 
 namespace DSAExperimentation.Tests.Mechanisms.Allocation.Arenas;
 
 // The arena's law: a handle resolves exactly while its value is held. Under random inserts, reads,
 // replacements and removals the arena answers as a dictionary keyed by handle, and every handle ever
 // removed stays stale even after its slot has been reused - which the run checks actually happened.
-public sealed class GenerationalArenaTests
+public sealed partial class GenerationalArenaTests
 {
     private const int Operations = 4000;
     private const int OperationKinds = 4;
@@ -97,7 +98,7 @@ public sealed class GenerationalArenaTests
     [Fact]
     public void Arena_OverABoundedAllocator_RefusesWhenFullAndAcceptsAfterARemoval()
     {
-        var arena = new GenerationalArena<int, BoundedAllocator>(new BoundedAllocator(BoundedCapacity));
+        var arena = new GenerationalArena<int, BoundedAllocator, WrappingGenerations>(new BoundedAllocator(BoundedCapacity));
         Assert.True(arena.TryInsert(1, out var first));
         Assert.True(arena.TryInsert(2, out _));
 

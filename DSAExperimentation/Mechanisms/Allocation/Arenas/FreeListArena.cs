@@ -8,6 +8,7 @@ namespace DSAExperimentation.Mechanisms.Allocation.Arenas;
 // so the free slots form a stack whose head an insertion pops and a removal pushes. Which slot a value lands in is the
 // most recently freed one, not the smallest; a handle's meaning does not depend on it, so the laws hold unchanged.
 // GenerationalArena is the same arena with the slot choice injected as an IAllocator and the occupancy kept apart.
+// Its generations wrap (ArenaGenerations); its handles' scope is the process-wide issuer's or one the caller supplies.
 /// <summary>Holds values in reusable slots named by generational handles, its free slots kept as a stack in one array.</summary>
 /// <typeparam name="Element">The values the arena holds.</typeparam>
 public sealed class FreeListArena<Element> : IGenerationalArena<Element>
@@ -15,7 +16,7 @@ public sealed class FreeListArena<Element> : IGenerationalArena<Element>
     private const int NoSlot = -1;
     private const int Held = -2;
 
-    private readonly int _scope = ScopeIssuer.Next();
+    private readonly int _scope;
     private Element[] _values = [];
     private int[] _generations = [];
     private int[] _nextFreeBySlot = [];
@@ -24,6 +25,21 @@ public sealed class FreeListArena<Element> : IGenerationalArena<Element>
 
     /// <inheritdoc/>
     public int Count { get; private set; }
+
+    /// <summary>Creates an empty arena, its handles scoped by the process-wide issuer.</summary>
+    public FreeListArena()
+        : this(ScopeIssuer.Next())
+    {
+    }
+
+    /// <summary>Creates an empty arena, its handles stamped with a scope the caller supplies.</summary>
+    /// <param name="scope">The scope every handle carries, not 0; no other live arena should share it.</param>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="scope"/> is 0, the default handle's scope.</exception>
+    public FreeListArena(int scope)
+    {
+        ArgumentOutOfRangeException.ThrowIfZero(scope);
+        _scope = scope;
+    }
 
     /// <inheritdoc/>
     public bool TryInsert(Element value, out ArenaHandle handle)
@@ -107,7 +123,7 @@ public sealed class FreeListArena<Element> : IGenerationalArena<Element>
         var length = GrownLength(index, _generations.Length);
         Array.Resize(ref _values, length);
         Array.Resize(ref _nextFreeBySlot, length);
-        ArenaGenerations.Grow(ref _generations, length);
+        ArenaGenerations.Grow(ref _generations, length, ArenaGenerations.First);
     }
 
     // Doubles the arrays' length, from the initial capacity, or reaches the slot if doubling falls short.

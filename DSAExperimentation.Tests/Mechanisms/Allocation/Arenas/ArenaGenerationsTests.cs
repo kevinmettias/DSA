@@ -16,7 +16,7 @@ public sealed partial class ArenaGenerationsTests
     public void Grow_TwoSlotsLonger_StartsTheNewOnesAtTheFirst()
     {
         var generations = new[] { 5, 6 };
-        ArenaGenerations.Grow(ref generations, 4);
+        ArenaGenerations.Grow(ref generations, 4, ArenaGenerations.First);
 
         Assert.Equal([5, 6, 1, 1], generations);
     }

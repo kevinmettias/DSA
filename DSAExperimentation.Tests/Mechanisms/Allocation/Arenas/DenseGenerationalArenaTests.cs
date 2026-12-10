@@ -69,6 +69,19 @@ public sealed class DenseGenerationalArenaTests
         Assert.Equal("a", value);
     }
 
+    [Fact]
+    public void DenseGenerationalArena_ACallerScope_StampsEveryHandle()
+    {
+        var arena = new DenseArena(new SmallestFree(0), 7);
+        arena.TryInsert("a", out var handle);
+
+        Assert.Equal(7, handle.Scope);
+    }
+
+    [Fact]
+    public void DenseGenerationalArena_ScopeZero_IsRefused() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => new DenseArena(new SmallestFree(0), 0));
+
     private static void AssertPacked(DenseArena arena, Dictionary<ArenaHandle, string> model)
     {
         Assert.Equal(model.Count, arena.Count);

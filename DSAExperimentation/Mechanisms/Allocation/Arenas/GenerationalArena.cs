@@ -18,26 +18,45 @@ namespace DSAExperimentation.Mechanisms.Allocation.Arenas;
 // TryInsert refuses once every slot is held. The allocator must hand out slots from 0 upward; the
 // arena grows its arrays to fit the largest slot it is given.
 //
-// A generation advances once per removal and starts at 1, so the default handle never resolves; after
-// int.MaxValue removals from one slot it wraps back to 1, the point past which a handle that old could
-// in principle be mistaken for a new one.
+// How long a removed handle stays stale is the generation rule's choice, the third type argument (the
+// review of 2026-12-09, its identity strategies): WrappingGenerations wraps a slot's generation from
+// int.MaxValue back to the first, the point past which a handle that old could in principle be mistaken
+// for a new one; RetiringGenerations retires the slot instead - it is never released to the allocator, so
+// no value takes it again. Where the handles' scope comes from is the caller's choice: the process-wide
+// issuer by default, or a scope the caller supplies, which makes a replayed sequence of operations issue
+// the same handles and needs no shared counter.
 /// <summary>Values held in reusable slots and named by generational handles that go stale when their value is removed.</summary>
 /// <typeparam name="Element">The value type held.</typeparam>
 /// <typeparam name="TSlots">The allocator that chooses which free slot a new value takes.</typeparam>
-public sealed class GenerationalArena<Element, TSlots> : IGenerationalArena<Element>
+/// <typeparam name="TGenerations">The rule a slot's generations follow, and whether a spent slot is retired.</typeparam>
+public sealed class GenerationalArena<Element, TSlots, TGenerations> : IGenerationalArena<Element>
     where TSlots : class, IAllocator<int>
+    where TGenerations : struct, IGenerationRule
 {
     private readonly TSlots _slots;
 
     // This arena's scope id, stamped on every handle it issues and required of every handle it resolves.
-    private readonly int _scope = ScopeIssuer.Next();
+    private readonly int _scope;
     private Element[] _values = [];
     private int[] _generations = [];
     private bool[] _occupied = [];
 
-    /// <summary>Creates an empty arena over a slot allocator.</summary>
+    /// <summary>Creates an empty arena over a slot allocator, its handles scoped by the process-wide issuer.</summary>
     /// <param name="slots">An allocator with no slot held, handing out slots from 0 upward.</param>
-    public GenerationalArena(TSlots slots) => _slots = slots;
+    public GenerationalArena(TSlots slots)
+        : this(slots, ScopeIssuer.Next())
+    {
+    }
+
+    /// <summary>Creates an empty arena over a slot allocator, its handles stamped with a scope the caller supplies.</summary>
+    /// <param name="slots">An allocator with no slot held, handing out slots from 0 upward.</param>
+    /// <param name="scope">The scope every handle carries, not 0; no other live arena should share it.</param>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="scope"/> is 0, the default handle's scope.</exception>
+    public GenerationalArena(TSlots slots, int scope)
+    {
+        ArgumentOutOfRangeException.ThrowIfZero(scope);
+        (_slots, _scope) = (slots, scope);
+    }
 
     /// <summary>How many values the arena holds.</summary>
     public int Count { get; private set; }
@@ -96,9 +115,7 @@ public sealed class GenerationalArena<Element, TSlots> : IGenerationalArena<Elem
         return true;
     }
 
-    /// <summary>Removes the value a handle names, making every handle to it stale and freeing its slot.</summary>
-    /// <param name="handle">The handle naming the value to remove.</param>
-    /// <returns>True when the handle named a held value, now removed; false, changing nothing, otherwise.</returns>
+    /// <inheritdoc/>
     public bool Remove(ArenaHandle handle)
     {
         if (!Resolves(handle))
@@ -112,9 +129,15 @@ public sealed class GenerationalArena<Element, TSlots> : IGenerationalArena<Elem
         // reference for the GC, not a correctness need.
         _values[index] = default!;
         _occupied[index] = false;
-        _generations[index] = ArenaGenerations.After(_generations[index]);
         Count--;
-        _ = _slots.TryRelease(index);
+
+        // A slot whose generations are spent keeps its last one and is never released, so it stays unoccupied for good.
+        if (TGenerations.TryAdvance(_generations[index], out var next))
+        {
+            _generations[index] = next;
+            _ = _slots.TryRelease(index);
+        }
+
         return true;
     }
 
@@ -129,7 +152,7 @@ public sealed class GenerationalArena<Element, TSlots> : IGenerationalArena<Elem
            && _occupied[handle.Index]
            && _generations[handle.Index] == handle.Generation;
 
-    // Grows the three arrays to cover the slot, doubling, and starts every new slot at the first generation.
+    // Grows the three arrays to cover the slot, doubling, and starts every new slot at the rule's first generation.
     private void EnsureSlot(int index)
     {
         if (index < _occupied.Length)
@@ -140,6 +163,6 @@ public sealed class GenerationalArena<Element, TSlots> : IGenerationalArena<Elem
         var length = Math.Max(index + 1, Math.Max(ArrayGrowth.InitialCapacity, _occupied.Length * ArrayGrowth.GrowthFactor));
         Array.Resize(ref _values, length);
         Array.Resize(ref _occupied, length);
-        ArenaGenerations.Grow(ref _generations, length);
+        ArenaGenerations.Grow(ref _generations, length, TGenerations.First);
     }
 }

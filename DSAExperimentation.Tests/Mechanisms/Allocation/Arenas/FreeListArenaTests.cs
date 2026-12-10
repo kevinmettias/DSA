@@ -55,6 +55,18 @@ public sealed partial class FreeListArenaTests
         Assert.Equal((true, 8), (arena.TryGet(handle, out var value), value));
     }
 
+    [Fact]
+    public void FreeListArena_ACallerScope_StampsEveryHandle()
+    {
+        var arena = new FreeListArena<int>(7);
+        arena.TryInsert(5, out var handle);
+
+        Assert.Equal(7, handle.Scope);
+    }
+
+    [Fact]
+    public void FreeListArena_ScopeZero_IsRefused() => Assert.Throws<ArgumentOutOfRangeException>(() => new FreeListArena<int>(0));
+
     // Inserts two values and removes the first and then the second, answering the second's handle.
     private static ArenaHandle InsertTwoAndRemoveBoth(FreeListArena<int> arena)
     {
