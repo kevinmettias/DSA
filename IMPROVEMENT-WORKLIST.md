@@ -15528,7 +15528,7 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       - The order-statistic benchmark's composed treap runs over the treap's comparer object, so it differs from the
         baseline only in the composition. The composed AVL arm uses the struct comparer.
       - Lint is clean on changed lines with 14 waivers, each with its reason, listed in the decision log.
-  - **R7 specified (2026-12-10): symmetry reduction as the transposition table's identity.** S6 left symmetry
+  - **R7 specified and built (2026-12-10): symmetry reduction as the transposition table's identity.** S6 left symmetry
     reduction open, and R5 scoped why it is more than an identity witness: `TableEntry` carries the best move, and moves
     are numbered per position, so a table shared by symmetric positions must map positions to a canonical one and the
     remembered move through the same symmetry. R5 named the first game: an m,n,k board under its dihedral group. It is
@@ -15580,6 +15580,21 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       mirror, whose every element is one, which the record states); `Canonical` returning the state unchanged (killed by
       invariance, invisible to every value test); `MapMove` returning the move unchanged (killed by equivariance,
       invisible to every value test). The two invisible mutations are the reason the laws are tested apart from values.
+    - *Built (2026-12-10)* as specified; ARCHITECTURE.md's decision log ("symmetry reduction as the transposition
+      table's identity") has the verification and mutations, and §13 the new types. Where the build differs from the
+      text above:
+      - `IPositionSymmetry` sits in `Domain/Mathematics/GameTheory/`, beside `IAlternatingGame`, not in the search: its
+        laws are partly the game's, and placing it in the search would have had `Domain/Games` read the search tier.
+      - `Canonicalize` returns the canonical position with its symmetry as a pair, not through an out parameter.
+      - A position fixed by some symmetries reaches its canonical position by more than one. The recalled move is
+        then the remembered move's image under one of the symmetries taking the remembered position to the asking
+        one, which is equally good; the table test states the law in that form.
+      - The counts fall only from a symmetric start. From random openings, which have no symmetry, the symmetric table
+        stores what a plain one does, so the 5 by 4 board's "fewer" check runs from a mirrored opening, and random
+        openings check the values alone.
+      - The tests are three classes: `PositionSymmetryLawTests` (five laws over five boards),
+        `SymmetricTranspositionTableTests` and `SymmetricTableSearchTests`. That is 33 cases. Lint is clean with five
+        waivers, each with its reason.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
