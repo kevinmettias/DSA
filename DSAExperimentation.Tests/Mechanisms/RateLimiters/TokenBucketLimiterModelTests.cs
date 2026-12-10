@@ -5,9 +5,11 @@ namespace DSAExperimentation.Tests.Mechanisms.RateLimiters;
 // A differential test of the token bucket (the review's rate-limiter family): a seeded stream of
 // admissions at nondecreasing caller-named times must answer exactly as a model of the stated rule -
 // the bucket starts full, refills one whole token per units-per-token elapsed with the remainder
-// carried, never rises above its burst, and an admission spends a token or is refused without one.
-// Several burst and refill pairs are exercised, since the remainder's carry is what a slow caller's
-// fractional progress depends on.
+// carried while below its burst and dropped when the burst caps a refill, never rises above its
+// burst, and an admission spends a token or is refused without one. Several burst and refill pairs
+// are exercised, since the remainder's carry is what a slow caller's fractional progress depends on.
+// The model once kept the remainder through a cap, as the bucket did, so the two agreed on a defect;
+// TokenBucketLimiterLaws now holds the bucket to GCRA and to the burst-plus-rate bound as well.
 public sealed partial class TokenBucketLimiterModelTests
 {
     private const int OpCount = 200;
@@ -61,10 +63,15 @@ public sealed partial class TokenBucketLimiterModelTests
                 _unitsTowardsToken += now - latest;
                 var gained = _unitsTowardsToken / _unitsPerToken;
 
-                if (gained > 0)
+                _unitsTowardsToken -= gained * _unitsPerToken;
+
+                if (_tokens + gained >= _burst)
                 {
-                    _unitsTowardsToken -= gained * _unitsPerToken;
-                    _tokens = Math.Min(_burst, _tokens + gained);
+                    (_tokens, _unitsTowardsToken) = (_burst, 0);
+                }
+                else
+                {
+                    _tokens += gained;
                 }
             }
 

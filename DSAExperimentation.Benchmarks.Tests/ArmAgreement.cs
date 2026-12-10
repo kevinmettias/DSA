@@ -56,6 +56,8 @@ internal static class ArmAgreement
             "LeetCode accepts any valid tree, and each arm answers with the root of the different tree it builds.",
         [typeof(ContiguousAllocatorBenchmarks)] =
             "First-fit and best-fit are two selection rules that hand out different starts for the same requests; the arms of each rule agree, which ContiguousAllocatorBenchmarksTests holds.",
+        [typeof(RateLimitPolicyBenchmarks)] =
+            "The token bucket and the sliding window are two admission policies at one average rate, and they admit different requests from the same stream; the bucket and GCRA agree, which RateLimitPolicyBenchmarksTests holds.",
     };
 
     private const string RandomDraw =
