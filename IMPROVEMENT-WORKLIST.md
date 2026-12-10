@@ -15322,7 +15322,7 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       under R5's state-space entry: positions and moves both map through the symmetry).
     - *Balance and augmentation as policies of one balanced-tree composition* - needs a design
       specification: the five trees fuse balance, augmentation and node layout differently, and the policy
-      boundaries are the decision, not the implementation.
+      boundaries are the decision, not the implementation. **Specified 2026-12-10 as R6, below.**
     - *The directive's right-to-left binary tree* - first disposed of as realized by composition, with no
       named composite until something consumed one. **Reversed at the owner's correction (2026-12-08):**
       named interfaces are how implementations of one meaning are compared, so the composite is the
@@ -15437,6 +15437,82 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       `IBoundedDeque` keeps one implementation as the general structure of its family, `IPredecessors` waits for a
       consumer, and `IDeque` and `IMutableRandomAccessSequence` were measured with the queue family; `IDeque`
       gained a two-stack, a block and a shifting arm on 2026-12-08, each a queue and a stack through the restrictions.
+  - **R6 specified (2026-12-10): the balanced-tree composition, balance and augmentation as policies.** The general
+    end ARCHITECTURE §21.15 finds missing for ordered sets and order statistics, which R5 left waiting for its policy
+    boundaries. It falls under the owner's direction of 2026-12-08 above (every data structure under the same
+    treatment: one implementation built from the most general structure with the needed policies injected, beside
+    the dedicated ones, under one contract suite); the order-statistic entry in ARCHITECTURE.md's decision log names
+    it as what would make the treap one configuration of a general augmented tree.
+    - *What the five trees fuse.* Each writes search, insertion and deletion by hand around three choices: the balance
+      state a node keeps and how a change below it is repaired (none; a height and AVL's single or double rotation; a
+      random priority and the heap-order rotation, with deletion by merging the children; a color and the
+      left-leaning fix-ups); the summary a node keeps of its subtree (none; a size in `OrderStatisticTreap`; a largest
+      end in `IntervalSearchTree`); and the node class that holds both. `OrderStatisticTreap` repeats `Treap` line for
+      line but for the size. `BinaryTreeRotations` is the only part already shared.
+    - *The boundaries decided.*
+      - Balance is a struct policy instance, `ISearchTreeBalance`, owning three things: the balance word of a fresh
+        leaf (an `int`; the treap's instance holds its `Random`); the repair of a subtree one of whose children has
+        just changed, returning the subtree's root; and the removal of a found node, returning the subtree that
+        replaces it (AVL splices the successor and repairs the path; the treap merges the children by priority).
+        Removal belongs to the policy because the strategies preserve different things: splicing a successor into a
+        treap node's place keeps heap order, but pairs that value with a priority known to be smaller than its own,
+        which the treap's expected-depth argument does not cover.
+      - The rotation belongs to the engine, never the policy. A repair asks the engine's rotator, a struct witness
+        passed into it, to rotate; the rotator rewires through `BinaryTreeRotations` and refreshes both nodes' balance
+        words and summaries, the demoted node first. P2.43's discipline - every node a rotation rewires is refreshed
+        at once - then lives in one place instead of being restated by each tree.
+      - Augmentation is a static witness, `ISubtreeAugmentation<TValue, TSummary> : IMonoid<TSummary>`, adding
+        `static abstract TSummary Lift(TValue value)`: a node's summary is `Combine(Combine(left, Lift(value)), right)`,
+        with `Identity` for an absent child. It must be a monoid because a rotation regroups the in-order sequence
+        without reordering it, so an associative summary survives it; commutativity is not needed.
+        `ICountingAugmentation<TValue, TSummary>` refines it with `static abstract int CountOf(TSummary summary)`, the
+        one reading rank and selection need, so a size can be one part of a richer summary.
+      - The node layout is one reference class, `SearchTreeNode<TValue, TSummary>`: the value, two links, one `int`
+        balance word and the summary. Every policy in scope keeps its state in that word. Layout as a dimension
+        (pooled or index-linked nodes) is not opened here.
+      - The order is S12's: `TComparer : struct, IComparer<TValue>`, `NaturalOrderComparer` or `RuntimeComparer`.
+    - *The arms.* `ComposedSearchTree<TValue, TComparer, TBalance, TAugment, TSummary>` states `IRemovableOrderedSet`
+      over any augmentation. `ComposedOrderStatisticTree` takes the same type arguments with `TAugment` counting,
+      states `IOrderStatisticSet`, and adds `Select` and `RankOf` as descents reading `CountOf` over a
+      `ComposedSearchTree` it holds: one engine and two entry points, neither re-implementing search, insertion or
+      deletion. Policies: `NoBalance` (no repair: the unbalanced tree), `HeightBalance` (AVL) and `PriorityBalance`
+      (the treap, over a caller's `Random`, one draw per value actually added, as `Treap` draws). Augmentations:
+      `NoAugmentation` (an empty summary) and `SubtreeSize`. The suites run each balance with each augmentation under
+      the removable contract, and `PriorityBalance` and `HeightBalance` with `SubtreeSize` under the order-statistic
+      contract. The second is a combination no dedicated tree has: rank and selection with a guaranteed bound, not an
+      expected one.
+    - *Statuses (§21.10).* Excluded, with reasons: a red-black policy (the left-leaning tree repairs insertion bottom-up,
+      but its deletion works top-down, outside a repair-on-the-way-up boundary, and the dedicated tree stays
+      insert-only); a weight-balanced policy (its balance reads the size summary, which couples the two dimensions, and
+      nothing asks for it); the interval tree (duplicate starts and a payload per interval make it no ordered set, and
+      `IIntervalOverlaps` already holds it). Possible, not built: a product summary such as a size with a sum (no
+      consumer). Measurement deferred.
+    - Territory: the new types in `DataStructures/Graphs/Dags/Trees/Binary/Search/Composed/` (the two trees, the node,
+      the rotator, the balance contract and its three policies, the two augmentation contracts and their two
+      witnesses); new `DSAExperimentation.Tests/DataStructures/Graphs/Dags/Trees/Binary/Search/Composed/ComposedSearchTreeTests.cs`;
+      the configurations added to `OrderedSetContractTests`' and `OrderStatisticSetContracts`' lists; the arms added to
+      `OrderedSetImplementationBenchmarks` and `OrderStatisticImplementationBenchmarks` with their harness tests,
+      verified and not run; the generated `relationships.tsv`; §13's row for `Binary/Search/`, the family's rung table
+      and records in ARCHITECTURE.md's decision log, and §21.15's sentence naming this as the missing general end; this
+      item.
+    - Done when: every configuration passes its contract suite unchanged. After every step of seeded insert and delete
+      scripts, an internal invariant walk finds the in-order sequence strictly increasing, every summary equal to its
+      recomputation from its children, and the policy's own invariant: exact heights and balance within one for AVL,
+      heap order on priorities for the treap. The AVL configuration's height equals `AvlTree.Height` after every step
+      of the same script. A counting `Random` (its `Next` is virtual) shows the treap configurations draw one priority
+      per value actually added. Sorted insertion of 4,096 values leaves the AVL configuration within the bound
+      `AvlTree`'s tests use. The build is clean, the suites pass, and lint is clean on changed lines or waived with
+      reasons.
+    - Must not: change the five dedicated trees, their tests or the three ordered-set contracts; retire a dedicated
+      tree or forward one to the composition (retiring is the owner's); put an interface call, a delegate or virtual
+      dispatch in the engine (every policy is a struct type argument); let a policy perform a rotation itself; add a
+      policy or summary the statuses exclude; measure anything; touch the LeetCode tier.
+    - Proof: each mutation killed, then restored byte-identically - AVL's double rotation taken on the outer
+      grandchild; the treap's repair comparing priorities with `>`; the rotator refreshing the promoted node before the
+      demoted one; `SubtreeSize.Lift` returning 0; `RankOf` counting an equal member as below; the treap's merge
+      putting the larger priority on top. One mutation must survive the contract suites and fall only to the height
+      bound: every repair returning its node unchanged. Balance buys depth, not correctness, as the skip list's lanes
+      do.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
