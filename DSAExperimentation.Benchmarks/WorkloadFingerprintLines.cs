@@ -47,6 +47,8 @@ internal static class WorkloadFingerprintLines
             .GroupBy(PreparationKey)
             .Select(preparation => LineOf(preparation.First()));
 
-    private static string PreparationKey(BenchmarkCase benchmarkCase) =>
+    // A class's parameters and the setups they run, which together decide what an instance is prepared with; the
+    // retained-size lines group by it too.
+    internal static string PreparationKey(BenchmarkCase benchmarkCase) =>
         $"{ParametersOf(benchmarkCase)}{ColumnSeparator}{WorkloadFingerprint.PreparationOf(benchmarkCase)}";
 }

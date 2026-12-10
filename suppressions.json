@@ -5092,6 +5092,55 @@
       "reason": "The table is a struct around its dictionary on purpose, as TranspositionTable is: the depth-limited search takes the table as a type argument constrained to struct, and every copy the search makes - and the test's own, which reads the count and positions afterwards - must use the one dictionary, which the shared reference gives.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-constant-placement",
+      "path": "DSAExperimentation.Benchmarks/RetainedSizesCommand.cs",
+      "reason": "The verb's name and its two exit codes are the verb's own surface, the values Program.cs dispatches on and its tests assert, declared on the verb as each sibling verb declares its own (WorkloadFingerprintsCommand's Name, ExitSuccess and UsageError; BaselineCommand's Name). A shared constants type would separate a verb from the codes only it returns.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/RetainedSizeTests.cs",
+      "reason": "The shared prefix ExclusiveBytes is the member under test, as SkipListTests.cs's waiver states: the test-naming convention (Method_Scenario_Expected) puts the member first, and the reading's whole surface is ExclusiveBytes, so every case of it - a field holding an array alone, two fields sharing one, a struct field, no reading at all - shares the prefix.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-records-for-data",
+      "path": "DSAExperimentation.Benchmarks.Tests/RetainedSizeTests.cs",
+      "reason": "Holder and StructHolder are the readings' fixtures: each must hold a real private field that reflection finds by the name nameof gives it, for RetainedSize to clear. A record would hold its values in compiler-generated backing fields with compiler-chosen names, and StructHolder must be a class - the owner a reading clears a struct field on.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-type-nature",
+      "path": "DSAExperimentation.Benchmarks.Tests/RetainedSizeTests.cs",
+      "reason": "StructHolder is the owner a reading clears a struct field on, so it must be a reference type: RetainedSize clears the field on the object it is handed, and a struct owner would be a boxed copy whose clearing the test could not see - the case under test is a struct field inside a class.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-constant-placement",
+      "path": "DSAExperimentation.Benchmarks.Tests/HeapReadingCollection.cs",
+      "reason": "The collection's name is the whole of an xUnit collection definition's identity: each heap-reading test class names it in its [Collection] attribute, which takes a constant, so the definition is where the constant belongs.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-callable-shape",
+      "path": "DSAExperimentation.Benchmarks/RetainedSize.cs",
+      "reason": "prepare is a one-shot factory - a fresh owner a reading, called once per reading - passed as a lambda at its one production call site (RetainedSizeLines) and as a method group in the tests. A named delegate type was tried and is the same finding under another name; an interface would need a class per caller for one method that takes nothing.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-function-cohesion",
+      "path": "DSAExperimentation.Benchmarks/RetainedSize.cs",
+      "reason": "HeapAfterClearing's keep-alives are its point, not a second subject: they hold the owner, and the cleared value's box made before the first reading, reachable through the collection, or everything the owner holds would count as freed. They thread no local with the reading because GC.KeepAlive returns nothing.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

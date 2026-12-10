@@ -44,6 +44,17 @@ public sealed partial class WorkloadFingerprintLinesTests
         Assert.Equal(FingerprintLength, columns[FingerprintColumn].Length);
     }
 
+    // Two arms with one parameter value are prepared alike; another value is another preparation.
+    [Fact]
+    public void PreparationKey_ArmsSharingParameters_AreOneKey()
+    {
+        var cases = CasesOfBufferCapacity();
+        var keysPerParameters = cases.GroupBy(WorkloadFingerprintLines.ParametersOf).Select(group => group.Select(WorkloadFingerprintLines.PreparationKey).Distinct().Count());
+
+        Assert.All(keysPerParameters, count => Assert.Equal(1, count));
+        Assert.Equal(cases.Select(WorkloadFingerprintLines.ParametersOf).Distinct().Count(), cases.Select(WorkloadFingerprintLines.PreparationKey).Distinct().Count());
+    }
+
     [Fact]
     public void ParametersOf_ABenchmarkCase_NamesEachParameterAndItsValue()
     {

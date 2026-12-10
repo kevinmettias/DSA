@@ -33,6 +33,13 @@ if (WorkloadFingerprintsCommand.Handles(args))
     return WorkloadFingerprintsCommand.Run(args, Console.Out, Console.Error);
 }
 
+// `retained` reads what each field of a prepared class holds on the heap, which BenchmarkDotNet's
+// allocation column, counting what a timed call allocates, does not report (ARCHITECTURE 21.14).
+if (RetainedSizesCommand.IsAskedFor(args))
+{
+    return RetainedSizesCommand.Run(args, Console.Out, Console.Error);
+}
+
 BenchmarkSwitcher
     .FromAssembly(Assembly.GetExecutingAssembly())
     .Run(args, BenchmarkConfig.For(args));

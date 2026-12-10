@@ -51,9 +51,30 @@ internal static class WorkloadFingerprint
         }
     }
 
+    private static string CatalogOf(ICatalogBenchmarks catalog, MethodInfo arm)
+    {
+        var cases = catalog.CasesOf(arm.Name);
+        var hash = new WorkloadHash();
+
+        hash.Add(cases.Count);
+
+        foreach (var catalogCase in cases)
+        {
+            hash.Add(catalogCase.Inputs.Count);
+
+            foreach (var input in catalogCase.Inputs)
+            {
+                hash.Add(input);
+            }
+        }
+
+        return hash.Text;
+    }
+
     // The harness as BenchmarkDotNet hands it to a global setup: a fresh instance, its [Params] and
-    // [Arguments] assigned, then every [GlobalSetup] that targets the arm.
-    private static object Prepare(BenchmarkCase benchmarkCase)
+    // [Arguments] assigned, then every [GlobalSetup] that targets the arm. The retained-size lines
+    // prepare their instances through it too.
+    internal static object Prepare(BenchmarkCase benchmarkCase)
     {
         var type = benchmarkCase.Descriptor.Type;
         var instance = Activator.CreateInstance(type)
@@ -107,24 +128,4 @@ internal static class WorkloadFingerprint
             .Where(method => method.GetCustomAttribute<GlobalSetupAttribute>() is { } setup
                 && (setup.Targets.Length == 0 || setup.Targets.Contains(arm, StringComparer.Ordinal)))
             .OrderBy(method => method.MetadataToken);
-
-    private static string CatalogOf(ICatalogBenchmarks catalog, MethodInfo arm)
-    {
-        var cases = catalog.CasesOf(arm.Name);
-        var hash = new WorkloadHash();
-
-        hash.Add(cases.Count);
-
-        foreach (var catalogCase in cases)
-        {
-            hash.Add(catalogCase.Inputs.Count);
-
-            foreach (var input in catalogCase.Inputs)
-            {
-                hash.Add(input);
-            }
-        }
-
-        return hash.Text;
-    }
 }

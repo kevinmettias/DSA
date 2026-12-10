@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 
 using BenchmarkDotNet.Running;
 
+using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Benchmarks.Tests.Baseline;
 
 namespace DSAExperimentation.Benchmarks.Tests;
@@ -66,6 +67,17 @@ public sealed partial class WorkloadFingerprintTests
 
         Assert.Equal(FingerprintLength, fingerprint.Length);
         Assert.NotEqual(fingerprint, WorkloadFingerprint.Of(cases[^1]));
+    }
+
+    // The instance a retained-size reading clears a field on: its parameter assigned and its setup run.
+    [Fact]
+    public void Prepare_AUseOnlyTwin_AssignsItsParameterAndRunsItsSetup()
+    {
+        var benchmarkCase = CasesOf("IntervalOverlapUse")[0];
+        var prepared = Assert.IsType<IntervalOverlapUseBenchmarks>(WorkloadFingerprint.Prepare(benchmarkCase));
+
+        Assert.Equal(benchmarkCase.Parameters.Items.Single().Value, prepared.Bookings);
+        Assert.Equal(prepared.Bookings, prepared.Merged().Length);
     }
 
     [Fact]

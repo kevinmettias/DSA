@@ -5086,6 +5086,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
     segment tree's time and the bottom-up tree in 0.34 to 0.54, while the rolling hash reads 1.49 to 2.11 - slower
     than every suffix-array arm. The hash's lead on periodic text is its cheap build; the ranking reverses between
     the stages.
+  - *Retained (§21.19).* Beyond the shared suffix array, the sparse table holds 535 KB at 10,000 characters, the
+    segment tree 160 KB and the bottom-up tree 80 KB: 3.3 times the segment tree's memory, not the half again its
+    allocation read. The rolling hash holds 320 KB and the direct comparison nothing.
 
 - **Rectangle queries under one contract (the owner's direction, 2026-12-08).** `MatrixPrefixSums` answered a
   matrix's rectangle totals with no contract, though a rectangle composes from the one-dimensional range queries
@@ -5227,6 +5230,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
     1.17 - slower than the merged array, its lead built and used being the merged array's insertions - while coverage
     in a Fenwick tree still reads 0.26 to 0.29: the general arm wins on questions too, not only by sparing the merged
     array its shifts.
+  - *Retained (§21.19).* At 10,000 bookings the merged array and the list each hold 66 KB and the tree 284 KB, while
+    coverage counts hold 1.6 MB in any Fenwick configuration and 6.4 MB in the lazy tree - 24 and 97 times the merged
+    array, where allocation had read 11.4 and 51.
 
 - **Sliding windows under one contract (the owner's direction, 2026-12-08).** `MonotonicDeque` was the one
   sliding-window structure, and it serves only a combination that picks one of its arguments, so a window sum or
@@ -5450,6 +5456,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
     symmetric reading is level with walking the reversed lists (0.82 to 1.31, the baseline moving 10 to 13 percent),
     and the reversed lists' walk is a third of their built-and-walked time at 1,000 vertices and an eighth at 4,000.
     The conclusion holds.
+  - *Retained (§21.19).* At 4,000 vertices the reversed lists hold 344 KB and the compressed runs 80 KB - a quarter,
+    not the half their allocation read - and the symmetric reading and the scan hold nothing beyond the forward
+    successors they read.
 
 - **Deques given more representations (2026-12-08).** `IDeque` had two implementations, the circular buffer and
   the linked list, though every queue and stack restriction (`DequeAsQueue`, `DequeAsStack`) is generic in it - so
@@ -5636,6 +5645,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
     and the climb 0.06 and 0.16 on the random tree, its lead and its chain's 27-fold loss both its queries.
     *Correction:* the bottom-up segment tree on a chain of 1,000 nodes reads 0.17 to 0.24 built and used and 0.18
     alone, not the 0.47 above; the other three workloads read again.
+  - *Retained (§21.19).* What each structure holds at 10,000 nodes, beyond the shared tour and pairs: the climb and the
+    bottom-up segment tree 80 KB, the hard-wired tour and the injected recursive tree 160 KB each, the sparse table
+    575 KB, the jump pointers 601 KB - the allocation figures' order at half their size or less.
 
 - **Least-frequently-used eviction given its composed, general and minimal arms (2026-12-09).** The LRU entry's gap,
   repeated for the other rule `PolicyCache` could not express: `LfuCache` hard-wires frequency buckets with nothing to
@@ -5859,6 +5871,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
     node graph walks at 1.50 and 1.42, a larger share of its cost than the build-and-walk rows showed; the sorted edge
     list at 10.30 and 6.54, two binary searches a vertex against one offset read, so its cost is the walk as much as
     the sort; and the bit matrix at 10.34 and 21.20, each vertex scanning its whole row.
+  - *Retained (§21.19).* Built in setup, the compressed runs hold 0.55 of the arrays' memory at both sizes (360 KB
+    against 660 KB at 10,000), not the fifth allocation read; the build garbage of a list per vertex made that gap.
+    The bit matrix, allocating less than the arrays at 1,000, holds twice what they hold.
 
 - **Sliding-window limiters under one contract (2026-12-09).** `SlidingWindowLimiter`, a ring of per-moment slots, and
   `SlidingWindowLogLimiter<TLog>`, the admission moments in any bounded queue, enforce the same rule at opposite costs -
@@ -6309,6 +6324,26 @@ values unless that measures slower than making and unmaking moves. The foundatio
   - *Lint.* No finding on changed lines. Five waivers give their reasons: the witnesses' and the engine's coverage
     through the law suite (three), the searches' shared `Value_` prefix, and the counting table's shared dictionary,
     as `TranspositionTable`'s.
+
+- **Retained size as its own reading (the review of 2026-12-09, its §7; 2026-12-10).** The review warned that
+  BenchmarkDotNet's allocated bytes are not retained memory, and the records had read them as both - "the climb holds
+  157 KB". §21.14 now reads every benchmark memory figure as allocation; this adds the other reading. Built:
+  - *Reading.* `RetainedSize.ExclusiveBytes` (Benchmarks): the heap after full blocking collections, one field of a
+    freshly prepared owner cleared, the heap after more, the median of five owners. What it counts is exclusive: a
+    part the field shares with another field, the workload or a static counts for neither, so a use-only twin's arm
+    field reads what that arm holds beyond the workload every arm shares, and a view over shared structure reads
+    nothing.
+  - *Verb.* `retained <class>...`, beside `workload-fingerprints`: one line per parameter combination and field with
+    heap behind it, each read on instances prepared through the class's own setups (`RetainedSizeLines`). It times
+    nothing, so it needs no quiet machine; two processes agree byte for byte.
+  - *Verification.* `RetainedSizeTests` reads a field holding an array alone, two fields sharing one, and a struct
+    field; `RetainedSizeLinesTests` holds the climb to exactly two int arrays per node - 80,080 bytes at 10,000 nodes,
+    its object and the arrays' headers included - and the line count to the twin's fields and parameters. The heap
+    tests run in a collection of their own, apart from the parallel ones, whose threads would allocate mid-reading.
+    Three mutations were each killed: non-blocking collections, the subtraction reversed, and the field never cleared.
+    Two first attempts were measured and dropped: `GetTotalMemory`'s own forced collection read the climb 600 to 936
+    bytes short, and compacting as well changed no reading, so the code does neither.
+  - *Readings.* §21.19, every field of the seven use-only twins and `GraphWalkBenchmarks`.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -8612,8 +8647,9 @@ pass each, some taken while tests ran, none under §21.5's two passes and A/A. T
 Allocated bytes are BenchmarkDotNet's allocation per operation, not retained memory or peak working set, so the memory
 statements in §21.12 and §21.13 are allocation statements, and so is every memory figure a family entry of the
 decision log (§17.10) reads from a benchmark - "half the memory", "3.7 times the memory", "512 KB against 25.7 MB":
-what one timed call allocates, the garbage it leaves included, in the stages that row times. Reproduction is selective - the results that bear on the
-architecture first, not all 67 strategy-swap classes. A ratio between arms needs no before and after, so it is
+what one timed call allocates, the garbage it leaves included, in the stages that row times. What a structure holds
+once built is its own reading, the `retained` verb's (§21.19), and it can rank arms differently. Reproduction is
+selective - the results that bear on the architecture first, not all 67 strategy-swap classes. A ratio between arms needs no before and after, so it is
 reproduced at one commit, two passes and an A/A (run 30 onward); a claim about a change still belongs to the phase-end
 measurement pass (owner ruling 20862446). §21.16 to §21.18 record what the first three such passes established.
 
@@ -8661,7 +8697,8 @@ walked but 0.94 walked (runs 23 and 24). So:
   runs 31 and 32 read every twin beside its class (§21.17, §21.18).
 - Destruction, in a managed runtime, is the collector's, and shows only as allocation; allocation is neither retained
   memory nor peak working set (§21.14). A structure's retained size is its own measurement, a heap reading after
-  construction, and no family has one yet.
+  construction: the `retained` verb reads it for every field of a use-only twin (§21.19). Peak working set is still
+  unread.
 
 The review's priorities 6 and 8 - storage, ownership, locality and bounded workspaces; hardware and execution surfaces
 (§21.10's rung 8) - stay recorded objectives (IMPROVEMENT-WORKLIST, "L12 recorded objectives": Storage, Portability):
@@ -8813,3 +8850,39 @@ What run 32 changes:
 
 Both passes' logs are kept at `F:/build/opus/bdn-rtl/repro/pass3/`, with `bdn-ab report`'s reading of them beside
 (`report3.txt`); every figure above comes from that report.
+
+### 21.19 What the structures hold (retained size, 2026-12-10)
+
+The `retained` verb (§17.10, "retained size as its own reading") read every field of the seven use-only twins and
+`GraphWalkBenchmarks` at e3bce4f36's benchmark code: each structure as its twin's setup builds it, the bytes it holds
+beyond the workload every arm shares. Two runs in separate processes agreed byte for byte on all 162 fields, so these
+are exact figures, not samples. Each row is the largest size the class runs, with the smallest in parentheses where
+the ranking differs; the allocation column is what a family entry recorded from BenchmarkDotNet.
+
+| Family | Retained, each structure beyond the shared workload | What allocation had said | Standing |
+| --- | --- | --- | --- |
+| Graph representations, 10,000 vertices (1,000) | Compressed runs 360 KB (36 KB), arrays per vertex 660 KB (66 KB), sorted edge list 640 KB (64 KB), nodes 1.83 MB (182 KB), bit matrix 12.6 MB (128 KB) | The compressed runs a fifth of the arrays' memory (51 KB against 238 KB at 1,000) | **Corrected**: they hold 0.55 of the arrays' memory at both sizes; the fifth was the arrays' build garbage, a list per vertex copied to an array. And the bit matrix, which allocates less than the arrays at 1,000 (137 KB), holds twice what they hold |
+| Common prefixes, 10,000 characters | Suffix array's segment tree 160 KB, its bottom-up tree 80 KB, its sparse table 535 KB; rolling hash 320 KB; direct comparison 24 bytes | The sparse table half again the segment tree's memory | **Corrected**: it holds 3.3 times the segment tree's. The shared suffix array's construction, allocated in every row, had diluted the ratio |
+| Interval overlap, 10,000 bookings | Merged array 66 KB, scanned list 66 KB, interval search tree 284 KB, coverage counts in any Fenwick configuration 1.6 MB, in the lazy segment tree 6.4 MB | Coverage counts eleven times the merged set's memory, the lazy tree 51 times | **Widened**: they hold 24 and 97 times the merged array, their counts spanning the universe where the others hold the bookings |
+| Lowest common ancestors, 10,000 nodes, either shape | Climb 80 KB, bottom-up segment tree 80 KB, hard-wired tour and the injected recursive tree 160 KB each, sparse table 575 KB, jump pointers 601 KB | 157, 196, 274, 640 and 667 KB a call | Same order, at half the size or less: each call's figure included the reading's depths and answers. The injected tree holds exactly what the hard-wired one does |
+| Reverse relations, 4,000 vertices | Reversed lists 344 KB, compressed runs 80 KB; the symmetric reading and the scan nothing of their own | The compressed runs half the memory | **Corrected**: the compressed runs hold a quarter of the lists'. The symmetric reading and the scan are views over the forward successors, holding nothing beyond them |
+| Multi-pattern search, 1,000 patterns (10) | Automaton 1.03 MB (19 KB), length buckets 127 KB (2.4 KB), each per-pattern matcher and the naive one 8 KB (128 bytes) | - | The automaton holds eight times the buckets and 128 times the matchers that keep only the patterns |
+| Spatial counts, 16,000 points (1,000) | Grid counts 264 to 303 KB at either size, k-d tree 590 KB (37 KB), grid buckets 210 KB (37 KB), listed points 131 KB (8 KB) | - | At 1,000 points the counts' fixed grid holds seven times the k-d tree; at 16,000, half of it |
+| Rectangle queries, side 256 | Every structure 264 to 303 KB: the fixed prefix matrix and the matrix Fenwick tree 264 KB, the general rows 279 to 303 KB, the scan 270 KB | - | Generality costs 5 to 15 percent in what the rows hold, beside the time §21.17 records |
+
+What the readings change:
+
+- **Allocation misstated memory by a factor of two or more in four of the five families where both exist, and once
+  misranked it.** The compressed graph, the sparse table, the compressed reverse relation and the coverage counts each
+  hold between two and three times a different share than their allocation said, and at 1,000 vertices the bit matrix
+  allocates less than the arrays but holds twice as much. Allocation counts the build's garbage and whatever the timed
+  call shares with every arm, so it cannot stand in for what a structure keeps; a strategy chosen for its memory needs
+  this reading.
+- **A view holds nothing, and the reading shows it.** The symmetric reverse relation and the scan hold no bytes of
+  their own beyond the forward successors - the review's finding A from the memory side: a general arm that reads a
+  stronger guarantee off the input it was given needs no storage of its own.
+- **Injection costs no memory either.** The tour over the injected recursive tree holds exactly what the hard-wired
+  tour holds, as its time read level (§21.18).
+
+The readings are kept at `F:/build/opus/bdn-rtl/repro/retained1.tsv`, with the second process's `retained2.tsv` and
+the final code's `retained3.tsv` beside it; every figure above comes from them.
