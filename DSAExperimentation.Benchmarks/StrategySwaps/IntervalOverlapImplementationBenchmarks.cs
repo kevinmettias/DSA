@@ -12,11 +12,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // through IntervalReadings.AcceptedBookings over one seeded calendar - the merged sorted array (the baseline), the
 // interval search tree, coverage counts in the range Fenwick tree, the dedicated sum range tree and the lazy segment
 // tree, and the scanned list. The coverage arms build counts over the whole universe, so their preparation grows
-// with the universe rather than with the bookings; preparation is in every row.
+// with the universe rather than with the bookings; preparation is in every row. IntervalOverlapUseBenchmarks asks the
+// calendars this class fills, with the preparation and the additions moved to setup.
 public class IntervalOverlapImplementationBenchmarks
 {
-    private const int TreeSeed = 31;
-
     private IntervalBookingWorkload _workload = null!;
 
     [Params(1_000, 10_000)]
@@ -31,7 +30,7 @@ public class IntervalOverlapImplementationBenchmarks
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]
-    public bool[] Tree() => IntervalReadings.AcceptedBookings(new IntervalSearchTreeOverlaps(new Random(TreeSeed)), _workload.Bookings);
+    public bool[] Tree() => IntervalReadings.AcceptedBookings(new IntervalSearchTreeOverlaps(new Random(IntervalBookingWorkload.TreeSeed)), _workload.Bookings);
 
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
     [Benchmark]

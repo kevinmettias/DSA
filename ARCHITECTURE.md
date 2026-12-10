@@ -5211,7 +5211,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
     coverage needing two intervals to overlap and dropping each interval's last point; the tree configuration
     asking only the start; and the calendar adding, and asking, a booking closed at its end - the asking only once
     a booking ending where an accepted one starts was among the cases.
-  - *Benchmarks.* `IntervalOverlapImplementationBenchmarks`, one seeded calendar through all six.
+  - *Benchmarks.* `IntervalOverlapImplementationBenchmarks`, one seeded calendar through all six. Its use-only twin,
+    `IntervalOverlapUseBenchmarks` (§17.10, "use-only twins for the two border classes"), asks the finished calendars
+    instead, so the build-and-use rows less the twin's are the preparation and the additions together.
   - *Measured, one pass (2026-12-08).* Ratios to the merged sorted array at 10,000 bookings (1,000 in
     parentheses), allocation in brackets: the interval search tree 0.31 (0.75) [2.1], coverage counts in the range
     Fenwick tree 0.17 (0.67) [11.4] and in the dedicated sum range tree 0.17 (0.30) [11.4], in the lazy segment
@@ -5599,7 +5601,8 @@ values unless that measures slower than making and unmaking moves. The foundatio
     every pair of a seeded random tree against a climb of the parent array, and a chain. Seven mutations were each killed: the jump pointers lifting without their lowest bit, rising together where they should hold, and one table level short; the climb raising only one node; the tour's range reaching back to the earlier node; the depths one short; and the reading subtracting the ancestor's depth once.
   - *Benchmarks.* `LowestCommonAncestorBenchmarks`: one pair per node over a shallow random tree and a chain of 1,000
     and 10,000 nodes, every arm prepared from the tour and answering through `AncestryReadings`, against the hard-wired
-    tour.
+    tour. Its use-only twin, `LowestCommonAncestorUseBenchmarks` (§17.10, "use-only twins for the two border
+    classes"), prepares every arm in setup, so the build-and-use rows less the twin's are each structure's preparation.
   - *Records.* Tour over any range minimum to the hard-wired tour: fixes the segment tree, removing the delegate that
     builds it and nothing else. Tour to jump pointers: drops the tour and the range structure for the parent relation
     tabled at powers of two. Jump pointers to the climb: drops the table and pays a level a step.
@@ -6165,6 +6168,28 @@ values unless that measures slower than making and unmaking moves. The foundatio
     library code changes.
   - *Benchmarks.* Measured in run 31 beside their build-and-use classes, so that the two readings come
     from one machine state; §21.17 gives each claim's standing.
+
+- **Use-only twins for the two border classes (the owner's direction, 2026-12-10).** §21.15's audit left two classes
+  on the border, whose records read ratios with preparation inside every row. Each gains a twin of the same shape as
+  the five above - workload and arms kept, every structure built once in `[GlobalSetup]`, arms scoped
+  `Execution | Output`:
+  - `LowestCommonAncestorUseBenchmarks`: `AncestryReadings` alone over all six arms, each prepared from the tour in
+    setup - the share behind run 14's "the hard-wired arm is the slowest of the tour's configurations" and the climb's
+    lead on the shallow tree, both read at one pair per node, where preparation (O(n) to O(n log n)) is the same order
+    as the n queries. The reading's own pass over the tour for the depths is in every row of both classes. The tree
+    and pairs moved into `AncestryWorkload`, which both classes build from, drawing in the same order as before.
+  - `IntervalOverlapUseBenchmarks`: the overlap questions alone over all seven arms, each filled in setup with the
+    calendar's accepted bookings. Asking the bookings again would answer yes every time - each overlaps itself or the
+    accepted booking that refused it - so the probes are as many bookings again, drawn by `IntervalBookingWorkload`
+    under another seed over the same universe. Like the spatial counts' twin it answers a different question from its
+    build-and-use class, which interleaves additions and questions against a growing calendar, and the difference
+    between the two is the preparation and the additions together - the share behind "the merged array paying O(n)
+    shifts per insertion" and the coverage arms' counts spanning the universe.
+  - *Verification.* Each harness holds every arm to its baseline; the ancestry twin's baseline also answers what the
+    build-and-use class's does, and the interval twin's probes both overlap and miss. `BenchmarkArmsTests` covers
+    both by construction. No library code changes.
+  - *Benchmarks.* To be measured beside their build-and-use classes, so that the two readings come from one machine
+    state.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -8509,7 +8534,8 @@ walked but 0.94 walked (runs 23 and 24). So:
   `CommonPrefixImplementationBenchmarks`, `RectangleQueryImplementationBenchmarks` and
   `SpatialCountImplementationBenchmarks` - and two on the border, `IntervalOverlapImplementationBenchmarks` and
   `LowestCommonAncestorBenchmarks`. The five each have a use-only twin, `<Family>UseBenchmarks` (§17.10, "use-only
-  twins"); the two on the border do not yet, and their ratios stay build-and-use readings.
+  twins"), and since 2026-12-10 so do the two on the border (§17.10, "use-only twins for the two border classes");
+  until a pass measures those two, their ratios stay build-and-use readings.
 - Destruction, in a managed runtime, is the collector's, and shows only as allocation; allocation is neither retained
   memory nor peak working set (§21.14). A structure's retained size is its own measurement, a heap reading after
   construction, and no family has one yet.

@@ -4182,15 +4182,15 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Benchmarks/StrategySwaps/IntervalOverlapImplementationBenchmarks.cs",
-      "reason": "One controlled-substitution experiment, not several responsibilities, as BinaryTreeRepresentationBenchmarks.cs's waiver states: one class with one arm per implementation of IIntervalOverlaps, sharing the workload and parameters so the rows read against each other in one report. The shared Coverage prefix names the three configurations of the one general arm, CoverageOverlaps, each over a different range-add structure, and the public surface is those arms, the baseline, the setup and the parameters BenchmarkDotNet requires public.",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/IntervalOverlap*Benchmarks.cs",
+      "reason": "One controlled-substitution experiment, not several responsibilities, as BinaryTreeRepresentationBenchmarks.cs's waiver states: one class with one arm per implementation of IIntervalOverlaps, sharing the workload and parameters so the rows read against each other in one report. The shared Coverage prefix names the four configurations of the one general arm, CoverageOverlaps, each over a different range-add structure, and the public surface is those arms, the baseline, the setup and the parameters BenchmarkDotNet requires public. Its use-only twin (ARCHITECTURE 21.15), the same arms over calendars filled in setup, shares the arms and so the names.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/IntervalOverlapImplementationBenchmarksTests.cs",
-      "reason": "The harness of one experiment: one test per arm, named for the arm it holds to the baseline, so a failing arm names itself - the shared Coverage prefix is the general arm's three configurations, and the public surface is those tests, the baseline's and the setup's, and the workloads they share, as DisjointSetsBenchmarksTests.cs's waiver states.",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/IntervalOverlap*BenchmarksTests.cs",
+      "reason": "The harness of one experiment: one test per arm, named for the arm it holds to the baseline, so a failing arm names itself - the shared Coverage prefix is the general arm's four configurations, and the public surface is those tests, the baseline's and the setup's, and the workloads they share, as DisjointSetsBenchmarksTests.cs's waiver states. Its use-only twin (ARCHITECTURE 21.15) shares the arms and so the names.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
@@ -4742,8 +4742,15 @@
     },
     {
       "check": "check-responsibility-extraction",
-      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/LowestCommonAncestorBenchmarksTests.cs",
-      "reason": "The harness of one experiment, as DisjointSetsBenchmarksTests.cs's waiver states: one test per arm, named for the arm it holds to the baseline; the Tour prefix is the general arm, TourAncestors, over each of its three range minima.",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/LowestCommonAncestor*BenchmarksTests.cs",
+      "reason": "The harness of one experiment, as DisjointSetsBenchmarksTests.cs's waiver states: one test per arm, named for the arm it holds to the baseline; the Tour prefix is the general arm, TourAncestors, over each of its three range minima. Its use-only twin (ARCHITECTURE 21.15) shares the arms and so the names.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/LowestCommonAncestor*Benchmarks.cs",
+      "reason": "One controlled-substitution experiment, not several responsibilities, as BinaryTreeRepresentationBenchmarks.cs's waiver states: one class with one arm per implementation of ILowestCommonAncestors, sharing the workload and parameters so the rows read against each other in one report. The shared Tour prefix names the three configurations of the one general arm, TourAncestors, each over a different range minimum, and its use-only twin (ARCHITECTURE 21.15), the same arms over structures prepared in setup, shares the arms and so the names.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     },
@@ -4940,6 +4947,13 @@
       "check": "check-field-grouping",
       "path": "DSAExperimentation.Benchmarks/StrategySwaps/SpatialCountUseBenchmarks.cs",
       "reason": "One field per arm, each holding the counter its arm reads and named for that arm; the four sharing In are the GridCounts arms' counters, whose shared name the responsibility-extraction waiver explains. A sub-struct would group four arms' inputs that no code uses together - each arm reads only its own.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-field-grouping",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/IntervalOverlapUseBenchmarks.cs",
+      "reason": "One field per arm, each holding the calendar its arm asks and named for that arm; the four sharing In are the CoverageOverlaps arms' calendars, whose shared name the responsibility-extraction waiver explains, as SpatialCountUseBenchmarks.cs's waiver states. A sub-struct would group four arms' inputs that no code uses together - each arm reads only its own.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
     }
