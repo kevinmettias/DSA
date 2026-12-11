@@ -5261,9 +5261,16 @@ values unless that measures slower than making and unmaking moves. The foundatio
   - *Over bounded storage (2026-12-10).* That reading credited compare-and-evict with the deque's whole cost, though
     the deque also fixes its storage, an unbounded circular buffer. `BoundedMonotonicWindow<Key, TOrder, TDeque>`
     runs the same technique over any injected `IBoundedDeque`; its configurations are the fixed array `BoundedDeque`
-    and the circular buffer and the linked list behind `CappedDeque`'s cap, each holding the width plus one. The capped
-    circular buffer is the baseline's own storage behind the bounded contract, so it prices that boundary alone; the
-    other two change only the storage (§17.10, "the sliding window's compare-and-evict over bounded storage").
+    and the circular buffer and the linked list behind `CappedDeque`'s cap, each holding the width plus one. Two of
+    them keep the baseline's own storage: `BoundedDeque` derives from the circular buffer the deque composes, its
+    capacity bounded, and `CappedDeque<Deque>` wraps exactly the deque's buffer. They differ only in where the bound
+    lives, so between them they price the bounded contract's boundary; the linked list changes the storage
+    (§17.10, "the sliding window's compare-and-evict over bounded storage").
+  - *Measured, two passes (run 33, 2026-12-10).* The bound derived into the buffer reads level with the deque, 0.94 to
+    1.03 in all four readings, inside the class's 5 to 7 percent spread. Wrapped, the same buffer reads 1.25 to 1.41,
+    and the linked list 1.52 to 1.84, allocating 4.4 MB against 0.4 MB, a node per push. The two stacks read 0.79 to
+    0.86 at width 8 and 0.44 to 0.45 at 1,024, ahead of every configuration: the deque loses to them on its technique,
+    not its storage (§21.20).
 
 - **Multi-pattern matching under one contract (the owner's direction, 2026-12-08).** `AhoCorasick` was the one
   structure for a set of patterns, kept apart from the substring-index contracts (§13.12) and from the
@@ -6407,7 +6414,11 @@ values unless that measures slower than making and unmaking moves. The foundatio
     mutations were each killed: no dominance eviction, the eviction dropping the window's first position, a full
     deque not refused, a non-empty deque accepted, and the peek reading the back.
   - *Benchmarks.* `WindowAggregateImplementationBenchmarks` gains the three configurations, each held to the
-    monotonic deque's answers by its harness. To be measured in the next pass.
+    monotonic deque's answers by its harness.
+  - *Measured (run 33, two passes and an A/A, §21.20).* The audit's question has its answer: no storage closes the
+    two stacks' lead, so the deque loses to them on compare-and-evict itself. Where the bound lives decides what the
+    bounded contract costs: derived into the circular buffer it costs nothing this machine resolves, and a wrapper
+    around the same buffer costs a quarter to two-fifths.
 - **Permanent handles as an arena refinement (R9, the owner's decision of 2026-12-10).** The owner asked whether the
   arena-identity options could be combined. They are layered as §21.14 layers every stronger promise.
   `IGenerationalArena` keeps its two stated bounds, which every arena meets, so the fast dedicated arenas pay for nothing
@@ -8739,7 +8750,8 @@ what one timed call allocates, the garbage it leaves included, in the stages tha
 once built is its own reading, the `retained` verb's (§21.19), and it can rank arms differently. Reproduction is
 selective - the results that bear on the architecture first, not all 67 strategy-swap classes. A ratio between arms needs no before and after, so it is
 reproduced at one commit, two passes and an A/A (run 30 onward); a claim about a change still belongs to the phase-end
-measurement pass (owner ruling 20862446). §21.16 to §21.18 record what the first three such passes established.
+measurement pass (owner ruling 20862446). §21.16 to §21.18 and §21.20 record what the first five such passes
+established.
 
 ### 21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)
 
@@ -8753,7 +8765,7 @@ next three. Where each stands:
 | Dimension | Its independent dimensions are identified | Named per family, as each entry's configurations; not yet gathered across families - phase 5's contract graph is where they are declared |
 | Frontier | General, intermediate and dedicated realizations are explored | Audited on 2026-12-10, below |
 | Composition | Strategies are combined across families | The cross-family rows of 2026-12-08 and the general arms over other families' contracts: allocators over heaps and ordered sets, arenas over allocators, expiring sets over deadline queues, best fit over order-statistic sets, prefix queries over range minima |
-| Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); runs 30 to 32 reproduced twenty-five classes under §21.5, and §21.16 to §21.18 give each claim's standing |
+| Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); runs 30 to 34 reproduced twenty-six classes under §21.5, four of them twice, and §21.16 to §21.18 and §21.20 give each claim's standing |
 | Discovery | A new implementation is admitted declaratively | Not reached: every arm is enumerated by hand in its law configurations, its benchmark class and its harness. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
 
 **The frontier audit (2026-12-10).** Each family entry was read for its arms' rungs (§21.10). Rungs 2, 4, 6 and 7 -
@@ -8850,7 +8862,8 @@ What the reproduction changes:
   (§21.14).
 
 Both passes' logs are kept at `F:/build/opus/bdn-rtl/repro/pass1/`, with `bdn-ab report`'s reading of them beside
-(`report1.txt`); every figure above comes from that report.
+(`report1.txt`); every figure above comes from that report. Run 34 read the general allocator, the arenas and the LFU
+cache twice more at code these classes run unchanged, and settles three of the rows left open here (§21.20).
 
 ### 21.17 What the rungs and the use-only twins say (run 31, 2026-12-10)
 
@@ -8941,7 +8954,8 @@ What run 32 changes:
   0.47; the family entry carries the correction.
 
 Both passes' logs are kept at `F:/build/opus/bdn-rtl/repro/pass3/`, with `bdn-ab report`'s reading of them beside
-(`report3.txt`); every figure above comes from that report.
+(`report3.txt`); every figure above comes from that report. Run 34 read the interval twin's 1,000 bookings twice more
+(§21.20).
 
 ### 21.19 What the structures hold (retained size, 2026-12-10)
 
@@ -8978,3 +8992,65 @@ What the readings change:
 
 The readings are kept at `F:/build/opus/bdn-rtl/repro/retained1.tsv`, with the second process's `retained2.tsv` and
 the final code's `retained3.tsv` beside it; every figure above comes from them.
+
+### 21.20 Where a bound lives, and the open rows read again (runs 33 and 34, 2026-12-10)
+
+Run 33 read `WindowAggregateImplementationBenchmarks` twice at ec382e53a, the commit that gave it the three arms of
+`BoundedMonotonicWindow` (§17.10, "the sliding window's compare-and-evict over bounded storage"), by `bdn-ab run -aa`
+with no build or test beside it. Every row times preparation, execution and output over 100,000 seeded values. The
+baseline, the monotonic deque over its unbounded circular buffer, moved -7 percent between the passes at width 8,
+lifting every ratio there by 7 to 12 percent, and +5 percent at width 1,024.
+
+| Claim | Run 33's readings, width 8 then 1,024 | Standing |
+| --- | --- | --- |
+| The deque's storage is not what loses to the two stacks | Two stacks 0.79 and 0.86, 0.45 and 0.44; no storage under compare-and-evict reads below 0.94 | **Established**: the lead is the technique's |
+| Compare-and-evict over a bound derived into the same buffer costs nothing | 0.94 and 1.01, 1.03 and 0.98 | **Not established below the spread**: consistent with level |
+| The same buffer behind a wrapping cap costs more | 1.25 and 1.36, 1.41 and 1.28 | **Established**: a quarter to two-fifths |
+| The linked list costs more again, and allocates per push | 1.66 and 1.84, 1.56 and 1.52; 4.4 MB against 0.4 MB in both passes | Established |
+| The one pass of 2026-12-08: two stacks 0.86 and 0.45, the heap with lazy deletion 7.1 and 1.64, the scan 1.09 and 38.1 | Heap 6.7 and 7.2, 1.58 and 1.58; scan 1.00 and 1.12, 38.6 and 37.6; the two stacks as above | Reproduced |
+
+What it adds:
+
+- **The frontier audit's open question is closed.** The two stacks beat a deque that fixes both its technique and its
+  storage, and with the storage varied - unbounded, bounded by derivation, wrapped, linked - none comes near them.
+- **Where a bound lives decides what it costs.** `BoundedDeque` derives from the circular buffer with a bounded
+  capacity witness, and `CappedDeque<Deque>` wraps exactly the deque's buffer: one storage, two placements of the same
+  bound. Derived, the window over it reads level with the hard-wired deque, so the generic window and the bounded
+  contract cost nothing measurable. Wrapped, the same buffer pays 25 to 41 percent: before each push the cap asks the
+  wrapped deque for its count through the interface, and every call crosses one more object. It is the review's §4C
+  from the other side - not work repeated at a boundary, but a boundary that knowing the bound earlier removes - and
+  §20's choice measured again: the deques derive from the buffer so that a deque reaches its array through one object,
+  not two.
+
+Run 34 read again, at the same commit and the same way, the four classes whose rows runs 30 and 32 left open: the
+smallest-free allocator, the generational arenas, the LFU cache and the interval twin. No file these classes run has
+changed since run 30's bdb6fa663 - every commit since only adds files - so each row now has four readings of one code,
+taken in two sessions some eighteen hours apart. The baseline moved within 5 percent in the allocator and the
+arenas, but 56 percent in the LFU cache at 1,024 and 46 percent in the interval twin at 1,000.
+
+| Open row | Four readings, runs 30 or 32 then run 34 | Standing now |
+| --- | --- | --- |
+| The general smallest-free allocator over the dedicated allocator's own heap is level (§21.16: not established) | 32 held, one hole: 1.10, 1.05, 1.09, 1.05. 2,048 held, one hole: 1.05, 0.94, 0.96, 0.90. 2,048 half released: 1.02, 1.12, 1.00, 1.17. 32 half released: 0.92, 1.12, 1.43, 1.39 | **Not level everywhere**: 5 to 10 percent dearer at 32 held with one hole in all four; consistent with level at 2,048; at 32 half released it moves from 0.92 to 1.43 between processes |
+| The int-specialized heap beats the dedicated allocator | 0.58 to 0.91 in all sixteen | **Established** again |
+| Composing the free list costs the arena something (§21.16: unresolved) | Composed over fused, pass by pass: 2 to 15 percent of the fused arm at 64 slots, 16 to 35 percent at 16,384 | **Established in direction**, in all eight pairs; modest, and larger as the arena grows |
+| The LFU cache composed from a store and a policy, at 1,024 (§21.16: unresolved) | 1.14, 1.36, 1.32, 1.33 | **Established in direction**: 14 to 36 percent, the LRU cache's boundary again. Level at 16: 1.08, 0.99, 1.07, and one disturbed 1.36 |
+| The interval twin at 1,000 bookings (§21.18: not read) | The tree 0.73, 1.19, 1.04, 0.71; coverage in the range Fenwick tree 0.34, 0.41, 0.38, 0.23; the lazy segment tree 2.19, 2.96, 2.44, 2.03; the scanned list 19 to 46 | The ranking holds in all four; the tree against the merged array is **unresolved** at a 24 microsecond workload |
+
+What it adds:
+
+- **"The general composition costs nothing" fails in one workload.** Over the dedicated allocator's own heap the
+  general allocator is dearer by 5 to 10 percent at 32 held with one hole, in four readings of four; at 2,048 it reads
+  level. The review's §4A finding stands beside it: the component in the slot - the int-specialized heap, 0.58 to
+  0.91 in sixteen readings - moves the cost far more than generalizing the composition does.
+- **Three composition boundaries are now priced.** The LRU cache's repeated lookup (about 30 percent, §21.16), the
+  LFU cache's at 1,024 (14 to 36 percent) and the arena's composed free list (2 to 35 percent, growing with the
+  arena). The review's §4C holds in all three; the two that sat inside run 30's spread needed the third and fourth
+  readings to show it.
+- **Two passes of one session are not enough for a small effect.** The allocator at 32 half released read 0.92 and
+  1.12 in run 30 and 1.43 and 1.39 in run 34: each pair agrees with itself and not with the other, and one run-34
+  pass shows a ratio deviation of 0.24 within itself. The arm behaves differently from one process to the next, so a
+  ratio within about 15 percent of 1 needs readings from more than one session before it is recorded as established.
+
+The logs are kept at `F:/build/opus/bdn-rtl/repro/pass4/` (run 33) and `pass5/` (run 34), with `bdn-ab report`'s
+readings beside (`report4.txt`, `report5.txt`); every figure above comes from those reports and from runs 30 and 32's
+(`report1.txt`, `report3.txt`).
