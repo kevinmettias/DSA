@@ -6340,6 +6340,10 @@ values unless that measures slower than making and unmaking moves. The foundatio
     field; `RetainedSizeLinesTests` holds the climb to exactly two int arrays per node - 80,080 bytes at 10,000 nodes,
     its object and the arrays' headers included - and the line count to the twin's fields and parameters. The heap
     tests run in a collection of their own, apart from the parallel ones, whose threads would allocate mid-reading.
+    That was not enough for the exact figure: twice on 2026-12-10, in two sessions' full-project runs, the climb read
+    outside its 128 bytes - the test host's runner still allocates between two readings - so the exact check runs the
+    `retained` verb in a process of its own (`BenchmarksExecutable`, shared with the fingerprint test), and the
+    in-process tests keep bounds of 16 KB.
     Three mutations were each killed: non-blocking collections, the subtraction reversed, and the field never cleared.
     Two first attempts were measured and dropped: `GetTotalMemory`'s own forced collection read the climb 600 to 936
     bytes short, and compacting as well changed no reading, so the code does neither.

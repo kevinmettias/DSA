@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Runtime.InteropServices;
 
 using BenchmarkDotNet.Running;
 
@@ -16,7 +15,6 @@ namespace DSAExperimentation.Benchmarks.Tests;
 // with why, and the test fails for any class not on the list (ARCHITECTURE 21.5).
 public sealed partial class WorkloadFingerprintTests
 {
-    private const string BenchmarksAssembly = "DSAExperimentation.Benchmarks.dll";
     private const string UnwalkablePrefix = WorkloadFingerprint.UnwalkableMarker + ":";
     private const string ErrorPrefix = WorkloadFingerprint.ErrorMarker + ":";
 
@@ -142,21 +140,8 @@ public sealed partial class WorkloadFingerprintTests
 
     // Both processes run at once: each is a complete pass over the corpus, and running them one after
     // the other would double the test's time.
-    private static Process Start(string outputPath)
-    {
-        var start = new ProcessStartInfo(DotnetHost())
-        {
-            RedirectStandardError = true,
-            RedirectStandardOutput = true,
-            UseShellExecute = false,
-        };
-
-        start.ArgumentList.Add(Path.Combine(AppContext.BaseDirectory, BenchmarksAssembly));
-        start.ArgumentList.Add(WorkloadFingerprintsCommand.Name);
-        start.ArgumentList.Add(outputPath);
-
-        return Process.Start(start) ?? throw new InvalidOperationException("The fingerprint process could not be started.");
-    }
+    private static Process Start(string outputPath) =>
+        BenchmarksExecutable.Start([WorkloadFingerprintsCommand.Name, outputPath]);
 
     private static void WaitFor(Process process, string order, string outputPath)
     {
@@ -173,21 +158,6 @@ public sealed partial class WorkloadFingerprintTests
 
     private static string LastLineOf(string path) =>
         File.Exists(path) && File.ReadLines(path).LastOrDefault() is { } line ? line : "nothing";
-
-    // The host `dotnet test` itself runs under: the SDK sets DOTNET_HOST_PATH for its children, and
-    // the runtime directory's own host is three levels above it when that variable is absent.
-    private static string DotnetHost()
-    {
-        if (Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") is { Length: > 0 } configured && File.Exists(configured))
-        {
-            return configured;
-        }
-
-        var root = Path.GetFullPath(Path.Combine(RuntimeEnvironment.GetRuntimeDirectory(), "..", "..", ".."));
-        var host = Path.Combine(root, OperatingSystem.IsWindows() ? "dotnet.exe" : "dotnet");
-
-        return File.Exists(host) ? host : "dotnet";
-    }
 
     // The file's columns: the class, its parameters, the setups those parameters run, and the
     // fingerprint they built. One line per distinct preparation, so two arms prepared alike share a line.

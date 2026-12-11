@@ -6,8 +6,9 @@ using DSAExperimentation.Benchmarks.Tests.StrategySwaps;
 namespace DSAExperimentation.Benchmarks.Tests;
 
 // The retained-size lines: a class's fields with heap behind them, in declaration order and without the parameters'
-// properties, and one line per parameter combination and field whose bytes are what that field alone holds - checked
-// against the climb, whose structure is two arrays of one int per node.
+// properties, and one line per parameter combination and field whose bytes are what that field alone holds - checked,
+// through the `retained` verb in a process of its own, against the climb, whose structure is two arrays of one int per
+// node.
 [Collection(HeapReadingCollection.Name)]
 public sealed partial class RetainedSizeLinesTests
 {
@@ -17,6 +18,11 @@ public sealed partial class RetainedSizeLinesTests
 
     // The structure's object and its two arrays' headers.
     private const int HeaderBytes = 128;
+
+    // A guard against a hung process: the verb reads the ancestry twin in seconds.
+    private const int TimeoutMilliseconds = 300_000;
+
+    private static readonly char[] LineBreaks = ['\r', '\n'];
 
     private static readonly string[] IntervalTwinFields =
         ["_workload", "_probes", "_merged", "_tree", "_inRangeFenwick", "_inSumRangeFenwick", "_inLazySegment", "_inDifferenceTrees", "_listed"];
@@ -38,13 +44,27 @@ public sealed partial class RetainedSizeLinesTests
         Assert.Equal(LowestCommonAncestorUseBenchmarksTests.Workloads.Count() * fields, lines.Count);
     }
 
+    // Read in a process of its own, the `retained` verb's: in the test host, the runner's threads allocate between the
+    // two readings of a full-project run and move the exact figure, which a process doing nothing else does not.
     [Fact]
-    public void All_TheClimb_HoldsAParentAndADepthPerNode()
+    public void All_TheClimbInItsOwnProcess_HoldsAParentAndADepthPerNode()
     {
-        var climbs = AncestryTwinLines.Value.Where(line => line.Field == ClimbingField).ToList();
+        var climbs = VerbLinesOf(nameof(LowestCommonAncestorUseBenchmarks)).Where(line => line.Field == ClimbingField).ToList();
 
         Assert.NotEmpty(climbs);
         Assert.All(climbs, line => Assert.InRange(line.Bytes - ParentAndDepthBytes(line), 0, HeaderBytes));
+    }
+
+    // The `retained` verb's lines for one class, run in the benchmark executable.
+    private static List<RetainedLine> VerbLinesOf(string benchmarkClass)
+    {
+        using var verb = BenchmarksExecutable.Start([RetainedSizesCommand.Name, benchmarkClass]);
+        var output = verb.StandardOutput.ReadToEnd();
+        var exited = verb.WaitForExit(TimeoutMilliseconds);
+
+        Assert.True(exited && verb.ExitCode == RetainedSizesCommand.ExitSuccess, $"The retained verb failed: {verb.StandardError.ReadToEnd()}");
+
+        return [.. output.Split(LineBreaks, StringSplitOptions.RemoveEmptyEntries).Select(RetainedLine.Parse)];
     }
 
     // One int per node in each of the parent and depth arrays, the node count read off the line's parameters.
