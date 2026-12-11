@@ -59,6 +59,15 @@ public sealed partial class DequeImplementationBenchmarksTests
         Assert.Equal(harness.Circular(), harness.Shifting());
     }
 
+    [Theory]
+    [MemberData(nameof(StepCounts))]
+    public void StackTriple_TakesWhatTheCircularBufferTakes(int steps)
+    {
+        var harness = BuildHarness(steps);
+
+        Assert.Equal(harness.Circular(), harness.StackTriple());
+    }
+
     private static DequeImplementationBenchmarks BuildHarness(int steps)
     {
         var harness = new DequeImplementationBenchmarks { Steps = steps };

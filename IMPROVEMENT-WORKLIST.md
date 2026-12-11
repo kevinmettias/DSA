@@ -15287,7 +15287,8 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       Symmetry reduction, scoped the same day, is not an identity witness alone: `TableEntry` carries the
       best move and moves are numbered per position, so a symmetric table needs a game-specific witness
       mapping positions to a canonical one and moves through the same symmetry; it needs a specification
-      naming the first game (an m,n,k board's dihedral group is the natural one); **a bounded table's
+      naming the first game (an m,n,k board's dihedral group is the natural one) - **specified and built
+      2026-12-10 as R7, below**; **a bounded table's
       replacement policy built 2026-12-08 (`BoundedTranspositionTable`, `ITableReplacement`,
       `AlwaysReplace`, `DeeperReplaces`; ARCHITECTURE.md's decision log)**. Algorithm X's column choice and storage
       wait for a consumer beyond exact cover.
@@ -15319,11 +15320,11 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
     - *A dedicated rung between `BinaryCutFold` and a tree fold over segment-tree witnesses* - deferred to a
       consumer; nothing folds a segment tree through the general fold today, so the comparison has no arm.
     - *Symmetry reduction* - needs a specification naming the first game and its symmetry group (scoped
-      under R5's state-space entry: positions and moves both map through the symmetry). **Specified 2026-12-10 as
-      R7, below.**
+      under R5's state-space entry: positions and moves both map through the symmetry). **Specified and built
+      2026-12-10 as R7, below.**
     - *Balance and augmentation as policies of one balanced-tree composition* - needs a design
       specification: the five trees fuse balance, augmentation and node layout differently, and the policy
-      boundaries are the decision, not the implementation. **Specified 2026-12-10 as R6, below.**
+      boundaries are the decision, not the implementation. **Specified and built 2026-12-10 as R6, below.**
     - *The directive's right-to-left binary tree* - first disposed of as realized by composition, with no
       named composite until something consumed one. **Reversed at the owner's correction (2026-12-08):**
       named interfaces are how implementations of one meaning are compared, so the composite is the
@@ -15595,7 +15596,7 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       - The tests are three classes: `PositionSymmetryLawTests` (five laws over five boards),
         `SymmetricTranspositionTableTests` and `SymmetricTableSearchTests`. That is 33 cases. Lint is clean with five
         waivers, each with its reason.
-  - **R8 specified (2026-12-10): the general ends ARCHITECTURE §21.15 still lists as missing, family by family.** The
+  - **R8 specified and built (2026-12-10): the general ends ARCHITECTURE §21.15 still lists as missing, family by family.** The
     frontier audit, as R6 left it, names five families with no general end: deques, the cursor sequence, substring
     indexes, property maps and rate limiting. The strategy-surfaces directive asks for a general implementation only
     where it is a meaningful alternative, never a parameter added for configurability, so each family is decided here,
@@ -15632,6 +15633,17 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       property-map arm; measure.
     - Proof: mutations killed and restored byte-identically - the split moving the newer half; the split leaving the
       spare's elements unrestored; a pop at an empty end taking the other end's element.
+    - *Built (2026-12-10)* as specified; ARCHITECTURE.md's decision log ("the remaining general ends") has the
+      verification and mutations, §21.15 the five decisions, and §13 the new deque. Where the build differs from the
+      text above:
+      - The third mutation, a pop at an empty front taking the back's top, passed every contract test. The deque suite
+        peeks both ends after every step, and this deque's peeks refill an empty side, so under the suite a pop never
+        meets one. `StackTripleDequePopTests` pops with no peeks against a list and kills it. The suite stays as it
+        is, since it is right for deques that read in place, and the record names the limit.
+      - The move bound is five pushes per operation over a 20,000-step script, counted through instrumented stacks.
+      - The tests are `StackTripleDequeTests` (the refusals and the bound) and `StackTripleDequePopTests`, beside one
+        configuration in each of the queue and stack suites and three in the deque suite. Lint is clean with four
+        waivers, each with its reason.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.

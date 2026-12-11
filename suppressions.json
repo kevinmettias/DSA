@@ -5141,6 +5141,35 @@
       "reason": "HeapAfterClearing's keep-alives are its point, not a second subject: they hold the owner, and the cleared value's box made before the first reading, reachable through the collection, or everything the owner holds would count as freed. They thread no local with the reading because GC.KeepAlive returns nothing.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/DataStructures/Sequences/Deques/StackTripleDeque.cs",
+      "reason": "TryPeekFront, TryPeekBack, TryPopFront and TryPopBack are IDeque's members, not this file's to choose: the shared Try prefix is the TryX convention of the contract every deque states, as TwoStackDeque and the other deques carry it (program S, R8).",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-test-coverage",
+      "path": "DSAExperimentation/DataStructures/Sequences/Deques/StackTripleDeque.cs",
+      "reason": "Count, PushFront, PushBack and the four try-forms are IDeque's members, held to its laws by DequeContractTests, the family's one contract suite, which DequeContracts.Composed.cs runs over three stack configurations, and to the queue's and stack's through the restrictions; their test names come from the shared suites, as CountedBitTrie.cs's waiver states. StackTripleDequePopTests names the pops the suite's peeks would otherwise prepare (program S, R8).",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-presumption",
+      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Deques/StackTripleDequeTests.cs",
+      "message": "`null!`",
+      "reason": "A deliberate null: StackTripleDeque_RefusesNullHeldAndSharedStacks passes null to the constructor to observe its ArgumentNullException, and the ! only silences the nullable warning for the value under test, as the PriorityBalanceTests waiver records for the same shape.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Tests/DataStructures/Sequences/Deques/StackTripleDequeTests.cs",
+      "reason": "Each test name begins with the member it covers, here the constructor, which C# names after the type, so the refusals and the move bound share StackTripleDeque as a prefix (ARCHITECTURE 18); the shared prefix is the member under test, not a hidden module (program S, R8).",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

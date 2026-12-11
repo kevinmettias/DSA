@@ -1141,7 +1141,7 @@ co-locates with it:
 | `Sequences/Arrays/` | `ContiguousGroupBuffer`, `ContiguousGroupBufferStorage` (§14.1); `DynamicArrayStorage`, `DynamicArray` (§14.3); `IIndexedBuffer` and its three witnesses by growth law - `FixedIndexedBuffer` (never grows), `GrowableIndexedBuffer` (doubles and copies), `SegmentedIndexedBuffer` with `SegmentedIndexedBufferStorage` (adds a fixed-size chunk and moves no element, B3) |
 | `Sequences/Circular/` | `CircularBuffer`, `IBufferCapacity`, `UnboundedCapacity`, `BoundedCapacity` — the wraparound structure the queue family configures, with its capacity a witness (§20) |
 | `Sequences/Cursors/` | `CursorSequence` — a sequence edited and read at a cursor between two `DynamicArray`s, the composition `Stack` makes with a cursor in place of LIFO (§4.1). LC 2296's text editor uses it; LC 1472's browser history declined it, measured, because its jumps of k pages cost O(k) transfers here against an index's O(1), which `ArrayCursorSequence` now supplies under the shared `ICursorSequence` capability; `GapBufferCursorSequence`, one array with a gap at the cursor, the editor's own structure (program S) |
-| `Sequences/Deques/` | `Deque`, `BoundedDeque` — `CircularBuffer` unbounded and bounded (§20); `CappedDeque`, any deque with a cap, the bounded deque's general arm (program S); `LinkedDeque`; `TwoStackDeque`, `BlockDeque` and `ShiftingDeque`, the composed, chunked and problem-minimal arms; all held to one deque contract suite (program S) |
+| `Sequences/Deques/` | `Deque`, `BoundedDeque` — `CircularBuffer` unbounded and bounded (§20); `CappedDeque`, any deque with a cap, the bounded deque's general arm (program S); `LinkedDeque`; `TwoStackDeque`, `BlockDeque` and `ShiftingDeque`, the composed, chunked and problem-minimal arms; `StackTripleDeque`, the two-stack deque over any three injected stacks, rebalanced by stack operations alone, the family's general end and `TwoStackDeque`'s composing rung (program S, R8); all held to one deque contract suite (program S) |
 | `Sequences/Deques/Monotonic/` | `IWindowOrder`, `MaxWindowOrder`, `MinWindowOrder`, `MonotonicDeque` — composes the unbounded `CircularBuffer` (§19.1, §20); `MinMaxWindow` — one `MonotonicDeque` per order (§19.1); `MonotonicDeque` states `IWindowAggregate` (program S) |
 | `Sequences/Deques/Queues/` | `Queue`, `BoundedQueue` — `CircularBuffer` unbounded and bounded, restricted to FIFO's ends (§20); `CappedQueue`, any queue with a cap, the bounded queue's general arm (program S); `LinkedQueue`; the general and composed arms of `IQueue` (program S, §17.10's decision log): `DequeAsQueue`, any deque restricted to a queue, and `StackPairQueue`, a queue composed from any two stacks |
 | `Sequences/Deques/Stacks/` | `Stack` — composes `DynamicArray` (§4.1); `BoundedStack`, a stack over a caller's `IIndexedBuffer` with a stated capacity, `TryPush` refusing past it so an algorithm can report which stack ran out (C2); `LinkedStack`; `DequeAsStack`, any deque restricted to a stack, the general arm of `IStack` (program S) |
@@ -6344,6 +6344,39 @@ values unless that measures slower than making and unmaking moves. The foundatio
     Two first attempts were measured and dropped: `GetTotalMemory`'s own forced collection read the climb 600 to 936
     bytes short, and compacting as well changed no reading, so the code does neither.
   - *Readings.* §21.19, every field of the seven use-only twins and `GraphWalkBenchmarks`.
+- **The remaining general ends (R8, 2026-12-10).** After R6, §21.15's frontier audit still named five families with no
+  general end. R8 decided each against the strategy-surfaces rule that a general implementation is built only where it
+  is a meaningful alternative.
+  - *Decisions.* Rate limiting was listed in error: `SlidingWindowLogLimiter<TLog>` keeps its moments in any
+    `IBoundedQueue`, the sliding-window policy's general end, and the token bucket's bucket and GCRA are one law in two
+    representations, not a composition. The cursor sequence's halves need random access for `GetBeforeCursor`, so a
+    general form would differ in storage alone; it waits until item M shows storage matters. Substring indexes are
+    distinct algorithms over one text, and their one composition already belongs to `ICommonPrefixQueries`. Property maps
+    already share their identity witness, and each storage is its map's own algorithm. Deques gained one.
+  - *Arm.* `StackTripleDeque<Element, TStack>`: the two-stack deque over any three injected stacks, the queue's
+    `StackPairQueue` composition one contract up, with `TwoStackDeque` its eliminating rung (two lists, split by index).
+    An empty side is refilled by stack operations alone: the other side's newer half popped onto the spare, its older
+    half onto the empty side, so the oldest element lands on top at the empty end, and the newer half popped back. A
+    split moves about twice the side's size and leaves the halves within one of each other, which keeps every operation
+    O(1) amortized. A peek at an empty side splits too, since a stack shows only its top. The constructor refuses a
+    null stack, a stack holding elements and one stack passed twice.
+  - *Verification.* `DequeContracts` runs the deque suite over array stacks, linked stacks and circular deques
+    restricted to stacks; the queue suite runs it restricted to a queue and the stack suite restricted to a stack, the
+    stack form never splitting. `StackTripleDequeTests`: the refusals, and a 20,000-step seeded script at both ends in
+    which stacks counting their pushes stay within five pushes per operation. `StackTripleDequePopTests`: the same kind
+    of script with no peeks, each pop held to a list.
+  - *What the contract suite could not see.* `DequeContractTests` peeks both ends after every step. This deque's peeks
+    refill an empty side, so under the suite a pop never meets one, and the pop's own split went unchecked: a mutation
+    making a pop at an empty front take the back's top passed every contract test. The no-peek test kills it. The suite
+    is right for deques whose peeks read in place, `TwoStackDeque` among them; an arm whose reads restructure needs a
+    test that leaves them out.
+  - *Mutations,* each killed and restored byte-identically. The split moving the newer half, and the split leaving the
+    spare's elements unrestored, are caught by the three deque configurations, the queue restriction and the no-peek
+    test. The pop at an empty front taking the back's top is caught by the no-peek test alone.
+  - *Benchmarks, harness-verified, not run.* `DequeImplementationBenchmarks` gains `StackTriple`, over three array
+    stacks, beside the two-list `TwoStacks`, so the pair prices the composition.
+  - *Lint.* No finding on changed lines. Four waivers give their reasons: the contract's `Try` names, coverage through
+    the deque suite, a deliberate null, and the refusal tests' shared constructor prefix.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -8679,7 +8712,11 @@ sets, the lowest common ancestors' run 21 and the smallest-free allocator did, a
 ordered sets, order statistics, property maps and rate limiting - and so no intermediate to add until a general form
 exists. Ordered sets and order statistics gained theirs the same day: the composed search tree, with balance and
 augmentation as policies (R6; §17.10, "the balanced-tree composition"), of which the five dedicated trees are the
-eliminating rungs. Five families remain without one.
+eliminating rungs. R8 decided the other five (§17.10, "the remaining general ends"). Rate limiting was listed in error:
+the sliding-window log over any bounded queue is its general end, and the token bucket's two formulations are one law,
+not a composition. Deques gained one: the two-stack deque over any injected stacks, as the queue already had. The
+cursor sequence's would differ in storage alone and waits for item M. Substring indexes and property maps have none
+worth building: the first are distinct algorithms, and the second already share their identity witness.
 
 **Lifecycle stages are separate surfaces.** Construction, mutation, query, repeated execution and destruction cost
 differently, and a representation can lead on one and trail on another: the compressed graph reads 0.59 built and
