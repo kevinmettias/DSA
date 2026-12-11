@@ -5170,6 +5170,20 @@
       "reason": "Each test name begins with the member it covers, here the constructor, which C# names after the type, so the refusals and the move bound share StackTripleDeque as a prefix (ARCHITECTURE 18); the shared prefix is the member under test, not a hidden module (program S, R8).",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks/StrategySwaps/WindowAggregateImplementationBenchmarks.cs",
+      "reason": "One controlled-substitution experiment, not several responsibilities, as BinaryTreeRepresentationBenchmarks.cs's waiver states: one class with one arm per implementation of IWindowAggregate, sharing the sequence and the width so the rows read against each other in one report. The shared Monotonic prefix names the baseline and the three configurations of BoundedMonotonicWindow, its compare-and-evict over bounded storage, and the public surface is those arms, the setup and the parameter BenchmarkDotNet requires public.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Benchmarks.Tests/StrategySwaps/WindowAggregateImplementationBenchmarksTests.cs",
+      "reason": "The harness of one experiment: one test per arm, named for the arm it holds to the baseline, so a failing arm names itself, as DisjointSetsBenchmarksTests.cs's waiver states. The shared Monotonic prefix is BoundedMonotonicWindow's three configurations, each held to the monotonic deque.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

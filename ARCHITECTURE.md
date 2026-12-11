@@ -1102,7 +1102,7 @@ co-locates with it:
 | `Associative/Prefixes/` | `SortedPrefixMap`, a prefix map with no tree - its keys sorted, a prefix a binary-search range - and `PrefixClosureMap`, every prefix of every key hashed, the problem-minimal arm (program S, §17.10's decision log) |
 | `Capabilities/PriorityQueues/` | `IPriorityQueue`, the priority-queue question every heap answers, with its orders `IHeapOrder`, `MinHeapOrder`, `MaxHeapOrder`; `BucketQueue` with `IBucketKey` and `IdentityBucketKey`, the queue over bounded integer priorities, which is not a heap; `IIndexedPriorityQueue`, the decrease-key queue over keys, each held once, that `IndexedHeap` and `KeyedIndexedHeap` satisfy (S2), and since the third inventory `IndexedTreeHeap` and `ScanIndexedQueue`; `IMeldablePriorityQueue`, a queue that absorbs another of its own kind, which the three linked heaps satisfy (S11), and since the meld family's arms (program S) `QueueAsMeldable`, any priority queue melding by moving the smaller queue's elements into the larger |
 | `Capabilities/Properties/` | `IPropertySink`, `IPropertyMap`, `IPropertySet` — identity-indexed storage apart from graphs: a value per key written, a value per key retained, a set of keys; the graph tier's `IVertexSink`, `IVertexMap` and `IVertexSet` extend them unchanged, so their hashed, dense and stamped witnesses serve a computation with no graph too - `Memoizer`'s caller-supplied memo first (the review of cc92615f, item 3) |
-| `Capabilities/Windows/` | `IWindowAggregate` — a sliding window's keys combined, asked as keys arrive and the left edge moves (program S): `MonotonicDeque`, `TwoStackWindow`, `HeapWindow` and `ScanWindow` state it |
+| `Capabilities/Windows/` | `IWindowAggregate` — a sliding window's keys combined, asked as keys arrive and the left edge moves (program S): `MonotonicDeque`, `TwoStackWindow`, `HeapWindow`, `ScanWindow` and `BoundedMonotonicWindow` state it |
 | `Capabilities/Spatial/` | `IPointRectangleCounts` — points added and counted in an axis-aligned rectangle (program S): `PointKdTree`, `GridBuckets`, `GridCounts` and `PointList` state it; `AxisBox`, the internal rectangle they compare against |
 | `Capabilities/RangeQueries/` | `IRangeQuery` — the range-query family's shared question: a fixed-length sequence's combined value over an inclusive range; `SegmentTree` (both configurations), `FenwickTree` and `RangeFenwickTree` answer it, each keeping its own decomposition and algebra (the architecture review of 2026-12-04, its range-query section); `IPointAssignRangeQuery` and `IPointAddRangeQuery`, the range query with point assignment (`SegmentTree`, `SumSegmentTree`) and with point accumulation (`FenwickTree`, `SumFenwickTree`, and since the third inventory `PointAssignAsPointAdd`, `SqrtBlocks` and `PointAddArray`), the boundaries a general structure configured for addition and its dedicated rung are verified under (S3); `IRectangleQuery` and `IPointAddRectangleQuery`, the same questions over a matrix's inclusive rectangles (program S, §17.10's decision log), answered by `MatrixPrefixSums`, the row-composed arms and their general forms, `MatrixFenwickTree` and `MatrixScan`; `RectangleQueryConstants`, the refusals they share; `IRangeAddRangeQuery`, the range query whose ranges take a delta (`RangeFenwickTree`, `LazySumSegmentTree`, `DifferenceTrees`, `SumRangeFenwickTree`, `RangeAddArray`) |
 | `Capabilities/Intervals/` | `IIntervalOverlaps` — closed intervals added and asked whether any overlaps a given one (program S): `IntervalSet`, `IntervalSearchTreeOverlaps`, `CoverageOverlaps` and `IntervalList` state it |
@@ -1142,7 +1142,7 @@ co-locates with it:
 | `Sequences/Circular/` | `CircularBuffer`, `IBufferCapacity`, `UnboundedCapacity`, `BoundedCapacity` — the wraparound structure the queue family configures, with its capacity a witness (§20) |
 | `Sequences/Cursors/` | `CursorSequence` — a sequence edited and read at a cursor between two `DynamicArray`s, the composition `Stack` makes with a cursor in place of LIFO (§4.1). LC 2296's text editor uses it; LC 1472's browser history declined it, measured, because its jumps of k pages cost O(k) transfers here against an index's O(1), which `ArrayCursorSequence` now supplies under the shared `ICursorSequence` capability; `GapBufferCursorSequence`, one array with a gap at the cursor, the editor's own structure (program S) |
 | `Sequences/Deques/` | `Deque`, `BoundedDeque` — `CircularBuffer` unbounded and bounded (§20); `CappedDeque`, any deque with a cap, the bounded deque's general arm (program S); `LinkedDeque`; `TwoStackDeque`, `BlockDeque` and `ShiftingDeque`, the composed, chunked and problem-minimal arms; `StackTripleDeque`, the two-stack deque over any three injected stacks, rebalanced by stack operations alone, the family's general end and `TwoStackDeque`'s composing rung (program S, R8); all held to one deque contract suite (program S) |
-| `Sequences/Deques/Monotonic/` | `IWindowOrder`, `MaxWindowOrder`, `MinWindowOrder`, `MonotonicDeque` — composes the unbounded `CircularBuffer` (§19.1, §20); `MinMaxWindow` — one `MonotonicDeque` per order (§19.1); `MonotonicDeque` states `IWindowAggregate` (program S) |
+| `Sequences/Deques/Monotonic/` | `IWindowOrder`, `MaxWindowOrder`, `MinWindowOrder`, `MonotonicDeque` — composes the unbounded `CircularBuffer` (§19.1, §20); `MinMaxWindow` — one `MonotonicDeque` per order (§19.1); `MonotonicDeque` states `IWindowAggregate` (program S); `BoundedMonotonicWindow` - the same compare-and-evict over any injected `IBoundedDeque`, the window contract's arm over bounded storage |
 | `Sequences/Deques/Queues/` | `Queue`, `BoundedQueue` — `CircularBuffer` unbounded and bounded, restricted to FIFO's ends (§20); `CappedQueue`, any queue with a cap, the bounded queue's general arm (program S); `LinkedQueue`; the general and composed arms of `IQueue` (program S, §17.10's decision log): `DequeAsQueue`, any deque restricted to a queue, and `StackPairQueue`, a queue composed from any two stacks |
 | `Sequences/Deques/Stacks/` | `Stack` — composes `DynamicArray` (§4.1); `BoundedStack`, a stack over a caller's `IIndexedBuffer` with a stated capacity, `TryPush` refusing past it so an algorithm can report which stack ran out (C2); `LinkedStack`; `DequeAsStack`, any deque restricted to a stack, the general arm of `IStack` (program S) |
 | `Sequences/Linked/` | `SkipList` and `SkipListNode`, an ordered set that is not a tree (R5); `DoublyLinkedList`, `DoublyLinkedListNode`, the one linked node with `Previous` added (§13.7, §13.11); `LinkedNode` — the one linked node: a value and the forward link every list has, from which the singly, doubly and random-pointer nodes derive; `CycleDetection`, Floyd's walk over the forward link alone (§13.11); `LinkedSuccessors`, the forward links as a graph-tier successor topology, so a graph engine walks any linked configuration, and `DoublyLinkedPredecessors`, the doubly linked list's reverse links as their own graph-tier view (a caller may link a node back into its own list, so neither claims the tree tier), and `RandomPointerSuccessors`, the random-pointer list's path plus reference edges at the graph tier (§13.11); `SinglyLinkedListNode`, `RandomLinkedListNode`, the one linked node with `Random` added (§13.7, §13.11) |
@@ -5258,6 +5258,12 @@ values unless that measures slower than making and unmaking moves. The foundatio
     scan 38.1 (1.09). The general arm beats the dedicated one: two stacks of running maxima, each key moved once in
     a batch, outrun the deque's compare-and-evict at every push, and more so as the window widens. The scan ties at
     width 8, where a peek is eight comparisons.
+  - *Over bounded storage (2026-12-10).* That reading credited compare-and-evict with the deque's whole cost, though
+    the deque also fixes its storage, an unbounded circular buffer. `BoundedMonotonicWindow<Key, TOrder, TDeque>`
+    runs the same technique over any injected `IBoundedDeque`; its configurations are the fixed array `BoundedDeque`
+    and the circular buffer and the linked list behind `CappedDeque`'s cap, each holding the width plus one. The capped
+    circular buffer is the baseline's own storage behind the bounded contract, so it prices that boundary alone; the
+    other two change only the storage (§17.10, "the sliding window's compare-and-evict over bounded storage").
 
 - **Multi-pattern matching under one contract (the owner's direction, 2026-12-08).** `AhoCorasick` was the one
   structure for a set of patterns, kept apart from the substring-index contracts (§13.12) and from the
@@ -6170,7 +6176,8 @@ values unless that measures slower than making and unmaking moves. The foundatio
   - *Not built.* The sliding windows' two-stack arm is credited with "compare-and-evict" against a monotonic deque that
     also carries circular-buffer storage; the same technique over `BoundedDeque` exists only as a reading in another
     class, whose ratios cannot be compared across classes. It stays a candidate until the window contract has an arm
-    over bounded storage.
+    over bounded storage - built on 2026-12-10 as `BoundedMonotonicWindow` (below, "the sliding window's
+    compare-and-evict over bounded storage").
   - *Verification.* No new code: each arm is a configuration of existing types, added to its family's contract suite
     (`MeldablePriorityQueueContracts` under both orders, `DeadlineQueueLaws`, `CommonPrefixContracts`) and to its
     benchmark's harness, which holds it to the baseline's answers. The suites already prove their laws by mutation.
@@ -6381,6 +6388,26 @@ values unless that measures slower than making and unmaking moves. The foundatio
     stacks, beside the two-list `TwoStacks`, so the pair prices the composition.
   - *Lint.* No finding on changed lines. Four waivers give their reasons: the contract's `Try` names, coverage through
     the deque suite, a deliberate null, and the refusal tests' shared constructor prefix.
+
+- **The sliding window's compare-and-evict over bounded storage (the frontier audit's open rung, 2026-12-10).** The
+  audit left one candidate rung unbuilt: the window's two-stack arm beat a monotonic deque that fixes both its technique
+  and its storage, so the ratio could not say which. Built:
+  - *Arm.* `BoundedMonotonicWindow<Key, TOrder, TDeque>` (`Sequences/Deques/Monotonic/`): `MonotonicDeque`'s
+    compare-and-evict, the (position, key) entries kept in any injected `IBoundedDeque` - the fixed array
+    `BoundedDeque`, or any growable deque behind `CappedDeque`'s cap. It states `IWindowAggregate`.
+  - *Composition contract, checked.* The deque starts empty, or the constructor refuses it. It must hold every entry
+    a push leaves before the eviction that follows - the width plus one for a window read push-then-evict - and the
+    window contract has no refusal, so a push into a full deque throws before anything changes. Evicting the keys the
+    arrival dominates and only then finding no room would lose keys the window still holds: the partial update the
+    review of 2026-12-09 found in `QueueExpirySet` (its §6D), here refused instead.
+  - *Verification.* Three configurations join `WindowAggregateContracts` - over `BoundedDeque` and over the circular
+    buffer and the linked list behind a cap. `BoundedMonotonicWindowTests` holds the composition contract: a non-empty
+    deque refused, a refused push leaving the larger older key and the smaller newer one, the width plus one serving
+    the reading at four widths against `MonotonicDeque`, and the width alone refused by a falling sequence. Five
+    mutations were each killed: no dominance eviction, the eviction dropping the window's first position, a full
+    deque not refused, a non-empty deque accepted, and the peek reading the back.
+  - *Benchmarks.* `WindowAggregateImplementationBenchmarks` gains the three configurations, each held to the
+    monotonic deque's answers by its harness. To be measured in the next pass.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

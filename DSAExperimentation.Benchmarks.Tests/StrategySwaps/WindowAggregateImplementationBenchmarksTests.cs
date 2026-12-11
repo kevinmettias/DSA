@@ -51,6 +51,33 @@ public sealed partial class WindowAggregateImplementationBenchmarksTests
         Assert.Equal(harness.Monotonic(), harness.Scanned());
     }
 
+    [Theory]
+    [MemberData(nameof(Widths))]
+    public void MonotonicOverBoundedDeque_AnswersTheMonotonicDeque(int width)
+    {
+        var harness = BuildHarness(width);
+
+        Assert.Equal(harness.Monotonic(), harness.MonotonicOverBoundedDeque());
+    }
+
+    [Theory]
+    [MemberData(nameof(Widths))]
+    public void MonotonicOverCappedCircular_AnswersTheMonotonicDeque(int width)
+    {
+        var harness = BuildHarness(width);
+
+        Assert.Equal(harness.Monotonic(), harness.MonotonicOverCappedCircular());
+    }
+
+    [Theory]
+    [MemberData(nameof(Widths))]
+    public void MonotonicOverCappedLinked_AnswersTheMonotonicDeque(int width)
+    {
+        var harness = BuildHarness(width);
+
+        Assert.Equal(harness.Monotonic(), harness.MonotonicOverCappedLinked());
+    }
+
     private static WindowAggregateImplementationBenchmarks BuildHarness(int width)
     {
         var harness = new WindowAggregateImplementationBenchmarks { Width = width };
