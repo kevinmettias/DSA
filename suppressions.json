@@ -5184,6 +5184,27 @@
       "reason": "The harness of one experiment: one test per arm, named for the arm it holds to the baseline, so a failing arm names itself, as DisjointSetsBenchmarksTests.cs's waiver states. The shared Monotonic prefix is BoundedMonotonicWindow's three configurations, each held to the monotonic deque.",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-boolean-predicate",
+      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/PermanentHandleArena.cs",
+      "reason": "`Remove` and `Contains` are not this file's to rename: IGenerationalArena declares them, the BCL's ICollection names for a bool removal and membership test, and this arm states that contract, as FreeListArena.cs's waiver records (program S, R9).",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/PermanentHandleArena.cs",
+      "reason": "TryInsert, TryGet and TrySet are IGenerationalArena's members, not this file's to choose: the shared Try prefix is the TryX convention of the contract every arena states, and this arm forwards each to the general arena it holds (program S, R9).",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-test-coverage",
+      "path": "DSAExperimentation/Mechanisms/Allocation/Arenas/PermanentHandleArena.cs",
+      "reason": "Count, TryGet, TrySet and Contains are IGenerationalArena's members, held to its laws by GenerationalArenaLawTests, the family's one contract suite, which GenerationalArenaLaws.Permanent.cs runs over this arm; their test names come from the shared suite, as CountedBitTrie.cs's waiver states. PermanentHandleArenaTests names the refinement's own laws - Scope, the constructor's refusal, Remove's permanence and TryInsert's replay (program S, R9).",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

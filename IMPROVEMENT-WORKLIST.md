@@ -13239,7 +13239,18 @@ second and third are written out by hand, once per consumer:
 - *Comparability lives apart from both:* `ArmAgreement.IncomparableAnswers` names the benchmarks whose
   arms differ by design, and a configuration's status (§21.10's seven) is recorded nowhere but prose.
 
-- **P5.0 Prerequisites — OPEN, for the owner.**
+- **P5.0 Prerequisites — ANSWERED 2026-12-10 by the owner.** Sequencing: yes, the library slice (P5.1 to P5.5)
+  starts now, before phase 4. Home: a new `DSAExperimentation.Experiments` assembly, as recommended. Format: the
+  owner asked for the most extendable, maintainable and flexible answer for the project's long-term goals, and the
+  loop's answer, recorded as the decision, refines (a). Each family's declaration class holds one static factory
+  method per configuration. The method's return type is the configuration's closed type (compiler-checked), its body
+  the construction, which an attribute alone cannot hold (`new PriorityBalance(new Random(seed))`), and an attribute
+  on it the name, rung, role, status and comparability. A source generator reads them through the semantic model,
+  not as syntax, and emits the law-suite classes and benchmark arms. The Learning index exports the same
+  declarations as rows (P5.4), so Study Lab and a later Rust reconstruction read data, not C#. (b) was declined
+  because a table parsed as syntax loses the compiler's checks, and (c) because a TSV source holds types as strings
+  no compiler sees; a TSV stays as the generated export. Phase 5's library slice is authorized.
+  The original questions follow.
   - *Sequencing.* May phase 5's library slice (P5.1 to P5.5, strategy-swap families only) start
     before phase 4, whose LeetCode-tier work stays deferred? Phase 5's catalog half (one model behind
     `CatalogStrategy`'s reflection and the benchmark generator's Roslyn pass) and its repeat of P4.3's
@@ -15644,6 +15655,28 @@ and phase 5's experiment infrastructure later discovers, tests and measures them
       - The tests are `StackTripleDequeTests` (the refusals and the bound) and `StackTripleDequePopTests`, beside one
         configuration in each of the queue and stack suites and three in the deque suite. Lint is clean with four
         waivers, each with its reason.
+  - **R9 specified and built (2026-12-10): permanent handles as an arena refinement.** The owner's answer to the
+    arena-identity question in "L12 owner queue" was a hybrid; specified and built in one step, since the answer
+    settled the design.
+    - *Change.* `IGenerationalArena` keeps its two stated bounds. `IPermanentHandleArena<Element>` refines it with
+      `Scope`, the caller's, and three laws: a handle never resolves once its value is removed; every handle carries
+      `Scope`; and two arenas with one scope, fed one sequence of operations, issue one sequence of handles.
+      `IRetiringGenerationRule` refines `IGenerationRule` with the law that a slot's generations strictly increase, and
+      `RetiringGenerations` states it. `PermanentHandleArena<Element, TSlots, TGenerations>` is the general arena under
+      a retiring rule and a caller's scope, holding `GenerationalArena` rather than re-implementing it. Its constraint
+      admits only a retiring rule, and its one constructor takes the scope.
+    - Territory: the three new types and `RetiringGenerations`' declaration in `Mechanisms/Allocation/Arenas/`;
+      `IGenerationalArena`'s comment; one configuration in `GenerationalArenaLaws`; `PermanentHandleArenaTests`; the
+      §13 row and §17.10's decision log; this item. `GenerationalArena.cs` does not change.
+    - Done when: the arm passes the base arena laws and its own - scope on every handle, the default scope refused,
+      no removed handle resolving over a seeded script whose rule spends a slot in two removals, generations at every
+      slot rising, and a replay under one scope issuing one sequence; lint clean or waived with reasons.
+    - Must not: change `GenerationalArena`, whose code run 34 measured; move the dedicated arenas onto the refinement;
+      build a 64-bit generation.
+    - *Built (2026-12-10).* As specified, with one finding. A wrapping mutation of `RetiringGenerations` passed the
+      first permanence test: it wraps back to generation 1, far below a spent handle's, so no script short of 2^31
+      reuses can watch an old handle match again. The test now also holds the cause, every slot's generations rising,
+      and kills it. ARCHITECTURE.md's decision log has the verification and mutations.
 - **A decision revisited under the revised rule:** B6 declined an ordered-set contract as speculative
   (2026-12-07). Under §21.9 as revised, a contract fixing the substitution boundary the five ordered
   sets share - and against which a general and a dedicated ordered set are compared - is justified.
@@ -16275,6 +16308,14 @@ recommendation. The loop works on other items meanwhile.
   `WrappingGenerations`, and a caller's scope in a second constructor of every arena; §17.10's decision
   log. A 64-bit generation, option (c), needs a wider handle and is not built. What remains the owner's is
   which of them `IGenerationalArena` itself promises, and whether the dedicated arenas follow.)
+  **Answered 2026-12-10: a hybrid.** The owner asked whether more than one could be chosen, or what best matches
+  the project's long-term goals; the loop's answer, recorded as the decision, layers them as §21.14 layers every
+  stronger promise. `IGenerationalArena` keeps (a), the two stated bounds, which every arena meets, the fast
+  dedicated ones included, so no arm pays for a promise its use does not need. A refinement names (b) with (d):
+  a removed handle never resolves again, and handles are scoped by a scope the caller supplies, so identities replay
+  - XVPE's entity identity and deterministic replay need exactly that. The general arena over `RetiringGenerations`
+  with a caller's scope states it. The dedicated arenas stay on the base contract. (c) stays unbuilt: the refinement
+  gives exact permanence without widening every handle. The work is R9 below.
 
 - **Phase 5's prerequisites: may its library slice precede phase 4, in which declaration format, and in
   which assembly?** What, why and the options are P5.0 under "L12 phase 5: work items" (written
@@ -16282,6 +16323,8 @@ recommendation. The loop works on other items meanwhile.
   library slice may start before phase 4; attributes on one declaration class per family; a
   `DSAExperimentation.Experiments` assembly referenced by the tests and the benchmarks. Nothing in
   phase 5 is started until the owner answers and authorizes the phase.
+  **Answered 2026-12-10:** the library slice starts now; the declarations live in `DSAExperimentation.Experiments`;
+  the format is attributed factory methods read by a source generator, as P5.0 now records with its reasons.
 
 ### L12 loop decisions
 

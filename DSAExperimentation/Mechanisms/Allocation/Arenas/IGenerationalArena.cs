@@ -12,8 +12,9 @@ namespace DSAExperimentation.Mechanisms.Allocation.Arenas;
 // have been made in the process: the scope ids then wrap (ScopeIssuer), and two arenas that far apart could share one.
 // Two strategies remove those bounds where an arm offers them: the general arena's RetiringGenerations retires a spent
 // slot instead of wrapping (over a bounded allocator that ends in refusal), and every arena takes a scope from its
-// caller in place of the shared counter. A wider generation would need a wider handle and is not built. Which guarantee
-// this contract itself should promise is an open decision, not an arm's detail.
+// caller in place of the shared counter. A wider generation would need a wider handle and is not built. The owner decided
+// on 2026-12-10 (R9) that this contract keeps the two stated bounds, which every arena meets, and that the refinement
+// IPermanentHandleArena promises what removes them: handles that never resolve again once removed, and a caller's scope.
 /// <summary>Holds values in reusable slots, each named by a handle that resolves exactly while its value is held.</summary>
 /// <typeparam name="Element">The values the arena holds.</typeparam>
 public interface IGenerationalArena<Element>
