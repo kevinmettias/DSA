@@ -3,7 +3,7 @@
   "FrontendId": 67,
   "Title": "Add Binary",
   "TitleSlug": "add-binary",
-  "Difficulty": "Easy",
+  "Difficulty": "Medium",
   "Category": "Algorithms",
   "IsPaidOnly": false,
   "Topics": [
