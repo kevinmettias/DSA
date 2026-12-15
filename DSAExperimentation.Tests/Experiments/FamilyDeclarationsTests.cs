@@ -1,0 +1,84 @@
+using DSAExperimentation.Experiments.Declarations;
+
+namespace DSAExperimentation.Tests.Experiments;
+
+// Phase 5's declarations against the law suites (P5.1): every declared family states one contract its configurations all
+// implement, names each configuration once and names a law suite that exists, and the configurations its law suite runs
+// - every concrete class in this assembly deriving from that suite, read for the closed type it is configured with - are
+// exactly the configurations it declares Verified. A configuration added to a law file and not declared fails here, and
+// so does a declaration whose configuration no law suite runs. DSAExperimentation.Benchmarks.Tests holds the same check
+// against the benchmark arms.
+public sealed partial class FamilyDeclarationsTests
+{
+    public static TheoryData<string> Families { get; } = [.. FamilyDeclarations.All.Select(family => family.Declaration.Name)];
+
+    [Fact]
+    public void All_DeclaresTheFourAuthorizedFamilies() =>
+        Assert.Equal(
+            ["AllocatorConfigurations", "ContiguousAllocatorConfigurations", "DeadlineQueueConfigurations", "ExpiringSetConfigurations",
+             "GenerationalArenaConfigurations", "LfuCacheConfigurations", "LruCacheConfigurations", "SmallestFreeAllocatorConfigurations"],
+            FamilyDeclarations.All.Select(family => family.Declaration.Name));
+
+    [Theory]
+    [MemberData(nameof(Families))]
+    public void Configurations_EachImplementTheContractUnderAUniqueName(string family)
+    {
+        var declared = Family(family);
+
+        Assert.All(declared.Configurations, configuration => Assert.True(
+            declared.Facts.Contract.IsAssignableFrom(configuration.ClosedType),
+            $"{configuration.Name} does not implement {declared.Facts.Contract.Name}"));
+        Assert.Equal(declared.Configurations.Count, declared.Configurations.Select(configuration => configuration.Name).Distinct().Count());
+    }
+
+    [Theory]
+    [MemberData(nameof(Families))]
+    public void Configurations_DeclaredVerified_AreExactlyTheLawSuitesConfigurations(string family)
+    {
+        var declared = Family(family);
+        var suite = LawSuite(declared.Facts.LawSuite);
+
+        Assert.Equal(
+            Sorted(declared.Configurations.Where(configuration => configuration.Facts.Status == ConfigurationStatus.Verified)
+                .Select(configuration => configuration.ClosedType)),
+            Sorted(ConfigurationsOf(suite)));
+    }
+
+    // P5.1 declares only what its families' suites run today: a law suite (Verified) or the benchmark (Admitted).
+    [Theory]
+    [MemberData(nameof(Families))]
+    public void Status_EachConfiguration_IsRunByASuiteOfItsFamily(string family) =>
+        Assert.All(Family(family).Configurations, configuration => Assert.True(
+            configuration.Facts.Status == ConfigurationStatus.Verified
+                || (configuration.Facts.Status == ConfigurationStatus.Admitted && configuration.Facts.Benchmarked),
+            $"{configuration.Name} is declared {configuration.Facts.Status} and no suite of its family runs it"));
+
+    [Theory]
+    [MemberData(nameof(Families))]
+    public void Reason_Given_ExactlyWhenNoLawSuiteOfTheFamilyRunsTheConfiguration(string family) =>
+        Assert.All(Family(family).Configurations, configuration => Assert.True(
+            configuration.Facts.Status != ConfigurationStatus.Verified == !string.IsNullOrWhiteSpace(configuration.Facts.Reason),
+            $"{configuration.Name} is declared {configuration.Facts.Status} with reason '{configuration.Facts.Reason}'"));
+
+    private static DeclaredFamily Family(string name) => FamilyDeclarations.All.Single(family => family.Declaration.Name == name);
+
+    // The generic law suite the family names, found in this assembly.
+    private static Type LawSuite(string? name)
+    {
+        Assert.NotNull(name);
+        var suite = typeof(FamilyDeclarationsTests).Assembly.GetTypes().SingleOrDefault(type => type.IsGenericTypeDefinition && type.Name == $"{name}`1");
+        Assert.True(suite is not null, $"no law suite named {name}");
+        return suite;
+    }
+
+    // The closed type each concrete configuration of a law suite is configured with.
+    private static IEnumerable<Type> ConfigurationsOf(Type suite) =>
+        typeof(FamilyDeclarationsTests).Assembly.GetTypes()
+            .Where(type => !type.IsAbstract)
+            .Select(type => type.BaseType)
+            .OfType<Type>()
+            .Where(baseType => baseType.IsGenericType && baseType.GetGenericTypeDefinition() == suite)
+            .Select(baseType => baseType.GetGenericArguments()[0]);
+
+    private static List<string> Sorted(IEnumerable<Type> types) => [.. types.Select(type => type.ToString()).Order(StringComparer.Ordinal)];
+}

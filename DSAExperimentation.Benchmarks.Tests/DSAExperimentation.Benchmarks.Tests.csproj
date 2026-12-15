@@ -20,6 +20,8 @@
     <ProjectReference Include="..\DSAExperimentation.Benchmarks\DSAExperimentation.Benchmarks.csproj" />
     <!-- Referenced as an assembly here, not as an analyzer, so its tests can drive it over probe sources. -->
     <ProjectReference Include="..\DSAExperimentation.Benchmarks.Generators\DSAExperimentation.Benchmarks.Generators.csproj" />
+    <!-- Phase 5's declarations, which the benchmark arms are checked against (P5.1) and later generated from (P5.3). -->
+    <ProjectReference Include="..\DSAExperimentation.Experiments\DSAExperimentation.Experiments.csproj" />
   </ItemGroup>
 
 </Project>

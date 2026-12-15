@@ -2622,6 +2622,7 @@ Bottom to top. The first three are peers, and every tier above them reads only t
 | 4. LeetCode solutions | `DSAExperimentation.LeetCode.Solutions/**`, and at its root `DSAExperimentation.LeetCode/**` (own projects) | One folder per problem, every strategy for it; at the root, LeetCode's own notation and answer rules (§17.11) |
 | 5. Harnesses | `DSAExperimentation.Tests/**` (the library's tiers), `DSAExperimentation.LeetCode.Solutions.Tests/**` and `DSAExperimentation.LeetCode.Tests/**` (tier 4), `DSAExperimentation.Benchmarks/**`, `DSAExperimentation.Benchmarks.Generators/**`, which writes the catalog benchmark classes at build time, and `DSAExperimentation.LeetCode.Harness/**`, what both harnesses share to run and judge the catalog's cases and to compare answers (§17.13) | Assertions and measurement, nothing else |
 | LeetCode catalog | `DSAExperimentation.LeetCode.Catalog/**` (own project), written only by `DSAExperimentation.LeetCode.Catalog.Sync` | What LeetCode says about each covered problem, and every case a harness runs on it, as a checked-in snapshot (§17.12). It reads no tier, and only harnesses read it |
+| Experiment declarations | `DSAExperimentation.Experiments/**` (own project) | Each strategy-swap family's configurations, declared once: the contract they state, and for each its closed type, construction, rung, role and status (phase 5, §17.10's decision log). It reads only the library; harnesses read it and hold it to their law suites and benchmark arms |
 
 Domain is a peer of DataStructures and Algorithms, not a tier above them. The owner ruled it as
 fundamental as they are (2026-11-01). A triangle's angles, a die's faces and a keypad's letters
@@ -6471,6 +6472,42 @@ values unless that measures slower than making and unmaking moves. The foundatio
     watches an old handle match again. The check now holds the cause, not the symptom.
   - *Lint.* No finding on changed lines. Three waivers give their reasons: the contract's `Remove` and `Contains`, its
     `Try` names, and coverage through the arena law suite.
+- **Configurations declared once (phase 5's P5.1, the owner's format of 2026-12-10).** A family's configurations
+  were one fact written in several places: its law file, its benchmark class, and `ArmAgreement`'s list of answers
+  that differ by design. The owner asked for the form that extends and maintains best over the project's goals.
+  `DSAExperimentation.Experiments`, a new assembly over the library alone, declares them. One class per family
+  carries `[Family]`: the contract its configurations state, its law suite and its benchmark class. Each
+  configuration is a static factory method carrying `[Configuration]`; its return type is the closed type and its
+  body the construction, so the compiler checks both. The attribute holds only what code cannot say: the name,
+  §21.10's rung, the role, the status, and whether the benchmark runs it, takes it as baseline and compares its
+  answers. `FamilyDeclarations` reads them by reflection, outside every timed arm; P5.2's generator will read the
+  same attributes from source. No library type, construction or arm changed.
+  - *Declared.* Eight families, 59 configurations: the smallest-free allocator (14), the allocator (5), the
+    contiguous allocator (5), the generational arena (8), the deadline queue (7), the expiring set (9), and the LRU
+    (6) and LFU (5) caches. A configuration is Verified where a law suite of its family runs it, and Admitted where
+    only the family's benchmark does, with the reason. One is Admitted: `BoundedAllocator` states
+    `ISmallestFreeAllocator`, but that family's law suite configures each configuration with the first number it
+    hands out and runs it past any capacity, and a bounded allocator has neither; `AllocatorLawTests` verifies it.
+    Measured is P5.4's to claim, naming its run. A configuration not built (possible, compatible or excluded) has
+    no factory method to carry a declaration; how a family declares those is P5.4's, with the export that shows
+    them.
+  - *Checked.* `FamilyDeclarationsTests` hold each family to its law suite. Every configuration implements the
+    contract under a unique name. The configurations declared Verified are exactly the closed types the suite's
+    concrete configurations derive it with. Every declared configuration is run by a suite of its family, and a
+    reason is given exactly when no law suite runs it. `FamilyDeclarationsBenchmarkTests` hold each family to its
+    benchmark class. The configurations declared benchmarked are exactly the types the arms construct, read from
+    each arm's IL (`newobj`), because an arm's configuration is a local that reflection cannot see. The declared
+    baseline is the baseline arm's, and the configurations declared incomparable are exactly the classes
+    `ArmAgreement` lists.
+  - *Mutations,* six, each killed by exactly its intended test and restored byte-identically: a declaration
+    downgraded to Possible, `Benchmarked` dropped, the baseline moved, `Comparable` flipped, the admitted
+    configuration's reason dropped, and that configuration declared Implemented.
+  - *Lint.* No finding on changed lines. Two waivers on the declaration classes give their reasons. Coverage: the
+    declaration tests hold every factory to the suites, and P5.2 and P5.3 will call them. Responsibility
+    extraction: a declaration class is its list of configurations, so its factories share the prefixes their arms
+    share.
+  - *Toolchain.* Built and checked under SDK 10.0.405, installed for it: `global.json` asks for 10.0.400 or a later
+    patch, and the machine had none.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -8794,7 +8831,7 @@ next three. Where each stands:
 | Frontier | General, intermediate and dedicated realizations are explored | Audited on 2026-12-10, below |
 | Composition | Strategies are combined across families | The cross-family rows of 2026-12-08 and the general arms over other families' contracts: allocators over heaps and ordered sets, arenas over allocators, expiring sets over deadline queues, best fit over order-statistic sets, prefix queries over range minima |
 | Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); runs 30 to 34 reproduced twenty-six classes under §21.5, four of them twice, and §21.16 to §21.18 and §21.20 give each claim's standing |
-| Discovery | A new implementation is admitted declaratively | Not reached: every arm is enumerated by hand in its law configurations, its benchmark class and its harness. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
+| Discovery | A new implementation is admitted declaratively | Begun: eight families' configurations are declared once (P5.1, §17.10's decision log) and held equal to their law suites and benchmark arms, which are still written by hand until P5.2 and P5.3 generate them from the declarations. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
 
 **The frontier audit (2026-12-10).** Each family entry was read for its arms' rungs (§21.10). Rungs 2, 4, 6 and 7 -
 the fully composed arm, its closed configurations, the dedicated and the problem-minimal arm - appear almost
@@ -8837,8 +8874,9 @@ The review's priorities 6 and 8 - storage, ownership, locality and bounded works
 the review asked for a consolidation round first, not another sweep. Its priority 7 - specialization records the
 index and Study Lab can read - is phase 5's P5.4, which writes each configuration's rung, role and status into
 `relationships.tsv` and generates the coverage table above from the declarations; today the index derives `uses`,
-`implements`, `requires`, `represents` and `benchmarked against`, and no specialization relation, so the records stay
-the decision log's prose until P5.0's questions are answered.
+`implements`, `requires`, `represents` and `benchmarked against`, and no specialization relation. P5.0's questions
+are answered and P5.1 declares the rung, role and status in `DSAExperimentation.Experiments`; until P5.4 exports
+them, the index shows none of it.
 
 ### 21.16 What reproduction says (run 30, 2026-12-10)
 

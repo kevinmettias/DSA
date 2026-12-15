@@ -13265,7 +13265,15 @@ second and third are written out by hand, once per consumer:
     so a declaration assembly referenced by both (it references `DSAExperimentation` only), with the
     generator emitting into each consumer. Recommendation: `DSAExperimentation.Experiments`.
 
-- **P5.1 Configuration declarations — SPECIFIED.**
+- **P5.1 Configuration declarations — BUILT 2026-12-14** (ARCHITECTURE §17.10's decision log).
+  - Built: `DSAExperimentation.Experiments` declares eight families' 59 configurations in the owner's format, one
+    class per family carrying `[Family]` and one attributed factory method per configuration, read by
+    `FamilyDeclarations`. `FamilyDeclarationsTests` and `FamilyDeclarationsBenchmarkTests` hold the declared sets
+    equal to the law suites' configurations and the benchmark arms' constructions, baseline and comparability;
+    six drift mutations are each caught by their intended test. `BoundedAllocator` is Admitted to the smallest-free
+    family with its reason, since that family's law suite cannot configure it. The generator project is P5.2's: P5.1
+    reads by reflection, outside every timed arm, so it needed none. Left to P5.4: how a family declares a
+    configuration not built (possible, compatible, excluded), which has no factory method to carry a declaration.
   - Why: the evidence above; each family's configurations are one fact written in several places.
   - Change: one declaration per family naming the contract its configurations state
     (`ISmallestFreeAllocator`, `IContiguousAllocator` with its fit refinement, `IExpiringSet<int>`, ...),

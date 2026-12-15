@@ -1,0 +1,47 @@
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
+using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Mechanisms.Caches;
+
+namespace DSAExperimentation.Experiments.Families.Caches;
+
+// The least-frequently-used caches (program S; phase 5, P5.1): the dedicated cache, the policy cache over the bucketed
+// eviction policy or over ranks in any removable ordered set, and the scanned arrays. They share the cache contract with
+// the LRU caches and are told apart by their own law suite and benchmark.
+/// <summary>The LFU cache family's configurations.</summary>
+[Family(typeof(ICache<int, int>), LawSuite = "LfuCacheContractTests", Benchmark = "LfuCacheImplementationBenchmarks")]
+public static class LfuCacheConfigurations
+{
+    /// <summary>The dedicated LFU cache.</summary>
+    /// <param name="capacity">How many entries it holds.</param>
+    /// <returns>An empty cache.</returns>
+    [Configuration("Dedicated", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true, Baseline = true)]
+    public static LfuCache<int, int> Dedicated(int capacity) => new(capacity);
+
+    /// <summary>The policy cache over the bucketed LFU policy.</summary>
+    /// <param name="capacity">How many entries it holds.</param>
+    /// <returns>An empty cache.</returns>
+    [Configuration("BucketPolicy", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    public static PolicyCache<int, int, LfuEvictionPolicy<int>> BucketPolicy(int capacity) => new(capacity, new());
+
+    /// <summary>The policy cache over ranks in the AVL tree.</summary>
+    /// <param name="capacity">How many entries it holds.</param>
+    /// <returns>An empty cache.</returns>
+    [Configuration("RanksInAvlTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    public static PolicyCache<int, int, RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>> RanksInAvlTree(int capacity) =>
+        new(capacity, new(new AvlTree<(long Count, long Tick)>()));
+
+    /// <summary>The policy cache over ranks in the skip list.</summary>
+    /// <param name="capacity">How many entries it holds.</param>
+    /// <param name="random">The stream the skip list draws its towers from.</param>
+    /// <returns>An empty cache.</returns>
+    [Configuration("RanksInSkipList", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    public static PolicyCache<int, int, RankedLfuPolicy<int, SkipList<(long Count, long Tick)>>> RanksInSkipList(int capacity, Random random) =>
+        new(capacity, new(new SkipList<(long Count, long Tick)>(random)));
+
+    /// <summary>The scanned arrays.</summary>
+    /// <param name="capacity">How many entries it holds.</param>
+    /// <returns>An empty cache.</returns>
+    [Configuration("ScannedArrays", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Verified, Benchmarked = true)]
+    public static ScanLfuCache<int, int> ScannedArrays(int capacity) => new(capacity);
+}

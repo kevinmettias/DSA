@@ -1,0 +1,47 @@
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
+using DSAExperimentation.DataStructures.Sequences.Sorted;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Mechanisms.Allocation;
+
+namespace DSAExperimentation.Experiments.Families.Allocation;
+
+// The contiguous allocators (program S; phase 5, P5.1): first fit by a free list and by a scan of one flag per identity,
+// best fit by a free list and with the free runs indexed by size in any order-statistic set. Best fit and first fit hand
+// out different starts for one script, so the best-fit configurations' answers are not comparable with the first-fit
+// baseline's (ArmAgreement's entry for ContiguousAllocatorBenchmarks).
+/// <summary>The contiguous allocator family's configurations.</summary>
+[Family(typeof(IContiguousAllocator), LawSuite = "ContiguousAllocatorLawTests", Benchmark = "ContiguousAllocatorBenchmarks")]
+public static class ContiguousAllocatorConfigurations
+{
+    /// <summary>First fit over a free list.</summary>
+    /// <param name="capacity">How many identities the pool holds.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("FirstFit", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true, Baseline = true)]
+    public static FirstFitContiguousAllocator FirstFit(int capacity) => new(capacity);
+
+    /// <summary>First fit by a scan of one flag per identity.</summary>
+    /// <param name="capacity">How many identities the pool holds.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("CellScan", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Verified, Benchmarked = true)]
+    public static CellScanContiguousAllocator CellScan(int capacity) => new(capacity);
+
+    /// <summary>Best fit over a free list.</summary>
+    /// <param name="capacity">How many identities the pool holds.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("BestFit", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true, Comparable = false)]
+    public static BestFitContiguousAllocator BestFit(int capacity) => new(capacity);
+
+    /// <summary>Best fit with the free runs indexed by size in the order-statistic treap.</summary>
+    /// <param name="capacity">How many identities the pool holds.</param>
+    /// <param name="random">The stream the treap draws its priorities from.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("SizeIndexedInTreap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true, Comparable = false)]
+    public static SizeIndexedBestFitAllocator<OrderStatisticTreap<long>> SizeIndexedInTreap(int capacity, Random random) =>
+        new(capacity, new(random));
+
+    /// <summary>Best fit with the free runs indexed by size in the sorted array.</summary>
+    /// <param name="capacity">How many identities the pool holds.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("SizeIndexedInSortedArray", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true, Comparable = false)]
+    public static SizeIndexedBestFitAllocator<SortedArraySet<long>> SizeIndexedInSortedArray(int capacity) => new(capacity, new());
+}

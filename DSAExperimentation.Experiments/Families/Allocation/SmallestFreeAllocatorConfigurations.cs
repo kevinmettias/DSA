@@ -1,0 +1,107 @@
+using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.DataStructures.Sequences.Sorted;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Mechanisms.Allocation;
+
+namespace DSAExperimentation.Experiments.Families.Allocation;
+
+// The smallest-free allocators (program S; phase 5, P5.1): the dedicated allocator, the general allocator over any
+// minimum-first priority queue or any removable ordered set, and the scanned flags. Each factory takes the first number
+// the allocator hands out, as the law suite constructs it; the bounded allocator, a benchmark arm only here, takes its
+// capacity - the smallest-free suite cannot configure it, since it has no first number and refuses past its capacity,
+// and the plain allocator family's suite is the one that runs it.
+/// <summary>The smallest-free allocator family's configurations.</summary>
+[Family(typeof(ISmallestFreeAllocator), LawSuite = "SmallestFreeAllocatorLawTests", Benchmark = "SmallestFreeAllocatorBenchmarks")]
+public static class SmallestFreeAllocatorConfigurations
+{
+    /// <summary>The dedicated allocator.</summary>
+    /// <param name="first">The first number handed out.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("Dedicated", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true, Baseline = true)]
+    public static SmallestFreeAllocator Dedicated(int first) => new(first);
+
+    /// <summary>The bounded allocator.</summary>
+    /// <param name="capacity">How many numbers it can hold.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("Bounded", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Admitted, Benchmarked = true,
+        Reason = "SmallestFreeAllocatorLawTests configures each configuration with the first number it hands out and runs it past any "
+            + "capacity; a bounded allocator has neither, so AllocatorLawTests verifies it and this family's benchmark admits it")]
+    public static BoundedAllocator Bounded(int capacity) => new(capacity);
+
+    /// <summary>The general allocator over the dedicated allocator's own binary heap.</summary>
+    /// <param name="first">The first number handed out.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("QueueInHeap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    public static QueueSmallestFreeAllocator<Heap<int, MinHeapOrder<int>>> QueueInHeap(int first) => new(first, new());
+
+    /// <summary>The general allocator over the int-specialized binary heap.</summary>
+    /// <param name="first">The first number handed out.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("QueueInIntHeap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    public static QueueSmallestFreeAllocator<IntMinBinaryHeap> QueueInIntHeap(int first) => new(first, new());
+
+    /// <summary>The general allocator over the pairing heap.</summary>
+    /// <param name="first">The first number handed out.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("QueueInPairingHeap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    public static QueueSmallestFreeAllocator<PairingHeap<int, MinHeapOrder<int>>> QueueInPairingHeap(int first) => new(first, new());
+
+    /// <summary>The general allocator over the skew heap.</summary>
+    /// <param name="first">The first number handed out.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("QueueInSkewHeap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified)]
+    public static QueueSmallestFreeAllocator<SkewHeap<int, MinHeapOrder<int>>> QueueInSkewHeap(int first) => new(first, new());
+
+    /// <summary>The general allocator over the binomial heap.</summary>
+    /// <param name="first">The first number handed out.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("QueueInBinomialHeap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified)]
+    public static QueueSmallestFreeAllocator<BinomialHeap<int, MinHeapOrder<int>>> QueueInBinomialHeap(int first) => new(first, new());
+
+    /// <summary>The general allocator over the leftist heap.</summary>
+    /// <param name="first">The first number handed out.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("QueueInLeftistHeap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified)]
+    public static QueueSmallestFreeAllocator<LeftistHeap<int, MinHeapOrder<int>>> QueueInLeftistHeap(int first) => new(first, new());
+
+    /// <summary>The general allocator over the AVL tree.</summary>
+    /// <param name="first">The first number handed out.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("OrderedInAvlTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    public static OrderedSmallestFreeAllocator<AvlTree<int>> OrderedInAvlTree(int first) => new(first, new());
+
+    /// <summary>The general allocator over the treap.</summary>
+    /// <param name="first">The first number handed out.</param>
+    /// <param name="random">The stream the treap draws its priorities from.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("OrderedInTreap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified)]
+    public static OrderedSmallestFreeAllocator<Treap<int>> OrderedInTreap(int first, Random random) => new(first, new(random));
+
+    /// <summary>The general allocator over the skip list.</summary>
+    /// <param name="first">The first number handed out.</param>
+    /// <param name="random">The stream the skip list draws its towers from.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("OrderedInSkipList", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified)]
+    public static OrderedSmallestFreeAllocator<SkipList<int>> OrderedInSkipList(int first, Random random) => new(first, new(random));
+
+    /// <summary>The general allocator over the sorted array.</summary>
+    /// <param name="first">The first number handed out.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("OrderedInSortedArray", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    public static OrderedSmallestFreeAllocator<SortedArraySet<int>> OrderedInSortedArray(int first) => new(first, new());
+
+    /// <summary>The general allocator over the unbalanced search tree.</summary>
+    /// <param name="first">The first number handed out.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("OrderedInSearchTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified)]
+    public static OrderedSmallestFreeAllocator<BinarySearchTree<int>> OrderedInSearchTree(int first) => new(first, new());
+
+    /// <summary>The scanned flags.</summary>
+    /// <param name="first">The first number handed out.</param>
+    /// <returns>An empty allocator.</returns>
+    [Configuration("Scan", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Verified, Benchmarked = true)]
+    public static ScanSmallestFreeAllocator Scan(int first) => new(first);
+}

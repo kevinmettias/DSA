@@ -5205,6 +5205,20 @@
       "reason": "Count, TryGet, TrySet and Contains are IGenerationalArena's members, held to its laws by GenerationalArenaLawTests, the family's one contract suite, which GenerationalArenaLaws.Permanent.cs runs over this arm; their test names come from the shared suite, as CountedBitTrie.cs's waiver states. PermanentHandleArenaTests names the refinement's own laws - Scope, the constructor's refusal, Remove's permanence and TryInsert's replay (program S, R9).",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-test-coverage",
+      "path": "DSAExperimentation.Experiments/Families/**",
+      "reason": "Each factory is a declaration, not behaviour a caller runs today: FamilyDeclarations reads it, and FamilyDeclarationsTests and FamilyDeclarationsBenchmarkTests hold every one to the law suite and the benchmark arms that run its closed type, its baseline and its comparability; phase 5's P5.2 and P5.3 generate the law configurations and arms that call them. A test named for each factory would restate the law suites the declarations are checked against (phase 5, P5.1).",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-responsibility-extraction",
+      "path": "DSAExperimentation.Experiments/Families/**",
+      "reason": "A family's declaration class is its list of configurations by design, one factory per configuration and named as its law configuration and benchmark arm name it, so a family with many configurations exposes many members, and they share the prefixes their arms share - Queue and Ordered for the allocator's components, Lives for the expiring sets', Stamps for the LRU policy's. Splitting a family's list would split the one fact P5.1 exists to keep in one place (phase 5, P5.1).",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Phase 5's declarations (IMPROVEMENT-WORKLIST, "L12 phase 5"; the owner's answer to P5.0 of 2026-12-10): each
+       family's configurations declared once, as attributed factory methods, so the law suites, the benchmark arms and
+       the learning index can be generated from or checked against one list instead of each restating it. It references
+       the library only; the tests and the benchmarks both reference it, and neither may see the other. Every /// doc
+       is compiled for the same reason as the core library's (see its csproj). -->
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DSAExperimentation\DSAExperimentation.csproj" />
+  </ItemGroup>
+
+</Project>
