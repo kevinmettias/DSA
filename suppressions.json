@@ -5101,6 +5101,20 @@
       "expires": "2027-05-01"
     },
     {
+      "check": "check-constant-placement",
+      "path": "DSAExperimentation.Benchmarks/PeakWorkingSetCommand.cs",
+      "reason": "The verb's name and its three exit codes are the verb's own surface: Program.cs dispatches on the name, its tests assert the codes, and the `peak-case` verb and the reading run return the same success and usage codes so one caller reads both, as RetainedSizesCommand.cs's waiver states for its own. A shared constants type would separate a verb from the codes only it and its reading return.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
+      "check": "check-constant-placement",
+      "path": "DSAExperimentation.Benchmarks/PeakWorkingSetCaseCommand.cs",
+      "reason": "The verb's name is its own surface: Program.cs dispatches on it, the reading run starts the executable with it and its tests name it, as RetainedSizesCommand.cs's waiver states for its own.",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
+    },
+    {
       "check": "check-responsibility-extraction",
       "path": "DSAExperimentation.Benchmarks.Tests/RetainedSizeTests.cs",
       "reason": "The shared prefix ExclusiveBytes is the member under test, as SkipListTests.cs's waiver states: the test-naming convention (Method_Scenario_Expected) puts the member first, and the reading's whole surface is ExclusiveBytes, so every case of it - a field holding an array alone, two fields sharing one, a struct field, no reading at all - shares the prefix.",

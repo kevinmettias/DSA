@@ -5276,7 +5276,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
     `StackTripleDeque`, the deque built from three array stacks (R8), behind the cap. It sets the technique over
     stacks beside the two stacks' own technique, running totals. That deque's peeks rebalance its stacks, and
     compare-and-evict peeks both ends at every key, a pattern R8's push bound never ran (§17.10, "the sliding window's
-    compare-and-evict over bounded storage"). Not yet measured.
+    compare-and-evict over bounded storage"). Run 35 read it at 2.9 to 3.2 times the deque at width 8 and 2.3 to 2.4
+    at 1,024, the slowest bounded storage, while the two stacks under their own technique stayed the fastest arm
+    (§21.21).
 
 - **Multi-pattern matching under one contract (the owner's direction, 2026-12-08).** `AhoCorasick` was the one
   structure for a set of patterns, kept apart from the substring-index contracts (§13.12) and from the
@@ -6368,6 +6370,32 @@ values unless that measures slower than making and unmaking moves. The foundatio
     Two first attempts were measured and dropped: `GetTotalMemory`'s own forced collection read the climb 600 to 936
     bytes short, and compacting as well changed no reading, so the code does neither.
   - *Readings.* §21.19, every field of the seven use-only twins and `GraphWalkBenchmarks`.
+- **Peak working set as its own reading (the review of 2026-12-09, its §7; 2026-12-14).** The review named a third
+  memory reading beside allocation and retained size, and §21.14 recorded it as unread. Allocation counts what a call
+  allocates, garbage included, and retained size what a structure keeps once built. Neither says how high the process
+  reaches while the call runs: what it builds, the garbage the collector has not yet taken back, and the code the JIT
+  compiles for it. Built:
+  - *Reading.* `PeakWorkingSet.Of` (Benchmarks): the harness prepared as BenchmarkDotNet prepares an invocation, its
+    global setups and then the iteration setups that target the arm, the process's peak working set read, the arm called
+    once, and the peak read again. The operating system keeps one high-water mark per process and never lowers it, so
+    the reading is how far one call raises the mark above the prepared state. A preparation whose transient garbage
+    peaked higher hides that much of the call, so the rise is a lower bound on what the call needs. It counts pages, so
+    a structure of a few kilobytes reads below the noise of the code compiled for its call.
+  - *Verbs.* `peak <class>...` writes a line per benchmark case: its parameters and arm, the medians of three readings
+    of each mark, and the rise. Every reading is taken alone, since an earlier reading's mark would hide a later one:
+    `PeakWorkingSetRun` starts the executable again with `peak-case <class> <index>`, which reads one case in that fresh
+    process and writes its two marks. Both verbs enumerate a class's cases as BenchmarkDotNet does, so they agree on an
+    index. Like `retained`, it times nothing and needs no quiet machine.
+  - *Verification.* `PeakWorkingSetTests` reads the bit matrix at 10,000 vertices alone. Its arm builds 10,000 squared
+    bits inside the call and must raise the mark by at least half their 12.5 MB, where the compressed runs over the same
+    edges must raise it by less than a quarter. They read 12.8 MB against 0.5 MB. In the test host it runs every case
+    of a class whose iteration setup alone builds the structure the arm reads. `PeakWorkingSetRunTests` runs `peak` over a
+    two-case class under the dotnet host: a line per case, each rise the difference of its marks.
+    `PeakWorkingSetCaseCommandTests` and `PeakWorkingSetCommandTests` hold the arguments. Eight mutations were each
+    killed by exactly one test: the arm never called, the prepared mark read after the call, the iteration setups
+    skipped, the parent asking for the next case's index, the rise reversed, the dotnet host started without the
+    benchmarks assembly, the last index plus one accepted, and the two marks read back swapped.
+  - *Readings.* §21.21.
 - **The remaining general ends (R8, 2026-12-10).** After R6, §21.15's frontier audit still named five families with no
   general end. R8 decided each against the strategy-surfaces rule that a general implementation is built only where it
   is a meaningful alternative.
@@ -6446,8 +6474,13 @@ values unless that measures slower than making and unmaking moves. The foundatio
     element are caught by the window's push bound and by the drain tests, and by nothing else: the window's answers stay
     right. The split moving the newer half, and a front peek that does not refill, are caught by the contract suite and
     by the window's answers.
-  - *Benchmarks, harness-verified, not run.* `WindowAggregateImplementationBenchmarks` gains
-    `MonotonicOverCappedStackTriple`, held to the monotonic deque's answers by its harness. It awaits the next pass.
+  - *Benchmarks.* `WindowAggregateImplementationBenchmarks` gains `MonotonicOverCappedStackTriple`, held to the
+    monotonic deque's answers by its harness.
+  - *Measured (run 35, two passes and an A/A, §21.21).* Stacks under compare-and-evict cost 2.3 to 3.2 times the deque
+    and 1.6 to 2.4 times the capped circular buffer, though they allocate what the buffer allocates: the cost is the
+    moves, three or four pushes per key, not memory. Stacks are both the fastest window and the slowest storage: as
+    running totals they are the two-stack arm, and as a deque's storage they shuttle the held keys between the stacks as
+    the window peeks one end and then the other.
 - **Permanent handles as an arena refinement (R9, the owner's decision of 2026-12-10).** The owner asked whether the
   arena-identity options could be combined. They are layered as §21.14 layers every stronger promise.
   `IGenerationalArena` keeps its two stated bounds, which every arena meets, so the fast dedicated arenas pay for nothing
@@ -8812,10 +8845,11 @@ Allocated bytes are BenchmarkDotNet's allocation per operation, not retained mem
 statements in §21.12 and §21.13 are allocation statements, and so is every memory figure a family entry of the
 decision log (§17.10) reads from a benchmark - "half the memory", "3.7 times the memory", "512 KB against 25.7 MB":
 what one timed call allocates, the garbage it leaves included, in the stages that row times. What a structure holds
-once built is its own reading, the `retained` verb's (§21.19), and it can rank arms differently. Reproduction is
+once built is its own reading, the `retained` verb's (§21.19), and it can rank arms differently; how high one call
+reaches is a third, the `peak` verb's (§21.21). Reproduction is
 selective - the results that bear on the architecture first, not all 67 strategy-swap classes. A ratio between arms needs no before and after, so it is
 reproduced at one commit, two passes and an A/A (run 30 onward); a claim about a change still belongs to the phase-end
-measurement pass (owner ruling 20862446). §21.16 to §21.18 and §21.20 record what the first five such passes
+measurement pass (owner ruling 20862446). §21.16 to §21.18, §21.20 and §21.21 record what the first six such passes
 established.
 
 ### 21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)
@@ -8830,7 +8864,7 @@ next three. Where each stands:
 | Dimension | Its independent dimensions are identified | Named per family, as each entry's configurations; not yet gathered across families - phase 5's contract graph is where they are declared |
 | Frontier | General, intermediate and dedicated realizations are explored | Audited on 2026-12-10, below |
 | Composition | Strategies are combined across families | The cross-family rows of 2026-12-08 and the general arms over other families' contracts: allocators over heaps and ordered sets, arenas over allocators, expiring sets over deadline queues, best fit over order-statistic sets, prefix queries over range minima |
-| Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); runs 30 to 34 reproduced twenty-six classes under §21.5, four of them twice, and §21.16 to §21.18 and §21.20 give each claim's standing |
+| Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); runs 30 to 35 reproduced twenty-six classes under §21.5, five of them twice, and §21.16 to §21.18, §21.20 and §21.21 give each claim's standing; fifteen classes have a peak working set reading (§21.21) |
 | Discovery | A new implementation is admitted declaratively | Begun: eight families' configurations are declared once (P5.1, §17.10's decision log) and held equal to their law suites and benchmark arms, which are still written by hand until P5.2 and P5.3 generate them from the declarations. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
 
 **The frontier audit (2026-12-10).** Each family entry was read for its arms' rungs (§21.10). Rungs 2, 4, 6 and 7 -
@@ -8866,8 +8900,8 @@ walked but 0.94 walked (runs 23 and 24). So:
   runs 31 and 32 read every twin beside its class (§21.17, §21.18).
 - Destruction, in a managed runtime, is the collector's, and shows only as allocation; allocation is neither retained
   memory nor peak working set (§21.14). A structure's retained size is its own measurement, a heap reading after
-  construction: the `retained` verb reads it for every field of a use-only twin (§21.19). Peak working set is still
-  unread.
+  construction: the `retained` verb reads it for every field of a use-only twin (§21.19). Peak working set is the
+  third: the `peak` verb reads how far one call raises a fresh process's high-water mark (§21.21).
 
 The review's priorities 6 and 8 - storage, ownership, locality and bounded workspaces; hardware and execution surfaces
 (§21.10's rung 8) - stay recorded objectives (IMPROVEMENT-WORKLIST, "L12 recorded objectives": Storage, Portability):
@@ -9120,3 +9154,70 @@ What it adds:
 The logs are kept at `F:/build/opus/bdn-rtl/repro/pass4/` (run 33) and `pass5/` (run 34), with `bdn-ab report`'s
 readings beside (`report4.txt`, `report5.txt`); every figure above comes from those reports and from runs 30 and 32's
 (`report1.txt`, `report3.txt`).
+
+### 21.21 The window over stacks, and what one call reaches (run 35 and the first peak readings, 2026-12-14)
+
+Run 35 read `WindowAggregateImplementationBenchmarks` twice at 79961de14, the commit that gave it the deque built from
+stacks as a fourth bounded storage (§17.10, "the sliding window's compare-and-evict over bounded storage"). It used
+`bdn-ab run -aa` with nothing built or tested beside it, under SDK 10.0.405 and runtime 10.0.16, which the machine
+gained on 2026-12-14. Ratios here are read within the run, not against runs 1 to 34. The baseline moved +12 percent
+between the passes at width 8, where BenchmarkDotNet flagged it noisy, and +5 percent at 1,024.
+
+| Arm | Width 8, pass 1 then 2 | Width 1,024 | Allocated a call |
+| --- | --- | --- | --- |
+| Two stacks of running totals | 1.02, 0.88 | 0.47, 0.51 | 401 KB, 446 KB |
+| Compare-and-evict over the bounded deque | 1.04, 1.00 | 1.07, 1.08 | 400 KB |
+| Over the capped circular buffer | 1.33, 1.28 | 1.39, 1.49 | 400 KB |
+| Over the capped linked list | 1.97, 1.79 | 1.68, 1.82 | 4.4 MB |
+| Over the capped deque built from three stacks | 3.20, 2.91 | 2.33, 2.37 | 400 KB |
+
+Run 33's rows reproduce, the two stacks at width 8 excepted, which read 0.79 to 0.86 there and 0.88 to 1.02 here
+under a noisy baseline. The new configuration is the slowest bounded storage, though it allocates what the circular
+buffer allocates. Its cost is the moves: compare-and-evict peeks both ends at every key, the deque refills an empty side
+at a peek, and its stacks take three or four pushes per key (`BoundedMonotonicWindowTests`). Stacks therefore give
+both the fastest window and the slowest storage. As running totals they move each key once. As a deque's storage they
+shuttle the held keys between the stacks as the window peeks one end and then the other.
+
+The `peak` verb (§17.10, "peak working set as its own reading") then read fifteen classes at 1f4bfbf48, the verb added,
+from a Release build, twice. Each pass took the median of three fresh processes per case, 274 cases in five minutes.
+The classes are the seven families of §21.19 through the classes that build each structure inside the call, the
+arenas, both allocators, both caches, the expiring sets, the window and the right-to-left tree construction. Each row is
+how far one call raised the process's high-water mark, in MB, with both passes' figures where they differ. A prepared
+process stood at 60 to 72 MB. Of the 78 rows that rose 1 MB or more, 69 agree within 15 percent between the passes.
+
+| Family, largest size | Rise of one call | What allocation or retained size had said | Standing |
+| --- | --- | --- | --- |
+| Graph representations, 10,000 vertices | Bit matrix 12.9, nodes 2.6, arrays per vertex 2.4, sorted edges 1.9, compressed runs 0.5 to 0.54 | Retained: bit matrix 12.6 MB, nodes 1.83 MB, arrays 660 KB, sorted edges 640 KB, compressed 360 KB | The bit matrix's peak is its structure. The arrays per vertex reach 3.6 times what they keep, the build's per-vertex lists, and the compressed runs reach least |
+| Interval overlap, 10,000 bookings | Coverage counts in the lazy segment tree 9.6, in the Fenwick configurations 2.1 to 2.8, merged array 1.0, search tree 0.14 | Retained: lazy tree 6.4 MB, the Fenwick counts 1.6 MB, merged 66 KB | Same order as retained; each structure's peak is its counts plus their build |
+| Multi-pattern search, 1,000 patterns | Length buckets 6.2, per-pattern prefix and Z functions 2.6 to 2.8, automaton 2.4, naive 1.8 to 2.0; per-pattern rolling hash 3.1 in one pass, 17.2 in the other | Retained: automaton 1.03 MB, buckets 127 KB, each matcher 8 KB | **Reversed**: the buckets hold an eighth of the automaton and reach two and a half times its peak. The rolling hash is unresolved |
+| LFU caches, capacity 1,024 (16 alike) | Skip-list ranks 6.4 to 6.5, bucket policy 5.5, AVL ranks 4.9 to 5.0, dedicated 2.6, scanned arrays 0.2 | - | The composed caches reach 1.8 to 2.5 times the dedicated one's peak, at capacity 16 as at 1,024: garbage per operation, not capacity |
+| LRU caches, capacity 1,024 (16 alike) | Skip-list stamps 5.7, treap stamps 4.3 to 4.4, AVL stamps 4.2, linked policy 3.1 to 3.2, dedicated 1.4, scanned arrays 0.25 to 0.31 | - | The composed caches reach 2.2 to 4.0 times the dedicated one's peak |
+| Expiring sets, time to live 1,024 (8 alike) | Deadline-cache lives 5.0, deadline heap 3.8, scanned deadlines 3.7, buckets 2.9, dedicated 2.4, AVL tree 1.8, skip list 1.8, scanned list 0.8 | - | Composition does not always cost peak: over an AVL tree or a skip list the general set peaks below the dedicated one |
+| Generational arenas, 16,384 | Dense 1.5, scanned slots 1.2, every other arm 0.93 to 0.99 | - | The general arena over any slot allocator but the scan reaches what the fused free list reaches |
+| Spatial counts, 16,000 points | Grid buckets 3.0, k-d tree 1.6, counts 0.45 to 0.93, listed points 0.85 | Retained: k-d tree 590 KB, buckets 210 KB, counts 264 to 303 KB | The buckets hold a third of the k-d tree and reach twice its peak |
+| Right-to-left tree construction, 100,000 nodes | Configured positional DAG 12.9 to 15.7, configured positional graph 7.9 to 13.6, slot trees 1.7 to 2.6; dedicated 2.4 to 6.1 and bounded tree 2.8 to 8.7, varying between passes | - | The configured positional DAG reaches 12.9 to 15.7 MB in every reading: five to nine times the slot trees and 2.5 to 5 times the dedicated tree. That is composition's cost while building, the widest of the session |
+| Sliding windows, width 1,024 (8 alike) | Heap with lazy deletion 2.7, every other arm 0.76 to 1.08 | Allocation: the capped linked list 4.4 MB a call, ten times the others | **Corrected**: the linked list's nodes are garbage the collector reclaims within the call, and its peak is the circular buffer's. No bounded storage changes the peak |
+| Lowest common ancestors, 10,000 nodes | 0.09 to 0.37 | Retained: sparse table 575 KB, jump pointers 601 KB | **Masked**: preparation's own peak was higher, so these rises are lower bounds below the structures' retained sizes |
+
+What the readings change:
+
+- **Peak working set ranks arms differently again, and it can reverse retained size.** The length buckets hold an
+  eighth of the automaton's memory and reach two and a half times its peak; the grid buckets hold a third of the k-d
+  tree's and reach twice its peak. What a structure keeps and what building it and running it need are different
+  resources, and a strategy chosen for its memory needs the reading that matches the constraint: retained size for what
+  stays resident, peak for what a run must have.
+- **Modularity's memory cost shows here, where time and retained size did not show it.** The composed LRU and LFU
+  caches reach 1.8 to 4 times the dedicated caches' peaks, and the configured positional DAG 2.5 to 5 times the
+  dedicated tree's. Neither difference depends on capacity: it is the garbage each composed operation leaves, which
+  the collector reclaims later and allocation counts but cannot place in time. Composition is not always dearer: the
+  expiring set composed over an AVL tree or a skip list peaks below the dedicated set.
+- **Garbage that is reclaimed within the call costs no peak.** The capped linked list allocates ten times what the
+  other windows allocate and reaches what they reach; §21.14's warning that allocation is not memory holds in this
+  direction too.
+- **The reading has two limits, both shown.** Preparation can mask a call: the ancestor structures rise less than they
+  keep. And a peak made of garbage depends on when the collector runs: the rolling hash read 3.1 and 17.2 MB in two
+  passes, each the median of three processes, and the dedicated and bounded trees varied by up to three times. Rows
+  whose peak is their structure, such as the bit matrix, the coverage counts and the arenas, agree to a few percent.
+
+The readings are kept at `F:/build/opus/bdn-rtl/peak/peak1.tsv` and `peak2.tsv`, with run 35's logs at
+`F:/build/opus/bdn-rtl/repro/pass6/` and its report at `report6.txt`; every figure above comes from them.

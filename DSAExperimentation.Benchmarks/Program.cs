@@ -40,6 +40,18 @@ if (RetainedSizesCommand.IsAskedFor(args))
     return RetainedSizesCommand.Run(args, Console.Out, Console.Error);
 }
 
+// `peak` reads how far one call of each arm raises the process's peak working set, which neither the allocation column
+// nor the retained sizes report (ARCHITECTURE 21.14); it takes each reading alone, through `peak-case` in a fresh run.
+if (PeakWorkingSetCommand.IsAskedFor(args))
+{
+    return PeakWorkingSetCommand.Run(args, Console.Out, Console.Error);
+}
+
+if (PeakWorkingSetCaseCommand.IsAskedFor(args))
+{
+    return PeakWorkingSetCaseCommand.Run(args, Console.Out, Console.Error);
+}
+
 BenchmarkSwitcher
     .FromAssembly(Assembly.GetExecutingAssembly())
     .Run(args, BenchmarkConfig.For(args));
