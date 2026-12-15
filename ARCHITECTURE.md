@@ -5967,6 +5967,10 @@ values unless that measures slower than making and unmaking moves. The foundatio
     scan's cost is the walk to the lowest hole: 2.54 at 32 seats with one hole and 41.7 at 2,048, yet with half of
     32 seats released it is the fastest arm of all, 0.53 - a walk over 32 flags beats a heap's pops - and 5.25 at
     2,048.
+  - *Reproduced (runs 30, 34 and 36; §21.16, §21.20, §21.22).* The queue boundary is not free after all. Over the
+    dedicated allocator's own heap, the general arm is dearer in fifteen of eighteen readings from three sessions: by
+    5 to 10 percent at 32 held with one hole in all six, and by about a tenth at the median at 32 half released. It
+    reads level at 2,048 with one hole. The int-specialized heap stays the fastest container arm.
 
 - **Contiguous allocation scanned, searched and replayed (2026-12-09).** `FirstFitContiguousAllocator` and
   `BestFitContiguousAllocator` share one list of free runs, scanned on every request, and were checked against a
@@ -8910,8 +8914,8 @@ once built is its own reading, the `retained` verb's (§21.19), and it can rank 
 reaches is a third, the `peak` verb's (§21.21). Reproduction is
 selective - the results that bear on the architecture first, not all 67 strategy-swap classes. A ratio between arms needs no before and after, so it is
 reproduced at one commit, two passes and an A/A (run 30 onward); a claim about a change still belongs to the phase-end
-measurement pass (owner ruling 20862446). §21.16 to §21.18, §21.20 and §21.21 record what the first six such passes
-established.
+measurement pass (owner ruling 20862446). §21.16 to §21.18 and §21.20 to §21.22 record what the first seven such
+passes established.
 
 ### 21.15 Coverage, lifecycle stages and the intermediate rungs (the review of 2026-12-09)
 
@@ -8925,7 +8929,7 @@ next three. Where each stands:
 | Dimension | Its independent dimensions are identified | Named per family, as each entry's configurations; not yet gathered across families - phase 5's contract graph is where they are declared |
 | Frontier | General, intermediate and dedicated realizations are explored | Audited on 2026-12-10, below |
 | Composition | Strategies are combined across families | The cross-family rows of 2026-12-08 and the general arms over other families' contracts: allocators over heaps and ordered sets, arenas over allocators, expiring sets over deadline queues, best fit over order-statistic sets, prefix queries over range minima |
-| Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); runs 30 to 35 reproduced twenty-six classes under §21.5, five of them twice, and §21.16 to §21.18, §21.20 and §21.21 give each claim's standing; fifteen classes have a peak working set reading (§21.21) |
+| Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); runs 30 to 36 reproduced twenty-six classes under §21.5, five of them at least twice and two of those three times, and §21.16 to §21.18 and §21.20 to §21.22 give each claim's standing; fifteen classes have a peak working set reading (§21.21) |
 | Discovery | A new implementation is admitted declaratively | Begun: eight families' configurations are declared once (P5.1, §17.10's decision log), and their law configurations are generated from the declarations (P5.2); their benchmark arms are still written by hand until P5.3 generates them. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
 
 **The frontier audit (2026-12-10).** Each family entry was read for its arms' rungs (§21.10). Rungs 2, 4, 6 and 7 -
@@ -9211,6 +9215,7 @@ What it adds:
   1.12 in run 30 and 1.43 and 1.39 in run 34: each pair agrees with itself and not with the other, and one run-34
   pass shows a ratio deviation of 0.24 within itself. The arm behaves differently from one process to the next, so a
   ratio within about 15 percent of 1 needs readings from more than one session before it is recorded as established.
+  Run 36 read both open rows in a third session (§21.22).
 
 The logs are kept at `F:/build/opus/bdn-rtl/repro/pass4/` (run 33) and `pass5/` (run 34), with `bdn-ab report`'s
 readings beside (`report4.txt`, `report5.txt`); every figure above comes from those reports and from runs 30 and 32's
@@ -9283,3 +9288,33 @@ What the readings change:
 
 The readings are kept at `F:/build/opus/bdn-rtl/peak/peak1.tsv` and `peak2.tsv`, with run 35's logs at
 `F:/build/opus/bdn-rtl/repro/pass6/` and its report at `report6.txt`; every figure above comes from them.
+
+### 21.22 The open rows in a third session (run 36, 2026-12-15)
+
+Run 36 read `SmallestFreeAllocatorBenchmarks` and `IntervalOverlapUseBenchmarks` twice at 833fdcc1b. It used
+`bdn-ab run -aa` with nothing built or tested beside it, under §21.21's runtime. No code either class runs has changed
+since run 34: every commit since touches other families, tests or declarations. Each row §21.20 left open now has six
+readings from three sessions. The baseline moved -13 and -9 percent in the allocator at 32 and +45 percent in the
+interval twin at 1,000, all three flagged noisy.
+
+| Open row | Six readings: runs 30 or 32, then 34, then 36 | Standing now |
+| --- | --- | --- |
+| The general smallest-free allocator over the dedicated allocator's own heap, 32 held with one hole | 1.10, 1.05, 1.09, 1.05, 1.10, 1.07 | **Established**: 5 to 10 percent dearer in all six |
+| The same, 32 half released | 0.92, 1.12, 1.43, 1.39, 1.09, 1.13 | **Dearer** in five of six, by about a tenth at the median. The spread between processes, 0.92 to 1.43, belongs to the arm |
+| The same, 2,048 half released | 1.02, 1.12, 1.00, 1.17, 1.13, 1.22 | **Dearer or level**, 0 to 22 percent, and never cheaper |
+| The same, 2,048 held with one hole | 1.05, 0.94, 0.96, 0.90, 1.29, 0.96 | Level: four of six within 6 percent of 1, with one high reading and one low |
+| The int-specialized heap beats the dedicated allocator | Run 36: 0.65 to 0.92 in seven of eight, and 0.995 at 2,048 held with one hole | **Established**, with that one reading level |
+| The interval twin at 1,000 bookings, the tree against the merged array | 0.73, 1.19, 1.04, 0.71, 1.13, 0.87 | **Not resolvable by more passes**: 1.13 and 0.87 within one session while the baseline moved 45 percent. The ranking holds in all six: coverage in the range Fenwick tree 0.23 to 0.41, the lazy segment tree 2.0 to 3.2, the scanned list 19 to 46 |
+
+What it settles:
+
+- **Generality over the same component is dearer, not level.** The general allocator over the dedicated allocator's
+  own heap is dearer in fifteen of eighteen readings, at 32 numbers and at 2,048 half released, and level only at
+  2,048 with one hole. The queue boundary that run 26 read as costing nothing measurable costs 8 to 13 percent at
+  the median of each of those three rows.
+- **A ratio at 24 microseconds is beyond this method.** Six readings of the interval tree straddle 1 within and
+  between sessions, and its baseline moves by half between passes. Resolving it needs a longer workload, not more
+  readings of this one, so the row stays recorded by its ranking.
+
+The logs are kept at `F:/build/opus/bdn-rtl/repro/pass7/`, with `bdn-ab report`'s readings at `report7.txt`; every
+figure above comes from that report and from §21.20's.
