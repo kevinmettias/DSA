@@ -13288,7 +13288,14 @@ second and third are written out by hand, once per consumer:
   - Must not: introduce runtime reflection or interface dispatch into any timed arm; change any
     configuration's construction; declare a configuration the current suites do not run.
 
-- **P5.2 Law configurations generated — SPECIFIED.**
+- **P5.2 Law configurations generated — BUILT 2026-12-14** (ARCHITECTURE §17.10's decision log).
+  - Built: `DSAExperimentation.Experiments.Generators` writes the eight families' 58 law configurations into the
+    classes marked `[LawConfigurations]`, replacing every hand-written configuration class; the classes keep only
+    the seeds, capacity, first number and scope a factory takes and the suite's `Create` does not supply, bound by
+    name. Test names, fully qualified with their cases, and counts per configuration are unchanged (178 results
+    before and after); a mutation of one arm fails exactly the configurations over it (two arms checked), and two
+    generator mutations are caught by the build and by the generator's ten probe tests. Nomos issue N9 (below,
+    "Nomos tooling issues") was found here and waived provisionally.
   - Change: the generator emits each family's nested configuration classes (`Laws.<Name>`, deriving
     the family's law suite, `Create` from the declaration) in place of the hand-written `*Laws.cs`.
   - Done when: each replaced family's test names are unchanged (fully qualified, so history compares),
@@ -15754,8 +15761,17 @@ valid C# as it is; each issue is Nomos's to fix. Observed with Nomos at `8747db1
   `check-mutable-struct` flags `OrderedFrameCursor`, a struct whose `TryNext` advances it in place because
   `IFrameCursor` requires that (C1). It should tell a value type that implements a cursor or enumerator
   contract from one that only happens to be mutable. Waived for `OrderedFrameCursor.cs`.
+- **N9. A comment inside a constants-only type counts as a member.** `check-constant-placement` exempts a type
+  whose members are all constants (`Is_Constants_Holder`, set when `Other_Member_Count` is 0), but the C# front
+  end counts every named child of the type's body (`csharp_Nature_Members`), and tree-sitter's `comment` nodes
+  are named. So a constants holder whose constants carry `///` documentation is judged a type "about something
+  else" and told to move its constants to a type of their own - the type they are in. Minimal reproduction:
+  `internal static class C { /// <summary>A.</summary>
+  public const string A = "a"; }` is reported, and
+  the same class without the comment is not. Observed at Nomos `8747db1c` on `LawGeneratorConstants`
+  (phase 5's P5.2); waived for that file. Remedy: skip `comment` nodes when counting members.
 
-The waivers behind N5 to N8 are provisional (owner, 2026-12-08): they keep their expiry, are not made
+The waivers behind N5 to N9 are provisional (owner, 2026-12-08): they keep their expiry, are not made
 permanent and are not widened to families; each is removed when Nomos's rule understands the case. Not a
 Nomos defect but a gap in the tooling around it: no built `check.exe` ships, and the personal sweep
 wrappers have no source, so a session builds `check.exe` itself (recorded in the Program S lint entries).

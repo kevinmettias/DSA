@@ -58,11 +58,11 @@ public static class ExpiringSetConfigurations
 
     /// <summary>The general set with its lives in the skip list.</summary>
     /// <param name="timeToLive">How long a key lives.</param>
-    /// <param name="random">The stream the skip list draws its towers from.</param>
+    /// <param name="towers">The stream the skip list draws its towers from.</param>
     /// <returns>An empty set.</returns>
     [Configuration("LivesInSkipList", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
-    public static OrderedExpirySet<int, SkipList<(int Expiry, long Sequence)>> LivesInSkipList(int timeToLive, Random random) =>
-        new(timeToLive, new SkipList<(int Expiry, long Sequence)>(random));
+    public static OrderedExpirySet<int, SkipList<(int Expiry, long Sequence)>> LivesInSkipList(int timeToLive, Random towers) =>
+        new(timeToLive, new SkipList<(int Expiry, long Sequence)>(towers));
 
     /// <summary>The scanned list.</summary>
     /// <param name="timeToLive">How long a key lives.</param>

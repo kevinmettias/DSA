@@ -5233,6 +5233,13 @@
       "reason": "A family's declaration class is its list of configurations by design, one factory per configuration and named as its law configuration and benchmark arm name it, so a family with many configurations exposes many members, and they share the prefixes their arms share - Queue and Ordered for the allocator's components, Lives for the expiring sets', Stamps for the LRU policy's. Splitting a family's list would split the one fact P5.1 exists to keep in one place (phase 5, P5.1).",
       "owner": "@kmettias",
       "expires": "2027-05-01"
+    },
+    {
+      "check": "check-constant-placement",
+      "path": "DSAExperimentation.Experiments.Generators/LawGeneratorConstants.cs",
+      "reason": "The type holds nothing but constants, the remedy the rule asks for; Nomos counts each constant's /// documentation comment as another member, so it never sees a constants holder (IMPROVEMENT-WORKLIST, Nomos tooling issues, N9). Provisional: removed when Nomos skips comment nodes (phase 5, P5.2).",
+      "owner": "@kmettias",
+      "expires": "2027-05-01"
     }
 ]
 }

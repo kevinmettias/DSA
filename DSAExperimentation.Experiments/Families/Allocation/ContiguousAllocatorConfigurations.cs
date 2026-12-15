@@ -33,11 +33,11 @@ public static class ContiguousAllocatorConfigurations
 
     /// <summary>Best fit with the free runs indexed by size in the order-statistic treap.</summary>
     /// <param name="capacity">How many identities the pool holds.</param>
-    /// <param name="random">The stream the treap draws its priorities from.</param>
+    /// <param name="priorities">The stream the treap draws its priorities from.</param>
     /// <returns>An empty allocator.</returns>
     [Configuration("SizeIndexedInTreap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true, Comparable = false)]
-    public static SizeIndexedBestFitAllocator<OrderStatisticTreap<long>> SizeIndexedInTreap(int capacity, Random random) =>
-        new(capacity, new(random));
+    public static SizeIndexedBestFitAllocator<OrderStatisticTreap<long>> SizeIndexedInTreap(int capacity, Random priorities) =>
+        new(capacity, new(priorities));
 
     /// <summary>Best fit with the free runs indexed by size in the sorted array.</summary>
     /// <param name="capacity">How many identities the pool holds.</param>

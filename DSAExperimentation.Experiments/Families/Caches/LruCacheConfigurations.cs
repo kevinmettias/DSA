@@ -33,19 +33,19 @@ public static class LruCacheConfigurations
 
     /// <summary>The policy cache over stamps in the treap.</summary>
     /// <param name="capacity">How many entries it holds.</param>
-    /// <param name="random">The stream the treap draws its priorities from.</param>
+    /// <param name="priorities">The stream the treap draws its priorities from.</param>
     /// <returns>An empty cache.</returns>
     [Configuration("StampsInTreap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
-    public static PolicyCache<int, int, StampedLruPolicy<int, Treap<long>>> StampsInTreap(int capacity, Random random) =>
-        new(capacity, new(new Treap<long>(random)));
+    public static PolicyCache<int, int, StampedLruPolicy<int, Treap<long>>> StampsInTreap(int capacity, Random priorities) =>
+        new(capacity, new(new Treap<long>(priorities)));
 
     /// <summary>The policy cache over stamps in the skip list.</summary>
     /// <param name="capacity">How many entries it holds.</param>
-    /// <param name="random">The stream the skip list draws its towers from.</param>
+    /// <param name="towers">The stream the skip list draws its towers from.</param>
     /// <returns>An empty cache.</returns>
     [Configuration("StampsInSkipList", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
-    public static PolicyCache<int, int, StampedLruPolicy<int, SkipList<long>>> StampsInSkipList(int capacity, Random random) =>
-        new(capacity, new(new SkipList<long>(random)));
+    public static PolicyCache<int, int, StampedLruPolicy<int, SkipList<long>>> StampsInSkipList(int capacity, Random towers) =>
+        new(capacity, new(new SkipList<long>(towers)));
 
     /// <summary>The scanned arrays.</summary>
     /// <param name="capacity">How many entries it holds.</param>

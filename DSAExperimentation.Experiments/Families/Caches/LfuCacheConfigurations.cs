@@ -33,11 +33,11 @@ public static class LfuCacheConfigurations
 
     /// <summary>The policy cache over ranks in the skip list.</summary>
     /// <param name="capacity">How many entries it holds.</param>
-    /// <param name="random">The stream the skip list draws its towers from.</param>
+    /// <param name="towers">The stream the skip list draws its towers from.</param>
     /// <returns>An empty cache.</returns>
     [Configuration("RanksInSkipList", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
-    public static PolicyCache<int, int, RankedLfuPolicy<int, SkipList<(long Count, long Tick)>>> RanksInSkipList(int capacity, Random random) =>
-        new(capacity, new(new SkipList<(long Count, long Tick)>(random)));
+    public static PolicyCache<int, int, RankedLfuPolicy<int, SkipList<(long Count, long Tick)>>> RanksInSkipList(int capacity, Random towers) =>
+        new(capacity, new(new SkipList<(long Count, long Tick)>(towers)));
 
     /// <summary>The scanned arrays.</summary>
     /// <param name="capacity">How many entries it holds.</param>

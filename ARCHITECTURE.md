@@ -2622,7 +2622,7 @@ Bottom to top. The first three are peers, and every tier above them reads only t
 | 4. LeetCode solutions | `DSAExperimentation.LeetCode.Solutions/**`, and at its root `DSAExperimentation.LeetCode/**` (own projects) | One folder per problem, every strategy for it; at the root, LeetCode's own notation and answer rules (§17.11) |
 | 5. Harnesses | `DSAExperimentation.Tests/**` (the library's tiers), `DSAExperimentation.LeetCode.Solutions.Tests/**` and `DSAExperimentation.LeetCode.Tests/**` (tier 4), `DSAExperimentation.Benchmarks/**`, `DSAExperimentation.Benchmarks.Generators/**`, which writes the catalog benchmark classes at build time, and `DSAExperimentation.LeetCode.Harness/**`, what both harnesses share to run and judge the catalog's cases and to compare answers (§17.13) | Assertions and measurement, nothing else |
 | LeetCode catalog | `DSAExperimentation.LeetCode.Catalog/**` (own project), written only by `DSAExperimentation.LeetCode.Catalog.Sync` | What LeetCode says about each covered problem, and every case a harness runs on it, as a checked-in snapshot (§17.12). It reads no tier, and only harnesses read it |
-| Experiment declarations | `DSAExperimentation.Experiments/**` (own project) | Each strategy-swap family's configurations, declared once: the contract they state, and for each its closed type, construction, rung, role and status (phase 5, §17.10's decision log). It reads only the library; harnesses read it and hold it to their law suites and benchmark arms |
+| Experiment declarations | `DSAExperimentation.Experiments/**` (own project) | Each strategy-swap family's configurations, declared once: the contract they state, and for each its closed type, construction, rung, role and status (phase 5, §17.10's decision log). It reads only the library; harnesses read it and hold it to their law suites and benchmark arms, and `DSAExperimentation.Experiments.Generators` writes their law configurations from it |
 
 Domain is a peer of DataStructures and Algorithms, not a tier above them. The owner ruled it as
 fundamental as they are (2026-11-01). A triangle's angles, a die's faces and a keypad's letters
@@ -6563,6 +6563,45 @@ values unless that measures slower than making and unmaking moves. The foundatio
     share.
   - *Toolchain.* Built and checked under SDK 10.0.405, installed for it: `global.json` asks for 10.0.400 or a later
     patch, and the machine had none.
+- **Law configurations generated from the declarations (phase 5's P5.2).** The eight families' law files listed
+  their configurations by hand: a nested class each, deriving the family's law suite, its `Create` a construction
+  the declaration already states. `DSAExperimentation.Experiments.Generators`, a source generator, now writes them.
+  A test project marks a static partial class `[LawConfigurations(typeof(<family>))]`, and the generator writes into
+  it one nested class per configuration the family declares Verified. Each is named as declared, derives the law
+  suite the family names closed over the factory's return type, and gets a `Create` that calls the factory.
+  - *Binding.* A factory parameter the suite's `Create` also takes is passed through by name. Any other is the
+    value of a member of the same name, capitalized, declared by the marked class or by a hand-written part of the
+    configuration's class. What a test chooses stays in the test: the seeds (41 and 43, 7, 61, 77, 78), the bounded
+    pool's capacity of 16, the first number 0 the allocator laws hand out, and the scope each permanent-handle arena
+    takes, which stays an instance counter in `GenerationalArenaLaws.Permanent.cs`. What the configuration is stays
+    in its declaration. The randomized factories' streams are named for what they draw, `priorities` for a treap
+    and `towers` for a skip list, which their documentation already said. Before generation, each hand-written
+    `Create` was compared with its factory: they differed only in those supplied values, so every law configuration
+    constructs exactly what it did.
+  - *Unchanged, checked.* The eight holders' tests, run from P5.1's build and from the generated one, are 178
+    results under the same fully qualified names and theory cases, 58 configurations with the same count each:
+    the 59 declared, less `BoundedAllocator`, which the smallest-free family admits and its law suite cannot run.
+    The P5.1 tests still hold the declared Verified sets equal to the suites' configurations.
+  - *Mutations,* each restored byte-identically. Two in library arms fail exactly the configurations over the arm:
+    `OrderedSmallestFreeAllocator` keeping the number it hands out fails the five `OrderedIn` configurations, and
+    `StampedLruPolicy` keeping a forgotten stamp fails the three `StampsIn` configurations. Two in the generator:
+    writing every status, not only Verified, and binding no parameter through. Each stops the test project's
+    build, since a configuration's factory then needs a member no holder declares, and each fails the generator's
+    own tests: the first one, the second three.
+  - *The generator's tests.* `LawGeneratorProbe` compiles a family of three counters (two Verified, one Admitted)
+    into an assembly of its own, read from metadata as the real family is, and a test assembly with the suite and
+    a marked class. Ten tests over it name what they hold: the generator writes one configuration per
+    Verified factory (`LawConfigurationGeneratorTests`); the writer derives the suite the family names and refuses
+    a family whose suite is missing (`LawConfigurationWriterTests`); the suite is found only as a generic abstract
+    class declaring an abstract `Create`, and parameters bind as stated (`LawSuiteShapeTests`); and the text's
+    hint name, refusal, holder part and configuration (`LawTextTests`).
+  - *Refusal.* A family whose law suite the generator cannot find, or whose suite declares no abstract `Create`,
+    becomes an `#error` naming the marked class, so the build stops at the declaration that is wrong.
+  - *Lint.* No finding on changed lines. The generator is three parts, as the benchmark generator is: the writer
+    reads the declarations, `LawSuiteShape` holds the suite and the binding, and `LawText` holds the templates.
+    One provisional waiver: Nomos counts a `///` comment as a type member, so `LawGeneratorConstants`, which
+    holds nothing but constants, is told to move them to a type of their own (IMPROVEMENT-WORKLIST, Nomos tooling
+    issues, N9, recorded with its reproduction).
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -8887,7 +8926,7 @@ next three. Where each stands:
 | Frontier | General, intermediate and dedicated realizations are explored | Audited on 2026-12-10, below |
 | Composition | Strategies are combined across families | The cross-family rows of 2026-12-08 and the general arms over other families' contracts: allocators over heaps and ordered sets, arenas over allocators, expiring sets over deadline queues, best fit over order-statistic sets, prefix queries over range minima |
 | Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); runs 30 to 35 reproduced twenty-six classes under §21.5, five of them twice, and §21.16 to §21.18, §21.20 and §21.21 give each claim's standing; fifteen classes have a peak working set reading (§21.21) |
-| Discovery | A new implementation is admitted declaratively | Begun: eight families' configurations are declared once (P5.1, §17.10's decision log) and held equal to their law suites and benchmark arms, which are still written by hand until P5.2 and P5.3 generate them from the declarations. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
+| Discovery | A new implementation is admitted declaratively | Begun: eight families' configurations are declared once (P5.1, §17.10's decision log), and their law configurations are generated from the declarations (P5.2); their benchmark arms are still written by hand until P5.3 generates them. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
 
 **The frontier audit (2026-12-10).** Each family entry was read for its arms' rungs (§21.10). Rungs 2, 4, 6 and 7 -
 the fully composed arm, its closed configurations, the dedicated and the problem-minimal arm - appear almost

@@ -22,6 +22,7 @@
     <ProjectReference Include="..\DSAExperimentation.Benchmarks.Generators\DSAExperimentation.Benchmarks.Generators.csproj" />
     <!-- Phase 5's declarations, which the benchmark arms are checked against (P5.1) and later generated from (P5.3). -->
     <ProjectReference Include="..\DSAExperimentation.Experiments\DSAExperimentation.Experiments.csproj" />
+    <ProjectReference Include="..\DSAExperimentation.Experiments.Generators\DSAExperimentation.Experiments.Generators.csproj" />
   </ItemGroup>
 
 </Project>

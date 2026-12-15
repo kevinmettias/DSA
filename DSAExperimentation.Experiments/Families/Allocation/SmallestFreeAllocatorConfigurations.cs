@@ -75,17 +75,17 @@ public static class SmallestFreeAllocatorConfigurations
 
     /// <summary>The general allocator over the treap.</summary>
     /// <param name="first">The first number handed out.</param>
-    /// <param name="random">The stream the treap draws its priorities from.</param>
+    /// <param name="priorities">The stream the treap draws its priorities from.</param>
     /// <returns>An empty allocator.</returns>
     [Configuration("OrderedInTreap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified)]
-    public static OrderedSmallestFreeAllocator<Treap<int>> OrderedInTreap(int first, Random random) => new(first, new(random));
+    public static OrderedSmallestFreeAllocator<Treap<int>> OrderedInTreap(int first, Random priorities) => new(first, new(priorities));
 
     /// <summary>The general allocator over the skip list.</summary>
     /// <param name="first">The first number handed out.</param>
-    /// <param name="random">The stream the skip list draws its towers from.</param>
+    /// <param name="towers">The stream the skip list draws its towers from.</param>
     /// <returns>An empty allocator.</returns>
     [Configuration("OrderedInSkipList", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified)]
-    public static OrderedSmallestFreeAllocator<SkipList<int>> OrderedInSkipList(int first, Random random) => new(first, new(random));
+    public static OrderedSmallestFreeAllocator<SkipList<int>> OrderedInSkipList(int first, Random towers) => new(first, new(towers));
 
     /// <summary>The general allocator over the sorted array.</summary>
     /// <param name="first">The first number handed out.</param>
