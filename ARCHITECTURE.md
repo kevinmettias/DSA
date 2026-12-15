@@ -6051,7 +6051,7 @@ values unless that measures slower than making and unmaking moves. The foundatio
     refuse a component that is not empty. §21.14 states the rule.
   - *Costs follow the component.* `SizeIndexedBestFitAllocator` claimed O(log runs) whatever its set, where over the
     sorted array each insert shifts O(runs); it and the ordered smallest-free arm state their cost in their
-    components' operations now.
+    components' operations now. Since 2026-12-14 those statements are counted (below, "stated costs counted").
   - *Verification.* New laws over all thirteen smallest-free configurations: allocating past `int.MaxValue` refuses
     until a number is released, and a negative first number is refused; and over all five contiguous configurations,
     a type states exactly one selection rule. New per-class tests: a component that is not empty is refused, a refused
@@ -6396,6 +6396,28 @@ values unless that measures slower than making and unmaking moves. The foundatio
     skipped, the parent asking for the next case's index, the rise reversed, the dotnet host started without the
     benchmarks assembly, the last index plus one accepted, and the two marks read back swapped.
   - *Readings.* §21.21.
+- **Stated costs counted (the review of 2026-12-09, its §6E; 2026-12-14).** The review asked that a general arm's
+  complexity be stated in its injected operations, and three allocators state it exactly. Mutation then showed what the
+  law and contract suites cannot see: an arm that keeps every answer right while calling its component more often.
+  R8's random walk let a stack triple deque move a whole side, or one element, at every split (below, "the sliding
+  window's compare-and-evict over bounded storage"). A cost that is a count of injected calls is checked by counting
+  them. Built, in the tests alone:
+  - *Counted statements.* Over a seeded 20,000-step script of allocations and releases, each step's calls on a
+    counting test double are held to the arm's own statement, and each bound is reached. `QueueSmallestFreeAllocator`:
+    an allocation pops at most once and a release pushes at most once. `OrderedSmallestFreeAllocator`: an allocation
+    takes the minimum and deletes it, at most once each, and a release tests membership and inserts, at most once each.
+    `SizeIndexedBestFitAllocator`, over a capacity the script fills: a request costs one `RankOf`, one `Select`, one
+    delete and at most one insert, and a release at most two deletes and one insert. No step makes any other call.
+    `StackPairQueue`, filled 10,000 deep and then worked from both sides in turn: each element pushed at most twice.
+  - *Shared parts.* `CallCounter` counts by operation name. `StepScript` holds the seeded choices, `SmallestFreeSteps`
+    and `ContiguousSteps` run them, and `StepMaxima` keeps each step kind's most calls. The doubles implement their
+    contracts explicitly, so only the counter is theirs.
+  - *Mutations,* each killed only by a counting test and restored byte-identically; every law and contract suite passed
+    under all five. The queue moving its outbox back onto an empty inbox at each enqueue. A peek before each release's
+    push. A membership test guarding the allocation's delete. Best-fit finding its rank by stepping `Select` from the
+    least run. A membership test guarding every free-run delete.
+  - *Not counted.* `TwoStackWindow` and `TwoStackDeque` keep their stacks as private lists, so a counting component
+    cannot be injected; their transfer costs stay priced by their benchmarks.
 - **The remaining general ends (R8, 2026-12-10).** After R6, §21.15's frontier audit still named five families with no
   general end. R8 decided each against the strategy-surfaces rule that a general implementation is built only where it
   is a meaningful alternative.
@@ -9189,7 +9211,7 @@ process stood at 60 to 72 MB. Of the 78 rows that rose 1 MB or more, 69 agree wi
 | --- | --- | --- | --- |
 | Graph representations, 10,000 vertices | Bit matrix 12.9, nodes 2.6, arrays per vertex 2.4, sorted edges 1.9, compressed runs 0.5 to 0.54 | Retained: bit matrix 12.6 MB, nodes 1.83 MB, arrays 660 KB, sorted edges 640 KB, compressed 360 KB | The bit matrix's peak is its structure. The arrays per vertex reach 3.6 times what they keep, the build's per-vertex lists, and the compressed runs reach least |
 | Interval overlap, 10,000 bookings | Coverage counts in the lazy segment tree 9.6, in the Fenwick configurations 2.1 to 2.8, merged array 1.0, search tree 0.14 | Retained: lazy tree 6.4 MB, the Fenwick counts 1.6 MB, merged 66 KB | Same order as retained; each structure's peak is its counts plus their build |
-| Multi-pattern search, 1,000 patterns | Length buckets 6.2, per-pattern prefix and Z functions 2.6 to 2.8, automaton 2.4, naive 1.8 to 2.0; per-pattern rolling hash 3.1 in one pass, 17.2 in the other | Retained: automaton 1.03 MB, buckets 127 KB, each matcher 8 KB | **Reversed**: the buckets hold an eighth of the automaton and reach two and a half times its peak. The rolling hash is unresolved |
+| Multi-pattern search, 1,000 patterns | Length buckets 6.2, per-pattern prefix and Z functions 2.6 to 2.8, automaton 2.4, naive 1.8 to 2.0; per-pattern rolling hash 3.1, and 17.2 in one pass | Retained: automaton 1.03 MB, buckets 127 KB, each matcher 8 KB | **Reversed**: the buckets hold an eighth of the automaton and reach two and a half times its peak. Ten more readings of the rolling hash, each alone, read 2.7 to 3.2. The 17.2 was one pass's event, from the same prepared mark, and is unexplained |
 | LFU caches, capacity 1,024 (16 alike) | Skip-list ranks 6.4 to 6.5, bucket policy 5.5, AVL ranks 4.9 to 5.0, dedicated 2.6, scanned arrays 0.2 | - | The composed caches reach 1.8 to 2.5 times the dedicated one's peak, at capacity 16 as at 1,024: garbage per operation, not capacity |
 | LRU caches, capacity 1,024 (16 alike) | Skip-list stamps 5.7, treap stamps 4.3 to 4.4, AVL stamps 4.2, linked policy 3.1 to 3.2, dedicated 1.4, scanned arrays 0.25 to 0.31 | - | The composed caches reach 2.2 to 4.0 times the dedicated one's peak |
 | Expiring sets, time to live 1,024 (8 alike) | Deadline-cache lives 5.0, deadline heap 3.8, scanned deadlines 3.7, buckets 2.9, dedicated 2.4, AVL tree 1.8, skip list 1.8, scanned list 0.8 | - | Composition does not always cost peak: over an AVL tree or a skip list the general set peaks below the dedicated one |
@@ -9216,7 +9238,8 @@ What the readings change:
   direction too.
 - **The reading has two limits, both shown.** Preparation can mask a call: the ancestor structures rise less than they
   keep. And a peak made of garbage depends on when the collector runs: the rolling hash read 3.1 and 17.2 MB in two
-  passes, each the median of three processes, and the dedicated and bounded trees varied by up to three times. Rows
+  passes, each the median of three processes, though ten more readings read 2.7 to 3.2; and the dedicated and bounded
+  trees varied by up to three times. Rows
   whose peak is their structure, such as the bit matrix, the coverage counts and the arenas, agree to a few percent.
 
 The readings are kept at `F:/build/opus/bdn-rtl/peak/peak1.tsv` and `peak2.tsv`, with run 35's logs at
