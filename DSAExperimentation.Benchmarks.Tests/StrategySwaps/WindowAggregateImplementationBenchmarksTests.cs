@@ -78,6 +78,15 @@ public sealed partial class WindowAggregateImplementationBenchmarksTests
         Assert.Equal(harness.Monotonic(), harness.MonotonicOverCappedLinked());
     }
 
+    [Theory]
+    [MemberData(nameof(Widths))]
+    public void MonotonicOverCappedStackTriple_AnswersTheMonotonicDeque(int width)
+    {
+        var harness = BuildHarness(width);
+
+        Assert.Equal(harness.Monotonic(), harness.MonotonicOverCappedStackTriple());
+    }
+
     private static WindowAggregateImplementationBenchmarks BuildHarness(int width)
     {
         var harness = new WindowAggregateImplementationBenchmarks { Width = width };

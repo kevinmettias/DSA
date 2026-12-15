@@ -5271,6 +5271,11 @@ values unless that measures slower than making and unmaking moves. The foundatio
     and the linked list 1.52 to 1.84, allocating 4.4 MB against 0.4 MB, a node per push. The two stacks read 0.79 to
     0.86 at width 8 and 0.44 to 0.45 at 1,024, ahead of every configuration: the deque loses to them on its technique,
     not its storage (§21.20).
+  - *Over stacks (2026-12-14).* A fourth configuration composes across families: compare-and-evict over
+    `StackTripleDeque`, the deque built from three array stacks (R8), behind the cap. It sets the technique over
+    stacks beside the two stacks' own technique, running totals. That deque's peeks rebalance its stacks, and
+    compare-and-evict peeks both ends at every key, a pattern R8's push bound never ran (§17.10, "the sliding window's
+    compare-and-evict over bounded storage"). Not yet measured.
 
 - **Multi-pattern matching under one contract (the owner's direction, 2026-12-08).** `AhoCorasick` was the one
   structure for a set of patterns, kept apart from the substring-index contracts (§13.12) and from the
@@ -6382,7 +6387,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
     restricted to stacks; the queue suite runs it restricted to a queue and the stack suite restricted to a stack, the
     stack form never splitting. `StackTripleDequeTests`: the refusals, and a 20,000-step seeded script at both ends in
     which stacks counting their pushes stay within five pushes per operation. `StackTripleDequePopTests`: the same kind
-    of script with no peeks, each pop held to a list.
+    of script with no peeks, each pop held to a list. On 2026-12-14 the script was found to keep the deque too shallow to
+    tell the halving split from a split of the whole side or of one element; a fill-then-drain test now does (§17.10,
+    "the sliding window's compare-and-evict over bounded storage").
   - *What the contract suite could not see.* `DequeContractTests` peeks both ends after every step. This deque's peeks
     refill an empty side, so under the suite a pop never meets one, and the pop's own split went unchecked: a mutation
     making a pop at an empty front take the back's top passed every contract test. The no-peek test kills it. The suite
@@ -6419,6 +6426,27 @@ values unless that measures slower than making and unmaking moves. The foundatio
     two stacks' lead, so the deque loses to them on compare-and-evict itself. Where the bound lives decides what the
     bounded contract costs: derived into the circular buffer it costs nothing this machine resolves, and a wrapper
     around the same buffer costs a quarter to two-fifths.
+  - *Over stacks (2026-12-14).* A fourth configuration, `CappedDeque<StackTripleDeque<Stack>>`, puts the deque built
+    from three array stacks (R8) under the technique: stacks compose a deque, which composes the window. Compare-and-evict
+    peeks the back before every push and the front after it, and this deque's peeks rebalance its stacks. It joins
+    `WindowAggregateContracts`. `BoundedMonotonicWindowTests` runs it over 20,000 keys in three shapes at widths 7 and
+    64, held to `MonotonicDeque` and to at most four pushes per key across the three stacks. The falling shape meets that
+    bound exactly in its steady state. It holds the whole window, and each time the front runs out a split of n entries
+    pushes 1.5n before n/2 keys drain it, each key pushing once, which reads 79,813 pushes at width 64. The rising shape
+    pushes three per key, its one entry crossing to the back and then to the front at every key; the random one 3.1 at
+    width 7 and 1.5 at width 64.
+  - *What R8's bound could not see.* R8's push bound is a random walk of pushes and pops at both ends, which keeps the
+    deque shallow. A split moving the whole side, and a split moving a single element, each passed R8's tests and the
+    deque, queue and stack contract suites, 189 tests in all. `StackTripleDequeTests` now also fills the deque to 10,000
+    at the back and drains it, from the front and from both ends in turn, held to R8's five pushes per operation. The
+    single-element split costs 100,010,000 pushes draining from the front, and the whole-side split 50,015,000 draining
+    from both ends in turn, against a bound of 100,000.
+  - *Mutations,* each killed and restored byte-identically. The split moving the whole side and the split moving one
+    element are caught by the window's push bound and by the drain tests, and by nothing else: the window's answers stay
+    right. The split moving the newer half, and a front peek that does not refill, are caught by the contract suite and
+    by the window's answers.
+  - *Benchmarks, harness-verified, not run.* `WindowAggregateImplementationBenchmarks` gains
+    `MonotonicOverCappedStackTriple`, held to the monotonic deque's answers by its harness. It awaits the next pass.
 - **Permanent handles as an arena refinement (R9, the owner's decision of 2026-12-10).** The owner asked whether the
   arena-identity options could be combined. They are layered as §21.14 layers every stronger promise.
   `IGenerationalArena` keeps its two stated bounds, which every arena meets, so the fast dedicated arenas pay for nothing

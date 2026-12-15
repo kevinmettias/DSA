@@ -5,15 +5,18 @@ using DSAExperimentation.DataStructures.Sequences.Aggregates;
 using DSAExperimentation.DataStructures.Sequences.Deques;
 using DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
 using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using EntryStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<(int Position, int Key)>;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
 // The sliding-window experiment (program S; ARCHITECTURE 21.10): every implementation of IWindowAggregate under
 // maximum read by WindowReadings.AggregatesOf over one seeded sequence - the monotonic deque (the baseline), two
 // stacks under the maximum monoid, the heap with lazy deletion, and the scan, whose peek grows with the width - and
-// the deque's compare-and-evict over bounded storage: the fixed array, and the circular buffer and the linked list
-// behind a cap, each holding the width plus one. The capped circular buffer is the baseline's own storage behind the
-// bounded contract, so it prices that boundary alone; the other two change the storage under the one technique.
+// the deque's compare-and-evict over bounded storage: the fixed array, and the circular buffer, the linked list and the
+// deque composed from three array stacks behind a cap, each holding the width plus one. The capped circular buffer is
+// the baseline's own storage behind the bounded contract, so it prices that boundary alone; the other three change the
+// storage under the one technique, the last composing it across families - a deque built from stacks, whose peeks
+// rebalance, under the technique that peeks both ends at every step.
 public class WindowAggregateImplementationBenchmarks
 {
     private const int Seed = 239;
@@ -63,4 +66,11 @@ public class WindowAggregateImplementationBenchmarks
     public int[] MonotonicOverCappedLinked() =>
         WindowReadings.AggregatesOf<BoundedMonotonicWindow<int, MaxWindowOrder<int>, CappedDeque<(int Position, int Key), LinkedDeque<(int Position, int Key)>>>, int>(
             new(new(Width + 1, new())), _values, Width);
+
+    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
+    [Benchmark]
+    public int[] MonotonicOverCappedStackTriple() =>
+        WindowReadings.AggregatesOf<
+            BoundedMonotonicWindow<int, MaxWindowOrder<int>, CappedDeque<(int Position, int Key), StackTripleDeque<(int Position, int Key), EntryStack>>>, int>(
+            new(new(Width + 1, new(new(), new(), new()))), _values, Width);
 }
