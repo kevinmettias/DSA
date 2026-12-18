@@ -25,8 +25,8 @@ public sealed partial class FamilyDeclarationsTests
              "LowestCommonAncestorConfigurations", "LruCacheConfigurations", "MeldablePriorityQueueConfigurations",
              "MultiPatternMatcherConfigurations", "MutableSequenceConfigurations", "OrderStatisticSetConfigurations",
              "ParetoFrontierConfigurations", "PointRectangleCountsConfigurations", "PriorityQueueConfigurations", "PropertyMapConfigurations",
-             "RangeAddRangeQueryConfigurations", "SmallestFreeAllocatorConfigurations", "UnweightedRepresentationConfigurations",
-             "WeightedSuccessorsConfigurations", "WindowAggregateConfigurations"],
+             "QueueConfigurations", "RangeAddRangeQueryConfigurations", "SmallestFreeAllocatorConfigurations", "StackConfigurations",
+             "UnweightedRepresentationConfigurations", "WeightedSuccessorsConfigurations", "WindowAggregateConfigurations"],
             FamilyDeclarations.All.Select(family => family.Declaration.Name));
 
     [Theory]

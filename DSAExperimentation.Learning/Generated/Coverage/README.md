@@ -645,6 +645,30 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | SortedArray | `DSAExperimentation.DataStructures.Associative.SortedArrayMap<System.Int32, System.Int32>` | General | Closed | Verified | - |
 | Association | `DSAExperimentation.DataStructures.Associative.AssociationList<System.Int32, System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## QueueConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 7 configurations: DequeAsQueueOverCircular, DequeAsQueueOverLinked, StackPairOverArrayStacks, StackPairOverLinkedStacks, Circular, Linked, DequeAsQueueOverStackTriple |
+| Contract | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.IQueue<System.Int32>` - law suite `QueueContractTests` |
+| Dimension | roles: Dedicated (2), General (5) |
+| Frontier | rungs: 4 Closed (5), 6 FullySpecialized (2) |
+| Composition | general or partially bound: 5 (DequeAsQueueOverCircular, DequeAsQueueOverLinked, StackPairOverArrayStacks, StackPairOverLinkedStacks, DequeAsQueueOverStackTriple) |
+| Experimental | Verified (7); benchmarked 0 of 7; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.QueueConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| DequeAsQueueOverCircular | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.DequeAsQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.Int32>>` | General | Closed | Verified | - |
+| DequeAsQueueOverLinked | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.DequeAsQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.LinkedDeque<System.Int32>>` | General | Closed | Verified | - |
+| StackPairOverArrayStacks | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.StackPairQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<System.Int32>>` | General | Closed | Verified | - |
+| StackPairOverLinkedStacks | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.StackPairQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.LinkedStack<System.Int32>>` | General | Closed | Verified | - |
+| Circular | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| Linked | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.LinkedQueue<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| DequeAsQueueOverStackTriple | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.DequeAsQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<System.Int32>>>` | General | Closed | Verified | - |
+
 ## RangeAddRangeQueryConfigurations
 
 | Level | Coverage |
@@ -699,6 +723,29 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | OrderedInSortedArray | `DSAExperimentation.Mechanisms.Allocation.OrderedSmallestFreeAllocator<DSAExperimentation.DataStructures.Sequences.Sorted.SortedArraySet<System.Int32>>` | General | Closed | Verified | - |
 | OrderedInSearchTree | `DSAExperimentation.Mechanisms.Allocation.OrderedSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.BinarySearchTree<System.Int32>>` | General | Closed | Verified | - |
 | Scan | `DSAExperimentation.Mechanisms.Allocation.ScanSmallestFreeAllocator` | ProblemMinimal | ProblemMinimal | Verified | - |
+
+## StackConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 6 configurations: DequeAsStackOverCircular, DequeAsStackOverLinked, Array, Linked, Bounded, DequeAsStackOverStackTriple |
+| Contract | `DSAExperimentation.DataStructures.Sequences.Deques.Stacks.IStack<System.Int32>` - law suite `StackContractTests` |
+| Dimension | roles: Dedicated (2), General (4) |
+| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (2) |
+| Composition | general or partially bound: 4 (DequeAsStackOverCircular, DequeAsStackOverLinked, Bounded, DequeAsStackOverStackTriple) |
+| Experimental | Verified (6); benchmarked 0 of 6; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.StackConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| DequeAsStackOverCircular | `DSAExperimentation.DataStructures.Sequences.Deques.Stacks.DequeAsStack<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.Int32>>` | General | Closed | Verified | - |
+| DequeAsStackOverLinked | `DSAExperimentation.DataStructures.Sequences.Deques.Stacks.DequeAsStack<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.LinkedDeque<System.Int32>>` | General | Closed | Verified | - |
+| Array | `DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| Linked | `DSAExperimentation.DataStructures.Sequences.Deques.Stacks.LinkedStack<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| Bounded | `DSAExperimentation.DataStructures.Sequences.Deques.Stacks.BoundedStack<System.Int32, DSAExperimentation.DataStructures.Sequences.Arrays.FixedIndexedBuffer<System.Int32>>` | General | Closed | Verified | - |
+| DequeAsStackOverStackTriple | `DSAExperimentation.DataStructures.Sequences.Deques.Stacks.DequeAsStack<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.LinkedStack<System.Int32>>>` | General | Closed | Verified | - |
 
 ## UnweightedRepresentationConfigurations
 
