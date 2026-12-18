@@ -14,6 +14,7 @@ internal static class DeclarationReader
     private const string FamilyAttribute = $"{Declarations}.FamilyAttribute";
     private const string ConfigurationAttribute = $"{Declarations}.ConfigurationAttribute";
     private const string Verified = "Verified";
+    private const string LawSuiteArgumentsArgument = "LawSuiteArguments";
     private const int NameArgument = 0;
     private const int StatusArgument = 3;
 
@@ -52,6 +53,17 @@ internal static class DeclarationReader
     /// <summary>Whether a flag the configuration's attribute sets by name, such as Benchmarked or Baseline, is true.</summary>
     public static bool IsSet(AttributeData facts, string flag) =>
         facts.NamedArguments.Any(named => named.Key == flag && named.Value.Value is true);
+
+    /// <summary>The generic arguments a configuration's declaration supplies the law suite after the factory's return
+    /// type, such as the order a priority queue ranks by; empty when none are given.</summary>
+    public static IReadOnlyList<ITypeSymbol> LawSuiteArgumentsOf(AttributeData facts)
+    {
+        var named = facts.NamedArguments.FirstOrDefault(argument => argument.Key == LawSuiteArgumentsArgument);
+
+        return named.Value.Kind == TypedConstantKind.Array
+            ? [.. named.Value.Values.Select(value => value.Value).OfType<ITypeSymbol>()]
+            : [];
+    }
 
     private static AttributeData? AttributeOf(ISymbol symbol, string attribute) =>
         symbol.GetAttributes().FirstOrDefault(data => data.AttributeClass?.ToDisplayString() == attribute);

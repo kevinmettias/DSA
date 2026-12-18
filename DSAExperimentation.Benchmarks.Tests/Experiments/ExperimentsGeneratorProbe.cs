@@ -87,8 +87,12 @@ internal static class ExperimentsGeneratorProbe
 
     // The probe's family, read from metadata.
     public static INamedTypeSymbol Family(Compilation compilation) =>
-        compilation.GetTypeByMetadataName(ExperimentsProbeConstants.FamilyName)
-            ?? throw new InvalidOperationException($"The probe declares no family {ExperimentsProbeConstants.FamilyName}.");
+        FamilyNamed(compilation, ExperimentsProbeConstants.FamilyName);
+
+    // A named family the probe declares, read from metadata.
+    public static INamedTypeSymbol FamilyNamed(Compilation compilation, string metadataName) =>
+        compilation.GetTypeByMetadataName(metadataName)
+            ?? throw new InvalidOperationException($"The probe declares no family {metadataName}.");
 
     // A class the probe marks.
     public static INamedTypeSymbol MarkedClass(Compilation compilation, string name) =>

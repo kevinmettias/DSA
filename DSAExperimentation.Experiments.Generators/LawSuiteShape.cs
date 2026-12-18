@@ -5,9 +5,10 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace DSAExperimentation.Experiments.Generators;
 
-// A family's law suite as each generated configuration derives it: the generic abstract class of one type parameter the
-// family names, found in the compilation being generated, and its abstract Create, which gives every override its access
-// and parameters and decides how a factory's parameters bind. One the suite's Create also takes is passed through by
+// A family's law suite as each generated configuration derives it: the abstract class the family names, found in the
+// compilation being generated, and its abstract Create, which gives every override its access and parameters and decides
+// how a factory's parameters bind. A generic suite takes the factory's return type first and any law-suite arguments the
+// declaration supplies after it; a non-generic suite takes none. One the suite's Create also takes is passed through by
 // name; any other is bound by MemberBinding to the marked class or a hand-written part of the configuration's class - a
 // seeded Random, a fixed capacity, a scope per arena.
 internal sealed class LawSuiteShape(INamedTypeSymbol suite, IMethodSymbol create)
@@ -16,6 +17,9 @@ internal sealed class LawSuiteShape(INamedTypeSymbol suite, IMethodSymbol create
 
     private readonly HashSet<string> _passedThrough = [.. create.Parameters.Select(parameter => parameter.Name)];
 
+    /// <summary>Gets how many type parameters the suite declares.</summary>
+    public int Arity => suite.Arity;
+
     /// <summary>Gets the override's access, as the suite's Create declares it.</summary>
     public string Access { get; } = SyntaxFacts.GetText(create.DeclaredAccessibility);
 
@@ -23,20 +27,28 @@ internal sealed class LawSuiteShape(INamedTypeSymbol suite, IMethodSymbol create
     public string Parameters { get; } = string.Join(GeneratorConstants.ListSeparator, create.Parameters.Select(
         parameter => $"{parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)} {parameter.Name}"));
 
-    /// <summary>The suite named <paramref name="name"/> in the compilation, or none if no generic abstract class of one type
-    /// parameter declaring an abstract Create has that name.</summary>
+    /// <summary>The suite named <paramref name="name"/> in the compilation, or none if no abstract class declaring an
+    /// abstract Create has that name.</summary>
     public static LawSuiteShape? Find(Compilation compilation, string name)
     {
         var suite = compilation.GetSymbolsWithName(name, SymbolFilter.Type).OfType<INamedTypeSymbol>()
-            .FirstOrDefault(type => type is { Arity: 1, IsAbstract: true });
+            .FirstOrDefault(type => type is { IsAbstract: true });
         var create = suite?.GetMembers(CreateName).OfType<IMethodSymbol>().FirstOrDefault(method => method.IsAbstract);
 
         return suite is not null && create is not null ? new LawSuiteShape(suite, create) : null;
     }
 
-    /// <summary>The suite closed over the factory's return type, fully qualified.</summary>
-    public string DerivedFor(IMethodSymbol factory) =>
-        suite.Construct(factory.ReturnType).ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+    /// <summary>The suite closed over the factory's return type and any further arguments, fully qualified.</summary>
+    public string DerivedFor(IMethodSymbol factory, IReadOnlyList<ITypeSymbol>? extraArguments = null)
+    {
+        if (Arity == 0)
+        {
+            return suite.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+        }
+
+        ITypeSymbol[] arguments = [factory.ReturnType, .. extraArguments ?? []];
+        return suite.Construct(arguments).ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+    }
 
     /// <summary>The arguments the override passes the factory, any the suite's Create does not take bound in the scopes.</summary>
     public string ArgumentsFor(IMethodSymbol factory, IReadOnlyList<INamedTypeSymbol> scopes) =>

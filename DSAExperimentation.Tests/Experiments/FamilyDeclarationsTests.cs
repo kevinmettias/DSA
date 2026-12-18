@@ -15,10 +15,13 @@ public sealed partial class FamilyDeclarationsTests
     public static TheoryData<string> Families { get; } = [.. FamilyDeclarations.All.Select(family => family.Declaration.Name)];
 
     [Fact]
-    public void All_DeclaresTheFourAuthorizedFamilies() =>
+    public void All_DeclaresTheAuthorizedFamilies() =>
         Assert.Equal(
-            ["AllocatorConfigurations", "ContiguousAllocatorConfigurations", "DeadlineQueueConfigurations", "ExpiringSetConfigurations",
-             "GenerationalArenaConfigurations", "LfuCacheConfigurations", "LruCacheConfigurations", "SmallestFreeAllocatorConfigurations"],
+            ["AllocatorConfigurations", "CommonPrefixConfigurations", "CompleteTreeHeapConfigurations", "ContiguousAllocatorConfigurations",
+             "DeadlineQueueConfigurations", "ExpiringSetConfigurations", "GenerationalArenaConfigurations", "IndexedPriorityQueueConfigurations",
+             "LfuCacheConfigurations", "LruCacheConfigurations", "MeldablePriorityQueueConfigurations", "OrderStatisticSetConfigurations",
+             "PriorityQueueConfigurations", "RangeAddRangeQueryConfigurations", "SmallestFreeAllocatorConfigurations",
+             "WindowAggregateConfigurations"],
             FamilyDeclarations.All.Select(family => family.Declaration.Name));
 
     [Theory]
@@ -28,7 +31,7 @@ public sealed partial class FamilyDeclarationsTests
         var declared = Family(family);
 
         Assert.All(declared.Configurations, configuration => Assert.True(
-            declared.Facts.Contract.IsAssignableFrom(configuration.ClosedType),
+            declared.States(configuration.ClosedType),
             $"{configuration.Name} does not implement {declared.Facts.Contract.Name}"));
         Assert.Equal(declared.Configurations.Count, declared.Configurations.Select(configuration => configuration.Name).Distinct().Count());
     }
@@ -104,11 +107,12 @@ public sealed partial class FamilyDeclarationsTests
 
     private static DeclaredFamily Family(string name) => FamilyDeclarations.All.Single(family => family.Declaration.Name == name);
 
-    // The generic law suite the family names, found in this assembly.
+    // The law suite the family names, generic or not, found in this assembly.
     private static Type LawSuite(string? name)
     {
         Assert.NotNull(name);
-        var suite = typeof(FamilyDeclarationsTests).Assembly.GetTypes().SingleOrDefault(type => type.IsGenericTypeDefinition && type.Name == $"{name}`1");
+        var suite = typeof(FamilyDeclarationsTests).Assembly.GetTypes()
+            .SingleOrDefault(type => type.IsAbstract && type.Name.Split('`')[0] == name);
         Assert.True(suite is not null, $"no law suite named {name}");
         return suite;
     }
@@ -117,11 +121,16 @@ public sealed partial class FamilyDeclarationsTests
     private static IEnumerable<Type> ConfigurationTypesOf(Type suite) =>
         typeof(FamilyDeclarationsTests).Assembly.GetTypes()
             .Where(type => !type.IsAbstract)
-            .Where(type => type.BaseType is { IsGenericType: true } baseType && baseType.GetGenericTypeDefinition() == suite);
+            .Where(type => type.BaseType is { } baseType
+                && (suite.IsGenericTypeDefinition
+                    ? baseType.IsGenericType && baseType.GetGenericTypeDefinition() == suite
+                    : baseType == suite));
 
     // The closed type each concrete configuration of a law suite is configured with.
     private static IEnumerable<Type> ConfigurationsOf(Type suite) =>
-        ConfigurationTypesOf(suite).Select(type => type.BaseType!.GetGenericArguments()[0]);
+        ConfigurationTypesOf(suite).Select(type => suite.IsGenericTypeDefinition
+            ? type.BaseType!.GetGenericArguments()[0]
+            : type);
 
     private static List<string> Sorted(IEnumerable<Type> types) => [.. types.Select(type => type.ToString()).Order(StringComparer.Ordinal)];
 }

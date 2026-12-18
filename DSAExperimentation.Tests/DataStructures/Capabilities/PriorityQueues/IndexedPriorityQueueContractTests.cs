@@ -12,7 +12,8 @@ namespace DSAExperimentation.Tests.DataStructures.Capabilities.PriorityQueues;
 // hashed and over stamped dense maps. A present key is refused by Push and an absent one by Update and
 // PriorityOf; under random pushes, updates, pops and lookups each answers as a dictionary of priorities
 // does - every pop a key of the best priority held - and Clear empties it for reuse.
-public abstract class IndexedPriorityQueueContractTests<TOrder>
+public abstract class IndexedPriorityQueueContractTests<TQueue, TOrder>
+    where TQueue : IIndexedPriorityQueue<int, int, TOrder>
     where TOrder : struct, IHeapOrder<int>
 {
     protected const int Keys = 40;
@@ -94,5 +95,5 @@ public abstract class IndexedPriorityQueueContractTests<TOrder>
         Assert.Equal((1, 4), (key, priority));
     }
 
-    protected abstract IIndexedPriorityQueue<int, int, TOrder> Create();
+    protected abstract TQueue Create();
 }

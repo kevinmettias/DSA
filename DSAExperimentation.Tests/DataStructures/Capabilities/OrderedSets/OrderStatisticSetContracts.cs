@@ -1,31 +1,15 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
-using DSAExperimentation.DataStructures.Sequences.Sorted;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.OrderedSets;
 
 namespace DSAExperimentation.Tests.DataStructures.Capabilities.OrderedSets;
 
-// The order-statistic set's configurations, each running OrderStatisticSetContractTests (program S): the treap,
-// a balanced tree augmented with sizes; the sorted array, no tree; and the Fenwick counts, specialized to the
-// universe's integers.
+// The order-statistic set's configurations, each running OrderStatisticSetContractTests (program S): the size-augmented
+// treap, the sorted array, the Fenwick counts and the two composed trees.
+// Its configurations are generated from OrderStatisticSetConfigurations (phase 5), one per configuration declared
+// Verified; this class keeps only the seed the treap's priorities are drawn from and the universe the suite uses.
+[LawConfigurations(typeof(OrderStatisticSetConfigurations))]
 public static partial class OrderStatisticSetContracts
 {
     private const int Seed = 2026;
-
-    /// <summary>The size-augmented treap.</summary>
-    public sealed class Treap : OrderStatisticSetContractTests<OrderStatisticTreap<int>>
-    {
-        protected override OrderStatisticTreap<int> Create() => new(new Random(Seed));
-    }
-
-    /// <summary>The sorted array.</summary>
-    public sealed class SortedArray : OrderStatisticSetContractTests<SortedArraySet<int>>
-    {
-        protected override SortedArraySet<int> Create() => new();
-    }
-
-    /// <summary>The Fenwick counts over the universe.</summary>
-    public sealed class FenwickCounts : OrderStatisticSetContractTests<FenwickOrderStatisticSet>
-    {
-        protected override FenwickOrderStatisticSet Create() => new(Universe);
-    }
+    private const int Universe = 48;
 }

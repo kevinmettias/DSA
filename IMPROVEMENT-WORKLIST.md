@@ -13355,6 +13355,35 @@ second and third are written out by hand, once per consumer:
   - Done when: that test passes, and the next configuration the library gains is admitted that way.
   - Must not: count a declaration that needs a hand-written test or arm as admitted.
 
+- **P5.6 Core DSA families declared — BUILT 2026-12-18** (the review's High concern: experiment coverage
+  remained concentrated in the eight mechanism families; its priority 1).
+  - Built: eight core DSA families and 88 configurations were added to the declaration model, taking it to 16
+    families and 147 configurations. `WindowAggregateConfigurations` (8), `OrderStatisticSetConfigurations` (5),
+    `RangeAddRangeQueryConfigurations` (7, the square-root-block difference trees verified as well) and
+    `CommonPrefixConfigurations` (5) generate their law configurations and benchmark arms, replacing hand-written
+    configuration classes in six law files and four hand-written arm classes; `PriorityQueueConfigurations` (25),
+    `CompleteTreeHeapConfigurations` (14), `MeldablePriorityQueueConfigurations` (16) and
+    `IndexedPriorityQueueConfigurations` (8) generate their law configurations from four more hand-written law
+    files, leaving their existing heap benchmark classes hand-written for now.
+    `ConfigurationAttribute.LawSuiteArguments` supplies a multi-parameter suite's extra generic arguments after the
+    factory's return type; `LawSuiteShape` and `LawConfigurationWriter`
+    support and validate any suite arity; `DeclaredFamily.States` matches open generic contract definitions.
+    `PriorityQueueContractTests` and `IndexedPriorityQueueContractTests` close over `<TQueue, TOrder>`, and the
+    indexed stamped-map configuration uses the public `DenseRangeVertices` instead of the tests' internal
+    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 147 configuration rows.
+    Core tests pass 8,664; Learning tests pass 302; `BenchmarkArmsTests` passes 9,140; the four migrated harness
+    suites and the generator/declaration probes pass. No benchmark timing run was made; P5.3's A/A remains
+    pending.
+  - Change: extend the declaration model to the core DSA specialization experiments:
+    `DSAExperimentation.Experiments` declares the windows, order-statistic sets, range-add queries, common-prefix
+    queries and the four heap contracts; `DSAExperimentation.Experiments.Generators` writes their law
+    configurations and the four benchmark arm classes' arms; the declarations tests and Learning export cover
+    them.
+  - Done when: the core families' law configurations and benchmark arms are produced from declarations and the
+    generated-table, declaration, harness and learning checks pass. Remaining priority-1 areas (graph/DAG/tree
+    representations, traversal/folding, tries beyond common prefixes, and generated heap benchmark arms) stay
+    open for the next extension.
+
 Measurement: P5.3 changes the source of timed code, not its body, so its A/A is the phase's
 measurement pass; nothing else in the phase is timed.
 

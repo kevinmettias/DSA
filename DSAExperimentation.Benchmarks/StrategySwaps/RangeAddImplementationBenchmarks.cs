@@ -1,7 +1,6 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.RangeQueries;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -10,7 +9,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // group (the baseline), the lazy segment tree, the difference trees over the general and the dedicated point-add
 // Fenwick tree, the dedicated sum range tree, and the plain array, whose O(length) operations stand against the
 // trees' O(log n). Construction is in every row.
-public class RangeAddImplementationBenchmarks
+// Its arms are generated from RangeAddRangeQueryConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the range-add structure, the declared baseline marked so; this class keeps the workload.
+[ArmConfigurations(typeof(RangeAddRangeQueryConfigurations))]
+public partial class RangeAddImplementationBenchmarks
 {
     private RangeAddWorkload _workload = null!;
 
@@ -20,34 +22,11 @@ public class RangeAddImplementationBenchmarks
     [GlobalSetup]
     public void Setup() => _workload = RangeAddWorkload.Build(Length);
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public long[] RangeFenwick() => RangeAddRun.Of(new RangeFenwickTree<long, Addition<long>>(_workload.Length), _workload);
+    private int Count => _workload.Length;
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long[] LazySegment() => RangeAddRun.Of(new LazySumSegmentTree<long>(_workload.Length), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long[] DifferencesInFenwickTrees() =>
-        RangeAddRun.Of(new DifferenceTrees<long, FenwickTree<long, Addition<long>>>(_workload.Length, length => new(length)), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long[] DifferencesInSumFenwickTrees() =>
-        RangeAddRun.Of(new DifferenceTrees<long, SumFenwickTree<long>>(_workload.Length, length => new(length)), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long[] DifferencesInSqrtBlocks() =>
-        RangeAddRun.Of(new DifferenceTrees<long, SqrtBlocks<long, Addition<long>>>(_workload.Length, length => new(new long[length])), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long[] SumRangeFenwick() => RangeAddRun.Of(new SumRangeFenwickTree<long>(_workload.Length), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long[] PlainArray() => RangeAddRun.Of(new RangeAddArray<long>(_workload.Length), _workload);
+    private long[] Arm<TRanges>(TRanges configuration)
+        where TRanges : IRangeAddRangeQuery<long> =>
+        RangeAddRun.Of(configuration, _workload);
 }

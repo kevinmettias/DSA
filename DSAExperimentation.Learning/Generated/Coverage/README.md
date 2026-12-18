@@ -29,6 +29,59 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | QueueInIntHeap | `DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IntMinBinaryHeap>` | General | Closed | Verified | - |
 | Scan | `DSAExperimentation.Mechanisms.Allocation.ScanSmallestFreeAllocator` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## CommonPrefixConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 5 configurations: SuffixArrayOverSegmentTree, SuffixArrayOverBottomUpTree, SuffixArrayOverSparseTable, Hashed, Direct |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.SubstringIndexes.ICommonPrefixQueries` - law suite `CommonPrefixContractTests` |
+| Dimension | roles: General (4), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (4), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 4 (SuffixArrayOverSegmentTree, SuffixArrayOverBottomUpTree, SuffixArrayOverSparseTable, Hashed) |
+| Experimental | Verified (5); benchmarked 5 of 5; baseline `SuffixArrayOverSegmentTree`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.SubstringIndexes.CommonPrefixConfigurations`; benchmark `CommonPrefixImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| SuffixArrayOverSegmentTree | `DSAExperimentation.DataStructures.Sequences.Text.LongestCommonPrefixQueries<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Verified | - |
+| SuffixArrayOverBottomUpTree | `DSAExperimentation.DataStructures.Sequences.Text.LongestCommonPrefixQueries<DSAExperimentation.DataStructures.Sequences.Aggregates.BottomUpSegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Verified | - |
+| SuffixArrayOverSparseTable | `DSAExperimentation.DataStructures.Sequences.Text.LongestCommonPrefixQueries<DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Verified | - |
+| Hashed | `DSAExperimentation.DataStructures.Sequences.Text.HashedCommonPrefix` | General | Closed | Verified | - |
+| Direct | `DSAExperimentation.DataStructures.Sequences.Text.DirectCommonPrefix` | ProblemMinimal | ProblemMinimal | Verified | - |
+
+## CompleteTreeHeapConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 14 configurations: ComposedHeapSwapSiftGrowableByMinimum, ComposedHeapSwapSiftFixedByMaximum, ComposedHeapHoleSiftGrowableByMaximum, ComposedHeapHoleSiftSegmentedByMinimum, ComposedHeapBottomUpSiftGrowableByMinimum, ComposedHeapBottomUpSiftFixedByMaximum, ComposedHeapWalkSiftGrowableByMaximum, ComposedHeapWalkSiftSegmentedByMinimum, DaryHeapBinaryByMinimum, BinaryHeapFixedByMaximum, BinaryHeapSegmentedByMinimum, HeapByMinimum, HeapByMaximum, IntMinBinaryHeapDedicated |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.ICompleteTreeHeap<Element, TOrder, TTree>` - law suite `CompleteTreeHeapContractTests` |
+| Dimension | roles: Dedicated (1), General (13) |
+| Frontier | rungs: 4 Closed (13), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 13 (ComposedHeapSwapSiftGrowableByMinimum, ComposedHeapSwapSiftFixedByMaximum, ComposedHeapHoleSiftGrowableByMaximum, ComposedHeapHoleSiftSegmentedByMinimum, ComposedHeapBottomUpSiftGrowableByMinimum, ComposedHeapBottomUpSiftFixedByMaximum, ComposedHeapWalkSiftGrowableByMaximum, ComposedHeapWalkSiftSegmentedByMinimum, DaryHeapBinaryByMinimum, BinaryHeapFixedByMaximum, BinaryHeapSegmentedByMinimum, HeapByMinimum, HeapByMaximum) |
+| Experimental | Verified (14); benchmarked 0 of 14; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.PriorityQueues.CompleteTreeHeapConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| ComposedHeapSwapSiftGrowableByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SwapSift>` | General | Closed | Verified | - |
+| ComposedHeapSwapSiftFixedByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.FixedIndexedBuffer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SwapSift>` | General | Closed | Verified | - |
+| ComposedHeapHoleSiftGrowableByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.HoleSift>` | General | Closed | Verified | - |
+| ComposedHeapHoleSiftSegmentedByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.SegmentedIndexedBuffer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.HoleSift>` | General | Closed | Verified | - |
+| ComposedHeapBottomUpSiftGrowableByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BottomUpSift>` | General | Closed | Verified | - |
+| ComposedHeapBottomUpSiftFixedByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.FixedIndexedBuffer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BottomUpSift>` | General | Closed | Verified | - |
+| ComposedHeapWalkSiftGrowableByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<System.Int32>, DSAExperimentation.Algorithms.Graphs.Dags.Trees.Sifting.WalkSift>` | General | Closed | Verified | - |
+| ComposedHeapWalkSiftSegmentedByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.SegmentedIndexedBuffer<System.Int32>, DSAExperimentation.Algorithms.Graphs.Dags.Trees.Sifting.WalkSift>` | General | Closed | Verified | - |
+| DaryHeapBinaryByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<System.Int32>>` | General | Closed | Verified | - |
+| BinaryHeapFixedByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Arrays.FixedIndexedBuffer<System.Int32>>` | General | Closed | Verified | - |
+| BinaryHeapSegmentedByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Arrays.SegmentedIndexedBuffer<System.Int32>>` | General | Closed | Verified | - |
+| HeapByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | General | Closed | Verified | - |
+| HeapByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | General | Closed | Verified | - |
+| IntMinBinaryHeapDedicated | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IntMinBinaryHeap` | Dedicated | FullySpecialized | Verified | - |
+
 ## ContiguousAllocatorConfigurations
 
 | Level | Coverage |
@@ -126,6 +179,31 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | FreeList | `DSAExperimentation.Mechanisms.Allocation.Arenas.FreeListArena<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
 | PermanentHandles | `DSAExperimentation.Mechanisms.Allocation.Arenas.PermanentHandleArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator, DSAExperimentation.Mechanisms.Allocation.Arenas.RetiringGenerations>` | General | Closed | Verified | - |
 
+## IndexedPriorityQueueConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 8 configurations: IndexedHeapByMinimumContract, IndexedHeapByMaximumContract, TreeHeapOverBinaryShapeContract, TreeHeapOverFourAryShapeContract, ScanIndexedQueueByMinimumContract, ScanIndexedQueueByMaximumContract, KeyedIndexedHeapOverHashedMapsContract, KeyedIndexedHeapOverStampedMapsContract |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IIndexedPriorityQueue<TKey, TPriority, TOrder>` - law suite `IndexedPriorityQueueContractTests` |
+| Dimension | roles: Dedicated (2), General (4), ProblemMinimal (2) |
+| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (2), 7 ProblemMinimal (2) |
+| Composition | general or partially bound: 4 (TreeHeapOverBinaryShapeContract, TreeHeapOverFourAryShapeContract, KeyedIndexedHeapOverHashedMapsContract, KeyedIndexedHeapOverStampedMapsContract) |
+| Experimental | Verified (8); benchmarked 0 of 8; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.PriorityQueues.IndexedPriorityQueueConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| IndexedHeapByMinimumContract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IndexedHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| IndexedHeapByMaximumContract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IndexedHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| TreeHeapOverBinaryShapeContract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IndexedTreeHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeapIndex>` | General | Closed | Verified | - |
+| TreeHeapOverFourAryShapeContract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IndexedTreeHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapIndex>` | General | Closed | Verified | - |
+| ScanIndexedQueueByMinimumContract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ScanIndexedQueue<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| ScanIndexedQueueByMaximumContract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ScanIndexedQueue<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| KeyedIndexedHeapOverHashedMapsContract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.KeyedIndexedHeap<System.Int32, System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<System.Int32, System.Int32>>` | General | Closed | Verified | - |
+| KeyedIndexedHeapOverStampedMapsContract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.KeyedIndexedHeap<System.Int32, System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Arrays.SegmentedIndexedBuffer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Properties.StampedDenseVertexMap<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.DenseRangeVertices>, DSAExperimentation.DataStructures.Graphs.Properties.StampedDenseVertexMap<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.DenseRangeVertices>>` | General | Closed | Verified | - |
+
 ## LfuCacheConfigurations
 
 | Level | Coverage |
@@ -171,6 +249,127 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | StampsInSkipList | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.StampedLruPolicy<System.Int32, DSAExperimentation.DataStructures.Sequences.Linked.SkipList<System.Int64>>>` | General | Closed | Verified | - |
 | ScannedArrays | `DSAExperimentation.Mechanisms.Caches.ScanLruCache<System.Int32, System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## MeldablePriorityQueueConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 16 configurations: PairingHeapMeldByMinimum, PairingHeapMeldByMaximum, LeftistHeapMeldByMinimum, LeftistHeapMeldByMaximum, SkewHeapMeldByMinimum, SkewHeapMeldByMaximum, BinomialHeapMeldByMinimum, BinomialHeapMeldByMaximum, RandomizedHeapMeldByMinimum, RandomizedHeapMeldByMaximum, ArrayHeapMovingElementsMeldByMinimum, PairingHeapMovingElementsMeldByMinimum, PairingHeapMovingElementsMeldByMaximum, ArrayHeapMovingElementsMeldByMaximum, ScannedListMeldByMinimum, ScannedListMeldByMaximum |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IMeldablePriorityQueue<Element, TOrder, TSelf>` - law suite `MeldablePriorityQueueContractTests` |
+| Dimension | roles: Dedicated (10), General (4), ProblemMinimal (2) |
+| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (10), 7 ProblemMinimal (2) |
+| Composition | general or partially bound: 4 (ArrayHeapMovingElementsMeldByMinimum, PairingHeapMovingElementsMeldByMinimum, PairingHeapMovingElementsMeldByMaximum, ArrayHeapMovingElementsMeldByMaximum) |
+| Experimental | Verified (16); benchmarked 0 of 16; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.PriorityQueues.MeldablePriorityQueueConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| PairingHeapMeldByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| PairingHeapMeldByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| LeftistHeapMeldByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.LeftistHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| LeftistHeapMeldByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.LeftistHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| SkewHeapMeldByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SkewHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| SkewHeapMeldByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SkewHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| BinomialHeapMeldByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinomialHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| BinomialHeapMeldByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinomialHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| RandomizedHeapMeldByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.RandomizedMeldableHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| RandomizedHeapMeldByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.RandomizedMeldableHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| ArrayHeapMovingElementsMeldByMinimum | `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.QueueAsMeldable<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>>` | General | Closed | Verified | - |
+| PairingHeapMovingElementsMeldByMinimum | `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.QueueAsMeldable<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>>` | General | Closed | Verified | - |
+| PairingHeapMovingElementsMeldByMaximum | `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.QueueAsMeldable<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>>` | General | Closed | Verified | - |
+| ArrayHeapMovingElementsMeldByMaximum | `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.QueueAsMeldable<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>>` | General | Closed | Verified | - |
+| ScannedListMeldByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ScanMeldQueue<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| ScannedListMeldByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ScanMeldQueue<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - |
+
+## OrderStatisticSetConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 5 configurations: Treap, SortedArray, FenwickCounts, ComposedTreap, ComposedAvl |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.OrderedSets.IOrderStatisticSet<System.Int32>` - law suite `OrderStatisticSetContractTests` |
+| Dimension | roles: Dedicated (1), General (4) |
+| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 4 (SortedArray, FenwickCounts, ComposedTreap, ComposedAvl) |
+| Experimental | Verified (5); benchmarked 5 of 5; baseline `Treap`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.OrderedSets.OrderStatisticSetConfigurations`; benchmark `OrderStatisticImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Treap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.OrderStatisticTreap<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| SortedArray | `DSAExperimentation.DataStructures.Sequences.Sorted.SortedArraySet<System.Int32>` | General | Closed | Verified | - |
+| FenwickCounts | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickOrderStatisticSet` | General | Closed | Verified | - |
+| ComposedTreap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedOrderStatisticTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.RuntimeComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.PriorityBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize<System.Int32>, System.Int32>` | General | Closed | Verified | - |
+| ComposedAvl | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedOrderStatisticTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.NaturalOrderComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.HeightBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize<System.Int32>, System.Int32>` | General | Closed | Verified | - |
+
+## PriorityQueueConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 25 configurations: HeapByMinimum, HeapByMaximum, HeapByTopologyByMinimum, HeapByTopologyByMaximum, TernaryDaryHeapByMinimum, FixedBufferTernaryDaryHeapByMinimum, PairingHeapByMinimum, PairingHeapByMaximum, BucketQueueByMinimum, BinaryDaryHeapByMaximum, LeftistHeapByMinimum, LeftistHeapByMaximum, SkewHeapByMinimum, SkewHeapByMaximum, QuaternaryDaryHeapByMinimum, SegmentedBufferQuaternaryDaryHeapByMaximum, ComposedHeapHoleSiftByMinimum, ComposedHeapBottomUpSiftByMaximum, ComposedHeapWalkSiftByMaximum, BinaryHeapByMinimum, IntMinBinaryHeapByMinimum, BinomialHeapByMinimum, RandomizedMeldableHeapByMaximum, QueueAsMeldableOverHeapByMinimum, ScanMeldQueueByMaximum |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IPriorityQueue<Element, TOrder>` - law suite `PriorityQueueContractTests` |
+| Dimension | roles: Dedicated (11), General (12), ProblemMinimal (2) |
+| Frontier | rungs: 4 Closed (12), 6 FullySpecialized (11), 7 ProblemMinimal (2) |
+| Composition | general or partially bound: 12 (HeapByTopologyByMinimum, HeapByTopologyByMaximum, TernaryDaryHeapByMinimum, FixedBufferTernaryDaryHeapByMinimum, BinaryDaryHeapByMaximum, QuaternaryDaryHeapByMinimum, SegmentedBufferQuaternaryDaryHeapByMaximum, ComposedHeapHoleSiftByMinimum, ComposedHeapBottomUpSiftByMaximum, ComposedHeapWalkSiftByMaximum, BinaryHeapByMinimum, QueueAsMeldableOverHeapByMinimum) |
+| Experimental | Verified (25); benchmarked 0 of 25; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.PriorityQueues.PriorityQueueConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| HeapByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| HeapByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| HeapByTopologyByMinimum | `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Sifting.HeapByTopology<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | General | Closed | Verified | - |
+| HeapByTopologyByMaximum | `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Sifting.HeapByTopology<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | General | Closed | Verified | - |
+| TernaryDaryHeapByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<System.Int32>>` | General | Closed | Verified | - |
+| FixedBufferTernaryDaryHeapByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.FixedIndexedBuffer<System.Int32>>` | General | Closed | Verified | - |
+| PairingHeapByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| PairingHeapByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| BucketQueueByMinimum | `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.BucketQueue<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.IdentityBucketKey>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| BinaryDaryHeapByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<System.Int32>>` | General | Closed | Verified | - |
+| LeftistHeapByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.LeftistHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| LeftistHeapByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.LeftistHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| SkewHeapByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SkewHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| SkewHeapByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SkewHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| QuaternaryDaryHeapByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<System.Int32>>` | General | Closed | Verified | - |
+| SegmentedBufferQuaternaryDaryHeapByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.SegmentedIndexedBuffer<System.Int32>>` | General | Closed | Verified | - |
+| ComposedHeapHoleSiftByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.HoleSift>` | General | Closed | Verified | - |
+| ComposedHeapBottomUpSiftByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.SegmentedIndexedBuffer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BottomUpSift>` | General | Closed | Verified | - |
+| ComposedHeapWalkSiftByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeapIndex, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<System.Int32>, DSAExperimentation.Algorithms.Graphs.Dags.Trees.Sifting.WalkSift>` | General | Closed | Verified | - |
+| BinaryHeapByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<System.Int32>>` | General | Closed | Verified | - |
+| IntMinBinaryHeapByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IntMinBinaryHeap` | Dedicated | FullySpecialized | Verified | - |
+| BinomialHeapByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinomialHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| RandomizedMeldableHeapByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.RandomizedMeldableHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| QueueAsMeldableOverHeapByMinimum | `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.QueueAsMeldable<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>>` | General | Closed | Verified | - |
+| ScanMeldQueueByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ScanMeldQueue<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - |
+
+## RangeAddRangeQueryConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 7 configurations: RangeFenwick, LazySegment, DifferencesInFenwickTrees, DifferencesInSumFenwickTrees, DifferencesInSqrtBlocks, SumRangeFenwick, PlainArray |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.RangeQueries.IRangeAddRangeQuery<System.Int64>` - law suite `RangeAddRangeQueryContractTests` |
+| Dimension | roles: Dedicated (3), General (3), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (3), 6 FullySpecialized (3), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 3 (DifferencesInFenwickTrees, DifferencesInSumFenwickTrees, DifferencesInSqrtBlocks) |
+| Experimental | Verified (7); benchmarked 7 of 7; baseline `RangeFenwick`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.RangeQueries.RangeAddRangeQueryConfigurations`; benchmark `RangeAddImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| RangeFenwick | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RangeFenwickTree<System.Int64, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int64>>` | Dedicated | FullySpecialized | Verified | - |
+| LazySegment | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.LazySumSegmentTree<System.Int64>` | Dedicated | FullySpecialized | Verified | - |
+| DifferencesInFenwickTrees | `DSAExperimentation.DataStructures.Sequences.Aggregates.DifferenceTrees<System.Int64, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree<System.Int64, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int64>>>` | General | Closed | Verified | - |
+| DifferencesInSumFenwickTrees | `DSAExperimentation.DataStructures.Sequences.Aggregates.DifferenceTrees<System.Int64, DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int64>>` | General | Closed | Verified | - |
+| DifferencesInSqrtBlocks | `DSAExperimentation.DataStructures.Sequences.Aggregates.DifferenceTrees<System.Int64, DSAExperimentation.DataStructures.Sequences.Aggregates.SqrtBlocks<System.Int64, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int64>>>` | General | Closed | Verified | - |
+| SumRangeFenwick | `DSAExperimentation.DataStructures.Sequences.Aggregates.SumRangeFenwickTree<System.Int64>` | Dedicated | FullySpecialized | Verified | - |
+| PlainArray | `DSAExperimentation.DataStructures.Sequences.Aggregates.RangeAddArray<System.Int64>` | ProblemMinimal | ProblemMinimal | Verified | - |
+
 ## SmallestFreeAllocatorConfigurations
 
 | Level | Coverage |
@@ -201,5 +400,30 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | OrderedInSortedArray | `DSAExperimentation.Mechanisms.Allocation.OrderedSmallestFreeAllocator<DSAExperimentation.DataStructures.Sequences.Sorted.SortedArraySet<System.Int32>>` | General | Closed | Verified | - |
 | OrderedInSearchTree | `DSAExperimentation.Mechanisms.Allocation.OrderedSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.BinarySearchTree<System.Int32>>` | General | Closed | Verified | - |
 | Scan | `DSAExperimentation.Mechanisms.Allocation.ScanSmallestFreeAllocator` | ProblemMinimal | ProblemMinimal | Verified | - |
+
+## WindowAggregateConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 8 configurations: Monotonic, TwoStacks, HeapLazy, Scanned, MonotonicOverBoundedDeque, MonotonicOverCappedCircular, MonotonicOverCappedLinked, MonotonicOverCappedStackTriple |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.Windows.IWindowAggregate<System.Int32>` - law suite `WindowAggregateContractTests` |
+| Dimension | roles: Dedicated (1), General (6), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (6), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 6 (TwoStacks, HeapLazy, MonotonicOverBoundedDeque, MonotonicOverCappedCircular, MonotonicOverCappedLinked, MonotonicOverCappedStackTriple) |
+| Experimental | Verified (8); benchmarked 8 of 8; baseline `Monotonic`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Windows.WindowAggregateConfigurations`; benchmark `WindowAggregateImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Monotonic | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MonotonicDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| TwoStacks | `DSAExperimentation.DataStructures.Sequences.Aggregates.TwoStackWindow<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum<System.Int32>>` | General | Closed | Verified | - |
+| HeapLazy | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.HeapWindow<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | General | Closed | Verified | - |
+| Scanned | `DSAExperimentation.DataStructures.Sequences.Aggregates.ScanWindow<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| MonotonicOverBoundedDeque | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.ValueTuple<System.Int32, System.Int32>>>` | General | Closed | Verified | - |
+| MonotonicOverCappedCircular | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.ValueTuple<System.Int32, System.Int32>>>>` | General | Closed | Verified | - |
+| MonotonicOverCappedLinked | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.LinkedDeque<System.ValueTuple<System.Int32, System.Int32>>>>` | General | Closed | Verified | - |
+| MonotonicOverCappedStackTriple | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<System.ValueTuple<System.Int32, System.Int32>>>>>` | General | Closed | Verified | - |
 
 The concept index: [the concept index](../README.md).

@@ -41,22 +41,41 @@ internal static class LawConfigurationWriter
 
         if (lawSuite is null || LawSuiteShape.Find(compilation, lawSuite) is not { } suite)
         {
-            return LawText.Refusal(holder, $"names {family.Name}, whose law suite '{lawSuite}' is no generic abstract class of one type parameter declaring an abstract Create here");
+            return LawText.Refusal(holder, $"names {family.Name}, whose law suite '{lawSuite}' is no abstract class declaring an abstract Create here");
         }
 
-        var configurations = DeclarationReader.ConfigurationsOf(family)
-            .Where(declared => DeclarationReader.IsVerified(declared.Facts))
-            .Select(declared => ConfigurationOf(declared.Factory, declared.Facts, suite, holder));
+
+        var configurations = new List<string>();
+
+        foreach (var declared in DeclarationReader.ConfigurationsOf(family).Where(declared => DeclarationReader.IsVerified(declared.Facts)))
+        {
+            var extra = DeclarationReader.LawSuiteArgumentsOf(declared.Facts);
+            var expected = suite.Arity == 0 ? 0 : suite.Arity - 1;
+
+            if (extra.Count != expected)
+            {
+                return LawText.Refusal(
+                    holder,
+                    $"names {family.Name}, whose law suite '{lawSuite}' takes {suite.Arity} type parameters, but {DeclarationReader.NameOf(declared.Factory, declared.Facts)} supplies {extra.Count} law-suite arguments after its closed type");
+            }
+
+            configurations.Add(ConfigurationOf(declared.Factory, declared.Facts, suite, holder, extra));
+        }
 
         return LawText.Holder(holder, family, lawSuite, configurations);
     }
 
     // One configuration, its unsupplied values bound in the marked class or a hand-written part of its own class.
-    private static string ConfigurationOf(IMethodSymbol factory, AttributeData facts, LawSuiteShape suite, INamedTypeSymbol holder)
+    private static string ConfigurationOf(
+        IMethodSymbol factory,
+        AttributeData facts,
+        LawSuiteShape suite,
+        INamedTypeSymbol holder,
+        IReadOnlyList<ITypeSymbol> lawSuiteArguments)
     {
         var name = DeclarationReader.NameOf(factory, facts);
         INamedTypeSymbol[] scopes = [holder, .. holder.GetTypeMembers(name)];
 
-        return LawText.Configuration(name, factory, suite, scopes);
+        return LawText.Configuration(name, factory, suite, scopes, lawSuiteArguments);
     }
 }

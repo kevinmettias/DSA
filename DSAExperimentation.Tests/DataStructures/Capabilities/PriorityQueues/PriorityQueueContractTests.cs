@@ -10,7 +10,8 @@ namespace DSAExperimentation.Tests.DataStructures.Capabilities.PriorityQueues;
 // pops agrees after every operation with an independently written list model, which finds the element
 // no other outranks by scanning every element it holds. The contract leaves the priority order to the
 // implementation, so a configuration names the order its witness ranks by, and the laws read it.
-public abstract class PriorityQueueContractTests<TOrder>
+public abstract class PriorityQueueContractTests<TQueue, TOrder>
+    where TQueue : IPriorityQueue<int, TOrder>
     where TOrder : struct, IHeapOrder<int>
 {
     private const int ModelSeed = 2026;
@@ -103,7 +104,7 @@ public abstract class PriorityQueueContractTests<TOrder>
     }
 
     // A fresh, empty witness ranking by TOrder.
-    protected abstract IPriorityQueue<int, TOrder> Create();
+    protected abstract TQueue Create();
 
     // The model's answer, found by brute force: the element no other element outranks.
     private static int ModelHighest(List<int> model)

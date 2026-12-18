@@ -6673,6 +6673,35 @@ values unless that measures slower than making and unmaking moves. The foundatio
   `FamilyDeclarationsBenchmarkTests` require that marker on the real families' law configurations and arms, so a
   configuration needing a hand-written test or arm cannot pass as admitted. No library, declaration or arm behavior
   changed; test names and benchmark cases are unchanged.
+- **Core DSA families declared (the review's priority 1; phase 5 extension).** The eight mechanism families'
+  declarations were extended to eight core DSA families, taking the declared set to 16 families and 147
+  configurations. Four gained generated law configurations and generated benchmark arms: `WindowAggregateConfigurations`
+  (8 configurations, `WindowAggregateImplementationBenchmarks`), `OrderStatisticSetConfigurations` (5,
+  `OrderStatisticImplementationBenchmarks`, the two composed trees included), `RangeAddRangeQueryConfigurations` (7,
+  `RangeAddImplementationBenchmarks`, adding the square-root-block difference trees to the law suite) and
+  `CommonPrefixConfigurations` (5, `CommonPrefixImplementationBenchmarks`). Four heap families gained generated law
+  configurations: `PriorityQueueConfigurations` (25), `CompleteTreeHeapConfigurations` (14),
+  `MeldablePriorityQueueConfigurations` (16) and `IndexedPriorityQueueConfigurations` (8); their existing benchmark
+  classes remain hand-written until their factories and workload consumers can be expressed as arm templates.
+  - *Model.* `ConfigurationAttribute` gains `LawSuiteArguments`, the generic arguments a multi-parameter law suite
+    takes after the factory's return type; `LawSuiteShape` closes a suite of any arity from those arguments, and
+    `LawConfigurationWriter` refuses a configuration that supplies the wrong number. `DeclaredFamily.States`
+    matches an open generic contract definition against every closed instantiation a configuration implements, so
+    families whose configurations vary in order (`IPriorityQueue<,>`, `ICompleteTreeHeap<,,>`,
+    `IMeldablePriorityQueue<,,>`, `IIndexedPriorityQueue<,,>`) declare one contract. `PriorityQueueContractTests` and
+    `IndexedPriorityQueueContractTests` now close over `<TQueue, TOrder>` so the configuration's closed type is the
+    first generic argument, and the indexed stamped-map configuration uses the library's public
+    `DenseRangeVertices` in place of the tests project's internal `ArrayVertices` fixture (same 0..keys-1 dense
+    universe) so the declarations assembly can name it.
+  - *Generators and tests.* All 25 new benchmark arms are generated from the four declarations through one
+    `ArmTemplate` per class; all 88 new law configurations are generated from declarations. The new generator
+    probes cover the suite arguments and refusal; `FamilyDeclarationsTests` and
+    `FamilyDeclarationsBenchmarkTests` cover all 16 families. Core tests pass 8,664; Learning tests pass 302;
+    `BenchmarkArmsTests` passes 9,140; the four migrated benchmark harnesses and generator probes pass. The
+    learning index and coverage page are regenerated (147 configuration rows each). No timed benchmark run was
+    performed for this extension; P5.3's A/A remains the phase measurement pass. Remaining priority-1 areas are
+    graph/DAG/tree representations, traversal/folding, the trie/suffix-index contracts beyond common prefixes, and
+    generated arms for the heap benchmark classes.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -9012,7 +9041,7 @@ next three. Where each stands:
 | Frontier | General, intermediate and dedicated realizations are explored | Audited on 2026-12-10, below |
 | Composition | Strategies are combined across families | The cross-family rows of 2026-12-08 and the general arms over other families' contracts: allocators over heaps and ordered sets, arenas over allocators, expiring sets over deadline queues, best fit over order-statistic sets, prefix queries over range minima |
 | Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); runs 30 to 36 reproduced twenty-six classes under §21.5, five of them at least twice and two of those three times, and §21.16 to §21.18 and §21.20 to §21.22 give each claim's standing; fifteen classes have a peak working set reading (§21.21) |
-| Discovery | A new implementation is admitted declaratively | Eight families' configurations are declared once (P5.1, §17.10's decision log), their law configurations and strategy-swap benchmark arms are generated from the declarations (P5.2 and P5.3), the seven generated benchmark classes take their baseline and comparability from the declarations, and P5.5 proves the registration law on a fixture configuration, with generated law configurations and arms marked so a hand-written one cannot pass as admitted. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
+| Discovery | A new implementation is admitted declaratively | Sixteen families' configurations - the eight mechanisms and eight core DSA families (windows, order-statistic sets, range-add queries, common-prefix queries, priority queues and the three heap contracts) - are declared once (P5.1 and §17.10's decision log), their law configurations are generated from the declarations (P5.2 and the priority-1 extension), all strategy-swap benchmark arms generated from the declarations (P5.3 and the extension), baselines and comparability come from the declarations, and P5.5 proves the registration law on a fixture configuration, with generated law configurations and arms marked so a hand-written one cannot pass as admitted. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
 
 **The frontier audit (2026-12-10).** Each family entry was read for its arms' rungs (§21.10). Rungs 2, 4, 6 and 7 -
 the fully composed arm, its closed configurations, the dedicated and the problem-minimal arm - appear almost

@@ -1,11 +1,7 @@
 using DSAExperimentation.Algorithms.Sequences.SlidingWindow;
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
-using DSAExperimentation.DataStructures.Sequences.Deques;
-using DSAExperimentation.DataStructures.Sequences.Deques.Monotonic;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
-using EntryStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<(int Position, int Key)>;
+using DSAExperimentation.DataStructures.Capabilities.Windows;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Windows;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -17,7 +13,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // the baseline's own storage behind the bounded contract, so it prices that boundary alone; the other three change the
 // storage under the one technique, the last composing it across families - a deque built from stacks, whose peeks
 // rebalance, under the technique that peeks both ends at every step.
-public class WindowAggregateImplementationBenchmarks
+// Its arms are generated from WindowAggregateConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the window aggregate, the declared baseline marked so; this class keeps the workload and the width.
+[ArmConfigurations(typeof(WindowAggregateConfigurations))]
+public partial class WindowAggregateImplementationBenchmarks
 {
     private const int Seed = 239;
     private const int Length = 100_000;
@@ -34,43 +33,11 @@ public class WindowAggregateImplementationBenchmarks
         _values = [.. Enumerable.Range(0, Length).Select(_ => random.Next())];
     }
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int[] Monotonic() => WindowReadings.AggregatesOf<MonotonicDeque<int, MaxWindowOrder<int>>, int>(new(), _values, Width);
+    private int ScriptCapacity => Width + 1;
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] TwoStacks() => WindowReadings.AggregatesOf<TwoStackWindow<int, Maximum<int>>, int>(new(), _values, Width);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] HeapLazy() => WindowReadings.AggregatesOf<HeapWindow<int, MaxHeapOrder<int>>, int>(new(), _values, Width);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Scanned() => WindowReadings.AggregatesOf<ScanWindow<int, Maximum<int>>, int>(new(), _values, Width);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] MonotonicOverBoundedDeque() =>
-        WindowReadings.AggregatesOf<BoundedMonotonicWindow<int, MaxWindowOrder<int>, BoundedDeque<(int Position, int Key)>>, int>(new(new(Width + 1)), _values, Width);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] MonotonicOverCappedCircular() =>
-        WindowReadings.AggregatesOf<BoundedMonotonicWindow<int, MaxWindowOrder<int>, CappedDeque<(int Position, int Key), Deque<(int Position, int Key)>>>, int>(
-            new(new(Width + 1, new())), _values, Width);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] MonotonicOverCappedLinked() =>
-        WindowReadings.AggregatesOf<BoundedMonotonicWindow<int, MaxWindowOrder<int>, CappedDeque<(int Position, int Key), LinkedDeque<(int Position, int Key)>>>, int>(
-            new(new(Width + 1, new())), _values, Width);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] MonotonicOverCappedStackTriple() =>
-        WindowReadings.AggregatesOf<
-            BoundedMonotonicWindow<int, MaxWindowOrder<int>, CappedDeque<(int Position, int Key), StackTripleDeque<(int Position, int Key), EntryStack>>>, int>(
-            new(new(Width + 1, new(new(), new(), new()))), _values, Width);
+    private int[] Arm<TWindow>(TWindow configuration)
+        where TWindow : IWindowAggregate<int> =>
+        WindowReadings.AggregatesOf<TWindow, int>(configuration, _values, Width);
 }

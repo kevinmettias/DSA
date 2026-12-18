@@ -15,4 +15,16 @@ public sealed partial class LawConfigurationGeneratorTests
         Assert.NotNull(generated.GetTypeByMetadataName($"{ExperimentsProbeConstants.LawHolderName}+{ExperimentsProbeConstants.SteppedFactory}"));
         Assert.Null(generated.GetTypeByMetadataName($"{ExperimentsProbeConstants.LawHolderName}+Benchmarked"));
     }
+
+    [Fact]
+    public void Initialize_WithLawSuiteArguments_ClosesTheSuiteOverTheFactoryTypeAndThoseArguments()
+    {
+        var generated = ExperimentsGeneratorProbe.Generated(ExperimentsProbeConstants.OrderedLawHolder);
+        var plain = generated.GetTypeByMetadataName("Probe.Tests.OrderedLaws+Plain");
+
+        Assert.Empty(generated.GetDiagnostics().Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error));
+        Assert.Equal(
+            $"Probe.Tests.OrderedCounterLawTests<{ExperimentsProbeConstants.CounterName}, int>",
+            plain?.BaseType?.ToDisplayString());
+    }
 }

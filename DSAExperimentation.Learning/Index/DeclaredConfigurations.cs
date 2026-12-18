@@ -135,6 +135,11 @@ internal static class DeclaredConfigurations
     // <...> rather than metadata's bracketed assembly-qualified form.
     private static string DisplayNameOf(Type type)
     {
+        if (type.IsGenericParameter)
+        {
+            return type.Name;
+        }
+
         var prefix = type.DeclaringType is { } declaring
             ? DisplayNameOf(declaring) + "."
             : type.Namespace is { Length: > 0 } space

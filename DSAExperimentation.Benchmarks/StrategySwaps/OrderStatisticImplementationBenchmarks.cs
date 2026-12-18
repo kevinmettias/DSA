@@ -1,8 +1,6 @@
 using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
-using DSAExperimentation.DataStructures.Sequences.Sorted;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.OrderedSets;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -12,7 +10,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // the Fenwick counts, specialized to the values' universe. Each arm builds its set from empty. The composed
 // order-statistic tree (R6) runs twice: under the treap's balance, over the treap's comparer object and seed, so it
 // differs from the baseline only in the composition; and under AVL's, the combination no dedicated tree has.
-public class OrderStatisticImplementationBenchmarks
+// Its arms are generated from OrderStatisticSetConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the order-statistic set, the declared baseline marked so; this class keeps the workload and count.
+[ArmConfigurations(typeof(OrderStatisticSetConfigurations))]
+public partial class OrderStatisticImplementationBenchmarks
 {
     private const int Seed = 315;
 
@@ -28,30 +29,11 @@ public class OrderStatisticImplementationBenchmarks
         _values = [.. Enumerable.Range(0, Count).Select(_ => random.Next(Count))];
     }
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int[] Treap() => OrderStatisticRun.Of(new OrderStatisticTreap<int>(new Random(Seed)), _values);
+    private int Universe => Count;
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] SortedArray() => OrderStatisticRun.Of(new SortedArraySet<int>(), _values);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] FenwickCounts() => OrderStatisticRun.Of(new FenwickOrderStatisticSet(Count), _values);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] ComposedTreap() =>
-        OrderStatisticRun.Of(
-            new ComposedOrderStatisticTree<int, RuntimeComparer<int>, PriorityBalance, SubtreeSize<int>, int>(
-                new(Comparer<int>.Default), new PriorityBalance(new Random(Seed))),
-            _values);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] ComposedAvl() =>
-        OrderStatisticRun.Of(
-            new ComposedOrderStatisticTree<int, NaturalOrderComparer<int>, HeightBalance, SubtreeSize<int>, int>(default, default),
-            _values);
+    private int[] Arm<TSet>(TSet configuration)
+        where TSet : IOrderStatisticSet<int> =>
+        OrderStatisticRun.Of(configuration, _values);
 }

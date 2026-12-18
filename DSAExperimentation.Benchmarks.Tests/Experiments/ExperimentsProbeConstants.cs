@@ -46,6 +46,13 @@ internal static class ExperimentsProbeConstants
             [Configuration("Plain", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified)]
             public static Counter Plain(int first) => new(first, 1);
         }
+
+        [Family(typeof(Counter), LawSuite = "OrderedCounterLawTests")]
+        public static class OrderedConfigurations
+        {
+            [Configuration("Plain", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, LawSuiteArguments = new[] { typeof(int) })]
+            public static Counter Plain(int first) => new(first, 1);
+        }
         """;
 
     public const string Suite = """
@@ -56,6 +63,11 @@ internal static class ExperimentsProbeConstants
             protected abstract TCounter Create(int first);
 
             public TCounter Made(int first) => Create(first);
+        }
+
+        public abstract class OrderedCounterLawTests<TConfiguration, TOrder>
+        {
+            protected abstract TConfiguration Create();
         }
         """;
 
@@ -78,6 +90,18 @@ internal static class ExperimentsProbeConstants
 
         [LawConfigurations(typeof(Probe.Families.UnsuitedConfigurations))]
         public static partial class UnsuitedLaws;
+        """;
+
+    public const string OrderedLawHolder = """
+        using DSAExperimentation.Experiments.Declarations;
+
+        namespace Probe.Tests;
+
+        [LawConfigurations(typeof(global::Probe.Families.OrderedConfigurations))]
+        public static partial class OrderedLaws
+        {
+            private const int First = 3;
+        }
         """;
 
     public const string ArmHolder = """

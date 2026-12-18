@@ -54,6 +54,17 @@ public sealed partial class DeclarationReaderTests
         Assert.Equal([true, false, false, false], declared.Select(configuration => DeclarationReader.IsSet(configuration.Facts, Baseline)));
     }
 
+    [Fact]
+    public void LawSuiteArgumentsOf_IsWhatTheConfigurationSuppliesAfterItsClosedType()
+    {
+        var compilation = ExperimentsGeneratorProbe.Compiled(ExperimentsProbeConstants.LawHolder);
+        var ordered = ExperimentsGeneratorProbe.FamilyNamed(compilation, "Probe.Families.OrderedConfigurations");
+        var (_, facts) = DeclarationReader.ConfigurationsOf(ordered).Single();
+
+        Assert.Equal("int", Assert.Single(DeclarationReader.LawSuiteArgumentsOf(facts)).ToDisplayString());
+        Assert.Empty(DeclarationReader.LawSuiteArgumentsOf(Declared().Select(declared => declared.Facts).First()));
+    }
+
     private static List<(IMethodSymbol Factory, AttributeData Facts)> Declared() =>
         [.. DeclarationReader.ConfigurationsOf(ExperimentsGeneratorProbe.Family(ExperimentsGeneratorProbe.Compiled(ExperimentsProbeConstants.LawHolder)))];
 }

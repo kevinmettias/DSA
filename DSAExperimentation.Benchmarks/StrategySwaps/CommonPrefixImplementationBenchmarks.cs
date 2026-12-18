@@ -1,7 +1,6 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
-using DSAExperimentation.DataStructures.Sequences.Text;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.DataStructures.Capabilities.SubstringIndexes;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.SubstringIndexes;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -12,7 +11,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // recursion, so it separates the sparse table's O(1) query from leaving the recursive tree (the review of 2026-12-09,
 // its intermediate rungs). Preparation is in every row, so the suffix array's O(n log n) build stands against the direct
 // comparison's none; the periodic text is where the direct comparison's long scans show.
-public class CommonPrefixImplementationBenchmarks
+// Its arms are generated from CommonPrefixConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the queries, the declared baseline marked so; this class keeps the workload.
+[ArmConfigurations(typeof(CommonPrefixConfigurations))]
+public partial class CommonPrefixImplementationBenchmarks
 {
     private CommonPrefixWorkload _workload = null!;
 
@@ -25,26 +27,11 @@ public class CommonPrefixImplementationBenchmarks
     [GlobalSetup]
     public void Setup() => _workload = CommonPrefixWorkload.Build(Shape, Length);
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int[] SuffixArrayOverSegmentTree() =>
-        CommonPrefixRun.Of(new LongestCommonPrefixQueries<SegmentTree<int, Minimum<int>>>(new SuffixArray(_workload.Text), values => new(values)), _workload);
+    private string Text => _workload.Text;
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] SuffixArrayOverBottomUpTree() =>
-        CommonPrefixRun.Of(
-            new LongestCommonPrefixQueries<BottomUpSegmentTree<int, Minimum<int>>>(new SuffixArray(_workload.Text), values => new(values)), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] SuffixArrayOverSparseTable() => CommonPrefixRun.Of(new LongestCommonPrefixQueries<SparseTable<int, Minimum<int>>>(new SuffixArray(_workload.Text), values => new(values)), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Hashed() => CommonPrefixRun.Of(new HashedCommonPrefix(_workload.Text), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Direct() => CommonPrefixRun.Of(new DirectCommonPrefix(_workload.Text), _workload);
+    private int[] Arm<TQueries>(TQueries configuration)
+        where TQueries : ICommonPrefixQueries =>
+        CommonPrefixRun.Of(configuration, _workload);
 }

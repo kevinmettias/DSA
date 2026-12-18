@@ -25,7 +25,7 @@ public sealed partial class FamilyDeclarationsBenchmarkTests
 
         Assert.Equal(
             Sorted(declared.Configurations.Where(configuration => configuration.Facts.Benchmarked).Select(configuration => configuration.ClosedType)),
-            Sorted(arms.SelectMany(arm => ConfigurationsBuiltBy(arm, declared.Facts.Contract))));
+            Sorted(arms.SelectMany(arm => ConfigurationsBuiltBy(arm, declared))));
     }
 
     [Theory]
@@ -37,7 +37,7 @@ public sealed partial class FamilyDeclarationsBenchmarkTests
 
         Assert.Equal(
             Assert.Single(declared.Configurations, configuration => configuration.Facts.Baseline).ClosedType,
-            Assert.Single(ConfigurationsBuiltBy(baseline, declared.Facts.Contract)));
+            Assert.Single(ConfigurationsBuiltBy(baseline, declared)));
     }
 
     [Theory]
@@ -81,8 +81,8 @@ public sealed partial class FamilyDeclarationsBenchmarkTests
         benchmark.GetMethods(BindingFlags.Public | BindingFlags.Instance).Where(method => method.GetCustomAttribute<BenchmarkAttribute>() is not null);
 
     // The types an arm constructs that state the family's contract: its configuration, not the components inside it.
-    private static IEnumerable<Type> ConfigurationsBuiltBy(MethodInfo arm, Type contract) =>
-        ArmConstructions.ConstructedTypes(arm).Where(contract.IsAssignableFrom);
+    private static IEnumerable<Type> ConfigurationsBuiltBy(MethodInfo arm, DeclaredFamily family) =>
+        ArmConstructions.ConstructedTypes(arm).Where(family.States);
 
     private static List<string> Sorted(IEnumerable<Type> types) => [.. types.Select(type => type.ToString()).Order(StringComparer.Ordinal)];
 }
