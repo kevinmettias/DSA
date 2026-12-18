@@ -1,11 +1,13 @@
 using System.Reflection;
 using System.Reflection.Emit;
+using DSAExperimentation.Experiments.Declarations;
 
 namespace DSAExperimentation.Benchmarks.Tests.Experiments;
 
-// The types a benchmark arm constructs, read from its compiled body (phase 5, P5.1). Every strategy-swap arm builds its
-// configuration inline - `new X<...>(...)` handed to its readings - so each configuration and each of its components is a
-// newobj instruction in the arm's IL. Walking the instruction stream with the operand sizes System.Reflection.Emit's
+// The types a benchmark arm constructs, read from its compiled body (phase 5, P5.1). A hand-written strategy-swap arm
+// builds its configuration inline - `new X<...>(...)` handed to its readings - so each configuration and each of its
+// components is a newobj instruction in the arm's IL; a generated arm (P5.3) calls its configuration's declared
+// factory, whose return type is the configuration's. Walking the instruction stream with the operand sizes System.Reflection.Emit's
 // opcode table gives, and resolving each newobj's constructor token, names those types exactly, generic arguments and
 // all, with no source parsing. The declaration test keeps the ones that state the family's contract.
 internal static class ArmConstructions
@@ -20,7 +22,8 @@ internal static class ArmConstructions
             .OfType<OpCode>()
             .ToDictionary(opCode => opCode.Value);
 
-    // The declaring type of every constructor the method's body calls with newobj, in instruction order.
+    // The declaring type of every constructor the method's body calls with newobj, and the return type of every declared
+    // factory it calls, in instruction order.
     internal static List<Type> ConstructedTypes(MethodInfo method)
     {
         var il = method.GetMethodBody()?.GetILAsByteArray() ?? [];
@@ -33,6 +36,12 @@ internal static class ArmConstructions
             if (opCode == OpCodes.Newobj && method.Module.ResolveMethod(BitConverter.ToInt32(il, offset)) is { DeclaringType: { } type })
             {
                 types.Add(type);
+            }
+
+            if (opCode == OpCodes.Call && method.Module.ResolveMethod(BitConverter.ToInt32(il, offset)) is MethodInfo factory
+                && factory.IsDefined(typeof(ConfigurationAttribute)))
+            {
+                types.Add(factory.ReturnType);
             }
 
             offset += OperandSize(opCode, il, offset);

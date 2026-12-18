@@ -1,4 +1,6 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Arenas;
 using DSAExperimentation.Mechanisms.Allocation;
 using DSAExperimentation.Mechanisms.Allocation.Arenas;
 
@@ -13,7 +15,11 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // the free-list arena, with no allocator at all. The free-list pair hands out the same slots by the same rule, once
 // composed and once fused into the slot array, so it measures the composition boundary alone. Each row builds its arena
 // inside the timed call.
-public class GenerationalArenaBenchmarks
+// Its arms are generated from GenerationalArenaConfigurations (phase 5, P5.3): one per configuration declared
+// benchmarked, each Arm over the arena, the declared baseline marked so; this class keeps the workload and what a
+// factory takes.
+[ArmConfigurations(typeof(GenerationalArenaConfigurations))]
+public partial class GenerationalArenaBenchmarks
 {
     private const int Seed = 4111;
     private const int Steps = 100_000;
@@ -68,38 +74,9 @@ public class GenerationalArenaBenchmarks
         return belowTarget;
     }
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public long SmallestFreeSlots() =>
-        ArenaReadings.ChecksumOf(new GenerationalArena<int, SmallestFreeAllocator, WrappingGenerations>(new SmallestFreeAllocator(0)), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long QueueSlots() =>
-        ArenaReadings.ChecksumOf(
-            new GenerationalArena<int, QueueSmallestFreeAllocator<IntMinBinaryHeap>, WrappingGenerations>(new(0, new())), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long ScannedSlots() =>
-        ArenaReadings.ChecksumOf(new GenerationalArena<int, ScanSmallestFreeAllocator, WrappingGenerations>(new ScanSmallestFreeAllocator(0)), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long RetiringSmallestFreeSlots() =>
-        ArenaReadings.ChecksumOf(new GenerationalArena<int, SmallestFreeAllocator, RetiringGenerations>(new SmallestFreeAllocator(0)), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long FreeListSlots() =>
-        ArenaReadings.ChecksumOf(new GenerationalArena<int, FreeListAllocator, WrappingGenerations>(new FreeListAllocator()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long Dense() =>
-        ArenaReadings.ChecksumOf(new DenseGenerationalArena<int, SmallestFreeAllocator>(new SmallestFreeAllocator(0)), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long FreeList() => ArenaReadings.ChecksumOf(new FreeListArena<int>(), _script);
+    private long Arm<TArena>(TArena configuration)
+        where TArena : IGenerationalArena<int> =>
+        ArenaReadings.ChecksumOf(configuration, _script);
 }

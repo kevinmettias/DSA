@@ -2622,7 +2622,7 @@ Bottom to top. The first three are peers, and every tier above them reads only t
 | 4. LeetCode solutions | `DSAExperimentation.LeetCode.Solutions/**`, and at its root `DSAExperimentation.LeetCode/**` (own projects) | One folder per problem, every strategy for it; at the root, LeetCode's own notation and answer rules (§17.11) |
 | 5. Harnesses | `DSAExperimentation.Tests/**` (the library's tiers), `DSAExperimentation.LeetCode.Solutions.Tests/**` and `DSAExperimentation.LeetCode.Tests/**` (tier 4), `DSAExperimentation.Benchmarks/**`, `DSAExperimentation.Benchmarks.Generators/**`, which writes the catalog benchmark classes at build time, and `DSAExperimentation.LeetCode.Harness/**`, what both harnesses share to run and judge the catalog's cases and to compare answers (§17.13) | Assertions and measurement, nothing else |
 | LeetCode catalog | `DSAExperimentation.LeetCode.Catalog/**` (own project), written only by `DSAExperimentation.LeetCode.Catalog.Sync` | What LeetCode says about each covered problem, and every case a harness runs on it, as a checked-in snapshot (§17.12). It reads no tier, and only harnesses read it |
-| Experiment declarations | `DSAExperimentation.Experiments/**` (own project) | Each strategy-swap family's configurations, declared once: the contract they state, and for each its closed type, construction, rung, role and status (phase 5, §17.10's decision log). It reads only the library; harnesses read it and hold it to their law suites and benchmark arms, and `DSAExperimentation.Experiments.Generators` writes their law configurations from it |
+| Experiment declarations | `DSAExperimentation.Experiments/**` (own project) | Each strategy-swap family's configurations, declared once: the contract they state, and for each its closed type, construction, rung, role and status (phase 5, §17.10's decision log). It reads only the library; harnesses read it and hold it to their law suites and benchmark arms, and `DSAExperimentation.Experiments.Generators` writes their law configurations and benchmark arms from it |
 
 Domain is a peer of DataStructures and Algorithms, not a tier above them. The owner ruled it as
 fundamental as they are (2026-11-01). A triangle's angles, a die's faces and a keypad's letters
@@ -6606,6 +6606,51 @@ values unless that measures slower than making and unmaking moves. The foundatio
     One provisional waiver: Nomos counts a `///` comment as a type member, so `LawGeneratorConstants`, which
     holds nothing but constants, is told to move them to a type of their own (IMPROVEMENT-WORKLIST, Nomos tooling
     issues, N9, recorded with its reproduction).
+- **Benchmark arms generated from the declarations (phase 5's P5.3).** Seven strategy-swap classes - the smallest-free
+  allocator, contiguous allocator, generational arena, deadline queue, expiring set, LRU and LFU caches - listed
+  their 46 arms by hand, one `[Benchmark]` method per configuration. `DSAExperimentation.Experiments.Generators` now
+  writes them. A benchmark class becomes partial, carries `[ArmConfigurations(typeof(<family>))]` and marks one
+  generic method `[ArmTemplate]` - the family's consumer call, written once over its configuration - and the
+  generator writes into it one `[Benchmark]` arm per configuration the family declares Benchmarked: named as
+  declared, the template's body with the configuration's closed type and its factory's call in place, the template's
+  other attributes copied as written, and the declared baseline marked `Baseline = true`.
+  - *Binding.* A factory parameter binds to the marked class's member of that name, capitalized - a property or
+    constant read, anything else called - through the same rule P5.2's law configurations use, now extracted with
+    the declaration reader into `MemberBinding` and `DeclarationReader`. The benchmark classes state only what the
+    workload and the run choose: `First = 0`, `Capacity` and `Capacity => Held`, the same seeds, and the same
+    `Priorities()` and `Towers()` streams as their hand-written arms. Because the arm's body is the template's
+    expression with the configuration substituted, it calls the consumer with the concrete closed type just as the
+    hand-written arm did.
+  - *Comparability.* `FamilyAttribute` gains `Incomparable`, the reason some configurations' answers differ from the
+    baseline's by design; `ContiguousAllocatorConfigurations` states its first-fit/best-fit reason there, and
+    `ArmAgreement` retires its hand-listed `ContiguousAllocatorBenchmarks` entry, building the incomparable set from
+    the list and the declarations. `FamilyDeclarationsTests` holds the reason and the flags consistent.
+  - *Unchanged, checked.* BenchmarkDotNet's flat case list for the seven classes is the same 46 arms under the same
+    names, and `workload-fingerprints` over them is identical before and after (seven classes, 46 lines each);
+    parameters, scope and baseline are unchanged. `FamilyDeclarationsBenchmarkTests` and the generator's probe tests
+    read the arm names and baseline from the generated assembly.
+  - *Pending measurement.* The A/A between the hand-written and generated builds over these classes is the phase's
+    measurement pass (IMPROVEMENT-WORKLIST, "L12 phase 5") and has not been run; the case-list and fingerprint checks
+    establish that the cases and workloads are identical without it.
+  - *Mutations,* each restored byte-identically. Writing arms for every configuration rather than the benchmarked
+    ones stops the build; never marking the baseline fails three tests (the writer's, the text's and the family
+    declaration's baseline check); dropping the template's attributes fails the scope test and the text test;
+    omitting the factory call's substitution stops the build; and writing arms for Verified configurations too
+    stops the build.
+  - *The generator's tests.* `ExperimentsGeneratorProbe` compiles the probe family into an assembly of its own and a
+    consuming assembly holding the suite, the consumer and a marked benchmark class with an `[ArmTemplate]` method.
+    Eighteen new tests over it name what they hold: one arm per benchmarked configuration
+    (`ArmConfigurationGeneratorTests`); the baseline mark and the refusal of a class with no template
+    (`ArmConfigurationWriterTests`); which method is the template and how its type parameter and parameter substitute
+    (`ArmTemplateTests`); the copied usings and attributes, the baseline mark and the arm's text (`ArmTextTests`);
+    and the declarations and member binding the two generators share (`DeclarationReaderTests`,
+    `MemberBindingTests`).
+  - *Refusal.* A benchmark class with no `[ArmTemplate]` method of one type parameter and one parameter whose body is
+    one expression becomes an `#error` naming the class, so the build stops at the class that is wrong.
+  - *Lint.* No finding on changed lines and no new waiver. `ArmConfigurationGenerator` registers the mark,
+    `ArmConfigurationWriter` reads the family's declarations, `ArmTemplate` substitutes the template's syntax and
+    carries its usings and attributes, `ArmText` holds the generated text, and `DeclarationReader` and
+    `MemberBinding` are shared with P5.2's law generator.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -8930,7 +8975,7 @@ next three. Where each stands:
 | Frontier | General, intermediate and dedicated realizations are explored | Audited on 2026-12-10, below |
 | Composition | Strategies are combined across families | The cross-family rows of 2026-12-08 and the general arms over other families' contracts: allocators over heaps and ordered sets, arenas over allocators, expiring sets over deadline queues, best fit over order-statistic sets, prefix queries over range minima |
 | Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); runs 30 to 36 reproduced twenty-six classes under §21.5, five of them at least twice and two of those three times, and §21.16 to §21.18 and §21.20 to §21.22 give each claim's standing; fifteen classes have a peak working set reading (§21.21) |
-| Discovery | A new implementation is admitted declaratively | Begun: eight families' configurations are declared once (P5.1, §17.10's decision log), and their law configurations are generated from the declarations (P5.2); their benchmark arms are still written by hand until P5.3 generates them. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
+| Discovery | A new implementation is admitted declaratively | Begun: eight families' configurations are declared once (P5.1, §17.10's decision log), their law configurations and strategy-swap benchmark arms are generated from the declarations (P5.2 and P5.3), and the seven generated benchmark classes take their baseline and comparability from the declarations. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
 
 **The frontier audit (2026-12-10).** Each family entry was read for its arms' rungs (§21.10). Rungs 2, 4, 6 and 7 -
 the fully composed arm, its closed configurations, the dedicated and the problem-minimal arm - appear almost

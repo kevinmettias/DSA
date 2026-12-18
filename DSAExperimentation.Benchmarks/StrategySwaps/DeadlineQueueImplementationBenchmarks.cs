@@ -1,4 +1,6 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Timed;
 using DSAExperimentation.Mechanisms.Timed;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
@@ -11,7 +13,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // prices the boundary alone (the review of 2026-12-09, its intermediate rungs), so the other heaps' ratios to it are
 // the heap's. Each row builds its queue inside the timed call; the scanned list costs the pending timers a take, which
 // bounds the sizes.
-public class DeadlineQueueImplementationBenchmarks
+// Its arms are generated from DeadlineQueueConfigurations (phase 5, P5.3): one per configuration declared benchmarked,
+// each Arm over the queue, the declared baseline marked so; this class keeps the workload and what a factory takes.
+[ArmConfigurations(typeof(DeadlineQueueConfigurations))]
+public partial class DeadlineQueueImplementationBenchmarks
 {
     private const int Seed = 4242;
     private const int Timers = 50_000;
@@ -36,35 +41,9 @@ public class DeadlineQueueImplementationBenchmarks
         }
     }
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public List<int> BinaryHeapFixed() => DeadlineReadings.FiredOf<DeadlineQueue<int>, int>(new DeadlineQueue<int>(), _timers);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> BinaryHeapEntries() =>
-        DeadlineReadings.FiredOf<PriorityDeadlineQueue<int, Heap<DeadlineEntry<int>, DeadlineOrder<int>>>, int>(new(new()), _timers);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> PairingHeapEntries() =>
-        DeadlineReadings.FiredOf<PriorityDeadlineQueue<int, PairingHeap<DeadlineEntry<int>, DeadlineOrder<int>>>, int>(new(new()), _timers);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> SkewHeapEntries() =>
-        DeadlineReadings.FiredOf<PriorityDeadlineQueue<int, SkewHeap<DeadlineEntry<int>, DeadlineOrder<int>>>, int>(new(new()), _timers);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> BinomialHeapEntries() =>
-        DeadlineReadings.FiredOf<PriorityDeadlineQueue<int, BinomialHeap<DeadlineEntry<int>, DeadlineOrder<int>>>, int>(new(new()), _timers);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> Buckets() => DeadlineReadings.FiredOf<BucketedDeadlineQueue<int>, int>(new BucketedDeadlineQueue<int>(Horizon), _timers);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> ScannedList() => DeadlineReadings.FiredOf<ScanDeadlineQueue<int>, int>(new ScanDeadlineQueue<int>(), _timers);
+    private List<int> Arm<TQueue>(TQueue configuration)
+        where TQueue : IDeadlineQueue<int> =>
+        DeadlineReadings.FiredOf<TQueue, int>(configuration, _timers);
 }

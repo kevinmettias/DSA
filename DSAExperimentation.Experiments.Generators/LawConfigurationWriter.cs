@@ -4,19 +4,13 @@ using Microsoft.CodeAnalysis;
 
 namespace DSAExperimentation.Experiments.Generators;
 
-// One marked class's law configurations, read from its family's declarations. The family's FamilyAttribute names its
-// law suite (LawSuiteShape); each factory carrying a ConfigurationAttribute whose status is Verified becomes one
-// configuration (LawText). A configuration declared anything else is no law configuration and is not written. A class
-// or family the writer cannot read becomes an #error naming the class marked.
+// One marked class's law configurations, read from its family's declarations (DeclarationReader). The family names its
+// law suite (LawSuiteShape); each factory whose configuration is declared Verified becomes one configuration (LawText).
+// A configuration declared anything else is no law configuration and is not written. A class or family the writer
+// cannot read becomes an #error naming the class marked.
 internal static class LawConfigurationWriter
 {
-    private const string Declarations = "DSAExperimentation.Experiments.Declarations";
-    private const string FamilyAttribute = $"{Declarations}.FamilyAttribute";
-    private const string ConfigurationAttribute = $"{Declarations}.ConfigurationAttribute";
     private const string LawSuiteArgument = "LawSuite";
-    private const string Verified = "Verified";
-    private const int NameArgument = 0;
-    private const int StatusArgument = 3;
 
     /// <summary>The marked class's hint name and generated part.</summary>
     public static (string HintName, string Text) Write(GeneratorAttributeSyntaxContext attributed)
@@ -26,7 +20,7 @@ internal static class LawConfigurationWriter
             return (LawGeneratorConstants.HintName, LawText.Refusal(attributed.TargetSymbol, LawGeneratorConstants.MarksNoClass));
         }
 
-        var family = attributed.Attributes.FirstOrDefault()?.ConstructorArguments.FirstOrDefault().Value as INamedTypeSymbol;
+        var family = DeclarationReader.FamilyOf(attributed);
 
         return (LawText.HintOf(holder), TextOf(holder, family, attributed.SemanticModel.Compilation));
     }
@@ -43,43 +37,26 @@ internal static class LawConfigurationWriter
             return LawText.Refusal(holder, LawGeneratorConstants.IsNested);
         }
 
-        var lawSuite = LawSuiteOf(family);
+        var lawSuite = DeclarationReader.FamilyArgument(family, LawSuiteArgument);
 
         if (lawSuite is null || LawSuiteShape.Find(compilation, lawSuite) is not { } suite)
         {
             return LawText.Refusal(holder, $"names {family.Name}, whose law suite '{lawSuite}' is no generic abstract class of one type parameter declaring an abstract Create here");
         }
 
-        return LawText.Holder(holder, family, lawSuite, family.GetMembers().OfType<IMethodSymbol>().SelectMany(factory => ConfigurationsOf(factory, suite)));
+        var configurations = DeclarationReader.ConfigurationsOf(family)
+            .Where(declared => DeclarationReader.IsVerified(declared.Facts))
+            .Select(declared => ConfigurationOf(declared.Factory, declared.Facts, suite, holder));
+
+        return LawText.Holder(holder, family, lawSuite, configurations);
     }
 
-    private static string? LawSuiteOf(INamedTypeSymbol family) =>
-        AttributeOf(family, FamilyAttribute)?.NamedArguments.FirstOrDefault(argument => argument.Key == LawSuiteArgument).Value.Value as string;
-
-    // The factory's configuration, if it declares one Verified.
-    private static IEnumerable<string> ConfigurationsOf(IMethodSymbol factory, LawSuiteShape suite)
+    // One configuration, its unsupplied values bound in the marked class or a hand-written part of its own class.
+    private static string ConfigurationOf(IMethodSymbol factory, AttributeData facts, LawSuiteShape suite, INamedTypeSymbol holder)
     {
-        if (AttributeOf(factory, ConfigurationAttribute) is not { } facts || !IsVerified(facts))
-        {
-            yield break;
-        }
+        var name = DeclarationReader.NameOf(factory, facts);
+        INamedTypeSymbol[] scopes = [holder, .. holder.GetTypeMembers(name)];
 
-        var name = NameOf(factory, facts);
-
-        yield return LawText.Configuration(name, factory, suite);
+        return LawText.Configuration(name, factory, suite, scopes);
     }
-
-    // The status argument read by the name of the enum member it holds, so the generator depends on no ordinal.
-    private static bool IsVerified(AttributeData configuration) =>
-        configuration.ConstructorArguments.Length > StatusArgument
-        && configuration.ConstructorArguments[StatusArgument] is { Type: INamedTypeSymbol status, Value: { } value }
-        && status.GetMembers(Verified).OfType<IFieldSymbol>().Any(field => Equals(field.ConstantValue, value));
-
-    private static string NameOf(IMethodSymbol factory, AttributeData configuration) =>
-        configuration.ConstructorArguments.Length > NameArgument && configuration.ConstructorArguments[NameArgument].Value is string name
-            ? name
-            : factory.Name;
-
-    private static AttributeData? AttributeOf(ISymbol symbol, string attribute) =>
-        symbol.GetAttributes().FirstOrDefault(data => data.AttributeClass?.ToDisplayString() == attribute);
 }

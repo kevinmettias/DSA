@@ -2,6 +2,8 @@ using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.DataStructures.Sequences.Sorted;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Allocation;
 using DSAExperimentation.Mechanisms.Allocation;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
@@ -12,11 +14,16 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // in the library's binary heap), the bounded one, the general arm over that same heap, the int-specialized heap and the
 // pairing heap, the ordered-set arm over the AVL tree and the sorted array, and the scanned flags. Each row builds its
 // allocator inside the timed call.
-public class SmallestFreeAllocatorBenchmarks
+// Its arms are generated from SmallestFreeAllocatorConfigurations (phase 5, P5.3): one per configuration declared
+// benchmarked, each Arm over the allocator, the declared baseline marked so; this class keeps the workload and what a
+// factory takes.
+[ArmConfigurations(typeof(SmallestFreeAllocatorConfigurations))]
+public partial class SmallestFreeAllocatorBenchmarks
 {
     private const int Seed = 1845;
     private const int Steps = 65_536;
     private const int HalfDivisor = 2;
+    private const int First = 0;
 
     private int?[] _script = [];
 
@@ -73,38 +80,12 @@ public class SmallestFreeAllocatorBenchmarks
         script.AddRange(reservations);
     }
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public List<int> Dedicated() => AllocationReadings.ReservationsOf(new SmallestFreeAllocator(0), _script);
+    // The bounded allocator holds every seat.
+    private int Capacity => Held;
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> Bounded() => AllocationReadings.ReservationsOf(new BoundedAllocator(Held), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> QueueInHeap() =>
-        AllocationReadings.ReservationsOf(new QueueSmallestFreeAllocator<Heap<int, MinHeapOrder<int>>>(0, new()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> QueueInIntHeap() => AllocationReadings.ReservationsOf(new QueueSmallestFreeAllocator<IntMinBinaryHeap>(0, new()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> QueueInPairingHeap() =>
-        AllocationReadings.ReservationsOf(new QueueSmallestFreeAllocator<PairingHeap<int, MinHeapOrder<int>>>(0, new()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> OrderedInAvlTree() => AllocationReadings.ReservationsOf(new OrderedSmallestFreeAllocator<AvlTree<int>>(0, new()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> OrderedInSortedArray() =>
-        AllocationReadings.ReservationsOf(new OrderedSmallestFreeAllocator<SortedArraySet<int>>(0, new()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> Scan() => AllocationReadings.ReservationsOf(new ScanSmallestFreeAllocator(0), _script);
+    private List<int> Arm<TAllocator>(TAllocator configuration)
+        where TAllocator : ISmallestFreeAllocator =>
+        AllocationReadings.ReservationsOf(configuration, _script);
 }

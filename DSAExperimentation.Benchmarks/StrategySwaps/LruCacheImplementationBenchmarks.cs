@@ -1,6 +1,8 @@
 using DSAExperimentation.DataStructures;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Caches;
 using DSAExperimentation.Mechanisms.Caches;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
@@ -11,7 +13,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // skip list, and the scanned arrays. Most requests fall on a hot set half the capacity's size and the rest anywhere in
 // a universe eight times it, so every arm both hits and evicts. Each row builds its cache inside the timed call. The
 // scanned arrays cost O(capacity) a request, which bounds the sizes.
-public class LruCacheImplementationBenchmarks
+// Its arms are generated from LruCacheConfigurations (phase 5, P5.3): one per configuration declared benchmarked, each
+// Arm over the cache, the declared baseline marked so; this class keeps the workload and what a factory takes.
+[ArmConfigurations(typeof(LruCacheConfigurations))]
+public partial class LruCacheImplementationBenchmarks
 {
     private const int Seed = 146;
     private const int Requests = 50_000;
@@ -46,33 +51,14 @@ public class LruCacheImplementationBenchmarks
     // What a miss loads: the key itself.
     private static int Load(int key) => key;
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int Dedicated() => CacheReadings.HitsOf<LruCache<int, int>, int, int>(new LruCache<int, int>(Capacity), _requests, Load);
+    // The streams the treap draws its priorities from and the skip list its towers, both from the tree seed.
+    private static Random Priorities() => new(TreeSeed);
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int LinkedPolicy() =>
-        CacheReadings.HitsOf<PolicyCache<int, int, LruEvictionPolicy<int>>, int, int>(new(Capacity, new()), _requests, Load);
+    private static Random Towers() => new(TreeSeed);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int StampsInAvlTree() =>
-        CacheReadings.HitsOf<PolicyCache<int, int, StampedLruPolicy<int, AvlTree<long>>>, int, int>(new(Capacity, new(new AvlTree<long>())), _requests, Load);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int StampsInTreap() =>
-        CacheReadings.HitsOf<PolicyCache<int, int, StampedLruPolicy<int, Treap<long>>>, int, int>(
-            new(Capacity, new(new Treap<long>(new Random(TreeSeed)))), _requests, Load);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int StampsInSkipList() =>
-        CacheReadings.HitsOf<PolicyCache<int, int, StampedLruPolicy<int, SkipList<long>>>, int, int>(
-            new(Capacity, new(new SkipList<long>(new Random(TreeSeed)))), _requests, Load);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int ScannedArrays() => CacheReadings.HitsOf<ScanLruCache<int, int>, int, int>(new ScanLruCache<int, int>(Capacity), _requests, Load);
+    private int Arm<TCache>(TCache configuration)
+        where TCache : ICache<int, int> =>
+        CacheReadings.HitsOf<TCache, int, int>(configuration, _requests, Load);
 }

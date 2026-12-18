@@ -1,6 +1,8 @@
 using DSAExperimentation.DataStructures;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 using DSAExperimentation.DataStructures.Sequences.Linked;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Caches;
 using DSAExperimentation.Mechanisms.Caches;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
@@ -11,7 +13,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // cache under the same buckets as a policy beside its own map, the policy cache with its ranks in an AVL tree and in a
 // skip list, and the scanned arrays. Each row builds its cache inside the timed call; the scanned arrays cost
 // O(capacity) a request, which bounds the sizes.
-public class LfuCacheImplementationBenchmarks
+// Its arms are generated from LfuCacheConfigurations (phase 5, P5.3): one per configuration declared benchmarked, each
+// Arm over the cache, the declared baseline marked so; this class keeps the workload and what a factory takes.
+[ArmConfigurations(typeof(LfuCacheConfigurations))]
+public partial class LfuCacheImplementationBenchmarks
 {
     private const int Seed = 460;
     private const int Requests = 50_000;
@@ -46,28 +51,12 @@ public class LfuCacheImplementationBenchmarks
     // What a miss loads: the key itself.
     private static int Load(int key) => key;
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int Dedicated() => CacheReadings.HitsOf<LfuCache<int, int>, int, int>(new LfuCache<int, int>(Capacity), _requests, Load);
+    // The stream the skip list draws its towers from.
+    private static Random Towers() => new(SkipListSeed);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int BucketPolicy() =>
-        CacheReadings.HitsOf<PolicyCache<int, int, LfuEvictionPolicy<int>>, int, int>(new(Capacity, new()), _requests, Load);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int RanksInAvlTree() =>
-        CacheReadings.HitsOf<PolicyCache<int, int, RankedLfuPolicy<int, AvlTree<(long Count, long Tick)>>>, int, int>(
-            new(Capacity, new(new AvlTree<(long Count, long Tick)>())), _requests, Load);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int RanksInSkipList() =>
-        CacheReadings.HitsOf<PolicyCache<int, int, RankedLfuPolicy<int, SkipList<(long Count, long Tick)>>>, int, int>(
-            new(Capacity, new(new SkipList<(long Count, long Tick)>(new Random(SkipListSeed)))), _requests, Load);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int ScannedArrays() => CacheReadings.HitsOf<ScanLfuCache<int, int>, int, int>(new ScanLfuCache<int, int>(Capacity), _requests, Load);
+    private int Arm<TCache>(TCache configuration)
+        where TCache : ICache<int, int> =>
+        CacheReadings.HitsOf<TCache, int, int>(configuration, _requests, Load);
 }

@@ -2,45 +2,49 @@ using DSAExperimentation.Experiments.Generators;
 
 namespace DSAExperimentation.Benchmarks.Tests.Experiments;
 
-// The text the law generator writes, over LawGeneratorProbe's compilation.
+// The text the law generator writes, over ExperimentsGeneratorProbe's compilation.
 public sealed partial class LawTextTests
 {
     // The override the probe's suite gives a counter configuration.
-    private const string CounterOverride = $"protected override global::{LawProbeConstants.CounterName} Create(int first) =>";
+    private const string CounterOverride = $"protected override global::{ExperimentsProbeConstants.CounterName} Create(int first) =>";
 
     [Fact]
     public void HintOf_IsTheMarkedClassesFullNameWithTheGeneratedEnding() =>
         Assert.Equal(
-            $"{LawProbeConstants.HolderName}.{LawGeneratorConstants.HintName}",
-            LawText.HintOf(LawGeneratorProbe.MarkedClass(LawGeneratorProbe.TestCompilation(LawProbeConstants.Holder))));
+            $"{ExperimentsProbeConstants.LawHolderName}.{LawGeneratorConstants.HintName}",
+            LawText.HintOf(ExperimentsGeneratorProbe.MarkedClass(
+                ExperimentsGeneratorProbe.Compiled(ExperimentsProbeConstants.LawHolder), ExperimentsProbeConstants.LawHolderName)));
 
     [Fact]
     public void Refusal_IsAnErrorDirectiveNamingTheRefusedAndWhy() =>
         Assert.Contains(
-            $"#error LawConfigurationGenerator: {LawProbeConstants.HolderName} {LawGeneratorConstants.IsNested}",
-            LawText.Refusal(LawGeneratorProbe.MarkedClass(LawGeneratorProbe.TestCompilation(LawProbeConstants.Holder)), LawGeneratorConstants.IsNested),
+            $"#error LawConfigurationGenerator: {ExperimentsProbeConstants.LawHolderName} {LawGeneratorConstants.IsNested}",
+            LawText.Refusal(
+                ExperimentsGeneratorProbe.MarkedClass(
+                    ExperimentsGeneratorProbe.Compiled(ExperimentsProbeConstants.LawHolder), ExperimentsProbeConstants.LawHolderName),
+                LawGeneratorConstants.IsNested),
             StringComparison.Ordinal);
 
     [Fact]
     public void Holder_IsAPartOfTheMarkedClassInItsNamespace()
     {
-        var text = LawGeneratorProbe.GeneratedText(LawProbeConstants.Holder);
+        var text = ExperimentsGeneratorProbe.GeneratedText(ExperimentsProbeConstants.LawHolder);
 
-        Assert.Contains($"namespace {LawProbeConstants.HolderNamespace};", text, StringComparison.Ordinal);
-        Assert.Contains($"partial class {LawProbeConstants.HolderClass}", text, StringComparison.Ordinal);
+        Assert.Contains($"namespace {ExperimentsProbeConstants.LawHolderNamespace};", text, StringComparison.Ordinal);
+        Assert.Contains($"partial class {ExperimentsProbeConstants.LawHolderClass}", text, StringComparison.Ordinal);
     }
 
     [Fact]
     public void Configuration_OverridesCreateWithTheSuitesAccessToCallTheFactory()
     {
-        var compilation = LawGeneratorProbe.TestCompilation(LawProbeConstants.Holder);
-        var suite = LawSuiteShape.Find(compilation, LawProbeConstants.SuiteName);
+        var compilation = ExperimentsGeneratorProbe.Compiled(ExperimentsProbeConstants.LawHolder);
+        var suite = LawSuiteShape.Find(compilation, ExperimentsProbeConstants.SuiteName);
         Assert.NotNull(suite);
 
-        var stepped = LawGeneratorProbe.Factory(compilation, LawProbeConstants.SteppedFactory);
-        var text = LawText.Configuration(LawProbeConstants.SteppedFactory, stepped, suite);
+        var stepped = ExperimentsGeneratorProbe.Factory(compilation, ExperimentsProbeConstants.SteppedFactory);
+        var text = LawText.Configuration(ExperimentsProbeConstants.SteppedFactory, stepped, suite, [ExperimentsGeneratorProbe.MarkedClass(compilation, ExperimentsProbeConstants.LawHolderName)]);
 
         Assert.Contains(CounterOverride, text, StringComparison.Ordinal);
-        Assert.Contains($"global::{LawProbeConstants.FamilyName}.{LawProbeConstants.SteppedFactory}(first, Step());", text, StringComparison.Ordinal);
+        Assert.Contains($"global::{ExperimentsProbeConstants.FamilyName}.{ExperimentsProbeConstants.SteppedFactory}(first, Step());", text, StringComparison.Ordinal);
     }
 }

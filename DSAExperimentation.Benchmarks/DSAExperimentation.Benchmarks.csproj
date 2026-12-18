@@ -27,6 +27,15 @@
     <ProjectReference Include="..\DSAExperimentation.LeetCode.Solutions\DSAExperimentation.LeetCode.Solutions.csproj" />
     <ProjectReference Include="..\DSAExperimentation.LeetCode.Catalog\DSAExperimentation.LeetCode.Catalog.csproj" />
     <ProjectReference Include="..\DSAExperimentation.LeetCode.Harness\DSAExperimentation.LeetCode.Harness.csproj" />
+    <ProjectReference Include="..\DSAExperimentation.Experiments\DSAExperimentation.Experiments.csproj" />
+  </ItemGroup>
+
+  <!-- Phase 5's generator writes the arms of each strategy-swap class marked ArmConfigurations from its family's
+       declarations (P5.3); it runs in the compiler and ships nothing into this assembly. -->
+  <ItemGroup>
+    <ProjectReference Include="..\DSAExperimentation.Experiments.Generators\DSAExperimentation.Experiments.Generators.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
   </ItemGroup>
 
   <!-- The catalog benchmark classes are written at build time, one per solution that names its LeetCode

@@ -60,6 +60,19 @@ public sealed partial class FamilyDeclarationsTests
             configuration.Facts.Status != ConfigurationStatus.Verified == !string.IsNullOrWhiteSpace(configuration.Facts.Reason),
             $"{configuration.Name} is declared {configuration.Facts.Status} with reason '{configuration.Facts.Reason}'"));
 
+    // The harness reads a declared family's reason in place of a hand-listed entry (P5.3), so the reason and the flags
+    // it explains cannot disagree.
+    [Theory]
+    [MemberData(nameof(Families))]
+    public void Incomparable_Stated_ExactlyWhenAConfigurationIsDeclaredNotComparable(string family)
+    {
+        var declared = Family(family);
+
+        Assert.Equal(
+            declared.Configurations.Any(configuration => !configuration.Facts.Comparable),
+            !string.IsNullOrWhiteSpace(declared.Facts.Incomparable));
+    }
+
     private static DeclaredFamily Family(string name) => FamilyDeclarations.All.Single(family => family.Declaration.Name == name);
 
     // The generic law suite the family names, found in this assembly.

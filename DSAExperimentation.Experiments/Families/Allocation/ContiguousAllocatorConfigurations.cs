@@ -8,9 +8,14 @@ namespace DSAExperimentation.Experiments.Families.Allocation;
 // The contiguous allocators (program S; phase 5, P5.1): first fit by a free list and by a scan of one flag per identity,
 // best fit by a free list and with the free runs indexed by size in any order-statistic set. Best fit and first fit hand
 // out different starts for one script, so the best-fit configurations' answers are not comparable with the first-fit
-// baseline's (ArmAgreement's entry for ContiguousAllocatorBenchmarks).
+// baseline's; the family states why, which the benchmark harness reads (P5.3).
 /// <summary>The contiguous allocator family's configurations.</summary>
-[Family(typeof(IContiguousAllocator), LawSuite = "ContiguousAllocatorLawTests", Benchmark = "ContiguousAllocatorBenchmarks")]
+[Family(
+    typeof(IContiguousAllocator),
+    LawSuite = "ContiguousAllocatorLawTests",
+    Benchmark = "ContiguousAllocatorBenchmarks",
+    Incomparable = "First-fit and best-fit are two selection rules that hand out different starts for the same requests; the arms "
+        + "of each rule agree, which ContiguousAllocatorBenchmarksTests holds.")]
 public static class ContiguousAllocatorConfigurations
 {
     /// <summary>First fit over a free list.</summary>

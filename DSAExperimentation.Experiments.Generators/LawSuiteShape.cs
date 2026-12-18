@@ -8,12 +8,11 @@ namespace DSAExperimentation.Experiments.Generators;
 // A family's law suite as each generated configuration derives it: the generic abstract class of one type parameter the
 // family names, found in the compilation being generated, and its abstract Create, which gives every override its access
 // and parameters and decides how a factory's parameters bind. One the suite's Create also takes is passed through by
-// name; any other is the value of a member of the same name, capitalized, that the marked class or a hand-written part
-// of the configuration's class declares - a seeded Random, a fixed capacity, a scope per arena.
+// name; any other is bound by MemberBinding to the marked class or a hand-written part of the configuration's class - a
+// seeded Random, a fixed capacity, a scope per arena.
 internal sealed class LawSuiteShape(INamedTypeSymbol suite, IMethodSymbol create)
 {
     private const string CreateName = "Create";
-    private const string ListSeparator = ", ";
 
     private readonly HashSet<string> _passedThrough = [.. create.Parameters.Select(parameter => parameter.Name)];
 
@@ -21,7 +20,7 @@ internal sealed class LawSuiteShape(INamedTypeSymbol suite, IMethodSymbol create
     public string Access { get; } = SyntaxFacts.GetText(create.DeclaredAccessibility);
 
     /// <summary>Gets the override's parameter list, as the suite's Create declares it.</summary>
-    public string Parameters { get; } = string.Join(ListSeparator, create.Parameters.Select(
+    public string Parameters { get; } = string.Join(GeneratorConstants.ListSeparator, create.Parameters.Select(
         parameter => $"{parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)} {parameter.Name}"));
 
     /// <summary>The suite named <paramref name="name"/> in the compilation, or none if no generic abstract class of one type
@@ -39,9 +38,7 @@ internal sealed class LawSuiteShape(INamedTypeSymbol suite, IMethodSymbol create
     public string DerivedFor(IMethodSymbol factory) =>
         suite.Construct(factory.ReturnType).ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
 
-    /// <summary>The arguments the override passes the factory.</summary>
-    public string ArgumentsFor(IMethodSymbol factory) => string.Join(ListSeparator, factory.Parameters.Select(ArgumentFor));
-
-    private string ArgumentFor(IParameterSymbol parameter) =>
-        _passedThrough.Contains(parameter.Name) ? parameter.Name : $"{char.ToUpperInvariant(parameter.Name[0])}{parameter.Name.Substring(1)}()";
+    /// <summary>The arguments the override passes the factory, any the suite's Create does not take bound in the scopes.</summary>
+    public string ArgumentsFor(IMethodSymbol factory, IReadOnlyList<INamedTypeSymbol> scopes) =>
+        MemberBinding.ArgumentsFor(factory, _passedThrough, scopes);
 }

@@ -13303,7 +13303,17 @@ second and third are written out by hand, once per consumer:
     configurations over that arm.
   - Must not: weaken or drop a law; generate a configuration whose status is excluded.
 
-- **P5.3 Strategy-swap arms generated — SPECIFIED.**
+- **P5.3 Strategy-swap arms generated — BUILT 2026-12-18 (A/A pending)** (ARCHITECTURE §17.10's decision log).
+  - Built: `DSAExperimentation.Experiments.Generators` writes the seven strategy-swap classes' 46 benchmark arms from
+    their families' declarations, replacing every hand-written `[Benchmark]` method; each class is partial, carries
+    `[ArmConfigurations(typeof(<family>))]` and marks one generic `[ArmTemplate]` method over its configuration, and
+    keeps the workload and the values a factory takes. `FamilyAttribute` gains `Incomparable` for the contiguous
+    allocator's first-fit/best-fit reason, and `ArmAgreement` retires its hand-written entry for that class.
+    BenchmarkDotNet's flat case list is the same 46 names and `workload-fingerprints` is identical before and after;
+    five mutations of the generator are each caught by the build or their intended tests; eighteen new probe tests
+    cover the generator, writer, template, text, declaration reader and member binding. No new waiver. The
+    hand-written-versus-generated A/A remains the phase's measurement pass and has not been run; the done-when's
+    timing half is therefore open.
   - Change: for a family whose benchmark arms are one per configuration, the generator emits the arms
     from the declarations - each calling the family's consumer (`AllocationReadings`, `ExpiryReadings`,
     `ArenaReadings`, ...) with the concrete type, as the hand-written arms do - and the baseline arm and

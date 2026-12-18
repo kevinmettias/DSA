@@ -1,5 +1,6 @@
 using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.Benchmarks.StrategySwaps;
+using DSAExperimentation.Experiments.Declarations;
 
 namespace DSAExperimentation.Benchmarks.Tests;
 
@@ -33,8 +34,12 @@ internal static class ArmAgreement
         typeof(UniqueBinarySearchTreesIIBenchmarks),
     };
 
-    // Arms here answer differently by design, so the generic check only runs each one to completion.
-    public static IReadOnlyDictionary<Type, string> IncomparableAnswers { get; } = new Dictionary<Type, string>
+    // Arms here answer differently by design, so the generic check only runs each one to completion. A family whose
+    // arms are generated from its declarations states its reason there (phase 5, P5.3) and joins the classes listed.
+    public static IReadOnlyDictionary<Type, string> IncomparableAnswers { get; } =
+        ListedIncomparable().Concat(DeclaredIncomparable()).ToDictionary();
+
+    private static Dictionary<Type, string> ListedIncomparable() => new()
     {
         [typeof(GenerateRandomPointInACircleBenchmarks)] = RandomDraw,
         [typeof(ImplementRand10UsingRand7Benchmarks)] = RandomDraw,
@@ -54,11 +59,17 @@ internal static class ArmAgreement
             "LeetCode accepts any valid BST without the key, and one arm rebuilds a balanced tree where the other deletes in place.",
         [typeof(InsertIntoABinarySearchTreeBenchmarks)] =
             "LeetCode accepts any valid tree, and each arm answers with the root of the different tree it builds.",
-        [typeof(ContiguousAllocatorBenchmarks)] =
-            "First-fit and best-fit are two selection rules that hand out different starts for the same requests; the arms of each rule agree, which ContiguousAllocatorBenchmarksTests holds.",
         [typeof(RateLimitPolicyBenchmarks)] =
             "The token bucket and the sliding window are two admission policies at one average rate, and they admit different requests from the same stream; the bucket and GCRA agree, which RateLimitPolicyBenchmarksTests holds.",
     };
+
+    // Each declared family that states why its answers differ, keyed by its benchmark class.
+    private static IEnumerable<KeyValuePair<Type, string>> DeclaredIncomparable() =>
+        FamilyDeclarations.All
+            .Where(family => family.Facts is { Incomparable: not null, Benchmark: not null })
+            .Select(family => KeyValuePair.Create(
+                typeof(ContiguousAllocatorBenchmarks).Assembly.GetTypes().Single(type => type.Name == family.Facts.Benchmark),
+                family.Facts.Incomparable ?? string.Empty));
 
     private const string RandomDraw =
         "The problem asks for a random draw, and each arm consumes the seeded generator differently.";

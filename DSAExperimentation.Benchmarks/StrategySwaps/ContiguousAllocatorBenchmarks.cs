@@ -1,5 +1,7 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
 using DSAExperimentation.DataStructures.Sequences.Sorted;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Allocation;
 using DSAExperimentation.Mechanisms.Allocation;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
@@ -10,7 +12,11 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // best-fit over the run list and by size in the order-statistic treap and the sorted array. The first-fit arms answer
 // alike and the best-fit arms alike; the two rules answer differently, so a row's time includes the fragmentation its
 // own rule leaves. Each row builds its allocator inside the timed call.
-public class ContiguousAllocatorBenchmarks
+// Its arms are generated from ContiguousAllocatorConfigurations (phase 5, P5.3): one per configuration declared
+// benchmarked, each Arm over the allocator, the declared baseline marked so; this class keeps the workload and what a
+// factory takes.
+[ArmConfigurations(typeof(ContiguousAllocatorConfigurations))]
+public partial class ContiguousAllocatorBenchmarks
 {
     private const int Seed = 2502;
     private const int Steps = 20_000;
@@ -51,25 +57,12 @@ public class ContiguousAllocatorBenchmarks
         return script;
     }
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int[] FirstFit() => ContiguousReadings.AnswersOf(new FirstFitContiguousAllocator(Capacity), _script);
+    // The stream the size-indexed treap draws its priorities from.
+    private static Random Priorities() => new(TreapSeed);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] CellScan() => ContiguousReadings.AnswersOf(new CellScanContiguousAllocator(Capacity), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] BestFit() => ContiguousReadings.AnswersOf(new BestFitContiguousAllocator(Capacity), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] SizeIndexedInTreap() =>
-        ContiguousReadings.AnswersOf(new SizeIndexedBestFitAllocator<OrderStatisticTreap<long>>(Capacity, new(new Random(TreapSeed))), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] SizeIndexedInSortedArray() =>
-        ContiguousReadings.AnswersOf(new SizeIndexedBestFitAllocator<SortedArraySet<long>>(Capacity, new()), _script);
+    private int[] Arm<TAllocator>(TAllocator configuration)
+        where TAllocator : IContiguousAllocator =>
+        ContiguousReadings.AnswersOf(configuration, _script);
 }
