@@ -36,6 +36,14 @@ public sealed partial class SpecializationRecordTests
     }
 
     [Fact]
+    public void TheProbeRecord_CarriesItsDeclaredKind() =>
+        Assert.Equal(SpecializationKind.Refinement, ProbeConcept.ProbeSpecialization.Kind);
+
+    [Fact]
+    public void AKindOutsideTheEnum_IsRefused() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => ProbeRecord(kind: (SpecializationKind)int.MaxValue));
+
+    [Fact]
     public void From_AnEndThatIsNotAConcept_IsRefused() =>
         Assert.Throws<ArgumentException>(
             () => ProbeRecord(from: RelationshipEnd.LibraryType(typeof(Reduce))));
@@ -70,12 +78,14 @@ public sealed partial class SpecializationRecordTests
         RelationshipEnd? from = null,
         RelationshipEnd? to = null,
         SpecializationImplementations? implementations = null,
-        Type? evidence = null) =>
+        Type? evidence = null,
+        SpecializationKind kind = SpecializationKind.Refinement) =>
         new(
             from ?? RelationshipEnd.Concept(typeof(ProbeConcept)),
             to ?? RelationshipEnd.Concept(typeof(SpecializedProbeConcept)),
             implementations ?? new SpecializationImplementations(
                 [RelationshipEnd.LibraryType(typeof(Reduce))],
                 [RelationshipEnd.LibraryType(typeof(Reduce))]),
-            evidence ?? typeof(SpecializationRecordTests));
+            evidence ?? typeof(SpecializationRecordTests),
+            kind);
 }

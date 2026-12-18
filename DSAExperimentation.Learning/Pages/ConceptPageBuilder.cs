@@ -68,7 +68,8 @@ internal static class ConceptPageBuilder
                 TitleOf(relationship.To.Type),
                 relationship.Kind,
                 relationship.Evidence,
-                relationship.Source))
+                relationship.Source,
+                relationship.Variation))
             .OrderBy(related => related.Kind)
             .ThenBy(related => related.Evidence)
             .ThenBy(related => related.Statement, StringComparer.Ordinal)];
@@ -108,12 +109,24 @@ internal static class ConceptPageBuilder
             identities.Add(identity);
         }
 
+        var alternatives = CuratedRelationships.All
+            .Where(relationship => relationship.Kind == RelationshipKind.AlternativeTo
+                && relationship.From.Kind == RelationshipEndKind.LibraryType
+                && relationship.To.Kind == RelationshipEndKind.LibraryType)
+            .SelectMany(relationship => new[]
+            {
+                (From: relationship.From.Identity, To: relationship.To.Identity, relationship.Source),
+                (From: relationship.To.Identity, To: relationship.From.Identity, relationship.Source),
+            })
+            .ToLookup(alternative => alternative.From, alternative => (alternative.To, alternative.Source), StringComparer.Ordinal);
+
         return
         [
             .. identities.Select(identity => new ImplementationView(
                 identity,
                 index.Count(row => row.Kind == RelationshipKind.Uses && row.To == identity),
-                curated.GetValueOrDefault(identity))),
+                curated.GetValueOrDefault(identity),
+                alternatives.Contains(identity) ? [.. alternatives[identity]] : null)),
         ];
     }
 

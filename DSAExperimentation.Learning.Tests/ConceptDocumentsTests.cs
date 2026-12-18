@@ -140,7 +140,7 @@ public sealed partial class ConceptDocumentsTests
             "The proof obligation",
             "What fails when the guarantee is false",
             "The complexity changed",
-            "The kind of specialization",
+            "The specialization mechanism",
             "How each property is realized",
             "The abstractions eliminated",
 

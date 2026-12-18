@@ -24,5 +24,6 @@ internal sealed record GraphFold : Concept
         new SpecializationImplementations(
             [RelationshipEnd.LibraryType(typeof(CheckedFold))],
             [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold))]),
-        typeof(FoldTierBenchmarks));
+        typeof(FoldTierBenchmarks),
+        SpecializationKind.Refinement);
 }

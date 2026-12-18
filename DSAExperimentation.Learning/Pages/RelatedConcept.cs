@@ -14,7 +14,8 @@ internal sealed record RelatedConcept(
     string ToTitle,
     RelationshipKind Kind,
     EvidenceClass Evidence,
-    string Source)
+    string Source,
+    Variation? Variation)
 {
     // The plain sentence, for the orders and for anything that reads it as text.
     public string Statement => $"{FromTitle} {RelationshipKindText.Of(Kind)} {ToTitle}";

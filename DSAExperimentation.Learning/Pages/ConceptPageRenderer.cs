@@ -89,13 +89,20 @@ internal static class ConceptPageRenderer
                         .Append(ConceptPages.ConceptLinkTo(concept.FromType)).Append(") ")
                         .Append(RelationshipKindText.Of(concept.Kind)).Append(" [").Append(concept.ToTitle)
                         .Append("](").Append(ConceptPages.ConceptLinkTo(concept.ToType)).Append(") — ")
-                        .Append(concept.Source).Append(LearningConstants.LineFeed);
+                        .Append(concept.Source)
+                        .Append(VariationText(concept.Variation))
+                        .Append(LearningConstants.LineFeed);
                 }
             }
 
             text.Append(LearningConstants.LineFeed);
         }
     }
+
+    // A variation-scoped relationship names the variation it applies to, so a composition that holds
+    // only for one configuration does not read as the whole concept's.
+    private static string VariationText(Variation? variation) =>
+        variation is null ? string.Empty : $" — variation: {variation.Title}";
 
     // The graph is one hop from every concept page, even one whose related section is empty: the
     // edges the index records may be stated from another concept's page.
@@ -122,6 +129,7 @@ internal static class ConceptPageRenderer
             text.Append("### ").Append(view.Heading).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
             text.Append("- from: ").Append(fromTitle).Append(LearningConstants.LineFeed);
             text.Append("- to: ").Append(toTitle).Append(LearningConstants.LineFeed);
+            text.Append("- kind: ").Append(SpecializationKindText.Of(view.Record.Kind)).Append(LearningConstants.LineFeed);
             text.Append("- implementations realizing ").Append(fromTitle).Append(": ")
                 .Append(IdentitiesOf(view.Record.FromImplementations)).Append(LearningConstants.LineFeed);
             text.Append("- implementations realizing ").Append(toTitle).Append(": ")
@@ -182,6 +190,7 @@ internal static class ConceptPageRenderer
         {
             text.Append("- `").Append(implementation.Identity).Append("` — ")
                 .Append(ImplementationLine(implementation))
+                .Append(AlternativesText(implementation))
                 .Append(LearningConstants.LineFeed);
         }
 
@@ -203,6 +212,14 @@ internal static class ConceptPageRenderer
             ? $"{curated}; reached by {implementation.ReachingStrategies} enrolled strategies (derived)"
             : curated;
     }
+
+    // A curated implementation-level alternative is stated beside the type it is an alternative to,
+    // with the source of the claim, so two implementations of one capability never read as a subtype.
+    private static string AlternativesText(ImplementationView implementation) =>
+        implementation.Alternatives is { Count: > 0 } alternatives
+            ? $"; {SpecializationKindText.Of(SpecializationKind.AlternativeImplementation)} to "
+                + string.Join(", ", alternatives.Select(alternative => $"`{alternative.Identity}` (`{alternative.Source}`)"))
+            : string.Empty;
 
     private static void AppendExperiments(StringBuilder text, IReadOnlyList<(string Arm, string Baseline, DateOnly? Measured)> experiments)
     {

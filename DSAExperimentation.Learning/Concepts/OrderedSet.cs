@@ -48,5 +48,6 @@ internal sealed record OrderedSet : Concept
                 RelationshipEnd.LibraryType(typeof(LeftLeaningRedBlackTree<>)),
             ],
             [RelationshipEnd.LibraryType(typeof(BinarySearch))]),
-        typeof(ClosestNodesQueriesInABinarySearchTreeBenchmarks));
+        typeof(ClosestNodesQueriesInABinarySearchTreeBenchmarks),
+        SpecializationKind.Reduction);
 }

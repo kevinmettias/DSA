@@ -144,6 +144,10 @@ drops them and keeps the shape.
 
 - Declared: [Prefix difference](PrefixDifference.md) refines [Range aggregation](RangeAggregation.md) — DSAExperimentation/DataStructures/Sequences/Aggregates/PrefixSums.cs
 
+### composes
+
+- Declared: [Range aggregation](RangeAggregation.md) composes [Tree fold](TreeFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Segment/SegmentTree.cs — variation: Hierarchical halving
+
 ### requires
 
 - Declared: [Range aggregation](RangeAggregation.md) requires [Algebraic law](AlgebraicLaw.md) — DSAExperimentation/Domain/Mathematics/Algebra/Monoids/Groups/Addition.cs
@@ -156,6 +160,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: Range aggregation
 - to: Prefix difference
+- kind: refinement
 - implementations realizing Range aggregation: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree`2`, `DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable`2`
 - implementations realizing Prefix difference: `DSAExperimentation.DataStructures.Sequences.Aggregates.PrefixSums`2`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks
@@ -193,7 +198,7 @@ inversion and one combination, O(1), after an O(n) build. The price is on the ot
 update, O(log n) in the tree configurations, is an O(n) rebuild here, and range updates through an
 action have no prefix form at all.
 
-### The kind of specialization
+### The specialization mechanism
 
 An algebra strengthened from a monoid to a group, and a representation fixed to the running totals -
 a parameter fixed and a representation chosen, in the same sense as the boundary family's lower
@@ -231,6 +236,7 @@ inversion and a combination - at the cost of all updates.
 
 - from: Tree fold
 - to: Range aggregation
+- kind: composition
 - implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryCutFold`
 - implementations realizing Range aggregation: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`3`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks
@@ -268,7 +274,7 @@ The tree fold answers one question in O(n) and keeps nothing. The segment tree p
 and O(n) memory (an arena of 4n slots), and then answers a query or a point update in O(log n): at most
 two nodes straddle a range's ends on each level. A range update is O(log n) amortized with tags.
 
-### The kind of specialization
+### The specialization mechanism
 
 A representation chosen - every node's fold stored in the arena - with a capability it makes possible:
 the fold can stop at any node whose answer it already holds.
@@ -319,9 +325,9 @@ interfaces, and the contracts that refine it.
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2` — reached by 23 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2` — reached by 23 enrolled strategies (derived); alternative implementation to `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree`2` (`DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/FenwickTree.cs`)
 - `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`3` — reached by 4 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree`2` — reached by 38 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree`2` — reached by 38 enrolled strategies (derived); alternative implementation to `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2` (`DSAExperimentation/DataStructures/Graphs/Dags/Trees/Forests/FenwickTree.cs`)
 - `DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable`2` — reached by 0 enrolled strategies (derived)
 
 ## Experiments

@@ -32,9 +32,9 @@ internal static class SpecializationIndex
         GeneratedNote.Append(text, ConceptPages.RefreshCommand);
         text.Append("Every specialization record the concepts declare: the general concept, the concept it")
             .Append(LearningConstants.LineFeed);
-        text.Append("specializes to, and the evidence the record rests on. The record's eight aspects are")
+        text.Append("leads to, the kind of relationship between them, and the evidence the record rests on.")
             .Append(LearningConstants.LineFeed);
-        text.Append("prose under its heading on the specialized concept's page.")
+        text.Append("The record's eleven aspects are prose under its heading on the specialized concept's page.")
             .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
 
         foreach (var record in Records())
@@ -58,9 +58,10 @@ internal static class SpecializationIndex
     // evidence the record rests on, so the index states what the specialization actually pairs.
     private static void AppendRecord(StringBuilder text, SpecializationRecord record) =>
         text.Append("- [").Append(TitleOf(record.From.Type)).Append("](")
-            .Append(ConceptPages.LinkFromGenerated(record.From.Type)).Append(") specializes to [")
+            .Append(ConceptPages.LinkFromGenerated(record.From.Type)).Append(") to [")
             .Append(TitleOf(record.To.Type)).Append("](")
             .Append(ConceptPages.LinkFromGenerated(record.To.Type)).Append(") — ")
+            .Append(SpecializationKindText.Of(record.Kind)).Append(" — ")
             .Append(IdentitiesOf(record.FromImplementations)).Append(" to ")
             .Append(IdentitiesOf(record.ToImplementations)).Append("; evidence: `")
             .Append(record.Evidence.FullName).Append('`').Append(LearningConstants.LineFeed);

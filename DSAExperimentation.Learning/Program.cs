@@ -34,9 +34,9 @@ if (args is [IndexCommand])
 
     Console.WriteLine($"Wrote {rows.Count} relationships to {GeneratedIndex.RelativePath}, {strategiesWithReach} strategies among them.");
 
-    foreach (var group in rows.GroupBy(row => (row.Kind, row.Evidence)).OrderBy(group => group.Key.Kind).ThenBy(group => group.Key.Evidence))
+    foreach (var group in rows.GroupBy(row => (row.KindText, row.Evidence)).OrderBy(group => group.Key.KindText, StringComparer.Ordinal).ThenBy(group => group.Key.Evidence))
     {
-        Console.WriteLine($"  {group.Key.Kind} / {group.Key.Evidence}: {group.Count()}");
+        Console.WriteLine($"  {group.Key.KindText} / {group.Key.Evidence}: {group.Count()}");
     }
 
     return 0;

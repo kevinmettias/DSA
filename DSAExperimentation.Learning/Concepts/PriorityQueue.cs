@@ -53,5 +53,6 @@ internal sealed record PriorityQueue : Concept
                 RelationshipEnd.LibraryType(typeof(DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeap<,,>)),
                 RelationshipEnd.LibraryType(typeof(Heap<,>)),
             ]),
-        typeof(HeapSiftBenchmarks));
+        typeof(HeapSiftBenchmarks),
+        SpecializationKind.Representation);
 }

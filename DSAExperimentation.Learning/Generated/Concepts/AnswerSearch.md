@@ -122,6 +122,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: Monotone boundary search
 - to: Answer search over an integer range
+- kind: refinement
 - implementations realizing Monotone boundary search: `DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch`
 - implementations realizing Answer search over an integer range: `DSAExperimentation.Algorithms.Sequences.Searching.MonotonePredicateSearch`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.KokoEatingBananasBenchmarks
@@ -155,7 +156,7 @@ Both formulations probe O(log(width)) candidates over a range of width `width`: 
 evaluates the rule on each candidate, the lower bound compares two elements per candidate. The search
 counts match; the lower bound additionally needs O(n) storage the answer search does not.
 
-### The kind of specialization
+### The specialization mechanism
 
 A representation chosen - an integer interval and a computed rule in place of a stored sorted array -
 which widens the domain from a stored sequence to any feasibility question a caller can pose.

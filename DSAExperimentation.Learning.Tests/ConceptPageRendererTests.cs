@@ -54,6 +54,7 @@ public sealed partial class ConceptPageRendererTests
     {
         AssertRendered($"### {Heading()}");
         AssertRendered("The fixture names one guarantee a real record would state.");
+        AssertRendered($"- kind: {SpecializationKindText.Of(FixturePage().Specializations[0].Record.Kind)}");
     }
 
     [Fact]
@@ -112,6 +113,10 @@ public sealed partial class ConceptPageRendererTests
             + "; reached by 4 enrolled strategies (derived)");
 
     [Fact]
+    public void ACuratedImplementation_NamesItsAlternativeImplementationAndSource() =>
+        AssertRendered("; alternative implementation to `Alternative.Type` (`alternative source`)");
+
+    [Fact]
     public void ACuratedImplementationNothingReaches_StatesOnlyItsRelationshipSource() =>
         AssertRendered("`Curated.Unreached` — named by the curated implementation relationship (curated source)\n");
 
@@ -148,7 +153,7 @@ public sealed partial class ConceptPageRendererTests
 
     private static RelatedConcept Related(EvidenceClass evidence, string source, string toTitle) =>
         new(typeof(ProbeConcept), "Probe concept", typeof(SpecializedProbeConcept), $"the {toTitle} concept",
-            RelationshipKind.Refines, evidence, source);
+            RelationshipKind.Refines, evidence, source, null);
 
     private static ConceptPage FixturePage() =>
         new()
@@ -178,7 +183,7 @@ public sealed partial class ConceptPageRendererTests
             Implementations =
             [
                 new ImplementationView("Example.Type", 5, null),
-                new ImplementationView("Curated.Type", 4, "curated source"),
+                new ImplementationView("Curated.Type", 4, "curated source", [("Alternative.Type", "alternative source")]),
                 new ImplementationView("Curated.Unreached", 0, "curated source"),
             ],
             Experiments =

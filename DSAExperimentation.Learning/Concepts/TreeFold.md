@@ -168,7 +168,7 @@ only the recursion stack and the fold's own stack, so its auxiliary state is O(h
 plus the open path's child results - O(height) when arity is bounded, at most n otherwise. If unique
 ancestry is false, the tree fold's time degrades from O(V + E) to one visit per path.
 
-### The kind of specialization
+### The specialization mechanism
 
 A capability added - unique ancestry is promised by the topology - realized by a representation that is
 chosen, the absence of a memo.

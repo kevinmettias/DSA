@@ -14,7 +14,7 @@ public sealed partial class CuratedRelationshipsTests
     private const string RestrictedRoleName = "Restricted";
 
     [Fact]
-    public void EveryReductionWithAVariation_TakesOneOfTheConceptsOwnVariations()
+    public void EveryRelationshipWithAVariation_TakesOneOfItsConceptsOwnVariations()
     {
         var findings = new List<string>();
 
@@ -25,16 +25,39 @@ public sealed partial class CuratedRelationshipsTests
                 continue;
             }
 
-            if (!ConceptSet.VariationsOf(relationship.To.Type).Contains(variation))
+            var qualified = relationship.Kind == RelationshipKind.Composes
+                ? relationship.From.Type
+                : relationship.To.Type;
+
+            if (!ConceptSet.VariationsOf(qualified).Contains(variation))
             {
                 findings.Add(
-                    $"{relationship.From.Identity} reduces to {relationship.To.Identity} through"
-                    + $" {variation.Title}, which is not one of the concept's variations.");
+                    $"{relationship.From.Identity} to {relationship.To.Identity} names"
+                    + $" {variation.Title}, which is not one of the qualified concept's variations.");
             }
         }
 
         AssertNoFindings(findings);
     }
+
+    [Fact]
+    public void TheRangeAggregationComposition_IsScopedToTheSegmentTreeVariation() =>
+        Assert.Contains(
+            CuratedRelationships.All,
+            relationship => relationship.Kind == RelationshipKind.Composes
+                && relationship.From.Type == typeof(RangeAggregation)
+                && relationship.To.Type == typeof(TreeFold)
+                && relationship.Variation == RangeAggregation.HierarchicalHalving);
+
+    [Fact]
+    public void TheRangeConfigurations_StateFenwickAndSegmentTreesAsAlternativeImplementations() =>
+        Assert.Contains(
+            CuratedRelationships.All,
+            relationship => relationship.Kind == RelationshipKind.AlternativeTo
+                && relationship.From.Kind == RelationshipEndKind.LibraryType
+                && relationship.To.Kind == RelationshipEndKind.LibraryType
+                && relationship.From.Type == typeof(DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree<,>)
+                && relationship.To.Type == typeof(DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<,>));
 
     [Fact]
     public void EverySliceStrategy_HasAReductionAndAtLeastOneRole()
@@ -96,6 +119,37 @@ public sealed partial class CuratedRelationshipsTests
 
         AssertNoFindings(findings);
     }
+
+    // Competing claims about one concept pair are conflated meanings: the lower bound cannot be both
+    // a refinement of the general boundary search and equivalent to it, nor a representation both a
+    // refinement and an alternative.
+    [Fact]
+    public void NoConceptPair_IsStatedWithTwoCompetingKinds()
+    {
+        var competing = new HashSet<RelationshipKind>
+        {
+            RelationshipKind.Refines,
+            RelationshipKind.Represents,
+            RelationshipKind.ReducesTo,
+            RelationshipKind.AlternativeTo,
+            RelationshipKind.EquivalentTo,
+        };
+        var findings = CuratedRelationships.All
+            .Where(relationship => relationship.From.Kind == RelationshipEndKind.Concept
+                && relationship.To.Kind == RelationshipEndKind.Concept
+                && competing.Contains(relationship.Kind))
+            .GroupBy(relationship => PairOf(relationship.From.Type, relationship.To.Type))
+            .Where(group => group.Select(relationship => relationship.Kind).Distinct().Count() > 1)
+            .Select(group => $"{group.Key.First} and {group.Key.Second} are stated as {string.Join(" and ", group.Select(relationship => relationship.Kind).Distinct())}.")
+            .ToList();
+
+        AssertNoFindings(findings);
+    }
+
+    private static (string First, string Second) PairOf(Type first, Type second) =>
+        string.CompareOrdinal(first.FullName, second.FullName) <= 0
+            ? (first.FullName ?? first.Name, second.FullName ?? second.Name)
+            : (second.FullName ?? second.Name, first.FullName ?? first.Name);
 
     [Fact]
     public void TheFoldConcepts_RefineFromGraphThroughDagAndTreeToBinaryTree()

@@ -123,6 +123,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: Range aggregation
 - to: Prefix difference
+- kind: refinement
 - implementations realizing Range aggregation: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree`2`, `DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable`2`
 - implementations realizing Prefix difference: `DSAExperimentation.DataStructures.Sequences.Aggregates.PrefixSums`2`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryImmutableBenchmarks
@@ -160,7 +161,7 @@ inversion and one combination, O(1), after an O(n) build. The price is on the ot
 update, O(log n) in the tree configurations, is an O(n) rebuild here, and range updates through an
 action have no prefix form at all.
 
-### The kind of specialization
+### The specialization mechanism
 
 An algebra strengthened from a monoid to a group, and a representation fixed to the running totals -
 a parameter fixed and a representation chosen, in the same sense as the boundary family's lower

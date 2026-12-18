@@ -132,7 +132,7 @@ second, so an element can sit above a child that outranks it and a pop releases 
 None asymptotically: push and pop stay O(log n). Per level the shape and maintenance calls and the child
 loop go.
 
-### The kind of specialization
+### The specialization mechanism
 
 A parameter fixed - the arity, to two - and a component replaced: the maintenance witness by a sift
 written for that arity.

@@ -147,6 +147,10 @@ drops the generic algebra for a function returning the report directly.
 - Declared: [Binary-tree fold](BinaryTreeFold.md) refines [Tree fold](TreeFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs
 - Declared: [Tree fold](TreeFold.md) refines [DAG fold](DagFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeTopology.cs
 
+### composes
+
+- Declared: [Range aggregation](RangeAggregation.md) composes [Tree fold](TreeFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Segment/SegmentTree.cs — variation: Hierarchical halving
+
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Specialization records
@@ -155,6 +159,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: DAG fold
 - to: Tree fold
+- kind: refinement
 - implementations realizing DAG fold: `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold`
 - implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks
@@ -189,7 +194,7 @@ only the recursion stack and the fold's own stack, so its auxiliary state is O(h
 plus the open path's child results - O(height) when arity is bounded, at most n otherwise. If unique
 ancestry is false, the tree fold's time degrades from O(V + E) to one visit per path.
 
-### The kind of specialization
+### The specialization mechanism
 
 A capability added - unique ancestry is promised by the topology - realized by a representation that is
 chosen, the absence of a memo.
@@ -224,6 +229,7 @@ child results.
 
 - from: Tree fold
 - to: Binary-tree fold
+- kind: refinement
 - implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`
 - implementations realizing Binary-tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.BinarySlotFold`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks
@@ -255,7 +261,7 @@ node with a missing side.
 None asymptotically: each node is folded once, O(n) time, with one recursion frame per level, O(height).
 Per node the span, its length test and the result-stack writes go.
 
-### The kind of specialization
+### The specialization mechanism
 
 A parameter fixed - arity bound to two - and a representation chosen, positional slots in place of a
 compacted child list.
@@ -290,6 +296,7 @@ fold.
 
 - from: Tree fold
 - to: Range aggregation
+- kind: composition
 - implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryCutFold`
 - implementations realizing Range aggregation: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`3`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.RangeSumQueryMutableBenchmarks
@@ -327,7 +334,7 @@ The tree fold answers one question in O(n) and keeps nothing. The segment tree p
 and O(n) memory (an arena of 4n slots), and then answers a query or a point update in O(log n): at most
 two nodes straddle a range's ends on each level. A range update is O(log n) amortized with tags.
 
-### The kind of specialization
+### The specialization mechanism
 
 A representation chosen - every node's fold stored in the arena - with a capability it makes possible:
 the fold can stop at any node whose answer it already holds.

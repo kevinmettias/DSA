@@ -145,7 +145,7 @@ inversion and one combination, O(1), after an O(n) build. The price is on the ot
 update, O(log n) in the tree configurations, is an O(n) rebuild here, and range updates through an
 action have no prefix form at all.
 
-### The kind of specialization
+### The specialization mechanism
 
 An algebra strengthened from a monoid to a group, and a representation fixed to the running totals -
 a parameter fixed and a representation chosen, in the same sense as the boundary family's lower

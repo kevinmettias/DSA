@@ -113,9 +113,9 @@ those two sentences are the interview's argument.
 
 - Declared: [Lower bound over a sorted array](LowerBoundSearch.md) refines [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs
 
-### equivalent to
+### reduces to
 
-- Declared: [Lower bound over a sorted array](LowerBoundSearch.md) equivalent to [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs
+- Declared: [Ordered set](OrderedSet.md) reduces to [Lower bound over a sorted array](LowerBoundSearch.md) — DSAExperimentation.Learning/Concepts/OrderedSet.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -125,6 +125,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: Monotone boundary search
 - to: Lower bound over a sorted array
+- kind: refinement
 - implementations realizing Monotone boundary search: `DSAExperimentation.Algorithms.Sequences.Searching.MonotonePredicateSearch`
 - implementations realizing Lower bound over a sorted array: `DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.SearchInsertPositionBenchmarks
@@ -156,7 +157,7 @@ Both searches probe O(log n) candidates: the lower bound compares two stored ele
 predicate search calls the caller's rule per probe. The count is the same; the probe's work changes
 from a virtual call into a comparison the witness inlines.
 
-### The kind of specialization
+### The specialization mechanism
 
 A parameter fixed - the predicate becomes "not before the target" and the ordered sequence becomes the
 array's indices - and a representation chosen, a stored array in place of an integer interval.
@@ -191,6 +192,7 @@ probes or the O(1) auxiliary state.
 
 - from: Ordered set
 - to: Lower bound over a sorted array
+- kind: reduction
 - implementations realizing Ordered set: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Treap`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.LeftLeaningRedBlackTree`1`
 - implementations realizing Lower bound over a sorted array: `DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.ClosestNodesQueriesInABinarySearchTreeBenchmarks
@@ -221,7 +223,7 @@ an insertion into the array itself costs O(n) shifts, the cost the tree existed 
 A question stays O(log n) comparisons, but the build becomes one O(n) walk where the tree's was
 O(n log n) insertions, and updates are no longer supported at all.
 
-### The kind of specialization
+### The specialization mechanism
 
 A guarantee added - no updates after construction - that lets the representation change, from a dynamic
 realization (the library's linked balanced trees) to an implicit sorted sequence.

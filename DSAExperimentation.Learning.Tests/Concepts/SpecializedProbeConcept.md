@@ -29,7 +29,7 @@ The fixture names the failure a real record would describe.
 
 The fixture names the complexity a real record would contrast.
 
-### The kind of specialization
+### The specialization mechanism
 
 A parameter fixed, a capability added, a representation chosen, an algorithm replaced, or code
 written by hand.

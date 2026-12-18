@@ -76,6 +76,8 @@ internal static class RelationshipMap
     {
         RelationshipKind.AlternativeTo => "Alternatives",
         RelationshipKind.EquivalentTo => "Equivalences",
+        RelationshipKind.Represents => "Representations",
+        RelationshipKind.ReducesTo => "Reductions",
         _ => kind.ToString(),
     };
 
@@ -85,12 +87,16 @@ internal static class RelationshipMap
             .Append(PhraseOf(kind)).Append(" [")
             .Append(ConceptSet.InstanceOf(edge.To.Type).Title).Append("](")
             .Append(ConceptPages.LinkFromGenerated(edge.To.Type)).Append(") — `")
-            .Append(edge.Source).Append('`').Append(LearningConstants.LineFeed);
+            .Append(edge.Source).Append('`')
+            .Append(edge.Variation is { } variation ? $" — variation: {variation.Title}" : string.Empty)
+            .Append(LearningConstants.LineFeed);
 
     private static string PhraseOf(RelationshipKind kind) => kind switch
     {
         RelationshipKind.Refines => "refines",
         RelationshipKind.Composes => "composes",
+        RelationshipKind.Represents => "represents",
+        RelationshipKind.ReducesTo => "reduces to",
         RelationshipKind.Requires => "requires",
         RelationshipKind.AlternativeTo => "is an alternative to",
         RelationshipKind.EquivalentTo => "is equivalent to",

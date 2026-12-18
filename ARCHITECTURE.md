@@ -8227,10 +8227,9 @@ The concept index is a central deliverable. It answers "show every problem a str
 serves" and "show the structures under this problem", which the original goal asks: study one
 structure and see every problem that uses it. Its relationships are **refines**, **composes**,
 **implements**, **represents**, **reduces to**, **requires**, **eliminates**, **alternative to**,
-**uses**, **benchmarked against**, **equivalent to** (two formulations of one computation, such as a
-lower bound over a sorted array and the first true of a monotone predicate) and **dual of** (a
-min-heap and a max-heap, minimum and maximum spanning trees), and every relationship carries the
-class of its evidence:
+**uses**, **benchmarked against**, **equivalent to** (two formulations of one computation) and
+**dual of** (a min-heap and a max-heap, minimum and maximum spanning trees), and every relationship
+carries the class of its evidence:
 
 | Class | Evidence |
 | --- | --- |
@@ -8249,7 +8248,18 @@ forest are two witnesses representing one tree, and neither forest is materializ
 witnesses represent one structure, each row records the interpretation it presents, so the two
 forests are told apart although both implement `ITreeSuccessors`, and each witness's own
 `implements` rows name its contract. **Reduces to** reformulates one computation in terms of
-another, and **uses** records a dependence. A contract **states** a concept (owner, 2026-12-08, the
+another: between concepts, a static ordered set reduces to lower-bound search over its sorted layout.
+**Represents** between concepts states that one concept presents another through a chosen
+representation, as the binary heap represents the priority queue as a heap-ordered complete binary
+tree; it is not a refinement of the represented concept. **Alternative to** states two concepts or
+implementations of one overlapping capability that differ in mechanism, as memoized recurrence and
+shortest-path relaxation do; two implementations of one concept that differ only in mechanism, such
+as the Fenwick tree and the segment tree under range aggregation, are alternatives, never a
+refinement or a subtype of each other. An implementation-level alternative is curated between
+library types and appears beside each type in the concept page's implementations section, naming
+its peer and source. A concept composition may name the variation that scopes it, as range
+aggregation composes tree fold through its hierarchical-halving (segment-tree) variation only; the
+graph and the concept page state that variation. **Uses** records a dependence. A contract **states** a concept (owner, 2026-12-08, the
 thirteenth kind): the concept is knowledge, the interface that states its operations and laws is code,
 and the relationship connects them without collapsing either into the other - `IPriorityQueue` states
 the priority queue, `ICompleteTreeHeap` the binary heap, `IOrderedSet` the ordered set. It is curated in
@@ -8287,9 +8297,9 @@ evaluation policy and termination), preconditions, invariants (§21.7), derivati
 implementation, specialization axes, failure conditions, deviations (where an application departs
 from the general structure, and whether the limit is mathematical or the library's), complexity and
 interview derivation. The generated sections follow: related concepts by
-relationship and evidence class with a pointer to the concept graph, specialization records,
-implementations - each line naming the curation's source, the derived count of enrolled strategies
-whose code reaches the type, or both - experiments, and the problems that apply the concept,
+relationship and evidence class with a pointer to the concept graph, specialization records with
+their stated kind, implementations - each line naming the curation's source, the derived count of enrolled strategies
+whose code reaches the type, or both, and any curated implementation-level alternative - experiments, and the problems that apply the concept,
 grouped by the variation each takes of it. The index's other direction is generated beside them: a page per problem lists its
 strategies and, for each, the concept and variation it applies, the problem index names on each entry
 the concepts and variations that problem takes and lists the questions it proposes a concept for,
@@ -8300,7 +8310,9 @@ the concept index in turn; the study paths link every concept to
 its page and end in a link to the family's blind list and key; and every key entry links its family,
 its concept and the problem's study page. The concept graph restates the curated relationships whose
 two ends are concepts, grouped by kind, so the edges the pages state one at a time can be read whole.
-A test resolves every generated link, and another walks the links from the generated README and fails
+The derived relationship index exports each specialization record as its own row with its stated
+kind, apart from the concept graph's relationship kinds, so the machine-readable index carries the
+same distinction the pages state. A test resolves every generated link, and another walks the links from the generated README and fails
 if any generated page is unreachable from it. Monotone boundary search,
 for instance, runs over an explicit sorted sequence (LC 35, LC 34), an implicit numeric range (LC 69,
 LC 278), a computed feasibility test (LC 875, LC 1011) or a feasibility test that is itself an
@@ -8327,8 +8339,11 @@ are related. It gives:
 - what fails when the guarantee is false;
 - the complexity it changes;
 - the implementations on each side;
-- the kind of specialization: a parameter fixed, a capability added, a representation chosen, an
-  algorithm replaced, or code written by hand;
+- the kind of relationship it states: a refinement, a representation, a composition, a reduction, or
+  an alternative implementation, declared in code and corroborated by a matching curated
+  concept-to-concept relationship, so a representation or reduction cannot read as a refinement;
+- the mechanism of the specialization: a parameter fixed, a capability added, a representation
+  chosen, an algorithm replaced, or code written by hand;
 - how each property is realized: at run time, by a static policy, hard-coded, or encoded in the
   representation;
 - the abstractions it eliminates;

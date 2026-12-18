@@ -118,7 +118,9 @@ improvement needs any priority queue, lowering a held entry needs one keyed by v
 
 ## Related concepts
 
-- none
+### represents
+
+- Declared: [Binary heap](BinaryHeap.md) represents [Priority queue](PriorityQueue.md) — DSAExperimentation/DataStructures/Capabilities/PriorityQueues/ICompleteTreeHeap.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -128,6 +130,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: Priority queue
 - to: Binary heap
+- kind: representation
 - implementations realizing Priority queue: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ComposedHeap`5`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.DaryHeap`4`
 - implementations realizing Binary heap: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinaryHeap`3`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap`2`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks
@@ -159,7 +162,7 @@ second, so an element can sit above a child that outranks it and a pop releases 
 None asymptotically: push and pop stay O(log n). Per level the shape and maintenance calls and the child
 loop go.
 
-### The kind of specialization
+### The specialization mechanism
 
 A parameter fixed - the arity, to two - and a component replaced: the maintenance witness by a sift
 written for that arity.

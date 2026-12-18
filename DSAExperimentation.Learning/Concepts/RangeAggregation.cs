@@ -31,7 +31,8 @@ internal sealed record RangeAggregation : Concept
                 RelationshipEnd.LibraryType(typeof(SparseTable<,>)),
             ],
             [RelationshipEnd.LibraryType(typeof(PrefixSums<,>))]),
-        typeof(RangeSumQueryImmutableBenchmarks));
+        typeof(RangeSumQueryImmutableBenchmarks),
+        SpecializationKind.Refinement);
 
     // The partials are the nodes of a binary tree over halves: a query meets O(log n) subtrees, and
     // only associativity is needed because the subtrees are combined in index order.

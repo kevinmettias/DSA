@@ -26,6 +26,15 @@ with no edge is absent.
 
 - [Adversarial search](../Concepts/AdversarialSearch.md) composes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) — `DSAExperimentation/Algorithms/Search/GameSearch/Negamax.cs`
 - [Memoized recurrence](../Concepts/MemoizedRecurrence.md) composes [DAG fold](../Concepts/DagFold.md) — `DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs`
+- [Range aggregation](../Concepts/RangeAggregation.md) composes [Tree fold](../Concepts/TreeFold.md) — `DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Segment/SegmentTree.cs` — variation: Hierarchical halving
+
+## Representations
+
+- [Binary heap](../Concepts/BinaryHeap.md) represents [Priority queue](../Concepts/PriorityQueue.md) — `DSAExperimentation/DataStructures/Capabilities/PriorityQueues/ICompleteTreeHeap.cs`
+
+## Reductions
+
+- [Ordered set](../Concepts/OrderedSet.md) reduces to [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) — `DSAExperimentation.Learning/Concepts/OrderedSet.cs`
 
 ## Requires
 
@@ -35,9 +44,5 @@ with no edge is absent.
 
 - [Memoized recurrence](../Concepts/MemoizedRecurrence.md) is an alternative to [Bounded optimization](../Concepts/BoundedOptimization.md) — `DSAExperimentation/Algorithms/Search/BranchAndBound/BranchAndBound.cs`
 - [Memoized recurrence](../Concepts/MemoizedRecurrence.md) is an alternative to [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) — `DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs`
-
-## Equivalences
-
-- [Lower bound over a sorted array](../Concepts/LowerBoundSearch.md) is equivalent to [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) — `DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs`
 
 The concept index: [the concept index](../README.md).

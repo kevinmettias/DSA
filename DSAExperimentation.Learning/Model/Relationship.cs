@@ -14,7 +14,7 @@ internal readonly record struct Relationship
     private const string UnknownEvidenceMessage = "Unknown evidence class.";
     private const string ProposedReductionNote = "potential applicability is recorded as an unimplemented reduction (ARCHITECTURE 21.4).";
     private const string NoSourceMessage = "A relationship names its source.";
-    private const string VariationOnNonReductionMessage = "Only a reduction to a concept carries the variation it takes.";
+    private const string VariationOnNonQualifyingMessage = "Only a reduction to a concept or a concept composition carries a variation.";
     private const string ReductionWithoutVariationMessage = "A strategy's reduction to a concept names the variation it takes.";
 
     public RelationshipStatement Statement { get; }
@@ -75,6 +75,18 @@ internal readonly record struct Relationship
             EvidenceClass.Declared,
             source);
 
+    // A curated reduction between concepts: the general computation is reformulated in terms of the
+    // specialized one, so the general concept reduces to the specialized concept. It carries no
+    // variation: a variation accompanies only a strategy's reduction to a concept.
+    internal static Relationship ReducesTo(Type general, Type specialized, string source) =>
+        ConceptPair(general, RelationshipKind.ReducesTo, specialized, source);
+
+    // A curated conceptual representation: the representation concept presents the represented
+    // concept through a chosen representation, as a witness represents a structure under its contract.
+    // The representation is the first end, as a witness is the first end of its Represents row.
+    internal static Relationship Represents(Type representation, Type represented, string source) =>
+        ConceptPair(representation, RelationshipKind.Represents, represented, source);
+
     // A curated proposed reduction: a question the library could answer through a concept, where no
     // strategy does it yet. It is never an implemented reduction - the evidence class is Proposed and
     // the page separates it from the problems the code answers - and the question end names the
@@ -96,6 +108,18 @@ internal readonly record struct Relationship
     internal static Relationship AlternativeTo(Type first, Type second, string source) =>
         ConceptPair(first, RelationshipKind.AlternativeTo, second, source);
 
+    // A curated alternative between two library types: both realize one overlapping capability by
+    // different mechanisms, with neither refining the other. The first is the one the curation's
+    // structure states; the relationship is symmetric, and the ends keep a stable order.
+    internal static Relationship AlternativeImplementation(Type first, Type second, string source) =>
+        new(
+            new RelationshipStatement(
+                RelationshipEnd.LibraryType(first),
+                RelationshipKind.AlternativeTo,
+                RelationshipEnd.LibraryType(second)),
+            EvidenceClass.Declared,
+            source);
+
     // A curated equivalence: two concepts are two formulations of one computation, neither derived
     // from the other. The relationship is symmetric; the ends keep the order the source states, so a
     // page reads the same every run.
@@ -106,6 +130,18 @@ internal readonly record struct Relationship
     // so the whole is the first and the part the second.
     internal static Relationship Composes(Type whole, Type part, string source) =>
         ConceptPair(whole, RelationshipKind.Composes, part, source);
+
+    // A curated composition scoped to one variation of the whole concept, for a concept whose
+    // configurations do not all compose the same part.
+    internal static Relationship Composes(Type whole, Type part, Variation variation, string source) =>
+        new(
+            new RelationshipStatement(
+                RelationshipEnd.Concept(whole),
+                RelationshipKind.Composes,
+                RelationshipEnd.Concept(part)),
+            EvidenceClass.Declared,
+            source,
+            variation);
 
     // A curated requirement: the first concept's computation depends on the second's law or
     // capability, which a reader meets first. The source is where the dependency is stated.
@@ -152,16 +188,19 @@ internal readonly record struct Relationship
 
     private static void RequireVariation(RelationshipStatement statement, Variation? variation)
     {
-        var variationAccompaniesAReduction = variation is null
-            || (statement.Kind == RelationshipKind.ReducesTo && statement.To.Kind == RelationshipEndKind.Concept);
+        var variationQualifiesTheStatement = variation is null
+            || (statement.Kind == RelationshipKind.ReducesTo && statement.To.Kind == RelationshipEndKind.Concept)
+            || (statement.Kind == RelationshipKind.Composes
+                && statement.From.Kind == RelationshipEndKind.Concept
+                && statement.To.Kind == RelationshipEndKind.Concept);
         var strategyReductionNamesItsVariation = statement.Kind != RelationshipKind.ReducesTo
             || statement.From.Kind != RelationshipEndKind.Strategy
             || statement.To.Kind != RelationshipEndKind.Concept
             || variation is not null;
 
-        if (!variationAccompaniesAReduction)
+        if (!variationQualifiesTheStatement)
         {
-            throw new ArgumentException(VariationOnNonReductionMessage, nameof(variation));
+            throw new ArgumentException(VariationOnNonQualifyingMessage, nameof(variation));
         }
 
         if (!strategyReductionNamesItsVariation)

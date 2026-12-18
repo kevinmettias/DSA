@@ -147,6 +147,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: DAG fold
 - to: Tree fold
+- kind: refinement
 - implementations realizing DAG fold: `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold`
 - implementations realizing Tree fold: `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.SkewedFoldTierBenchmarks
@@ -181,7 +182,7 @@ only the recursion stack and the fold's own stack, so its auxiliary state is O(h
 plus the open path's child results - O(height) when arity is bounded, at most n otherwise. If unique
 ancestry is false, the tree fold's time degrades from O(V + E) to one visit per path.
 
-### The kind of specialization
+### The specialization mechanism
 
 A capability added - unique ancestry is promised by the topology - realized by a representation that is
 chosen, the absence of a memo.
@@ -216,6 +217,7 @@ child results.
 
 - from: Graph fold
 - to: DAG fold
+- kind: refinement
 - implementations realizing Graph fold: `DSAExperimentation.Algorithms.Graphs.Folding.CheckedFold`
 - implementations realizing DAG fold: `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold`
 - evidence: DSAExperimentation.Benchmarks.StrategySwaps.FoldTierBenchmarks
@@ -248,7 +250,7 @@ No asymptotic change: both fold each reachable node once for O(V + E) time and O
 DAG fold saves an in-progress insertion and removal and an abort check, a constant-factor reduction in
 the state it maintains.
 
-### The kind of specialization
+### The specialization mechanism
 
 A capability added - acyclicity is promised by the topology - which is a parameter fixed to the
 `IDagTopology` witness.

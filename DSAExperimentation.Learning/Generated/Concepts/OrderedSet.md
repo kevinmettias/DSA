@@ -127,7 +127,9 @@ a bisection per question does the same with contiguous memory.
 
 ## Related concepts
 
-- none
+### reduces to
+
+- Declared: [Ordered set](OrderedSet.md) reduces to [Lower bound over a sorted array](LowerBoundSearch.md) — DSAExperimentation.Learning/Concepts/OrderedSet.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -137,6 +139,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: Ordered set
 - to: Lower bound over a sorted array
+- kind: reduction
 - implementations realizing Ordered set: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Treap`1`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.LeftLeaningRedBlackTree`1`
 - implementations realizing Lower bound over a sorted array: `DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.ClosestNodesQueriesInABinarySearchTreeBenchmarks
@@ -167,7 +170,7 @@ an insertion into the array itself costs O(n) shifts, the cost the tree existed 
 A question stays O(log n) comparisons, but the build becomes one O(n) walk where the tree's was
 O(n log n) insertions, and updates are no longer supported at all.
 
-### The kind of specialization
+### The specialization mechanism
 
 A guarantee added - no updates after construction - that lets the representation change, from a dynamic
 realization (the library's linked balanced trees) to an implicit sorted sequence.

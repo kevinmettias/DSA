@@ -154,7 +154,7 @@ No asymptotic change: both fold each reachable node once for O(V + E) time and O
 DAG fold saves an in-progress insertion and removal and an abort check, a constant-factor reduction in
 the state it maintains.
 
-### The kind of specialization
+### The specialization mechanism
 
 A capability added - acyclicity is promised by the topology - which is a parameter fixed to the
 `IDagTopology` witness.

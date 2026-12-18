@@ -55,6 +55,8 @@ internal static class GeneratedIndex
         rows.UnionWith(declared);
         rows.UnionWith(benchmarkedAgainst);
         rows.UnionWith(measured);
+        rows.UnionWith(SpecializationRelationships.Of(
+            ConceptSet.TypesIn(typeof(Concept).Assembly).SelectMany(ConceptSet.SpecializationRecordsOf)));
 
         // A solution's reach and its verification are independent of every other solution's, so the
         // expensive half runs in parallel; the rows themselves are sorted, so the result does not

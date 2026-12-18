@@ -32,7 +32,8 @@ internal sealed record TreeFold : Concept
                 RelationshipEnd.LibraryType(typeof(SegmentTree<,>)),
                 RelationshipEnd.LibraryType(typeof(SegmentTree<,,>)),
             ]),
-        typeof(RangeSumQueryMutableBenchmarks));
+        typeof(RangeSumQueryMutableBenchmarks),
+        SpecializationKind.Composition);
 
     // The binary-tree fold as a library rung (program S, S5): arity bound to two positions, the children view
     // and the span algebra eliminated; its evidence is the fold-form experiment, whose slot arm now runs it.
@@ -42,7 +43,8 @@ internal sealed record TreeFold : Concept
         new SpecializationImplementations(
             [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold))],
             [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.BinarySlotFold))]),
-        typeof(DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks));
+        typeof(DSAExperimentation.Benchmarks.StrategySwaps.BinaryTreeFoldFormBenchmarks),
+        SpecializationKind.Refinement);
 
     // Each node returns one plus its tallest child's result, and the root's result is the answer.
     public static Variation HeightMeasure { get; } = new()

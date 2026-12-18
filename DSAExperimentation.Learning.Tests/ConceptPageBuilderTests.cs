@@ -58,6 +58,24 @@ public sealed partial class ConceptPageBuilderTests
     }
 
     [Fact]
+    public void Build_StatesTheImplementationAlternativesOfTheRangeAggregationConfigurations()
+    {
+        var page = ConceptPageBuilder.Build(
+            typeof(RangeAggregation),
+            Path.Combine(TestRepository.FolderOf("DSAExperimentation.Learning"), "Concepts"),
+            [],
+            BaselineMeasurements.Read(GeneratedIndex.BaselinePathIn(TestRepository.Root())));
+        var fenwick = page.Implementations.Single(
+            implementation => implementation.Identity.StartsWith(
+                "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree", StringComparison.Ordinal));
+        var segment = page.Implementations.Single(
+            implementation => implementation.Identity == "DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree`2");
+
+        Assert.Contains(fenwick.Alternatives ?? [], alternative => alternative.Identity == segment.Identity);
+        Assert.Contains(segment.Alternatives ?? [], alternative => alternative.Identity == fenwick.Identity);
+    }
+
+    [Fact]
     public void Build_CarriesTheCuratedProposalsForTheConcept()
     {
         var page = ConceptPageBuilder.Build(

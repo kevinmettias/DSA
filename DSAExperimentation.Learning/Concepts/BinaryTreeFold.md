@@ -163,7 +163,7 @@ node with a missing side.
 None asymptotically: each node is folded once, O(n) time, with one recursion frame per level, O(height).
 Per node the span, its length test and the result-stack writes go.
 
-### The kind of specialization
+### The specialization mechanism
 
 A parameter fixed - arity bound to two - and a representation chosen, positional slots in place of a
 compacted child list.

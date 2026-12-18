@@ -141,7 +141,7 @@ Both formulations probe O(log(width)) candidates over a range of width `width`: 
 evaluates the rule on each candidate, the lower bound compares two elements per candidate. The search
 counts match; the lower bound additionally needs O(n) storage the answer search does not.
 
-### The kind of specialization
+### The specialization mechanism
 
 A representation chosen - an integer interval and a computed rule in place of a stored sorted array -
 which widens the domain from a stored sequence to any feasibility question a caller can pose.

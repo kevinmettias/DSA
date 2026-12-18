@@ -37,5 +37,6 @@ internal sealed record ProbeConcept : Concept
         new SpecializationImplementations(
             [RelationshipEnd.LibraryType(typeof(Reduce))],
             [RelationshipEnd.LibraryType(typeof(CheckedFold))]),
-        typeof(SpecializationRecordTests));
+        typeof(SpecializationRecordTests),
+        SpecializationKind.Refinement);
 }

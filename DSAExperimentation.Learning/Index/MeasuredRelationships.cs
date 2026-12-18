@@ -13,5 +13,9 @@ internal static class MeasuredRelationships
         benchmarkedAgainstRows
             .Where(row => row.Evidence == EvidenceClass.Declared)
             .Where(row => measurements.ArmIdentities.Contains(row.From) && measurements.ArmIdentities.Contains(row.To))
-            .Select(row => new IndexRow(row.Ends, row.Kind, EvidenceClass.Measured, measurements.Source));
+            .Select(row => new IndexRow(
+                row.Ends,
+                row.Kind ?? throw new InvalidOperationException("A measured comparison row names a relationship kind."),
+                EvidenceClass.Measured,
+                measurements.Source));
 }

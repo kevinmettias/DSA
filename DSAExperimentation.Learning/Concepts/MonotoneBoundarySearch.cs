@@ -24,7 +24,8 @@ internal sealed record MonotoneBoundarySearch : Concept
         new SpecializationImplementations(
             [RelationshipEnd.LibraryType(typeof(MonotonePredicateSearch))],
             [RelationshipEnd.LibraryType(typeof(BinarySearch))]),
-        typeof(SearchInsertPositionBenchmarks));
+        typeof(SearchInsertPositionBenchmarks),
+        SpecializationKind.Refinement);
 
     // The second monotone record (P1.4-W2): first-true over a monotone predicate specializes to an
     // answer search over an integer range with a computed feasibility test, which drops the stored
@@ -36,7 +37,8 @@ internal sealed record MonotoneBoundarySearch : Concept
         new SpecializationImplementations(
             [RelationshipEnd.LibraryType(typeof(BinarySearch))],
             [RelationshipEnd.LibraryType(typeof(MonotonePredicateSearch))]),
-        typeof(KokoEatingBananasBenchmarks));
+        typeof(KokoEatingBananasBenchmarks),
+        SpecializationKind.Refinement);
 
     // An array already sorted, searched in place: a probe reads an element.
     public static Variation ExplicitSortedSequence { get; } = new()

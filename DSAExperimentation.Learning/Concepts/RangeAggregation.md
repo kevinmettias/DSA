@@ -169,7 +169,7 @@ The tree fold answers one question in O(n) and keeps nothing. The segment tree p
 and O(n) memory (an arena of 4n slots), and then answers a query or a point update in O(log n): at most
 two nodes straddle a range's ends on each level. A range update is O(log n) amortized with tags.
 
-### The kind of specialization
+### The specialization mechanism
 
 A representation chosen - every node's fold stored in the arena - with a capability it makes possible:
 the fold can stop at any node whose answer it already holds.

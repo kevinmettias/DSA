@@ -16,6 +16,21 @@ public sealed partial class IndexRowTests
         Assert.Equal("benchmarked against", Row(RelationshipKind.BenchmarkedAgainst).KindText);
 
     [Fact]
+    public void SpecializationRow_SpellsItsRecordKindAndLeavesRelationshipKindUnset()
+    {
+        var row = new IndexRow(
+            new IndexEnds("Concept.From", "Concept.To"),
+            SpecializationKind.Refinement,
+            EvidenceClass.Declared,
+            "specialization record, evidence Example.Benchmarks");
+
+        Assert.Null(row.Kind);
+        Assert.Equal(SpecializationKind.Refinement, row.Specialization);
+        Assert.Equal("refinement", row.KindText);
+        Assert.Equal("Concept.From\trefinement\tConcept.To\tDeclared\tspecialization record, evidence Example.Benchmarks", row.Line);
+    }
+
+    [Fact]
     public void FromAndToAndEnds_AreTheRowsEnds()
     {
         var row = Row();

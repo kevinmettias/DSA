@@ -2,18 +2,22 @@ namespace DSAExperimentation.Learning.Model;
 
 // A specialization record (ARCHITECTURE 21.4): why one implementation differs from another, not only
 // that the two are related. C# carries what the compiler can check - the two concept ends, the
-// implementations on each side and the evidence the record rests on; the aspects (the guarantee
-// added, the state and operations removed, the proof obligation, what fails when the guarantee is
-// false, the complexity changed, the kind of specialization, how each property is realized, the
-// abstractions eliminated, and since ARCHITECTURE 21.10 the replaced contract, the dimensions bound and
-// left open, and the resource change) are prose in the To concept's Markdown, under the heading
-// ConceptDocuments pairs with this record, so no explanation is stored as a C# string.
+// implementations on each side, the evidence the record rests on and the kind of relationship it
+// claims (refinement, representation, composition, reduction or alternative implementation), which
+// the concept graph corroborates; the aspects (the guarantee added, the state and operations removed,
+// the proof obligation, what fails when the guarantee is false, the complexity changed, the
+// specialization mechanism, how each property is realized, the abstractions eliminated, and since
+// ARCHITECTURE 21.10 the replaced contract, the dimensions bound and left open, and the resource
+// change) are prose in the To concept's Markdown, under the heading ConceptDocuments pairs with this
+// record, so no explanation is stored as a C# string.
 internal sealed record SpecializationRecord
 {
     private const string ConceptEndMessage =
         "A specialization record's ends are concepts, built with RelationshipEnd.Concept.";
 
     private const string EvidenceMessage = "A specialization record's evidence is a class.";
+
+    private const string UnknownKindMessage = "Unknown specialization kind.";
 
     public RelationshipEnd From { get; }
 
@@ -25,24 +29,29 @@ internal sealed record SpecializationRecord
 
     public Type Evidence { get; }
 
+    public SpecializationKind Kind { get; }
+
     public SpecializationRecord(
         RelationshipEnd from,
         RelationshipEnd to,
         SpecializationImplementations implementations,
-        Type evidence) =>
-        (From, To, FromImplementations, ToImplementations, Evidence) = Validated(from, to, implementations, evidence);
+        Type evidence,
+        SpecializationKind kind) =>
+        (From, To, FromImplementations, ToImplementations, Evidence, Kind) = Validated(from, to, implementations, evidence, kind);
 
     private static (
         RelationshipEnd From,
         RelationshipEnd To,
         IReadOnlyList<RelationshipEnd> FromImplementations,
         IReadOnlyList<RelationshipEnd> ToImplementations,
-        Type Evidence)
+        Type Evidence,
+        SpecializationKind Kind)
         Validated(
             RelationshipEnd from,
             RelationshipEnd to,
             SpecializationImplementations implementations,
-            Type evidence)
+            Type evidence,
+            SpecializationKind kind)
     {
         var sides = RequireImplementations(implementations);
 
@@ -51,7 +60,8 @@ internal sealed record SpecializationRecord
             RequireConceptEnd(to, nameof(to)),
             sides.From,
             sides.To,
-            RequireClass(evidence));
+            RequireClass(evidence),
+            RequireKind(kind));
     }
 
     private static SpecializationImplementations RequireImplementations(
@@ -82,5 +92,15 @@ internal sealed record SpecializationRecord
         }
 
         return evidence;
+    }
+
+    private static SpecializationKind RequireKind(SpecializationKind kind)
+    {
+        if (!Enum.IsDefined(kind))
+        {
+            throw new ArgumentOutOfRangeException(nameof(kind), kind, UnknownKindMessage);
+        }
+
+        return kind;
     }
 }

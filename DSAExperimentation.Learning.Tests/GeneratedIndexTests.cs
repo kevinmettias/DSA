@@ -80,6 +80,25 @@ public sealed partial class GeneratedIndexTests
     private static readonly Lazy<IReadOnlyDictionary<string, Type>> KnownTypes = new(CollectKnownTypes);
 
     [Fact]
+    public void EverySpecializationRecord_IsExportedWithItsOwnKind()
+    {
+        var records = ConceptSet.TypesIn(typeof(DSAExperimentation.Learning.Model.Concept).Assembly)
+            .SelectMany(ConceptSet.SpecializationRecordsOf)
+            .ToList();
+
+        Assert.NotEmpty(records);
+        Assert.All(
+            records,
+            record => Assert.Contains(
+                Generated.Value,
+                row => row.From == record.From.Identity
+                    && row.To == record.To.Identity
+                    && row.Specialization == record.Kind
+                    && row.KindText == SpecializationKindText.Of(record.Kind)
+                    && row.Evidence == EvidenceClass.Declared));
+    }
+
+    [Fact]
     public void GeneratedIndex_MatchesTheCode()
     {
         var expected = GeneratedIndex.Render(Generated.Value);
@@ -202,6 +221,7 @@ public sealed partial class GeneratedIndexTests
         var known = new Dictionary<string, Type>(StringComparer.Ordinal);
 
         foreach (var type in typeof(Reduce).Assembly.GetTypes()
+            .Concat(typeof(DSAExperimentation.Learning.Model.Concept).Assembly.GetTypes())
             .Concat(EnrolledStrategies.Solutions()[0].Assembly.GetTypes())
             .Concat(Assembly.Load("DSAExperimentation.Benchmarks").GetTypes()))
         {

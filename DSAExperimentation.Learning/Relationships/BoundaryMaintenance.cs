@@ -41,22 +41,26 @@ internal static class BoundaryMaintenanceRelationships
     private const string MonotonePredicateSearchSource =
         "DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs";
 
+    private const string StaticOrderedSetSource =
+        "DSAExperimentation.Learning/Concepts/OrderedSet.cs";
+
     internal static IReadOnlyList<Relationship> All { get; } =
     [
-        // ARCHITECTURE 21.4's equivalence: the lower bound over a stored sequence and the first true
-        // of a monotone predicate are two formulations of one computation, stated where the second is
-        // written beside the first.
-        Relationship.EquivalentTo(
-            typeof(LowerBoundSearch), typeof(MonotoneBoundarySearch), MonotonePredicateSearchSource),
-
         // The two stored-sequence refinements: each fixes one axis the general concept leaves to the
         // caller - the lower bound the predicate to a comparison over a sorted sequence, the answer
         // search the domain to an integer interval - so the review's hierarchy of boundary search holds
-        // in the graph beside the equivalence of their computations.
+        // in the graph. The lower bound is not also recorded as equivalent to the general concept: an
+        // equivalence would state two formulations of one computation, while the lower bound narrows
+        // the general concept and leaves its other domains out.
         Relationship.Refines(
             typeof(LowerBoundSearch), typeof(MonotoneBoundarySearch), MonotonePredicateSearchSource),
         Relationship.Refines(
             typeof(AnswerSearch), typeof(MonotoneBoundarySearch), MonotonePredicateSearchSource),
+
+        // Once an ordered set stops changing, its queries reduce to lower-bound search over the sorted
+        // layout; it is a reduction, not a refinement of the search concept.
+        Relationship.ReducesTo(
+            typeof(OrderedSet), typeof(LowerBoundSearch), StaticOrderedSetSource),
         Relationship.ReducesTo(
             (typeof(SearchInsertPositionSolution), nameof(SearchInsertPositionSolution.SearchInsertByLinearScan)),
             typeof(MonotoneBoundarySearch),

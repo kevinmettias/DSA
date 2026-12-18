@@ -157,8 +157,8 @@ public sealed partial class RelationshipTests
                 && relationship.To.Type == typeof(MonotoneBoundarySearch));
 
     [Fact]
-    public void TheIndex_RecordsTheLowerBoundAsEquivalentToMonotoneBoundarySearch() =>
-        Assert.Contains(
+    public void TheIndex_DoesNotCallTheLowerBoundEquivalentToTheGeneralBoundarySearch() =>
+        Assert.DoesNotContain(
             CuratedRelationships.All,
             relationship => relationship.Kind == RelationshipKind.EquivalentTo
                 && relationship.From.Type == typeof(LowerBoundSearch)
@@ -171,6 +171,52 @@ public sealed partial class RelationshipTests
             relationship => relationship.Kind == RelationshipKind.Composes
                 && relationship.From.Type == typeof(MemoizedRecurrence)
                 && relationship.To.Type == typeof(DagFold));
+
+    [Fact]
+    public void ReducesTo_GeneralAndSpecializedConcepts_StatesTheGeneralAsFrom()
+    {
+        var relationship = Relationship.ReducesTo(typeof(OrderedSet), typeof(LowerBoundSearch), Source);
+
+        Assert.Equal(typeof(OrderedSet), relationship.From.Type);
+        Assert.Equal(typeof(LowerBoundSearch), relationship.To.Type);
+        Assert.Equal(RelationshipKind.ReducesTo, relationship.Kind);
+        Assert.Null(relationship.Variation);
+    }
+
+    [Fact]
+    public void Composes_WithAVariation_KeepsTheVariationThatScopesIt()
+    {
+        var relationship = Relationship.Composes(
+            typeof(RangeAggregation), typeof(TreeFold), RangeAggregation.HierarchicalHalving, Source);
+
+        Assert.Equal(RelationshipKind.Composes, relationship.Kind);
+        Assert.Same(RangeAggregation.HierarchicalHalving, relationship.Variation);
+    }
+
+    [Fact]
+    public void AlternativeImplementation_TwoLibraryTypes_StatesThemAsAlternativeTo()
+    {
+        var relationship = Relationship.AlternativeImplementation(
+            typeof(DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree<,>),
+            typeof(DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<,>),
+            Source);
+
+        Assert.Equal(RelationshipEndKind.LibraryType, relationship.From.Kind);
+        Assert.Equal(RelationshipEndKind.LibraryType, relationship.To.Kind);
+        Assert.Equal(RelationshipKind.AlternativeTo, relationship.Kind);
+        Assert.Null(relationship.Variation);
+    }
+
+    [Fact]
+    public void Represents_ARepresentationAndTheConceptItPresents_StatesTheRepresentationAsFrom()
+    {
+        var relationship = Relationship.Represents(typeof(BinaryHeap), typeof(PriorityQueueConcept), Source);
+
+        Assert.Equal(typeof(BinaryHeap), relationship.From.Type);
+        Assert.Equal(typeof(PriorityQueueConcept), relationship.To.Type);
+        Assert.Equal(RelationshipKind.Represents, relationship.Kind);
+        Assert.Null(relationship.Variation);
+    }
 
     [Fact]
     public void Composes_WholeAndPart_StatesTheWholeAsFrom()

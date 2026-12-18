@@ -164,10 +164,6 @@ machinery a compiler needs to inline the rule, which a minimal interview solutio
 - Declared: [Answer search over an integer range](AnswerSearch.md) refines [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs
 - Declared: [Lower bound over a sorted array](LowerBoundSearch.md) refines [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs
 
-### equivalent to
-
-- Declared: [Lower bound over a sorted array](LowerBoundSearch.md) equivalent to [Monotone boundary search](MonotoneBoundarySearch.md) — DSAExperimentation/Algorithms/Sequences/Searching/MonotonePredicateSearch.cs
-
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Specialization records
@@ -176,6 +172,7 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: Monotone boundary search
 - to: Answer search over an integer range
+- kind: refinement
 - implementations realizing Monotone boundary search: `DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch`
 - implementations realizing Answer search over an integer range: `DSAExperimentation.Algorithms.Sequences.Searching.MonotonePredicateSearch`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.KokoEatingBananasBenchmarks
@@ -209,7 +206,7 @@ Both formulations probe O(log(width)) candidates over a range of width `width`: 
 evaluates the rule on each candidate, the lower bound compares two elements per candidate. The search
 counts match; the lower bound additionally needs O(n) storage the answer search does not.
 
-### The kind of specialization
+### The specialization mechanism
 
 A representation chosen - an integer interval and a computed rule in place of a stored sorted array -
 which widens the domain from a stored sequence to any feasibility question a caller can pose.
@@ -245,6 +242,7 @@ costly as the caller's rule.
 
 - from: Monotone boundary search
 - to: Lower bound over a sorted array
+- kind: refinement
 - implementations realizing Monotone boundary search: `DSAExperimentation.Algorithms.Sequences.Searching.MonotonePredicateSearch`
 - implementations realizing Lower bound over a sorted array: `DSAExperimentation.Algorithms.Sequences.Searching.BinarySearch`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.SearchInsertPositionBenchmarks
@@ -276,7 +274,7 @@ Both searches probe O(log n) candidates: the lower bound compares two stored ele
 predicate search calls the caller's rule per probe. The count is the same; the probe's work changes
 from a virtual call into a comparison the witness inlines.
 
-### The kind of specialization
+### The specialization mechanism
 
 A parameter fixed - the predicate becomes "not before the target" and the ordered sequence becomes the
 array's indices - and a representation chosen, a stored array in place of an integer interval.
