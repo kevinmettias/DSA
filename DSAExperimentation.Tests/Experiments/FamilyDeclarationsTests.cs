@@ -18,11 +18,13 @@ public sealed partial class FamilyDeclarationsTests
     public void All_DeclaresTheAuthorizedFamilies() =>
         Assert.Equal(
             ["AllocatorConfigurations", "CommonPrefixConfigurations", "CompleteTreeHeapConfigurations", "ContiguousAllocatorConfigurations",
-             "DeadlineQueueConfigurations", "ExpiringSetConfigurations", "GenerationalArenaConfigurations", "IndexedPriorityQueueConfigurations",
-             "IntervalOverlapConfigurations", "LfuCacheConfigurations", "LowestCommonAncestorConfigurations", "LruCacheConfigurations",
-             "MeldablePriorityQueueConfigurations", "MultiPatternMatcherConfigurations", "OrderStatisticSetConfigurations",
-             "ParetoFrontierConfigurations", "PointRectangleCountsConfigurations", "PriorityQueueConfigurations", "PropertyMapConfigurations",
-             "RangeAddRangeQueryConfigurations", "SmallestFreeAllocatorConfigurations", "WindowAggregateConfigurations"],
+             "DeadlineQueueConfigurations", "DisjointSetsConfigurations", "ExpiringSetConfigurations", "GenerationalArenaConfigurations",
+             "IndexedPriorityQueueConfigurations", "IntervalOverlapConfigurations", "KeyedDisjointSetsConfigurations", "LfuCacheConfigurations",
+             "LowestCommonAncestorConfigurations", "LruCacheConfigurations", "MeldablePriorityQueueConfigurations",
+             "MultiPatternMatcherConfigurations", "OrderStatisticSetConfigurations", "ParetoFrontierConfigurations",
+             "PointRectangleCountsConfigurations", "PriorityQueueConfigurations", "PropertyMapConfigurations",
+             "RangeAddRangeQueryConfigurations", "SmallestFreeAllocatorConfigurations", "UnweightedRepresentationConfigurations",
+             "WeightedSuccessorsConfigurations", "WindowAggregateConfigurations"],
             FamilyDeclarations.All.Select(family => family.Declaration.Name));
 
     [Theory]

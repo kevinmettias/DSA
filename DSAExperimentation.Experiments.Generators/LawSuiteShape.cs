@@ -14,8 +14,12 @@ namespace DSAExperimentation.Experiments.Generators;
 internal sealed class LawSuiteShape(INamedTypeSymbol suite, IMethodSymbol create)
 {
     private const string CreateName = "Create";
+    private const string BuildName = "Build";
 
     private readonly HashSet<string> _passedThrough = [.. create.Parameters.Select(parameter => parameter.Name)];
+
+    /// <summary>Gets the abstract method's name, Create or Build, that the generated override implements.</summary>
+    public string MethodName => create.Name;
 
     /// <summary>Gets how many type parameters the suite declares.</summary>
     public int Arity => suite.Arity;
@@ -28,12 +32,13 @@ internal sealed class LawSuiteShape(INamedTypeSymbol suite, IMethodSymbol create
         parameter => $"{parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)} {parameter.Name}"));
 
     /// <summary>The suite named <paramref name="name"/> in the compilation, or none if no abstract class declaring an
-    /// abstract Create has that name.</summary>
+    /// abstract Create or Build has that name.</summary>
     public static LawSuiteShape? Find(Compilation compilation, string name)
     {
         var suite = compilation.GetSymbolsWithName(name, SymbolFilter.Type).OfType<INamedTypeSymbol>()
             .FirstOrDefault(type => type is { IsAbstract: true });
-        var create = suite?.GetMembers(CreateName).OfType<IMethodSymbol>().FirstOrDefault(method => method.IsAbstract);
+        var create = suite?.GetMembers(CreateName).OfType<IMethodSymbol>().FirstOrDefault(method => method.IsAbstract)
+            ?? suite?.GetMembers(BuildName).OfType<IMethodSymbol>().FirstOrDefault(method => method.IsAbstract);
 
         return suite is not null && create is not null ? new LawSuiteShape(suite, create) : null;
     }

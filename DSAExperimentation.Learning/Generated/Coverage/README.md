@@ -128,6 +128,32 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Buckets | `DSAExperimentation.Mechanisms.Timed.BucketedDeadlineQueue<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
 | ScannedList | `DSAExperimentation.Mechanisms.Timed.ScanDeadlineQueue<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## DisjointSetsConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 9 configurations: Reachability, ForestByRankFullyCompressed, ForestBySizeHalved, ForestBySizeFullyCompressed, ForestByRankUncompressed, ForestNaiveUncompressed, SignedSizes, QuickFindLabels, Dedicated |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.Partitions.IDisjointSets` - law suite `DisjointSetsContractTests` |
+| Dimension | roles: Dedicated (3), General (4), ProblemMinimal (2) |
+| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (3), 7 ProblemMinimal (2) |
+| Composition | general or partially bound: 4 (Reachability, ForestBySizeHalved, ForestBySizeFullyCompressed, ForestByRankUncompressed) |
+| Experimental | Verified (9); benchmarked 0 of 9; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Partitions.DisjointSetsConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Reachability | `DSAExperimentation.Algorithms.Graphs.Connectivity.ReachabilityPartition` | General | Closed | Verified | - |
+| ForestByRankFullyCompressed | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.UnionFindForest<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.LinkByRank, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FullCompression>` | Dedicated | FullySpecialized | Verified | - |
+| ForestBySizeHalved | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.UnionFindForest<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.LinkBySize, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.PathHalving>` | General | Closed | Verified | - |
+| ForestBySizeFullyCompressed | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.UnionFindForest<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.LinkBySize, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FullCompression>` | General | Closed | Verified | - |
+| ForestByRankUncompressed | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.UnionFindForest<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.LinkByRank, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.NoCompression>` | General | Closed | Verified | - |
+| ForestNaiveUncompressed | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.UnionFindForest<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.LinkNaively, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.NoCompression>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| SignedSizes | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.SignedSizeForest` | Dedicated | FullySpecialized | Verified | - |
+| QuickFindLabels | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.QuickFind` | ProblemMinimal | ProblemMinimal | Verified | - |
+| Dedicated | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet` | Dedicated | FullySpecialized | Verified | - |
+
 ## ExpiringSetConfigurations
 
 | Level | Coverage |
@@ -228,6 +254,30 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | CoverageInDifferenceTrees | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Sequences.Aggregates.DifferenceTrees<System.Int64, DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int64>>>` | General | Closed | Verified | - |
 | CoverageInArray | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Sequences.Aggregates.RangeAddArray<System.Int64>>` | ProblemMinimal | ProblemMinimal | Verified | - |
 | Listed | `DSAExperimentation.DataStructures.Associative.Intervals.IntervalList<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
+
+## KeyedDisjointSetsConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 7 configurations: IndexedReachability, IndexedQuickFind, IndexedForest, IndexedDisjointSet, Composed, ParentMap, MemberLists |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.Partitions.IKeyedDisjointSets<System.String>` - law suite `KeyedDisjointSetsContractTests` |
+| Dimension | roles: Dedicated (3), General (3), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (3), 6 FullySpecialized (3), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 3 (IndexedReachability, IndexedQuickFind, IndexedForest) |
+| Experimental | Verified (7); benchmarked 0 of 7; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Partitions.KeyedDisjointSetsConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| IndexedReachability | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.IndexedDisjointSets<System.String, DSAExperimentation.DataStructures.Associative.AssociationList<System.String, System.Int32>, DSAExperimentation.Algorithms.Graphs.Connectivity.ReachabilityPartition>` | General | Closed | Verified | - |
+| IndexedQuickFind | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.IndexedDisjointSets<System.String, DSAExperimentation.DataStructures.Associative.SortedArrayMap<System.String, System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.QuickFind>` | General | Closed | Verified | - |
+| IndexedForest | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.IndexedDisjointSets<System.String, DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<System.String, System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.UnionFindForest<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.LinkBySize, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.PathHalving>>` | General | Closed | Verified | - |
+| IndexedDisjointSet | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.IndexedDisjointSets<System.String, DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<System.String, System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet>` | Dedicated | FullySpecialized | Verified | - |
+| Composed | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.KeyedDisjointSet<System.String>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| ParentMap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.ParentMapForest<System.String>` | Dedicated | FullySpecialized | Verified | - |
+| MemberLists | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.MemberListPartition<System.String>` | Dedicated | FullySpecialized | Verified | - |
 
 ## LfuCacheConfigurations
 
@@ -538,6 +588,47 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | OrderedInSortedArray | `DSAExperimentation.Mechanisms.Allocation.OrderedSmallestFreeAllocator<DSAExperimentation.DataStructures.Sequences.Sorted.SortedArraySet<System.Int32>>` | General | Closed | Verified | - |
 | OrderedInSearchTree | `DSAExperimentation.Mechanisms.Allocation.OrderedSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.BinarySearchTree<System.Int32>>` | General | Closed | Verified | - |
 | Scan | `DSAExperimentation.Mechanisms.Allocation.ScanSmallestFreeAllocator` | ProblemMinimal | ProblemMinimal | Verified | - |
+
+## UnweightedRepresentationConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 5 configurations: Nodes, ArraysPerVertex, Compressed, SortedEdges, BitMatrix |
+| Contract | `DSAExperimentation.DataStructures.Graphs.ISuccessors<TVertex, TChildren>` - law suite `UnweightedRepresentationLawTests` |
+| Dimension | roles: General (5) |
+| Frontier | rungs: 4 Closed (5) |
+| Composition | general or partially bound: 5 (Nodes, ArraysPerVertex, Compressed, SortedEdges, BitMatrix) |
+| Experimental | Verified (5); benchmarked 5 of 5; baseline `ArraysPerVertex`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.UnweightedRepresentationConfigurations`; benchmark `GraphRepresentationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Nodes | `DSAExperimentation.DataStructures.Graphs.Adjacency.NodeSuccessors` | General | Closed | Verified | - |
+| ArraysPerVertex | `DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyArraySuccessors` | General | Closed | Verified | - |
+| Compressed | `DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedSuccessors` | General | Closed | Verified | - |
+| SortedEdges | `DSAExperimentation.DataStructures.Graphs.Adjacency.SortedEdgeSuccessors` | General | Closed | Verified | - |
+| BitMatrix | `DSAExperimentation.DataStructures.Graphs.Adjacency.BitMatrixSuccessors` | General | Closed | Verified | - |
+
+## WeightedSuccessorsConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: AdjacencyArray, Compressed |
+| Contract | `DSAExperimentation.DataStructures.Graphs.IWeightedSuccessors<TVertex, TEdges, TEdgeData>` - law suite `WeightedSuccessorsContractTests` |
+| Dimension | roles: General (2) |
+| Frontier | rungs: 4 Closed (2) |
+| Composition | general or partially bound: 2 (AdjacencyArray, Compressed) |
+| Experimental | Verified (2); benchmarked 0 of 2; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.WeightedSuccessorsConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| AdjacencyArray | `DSAExperimentation.DataStructures.Graphs.Adjacency.WeightedAdjacencyArray<System.Int32>` | General | Closed | Verified | - |
+| Compressed | `DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>` | General | Closed | Verified | - |
 
 ## WindowAggregateConfigurations
 

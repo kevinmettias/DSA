@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -20,6 +21,9 @@ internal sealed class ArmTemplate(MethodDeclarationSyntax method)
     /// <summary>Gets the template's name.</summary>
     public string Name { get; } = method.Identifier.Text;
 
+    /// <summary>Gets how many type parameters the template declares beyond the configuration's own type.</summary>
+    public int ExtraTypeParameterCount => (method.TypeParameterList?.Parameters.Count ?? 1) - 1;
+
     /// <summary>Gets the using directives of the template's file.</summary>
     public string Usings { get; } = method.SyntaxTree.GetRoot() is CompilationUnitSyntax unit
         ? string.Concat(unit.Usings.Select(directive => directive.ToFullString()))
@@ -37,17 +41,18 @@ internal sealed class ArmTemplate(MethodDeclarationSyntax method)
             member => member.GetAttributes().Any(data => data.AttributeClass?.ToDisplayString() == TemplateAttribute));
         var syntax = marked?.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() as MethodDeclarationSyntax;
 
-        return syntax is { TypeParameterList.Parameters.Count: 1, ParameterList.Parameters.Count: 1, ExpressionBody: not null }
+        return syntax is { TypeParameterList.Parameters.Count: >= 1, ParameterList.Parameters.Count: 1, ExpressionBody: not null }
             ? new ArmTemplate(syntax)
             : null;
     }
 
-    /// <summary>The arm's return type, the template's with the closed type for its type parameter.</summary>
-    public string ReturnTypeFor(string closed) => Substituted(method.ReturnType, closed, closed).ToString();
+    /// <summary>The arm's return type, the template's with the closed type and any extra type arguments in place.</summary>
+    public string ReturnTypeFor(string closed, IReadOnlyList<ITypeSymbol>? extraArguments = null) =>
+        Substituted(method.ReturnType, closed, extraArguments ?? [], null).ToString();
 
-    /// <summary>The arm's body: the template's expression with the closed type and the factory's call in place.</summary>
-    public string BodyFor(string closed, string call) =>
-        method.ExpressionBody is { } body ? Substituted(body.Expression, closed, call).ToString() : string.Empty;
+    /// <summary>The arm's body: the template's expression with the closed type, extra type arguments and factory call in place.</summary>
+    public string BodyFor(string closed, string call, IReadOnlyList<ITypeSymbol>? extraArguments = null) =>
+        method.ExpressionBody is { } body ? Substituted(body.Expression, closed, extraArguments ?? [], call).ToString() : string.Empty;
 
     private static bool IsTemplateMark(AttributeSyntax attribute)
     {
@@ -57,24 +62,44 @@ internal sealed class ArmTemplate(MethodDeclarationSyntax method)
             || name.EndsWith(TemplateName + AttributeSuffix, System.StringComparison.Ordinal);
     }
 
-    private SyntaxNode Substituted(SyntaxNode node, string closed, string call) =>
-        new Substitution(
-            method.TypeParameterList?.Parameters[0].Identifier.Text ?? string.Empty,
-            SyntaxFactory.ParseTypeName(closed),
-            method.ParameterList.Parameters[0].Identifier.Text,
-            SyntaxFactory.ParseExpression(call)).Visit(node);
+    private SyntaxNode Substituted(
+        SyntaxNode node,
+        string closed,
+        IReadOnlyList<ITypeSymbol> extraArguments,
+        string? call)
+    {
+        var typeParameters = method.TypeParameterList?.Parameters ?? [];
+        var types = new Dictionary<string, TypeSyntax>
+        {
+            [typeParameters[0].Identifier.Text] = SyntaxFactory.ParseTypeName(closed),
+        };
 
-    // Replaces the template's type parameter and parameter wherever they are named.
-    private sealed class Substitution(string typeParameter, TypeSyntax closed, string parameter, ExpressionSyntax call) : CSharpSyntaxRewriter
+        for (var index = 1; index < typeParameters.Count && index - 1 < extraArguments.Count; index++)
+        {
+            types[typeParameters[index].Identifier.Text] = SyntaxFactory.ParseTypeName(
+                extraArguments[index - 1].ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat));
+        }
+
+        return new Substitution(
+            types,
+            method.ParameterList.Parameters[0].Identifier.Text,
+            call is null ? null : SyntaxFactory.ParseExpression(call)).Visit(node);
+    }
+
+    // Replaces the template's type parameters and parameter wherever they are named.
+    private sealed class Substitution(
+        IReadOnlyDictionary<string, TypeSyntax> typeParameters,
+        string parameter,
+        ExpressionSyntax? call) : CSharpSyntaxRewriter
     {
         public override SyntaxNode? VisitIdentifierName(IdentifierNameSyntax node)
         {
-            if (node.Identifier.Text == typeParameter)
+            if (typeParameters.TryGetValue(node.Identifier.Text, out var type))
             {
-                return closed.WithTriviaFrom(node);
+                return type.WithTriviaFrom(node);
             }
 
-            return node.Identifier.Text == parameter ? call.WithTriviaFrom(node) : node;
+            return call is not null && node.Identifier.Text == parameter ? call.WithTriviaFrom(node) : node;
         }
     }
 }

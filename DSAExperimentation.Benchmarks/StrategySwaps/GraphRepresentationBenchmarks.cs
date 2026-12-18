@@ -1,6 +1,7 @@
 using DSAExperimentation.Algorithms.Graphs.Walking;
-using DSAExperimentation.DataStructures.Graphs.Adjacency;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Graphs;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -9,7 +10,11 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // through HopDistanceReadings - the arrays per vertex (the baseline), the node graph, the compressed runs, the sorted
 // edge list and the bit matrix. Each row builds its representation inside the timed call, so the memory column reads
 // each representation's footprint; the bit matrix holds V squared bits, which bounds the sizes.
-public class GraphRepresentationBenchmarks
+// Its arms are generated from UnweightedRepresentationConfigurations (phase 5): one per configuration declared
+// benchmarked, each Arm over the representation and its children, the declared baseline marked so; this class keeps
+// the workload.
+[ArmConfigurations(typeof(UnweightedRepresentationConfigurations))]
+public partial class GraphRepresentationBenchmarks
 {
     private const int Seed = 5150;
     private const int Degree = 8;
@@ -26,48 +31,14 @@ public class GraphRepresentationBenchmarks
         _edges = [.. Enumerable.Range(0, Vertices * Degree).Select(_ => (random.Next(Vertices), random.Next(Vertices))).Distinct()];
     }
 
+    private int VertexCount => Vertices;
+
+    private IReadOnlyList<(int From, int To)> Edges => _edges;
+
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int[] ArraysPerVertex()
-    {
-        var graph = AdjacencyArraySuccessors.Of(Vertices, _edges);
-
-        return HopDistanceReadings.DistancesFrom<AdjacencyArraySuccessors, OffsetChildren>(graph, Vertices, 0);
-    }
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Nodes()
-    {
-        var graph = NodeSuccessors.Of(Vertices, _edges);
-
-        return HopDistanceReadings.DistancesFrom<NodeSuccessors, NeighborChildren>(graph, Vertices, 0);
-    }
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Compressed()
-    {
-        var graph = CompressedSuccessors.Of(Vertices, _edges);
-
-        return HopDistanceReadings.DistancesFrom<CompressedSuccessors, OffsetChildren>(graph, Vertices, 0);
-    }
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] SortedEdges()
-    {
-        var graph = SortedEdgeSuccessors.Of(_edges);
-
-        return HopDistanceReadings.DistancesFrom<SortedEdgeSuccessors, OffsetChildren>(graph, Vertices, 0);
-    }
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] BitMatrix()
-    {
-        var graph = BitMatrixSuccessors.Of(Vertices, _edges);
-
-        return HopDistanceReadings.DistancesFrom<BitMatrixSuccessors, BitRowChildren>(graph, Vertices, 0);
-    }
+    private int[] Arm<TSuccessors, TChildren>(TSuccessors configuration)
+        where TSuccessors : ISuccessors<int, TChildren>
+        where TChildren : struct, IChildren<int> =>
+        HopDistanceReadings.DistancesFrom<TSuccessors, TChildren>(configuration, Vertices, 0);
 }

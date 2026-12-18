@@ -49,7 +49,7 @@ internal static class LawText
             [global::System.CodeDom.Compiler.GeneratedCode("LawConfigurationGenerator", "1.0")]
             public sealed partial class {{name}} : {{suite.DerivedFor(factory, lawSuiteArguments)}}
             {
-                {{suite.Access}} override {{factory.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)}} Create({{suite.Parameters}}) =>
+                {{suite.Access}} override {{factory.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)}} {{suite.MethodName}}({{suite.Parameters}}) =>
                     {{factory.ContainingType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)}}.{{factory.Name}}({{suite.ArgumentsFor(factory, scopes)}});
             }
 

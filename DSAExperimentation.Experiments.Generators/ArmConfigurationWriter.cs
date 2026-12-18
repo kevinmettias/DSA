@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 
@@ -43,20 +44,37 @@ internal static class ArmConfigurationWriter
             return ArmText.Refusal(holder, ArmGeneratorConstants.HasNoTemplate);
         }
 
-        var arms = DeclarationReader.ConfigurationsOf(family)
-            .Where(declared => DeclarationReader.IsSet(declared.Facts, Benchmarked))
-            .Select(declared => ArmOf(declared.Factory, declared.Facts, template, holder));
+        var arms = new List<string>();
+
+        foreach (var declared in DeclarationReader.ConfigurationsOf(family).Where(declared => DeclarationReader.IsSet(declared.Facts, Benchmarked)))
+        {
+            var extra = DeclarationReader.LawSuiteArgumentsOf(declared.Facts);
+
+            if (template.ExtraTypeParameterCount != extra.Count)
+            {
+                return ArmText.Refusal(
+                    holder,
+                    $"names {family.Name}, whose arm template declares {template.ExtraTypeParameterCount} extra type parameters, but {DeclarationReader.NameOf(declared.Factory, declared.Facts)} supplies {extra.Count}");
+            }
+
+            arms.Add(ArmOf(declared.Factory, declared.Facts, template, holder, extra));
+        }
 
         return ArmText.Holder(holder, family, template, arms);
     }
 
-    private static string ArmOf(IMethodSymbol factory, AttributeData facts, ArmTemplate template, INamedTypeSymbol holder)
+    private static string ArmOf(
+        IMethodSymbol factory,
+        AttributeData facts,
+        ArmTemplate template,
+        INamedTypeSymbol holder,
+        IReadOnlyList<ITypeSymbol> extraArguments)
     {
         var name = DeclarationReader.NameOf(factory, facts);
         var closed = factory.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
         var arguments = MemberBinding.ArgumentsFor(factory, [], [holder]);
         var call = $"{factory.ContainingType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)}.{factory.Name}({arguments})";
 
-        return ArmText.Arm(name, DeclarationReader.IsSet(facts, Baseline), template, (closed, call));
+        return ArmText.Arm(name, DeclarationReader.IsSet(facts, Baseline), template, (closed, call), extraArguments);
     }
 }

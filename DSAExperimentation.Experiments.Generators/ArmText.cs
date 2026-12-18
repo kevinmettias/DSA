@@ -39,12 +39,17 @@ internal static class ArmText
         holder.ContainingNamespace.IsGlobalNamespace ? string.Empty : $"namespace {holder.ContainingNamespace.ToDisplayString()};";
 
     /// <summary>One arm: the template's attributes, the Benchmark attribute, and the template's body over the
-    /// configuration's closed type and its factory's call.</summary>
-    public static string Arm(string name, bool baseline, ArmTemplate template, (string Closed, string Call) configuration) =>
+    /// configuration's closed type and its factory's call, with any extra type arguments.</summary>
+    public static string Arm(
+        string name,
+        bool baseline,
+        ArmTemplate template,
+        (string Closed, string Call) configuration,
+        IReadOnlyList<ITypeSymbol>? extraArguments = null) =>
         $$"""
         {{template.Attributes}}    [global::System.CodeDom.Compiler.GeneratedCode("ArmConfigurationGenerator", "1.0")]
             [global::BenchmarkDotNet.Attributes.Benchmark{{(baseline ? ArmGeneratorConstants.BaselineArgument : string.Empty)}}]
-            public {{template.ReturnTypeFor(configuration.Closed)}} {{name}}() => {{template.BodyFor(configuration.Closed, configuration.Call)}};
+            public {{template.ReturnTypeFor(configuration.Closed, extraArguments)}} {{name}}() => {{template.BodyFor(configuration.Closed, configuration.Call, extraArguments)}};
 
         """;
 }
