@@ -204,6 +204,31 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | KeyedIndexedHeapOverHashedMapsContract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.KeyedIndexedHeap<System.Int32, System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Arrays.GrowableIndexedBuffer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<System.Int32, System.Int32>>` | General | Closed | Verified | - |
 | KeyedIndexedHeapOverStampedMapsContract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.KeyedIndexedHeap<System.Int32, System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Arrays.SegmentedIndexedBuffer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Properties.StampedDenseVertexMap<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.DenseRangeVertices>, DSAExperimentation.DataStructures.Graphs.Properties.StampedDenseVertexMap<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.DenseRangeVertices>>` | General | Closed | Verified | - |
 
+## IntervalOverlapConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 8 configurations: Merged, Tree, CoverageInRangeFenwick, CoverageInSumRangeFenwick, CoverageInLazySegment, CoverageInDifferenceTrees, CoverageInArray, Listed |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.Intervals.IIntervalOverlaps<System.Int32>` - law suite `IntervalOverlapsContractTests` |
+| Dimension | roles: Dedicated (3), General (3), ProblemMinimal (2) |
+| Frontier | rungs: 4 Closed (3), 6 FullySpecialized (3), 7 ProblemMinimal (2) |
+| Composition | general or partially bound: 3 (Tree, CoverageInRangeFenwick, CoverageInDifferenceTrees) |
+| Experimental | Verified (8); benchmarked 7 of 8; baseline `Merged`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Intervals.IntervalOverlapConfigurations`; benchmark `IntervalOverlapImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Merged | `DSAExperimentation.DataStructures.Associative.Intervals.IntervalSet<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| Tree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.IntervalSearchTreeOverlaps` | General | Closed | Verified | - |
+| CoverageInRangeFenwick | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RangeFenwickTree<System.Int64, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int64>>>` | General | Closed | Verified | - |
+| CoverageInSumRangeFenwick | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Sequences.Aggregates.SumRangeFenwickTree<System.Int64>>` | Dedicated | FullySpecialized | Verified | - |
+| CoverageInLazySegment | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.LazySumSegmentTree<System.Int64>>` | Dedicated | FullySpecialized | Verified | - |
+| CoverageInDifferenceTrees | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Sequences.Aggregates.DifferenceTrees<System.Int64, DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int64>>>` | General | Closed | Verified | - |
+| CoverageInArray | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Sequences.Aggregates.RangeAddArray<System.Int64>>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| Listed | `DSAExperimentation.DataStructures.Associative.Intervals.IntervalList<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
+
 ## LfuCacheConfigurations
 
 | Level | Coverage |
@@ -225,6 +250,29 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | RanksInAvlTree | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.RankedLfuPolicy<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree<System.ValueTuple<System.Int64, System.Int64>>>>` | General | Closed | Verified | - |
 | RanksInSkipList | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.RankedLfuPolicy<System.Int32, DSAExperimentation.DataStructures.Sequences.Linked.SkipList<System.ValueTuple<System.Int64, System.Int64>>>>` | General | Closed | Verified | - |
 | ScannedArrays | `DSAExperimentation.Mechanisms.Caches.ScanLfuCache<System.Int32, System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
+
+## LowestCommonAncestorConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 6 configurations: TourOverSparseTable, TourOverBottomUpSegmentTree, TourOverRecursiveSegmentTree, PreOrderSegmentTree, JumpPointers, Climbing |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.Ancestry.ILowestCommonAncestors` - law suite `LowestCommonAncestorsContractTests` |
+| Dimension | roles: Dedicated (1), General (4), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 4 (TourOverSparseTable, TourOverBottomUpSegmentTree, TourOverRecursiveSegmentTree, JumpPointers) |
+| Experimental | Verified (6); benchmarked 6 of 6; baseline `PreOrderSegmentTree`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Ancestry.LowestCommonAncestorConfigurations`; benchmark `LowestCommonAncestorBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| TourOverSparseTable | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors<DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Verified | - |
+| TourOverBottomUpSegmentTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors<DSAExperimentation.DataStructures.Sequences.Aggregates.BottomUpSegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Verified | - |
+| TourOverRecursiveSegmentTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Verified | - |
+| PreOrderSegmentTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.PreOrderLowestCommonAncestor` | Dedicated | FullySpecialized | Verified | - |
+| JumpPointers | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.JumpPointerAncestors` | General | Closed | Verified | - |
+| Climbing | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.ClimbingAncestors` | ProblemMinimal | ProblemMinimal | Verified | - |
 
 ## LruCacheConfigurations
 
@@ -282,6 +330,29 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | ScannedListMeldByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ScanMeldQueue<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - |
 | ScannedListMeldByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ScanMeldQueue<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## MultiPatternMatcherConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 6 configurations: Automaton, PerPatternPrefixFunction, PerPatternZFunction, PerPatternRollingHash, LengthBuckets, Naive |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.PatternSets.IMultiPatternMatcher` - law suite `MultiPatternMatcherContractTests` |
+| Dimension | roles: General (5), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (5), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 5 (Automaton, PerPatternPrefixFunction, PerPatternZFunction, PerPatternRollingHash, LengthBuckets) |
+| Experimental | Verified (6); benchmarked 6 of 6; baseline `Automaton`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.PatternSets.MultiPatternMatcherConfigurations`; benchmark `MultiPatternImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Automaton | `DSAExperimentation.DataStructures.Graphs.Automata.AhoCorasick` | General | Closed | Verified | - |
+| PerPatternPrefixFunction | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.PrefixFunctionPatternSearch>` | General | Closed | Verified | - |
+| PerPatternZFunction | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.ZFunctionPatternSearch>` | General | Closed | Verified | - |
+| PerPatternRollingHash | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.RollingHashPatternSearch>` | General | Closed | Verified | - |
+| LengthBuckets | `DSAExperimentation.DataStructures.Sequences.Text.LengthBucketMatcher` | General | Closed | Verified | - |
+| Naive | `DSAExperimentation.DataStructures.Sequences.Text.NaivePatternMatcher` | ProblemMinimal | ProblemMinimal | Verified | - |
+
 ## OrderStatisticSetConfigurations
 
 | Level | Coverage |
@@ -303,6 +374,50 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | FenwickCounts | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickOrderStatisticSet` | General | Closed | Verified | - |
 | ComposedTreap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedOrderStatisticTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.RuntimeComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.PriorityBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize<System.Int32>, System.Int32>` | General | Closed | Verified | - |
 | ComposedAvl | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedOrderStatisticTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.NaturalOrderComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.HeightBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize<System.Int32>, System.Int32>` | General | Closed | Verified | - |
+
+## ParetoFrontierConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: ScannedList, Staircase |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.Frontiers.IParetoFrontier<System.ValueTuple<System.Int32, System.Int32>>` - law suite `ParetoFrontierContractTests` |
+| Dimension | roles: Dedicated (1), ProblemMinimal (1) |
+| Frontier | rungs: 6 FullySpecialized (1), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: none |
+| Experimental | Verified (2); benchmarked 2 of 2; baseline `ScannedList`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Frontiers.ParetoFrontierConfigurations`; benchmark `ParetoFrontierImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| ScannedList | `DSAExperimentation.DataStructures.Associative.ParetoFrontier<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Associative.MinimizeBothOrder>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| Staircase | `DSAExperimentation.DataStructures.Associative.StaircaseFrontier` | Dedicated | FullySpecialized | Verified | - |
+
+## PointRectangleCountsConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 8 configurations: KdTree, Buckets, CountsInMatrixFenwick, CountsInRowFenwick, CountsInSumFenwickRows, CountsInSqrtBlockRows, CountsInScan, Listed |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.Spatial.IPointRectangleCounts` - law suite `PointRectangleCountsContractTests` |
+| Dimension | roles: Dedicated (1), General (5), ProblemMinimal (2) |
+| Frontier | rungs: 4 Closed (5), 6 FullySpecialized (1), 7 ProblemMinimal (2) |
+| Composition | general or partially bound: 5 (Buckets, CountsInMatrixFenwick, CountsInRowFenwick, CountsInSumFenwickRows, CountsInSqrtBlockRows) |
+| Experimental | Verified (8); benchmarked 7 of 8; baseline `KdTree`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Spatial.PointRectangleCountsConfigurations`; benchmark `SpatialCountImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| KdTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Spatial.PointKdTree` | Dedicated | FullySpecialized | Verified | - |
+| Buckets | `DSAExperimentation.DataStructures.Associative.Spatial.GridBuckets` | General | Closed | Verified | - |
+| CountsInMatrixFenwick | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.MatrixFenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Verified | - |
+| CountsInRowFenwick | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RowFenwickTrees<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Verified | - |
+| CountsInSumFenwickRows | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int32>>>` | General | Closed | Verified | - |
+| CountsInSqrtBlockRows | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SqrtBlocks<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>>` | General | Closed | Verified | - |
+| CountsInScan | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixScan<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| Listed | `DSAExperimentation.DataStructures.Associative.Spatial.PointList` | ProblemMinimal | ProblemMinimal | Verified | - |
 
 ## PriorityQueueConfigurations
 
@@ -345,6 +460,29 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | RandomizedMeldableHeapByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.RandomizedMeldableHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
 | QueueAsMeldableOverHeapByMinimum | `DSAExperimentation.DataStructures.Capabilities.PriorityQueues.QueueAsMeldable<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>>` | General | Closed | Verified | - |
 | ScanMeldQueueByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ScanMeldQueue<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - |
+
+## PropertyMapConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 6 configurations: ChainedHashMap, Dictionary, OpenAddressing, DirectAddressing, SortedArray, Association |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.Properties.IPropertyMap<System.Int32, System.Int32>` - law suite `PropertyMapContractTests` |
+| Dimension | roles: General (5), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (5), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 5 (ChainedHashMap, Dictionary, OpenAddressing, DirectAddressing, SortedArray) |
+| Experimental | Verified (6); benchmarked 6 of 6; baseline `ChainedHashMap`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Properties.PropertyMapConfigurations`; benchmark `PropertyMapImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| ChainedHashMap | `DSAExperimentation.DataStructures.Graphs.Properties.HashMapVertexMap<System.Int32, System.Int32>` | General | Closed | Verified | - |
+| Dictionary | `DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<System.Int32, System.Int32>` | General | Closed | Verified | - |
+| OpenAddressing | `DSAExperimentation.DataStructures.Graphs.Properties.ProbingVertexMap<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Properties.StructuralIdentity<System.Int32>>` | General | Closed | Verified | - |
+| DirectAddressing | `DSAExperimentation.DataStructures.Graphs.Properties.DenseVertexMap<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.DenseRangeVertices>` | General | Closed | Verified | - |
+| SortedArray | `DSAExperimentation.DataStructures.Associative.SortedArrayMap<System.Int32, System.Int32>` | General | Closed | Verified | - |
+| Association | `DSAExperimentation.DataStructures.Associative.AssociationList<System.Int32, System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
 
 ## RangeAddRangeQueryConfigurations
 

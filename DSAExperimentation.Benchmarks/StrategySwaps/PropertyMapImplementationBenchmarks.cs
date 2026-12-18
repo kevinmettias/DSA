@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Properties;
+using DSAExperimentation.DataStructures.Capabilities.Properties;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Properties;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -9,7 +9,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // (the baseline), the BCL dictionary, open addressing, direct addressing over the keys' dense universe, the sorted
 // array and the association list. The sizes start at a handful of keys, where a scan or a shift costs nothing and
 // hashing's fixed cost shows, and stop where the association list's O(n) lookup still finishes.
-public class PropertyMapImplementationBenchmarks
+// Its arms are generated from PropertyMapConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the map, the declared baseline marked so; this class keeps the workload.
+[ArmConfigurations(typeof(PropertyMapConfigurations))]
+public partial class PropertyMapImplementationBenchmarks
 {
     private const int Seed = 1;
 
@@ -27,27 +30,11 @@ public class PropertyMapImplementationBenchmarks
         _keys = [.. Enumerable.Range(0, Steps).Select(_ => random.Next(_distinct))];
     }
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int[] ChainedHashMap() => FrequencyRun.Of(new HashMapVertexMap<int, int>(), _keys);
+    private int Keys => _distinct;
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Dictionary() => FrequencyRun.Of(new HashVertexMap<int, int>(), _keys);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] OpenAddressing() => FrequencyRun.Of(new ProbingVertexMap<int, int, StructuralIdentity<int>>(), _keys);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] DirectAddressing() => FrequencyRun.Of(new DenseVertexMap<int, int, DenseRangeVertices>(new DenseRangeVertices(_distinct)), _keys);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] SortedArray() => FrequencyRun.Of(new SortedArrayMap<int, int>(), _keys);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Association() => FrequencyRun.Of(new AssociationList<int, int>(), _keys);
+    private int[] Arm<TMap>(TMap configuration)
+        where TMap : IPropertyMap<int, int> =>
+        FrequencyRun.Of(configuration, _keys);
 }

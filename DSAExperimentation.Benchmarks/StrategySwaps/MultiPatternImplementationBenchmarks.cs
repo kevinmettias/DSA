@@ -1,7 +1,6 @@
-using DSAExperimentation.Algorithms.Sequences.StringMatching;
 using DSAExperimentation.DataStructures.Capabilities.PatternSets;
-using DSAExperimentation.DataStructures.Graphs.Automata;
-using DSAExperimentation.DataStructures.Sequences.Text;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.PatternSets;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -9,7 +8,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // from one seeded pattern set and run over one 100,000-letter text - the Aho-Corasick automaton (the baseline), one
 // search per pattern under the prefix function, the Z-function and the rolling hash, the length buckets, and the
 // naive comparison. Preparation is in every row, so the automaton's construction stands against the others' none.
-public class MultiPatternImplementationBenchmarks
+// Its arms are generated from MultiPatternMatcherConfigurations (phase 5): one per configuration declared
+// benchmarked, each Arm over the matcher, the declared baseline marked so; this class keeps the workload.
+[ArmConfigurations(typeof(MultiPatternMatcherConfigurations))]
+public partial class MultiPatternImplementationBenchmarks
 {
     private PatternSetWorkload _workload = null!;
 
@@ -19,27 +21,11 @@ public class MultiPatternImplementationBenchmarks
     [GlobalSetup]
     public void Setup() => _workload = PatternSetWorkload.Build(PatternCount);
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public List<PatternMatch> Automaton() => new AhoCorasick(_workload.Patterns).FindAll(_workload.Text);
+    private IEnumerable<string> Patterns => _workload.Patterns;
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<PatternMatch> PerPatternPrefixFunction() => new PerPatternMatcher<PrefixFunctionPatternSearch>(_workload.Patterns).FindAll(_workload.Text);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<PatternMatch> PerPatternZFunction() => new PerPatternMatcher<ZFunctionPatternSearch>(_workload.Patterns).FindAll(_workload.Text);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<PatternMatch> PerPatternRollingHash() => new PerPatternMatcher<RollingHashPatternSearch>(_workload.Patterns).FindAll(_workload.Text);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<PatternMatch> LengthBuckets() => new LengthBucketMatcher(_workload.Patterns).FindAll(_workload.Text);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<PatternMatch> Naive() => new NaivePatternMatcher(_workload.Patterns).FindAll(_workload.Text);
+    private List<PatternMatch> Arm<TMatcher>(TMatcher configuration)
+        where TMatcher : IMultiPatternMatcher =>
+        configuration.FindAll(_workload.Text);
 }

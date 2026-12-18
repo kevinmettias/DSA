@@ -19,9 +19,10 @@ public sealed partial class FamilyDeclarationsTests
         Assert.Equal(
             ["AllocatorConfigurations", "CommonPrefixConfigurations", "CompleteTreeHeapConfigurations", "ContiguousAllocatorConfigurations",
              "DeadlineQueueConfigurations", "ExpiringSetConfigurations", "GenerationalArenaConfigurations", "IndexedPriorityQueueConfigurations",
-             "LfuCacheConfigurations", "LruCacheConfigurations", "MeldablePriorityQueueConfigurations", "OrderStatisticSetConfigurations",
-             "PriorityQueueConfigurations", "RangeAddRangeQueryConfigurations", "SmallestFreeAllocatorConfigurations",
-             "WindowAggregateConfigurations"],
+             "IntervalOverlapConfigurations", "LfuCacheConfigurations", "LowestCommonAncestorConfigurations", "LruCacheConfigurations",
+             "MeldablePriorityQueueConfigurations", "MultiPatternMatcherConfigurations", "OrderStatisticSetConfigurations",
+             "ParetoFrontierConfigurations", "PointRectangleCountsConfigurations", "PriorityQueueConfigurations", "PropertyMapConfigurations",
+             "RangeAddRangeQueryConfigurations", "SmallestFreeAllocatorConfigurations", "WindowAggregateConfigurations"],
             FamilyDeclarations.All.Select(family => family.Declaration.Name));
 
     [Theory]

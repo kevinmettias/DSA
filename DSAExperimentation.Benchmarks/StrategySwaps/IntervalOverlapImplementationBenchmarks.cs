@@ -1,10 +1,7 @@
 using DSAExperimentation.Algorithms.Associative;
-using DSAExperimentation.DataStructures.Associative.Intervals;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.DataStructures.Capabilities.Intervals;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Intervals;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -14,8 +11,13 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // tree, and the scanned list. The coverage arms build counts over the whole universe, so their preparation grows
 // with the universe rather than with the bookings; preparation is in every row. IntervalOverlapUseBenchmarks asks the
 // calendars this class fills, with the preparation and the additions moved to setup.
-public class IntervalOverlapImplementationBenchmarks
+// Its arms are generated from IntervalOverlapConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the interval collection, the declared baseline marked so; this class keeps the workload.
+[ArmConfigurations(typeof(IntervalOverlapConfigurations))]
+public partial class IntervalOverlapImplementationBenchmarks
 {
+    private const int TreeSeed = IntervalBookingWorkload.TreeSeed;
+
     private IntervalBookingWorkload _workload = null!;
 
     [Params(1_000, 10_000)]
@@ -24,36 +26,11 @@ public class IntervalOverlapImplementationBenchmarks
     [GlobalSetup]
     public void Setup() => _workload = IntervalBookingWorkload.Build(Bookings);
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public bool[] Merged() => IntervalReadings.AcceptedBookings(new IntervalSet<int>(), _workload.Bookings);
+    private int Universe => _workload.Universe;
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] Tree() => IntervalReadings.AcceptedBookings(new IntervalSearchTreeOverlaps(new Random(IntervalBookingWorkload.TreeSeed)), _workload.Bookings);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] CoverageInRangeFenwick() =>
-        IntervalReadings.AcceptedBookings(new CoverageOverlaps<RangeFenwickTree<long, Addition<long>>>(_workload.Universe, length => new(length)), _workload.Bookings);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] CoverageInSumRangeFenwick() =>
-        IntervalReadings.AcceptedBookings(new CoverageOverlaps<SumRangeFenwickTree<long>>(_workload.Universe, length => new(length)), _workload.Bookings);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] CoverageInLazySegment() =>
-        IntervalReadings.AcceptedBookings(new CoverageOverlaps<LazySumSegmentTree<long>>(_workload.Universe, length => new(length)), _workload.Bookings);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] CoverageInDifferenceTrees() =>
-        IntervalReadings.AcceptedBookings(
-            new CoverageOverlaps<DifferenceTrees<long, SumFenwickTree<long>>>(_workload.Universe, length => new(length, count => new(count))), _workload.Bookings);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] Listed() => IntervalReadings.AcceptedBookings(new IntervalList<int>(), _workload.Bookings);
+    private bool[] Arm<TIntervals>(TIntervals configuration)
+        where TIntervals : IIntervalOverlaps<int> =>
+        IntervalReadings.AcceptedBookings(configuration, _workload.Bookings);
 }

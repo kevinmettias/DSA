@@ -1,8 +1,8 @@
 using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
+using DSAExperimentation.DataStructures.Capabilities.Ancestry;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Ancestry;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -14,7 +14,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // out in setup; each row prepares its structure from it inside the timed call, and LowestCommonAncestorUseBenchmarks
 // times the same rows with the preparation moved to setup. The climb costs a chain's depth a pair, which bounds the
 // sizes.
-public class LowestCommonAncestorBenchmarks
+// Its arms are generated from LowestCommonAncestorConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the oracle, the declared baseline marked so; this class keeps the workload and tour.
+[ArmConfigurations(typeof(LowestCommonAncestorConfigurations))]
+public partial class LowestCommonAncestorBenchmarks
 {
     private PreOrderTour _tour = null!;
     private (int First, int Second)[] _pairs = [];
@@ -32,30 +35,11 @@ public class LowestCommonAncestorBenchmarks
         (_tour, _pairs) = (workload.Tour, workload.Pairs);
     }
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int[] PreOrderSegmentTree() => AncestryReadings.DistancesOf(new PreOrderLowestCommonAncestor(_tour), _tour, _pairs);
+    private PreOrderTour Tour => _tour;
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] TourOverRecursiveSegmentTree() =>
-        AncestryReadings.DistancesOf(new TourAncestors<SegmentTree<int, Minimum<int>>>(_tour, positions => new(positions)), _tour, _pairs);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] TourOverSparseTable() =>
-        AncestryReadings.DistancesOf(new TourAncestors<SparseTable<int, Minimum<int>>>(_tour, positions => new(positions)), _tour, _pairs);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] TourOverBottomUpSegmentTree() =>
-        AncestryReadings.DistancesOf(new TourAncestors<BottomUpSegmentTree<int, Minimum<int>>>(_tour, positions => new(positions)), _tour, _pairs);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] JumpPointers() => AncestryReadings.DistancesOf(new JumpPointerAncestors(_tour), _tour, _pairs);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Climbing() => AncestryReadings.DistancesOf(new ClimbingAncestors(_tour), _tour, _pairs);
+    private int[] Arm<TAncestors>(TAncestors configuration)
+        where TAncestors : ILowestCommonAncestors =>
+        AncestryReadings.DistancesOf(configuration, _tour, _pairs);
 }
