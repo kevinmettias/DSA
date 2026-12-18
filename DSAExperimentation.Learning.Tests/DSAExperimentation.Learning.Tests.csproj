@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\DSAExperimentation.Learning\DSAExperimentation.Learning.csproj" />
     <ProjectReference Include="..\DSAExperimentation\DSAExperimentation.csproj" />
+    <ProjectReference Include="..\DSAExperimentation.Experiments\DSAExperimentation.Experiments.csproj" />
     <ProjectReference Include="..\DSAExperimentation.LeetCode.Solutions\DSAExperimentation.LeetCode.Solutions.csproj" />
   </ItemGroup>
 

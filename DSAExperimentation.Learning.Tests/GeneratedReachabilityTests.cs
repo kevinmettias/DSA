@@ -52,7 +52,7 @@ public sealed partial class GeneratedReachabilityTests
     [Fact]
     public void EveryIndexPage_ReachesTheFrontDoor()
     {
-        foreach (var indexPage in new[] { ProblemPages.ReadmePath, RelationshipMap.RelativePath, SpecializationIndex.RelativePath })
+        foreach (var indexPage in new[] { ProblemPages.ReadmePath, RelationshipMap.RelativePath, SpecializationIndex.RelativePath, CoveragePage.RelativePath })
         {
             var page = Pages.Value.Single(candidate => candidate.RelativePath == indexPage);
 

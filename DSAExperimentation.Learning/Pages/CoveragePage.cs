@@ -1,0 +1,170 @@
+using System.Text;
+
+using DSAExperimentation.Experiments.Declarations;
+
+using DSAExperimentation.Learning.Index;
+
+namespace DSAExperimentation.Learning.Pages;
+
+// The per-family coverage table (ARCHITECTURE 21.15; phase 5's P5.4): generated from the experiment
+// declarations, one section per family over the review's seven levels - family, contract, dimension,
+// frontier, composition, experimental and discovery - with each configuration's rung, role, status and
+// measurement evidence. A measured configuration names its run and whether the run is exploratory or
+// established; a declaration claiming Measured without both is refused before a page is written.
+internal static class CoveragePage
+{
+    private const string Folder = "Coverage";
+
+    private const string ReadmeFileName = "README.md";
+
+    private const string NoMeasurement = "-";
+
+    internal const string LinkFromGeneratedRoot = "Coverage/README.md";
+
+    internal static string RelativePath =>
+        Path.Combine(
+            LearningConstants.LearningFolder,
+            LearningConstants.GeneratedFolder,
+            Folder,
+            ReadmeFileName);
+
+    internal static string Render() => Render(DeclaredConfigurations.Families());
+
+    internal static string Render(IReadOnlyList<DeclaredFamilyExport> families)
+    {
+        var text = new StringBuilder();
+
+        text.Append("# Experiment coverage").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        GeneratedNote.Append(text, ConceptPages.RefreshCommand);
+        text.Append("Per-family coverage over the review's seven levels - family, contract, dimension, frontier,")
+            .Append(LearningConstants.LineFeed);
+        text.Append("composition, experimental and discovery - generated from the declarations in")
+            .Append(LearningConstants.LineFeed);
+        text.Append("`DSAExperimentation.Experiments`. A measured configuration names its run and whether its")
+            .Append(LearningConstants.LineFeed);
+        text.Append("standing is exploratory or established under ARCHITECTURE 21.5.")
+            .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+
+        foreach (var family in families)
+        {
+            AppendFamily(text, family);
+        }
+
+        text.Append("The concept index: [the concept index](../README.md).")
+            .Append(LearningConstants.LineFeed);
+
+        return text.ToString();
+    }
+
+    private static void AppendFamily(StringBuilder text, DeclaredFamilyExport family)
+    {
+        foreach (var configuration in family.Configurations)
+        {
+            configuration.RequireMeasurementConsistent();
+        }
+
+        text.Append("## ").Append(family.Name).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        text.Append("| Level | Coverage |").Append(LearningConstants.LineFeed);
+        text.Append("| --- | --- |").Append(LearningConstants.LineFeed);
+        AppendRow(text, "Family", FamilyCoverage(family));
+        AppendRow(text, "Contract", ContractCoverage(family));
+        AppendRow(text, "Dimension", "roles: " + RoleCoverage(family.Configurations));
+        AppendRow(text, "Frontier", "rungs: " + FrontierCoverage(family.Configurations));
+        AppendRow(text, "Composition", CompositionCoverage(family.Configurations));
+        AppendRow(text, "Experimental", ExperimentalCoverage(family.Configurations));
+        AppendRow(text, "Discovery", DiscoveryCoverage(family));
+        text.Append(LearningConstants.LineFeed);
+
+        AppendConfigurations(text, family);
+        text.Append(LearningConstants.LineFeed);
+    }
+
+    private static void AppendRow(StringBuilder text, string level, string coverage) =>
+        text.Append("| ").Append(level).Append(" | ").Append(coverage).Append(" |").Append(LearningConstants.LineFeed);
+
+    private static string FamilyCoverage(DeclaredFamilyExport family) =>
+        $"{family.Configurations.Count} configurations: {string.Join(", ", family.Configurations.Select(configuration => configuration.Name))}";
+
+    private static string ContractCoverage(DeclaredFamilyExport family)
+    {
+        var suite = family.LawSuite is { } lawSuite ? $"`{lawSuite}`" : "none";
+
+        return $"`{family.Contract}` - law suite {suite}";
+    }
+
+    private static string RoleCoverage(IReadOnlyList<DeclaredConfigurationExport> configurations) =>
+        Counts(configurations.Select(configuration => configuration.Role).OrderBy(role => role), role => role.ToString());
+
+    private static string FrontierCoverage(IReadOnlyList<DeclaredConfigurationExport> configurations) =>
+        Counts(
+            configurations.Select(configuration => configuration.Rung).OrderBy(rung => (int)rung),
+            rung => $"{(int)rung} {rung}");
+
+    private static string CompositionCoverage(IReadOnlyList<DeclaredConfigurationExport> configurations)
+    {
+        var composed = configurations
+            .Where(configuration => configuration.Role is ConfigurationRole.General or ConfigurationRole.PartiallyBound)
+            .Select(configuration => configuration.Name)
+            .ToList();
+
+        return composed.Count == 0
+            ? "general or partially bound: none"
+            : $"general or partially bound: {composed.Count} ({string.Join(", ", composed)})";
+    }
+
+    private static string ExperimentalCoverage(IReadOnlyList<DeclaredConfigurationExport> configurations)
+    {
+        var statuses = Counts(
+            configurations.Select(configuration => configuration.Status).OrderBy(status => status),
+            status => status.ToString());
+        var benchmarked = configurations.Count(configuration => configuration.Benchmarked);
+        var baseline = configurations.FirstOrDefault(configuration => configuration.Baseline)?.Name;
+        var incomparable = configurations.Count(configuration => !configuration.Comparable);
+        var measured = configurations
+            .Where(configuration => configuration.Status == ConfigurationStatus.Measured)
+            .Select(configuration => $"{configuration.Name} ({configuration.MeasuredRun}, {configuration.MeasuredStanding})")
+            .ToList();
+
+        return $"{statuses}; benchmarked {benchmarked} of {configurations.Count}; baseline {(baseline is null ? "none" : $"`{baseline}`")}; incomparable {incomparable}; measured {(measured.Count == 0 ? "none" : string.Join(", ", measured))}";
+    }
+
+    private static string DiscoveryCoverage(DeclaredFamilyExport family)
+    {
+        var benchmark = family.Benchmark is { } name ? $"`{name}`" : "none";
+
+        return $"declared by `{family.Declaration}`; benchmark {benchmark}";
+    }
+
+    private static string Counts<T>(IEnumerable<T> values, Func<T, string> label)
+        where T : notnull
+    {
+        var counts = values
+            .GroupBy(value => value)
+            .Select(group => $"{label(group.Key)} ({group.Count()})")
+            .ToList();
+
+        return counts.Count == 0 ? "none" : string.Join(", ", counts);
+    }
+
+    private static void AppendConfigurations(StringBuilder text, DeclaredFamilyExport family)
+    {
+        text.Append("### Configurations").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
+        text.Append("| Configuration | Closed type | Role | Rung | Status | Measurement |").Append(LearningConstants.LineFeed);
+        text.Append("| --- | --- | --- | --- | --- | --- |").Append(LearningConstants.LineFeed);
+
+        foreach (var configuration in family.Configurations)
+        {
+            var measurement = configuration.Status == ConfigurationStatus.Measured
+                ? $"{configuration.MeasuredRun} ({configuration.MeasuredStanding})"
+                : NoMeasurement;
+
+            text.Append("| ").Append(configuration.Name)
+                .Append(" | `").Append(configuration.ClosedType)
+                .Append("` | ").Append(configuration.Role)
+                .Append(" | ").Append(configuration.Rung)
+                .Append(" | ").Append(configuration.Status)
+                .Append(" | ").Append(measurement)
+                .Append(" |").Append(LearningConstants.LineFeed);
+        }
+    }
+}

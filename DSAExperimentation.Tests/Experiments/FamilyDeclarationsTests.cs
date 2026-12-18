@@ -39,7 +39,8 @@ public sealed partial class FamilyDeclarationsTests
         var suite = LawSuite(declared.Facts.LawSuite);
 
         Assert.Equal(
-            Sorted(declared.Configurations.Where(configuration => configuration.Facts.Status == ConfigurationStatus.Verified)
+            Sorted(declared.Configurations.Where(configuration =>
+                    configuration.Facts.Status is ConfigurationStatus.Verified or ConfigurationStatus.Measured)
                 .Select(configuration => configuration.ClosedType)),
             Sorted(ConfigurationsOf(suite)));
     }
@@ -49,7 +50,7 @@ public sealed partial class FamilyDeclarationsTests
     [MemberData(nameof(Families))]
     public void Status_EachConfiguration_IsRunByASuiteOfItsFamily(string family) =>
         Assert.All(Family(family).Configurations, configuration => Assert.True(
-            configuration.Facts.Status == ConfigurationStatus.Verified
+            configuration.Facts.Status is ConfigurationStatus.Verified or ConfigurationStatus.Measured
                 || (configuration.Facts.Status == ConfigurationStatus.Admitted && configuration.Facts.Benchmarked),
             $"{configuration.Name} is declared {configuration.Facts.Status} and no suite of its family runs it"));
 
@@ -57,8 +58,17 @@ public sealed partial class FamilyDeclarationsTests
     [MemberData(nameof(Families))]
     public void Reason_Given_ExactlyWhenNoLawSuiteOfTheFamilyRunsTheConfiguration(string family) =>
         Assert.All(Family(family).Configurations, configuration => Assert.True(
-            configuration.Facts.Status != ConfigurationStatus.Verified == !string.IsNullOrWhiteSpace(configuration.Facts.Reason),
+            (configuration.Facts.Status is not (ConfigurationStatus.Verified or ConfigurationStatus.Measured))
+                == !string.IsNullOrWhiteSpace(configuration.Facts.Reason),
             $"{configuration.Name} is declared {configuration.Facts.Status} with reason '{configuration.Facts.Reason}'"));
+
+    [Theory]
+    [MemberData(nameof(Families))]
+    public void Measured_NamesItsRunAndStanding_ExactlyWhenStatusIsMeasured(string family) =>
+        Assert.All(Family(family).Configurations, configuration => Assert.True(
+            (configuration.Facts.Status == ConfigurationStatus.Measured)
+                == (!string.IsNullOrWhiteSpace(configuration.Facts.MeasuredRun) && configuration.Facts.MeasuredStanding is not null),
+            $"{configuration.Name} is declared {configuration.Facts.Status} with run '{configuration.Facts.MeasuredRun}' and standing '{configuration.Facts.MeasuredStanding}'"));
 
     // The harness reads a declared family's reason in place of a hand-listed entry (P5.3), so the reason and the flags
     // it explains cannot disagree.

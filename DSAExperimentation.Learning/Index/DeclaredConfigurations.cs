@@ -1,0 +1,161 @@
+using DSAExperimentation.Experiments.Declarations;
+
+using DSAExperimentation.Learning.Model;
+
+namespace DSAExperimentation.Learning.Index;
+
+// Phase 5's declarations as the Learning project reads them (P5.4): each family's contract, law suite and
+// benchmark, and each configuration's closed type, rung, role, status and measurement evidence. The
+// declaration assembly is the authority; this projection adds nothing, and a configuration claiming
+// Measured must name its run and standing before either the index or the coverage page accepts it.
+internal sealed record DeclaredFamilyExport(
+    string Declaration,
+    string Name,
+    string Contract,
+    string? LawSuite,
+    string? Benchmark,
+    string? Incomparable,
+    IReadOnlyList<DeclaredConfigurationExport> Configurations);
+
+internal sealed record DeclaredConfigurationExport(
+    string Family,
+    string Declaration,
+    string Name,
+    string Identity,
+    string ClosedType,
+    Rung Rung,
+    ConfigurationRole Role,
+    ConfigurationStatus Status,
+    string? MeasuredRun,
+    MeasurementStanding? MeasuredStanding,
+    bool Benchmarked,
+    bool Baseline,
+    bool Comparable,
+    string? Reason)
+{
+    /// <summary>Refuses measurement evidence that disagrees with the declared status.</summary>
+    public void RequireMeasurementConsistent()
+    {
+        var measured = Status == ConfigurationStatus.Measured;
+        var namesEvidence = !string.IsNullOrWhiteSpace(MeasuredRun) && MeasuredStanding is not null;
+        var anyEvidence = MeasuredRun is not null || MeasuredStanding is not null;
+
+        if (measured && !namesEvidence)
+        {
+            throw new InvalidOperationException($"{Identity} is declared Measured without naming its run and standing.");
+        }
+
+        if (!measured && anyEvidence)
+        {
+            throw new InvalidOperationException($"{Identity} names measurement evidence but is not declared Measured.");
+        }
+    }
+}
+
+internal static class DeclaredConfigurations
+{
+    internal const string StatusKind = "configuration status";
+    internal const string RungKind = "configuration rung";
+    internal const string RoleKind = "configuration role";
+    internal const string MeasuredRunKind = "configuration measured run";
+    internal const string MeasurementStandingKind = "configuration measurement standing";
+
+    private const string SourcePrefix = "experiment declaration: ";
+
+    // Every declared family, projected from the declaration assembly in its declaration order.
+    internal static IReadOnlyList<DeclaredFamilyExport> Families() =>
+        [.. FamilyDeclarations.All.Select(ExportOf)];
+
+    // One row per configuration for each of status, rung and role, plus the run and standing of a
+    // configuration that claims Measured. A measured claim without both is refused by the projection.
+    internal static IReadOnlyList<IndexRow> Rows(IEnumerable<DeclaredFamilyExport> families)
+    {
+        var rows = new List<IndexRow>();
+
+        foreach (var family in families)
+        {
+            var source = SourcePrefix + family.Declaration;
+
+            foreach (var configuration in family.Configurations)
+            {
+                configuration.RequireMeasurementConsistent();
+                rows.Add(Fact(configuration, StatusKind, configuration.Status.ToString(), source));
+                rows.Add(Fact(configuration, RungKind, configuration.Rung.ToString(), source));
+                rows.Add(Fact(configuration, RoleKind, configuration.Role.ToString(), source));
+
+                if (configuration.Status == ConfigurationStatus.Measured)
+                {
+                    rows.Add(Fact(configuration, MeasuredRunKind, configuration.MeasuredRun!, source));
+                    rows.Add(Fact(configuration, MeasurementStandingKind, configuration.MeasuredStanding!.Value.ToString(), source));
+                }
+            }
+        }
+
+        return rows;
+    }
+
+    private static IndexRow Fact(
+        DeclaredConfigurationExport configuration,
+        string kind,
+        string value,
+        string source) =>
+        new(new IndexEnds(configuration.Identity, value), kind, EvidenceClass.Declared, source);
+
+    private static DeclaredFamilyExport ExportOf(DeclaredFamily family)
+    {
+        var declaration = TypeIdentity.Of(family.Declaration);
+
+        return new DeclaredFamilyExport(
+            declaration,
+            family.Declaration.Name,
+            DisplayNameOf(family.Facts.Contract),
+            family.Facts.LawSuite,
+            family.Facts.Benchmark,
+            family.Facts.Incomparable,
+            [
+                .. family.Configurations.Select(configuration => new DeclaredConfigurationExport(
+                    declaration,
+                    family.Declaration.Name,
+                    configuration.Name,
+                    $"{declaration}.{configuration.Name}",
+                    DisplayNameOf(configuration.ClosedType),
+                    configuration.Facts.Rung,
+                    configuration.Facts.Role,
+                    configuration.Facts.Status,
+                    configuration.Facts.MeasuredRun,
+                    configuration.Facts.MeasuredStanding,
+                    configuration.Facts.Benchmarked,
+                    configuration.Facts.Baseline,
+                    configuration.Facts.Comparable,
+                    configuration.Facts.Reason)),
+            ]);
+    }
+
+    // A readable C# type name for the human-facing coverage page, with generic arguments written as
+    // <...> rather than metadata's bracketed assembly-qualified form.
+    private static string DisplayNameOf(Type type)
+    {
+        var prefix = type.DeclaringType is { } declaring
+            ? DisplayNameOf(declaring) + "."
+            : type.Namespace is { Length: > 0 } space
+                ? space + "."
+                : string.Empty;
+        var name = type.Name;
+
+        if (!type.IsGenericType)
+        {
+            return prefix + name;
+        }
+
+        var tick = name.IndexOf('`');
+
+        if (tick >= 0)
+        {
+            name = name[..tick];
+        }
+
+        var arguments = string.Join(", ", type.GetGenericArguments().Select(DisplayNameOf));
+
+        return $"{prefix}{name}<{arguments}>";
+    }
+}

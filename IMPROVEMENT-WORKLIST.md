@@ -13323,7 +13323,15 @@ second and third are written out by hand, once per consumer:
     the A/A's own variability (§21.5) - the generation moved nothing it measures.
   - Must not: change what an arm's timed body calls; change a workload or its fingerprint.
 
-- **P5.4 Status and coverage exported — SPECIFIED.**
+- **P5.4 Status and coverage exported — BUILT 2026-12-18** (ARCHITECTURE §17.10's decision log).
+  - Built: `DSAExperimentation.Learning` references the declarations assembly and exports every configuration's
+    status, rung and role into `relationships.tsv` as `configuration status`, `configuration rung` and
+    `configuration role` rows (177 rows for 59 configurations), adding `configuration measured run` and
+    `configuration measurement standing` rows whenever a configuration is declared Measured and refusing a
+    Measured claim that names neither. `ConfigurationAttribute` gains `MeasuredRun` and `MeasuredStanding`;
+    `CoveragePage` generates `Generated/Coverage/README.md` with a per-family table over the review's seven
+    levels and each configuration's closed type, role, rung, status and measurement evidence. Declaration and
+    coverage tests hold the generated table to the declarations. No configuration currently claims Measured.
   - Change: the Learning index reads the declarations and writes each configuration's status, rung and
     role into `relationships.tsv` and a per-family coverage table over the review's levels (family,
     contract, dimension, frontier, composition, experimental, discovery), replacing the hand-kept

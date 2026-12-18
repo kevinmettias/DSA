@@ -34,6 +34,12 @@ public sealed class ConfigurationAttribute(string name, Rung rung, Configuration
     /// <summary>Gets or sets whether its answers are comparable with the baseline's; false where they differ by design.</summary>
     public bool Comparable { get; init; } = true;
 
-    /// <summary>Gets or sets why no law suite of its family runs it; given exactly when its status is short of Verified.</summary>
+    /// <summary>Gets or sets why no law suite of its family runs it; given exactly when its status is short of Verified or Measured.</summary>
     public string? Reason { get; init; }
+
+    /// <summary>Gets or sets the run that measured it, such as <c>run 30</c>; given exactly when its status is Measured.</summary>
+    public string? MeasuredRun { get; init; }
+
+    /// <summary>Gets or sets whether that measurement is exploratory or established; given exactly when its status is Measured.</summary>
+    public MeasurementStanding? MeasuredStanding { get; init; }
 }

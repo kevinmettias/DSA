@@ -1,5 +1,6 @@
 using System.Reflection;
 
+using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Learning.Index;
 using DSAExperimentation.Learning.Model;
 using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
@@ -99,6 +100,37 @@ public sealed partial class GeneratedIndexTests
     }
 
     [Fact]
+    public void EveryDeclaredConfiguration_ExportsItsStatusRungRoleAndMeasurementEvidence()
+    {
+        var families = DeclaredConfigurations.Families();
+
+        Assert.NotEmpty(families);
+        Assert.All(
+            families.SelectMany(family => family.Configurations),
+            configuration =>
+            {
+                configuration.RequireMeasurementConsistent();
+                AssertFact(configuration, DeclaredConfigurations.StatusKind, configuration.Status.ToString());
+                AssertFact(configuration, DeclaredConfigurations.RungKind, configuration.Rung.ToString());
+                AssertFact(configuration, DeclaredConfigurations.RoleKind, configuration.Role.ToString());
+
+                if (configuration.Status == ConfigurationStatus.Measured)
+                {
+                    AssertFact(configuration, DeclaredConfigurations.MeasuredRunKind, configuration.MeasuredRun!);
+                    AssertFact(configuration, DeclaredConfigurations.MeasurementStandingKind, configuration.MeasuredStanding!.Value.ToString());
+                }
+            });
+    }
+
+    private static void AssertFact(DeclaredConfigurationExport configuration, string kind, string value) =>
+        Assert.Contains(
+            Generated.Value,
+            row => row.FactKind == kind
+                && row.From == configuration.Identity
+                && row.To == value
+                && row.Evidence == EvidenceClass.Declared);
+
+    [Fact]
     public void GeneratedIndex_MatchesTheCode()
     {
         var expected = GeneratedIndex.Render(Generated.Value);
@@ -139,6 +171,7 @@ public sealed partial class GeneratedIndexTests
     public void EveryRow_NamesItsEndsByIdentityThatResolves()
     {
         var unresolved = Generated.Value
+            .Where(row => row.FactKind is null)
             .SelectMany(row => new[] { row.From, row.To })
             .Where(identity => identity != UsesRelationships.NoLibraryType)
             .Where(identity => !IsResolved(identity))

@@ -14,6 +14,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\DSAExperimentation\DSAExperimentation.csproj" />
+    <!-- Phase 5's experiment declarations: the coverage page and index export read family status, rung and role. -->
+    <ProjectReference Include="..\DSAExperimentation.Experiments\DSAExperimentation.Experiments.csproj" />
     <ProjectReference Include="..\DSAExperimentation.LeetCode\DSAExperimentation.LeetCode.csproj" />
     <ProjectReference Include="..\DSAExperimentation.LeetCode.Solutions\DSAExperimentation.LeetCode.Solutions.csproj" />
     <ProjectReference Include="..\DSAExperimentation.LeetCode.Catalog\DSAExperimentation.LeetCode.Catalog.csproj" />

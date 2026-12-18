@@ -31,6 +31,22 @@ public sealed partial class IndexRowTests
     }
 
     [Fact]
+    public void ConfigurationFactRow_SpellsItsKindAndLeavesRelationshipAndSpecializationUnset()
+    {
+        var row = new IndexRow(
+            new IndexEnds("Example.Family.Dedicated", "Verified"),
+            "configuration status",
+            EvidenceClass.Declared,
+            "experiment declaration: Example.Family");
+
+        Assert.Null(row.Kind);
+        Assert.Null(row.Specialization);
+        Assert.Equal("configuration status", row.FactKind);
+        Assert.Equal("configuration status", row.KindText);
+        Assert.Equal("Example.Family.Dedicated\tconfiguration status\tVerified\tDeclared\texperiment declaration: Example.Family", row.Line);
+    }
+
+    [Fact]
     public void FromAndToAndEnds_AreTheRowsEnds()
     {
         var row = Row();

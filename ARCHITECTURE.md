@@ -2623,7 +2623,7 @@ Bottom to top. The first three are peers, and every tier above them reads only t
 | 4. LeetCode solutions | `DSAExperimentation.LeetCode.Solutions/**`, and at its root `DSAExperimentation.LeetCode/**` (own projects) | One folder per problem, every strategy for it; at the root, LeetCode's own notation and answer rules (§17.11) |
 | 5. Harnesses | `DSAExperimentation.Tests/**` (the library's tiers), `DSAExperimentation.LeetCode.Solutions.Tests/**` and `DSAExperimentation.LeetCode.Tests/**` (tier 4), `DSAExperimentation.Benchmarks/**`, `DSAExperimentation.Benchmarks.Generators/**`, which writes the catalog benchmark classes at build time, and `DSAExperimentation.LeetCode.Harness/**`, what both harnesses share to run and judge the catalog's cases and to compare answers (§17.13) | Assertions and measurement, nothing else |
 | LeetCode catalog | `DSAExperimentation.LeetCode.Catalog/**` (own project), written only by `DSAExperimentation.LeetCode.Catalog.Sync` | What LeetCode says about each covered problem, and every case a harness runs on it, as a checked-in snapshot (§17.12). It reads no tier, and only harnesses read it |
-| Experiment declarations | `DSAExperimentation.Experiments/**` (own project) | Each strategy-swap family's configurations, declared once: the contract they state, and for each its closed type, construction, rung, role and status (phase 5, §17.10's decision log). It reads only the library; harnesses read it and hold it to their law suites and benchmark arms, and `DSAExperimentation.Experiments.Generators` writes their law configurations and benchmark arms from it |
+| Experiment declarations | `DSAExperimentation.Experiments/**` (own project) | Each strategy-swap family's configurations, declared once: the contract they state, and for each its closed type, construction, rung, role and status (phase 5, §17.10's decision log). It reads only the library; harnesses read it and hold it to their law suites and benchmark arms, `DSAExperimentation.Experiments.Generators` writes their law configurations and benchmark arms from it, and the Learning index exports their status, rung, role and per-family coverage |
 
 Domain is a peer of DataStructures and Algorithms, not a tier above them. The owner ruled it as
 fundamental as they are (2026-11-01). A triangle's angles, a die's faces and a keypad's letters
@@ -6652,6 +6652,16 @@ values unless that measures slower than making and unmaking moves. The foundatio
     `ArmConfigurationWriter` reads the family's declarations, `ArmTemplate` substitutes the template's syntax and
     carries its usings and attributes, `ArmText` holds the generated text, and `DeclarationReader` and
     `MemberBinding` are shared with P5.2's law generator.
+- **Status and coverage exported from the declarations (phase 5's P5.4).** The Learning project now reads
+  `DSAExperimentation.Experiments`'s declarations: every configuration's status, rung and role are written into
+  `Generated/relationships.tsv` as `configuration status`, `configuration rung` and `configuration role` rows
+  (with `configuration measured run` and `configuration measurement standing` rows for a Measured claim, which
+  is refused unless both are named), and `Generated/Coverage/README.md` states each family's coverage over the
+  review's seven levels - family, contract, dimension, frontier, composition, experimental and discovery - beside
+  a table of its configurations, closed types, roles, rungs, statuses and measurement evidence.
+  `ConfigurationAttribute` gains `MeasuredRun` and `MeasuredStanding`; no configuration currently claims
+  Measured, and the declaration tests hold the rule that a Measured claim names both. The overview table in
+  §21.15 remains the explanation of the levels; the generated per-family page is the per-family export.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -9032,11 +9042,11 @@ walked but 0.94 walked (runs 23 and 24). So:
 The review's priorities 6 and 8 - storage, ownership, locality and bounded workspaces; hardware and execution surfaces
 (§21.10's rung 8) - stay recorded objectives (IMPROVEMENT-WORKLIST, "L12 recorded objectives": Storage, Portability):
 the review asked for a consolidation round first, not another sweep. Its priority 7 - specialization records the
-index and Study Lab can read - is phase 5's P5.4, which writes each configuration's rung, role and status into
-`relationships.tsv` and generates the coverage table above from the declarations; today the index derives `uses`,
-`implements`, `requires`, `represents` and `benchmarked against`, and no specialization relation. P5.0's questions
-are answered and P5.1 declares the rung, role and status in `DSAExperimentation.Experiments`; until P5.4 exports
-them, the index shows none of it.
+index and Study Lab can read - is phase 5's P5.4: the Learning index now exports each configuration's rung, role and
+status into `relationships.tsv` and generates the per-family coverage table at
+`DSAExperimentation.Learning/Generated/Coverage/README.md` from the declarations, while the table above remains
+the overview of the levels. P5.0's questions are answered and P5.1 declares the rung, role and status in
+`DSAExperimentation.Experiments`.
 
 ### 21.16 What reproduction says (run 30, 2026-12-10)
 
