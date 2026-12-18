@@ -24,8 +24,9 @@ public sealed partial class FamilyDeclarationsTests
              "IndexedPriorityQueueConfigurations", "IntervalOverlapConfigurations", "KeyedDisjointSetsConfigurations", "LfuCacheConfigurations",
              "LowestCommonAncestorConfigurations", "LruCacheConfigurations", "MaxXorSetConfigurations", "MeldablePriorityQueueConfigurations",
              "MultiPatternMatcherConfigurations", "MutableSequenceConfigurations", "OrderStatisticSetConfigurations",
-             "ParetoFrontierConfigurations", "PointRectangleCountsConfigurations", "PriorityQueueConfigurations", "PropertyMapConfigurations",
-             "QueueConfigurations", "RangeAddRangeQueryConfigurations", "SmallestFreeAllocatorConfigurations", "StackConfigurations",
+             "ParetoFrontierConfigurations", "PointRectangleCountsConfigurations", "PrefixMapConfigurations", "PriorityQueueConfigurations",
+             "PropertyMapConfigurations", "QueueConfigurations", "RangeAddRangeQueryConfigurations", "SmallestFreeAllocatorConfigurations",
+             "StackConfigurations",
              "UnweightedRepresentationConfigurations", "WeightedSuccessorsConfigurations", "WindowAggregateConfigurations",
              "XorMultisetConfigurations"],
             FamilyDeclarations.All.Select(family => family.Declaration.Name));
@@ -48,12 +49,20 @@ public sealed partial class FamilyDeclarationsTests
     {
         var declared = Family(family);
         var suite = LawSuite(declared.Facts.LawSuite);
+        var verified = declared.Configurations.Where(configuration =>
+            configuration.Facts.Status is ConfigurationStatus.Verified or ConfigurationStatus.Measured);
+
+        if (suite.IsGenericTypeDefinition)
+        {
+            Assert.Equal(
+                Sorted(verified.Select(configuration => configuration.ClosedType)),
+                Sorted(ConfigurationsOf(suite)));
+            return;
+        }
 
         Assert.Equal(
-            Sorted(declared.Configurations.Where(configuration =>
-                    configuration.Facts.Status is ConfigurationStatus.Verified or ConfigurationStatus.Measured)
-                .Select(configuration => configuration.ClosedType)),
-            Sorted(ConfigurationsOf(suite)));
+            Sorted(verified.Select(configuration => configuration.Name)),
+            Sorted(ConfigurationTypesOf(suite).Select(type => type.Name)));
     }
 
     [Theory]
@@ -132,11 +141,11 @@ public sealed partial class FamilyDeclarationsTests
                     ? baseType.IsGenericType && baseType.GetGenericTypeDefinition() == suite
                     : baseType == suite));
 
-    // The closed type each concrete configuration of a law suite is configured with.
+    // The closed type each concrete configuration of a generic law suite is configured with.
     private static IEnumerable<Type> ConfigurationsOf(Type suite) =>
-        ConfigurationTypesOf(suite).Select(type => suite.IsGenericTypeDefinition
-            ? type.BaseType!.GetGenericArguments()[0]
-            : type);
+        ConfigurationTypesOf(suite).Select(type => type.BaseType!.GetGenericArguments()[0]);
 
     private static List<string> Sorted(IEnumerable<Type> types) => [.. types.Select(type => type.ToString()).Order(StringComparer.Ordinal)];
+
+    private static List<string> Sorted(IEnumerable<string> names) => [.. names.Order(StringComparer.Ordinal)];
 }

@@ -601,6 +601,29 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | CountsInScan | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixScan<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | ProblemMinimal | ProblemMinimal | Verified | - |
 | Listed | `DSAExperimentation.DataStructures.Associative.Spatial.PointList` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## PrefixMapConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 6 configurations: TrieOverDenseSlots, TrieOverPackedSlots, TrieOverHashedChildren, EdgeMap, SortedArray, PrefixClosure |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.Prefixes.IPrefixMap<System.Int32>` - law suite `PrefixMapContractTests` |
+| Dimension | roles: General (5), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (5), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 5 (TrieOverDenseSlots, TrieOverPackedSlots, TrieOverHashedChildren, EdgeMap, PrefixClosure) |
+| Experimental | Verified (6); benchmarked 6 of 6; baseline `TrieOverDenseSlots`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Tries.PrefixMapConfigurations`; benchmark `PrefixMapImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| TrieOverDenseSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - |
+| TrieOverPackedSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - |
+| TrieOverHashedChildren | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.HashedChildren<System.Int32>, System.Int32>` | General | Closed | Verified | - |
+| EdgeMap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.EdgeMapTrie<System.Int32>` | General | Closed | Verified | - |
+| SortedArray | `DSAExperimentation.DataStructures.Associative.Prefixes.SortedPrefixMap<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| PrefixClosure | `DSAExperimentation.DataStructures.Associative.Prefixes.PrefixClosureMap<System.Int32>` | General | Closed | Verified | - |
+
 ## PriorityQueueConfigurations
 
 | Level | Coverage |
