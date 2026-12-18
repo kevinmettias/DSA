@@ -1,5 +1,7 @@
 using DSAExperimentation.Algorithms.Sequences.SlidingWindow;
 using DSAExperimentation.DataStructures.Sequences.Deques;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Sequences;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -7,7 +9,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // BoundedDequeReadings over every implementation of IBoundedDeque - the fixed array of the window's width (the
 // baseline, BoundedDeque) and each deque with a cap: the circular buffer, the two stacks, the blocks, the linked list
 // and the shifting list - at a narrow window and a wide one. Each row builds its deque inside the timed call.
-public class BoundedDequeImplementationBenchmarks
+// Its arms are generated from BoundedDequeConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the deque, the declared baseline marked so; this class keeps the workload and width.
+[ArmConfigurations(typeof(BoundedDequeConfigurations))]
+public partial class BoundedDequeImplementationBenchmarks
 {
     private const int Seed = 239;
     private const int Length = 100_000;
@@ -24,27 +29,11 @@ public class BoundedDequeImplementationBenchmarks
         _values = [.. Enumerable.Range(0, Length).Select(_ => random.Next())];
     }
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int[] FixedArray() => BoundedDequeReadings.WindowMaximaOf(new BoundedDeque<int>(Width), _values, Width);
+    private int Capacity => Width;
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] CappedCircular() => BoundedDequeReadings.WindowMaximaOf(new CappedDeque<int, Deque<int>>(Width, new()), _values, Width);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] CappedTwoStacks() => BoundedDequeReadings.WindowMaximaOf(new CappedDeque<int, TwoStackDeque<int>>(Width, new()), _values, Width);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] CappedBlocks() => BoundedDequeReadings.WindowMaximaOf(new CappedDeque<int, BlockDeque<int>>(Width, new()), _values, Width);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] CappedLinked() => BoundedDequeReadings.WindowMaximaOf(new CappedDeque<int, LinkedDeque<int>>(Width, new()), _values, Width);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] CappedShifting() => BoundedDequeReadings.WindowMaximaOf(new CappedDeque<int, ShiftingDeque<int>>(Width, new()), _values, Width);
+    private int[] Arm<TDeque>(TDeque configuration)
+        where TDeque : IBoundedDeque<int> =>
+        BoundedDequeReadings.WindowMaximaOf(configuration, _values, Width);
 }

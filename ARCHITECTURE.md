@@ -6674,8 +6674,8 @@ values unless that measures slower than making and unmaking moves. The foundatio
   configuration needing a hand-written test or arm cannot pass as admitted. No library, declaration or arm behavior
   changed; test names and benchmark cases are unchanged.
 - **Core DSA families declared (the review's priority 1; phase 5 extension).** The eight mechanism families'
-  declarations were extended to eighteen core DSA families, taking the declared set to 26 families and 206
-  configurations. Eleven gained generated law configurations and generated benchmark arms:
+  declarations were extended to twenty-three core DSA families, taking the declared set to 31 families and 232
+  configurations. Fifteen gained generated law configurations and generated benchmark arms:
   `WindowAggregateConfigurations` (8 configurations, `WindowAggregateImplementationBenchmarks`),
   `OrderStatisticSetConfigurations` (5, `OrderStatisticImplementationBenchmarks`), `RangeAddRangeQueryConfigurations`
   (7, `RangeAddImplementationBenchmarks`), `CommonPrefixConfigurations` (5,
@@ -6685,13 +6685,17 @@ values unless that measures slower than making and unmaking moves. The foundatio
   `MultiPatternImplementationBenchmarks`), `LowestCommonAncestorConfigurations` (6,
   `LowestCommonAncestorBenchmarks`), `IntervalOverlapConfigurations` (8,
   `IntervalOverlapImplementationBenchmarks`), `PointRectangleCountsConfigurations` (8,
-  `SpatialCountImplementationBenchmarks`) and `UnweightedRepresentationConfigurations` (5,
-  `GraphRepresentationBenchmarks`). Seven gained generated law configurations only:
-  `PriorityQueueConfigurations` (25), `CompleteTreeHeapConfigurations` (14),
+  `SpatialCountImplementationBenchmarks`), `UnweightedRepresentationConfigurations` (5,
+  `GraphRepresentationBenchmarks`), `DequeConfigurations` (8, `DequeImplementationBenchmarks`),
+  `BoundedDequeConfigurations` (6, `BoundedDequeImplementationBenchmarks`),
+  `BoundedQueueConfigurations` (5, `BoundedQueueImplementationBenchmarks`) and
+  `CursorSequenceConfigurations` (3, `CursorSequenceImplementationBenchmarks`). Eight gained generated law
+  configurations only: `PriorityQueueConfigurations` (25), `CompleteTreeHeapConfigurations` (14),
   `MeldablePriorityQueueConfigurations` (16), `IndexedPriorityQueueConfigurations` (8),
-  `WeightedSuccessorsConfigurations` (2), `DisjointSetsConfigurations` (9) and
-  `KeyedDisjointSetsConfigurations` (7); their benchmark classes remain hand-written where the benchmark's arms
-  are not one per configuration (or, for heaps, because their consumers take no configuration factory).
+  `WeightedSuccessorsConfigurations` (2), `DisjointSetsConfigurations` (9),
+  `KeyedDisjointSetsConfigurations` (7) and `MutableSequenceConfigurations` (4); their benchmark classes remain
+  hand-written where the benchmark's arms are not one per configuration (or, for heaps, because their consumers
+  take no configuration factory).
   - *Model.* `ConfigurationAttribute` gains `LawSuiteArguments`, the generic arguments a multi-parameter law suite
     takes after the factory's return type; `LawSuiteShape` closes a suite of any arity from those arguments, accepts
     an abstract `Create` or `Build` method as the generated override's target, and `LawConfigurationWriter` refuses
@@ -6706,15 +6710,15 @@ values unless that measures slower than making and unmaking moves. The foundatio
     first generic argument, and the indexed stamped-map configuration uses the library's public
     `DenseRangeVertices` in place of the tests project's internal `ArrayVertices` fixture (same 0..keys-1 dense
     universe) so the declarations assembly can name it.
-  - *Generators and tests.* All 64 new benchmark arms are generated from the eleven declarations through one
-    `ArmTemplate` per class; all 147 new law configurations are generated from declarations. The new generator
+  - *Generators and tests.* All 84 new benchmark arms are generated from the fifteen declarations through one
+    `ArmTemplate` per class; all 173 new law configurations are generated from declarations. The new generator
     probes cover the suite arguments and refusal; `FamilyDeclarationsTests` and
-    `FamilyDeclarationsBenchmarkTests` cover all 26 families. Core tests pass; Learning tests pass 302; the migrated
-    benchmark harnesses and generator probes pass. The learning index and coverage page are regenerated (206
+    `FamilyDeclarationsBenchmarkTests` cover all 31 families. Core tests pass; Learning tests pass 302; the migrated
+    benchmark harnesses and generator probes pass. The learning index and coverage page are regenerated (232
     configuration rows each). No timed benchmark run was performed for this extension; P5.3's A/A remains the phase
     measurement pass. Remaining priority-1 areas are binary-tree and weighted representation benchmark matrices,
-    traversal/folding, the trie/suffix-index contracts beyond common prefixes and multi-pattern matching, and
-    generated arms for the heap benchmark classes and the use-only benchmark twins.
+    traversal/folding, the trie/suffix-index contracts beyond common prefixes and multi-pattern matching, queue and
+    stack benchmark arms, generated arms for the heap benchmark classes and the use-only benchmark twins.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -9054,7 +9058,7 @@ next three. Where each stands:
 | Frontier | General, intermediate and dedicated realizations are explored | Audited on 2026-12-10, below |
 | Composition | Strategies are combined across families | The cross-family rows of 2026-12-08 and the general arms over other families' contracts: allocators over heaps and ordered sets, arenas over allocators, expiring sets over deadline queues, best fit over order-statistic sets, prefix queries over range minima |
 | Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); runs 30 to 36 reproduced twenty-six classes under §21.5, five of them at least twice and two of those three times, and §21.16 to §21.18 and §21.20 to §21.22 give each claim's standing; fifteen classes have a peak working set reading (§21.21) |
-| Discovery | A new implementation is admitted declaratively | Twenty-six families' configurations - the eight mechanisms and eighteen core DSA families (windows, order-statistic sets, range-add queries, common-prefix queries, Pareto frontiers, property maps, multi-pattern matchers, lowest-common ancestors, interval overlaps, point-rectangle counts, unweighted graph representations, weighted graph representations, disjoint sets, keyed disjoint sets, priority queues and the three heap contracts) - are declared once (P5.1 and §17.10's decision log), their law configurations are generated from the declarations (P5.2 and the priority-1 extension), all strategy-swap benchmark arms generated from the declarations (P5.3 and the extension), baselines and comparability come from the declarations, and P5.5 proves the registration law on a fixture configuration, with generated law configurations and arms marked so a hand-written one cannot pass as admitted. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
+| Discovery | A new implementation is admitted declaratively | Thirty-one families' configurations - the eight mechanisms and twenty-three core DSA families (windows, order-statistic sets, range-add queries, common-prefix queries, Pareto frontiers, property maps, multi-pattern matchers, lowest-common ancestors, interval overlaps, point-rectangle counts, unweighted graph representations, weighted graph representations, disjoint sets, keyed disjoint sets, priority queues, the three heap contracts, deques, bounded deques, bounded queues, cursor sequences and mutable sequences) - are declared once (P5.1 and §17.10's decision log), their law configurations are generated from the declarations (P5.2 and the priority-1 extension), all strategy-swap benchmark arms generated from the declarations (P5.3 and the extension), baselines and comparability come from the declarations, and P5.5 proves the registration law on a fixture configuration, with generated law configurations and arms marked so a hand-written one cannot pass as admitted. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
 
 **The frontier audit (2026-12-10).** Each family entry was read for its arms' rungs (§21.10). Rungs 2, 4, 6 and 7 -
 the fully composed arm, its closed configurations, the dedicated and the problem-minimal arm - appear almost

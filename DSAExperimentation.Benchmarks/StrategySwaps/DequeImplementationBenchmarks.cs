@@ -1,5 +1,6 @@
 using DSAExperimentation.DataStructures.Sequences.Deques;
-using ArrayStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Sequences;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -8,7 +9,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // shifting list, whose front operations shift every item. Each arm starts empty, so growth is in every row. The two
 // stacks run twice: as two lists split by index, and composed over three array stacks split by stack operations alone
 // (R8), so the pair prices the composition.
-public class DequeImplementationBenchmarks
+// Its arms are generated from DequeConfigurations (phase 5): one per configuration declared benchmarked, each Arm
+// over the deque, the declared baseline marked so; this class keeps the workload.
+[ArmConfigurations(typeof(DequeConfigurations))]
+public partial class DequeImplementationBenchmarks
 {
     private DequeOperation[] _script = null!;
 
@@ -18,28 +22,9 @@ public class DequeImplementationBenchmarks
     [GlobalSetup]
     public void Setup() => _script = DequeEndsScript.Build(Steps);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public List<int> Circular() => DequeRun.Of(new Deque<int>(), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> Linked() => DequeRun.Of(new LinkedDeque<int>(), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> TwoStacks() => DequeRun.Of(new TwoStackDeque<int>(), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> Blocks() => DequeRun.Of(new BlockDeque<int>(), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> Shifting() => DequeRun.Of(new ShiftingDeque<int>(), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> StackTriple() =>
-        DequeRun.Of(new StackTripleDeque<int, ArrayStack>(new(), new(), new()), _script);
+    private List<int> Arm<TDeque>(TDeque configuration)
+        where TDeque : IDeque<int> =>
+        DequeRun.Of(configuration, _script);
 }

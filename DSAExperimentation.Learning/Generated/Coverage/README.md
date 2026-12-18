@@ -29,6 +29,51 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | QueueInIntHeap | `DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IntMinBinaryHeap>` | General | Closed | Verified | - |
 | Scan | `DSAExperimentation.Mechanisms.Allocation.ScanSmallestFreeAllocator` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## BoundedDequeConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 6 configurations: FixedArray, CappedCircular, CappedTwoStacks, CappedBlocks, CappedLinked, CappedShifting |
+| Contract | `DSAExperimentation.DataStructures.Sequences.Deques.IBoundedDeque<System.Int32>` - law suite `BoundedDequeContractTests` |
+| Dimension | roles: General (5), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (5), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 5 (FixedArray, CappedCircular, CappedTwoStacks, CappedBlocks, CappedLinked) |
+| Experimental | Verified (6); benchmarked 6 of 6; baseline `FixedArray`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.BoundedDequeConfigurations`; benchmark `BoundedDequeImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| FixedArray | `DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.Int32>` | General | Closed | Verified | - |
+| CappedCircular | `DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.Int32>>` | General | Closed | Verified | - |
+| CappedTwoStacks | `DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.TwoStackDeque<System.Int32>>` | General | Closed | Verified | - |
+| CappedBlocks | `DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.BlockDeque<System.Int32>>` | General | Closed | Verified | - |
+| CappedLinked | `DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.LinkedDeque<System.Int32>>` | General | Closed | Verified | - |
+| CappedShifting | `DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.ShiftingDeque<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - |
+
+## BoundedQueueConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 5 configurations: FixedArray, FixedArrayDeque, CappedCircular, CappedLinked, CappedTwoStacks |
+| Contract | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.IBoundedQueue<System.Int32>` - law suite `BoundedQueueContractTests` |
+| Dimension | roles: Dedicated (1), General (4) |
+| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 4 (FixedArray, FixedArrayDeque, CappedCircular, CappedLinked) |
+| Experimental | Verified (5); benchmarked 5 of 5; baseline `FixedArray`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.BoundedQueueConfigurations`; benchmark `BoundedQueueImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| FixedArray | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedQueue<System.Int32>` | General | Closed | Verified | - |
+| FixedArrayDeque | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedDequeAsBoundedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.Int32>>` | General | Closed | Verified | - |
+| CappedCircular | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<System.Int32>>` | General | Closed | Verified | - |
+| CappedLinked | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.LinkedQueue<System.Int32>>` | General | Closed | Verified | - |
+| CappedTwoStacks | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.DequeAsQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.TwoStackDeque<System.Int32>>>` | Dedicated | FullySpecialized | Verified | - |
+
 ## CommonPrefixConfigurations
 
 | Level | Coverage |
@@ -104,6 +149,26 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | SizeIndexedInTreap | `DSAExperimentation.Mechanisms.Allocation.SizeIndexedBestFitAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.OrderStatisticTreap<System.Int64>>` | General | Closed | Verified | - |
 | SizeIndexedInSortedArray | `DSAExperimentation.Mechanisms.Allocation.SizeIndexedBestFitAllocator<DSAExperimentation.DataStructures.Sequences.Sorted.SortedArraySet<System.Int64>>` | General | Closed | Verified | - |
 
+## CursorSequenceConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 3 configurations: TwoStacks, Indexed, GapBuffer |
+| Contract | `DSAExperimentation.DataStructures.Sequences.Cursors.ICursorSequence<System.Int32>` - law suite `CursorSequenceLawTests` |
+| Dimension | roles: Dedicated (2), ProblemMinimal (1) |
+| Frontier | rungs: 6 FullySpecialized (2), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: none |
+| Experimental | Verified (3); benchmarked 3 of 3; baseline `TwoStacks`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.CursorSequenceConfigurations`; benchmark `CursorSequenceImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| TwoStacks | `DSAExperimentation.DataStructures.Sequences.Cursors.CursorSequence<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| Indexed | `DSAExperimentation.DataStructures.Sequences.Cursors.ArrayCursorSequence<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| GapBuffer | `DSAExperimentation.DataStructures.Sequences.Cursors.GapBufferCursorSequence<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+
 ## DeadlineQueueConfigurations
 
 | Level | Coverage |
@@ -127,6 +192,31 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | BinomialHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinomialHeap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Verified | - |
 | Buckets | `DSAExperimentation.Mechanisms.Timed.BucketedDeadlineQueue<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
 | ScannedList | `DSAExperimentation.Mechanisms.Timed.ScanDeadlineQueue<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
+
+## DequeConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 8 configurations: Circular, Linked, TwoStacks, Blocks, Shifting, StackTriple, StackTripleOverLinkedStacks, StackTripleOverDequeStacks |
+| Contract | `DSAExperimentation.DataStructures.Sequences.Deques.IDeque<System.Int32>` - law suite `DequeContractTests` |
+| Dimension | roles: Dedicated (2), General (5), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (5), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 5 (TwoStacks, Blocks, StackTriple, StackTripleOverLinkedStacks, StackTripleOverDequeStacks) |
+| Experimental | Verified (8); benchmarked 6 of 8; baseline `Circular`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.DequeConfigurations`; benchmark `DequeImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Circular | `DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| Linked | `DSAExperimentation.DataStructures.Sequences.Deques.LinkedDeque<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| TwoStacks | `DSAExperimentation.DataStructures.Sequences.Deques.TwoStackDeque<System.Int32>` | General | Closed | Verified | - |
+| Blocks | `DSAExperimentation.DataStructures.Sequences.Deques.BlockDeque<System.Int32>` | General | Closed | Verified | - |
+| Shifting | `DSAExperimentation.DataStructures.Sequences.Deques.ShiftingDeque<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| StackTriple | `DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<System.Int32>>` | General | Closed | Verified | - |
+| StackTripleOverLinkedStacks | `DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.LinkedStack<System.Int32>>` | General | Closed | Verified | - |
+| StackTripleOverDequeStacks | `DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.DequeAsStack<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.Int32>>>` | General | Closed | Verified | - |
 
 ## DisjointSetsConfigurations
 
@@ -402,6 +492,27 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | PerPatternRollingHash | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.RollingHashPatternSearch>` | General | Closed | Verified | - |
 | LengthBuckets | `DSAExperimentation.DataStructures.Sequences.Text.LengthBucketMatcher` | General | Closed | Verified | - |
 | Naive | `DSAExperimentation.DataStructures.Sequences.Text.NaivePatternMatcher` | ProblemMinimal | ProblemMinimal | Verified | - |
+
+## MutableSequenceConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 4 configurations: OverArray, OverDynamicArray, OverList, Segmented |
+| Contract | `DSAExperimentation.DataStructures.Sequences.IMutableRandomAccessSequence<System.Int32>` - law suite `MutableSequenceContractTests` |
+| Dimension | roles: Dedicated (2), General (1), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 1 (OverList) |
+| Experimental | Verified (4); benchmarked 0 of 4; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.MutableSequenceConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| OverArray | `DSAExperimentation.DataStructures.Sequences.ArrayIndexedSequence<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| OverDynamicArray | `DSAExperimentation.DataStructures.Sequences.DynamicArrayIndexedSequence<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| OverList | `DSAExperimentation.DataStructures.Sequences.ListIndexedSequence<System.Int32>` | General | Closed | Verified | - |
+| Segmented | `DSAExperimentation.DataStructures.Sequences.SegmentedIndexedSequence<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
 
 ## OrderStatisticSetConfigurations
 
