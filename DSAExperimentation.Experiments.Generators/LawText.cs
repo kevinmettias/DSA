@@ -37,21 +37,33 @@ internal static class LawText
         holder.ContainingNamespace.IsGlobalNamespace ? string.Empty : $"namespace {holder.ContainingNamespace.ToDisplayString()};";
 
     /// <summary>One configuration: the suite closed over the factory's type and any further suite arguments, its Create
-    /// calling the factory with any value the suite does not supply bound in the scopes.</summary>
+    /// or Build calling the factory with any value the suite does not supply bound in the scopes; a suite with no
+    /// abstract creation method is closed over its type alone.</summary>
     public static string Configuration(
         string name,
         IMethodSymbol factory,
         LawSuiteShape suite,
         IReadOnlyList<INamedTypeSymbol> scopes,
-        IReadOnlyList<ITypeSymbol>? lawSuiteArguments = null) =>
-        $$"""
+        IReadOnlyList<ITypeSymbol>? lawSuiteArguments = null)
+    {
+        var header = $$"""
             /// <summary>The {{name}} configuration, as {{factory.ContainingType.Name}}.{{factory.Name}} constructs it.</summary>
             [global::System.CodeDom.Compiler.GeneratedCode("LawConfigurationGenerator", "1.0")]
             public sealed partial class {{name}} : {{suite.DerivedFor(factory, lawSuiteArguments)}}
+            """;
+
+        if (suite.MethodName is null)
+        {
+            return $"{header}\n{{\n}}\n\n";
+        }
+
+        return $$"""
+            {{header}}
             {
                 {{suite.Access}} override {{factory.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)}} {{suite.MethodName}}({{suite.Parameters}}) =>
                     {{factory.ContainingType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)}}.{{factory.Name}}({{suite.ArgumentsFor(factory, scopes)}});
             }
 
-        """;
+            """;
+    }
 }

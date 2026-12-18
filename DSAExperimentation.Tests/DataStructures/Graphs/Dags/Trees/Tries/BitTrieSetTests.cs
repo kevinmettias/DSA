@@ -2,11 +2,10 @@ using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Tries;
 
-// The one trie's BitTrie, through its view BitTrieSet, held to IMaxXorSet's contract: it inherits
-// every fact MaxXorSetContractTests states, the same facts TwoFieldBitTrie, the hand-specialized
-// strategy for that layer, meets. What the view adds is that it holds no state of its own: a value
-// inserted through it is in the trie it was made over.
-public sealed partial class BitTrieSetTests : MaxXorSetContractTests<BitTrieSet>
+// The one trie's BitTrie, through its view BitTrieSet, held to IMaxXorSet's contract: the facts MaxXorSetContractTests
+// states are generated under MaxXorSetContracts (phase 5); this class keeps what the view adds, that it holds no state
+// of its own: a value inserted through it is in the trie it was made over.
+public sealed partial class BitTrieSetTests
 {
     private const int InsertedValue = 12;
 

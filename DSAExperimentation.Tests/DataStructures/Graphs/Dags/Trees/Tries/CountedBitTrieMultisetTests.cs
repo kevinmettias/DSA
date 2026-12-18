@@ -2,12 +2,10 @@ using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Tries;
 
-// The one trie's CountedBitTrie, through its view CountedBitTrieMultiset, held to IXorMultiset's
-// contract: it inherits every fact XorMultisetContractTests states, the same facts
-// PooledCountedBitTrie, the hand-specialized strategy for that layer, meets. What the view adds is
-// that it holds no state of its own: a value inserted through it is in the trie it was made over.
+// The one trie's CountedBitTrie, through its view CountedBitTrieMultiset: the facts XorMultisetContractTests states
+// are generated under XorMultisetContracts (phase 5); this class keeps what the view adds, that it holds no state of
+// its own: a value inserted through it is in the trie it was made over.
 public sealed partial class CountedBitTrieMultisetTests
-    : XorMultisetContractTests<CountedBitTrieMultiset>
 {
     private const int InsertedValue = 12;
 

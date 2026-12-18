@@ -437,6 +437,27 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | StampsInSkipList | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.StampedLruPolicy<System.Int32, DSAExperimentation.DataStructures.Sequences.Linked.SkipList<System.Int64>>>` | General | Closed | Verified | - |
 | ScannedArrays | `DSAExperimentation.Mechanisms.Caches.ScanLruCache<System.Int32, System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## MaxXorSetConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 4 configurations: TwoFields, IndexedSlots, Scanned, Sorted |
+| Contract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.IMaxXorSet<TSelf>` - law suite `MaxXorSetContractTests` |
+| Dimension | roles: Dedicated (2), General (1), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 1 (Sorted) |
+| Experimental | Verified (4); benchmarked 4 of 4; baseline `TwoFields`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Tries.MaxXorSetConfigurations`; benchmark `MaxXorSetInsertBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| TwoFields | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TwoFieldBitTrie` | Dedicated | FullySpecialized | Verified | - |
+| IndexedSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieSet` | Dedicated | FullySpecialized | Verified | - |
+| Scanned | `DSAExperimentation.DataStructures.Associative.Bitwise.ScanXorSet` | ProblemMinimal | ProblemMinimal | Verified | - |
+| Sorted | `DSAExperimentation.DataStructures.Associative.Bitwise.SortedXorSet` | General | Closed | Verified | - |
+
 ## MeldablePriorityQueueConfigurations
 
 | Level | Coverage |
@@ -812,5 +833,26 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | MonotonicOverCappedCircular | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.ValueTuple<System.Int32, System.Int32>>>>` | General | Closed | Verified | - |
 | MonotonicOverCappedLinked | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.LinkedDeque<System.ValueTuple<System.Int32, System.Int32>>>>` | General | Closed | Verified | - |
 | MonotonicOverCappedStackTriple | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<System.ValueTuple<System.Int32, System.Int32>>>>>` | General | Closed | Verified | - |
+
+## XorMultisetConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 4 configurations: PooledArrays, LinkedNodes, ScannedList, SortedArray |
+| Contract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.IXorMultiset<TSelf>` - law suite `XorMultisetContractTests` |
+| Dimension | roles: Dedicated (2), General (1), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 1 (SortedArray) |
+| Experimental | Verified (4); benchmarked 4 of 4; baseline `PooledArrays`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Tries.XorMultisetConfigurations`; benchmark `XorMultisetBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| PooledArrays | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PooledCountedBitTrieMultiset` | Dedicated | FullySpecialized | Verified | - |
+| LinkedNodes | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.CountedBitTrieMultiset` | Dedicated | FullySpecialized | Verified | - |
+| ScannedList | `DSAExperimentation.DataStructures.Associative.Bitwise.ScanXorMultiset` | ProblemMinimal | ProblemMinimal | Verified | - |
+| SortedArray | `DSAExperimentation.DataStructures.Associative.Bitwise.SortedXorMultiset` | General | Closed | Verified | - |
 
 The concept index: [the concept index](../README.md).

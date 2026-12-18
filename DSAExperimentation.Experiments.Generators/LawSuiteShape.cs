@@ -11,28 +11,33 @@ namespace DSAExperimentation.Experiments.Generators;
 // declaration supplies after it; a non-generic suite takes none. One the suite's Create also takes is passed through by
 // name; any other is bound by MemberBinding to the marked class or a hand-written part of the configuration's class - a
 // seeded Random, a fixed capacity, a scope per arena.
-internal sealed class LawSuiteShape(INamedTypeSymbol suite, IMethodSymbol create)
+internal sealed class LawSuiteShape(INamedTypeSymbol suite, IMethodSymbol? create)
 {
     private const string CreateName = "Create";
     private const string BuildName = "Build";
 
-    private readonly HashSet<string> _passedThrough = [.. create.Parameters.Select(parameter => parameter.Name)];
+    private readonly HashSet<string> _passedThrough = create is null
+        ? []
+        : [.. create.Parameters.Select(parameter => parameter.Name)];
 
-    /// <summary>Gets the abstract method's name, Create or Build, that the generated override implements.</summary>
-    public string MethodName => create.Name;
+    /// <summary>Gets the abstract method's name, Create or Build, that the generated override implements; null when the
+    /// suite declares no abstract creation method and the closed type creates itself.</summary>
+    public string? MethodName => create?.Name;
 
     /// <summary>Gets how many type parameters the suite declares.</summary>
     public int Arity => suite.Arity;
 
-    /// <summary>Gets the override's access, as the suite's Create declares it.</summary>
-    public string Access { get; } = SyntaxFacts.GetText(create.DeclaredAccessibility);
+    /// <summary>Gets the override's access, as the suite's creation method declares it; empty when there is none.</summary>
+    public string Access { get; } = create is null ? string.Empty : SyntaxFacts.GetText(create.DeclaredAccessibility);
 
-    /// <summary>Gets the override's parameter list, as the suite's Create declares it.</summary>
-    public string Parameters { get; } = string.Join(GeneratorConstants.ListSeparator, create.Parameters.Select(
-        parameter => $"{parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)} {parameter.Name}"));
+    /// <summary>Gets the override's parameter list, as the suite's creation method declares it; empty when there is none.</summary>
+    public string Parameters { get; } = create is null
+        ? string.Empty
+        : string.Join(GeneratorConstants.ListSeparator, create.Parameters.Select(
+            parameter => $"{parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)} {parameter.Name}"));
 
-    /// <summary>The suite named <paramref name="name"/> in the compilation, or none if no abstract class declaring an
-    /// abstract Create or Build has that name.</summary>
+    /// <summary>The abstract suite named <paramref name="name"/> in the compilation, or none; its abstract Create or Build
+    /// is found when one exists, and a suite without one is closed over its configuration type alone.</summary>
     public static LawSuiteShape? Find(Compilation compilation, string name)
     {
         var suite = compilation.GetSymbolsWithName(name, SymbolFilter.Type).OfType<INamedTypeSymbol>()
@@ -40,7 +45,7 @@ internal sealed class LawSuiteShape(INamedTypeSymbol suite, IMethodSymbol create
         var create = suite?.GetMembers(CreateName).OfType<IMethodSymbol>().FirstOrDefault(method => method.IsAbstract)
             ?? suite?.GetMembers(BuildName).OfType<IMethodSymbol>().FirstOrDefault(method => method.IsAbstract);
 
-        return suite is not null && create is not null ? new LawSuiteShape(suite, create) : null;
+        return suite is not null ? new LawSuiteShape(suite, create) : null;
     }
 
     /// <summary>The suite closed over the factory's return type and any further arguments, fully qualified.</summary>

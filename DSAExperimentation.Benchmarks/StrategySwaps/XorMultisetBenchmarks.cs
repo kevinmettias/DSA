@@ -1,6 +1,7 @@
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.DataStructures.Associative.Bitwise;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Tries;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -15,7 +16,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // the window holds a quarter of them. The hand-specialized multiset is the baseline, as
 // TwoFieldBitTrie is in MaxXorSetQueryBenchmarks. Program S adds the two multisets without a trie: the list of
 // copies scanned, and the sorted array whose prefixes are runs split by binary search.
-public class XorMultisetBenchmarks
+// Its arms are generated from XorMultisetConfigurations (phase 5): one per configuration declared benchmarked, each
+// Arm over the multiset, the declared baseline marked so; this class keeps the workload.
+[ArmConfigurations(typeof(XorMultisetConfigurations))]
+public partial class XorMultisetBenchmarks
 {
     private const int RandomSeed = 1803; // LC problem number, the range count's
     private const int ValueBound = 1 << 20;
@@ -34,27 +38,16 @@ public class XorMultisetBenchmarks
     public void Setup() =>
         _values = SeededDraws.Values(ValueCount, 0, ValueBound, new Random(RandomSeed));
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public long PooledArrays() => Slide<PooledCountedBitTrieMultiset>();
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long LinkedNodes() => Slide<CountedBitTrieMultiset>();
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long ScannedList() => Slide<ScanXorMultiset>();
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long SortedArray() => Slide<SortedXorMultiset>();
+    private long Arm<TSet>(TSet configuration)
+        where TSet : struct, IXorMultiset<TSet> =>
+        Slide(configuration);
 
     // The one script, compiled once for each multiset: each is a struct, so each call is direct.
-    private long Slide<TSet>()
+    private long Slide<TSet>(TSet window)
         where TSet : struct, IXorMultiset<TSet>
     {
-        var window = TSet.Empty();
         var width = ValueCount / WindowShare;
         long sum = 0;
 

@@ -22,11 +22,12 @@ public sealed partial class FamilyDeclarationsTests
              "DeadlineQueueConfigurations", "DequeConfigurations", "DisjointSetsConfigurations", "ExpiringSetConfigurations",
              "GenerationalArenaConfigurations",
              "IndexedPriorityQueueConfigurations", "IntervalOverlapConfigurations", "KeyedDisjointSetsConfigurations", "LfuCacheConfigurations",
-             "LowestCommonAncestorConfigurations", "LruCacheConfigurations", "MeldablePriorityQueueConfigurations",
+             "LowestCommonAncestorConfigurations", "LruCacheConfigurations", "MaxXorSetConfigurations", "MeldablePriorityQueueConfigurations",
              "MultiPatternMatcherConfigurations", "MutableSequenceConfigurations", "OrderStatisticSetConfigurations",
              "ParetoFrontierConfigurations", "PointRectangleCountsConfigurations", "PriorityQueueConfigurations", "PropertyMapConfigurations",
              "QueueConfigurations", "RangeAddRangeQueryConfigurations", "SmallestFreeAllocatorConfigurations", "StackConfigurations",
-             "UnweightedRepresentationConfigurations", "WeightedSuccessorsConfigurations", "WindowAggregateConfigurations"],
+             "UnweightedRepresentationConfigurations", "WeightedSuccessorsConfigurations", "WindowAggregateConfigurations",
+             "XorMultisetConfigurations"],
             FamilyDeclarations.All.Select(family => family.Declaration.Name));
 
     [Theory]

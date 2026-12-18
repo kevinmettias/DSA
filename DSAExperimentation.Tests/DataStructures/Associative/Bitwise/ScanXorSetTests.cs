@@ -1,11 +1,10 @@
 using DSAExperimentation.DataStructures.Associative.Bitwise;
-using DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Tries;
 
 namespace DSAExperimentation.Tests.DataStructures.Associative.Bitwise;
 
-// The scanned set held to IMaxXorSet's contract: it inherits every fact MaxXorSetContractTests states, the facts the
-// two bit tries meet, and adds that a value inserted twice is held once and that a prefix must match a held one.
-public sealed partial class ScanXorSetTests : MaxXorSetContractTests<ScanXorSet>
+// The scanned set's own facts: the contract's facts are generated under MaxXorSetContracts (phase 5); this class adds
+// that a value inserted twice is held once and that a prefix must match a held one.
+public sealed partial class ScanXorSetTests
 {
     private const int Value = 7;
     private const int SecondBitSet = 1 << 30;

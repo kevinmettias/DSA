@@ -2,11 +2,10 @@ using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Tries;
 
-// TwoFieldBitTrie, the hand-specialized strategy for the maximum-XOR set, held to IMaxXorSet's
-// contract: it inherits every fact MaxXorSetContractTests states, the same facts the one trie's
-// BitTrie meets through BitTrieSet (ARCHITECTURE §13.9). What it adds is that the set is a struct
-// over shared contents, so a copy inserts into the same set.
-public sealed partial class TwoFieldBitTrieTests : MaxXorSetContractTests<TwoFieldBitTrie>
+// TwoFieldBitTrie, the hand-specialized strategy for the maximum-XOR set: the facts MaxXorSetContractTests states are
+// generated under MaxXorSetContracts (phase 5); this class keeps what the strategy adds, that the set is a struct over
+// shared contents, so a copy inserts into the same set.
+public sealed partial class TwoFieldBitTrieTests
 {
     private const int InsertedValue = 12;
 

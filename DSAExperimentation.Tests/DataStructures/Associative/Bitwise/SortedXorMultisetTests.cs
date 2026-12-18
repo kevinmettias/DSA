@@ -1,11 +1,10 @@
 using DSAExperimentation.DataStructures.Associative.Bitwise;
-using DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Tries;
 
 namespace DSAExperimentation.Tests.DataStructures.Associative.Bitwise;
 
-// The sorted array held to IXorMultiset's contract: it inherits every fact XorMultisetContractTests states, the facts
-// the two counted tries meet, and adds that a count below a limit counts duplicates, each copy once.
-public sealed partial class SortedXorMultisetTests : XorMultisetContractTests<SortedXorMultiset>
+// The sorted array's own facts: the contract's facts are generated under XorMultisetContracts (phase 5); this class
+// adds that a count below a limit counts duplicates, each copy once.
+public sealed partial class SortedXorMultisetTests
 {
     private const int Value = 5;
     private const int Limit = 1;

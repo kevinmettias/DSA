@@ -1,11 +1,10 @@
 using DSAExperimentation.DataStructures.Associative.Bitwise;
-using DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Tries;
 
 namespace DSAExperimentation.Tests.DataStructures.Associative.Bitwise;
 
-// The scanned list held to IXorMultiset's contract: it inherits every fact XorMultisetContractTests states, the facts
-// the two counted tries meet, and adds that removing one copy of a duplicated value leaves the other.
-public sealed partial class ScanXorMultisetTests : XorMultisetContractTests<ScanXorMultiset>
+// The scanned list's own facts: the contract's facts are generated under XorMultisetContracts (phase 5); this class
+// adds that removing one copy of a duplicated value leaves the other.
+public sealed partial class ScanXorMultisetTests
 {
     private const int Value = 9;
 
