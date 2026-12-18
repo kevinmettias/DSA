@@ -1,3 +1,5 @@
+using System.Reflection;
+using System.Runtime.Loader;
 using DSAExperimentation.Experiments.Generators;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -50,6 +52,35 @@ internal static class ExperimentsGeneratorProbe
             Library);
     }
 
+    // Both generators over a family source and its consumer sources, emitted and loaded for the registration law:
+    // the family image is made fresh from familySource, and every consumer source is the test's fixed holder or suite.
+    public static LoadedProbe Loaded(string familySource, params string[] consumerSources)
+    {
+        var family = CSharpCompilation.Create(
+            FamiliesAssembly, [CSharpSyntaxTree.ParseText(familySource)], Platform.Value, Library);
+        using var familyImage = new MemoryStream();
+        var familyEmit = family.Emit(familyImage);
+        Assert.True(familyEmit.Success, string.Join(Environment.NewLine, familyEmit.Diagnostics));
+
+        var consumer = CSharpCompilation.Create(
+            ConsumerAssembly,
+            [.. consumerSources.Select(source => CSharpSyntaxTree.ParseText(source))],
+            [.. Platform.Value, MetadataReference.CreateFromImage(familyImage.ToArray())],
+            Library);
+        Driver().RunGeneratorsAndUpdateCompilation(consumer, out var generated, out _);
+
+        using var consumerImage = new MemoryStream();
+        var consumerEmit = generated.Emit(consumerImage);
+        Assert.True(consumerEmit.Success, string.Join(Environment.NewLine, consumerEmit.Diagnostics));
+
+        var context = new ProbeLoadContext();
+        using var familyStream = new MemoryStream(familyImage.ToArray());
+        context.LoadFromStream(familyStream);
+        using var consumerStream = new MemoryStream(consumerImage.ToArray());
+
+        return new LoadedProbe(context.LoadFromStream(consumerStream), context);
+    }
+
     // A factory of the probe's family, read from metadata as the generators read it.
     public static IMethodSymbol Factory(Compilation compilation, string name) =>
         Family(compilation).GetMembers(name).OfType<IMethodSymbol>().Single();
@@ -65,4 +96,35 @@ internal static class ExperimentsGeneratorProbe
 
     private static CSharpGeneratorDriver Driver() =>
         CSharpGeneratorDriver.Create(new LawConfigurationGenerator(), new ArmConfigurationGenerator());
+
+    // The emitted consumer assembly in its own load context, so the test can discover its law facts and benchmark arms.
+    public sealed class LoadedProbe(Assembly assembly, AssemblyLoadContext context) : IDisposable
+    {
+        /// <summary>Gets the emitted consumer assembly.</summary>
+        public Assembly Assembly { get; } = assembly;
+
+        /// <summary>Gets the type with the given metadata name, or throws naming it.</summary>
+        public Type Type(string metadataName) =>
+            Assembly.GetType(metadataName) ?? throw new InvalidOperationException($"The emitted assembly declares no {metadataName}.");
+
+        /// <summary>Unloads the emitted assembly's load context.</summary>
+        public void Dispose() => context.Unload();
+    }
+
+    // The platform's assemblies resolve to their loaded instances; the emitted family and consumer stay in this context.
+    private sealed class ProbeLoadContext() : AssemblyLoadContext(isCollectible: true)
+    {
+        protected override Assembly? Load(AssemblyName assemblyName)
+        {
+            foreach (var assembly in Default.Assemblies)
+            {
+                if (string.Equals(assembly.GetName().Name, assemblyName.Name, StringComparison.Ordinal))
+                {
+                    return assembly;
+                }
+            }
+
+            return null;
+        }
+    }
 }

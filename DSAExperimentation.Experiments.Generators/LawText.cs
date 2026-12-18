@@ -41,6 +41,7 @@ internal static class LawText
     public static string Configuration(string name, IMethodSymbol factory, LawSuiteShape suite, IReadOnlyList<INamedTypeSymbol> scopes) =>
         $$"""
             /// <summary>The {{name}} configuration, as {{factory.ContainingType.Name}}.{{factory.Name}} constructs it.</summary>
+            [global::System.CodeDom.Compiler.GeneratedCode("LawConfigurationGenerator", "1.0")]
             public sealed partial class {{name}} : {{suite.DerivedFor(factory)}}
             {
                 {{suite.Access}} override {{factory.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)}} Create({{suite.Parameters}}) =>

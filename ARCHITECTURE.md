@@ -6662,6 +6662,17 @@ values unless that measures slower than making and unmaking moves. The foundatio
   `ConfigurationAttribute` gains `MeasuredRun` and `MeasuredStanding`; no configuration currently claims
   Measured, and the declaration tests hold the rule that a Measured claim names both. The overview table in
   §21.15 remains the explanation of the levels; the generated per-family page is the per-family export.
+- **The registration law proved on a fixture configuration (phase 5's P5.5).** `RegistrationLawTests` compiles
+  `ExperimentsProbeConstants`' fixture family twice against the same suite, marked law holder and marked benchmark
+  holder, once as declared and once with one more `[Configuration]` factory in the family's declaration class alone.
+  Both generators run over each build; the consumer is emitted and loaded, and the added configuration appears as a
+  generated law class inheriting the suite's `[Fact]`, whose invocation runs its factory, and as an arm in
+  BenchmarkDotNet's own case list, with the baseline unchanged and the arm invoking its factory. The holders have no
+  entry for the added configuration. Every generated law configuration class and arm method now carries
+  `GeneratedCodeAttribute` naming its generator, and `FamilyDeclarationsTests` and
+  `FamilyDeclarationsBenchmarkTests` require that marker on the real families' law configurations and arms, so a
+  configuration needing a hand-written test or arm cannot pass as admitted. No library, declaration or arm behavior
+  changed; test names and benchmark cases are unchanged.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.
@@ -9001,7 +9012,7 @@ next three. Where each stands:
 | Frontier | General, intermediate and dedicated realizations are explored | Audited on 2026-12-10, below |
 | Composition | Strategies are combined across families | The cross-family rows of 2026-12-08 and the general arms over other families' contracts: allocators over heaps and ordered sets, arenas over allocators, expiring sets over deadline queues, best fit over order-statistic sets, prefix queries over range minima |
 | Experimental | Important comparisons are verified and measured | Every family verified by its law suite and mutations; every family measured once, exploratory (§21.14); runs 30 to 36 reproduced twenty-six classes under §21.5, five of them at least twice and two of those three times, and §21.16 to §21.18 and §21.20 to §21.22 give each claim's standing; fifteen classes have a peak working set reading (§21.21) |
-| Discovery | A new implementation is admitted declaratively | Begun: eight families' configurations are declared once (P5.1, §17.10's decision log), their law configurations and strategy-swap benchmark arms are generated from the declarations (P5.2 and P5.3), and the seven generated benchmark classes take their baseline and comparability from the declarations. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
+| Discovery | A new implementation is admitted declaratively | Eight families' configurations are declared once (P5.1, §17.10's decision log), their law configurations and strategy-swap benchmark arms are generated from the declarations (P5.2 and P5.3), the seven generated benchmark classes take their baseline and comparability from the declarations, and P5.5 proves the registration law on a fixture configuration, with generated law configurations and arms marked so a hand-written one cannot pass as admitted. Phase 5 (IMPROVEMENT-WORKLIST, "L12 phase 5") is this level |
 
 **The frontier audit (2026-12-10).** Each family entry was read for its arms' rungs (§21.10). Rungs 2, 4, 6 and 7 -
 the fully composed arm, its closed configurations, the dedicated and the problem-minimal arm - appear almost

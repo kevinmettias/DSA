@@ -112,6 +112,93 @@ internal static class ExperimentsProbeConstants
         public partial class TemplatelessBenchmarks;
         """;
 
+    // P5.5's fixture: a family whose law suite has a fact and whose benchmark class has a template, with neither
+    // holder naming the configuration a declaration adds.
+    public static string FixtureFamily(string configuration) => $$"""
+        using DSAExperimentation.Experiments.Declarations;
+
+        namespace Probe.Fixtures;
+
+        public interface IMeasured
+        {
+            int Value { get; }
+        }
+
+        public sealed class PlainMeasured(int value) : IMeasured
+        {
+            public int Value { get; } = value;
+        }
+
+        public sealed class AddedMeasured(int value) : IMeasured
+        {
+            public int Value { get; } = value;
+        }
+
+        [Family(typeof(IMeasured), LawSuite = "FixtureLawTests", Benchmark = "FixtureBenchmarks")]
+        public static class FixtureConfigurations
+        {
+            [Configuration("Plain", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true, Baseline = true)]
+            public static PlainMeasured Plain(int first) => new(first);
+
+        {{configuration}}
+        }
+        """;
+
+    public const string FixtureConfiguration = """
+        [Configuration("Added", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+        public static AddedMeasured Added(int first) => new(first + 1);
+        """;
+
+    public const string FixtureSuite = """
+        using Probe.Fixtures;
+
+        namespace Probe.Facilities;
+
+        public abstract class FixtureLawTests<TConfiguration>
+            where TConfiguration : class, IMeasured
+        {
+            protected abstract TConfiguration Create(int first);
+
+            [Xunit.Fact]
+            public void Create_GivesAConfiguration()
+            {
+                var configuration = Create(7);
+                Xunit.Assert.True(configuration is not null);
+            }
+        }
+        """;
+
+    public const string FixtureLawHolder = """
+        using DSAExperimentation.Experiments.Declarations;
+
+        namespace Probe.Facilities;
+
+        [LawConfigurations(typeof(global::Probe.Fixtures.FixtureConfigurations))]
+        public static partial class FixtureLaws;
+        """;
+
+    public const string FixtureArmHolder = """
+        using DSAExperimentation.Experiments.Declarations;
+        using Probe.Fixtures;
+
+        namespace Probe.Benchmarks;
+
+        [ArmConfigurations(typeof(global::Probe.Fixtures.FixtureConfigurations))]
+        public partial class FixtureBenchmarks
+        {
+            private const int First = 5;
+
+            [ArmTemplate]
+            private int Arm<TConfiguration>(TConfiguration configuration)
+                where TConfiguration : class, IMeasured =>
+                configuration.Value;
+        }
+        """;
+
+    public const string FixtureLawHolderName = "Probe.Facilities.FixtureLaws";
+    public const string FixtureArmHolderName = "Probe.Benchmarks.FixtureBenchmarks";
+    public const string FixtureConfigurationName = "Added";
+
     public const string LawHolderNamespace = "Probe.Tests";
     public const string LawHolderClass = "CounterLaws";
     public const string LawHolderName = $"{LawHolderNamespace}.{LawHolderClass}";

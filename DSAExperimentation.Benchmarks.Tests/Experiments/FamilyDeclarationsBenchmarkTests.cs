@@ -1,3 +1,4 @@
+using System.CodeDom.Compiler;
 using System.Reflection;
 using BenchmarkDotNet.Attributes;
 using DSAExperimentation.Benchmarks.StrategySwaps;
@@ -37,6 +38,22 @@ public sealed partial class FamilyDeclarationsBenchmarkTests
         Assert.Equal(
             Assert.Single(declared.Configurations, configuration => configuration.Facts.Baseline).ClosedType,
             Assert.Single(ConfigurationsBuiltBy(baseline, declared.Facts.Contract)));
+    }
+
+    [Theory]
+    [MemberData(nameof(BenchmarkedFamilies))]
+    public void Arms_Each_AreGeneratedFromTheDeclaration(string family)
+    {
+        var declared = Family(family);
+
+        Assert.All(Arms(BenchmarkClass(declared.Facts.Benchmark)), arm =>
+        {
+            var generated = arm.GetCustomAttribute<GeneratedCodeAttribute>(inherit: false);
+
+            Assert.True(
+                generated?.Tool == "ArmConfigurationGenerator",
+                $"{arm.DeclaringType?.Name}.{arm.Name} is not generated from {declared.Declaration.Name} by ArmConfigurationGenerator");
+        });
     }
 
     [Theory]

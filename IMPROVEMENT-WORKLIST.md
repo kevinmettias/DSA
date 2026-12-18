@@ -13340,7 +13340,16 @@ second and third are written out by hand, once per consumer:
     claims "measured" names the run that measured it and whether that run is exploratory or established
     under §21.5 (§21.14's table; §21.16 to §21.18 record what runs 30 to 32 established).
 
-- **P5.5 The registration law for the library — SPECIFIED.**
+- **P5.5 The registration law for the library — BUILT 2026-12-18.**
+  - Built: `RegistrationLawTests` builds a fixture family, its suite and its marked law and benchmark holders from
+    fixed sources, then builds the same sources with one added `[Configuration]` factory in the family declaration
+    alone. Both generators run, the consumer is emitted and loaded, and the added configuration appears as a
+    generated nested law class whose inherited fact invokes its factory and as an arm in BenchmarkDotNet's case
+    list, with the baseline unchanged and the arm invoking its factory. Generated law configuration classes and
+    arm methods carry `GeneratedCodeAttribute` naming their generator, and `FamilyDeclarationsTests` and
+    `FamilyDeclarationsBenchmarkTests` require that marker on every real family's law configurations and arms, so
+    a configuration needing a hand-written test or arm cannot pass as admitted. Existing test names, counts and
+    benchmark cases are unchanged.
   - Change: a test admits a fixture configuration through a declaration alone and observes its law
     suite and its benchmark arm appear, with no other file edited.
   - Done when: that test passes, and the next configuration the library gains is admitted that way.

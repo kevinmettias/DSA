@@ -42,7 +42,8 @@ internal static class ArmText
     /// configuration's closed type and its factory's call.</summary>
     public static string Arm(string name, bool baseline, ArmTemplate template, (string Closed, string Call) configuration) =>
         $$"""
-        {{template.Attributes}}    [global::BenchmarkDotNet.Attributes.Benchmark{{(baseline ? ArmGeneratorConstants.BaselineArgument : string.Empty)}}]
+        {{template.Attributes}}    [global::System.CodeDom.Compiler.GeneratedCode("ArmConfigurationGenerator", "1.0")]
+            [global::BenchmarkDotNet.Attributes.Benchmark{{(baseline ? ArmGeneratorConstants.BaselineArgument : string.Empty)}}]
             public {{template.ReturnTypeFor(configuration.Closed)}} {{name}}() => {{template.BodyFor(configuration.Closed, configuration.Call)}};
 
         """;

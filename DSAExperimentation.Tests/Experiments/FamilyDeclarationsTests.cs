@@ -1,3 +1,5 @@
+using System.CodeDom.Compiler;
+using System.Reflection;
 using DSAExperimentation.Experiments.Declarations;
 
 namespace DSAExperimentation.Tests.Experiments;
@@ -43,6 +45,23 @@ public sealed partial class FamilyDeclarationsTests
                     configuration.Facts.Status is ConfigurationStatus.Verified or ConfigurationStatus.Measured)
                 .Select(configuration => configuration.ClosedType)),
             Sorted(ConfigurationsOf(suite)));
+    }
+
+    [Theory]
+    [MemberData(nameof(Families))]
+    public void LawConfigurations_EachDeclaredVerified_AreGeneratedFromTheDeclaration(string family)
+    {
+        var declared = Family(family);
+        var suite = LawSuite(declared.Facts.LawSuite);
+
+        Assert.All(ConfigurationTypesOf(suite), type =>
+        {
+            var generated = type.GetCustomAttribute<GeneratedCodeAttribute>(inherit: false);
+
+            Assert.True(
+                generated?.Tool == "LawConfigurationGenerator",
+                $"{type.FullName} is not generated from {declared.Declaration.Name} by LawConfigurationGenerator");
+        });
     }
 
     // P5.1 declares only what its families' suites run today: a law suite (Verified) or the benchmark (Admitted).
@@ -94,14 +113,15 @@ public sealed partial class FamilyDeclarationsTests
         return suite;
     }
 
-    // The closed type each concrete configuration of a law suite is configured with.
-    private static IEnumerable<Type> ConfigurationsOf(Type suite) =>
+    // The concrete configuration classes of a law suite, each a nested class deriving it.
+    private static IEnumerable<Type> ConfigurationTypesOf(Type suite) =>
         typeof(FamilyDeclarationsTests).Assembly.GetTypes()
             .Where(type => !type.IsAbstract)
-            .Select(type => type.BaseType)
-            .OfType<Type>()
-            .Where(baseType => baseType.IsGenericType && baseType.GetGenericTypeDefinition() == suite)
-            .Select(baseType => baseType.GetGenericArguments()[0]);
+            .Where(type => type.BaseType is { IsGenericType: true } baseType && baseType.GetGenericTypeDefinition() == suite);
+
+    // The closed type each concrete configuration of a law suite is configured with.
+    private static IEnumerable<Type> ConfigurationsOf(Type suite) =>
+        ConfigurationTypesOf(suite).Select(type => type.BaseType!.GetGenericArguments()[0]);
 
     private static List<string> Sorted(IEnumerable<Type> types) => [.. types.Select(type => type.ToString()).Order(StringComparer.Ordinal)];
 }
