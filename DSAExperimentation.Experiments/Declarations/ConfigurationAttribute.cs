@@ -35,6 +35,10 @@ public sealed class ConfigurationAttribute(string name, Rung rung, Configuration
     /// <summary>Gets or sets whether its answers are comparable with the baseline's; false where they differ by design.</summary>
     public bool Comparable { get; init; } = true;
 
+    /// <summary>Gets or sets the law suite's name when this configuration runs a refined suite of its family's contract
+    /// rather than the family's default; null when it runs the family's law suite.</summary>
+    public string? LawSuite { get; init; }
+
     /// <summary>Gets or sets why no law suite of its family runs it; given exactly when its status is short of Verified or Measured.</summary>
     public string? Reason { get; init; }
 

@@ -49,17 +49,29 @@ internal static class LawConfigurationWriter
 
         foreach (var declared in DeclarationReader.ConfigurationsOf(family).Where(declared => DeclarationReader.IsVerified(declared.Facts)))
         {
+            var configurationSuiteName = DeclarationReader.LawSuiteOf(declared.Facts) ?? lawSuite;
+            var configurationSuite = configurationSuiteName == lawSuite
+                ? suite
+                : LawSuiteShape.Find(compilation, configurationSuiteName);
+
+            if (configurationSuite is null)
+            {
+                return LawText.Refusal(
+                    holder,
+                    $"names {family.Name}, whose configuration {DeclarationReader.NameOf(declared.Factory, declared.Facts)} names law suite '{configurationSuiteName}', which is no abstract class here");
+            }
+
             var extra = DeclarationReader.LawSuiteArgumentsOf(declared.Facts);
-            var expected = suite.Arity == 0 ? 0 : suite.Arity - 1;
+            var expected = configurationSuite.Arity == 0 ? 0 : configurationSuite.Arity - 1;
 
             if (extra.Count != expected)
             {
                 return LawText.Refusal(
                     holder,
-                    $"names {family.Name}, whose law suite '{lawSuite}' takes {suite.Arity} type parameters, but {DeclarationReader.NameOf(declared.Factory, declared.Facts)} supplies {extra.Count} law-suite arguments after its closed type");
+                    $"names {family.Name}, whose law suite '{configurationSuiteName}' takes {configurationSuite.Arity} type parameters, but {DeclarationReader.NameOf(declared.Factory, declared.Facts)} supplies {extra.Count} law-suite arguments after its closed type");
             }
 
-            configurations.Add(ConfigurationOf(declared.Factory, declared.Facts, suite, holder, extra));
+            configurations.Add(ConfigurationOf(declared.Factory, declared.Facts, configurationSuite, holder, extra));
         }
 
         return LawText.Holder(holder, family, lawSuite, configurations);

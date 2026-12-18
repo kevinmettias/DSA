@@ -14,6 +14,7 @@ internal static class DeclarationReader
     private const string FamilyAttribute = $"{Declarations}.FamilyAttribute";
     private const string ConfigurationAttribute = $"{Declarations}.ConfigurationAttribute";
     private const string Verified = "Verified";
+    private const string LawSuiteArgument = "LawSuite";
     private const string LawSuiteArgumentsArgument = "LawSuiteArguments";
     private const int NameArgument = 0;
     private const int StatusArgument = 3;
@@ -53,6 +54,10 @@ internal static class DeclarationReader
     /// <summary>Whether a flag the configuration's attribute sets by name, such as Benchmarked or Baseline, is true.</summary>
     public static bool IsSet(AttributeData facts, string flag) =>
         facts.NamedArguments.Any(named => named.Key == flag && named.Value.Value is true);
+
+    /// <summary>The refined law suite a configuration names, or null when it runs its family's default.</summary>
+    public static string? LawSuiteOf(AttributeData facts) =>
+        facts.NamedArguments.FirstOrDefault(named => named.Key == LawSuiteArgument).Value.Value as string;
 
     /// <summary>The generic arguments a configuration's declaration supplies the law suite after the factory's return
     /// type, such as the order a priority queue ranks by; empty when none are given.</summary>

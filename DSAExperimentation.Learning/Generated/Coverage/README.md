@@ -737,6 +737,32 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | SumRangeFenwick | `DSAExperimentation.DataStructures.Sequences.Aggregates.SumRangeFenwickTree<System.Int64>` | Dedicated | FullySpecialized | Verified | - |
 | PlainArray | `DSAExperimentation.DataStructures.Sequences.Aggregates.RangeAddArray<System.Int64>` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## RectangleQueryConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 9 configurations: MatrixPrefix, RowPrefix, RowsOfPrefixSums, RowFenwick, RowsOfFenwickTrees, RowsOfSumFenwickTrees, RowsOfSqrtBlocks, MatrixFenwick, Scan |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.RangeQueries.IRectangleQuery<System.Int32>` - law suite `RectangleQueryContractTests` |
+| Dimension | roles: Dedicated (1), General (7), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (7), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 7 (RowPrefix, RowsOfPrefixSums, RowFenwick, RowsOfFenwickTrees, RowsOfSumFenwickTrees, RowsOfSqrtBlocks, MatrixFenwick) |
+| Experimental | Verified (9); benchmarked 9 of 9; baseline `MatrixPrefix`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.RangeQueries.RectangleQueryConfigurations`; benchmark `RectangleQueryImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| MatrixPrefix | `DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixPrefixSums<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| RowPrefix | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPrefixSums<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | General | Closed | Verified | - |
+| RowsOfPrefixSums | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.PrefixSums<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Verified | - |
+| RowFenwick | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RowFenwickTrees<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | General | Closed | Verified | - |
+| RowsOfFenwickTrees | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Verified | - |
+| RowsOfSumFenwickTrees | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int32>>` | General | Closed | Verified | - |
+| RowsOfSqrtBlocks | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SqrtBlocks<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Verified | - |
+| MatrixFenwick | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.MatrixFenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | General | Closed | Verified | - |
+| Scan | `DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixScan<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - |
+
 ## SmallestFreeAllocatorConfigurations
 
 | Level | Coverage |

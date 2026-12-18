@@ -42,10 +42,25 @@ internal sealed class LawSuiteShape(INamedTypeSymbol suite, IMethodSymbol? creat
     {
         var suite = compilation.GetSymbolsWithName(name, SymbolFilter.Type).OfType<INamedTypeSymbol>()
             .FirstOrDefault(type => type is { IsAbstract: true });
-        var create = suite?.GetMembers(CreateName).OfType<IMethodSymbol>().FirstOrDefault(method => method.IsAbstract)
-            ?? suite?.GetMembers(BuildName).OfType<IMethodSymbol>().FirstOrDefault(method => method.IsAbstract);
+        var create = AbstractMethodOf(suite, CreateName) ?? AbstractMethodOf(suite, BuildName);
 
         return suite is not null ? new LawSuiteShape(suite, create) : null;
+    }
+
+    // The abstract method of the suite or one of its bases.
+    private static IMethodSymbol? AbstractMethodOf(INamedTypeSymbol? type, string name)
+    {
+        for (var current = type; current is not null; current = current.BaseType)
+        {
+            var method = current.GetMembers(name).OfType<IMethodSymbol>().FirstOrDefault(candidate => candidate.IsAbstract);
+
+            if (method is not null)
+            {
+                return method;
+            }
+        }
+
+        return null;
     }
 
     /// <summary>The suite closed over the factory's return type and any further arguments, fully qualified.</summary>

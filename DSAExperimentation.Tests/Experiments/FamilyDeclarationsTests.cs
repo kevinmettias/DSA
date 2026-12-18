@@ -25,8 +25,8 @@ public sealed partial class FamilyDeclarationsTests
              "LowestCommonAncestorConfigurations", "LruCacheConfigurations", "MaxXorSetConfigurations", "MeldablePriorityQueueConfigurations",
              "MultiPatternMatcherConfigurations", "MutableSequenceConfigurations", "OrderStatisticSetConfigurations",
              "ParetoFrontierConfigurations", "PointRectangleCountsConfigurations", "PrefixMapConfigurations", "PriorityQueueConfigurations",
-             "PropertyMapConfigurations", "QueueConfigurations", "RangeAddRangeQueryConfigurations", "SmallestFreeAllocatorConfigurations",
-             "StackConfigurations",
+             "PropertyMapConfigurations", "QueueConfigurations", "RangeAddRangeQueryConfigurations", "RectangleQueryConfigurations",
+             "SmallestFreeAllocatorConfigurations", "StackConfigurations",
              "UnweightedRepresentationConfigurations", "WeightedSuccessorsConfigurations", "WindowAggregateConfigurations",
              "XorMultisetConfigurations"],
             FamilyDeclarations.All.Select(family => family.Declaration.Name));
@@ -48,21 +48,27 @@ public sealed partial class FamilyDeclarationsTests
     public void Configurations_DeclaredVerified_AreExactlyTheLawSuitesConfigurations(string family)
     {
         var declared = Family(family);
-        var suite = LawSuite(declared.Facts.LawSuite);
         var verified = declared.Configurations.Where(configuration =>
             configuration.Facts.Status is ConfigurationStatus.Verified or ConfigurationStatus.Measured);
 
-        if (suite.IsGenericTypeDefinition)
+        foreach (var group in verified.GroupBy(configuration => configuration.Facts.LawSuite ?? declared.Facts.LawSuite))
         {
-            Assert.Equal(
-                Sorted(verified.Select(configuration => configuration.ClosedType)),
-                Sorted(ConfigurationsOf(suite)));
-            return;
-        }
+            var suiteName = group.Key ?? throw new InvalidOperationException($"{declared.Declaration.Name} names no law suite.");
+            var suite = LawSuite(suiteName);
 
-        Assert.Equal(
-            Sorted(verified.Select(configuration => configuration.Name)),
-            Sorted(ConfigurationTypesOf(suite).Select(type => type.Name)));
+            if (suite.IsGenericTypeDefinition)
+            {
+                Assert.Equal(
+                    Sorted(group.Select(configuration => configuration.ClosedType)),
+                    Sorted(ConfigurationsOf(suite)));
+            }
+            else
+            {
+                Assert.Equal(
+                    Sorted(group.Select(configuration => configuration.Name)),
+                    Sorted(ConfigurationTypesOf(suite).Select(type => type.Name)));
+            }
+        }
     }
 
     [Theory]
@@ -70,16 +76,24 @@ public sealed partial class FamilyDeclarationsTests
     public void LawConfigurations_EachDeclaredVerified_AreGeneratedFromTheDeclaration(string family)
     {
         var declared = Family(family);
-        var suite = LawSuite(declared.Facts.LawSuite);
+        var suites = declared.Configurations
+            .Where(configuration => configuration.Facts.Status is ConfigurationStatus.Verified or ConfigurationStatus.Measured)
+            .Select(configuration => configuration.Facts.LawSuite ?? declared.Facts.LawSuite)
+            .Distinct();
 
-        Assert.All(ConfigurationTypesOf(suite), type =>
+        foreach (var suiteName in suites)
         {
-            var generated = type.GetCustomAttribute<GeneratedCodeAttribute>(inherit: false);
+            var suite = LawSuite(suiteName);
 
-            Assert.True(
-                generated?.Tool == "LawConfigurationGenerator",
-                $"{type.FullName} is not generated from {declared.Declaration.Name} by LawConfigurationGenerator");
-        });
+            Assert.All(ConfigurationTypesOf(suite), type =>
+            {
+                var generated = type.GetCustomAttribute<GeneratedCodeAttribute>(inherit: false);
+
+                Assert.True(
+                    generated?.Tool == "LawConfigurationGenerator",
+                    $"{type.FullName} is not generated from {declared.Declaration.Name} by LawConfigurationGenerator");
+            });
+        }
     }
 
     // P5.1 declares only what its families' suites run today: a law suite (Verified) or the benchmark (Admitted).
