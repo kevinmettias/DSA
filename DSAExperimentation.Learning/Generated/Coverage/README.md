@@ -557,6 +557,37 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | ComposedTreap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedOrderStatisticTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.RuntimeComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.PriorityBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize<System.Int32>, System.Int32>` | General | Closed | Verified | - |
 | ComposedAvl | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedOrderStatisticTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.NaturalOrderComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.HeightBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize<System.Int32>, System.Int32>` | General | Closed | Verified | - |
 
+## OrderedSetConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 14 configurations: AvlTree, AvlTreeStructComparer, UnbalancedTree, Treap, SkipList, SortedArray, LeftLeaningRedBlackTree, OrderStatisticTreap, ComposedUnbalancedTree, ComposedUnbalancedSized, ComposedAvlTree, ComposedAvlSized, ComposedTreap, ComposedTreapSized |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.OrderedSets.IOrderedSet<System.Int32>` - law suite `RemovableOrderedSetContractTests` |
+| Dimension | roles: Dedicated (5), General (7), ProblemMinimal (2) |
+| Frontier | rungs: 4 Closed (7), 6 FullySpecialized (5), 7 ProblemMinimal (2) |
+| Composition | general or partially bound: 7 (AvlTreeStructComparer, ComposedUnbalancedTree, ComposedUnbalancedSized, ComposedAvlTree, ComposedAvlSized, ComposedTreap, ComposedTreapSized) |
+| Experimental | Verified (14); benchmarked 9 of 14; baseline `AvlTree`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.OrderedSets.OrderedSetConfigurations`; benchmark `OrderedSetImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| AvlTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| AvlTreeStructComparer | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.NaturalOrderComparer<System.Int32>>` | General | Closed | Verified | - |
+| UnbalancedTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.BinarySearchTree<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| Treap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Treap<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| SkipList | `DSAExperimentation.DataStructures.Sequences.Linked.SkipList<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| SortedArray | `DSAExperimentation.DataStructures.Sequences.Sorted.SortedArraySet<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| LeftLeaningRedBlackTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.LeftLeaningRedBlackTree<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| OrderStatisticTreap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.OrderStatisticTreap<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| ComposedUnbalancedTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedSearchTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.RuntimeComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.NoBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.NoAugmentation<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.EmptySummary>` | General | Closed | Verified | - |
+| ComposedUnbalancedSized | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedSearchTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.NaturalOrderComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.NoBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize<System.Int32>, System.Int32>` | General | Closed | Verified | - |
+| ComposedAvlTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedSearchTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.NaturalOrderComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.HeightBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.NoAugmentation<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.EmptySummary>` | General | Closed | Verified | - |
+| ComposedAvlSized | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedSearchTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.NaturalOrderComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.HeightBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize<System.Int32>, System.Int32>` | General | Closed | Verified | - |
+| ComposedTreap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedSearchTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.RuntimeComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.PriorityBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.NoAugmentation<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.EmptySummary>` | General | Closed | Verified | - |
+| ComposedTreapSized | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedSearchTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.NaturalOrderComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.PriorityBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize<System.Int32>, System.Int32>` | General | Closed | Verified | - |
+
 ## ParetoFrontierConfigurations
 
 | Level | Coverage |

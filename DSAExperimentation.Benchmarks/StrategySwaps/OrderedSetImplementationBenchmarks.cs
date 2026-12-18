@@ -1,9 +1,7 @@
 using DSAExperimentation.Algorithms.Associative;
 using DSAExperimentation.DataStructures.Capabilities.OrderedSets;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed;
-using DSAExperimentation.DataStructures.Sequences.Linked;
-using DSAExperimentation.DataStructures.Sequences.Sorted;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.OrderedSets;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -15,7 +13,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // which bounds the sizes. The composed search tree (R6) runs as three configurations, each beside the dedicated tree it
 // configures and under that tree's comparer - AVL over the struct comparer, the unbalanced tree and the treap over the
 // comparer object, the treap from the same seed - so each pair differs only in the composition.
-public class OrderedSetImplementationBenchmarks
+// Its arms are generated from OrderedSetConfigurations (phase 5): one per configuration declared benchmarked, each
+// Arm over the set, the declared baseline marked so; this class keeps the workload.
+[ArmConfigurations(typeof(OrderedSetConfigurations))]
+public partial class OrderedSetImplementationBenchmarks
 {
     private const int Seed = 2034;
     private const int Kinds = 3;
@@ -56,49 +57,9 @@ public class OrderedSetImplementationBenchmarks
         return (value, false);
     }
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public long[] AvlTree() => OrderedSetReadings.SpreadsAfterEach(new AvlTree<int>(), _operations);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long[] AvlTreeStructComparer() => OrderedSetReadings.SpreadsAfterEach(new AvlTree<int, NaturalOrderComparer<int>>(default), _operations);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long[] UnbalancedTree() => OrderedSetReadings.SpreadsAfterEach(new BinarySearchTree<int>(), _operations);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long[] Treap() => OrderedSetReadings.SpreadsAfterEach(new Treap<int>(new Random(TreeSeed)), _operations);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long[] SkipList() => OrderedSetReadings.SpreadsAfterEach(new SkipList<int>(new Random(TreeSeed)), _operations);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long[] SortedArray() => OrderedSetReadings.SpreadsAfterEach(new SortedArraySet<int>(), _operations);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long[] ComposedAvlTree() =>
-        OrderedSetReadings.SpreadsAfterEach(
-            new ComposedSearchTree<int, NaturalOrderComparer<int>, HeightBalance, NoAugmentation<int>, EmptySummary>(default, default),
-            _operations);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long[] ComposedUnbalancedTree() =>
-        OrderedSetReadings.SpreadsAfterEach(
-            new ComposedSearchTree<int, RuntimeComparer<int>, NoBalance, NoAugmentation<int>, EmptySummary>(new(Comparer<int>.Default), default),
-            _operations);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long[] ComposedTreap() =>
-        OrderedSetReadings.SpreadsAfterEach(
-            new ComposedSearchTree<int, RuntimeComparer<int>, PriorityBalance, NoAugmentation<int>, EmptySummary>(
-                new(Comparer<int>.Default), new PriorityBalance(new Random(TreeSeed))),
-            _operations);
+    private long[] Arm<TSet>(TSet configuration)
+        where TSet : IRemovableOrderedSet<int> =>
+        OrderedSetReadings.SpreadsAfterEach(configuration, _operations);
 }
