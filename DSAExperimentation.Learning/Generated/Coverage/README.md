@@ -270,6 +270,26 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | LivesInSkipList | `DSAExperimentation.Mechanisms.Timed.OrderedExpirySet<System.Int32, DSAExperimentation.DataStructures.Sequences.Linked.SkipList<System.ValueTuple<System.Int32, System.Int64>>>` | General | Closed | Verified | - |
 | ScannedList | `DSAExperimentation.Mechanisms.Timed.ScanExpiringSet<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## FoldTierConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 3 configurations: TreeTier, DagTier, GraphTier |
+| Contract | `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations.IFoldTier<TSelf>` - law suite none |
+| Dimension | roles: Dedicated (1), General (2) |
+| Frontier | rungs: 4 Closed (2), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 2 (DagTier, GraphTier) |
+| Experimental | Admitted (3); benchmarked 3 of 3; baseline `TreeTier`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmark `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| TreeTier | `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations.TreeTierStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| DagTier | `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations.DagTierStrategy` | General | Closed | Admitted | - |
+| GraphTier | `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations.GraphTierStrategy` | General | Closed | Admitted | - |
+
 ## GenerationalArenaConfigurations
 
 | Level | Coverage |

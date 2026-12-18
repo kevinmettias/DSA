@@ -1,5 +1,7 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Folding;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -7,7 +9,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // README's claim that a fold "pays only for the defence its tier doesn't already rule out", made a
 // number. TreeTier is the baseline because it pays for nothing; DagTier adds a memo per node and
 // GraphTier adds an in-progress set on top. See SkewedFoldTierBenchmarks for the deep-chain case.
-public class FoldTierBenchmarks
+// Its arms are generated from FoldTierConfigurations (phase 5): one per configuration declared benchmarked, each Arm
+// over the tier strategy, the declared baseline marked so; this class keeps the tree.
+[ArmConfigurations(typeof(FoldTierConfigurations))]
+public partial class FoldTierBenchmarks
 {
     private BinaryTreeNode<int> _root = null!;
 
@@ -17,15 +22,9 @@ public class FoldTierBenchmarks
     [GlobalSetup]
     public void Setup() => _root = BinaryTrees.Balanced(NodeCount);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int TreeTier() => FoldTierBenchmarkFixtures.TreeTier(_root);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int DagTier() => FoldTierBenchmarkFixtures.DagTier(_root);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int GraphTier() => FoldTierBenchmarkFixtures.GraphTier(_root);
+    private int Arm<TTier>(TTier configuration)
+        where TTier : struct, FoldTierConfigurations.IFoldTier<TTier> =>
+        TTier.Evaluate(configuration, _root);
 }

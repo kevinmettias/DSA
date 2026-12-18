@@ -1,5 +1,7 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Folding;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -7,7 +9,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // NodeCount, so every tier's per-call frame size shows up in the cost, not just its per-node
 // bookkeeping. NodeCount stays well under a default thread stack's limit for the same reason
 // SkewedTreeFoldBenchmarks' does - this measures the gap, not a StackOverflowException.
-public class SkewedFoldTierBenchmarks
+// Its arms are generated from FoldTierConfigurations (phase 5): one per configuration declared benchmarked, each Arm
+// over the tier strategy, the declared baseline marked so; this class keeps the skewed tree.
+[ArmConfigurations(typeof(FoldTierConfigurations))]
+public partial class SkewedFoldTierBenchmarks
 {
     private BinaryTreeNode<int> _root = null!;
 
@@ -17,15 +22,9 @@ public class SkewedFoldTierBenchmarks
     [GlobalSetup]
     public void Setup() => _root = BinaryTrees.Skewed(NodeCount);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int TreeTier() => FoldTierBenchmarkFixtures.TreeTier(_root);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int DagTier() => FoldTierBenchmarkFixtures.DagTier(_root);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int GraphTier() => FoldTierBenchmarkFixtures.GraphTier(_root);
+    private int Arm<TTier>(TTier configuration)
+        where TTier : struct, FoldTierConfigurations.IFoldTier<TTier> =>
+        TTier.Evaluate(configuration, _root);
 }
