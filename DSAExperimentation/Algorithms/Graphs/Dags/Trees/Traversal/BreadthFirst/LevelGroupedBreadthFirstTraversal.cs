@@ -33,9 +33,9 @@ public static class LevelGroupedBreadthFirstTraversal
         where THooks : struct, ILevelGroupedHooks<TNode>
         => root is null
             ? hooks
-            : WalkLevels<
-                TNode, StaticTreeSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren, THooks>(
-                root, hooks, default);
+            : Walk<
+                StaticTreeSuccessors<TTopology, TNode, TChildren>, TNode, TChildren, TOrder, TOrderedChildren, THooks>(
+                default, root, hooks);
 
     // In the topology's own child order.
     /// <summary>

@@ -29,10 +29,8 @@ public static partial class ShortestPath
         where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
         where TEdges : struct, IEdges<TNode, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-        => Explore<
-            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight,
-            ExhaustiveGoal<TNode, TWeight>, Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>>(
-            default, source, default, new());
+        => Dijkstra<StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight>(
+            default, source);
 
     /// <summary>
     /// Finds the shortest distance from the source to every node it reaches, recording each node's
@@ -54,14 +52,8 @@ public static partial class ShortestPath
         where TTopology : struct, IEdgeTopology<TNode, TEdges, TWeight>
         where TEdges : struct, IEdges<TNode, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
-    {
-        ArgumentNullException.ThrowIfNull(predecessors);
-
-        return Explore<
-            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight,
-            ExhaustiveGoal<TNode, TWeight>, Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>>(
-            default, source, default, new(), predecessors);
-    }
+        => Dijkstra<StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight>(
+            default, source, predecessors);
 
     /// <summary>
     /// Finds the shortest distance from the source to every node it reaches, drawing candidates from a
@@ -84,16 +76,8 @@ public static partial class ShortestPath
         where TEdges : struct, IEdges<TNode, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
         where TFrontier : class, IPriorityQueue<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>
-    {
-        if (frontier.Count != 0)
-        {
-            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
-        }
-
-        return Explore<
-            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight,
-            ExhaustiveGoal<TNode, TWeight>, TFrontier>(default, source, default, frontier);
-    }
+        => Dijkstra<StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, TFrontier>(
+            default, source, frontier);
 
     /// <summary>
     /// Finds the shortest distance from the source to every node it reaches, drawing candidates from a
@@ -117,17 +101,6 @@ public static partial class ShortestPath
         where TEdges : struct, IEdges<TNode, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
         where TFrontier : class, IPriorityQueue<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>
-    {
-        ArgumentNullException.ThrowIfNull(search);
-
-        if (search.Frontier.Count != 0)
-        {
-            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(search));
-        }
-
-        return Explore<
-            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight,
-            ExhaustiveGoal<TNode, TWeight>, TFrontier>(
-            default, source, default, search.Frontier, search.Predecessors);
-    }
+        => Dijkstra<StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, TFrontier>(
+            default, source, search);
 }

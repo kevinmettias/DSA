@@ -1,3 +1,5 @@
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+
 namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 
 // Computed on demand from Left/Right, not stored as a list - the same on-demand
@@ -5,7 +7,8 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 // four directional offsets. Count/Get compact away null slots (Left-then-Right
 // order) so the generic n-ary walkers (DepthFirstTraversal, LevelGroupedBreadthFirst
 // Traversal, TreeMetrics, LowestCommonAncestor, AllRootToLeafPaths) never have to
-// special-case a missing child - they just see whatever children exist.
+// special-case a missing child - they just see whatever children exist. The compaction
+// is ChildSlotCompaction's one implementation, read through BinaryTreeSlots.
 //
 // That compaction is exactly why InOrderTraversal (DataStructures/BinaryTree/
 // InOrderTraversal.cs) does NOT close its generics over this type: compacting away a
@@ -22,43 +25,10 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 /// <param name="node">The node whose Left and Right to present.</param>
 public readonly struct BinaryTreeChildren<TValue>(BinaryTreeNode<TValue> node) : IChildren<BinaryTreeNode<TValue>>
 {
-    public int Count
-    {
-        get
-        {
-            var count = 0;
+    private readonly BinaryTreeSlots<TValue> _slots = new(node);
 
-            if (node.Left is not null)
-            {
-                count++;
-            }
+    public int Count => ChildSlotCompaction<BinaryTreeNode<TValue>, BinaryTreeSlots<TValue>>.Count(_slots);
 
-            if (node.Right is not null)
-            {
-                count++;
-            }
-
-            return count;
-        }
-    }
-
-    public BinaryTreeNode<TValue> Get(int index)
-    {
-        if (node.Left is not null)
-        {
-            if (index == 0)
-            {
-                return node.Left;
-            }
-
-            index--;
-        }
-
-        if (node.Right is not null && index == 0)
-        {
-            return node.Right;
-        }
-
-        throw new IndexOutOfRangeException();
-    }
+    public BinaryTreeNode<TValue> Get(int index) =>
+        ChildSlotCompaction<BinaryTreeNode<TValue>, BinaryTreeSlots<TValue>>.Get(_slots, index);
 }

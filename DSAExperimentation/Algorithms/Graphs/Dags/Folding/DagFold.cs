@@ -61,10 +61,9 @@ public static class DagFold
         where TAlgebra : struct, IFoldAlgebra<TNode, TResult>
         => root is null
             ? algebra.Empty
-            : FoldRecursion.Visit<
-                TNode, StaticDagSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
-                MemoizedFold<TNode, TResult, HashVertexMap<TNode, TResult>>, TAlgebra, TResult>(
-                root, default, new MemoizedFold<TNode, TResult, HashVertexMap<TNode, TResult>>(new()), algebra, new FoldStack<TResult>());
+            : Fold<
+                StaticDagSuccessors<TTopology, TNode, TChildren>, TNode, TChildren, TOrder, TOrderedChildren,
+                TAlgebra, TResult>(default, root, algebra);
 
     // In the topology's own child order.
     /// <summary>Folds a DAG with the given algebra and the topology's own child order.</summary>

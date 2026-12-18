@@ -14,7 +14,7 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded;
 public readonly struct BoundedTreeAsRightToLeftBinaryTree(BoundedTree<BinaryArity> tree)
     : IRightToLeftBinaryTree<int, ReversedBoundedChildren, BoundedTreeSlots>
 {
-    private readonly BoundedTreeSuccessors<BinaryArity, ReverseChildOrder<int, BoundedTreeChildren<BinaryArity>>, ReversedBoundedChildren> _successors = new(tree);
+    private readonly BoundedTreeAsRightToLeftTree<BinaryArity> _successors = new(tree);
 
     /// <inheritdoc/>
     public ReversedBoundedChildren Successors(int vertex) => _successors.Successors(vertex);

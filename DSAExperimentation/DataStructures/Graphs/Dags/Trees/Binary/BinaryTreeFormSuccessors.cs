@@ -12,5 +12,5 @@ public readonly struct BinaryTreeFormSuccessors<TValue>(BinaryTreeForm<TValue> f
 {
     /// <inheritdoc/>
     public ChildSlotsChildren<int, BinaryTreeFormSlots<TValue>> Successors(int vertex) =>
-        new(new BinaryTreeFormSlots<TValue>(form, vertex));
+        BinaryTreeFormSlots<TValue>.ChildrenOf(form, vertex);
 }

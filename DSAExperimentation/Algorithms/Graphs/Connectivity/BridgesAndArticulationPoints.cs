@@ -85,7 +85,7 @@ public static partial class BridgesAndArticulationPoints
         where TOrderedChildren : struct, IChildren<TVertex>
         => FindCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren,
             HashVertexMap<TVertex, int>, HashVertexMap<TVertex, int>>(
-            successors, Enumerate<TVertex, TVertices>(vertices), new(new(), new(), new(), new()));
+            successors, VertexEnumeration.Of<TVertex, TVertices>(vertices), new(new(), new(), new(), new()));
 
     // In the topology's own child order.
     /// <summary>Finds every bridge and articulation point of a graph universe, in the topology's own child order.</summary>
@@ -121,7 +121,7 @@ public static partial class BridgesAndArticulationPoints
         where TChildren : struct, IChildren<TVertex>
         => FindCore<TVertex, TSuccessors, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren,
             DenseVertexMap<TVertex, int, TVertices>, DenseVertexMap<TVertex, int, TVertices>>(
-            successors, Enumerate<TVertex, TVertices>(vertices), new(new(vertices), new(vertices), new(), new()));
+            successors, VertexEnumeration.Of<TVertex, TVertices>(vertices), new(new(vertices), new(vertices), new(), new()));
 
     // The workspace form (round 9, I2; the ledger's G5, option (a)): the two pieces of per-vertex state are
     // the caller's, so a caller searching many graphs on one universe allocates them once, and stamped
@@ -147,7 +147,7 @@ public static partial class BridgesAndArticulationPoints
         where TIndex : struct, IVertexMap<TVertex, int>
         where TLow : struct, IVertexMap<TVertex, int>
         => FindCore<TVertex, TSuccessors, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, TIndex, TLow>(
-            successors, Enumerate<TVertex, TVertices>(vertices), new(discoveryIndex, lowLink, new(), new()));
+            successors, VertexEnumeration.Of<TVertex, TVertices>(vertices), new(discoveryIndex, lowLink, new(), new()));
 
     // The discovery index and low-link are vertex property maps (TIndex, TLow): hashed for the general
     // overloads, dense for FindDense, the caller's for the workspace overload.
@@ -243,7 +243,7 @@ public static partial class BridgesAndArticulationPoints
 
             VisitTreeEdge<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow>(successors, node, child, state);
 
-            if (Read(state.LowLink, child) >= Read(state.DiscoveryIndex, node))
+            if (LowLinkMap.Read(state.LowLink, child) >= LowLinkMap.Read(state.DiscoveryIndex, node))
             {
                 state.ArticulationPoints.Add(node);
             }
@@ -262,7 +262,7 @@ public static partial class BridgesAndArticulationPoints
             return false;
         }
 
-        state.LowLink.Set(node, Math.Min(Read(state.LowLink, node), childIndex));
+        state.LowLink.Set(node, Math.Min(LowLinkMap.Read(state.LowLink, node), childIndex));
         return true;
     }
 
@@ -279,9 +279,9 @@ public static partial class BridgesAndArticulationPoints
         where TLow : struct, IVertexMap<TVertex, int>
     {
         VisitChild<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TIndex, TLow>(successors, child, node, state);
-        state.LowLink.Set(node, Math.Min(Read(state.LowLink, node), Read(state.LowLink, child)));
+        state.LowLink.Set(node, Math.Min(LowLinkMap.Read(state.LowLink, node), LowLinkMap.Read(state.LowLink, child)));
 
-        if (Read(state.LowLink, child) > Read(state.DiscoveryIndex, node))
+        if (LowLinkMap.Read(state.LowLink, child) > LowLinkMap.Read(state.DiscoveryIndex, node))
         {
             state.Bridges.Add((node, child));
         }
@@ -295,26 +295,6 @@ public static partial class BridgesAndArticulationPoints
         var index = state.NextIndex++;
         state.DiscoveryIndex.Set(node, index);
         state.LowLink.Set(node, index);
-    }
-
-    // A vertex's index or low-link, which the search has always set before it reads one.
-    private static int Read<TVertex, TMap>(TMap map, TVertex vertex)
-        where TVertex : notnull
-        where TMap : struct, IVertexMap<TVertex, int>
-    {
-        _ = map.TryGetValue(vertex, out var value);
-        return value;
-    }
-
-    // A universe's indices are its enumeration: one vertex per index below Count, in its order.
-    private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)
-        where TVertex : notnull
-        where TVertices : struct, IVertices<TVertex>
-    {
-        for (var index = 0; index < vertices.Count; index++)
-        {
-            yield return vertices.VertexAt(index);
-        }
     }
 
     private sealed record LowLinkState<TVertex, TIndex, TLow>(

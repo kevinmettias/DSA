@@ -6,24 +6,18 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 /// <summary>The node ids a parent array indexes, as a dense vertex universe.</summary>
 public readonly struct ParentArrayVertices : IDenseVertices<int>
 {
-    private readonly int _count;
+    private readonly DenseRangeVertices _vertices;
 
     /// <inheritdoc/>
-    public int Count => _count;
+    public int Count => _vertices.Count;
 
     /// <summary>Witnesses the ids one entry per node of a parent array.</summary>
     /// <param name="parent">The parent array whose ids are the universe.</param>
-    public ParentArrayVertices(IReadOnlyList<int> parent) => _count = parent.Count;
+    public ParentArrayVertices(IReadOnlyList<int> parent) => _vertices = new(parent.Count);
 
     /// <inheritdoc/>
-    public int VertexAt(int index)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegative(index);
-        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, _count);
-
-        return index;
-    }
+    public int VertexAt(int index) => _vertices.VertexAt(index);
 
     /// <inheritdoc/>
-    public int IndexOf(int vertex) => vertex;
+    public int IndexOf(int vertex) => _vertices.IndexOf(vertex);
 }

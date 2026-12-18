@@ -4,9 +4,9 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 // built once by scanning in id order, which is the order ParentArrayTree.Build lists the same
 // children in. The unique-ancestry promise is kept by construction: the array is validated here,
 // with exactly the rule P2.5's row states (one root, in-range entries, every id reaching the root),
-// so a cyclic, second-root or unreachable array cannot become a vertex of a tree-tier walk. The
-// structure itself is not checked here: ParentArrayTree.Build validates the same rule since P2.5-W3,
-// but this witness checks its own array and does not presume Build's.
+// so a cyclic, second-root or unreachable array cannot become a vertex of a tree-tier walk. The rule
+// lives once in ParentArrayValidation, shared with ParentArrayTree.Build, so a witness and a built
+// tree cannot disagree on which arrays are trees.
 //
 // The two tables are built once and never written again, so a copy shares an answer nobody changes;
 // that is why check-value-sharing's finding here is waived in suppressions.json rather than repaired
@@ -29,9 +29,15 @@ public readonly struct ParentArraySuccessors : ITreeSuccessors<int, OffsetChildr
     /// </exception>
     public ParentArraySuccessors(IReadOnlyList<int> parent)
     {
-        var count = parent.Count;
+        ArgumentNullException.ThrowIfNull(parent);
 
-        Validate(parent, count);
+        var count = parent.Count;
+        var (fault, _) = ParentArrayValidation.Check(parent);
+
+        if (fault != ParentArrayFault.None)
+        {
+            throw new ArgumentException(MessageFor(fault), nameof(parent));
+        }
 
         _offsets = new int[count + 1];
 
@@ -73,58 +79,11 @@ public readonly struct ParentArraySuccessors : ITreeSuccessors<int, OffsetChildr
         return new OffsetChildren(_children, start, _offsets[vertex + 1] - start);
     }
 
-    private static int Validate(IReadOnlyList<int> parent, int count)
+    private static string MessageFor(ParentArrayFault fault) => fault switch
     {
-        var root = -1;
-        var rootCount = 0;
-
-        for (var node = 0; node < count; node++)
-        {
-            var entry = parent[node];
-
-            if (entry < 0)
-            {
-                root = node;
-                rootCount++;
-            }
-            else if (entry >= count)
-            {
-                throw new ArgumentException(OutOfRangeMessage, nameof(parent));
-            }
-        }
-
-        if (rootCount != 1)
-        {
-            throw new ArgumentException(RootCountMessage, nameof(parent));
-        }
-
-        ValidateReachable(parent, root);
-
-        return root;
-    }
-
-    private static void ValidateReachable(IReadOnlyList<int> parent, int root)
-    {
-        for (var start = 0; start < parent.Count; start++)
-        {
-            var node = start;
-            var steps = 0;
-
-            while (parent[node] >= 0)
-            {
-                node = parent[node];
-                steps++;
-
-                if (steps > parent.Count)
-                {
-                    throw new ArgumentException(UnreachableMessage, nameof(parent));
-                }
-            }
-
-            if (node != root)
-            {
-                throw new ArgumentException(UnreachableMessage, nameof(parent));
-            }
-        }
-    }
+        ParentArrayFault.NoRoot or ParentArrayFault.SecondRoot => RootCountMessage,
+        ParentArrayFault.OutOfRange => OutOfRangeMessage,
+        ParentArrayFault.Unreachable => UnreachableMessage,
+        _ => throw new ArgumentOutOfRangeException(nameof(fault), fault, "No parent-array fault to report."),
+    };
 }

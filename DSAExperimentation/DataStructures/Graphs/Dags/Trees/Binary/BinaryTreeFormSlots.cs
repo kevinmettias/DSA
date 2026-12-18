@@ -15,6 +15,11 @@ public readonly struct BinaryTreeFormSlots<TValue>(BinaryTreeForm<TValue> form, 
 {
     private const string SlotsOfAFormNode = "A form node has two child slots: 0 for its left child, 1 for its right.";
 
+    // The compacted children of a form node, the one construction the graph-, DAG- and tree-tier
+    // witnesses share so the three tier faces cannot drift on the relation they present.
+    internal static ChildSlotsChildren<int, BinaryTreeFormSlots<TValue>> ChildrenOf(BinaryTreeForm<TValue> form, int vertex) =>
+        new(new BinaryTreeFormSlots<TValue>(form, vertex));
+
     /// <inheritdoc/>
     public bool HasChildIn(int slot) => ChildIn(slot) != BinaryTreeForm<TValue>.Absent;
 

@@ -69,7 +69,7 @@ public static class ConnectedComponents
         where TOrderedChildren : struct, IChildren<TVertex>
         where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
         => CountCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren, TOrderStrategy, HashVertexSet<TVertex>>(
-            successors, Enumerate<TVertex, TVertices>(vertices), new HashVertexSet<TVertex>());
+            successors, VertexEnumeration.Of<TVertex, TVertices>(vertices), new HashVertexSet<TVertex>());
 
     // In the topology's own child order.
     /// <summary>Counts the components of a graph's universe, in the topology's own child order.</summary>
@@ -121,7 +121,7 @@ public static class ConnectedComponents
         where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
         where TAlgebra : struct, IReduceAlgebra<TVertex, TState>
         => ReduceEachCore<TVertex, TSuccessors, TChildren, TOrderStrategy, TAlgebra, TState>(
-            successors, Enumerate<TVertex, TVertices>(vertices), seed);
+            successors, VertexEnumeration.Of<TVertex, TVertices>(vertices), seed);
 
     // Over a dense universe the visited set shared by every walk is a PackedDenseVertexSet, one bit per
     // vertex, so counting the components of a large graph touches an eighth of the memory a bool per vertex
@@ -143,7 +143,7 @@ public static class ConnectedComponents
         where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
         => CountCore<TVertex, TSuccessors, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, TOrderStrategy,
             PackedDenseVertexSet<TVertex, TVertices>>(
-            successors, Enumerate<TVertex, TVertices>(vertices), new PackedDenseVertexSet<TVertex, TVertices>(vertices));
+            successors, VertexEnumeration.Of<TVertex, TVertices>(vertices), new PackedDenseVertexSet<TVertex, TVertices>(vertices));
 
     // The caller's visited set (round 9, I2; the ledger's G5, option (a)), so one set serves the counts of
     // many graphs on one universe, a stamped set reset in O(1) between them. Its contract accumulates, as
@@ -170,7 +170,7 @@ public static class ConnectedComponents
         where TOrderStrategy : struct, IReduceOrderStrategy<TVertex>
         where TVisited : struct, IVertexSet<TVertex>
         => CountCore<TVertex, TSuccessors, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, TOrderStrategy, TVisited>(
-            successors, Enumerate<TVertex, TVertices>(vertices), visited);
+            successors, VertexEnumeration.Of<TVertex, TVertices>(vertices), visited);
 
     // The visited set shared by every walk is a vertex property map (TVisited): hashed for the general
     // overloads, bit-packed for CountDense, the caller's for the workspace overload.
@@ -225,17 +225,6 @@ public static class ConnectedComponents
         }
 
         return states;
-    }
-
-    // A universe's indices are its enumeration: one vertex per index below Count, in its order.
-    private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)
-        where TVertex : notnull
-        where TVertices : struct, IVertices<TVertex>
-    {
-        for (var index = 0; index < vertices.Count; index++)
-        {
-            yield return vertices.VertexAt(index);
-        }
     }
 
     // Marks a component's nodes as visited via the walk itself; the count comes

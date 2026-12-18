@@ -1,5 +1,4 @@
 using System.Numerics;
-using DSAExperimentation.Domain.Computing.Binary;
 
 namespace DSAExperimentation.DataStructures.Graphs.Grids;
 
@@ -32,7 +31,7 @@ public readonly struct CellChildren : IChildren<GridCell>
         _grid = grid;
         _row = cell.Row;
         _col = cell.Col;
-        _openSteps = OpenStepsOf(grid, cell.Row, cell.Col);
+        _openSteps = GridOpenSteps.Of(grid, cell.Row, cell.Col);
     }
 
     /// <inheritdoc/>
@@ -43,25 +42,7 @@ public readonly struct CellChildren : IChildren<GridCell>
             throw new IndexOutOfRangeException();
         }
 
-        var (dRow, dCol) = _grid.Steps[RankSelect.Select(_openSteps, index)];
+        var (dRow, dCol) = GridOpenSteps.OffsetAt(_grid, _openSteps, index);
         return new GridCell(_row + dRow, _col + dCol);
-    }
-
-    private static ulong OpenStepsOf(Grid grid, int row, int col)
-    {
-        var steps = grid.Steps;
-        var open = 0ul;
-
-        for (var step = 0; step < steps.Length; step++)
-        {
-            var (dRow, dCol) = steps[step];
-
-            if (grid.IsPassable(row + dRow, col + dCol))
-            {
-                open |= 1ul << step;
-            }
-        }
-
-        return open;
     }
 }

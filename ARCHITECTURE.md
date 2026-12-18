@@ -1788,8 +1788,9 @@ keeps a node's two children inline, one per binary digit (`BinaryDigits`), with 
 carries no payload. A `BitTrieNode` is an object with an identity of its own, and the store's two
 slots give `IChildren`'s O(1) indexed `Get` honestly, 0 before 1, so its witness is
 `TrieNodeTopology`, the one trie's witness for a node class other than `TrieNode`. `TrieTopology`
-stays for `TrieNode`: it is generic over value types only, so a word trie's engines are compiled for
-its exact node, while a witness generic over the node class shares their code. The old node's
+stays for `TrieNode`: it is closed over the concrete `TrieNode<TStore, TValue>`, so a word trie's
+engines are compiled for its exact node, while a witness generic over the node class shares their
+code. The old node's
 `Zero`/`One` fields, `BitTrieChildren` and `BitTrieTopology` are gone, and
 `BitTrieTests.Size_ViaTreeMetrics_CountsEveryNodeAcrossASharedBitPrefixChain` counts the same 34
 nodes through `TreeMetrics.Size` with no bit-trie code. `Insert`, `HasKey` and `HasPrefix` are

@@ -40,9 +40,9 @@ public static class TopDownTraversal
             return;
         }
 
-        TopDownWalk.Walk<
-            TNode, StaticTreeSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
-            UnguardedVisit<TNode>, THooks, TState>(root, initialState, 0, default, default);
+        Walk<
+            StaticTreeSuccessors<TTopology, TNode, TChildren>, TNode, TChildren, TOrder, TOrderedChildren,
+            THooks, TState>(default, root, initialState);
     }
 
     // In the topology's own child order.

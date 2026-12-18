@@ -116,9 +116,9 @@ public static class TreeFold
         where TAlgebra : struct, IFoldAlgebra<TNode, TResult>
         => root is null
             ? algebra.Empty
-            : TStrategy.Evaluate<
-                StaticTreeSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren, TAlgebra,
-                TResult>(default, root, algebra);
+            : Fold<
+                StaticTreeSuccessors<TTopology, TNode, TChildren>, TNode, TChildren, TOrder, TOrderedChildren,
+                TStrategy, TAlgebra, TResult>(default, root, algebra);
 
     // In the topology's own child order.
     /// <summary>

@@ -76,10 +76,9 @@ public static partial class Reduce
         where TAlgebra : struct, IReduceAlgebra<TNode, TState>
         => root is null
             ? seed
-            : TOrderStrategy.Evaluate<
-                StaticTreeSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
-                UnguardedVisit<TNode>, TAlgebra, TState>(
-                root, seed, default, default);
+            : Tree<
+                StaticTreeSuccessors<TTopology, TNode, TChildren>, TNode, TChildren, TOrder, TOrderedChildren,
+                TOrderStrategy, TAlgebra, TState>(default, root, seed);
 
     // In the topology's own child order.
     /// <summary>Reduces a tree in the topology's own child order, from a caller-supplied state.</summary>
@@ -199,10 +198,9 @@ public static partial class Reduce
         where TOrderedChildren : struct, IChildren<TNode>
         where TOrderStrategy : struct, IReduceOrderStrategy<TNode>
         where TAlgebra : struct, IReduceAlgebra<TNode, TState>
-        => TOrderStrategy.EvaluateFrom<
-            StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
-            SetVisitGuard<TNode, HashVertexSet<TNode>>, TAlgebra, TState>(
-            roots, seed, default, new SetVisitGuard<TNode, HashVertexSet<TNode>>(new HashVertexSet<TNode>([])));
+        => GraphFromAll<
+            StaticGraphSuccessors<TTopology, TNode, TChildren>, TNode, TChildren, TOrder, TOrderedChildren,
+            TOrderStrategy, TAlgebra, TState>(default, roots, seed);
 
     // In the topology's own child order.
     /// <summary>Reduces every node the roots reach, in the topology's own child order, walking from all of them at once.</summary>
@@ -285,12 +283,11 @@ public static partial class Reduce
         where TOrderStrategy : struct, IReduceOrderStrategy<TNode>
         where TAlgebra : struct, IReduceAlgebra<TNode, TState>
         where TVisited : struct, IVertexSet<TNode>
-        => root is null || !visited.Add(root)
+        => root is null
             ? seed
-            : TOrderStrategy.Evaluate<
-                StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
-                SetVisitGuard<TNode, TVisited>, TAlgebra, TState>(
-                root, seed, default, new SetVisitGuard<TNode, TVisited>(visited));
+            : Graph<
+                StaticGraphSuccessors<TTopology, TNode, TChildren>, TNode, TChildren, TOrder, TOrderedChildren,
+                TOrderStrategy, TAlgebra, TState, TVisited>(default, root, seed, visited);
 
     // In the topology's own child order.
     /// <summary>

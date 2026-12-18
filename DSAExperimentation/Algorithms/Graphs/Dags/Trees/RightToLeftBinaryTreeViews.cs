@@ -1,6 +1,7 @@
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Algorithms.Graphs.Walking;
 
 namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees;
 
@@ -73,26 +74,14 @@ public static class RightToLeftBinaryTreeViews
     }
 
     // The children of a level's vertices, each vertex's right child first, so the next level reads right to left too.
+    // The tree is a successor value already in that order, so the breadth-first walk's frontier builder supplies it.
     private static List<TVertex> NextLevel<TTree, TVertex, TChildren, TSlots>(TTree tree, List<TVertex> level)
         where TTree : struct, IRightToLeftBinaryTree<TVertex, TChildren, TSlots>
         where TVertex : notnull
         where TChildren : struct, IChildren<TVertex>
-        where TSlots : struct, IBinaryChildSlots<TVertex>
-    {
-        var next = new List<TVertex>();
-
-        foreach (var vertex in level)
-        {
-            var children = tree.Successors(vertex);
-
-            for (var index = 0; index < children.Count; index++)
-            {
-                next.Add(children.Get(index));
-            }
-        }
-
-        return next;
-    }
+        where TSlots : struct, IBinaryChildSlots<TVertex> =>
+        BreadthFirstWalk.NextLevel<TVertex, TTree, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, UnguardedVisit<TVertex>>(
+            level, tree, default);
 
     // Pushes a vertex and then each right child below it, so the deepest right vertex is popped first.
     private static void PushRightSpine<TTree, TVertex, TChildren, TSlots>(TTree tree, TVertex vertex, Stack<TVertex> pending)

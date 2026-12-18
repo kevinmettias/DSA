@@ -18,12 +18,6 @@ public static class ParentArrayTree
 
     private const string CyclicParentMessage = "A parent array's parent links must reach the root; this one closes a cycle.";
 
-    private const byte Unvisited = 0;
-
-    private const byte OnPath = 1;
-
-    private const byte ReachesRoot = 2;
-
     /// <summary>Creates one node per entry of a parent array and links each node under its parent.</summary>
     /// <param name="parent">Each node's parent id, indexed by node id, with a negative entry for the root.</param>
     /// <returns>Every node, indexed by id, with each node's children listed in increasing id order.</returns>
@@ -32,7 +26,15 @@ public static class ParentArrayTree
     /// </exception>
     public static RootedTreeNode[] Build(int[] parent)
     {
-        var root = Validate(parent);
+        ArgumentNullException.ThrowIfNull(parent);
+
+        var (fault, root) = ParentArrayValidation.Check(parent);
+
+        if (fault != ParentArrayFault.None)
+        {
+            throw new ArgumentException(MessageFor(fault), nameof(parent));
+        }
+
         var nodes = new RootedTreeNode[parent.Length];
 
         for (var i = 0; i < parent.Length; i++)
@@ -52,73 +54,16 @@ public static class ParentArrayTree
     }
 
     // The array is a rooted tree exactly when it has one root, every parent id is in range, and
-    // every node's parent links reach that root. The reachability pass is linear: each node is
-    // walked once and then remembered as reaching the root, and a node met again while still on
-    // the current walk closes a cycle.
-    private static int Validate(int[] parent)
+    // every node's parent links reach that root; ParentArrayValidation states and checks the rule
+    // once for this builder and the tree-tier successor witness.
+    private static string MessageFor(ParentArrayFault fault) => fault switch
     {
-        var root = -1;
-
-        for (var i = 0; i < parent.Length; i++)
-        {
-            if (parent[i] < 0)
-            {
-                if (root >= 0)
-                {
-                    throw new ArgumentException(SecondRootMessage, nameof(parent));
-                }
-
-                root = i;
-            }
-            else if (parent[i] >= parent.Length)
-            {
-                throw new ArgumentException(OutOfRangeParentMessage, nameof(parent));
-            }
-        }
-
-        if (root < 0)
-        {
-            throw new ArgumentException(NoRootMessage, nameof(parent));
-        }
-
-        var state = new byte[parent.Length];
-
-        for (var i = 0; i < parent.Length; i++)
-        {
-            if (state[i] == ReachesRoot)
-            {
-                continue;
-            }
-
-            var path = new List<int>();
-            var current = i;
-
-            while (state[current] == Unvisited)
-            {
-                state[current] = OnPath;
-                path.Add(current);
-
-                if (current == root)
-                {
-                    break;
-                }
-
-                current = parent[current];
-            }
-
-            if (current != root && state[current] == OnPath)
-            {
-                throw new ArgumentException(CyclicParentMessage, nameof(parent));
-            }
-
-            foreach (var node in path)
-            {
-                state[node] = ReachesRoot;
-            }
-        }
-
-        return root;
-    }
+        ParentArrayFault.NoRoot => NoRootMessage,
+        ParentArrayFault.SecondRoot => SecondRootMessage,
+        ParentArrayFault.OutOfRange => OutOfRangeParentMessage,
+        ParentArrayFault.Unreachable => CyclicParentMessage,
+        _ => throw new ArgumentOutOfRangeException(nameof(fault), fault, "No parent-array fault to report."),
+    };
 
     // A straight chain - node i's parent is i - 1 - the deepest tree a given node
     // count admits, and the input shape that makes any per-node cost proportional

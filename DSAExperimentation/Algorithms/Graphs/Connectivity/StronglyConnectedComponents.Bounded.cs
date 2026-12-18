@@ -172,9 +172,9 @@ public static partial class StronglyConnectedComponents
         // now on top, takes the vertex's low-link, as the recursive call's caller does on return.
         private void Finish(TVertex vertex)
         {
-            var low = Read(maps.LowLink, vertex);
+            var low = LowLinkMap.Read(maps.LowLink, vertex);
 
-            if (low == Read(maps.DiscoveryIndex, vertex))
+            if (low == LowLinkMap.Read(maps.DiscoveryIndex, vertex))
             {
                 Drain(vertex);
             }
@@ -200,13 +200,6 @@ public static partial class StronglyConnectedComponents
         }
 
         private void LowerTo(TVertex vertex, int value) =>
-            maps.LowLink.Set(vertex, Math.Min(Read(maps.LowLink, vertex), value));
-
-        private static int Read<TMap>(TMap map, TVertex vertex)
-            where TMap : struct, IVertexMap<TVertex, int>
-        {
-            _ = map.TryGetValue(vertex, out var value);
-            return value;
-        }
+            maps.LowLink.Set(vertex, Math.Min(LowLinkMap.Read(maps.LowLink, vertex), value));
     }
 }

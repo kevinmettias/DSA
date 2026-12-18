@@ -28,16 +28,10 @@ public static class AllRootToLeafPaths
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
-    {
-        var output = new List<TNode[]>();
-
-        TopDownTraversal.Walk<
-            TNode, TTopology, TChildren, TOrder, TOrderedChildren,
-            CollectPathsHooks<TNode>, (TNode[] Path, List<TNode[]> Output)>(
-            root, (Path: root is null ? EmptyPath<TNode>() : SingletonPath(root), Output: output));
-
-        return output;
-    }
+        => root is null
+            ? []
+            : Find<StaticTreeSuccessors<TTopology, TNode, TChildren>, TNode, TChildren, TOrder, TOrderedChildren>(
+                default, root);
 
     // In the topology's own child order.
     /// <summary>Lists every root-to-leaf path, walking children in the topology's own order.</summary>
@@ -93,10 +87,6 @@ public static class AllRootToLeafPaths
     private static TNode[] SingletonPath<TNode>(TNode root)
         where TNode : notnull
         => [root];
-
-    private static TNode[] EmptyPath<TNode>()
-        where TNode : notnull
-        => [];
 
     private readonly struct CollectPathsHooks<TNode> : ITopDownHooks<TNode, (TNode[] Path, List<TNode[]> Output)>
         where TNode : notnull

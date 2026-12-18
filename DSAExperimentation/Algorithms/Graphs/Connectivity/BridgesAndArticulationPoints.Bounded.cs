@@ -150,7 +150,7 @@ public static partial class BridgesAndArticulationPoints
         // its tree children and decides its own articulation when it finishes.
         private void Finish(LowLinkFrame<TVertex, TCursor> finished)
         {
-            var low = Read(maps.LowLink, finished.Node);
+            var low = LowLinkMap.Read(maps.LowLink, finished.Node);
 
             if (!frames.TryPeek(out var parent))
             {
@@ -162,7 +162,7 @@ public static partial class BridgesAndArticulationPoints
                 return;
             }
 
-            var parentIndex = Read(maps.DiscoveryIndex, parent.Node);
+            var parentIndex = LowLinkMap.Read(maps.DiscoveryIndex, parent.Node);
             LowerTo(parent.Node, low);
 
             if (low > parentIndex)
@@ -181,6 +181,6 @@ public static partial class BridgesAndArticulationPoints
         }
 
         private readonly void LowerTo(TVertex vertex, int value) =>
-            maps.LowLink.Set(vertex, Math.Min(Read(maps.LowLink, vertex), value));
+            maps.LowLink.Set(vertex, Math.Min(LowLinkMap.Read(maps.LowLink, vertex), value));
     }
 }

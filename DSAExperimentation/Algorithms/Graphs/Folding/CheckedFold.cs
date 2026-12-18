@@ -85,14 +85,9 @@ public static class CheckedFold
             return true;
         }
 
-        var memo = new CycleCheckedFold<TNode, TResult, HashVertexMap<TNode, TResult>, HashVertexSet<TNode>>(new(), new());
-
-        result = FoldRecursion.Visit<
-            TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, TOrder, TOrderedChildren,
-            CycleCheckedFold<TNode, TResult, HashVertexMap<TNode, TResult>, HashVertexSet<TNode>>, TAlgebra, TResult>(
-            root, default, memo, algebra, new FoldStack<TResult>());
-
-        return !memo.Aborted;
+        return TryFold<
+            StaticGraphSuccessors<TTopology, TNode, TChildren>, TNode, TChildren, TOrder, TOrderedChildren,
+            TAlgebra, TResult>(default, root, algebra, out result);
     }
 
     // In the topology's own child order.

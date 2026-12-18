@@ -30,7 +30,7 @@ namespace DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 // source - the same precondition shape TopologicalSort.TrySort has for its own `nodes`
 // parameter. It bounds relaxation at exactly |V| - 1 rounds and is what makes a further-
 // improving round mean "negative cycle," not "graph incomplete." Unlike TrySort, an omitted
-// vertex here can only ever under-report: CollectEdges only ever walks `vertices`, so a missing
+// vertex here can only ever under-report: the edge collection only ever walks `vertices`, so a missing
 // vertex just means its own outgoing edges are never considered, never a spurious cycle report.
 /// <summary>Single-source shortest distances with negative edge weights allowed, by Bellman-Ford.</summary>
 public static class BellmanFord
@@ -98,7 +98,7 @@ public static class BellmanFord
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : INumber<TWeight>
         => TryComputeDistancesCore<TWeighted, TVertex, TEdges, TWeight>(
-            weighted, Enumerate<TVertex, TVertices>(vertices), source, out distances);
+            weighted, VertexEnumeration.Of<TVertex, TVertices>(vertices), source, out distances);
 
     private static bool TryComputeDistancesCore<TWeighted, TVertex, TEdges, TWeight>(
         TWeighted weighted, IEnumerable<TVertex> vertices, TVertex source, out Dictionary<TVertex, TWeight> distances)
@@ -108,7 +108,7 @@ public static class BellmanFord
         where TWeight : INumber<TWeight>
     {
         var vertexList = vertices.ToList();
-        var edges = CollectEdges<TWeighted, TVertex, TEdges, TWeight>(weighted, vertexList);
+        var edges = WeightedEdgeCollection.Collect<TWeighted, TVertex, TEdges, TWeight>(weighted, vertexList);
 
         distances = new Dictionary<TVertex, TWeight> { [source] = TWeight.Zero };
 
@@ -155,36 +155,4 @@ public static class BellmanFord
         return improved;
     }
 
-    private static List<(TVertex From, TVertex To, TWeight Weight)> CollectEdges<TWeighted, TVertex, TEdges, TWeight>(
-        TWeighted weighted, List<TVertex> vertices)
-        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : notnull
-        where TEdges : struct, IEdges<TVertex, TWeight>
-    {
-        var edges = new List<(TVertex From, TVertex To, TWeight Weight)>();
-
-        foreach (var vertex in vertices)
-        {
-            var neighbors = weighted.Successors(vertex);
-
-            for (var i = 0; i < neighbors.Count; i++)
-            {
-                var (weight, neighbor) = neighbors.Get(i);
-                edges.Add((vertex, neighbor, weight));
-            }
-        }
-
-        return edges;
-    }
-
-    // A universe's indices are its enumeration: one vertex per index below Count, in its order.
-    private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)
-        where TVertex : notnull
-        where TVertices : struct, IVertices<TVertex>
-    {
-        for (var index = 0; index < vertices.Count; index++)
-        {
-            yield return vertices.VertexAt(index);
-        }
-    }
 }

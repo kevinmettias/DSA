@@ -67,7 +67,7 @@ public static class BipartiteCheck
         where TOrder : struct, IChildOrder<TVertex, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TVertex>
         => IsBipartiteCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(
-            successors, Enumerate<TVertex, TVertices>(vertices));
+            successors, VertexEnumeration.Of<TVertex, TVertices>(vertices));
 
     // In the topology's own child order.
     /// <summary>Decides whether a graph's universe is bipartite, in the topology's own child order.</summary>
@@ -82,17 +82,6 @@ public static class BipartiteCheck
         where TChildren : struct, IChildren<TVertex>
         => IsBipartite<TSuccessors, TVertices, TVertex, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren>(
             successors, vertices);
-
-    // A universe's indices are its enumeration: one vertex per index below Count, in its order.
-    private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)
-        where TVertex : notnull
-        where TVertices : struct, IVertices<TVertex>
-    {
-        for (var index = 0; index < vertices.Count; index++)
-        {
-            yield return vertices.VertexAt(index);
-        }
-    }
 
     private static bool IsBipartiteCore<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren>(
         TSuccessors successors, IEnumerable<TVertex> roots)

@@ -31,14 +31,8 @@ public static partial class ShortestPath
         where TEdges : struct, IEdges<TNode, TWeight>
         where TWeight : struct, INumber<TWeight>, IMinMaxValue<TWeight>
         where THeuristic : struct, IPathHeuristic<TNode, TWeight>
-    {
-        var distances = Explore<
-            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, TargetGoal<TNode, TWeight, THeuristic>,
-            Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>>(
-            default, source, new TargetGoal<TNode, TWeight, THeuristic>(target), new());
-
-        return distances.TryGetValue(target, out var distance) ? distance : null;
-    }
+        => AStar<StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, THeuristic>(
+            default, source, target);
 
     /// <summary>
     /// Finds the shortest distance from the source to the target with A*, recording each node's
@@ -64,16 +58,8 @@ public static partial class ShortestPath
         where TEdges : struct, IEdges<TNode, TWeight>
         where TWeight : struct, INumber<TWeight>, IMinMaxValue<TWeight>
         where THeuristic : struct, IPathHeuristic<TNode, TWeight>
-    {
-        ArgumentNullException.ThrowIfNull(predecessors);
-
-        var distances = Explore<
-            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, TargetGoal<TNode, TWeight, THeuristic>,
-            Heap<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>>(
-            default, source, new TargetGoal<TNode, TWeight, THeuristic>(target), new(), predecessors);
-
-        return distances.TryGetValue(target, out var distance) ? distance : null;
-    }
+        => AStar<StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, THeuristic>(
+            default, source, target, predecessors);
 
     /// <summary>
     /// Finds the shortest distance from the source to the target with A*, drawing candidates from a
@@ -98,18 +84,8 @@ public static partial class ShortestPath
         where TWeight : struct, INumber<TWeight>, IMinMaxValue<TWeight>
         where THeuristic : struct, IPathHeuristic<TNode, TWeight>
         where TFrontier : class, IPriorityQueue<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>
-    {
-        if (frontier.Count != 0)
-        {
-            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(frontier));
-        }
-
-        var distances = Explore<
-            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, TargetGoal<TNode, TWeight, THeuristic>,
-            TFrontier>(default, source, new TargetGoal<TNode, TWeight, THeuristic>(target), frontier);
-
-        return distances.TryGetValue(target, out var distance) ? distance : null;
-    }
+        => AStar<StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, THeuristic, TFrontier>(
+            default, source, target, frontier);
 
     /// <summary>
     /// Finds the shortest distance from the source to the target with A*, drawing candidates from a
@@ -136,18 +112,6 @@ public static partial class ShortestPath
         where TWeight : struct, INumber<TWeight>, IMinMaxValue<TWeight>
         where THeuristic : struct, IPathHeuristic<TNode, TWeight>
         where TFrontier : class, IPriorityQueue<(TNode Node, TWeight Priority), ByPriorityOrder<TNode, TWeight>>
-    {
-        ArgumentNullException.ThrowIfNull(search);
-
-        if (search.Frontier.Count != 0)
-        {
-            throw new ArgumentException(QueueWorkspace.FrontierNotEmptyMessage, nameof(search));
-        }
-
-        var distances = Explore<
-            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, TargetGoal<TNode, TWeight, THeuristic>,
-            TFrontier>(default, source, new TargetGoal<TNode, TWeight, THeuristic>(target), search.Frontier, search.Predecessors);
-
-        return distances.TryGetValue(target, out var distance) ? distance : null;
-    }
+        => AStar<StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight, THeuristic, TFrontier>(
+            default, source, target, search);
 }

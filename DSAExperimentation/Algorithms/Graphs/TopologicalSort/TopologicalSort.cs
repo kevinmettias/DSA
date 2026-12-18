@@ -132,7 +132,7 @@ public static class TopologicalSort
         where TChildren : struct, IChildren<TNode>
         where TOrder : struct, IChildOrder<TNode, TChildren, TOrderedChildren>
         where TOrderedChildren : struct, IChildren<TNode>
-        => TrySort<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(Enumerate<TNode, TVertices>(vertices), out ordering);
+        => TrySort<TNode, TTopology, TChildren, TOrder, TOrderedChildren>(VertexEnumeration.Of<TNode, TVertices>(vertices), out ordering);
 
     // In the topology's own child order.
     /// <summary>
@@ -174,7 +174,7 @@ public static class TopologicalSort
         => Sort<
             TNode, StaticGraphSuccessors<TTopology, TNode, TChildren>, TChildren, NaturalChildOrder<TNode, TChildren>,
             TChildren, QueueReadyFrontier<TNode, DataStructures.Sequences.Deques.Queues.Queue<TNode>>, TInDegree>(
-            default, Enumerate<TNode, TVertices>(vertices), new(new DataStructures.Sequences.Deques.Queues.Queue<TNode>()), inDegree, out ordering);
+            default, VertexEnumeration.Of<TNode, TVertices>(vertices), new(new DataStructures.Sequences.Deques.Queues.Queue<TNode>()), inDegree, out ordering);
 
     /// <summary>
     /// Orders a graph's universe so each vertex precedes all of its children, releasing each vertex's children
@@ -196,7 +196,7 @@ public static class TopologicalSort
         where TOrderedChildren : struct, IChildren<TVertex>
         => Sort<TVertex, TSuccessors, TChildren, TOrder, TOrderedChildren,
             QueueReadyFrontier<TVertex, DataStructures.Sequences.Deques.Queues.Queue<TVertex>>, HashVertexMap<TVertex, int>>(
-            successors, Enumerate<TVertex, TVertices>(vertices), new(new DataStructures.Sequences.Deques.Queues.Queue<TVertex>()),
+            successors, VertexEnumeration.Of<TVertex, TVertices>(vertices), new(new DataStructures.Sequences.Deques.Queues.Queue<TVertex>()),
             new HashVertexMap<TVertex, int>(), out ordering);
 
     // In the topology's own child order.
@@ -253,18 +253,7 @@ public static class TopologicalSort
         }
 
         return Sort<TVertex, TSuccessors, TChildren, NaturalChildOrder<TVertex, TChildren>, TChildren, TFrontier, TInDegree>(
-            successors, Enumerate<TVertex, TVertices>(vertices), frontier, inDegree, out ordering);
-    }
-
-    // A universe's indices are its enumeration: one vertex per index below Count, in its order.
-    private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)
-        where TVertex : notnull
-        where TVertices : struct, IVertices<TVertex>
-    {
-        for (var index = 0; index < vertices.Count; index++)
-        {
-            yield return vertices.VertexAt(index);
-        }
+            successors, VertexEnumeration.Of<TVertex, TVertices>(vertices), frontier, inDegree, out ordering);
     }
 
     // The in-degree counts are a vertex property map (TInDegree): hashed for the node-list overloads, any

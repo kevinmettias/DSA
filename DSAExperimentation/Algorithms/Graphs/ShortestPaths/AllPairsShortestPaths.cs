@@ -43,18 +43,11 @@ public static class AllPairsShortestPaths
         where TEdges : struct, IEdges<TNode, TWeight>
         where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
     {
-        var vertexList = vertices.ToList();
-        var index = DenseDistanceMatrix.BuildIndex(vertexList);
+        var dense = new ListDenseVertices<TNode>(vertices.ToList());
         var weighted = default(StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>);
-        var matrix = DenseDistanceMatrix.BuildInitialMatrix<
-            StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, TNode, TEdges, TWeight>(
-            weighted, vertexList, index);
 
-        AlgebraicPathClosure.Close<MinPlus<TWeight>, TWeight>(matrix);
-
-        distances = ToDistances<TNode, TWeight>(vertexList, matrix);
-
-        return !HasNegativeDiagonal(matrix, vertexList.Count);
+        return TryComputeDistances<StaticWeightedSuccessors<TTopology, TNode, TEdges, TWeight>, ListDenseVertices<TNode>, TNode, TEdges, TWeight>(
+            weighted, dense, out distances);
     }
 
     /// <summary>Computes the shortest distance between every ordered pair of a graph's universe.</summary>
@@ -133,30 +126,40 @@ public static class AllPairsShortestPaths
         return false;
     }
 
-    private static Dictionary<(TNode From, TNode To), TWeight> ToDistances<TNode, TWeight>(
-        List<TNode> vertices, TWeight[,] matrix)
-        where TNode : class
-        where TWeight : INumber<TWeight>, IMinMaxValue<TWeight>
+    // The enumeration form is a dense universe over its list: VertexAt reads the list and IndexOf
+    // reads the list's index map, with -1 for a vertex outside it, so the list and universe paths
+    // share the matrix construction and distance read. (v, v) is kept even when it's the negative-cycle
+    // signal itself (a negative diagonal), not just on success - only ever omitted (like any other pair)
+    // once it's the TWeight.MaxValue "still unreached" sentinel, which a self-pair never is.
+    private readonly struct ListDenseVertices<TNode> : IDenseVertices<TNode>
+        where TNode : notnull
     {
-        var distances = new Dictionary<(TNode From, TNode To), TWeight>();
+        private readonly List<TNode> _vertices;
 
-        for (var i = 0; i < vertices.Count; i++)
+        private readonly Dictionary<TNode, int> _index;
+
+        public ListDenseVertices(List<TNode> vertices)
         {
-            for (var j = 0; j < vertices.Count; j++)
-            {
-                // (v, v) is kept even when it's the negative-cycle signal itself (a negative
-                // diagonal), not just on success - only ever omitted (like any other pair) once
-                // it's the TWeight.MaxValue "still unreached" sentinel, which a self-pair never is.
-                if (matrix[i, j] == TWeight.MaxValue)
-                {
-                    continue;
-                }
+            _vertices = vertices;
+            _index = new Dictionary<TNode, int>();
 
-                distances[(vertices[i], vertices[j])] = matrix[i, j];
+            for (var i = 0; i < vertices.Count; i++)
+            {
+                _index[vertices[i]] = i;
             }
         }
 
-        return distances;
+        public int Count => _vertices.Count;
+
+        public TNode VertexAt(int index)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegative(index);
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, _vertices.Count);
+
+            return _vertices[index];
+        }
+
+        public int IndexOf(TNode vertex) => _index.TryGetValue(vertex, out var index) ? index : -1;
     }
 
     // The universe form reads each cell's ends off the universe's own identity, so the dense path

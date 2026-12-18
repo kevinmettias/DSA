@@ -5,39 +5,25 @@ using DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.ShortestPaths;
 
-// The two construction steps AllPairsShortestPaths' Floyd-Warshall walk starts from: the
-// vertex-to-row index, and the V-by-V grid carrying zero on the diagonal, the "still
-// unreached" sentinel elsewhere, and each graph's own direct edges in its row. Pinned on the
-// same sample graph the walk's own tests use (A-[1]->B, A-[4]->C, B-[2]->C, B-[5]->D,
-// C-[1]->D), so a wrong index or a missing seed fails under the name of the step that made
-// it, before any refinement the walk itself owns can hide it.
+// The construction step AllPairsShortestPaths' Floyd-Warshall walk starts from: the V-by-V grid
+// carrying zero on the diagonal, the "still unreached" sentinel elsewhere, and each graph's own
+// direct edges in its row. Pinned on the same sample graph the walk's own tests use (A-[1]->B,
+// A-[4]->C, B-[2]->C, B-[5]->D, C-[1]->D), so a missing seed fails under the name of the step that
+// made it, before any refinement the walk itself owns can hide it. The enumeration and universe
+// entry points share that matrix construction through the dense universe contract.
 public sealed partial class DenseDistanceMatrixTests
 {
-    [Fact]
-    public void BuildIndex_MapsEveryVertexToItsPositionInTheVertexList()
-    {
-        var (a, b, c, d) = WeightedGraphs.SampleGraph();
-        var vertices = new List<WeightedNode> { a, b, c, d };
-
-        var index = DenseDistanceMatrix.BuildIndex(vertices);
-
-        Assert.Equal(0, index[a]);
-        Assert.Equal(1, index[b]);
-        Assert.Equal(2, index[c]);
-        Assert.Equal(3, index[d]);
-        Assert.Equal(vertices.Count, index.Count);
-    }
-
     [Fact]
     public void BuildInitialMatrix_SeedsZeroOnTheDiagonalEachDirectEdgeAndTheSentinelElsewhere()
     {
         var (a, b, c, d) = WeightedGraphs.SampleGraph();
         var vertices = new List<WeightedNode> { a, b, c, d };
-        var index = DenseDistanceMatrix.BuildIndex(vertices);
+        var index = new Dictionary<WeightedNode, int> { [a] = 0, [b] = 1, [c] = 2, [d] = 3 };
 
         var matrix = DenseDistanceMatrix.BuildInitialMatrix<
             StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
-            WeightedNode, ListEdges<WeightedNode, int>, int>(default, vertices, index);
+            WeightedNode, ListEdges<WeightedNode, int>, int, ArrayVertices<WeightedNode>>(
+            default, new ArrayVertices<WeightedNode>([.. vertices]));
 
         // Every vertex's own cell, not a sampled pair: the zero the walk's first refinement
         // step relies on has to hold for all four rows.
@@ -56,20 +42,33 @@ public sealed partial class DenseDistanceMatrixTests
     }
 
     [Fact]
-    public void BuildInitialMatrix_UniverseSeedsTheSameCellsAsTheDictionaryForm()
+    public void TryComputeDistances_ListAndUniverseOverloads_AgreeOnEveryDistance()
     {
         var (a, b, c, d) = WeightedGraphs.SampleGraph();
         var vertices = new List<WeightedNode> { a, b, c, d };
-        var index = DenseDistanceMatrix.BuildIndex(vertices);
 
-        var byIndex = DenseDistanceMatrix.BuildInitialMatrix<
-            StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
-            WeightedNode, ListEdges<WeightedNode, int>, int>(default, vertices, index);
-        var byUniverse = DenseDistanceMatrix.BuildInitialMatrix<
-            StaticWeightedSuccessors<WeightedTopology, WeightedNode, ListEdges<WeightedNode, int>, int>,
-            WeightedNode, ListEdges<WeightedNode, int>, int, ArrayVertices<WeightedNode>>(
-            default, new ArrayVertices<WeightedNode>([a, b, c, d]));
+        Assert.True(AllPairsShortestPaths.TryComputeDistances<
+            WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(vertices, out var byList));
+        Assert.True(AllPairsShortestPaths.TryComputeDistances<
+            ArrayVertices<WeightedNode>, WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(
+            new ArrayVertices<WeightedNode>([.. vertices]), out var byUniverse));
 
-        Assert.Equal(byIndex, byUniverse);
+        Assert.Equal(byUniverse, byList);
+    }
+
+    [Fact]
+    public void TryComputeDistances_ListOverload_IgnoresEdgesLeavingTheEnumeration()
+    {
+        var (a, b, c, d) = WeightedGraphs.SampleGraph();
+        var vertices = new List<WeightedNode> { a, b, c };
+
+        Assert.True(AllPairsShortestPaths.TryComputeDistances<
+            WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(vertices, out var byList));
+        Assert.True(AllPairsShortestPaths.TryComputeDistances<
+            ArrayVertices<WeightedNode>, WeightedNode, WeightedTopology, ListEdges<WeightedNode, int>, int>(
+            new ArrayVertices<WeightedNode>([.. vertices]), out var byUniverse));
+
+        Assert.Equal(byUniverse, byList);
+        Assert.DoesNotContain(byList.Keys, pair => pair.From == d || pair.To == d);
     }
 }

@@ -90,7 +90,7 @@ public static class MinimumSpanningTree
         where TVertex : notnull
         where TEdges : struct, IEdges<TVertex, TWeight>
         where TWeight : IComparable<TWeight>
-        => KruskalCore<TWeighted, TVertex, TEdges, TWeight>(weighted, Enumerate<TVertex, TVertices>(vertices));
+        => KruskalCore<TWeighted, TVertex, TEdges, TWeight>(weighted, VertexEnumeration.Of<TVertex, TVertices>(vertices));
 
     // Kruskal over a dense universe: the components are the array DisjointSet indexed by each vertex's own
     // universe index, where the general form keys a KeyedDisjointSet by the vertex and hashes every
@@ -140,14 +140,15 @@ public static class MinimumSpanningTree
             throw new ArgumentException(UniverseMismatchMessage, nameof(components));
         }
 
-        var candidates = CollectEdges<TWeighted, TVertex, TEdges, TWeight>(weighted, [.. Enumerate<TVertex, TVertices>(vertices)]);
+        var candidates = WeightedEdgeCollection.Collect<TWeighted, TVertex, TEdges, TWeight>(
+            weighted, [.. VertexEnumeration.Of<TVertex, TVertices>(vertices)]);
         candidates.Sort((left, right) => left.Weight.CompareTo(right.Weight));
 
         var spanningEdges = new List<(TVertex A, TVertex B, TWeight Weight)>();
 
         foreach (var edge in candidates)
         {
-            var (a, b) = (vertices.IndexOf(edge.A), vertices.IndexOf(edge.B));
+            var (a, b) = (vertices.IndexOf(edge.From), vertices.IndexOf(edge.To));
 
             if (!components.IsConnected(a, b))
             {
@@ -167,7 +168,7 @@ public static class MinimumSpanningTree
         where TWeight : IComparable<TWeight>
     {
         var vertexList = vertices.ToList();
-        var candidates = CollectEdges<TWeighted, TVertex, TEdges, TWeight>(weighted, vertexList);
+        var candidates = WeightedEdgeCollection.Collect<TWeighted, TVertex, TEdges, TWeight>(weighted, vertexList);
         candidates.Sort((left, right) => left.Weight.CompareTo(right.Weight));
 
         var components = new KeyedDisjointSet<TVertex>(vertexList);
@@ -175,40 +176,18 @@ public static class MinimumSpanningTree
 
         foreach (var edge in candidates)
         {
-            if (components.IsConnected(edge.A, edge.B))
+            if (components.IsConnected(edge.From, edge.To))
             {
                 continue;
             }
 
-            if (components.TryUnion(edge.A, edge.B))
+            if (components.TryUnion(edge.From, edge.To))
             {
                 spanningEdges.Add(edge);
             }
         }
 
         return spanningEdges;
-    }
-
-    private static List<(TVertex A, TVertex B, TWeight Weight)> CollectEdges<TWeighted, TVertex, TEdges, TWeight>(
-        TWeighted weighted, List<TVertex> vertices)
-        where TWeighted : struct, IWeightedSuccessors<TVertex, TEdges, TWeight>
-        where TVertex : notnull
-        where TEdges : struct, IEdges<TVertex, TWeight>
-    {
-        var edges = new List<(TVertex A, TVertex B, TWeight Weight)>();
-
-        foreach (var vertex in vertices)
-        {
-            var neighbors = weighted.Successors(vertex);
-
-            for (var i = 0; i < neighbors.Count; i++)
-            {
-                var (weight, neighbor) = neighbors.Get(i);
-                edges.Add((vertex, neighbor, weight));
-            }
-        }
-
-        return edges;
     }
 
     // Prim's algorithm, the alternative strategy to Kruskal: grow each tree from a root, always taking the
@@ -349,14 +328,4 @@ public static class MinimumSpanningTree
         where TWeight : IComparable<TWeight>
         where TFrontier : class, IIndexedPriorityQueue<int, TWeight, MinHeapOrder<TWeight>>;
 
-    // A universe's indices are its enumeration: one vertex per index below Count, in its order.
-    private static IEnumerable<TVertex> Enumerate<TVertex, TVertices>(TVertices vertices)
-        where TVertex : notnull
-        where TVertices : struct, IVertices<TVertex>
-    {
-        for (var index = 0; index < vertices.Count; index++)
-        {
-            yield return vertices.VertexAt(index);
-        }
-    }
 }

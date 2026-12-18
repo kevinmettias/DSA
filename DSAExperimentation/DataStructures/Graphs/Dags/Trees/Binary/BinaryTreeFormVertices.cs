@@ -7,24 +7,18 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 /// <typeparam name="TValue">The value each node holds.</typeparam>
 public readonly struct BinaryTreeFormVertices<TValue> : IDenseVertices<int>
 {
-    private readonly BinaryTreeForm<TValue> _form;
+    private readonly DenseRangeVertices _vertices;
 
     /// <inheritdoc/>
-    public int Count => _form.Count;
+    public int Count => _vertices.Count;
 
     /// <summary>Witnesses the nodes of a form.</summary>
     /// <param name="form">The form whose nodes are the universe.</param>
-    public BinaryTreeFormVertices(BinaryTreeForm<TValue> form) => _form = form;
+    public BinaryTreeFormVertices(BinaryTreeForm<TValue> form) => _vertices = new(form.Count);
 
     /// <inheritdoc/>
-    public int VertexAt(int index)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegative(index);
-        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, _form.Count);
-
-        return index;
-    }
+    public int VertexAt(int index) => _vertices.VertexAt(index);
 
     /// <inheritdoc/>
-    public int IndexOf(int vertex) => vertex;
+    public int IndexOf(int vertex) => _vertices.IndexOf(vertex);
 }
