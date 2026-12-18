@@ -21,11 +21,15 @@ public sealed partial class FamilyDeclarationsBenchmarkTests
     public void Configurations_DeclaredBenchmarked_AreExactlyTheArmsConfigurations(string family)
     {
         var declared = Family(family);
-        var arms = Arms(BenchmarkClass(declared.Facts.Benchmark));
 
-        Assert.Equal(
-            Sorted(declared.Configurations.Where(configuration => configuration.Facts.Benchmarked).Select(configuration => configuration.ClosedType)),
-            Sorted(arms.SelectMany(arm => ConfigurationsBuiltBy(arm, declared))));
+        Assert.All(BenchmarkClasses(declared), benchmark =>
+        {
+            var arms = Arms(benchmark);
+
+            Assert.Equal(
+                Sorted(declared.Configurations.Where(configuration => configuration.Facts.Benchmarked).Select(configuration => configuration.ClosedType)),
+                Sorted(arms.SelectMany(arm => ConfigurationsBuiltBy(arm, declared))));
+        });
     }
 
     [Theory]
@@ -33,11 +37,15 @@ public sealed partial class FamilyDeclarationsBenchmarkTests
     public void Baseline_DeclaredOnce_IsTheBaselineArmsConfiguration(string family)
     {
         var declared = Family(family);
-        var baseline = Assert.Single(Arms(BenchmarkClass(declared.Facts.Benchmark)), arm => arm.GetCustomAttribute<BenchmarkAttribute>() is { Baseline: true });
 
-        Assert.Equal(
-            Assert.Single(declared.Configurations, configuration => configuration.Facts.Baseline).ClosedType,
-            Assert.Single(ConfigurationsBuiltBy(baseline, declared)));
+        Assert.All(BenchmarkClasses(declared), benchmark =>
+        {
+            var baseline = Assert.Single(Arms(benchmark), arm => arm.GetCustomAttribute<BenchmarkAttribute>() is { Baseline: true });
+
+            Assert.Equal(
+                Assert.Single(declared.Configurations, configuration => configuration.Facts.Baseline).ClosedType,
+                Assert.Single(ConfigurationsBuiltBy(baseline, declared)));
+        });
     }
 
     [Theory]
@@ -46,14 +54,14 @@ public sealed partial class FamilyDeclarationsBenchmarkTests
     {
         var declared = Family(family);
 
-        Assert.All(Arms(BenchmarkClass(declared.Facts.Benchmark)), arm =>
+        Assert.All(BenchmarkClasses(declared), benchmark => Assert.All(Arms(benchmark), arm =>
         {
             var generated = arm.GetCustomAttribute<GeneratedCodeAttribute>(inherit: false);
 
             Assert.True(
                 generated?.Tool == "ArmConfigurationGenerator",
                 $"{arm.DeclaringType?.Name}.{arm.Name} is not generated from {declared.Declaration.Name} by ArmConfigurationGenerator");
-        });
+        }));
     }
 
     [Theory]
@@ -62,12 +70,23 @@ public sealed partial class FamilyDeclarationsBenchmarkTests
     {
         var declared = Family(family);
 
-        Assert.Equal(
+        Assert.All(BenchmarkClasses(declared), benchmark => Assert.Equal(
             declared.Configurations.Any(configuration => !configuration.Facts.Comparable),
-            ArmAgreement.IncomparableAnswers.ContainsKey(BenchmarkClass(declared.Facts.Benchmark)));
+            ArmAgreement.IncomparableAnswers.ContainsKey(benchmark)));
     }
 
     private static DeclaredFamily Family(string name) => FamilyDeclarations.All.Single(family => family.Declaration.Name == name);
+
+    // The benchmark classes the family names: its primary and, when declared, its second workload class.
+    private static IEnumerable<Type> BenchmarkClasses(DeclaredFamily declared)
+    {
+        yield return BenchmarkClass(declared.Facts.Benchmark);
+
+        if (declared.Facts.SecondBenchmark is { } second)
+        {
+            yield return BenchmarkClass(second);
+        }
+    }
 
     // The benchmark class the family names, found in the benchmarks assembly.
     private static Type BenchmarkClass(string? name)

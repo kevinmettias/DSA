@@ -3,6 +3,8 @@ using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics;
 using DSAExperimentation.Algorithms.Graphs.Folding;
 using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Folding;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -12,7 +14,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // comparably. See SkewedTreeFoldBenchmarks for the case IterativeFoldEvaluation's
 // own doc comment names as its reason to exist. Same result either way: SizeAlgebra
 // is pure, per IFoldAlgebra's purity caveat.
-public class BalancedTreeFoldBenchmarks
+// Its arms are generated from TreeFoldEvaluationConfigurations (phase 5): one per configuration declared
+// benchmarked, each Arm over the evaluation strategy, the declared baseline marked so; this class keeps the tree.
+[ArmConfigurations(typeof(TreeFoldEvaluationConfigurations))]
+public partial class BalancedTreeFoldBenchmarks
 {
     private BinaryTreeNode<int> _root = null!;
 
@@ -22,11 +27,13 @@ public class BalancedTreeFoldBenchmarks
     [GlobalSetup]
     public void Setup() => _root = BinaryTrees.Balanced(NodeCount);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int Recursive() => TreeFoldBenchmarkFixtures.Fold<RecursiveFoldEvaluation<BinaryTreeNode<int>>>(_root);
+    private int Arm<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, IFoldEvaluationStrategy<BinaryTreeNode<int>> =>
+        Fold(configuration);
 
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int Iterative() => TreeFoldBenchmarkFixtures.Fold<IterativeFoldEvaluation<BinaryTreeNode<int>>>(_root);
+    private int Fold<TStrategy>(TStrategy _)
+        where TStrategy : struct, IFoldEvaluationStrategy<BinaryTreeNode<int>> =>
+        TreeFoldBenchmarkFixtures.Fold<TStrategy>(_root);
 }

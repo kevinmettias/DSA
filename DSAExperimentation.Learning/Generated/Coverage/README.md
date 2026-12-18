@@ -794,6 +794,25 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | MatrixFenwick | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.MatrixFenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | General | Closed | Verified | - |
 | Scan | `DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixScan<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## ReduceOrderConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: BreadthFirst, DepthFirst |
+| Contract | `DSAExperimentation.Algorithms.Graphs.Reducing.IReduceOrderStrategy<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` - law suite none |
+| Dimension | roles: General (2) |
+| Frontier | rungs: 4 Closed (2) |
+| Composition | general or partially bound: 2 (BreadthFirst, DepthFirst) |
+| Experimental | Admitted (2); benchmarked 2 of 2; baseline `BreadthFirst`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Traversal.ReduceOrderConfigurations`; benchmark `ReduceOrderBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| BreadthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.BreadthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - |
+| DepthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.DepthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - |
+
 ## SmallestFreeAllocatorConfigurations
 
 | Level | Coverage |
@@ -847,6 +866,25 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Linked | `DSAExperimentation.DataStructures.Sequences.Deques.Stacks.LinkedStack<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
 | Bounded | `DSAExperimentation.DataStructures.Sequences.Deques.Stacks.BoundedStack<System.Int32, DSAExperimentation.DataStructures.Sequences.Arrays.FixedIndexedBuffer<System.Int32>>` | General | Closed | Verified | - |
 | DequeAsStackOverStackTriple | `DSAExperimentation.DataStructures.Sequences.Deques.Stacks.DequeAsStack<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.LinkedStack<System.Int32>>>` | General | Closed | Verified | - |
+
+## TreeFoldEvaluationConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: Recursive, Iterative |
+| Contract | `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IFoldEvaluationStrategy<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` - law suite none |
+| Dimension | roles: General (2) |
+| Frontier | rungs: 4 Closed (2) |
+| Composition | general or partially bound: 2 (Recursive, Iterative) |
+| Experimental | Admitted (2); benchmarked 2 of 2; baseline `Recursive`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Folding.TreeFoldEvaluationConfigurations`; benchmark `BalancedTreeFoldBenchmarks`, `SkewedTreeFoldBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Recursive | `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.RecursiveFoldEvaluation<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - |
+| Iterative | `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IterativeFoldEvaluation<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - |
 
 ## UnweightedRepresentationConfigurations
 

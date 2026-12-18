@@ -17,6 +17,10 @@ public sealed class FamilyAttribute(Type contract) : Attribute
     /// <summary>Gets or sets the benchmark class's name, such as <c>SmallestFreeAllocatorBenchmarks</c>; null when none.</summary>
     public string? Benchmark { get; init; }
 
+    /// <summary>Gets or sets a second benchmark class sharing these configurations under another workload, such as a
+    /// balanced and a skewed tree shape; null when none.</summary>
+    public string? SecondBenchmark { get; init; }
+
     /// <summary>Gets or sets why some configurations' answers differ from the baseline's by design; given exactly when one
     /// is declared not comparable (P5.3, in place of the family's entry in the harness's list of such classes).</summary>
     public string? Incomparable { get; init; }

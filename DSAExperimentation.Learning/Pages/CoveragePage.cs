@@ -132,6 +132,11 @@ internal static class CoveragePage
     {
         var benchmark = family.Benchmark is { } name ? $"`{name}`" : "none";
 
+        if (family.SecondBenchmark is { } second)
+        {
+            benchmark += $", `{second}`";
+        }
+
         return $"declared by `{family.Declaration}`; benchmark {benchmark}";
     }
 

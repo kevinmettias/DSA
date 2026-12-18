@@ -99,6 +99,7 @@ public sealed partial class CoveragePageTests
             "FamilyLawTests",
             "FamilyBenchmarks",
             null,
+            null,
             [configuration]);
 
     private static string? SectionOf(string content, string familyName)

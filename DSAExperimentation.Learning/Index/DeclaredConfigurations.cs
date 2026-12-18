@@ -14,6 +14,7 @@ internal sealed record DeclaredFamilyExport(
     string Contract,
     string? LawSuite,
     string? Benchmark,
+    string? SecondBenchmark,
     string? Incomparable,
     IReadOnlyList<DeclaredConfigurationExport> Configurations);
 
@@ -111,6 +112,7 @@ internal static class DeclaredConfigurations
             DisplayNameOf(family.Facts.Contract),
             family.Facts.LawSuite,
             family.Facts.Benchmark,
+            family.Facts.SecondBenchmark,
             family.Facts.Incomparable,
             [
                 .. family.Configurations.Select(configuration => new DeclaredConfigurationExport(
