@@ -632,6 +632,27 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | CountsInScan | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixScan<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | ProblemMinimal | ProblemMinimal | Verified | - |
 | Listed | `DSAExperimentation.DataStructures.Associative.Spatial.PointList` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## PredecessorsConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 4 configurations: Reversed, Compressed, Symmetric, Scanned |
+| Contract | `DSAExperimentation.DataStructures.Graphs.IPredecessors<TVertex, TParents>` - law suite `PredecessorsContractTests` |
+| Dimension | roles: Dedicated (1), General (2), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (2), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 2 (Compressed, Symmetric) |
+| Experimental | Verified (4); benchmarked 4 of 4; baseline `Reversed`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.PredecessorsConfigurations`; benchmark `PredecessorImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Reversed | `DSAExperimentation.DataStructures.Graphs.ReversedSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>, DSAExperimentation.DataStructures.Graphs.DenseRangeVertices>` | Dedicated | FullySpecialized | Verified | - |
+| Compressed | `DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedPredecessors` | General | Closed | Verified | - |
+| Symmetric | `DSAExperimentation.DataStructures.Graphs.SuccessorsAsPredecessors<System.Int32, DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>>` | General | Closed | Verified | - |
+| Scanned | `DSAExperimentation.DataStructures.Graphs.ScannedPredecessors<DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>>` | ProblemMinimal | ProblemMinimal | Verified | - |
+
 ## PrefixMapConfigurations
 
 | Level | Coverage |

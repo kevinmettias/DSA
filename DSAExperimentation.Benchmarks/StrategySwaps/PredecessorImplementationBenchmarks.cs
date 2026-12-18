@@ -2,6 +2,8 @@ using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Adjacency;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Graphs;
 using Plain = DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<int, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<int>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<int>, int>;
 using PlainChildren = DSAExperimentation.DataStructures.Graphs.EdgeTargets<int, int, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<int>>;
 
@@ -11,7 +13,8 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // seeded undirected graph, its backward half over every implementation of IPredecessors - the reversal into one list
 // per vertex (the baseline), the compressed runs, the symmetric relation's own successors, which build nothing, and the
 // scan of every edge at each question. Building the reverse relation is in every row.
-public class PredecessorImplementationBenchmarks
+[ArmConfigurations(typeof(PredecessorsConfigurations))]
+public partial class PredecessorImplementationBenchmarks
 {
     private const int EdgesPerVertex = 2;
     private const int Pairs = 20;
@@ -32,22 +35,14 @@ public class PredecessorImplementationBenchmarks
         _pairs = [.. Enumerable.Range(0, Pairs).Select(_ => (random.Next(VertexCount), random.Next(VertexCount)))];
     }
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public long Reversed() =>
-        DistanceTotal<ReversedSuccessors<int, Plain, PlainChildren, DenseRangeVertices>, ListChildren<int>>(new(Forward(), new DenseRangeVertices(VertexCount)));
+    private Plain Successors => Forward();
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long Compressed() => DistanceTotal<CompressedPredecessors, OffsetChildren>(CompressedPredecessors.Of<Plain, PlainChildren>(Forward(), VertexCount));
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long Symmetric() => DistanceTotal<SuccessorsAsPredecessors<int, Plain, PlainChildren>, PlainChildren>(new(Forward()));
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long Scanned() => DistanceTotal<ScannedPredecessors<Plain, PlainChildren>, ListChildren<int>>(new(Forward(), VertexCount));
+    private long Arm<TPredecessors, TParents>(TPredecessors configuration)
+        where TPredecessors : struct, IPredecessors<int, TParents>
+        where TParents : struct, IChildren<int> =>
+        DistanceTotal<TPredecessors, TParents>(configuration);
 
     // Every pair's fewest edges, an unreachable target counting -1.
     private long DistanceTotal<TPredecessors, TParents>(TPredecessors predecessors)

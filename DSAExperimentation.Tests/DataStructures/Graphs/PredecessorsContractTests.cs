@@ -33,7 +33,7 @@ public abstract class PredecessorsContractTests<TPredecessors, TParents>
     }
 
     // The implementation under test over an undirected graph's successors.
-    protected abstract TPredecessors Create(PredecessorGraphs.UndirectedSuccessors successors, int vertexCount);
+    protected abstract TPredecessors Create(WeightedSuccessorsAsSuccessors<int, CompressedWeightedSuccessors<int>, CompressedWeightedEdges<int>, int> successors, int vertexCount);
 
     private static List<int> Sorted(TParents parents) => [.. Enumerable.Range(0, parents.Count).Select(parents.Get).Order()];
 }

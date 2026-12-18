@@ -1,3 +1,4 @@
+using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Adjacency;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs;
@@ -16,5 +17,6 @@ public static class PathOfThree
 
     /// <summary>The path's successors.</summary>
     /// <returns>The successor relation.</returns>
-    public static PredecessorGraphs.UndirectedSuccessors Successors() => new(new CompressedWeightedGraph<int>(VertexCount, [.. Edges]));
+    public static WeightedSuccessorsAsSuccessors<int, CompressedWeightedSuccessors<int>, CompressedWeightedEdges<int>, int> Successors() =>
+        new(new CompressedWeightedSuccessors<int>(new CompressedWeightedGraph<int>(VertexCount, [.. Edges])));
 }

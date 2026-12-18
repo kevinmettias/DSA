@@ -17,7 +17,7 @@ public sealed partial class CompressedPredecessorsTests
     public void Predecessors_AnEnd_IsItsOneNeighbour() => Assert.Equal([1], Sources(Build().Predecessors(0)));
 
     private static CompressedPredecessors Build() =>
-        CompressedPredecessors.Of<PredecessorGraphs.UndirectedSuccessors, EdgeTargets<int, int, CompressedWeightedEdges<int>>>(PathOfThree.Successors(), PathOfThree.VertexCount);
+        CompressedPredecessors.Of<WeightedSuccessorsAsSuccessors<int, CompressedWeightedSuccessors<int>, CompressedWeightedEdges<int>, int>, EdgeTargets<int, int, CompressedWeightedEdges<int>>>(PathOfThree.Successors(), PathOfThree.VertexCount);
 
     private static int[] Sources(OffsetChildren children) => [.. Enumerable.Range(0, children.Count).Select(children.Get).Order()];
 }

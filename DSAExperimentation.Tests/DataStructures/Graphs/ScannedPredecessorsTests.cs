@@ -12,7 +12,7 @@ public sealed partial class ScannedPredecessorsTests
     [Fact]
     public void Predecessors_TheMiddle_IsBothEnds()
     {
-        var parents = new ScannedPredecessors<PredecessorGraphs.UndirectedSuccessors, EdgeTargets<int, int, CompressedWeightedEdges<int>>>(PathOfThree.Successors(), PathOfThree.VertexCount).Predecessors(1);
+        var parents = new ScannedPredecessors<WeightedSuccessorsAsSuccessors<int, CompressedWeightedSuccessors<int>, CompressedWeightedEdges<int>, int>, EdgeTargets<int, int, CompressedWeightedEdges<int>>>(PathOfThree.Successors(), PathOfThree.VertexCount).Predecessors(1);
 
         Assert.Equal(MiddleSources, Enumerable.Range(0, parents.Count).Select(parents.Get).Order());
     }

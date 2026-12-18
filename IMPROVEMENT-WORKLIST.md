@@ -13357,8 +13357,8 @@ second and third are written out by hand, once per consumer:
 
 - **P5.6 Core DSA families declared — BUILT 2026-12-18** (the review's High concern: experiment coverage
   remained concentrated in the eight mechanism families; its priority 1).
-  - Built: thirty-two core DSA families and 227 configurations were added to the declaration model, taking it to
-    40 families and 286 configurations. Twenty generate both law configurations and benchmark arms:
+  - Built: thirty-three core DSA families and 231 configurations were added to the declaration model, taking it to
+    41 families and 290 configurations. Twenty-one generate both law configurations and benchmark arms:
     `WindowAggregateConfigurations` (8), `OrderStatisticSetConfigurations` (5),
     `RangeAddRangeQueryConfigurations` (7), `CommonPrefixConfigurations` (5),
     `ParetoFrontierConfigurations` (2), `PropertyMapConfigurations` (6),
@@ -13369,9 +13369,10 @@ second and third are written out by hand, once per consumer:
     only), `BoundedDequeConfigurations` (6), `BoundedQueueConfigurations` (5, two renamed to match their arm names)
     `CursorSequenceConfigurations` (3), `MaxXorSetConfigurations` (4), `XorMultisetConfigurations` (4),
     `PrefixMapConfigurations` (6), `RectangleQueryConfigurations` (9, with per-configuration refined law suites
-    and the square-root-block rows added) and `OrderedSetConfigurations` (14, the red-black, order-statistic treap
-    and sized composed configurations law only), replacing hand-written configuration classes and arm methods and
-    splitting the prefix-map contract from TrieTests, across twenty benchmark classes. Two benchmark-only
+    and the square-root-block rows added), `OrderedSetConfigurations` (14, the red-black, order-statistic treap
+    and sized composed configurations law only) and `PredecessorsConfigurations` (4), replacing hand-written
+    configuration classes and arm methods and splitting the prefix-map contract from TrieTests, across twenty-one
+    benchmark classes. Two benchmark-only
     experiments also generate arms: `ReduceOrderConfigurations` (2) and `TreeFoldEvaluationConfigurations` (2,
     balanced and skewed via `SecondBenchmark`), their configurations admitted with the reason that they have no
     generic law suite. `PriorityQueueConfigurations` (25),
@@ -13390,18 +13391,19 @@ second and third are written out by hand, once per consumer:
     `SecondBenchmark` for a second workload class sharing the same configurations.
     `PriorityQueueContractTests` and `IndexedPriorityQueueContractTests` close over `<TQueue, TOrder>`, and the
     indexed stamped-map configuration uses the public `DenseRangeVertices` instead of the tests' internal
-    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 286 configuration rows.
+    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 290 configuration rows.
     Core, Learning, generator/declaration, migrated harness and compatibility tests pass; no benchmark timing run
     was made and P5.3's A/A remains pending.
   - Change: extend the declaration model to the core DSA specialization experiments:
     `DSAExperimentation.Experiments` declares the windows, ordered and order-statistic sets, range-add queries,
     common-prefix queries, rectangle queries, Pareto frontiers, property maps, multi-pattern matchers,
     lowest-common ancestors, interval collections, point-rectangle counters, unweighted and weighted graph
-    representations, disjoint sets, keyed disjoint sets, deques, bounded deques, bounded queues, queues, stacks,
-    cursor sequences, mutable sequences, maximum-XOR sets, XOR multisets, prefix maps and the four heap contracts;
-    `DSAExperimentation.Experiments.Generators` writes their law configurations and the twenty benchmark arm
-    classes' arms, with `ReduceOrderConfigurations` and `TreeFoldEvaluationConfigurations` benchmark-only; the
-    declarations tests and Learning export cover them.
+    representations, predecessor relations, disjoint sets, keyed disjoint sets, deques, bounded deques, bounded
+    queues, queues, stacks, cursor sequences, mutable sequences, maximum-XOR sets, XOR multisets, prefix maps and
+    the four heap contracts; `DSAExperimentation.Experiments.Generators` writes their law configurations and the
+    twenty-three benchmark arm classes' arms (twenty-one law-and-benchmark and two benchmark-only, the latter
+    `ReduceOrderConfigurations` and `TreeFoldEvaluationConfigurations`); the declarations tests and Learning export
+    cover them.
   - Done when: the core families' law configurations and benchmark arms are produced from declarations and the
     generated-table, declaration, harness and learning checks pass. Remaining priority-1 areas (binary-tree and
     weighted representation benchmark matrices, the remaining fold-tier experiments, the remaining trie-key and
