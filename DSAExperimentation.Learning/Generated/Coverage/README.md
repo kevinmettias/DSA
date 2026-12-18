@@ -888,6 +888,27 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Bounded | `DSAExperimentation.DataStructures.Sequences.Deques.Stacks.BoundedStack<System.Int32, DSAExperimentation.DataStructures.Sequences.Arrays.FixedIndexedBuffer<System.Int32>>` | General | Closed | Verified | - |
 | DequeAsStackOverStackTriple | `DSAExperimentation.DataStructures.Sequences.Deques.Stacks.DequeAsStack<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.LinkedStack<System.Int32>>>` | General | Closed | Verified | - |
 
+## SubstringIndexConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 4 configurations: SortedSuffixArray, CompressedSuffixTree, MinimalSuffixAutomaton, HashedText |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.SubstringIndexes.ICountingSubstringIndex` - law suite `SubstringIndexContractTests` |
+| Dimension | roles: Dedicated (1), General (3) |
+| Frontier | rungs: 4 Closed (3), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 3 (SortedSuffixArray, CompressedSuffixTree, HashedText) |
+| Experimental | Verified (4); benchmarked 0 of 4; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| SortedSuffixArray | `DSAExperimentation.DataStructures.Sequences.Text.SuffixArrayIndex` | General | Closed | Verified | - |
+| CompressedSuffixTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.SuffixTree` | General | Closed | Verified | - |
+| MinimalSuffixAutomaton | `DSAExperimentation.DataStructures.Graphs.Automata.SuffixAutomaton` | Dedicated | FullySpecialized | Verified | - |
+| HashedText | `DSAExperimentation.DataStructures.Sequences.Text.HashedTextIndex` | General | Closed | Verified | - |
+
 ## TreeFoldEvaluationConfigurations
 
 | Level | Coverage |

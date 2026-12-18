@@ -28,7 +28,8 @@ public sealed partial class FamilyDeclarationsTests
              "PrefixMapConfigurations", "PriorityQueueConfigurations",
              "PropertyMapConfigurations", "QueueConfigurations", "RangeAddRangeQueryConfigurations", "RectangleQueryConfigurations",
              "ReduceOrderConfigurations", "SmallestFreeAllocatorConfigurations", "StackConfigurations",
-             "TreeFoldEvaluationConfigurations", "UnweightedRepresentationConfigurations", "WeightedSuccessorsConfigurations",
+             "SubstringIndexConfigurations", "TreeFoldEvaluationConfigurations", "UnweightedRepresentationConfigurations",
+             "WeightedSuccessorsConfigurations",
              "WindowAggregateConfigurations", "XorMultisetConfigurations"],
             FamilyDeclarations.All.Select(family => family.Declaration.Name));
 
