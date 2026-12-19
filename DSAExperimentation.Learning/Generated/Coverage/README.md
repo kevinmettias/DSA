@@ -1285,6 +1285,29 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | HandLaidPredecessors | `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations.HandLaidPredecessorsStrategy` | General | Closed | Admitted | - |
 | ReversedSuccessors | `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations.ReversedSuccessorsStrategy` | General | Closed | Admitted | - |
 
+## RightToLeftBinaryTreeConstructionConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 6 configurations: Dedicated, BoundedTree, PositionalDagConfigured, PositionalGraphConfigured, SlotTreeOverForm, SlotTreeOverLinkedNodes |
+| Contract | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeConstructionConfigurations.IBuildStrategy<TSelf>` - law suite none |
+| Dimension | roles: Dedicated (1), General (5) |
+| Frontier | rungs: 4 Closed (5), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 5 (BoundedTree, PositionalDagConfigured, PositionalGraphConfigured, SlotTreeOverForm, SlotTreeOverLinkedNodes) |
+| Experimental | Admitted (6); benchmarked 6 of 6; baseline `Dedicated`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeConstructionConfigurations`; benchmark `RightToLeftBinaryTreeConstructionBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Dedicated | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeConstructionConfigurations.DedicatedStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| BoundedTree | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeConstructionConfigurations.BoundedTreeStrategy` | General | Closed | Admitted | - |
+| PositionalDagConfigured | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeConstructionConfigurations.PositionalDagConfiguredStrategy` | General | Closed | Admitted | - |
+| PositionalGraphConfigured | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeConstructionConfigurations.PositionalGraphConfiguredStrategy` | General | Closed | Admitted | - |
+| SlotTreeOverForm | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeConstructionConfigurations.SlotTreeOverFormStrategy` | General | Closed | Admitted | - |
+| SlotTreeOverLinkedNodes | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeConstructionConfigurations.SlotTreeOverLinkedNodesStrategy` | General | Closed | Admitted | - |
+
 ## ShortestPathHeuristicConfigurations
 
 | Level | Coverage |

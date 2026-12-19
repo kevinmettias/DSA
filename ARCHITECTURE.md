@@ -6674,7 +6674,7 @@ values unless that measures slower than making and unmaking moves. The foundatio
   configuration needing a hand-written test or arm cannot pass as admitted. No library, declaration or arm behavior
   changed; test names and benchmark cases are unchanged.
 - **Core DSA families declared (the review's priority 1; phase 5 extension).** The eight mechanism families'
-  declarations were extended to sixty-two core DSA families, taking the declared set to 70 families and 419
+  declarations were extended to sixty-three core DSA families, taking the declared set to 71 families and 425
   configurations. Twenty-seven generated law configurations and benchmark arms:
   `WindowAggregateConfigurations` (8 configurations, `WindowAggregateImplementationBenchmarks`),
   `OrderStatisticSetConfigurations` (5, `OrderStatisticImplementationBenchmarks`), `RangeAddRangeQueryConfigurations`
@@ -6705,7 +6705,7 @@ values unless that measures slower than making and unmaking moves. The foundatio
   `SlidingWindowLimiterBenchmarks`), `QueueConfigurations` (11, `QueueImplementationBenchmarks`, adding the
   direct-over-Queue baseline and the
   two-stack, block and shifting deque compositions) and `StackConfigurations` (10, `StackImplementationBenchmarks`,
-  adding the direct-over-Stack baseline and the two-stack, block and shifting deque compositions). Twenty-seven
+  adding the direct-over-Stack baseline and the two-stack, block and shifting deque compositions). Twenty-eight
   benchmark-only experiments generate benchmark arms, their configurations admitted with the reason that they have
   no generic law suite and their harness tests hold the arms to one another: `ReduceOrderConfigurations` (2,
   `ReduceOrderBenchmarks`), `TreeFoldEvaluationConfigurations` (2, `BalancedTreeFoldBenchmarks` and its
@@ -6746,7 +6746,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
   inside Kruskal), `BufferCapacityConfigurations` (2, `BufferCapacityBenchmarks`, whose unbounded and bounded
   churn strategies run the circular buffer) and `SubstringIndexBenchmarkConfigurations` (4,
   `SubstringIndexBenchmarks`, whose prepared strategies hold each concrete index; law coverage lives in
-  `SubstringIndexConfigurations`). Eight gained generated law configurations only: `SubstringIndexConfigurations` (4),
+  `SubstringIndexConfigurations`) and `RightToLeftBinaryTreeConstructionConfigurations` (6,
+  `RightToLeftBinaryTreeConstructionBenchmarks`, whose dedicated, bounded, positional and slot-tree strategies build
+  the representation and answer its root). Eight gained generated law configurations only: `SubstringIndexConfigurations` (4),
   `PriorityQueueConfigurations` (25), `CompleteTreeHeapConfigurations` (14),
   `MeldablePriorityQueueConfigurations` (16), `IndexedPriorityQueueConfigurations` (8),
   `WeightedSuccessorsConfigurations` (2), `MutableSequenceConfigurations` (4) and
@@ -6786,13 +6788,13 @@ values unless that measures slower than making and unmaking moves. The foundatio
     first generic argument, and the indexed stamped-map configuration uses the library's public
     `DenseRangeVertices` in place of the tests project's internal `ArrayVertices` fixture (same 0..keys-1 dense
     universe) so the declarations assembly can name it.
-  - *Generators and tests.* All 267 core benchmark configurations generate arms across the fifty-four benchmark
+  - *Generators and tests.* All 273 core benchmark configurations generate arms across the fifty-five benchmark
     declarations and their eleven second benchmark classes through arm templates (normal, named or prepared); all 253
     new law configurations are generated from declarations. The new generator probes cover the suite arguments and
-    refusal; `FamilyDeclarationsTests` and `FamilyDeclarationsBenchmarkTests` cover all 70 families and both
+    refusal; `FamilyDeclarationsTests` and `FamilyDeclarationsBenchmarkTests` cover all 71 families and both
     benchmark classes of each family that names one, with `ArmConstructions` counting each distinct configuration
     type once per arm. Core tests pass; Learning tests pass 302; the fixed and migrated benchmark harnesses and
-    generator probes pass. The learning index and coverage page are regenerated (419 configuration rows each). No
+    generator probes pass. The learning index and coverage page are regenerated (425 configuration rows each). No
     timed benchmark run was performed for this extension; P5.3's A/A remains the phase measurement pass. No
     priority-1 experiment area from the review remains open.
 

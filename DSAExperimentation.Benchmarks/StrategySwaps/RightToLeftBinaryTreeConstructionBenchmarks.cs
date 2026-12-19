@@ -2,6 +2,8 @@ using DSAExperimentation.DataStructures.Graphs.Dags.Positional;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded;
 using DSAExperimentation.DataStructures.Graphs.Positional;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Trees;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -15,7 +17,11 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // costs nothing more - and the linked arm then for one node per vertex. Every arm starts
 // from its own input form, made while the workload is built, and answers the root its check found. The dedicated
 // tree is the baseline. Measurement is deferred; no cost is claimed here.
-public class RightToLeftBinaryTreeConstructionBenchmarks
+// Its arms are generated from RightToLeftBinaryTreeConstructionConfigurations (phase 5): one per configuration
+// declared benchmarked, each Arm over the build strategy, the declared baseline marked so; this class keeps the
+// workload.
+[ArmConfigurations(typeof(RightToLeftBinaryTreeConstructionConfigurations))]
+public partial class RightToLeftBinaryTreeConstructionBenchmarks
 {
     private RightToLeftBinaryTreeWorkload _workload = null!;
 
@@ -28,37 +34,16 @@ public class RightToLeftBinaryTreeConstructionBenchmarks
     [GlobalSetup]
     public void Setup() => _workload = RightToLeftBinaryTreeWorkload.Build(Shape, NodeCount);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation)]
-    [Benchmark(Baseline = true)]
-    public int Dedicated() => new RightToLeftBinaryTree(_workload.Left, _workload.Right).Root;
-
-    [BenchmarkScope(BenchmarkScope.Preparation)]
-    [Benchmark]
-    public int BoundedTree() => new BoundedTree<BinaryArity>(_workload.Positions).Root;
-
-    [BenchmarkScope(BenchmarkScope.Preparation)]
-    [Benchmark]
-    public int PositionalDagConfigured()
-    {
-        var dag = new PositionalDag(new PositionalGraph(_workload.VertexCount, _workload.Edges));
-
-        return new PositionalDagAsRightToLeftBinaryTree(dag).Root;
-    }
-
-    [BenchmarkScope(BenchmarkScope.Preparation)]
-    [Benchmark]
-    public int PositionalGraphConfigured()
-    {
-        var graph = new PositionalGraph(_workload.VertexCount, _workload.Edges);
-
-        return new PositionalGraphAsRightToLeftBinaryTree(graph).Root;
-    }
-
-    [BenchmarkScope(BenchmarkScope.Preparation)]
-    [Benchmark]
-    public int SlotTreeOverForm() => new BinaryTreeForm<int>(_workload.Values, _workload.Left, _workload.Right).Root;
-
-    [BenchmarkScope(BenchmarkScope.Preparation)]
-    [Benchmark]
-    public int SlotTreeOverLinkedNodes() => new BinaryTreeForm<int>(_workload.Values, _workload.Left, _workload.Right).ToBinaryTreeNode().Value;
+    private int Arm<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, RightToLeftBinaryTreeConstructionConfigurations.IBuildStrategy<TStrategy> =>
+        TStrategy.Root(
+            configuration,
+            _workload.Left,
+            _workload.Right,
+            _workload.Positions,
+            _workload.Values,
+            _workload.VertexCount,
+            _workload.Edges);
 }
