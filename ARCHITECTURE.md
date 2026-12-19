@@ -9608,6 +9608,11 @@ dotnet run -c Release --no-build --project DSAExperimentation.Benchmarks -- inli
   hot call. `BinaryTierOverFormSlots` and `BinaryTierOverDedicatedSlots` each try 36 and both decline
   `InOrderSlotsRecursion.Visit` as recursive/unprofitable; the dedicated arm's instantiation is over `__Canon`, the
   form's over `int`.
+- **Recursive versus iterative fold evaluation.** On `BalancedTreeFoldBenchmarks.Evaluate`, `Recursive` makes 43
+  inline attempts and declines only `TreeFoldRecursion.Visit` (recursive) and the shared-generic static call, while
+  `Iterative` makes 93 and additionally declines `Queue<__Canon>.Grow`, `Array.Copy`, `SpanHelpers.Memmove` and
+  `DiscoverChildren`'s shared-generic call under the budget; the iterative arm's extra storage and array movement
+  are visible in its generated code.
 - **Unweighted graph walks.** On `GraphWalkBenchmarks.DistancesFrom`, `ArraysPerVertex` makes 50 inline attempts,
   `Nodes` 54, `Compressed` 50, `SortedEdges` 52 and `BitMatrix` 52; every arm declines the same BCL paths
   (`Queue<int>.Grow`, `Array.Copy`, `Buffer.BulkMoveWithWriteBarrier` and `MemmoveInternal`) and none a
