@@ -94,12 +94,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Level | Coverage |
 | --- | --- |
-| Family | 11 configurations: GraphTierOverGraphForm, GraphTierOverDagForm, GraphTierOverTreeForm, GraphTierOverDedicatedTree, DagTierOverDagForm, DagTierOverTreeForm, DagTierOverDedicatedTree, TreeTierOverTreeForm, TreeTierOverDedicatedTree, BinaryTierOverFormSlots, BinaryTierOverDedicatedSlots |
+| Family | 12 configurations: GraphTierOverGraphForm, GraphTierOverDagForm, GraphTierOverTreeForm, GraphTierOverTreeFormTrackedGuard, GraphTierOverDedicatedTree, DagTierOverDagForm, DagTierOverTreeForm, DagTierOverDedicatedTree, TreeTierOverTreeForm, TreeTierOverDedicatedTree, BinaryTierOverFormSlots, BinaryTierOverDedicatedSlots |
 | Contract | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.IBinaryTreeRepresentationStrategy<TSelf>` - law suite none |
-| Dimension | roles: Dedicated (1), General (10) |
-| Frontier | rungs: 4 Closed (10), 6 FullySpecialized (1) |
-| Composition | general or partially bound: 10 (GraphTierOverGraphForm, GraphTierOverDagForm, GraphTierOverTreeForm, GraphTierOverDedicatedTree, DagTierOverDagForm, DagTierOverTreeForm, DagTierOverDedicatedTree, TreeTierOverTreeForm, BinaryTierOverFormSlots, BinaryTierOverDedicatedSlots) |
-| Experimental | Admitted (11); benchmarked 11 of 11; baseline `TreeTierOverDedicatedTree`; incomparable 0; measured none |
+| Dimension | roles: Dedicated (1), General (11) |
+| Frontier | rungs: 4 Closed (11), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 11 (GraphTierOverGraphForm, GraphTierOverDagForm, GraphTierOverTreeForm, GraphTierOverTreeFormTrackedGuard, GraphTierOverDedicatedTree, DagTierOverDagForm, DagTierOverTreeForm, DagTierOverDedicatedTree, TreeTierOverTreeForm, BinaryTierOverFormSlots, BinaryTierOverDedicatedSlots) |
+| Experimental | Admitted (12); benchmarked 12 of 12; baseline `TreeTierOverDedicatedTree`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations`; benchmark `BinaryTreeRepresentationBenchmarks` |
 
 ### Configurations
@@ -109,6 +109,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | GraphTierOverGraphForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverGraphFormStrategy` | General | Closed | Admitted | - |
 | GraphTierOverDagForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverDagFormStrategy` | General | Closed | Admitted | - |
 | GraphTierOverTreeForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverTreeFormStrategy` | General | Closed | Admitted | - |
+| GraphTierOverTreeFormTrackedGuard | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverTreeFormTrackedGuardStrategy` | General | Closed | Admitted | - |
 | GraphTierOverDedicatedTree | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverDedicatedTreeStrategy` | General | Closed | Admitted | - |
 | DagTierOverDagForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.DagTierOverDagFormStrategy` | General | Closed | Admitted | - |
 | DagTierOverTreeForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.DagTierOverTreeFormStrategy` | General | Closed | Admitted | - |
@@ -624,12 +625,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Level | Coverage |
 | --- | --- |
-| Family | 2 configurations: HandWritten, GeneralWalk |
+| Family | 6 configurations: HandWritten, GeneralWalk, ComposedSwapSift, ComposedHoleSift, ComposedBottomUpSift, ComposedWalkSift |
 | Contract | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.IHeapSiftStrategy<TSelf>` - law suite none |
-| Dimension | roles: Dedicated (1), General (1) |
-| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (1) |
-| Composition | general or partially bound: 1 (GeneralWalk) |
-| Experimental | Admitted (2); benchmarked 2 of 2; baseline `HandWritten`; incomparable 0; measured none |
+| Dimension | roles: Dedicated (1), General (5) |
+| Frontier | rungs: 4 Closed (5), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 5 (GeneralWalk, ComposedSwapSift, ComposedHoleSift, ComposedBottomUpSift, ComposedWalkSift) |
+| Experimental | Admitted (6); benchmarked 6 of 6; baseline `HandWritten`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations`; benchmark `HeapSiftBenchmarks` |
 
 ### Configurations
@@ -638,6 +639,10 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- | --- | --- | --- | --- |
 | HandWritten | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.HandWrittenStrategy` | Dedicated | FullySpecialized | Admitted | - |
 | GeneralWalk | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.GeneralWalkStrategy` | General | Closed | Admitted | - |
+| ComposedSwapSift | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.ComposedSwapSiftStrategy` | General | Closed | Admitted | - |
+| ComposedHoleSift | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.ComposedHoleSiftStrategy` | General | Closed | Admitted | - |
+| ComposedBottomUpSift | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.ComposedBottomUpSiftStrategy` | General | Closed | Admitted | - |
+| ComposedWalkSift | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.ComposedWalkSiftStrategy` | General | Closed | Admitted | - |
 
 ## IndexedPriorityQueueConfigurations
 
@@ -1372,9 +1377,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 6 configurations: PositionalGraphConfigured, PositionalDagConfigured, BoundedTreeConfigured, SlotTreeOverForm, SlotTreeOverLinkedNodes, Dedicated |
 | Contract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.IRightToLeftBinaryTree<TVertex, TChildren, TSlots>` - law suite `RightToLeftBinaryTreeContractTests` |
-| Dimension | roles: Dedicated (2), General (4) |
-| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (2) |
-| Composition | general or partially bound: 4 (PositionalGraphConfigured, PositionalDagConfigured, BoundedTreeConfigured, SlotTreeOverForm) |
+| Dimension | roles: Dedicated (1), General (5) |
+| Frontier | rungs: 4 Closed (5), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 5 (PositionalGraphConfigured, PositionalDagConfigured, BoundedTreeConfigured, SlotTreeOverForm, SlotTreeOverLinkedNodes) |
 | Experimental | Verified (6); benchmarked 0 of 6; baseline none; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeContractsConfigurations`; benchmark none |
 
@@ -1386,7 +1391,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | PositionalDagConfigured | `DSAExperimentation.DataStructures.Graphs.Dags.Positional.PositionalDagAsRightToLeftBinaryTree` | General | Closed | Verified | - |
 | BoundedTreeConfigured | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded.BoundedTreeAsRightToLeftBinaryTree` | General | Closed | Verified | - |
 | SlotTreeOverForm | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.SlotTreeAsRightToLeftBinaryTree<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeFormSlots<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeFormSlotsSource<System.Int32>>` | General | Closed | Verified | - |
-| SlotTreeOverLinkedNodes | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.SlotTreeAsRightToLeftBinaryTree<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlots<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlotsSource<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| SlotTreeOverLinkedNodes | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.SlotTreeAsRightToLeftBinaryTree<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlots<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlotsSource<System.Int32>>` | General | Closed | Verified | - |
 | Dedicated | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.RightToLeftBinaryTree` | Dedicated | FullySpecialized | Verified | - |
 
 ## RightToLeftBinaryTreeReadingsConfigurations
@@ -1395,9 +1400,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 7 configurations: HandWrittenOverArrays, Dedicated, BoundedTreeConfigured, PositionalDagConfigured, PositionalGraphConfigured, SlotTreeOverForm, SlotTreeOverLinkedNodes |
 | Contract | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations.IReadingStrategy<TSelf>` - law suite none |
-| Dimension | roles: Dedicated (2), General (4), ProblemMinimal (1) |
-| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
-| Composition | general or partially bound: 4 (BoundedTreeConfigured, PositionalDagConfigured, PositionalGraphConfigured, SlotTreeOverForm) |
+| Dimension | roles: Dedicated (1), General (5), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (5), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 5 (BoundedTreeConfigured, PositionalDagConfigured, PositionalGraphConfigured, SlotTreeOverForm, SlotTreeOverLinkedNodes) |
 | Experimental | Admitted (7); benchmarked 7 of 7; baseline `HandWrittenOverArrays`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations`; benchmark `RightToLeftBinaryTreeRightSideBenchmarks`, `RightToLeftBinaryTreeReverseInOrderBenchmarks` |
 
@@ -1411,7 +1416,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | PositionalDagConfigured | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations.PositionalDagConfiguredStrategy` | General | Closed | Admitted | - |
 | PositionalGraphConfigured | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations.PositionalGraphConfiguredStrategy` | General | Closed | Admitted | - |
 | SlotTreeOverForm | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations.SlotTreeOverFormStrategy` | General | Closed | Admitted | - |
-| SlotTreeOverLinkedNodes | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations.SlotTreeOverLinkedNodesStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| SlotTreeOverLinkedNodes | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations.SlotTreeOverLinkedNodesStrategy` | General | Closed | Admitted | - |
 
 ## ShortestPathHeuristicConfigurations
 

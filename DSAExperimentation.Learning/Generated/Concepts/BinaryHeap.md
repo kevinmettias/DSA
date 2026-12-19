@@ -204,6 +204,10 @@ strategies whose code reaches it, or both.
 
 ## Experiments
 
+- `DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks.ComposedBottomUpSift` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks.HandWritten`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks.ComposedHoleSift` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks.HandWritten`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks.ComposedSwapSift` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks.HandWritten`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks.ComposedWalkSift` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks.HandWritten`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks.GeneralWalk` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.HeapSiftBenchmarks.HandWritten`: no measured row
 
 ## Problems
