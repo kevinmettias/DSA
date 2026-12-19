@@ -20,6 +20,7 @@ internal static class DeclarationReader
     private const string LawSuiteArgumentsArgument = "LawSuiteArguments";
     private const string TemplateArgument = "Template";
     private const string ArmNameArgument = "ArmName";
+    private const string ReasonArgument = "Reason";
     private const int NameArgument = 0;
     private const int StatusArgument = 3;
 
@@ -49,13 +50,17 @@ internal static class DeclarationReader
             ? name
             : factory.Name;
 
-    /// <summary>Whether the configuration is declared Verified or Measured, read by the name of the enum member its
-    /// status holds; a Measured configuration is also run by its family's law suite.</summary>
+    /// <summary>Whether the configuration is declared Verified (or Measured over a law suite, with no Reason for lacking
+    /// one), read by the name of the enum member its status holds.</summary>
     public static bool IsVerified(AttributeData facts) =>
         facts.ConstructorArguments.Length > StatusArgument
         && facts.ConstructorArguments[StatusArgument] is { Type: INamedTypeSymbol status, Value: { } value }
-        && status.GetMembers().OfType<IFieldSymbol>().Any(field =>
-            (field.Name == Verified || field.Name == Measured) && Equals(field.ConstantValue, value));
+        && (IsNamed(status, value, Verified)
+            || (IsNamed(status, value, Measured)
+                && !facts.NamedArguments.Any(named => named.Key == ReasonArgument)));
+
+    private static bool IsNamed(INamedTypeSymbol status, object value, string member) =>
+        status.GetMembers().OfType<IFieldSymbol>().Any(field => field.Name == member && Equals(field.ConstantValue, value));
 
     /// <summary>Whether a flag the configuration's attribute sets by name, such as Benchmarked or Baseline, is true.</summary>
     public static bool IsSet(AttributeData facts, string flag) =>

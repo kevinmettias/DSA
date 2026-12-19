@@ -5116,10 +5116,11 @@ index and Study Lab can read - is phase 5's P5.4: the Learning index now exports
 status and, when Measured, its run, standing and metric (execution time, allocated bytes, retained bytes or peak
 working set kept distinct, §21.14) into `relationships.tsv`, and generates the per-family coverage table at
 `DSAExperimentation.Learning/Generated/Coverage/README.md` from the declarations, while the table above remains
-the overview of the levels. The configurations of the classes runs 30 to 36 reproduced under §21.5 that a law suite
-also verifies declare `Measured`, naming the run, `Established` standing and the execution-time and allocated-bytes
-metrics (§21.14); benchmark-only configurations whose families have no law suite stay `Admitted` and carry no
-measurement evidence under the status ladder. P5.0's questions are answered and P5.1 declares the rung, role and
+the overview of the levels. The configurations of the classes runs 30 to 36 reproduced under §21.5 declare `Measured`,
+naming the run, `Established` standing and the execution-time and allocated-bytes metrics (§21.14): the 96 that a law
+suite also verifies carry no `Reason`, and the meld strategies, whose benchmark is their only suite, carry the reason
+they have no law suite. Other benchmark-only configurations with no reproduced run stay `Admitted`. P5.0's questions are
+answered and P5.1 declares the rung, role and
 status in `DSAExperimentation.Experiments`.
 
 ### 21.16 What reproduction says (run 30, 2026-12-10)

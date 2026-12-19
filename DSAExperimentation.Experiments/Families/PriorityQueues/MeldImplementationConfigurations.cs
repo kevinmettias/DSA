@@ -11,7 +11,8 @@ namespace DSAExperimentation.Experiments.Families.PriorityQueues;
 // the array heap made meldable by moving the smaller queue's elements, the pairing heap made meldable the same way,
 // and the scanned list. The two moving arms price the meld strategy and the heap apart (the review of 2026-12-09,
 // its intermediate rungs). The experiment has no generic contract suite of its own; its harness tests hold the arms
-// to one another, so its configurations are admitted to the benchmark alone.
+// to one another, so the benchmark is their only suite: run 31 measured them under ARCHITECTURE 21.5 and they declare
+// Measured with that reason.
 /// <summary>The meld experiment's configurations and their queue strategies.</summary>
 [Family(typeof(MeldImplementationConfigurations.IMeldImplementationStrategy<>), Benchmark = "MeldImplementationBenchmarks")]
 public static class MeldImplementationConfigurations
@@ -33,42 +34,50 @@ public static class MeldImplementationConfigurations
 
     /// <summary>The pairing heap, linking two roots, the baseline.</summary>
     /// <returns>The strategy value.</returns>
-    [Configuration("Pairing", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Admitted, Benchmarked = true, Baseline = true, Reason = NoLawSuite)]
+    [Configuration("Pairing", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true, Baseline = true, Reason = NoLawSuite,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static PairingStrategy Pairing() => default;
 
     /// <summary>The leftist heap, merging right spines by rank.</summary>
     /// <returns>The strategy value.</returns>
-    [Configuration("Leftist", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
+    [Configuration("Leftist", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true, Reason = NoLawSuite,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static LeftistStrategy Leftist() => default;
 
     /// <summary>The skew heap, merging right spines with a swap.</summary>
     /// <returns>The strategy value.</returns>
-    [Configuration("Skew", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
+    [Configuration("Skew", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true, Reason = NoLawSuite,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static SkewStrategy Skew() => default;
 
     /// <summary>The randomized heap, merging into a child the coin picks.</summary>
     /// <returns>The strategy value.</returns>
-    [Configuration("Randomized", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
+    [Configuration("Randomized", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true, Reason = NoLawSuite,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static RandomizedStrategy Randomized() => default;
 
     /// <summary>The binomial heap, melding by binary addition.</summary>
     /// <returns>The strategy value.</returns>
-    [Configuration("Binomial", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
+    [Configuration("Binomial", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true, Reason = NoLawSuite,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static BinomialStrategy Binomial() => default;
 
     /// <summary>The array heap made meldable by moving the smaller queue's elements.</summary>
     /// <returns>The strategy value.</returns>
-    [Configuration("ArrayHeapMovingElements", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
+    [Configuration("ArrayHeapMovingElements", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true, Reason = NoLawSuite,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static ArrayHeapMovingElementsStrategy ArrayHeapMovingElements() => default;
 
     /// <summary>The pairing heap made meldable by moving the smaller queue's elements.</summary>
     /// <returns>The strategy value.</returns>
-    [Configuration("PairingHeapMovingElements", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
+    [Configuration("PairingHeapMovingElements", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true, Reason = NoLawSuite,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static PairingHeapMovingElementsStrategy PairingHeapMovingElements() => default;
 
     /// <summary>The unordered list, appending on meld.</summary>
     /// <returns>The strategy value.</returns>
-    [Configuration("ScannedList", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
+    [Configuration("ScannedList", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Measured, Benchmarked = true, Reason = NoLawSuite,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static ScannedListStrategy ScannedList() => default;
 
     /// <summary>The pairing heap strategy.</summary>

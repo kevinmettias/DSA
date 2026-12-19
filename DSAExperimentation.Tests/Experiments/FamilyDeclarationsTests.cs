@@ -51,8 +51,7 @@ public sealed partial class FamilyDeclarationsTests
     public void Configurations_DeclaredVerified_AreExactlyTheLawSuitesConfigurations(string family)
     {
         var declared = Family(family);
-        var verified = declared.Configurations.Where(configuration =>
-            configuration.Facts.Status is ConfigurationStatus.Verified or ConfigurationStatus.Measured);
+        var verified = declared.Configurations.Where(RunsLawSuite);
 
         foreach (var group in verified.GroupBy(configuration => configuration.Facts.LawSuite ?? declared.Facts.LawSuite))
         {
@@ -80,7 +79,7 @@ public sealed partial class FamilyDeclarationsTests
     {
         var declared = Family(family);
         var suites = declared.Configurations
-            .Where(configuration => configuration.Facts.Status is ConfigurationStatus.Verified or ConfigurationStatus.Measured)
+            .Where(RunsLawSuite)
             .Select(configuration => configuration.Facts.LawSuite ?? declared.Facts.LawSuite)
             .Distinct();
 
@@ -99,22 +98,29 @@ public sealed partial class FamilyDeclarationsTests
         }
     }
 
-    // P5.1 declares only what its families' suites run today: a law suite (Verified) or the benchmark (Admitted).
+    // A declaration claims only what its families' suites and benchmarks show: a law suite (Verified, or Measured over a
+    // law suite) or the benchmark (Admitted, or Measured over a benchmark alone).
     [Theory]
     [MemberData(nameof(Families))]
-    public void Status_EachConfiguration_IsRunByASuiteOfItsFamily(string family) =>
+    public void Status_EachConfiguration_IsRunByASuiteOrBenchmarkOfItsFamily(string family) =>
         Assert.All(Family(family).Configurations, configuration => Assert.True(
-            configuration.Facts.Status is ConfigurationStatus.Verified or ConfigurationStatus.Measured
-                || (configuration.Facts.Status == ConfigurationStatus.Admitted && configuration.Facts.Benchmarked),
-            $"{configuration.Name} is declared {configuration.Facts.Status} and no suite of its family runs it"));
+            configuration.Facts.Status == ConfigurationStatus.Verified
+                || (configuration.Facts.Status is ConfigurationStatus.Admitted or ConfigurationStatus.Measured
+                    && configuration.Facts.Benchmarked),
+            $"{configuration.Name} is declared {configuration.Facts.Status} and no suite or benchmark of its family runs it"));
 
+    // A Measured configuration is either law-suite verified (no Reason) or benchmark-only (its Reason says why no law
+    // suite runs it); the suites' own configuration classes are the check that a claimed membership is real.
     [Theory]
     [MemberData(nameof(Families))]
-    public void Reason_Given_ExactlyWhenNoLawSuiteOfTheFamilyRunsTheConfiguration(string family) =>
-        Assert.All(Family(family).Configurations, configuration => Assert.True(
-            (configuration.Facts.Status is not (ConfigurationStatus.Verified or ConfigurationStatus.Measured))
-                == !string.IsNullOrWhiteSpace(configuration.Facts.Reason),
+    public void Reason_Given_ExactlyWhenNoLawSuiteOfTheFamilyRunsTheConfiguration(string family)
+    {
+        var declared = Family(family);
+
+        Assert.All(declared.Configurations, configuration => Assert.True(
+            !RunsInItsLawSuite(declared, configuration) == !string.IsNullOrWhiteSpace(configuration.Facts.Reason),
             $"{configuration.Name} is declared {configuration.Facts.Status} with reason '{configuration.Facts.Reason}'"));
+    }
 
     [Theory]
     [MemberData(nameof(Families))]
@@ -140,6 +146,28 @@ public sealed partial class FamilyDeclarationsTests
     }
 
     private static DeclaredFamily Family(string name) => FamilyDeclarations.All.Single(family => family.Declaration.Name == name);
+
+    // A law-suite configuration claims verification in its status and has no reason for lacking a suite.
+    private static bool RunsLawSuite(DeclaredConfiguration configuration) =>
+        configuration.Facts.Status == ConfigurationStatus.Verified
+        || (configuration.Facts.Status == ConfigurationStatus.Measured
+            && string.IsNullOrWhiteSpace(configuration.Facts.Reason));
+
+    // Whether the configuration classes of the suite it names (or its family's) include it.
+    private static bool RunsInItsLawSuite(DeclaredFamily declared, DeclaredConfiguration configuration)
+    {
+        var suiteName = configuration.Facts.LawSuite ?? declared.Facts.LawSuite;
+        if (suiteName is null)
+        {
+            return false;
+        }
+
+        var suite = LawSuite(suiteName);
+
+        // The generated configuration class is named after the configuration, which tells two configurations that
+        // share a closed type apart (the disjoint-sets direct baseline and its contract arm).
+        return ConfigurationTypesOf(suite).Any(type => type.Name == configuration.Name);
+    }
 
     // The law suite the family names, generic or not, found in this assembly.
     private static Type LawSuite(string? name)

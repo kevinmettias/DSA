@@ -1,8 +1,8 @@
 namespace DSAExperimentation.Benchmarks.Tests.Experiments;
 
-// ExperimentsGeneratorProbe's sources and the names in them (phase 5, P5.2 and P5.3): a family of four counters - two
-// declared Verified and benchmarked, one the baseline, one Admitted to the benchmark alone, and one Verified and not
-// benchmarked - a family whose law suite
+// ExperimentsGeneratorProbe's sources and the names in them (phase 5, P5.2 and P5.3): a family of four counters - one
+// declared Verified and benchmarked, one Measured over the law suite, one Measured over the benchmark alone with a
+// Reason, and one Verified and not benchmarked - a family whose law suite
 // does not exist, the law suite, and the classes marked for each generator, one benchmark class with its arm template and
 // one without.
 internal static class ExperimentsProbeConstants
@@ -34,7 +34,8 @@ internal static class ExperimentsProbeConstants
                 MeasuredRun = "run 1", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime)]
             public static Counter Stepped(int first, int step) => new(first, step);
 
-            [Configuration("Benchmarked", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Admitted, Benchmarked = true, Reason = "probe")]
+            [Configuration("Benchmarked", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true, Reason = "probe",
+                MeasuredRun = "run 1", MeasuredStanding = MeasurementStanding.Exploratory, MeasuredMetrics = MeasurementMetric.ExecutionTime)]
             public static Counter Unlawful() => new(0, 1);
 
             [Configuration("Doubled", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified)]

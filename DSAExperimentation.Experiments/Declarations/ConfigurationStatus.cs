@@ -2,9 +2,10 @@ namespace DSAExperimentation.Experiments.Declarations;
 
 // A configuration's standing, ARCHITECTURE 21.10's seven statuses. A declaration claims no more than its suites and
 // benchmarks show: Verified means a law suite of the family runs it; Admitted means a benchmark of the family runs it,
-// harness-checked, and no law suite of the family does. Measured means a law suite runs it and a named run measured it,
-// naming that run, whether it is exploratory or established, and the metric it reports (P5.4); the configurations of
-// the reproduced runs 30 to 36 claim it.
+// harness-checked, and no law suite of the family does. Measured means a named run measured it, naming that run, whether
+// it is exploratory or established, and the metric it reports (P5.4); it is either law-suite verified (no Reason) or
+// benchmark-only (its Reason says why no law suite runs it). The configurations of the reproduced runs 30 to 36 claim
+// it.
 // Possible, Compatible and Excluded name configurations not built, which have no factory method to carry a
 // declaration; how a family declares them is P5.4's, with the export that shows them.
 /// <summary>A configuration's standing, ARCHITECTURE 21.10's seven statuses.</summary>

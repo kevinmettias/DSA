@@ -842,21 +842,21 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (5), General (2), ProblemMinimal (1) |
 | Frontier | rungs: 4 Closed (2), 6 FullySpecialized (5), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 2 (ArrayHeapMovingElements, PairingHeapMovingElements) |
-| Experimental | Admitted (8); benchmarked 8 of 8; baseline `Pairing`; incomparable 0; measured none |
+| Experimental | Measured (8); benchmarked 8 of 8; baseline `Pairing`; incomparable 0; measured Pairing (run 31, Established; ExecutionTime, AllocatedBytes), Leftist (run 31, Established; ExecutionTime, AllocatedBytes), Skew (run 31, Established; ExecutionTime, AllocatedBytes), Randomized (run 31, Established; ExecutionTime, AllocatedBytes), Binomial (run 31, Established; ExecutionTime, AllocatedBytes), ArrayHeapMovingElements (run 31, Established; ExecutionTime, AllocatedBytes), PairingHeapMovingElements (run 31, Established; ExecutionTime, AllocatedBytes), ScannedList (run 31, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations`; benchmark `MeldImplementationBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| Pairing | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.PairingStrategy` | Dedicated | FullySpecialized | Admitted | - | - |
-| Leftist | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.LeftistStrategy` | Dedicated | FullySpecialized | Admitted | - | - |
-| Skew | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.SkewStrategy` | Dedicated | FullySpecialized | Admitted | - | - |
-| Randomized | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.RandomizedStrategy` | Dedicated | FullySpecialized | Admitted | - | - |
-| Binomial | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.BinomialStrategy` | Dedicated | FullySpecialized | Admitted | - | - |
-| ArrayHeapMovingElements | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.ArrayHeapMovingElementsStrategy` | General | Closed | Admitted | - | - |
-| PairingHeapMovingElements | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.PairingHeapMovingElementsStrategy` | General | Closed | Admitted | - | - |
-| ScannedList | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.ScannedListStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - | - |
+| Pairing | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.PairingStrategy` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| Leftist | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.LeftistStrategy` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| Skew | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.SkewStrategy` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| Randomized | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.RandomizedStrategy` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| Binomial | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.BinomialStrategy` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| ArrayHeapMovingElements | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.ArrayHeapMovingElementsStrategy` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| PairingHeapMovingElements | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.PairingHeapMovingElementsStrategy` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| ScannedList | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.ScannedListStrategy` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
 
 ## MeldablePriorityQueueConfigurations
 
