@@ -139,7 +139,94 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Specialization records
 
-- none
+### Specialization: Prefix key index to Suffix text index
+
+- from: Prefix key index
+- to: Suffix text index
+- kind: refinement
+- implementations realizing Prefix key index: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie`2`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.EdgeMapTrie`1`
+- implementations realizing Suffix text index: `DSAExperimentation.DataStructures.Sequences.Text.SuffixArrayIndex`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.SuffixTree`, `DSAExperimentation.DataStructures.Graphs.Automata.SuffixAutomaton`
+- evidence: DSAExperimentation.Benchmarks.StrategySwaps.SubstringIndexBenchmarks
+
+### The guarantee added
+
+The keys are fixed when the index is built: they are every suffix of one text, so every substring is
+a prefix of some key and any pattern is answered in time proportional to the pattern's length, not
+the text's. The indexes also answer occurrence counts, locating and the longest repeat, and need
+only O(n) space rather than an explicit trie of every suffix.
+
+### The state and operations removed
+
+The caller's mutable key set and its per-key insert, remove and replace operations leave; the text
+supplies all keys at construction and the index is rebuilt if the text changes. The explicit trie of
+every suffix is not materialized: shared prefixes become edge labels over text ranges in the suffix
+tree or suffix links and end-position counts in the automaton, and the sorted suffix array stores
+only the order and adjacent common-prefix lengths.
+
+### The proof obligation
+
+The text must be fixed for the index's lifetime; the suffix array's comparer must match between
+construction and query; the suffix tree's store is hashed and carries no child order; the alphabet
+must be keyable by the transitions; and the suffix array's prefix-doubling build must fit its copy
+of the text in memory. The engine checks none of these.
+
+### What fails when the guarantee is false
+
+An index queried against a different or changed text is stale and meaningless. A suffix array built
+with one comparer and searched with another bisects a different order and silently misses; the
+automaton cannot locate, so a caller reading its count as positions reads the wrong question; the
+compressed trie's hashed children enumerate without lexicographic order. A pattern compared beyond
+the text's bounds is the caller's slice, not the index's.
+
+### The complexity changed
+
+A general trie stores its caller's keys and walks one in O(m), with the explicit suffix trie needing
+O(n²) nodes in the worst case. The suffix array builds in O(n log² n) with O(n) space and answers in
+O(m log n); the suffix tree builds in O(n) from the array and its common prefixes, answers in O(m)
+and takes O(n) space; the automaton builds in O(n) amortized, answers presence and counting in O(m)
+and has O(n) states. Preparation is traded for query work, bounded by the pattern rather than the
+text.
+
+### The specialization mechanism
+
+A parameter fixed - the key set becomes one text's suffixes - and a representation chosen: sorted
+suffixes with adjacent common prefixes, a compressed trie with edge labels over text ranges, or the
+minimal automaton of the substrings. Suffix sharing and state equivalence eliminate the explicit
+suffix trie's quadratic nodes.
+
+### How each property is realized
+
+At construction time for the batch builds and at query time for the pattern walks; by the caller's
+precondition for the fixed text, the consistent comparer and the alphabet; by the hashed store for
+the suffix tree's unordered children. Each representation is a concrete type with its own
+construction and the query contracts it implements.
+
+### The abstractions eliminated
+
+Dynamic key insertion, removal and replacement, the per-key payload map over arbitrary keys, and the
+explicit uncompressed trie of every suffix with its quadratic node count; what remains is the fixed
+text and the pattern queries the representation supports.
+
+### The replaced contract
+
+Prefix key index answers lookup, prefix queries and ordering over a caller-chosen set of keys. For
+one fixed text, the suffix text index answers whether a pattern is a substring, how many times it
+occurs, where (the suffix array and tree) or the longest repeat, in time proportional to the
+pattern's length, with the text's suffixes as the implicitly indexed keys.
+
+### The dimensions bound and left open
+
+Bound: the key set to one fixed text's suffixes, the build to a batch index, and the query bound to
+the pattern's length rather than the text's. Left open: the representation (sorted array, compressed
+trie, minimal automaton), the alphabet and comparer, the child store, and which queries the
+representation supports. Eliminated: dynamic key operations and the explicit suffix trie's nodes.
+
+### The resource change
+
+O(n) storage - suffix order and common-prefix arrays, compressed-trie nodes and edges, or automaton
+states and transitions - instead of the O(n²) nodes of an explicit suffix trie; build costs
+O(n log² n) for the array, O(n) for the tree from the array, and O(n) amortized for the automaton,
+with pattern queries O(m log n) for the array and O(m) for the tree and automaton.
 
 ## Contract
 
@@ -157,11 +244,14 @@ A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
 - `DSAExperimentation.DataStructures.Capabilities.Prefixes.PrefixMapAsPrefixSet`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Capabilities/Prefixes/PrefixMapAsPrefixSet.cs); reached by 3 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.EdgeMapTrie`1` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie`2` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Tries/Trie.cs); reached by 24 enrolled strategies (derived)
 
 ## Experiments
 
-- none
+- `DSAExperimentation.Benchmarks.StrategySwaps.SubstringIndexBenchmarks.CompressedSuffixTree` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.SubstringIndexBenchmarks.SortedSuffixArray`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.SubstringIndexBenchmarks.HashedText` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.SubstringIndexBenchmarks.SortedSuffixArray`: no measured row
+- `DSAExperimentation.Benchmarks.StrategySwaps.SubstringIndexBenchmarks.MinimalSuffixAutomaton` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.SubstringIndexBenchmarks.SortedSuffixArray`: no measured row
 
 ## Problems
 

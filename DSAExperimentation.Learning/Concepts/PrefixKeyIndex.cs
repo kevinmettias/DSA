@@ -1,3 +1,7 @@
+using DSAExperimentation.Benchmarks.StrategySwaps;
+using DSAExperimentation.DataStructures.Graphs.Automata;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+using DSAExperimentation.DataStructures.Sequences.Text;
 using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Concepts;
@@ -13,6 +17,27 @@ internal sealed record PrefixKeyIndex : Concept
     public override string Title => "Prefix key index";
 
     public override IReadOnlyList<ConceptFamily> Families => [ConceptFamily.PrefixAndSuffixIndexing];
+
+    // The fixed-text refinement (ARCHITECTURE 21.4): the keys are one text's suffixes, fixed when the
+    // index is built, so every substring is a prefix of some key and a pattern is answered in time
+    // proportional to its own length. Trie and EdgeMapTrie are the general prefix indexes;
+    // SuffixArrayIndex, SuffixTree and SuffixAutomaton are the refined representations, exercised by
+    // SubstringIndexBenchmarks.
+    public static SpecializationRecord ToSuffixTextIndex { get; } = new(
+        RelationshipEnd.Concept(typeof(PrefixKeyIndex)),
+        RelationshipEnd.Concept(typeof(SuffixTextIndex)),
+        new SpecializationImplementations(
+            [
+                RelationshipEnd.LibraryType(typeof(Trie<,>)),
+                RelationshipEnd.LibraryType(typeof(EdgeMapTrie<>)),
+            ],
+            [
+                RelationshipEnd.LibraryType(typeof(SuffixArrayIndex)),
+                RelationshipEnd.LibraryType(typeof(SuffixTree)),
+                RelationshipEnd.LibraryType(typeof(SuffixAutomaton)),
+            ]),
+        typeof(SubstringIndexBenchmarks),
+        SpecializationKind.Refinement);
 
     // A slot per letter of a small alphabet: the children are an array indexed by the letter itself,
     // so a step is an indexed access and the children are in letter order.
