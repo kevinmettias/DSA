@@ -1017,6 +1017,25 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | BreadthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.BreadthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - |
 | DepthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.DepthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - |
 
+## ShortestPathHeuristicConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: Dijkstra, AStar |
+| Contract | `DSAExperimentation.Experiments.Families.Graphs.ShortestPathHeuristicConfigurations.IShortestPathStrategy<TSelf>` - law suite none |
+| Dimension | roles: General (2) |
+| Frontier | rungs: 4 Closed (2) |
+| Composition | general or partially bound: 2 (Dijkstra, AStar) |
+| Experimental | Admitted (2); benchmarked 2 of 2; baseline `Dijkstra`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.ShortestPathHeuristicConfigurations`; benchmark `ShortestPathHeuristicBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Dijkstra | `DSAExperimentation.Experiments.Families.Graphs.ShortestPathHeuristicConfigurations.DijkstraStrategy` | General | Closed | Admitted | - |
+| AStar | `DSAExperimentation.Experiments.Families.Graphs.ShortestPathHeuristicConfigurations.AStarStrategy` | General | Closed | Admitted | - |
+
 ## SmallestFreeAllocatorConfigurations
 
 | Level | Coverage |

@@ -6674,7 +6674,7 @@ values unless that measures slower than making and unmaking moves. The foundatio
   configuration needing a hand-written test or arm cannot pass as admitted. No library, declaration or arm behavior
   changed; test names and benchmark cases are unchanged.
 - **Core DSA families declared (the review's priority 1; phase 5 extension).** The eight mechanism families'
-  declarations were extended to forty-five core DSA families, taking the declared set to 53 families and 357
+  declarations were extended to forty-six core DSA families, taking the declared set to 54 families and 359
   configurations. Twenty-five generated law configurations and benchmark arms:
   `WindowAggregateConfigurations` (8 configurations, `WindowAggregateImplementationBenchmarks`),
   `OrderStatisticSetConfigurations` (5, `OrderStatisticImplementationBenchmarks`), `RangeAddRangeQueryConfigurations`
@@ -6701,7 +6701,7 @@ values unless that measures slower than making and unmaking moves. The foundatio
   benchmark combinations among them, with `IndexedHashQuickFind` generating the `IndexedQuickFind` arm name),
   `QueueConfigurations` (11, `QueueImplementationBenchmarks`, adding the direct-over-Queue baseline and the
   two-stack, block and shifting deque compositions) and `StackConfigurations` (10, `StackImplementationBenchmarks`,
-  adding the direct-over-Stack baseline and the two-stack, block and shifting deque compositions). Twelve
+  adding the direct-over-Stack baseline and the two-stack, block and shifting deque compositions). Thirteen
   benchmark-only experiments generate benchmark arms, their configurations admitted with the reason that they have
   no generic law suite and their harness tests hold the arms to one another: `ReduceOrderConfigurations` (2,
   `ReduceOrderBenchmarks`), `TreeFoldEvaluationConfigurations` (2, `BalancedTreeFoldBenchmarks` and its
@@ -6720,8 +6720,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
   carry the push-pop checksum workload), `MeldImplementationConfigurations` (8,
   `MeldImplementationBenchmarks`, whose queue strategies run the meld tournament over the seeded runs) and
   `ConnectedComponentsOrderConfigurations` (2, `ConnectedComponentsOrderBenchmarks`, whose depth-first and
-  breadth-first order strategies count the grid's islands through ConnectedComponents' multi-root entry). Eight
-  gained generated law configurations only: `SubstringIndexConfigurations` (4),
+  breadth-first order strategies count the grid's islands through ConnectedComponents' multi-root entry) and
+  `ShortestPathHeuristicConfigurations` (2, `ShortestPathHeuristicBenchmarks`, whose Dijkstra and A* strategies
+  run over the open weighted grid). Eight gained generated law configurations only: `SubstringIndexConfigurations` (4),
   `PriorityQueueConfigurations` (25), `CompleteTreeHeapConfigurations` (14),
   `MeldablePriorityQueueConfigurations` (16), `IndexedPriorityQueueConfigurations` (8),
   `WeightedSuccessorsConfigurations` (2), `MutableSequenceConfigurations` (4) and
@@ -6760,13 +6761,13 @@ values unless that measures slower than making and unmaking moves. The foundatio
     first generic argument, and the indexed stamped-map configuration uses the library's public
     `DenseRangeVertices` in place of the tests project's internal `ArrayVertices` fixture (same 0..keys-1 dense
     universe) so the declarations assembly can name it.
-  - *Generators and tests.* All 206 core benchmark configurations generate arms across the thirty-seven benchmark
+  - *Generators and tests.* All 208 core benchmark configurations generate arms across the thirty-eight benchmark
     declarations and their ten second benchmark classes through arm templates (normal, named or prepared); all 245
     new law configurations are generated from declarations. The new generator probes cover the suite arguments and
-    refusal; `FamilyDeclarationsTests` and `FamilyDeclarationsBenchmarkTests` cover all 53 families and both
+    refusal; `FamilyDeclarationsTests` and `FamilyDeclarationsBenchmarkTests` cover all 54 families and both
     benchmark classes of each family that names one. Core tests pass; Learning tests pass 302; the fixed and
     migrated benchmark harnesses and generator probes pass. The learning index and coverage page are regenerated
-    (357 configuration rows each). No timed benchmark run was performed for this extension; P5.3's A/A remains the
+    (359 configuration rows each). No timed benchmark run was performed for this extension; P5.3's A/A remains the
     phase measurement pass. No priority-1 experiment area from the review remains open.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
