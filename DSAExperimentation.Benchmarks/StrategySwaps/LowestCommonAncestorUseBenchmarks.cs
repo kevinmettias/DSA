@@ -1,8 +1,8 @@
 using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Ancestry;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
+using DSAExperimentation.DataStructures.Capabilities.Ancestry;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Ancestry;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -13,15 +13,13 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // recursive segment tree, the sparse table and the bottom-up segment tree, the jump pointers and the climb. The
 // reading's own pass over the tour for the depths is in every row alike. The build-and-use class less this one is each
 // structure's preparation, which that class's ratios, at one pair per node, do not separate from its queries.
-public class LowestCommonAncestorUseBenchmarks
+// Its arms are generated from LowestCommonAncestorConfigurations (phase 5): one per configuration declared benchmarked,
+// each prepared once by PrepareDeclaredConfigurations and read from its field by the arm, the declared baseline marked
+// so; this class keeps the workload.
+[ArmConfigurations(typeof(LowestCommonAncestorConfigurations))]
+public partial class LowestCommonAncestorUseBenchmarks
 {
     private AncestryWorkload _workload = null!;
-    private PreOrderLowestCommonAncestor _hardWired = null!;
-    private TourAncestors<SegmentTree<int, Minimum<int>>> _overRecursiveSegmentTree = null!;
-    private TourAncestors<SparseTable<int, Minimum<int>>> _overSparseTable = null!;
-    private TourAncestors<BottomUpSegmentTree<int, Minimum<int>>> _overBottomUpSegmentTree = null!;
-    private JumpPointerAncestors _jumpPointers = null!;
-    private ClimbingAncestors _climbing = null!;
 
     [Params(RootedTreeShape.Random, RootedTreeShape.Chain)]
     public RootedTreeShape Shape { get; set; }
@@ -33,36 +31,14 @@ public class LowestCommonAncestorUseBenchmarks
     public void Setup()
     {
         _workload = AncestryWorkload.Build(Shape, Nodes);
-        var tour = _workload.Tour;
-        _hardWired = new(tour);
-        _overRecursiveSegmentTree = new(tour, positions => new(positions));
-        _overSparseTable = new(tour, positions => new(positions));
-        _overBottomUpSegmentTree = new(tour, positions => new(positions));
-        _jumpPointers = new(tour);
-        _climbing = new(tour);
+        PrepareDeclaredConfigurations();
     }
 
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int[] PreOrderSegmentTree() => AncestryReadings.DistancesOf(_hardWired, _workload.Tour, _workload.Pairs);
+    private PreOrderTour Tour => _workload.Tour;
 
+    [ArmTemplate(Prepared = true)]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] TourOverRecursiveSegmentTree() => AncestryReadings.DistancesOf(_overRecursiveSegmentTree, _workload.Tour, _workload.Pairs);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] TourOverSparseTable() => AncestryReadings.DistancesOf(_overSparseTable, _workload.Tour, _workload.Pairs);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] TourOverBottomUpSegmentTree() => AncestryReadings.DistancesOf(_overBottomUpSegmentTree, _workload.Tour, _workload.Pairs);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] JumpPointers() => AncestryReadings.DistancesOf(_jumpPointers, _workload.Tour, _workload.Pairs);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Climbing() => AncestryReadings.DistancesOf(_climbing, _workload.Tour, _workload.Pairs);
+    private int[] Arm<TAncestors>(TAncestors configuration)
+        where TAncestors : ILowestCommonAncestors =>
+        AncestryReadings.DistancesOf(configuration, _workload.Tour, _workload.Pairs);
 }

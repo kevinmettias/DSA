@@ -13397,6 +13397,10 @@ second and third are written out by hand, once per consumer:
     definitions; `ArmTemplate` substitutes extra type parameters from the same arguments; `FamilyAttribute` gains
     `SecondBenchmark` for a second workload class sharing the same configurations; `ConfigurationAttribute` gains
     `Template` to select a named `[ArmTemplate]` (generic or non-generic) on a benchmark class declaring several.
+    `ArmTemplate(Prepared = true)` generates a field per configuration and a `PrepareDeclaredConfigurations` method
+    building them once, with `FamilyAttribute.Preparation` naming the holder's fill method (`Filled`) that wraps
+    each construction; this converts the seven use-only twins and `MaxXorSetQueryBenchmarks` to generated arms,
+    declared as their families' `SecondBenchmark`.
     `PriorityQueueContractTests` and `IndexedPriorityQueueContractTests` close over `<TQueue, TOrder>`, and the
     indexed stamped-map configuration uses the public `DenseRangeVertices` instead of the tests' internal
     `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 345 configuration rows.
@@ -13419,7 +13423,7 @@ second and third are written out by hand, once per consumer:
     declarations tests and Learning export cover them.
   - Done when: the core families' law configurations and benchmark arms are produced from declarations and the
     generated-table, declaration, harness and learning checks pass. Remaining priority-1 areas (the remaining
-    trie-key contracts and use-only benchmark twins) stay open for the next extension.
+    trie-key contracts) stay open for the next extension.
 
 Measurement: P5.3 changes the source of timed code, not its body, so its A/A is the phase's
 measurement pass; nothing else in the phase is timed.

@@ -11,7 +11,7 @@ namespace DSAExperimentation.Experiments.Families.Ancestry;
 // bottom-up segment tree and the recursive segment tree, the tour hard-wired to its segment tree, the jump pointers and
 // the climb, each running LowestCommonAncestorsContractTests.
 /// <summary>The lowest-common-ancestor family's configurations.</summary>
-[Family(typeof(ILowestCommonAncestors), LawSuite = "LowestCommonAncestorsContractTests", Benchmark = "LowestCommonAncestorBenchmarks")]
+[Family(typeof(ILowestCommonAncestors), LawSuite = "LowestCommonAncestorsContractTests", Benchmark = "LowestCommonAncestorBenchmarks", SecondBenchmark = "LowestCommonAncestorUseBenchmarks")]
 public static class LowestCommonAncestorConfigurations
 {
     /// <summary>The tour's range minimum in a sparse table.</summary>

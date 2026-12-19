@@ -10,7 +10,7 @@ namespace DSAExperimentation.Experiments.Families.RangeQueries;
 // the point-add dynamic families of six - row-composed, general rows over Fenwick trees and square-root blocks, the
 // two-dimensional Fenwick tree and the scan - each running its refined law suite and the rectangle benchmark.
 /// <summary>The rectangle query family's configurations.</summary>
-[Family(typeof(IRectangleQuery<int>), LawSuite = "RectangleQueryContractTests", Benchmark = "RectangleQueryImplementationBenchmarks")]
+[Family(typeof(IRectangleQuery<int>), LawSuite = "RectangleQueryContractTests", Benchmark = "RectangleQueryImplementationBenchmarks", SecondBenchmark = "RectangleQueryUseBenchmarks")]
 public static class RectangleQueryConfigurations
 {
     /// <summary>The dedicated two-dimensional prefix sums.</summary>

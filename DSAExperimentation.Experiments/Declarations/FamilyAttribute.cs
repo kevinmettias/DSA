@@ -18,8 +18,12 @@ public sealed class FamilyAttribute(Type contract) : Attribute
     public string? Benchmark { get; init; }
 
     /// <summary>Gets or sets a second benchmark class sharing these configurations under another workload, such as a
-    /// balanced and a skewed tree shape; null when none.</summary>
+    /// balanced and a skewed tree shape or a use-only twin preparing them ahead; null when none.</summary>
     public string? SecondBenchmark { get; init; }
+
+    /// <summary>Gets or sets the holder method that wraps each constructed configuration in a prepared benchmark's
+    /// generated preparation, such as <c>Filled</c>, or null when the factory's value is stored as is.</summary>
+    public string? Preparation { get; init; }
 
     /// <summary>Gets or sets why some configurations' answers differ from the baseline's by design; given exactly when one
     /// is declared not comparable (P5.3, in place of the family's entry in the harness's list of such classes).</summary>

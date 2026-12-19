@@ -11,7 +11,7 @@ namespace DSAExperimentation.Experiments.Families.SubstringIndexes;
 // over a segment tree, over the bottom-up segment tree and over a sparse table, the rolling hash searched by length and
 // the direct comparison, each running CommonPrefixContractTests.
 /// <summary>The common-prefix query family's configurations.</summary>
-[Family(typeof(ICommonPrefixQueries), LawSuite = "CommonPrefixContractTests", Benchmark = "CommonPrefixImplementationBenchmarks")]
+[Family(typeof(ICommonPrefixQueries), LawSuite = "CommonPrefixContractTests", Benchmark = "CommonPrefixImplementationBenchmarks", SecondBenchmark = "CommonPrefixUseBenchmarks")]
 public static class CommonPrefixConfigurations
 {
     /// <summary>The suffix array over a segment tree's range minimum.</summary>

@@ -1,6 +1,8 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.DataStructures.Associative.Bitwise;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Tries;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -14,15 +16,16 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // baseline, as LC 208's textbook trie is (ARCHITECTURE 17.5). Program S adds the two sets without a trie: the
 // scanned hash set, one XOR per value per query, and the sorted array, whose prefixes are contiguous runs narrowed
 // by binary search.
-public class MaxXorSetQueryBenchmarks
+// Its arms are generated from MaxXorSetConfigurations (phase 5): one per configuration declared benchmarked, each
+// prepared and filled by PrepareDeclaredConfigurations and read from its field by the arm, the declared baseline
+// marked so; this class keeps the workload and the fill.
+[ArmConfigurations(typeof(MaxXorSetConfigurations))]
+public partial class MaxXorSetQueryBenchmarks
 {
     private const int RandomSeed = 421; // LC problem number
 
+    private int[] _values = [];
     private int[] _queries = [];
-    private TwoFieldBitTrie _twoFields;
-    private BitTrieSet _indexedSlots;
-    private ScanXorSet _scanned;
-    private SortedXorSet _sorted;
 
     [Params(50, 50_000)]
     public int ValueCount { get; set; }
@@ -32,42 +35,27 @@ public class MaxXorSetQueryBenchmarks
     public void Setup()
     {
         var random = new Random(RandomSeed);
-        var values = SeededDraws.Values(ValueCount, 0, int.MaxValue, random);
+        _values = SeededDraws.Values(ValueCount, 0, int.MaxValue, random);
         _queries = SeededDraws.Values(ValueCount, 0, int.MaxValue, random);
-        _twoFields = Filled<TwoFieldBitTrie>(values);
-        _indexedSlots = Filled<BitTrieSet>(values);
-        _scanned = Filled<ScanXorSet>(values);
-        _sorted = Filled<SortedXorSet>(values);
+        PrepareDeclaredConfigurations();
     }
 
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public long TwoFields() => SumOfMaxXors(_twoFields);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long IndexedSlots() => SumOfMaxXors(_indexedSlots);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long Scanned() => SumOfMaxXors(_scanned);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long Sorted() => SumOfMaxXors(_sorted);
-
-    private static TSet Filled<TSet>(int[] values)
+    private TSet Filled<TSet>(TSet set)
         where TSet : struct, IMaxXorSet<TSet>
     {
-        var set = TSet.Empty();
-
-        foreach (var value in values)
+        foreach (var value in _values)
         {
             set.Insert(value);
         }
 
         return set;
     }
+
+    [ArmTemplate(Prepared = true)]
+    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
+    private long Arm<TSet>(TSet configuration)
+        where TSet : struct, IMaxXorSet<TSet> =>
+        SumOfMaxXors(configuration);
 
     // The one replay, compiled once for each set: each set is a struct, so each call is direct.
     private long SumOfMaxXors<TSet>(TSet set)

@@ -1,9 +1,6 @@
-using DSAExperimentation.DataStructures.Associative.Spatial;
 using DSAExperimentation.DataStructures.Capabilities.Spatial;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Spatial;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Spatial;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -15,19 +12,16 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // class interleaves additions and counts; this one counts the full set, so the two answer different questions and
 // their difference is the build and the additions together - the share the record's "its build over the whole grid is
 // fixed" turns on.
-public class SpatialCountUseBenchmarks
+// Its arms are generated from PointRectangleCountsConfigurations (phase 5): one per configuration declared benchmarked,
+// each prepared and filled by PrepareDeclaredConfigurations and read from its field by the arm, the declared baseline
+// marked so; this class keeps the workload and the fill.
+[ArmConfigurations(typeof(PointRectangleCountsConfigurations))]
+public partial class SpatialCountUseBenchmarks
 {
     private const int CellSide = 16;
     private const int Side = SpatialCountWorkload.Side;
 
     private SpatialCountWorkload _workload = null!;
-    private PointKdTree _kdTree = null!;
-    private GridBuckets _buckets = null!;
-    private GridCounts<MatrixFenwickTree<int, Addition<int>>> _inMatrixFenwick = null!;
-    private GridCounts<RowFenwickTrees<int, Addition<int>>> _inRowFenwick = null!;
-    private GridCounts<RowPointAddRangeQueries<int, Addition<int>, SumFenwickTree<int>>> _inSumFenwickRows = null!;
-    private GridCounts<RowPointAddRangeQueries<int, Addition<int>, SqrtBlocks<int, Addition<int>>>> _inSqrtBlockRows = null!;
-    private PointList _listed = null!;
 
     [Params(1_000, 16_000)]
     public int Points { get; set; }
@@ -36,15 +30,7 @@ public class SpatialCountUseBenchmarks
     public void Setup()
     {
         _workload = SpatialCountWorkload.Build(Points);
-        _kdTree = Filled(new PointKdTree());
-        _buckets = Filled(new GridBuckets(CellSide));
-        _inMatrixFenwick = Filled(new GridCounts<MatrixFenwickTree<int, Addition<int>>>(Side, Side, rows => new(rows)));
-        _inRowFenwick = Filled(new GridCounts<RowFenwickTrees<int, Addition<int>>>(Side, Side, rows => new(rows)));
-        _inSumFenwickRows = Filled(
-            new GridCounts<RowPointAddRangeQueries<int, Addition<int>, SumFenwickTree<int>>>(Side, Side, rows => new(rows, row => new(row))));
-        _inSqrtBlockRows = Filled(
-            new GridCounts<RowPointAddRangeQueries<int, Addition<int>, SqrtBlocks<int, Addition<int>>>>(Side, Side, rows => new(rows, row => new(row))));
-        _listed = Filled(new PointList());
+        PrepareDeclaredConfigurations();
     }
 
     // Gives a counter every point of the workload, answering it.
@@ -59,33 +45,11 @@ public class SpatialCountUseBenchmarks
         return counts;
     }
 
+    [ArmTemplate(Prepared = true)]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int[] KdTree() => CountsOf(_kdTree);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Buckets() => CountsOf(_buckets);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] CountsInMatrixFenwick() => CountsOf(_inMatrixFenwick);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] CountsInRowFenwick() => CountsOf(_inRowFenwick);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] CountsInSumFenwickRows() => CountsOf(_inSumFenwickRows);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] CountsInSqrtBlockRows() => CountsOf(_inSqrtBlockRows);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Listed() => CountsOf(_listed);
+    private int[] Arm<TPoints>(TPoints configuration)
+        where TPoints : IPointRectangleCounts =>
+        CountsOf(configuration);
 
     // Every rectangle's count over the full point set.
     private int[] CountsOf<TPoints>(TPoints counts)

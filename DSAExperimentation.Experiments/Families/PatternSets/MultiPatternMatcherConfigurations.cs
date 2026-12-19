@@ -10,7 +10,7 @@ namespace DSAExperimentation.Experiments.Families.PatternSets;
 // prefix function, the Z-function and the rolling hash, the length buckets and the naive comparison, each running
 // MultiPatternMatcherContractTests.
 /// <summary>The multi-pattern matcher family's configurations.</summary>
-[Family(typeof(IMultiPatternMatcher), LawSuite = "MultiPatternMatcherContractTests", Benchmark = "MultiPatternImplementationBenchmarks")]
+[Family(typeof(IMultiPatternMatcher), LawSuite = "MultiPatternMatcherContractTests", Benchmark = "MultiPatternImplementationBenchmarks", SecondBenchmark = "MultiPatternUseBenchmarks")]
 public static class MultiPatternMatcherConfigurations
 {
     /// <summary>The Aho-Corasick automaton.</summary>

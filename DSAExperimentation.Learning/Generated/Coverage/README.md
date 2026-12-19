@@ -154,7 +154,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Frontier | rungs: 4 Closed (4), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 4 (SuffixArrayOverSegmentTree, SuffixArrayOverBottomUpTree, SuffixArrayOverSparseTable, Hashed) |
 | Experimental | Verified (5); benchmarked 5 of 5; baseline `SuffixArrayOverSegmentTree`; incomparable 0; measured none |
-| Discovery | declared by `DSAExperimentation.Experiments.Families.SubstringIndexes.CommonPrefixConfigurations`; benchmark `CommonPrefixImplementationBenchmarks` |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.SubstringIndexes.CommonPrefixConfigurations`; benchmark `CommonPrefixImplementationBenchmarks`, `CommonPrefixUseBenchmarks` |
 
 ### Configurations
 
@@ -461,7 +461,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Frontier | rungs: 4 Closed (3), 6 FullySpecialized (3), 7 ProblemMinimal (2) |
 | Composition | general or partially bound: 3 (Tree, CoverageInRangeFenwick, CoverageInDifferenceTrees) |
 | Experimental | Verified (8); benchmarked 7 of 8; baseline `Merged`; incomparable 0; measured none |
-| Discovery | declared by `DSAExperimentation.Experiments.Families.Intervals.IntervalOverlapConfigurations`; benchmark `IntervalOverlapImplementationBenchmarks` |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Intervals.IntervalOverlapConfigurations`; benchmark `IntervalOverlapImplementationBenchmarks`, `IntervalOverlapUseBenchmarks` |
 
 ### Configurations
 
@@ -532,7 +532,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Frontier | rungs: 4 Closed (4), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 4 (TourOverSparseTable, TourOverBottomUpSegmentTree, TourOverRecursiveSegmentTree, JumpPointers) |
 | Experimental | Verified (6); benchmarked 6 of 6; baseline `PreOrderSegmentTree`; incomparable 0; measured none |
-| Discovery | declared by `DSAExperimentation.Experiments.Families.Ancestry.LowestCommonAncestorConfigurations`; benchmark `LowestCommonAncestorBenchmarks` |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Ancestry.LowestCommonAncestorConfigurations`; benchmark `LowestCommonAncestorBenchmarks`, `LowestCommonAncestorUseBenchmarks` |
 
 ### Configurations
 
@@ -578,7 +578,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Frontier | rungs: 4 Closed (1), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 1 (Sorted) |
 | Experimental | Verified (4); benchmarked 4 of 4; baseline `TwoFields`; incomparable 0; measured none |
-| Discovery | declared by `DSAExperimentation.Experiments.Families.Tries.MaxXorSetConfigurations`; benchmark `MaxXorSetInsertBenchmarks` |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Tries.MaxXorSetConfigurations`; benchmark `MaxXorSetInsertBenchmarks`, `MaxXorSetQueryBenchmarks` |
 
 ### Configurations
 
@@ -657,7 +657,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Frontier | rungs: 4 Closed (5), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 5 (Automaton, PerPatternPrefixFunction, PerPatternZFunction, PerPatternRollingHash, LengthBuckets) |
 | Experimental | Verified (6); benchmarked 6 of 6; baseline `Automaton`; incomparable 0; measured none |
-| Discovery | declared by `DSAExperimentation.Experiments.Families.PatternSets.MultiPatternMatcherConfigurations`; benchmark `MultiPatternImplementationBenchmarks` |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.PatternSets.MultiPatternMatcherConfigurations`; benchmark `MultiPatternImplementationBenchmarks`, `MultiPatternUseBenchmarks` |
 
 ### Configurations
 
@@ -773,7 +773,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Frontier | rungs: 4 Closed (5), 6 FullySpecialized (1), 7 ProblemMinimal (2) |
 | Composition | general or partially bound: 5 (Buckets, CountsInMatrixFenwick, CountsInRowFenwick, CountsInSumFenwickRows, CountsInSqrtBlockRows) |
 | Experimental | Verified (8); benchmarked 7 of 8; baseline `KdTree`; incomparable 0; measured none |
-| Discovery | declared by `DSAExperimentation.Experiments.Families.Spatial.PointRectangleCountsConfigurations`; benchmark `SpatialCountImplementationBenchmarks` |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Spatial.PointRectangleCountsConfigurations`; benchmark `SpatialCountImplementationBenchmarks`, `SpatialCountUseBenchmarks` |
 
 ### Configurations
 
@@ -798,7 +798,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Frontier | rungs: 4 Closed (2), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 2 (Compressed, Symmetric) |
 | Experimental | Verified (4); benchmarked 4 of 4; baseline `Reversed`; incomparable 0; measured none |
-| Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.PredecessorsConfigurations`; benchmark `PredecessorImplementationBenchmarks` |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.PredecessorsConfigurations`; benchmark `PredecessorImplementationBenchmarks`, `PredecessorUseBenchmarks` |
 
 ### Configurations
 
@@ -959,7 +959,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Frontier | rungs: 4 Closed (7), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 7 (RowPrefix, RowsOfPrefixSums, RowFenwick, RowsOfFenwickTrees, RowsOfSumFenwickTrees, RowsOfSqrtBlocks, MatrixFenwick) |
 | Experimental | Verified (9); benchmarked 9 of 9; baseline `MatrixPrefix`; incomparable 0; measured none |
-| Discovery | declared by `DSAExperimentation.Experiments.Families.RangeQueries.RectangleQueryConfigurations`; benchmark `RectangleQueryImplementationBenchmarks` |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.RangeQueries.RectangleQueryConfigurations`; benchmark `RectangleQueryImplementationBenchmarks`, `RectangleQueryUseBenchmarks` |
 
 ### Configurations
 

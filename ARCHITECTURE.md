@@ -6738,19 +6738,24 @@ values unless that measures slower than making and unmaking moves. The foundatio
     second benchmark class sharing the same configurations under another workload, and `ConfigurationAttribute`
     gains `Template` to select a named `[ArmTemplate]` on a class with several — including a non-generic template
     such as the direct-over-Queue and direct-over-Stack baselines — with the declaration benchmark tests holding
-    every named class to the declarations. `PriorityQueueContractTests` and
+    every named class to the declarations. `ArmTemplate(Prepared = true)` instead has the generated part declare a
+    field per configuration and a `PrepareDeclaredConfigurations` method that builds them once, each arm reading its
+    field, and `FamilyAttribute.Preparation` names the holder method (such as `Filled`) wrapped around each
+    constructed configuration before storage; the seven use-only twins and `MaxXorSetQueryBenchmarks` use it as
+    their family's `SecondBenchmark`, so their setup stays outside the timed call while the arms are generated.
+    `PriorityQueueContractTests` and
     `IndexedPriorityQueueContractTests` close over `<TQueue, TOrder>` so the configuration's closed type is the
     first generic argument, and the indexed stamped-map configuration uses the library's public
     `DenseRangeVertices` in place of the tests project's internal `ArrayVertices` fixture (same 0..keys-1 dense
     universe) so the declarations assembly can name it.
-  - *Generators and tests.* All 186 core benchmark arms are generated from the thirty-four benchmark declarations
-    through their arm templates (a configuration may select a named template); all 239 new law configurations are
-    generated from declarations. The new generator probes cover the suite arguments and refusal;
-    `FamilyDeclarationsTests` and `FamilyDeclarationsBenchmarkTests` cover all 51 families. Core tests pass;
-    Learning tests pass 302; the fixed and migrated benchmark harnesses and generator probes pass. The learning
-    index and coverage page are regenerated (345 configuration rows each). No timed benchmark run was performed for
-    this extension; P5.3's A/A remains the phase measurement pass. Remaining priority-1 areas are the remaining
-    trie-key contracts and the use-only benchmark twins.
+  - *Generators and tests.* All 186 core benchmark configurations generate arms across the thirty-four benchmark
+    declarations and their ten second benchmark classes through arm templates (normal, named or prepared); all 239
+    new law configurations are generated from declarations. The new generator probes cover the suite arguments and
+    refusal; `FamilyDeclarationsTests` and `FamilyDeclarationsBenchmarkTests` cover all 51 families and both
+    benchmark classes of each family that names one. Core tests pass; Learning tests pass 302; the fixed and
+    migrated benchmark harnesses and generator probes pass. The learning index and coverage page are regenerated
+    (345 configuration rows each). No timed benchmark run was performed for this extension; P5.3's A/A remains the
+    phase measurement pass. Remaining priority-1 areas are the remaining trie-key contracts.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

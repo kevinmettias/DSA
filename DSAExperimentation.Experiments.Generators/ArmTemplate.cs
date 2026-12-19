@@ -12,7 +12,7 @@ namespace DSAExperimentation.Experiments.Generators;
 // of the type parameter and its factory's call in place of the parameter, substituted in the syntax, so the arm calls
 // what the template calls with the concrete type, as a hand-written arm does. The template's other attributes, and the
 // using directives of its file, go with it, so the arm's names resolve as the template's do.
-internal sealed class ArmTemplate(MethodDeclarationSyntax method)
+internal sealed class ArmTemplate(IMethodSymbol symbol, MethodDeclarationSyntax method)
 {
     private const string TemplateAttribute = "DSAExperimentation.Experiments.Declarations.ArmTemplateAttribute";
     private const string TemplateName = "ArmTemplate";
@@ -20,6 +20,12 @@ internal sealed class ArmTemplate(MethodDeclarationSyntax method)
 
     /// <summary>Gets the template's name.</summary>
     public string Name { get; } = method.Identifier.Text;
+
+    /// <summary>Gets whether the template is prepared: its configurations are built once in the generated preparation
+    /// method and each arm reads the stored field instead of calling the factory.</summary>
+    public bool Prepared { get; } = symbol.GetAttributes().Any(data =>
+        data.AttributeClass?.ToDisplayString() == TemplateAttribute
+        && data.NamedArguments.Any(named => named.Key == "Prepared" && named.Value.Value is true));
 
     /// <summary>Gets how many type parameters the template declares, the configuration's closed type filling the first
     /// when one is declared.</summary>
@@ -44,26 +50,26 @@ internal sealed class ArmTemplate(MethodDeclarationSyntax method)
     {
         var candidates = holder.GetMembers().OfType<IMethodSymbol>()
             .Where(member => member.GetAttributes().Any(data => data.AttributeClass?.ToDisplayString() == TemplateAttribute))
-            .Select(member => member.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() as MethodDeclarationSyntax)
-            .Where(syntax => syntax is { ParameterList.Parameters.Count: 1, ExpressionBody: not null })
-            .OfType<MethodDeclarationSyntax>()
+            .Select(member => (Member: member, Syntax: member.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() as MethodDeclarationSyntax))
+            .Where(candidate => candidate.Syntax is { ParameterList.Parameters.Count: 1, ExpressionBody: not null })
+            .Select(candidate => (candidate.Member, Syntax: candidate.Syntax!))
             .ToList();
 
         if (name is not null)
         {
-            var named = candidates.FirstOrDefault(syntax => syntax.Identifier.Text == name);
+            var named = candidates.FirstOrDefault(candidate => candidate.Syntax.Identifier.Text == name);
 
-            return named is null ? null : new ArmTemplate(named);
+            return named.Syntax is null ? null : new ArmTemplate(named.Member, named.Syntax);
         }
 
         if (candidates.Count == 1)
         {
-            return new ArmTemplate(candidates[0]);
+            return new ArmTemplate(candidates[0].Member, candidates[0].Syntax);
         }
 
-        var defaultTemplate = candidates.FirstOrDefault(syntax => syntax.Identifier.Text == "Arm");
+        var defaultTemplate = candidates.FirstOrDefault(candidate => candidate.Syntax.Identifier.Text == "Arm");
 
-        return defaultTemplate is null ? null : new ArmTemplate(defaultTemplate);
+        return defaultTemplate.Syntax is null ? null : new ArmTemplate(defaultTemplate.Member, defaultTemplate.Syntax);
     }
 
     /// <summary>The arm's return type, the template's with the closed type and any extra type arguments in place.</summary>

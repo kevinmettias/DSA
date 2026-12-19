@@ -40,6 +40,9 @@ internal static class ArmConfigurationWriter
         }
 
         var arms = new List<string>();
+        var fields = new List<string>();
+        var assignments = new List<string>();
+        var preparation = DeclarationReader.FamilyArgument(family, "Preparation");
         ArmTemplate? firstTemplate = null;
 
         foreach (var declared in DeclarationReader.ConfigurationsOf(family).Where(declared => DeclarationReader.IsSet(declared.Facts, Benchmarked)))
@@ -62,7 +65,21 @@ internal static class ArmConfigurationWriter
                     $"names {family.Name}, whose arm template {template.Name} declares {template.TypeParameterCount} type parameters, but {DeclarationReader.NameOf(declared.Factory, declared.Facts)} supplies {extra.Count} extra type arguments");
             }
 
-            arms.Add(ArmOf(declared.Factory, declared.Facts, template, holder, extra));
+            var name = DeclarationReader.NameOf(declared.Factory, declared.Facts);
+            var closed = declared.Factory.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+            var call = FactoryCall(declared.Factory, holder);
+
+            if (template.Prepared)
+            {
+                var field = ArmText.Field(name);
+                fields.Add($"    private {closed} {field} = default!;");
+                assignments.Add($"        {field} = {(preparation is null ? call : $"{preparation}({call})")};");
+                arms.Add(ArmText.Arm(name, DeclarationReader.IsSet(declared.Facts, Baseline), template, (closed, field), extra));
+            }
+            else
+            {
+                arms.Add(ArmText.Arm(name, DeclarationReader.IsSet(declared.Facts, Baseline), template, (closed, call), extra));
+            }
         }
 
         if (firstTemplate is null)
@@ -70,21 +87,38 @@ internal static class ArmConfigurationWriter
             return ArmText.Refusal(holder, ArmGeneratorConstants.HasNoTemplate);
         }
 
-        return ArmText.Holder(holder, family, firstTemplate, arms);
+        return ArmText.Holder(holder, family, firstTemplate, arms, MembersOf(fields, assignments));
     }
 
-    private static string ArmOf(
-        IMethodSymbol factory,
-        AttributeData facts,
-        ArmTemplate template,
-        INamedTypeSymbol holder,
-        IReadOnlyList<ITypeSymbol> extraArguments)
+    private static string FactoryCall(IMethodSymbol factory, INamedTypeSymbol holder)
     {
-        var name = DeclarationReader.NameOf(factory, facts);
-        var closed = factory.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
         var arguments = MemberBinding.ArgumentsFor(factory, [], [holder]);
-        var call = $"{factory.ContainingType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)}.{factory.Name}({arguments})";
 
-        return ArmText.Arm(name, DeclarationReader.IsSet(facts, Baseline), template, (closed, call), extraArguments);
+        return $"{factory.ContainingType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)}.{factory.Name}({arguments})";
+    }
+
+    // The prepared benchmark's fields and the method that builds each configuration into its field once.
+    private static string MembersOf(IReadOnlyList<string> fields, IReadOnlyList<string> assignments)
+    {
+        if (fields.Count == 0)
+        {
+            return string.Empty;
+        }
+
+        var members = new System.Text.StringBuilder();
+
+        foreach (var field in fields)
+        {
+            members.Append(field).Append('\n');
+        }
+
+        members.Append("\n    private void PrepareDeclaredConfigurations()\n    {\n");
+
+        foreach (var assignment in assignments)
+        {
+            members.Append(assignment).Append('\n');
+        }
+
+        return members.Append("    }\n\n").ToString();
     }
 }

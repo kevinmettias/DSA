@@ -5,10 +5,10 @@ using DSAExperimentation.Experiments.Declarations;
 namespace DSAExperimentation.Experiments.Families.Tries;
 
 // The bit-wise maximum-XOR sets (program S; phase 5): the hand-specialized two-field bit trie, the one trie's
-// BitTrie through its view, the scanned hash set and the sorted array, each running MaxXorSetContractTests and the
-// insertion benchmark. The query benchmark fills its sets in setup, so it remains hand-written beside this family.
+// BitTrie through its view, the scanned hash set and the sorted array, each running MaxXorSetContractTests, the
+// insertion benchmark and the prebuilt query benchmark.
 /// <summary>The maximum-XOR set family's configurations.</summary>
-[Family(typeof(IMaxXorSet<>), LawSuite = "MaxXorSetContractTests", Benchmark = "MaxXorSetInsertBenchmarks")]
+[Family(typeof(IMaxXorSet<>), LawSuite = "MaxXorSetContractTests", Benchmark = "MaxXorSetInsertBenchmarks", SecondBenchmark = "MaxXorSetQueryBenchmarks", Preparation = "Filled")]
 public static class MaxXorSetConfigurations
 {
     /// <summary>The hand-specialized two-field bit trie.</summary>

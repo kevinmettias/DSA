@@ -12,7 +12,7 @@ namespace DSAExperimentation.Experiments.Families.Spatial;
 // Fenwick tree, in fixed row Fenwick trees, in general rows over sum Fenwick trees and square-root blocks, in the scan,
 // and the point list, each running PointRectangleCountsContractTests.
 /// <summary>The point-rectangle count family's configurations.</summary>
-[Family(typeof(IPointRectangleCounts), LawSuite = "PointRectangleCountsContractTests", Benchmark = "SpatialCountImplementationBenchmarks")]
+[Family(typeof(IPointRectangleCounts), LawSuite = "PointRectangleCountsContractTests", Benchmark = "SpatialCountImplementationBenchmarks", SecondBenchmark = "SpatialCountUseBenchmarks", Preparation = "Filled")]
 public static class PointRectangleCountsConfigurations
 {
     /// <summary>The k-d tree.</summary>

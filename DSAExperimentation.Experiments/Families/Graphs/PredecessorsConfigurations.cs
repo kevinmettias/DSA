@@ -11,10 +11,10 @@ using PlainChildren = DSAExperimentation.DataStructures.Graphs.EdgeTargets<
 namespace DSAExperimentation.Experiments.Families.Graphs;
 
 // The reverse relations (program S; phase 5): the reversal into lists, the compressed runs, the symmetric reading of a
-// symmetric relation and the scan of every edge, each running PredecessorsContractTests and the bidirectional-search
-// benchmark. The use-only twin shares these configurations with a prebuilt setup and stays hand-written.
+// symmetric relation and the scan of every edge, each running PredecessorsContractTests, the bidirectional-search
+// benchmark and its use-only twin.
 /// <summary>The predecessor family's configurations.</summary>
-[Family(typeof(IPredecessors<,>), LawSuite = "PredecessorsContractTests", Benchmark = "PredecessorImplementationBenchmarks")]
+[Family(typeof(IPredecessors<,>), LawSuite = "PredecessorsContractTests", Benchmark = "PredecessorImplementationBenchmarks", SecondBenchmark = "PredecessorUseBenchmarks")]
 public static class PredecessorsConfigurations
 {
     /// <summary>The reversal into one list per vertex.</summary>

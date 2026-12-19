@@ -13,7 +13,7 @@ namespace DSAExperimentation.Experiments.Families.Intervals;
 // the range Fenwick tree, the dedicated sum range tree, the lazy segment tree, difference trees and the plain array,
 // and the scanned list, each running IntervalOverlapsContractTests.
 /// <summary>The interval overlap family's configurations.</summary>
-[Family(typeof(IIntervalOverlaps<int>), LawSuite = "IntervalOverlapsContractTests", Benchmark = "IntervalOverlapImplementationBenchmarks")]
+[Family(typeof(IIntervalOverlaps<int>), LawSuite = "IntervalOverlapsContractTests", Benchmark = "IntervalOverlapImplementationBenchmarks", SecondBenchmark = "IntervalOverlapUseBenchmarks", Preparation = "Filled")]
 public static class IntervalOverlapConfigurations
 {
     /// <summary>The merged, sorted interval set.</summary>
