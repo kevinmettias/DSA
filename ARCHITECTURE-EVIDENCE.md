@@ -528,3 +528,43 @@ dotnet run -c Release --no-build --project DSAExperimentation.Benchmarks -- inli
 This is generated-code evidence for the arms, not a timing measurement. The representation matrix's phase-3 timing
 (P3.4-1) remains deferred in the ledger.
 
+## 21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)
+
+The `inlining` verb (§19.8) was run on a rebuilt Release build over three groups the memory and timing readings
+single out (§7.2 of the review): the right-to-left tree construction arms, the sliding-window storages and the
+dedicated and composed LRU/LFU cache arms. It reads the JIT's inlining decisions, not timings:
+
+```bash
+dotnet run -c Release --no-build --project DSAExperimentation.Benchmarks -- inlining RightToLeftBinaryTreeConstructionBenchmarks PositionalDagConfigured 1 Root
+dotnet run -c Release --no-build --project DSAExperimentation.Benchmarks -- inlining WindowAggregateImplementationBenchmarks MonotonicOverCappedStackTriple 1
+dotnet run -c Release --no-build --project DSAExperimentation.Benchmarks -- inlining LruCacheImplementationBenchmarks LinkedPolicy 1
+```
+
+- **Right-to-left tree construction, watching `Root`.** The dedicated arm makes 62 inline attempts, `BoundedTree`
+  55, `SlotTreeOverForm` 62, `SlotTreeOverLinkedNodes` 70, `PositionalGraphConfigured` 116 and
+  `PositionalDagConfigured` 117 in the fuller of two reads (72 in the other, where `PositionalDag.RequireAcyclic` was
+  counted as declining rather than its body tried). Every arm declines `Array.Copy`/`SpanHelpers.Memmove`/the
+  write-barrier bulk move and exception-construction paths; the slot arms add `BinaryTreeForm.Validate` and, for the
+  linked nodes, `CountParents`, `RootOf`, `ReachedFrom` and `ToBinaryTreeNode` over the inline budget. The dedicated
+  arm's shape check declines `TreeShapeCheck.ParentsOf` and `RequireReachable`, `BinaryEdges.Of`, and LINQ
+  `Enumerable.Range`/`Where`/`ToList`/`ToArray` iterator helpers; `BoundedTree` instead declines
+  `Enumerable.Where`/`Select`, `List<(int,int)>.AddRange` and `TreeShapeCheck.RootOf`. The positional graph adds
+  `PositionalGraph.Compressed`, LINQ `Where` iterator constructors, `List<int>` growth and `ReadOnlySpan`/`Span`
+  copies. The positional DAG is alone in also declining `PositionalDag.RequireAcyclic`, `VertexEnumeration.<Of>`'s
+  iterator constructor and `MoveNext`, and `HashSet<int>`'s `Initialize`, `AddIfNotPresent`, `GetPrime` and
+  `TrimExcess`. The extra acyclicity guard, vertex enumeration and compaction are therefore visible in its compiled
+  code, beside the 12.9 to 15.7 MB peak increase §21.21 reads against 1.7 to 2.6 MB for the slot trees.
+- **Sliding-window storages.** `Monotonic` makes 4 inline attempts and `TwoStacks` 8, with none declined;
+  `MonotonicOverCappedLinked` makes 18 and `MonotonicOverCappedStackTriple` 66, both declining only validation and
+  exception paths (`ArgumentException..ctor`, `ArgumentNullException.Throw`, `ArgumentOutOfRangeException.ThrowLess`)
+  and no hot walk or storage call. The cost run 35 measures over the capped storages is therefore the moves and
+  peeks themselves, not an un-inlined call between the window and its storage.
+- **Composed caches.** `LruCacheImplementationBenchmarks.Dedicated` makes 30 inline attempts and `LinkedPolicy` 45;
+  `LfuCacheImplementationBenchmarks.Dedicated` 34 and `BucketPolicy` 51. Both composed arms decline only
+  exception-construction paths and `SpanHelpers.Fill` (inline exceeds budget), the fill the dedicated LFU arm also
+  declines; no `PolicyCache` store or eviction-policy call is declined in any arm. The 1.8 to 4 times peak increase
+  run 35 reads for the composed caches is therefore consistent with garbage from the policy machinery, not an
+  inlining barrier.
+
+This is generated-code evidence, not a timing measurement; runs 30 to 36 remain the timing evidence.
+

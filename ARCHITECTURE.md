@@ -5156,3 +5156,7 @@ The measurements and verdicts of run 36 are evidence only; they are recorded in 
 
 The generated-code inspections are evidence only; they are recorded in [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md#2123-generated-code-inspection-of-the-right-to-left-readings-and-the-representation-matrix-2026-12-19).
 
+### 21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)
+
+The generated-code inspections are evidence only; they are recorded in [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md#2124-generated-code-inspection-of-the-right-to-left-construction-arms-the-window-storages-and-the-composed-caches-2026-12-19).
+
