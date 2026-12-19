@@ -1044,6 +1044,27 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Unguarded | `DSAExperimentation.Experiments.Families.Traversal.VisitGuardConfigurations.UnguardedTierStrategy` | Dedicated | FullySpecialized | Admitted | - |
 | Tracked | `DSAExperimentation.Experiments.Families.Traversal.VisitGuardConfigurations.TrackedTierStrategy` | General | Closed | Admitted | - |
 
+## WeightedRepresentationConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 4 configurations: KruskalOverAdjacencyArray, KruskalOverCompressed, PrimOverAdjacencyArray, PrimOverCompressed |
+| Contract | `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations.IWeightedRepresentationStrategy<TSelf>` - law suite none |
+| Dimension | roles: General (4) |
+| Frontier | rungs: 4 Closed (4) |
+| Composition | general or partially bound: 4 (KruskalOverAdjacencyArray, KruskalOverCompressed, PrimOverAdjacencyArray, PrimOverCompressed) |
+| Experimental | Admitted (4); benchmarked 4 of 4; baseline `KruskalOverAdjacencyArray`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations`; benchmark `WeightedRepresentationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| KruskalOverAdjacencyArray | `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations.KruskalOverAdjacencyArrayStrategy` | General | Closed | Admitted | - |
+| KruskalOverCompressed | `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations.KruskalOverCompressedStrategy` | General | Closed | Admitted | - |
+| PrimOverAdjacencyArray | `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations.PrimOverAdjacencyArrayStrategy` | General | Closed | Admitted | - |
+| PrimOverCompressed | `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations.PrimOverCompressedStrategy` | General | Closed | Admitted | - |
+
 ## WeightedSuccessorsConfigurations
 
 | Level | Coverage |

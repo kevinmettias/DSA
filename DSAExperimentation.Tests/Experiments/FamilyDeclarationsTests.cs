@@ -29,7 +29,7 @@ public sealed partial class FamilyDeclarationsTests
              "PropertyMapConfigurations", "QueueConfigurations", "RangeAddRangeQueryConfigurations", "RectangleQueryConfigurations",
              "ReduceOrderConfigurations", "SmallestFreeAllocatorConfigurations", "StackConfigurations",
              "SubstringIndexConfigurations", "TreeFoldEvaluationConfigurations", "UnweightedRepresentationConfigurations",
-             "VisitGuardConfigurations", "WeightedSuccessorsConfigurations",
+             "VisitGuardConfigurations", "WeightedRepresentationConfigurations", "WeightedSuccessorsConfigurations",
              "WindowAggregateConfigurations", "XorMultisetConfigurations"],
             FamilyDeclarations.All.Select(family => family.Declaration.Name));
 

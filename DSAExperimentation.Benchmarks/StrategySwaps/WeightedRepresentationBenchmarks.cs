@@ -1,6 +1,5 @@
-using DSAExperimentation.Algorithms.Graphs.MinimumSpanningTrees;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Adjacency;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Graphs;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -8,7 +7,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // undirected graph as the adjacency array of lists (the baseline) and as the compressed runs, under Kruskal, which
 // reads every edge once to collect its candidates, and Prim, which reads each vertex's edges as it grows. The
 // algorithm and its answer are held constant within a pair; only how an edge is reached changes.
-public class WeightedRepresentationBenchmarks
+// Its arms are generated from WeightedRepresentationConfigurations (phase 5): one per configuration declared
+// benchmarked, each Arm over the matrix cell, the declared baseline marked so; this class keeps the workload.
+[ArmConfigurations(typeof(WeightedRepresentationConfigurations))]
+public partial class WeightedRepresentationBenchmarks
 {
     private WeightedGraphWorkload _workload = null!;
 
@@ -18,31 +20,9 @@ public class WeightedRepresentationBenchmarks
     [GlobalSetup]
     public void Setup() => _workload = WeightedGraphWorkload.Build(VertexCount);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int KruskalOverAdjacencyArray() =>
-        TotalWeight(MinimumSpanningTree.KruskalDense<WeightedAdjacencyArray<int>, DenseRangeVertices, int, ListEdges<int, int>, int>(
-            new(_workload.Adjacency), new(_workload.VertexCount)));
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int KruskalOverCompressed() =>
-        TotalWeight(MinimumSpanningTree.KruskalDense<CompressedWeightedSuccessors<int>, DenseRangeVertices, int, CompressedWeightedEdges<int>, int>(
-            new(_workload.Compressed), new(_workload.VertexCount)));
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int PrimOverAdjacencyArray() =>
-        TotalWeight(MinimumSpanningTree.Prim<WeightedAdjacencyArray<int>, DenseRangeVertices, int, ListEdges<int, int>, int>(
-            new(_workload.Adjacency), new(_workload.VertexCount)));
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int PrimOverCompressed() =>
-        TotalWeight(MinimumSpanningTree.Prim<CompressedWeightedSuccessors<int>, DenseRangeVertices, int, CompressedWeightedEdges<int>, int>(
-            new(_workload.Compressed), new(_workload.VertexCount)));
-
-    // Every minimum spanning forest of one graph weighs the same, so the arms' answers agree though Kruskal and
-    // Prim accept edges in different orders.
-    private static int TotalWeight(List<(int A, int B, int Weight)> forest) => forest.Sum(edge => edge.Weight);
+    private int Arm<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, WeightedRepresentationConfigurations.IWeightedRepresentationStrategy<TStrategy> =>
+        TStrategy.Total(configuration, _workload.Adjacency, _workload.Compressed, _workload.VertexCount);
 }
