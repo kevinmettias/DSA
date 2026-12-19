@@ -13357,8 +13357,8 @@ second and third are written out by hand, once per consumer:
 
 - **P5.6 Core DSA families declared — BUILT 2026-12-18** (the review's High concern: experiment coverage
   remained concentrated in the eight mechanism families; its priority 1).
-  - Built: forty-three core DSA families and 286 configurations were added to the declaration model, taking it to
-    51 families and 345 configurations. Twenty-three generate both law configurations and benchmark arms:
+  - Built: forty-four core DSA families and 292 configurations were added to the declaration model, taking it to
+    52 families and 351 configurations. Twenty-three generate both law configurations and benchmark arms:
     `WindowAggregateConfigurations` (8), `OrderStatisticSetConfigurations` (5),
     `RangeAddRangeQueryConfigurations` (7), `CommonPrefixConfigurations` (5),
     `ParetoFrontierConfigurations` (2), `PropertyMapConfigurations` (6),
@@ -13386,9 +13386,10 @@ second and third are written out by hand, once per consumer:
     `CompleteTreeHeapConfigurations` (14), `MeldablePriorityQueueConfigurations` (16),
     `IndexedPriorityQueueConfigurations` (8), `WeightedSuccessorsConfigurations` (2),
     `DisjointSetsConfigurations` (9), `KeyedDisjointSetsConfigurations` (7),
-    `MutableSequenceConfigurations` (4) and `SubstringIndexConfigurations` (4, with a new substring-index law
-    suite) generate their law configurations from hand-written law files or new suites, leaving their benchmark
-    classes hand-written where the arms are not one per configuration.
+    `MutableSequenceConfigurations` (4), `SubstringIndexConfigurations` (4, with a new substring-index law
+    suite) and `TrieKeyConfigurations` (6, with hook-based `TrieContractTests`) generate their law configurations
+    from hand-written law files or new suites, leaving their benchmark classes hand-written where the arms are not
+    one per configuration.
     `ConfigurationAttribute.LawSuiteArguments` supplies a multi-parameter suite's extra generic arguments after the
     factory's return type; `LawSuiteShape` and `LawConfigurationWriter` support and validate any suite arity and an
     abstract `Create` or `Build` method (through the suite's bases as well); a suite with no abstract creation
@@ -13401,9 +13402,12 @@ second and third are written out by hand, once per consumer:
     building them once, with `FamilyAttribute.Preparation` naming the holder's fill method (`Filled`) that wraps
     each construction; this converts the seven use-only twins and `MaxXorSetQueryBenchmarks` to generated arms,
     declared as their families' `SecondBenchmark`.
+    `TrieContractTests` closes over a hooks type implementing `TrieKeyConfigurations.ITrieKeyHooks<TTrie, TKey,
+    TLetter>` whose static methods draw keys and perform the trie operations, so its generated configurations
+    override only `Create`.
     `PriorityQueueContractTests` and `IndexedPriorityQueueContractTests` close over `<TQueue, TOrder>`, and the
     indexed stamped-map configuration uses the public `DenseRangeVertices` instead of the tests' internal
-    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 345 configuration rows.
+    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 351 configuration rows.
     Core, Learning, generator/declaration, migrated harness and compatibility tests pass; no benchmark timing run
     was made and P5.3's A/A remains pending.
   - Change: extend the declaration model to the core DSA specialization experiments:
@@ -13413,8 +13417,9 @@ second and third are written out by hand, once per consumer:
     graph representations, predecessor relations, disjoint sets, keyed disjoint sets, deques, bounded deques,
     bounded queues, queues, stacks, cursor sequences, mutable sequences, maximum-XOR sets, XOR multisets, prefix
     maps, fold tiers, array tree walks, visit guards, binary-tree fold forms, binary-tree and weighted
-    representation matrix cells, decrease-key frontier, heap-sift and meld strategies and the four heap contracts;
-    `DSAExperimentation.Experiments.Generators` writes their law configurations and the thirty-four benchmark
+    representation matrix cells, decrease-key frontier, heap-sift and meld strategies, the trie-key hooks and the
+    four heap contracts; `DSAExperimentation.Experiments.Generators` writes their law configurations and the
+    thirty-four benchmark
     declarations' arms (twenty-three law-and-benchmark and eleven benchmark-only, the latter
     `ReduceOrderConfigurations`, `TreeFoldEvaluationConfigurations`, `FoldTierConfigurations`,
     `VisitGuardConfigurations`, `ArrayTreeWalkConfigurations`, `BinaryTreeRepresentationConfigurations`,
@@ -13422,8 +13427,8 @@ second and third are written out by hand, once per consumer:
     `DecreaseKeyFrontierConfigurations`, `HeapSiftConfigurations` and `MeldImplementationConfigurations`); the
     declarations tests and Learning export cover them.
   - Done when: the core families' law configurations and benchmark arms are produced from declarations and the
-    generated-table, declaration, harness and learning checks pass. Remaining priority-1 areas (the remaining
-    trie-key contracts) stay open for the next extension.
+    generated-table, declaration, harness and learning checks pass. No priority-1 family area from the review
+    remains open; P5.3's A/A measurement pass is the only remaining phase-5 follow-up.
 
 Measurement: P5.3 changes the source of timed code, not its body, so its A/A is the phase's
 measurement pass; nothing else in the phase is timed.

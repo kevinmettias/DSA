@@ -1092,6 +1092,29 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Recursive | `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.RecursiveFoldEvaluation<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - |
 | Iterative | `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IterativeFoldEvaluation<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - |
 
+## TrieKeyConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 6 configurations: OverDenseSlots, OverPackedSlots, OverHashedChildren, OverBinaryText, OverInt32Bits, OverTwoFieldBits |
+| Contract | `System.Object` - law suite `TrieContractTests` |
+| Dimension | roles: Dedicated (2), General (4) |
+| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (2) |
+| Composition | general or partially bound: 4 (OverDenseSlots, OverPackedSlots, OverHashedChildren, OverBinaryText) |
+| Experimental | Verified (6); benchmarked 0 of 6; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Tries.TrieKeyConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| OverDenseSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - |
+| OverPackedSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - |
+| OverHashedChildren | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.HashedChildren<System.Int32>, System.Int32>` | General | Closed | Verified | - |
+| OverBinaryText | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Mathematics.Numerals.BinaryDigits, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - |
+| OverInt32Bits | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrie` | Dedicated | FullySpecialized | Verified | - |
+| OverTwoFieldBits | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TwoFieldBitTrie` | Dedicated | FullySpecialized | Verified | - |
+
 ## UnweightedRepresentationConfigurations
 
 | Level | Coverage |

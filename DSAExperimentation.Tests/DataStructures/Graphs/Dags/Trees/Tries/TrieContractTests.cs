@@ -1,10 +1,11 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+using DSAExperimentation.Experiments.Families.Tries;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Tries;
 
 // The one trie's contract as a set of keys, written once over every kind of key and every payload.
-// Each configuration that derives from this class (nested in TrieTests) names a trie to build, how
-// to draw its keys and how to add and look one up, and inherits every fact: words over the slot
+// Each configuration that derives from this class (nested in TrieTests) names a trie to build and the
+// hooks that draw its keys and add and look one up, and inherits every fact: words over the slot
 // store under both layouts and the hashed store, binary text over binary digits, each with the
 // value payload, and an int's bits over the inline binary store with none, its presence implied by
 // the path, beside TwoFieldBitTrie, the hand-specialized set for that layer. A trie may be a struct
@@ -14,8 +15,9 @@ namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Tries;
 // a key's end answers differently from the model: a set of the spellings, whose prefixes are string
 // prefixes. In the seeded script every answer must be the model's. What a map's value payload adds,
 // a value under each key, is TrieTests' own.
-public abstract partial class TrieContractTests<TTrie, TKey, TLetter>
+public abstract partial class TrieContractTests<TTrie, TKey, TLetter, THooks>
     where TKey : struct, ITrieKey<TLetter>
+    where THooks : TrieKeyConfigurations.ITrieKeyHooks<TTrie, TKey, TLetter>
 {
     private const int ScriptLength = 2_000;
     private const int ScriptSeed = 208;
@@ -25,7 +27,7 @@ public abstract partial class TrieContractTests<TTrie, TKey, TLetter>
     [Fact]
     public void Add_ThenHasKey_IsTrue()
     {
-        var trie = CreateTrie();
+        var trie = Create();
         var (key, _) = RandomKey(new Random(FirstSeed));
         Add(trie, key);
 
@@ -35,7 +37,7 @@ public abstract partial class TrieContractTests<TTrie, TKey, TLetter>
     [Fact]
     public void Add_ExistingKey_KeepsTheCount()
     {
-        var trie = CreateTrie();
+        var trie = Create();
         var (key, _) = RandomKey(new Random(FirstSeed));
         Add(trie, key);
         Add(trie, key);
@@ -44,13 +46,13 @@ public abstract partial class TrieContractTests<TTrie, TKey, TLetter>
     }
 
     [Fact]
-    public void HasKey_EmptyTrie_IsFalse() => Assert.False(HasKey(CreateTrie(), RandomKey(new Random(FirstSeed)).Key));
+    public void HasKey_EmptyTrie_IsFalse() => Assert.False(HasKey(Create(), RandomKey(new Random(FirstSeed)).Key));
 
     // Every prefix of a stored key is one, the whole key included.
     [Fact]
     public void HasPrefix_EveryLengthOfAStoredKey_IsTrue()
     {
-        var trie = CreateTrie();
+        var trie = Create();
         var (key, _) = RandomKey(new Random(SecondSeed));
         Add(trie, key);
 
@@ -60,7 +62,7 @@ public abstract partial class TrieContractTests<TTrie, TKey, TLetter>
     [Fact]
     public void HasPrefix_LengthZero_IsTrueOnlyOnceAKeyIsStored()
     {
-        var trie = CreateTrie();
+        var trie = Create();
         var (key, _) = RandomKey(new Random(SecondSeed));
         var isPrefixOfEmptyTrie = HasPrefix(trie, key, 0);
         Add(trie, key);
@@ -73,13 +75,13 @@ public abstract partial class TrieContractTests<TTrie, TKey, TLetter>
     {
         var (key, _) = RandomKey(new Random(SecondSeed));
 
-        Assert.Throws<ArgumentOutOfRangeException>(() => HasPrefix(CreateTrie(), key, key.Length + 1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => HasPrefix(Create(), key, key.Length + 1));
     }
 
     [Fact]
     public void Count_CountsDistinctKeys()
     {
-        var trie = CreateTrie();
+        var trie = Create();
         var random = new Random(ScriptSeed);
         var spellings = new HashSet<string>(StringComparer.Ordinal);
 
@@ -99,7 +101,7 @@ public abstract partial class TrieContractTests<TTrie, TKey, TLetter>
     [Fact]
     public void SeededScript_AnswersAsASetOfTheSameKeysDoes()
     {
-        var trie = CreateTrie();
+        var trie = Create();
         var model = new HashSet<string>(StringComparer.Ordinal);
         var random = new Random(ScriptSeed);
 
@@ -116,22 +118,22 @@ public abstract partial class TrieContractTests<TTrie, TKey, TLetter>
     }
 
     // A new, empty trie of the configuration under test.
-    protected abstract TTrie CreateTrie();
+    protected abstract TTrie Create();
 
     // A key drawn for the configuration, with its letters spelled as text from the first.
-    protected abstract (TKey Key, string Spelling) RandomKey(Random random);
+    protected static (TKey Key, string Spelling) RandomKey(Random random) => THooks.RandomKey(random);
 
     // Adds a key to the trie, as the configuration adds one.
-    protected abstract void Add(TTrie trie, TKey key);
+    protected static void Add(TTrie trie, TKey key) => THooks.Add(trie, key);
 
     // Whether the trie holds a key, as the configuration asks.
-    protected abstract bool HasKey(TTrie trie, TKey key);
+    protected static bool HasKey(TTrie trie, TKey key) => THooks.HasKey(trie, key);
 
     // Whether some key the trie holds starts with a key's first letters, as the configuration asks.
-    protected abstract bool HasPrefix(TTrie trie, TKey key, int length);
+    protected static bool HasPrefix(TTrie trie, TKey key, int length) => THooks.HasPrefix(trie, key, length);
 
     // How many distinct keys the trie holds.
-    protected abstract int CountOf(TTrie trie);
+    protected static int CountOf(TTrie trie) => THooks.CountOf(trie);
 
     private static (bool HasKey, bool HasPrefix, int Count) ModelAnswers(HashSet<string> model, string spelling, int length)
     {
