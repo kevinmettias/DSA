@@ -2,7 +2,9 @@ namespace DSAExperimentation.Experiments.Declarations;
 
 // Declares one configuration (phase 5, P5.1; the owner's format of 2026-12-10): the attribute sits on a static factory
 // method whose return type is the configuration's closed type and whose body is its construction, so the compiler checks
-// both and the attribute carries only what code cannot say - the name, the rung, the role, the status, and the
+// both and the attribute carries only what code cannot say - the name, the rung (the implementation-specialization
+// axis; mathematical, algorithmic and benchmark specialization stay with the contract, the specialization record and
+// the benchmark metadata respectively, ARCHITECTURE 21.10), the role, the status, and the
 // configuration's part in its family's benchmark: whether it is run there, whether it is the baseline, and whether its
 // answers are comparable with the baseline's - and, for a configuration no law suite of its family runs, why not; and
 // for a law suite of more than one type parameter, the arguments after the configuration's own closed type.

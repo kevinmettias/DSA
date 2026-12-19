@@ -4957,6 +4957,14 @@ for phase 5's experiment infrastructure, which discovers, tests and measures the
   accept an algebra that lacks the exit events it needs): possible, compatible (requirements and
   guarantees agree), implemented, admitted (selected for an experiment), verified (to a stated level),
   measured, excluded (with the reason recorded).
+- **Four specialization classifications stay distinct.** Mathematical specialization strengthens a
+  structural law, and belongs to the contract refinement and Learning's refinement records (§21.4).
+  Implementation specialization fixes a policy or representation, and is stated by the configuration's
+  closed type, `Rung` and `ConfigurationRole`. Algorithmic specialization eliminates computation, and
+  is stated by the specialization record's replaced machinery. Benchmark specialization exploits a
+  workload or input guarantee, and is stated by the benchmark metadata (`Benchmarked`, `Baseline`,
+  `Comparable`, `Template`, `Preparation`) and the workload itself. A single rung orders the
+  implementation path and never stands for the other three axes.
 - **A specialization record names the layer it replaces.** Beside §21.4's fields it gives the replaced
   contract, the bound and the remaining open dimensions, the added guarantees, the removed state,
   operations and abstractions, the proof obligation, the resource change and the performance evidence.
