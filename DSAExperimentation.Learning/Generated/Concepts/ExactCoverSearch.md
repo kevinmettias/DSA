@@ -141,7 +141,95 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Specialization records
 
-- none
+### Specialization: Backtracking search to Exact cover search
+
+- from: Backtracking search
+- to: Exact cover search
+- kind: refinement
+- implementations realizing Backtracking search: `DSAExperimentation.Algorithms.Search.Backtracking.Backtrack`
+- implementations realizing Exact cover search: `DSAExperimentation.Algorithms.Search.ExactCover.AlgorithmX`
+- evidence: DSAExperimentation.Benchmarks.ProblemSolutions.SudokuSolverBenchmarks
+
+### The guarantee added
+
+The constraints are stated as a 0/1 cover matrix: every primary column is met exactly once and every
+secondary column at most once. Choosing a row covers its columns and removes every clashing row, so
+a partial choice is conflict-free by construction, and the next choice is a row meeting the
+sparsest uncovered primary column.
+
+### The state and operations removed
+
+The caller's legal-choice generator and its legality test on the partial assignment leave; the
+matrix's surviving rows are the candidates, covering a row is the choice and its constraint check,
+and uncovering in reverse order is the undo. The shared mutable assignment and its per-extension
+legality check become a dancing-links matrix with no copies per branch.
+
+### The proof obligation
+
+Each row must list distinct columns and every chosen row must be one of the problem's rows; a row
+meeting only secondary columns is never chosen; primary columns are numbered before secondary ones;
+chosen rows, such as a puzzle's givens, must be valid and are covered before the search. The matrix
+must faithfully state every constraint - its fidelity is the caller's, and the engine checks only
+row and chosen-row shape.
+
+### What fails when the guarantee is false
+
+A row meeting one column twice, or a chosen row outside the problem, is refused with an exception.
+A model that omits a constraint reports covers that satisfy the matrix but violate the intended
+problem, with no error; treating a secondary column as primary forbids valid answers, and a primary
+as secondary admits answers that omit it. A row meeting only secondary columns silently never joins
+a cover.
+
+### The complexity changed
+
+Both searches are worst-case exponential. Plain backtracking pays a candidate legality test and an
+assignment update per extension, while dancing links cover and uncover each row's columns in
+constant time per link touched, so a node costs the row chosen and the rows removed. The sparsest
+column minimizes the branching factor at each step and regularly changes the constant by orders of
+magnitude without changing the worst case. Space is O(L) for the matrix's links, O(d) recursion and
+O(cover) visitor storage.
+
+### The specialization mechanism
+
+A representation chosen - the constraint matrix with dancing links - and an algorithm replaced:
+plain choose-and-unchoose backtracking becomes Knuth's Algorithm X branching on the sparsest
+uncovered primary column. Secondary columns that may be unmet are a capability added.
+
+### How each property is realized
+
+At run time for the dancing-links cover-and-restore and the sparsest-column scan; by a static
+policy for the problem type, whose rows compile into its own search through `IExactCoverProblem`.
+Row shape and chosen rows are checked at construction and start; the matrix's fidelity and the
+primary/secondary classification are the caller's preconditions.
+
+### The abstractions eliminated
+
+The caller's candidate iterator with its legality predicate over a mutable assignment state, the
+assignment copies or undo hooks per extension, and arbitrary choice ordering by the caller; what
+remains is the problem's row-to-column relation and the visitor's stop policy.
+
+### The replaced contract
+
+Backtracking search explores partial assignments by legal extension and reports accepted
+solutions. For a problem reduced to a cover matrix, exact cover search reports the same covers -
+choosing rows that meet each primary column exactly once and each secondary at most once - and adds
+the first-cover and count/enumerate stop policies; problems not stated as a cover matrix are not
+answered by this refinement.
+
+### The dimensions bound and left open
+
+Bound: the constraint check to covering and restoring matrix columns, the next choice to the
+sparsest uncovered primary column, and the search state to the dancing-links matrix. Left open: the
+problem's rows and columns through `IExactCoverProblem`, primary versus secondary columns, chosen
+rows or givens, and the stop policy through `ICoverVisitor`. Eliminated: the candidate legality
+predicate, assignment state copies and caller-chosen extension order.
+
+### The resource change
+
+O(L) flat link arrays for the matrix, O(d) recursion frames and O(cover) visitor output, with
+constant time per link covered and uncovered instead of a candidate legality test and assignment
+mutation per extension; chosen rows are covered before the search and every cover reported costs
+the recursion's span.
 
 ## Implementations
 
@@ -152,7 +240,8 @@ strategies whose code reaches it, or both.
 
 ## Experiments
 
-- none
+- `DSAExperimentation.Benchmarks.ProblemSolutions.SudokuSolverBenchmarks.TrySolveByBacktrackEngine` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.SudokuSolverBenchmarks.TrySolveBySpecializedRecursion`: no measured row
+- `DSAExperimentation.Benchmarks.ProblemSolutions.SudokuSolverBenchmarks.TrySolveByExactCover` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.SudokuSolverBenchmarks.TrySolveBySpecializedRecursion`: no measured row
 
 ## Problems
 

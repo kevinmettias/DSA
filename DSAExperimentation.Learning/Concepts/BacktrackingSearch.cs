@@ -1,3 +1,6 @@
+using DSAExperimentation.Algorithms.Search.Backtracking;
+using DSAExperimentation.Algorithms.Search.ExactCover;
+using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Concepts;
@@ -12,6 +15,21 @@ internal sealed record BacktrackingSearch : Concept
     public override string Title => "Backtracking search";
 
     public override IReadOnlyList<ConceptFamily> Families => [ConceptFamily.ConstraintSatisfaction];
+
+    // The cover-matrix refinement (ARCHITECTURE 21.4): the constraints become a 0/1 matrix whose
+    // primary columns are met exactly once and secondary columns at most once, and Knuth's Algorithm X
+    // over dancing links chooses rows from the sparsest uncovered primary column, compiling the legal
+    // choice and its undo into cover-and-restore. Backtrack is the general primitive; AlgorithmX is
+    // the refined engine over ExactCover's problem model, and SudokuSolverBenchmarks exercises its
+    // ExactCover arm.
+    public static SpecializationRecord ToExactCoverSearch { get; } = new(
+        RelationshipEnd.Concept(typeof(BacktrackingSearch)),
+        RelationshipEnd.Concept(typeof(ExactCoverSearch)),
+        new SpecializationImplementations(
+            [RelationshipEnd.LibraryType(typeof(Backtrack))],
+            [RelationshipEnd.LibraryType(typeof(AlgorithmX))]),
+        typeof(SudokuSolverBenchmarks),
+        SpecializationKind.Refinement);
 
     // The search stops at the first solution the caller accepts: the callback's true return is the
     // stop signal, which is what the Try-prefixed entry point is for.
