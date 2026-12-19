@@ -1,19 +1,6 @@
-using DSAExperimentation.DataStructures.Graphs.Properties;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.Algorithms.Graphs.Dags.Folding;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics;
-using DSAExperimentation.Algorithms.Graphs.Folding;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
-using Dedicated = DSAExperimentation.DataStructures.Graphs.Dags.Trees.SlotTreeSuccessors<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<int>,
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlots<int>,
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlotsSource<int>>;
-using DedicatedChildren = DSAExperimentation.DataStructures.Graphs.Dags.Trees.ChildSlotsChildren<
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<int>,
-    DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlots<int>>;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Reducing;
-using FormChildren = DSAExperimentation.DataStructures.Graphs.Dags.Trees.ChildSlotsChildren<
-    int, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeFormSlots<int>>;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Trees;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -32,7 +19,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // height-and-size algebra, the tree tier TreeMetrics itself, the binary tier Reduce.Binary's in-order.
 // The dedicated tree's tree-tier arm is the baseline. The phase-3 measurement judges the rows; no
 // cost is claimed here.
-public class BinaryTreeRepresentationBenchmarks
+// Its arms are generated from BinaryTreeRepresentationConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the matrix cell, the declared baseline marked so; this class keeps the tree.
+[ArmConfigurations(typeof(BinaryTreeRepresentationConfigurations))]
+public partial class BinaryTreeRepresentationBenchmarks
 {
     private BinaryTreeForm<int> _form = null!;
 
@@ -55,80 +45,9 @@ public class BinaryTreeRepresentationBenchmarks
         _dedicated = _form.ToBinaryTreeNode();
     }
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public (int Height, int Size) GraphTierOverGraphForm() =>
-        Reduce.Graph<
-            BinaryTreeFormSuccessors<int>, BinaryTreeFormVertices<int>, int, FormChildren,
-            DepthFirstReduceOrder<int>, HeightAndSizeReduceAlgebra<int>, (int Height, int Size)>(
-            new BinaryTreeFormSuccessors<int>(_form), new BinaryTreeFormVertices<int>(_form), _form.Root);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public (int Height, int Size) GraphTierOverDagForm() =>
-        Reduce.Graph<
-            BinaryTreeFormDagSuccessors<int>, BinaryTreeFormVertices<int>, int, FormChildren,
-            DepthFirstReduceOrder<int>, HeightAndSizeReduceAlgebra<int>, (int Height, int Size)>(
-            new BinaryTreeFormDagSuccessors<int>(_form), new BinaryTreeFormVertices<int>(_form), _form.Root);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public (int Height, int Size) GraphTierOverTreeForm() =>
-        Reduce.Graph<
-            BinaryTreeFormTreeSuccessors<int>, BinaryTreeFormVertices<int>, int, FormChildren,
-            DepthFirstReduceOrder<int>, HeightAndSizeReduceAlgebra<int>, (int Height, int Size)>(
-            new BinaryTreeFormTreeSuccessors<int>(_form), new BinaryTreeFormVertices<int>(_form), _form.Root);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public (int Height, int Size) GraphTierOverDedicatedTree() =>
-        Reduce.Graph<
-            Dedicated, BinaryTreeNode<int>, DedicatedChildren,
-            DepthFirstReduceOrder<BinaryTreeNode<int>>, HeightAndSizeReduceAlgebra<BinaryTreeNode<int>>, (int Height, int Size),
-            HashVertexSet<BinaryTreeNode<int>>>(
-            default, _dedicated, HeightAndSizeReduceAlgebra<BinaryTreeNode<int>>.Seed, new HashVertexSet<BinaryTreeNode<int>>());
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public (int Height, int Size) DagTierOverDagForm() =>
-        DagFold.Fold<BinaryTreeFormDagSuccessors<int>, int, FormChildren, ZipFoldAlgebra<int, int, int, HeightAlgebra<int>, SizeAlgebra<int>>, (int Height, int Size)>(
-            new BinaryTreeFormDagSuccessors<int>(_form), _form.Root, default);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public (int Height, int Size) DagTierOverTreeForm() =>
-        DagFold.Fold<BinaryTreeFormTreeSuccessors<int>, int, FormChildren, ZipFoldAlgebra<int, int, int, HeightAlgebra<int>, SizeAlgebra<int>>, (int Height, int Size)>(
-            new BinaryTreeFormTreeSuccessors<int>(_form), _form.Root, default);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public (int Height, int Size) DagTierOverDedicatedTree() =>
-        DagFold.Fold<Dedicated, BinaryTreeNode<int>, DedicatedChildren, ZipFoldAlgebra<BinaryTreeNode<int>, int, int, HeightAlgebra<BinaryTreeNode<int>>, SizeAlgebra<BinaryTreeNode<int>>>, (int Height, int Size)>(
-            default, _dedicated, default);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public (int Height, int Size) TreeTierOverTreeForm() =>
-        TreeMetrics.HeightAndSize<BinaryTreeFormTreeSuccessors<int>, int, FormChildren>(
-            new BinaryTreeFormTreeSuccessors<int>(_form), _form.Root);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public (int Height, int Size) TreeTierOverDedicatedTree() =>
-        TreeMetrics.HeightAndSize<Dedicated, BinaryTreeNode<int>, DedicatedChildren>(default, _dedicated);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public (int Height, int Size) BinaryTierOverFormSlots() =>
-        Reduce.Binary<
-            BinaryTreeFormSlotsSource<int>, int, BinaryTreeFormSlots<int>, InOrderSlotReduceOrder<int, BinaryTreeFormSlots<int>>,
-            HeightAndSizeReduceAlgebra<int>, (int Height, int Size)>(new BinaryTreeFormSlotsSource<int>(_form), _form.Root);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public (int Height, int Size) BinaryTierOverDedicatedSlots() =>
-        Reduce.Binary<
-            BinaryTreeSlotsSource<int>, BinaryTreeNode<int>, BinaryTreeSlots<int>,
-            InOrderSlotReduceOrder<BinaryTreeNode<int>, BinaryTreeSlots<int>>,
-            HeightAndSizeReduceAlgebra<BinaryTreeNode<int>>, (int Height, int Size)>(default, _dedicated);
+    private (int Height, int Size) Arm<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, BinaryTreeRepresentationConfigurations.IBinaryTreeRepresentationStrategy<TStrategy> =>
+        TStrategy.Measure(configuration, _form, _dedicated);
 }

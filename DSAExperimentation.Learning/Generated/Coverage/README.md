@@ -48,6 +48,34 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | ClassNodes | `DSAExperimentation.Experiments.Families.Traversal.ArrayTreeWalkConfigurations.ClassNodeWalkStrategy` | Dedicated | FullySpecialized | Admitted | - |
 | ArrayIndices | `DSAExperimentation.Experiments.Families.Traversal.ArrayTreeWalkConfigurations.ArrayIndexWalkStrategy` | General | Closed | Admitted | - |
 
+## BinaryTreeRepresentationConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 11 configurations: GraphTierOverGraphForm, GraphTierOverDagForm, GraphTierOverTreeForm, GraphTierOverDedicatedTree, DagTierOverDagForm, DagTierOverTreeForm, DagTierOverDedicatedTree, TreeTierOverTreeForm, TreeTierOverDedicatedTree, BinaryTierOverFormSlots, BinaryTierOverDedicatedSlots |
+| Contract | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.IBinaryTreeRepresentationStrategy<TSelf>` - law suite none |
+| Dimension | roles: Dedicated (1), General (10) |
+| Frontier | rungs: 4 Closed (10), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 10 (GraphTierOverGraphForm, GraphTierOverDagForm, GraphTierOverTreeForm, GraphTierOverDedicatedTree, DagTierOverDagForm, DagTierOverTreeForm, DagTierOverDedicatedTree, TreeTierOverTreeForm, BinaryTierOverFormSlots, BinaryTierOverDedicatedSlots) |
+| Experimental | Admitted (11); benchmarked 11 of 11; baseline `TreeTierOverDedicatedTree`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations`; benchmark `BinaryTreeRepresentationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| GraphTierOverGraphForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverGraphFormStrategy` | General | Closed | Admitted | - |
+| GraphTierOverDagForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverDagFormStrategy` | General | Closed | Admitted | - |
+| GraphTierOverTreeForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverTreeFormStrategy` | General | Closed | Admitted | - |
+| GraphTierOverDedicatedTree | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverDedicatedTreeStrategy` | General | Closed | Admitted | - |
+| DagTierOverDagForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.DagTierOverDagFormStrategy` | General | Closed | Admitted | - |
+| DagTierOverTreeForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.DagTierOverTreeFormStrategy` | General | Closed | Admitted | - |
+| DagTierOverDedicatedTree | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.DagTierOverDedicatedTreeStrategy` | General | Closed | Admitted | - |
+| TreeTierOverTreeForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.TreeTierOverTreeFormStrategy` | General | Closed | Admitted | - |
+| TreeTierOverDedicatedTree | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.TreeTierOverDedicatedTreeStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| BinaryTierOverFormSlots | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.BinaryTierOverFormSlotsStrategy` | General | Closed | Admitted | - |
+| BinaryTierOverDedicatedSlots | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.BinaryTierOverDedicatedSlotsStrategy` | General | Closed | Admitted | - |
+
 ## BoundedDequeConfigurations
 
 | Level | Coverage |
