@@ -17,11 +17,11 @@ public sealed partial class FamilyDeclarationsTests
     [Fact]
     public void All_DeclaresTheAuthorizedFamilies() =>
         Assert.Equal(
-            ["AllocatorConfigurations", "ArrayTreeWalkConfigurations", "BinaryTreeFoldFormConfigurations", "BinaryTreeRepresentationConfigurations", "BitboardGameConfigurations", "BoundedDequeConfigurations", "BoundedQueueConfigurations", "CommonPrefixConfigurations",
+            ["AllocatorConfigurations", "ArrayTreeWalkConfigurations", "BinaryTreeFoldFormConfigurations", "BinaryTreeRepresentationConfigurations", "BitboardGameConfigurations", "BoundedDequeConfigurations", "BoundedQueueConfigurations", "BufferCapacityConfigurations", "CommonPrefixConfigurations",
              "CompleteTreeHeapConfigurations", "ConnectFourSearchConfigurations", "ConnectedComponentsOrderConfigurations", "ContiguousAllocatorConfigurations", "CursorSequenceConfigurations",
              "DeadlineQueueConfigurations", "DecreaseKeyFrontierConfigurations", "DequeConfigurations", "DisjointSetsConfigurations", "ExpiringSetConfigurations",
              "FoldTierConfigurations", "GenerationalArenaConfigurations", "GomokuSearchConfigurations", "GridShortestPathConfigurations", "HammingMutationSearchConfigurations", "HammingValueDistanceConfigurations", "HeapSiftConfigurations",
-             "IndexedPriorityQueueConfigurations", "IntervalOverlapConfigurations", "KeyedDisjointSetsConfigurations", "LfuCacheConfigurations",
+             "IndexedPriorityQueueConfigurations", "IntervalOverlapConfigurations", "KeyedDisjointSetsConfigurations", "KruskalPartitionConfigurations", "LfuCacheConfigurations",
              "LowestCommonAncestorConfigurations", "LruCacheConfigurations", "MaxXorSetConfigurations",
              "MeldImplementationConfigurations", "MeldablePriorityQueueConfigurations", "MergeSortSequenceConfigurations",
              "MultiPatternMatcherConfigurations", "MutableSequenceConfigurations", "OrderStatisticSetConfigurations",

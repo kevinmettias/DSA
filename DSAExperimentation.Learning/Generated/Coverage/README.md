@@ -163,6 +163,25 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | CappedLinked | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.LinkedQueue<System.Int32>>` | General | Closed | Verified | - |
 | CappedTwoStacks | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.DequeAsQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.TwoStackDeque<System.Int32>>>` | Dedicated | FullySpecialized | Verified | - |
 
+## BufferCapacityConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: Unbounded, Bounded |
+| Contract | `DSAExperimentation.Experiments.Families.Sequences.BufferCapacityConfigurations.IBufferCapacityStrategy<TSelf>` - law suite none |
+| Dimension | roles: Dedicated (1), General (1) |
+| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 1 (Bounded) |
+| Experimental | Admitted (2); benchmarked 2 of 2; baseline `Unbounded`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.BufferCapacityConfigurations`; benchmark `BufferCapacityBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Unbounded | `DSAExperimentation.Experiments.Families.Sequences.BufferCapacityConfigurations.UnboundedStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| Bounded | `DSAExperimentation.Experiments.Families.Sequences.BufferCapacityConfigurations.BoundedStrategy` | General | Closed | Admitted | - |
+
 ## CommonPrefixConfigurations
 
 | Level | Coverage |
@@ -638,6 +657,29 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | IndexedSortedForest | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.IndexedDisjointSets<System.String, DSAExperimentation.DataStructures.Associative.SortedArrayMap<System.String, System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.UnionFindForest<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.LinkBySize, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.PathHalving>>` | General | Closed | Admitted | - |
 | ParentMap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.ParentMapForest<System.String>` | Dedicated | FullySpecialized | Verified | - |
 | MemberLists | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.MemberListPartition<System.String>` | Dedicated | FullySpecialized | Verified | - |
+
+## KruskalPartitionConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 6 configurations: StandardDisjointSet, ForestBySizeHalved, ForestNaiveUncompressed, SignedSizes, QuickFindLabels, Reachability |
+| Contract | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.IKruskalPartitionStrategy<TSelf>` - law suite none |
+| Dimension | roles: Dedicated (2), General (2), ProblemMinimal (2) |
+| Frontier | rungs: 4 Closed (2), 6 FullySpecialized (2), 7 ProblemMinimal (2) |
+| Composition | general or partially bound: 2 (ForestBySizeHalved, Reachability) |
+| Experimental | Admitted (6); benchmarked 6 of 6; baseline `StandardDisjointSet`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations`; benchmark `KruskalPartitionBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| StandardDisjointSet | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.StandardDisjointSetStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| ForestBySizeHalved | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.ForestBySizeHalvedStrategy` | General | Closed | Admitted | - |
+| ForestNaiveUncompressed | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.ForestNaiveUncompressedStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - |
+| SignedSizes | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.SignedSizesStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| QuickFindLabels | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.QuickFindLabelsStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - |
+| Reachability | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.ReachabilityStrategy` | General | Closed | Admitted | - |
 
 ## LfuCacheConfigurations
 

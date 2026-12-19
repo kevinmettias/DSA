@@ -1,8 +1,5 @@
-using DSAExperimentation.Algorithms.Graphs.Connectivity;
-using DSAExperimentation.Algorithms.Graphs.MinimumSpanningTrees;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Adjacency;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Partitions;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -12,7 +9,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // with its roots holding their sizes, quick-find and the reachability partition. The sort of the candidate edges is the same in every row; what differs is the partition
 // each IsConnected and Union reaches. Quick-find and the reachability partition grow quadratically, which bounds
 // the sizes.
-public class KruskalPartitionBenchmarks
+// Its arms are generated from KruskalPartitionConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the partition strategy, the declared baseline marked so; this class keeps the graph.
+[ArmConfigurations(typeof(KruskalPartitionConfigurations))]
+public partial class KruskalPartitionBenchmarks
 {
     private WeightedGraphWorkload _workload = null!;
 
@@ -22,39 +22,9 @@ public class KruskalPartitionBenchmarks
     [GlobalSetup]
     public void Setup() => _workload = WeightedGraphWorkload.Build(VertexCount);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public List<(int A, int B, int Weight)> StandardDisjointSet() =>
-        MinimumSpanningTree.KruskalDense<CompressedWeightedSuccessors<int>, DenseRangeVertices, int, CompressedWeightedEdges<int>, int>(
-            new(_workload.Compressed), new(_workload.VertexCount));
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<(int A, int B, int Weight)> ForestBySizeHalved() =>
-        MinimumSpanningTree.KruskalDense<CompressedWeightedSuccessors<int>, DenseRangeVertices, int, CompressedWeightedEdges<int>, int, UnionFindForest<LinkBySize, PathHalving>>(
-            new(_workload.Compressed), new(_workload.VertexCount), new UnionFindForest<LinkBySize, PathHalving>(_workload.VertexCount));
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<(int A, int B, int Weight)> ForestNaiveUncompressed() =>
-        MinimumSpanningTree.KruskalDense<CompressedWeightedSuccessors<int>, DenseRangeVertices, int, CompressedWeightedEdges<int>, int, UnionFindForest<LinkNaively, NoCompression>>(
-            new(_workload.Compressed), new(_workload.VertexCount), new UnionFindForest<LinkNaively, NoCompression>(_workload.VertexCount));
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<(int A, int B, int Weight)> SignedSizes() =>
-        MinimumSpanningTree.KruskalDense<CompressedWeightedSuccessors<int>, DenseRangeVertices, int, CompressedWeightedEdges<int>, int, SignedSizeForest>(
-            new(_workload.Compressed), new(_workload.VertexCount), new SignedSizeForest(_workload.VertexCount));
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<(int A, int B, int Weight)> QuickFindLabels() =>
-        MinimumSpanningTree.KruskalDense<CompressedWeightedSuccessors<int>, DenseRangeVertices, int, CompressedWeightedEdges<int>, int, QuickFind>(
-            new(_workload.Compressed), new(_workload.VertexCount), new QuickFind(_workload.VertexCount));
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<(int A, int B, int Weight)> Reachability() =>
-        MinimumSpanningTree.KruskalDense<CompressedWeightedSuccessors<int>, DenseRangeVertices, int, CompressedWeightedEdges<int>, int, ReachabilityPartition>(
-            new(_workload.Compressed), new(_workload.VertexCount), new ReachabilityPartition(_workload.VertexCount));
+    private List<(int A, int B, int Weight)> Arm<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, KruskalPartitionConfigurations.IKruskalPartitionStrategy<TStrategy> =>
+        TStrategy.Forest(configuration, _workload.Compressed, _workload.VertexCount);
 }
