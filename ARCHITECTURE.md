@@ -6729,8 +6729,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
   `SecondBenchmark`, `SkewedFoldTierBenchmarks`, whose tree, DAG and graph tiers are static strategies on the
   configuration types), `VisitGuardConfigurations` (2, `VisitGuardBenchmarks`, whose unguarded and tracked reduce
   tiers are static strategies), `ArrayTreeWalkConfigurations` (2, `ArrayTreeWalkBenchmarks`, whose class-node and
-  array-index walks are static strategies), `BinaryTreeRepresentationConfigurations` (11,
-  `BinaryTreeRepresentationBenchmarks`, whose matrix cells are static strategies over the form and dedicated tree),
+  array-index walks are static strategies), `BinaryTreeRepresentationConfigurations` (12,
+  `BinaryTreeRepresentationBenchmarks`, whose matrix cells are static strategies over the form and dedicated tree,
+  the graph tier's tree form twice — dense guard and tracked guard — so guard storage is a one-factor comparison),
   `WeightedRepresentationConfigurations` (4, `WeightedRepresentationBenchmarks`, whose Kruskal and Prim cells
   over the two weighted representations are static strategies), `BinaryTreeFoldFormConfigurations` (6,
   `BinaryTreeFoldFormBenchmarks`, whose fold forms are static strategies over the dedicated tree, with the fold
@@ -9572,3 +9573,38 @@ What it settles:
 
 The logs are kept at `F:/build/opus/bdn-rtl/repro/pass7/`, with `bdn-ab report`'s readings at `report7.txt`; every
 figure above comes from that report and from §21.20's.
+
+### 21.23 Generated-code inspection of the right-to-left readings and the representation matrix (2026-12-19)
+
+The `inlining` verb (§19.8) was run at `54d777ee4` on a Release build over the right-to-left right-side arms and the
+binary-tree representation matrix, reading the JIT's inlining decisions rather than timings:
+
+```bash
+dotnet run -c Release --no-build --project DSAExperimentation.Benchmarks -- inlining RightToLeftBinaryTreeRightSideBenchmarks Dedicated 2 RightSide
+dotnet run -c Release --no-build --project DSAExperimentation.Benchmarks -- inlining BinaryTreeRepresentationBenchmarks TreeTierOverDedicatedTree 2 Measure
+```
+
+- **Right-to-left right-side readings.** Watching `RightToLeftBinaryTreeViews.RightSide`, the value-vertex arms make
+  their inline decisions on the walk's fast paths and decline only the standard list growth and exception paths:
+  `HandWrittenOverArrays` 25 inline attempts, `Dedicated` 30, `PositionalGraphConfigured` 38, `PositionalDagConfigured`
+  39, `BoundedTreeConfigured` 46, `SlotTreeOverForm` 66. `SlotTreeOverLinkedNodes` makes 13 and is the only arm
+  declined on the walk itself: `BreadthFirstWalk.NextLevel` is refused as an unprofitable inline, and its list
+  instantiates over `System.__Canon`. That is the shared-generic cost of a reference vertex: the linked arm compiles
+  generic code shared across reference types, where every index-vertex arm compiles for `int`.
+- **Representation matrix, tree and binary tiers.** `TreeTierOverTreeForm` and `TreeTierOverDedicatedTree` each try
+  82 inlines in `Measure`; both decline the recursion itself (`TreeFoldRecursion.Visit: recursive`), the
+  `ZipFoldAlgebra` pool calls and only exception-construction paths, so the form's view layer adds no un-inlined
+  hot call. `BinaryTierOverFormSlots` and `BinaryTierOverDedicatedSlots` each try 36 and both decline
+  `InOrderSlotsRecursion.Visit` as recursive/unprofitable; the dedicated arm's instantiation is over `__Canon`, the
+  form's over `int`.
+- **Representation matrix, graph tier and the tracked-guard cell.** The dense form arm (`GraphTierOverTreeForm`, 63
+  attempts) and the new tracked-guard form arm (`GraphTierOverTreeFormTrackedGuard`, 91) separate guard storage from
+  representation: the tracked arm declines `HashSet<int>`'s initialize, resize and comparer calls as the dedicated
+  tree's `HashSet<__Canon>` does (88 attempts), while the dense arm carries no hash set; all three decline
+  `DepthFirstWalk.Walk` as unprofitable/recursive. The DAG-tier dedicated arm carries a
+  `Dictionary<System.__Canon, ...>` with `RuntimeHelpers.GetHashCode` not inlined where the form arm's dictionary is
+  keyed by `int`. Those tiers' representation difference therefore includes vertex identity and the guard it selects;
+  the tree and binary tiers are the matrix's one-factor representation comparisons.
+
+This is generated-code evidence for the arms, not a timing measurement. The representation matrix's phase-3 timing
+(P3.4-1) remains deferred in the ledger.
