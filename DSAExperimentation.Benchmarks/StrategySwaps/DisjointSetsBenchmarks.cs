@@ -1,5 +1,7 @@
-using DSAExperimentation.Algorithms.Graphs.Connectivity;
+using DSAExperimentation.DataStructures.Capabilities.Partitions;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Partitions;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -12,7 +14,11 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // builds its structure from the element count, so construction is in every row. The chain script is the union
 // order that builds a path under naive linking. Quick-find relabels and the reachability partition walks a whole
 // component on every find, so both grow quadratically; the sizes stay where they finish.
-public class DisjointSetsBenchmarks
+// Its arms are generated from DisjointSetsConfigurations (phase 5): one per configuration declared benchmarked, each
+// through the contract template or the direct baseline's non-generic template, the declared baseline marked so; this
+// class keeps the workload.
+[ArmConfigurations(typeof(DisjointSetsConfigurations))]
+public partial class DisjointSetsBenchmarks
 {
     private DisjointSetsWorkload _workload = null!;
 
@@ -25,43 +31,14 @@ public class DisjointSetsBenchmarks
     [GlobalSetup]
     public void Setup() => _workload = DisjointSetsWorkload.Build(Script, Count);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public bool[] DirectOverDisjointSet() => DisjointSetsRun.Direct(new DisjointSet(_workload.Count), _workload);
+    private bool[] Arm<TSets>(TSets configuration)
+        where TSets : IDisjointSets =>
+        DisjointSetsRun.Of(configuration, _workload);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] ThroughTheContract() => DisjointSetsRun.Of(new DisjointSet(_workload.Count), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] ForestByRankFullyCompressed() => DisjointSetsRun.Of(new UnionFindForest<LinkByRank, FullCompression>(_workload.Count), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] ForestBySizeHalved() => DisjointSetsRun.Of(new UnionFindForest<LinkBySize, PathHalving>(_workload.Count), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] ForestBySizeFullyCompressed() => DisjointSetsRun.Of(new UnionFindForest<LinkBySize, FullCompression>(_workload.Count), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] SignedSizes() => DisjointSetsRun.Of(new SignedSizeForest(_workload.Count), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] ForestByRankUncompressed() => DisjointSetsRun.Of(new UnionFindForest<LinkByRank, NoCompression>(_workload.Count), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] ForestNaiveUncompressed() => DisjointSetsRun.Of(new UnionFindForest<LinkNaively, NoCompression>(_workload.Count), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] QuickFindLabels() => DisjointSetsRun.Of(new QuickFind(_workload.Count), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] Reachability() => DisjointSetsRun.Of(new ReachabilityPartition(_workload.Count), _workload);
+    private bool[] Direct(DisjointSet configuration) =>
+        DisjointSetsRun.Direct(configuration, _workload);
 }

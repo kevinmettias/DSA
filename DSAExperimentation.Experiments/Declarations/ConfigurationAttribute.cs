@@ -29,6 +29,10 @@ public sealed class ConfigurationAttribute(string name, Rung rung, Configuration
     /// <summary>Gets or sets whether the family's benchmark class runs it.</summary>
     public bool Benchmarked { get; init; }
 
+    /// <summary>Gets or sets the benchmark arm's name when it differs from the configuration's name; null uses the
+    /// configuration's name.</summary>
+    public string? ArmName { get; init; }
+
     /// <summary>Gets or sets the [ArmTemplate] method's name when the family's benchmark class declares more than
     /// one template; null selects the class's default template.</summary>
     public string? Template { get; init; }

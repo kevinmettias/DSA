@@ -314,18 +314,19 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Level | Coverage |
 | --- | --- |
-| Family | 9 configurations: Reachability, ForestByRankFullyCompressed, ForestBySizeHalved, ForestBySizeFullyCompressed, ForestByRankUncompressed, ForestNaiveUncompressed, SignedSizes, QuickFindLabels, Dedicated |
+| Family | 10 configurations: DirectOverDisjointSet, Reachability, ForestByRankFullyCompressed, ForestBySizeHalved, ForestBySizeFullyCompressed, ForestByRankUncompressed, ForestNaiveUncompressed, SignedSizes, QuickFindLabels, Dedicated |
 | Contract | `DSAExperimentation.DataStructures.Capabilities.Partitions.IDisjointSets` - law suite `DisjointSetsContractTests` |
-| Dimension | roles: Dedicated (3), General (4), ProblemMinimal (2) |
-| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (3), 7 ProblemMinimal (2) |
+| Dimension | roles: Dedicated (4), General (4), ProblemMinimal (2) |
+| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (4), 7 ProblemMinimal (2) |
 | Composition | general or partially bound: 4 (Reachability, ForestBySizeHalved, ForestBySizeFullyCompressed, ForestByRankUncompressed) |
-| Experimental | Verified (9); benchmarked 0 of 9; baseline none; incomparable 0; measured none |
-| Discovery | declared by `DSAExperimentation.Experiments.Families.Partitions.DisjointSetsConfigurations`; benchmark none |
+| Experimental | Admitted (1), Verified (9); benchmarked 10 of 10; baseline `DirectOverDisjointSet`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Partitions.DisjointSetsConfigurations`; benchmark `DisjointSetsBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Measurement |
 | --- | --- | --- | --- | --- | --- |
+| DirectOverDisjointSet | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet` | Dedicated | FullySpecialized | Admitted | - |
 | Reachability | `DSAExperimentation.Algorithms.Graphs.Connectivity.ReachabilityPartition` | General | Closed | Verified | - |
 | ForestByRankFullyCompressed | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.UnionFindForest<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.LinkByRank, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FullCompression>` | Dedicated | FullySpecialized | Verified | - |
 | ForestBySizeHalved | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.UnionFindForest<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.LinkBySize, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.PathHalving>` | General | Closed | Verified | - |

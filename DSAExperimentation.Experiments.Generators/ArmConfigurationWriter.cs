@@ -65,7 +65,7 @@ internal static class ArmConfigurationWriter
                     $"names {family.Name}, whose arm template {template.Name} declares {template.TypeParameterCount} type parameters, but {DeclarationReader.NameOf(declared.Factory, declared.Facts)} supplies {extra.Count} extra type arguments");
             }
 
-            var name = DeclarationReader.NameOf(declared.Factory, declared.Facts);
+            var name = DeclarationReader.ArmNameOf(declared.Facts) ?? DeclarationReader.NameOf(declared.Factory, declared.Facts);
             var closed = declared.Factory.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
             var call = FactoryCall(declared.Factory, holder);
 
