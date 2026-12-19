@@ -4472,8 +4472,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
   leftist or skew heap merged with itself merged its tree with itself and then cleared the partner's root,
   its own, emptying the heap silently, where the pairing heap refused; both now refuse, and the pairing
   heap refuses a null partner as the others did. `MergeWith` is renamed `Meld`, its callers only tests.
-  Status: verified for the three heaps; the meld comparison (O(1) link against spine merges) is possible
-  as an experiment, not admitted until item M. Five mutations were each killed: the self-merge restored
+  Status: verified for the three heaps; the meld comparison (O(1) link against spine merges) is admitted
+  as `MeldImplementationConfigurations`' eight arms and `MeldImplementationBenchmarks`, measured in runs 12, 18
+  and 31. Five mutations were each killed: the self-merge restored
   in the leftist and in the skew heap, the pairing heap accepting a null partner or leaving its count,
   and the skew heap leaving the partner's tree.
 - **Rungs 1 and 8 decided rather than left open (2026-12-08).** Every family's rung table so far ends
@@ -4503,10 +4504,11 @@ values unless that measures slower than making and unmaking moves. The foundatio
   dispatch; a static order eliminates the interface call and the stored object; resource change: one
   field fewer per tree with a static order, and code per order instantiated rather than shared. The AVL
   tree is the family's representative: the other four trees compare exactly as it does, so the question
-  is answered for the family by one, and they keep their comparers until item M measures the difference.
-  Statuses: the static and run-time configurations verified in the ordered-set contract suite, a
-  descending struct order of the test's own verified against a sorted set under the reversed comparer,
-  the comparers verified against `Comparer<T>.Default`, nulls included; not measured. Five mutations were
+  is answered for the family by one, and they keep their comparers. Statuses: the static and run-time
+  configurations verified in the ordered-set contract suite, a descending struct order of the test's own
+  verified against a sorted set under the reversed comparer, the comparers verified against
+  `Comparer<T>.Default`, nulls included; measured in run 22, where the struct comparer read 1.01, 0.98
+  and 0.99 against the runtime comparer, level within that pass's error, and run 26 kept that verdict. Five mutations were
   each killed: the natural order reversed, nulls ordered last, a null comparer accepted, the comparer
   object ignored by the one-argument tree, and that tree forwarding the wrong extreme. The fourth would
   have survived the first draft, which never gave the one-argument tree a comparer of its own.
@@ -9606,6 +9608,12 @@ dotnet run -c Release --no-build --project DSAExperimentation.Benchmarks -- inli
   hot call. `BinaryTierOverFormSlots` and `BinaryTierOverDedicatedSlots` each try 36 and both decline
   `InOrderSlotsRecursion.Visit` as recursive/unprofitable; the dedicated arm's instantiation is over `__Canon`, the
   form's over `int`.
+- **Array tree walk and ordered-set comparers.** On `ArrayTreeWalkBenchmarks.Count`, `ClassNodes` makes 33 inline
+  attempts and `ArrayIndices` 24; both decline only the recursive `TreeFoldRecursion.Visit`, so the array witness
+  adds no un-inlined hot call. On `OrderedSetImplementationBenchmarks.SpreadsAfterEach`, `AvlTree` makes 208 and
+  `AvlTreeStructComparer` 204; both decline `Delete`/`RemoveMin` as recursive and `BalanceOf`, `RotateLeft`/`Right`
+  and `Refresh` as unprofitable, the same hot-path profile, matching run 22's measured level cost of the struct
+  comparer.
 - **Heap sift and fold tiers.** On `HeapSiftBenchmarks.Checksum`, `HandWritten` makes 98 inline attempts,
   `GeneralWalk` 89, `ComposedSwapSift` 89, `ComposedHoleSift` 82, `ComposedBottomUpSift` 78 and
   `ComposedWalkSift` 91; all decline the list growth and exception paths, and the general arm additionally declines
