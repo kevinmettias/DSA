@@ -48,6 +48,29 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | ClassNodes | `DSAExperimentation.Experiments.Families.Traversal.ArrayTreeWalkConfigurations.ClassNodeWalkStrategy` | Dedicated | FullySpecialized | Admitted | - |
 | ArrayIndices | `DSAExperimentation.Experiments.Families.Traversal.ArrayTreeWalkConfigurations.ArrayIndexWalkStrategy` | General | Closed | Admitted | - |
 
+## BinaryTreeFoldFormConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 6 configurations: HandWrittenRecursion, MaterializedProjections, ProjectedChildViews, IncrementalCombination, BinaryFoldOverSlots, HandFusedProduct |
+| Contract | `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations.IBinaryTreeFoldFormStrategy<TSelf>` - law suite none |
+| Dimension | roles: Dedicated (1), General (5) |
+| Frontier | rungs: 4 Closed (5), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 5 (MaterializedProjections, ProjectedChildViews, IncrementalCombination, BinaryFoldOverSlots, HandFusedProduct) |
+| Experimental | Admitted (6); benchmarked 6 of 6; baseline `HandWrittenRecursion`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations`; benchmark `BinaryTreeFoldFormBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| HandWrittenRecursion | `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations.HandWrittenRecursionStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| MaterializedProjections | `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations.MaterializedProjectionsStrategy` | General | Closed | Admitted | - |
+| ProjectedChildViews | `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations.ProjectedChildViewsStrategy` | General | Closed | Admitted | - |
+| IncrementalCombination | `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations.IncrementalCombinationStrategy` | General | Closed | Admitted | - |
+| BinaryFoldOverSlots | `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations.BinaryFoldOverSlotsStrategy` | General | Closed | Admitted | - |
+| HandFusedProduct | `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations.HandFusedProductStrategy` | General | Closed | Admitted | - |
+
 ## BinaryTreeRepresentationConfigurations
 
 | Level | Coverage |

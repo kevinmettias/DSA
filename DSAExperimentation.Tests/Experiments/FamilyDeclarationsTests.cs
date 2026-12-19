@@ -17,7 +17,7 @@ public sealed partial class FamilyDeclarationsTests
     [Fact]
     public void All_DeclaresTheAuthorizedFamilies() =>
         Assert.Equal(
-            ["AllocatorConfigurations", "ArrayTreeWalkConfigurations", "BinaryTreeRepresentationConfigurations", "BoundedDequeConfigurations", "BoundedQueueConfigurations", "CommonPrefixConfigurations",
+            ["AllocatorConfigurations", "ArrayTreeWalkConfigurations", "BinaryTreeFoldFormConfigurations", "BinaryTreeRepresentationConfigurations", "BoundedDequeConfigurations", "BoundedQueueConfigurations", "CommonPrefixConfigurations",
              "CompleteTreeHeapConfigurations", "ContiguousAllocatorConfigurations", "CursorSequenceConfigurations",
              "DeadlineQueueConfigurations", "DequeConfigurations", "DisjointSetsConfigurations", "ExpiringSetConfigurations",
              "FoldTierConfigurations", "GenerationalArenaConfigurations",

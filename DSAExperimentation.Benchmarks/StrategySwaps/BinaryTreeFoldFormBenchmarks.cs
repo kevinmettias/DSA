@@ -1,6 +1,6 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Folding;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -14,7 +14,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // The tree is built in the setup, outside the timed region; the shapes and sizes are
 // BinaryTreeRepresentationBenchmarks', so the two experiments' rows read against each other. The
 // phase-3 measurement judges the rows; no cost is claimed here.
-public class BinaryTreeFoldFormBenchmarks
+// Its arms are generated from BinaryTreeFoldFormConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the fold form, the declared baseline marked so; this class keeps the tree.
+[ArmConfigurations(typeof(BinaryTreeFoldFormConfigurations))]
+public partial class BinaryTreeFoldFormBenchmarks
 {
     private BinaryTreeNode<int> _root = null!;
 
@@ -29,42 +32,9 @@ public class BinaryTreeFoldFormBenchmarks
     [GlobalSetup]
     public void Setup() => _root = BinaryTreeRepresentationForms.Build(Shape, NodeCount).ToBinaryTreeNode();
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public (int Height, int Size) HandWrittenRecursion() => BinaryTreeFoldForms.HandWritten(_root);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public (int Height, int Size) MaterializedProjections() =>
-        TreeMetrics.HeightAndSize<BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>>(_root);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public (int Height, int Size) ProjectedChildViews() =>
-        TreeFold.Fold<
-            BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
-            BinaryTreeFoldForms.ProjectedProductAlgebra<
-                BinaryTreeNode<int>, BinaryTreeFoldForms.HeightOverView<BinaryTreeNode<int>>, BinaryTreeFoldForms.SizeOverView<BinaryTreeNode<int>>>,
-            (int Height, int Size)>(_root);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public (int Height, int Size) IncrementalCombination() =>
-        TreeFold.Fold<
-            BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
-            BinaryTreeFoldForms.IncrementalProductAlgebra<
-                BinaryTreeNode<int>, BinaryTreeFoldForms.HeightIncrement<BinaryTreeNode<int>>, BinaryTreeFoldForms.SizeIncrement<BinaryTreeNode<int>>>,
-            (int Height, int Size)>(_root);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public (int Height, int Size) BinaryFoldOverSlots() =>
-        BinaryTreeFoldForms.BySlots<BinaryTreeFoldForms.HeightOfTwo, BinaryTreeFoldForms.SizeOfTwo>(_root);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public (int Height, int Size) HandFusedProduct() =>
-        TreeFold.Fold<
-            BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
-            BinaryTreeFoldForms.FusedHeightAndSizeAlgebra<BinaryTreeNode<int>>, (int Height, int Size)>(_root);
+    private (int Height, int Size) Arm<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, BinaryTreeFoldFormConfigurations.IBinaryTreeFoldFormStrategy<TStrategy> =>
+        TStrategy.Fold(configuration, _root);
 }

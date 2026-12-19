@@ -2,7 +2,7 @@ using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
 using DSAExperimentation.Algorithms.Graphs.Folding;
 
-namespace DSAExperimentation.Benchmarks.StrategySwaps;
+namespace DSAExperimentation.Experiments.Families.Folding;
 
 // D10's fold forms (P3.3-W1b): the height-and-size product fold run four ways besides today's
 // ZipFoldAlgebra, which copies each child result's two halves into two new arrays at every node. Each
