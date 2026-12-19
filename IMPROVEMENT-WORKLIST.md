@@ -13357,8 +13357,8 @@ second and third are written out by hand, once per consumer:
 
 - **P5.6 Core DSA families declared — BUILT 2026-12-18** (the review's High concern: experiment coverage
   remained concentrated in the eight mechanism families; its priority 1).
-  - Built: forty-four core DSA families and 293 configurations were added to the declaration model, taking it to
-    52 families and 352 configurations. Twenty-four generate both law configurations and benchmark arms:
+  - Built: forty-four core DSA families and 296 configurations were added to the declaration model, taking it to
+    52 families and 355 configurations. Twenty-five generate both law configurations and benchmark arms:
     `WindowAggregateConfigurations` (8), `OrderStatisticSetConfigurations` (5),
     `RangeAddRangeQueryConfigurations` (7), `CommonPrefixConfigurations` (5),
     `ParetoFrontierConfigurations` (2), `PropertyMapConfigurations` (6),
@@ -13372,10 +13372,11 @@ second and third are written out by hand, once per consumer:
     and the square-root-block rows added), `OrderedSetConfigurations` (14, the red-black, order-statistic treap
     and sized composed configurations law only), `PredecessorsConfigurations` (4), `DisjointSetsConfigurations`
     (10, the admitted direct-over-DisjointSet baseline plus nine contract arms, with `Dedicated` generating the
-    `ThroughTheContract` arm through `ArmName`), `QueueConfigurations` (11, with a direct-over-Queue baseline
-    template) and `StackConfigurations` (10, with a direct-over-Stack baseline template), replacing hand-written
-    configuration classes and arm methods and splitting the prefix-map contract from TrieTests, across twenty-four
-    benchmark classes. Eleven benchmark-only
+    `ThroughTheContract` arm through `ArmName`), `KeyedDisjointSetsConfigurations` (10, seven law configurations
+    plus three admitted benchmark combinations, with `IndexedHashQuickFind` generating the `IndexedQuickFind` arm),
+    `QueueConfigurations` (11, with a direct-over-Queue baseline template) and `StackConfigurations` (10, with a
+    direct-over-Stack baseline template), replacing hand-written configuration classes and arm methods and splitting
+    the prefix-map contract from TrieTests, across twenty-five benchmark classes. Eleven benchmark-only
     experiments also generate arms: `ReduceOrderConfigurations` (2), `TreeFoldEvaluationConfigurations` (2,
     balanced and skewed via `SecondBenchmark`), `FoldTierConfigurations` (3, balanced and skewed via
     `SecondBenchmark`), `VisitGuardConfigurations` (2), `ArrayTreeWalkConfigurations` (2),
@@ -13387,10 +13388,10 @@ second and third are written out by hand, once per consumer:
     configurations admitted with the reason that they have no generic law suite. `PriorityQueueConfigurations` (25),
     `CompleteTreeHeapConfigurations` (14), `MeldablePriorityQueueConfigurations` (16),
     `IndexedPriorityQueueConfigurations` (8), `WeightedSuccessorsConfigurations` (2),
-    `KeyedDisjointSetsConfigurations` (7), `MutableSequenceConfigurations` (4),
-    `SubstringIndexConfigurations` (4, with a new substring-index law suite) and `TrieKeyConfigurations` (6, with
-    hook-based `TrieContractTests`) generate their law configurations from hand-written law files or new suites,
-    leaving their benchmark classes hand-written where the arms are not one per configuration.
+    `MutableSequenceConfigurations` (4), `SubstringIndexConfigurations` (4, with a new substring-index law suite)
+    and `TrieKeyConfigurations` (6, with hook-based `TrieContractTests`) generate their law configurations from
+    hand-written law files or new suites, leaving their benchmark classes hand-written where the arms are not one
+    per configuration.
     `ConfigurationAttribute.LawSuiteArguments` supplies a multi-parameter suite's extra generic arguments after the
     factory's return type; `LawSuiteShape` and `LawConfigurationWriter` support and validate any suite arity and an
     abstract `Create` or `Build` method (through the suite's bases as well); a suite with no abstract creation
@@ -13411,7 +13412,7 @@ second and third are written out by hand, once per consumer:
     outside-the-contract baseline.
     `PriorityQueueContractTests` and `IndexedPriorityQueueContractTests` close over `<TQueue, TOrder>`, and the
     indexed stamped-map configuration uses the public `DenseRangeVertices` instead of the tests' internal
-    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 352 configuration rows.
+    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 355 configuration rows.
     Core, Learning, generator/declaration, migrated harness and compatibility tests pass; no benchmark timing run
     was made and P5.3's A/A remains pending.
   - Change: extend the declaration model to the core DSA specialization experiments:
@@ -13423,7 +13424,7 @@ second and third are written out by hand, once per consumer:
     maps, fold tiers, array tree walks, visit guards, binary-tree fold forms, binary-tree and weighted
     representation matrix cells, decrease-key frontier, heap-sift and meld strategies, the trie-key hooks and the
     four heap contracts; `DSAExperimentation.Experiments.Generators` writes their law configurations and the
-    thirty-five benchmark declarations' arms (twenty-four law-and-benchmark and eleven benchmark-only, the latter
+    thirty-six benchmark declarations' arms (twenty-five law-and-benchmark and eleven benchmark-only, the latter
     `ReduceOrderConfigurations`, `TreeFoldEvaluationConfigurations`, `FoldTierConfigurations`,
     `VisitGuardConfigurations`, `ArrayTreeWalkConfigurations`, `BinaryTreeRepresentationConfigurations`,
     `WeightedRepresentationConfigurations`, `BinaryTreeFoldFormConfigurations`,

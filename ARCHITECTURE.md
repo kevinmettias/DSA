@@ -6674,8 +6674,8 @@ values unless that measures slower than making and unmaking moves. The foundatio
   configuration needing a hand-written test or arm cannot pass as admitted. No library, declaration or arm behavior
   changed; test names and benchmark cases are unchanged.
 - **Core DSA families declared (the review's priority 1; phase 5 extension).** The eight mechanism families'
-  declarations were extended to forty-four core DSA families, taking the declared set to 52 families and 352
-  configurations. Twenty-four generated law configurations and benchmark arms:
+  declarations were extended to forty-four core DSA families, taking the declared set to 52 families and 355
+  configurations. Twenty-five generated law configurations and benchmark arms:
   `WindowAggregateConfigurations` (8 configurations, `WindowAggregateImplementationBenchmarks`),
   `OrderStatisticSetConfigurations` (5, `OrderStatisticImplementationBenchmarks`), `RangeAddRangeQueryConfigurations`
   (7, `RangeAddImplementationBenchmarks`), `CommonPrefixConfigurations` (5,
@@ -6697,6 +6697,8 @@ values unless that measures slower than making and unmaking moves. The foundatio
   configurations law only), `PredecessorsConfigurations` (4, `PredecessorImplementationBenchmarks`),
   `DisjointSetsConfigurations` (10, `DisjointSetsBenchmarks`, the admitted outside-the-contract direct baseline and
   the nine contract arms, with `Dedicated` generating the historical `ThroughTheContract` arm name),
+  `KeyedDisjointSetsConfigurations` (10, `KeyedDisjointSetsBenchmarks`, seven law configurations plus three admitted
+  benchmark combinations among them, with `IndexedHashQuickFind` generating the `IndexedQuickFind` arm name),
   `QueueConfigurations` (11, `QueueImplementationBenchmarks`, adding the direct-over-Queue baseline and the
   two-stack, block and shifting deque compositions) and `StackConfigurations` (10, `StackImplementationBenchmarks`,
   adding the direct-over-Stack baseline and the two-stack, block and shifting deque compositions). Eleven
@@ -6716,14 +6718,13 @@ values unless that measures slower than making and unmaking moves. The foundatio
   `DecreaseKeyFrontierBenchmarks`, whose frontier strategies wrap Dijkstra around the indexed heaps and scanned
   queue), `HeapSiftConfigurations` (2, `HeapSiftBenchmarks`, whose hand-written and general-walk strategies
   carry the push-pop checksum workload) and `MeldImplementationConfigurations` (8,
-  `MeldImplementationBenchmarks`, whose queue strategies run the meld tournament over the seeded runs). Nine gained
+  `MeldImplementationBenchmarks`, whose queue strategies run the meld tournament over the seeded runs). Eight gained
   generated law configurations only: `SubstringIndexConfigurations` (4),
   `PriorityQueueConfigurations` (25), `CompleteTreeHeapConfigurations` (14),
   `MeldablePriorityQueueConfigurations` (16), `IndexedPriorityQueueConfigurations` (8),
-  `WeightedSuccessorsConfigurations` (2), `KeyedDisjointSetsConfigurations` (7),
-  `MutableSequenceConfigurations` (4) and `TrieKeyConfigurations` (6); their benchmark classes remain hand-written
-  where the benchmark's arms are not one per configuration (or, for heaps, because their consumers take no
-  configuration factory).
+  `WeightedSuccessorsConfigurations` (2), `MutableSequenceConfigurations` (4) and
+  `TrieKeyConfigurations` (6); their benchmark classes remain hand-written where the benchmark's arms are not one
+  per configuration (or, for heaps, because their consumers take no configuration factory).
   - *Model.* `ConfigurationAttribute` gains `LawSuiteArguments`, the generic arguments a multi-parameter law suite
     takes after the factory's return type; `LawSuiteShape` closes a suite of any arity from those arguments, accepts
     an abstract `Create` or `Build` method as the generated override's target, and `LawConfigurationWriter` refuses
@@ -6757,13 +6758,13 @@ values unless that measures slower than making and unmaking moves. The foundatio
     first generic argument, and the indexed stamped-map configuration uses the library's public
     `DenseRangeVertices` in place of the tests project's internal `ArrayVertices` fixture (same 0..keys-1 dense
     universe) so the declarations assembly can name it.
-  - *Generators and tests.* All 196 core benchmark configurations generate arms across the thirty-five benchmark
+  - *Generators and tests.* All 204 core benchmark configurations generate arms across the thirty-six benchmark
     declarations and their ten second benchmark classes through arm templates (normal, named or prepared); all 245
     new law configurations are generated from declarations. The new generator probes cover the suite arguments and
     refusal; `FamilyDeclarationsTests` and `FamilyDeclarationsBenchmarkTests` cover all 52 families and both
     benchmark classes of each family that names one. Core tests pass; Learning tests pass 302; the fixed and
     migrated benchmark harnesses and generator probes pass. The learning index and coverage page are regenerated
-    (352 configuration rows each). No timed benchmark run was performed for this extension; P5.3's A/A remains the
+    (355 configuration rows each). No timed benchmark run was performed for this extension; P5.3's A/A remains the
     phase measurement pass. No priority-1 experiment area from the review remains open.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying

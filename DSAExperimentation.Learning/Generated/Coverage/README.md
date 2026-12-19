@@ -481,23 +481,26 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Level | Coverage |
 | --- | --- |
-| Family | 7 configurations: IndexedReachability, IndexedQuickFind, IndexedForest, IndexedDisjointSet, Composed, ParentMap, MemberLists |
+| Family | 10 configurations: Composed, IndexedReachability, IndexedQuickFind, IndexedForest, IndexedDisjointSet, IndexedChainedDisjointSet, IndexedHashQuickFind, IndexedSortedForest, ParentMap, MemberLists |
 | Contract | `DSAExperimentation.DataStructures.Capabilities.Partitions.IKeyedDisjointSets<System.String>` - law suite `KeyedDisjointSetsContractTests` |
-| Dimension | roles: Dedicated (3), General (3), ProblemMinimal (1) |
-| Frontier | rungs: 4 Closed (3), 6 FullySpecialized (3), 7 ProblemMinimal (1) |
-| Composition | general or partially bound: 3 (IndexedReachability, IndexedQuickFind, IndexedForest) |
-| Experimental | Verified (7); benchmarked 0 of 7; baseline none; incomparable 0; measured none |
-| Discovery | declared by `DSAExperimentation.Experiments.Families.Partitions.KeyedDisjointSetsConfigurations`; benchmark none |
+| Dimension | roles: Dedicated (3), General (6), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (6), 6 FullySpecialized (3), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 6 (IndexedReachability, IndexedQuickFind, IndexedForest, IndexedChainedDisjointSet, IndexedHashQuickFind, IndexedSortedForest) |
+| Experimental | Admitted (3), Verified (7); benchmarked 8 of 10; baseline `Composed`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Partitions.KeyedDisjointSetsConfigurations`; benchmark `KeyedDisjointSetsBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Measurement |
 | --- | --- | --- | --- | --- | --- |
+| Composed | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.KeyedDisjointSet<System.String>` | ProblemMinimal | ProblemMinimal | Verified | - |
 | IndexedReachability | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.IndexedDisjointSets<System.String, DSAExperimentation.DataStructures.Associative.AssociationList<System.String, System.Int32>, DSAExperimentation.Algorithms.Graphs.Connectivity.ReachabilityPartition>` | General | Closed | Verified | - |
 | IndexedQuickFind | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.IndexedDisjointSets<System.String, DSAExperimentation.DataStructures.Associative.SortedArrayMap<System.String, System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.QuickFind>` | General | Closed | Verified | - |
 | IndexedForest | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.IndexedDisjointSets<System.String, DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<System.String, System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.UnionFindForest<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.LinkBySize, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.PathHalving>>` | General | Closed | Verified | - |
 | IndexedDisjointSet | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.IndexedDisjointSets<System.String, DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<System.String, System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet>` | Dedicated | FullySpecialized | Verified | - |
-| Composed | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.KeyedDisjointSet<System.String>` | ProblemMinimal | ProblemMinimal | Verified | - |
+| IndexedChainedDisjointSet | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.IndexedDisjointSets<System.String, DSAExperimentation.DataStructures.Graphs.Properties.HashMapVertexMap<System.String, System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet>` | General | Closed | Admitted | - |
+| IndexedHashQuickFind | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.IndexedDisjointSets<System.String, DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<System.String, System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.QuickFind>` | General | Closed | Admitted | - |
+| IndexedSortedForest | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.IndexedDisjointSets<System.String, DSAExperimentation.DataStructures.Associative.SortedArrayMap<System.String, System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.UnionFindForest<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.LinkBySize, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.PathHalving>>` | General | Closed | Admitted | - |
 | ParentMap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.ParentMapForest<System.String>` | Dedicated | FullySpecialized | Verified | - |
 | MemberLists | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.MemberListPartition<System.String>` | Dedicated | FullySpecialized | Verified | - |
 

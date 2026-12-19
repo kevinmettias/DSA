@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Associative;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
-using DSAExperimentation.DataStructures.Graphs.Properties;
+using DSAExperimentation.DataStructures.Capabilities.Partitions;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Partitions;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -10,7 +10,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // is a row of its own, and over the BCL dictionary with DisjointSet, the forest and quick-find, and over a sorted
 // array with the forest, so the map is an axis as the partition is; the forest kept in dictionaries over the keys;
 // and the member lists. Each arm builds its structure from the keys, so numbering them is in every row.
-public class KeyedDisjointSetsBenchmarks
+// Its arms are generated from KeyedDisjointSetsConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the partition, the declared baseline marked so; this class keeps the workload.
+[ArmConfigurations(typeof(KeyedDisjointSetsConfigurations))]
+public partial class KeyedDisjointSetsBenchmarks
 {
     private KeyedDisjointSetsWorkload _workload = null!;
 
@@ -23,40 +26,11 @@ public class KeyedDisjointSetsBenchmarks
     [GlobalSetup]
     public void Setup() => _workload = KeyedDisjointSetsWorkload.Build(Script, Count);
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public bool[] Composed() => KeyedDisjointSetsRun.Of(new KeyedDisjointSet<string>(_workload.Keys), _workload);
+    private IEnumerable<string> Keys => _workload.Keys;
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] IndexedChainedDisjointSet() =>
-        KeyedDisjointSetsRun.Of(new IndexedDisjointSets<string, HashMapVertexMap<string, int>, DisjointSet>(_workload.Keys, new(), count => new(count)), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] IndexedDisjointSet() =>
-        KeyedDisjointSetsRun.Of(new IndexedDisjointSets<string, HashVertexMap<string, int>, DisjointSet>(_workload.Keys, new(), count => new(count)), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] IndexedForest() =>
-        KeyedDisjointSetsRun.Of(new IndexedDisjointSets<string, HashVertexMap<string, int>, UnionFindForest<LinkBySize, PathHalving>>(_workload.Keys, new(), count => new(count)), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] IndexedQuickFind() =>
-        KeyedDisjointSetsRun.Of(new IndexedDisjointSets<string, HashVertexMap<string, int>, QuickFind>(_workload.Keys, new(), count => new(count)), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] IndexedSortedForest() =>
-        KeyedDisjointSetsRun.Of(new IndexedDisjointSets<string, SortedArrayMap<string, int>, UnionFindForest<LinkBySize, PathHalving>>(_workload.Keys, new(), count => new(count)), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] ParentMap() => KeyedDisjointSetsRun.Of(new ParentMapForest<string>(_workload.Keys), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] MemberLists() => KeyedDisjointSetsRun.Of(new MemberListPartition<string>(_workload.Keys), _workload);
+    private bool[] Arm<TSets>(TSets configuration)
+        where TSets : IKeyedDisjointSets<string> =>
+        KeyedDisjointSetsRun.Of(configuration, _workload);
 }
