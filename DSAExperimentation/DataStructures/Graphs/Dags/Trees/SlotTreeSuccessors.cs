@@ -5,9 +5,10 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 // dedicated binary tree reaches the graph, DAG and tree algorithms through one adapter, and it is the
 // dedicated derivation's successor value in phase 3's comparison.
 //
-// The tree promise is the structure's, not this adapter's: it adds no check, so what it reaches keeps
-// ITreeSuccessors' promise exactly when the nodes behind the slots do - by construction for a tree a
-// BinaryTreeForm built, and by the caller's precondition for a hand-wired BinaryTreeNode (D15).
+// The tree promise is the structure's, not this adapter's: it adds no check, so it carries whichever
+// realization the nodes behind the slots have (ARCHITECTURE.md §21.7) - validated for a tree a
+// BinaryTreeForm built (the form validated its copy), and the caller's precondition for a hand-wired
+// BinaryTreeNode (D15), whose Left and Right stay mutable.
 /// <summary>A slots witness seen as a tree successor topology, through the compacting slot view.</summary>
 /// <typeparam name="TVertex">The node type whose slots these are.</typeparam>
 /// <typeparam name="TSlots">The slot witness of one vertex.</typeparam>

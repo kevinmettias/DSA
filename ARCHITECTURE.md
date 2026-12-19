@@ -8714,9 +8714,16 @@ says which, since the claim's type is the same in all three (the external review
 
 | Realization | Meaning | Witnesses |
 | --- | --- | --- |
-| Construction-preserved | The representation cannot express the violation | `HeapArraySuccessors` (index arithmetic), `SegmentTreeSuccessors` (the arena built from the leaf count), `FenwickQueryTreeSuccessors`/`FenwickUpdateTreeSuccessors` (parent steps), a trie built through its own operations (a node's public child store aside) |
-| Validated | A check establishes it for as long as what it checked cannot change | `BinaryTreeForm` (validated and copied once, its arrays unreachable through its API) and the witnesses derived from it, `ParentArraySuccessors` (its tables built once) |
-| Trusted | The caller's precondition | `BinaryTreeTopology` over a hand-wired `BinaryTreeNode` (D15), `RootedTreeTopology` over a hand-built `RootedTreeNode`, whose `Children` list is public, and both over nodes a validating builder produced, once those nodes are mutated |
+| Construction-preserved | The representation cannot express the violation | `HeapArraySuccessors` (index arithmetic), `DaryHeapSuccessors` (index arithmetic within the count), `SegmentTreeSuccessors` (the arena built from the leaf count), `FenwickQueryTreeSuccessors`/`FenwickUpdateTreeSuccessors` (parent steps), a trie built through its own operations (a node's public child store aside) |
+| Validated | A check establishes it for as long as what it checked cannot change | `BinaryTreeForm` (validated and copied once, its arrays unreachable through its API) and the tree and DAG witnesses derived from it, `ParentArraySuccessors` (validated once, its tables built once and unexposed for writing), `BoundedTree`, `RightToLeftBinaryTree`, `PositionalDag`, and the right-to-left configurations `BoundedTreeAsRightToLeftBinaryTree`, `PositionalGraphAsRightToLeftBinaryTree` and `PositionalDagAsRightToLeftBinaryTree` (whose tree check also relies on `PositionalDag`'s validation) — all validated at construction over state with no mutation surface |
+| Trusted | The caller's precondition | `BinaryTreeTopology` over a hand-wired `BinaryTreeNode` (D15), `RootedTreeTopology` over a hand-built `RootedTreeNode`, whose `Children` list is public, `QuadTreeSuccessors` over a hand-built `QuadTreeNode` (its full-or-none shape checked per access, not frozen), and the mutable nodes a validating builder produced, once those nodes are mutated |
+
+A constructor that checks is **validated**, even though the check happens at construction;
+construction-preserved means the representation cannot express the violation at all, not that a
+constructor inspected the input. The three realizations are distinct: `BinaryTreeForm`'s
+validation is not the arithmetic construction preservation of `HeapArraySuccessors`, and a
+validating constructor does not change a mutable `BinaryTreeNode` into a construction-preserved
+witness.
 
 A validation lasts only while what it checked cannot change, so a validated constructor does not
 make a mutable representation invariant-preserving (owner, 2026-12-06). The nodes
@@ -8726,10 +8733,12 @@ form was validated, and `Build` checks that every node reaches the root - but `L
 claim rests on whoever mutates. An implicit arithmetic topology is construction-preserved within
 its valid vertex domain, the indices its count or size admits.
 
-An adapter that adds no check - `StaticDagSuccessors`, `StaticTreeSuccessors`, `SlotTreeSuccessors` -
-carries whichever realization the witness it adapts has. A witness that cannot realize a tier claims
-the weaker one instead: the linked-list witnesses claim only the graph tier, since a list can be made
-cyclic (c8bce0f7b). The three are not ranked by usefulness - a trusted mutable node is how a caller
+An adapter that adds no check - `StaticDagSuccessors`, `StaticTreeSuccessors`, `SlotTreeSuccessors`,
+`SlotTreeAsBinaryTree`, `SlotTreeAsRightToLeftBinaryTree` - carries whichever realization the witness
+or representation it adapts has: validated for a `BinaryTreeForm`, construction-preserved for its
+arithmetic relatives, and the caller's precondition for hand-wired mutable nodes. A witness that
+cannot realize a tier claims the weaker one instead: the linked-list witnesses claim only the graph
+tier, since a list can be made cyclic (c8bce0f7b). The three are not ranked by usefulness - a trusted mutable node is how a caller
 builds a tree incrementally - but an engine that skips its defenses relies on the claim, so a
 trusted claim moves the obligation to whoever builds the input.
 

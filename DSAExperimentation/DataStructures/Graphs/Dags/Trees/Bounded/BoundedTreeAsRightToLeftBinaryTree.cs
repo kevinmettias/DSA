@@ -8,7 +8,8 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded;
 // view and the reversing view kept, so the configuration states the contract over the general bounded-tree
 // machinery rather than replacing it. C# cannot make BoundedTreeSuccessors implement IRightToLeftBinaryTree
 // for these type arguments alone, so this struct declares it and forwards; the forwarding is part of the arm's
-// cost (ARCHITECTURE 21.10).
+// cost (ARCHITECTURE 21.10). Realization (ARCHITECTURE.md §21.7): validated through the wrapped BoundedTree,
+// which validated the rooted-tree shape at construction and exposes no mutation.
 /// <summary>A binary bounded tree whose children enumerate right to left, stating IRightToLeftBinaryTree.</summary>
 /// <param name="tree">The binary bounded tree.</param>
 public readonly struct BoundedTreeAsRightToLeftBinaryTree(BoundedTree<BinaryArity> tree)

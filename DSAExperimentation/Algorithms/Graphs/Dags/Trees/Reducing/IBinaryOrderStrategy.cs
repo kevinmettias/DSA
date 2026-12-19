@@ -11,7 +11,7 @@ namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Reducing;
 // strategy here; they are the tree tier's depth-first Enter and Exit over the compacted slots.
 //
 // The binary tier has no visit guard: the source must present a tree - no cycle and no shared child -
-// which holds by construction for a BinaryTreeForm's slots and by the caller's precondition for a
+// which holds by validation for a BinaryTreeForm's slots and by the caller's precondition for a
 // hand-wired BinaryTreeNode (D15), as InOrderReduceOrder documents for the dedicated node.
 /// <summary>The order a binary reduce visits nodes in, read by slot so a child's position is kept.</summary>
 /// <typeparam name="TVertex">A node of the tree.</typeparam>

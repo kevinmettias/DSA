@@ -10,6 +10,8 @@ namespace DSAExperimentation.DataStructures.Graphs.Positional;
 // compressed edge runs, the reversing view over them, and a position scan for each slot. C# cannot make the
 // graph's successor witness implement IRightToLeftBinaryTree for these bindings alone, so this struct declares
 // the contract and forwards; the forwarding is part of the arm's cost (ARCHITECTURE 21.10).
+// Realization (ARCHITECTURE.md §21.7): validated at configuration; the wrapped graph exposes no mutation,
+// so the tree-shape check lasts for the configuration's lifetime.
 /// <summary>A positional graph checked to be a binary tree, stating IRightToLeftBinaryTree over its general machinery.</summary>
 public readonly struct PositionalGraphAsRightToLeftBinaryTree
     : IRightToLeftBinaryTree<int, ReversedPositionalChildren, PositionalSlots>

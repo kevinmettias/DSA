@@ -8,9 +8,11 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 // forms' indices are never compared.
 //
 // The constructor validates the tree promise once: every slot in range, no node reached twice,
-// exactly one root and every node reached from it. Acyclicity, unique ancestry and connectivity then
-// hold by construction for every witness derived from the form, as ParentArraySuccessors validates
-// its array. The arrays are copied in and never written again, so the form is immutable.
+// exactly one root and every node reached from it. Realization (ARCHITECTURE.md §21.7): validated,
+// not construction-preserved and not trusted. The arrays are copied in and never written again, so
+// the validation lasts for the form's lifetime, and a witness derived from the form that declares a
+// tier carries that validated realization; it is not the arithmetic construction-preserved kind,
+// where the representation cannot express the violation.
 /// <summary>A binary tree as values and slot indices, validated once, from which every representation is built.</summary>
 /// <typeparam name="TValue">The value each node holds.</typeparam>
 public sealed class BinaryTreeForm<TValue>

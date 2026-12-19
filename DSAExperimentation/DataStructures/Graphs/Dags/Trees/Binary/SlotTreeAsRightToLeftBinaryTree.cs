@@ -9,8 +9,8 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 // bounded arm it drops the arity witness, since binary is the representation's shape, not a parameter. C# cannot
 // make SlotTreeAsBinaryTree implement IRightToLeftBinaryTree for one order alone, so this struct declares the
 // contract and forwards; the forwarding is part of the arm's cost (ARCHITECTURE 21.10). The tree promise is the
-// representation's, as SlotTreeSuccessors states: by construction for a form, by the caller's precondition for
-// hand-wired nodes.
+// representation's, as SlotTreeSuccessors states: validated for a form (whose copy the form validated at
+// construction), and the caller's precondition for hand-wired nodes.
 /// <summary>A binary tree reached through any slots source, whose children enumerate right to left.</summary>
 /// <typeparam name="TVertex">The vertex type the source reaches.</typeparam>
 /// <typeparam name="TSlots">A vertex's two slots.</typeparam>

@@ -5,6 +5,8 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded;
 // tree and keeps no graph machinery, no edge list, no position labels - while the arity is a static witness
 // (IArity) and the enumeration order an injected policy (BoundedTreeSuccessors' IChildOrder). Vertex v's
 // children sit at positions v * Degree to v * Degree + Degree - 1 of one array, -1 where a position is empty.
+// Realization (ARCHITECTURE.md §21.7): validated at construction; the positions are copied by the constructor
+// and no mutation surface exposes them, so the check lasts for the tree's lifetime.
 /// <summary>A rooted tree whose vertices each have a fixed number of child positions.</summary>
 /// <typeparam name="TArity">The number of child positions per vertex.</typeparam>
 public sealed class BoundedTree<TArity>

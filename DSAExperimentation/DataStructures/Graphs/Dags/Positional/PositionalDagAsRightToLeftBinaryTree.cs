@@ -14,6 +14,9 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Positional;
 // configuration; the logic relied on instead is the DAG's own check when it was built. C# cannot make the DAG's
 // witness implement IRightToLeftBinaryTree for these bindings alone, so this struct declares the contract and
 // forwards, and the forwarding is part of the arm's cost (ARCHITECTURE 21.10).
+// Realization (ARCHITECTURE.md §21.7): validated - the DAG validated acyclicity at construction, which lasts
+// because the graph exposes no mutation, and this configuration validates arity and single parentage; both
+// rely on the same upstream check rather than trusting the caller.
 /// <summary>A positional DAG checked to be a binary tree, stating IRightToLeftBinaryTree over its general machinery.</summary>
 public readonly struct PositionalDagAsRightToLeftBinaryTree
     : IRightToLeftBinaryTree<int, ReversedPositionalChildren, PositionalSlots>

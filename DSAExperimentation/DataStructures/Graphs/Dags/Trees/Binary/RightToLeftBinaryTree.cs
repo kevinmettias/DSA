@@ -7,6 +7,8 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 // binary tree it eliminates every dimension they keep: topology, arity and order are fixed by its code.
 //
 // A struct over the shared arrays, so a consumer's copy reads the one tree. Absent children are -1.
+// Realization (ARCHITECTURE.md §21.7): validated at construction; the constructor copies both child arrays
+// and exposes none for writing, so the root-and-shape check lasts for the tree's lifetime.
 /// <summary>A binary tree over left and right child arrays whose children enumerate right to left, with nothing configurable.</summary>
 public readonly struct RightToLeftBinaryTree : IRightToLeftBinaryTree<int, RightToLeftBinaryChildren, RightToLeftBinarySlots>
 {

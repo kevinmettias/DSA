@@ -2,11 +2,13 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 
 // A parent array read as a tree topology: node i's parent is parent[i], and the children table is
 // built once by scanning in id order, which is the order ParentArrayTree.Build lists the same
-// children in. The unique-ancestry promise is kept by construction: the array is validated here,
-// with exactly the rule P2.5's row states (one root, in-range entries, every id reaching the root),
-// so a cyclic, second-root or unreachable array cannot become a vertex of a tree-tier walk. The rule
-// lives once in ParentArrayValidation, shared with ParentArrayTree.Build, so a witness and a built
-// tree cannot disagree on which arrays are trees.
+// children in. Realization (ARCHITECTURE.md §21.7): validated, not construction-preserved and not
+// trusted. The constructor validates the array with exactly the rule P2.5's row states (one root,
+// in-range entries, every id reaching the root), then copies the children into tables it never
+// exposes for writing, so a cyclic, second-root or unreachable array cannot become a vertex of a
+// tree-tier walk and the check lasts for the witness's lifetime. The rule lives once in
+// ParentArrayValidation, shared with ParentArrayTree.Build, so a witness and a built tree cannot
+// disagree on which arrays are trees.
 //
 // The two tables are built once and never written again, so a copy shares an answer nobody changes;
 // that is why check-value-sharing's finding here is waived in suppressions.json rather than repaired
