@@ -17,7 +17,7 @@ public sealed partial class FamilyDeclarationsTests
     [Fact]
     public void All_DeclaresTheAuthorizedFamilies() =>
         Assert.Equal(
-            ["AllocatorConfigurations", "BoundedDequeConfigurations", "BoundedQueueConfigurations", "CommonPrefixConfigurations",
+            ["AllocatorConfigurations", "ArrayTreeWalkConfigurations", "BoundedDequeConfigurations", "BoundedQueueConfigurations", "CommonPrefixConfigurations",
              "CompleteTreeHeapConfigurations", "ContiguousAllocatorConfigurations", "CursorSequenceConfigurations",
              "DeadlineQueueConfigurations", "DequeConfigurations", "DisjointSetsConfigurations", "ExpiringSetConfigurations",
              "FoldTierConfigurations", "GenerationalArenaConfigurations",
@@ -29,7 +29,7 @@ public sealed partial class FamilyDeclarationsTests
              "PropertyMapConfigurations", "QueueConfigurations", "RangeAddRangeQueryConfigurations", "RectangleQueryConfigurations",
              "ReduceOrderConfigurations", "SmallestFreeAllocatorConfigurations", "StackConfigurations",
              "SubstringIndexConfigurations", "TreeFoldEvaluationConfigurations", "UnweightedRepresentationConfigurations",
-             "WeightedSuccessorsConfigurations",
+             "VisitGuardConfigurations", "WeightedSuccessorsConfigurations",
              "WindowAggregateConfigurations", "XorMultisetConfigurations"],
             FamilyDeclarations.All.Select(family => family.Declaration.Name));
 

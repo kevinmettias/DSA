@@ -1,8 +1,7 @@
 using DSAExperimentation.DataStructures;
-using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
-using DSAExperimentation.Algorithms.Graphs.Folding;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Traversal;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -12,7 +11,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // arms answer the same node count by construction, so the row is the cost the array witness adds or
 // saves over the class-node representation on a balanced tree. The phase measurement judges it; no
 // claim is made here.
-public class ArrayTreeWalkBenchmarks
+// Its arms are generated from ArrayTreeWalkConfigurations (phase 5): one per configuration declared benchmarked, each Arm
+// over the walk strategy, the declared baseline marked so; this class keeps the tree.
+[ArmConfigurations(typeof(ArrayTreeWalkConfigurations))]
+public partial class ArrayTreeWalkBenchmarks
 {
     private RootedTreeNode _root = null!;
 
@@ -45,39 +47,9 @@ public class ArrayTreeWalkBenchmarks
         return parent;
     }
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int ClassNodes() =>
-        TreeFold.Fold<
-            RootedTreeNode,
-            RootedTreeTopology,
-            ListChildren<RootedTreeNode>,
-            CountNodes<RootedTreeNode>,
-            int>(_root);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int ArrayIndices() =>
-        TreeFold.Fold<ParentArraySuccessors, int, OffsetChildren, CountNodes<int>, int>(
-            _successors, 0, default);
-
-    // check-test-coverage: allow-untested -- the fold algebra is a private helper implementing
-    // IFoldAlgebra for the two arms: the harness invokes its arms, and the agreement of their answers
-    // is BenchmarkArmsTests' rule, not a test of this helper in its own right.
-    private readonly struct CountNodes<TNode> : IFoldAlgebra<TNode, int>
-    {
-        public int Empty => 0;
-
-        public int Combine(TNode node, ReadOnlySpan<int> children)
-        {
-            var count = 1;
-
-            foreach (var child in children)
-            {
-                count += child;
-            }
-
-            return count;
-        }
-    }
+    private int Arm<TWalk>(TWalk configuration)
+        where TWalk : struct, ArrayTreeWalkConfigurations.IArrayTreeWalk<TWalk> =>
+        TWalk.Count(configuration, _root, _successors);
 }

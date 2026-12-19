@@ -29,6 +29,25 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | QueueInIntHeap | `DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IntMinBinaryHeap>` | General | Closed | Verified | - |
 | Scan | `DSAExperimentation.Mechanisms.Allocation.ScanSmallestFreeAllocator` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## ArrayTreeWalkConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: ClassNodes, ArrayIndices |
+| Contract | `DSAExperimentation.Experiments.Families.Traversal.ArrayTreeWalkConfigurations.IArrayTreeWalk<TSelf>` - law suite none |
+| Dimension | roles: Dedicated (1), General (1) |
+| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 1 (ArrayIndices) |
+| Experimental | Admitted (2); benchmarked 2 of 2; baseline `ClassNodes`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Traversal.ArrayTreeWalkConfigurations`; benchmark `ArrayTreeWalkBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| ClassNodes | `DSAExperimentation.Experiments.Families.Traversal.ArrayTreeWalkConfigurations.ClassNodeWalkStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| ArrayIndices | `DSAExperimentation.Experiments.Families.Traversal.ArrayTreeWalkConfigurations.ArrayIndexWalkStrategy` | General | Closed | Admitted | - |
+
 ## BoundedDequeConfigurations
 
 | Level | Coverage |
@@ -977,6 +996,25 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Compressed | `DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedSuccessors` | General | Closed | Verified | - |
 | SortedEdges | `DSAExperimentation.DataStructures.Graphs.Adjacency.SortedEdgeSuccessors` | General | Closed | Verified | - |
 | BitMatrix | `DSAExperimentation.DataStructures.Graphs.Adjacency.BitMatrixSuccessors` | General | Closed | Verified | - |
+
+## VisitGuardConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: Unguarded, Tracked |
+| Contract | `DSAExperimentation.Experiments.Families.Traversal.VisitGuardConfigurations.IVisitGuardTier<TSelf>` - law suite none |
+| Dimension | roles: Dedicated (1), General (1) |
+| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 1 (Tracked) |
+| Experimental | Admitted (2); benchmarked 2 of 2; baseline `Unguarded`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Traversal.VisitGuardConfigurations`; benchmark `VisitGuardBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Unguarded | `DSAExperimentation.Experiments.Families.Traversal.VisitGuardConfigurations.UnguardedTierStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| Tracked | `DSAExperimentation.Experiments.Families.Traversal.VisitGuardConfigurations.TrackedTierStrategy` | General | Closed | Admitted | - |
 
 ## WeightedSuccessorsConfigurations
 

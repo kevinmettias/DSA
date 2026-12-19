@@ -1,6 +1,7 @@
 using DSAExperimentation.Benchmarks.Fixtures;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.Algorithms.Graphs.Reducing;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Traversal;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -8,7 +9,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // the unguarded visit a tree's unique ancestry allows, Reduce.Graph the tracked visit an arbitrary
 // graph needs. Same order, same algebra, same answer, so the ratio is the cost of the graph tier's
 // visited-set guard and nothing else.
-public class VisitGuardBenchmarks
+// Its arms are generated from VisitGuardConfigurations (phase 5): one per configuration declared benchmarked, each Arm
+// over the tier strategy, the declared baseline marked so; this class keeps the tree.
+[ArmConfigurations(typeof(VisitGuardConfigurations))]
+public partial class VisitGuardBenchmarks
 {
     private BinaryTreeNode<int> _root = null!;
 
@@ -18,19 +22,10 @@ public class VisitGuardBenchmarks
     [GlobalSetup]
     public void Setup() => _root = BinaryTrees.Balanced(NodeCount);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int Unguarded()
-        => Reduce.Tree<
-            BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
-            DepthFirstReduceOrder<BinaryTreeNode<int>>, DistanceMapReduceAlgebra<BinaryTreeNode<int>>,
-            Dictionary<BinaryTreeNode<int>, int>>(_root).Count;
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int Tracked()
-        => Reduce.Graph<
-            BinaryTreeNode<int>, BinaryTreeTopology<int>, BinaryTreeChildren<int>,
-            DepthFirstReduceOrder<BinaryTreeNode<int>>, DistanceMapReduceAlgebra<BinaryTreeNode<int>>,
-            Dictionary<BinaryTreeNode<int>, int>>(_root).Count;
+    private int Arm<TTier>(TTier configuration)
+        where TTier : struct, VisitGuardConfigurations.IVisitGuardTier<TTier> =>
+        TTier.Count(configuration, _root);
 }
+
