@@ -138,3 +138,81 @@ for. State the precondition - non-negative weights, and consistency when a heuri
 search - and the exchange argument for why the first pop is final; those two statements are the
 proof an interviewer is listening for. The library's engine adds only the type-parameter machinery
 that specializes the loop to the topology and inlines the weight operations.
+
+## Specialization: Frontier exploration to Shortest-path relaxation
+
+### The guarantee added
+
+Edges carry costs and each state carries the least cost found to it so far. With non-negative
+weights, a state's first removal from the frontier has its final least cost; A* keeps that guarantee
+when its estimate is consistent. The frontier's key is the accumulated cost, or the cost plus the
+estimate for A*.
+
+### The state and operations removed
+
+The caller-chosen frontier discipline of plain exploration is fixed to least-key order, and
+discovery-on-insert marking leaves: a state settled at its least cost is never revisited, a state
+whose cost is lowered is pushed again, and stale entries are skipped when they pop. The distance
+map, settled set and relaxation step replace the boolean visited guard and the arbitrary queue or
+stack order.
+
+### The proof obligation
+
+Every edge weight must be non-negative, and an A* estimate must be consistent: `h(u) <= w + h(v)`
+for every edge and `h(target) = 0`. The weight type must compare and add without overflow, and the
+topology must enumerate each state's outgoing edges with their weights. `ShortestPath` states these
+preconditions and never checks them.
+
+### What fails when the guarantee is false
+
+A negative edge can improve a state already settled, so the returned distance is confidently wrong;
+an admissible but inconsistent estimate can settle a state at a non-optimal cost because the engine
+never reopens it; an overflow makes a larger cost look smaller and reorders the frontier. A target
+that is never reached completes the whole reachable search instead of stopping early.
+
+### The complexity changed
+
+Plain exploration costs O(V + E) with O(1) frontier operations and O(V) memory for the frontier and
+guard. The weighted search with a binary heap costs O((V + E) log V) time, O(E) frontier entries in
+the worst case because relaxed states are re-pushed rather than decreased, and O(V) memory for the
+distance map and settled set. A* has the same worst-case bound and explores fewer states when its
+estimate is informative.
+
+### The specialization mechanism
+
+A capability added - weighted edges and the relaxation and settle-once steps - with a parameter
+fixed: the frontier's policy becomes least accumulated cost (plus an estimate), and the guard
+becomes a settled set beside the distance map.
+
+### How each property is realized
+
+At run time for the relaxation and stale-entry checks; by a static policy for the weight and
+heuristic types and the priority order; non-negativity and consistency stay the caller's
+precondition, never checked. The zero heuristic realizes Dijkstra as the same engine, and a named
+target stops the exploration when that state settles.
+
+### The abstractions eliminated
+
+The arbitrary frontier-order parameter over unit edges, the boolean discovery-on-insert guard, and
+any decrease-key operation: the settled set and distance map carry finality, and duplicate frontier
+entries are skipped instead.
+
+### The replaced contract
+
+Frontier exploration over a unit-weight relation, which answers reachability and discovery order:
+the weighted refinement answers least cost from the source to every reachable state, or to one
+target, by relaxing edges whose weights are non-negative; Dijkstra is the zero-heuristic
+configuration and A* the consistent-heuristic one.
+
+### The dimensions bound and left open
+
+Bound: the frontier's policy to least key, the guard to a distance map with a settled set, and the
+relation to weighted edges. Left open: the weighted topology and vertex identity, the weight type,
+the priority-queue implementation, the heuristic and whether a target stops the search. Eliminated:
+the arbitrary frontier order and discovery-on-insert marking.
+
+### The resource change
+
+The distance map and settled set add O(V) state beyond the guard; the frontier can hold O(E)
+entries because relaxation re-pushes rather than decreases; each frontier operation costs O(log V)
+instead of O(1). A* can save states explored, and the predecessor map for a path adds O(V).

@@ -1,3 +1,7 @@
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
+using DSAExperimentation.Algorithms.Graphs.Traversal.BreadthFirst;
+using DSAExperimentation.Algorithms.Graphs.Traversal.DepthFirst;
+using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Concepts;
@@ -15,6 +19,24 @@ internal sealed record FrontierExploration : Concept
     public override string Title => "Frontier exploration";
 
     public override IReadOnlyList<ConceptFamily> Families => [ConceptFamily.FrontierExploration];
+
+    // The frontier's shortest-path refinement (ARCHITECTURE 21.4): once edges carry costs, the frontier's
+    // key becomes the least accumulated cost (plus a consistent estimate for A*), and a state's first
+    // settlement is final under non-negative weights. The walkers are the general side and the
+    // ShortestPath engine the refined side; ShortestPathHeuristicBenchmarks is the evidence for the
+    // Dijkstra and A* configurations of the refined engine.
+    public static SpecializationRecord ToShortestPathRelaxation { get; } = new(
+        RelationshipEnd.Concept(typeof(FrontierExploration)),
+        RelationshipEnd.Concept(typeof(ShortestPathRelaxation)),
+        new SpecializationImplementations(
+            [
+                RelationshipEnd.LibraryType(typeof(BreadthFirstTraversal)),
+                RelationshipEnd.LibraryType(typeof(DepthFirstTraversal)),
+                RelationshipEnd.LibraryType(typeof(DepthFirstSearch)),
+            ],
+            [RelationshipEnd.LibraryType(typeof(ShortestPath))]),
+        typeof(ShortestPathHeuristicBenchmarks),
+        SpecializationKind.Refinement);
 
     // The frontier is a queue: expanding the oldest discovered state first completes the current
     // layer before the next, so a state's depth at discovery is its shortest edge count.
