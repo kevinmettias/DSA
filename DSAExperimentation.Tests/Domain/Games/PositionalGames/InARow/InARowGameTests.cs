@@ -128,13 +128,4 @@ public sealed partial class InARowGameTests
         where TShape : struct, IMnkShape
         => Negamax.Value<InARowGame<TShape, KOrMore>, Bitboard256Position, int>(
             new(MnkGame<TShape>.Board), default);
-
-    // The layer's contract on Connect Four's board under free placement, judged by shifts.
-    public sealed partial class ContractTests
-        : BitboardGameContractTests<
-            ConnectFourBoard, InARowGame<ConnectFourBoard, KOrMore>, Bitboard256Position>
-    {
-        protected override InARowGame<ConnectFourBoard, KOrMore> GameOn(BoardMask board) =>
-            new(board);
-    }
 }

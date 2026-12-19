@@ -13357,8 +13357,8 @@ second and third are written out by hand, once per consumer:
 
 - **P5.6 Core DSA families declared — BUILT 2026-12-18** (the review's High concern: experiment coverage
   remained concentrated in the eight mechanism families; its priority 1).
-  - Built: sixty-eight core DSA families and 398 configurations were added to the declaration model, taking it to
-    76 families and 454 configurations. Twenty-seven generate both law configurations and benchmark arms:
+  - Built: sixty-nine core DSA families and 400 configurations were added to the declaration model, taking it to
+    77 families and 456 configurations. Twenty-seven generate both law configurations and benchmark arms:
     `WindowAggregateConfigurations` (8), `OrderStatisticSetConfigurations` (5),
     `RangeAddRangeQueryConfigurations` (7), `CommonPrefixConfigurations` (5),
     `ParetoFrontierConfigurations` (2), `PropertyMapConfigurations` (6),
@@ -13414,8 +13414,9 @@ second and third are written out by hand, once per consumer:
     `TrieKeyConfigurations` (6, with hook-based `TrieContractTests`), `RightToLeftBinaryTreeContractsConfigurations`
     (6, with hook-based `RightToLeftBinaryTreeContractTests`), `BinaryTreeOrderContractsConfigurations` (2, with
     hook-based `BinaryTreeOrderContractTests`), `TreeSuccessorContractsConfigurations` (11, with hook-based
-    `TreeSuccessorsContractTests`) and `DagSuccessorContractsConfigurations` (3, with hook-based
-    `DagSuccessorsContractTests`) generate their law configurations from hand-written law files or new suites,
+    `TreeSuccessorsContractTests`), `DagSuccessorContractsConfigurations` (3, with hook-based
+    `DagSuccessorsContractTests`) and `BitboardGameContractsConfigurations` (2, with hook-based
+    `BitboardGameContractTests`) generate their law configurations from hand-written law files or new suites,
     leaving their benchmark classes hand-written where the arms are not one per configuration.
     `ConfigurationAttribute.LawSuiteArguments` supplies a multi-parameter suite's extra generic arguments after the
     factory's return type; `LawSuiteShape` and `LawConfigurationWriter` support and validate any suite arity and an
@@ -13437,14 +13438,15 @@ second and third are written out by hand, once per consumer:
     `BinaryTreeOrderContractTests` closes over
     `BinaryTreeOrderContractsConfigurations.IBinaryTreeOrderHooks<TSource, TVertex, TSlots>` supplying the search
     tree's source, root, node count and vertex values; `DagSuccessorsContractTests` and `TreeSuccessorsContractTests`
-    close over hooks types supplying the witness and roots.
+    close over hooks types supplying the witness and roots; `BitboardGameContractTests` closes over a hooks type
+    supplying the game over a board.
     `ConfigurationAttribute.ArmName` overrides a benchmark arm's name where the historical
     arm name differs from the configuration's (`Dedicated` generating `ThroughTheContract`); the disjoint-sets
     benchmark now generates its direct-vs-contract arms, with `DirectOverDisjointSet` admitted as the
     outside-the-contract baseline.
     `PriorityQueueContractTests` and `IndexedPriorityQueueContractTests` close over `<TQueue, TOrder>`, and the
     indexed stamped-map configuration uses the public `DenseRangeVertices` instead of the tests' internal
-    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 454 configuration rows.
+    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 456 configuration rows.
     Core, Learning, generator/declaration, migrated harness and compatibility tests pass; no benchmark timing run
     was made and P5.3's A/A remains pending.
   - Change: extend the declaration model to the core DSA specialization experiments:

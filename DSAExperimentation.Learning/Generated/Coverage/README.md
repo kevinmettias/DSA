@@ -137,6 +137,25 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | SetMasks | `DSAExperimentation.Experiments.Families.GameSearch.BitboardGameConfigurations.SetMasksStrategy` | Dedicated | FullySpecialized | Admitted | - |
 | Shifts | `DSAExperimentation.Experiments.Families.GameSearch.BitboardGameConfigurations.ShiftsStrategy` | General | Closed | Admitted | - |
 
+## BitboardGameContractsConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: FreePlacement, InARow |
+| Contract | `DSAExperimentation.Domain.Games.PositionalGames.IBitboardGame<TState>` - law suite `BitboardGameContractTests` |
+| Dimension | roles: General (2) |
+| Frontier | rungs: 4 Closed (2) |
+| Composition | general or partially bound: 2 (FreePlacement, InARow) |
+| Experimental | Verified (2); benchmarked 0 of 2; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.GameSearch.BitboardGameContractsConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| FreePlacement | `DSAExperimentation.Domain.Games.PositionalGames.BitboardGame<DSAExperimentation.Domain.Games.PositionalGames.FreePlacement>` | General | Closed | Verified | - |
+| InARow | `DSAExperimentation.Domain.Games.PositionalGames.InARow.InARowGame<DSAExperimentation.Domain.Games.PositionalGames.InARow.ConnectFourBoard, DSAExperimentation.Domain.Games.PositionalGames.InARow.KOrMore>` | General | Closed | Verified | - |
+
 ## BoundedDequeConfigurations
 
 | Level | Coverage |

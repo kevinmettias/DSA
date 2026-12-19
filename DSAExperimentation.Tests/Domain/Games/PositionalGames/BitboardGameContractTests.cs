@@ -1,6 +1,7 @@
 using DSAExperimentation.Domain.Games.PositionalGames;
 using DSAExperimentation.Domain.Games.PositionalGames.InARow;
 using DSAExperimentation.Domain.Games.Turns;
+using DSAExperimentation.Experiments.Families.GameSearch;
 
 namespace DSAExperimentation.Tests.Domain.Games.PositionalGames;
 
@@ -11,9 +12,10 @@ namespace DSAExperimentation.Tests.Domain.Games.PositionalGames;
 // game on a board. Every rule is held to PositionalGame's, the generic winning-set rule over
 // MnkGame's lines on an array of owners: the moves and their numbering, each claim's verdict and
 // the value at the end, over random games played to their end, and the refusals.
-public abstract partial class BitboardGameContractTests<TShape, TGame, TState>
+public abstract partial class BitboardGameContractTests<TGame, TState, TShape, THooks>
     where TShape : struct, IMnkShape
     where TGame : struct, IBitboardGame<TState>
+    where THooks : BitboardGameContractsConfigurations.IBitboardGameHooks<TGame, TState, TShape>
 {
     private const int RandomGames = 150;
     private const int Seed = 1950;
@@ -101,7 +103,7 @@ public abstract partial class BitboardGameContractTests<TShape, TGame, TState>
         Assert.All(PlayedGames(), game => Assert.Equal(game.Expected, game.Found));
 
     // Builds the game on a board of the shape.
-    protected abstract TGame GameOn(BoardMask board);
+    private static TGame GameOn(BoardMask board) => THooks.GameOn(board);
 
     private TGame Full() => GameOn(MnkGame<TShape>.Board);
 

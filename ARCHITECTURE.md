@@ -6674,7 +6674,7 @@ values unless that measures slower than making and unmaking moves. The foundatio
   configuration needing a hand-written test or arm cannot pass as admitted. No library, declaration or arm behavior
   changed; test names and benchmark cases are unchanged.
 - **Core DSA families declared (the review's priority 1; phase 5 extension).** The eight mechanism families'
-  declarations were extended to sixty-eight core DSA families, taking the declared set to 76 families and 454
+  declarations were extended to sixty-nine core DSA families, taking the declared set to 77 families and 456
   configurations. Twenty-seven generated law configurations and benchmark arms:
   `WindowAggregateConfigurations` (8 configurations, `WindowAggregateImplementationBenchmarks`),
   `OrderStatisticSetConfigurations` (5, `OrderStatisticImplementationBenchmarks`), `RangeAddRangeQueryConfigurations`
@@ -6751,16 +6751,17 @@ values unless that measures slower than making and unmaking moves. The foundatio
   the representation and answer its root) and `RightToLeftBinaryTreeReadingsConfigurations` (7,
   `RightToLeftBinaryTreeRightSideBenchmarks` and its `SecondBenchmark`, `RightToLeftBinaryTreeReverseInOrderBenchmarks`,
   whose prepared strategies read the right side and reverse in-order, with the array-view helpers moved into the
-  declarations assembly). Twelve gained generated law configurations only: `SubstringIndexConfigurations` (4),
+  declarations assembly). Thirteen gained generated law configurations only: `SubstringIndexConfigurations` (4),
   `PriorityQueueConfigurations` (25), `CompleteTreeHeapConfigurations` (14),
   `MeldablePriorityQueueConfigurations` (16), `IndexedPriorityQueueConfigurations` (8),
   `WeightedSuccessorsConfigurations` (2), `MutableSequenceConfigurations` (4),
   `TrieKeyConfigurations` (6), `RightToLeftBinaryTreeContractsConfigurations` (6, whose hook types build each
   random tree and read its labels, referenced as extra suite arguments), `BinaryTreeOrderContractsConfigurations`
   (2, whose hook types supply the search tree's source, root, count and values),
-  `TreeSuccessorContractsConfigurations` (11, whose hook types supply the tree witness and roots over a fixture) and
-  `DagSuccessorContractsConfigurations` (3, whose hook types supply the DAG witness and roots over a fixture); their
-  benchmark experiments, where present, are declared in the benchmark-only families above.
+  `TreeSuccessorContractsConfigurations` (11, whose hook types supply the tree witness and roots over a fixture),
+  `DagSuccessorContractsConfigurations` (3, whose hook types supply the DAG witness and roots over a fixture) and
+  `BitboardGameContractsConfigurations` (2, whose hook types build the game over a board); their benchmark
+  experiments, where present, are declared in the benchmark-only families above.
   - *Model.* `ConfigurationAttribute` gains `LawSuiteArguments`, the generic arguments a multi-parameter law suite
     takes after the factory's return type; `LawSuiteShape` closes a suite of any arity from those arguments, accepts
     an abstract `Create` or `Build` method as the generated override's target, and `LawConfigurationWriter` refuses
@@ -6794,7 +6795,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
     `BinaryTreeOrderContractsConfigurations.IBinaryTreeOrderHooks<TSource, TVertex, TSlots>` supplying the search
     tree's source, root, node count and vertex values. `DagSuccessorsContractTests` and its tree refinement close over
     hooks types supplying the witness and roots (`IDagSuccessorsHooks` and `ITreeSuccessorsHooks`), with generated
-    configurations empty over the closed witness types. `ConfigurationAttribute` gains
+    configurations empty over the closed witness types. `BitboardGameContractTests` closes over
+    `BitboardGameContractsConfigurations.IBitboardGameHooks<TGame, TState, TShape>` supplying the game over a board.
+    `ConfigurationAttribute` gains
     `ArmName` for a benchmark arm whose historical name differs from its configuration's name (the disjoint set's
     `Dedicated` configuration generating `ThroughTheContract`); the disjoint-sets benchmark now also generates its
     outside-the-contract `DirectOverDisjointSet` baseline as an admitted configuration and all contract arms.
@@ -6804,12 +6807,12 @@ values unless that measures slower than making and unmaking moves. The foundatio
     `DenseRangeVertices` in place of the tests project's internal `ArrayVertices` fixture (same 0..keys-1 dense
     universe) so the declarations assembly can name it.
   - *Generators and tests.* All 280 core benchmark configurations generate arms across the fifty-six benchmark
-    declarations and their twelve second benchmark classes through arm templates (normal, named or prepared); all 275
+    declarations and their twelve second benchmark classes through arm templates (normal, named or prepared); all 277
     new law configurations are generated from declarations. The new generator probes cover the suite arguments and
-    refusal; `FamilyDeclarationsTests` and `FamilyDeclarationsBenchmarkTests` cover all 76 families and both
+    refusal; `FamilyDeclarationsTests` and `FamilyDeclarationsBenchmarkTests` cover all 77 families and both
     benchmark classes of each family that names one, with `ArmConstructions` counting each distinct configuration
     type once per arm. Core tests pass; Learning tests pass 302; the fixed and migrated benchmark harnesses and
-    generator probes pass. The learning index and coverage page are regenerated (454 configuration rows each). No
+    generator probes pass. The learning index and coverage page are regenerated (456 configuration rows each). No
     timed benchmark run was performed for this extension; P5.3's A/A remains the phase measurement pass. No
     priority-1 experiment area from the review remains open.
 
