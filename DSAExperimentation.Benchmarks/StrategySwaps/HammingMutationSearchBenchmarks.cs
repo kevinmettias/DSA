@@ -1,9 +1,11 @@
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Hamming;
 using DSAExperimentation.Benchmarks.Fixtures;
-using DSAExperimentation.Domain.Computing.Hashing;
-using DSAExperimentation.Domain.Language.English;
 using DSAExperimentation.DataStructures.Associative;
 using DSAExperimentation.DataStructures.Graphs.Hamming;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Hamming;
+using DSAExperimentation.Domain.Computing.Hashing;
+using DSAExperimentation.Domain.Language.English;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Graphs;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -12,7 +14,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // dense universe over the allowed words plus the start, whose guard is a bool array keyed by a word's
 // own rank. Both arms generate the same one-character mutations and filter them by the same allowed
 // set, so the row is the search's cost. The universe, the set and the endpoints are built in setup.
-public class HammingMutationSearchBenchmarks
+// Its arms are generated from HammingMutationSearchConfigurations (phase 5): one per configuration declared
+// benchmarked, each Arm over the search strategy, the declared baseline marked so; this class keeps the workload.
+[ArmConfigurations(typeof(HammingMutationSearchConfigurations))]
+public partial class HammingMutationSearchBenchmarks
 {
     private const int WordLength = 6;
     private const int RandomSeed = 127;
@@ -43,11 +48,9 @@ public class HammingMutationSearchBenchmarks
         _vertices = new HammingVertices(HammingValues.Build([first, .. words]));
     }
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int? ReferenceSearch() => HammingSearch.MutationDistance<EnglishLowercase>(_start, _target, _allowed);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int? ValueVertex() => HammingValueDistances.MutationDistance(_successors, _vertices, _start, _target);
+    private int? Arm<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, HammingMutationSearchConfigurations.IHammingMutationSearchStrategy<TStrategy> =>
+        TStrategy.Distance(configuration, _start, _target, _allowed, _successors, _vertices);
 }

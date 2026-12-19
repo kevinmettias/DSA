@@ -1,8 +1,10 @@
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Hamming;
 using DSAExperimentation.Benchmarks.Fixtures;
+using DSAExperimentation.DataStructures.Graphs.Hamming;
 using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Language.English;
-using DSAExperimentation.DataStructures.Graphs.Hamming;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Hamming;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Graphs;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -12,7 +14,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // values and the target built in setup, so the row is the two witnesses' cost and nothing else. The
 // target is the chain's last word, which the graph's extra pairwise edges may reach before the whole
 // component is explored.
-public class HammingValueDistanceBenchmarks
+// Its arms are generated from HammingValueDistanceConfigurations (phase 5): one per configuration declared
+// benchmarked, each Arm over the search strategy, the declared baseline marked so; this class keeps the workload.
+[ArmConfigurations(typeof(HammingValueDistanceConfigurations))]
+public partial class HammingValueDistanceBenchmarks
 {
     private const int WordLength = 6;
     private const int RandomSeed = 127;
@@ -48,11 +53,9 @@ public class HammingValueDistanceBenchmarks
         _targetValue = last;
     }
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int? ReferenceNode() => HammingDistances.To(_graph.Root, _target);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int? ValueVertex() => HammingValueDistances.To(_successors, _vertices, _rootValue, _targetValue);
+    private int? Arm<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, HammingValueDistanceConfigurations.IHammingValueDistanceStrategy<TStrategy> =>
+        TStrategy.Distance(configuration, _graph, _target, _successors, _vertices, _rootValue, _targetValue);
 }

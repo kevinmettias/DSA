@@ -446,6 +446,44 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | ReferenceNode | `DSAExperimentation.Experiments.Families.Graphs.GridShortestPathConfigurations.ReferenceNodeStrategy` | General | Closed | Admitted | - |
 | ValueVertex | `DSAExperimentation.Experiments.Families.Graphs.GridShortestPathConfigurations.ValueVertexStrategy` | General | Closed | Admitted | - |
 
+## HammingMutationSearchConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: ReferenceSearch, ValueVertex |
+| Contract | `DSAExperimentation.Experiments.Families.Graphs.HammingMutationSearchConfigurations.IHammingMutationSearchStrategy<TSelf>` - law suite none |
+| Dimension | roles: General (2) |
+| Frontier | rungs: 4 Closed (2) |
+| Composition | general or partially bound: 2 (ReferenceSearch, ValueVertex) |
+| Experimental | Admitted (2); benchmarked 2 of 2; baseline `ReferenceSearch`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.HammingMutationSearchConfigurations`; benchmark `HammingMutationSearchBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| ReferenceSearch | `DSAExperimentation.Experiments.Families.Graphs.HammingMutationSearchConfigurations.ReferenceSearchStrategy` | General | Closed | Admitted | - |
+| ValueVertex | `DSAExperimentation.Experiments.Families.Graphs.HammingMutationSearchConfigurations.ValueVertexStrategy` | General | Closed | Admitted | - |
+
+## HammingValueDistanceConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: ReferenceNode, ValueVertex |
+| Contract | `DSAExperimentation.Experiments.Families.Graphs.HammingValueDistanceConfigurations.IHammingValueDistanceStrategy<TSelf>` - law suite none |
+| Dimension | roles: General (2) |
+| Frontier | rungs: 4 Closed (2) |
+| Composition | general or partially bound: 2 (ReferenceNode, ValueVertex) |
+| Experimental | Admitted (2); benchmarked 2 of 2; baseline `ReferenceNode`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.HammingValueDistanceConfigurations`; benchmark `HammingValueDistanceBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| ReferenceNode | `DSAExperimentation.Experiments.Families.Graphs.HammingValueDistanceConfigurations.ReferenceNodeStrategy` | General | Closed | Admitted | - |
+| ValueVertex | `DSAExperimentation.Experiments.Families.Graphs.HammingValueDistanceConfigurations.ValueVertexStrategy` | General | Closed | Admitted | - |
+
 ## HeapSiftConfigurations
 
 | Level | Coverage |
