@@ -9605,6 +9605,15 @@ dotnet run -c Release --no-build --project DSAExperimentation.Benchmarks -- inli
   hot call. `BinaryTierOverFormSlots` and `BinaryTierOverDedicatedSlots` each try 36 and both decline
   `InOrderSlotsRecursion.Visit` as recursive/unprofitable; the dedicated arm's instantiation is over `__Canon`, the
   form's over `int`.
+- **Heap sift and fold tiers.** On `HeapSiftBenchmarks.Checksum`, `HandWritten` makes 98 inline attempts and
+  `GeneralWalk` 89; both decline the list growth and exception paths, and the general arm additionally declines
+  `TopDownWalk.Walk` as recursive and `TopDownTraversal.Walk` and `HeapArraySuccessors.ChildCountOf` as exceeding
+  the inline budget - the wrapper call and the witness constructor's helper, over the witness rebuild per pop the
+  class comment already records. On `FoldTierBenchmarks.Evaluate`, `TreeTier` makes 43 inline attempts,
+  `DagTier` 67 and `GraphTier` 80; the tree tier declines only the recursive `TreeFoldRecursion.Visit` and cold
+  paths, while the DAG and graph tiers additionally decline the added memo and guard work (`HashVertexMap.Set`,
+  `FoldStack.PopTo`/`Since`, `SizeAlgebra.Combine`, `HashSet<__Canon>.AddIfNotPresent`, `CycleCheckedFold.Close`)
+  on the inline budget, matching the state each tier adds.
 - **Representation matrix, graph tier and the tracked-guard cell.** The dense form arm (`GraphTierOverTreeForm`, 63
   attempts) and the new tracked-guard form arm (`GraphTierOverTreeFormTrackedGuard`, 91) separate guard storage from
   representation: the tracked arm declines `HashSet<int>`'s initialize, resize and comparer calls as the dedicated
