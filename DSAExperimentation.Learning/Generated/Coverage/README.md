@@ -689,6 +689,28 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | ScannedListMeldByMinimum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ScanMeldQueue<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - |
 | ScannedListMeldByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.ScanMeldQueue<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## MergeSortSequenceConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 5 configurations: ArrayDirect, ArraySequence, DynamicArraySequence, ListSequence, SegmentedSequence |
+| Contract | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.IMergeSortSequenceStrategy<TSelf>` - law suite none |
+| Dimension | roles: Dedicated (3), General (1), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (3), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 1 (ListSequence) |
+| Experimental | Admitted (5); benchmarked 5 of 5; baseline `ArrayDirect`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations`; benchmark `MergeSortSequenceBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| ArrayDirect | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.ArrayDirectStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| ArraySequence | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.ArraySequenceStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| DynamicArraySequence | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.DynamicArraySequenceStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| ListSequence | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.ListSequenceStrategy` | General | Closed | Admitted | - |
+| SegmentedSequence | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.SegmentedSequenceStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - |
+
 ## MultiPatternMatcherConfigurations
 
 | Level | Coverage |

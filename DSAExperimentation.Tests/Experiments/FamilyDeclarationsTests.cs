@@ -23,7 +23,7 @@ public sealed partial class FamilyDeclarationsTests
              "FoldTierConfigurations", "GenerationalArenaConfigurations", "GridShortestPathConfigurations", "HeapSiftConfigurations",
              "IndexedPriorityQueueConfigurations", "IntervalOverlapConfigurations", "KeyedDisjointSetsConfigurations", "LfuCacheConfigurations",
              "LowestCommonAncestorConfigurations", "LruCacheConfigurations", "MaxXorSetConfigurations",
-             "MeldImplementationConfigurations", "MeldablePriorityQueueConfigurations",
+             "MeldImplementationConfigurations", "MeldablePriorityQueueConfigurations", "MergeSortSequenceConfigurations",
              "MultiPatternMatcherConfigurations", "MutableSequenceConfigurations", "OrderStatisticSetConfigurations",
              "OrderedSetConfigurations", "ParetoFrontierConfigurations", "PointRectangleCountsConfigurations", "PredecessorsConfigurations",
              "PrefixMapConfigurations", "PriorityQueueConfigurations",
