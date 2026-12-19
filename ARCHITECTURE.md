@@ -9591,6 +9591,14 @@ dotnet run -c Release --no-build --project DSAExperimentation.Benchmarks -- inli
   declined on the walk itself: `BreadthFirstWalk.NextLevel` is refused as an unprofitable inline, and its list
   instantiates over `System.__Canon`. That is the shared-generic cost of a reference vertex: the linked arm compiles
   generic code shared across reference types, where every index-vertex arm compiles for `int`.
+- **Right-to-left reverse-in-order readings.** Watching `RightToLeftBinaryTreeViews.ReverseInOrder`, the index/value
+  arms decline only the stack growth path (`Stack<int>.PushWithResize`) besides exception paths, with `HandWrittenOverArrays`
+  15 inline attempts, `Dedicated` 37, `PositionalGraphConfigured` 61, `PositionalDagConfigured` 61,
+  `BoundedTreeConfigured` 55 and `SlotTreeOverForm` 53. `SlotTreeOverLinkedNodes` makes 38 and also declines its own
+  `ReverseInOrder` and `PushRightSpine` calls with `<null>.<null>: target not direct managed`; a `DOTNET_JitDisasm`
+  listing of that instantiation shows `CORINFO_HELP_RUNTIMEHANDLE_METHOD`/`_CLASS` lookups and an indirect call where
+  the `int` arms are exact code. The linked arm's extra generated-code cost is therefore shared-generic lookup in
+  both readings, not the slot view, which inlines fully over the form.
 - **Representation matrix, tree and binary tiers.** `TreeTierOverTreeForm` and `TreeTierOverDedicatedTree` each try
   82 inlines in `Measure`; both decline the recursion itself (`TreeFoldRecursion.Visit: recursive`), the
   `ZipFoldAlgebra` pool calls and only exception-construction paths, so the form's view layer adds no un-inlined
