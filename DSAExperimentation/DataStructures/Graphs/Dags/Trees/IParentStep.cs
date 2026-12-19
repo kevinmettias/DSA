@@ -13,6 +13,8 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 // TryParent rather than a parent and a separate root test: a structure's step usually computes the
 // candidate parent and then asks whether it is still a vertex, as a Fenwick array asks whether
 // i + (i & -i) is still at most its size, and one call answers both from that one computation.
+// The concrete Fenwick steps realize the acyclicity law construction-preserved by arithmetic
+// (ARCHITECTURE.md §21.7); this interface itself states only the caller's precondition.
 /// <summary>Says, for any vertex of a forest, which vertex is its parent.</summary>
 /// <typeparam name="TVertex">A vertex of the forest.</typeparam>
 public interface IParentStep<TVertex>

@@ -6,6 +6,9 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 // is built from this step, so the two cannot disagree. The tree's Add walks it (ParentChain).
 //
 // It holds only the size, so it is as cheap to pass as the bound the hand-written loop compared with.
+// Realization (ARCHITECTURE.md §21.7): construction-preserved for this step - every update step strictly
+// raises the position until it passes the size, so no chain from a vertex in the forest can cycle. The
+// IParentStep contract leaves that law to the caller; this concrete step realizes it by arithmetic.
 /// <summary>The update tree a Fenwick array holds, as each 1-based position's parent.</summary>
 /// <param name="size">The number of elements the array covers.</param>
 [Represents(typeof(FenwickTree<,>), "update forest")]

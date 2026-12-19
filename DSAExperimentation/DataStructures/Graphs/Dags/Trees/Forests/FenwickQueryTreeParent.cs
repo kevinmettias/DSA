@@ -6,6 +6,9 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 // tree's prefix query walks it (ParentChain).
 //
 // The step only ever lowers a position, so whether a parent exists needs no size: the struct is empty.
+// Realization (ARCHITECTURE.md §21.7): construction-preserved for this step - every query step strictly
+// lowers the position until it reaches 0, so no chain from a vertex in the forest can cycle. The
+// IParentStep contract leaves that law to the caller; this concrete step realizes it by arithmetic.
 /// <summary>The query tree a Fenwick array holds, as each 1-based position's parent.</summary>
 [Represents(typeof(FenwickTree<,>), "query forest")]
 [Represents(typeof(PrefixFenwickTree<,>), "query forest")]

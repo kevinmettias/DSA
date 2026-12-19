@@ -8733,6 +8733,11 @@ form was validated, and `Build` checks that every node reaches the root - but `L
 claim rests on whoever mutates. An implicit arithmetic topology is construction-preserved within
 its valid vertex domain, the indices its count or size admits.
 
+The parent-step contract, `IParentStep`, is the same split at finer grain: the interface leaves
+acyclicity to the caller, the way `BinarySearch` leaves sortedness, while the concrete
+`FenwickQueryTreeParent` and `FenwickUpdateTreeParent` realize it construction-preserved by their
+monotone index arithmetic, and `ParentChain` documents that termination belongs to the step.
+
 An adapter that adds no check - `StaticDagSuccessors`, `StaticTreeSuccessors`, `SlotTreeSuccessors`,
 `SlotTreeAsBinaryTree`, `SlotTreeAsRightToLeftBinaryTree` - carries whichever realization the witness
 or representation it adapts has: validated for a `BinaryTreeForm`, construction-preserved for its

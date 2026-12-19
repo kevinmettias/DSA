@@ -8,7 +8,9 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 // is - a Fenwick tree's update and prefix query - sit in this tier and may not read Algorithms/.
 //
 // O(the chain's length) calls to TryParent and Visit; it allocates nothing. The starting vertex is
-// visited whether or not it has a parent, so a root's chain is the root alone.
+// visited whether or not it has a parent, so a root's chain is the root alone. That termination is the
+// step's promise: IParentStep leaves acyclicity to the caller, while FenwickQueryTreeParent and
+// FenwickUpdateTreeParent realize it construction-preserved by arithmetic (ARCHITECTURE.md §21.7).
 /// <summary>Walks from a vertex up its parent chain to the root of its tree.</summary>
 public static class ParentChain
 {

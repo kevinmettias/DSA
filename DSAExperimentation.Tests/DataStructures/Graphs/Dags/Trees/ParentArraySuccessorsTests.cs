@@ -55,6 +55,31 @@ public sealed partial class ParentArraySuccessorsTests
     public void Constructor_InvalidParentArray_Throws(int[] parent) =>
         Assert.Throws<ArgumentException>(() => new ParentArraySuccessors(parent));
 
+    [Fact]
+    public void Constructor_BuildsItsOwnTables_SoTheCallersArrayCannotChangeTheWitness()
+    {
+        int[] parent = [-1, 0, 0];
+        var successors = new ParentArraySuccessors(parent);
+
+        parent[1] = 1;
+
+        Assert.Equal([1, 2], ChildrenOfSuccessors(successors, 0));
+        Assert.Empty(ChildrenOfSuccessors(successors, 1));
+    }
+
+    private static int[] ChildrenOfSuccessors(ParentArraySuccessors successors, int vertex)
+    {
+        var children = successors.Successors(vertex);
+        var ids = new int[children.Count];
+
+        for (var index = 0; index < children.Count; index++)
+        {
+            ids[index] = children.Get(index);
+        }
+
+        return ids;
+    }
+
     private static HashSet<int> Walk(ParentArraySuccessors successors, IReadOnlyList<int> roots)
     {
         var visited = new HashSet<int>();
