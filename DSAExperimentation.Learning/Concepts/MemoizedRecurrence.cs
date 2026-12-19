@@ -1,4 +1,5 @@
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
+using DSAExperimentation.Algorithms.Search.BranchAndBound;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Benchmarks.ProblemSolutions;
@@ -54,6 +55,25 @@ internal sealed record MemoizedRecurrence : Concept
             ],
             [RelationshipEnd.LibraryType(typeof(ShortestPath))]),
         typeof(ShortestPathHeuristicBenchmarks),
+        SpecializationKind.AlternativeImplementation);
+
+    // The branch-and-bound alternative (ARCHITECTURE 21.4): the same optimum over a finite state
+    // space can be found exactly by evaluating each state's recurrence once, or by a best-bound-first
+    // search with an admissible lower bound and an incumbent pruning partial states; the recurrence
+    // is right for a small space, branch-and-bound for one too large to enumerate.
+    // EditDistanceBenchmarks exercises the recurrence side.
+    public static SpecializationRecord ToBoundedOptimization { get; } = new(
+        RelationshipEnd.Concept(typeof(MemoizedRecurrence)),
+        RelationshipEnd.Concept(typeof(BoundedOptimization)),
+        new SpecializationImplementations(
+            [
+                RelationshipEnd.LibraryType(typeof(Memoizer)),
+                RelationshipEnd.LibraryType(typeof(DenseMemoizer)),
+                RelationshipEnd.LibraryType(typeof(Tabulation)),
+                RelationshipEnd.LibraryType(typeof(RollingTabulation)),
+            ],
+            [RelationshipEnd.LibraryType(typeof(BranchAndBound))]),
+        typeof(EditDistanceBenchmarks),
         SpecializationKind.AlternativeImplementation);
 
     // States are an arbitrary caller type, valued on first reach, the cache a dictionary: pays per

@@ -330,6 +330,102 @@ O(P) dictionary entries allocated per run and discarded when it returns, O(d) re
 O(P + E) time for the exact forward form; the naive game tree's exponential paths and any
 caller-owned cache or graph structure are not built.
 
+### Specialization: Memoized recurrence to Bounded optimization
+
+- from: Memoized recurrence
+- to: Bounded optimization
+- kind: alternative implementation
+- implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
+- implementations realizing Bounded optimization: `DSAExperimentation.Algorithms.Search.BranchAndBound.BranchAndBound`
+- evidence: DSAExperimentation.Benchmarks.ProblemSolutions.EditDistanceBenchmarks
+
+### The guarantee added
+
+None - this is an alternative implementation, not a refinement. Both compute the exact optimum over
+a finite state space: the recurrence evaluates every distinct state once from its sub-states'
+results, while branch-and-bound expands partial states best-bound-first and discards any whose
+admissible lower bound cannot beat the incumbent. Neither concept's guarantee implies the other's;
+the recurrence suits a small enumerable space, branch-and-bound a space too large to enumerate.
+
+### The state and operations removed
+
+Nothing common is removed: the alternatives keep different working state. The recurrence keeps a
+memo cache keyed by state and recurses on sub-states; branch-and-bound keeps a priority frontier of
+partial states with bounds and the incumbent complete solution, expanding a decision tree with no
+visited set. The recurrence has no bound and no incumbent; branch-and-bound has no memo of sub-state
+results. Neither replaces the other's machinery.
+
+### The proof obligation
+
+The recurrence needs optimal substructure, overlapping subproblems and a well-founded acyclic
+sub-state dependency graph. Branch-and-bound needs a finite expansion relation - a decision tree,
+since the engine keeps no visited set - an admissible bound that never overestimates what a partial
+state's completions can achieve, an objective type with a total order and a maximum, and, if seeded,
+a complete initial solution. The obligations differ; satisfying one does not satisfy the other.
+
+### What fails when the guarantee is false
+
+An inadmissible bound prunes the optimum away silently and returns a worse objective confidently. A
+cyclic or infinite expansion relation loops forever without a visited set to catch a repeat, while a
+cyclic recurrence overflows the call stack; a non-complete seed is refused with an exception. A
+comparison disagreeing with the caller's meaning of better inverts the search, and a non-total
+recurrence returns its result type's default. Choosing the alternative whose precondition the space
+lacks fails in its own way.
+
+### The complexity changed
+
+The recurrence costs O(S · W) time for S distinct states and W work per state, O(S) cache space and
+O(depth) call stack, evaluating every reached state once with no pruning. Branch-and-bound costs
+O(N(log N + C)) for N states visited and C per-state expansion cost, with O(N) frontier memory in
+the worst case and at most the finite space's size; a tighter admissible bound and a better seed
+both lower N, but worst case it visits the whole space as the recurrence does not prune.
+
+### The specialization mechanism
+
+An alternative reduction of one optimization: dynamic programming over a state's sub-state
+recurrence, evaluated once per state by a memoized engine, versus branch-and-bound over partial
+states with an admissible lower bound, incumbent and best-bound-first frontier. Neither is built on
+the other; they share the state-space optimization concept and not code. A maximization problem is
+stated as its negative minimization.
+
+### How each property is realized
+
+The recurrence realizes once-per-state by a runtime dictionary or dense array cache with static
+type parameters for state and result, its acyclicity a caller precondition. Branch-and-bound
+realizes the bound and expansion as a runtime steps bundle of caller delegates, the frontier as the
+library's heap ordered by bound, and the incumbent as runtime result state; admissibility, finiteness
+and a complete seed are the caller's obligations.
+
+### The abstractions eliminated
+
+Nothing common is eliminated because the two are alternatives; each avoids the other's machinery.
+The recurrence avoids bounds, an incumbent and a priority frontier over partial states;
+branch-and-bound avoids a sub-state recurrence object, a memo cache keyed by state and any visited
+set. Whichever is chosen, the other's auxiliary structures are absent.
+
+### The replaced contract
+
+Memoized recurrence answers a start state's optimum over its sub-state dependency graph; bounded
+optimization answers the minimum objective over a finite partial-state expansion with an admissible
+lower bound and an incumbent. Where one optimization admits both formulations, the two answer the
+same optimum; neither contract replaces the other, because their input shapes and preconditions are
+different.
+
+### The dimensions bound and left open
+
+Bound: none - the record states an alternative implementation, so all dimensions remain the
+implementations' own. Left open: how the state space is presented (sub-state recurrence or partial
+decision tree), the objective and state types, the cache versus heap representation, the bound's
+tightness, and the optional initial solution. Eliminated: each alternative's own machinery from the
+other.
+
+### The resource change
+
+The recurrence allocates O(S) cache entries and O(depth) recursion frames with no frontier; the
+branch-and-bound search allocates up to O(N) frontier entries and the incumbent solution with no
+memo cache or visited table. The choice trades once-per-state memoization for bound-driven pruning
+and an incumbent over the same optimization.
+
 ### Specialization: Memoized recurrence to Shortest-path relaxation
 
 - from: Memoized recurrence
@@ -445,6 +541,7 @@ strategies whose code reaches it, or both.
 ## Experiments
 
 - `DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks.MemoizedRecurrence` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks.IterativeRollingTotals`: no measured row
+- `DSAExperimentation.Benchmarks.ProblemSolutions.EditDistanceBenchmarks.MemoizedRecurrence` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.EditDistanceBenchmarks.Tabulation`: no measured row
 - `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.MemoizedRecursion` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.UnmemoizedRecursion`: no measured row
 - `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.Negamax` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.UnmemoizedRecursion`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks.AStar` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks.Dijkstra`: measured 2026-10-03 (baseline.tsv)
