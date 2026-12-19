@@ -20,7 +20,7 @@ public sealed partial class FamilyDeclarationsTests
             ["AllocatorConfigurations", "ArrayTreeWalkConfigurations", "BinaryTreeFoldFormConfigurations", "BinaryTreeRepresentationConfigurations", "BoundedDequeConfigurations", "BoundedQueueConfigurations", "CommonPrefixConfigurations",
              "CompleteTreeHeapConfigurations", "ContiguousAllocatorConfigurations", "CursorSequenceConfigurations",
              "DeadlineQueueConfigurations", "DecreaseKeyFrontierConfigurations", "DequeConfigurations", "DisjointSetsConfigurations", "ExpiringSetConfigurations",
-             "FoldTierConfigurations", "GenerationalArenaConfigurations",
+             "FoldTierConfigurations", "GenerationalArenaConfigurations", "HeapSiftConfigurations",
              "IndexedPriorityQueueConfigurations", "IntervalOverlapConfigurations", "KeyedDisjointSetsConfigurations", "LfuCacheConfigurations",
              "LowestCommonAncestorConfigurations", "LruCacheConfigurations", "MaxXorSetConfigurations", "MeldablePriorityQueueConfigurations",
              "MultiPatternMatcherConfigurations", "MutableSequenceConfigurations", "OrderStatisticSetConfigurations",

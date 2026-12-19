@@ -407,6 +407,25 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | FreeList | `DSAExperimentation.Mechanisms.Allocation.Arenas.FreeListArena<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
 | PermanentHandles | `DSAExperimentation.Mechanisms.Allocation.Arenas.PermanentHandleArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator, DSAExperimentation.Mechanisms.Allocation.Arenas.RetiringGenerations>` | General | Closed | Verified | - |
 
+## HeapSiftConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: HandWritten, GeneralWalk |
+| Contract | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.IHeapSiftStrategy<TSelf>` - law suite none |
+| Dimension | roles: Dedicated (1), General (1) |
+| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 1 (GeneralWalk) |
+| Experimental | Admitted (2); benchmarked 2 of 2; baseline `HandWritten`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations`; benchmark `HeapSiftBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| HandWritten | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.HandWrittenStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| GeneralWalk | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.GeneralWalkStrategy` | General | Closed | Admitted | - |
+
 ## IndexedPriorityQueueConfigurations
 
 | Level | Coverage |
