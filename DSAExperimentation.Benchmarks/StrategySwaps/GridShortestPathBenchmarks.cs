@@ -1,5 +1,7 @@
-using DSAExperimentation.DataStructures.Graphs.Grids;
 using DSAExperimentation.Algorithms.Graphs.ShortestPaths.Grids;
+using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Graphs;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -8,7 +10,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // GridVertices, whose visited set is a bool array keyed by the cell's own rank. Both arms are handed
 // the board built in setup, so the row is the two witnesses' cost and nothing else. The target is the
 // far corner of an open board, so each search explores most of the board before it stops.
-public class GridShortestPathBenchmarks
+// Its arms are generated from GridShortestPathConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the search strategy, the declared baseline marked so; this class keeps the board.
+[ArmConfigurations(typeof(GridShortestPathConfigurations))]
+public partial class GridShortestPathBenchmarks
 {
     private Grid _grid = null!;
 
@@ -33,11 +38,9 @@ public class GridShortestPathBenchmarks
         _targetCell = new GridCell(Size - 1, Size - 1);
     }
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int? ReferenceNode() => GridShortestPath.Distance<NodePerStep>(_start, _target);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int? ValueVertex() => GridShortestPath.Distance(_grid, _startCell, _targetCell);
+    private int? Arm<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, GridShortestPathConfigurations.IGridShortestPathStrategy<TStrategy> =>
+        TStrategy.Distance(configuration, _grid, _start, _target, _startCell, _targetCell);
 }

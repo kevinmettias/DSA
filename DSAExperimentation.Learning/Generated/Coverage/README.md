@@ -427,6 +427,25 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | FreeList | `DSAExperimentation.Mechanisms.Allocation.Arenas.FreeListArena<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
 | PermanentHandles | `DSAExperimentation.Mechanisms.Allocation.Arenas.PermanentHandleArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator, DSAExperimentation.Mechanisms.Allocation.Arenas.RetiringGenerations>` | General | Closed | Verified | - |
 
+## GridShortestPathConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: ReferenceNode, ValueVertex |
+| Contract | `DSAExperimentation.Experiments.Families.Graphs.GridShortestPathConfigurations.IGridShortestPathStrategy<TSelf>` - law suite none |
+| Dimension | roles: General (2) |
+| Frontier | rungs: 4 Closed (2) |
+| Composition | general or partially bound: 2 (ReferenceNode, ValueVertex) |
+| Experimental | Admitted (2); benchmarked 2 of 2; baseline `ReferenceNode`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.GridShortestPathConfigurations`; benchmark `GridShortestPathBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| ReferenceNode | `DSAExperimentation.Experiments.Families.Graphs.GridShortestPathConfigurations.ReferenceNodeStrategy` | General | Closed | Admitted | - |
+| ValueVertex | `DSAExperimentation.Experiments.Families.Graphs.GridShortestPathConfigurations.ValueVertexStrategy` | General | Closed | Admitted | - |
+
 ## HeapSiftConfigurations
 
 | Level | Coverage |
