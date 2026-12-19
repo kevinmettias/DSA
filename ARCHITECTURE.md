@@ -9608,6 +9608,10 @@ dotnet run -c Release --no-build --project DSAExperimentation.Benchmarks -- inli
   hot call. `BinaryTierOverFormSlots` and `BinaryTierOverDedicatedSlots` each try 36 and both decline
   `InOrderSlotsRecursion.Visit` as recursive/unprofitable; the dedicated arm's instantiation is over `__Canon`, the
   form's over `int`.
+- **Unweighted graph walks.** On `GraphWalkBenchmarks.DistancesFrom`, `ArraysPerVertex` makes 50 inline attempts,
+  `Nodes` 54, `Compressed` 50, `SortedEdges` 52 and `BitMatrix` 52; every arm declines the same BCL paths
+  (`Queue<int>.Grow`, `Array.Copy`, `Buffer.BulkMoveWithWriteBarrier` and `MemmoveInternal`) and none a
+  representation-specific hot call, so the representation swap adds no un-inlined call to the walk.
 - **Array tree walk and ordered-set comparers.** On `ArrayTreeWalkBenchmarks.Count`, `ClassNodes` makes 33 inline
   attempts and `ArrayIndices` 24; both decline only the recursive `TreeFoldRecursion.Visit`, so the array witness
   adds no un-inlined hot call. On `OrderedSetImplementationBenchmarks.SpreadsAfterEach`, `AvlTree` makes 208 and
