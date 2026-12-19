@@ -153,7 +153,90 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Specialization records
 
-- none
+### Specialization: Memoized recurrence to Adversarial search
+
+- from: Memoized recurrence
+- to: Adversarial search
+- kind: composition
+- implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
+- implementations realizing Adversarial search: `DSAExperimentation.Algorithms.Search.GameSearch.Negamax`
+- evidence: DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks
+
+### The guarantee added
+
+A two-player alternating zero-sum game's value is stated as a recurrence over its positions: a
+position's value is its terminal rule or the maximum over moves of the move's gain minus the value of
+the position it leaves. Composed over the memoized recurrence engine, each distinct position is
+valued once, turning the game tree into a walk of its acyclic position graph.
+
+### The state and operations removed
+
+The direct game-tree recursion's repeated evaluation of positions reached along several move orders,
+and any cache map or once-per-state bookkeeping the search would keep itself, leave: `Memoizer` owns
+the cache for the run, and `Negamax` supplies only the best-reply recurrence. No explicit game graph
+or topological order is built.
+
+### The proof obligation
+
+The game's position graph must be acyclic for the forward recursion; a state must be a complete key
+for its value under the default equality comparer and not mutate after it is cached; the recurrence
+must be total over reachable positions; and the game's rules must be deterministic and alternating,
+with gains and negation in one value scale. None of these is checked; a cycle overflows the stack.
+
+### What fails when the guarantee is false
+
+A game whose play can revisit a position overflows the recursion, since memoization cannot value a
+circular dependency. A state mutated after being keyed makes the cache answer for a state that no
+longer exists; a non-total recurrence's unvisited base returns the result type's default silently.
+A wrong gain or sign changes every position's value while still producing an answer.
+
+### The complexity changed
+
+Without memoization the game tree costs O(B^D) paths; with the composed engine it costs O(P + E) over
+P distinct positions and E moves among them, linear in the position graph, with O(P) space for the
+dictionary cache and O(d) recursion depth. The cache is scratch per run and discarded on return.
+
+### The specialization mechanism
+
+A composition: the adversarial position value is built from the memoized recurrence as its
+sub-computation. `Negamax`'s best-reply recurrence reads sub-positions through the run that `Memoizer`
+hands it, so once-per-state evaluation and cache storage stay the recurrence engine's while terminal
+rules, move enumeration, gain and the negation between turns are the game's.
+
+### How each property is realized
+
+At run time by `Memoizer`'s dictionary keyed through `EqualityComparer<TState>.Default`, storing each
+result after its recurrence returns; by static type parameters for the game, position and value
+types, so each game's moves compile into its own recursion. Acyclicity, key completeness and total
+recurrences are the caller's preconditions, never checked.
+
+### The abstractions eliminated
+
+The naive recursion's repeated path traversal and any caller-written memo map, visited set or graph
+representation for the game positions; what remains is the game's terminal and move rules and one
+recurrence object read through the shared run.
+
+### The replaced contract
+
+Memoized recurrence evaluates any well-founded state recurrence once per reached state from a start
+state. For an alternating zero-sum game it answers the mover's value from a position - the most the
+mover can force - when the recurrence is the best-reply rule over the game's positions, agreeing with
+the un-memoized game tree and confining cyclic positions, which have no such value, to retrograde
+analysis.
+
+### The dimensions bound and left open
+
+Bound: the recurrence's shape to a two-player alternating zero-sum value with negation between turns,
+and the state to a game position. Left open: the game's position, move, gain and terminal rule types
+and its value scale, and whether the caller uses the exact forward form or a depth-limited or
+window-pruned configuration of the same concept. Eliminated: repeated game-tree re-evaluation and a
+separately implemented memo.
+
+### The resource change
+
+O(P) dictionary entries allocated per run and discarded when it returns, O(d) recursion frames, and
+O(P + E) time for the exact forward form; the naive game tree's exponential paths and any
+caller-owned cache or graph structure are not built.
 
 ## Contract
 
@@ -177,7 +260,8 @@ strategies whose code reaches it, or both.
 
 ## Experiments
 
-- none
+- `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.MemoizedRecursion` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.UnmemoizedRecursion`: no measured row
+- `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.Negamax` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.UnmemoizedRecursion`: no measured row
 
 ## Problems
 

@@ -1,3 +1,6 @@
+using DSAExperimentation.Algorithms.Search.DynamicProgramming;
+using DSAExperimentation.Algorithms.Search.GameSearch;
+using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Concepts;
@@ -14,6 +17,24 @@ internal sealed record MemoizedRecurrence : Concept
     public override string Title => "Memoized recurrence";
 
     public override IReadOnlyList<ConceptFamily> Families => [ConceptFamily.StateSpaceOptimization];
+
+    // The adversarial-search composition (ARCHITECTURE 21.4): an alternating zero-sum game's value
+    // is a recurrence over its positions, and Negamax runs that best-reply recurrence through
+    // Memoizer, so each distinct position is valued once by the memoized engine.
+    // StoneGameIIIBenchmarks exercises its Negamax arm.
+    public static SpecializationRecord ToAdversarialSearch { get; } = new(
+        RelationshipEnd.Concept(typeof(MemoizedRecurrence)),
+        RelationshipEnd.Concept(typeof(AdversarialSearch)),
+        new SpecializationImplementations(
+            [
+                RelationshipEnd.LibraryType(typeof(Memoizer)),
+                RelationshipEnd.LibraryType(typeof(DenseMemoizer)),
+                RelationshipEnd.LibraryType(typeof(Tabulation)),
+                RelationshipEnd.LibraryType(typeof(RollingTabulation)),
+            ],
+            [RelationshipEnd.LibraryType(typeof(Negamax))]),
+        typeof(StoneGameIIIBenchmarks),
+        SpecializationKind.Composition);
 
     // States are an arbitrary caller type, valued on first reach, the cache a dictionary: pays per
     // state reached, which costs nothing for the states the search never visits.
