@@ -889,6 +889,30 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | SqrtBlocks | `DSAExperimentation.DataStructures.Sequences.Aggregates.SqrtBlocks<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | ProblemMinimal | ProblemMinimal | Admitted | - |
 | PlainArray | `DSAExperimentation.DataStructures.Sequences.Aggregates.PointAddArray<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | ProblemMinimal | ProblemMinimal | Admitted | - |
 
+## PointAddRectangleQueryConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 7 configurations: MatrixFenwick, RowFenwick, RowsOfFenwickTrees, RowsOfSumFenwickTrees, RowsOfSqrtBlocks, RowsOfAccumulatingSumSegmentTrees, Scan |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.RangeQueries.IPointAddRectangleQuery<System.Int32>` - law suite none |
+| Dimension | roles: General (6), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (6), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 6 (MatrixFenwick, RowFenwick, RowsOfFenwickTrees, RowsOfSumFenwickTrees, RowsOfSqrtBlocks, RowsOfAccumulatingSumSegmentTrees) |
+| Experimental | Admitted (7); benchmarked 7 of 7; baseline `MatrixFenwick`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.RangeQueries.PointAddRectangleQueryConfigurations`; benchmark `PointAddRectangleQueryBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| MatrixFenwick | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.MatrixFenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | General | Closed | Admitted | - |
+| RowFenwick | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RowFenwickTrees<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | General | Closed | Admitted | - |
+| RowsOfFenwickTrees | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Admitted | - |
+| RowsOfSumFenwickTrees | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int32>>` | General | Closed | Admitted | - |
+| RowsOfSqrtBlocks | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SqrtBlocks<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Admitted | - |
+| RowsOfAccumulatingSumSegmentTrees | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.PointAssignAsPointAdd<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SumSegmentTree<System.Int32>>>` | General | Closed | Admitted | - |
+| Scan | `DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixScan<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | ProblemMinimal | ProblemMinimal | Admitted | - |
+
 ## PointRectangleCountsConfigurations
 
 | Level | Coverage |
@@ -1099,12 +1123,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Level | Coverage |
 | --- | --- |
-| Family | 9 configurations: MatrixPrefix, RowPrefix, RowsOfPrefixSums, RowFenwick, RowsOfFenwickTrees, RowsOfSumFenwickTrees, RowsOfSqrtBlocks, MatrixFenwick, Scan |
+| Family | 10 configurations: MatrixPrefix, RowPrefix, RowsOfPrefixSums, RowFenwick, RowsOfFenwickTrees, RowsOfSumFenwickTrees, RowsOfSqrtBlocks, RowsOfAccumulatingSumSegmentTrees, MatrixFenwick, Scan |
 | Contract | `DSAExperimentation.DataStructures.Capabilities.RangeQueries.IRectangleQuery<System.Int32>` - law suite `RectangleQueryContractTests` |
-| Dimension | roles: Dedicated (1), General (7), ProblemMinimal (1) |
-| Frontier | rungs: 4 Closed (7), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
-| Composition | general or partially bound: 7 (RowPrefix, RowsOfPrefixSums, RowFenwick, RowsOfFenwickTrees, RowsOfSumFenwickTrees, RowsOfSqrtBlocks, MatrixFenwick) |
-| Experimental | Verified (9); benchmarked 9 of 9; baseline `MatrixPrefix`; incomparable 0; measured none |
+| Dimension | roles: Dedicated (1), General (8), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (8), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 8 (RowPrefix, RowsOfPrefixSums, RowFenwick, RowsOfFenwickTrees, RowsOfSumFenwickTrees, RowsOfSqrtBlocks, RowsOfAccumulatingSumSegmentTrees, MatrixFenwick) |
+| Experimental | Verified (10); benchmarked 9 of 10; baseline `MatrixPrefix`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.RangeQueries.RectangleQueryConfigurations`; benchmark `RectangleQueryImplementationBenchmarks`, `RectangleQueryUseBenchmarks` |
 
 ### Configurations
@@ -1118,6 +1142,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | RowsOfFenwickTrees | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Verified | - |
 | RowsOfSumFenwickTrees | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int32>>` | General | Closed | Verified | - |
 | RowsOfSqrtBlocks | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SqrtBlocks<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Verified | - |
+| RowsOfAccumulatingSumSegmentTrees | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.PointAssignAsPointAdd<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SumSegmentTree<System.Int32>>>` | General | Closed | Verified | - |
 | MatrixFenwick | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.MatrixFenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | General | Closed | Verified | - |
 | Scan | `DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixScan<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - |
 

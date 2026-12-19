@@ -25,7 +25,7 @@ public sealed partial class FamilyDeclarationsTests
              "LowestCommonAncestorConfigurations", "LruCacheConfigurations", "MaxXorSetConfigurations",
              "MeldImplementationConfigurations", "MeldablePriorityQueueConfigurations", "MergeSortSequenceConfigurations",
              "MultiPatternMatcherConfigurations", "MutableSequenceConfigurations", "OrderStatisticSetConfigurations",
-             "OrderedSetConfigurations", "ParetoFrontierConfigurations", "PointAddRangeQueryConfigurations", "PointRectangleCountsConfigurations", "PredecessorsConfigurations",
+             "OrderedSetConfigurations", "ParetoFrontierConfigurations", "PointAddRangeQueryConfigurations", "PointAddRectangleQueryConfigurations", "PointRectangleCountsConfigurations", "PredecessorsConfigurations",
              "PrefixMapConfigurations", "PriorityQueueConfigurations",
              "PropertyMapConfigurations", "QueueConfigurations", "RangeAddRangeQueryConfigurations", "RateLimitPolicyConfigurations", "RectangleQueryConfigurations",
              "ReduceOrderConfigurations", "RetrogradeAnalysisConfigurations", "ShortestPathHeuristicConfigurations", "SlidingWindowLimiterConfigurations", "SmallestFreeAllocatorConfigurations", "StackConfigurations",

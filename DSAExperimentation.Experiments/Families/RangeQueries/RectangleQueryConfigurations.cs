@@ -59,6 +59,13 @@ public static class RectangleQueryConfigurations
     public static RowPointAddRangeQueries<int, Addition<int>, SqrtBlocks<int, Addition<int>>> RowsOfSqrtBlocks(int[][] rows) =>
         new(rows, row => new(row));
 
+    /// <summary>The general rows, each a sum segment tree accumulating point assignments as point additions.</summary>
+    /// <param name="rows">The matrix rows.</param>
+    /// <returns>A query structure over the matrix.</returns>
+    [Configuration("RowsOfAccumulatingSumSegmentTrees", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, LawSuite = "PointAddRectangleQueryContractTests")]
+    public static RowPointAddRangeQueries<int, Addition<int>, PointAssignAsPointAdd<int, Addition<int>, SumSegmentTree<int>>> RowsOfAccumulatingSumSegmentTrees(int[][] rows) =>
+        new(rows, row => new(new(row)));
+
     /// <summary>The two-dimensional Fenwick tree.</summary>
     /// <param name="rows">The matrix rows.</param>
     /// <returns>A query structure over the matrix.</returns>

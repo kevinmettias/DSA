@@ -1,6 +1,6 @@
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
-using DSAExperimentation.DataStructures.Sequences.Aggregates;
-using DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups;
+using DSAExperimentation.DataStructures.Capabilities.RangeQueries;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.RangeQueries;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -8,7 +8,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // built from one matrix and run through one seeded script of a cell's delta then a rectangle's total per step - the
 // two-dimensional Fenwick tree (the baseline), the Fenwick trees composed a row at a time fixed and through the
 // general rows over either tree, and the scan, whose O(1) update stands against its O(area) query.
-public class PointAddRectangleQueryBenchmarks
+// Its arms are generated from PointAddRectangleQueryConfigurations (phase 5): one per configuration declared
+// benchmarked, each Arm over the query structure, the declared baseline marked so; this class keeps the workload.
+[ArmConfigurations(typeof(PointAddRectangleQueryConfigurations))]
+public partial class PointAddRectangleQueryBenchmarks
 {
     private RectangleQueryWorkload _workload = null!;
 
@@ -18,37 +21,11 @@ public class PointAddRectangleQueryBenchmarks
     [GlobalSetup]
     public void Setup() => _workload = RectangleQueryWorkload.Build(Side);
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int[] MatrixFenwick() => RectangleQueryRun.Of(new MatrixFenwickTree<int, Addition<int>>(_workload.Matrix), _workload);
+    private int[][] Rows => _workload.Matrix;
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] RowFenwick() => RectangleQueryRun.Of(new RowFenwickTrees<int, Addition<int>>(_workload.Matrix), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] RowsOfFenwickTrees() =>
-        RectangleQueryRun.Of(new RowPointAddRangeQueries<int, Addition<int>, FenwickTree<int, Addition<int>>>(_workload.Matrix, row => new(row)), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] RowsOfSumFenwickTrees() =>
-        RectangleQueryRun.Of(new RowPointAddRangeQueries<int, Addition<int>, SumFenwickTree<int>>(_workload.Matrix, row => new(row)), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] RowsOfSqrtBlocks() =>
-        RectangleQueryRun.Of(new RowPointAddRangeQueries<int, Addition<int>, SqrtBlocks<int, Addition<int>>>(_workload.Matrix, row => new(row)), _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] RowsOfAccumulatingSumSegmentTrees() =>
-        RectangleQueryRun.Of(
-            new RowPointAddRangeQueries<int, Addition<int>, PointAssignAsPointAdd<int, Addition<int>, SumSegmentTree<int>>>(_workload.Matrix, row => new(new(row))),
-            _workload);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Scan() => RectangleQueryRun.Of(new MatrixScan<int, Addition<int>>(_workload.Matrix), _workload);
+    private int[] Arm<TQuery>(TQuery configuration)
+        where TQuery : IPointAddRectangleQuery<int> =>
+        RectangleQueryRun.Of(configuration, _workload);
 }
