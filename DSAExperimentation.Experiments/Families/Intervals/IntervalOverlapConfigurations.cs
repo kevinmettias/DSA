@@ -18,40 +18,46 @@ public static class IntervalOverlapConfigurations
 {
     /// <summary>The merged, sorted interval set.</summary>
     /// <returns>An empty interval collection.</returns>
-    [Configuration("Merged", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true, Baseline = true)]
+    [Configuration("Merged", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true, Baseline = true,
+        MeasuredRun = "run 32", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static IntervalSet<int> Merged() => new();
 
     /// <summary>The interval search tree.</summary>
     /// <param name="treeSeed">The seed the tree's priorities are drawn from.</param>
     /// <returns>An empty interval collection.</returns>
-    [Configuration("Tree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("Tree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 32", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static IntervalSearchTreeOverlaps Tree(int treeSeed) => new(new Random(treeSeed));
 
     /// <summary>Coverage counts in the range Fenwick tree.</summary>
     /// <param name="universe">How many points the universe holds.</param>
     /// <returns>An empty interval collection.</returns>
-    [Configuration("CoverageInRangeFenwick", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("CoverageInRangeFenwick", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 32", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static CoverageOverlaps<RangeFenwickTree<long, Addition<long>>> CoverageInRangeFenwick(int universe) =>
         new(universe, length => new(length));
 
     /// <summary>Coverage counts in the dedicated sum range Fenwick tree.</summary>
     /// <param name="universe">How many points the universe holds.</param>
     /// <returns>An empty interval collection.</returns>
-    [Configuration("CoverageInSumRangeFenwick", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("CoverageInSumRangeFenwick", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 32", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static CoverageOverlaps<SumRangeFenwickTree<long>> CoverageInSumRangeFenwick(int universe) =>
         new(universe, length => new(length));
 
     /// <summary>Coverage counts in the lazy segment tree.</summary>
     /// <param name="universe">How many points the universe holds.</param>
     /// <returns>An empty interval collection.</returns>
-    [Configuration("CoverageInLazySegment", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("CoverageInLazySegment", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 32", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static CoverageOverlaps<LazySumSegmentTree<long>> CoverageInLazySegment(int universe) =>
         new(universe, length => new(length));
 
     /// <summary>Coverage counts in two difference trees over the dedicated sum Fenwick tree.</summary>
     /// <param name="universe">How many points the universe holds.</param>
     /// <returns>An empty interval collection.</returns>
-    [Configuration("CoverageInDifferenceTrees", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("CoverageInDifferenceTrees", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 32", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static CoverageOverlaps<DifferenceTrees<long, SumFenwickTree<long>>> CoverageInDifferenceTrees(int universe) =>
         new(universe, length => new(length, count => new(count)));
 
@@ -64,6 +70,7 @@ public static class IntervalOverlapConfigurations
 
     /// <summary>The scanned list.</summary>
     /// <returns>An empty interval collection.</returns>
-    [Configuration("Listed", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("Listed", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 32", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static IntervalList<int> Listed() => new();
 }

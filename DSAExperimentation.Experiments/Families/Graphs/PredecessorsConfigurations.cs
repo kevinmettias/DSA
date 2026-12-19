@@ -21,7 +21,8 @@ public static class PredecessorsConfigurations
     /// <param name="successors">The forward successors.</param>
     /// <param name="vertexCount">How many vertices the graph has.</param>
     /// <returns>The reverse relation.</returns>
-    [Configuration("Reversed", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true, Baseline = true, LawSuiteArguments = new[] { typeof(ListChildren<int>) })]
+    [Configuration("Reversed", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true, Baseline = true, LawSuiteArguments = new[] { typeof(ListChildren<int>) },
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static ReversedSuccessors<int, Plain, PlainChildren, DenseRangeVertices> Reversed(Plain successors, int vertexCount) =>
         new(successors, new DenseRangeVertices(vertexCount));
 
@@ -29,7 +30,8 @@ public static class PredecessorsConfigurations
     /// <param name="successors">The forward successors.</param>
     /// <param name="vertexCount">How many vertices the graph has.</param>
     /// <returns>The reverse relation.</returns>
-    [Configuration("Compressed", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true, LawSuiteArguments = new[] { typeof(OffsetChildren) })]
+    [Configuration("Compressed", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true, LawSuiteArguments = new[] { typeof(OffsetChildren) },
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static CompressedPredecessors Compressed(Plain successors, int vertexCount) =>
         CompressedPredecessors.Of<Plain, PlainChildren>(successors, vertexCount);
 
@@ -37,7 +39,8 @@ public static class PredecessorsConfigurations
     /// <param name="successors">The symmetric successors.</param>
     /// <param name="vertexCount">How many vertices the graph has.</param>
     /// <returns>The reverse relation.</returns>
-    [Configuration("Symmetric", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true, LawSuiteArguments = new[] { typeof(PlainChildren) })]
+    [Configuration("Symmetric", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true, LawSuiteArguments = new[] { typeof(PlainChildren) },
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static SuccessorsAsPredecessors<int, Plain, PlainChildren> Symmetric(Plain successors, int vertexCount) =>
         new(successors);
 
@@ -45,7 +48,8 @@ public static class PredecessorsConfigurations
     /// <param name="successors">The forward successors.</param>
     /// <param name="vertexCount">How many vertices the graph has.</param>
     /// <returns>The reverse relation.</returns>
-    [Configuration("Scanned", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Verified, Benchmarked = true, LawSuiteArguments = new[] { typeof(ListChildren<int>) })]
+    [Configuration("Scanned", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Measured, Benchmarked = true, LawSuiteArguments = new[] { typeof(ListChildren<int>) },
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static ScannedPredecessors<Plain, PlainChildren> Scanned(Plain successors, int vertexCount) =>
         new(successors, vertexCount);
 }

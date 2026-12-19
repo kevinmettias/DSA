@@ -17,33 +17,38 @@ public static class CommonPrefixConfigurations
     /// <summary>The suffix array over a segment tree's range minimum.</summary>
     /// <param name="text">The text to index.</param>
     /// <returns>Queries over the text.</returns>
-    [Configuration("SuffixArrayOverSegmentTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true, Baseline = true)]
+    [Configuration("SuffixArrayOverSegmentTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true, Baseline = true,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static LongestCommonPrefixQueries<SegmentTree<int, Minimum<int>>> SuffixArrayOverSegmentTree(string text) =>
         new(new SuffixArray(text), values => new(values));
 
     /// <summary>The suffix array over the bottom-up segment tree's range minimum.</summary>
     /// <param name="text">The text to index.</param>
     /// <returns>Queries over the text.</returns>
-    [Configuration("SuffixArrayOverBottomUpTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("SuffixArrayOverBottomUpTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static LongestCommonPrefixQueries<BottomUpSegmentTree<int, Minimum<int>>> SuffixArrayOverBottomUpTree(string text) =>
         new(new SuffixArray(text), values => new(values));
 
     /// <summary>The suffix array over a sparse table's range minimum.</summary>
     /// <param name="text">The text to index.</param>
     /// <returns>Queries over the text.</returns>
-    [Configuration("SuffixArrayOverSparseTable", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("SuffixArrayOverSparseTable", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static LongestCommonPrefixQueries<SparseTable<int, Minimum<int>>> SuffixArrayOverSparseTable(string text) =>
         new(new SuffixArray(text), values => new(values));
 
     /// <summary>The rolling hash searched by length.</summary>
     /// <param name="text">The text to index.</param>
     /// <returns>Queries over the text.</returns>
-    [Configuration("Hashed", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("Hashed", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static HashedCommonPrefix Hashed(string text) => new(text);
 
     /// <summary>The direct comparison.</summary>
     /// <param name="text">The text to index.</param>
     /// <returns>Queries over the text.</returns>
-    [Configuration("Direct", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("Direct", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static DirectCommonPrefix Direct(string text) => new(text);
 }

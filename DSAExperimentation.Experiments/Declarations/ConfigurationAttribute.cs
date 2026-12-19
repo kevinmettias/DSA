@@ -59,8 +59,9 @@ public sealed class ConfigurationAttribute(string name, Rung rung, Configuration
     /// <summary>Gets or sets the run that measured it, such as <c>run 30</c>; given exactly when its status is Measured.</summary>
     public string? MeasuredRun { get; init; }
 
-    /// <summary>Gets or sets whether that measurement is exploratory or established; given exactly when its status is Measured.</summary>
-    public MeasurementStanding? MeasuredStanding { get; init; }
+    /// <summary>Gets or sets whether that measurement is exploratory or established; given non-None exactly when its
+    /// status is Measured. An enum rather than a nullable enum because an attribute argument cannot be nullable.</summary>
+    public MeasurementStanding MeasuredStanding { get; init; }
 
     /// <summary>Gets or sets which quantities the measurement reports; non-empty exactly when its status is Measured, because
     /// execution time, allocation, retained bytes and peak working set are distinct measurements.</summary>

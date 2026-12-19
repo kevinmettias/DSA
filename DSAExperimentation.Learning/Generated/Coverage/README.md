@@ -230,18 +230,18 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: General (4), ProblemMinimal (1) |
 | Frontier | rungs: 4 Closed (4), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 4 (SuffixArrayOverSegmentTree, SuffixArrayOverBottomUpTree, SuffixArrayOverSparseTable, Hashed) |
-| Experimental | Verified (5); benchmarked 5 of 5; baseline `SuffixArrayOverSegmentTree`; incomparable 0; measured none |
+| Experimental | Measured (5); benchmarked 5 of 5; baseline `SuffixArrayOverSegmentTree`; incomparable 0; measured SuffixArrayOverSegmentTree (run 31, Established; ExecutionTime, AllocatedBytes), SuffixArrayOverBottomUpTree (run 31, Established; ExecutionTime, AllocatedBytes), SuffixArrayOverSparseTable (run 31, Established; ExecutionTime, AllocatedBytes), Hashed (run 31, Established; ExecutionTime, AllocatedBytes), Direct (run 31, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.SubstringIndexes.CommonPrefixConfigurations`; benchmark `CommonPrefixImplementationBenchmarks`, `CommonPrefixUseBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| SuffixArrayOverSegmentTree | `DSAExperimentation.DataStructures.Sequences.Text.LongestCommonPrefixQueries<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Verified | - | - |
-| SuffixArrayOverBottomUpTree | `DSAExperimentation.DataStructures.Sequences.Text.LongestCommonPrefixQueries<DSAExperimentation.DataStructures.Sequences.Aggregates.BottomUpSegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Verified | - | - |
-| SuffixArrayOverSparseTable | `DSAExperimentation.DataStructures.Sequences.Text.LongestCommonPrefixQueries<DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Verified | - | - |
-| Hashed | `DSAExperimentation.DataStructures.Sequences.Text.HashedCommonPrefix` | General | Closed | Verified | - | - |
-| Direct | `DSAExperimentation.DataStructures.Sequences.Text.DirectCommonPrefix` | ProblemMinimal | ProblemMinimal | Verified | - | - |
+| SuffixArrayOverSegmentTree | `DSAExperimentation.DataStructures.Sequences.Text.LongestCommonPrefixQueries<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| SuffixArrayOverBottomUpTree | `DSAExperimentation.DataStructures.Sequences.Text.LongestCommonPrefixQueries<DSAExperimentation.DataStructures.Sequences.Aggregates.BottomUpSegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| SuffixArrayOverSparseTable | `DSAExperimentation.DataStructures.Sequences.Text.LongestCommonPrefixQueries<DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| Hashed | `DSAExperimentation.DataStructures.Sequences.Text.HashedCommonPrefix` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| Direct | `DSAExperimentation.DataStructures.Sequences.Text.DirectCommonPrefix` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
 
 ## CompleteTreeHeapConfigurations
 
@@ -385,20 +385,20 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (2), General (4), ProblemMinimal (1) |
 | Frontier | rungs: 4 Closed (4), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 4 (BinaryHeapEntries, PairingHeapEntries, SkewHeapEntries, BinomialHeapEntries) |
-| Experimental | Verified (7); benchmarked 7 of 7; baseline `BinaryHeapFixed`; incomparable 0; measured none |
+| Experimental | Measured (7); benchmarked 7 of 7; baseline `BinaryHeapFixed`; incomparable 0; measured BinaryHeapFixed (run 31, Established; ExecutionTime, AllocatedBytes), BinaryHeapEntries (run 31, Established; ExecutionTime, AllocatedBytes), PairingHeapEntries (run 31, Established; ExecutionTime, AllocatedBytes), SkewHeapEntries (run 31, Established; ExecutionTime, AllocatedBytes), BinomialHeapEntries (run 31, Established; ExecutionTime, AllocatedBytes), Buckets (run 31, Established; ExecutionTime, AllocatedBytes), ScannedList (run 31, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Timed.DeadlineQueueConfigurations`; benchmark `DeadlineQueueImplementationBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| BinaryHeapFixed | `DSAExperimentation.Mechanisms.Timed.DeadlineQueue<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - |
-| BinaryHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Verified | - | - |
-| PairingHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Verified | - | - |
-| SkewHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SkewHeap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Verified | - | - |
-| BinomialHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinomialHeap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Verified | - | - |
-| Buckets | `DSAExperimentation.Mechanisms.Timed.BucketedDeadlineQueue<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - |
-| ScannedList | `DSAExperimentation.Mechanisms.Timed.ScanDeadlineQueue<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - |
+| BinaryHeapFixed | `DSAExperimentation.Mechanisms.Timed.DeadlineQueue<System.Int32>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| BinaryHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| PairingHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| SkewHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SkewHeap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| BinomialHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinomialHeap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| Buckets | `DSAExperimentation.Mechanisms.Timed.BucketedDeadlineQueue<System.Int32>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| ScannedList | `DSAExperimentation.Mechanisms.Timed.ScanDeadlineQueue<System.Int32>` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
 
 ## DecreaseKeyFrontierConfigurations
 
@@ -529,20 +529,20 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (1), General (7) |
 | Frontier | rungs: 4 Closed (7), 6 FullySpecialized (1) |
 | Composition | general or partially bound: 7 (SmallestFreeSlots, QueueSlots, ScannedSlots, RetiringSmallestFreeSlots, FreeListSlots, Dense, PermanentHandles) |
-| Experimental | Verified (8); benchmarked 7 of 8; baseline `SmallestFreeSlots`; incomparable 0; measured none |
+| Experimental | Verified (1), Measured (7); benchmarked 7 of 8; baseline `SmallestFreeSlots`; incomparable 0; measured SmallestFreeSlots (run 34, Established; ExecutionTime, AllocatedBytes), QueueSlots (run 34, Established; ExecutionTime, AllocatedBytes), ScannedSlots (run 34, Established; ExecutionTime, AllocatedBytes), RetiringSmallestFreeSlots (run 34, Established; ExecutionTime, AllocatedBytes), FreeListSlots (run 34, Established; ExecutionTime, AllocatedBytes), Dense (run 34, Established; ExecutionTime, AllocatedBytes), FreeList (run 34, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Arenas.GenerationalArenaConfigurations`; benchmark `GenerationalArenaBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| SmallestFreeSlots | `DSAExperimentation.Mechanisms.Allocation.Arenas.GenerationalArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator, DSAExperimentation.Mechanisms.Allocation.Arenas.WrappingGenerations>` | General | Closed | Verified | - | - |
-| QueueSlots | `DSAExperimentation.Mechanisms.Allocation.Arenas.GenerationalArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IntMinBinaryHeap>, DSAExperimentation.Mechanisms.Allocation.Arenas.WrappingGenerations>` | General | Closed | Verified | - | - |
-| ScannedSlots | `DSAExperimentation.Mechanisms.Allocation.Arenas.GenerationalArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.ScanSmallestFreeAllocator, DSAExperimentation.Mechanisms.Allocation.Arenas.WrappingGenerations>` | General | Closed | Verified | - | - |
-| RetiringSmallestFreeSlots | `DSAExperimentation.Mechanisms.Allocation.Arenas.GenerationalArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator, DSAExperimentation.Mechanisms.Allocation.Arenas.RetiringGenerations>` | General | Closed | Verified | - | - |
-| FreeListSlots | `DSAExperimentation.Mechanisms.Allocation.Arenas.GenerationalArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.FreeListAllocator, DSAExperimentation.Mechanisms.Allocation.Arenas.WrappingGenerations>` | General | Closed | Verified | - | - |
-| Dense | `DSAExperimentation.Mechanisms.Allocation.Arenas.DenseGenerationalArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator>` | General | Closed | Verified | - | - |
-| FreeList | `DSAExperimentation.Mechanisms.Allocation.Arenas.FreeListArena<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - |
+| SmallestFreeSlots | `DSAExperimentation.Mechanisms.Allocation.Arenas.GenerationalArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator, DSAExperimentation.Mechanisms.Allocation.Arenas.WrappingGenerations>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 34 (Established) |
+| QueueSlots | `DSAExperimentation.Mechanisms.Allocation.Arenas.GenerationalArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IntMinBinaryHeap>, DSAExperimentation.Mechanisms.Allocation.Arenas.WrappingGenerations>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 34 (Established) |
+| ScannedSlots | `DSAExperimentation.Mechanisms.Allocation.Arenas.GenerationalArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.ScanSmallestFreeAllocator, DSAExperimentation.Mechanisms.Allocation.Arenas.WrappingGenerations>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 34 (Established) |
+| RetiringSmallestFreeSlots | `DSAExperimentation.Mechanisms.Allocation.Arenas.GenerationalArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator, DSAExperimentation.Mechanisms.Allocation.Arenas.RetiringGenerations>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 34 (Established) |
+| FreeListSlots | `DSAExperimentation.Mechanisms.Allocation.Arenas.GenerationalArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.FreeListAllocator, DSAExperimentation.Mechanisms.Allocation.Arenas.WrappingGenerations>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 34 (Established) |
+| Dense | `DSAExperimentation.Mechanisms.Allocation.Arenas.DenseGenerationalArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 34 (Established) |
+| FreeList | `DSAExperimentation.Mechanisms.Allocation.Arenas.FreeListArena<System.Int32>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 34 (Established) |
 | PermanentHandles | `DSAExperimentation.Mechanisms.Allocation.Arenas.PermanentHandleArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator, DSAExperimentation.Mechanisms.Allocation.Arenas.RetiringGenerations>` | General | Closed | Verified | - | - |
 
 ## GomokuSearchConfigurations
@@ -678,21 +678,21 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (3), General (3), ProblemMinimal (2) |
 | Frontier | rungs: 4 Closed (3), 6 FullySpecialized (3), 7 ProblemMinimal (2) |
 | Composition | general or partially bound: 3 (Tree, CoverageInRangeFenwick, CoverageInDifferenceTrees) |
-| Experimental | Verified (8); benchmarked 7 of 8; baseline `Merged`; incomparable 0; measured none |
+| Experimental | Verified (1), Measured (7); benchmarked 7 of 8; baseline `Merged`; incomparable 0; measured Merged (run 32, Established; ExecutionTime, AllocatedBytes), Tree (run 32, Established; ExecutionTime, AllocatedBytes), CoverageInRangeFenwick (run 32, Established; ExecutionTime, AllocatedBytes), CoverageInSumRangeFenwick (run 32, Established; ExecutionTime, AllocatedBytes), CoverageInLazySegment (run 32, Established; ExecutionTime, AllocatedBytes), CoverageInDifferenceTrees (run 32, Established; ExecutionTime, AllocatedBytes), Listed (run 32, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Intervals.IntervalOverlapConfigurations`; benchmark `IntervalOverlapImplementationBenchmarks`, `IntervalOverlapUseBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| Merged | `DSAExperimentation.DataStructures.Associative.Intervals.IntervalSet<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - |
-| Tree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.IntervalSearchTreeOverlaps` | General | Closed | Verified | - | - |
-| CoverageInRangeFenwick | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RangeFenwickTree<System.Int64, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int64>>>` | General | Closed | Verified | - | - |
-| CoverageInSumRangeFenwick | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Sequences.Aggregates.SumRangeFenwickTree<System.Int64>>` | Dedicated | FullySpecialized | Verified | - | - |
-| CoverageInLazySegment | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.LazySumSegmentTree<System.Int64>>` | Dedicated | FullySpecialized | Verified | - | - |
-| CoverageInDifferenceTrees | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Sequences.Aggregates.DifferenceTrees<System.Int64, DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int64>>>` | General | Closed | Verified | - | - |
+| Merged | `DSAExperimentation.DataStructures.Associative.Intervals.IntervalSet<System.Int32>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) |
+| Tree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.IntervalSearchTreeOverlaps` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) |
+| CoverageInRangeFenwick | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RangeFenwickTree<System.Int64, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int64>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) |
+| CoverageInSumRangeFenwick | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Sequences.Aggregates.SumRangeFenwickTree<System.Int64>>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) |
+| CoverageInLazySegment | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.LazySumSegmentTree<System.Int64>>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) |
+| CoverageInDifferenceTrees | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Sequences.Aggregates.DifferenceTrees<System.Int64, DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int64>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) |
 | CoverageInArray | `DSAExperimentation.DataStructures.Associative.Intervals.CoverageOverlaps<DSAExperimentation.DataStructures.Sequences.Aggregates.RangeAddArray<System.Int64>>` | ProblemMinimal | ProblemMinimal | Verified | - | - |
-| Listed | `DSAExperimentation.DataStructures.Associative.Intervals.IntervalList<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - |
+| Listed | `DSAExperimentation.DataStructures.Associative.Intervals.IntervalList<System.Int32>` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) |
 
 ## KeyedDisjointSetsConfigurations
 
@@ -753,18 +753,18 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (1), General (3), ProblemMinimal (1) |
 | Frontier | rungs: 4 Closed (3), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 3 (BucketPolicy, RanksInAvlTree, RanksInSkipList) |
-| Experimental | Verified (5); benchmarked 5 of 5; baseline `Dedicated`; incomparable 0; measured none |
+| Experimental | Measured (5); benchmarked 5 of 5; baseline `Dedicated`; incomparable 0; measured Dedicated (run 34, Established; ExecutionTime, AllocatedBytes), BucketPolicy (run 34, Established; ExecutionTime, AllocatedBytes), RanksInAvlTree (run 34, Established; ExecutionTime, AllocatedBytes), RanksInSkipList (run 34, Established; ExecutionTime, AllocatedBytes), ScannedArrays (run 34, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Caches.LfuCacheConfigurations`; benchmark `LfuCacheImplementationBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| Dedicated | `DSAExperimentation.Mechanisms.Caches.LfuCache<System.Int32, System.Int32>` | Dedicated | FullySpecialized | Verified | - | - |
-| BucketPolicy | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.LfuEvictionPolicy<System.Int32>>` | General | Closed | Verified | - | - |
-| RanksInAvlTree | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.RankedLfuPolicy<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree<System.ValueTuple<System.Int64, System.Int64>>>>` | General | Closed | Verified | - | - |
-| RanksInSkipList | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.RankedLfuPolicy<System.Int32, DSAExperimentation.DataStructures.Sequences.Linked.SkipList<System.ValueTuple<System.Int64, System.Int64>>>>` | General | Closed | Verified | - | - |
-| ScannedArrays | `DSAExperimentation.Mechanisms.Caches.ScanLfuCache<System.Int32, System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - |
+| Dedicated | `DSAExperimentation.Mechanisms.Caches.LfuCache<System.Int32, System.Int32>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 34 (Established) |
+| BucketPolicy | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.LfuEvictionPolicy<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 34 (Established) |
+| RanksInAvlTree | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.RankedLfuPolicy<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree<System.ValueTuple<System.Int64, System.Int64>>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 34 (Established) |
+| RanksInSkipList | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.RankedLfuPolicy<System.Int32, DSAExperimentation.DataStructures.Sequences.Linked.SkipList<System.ValueTuple<System.Int64, System.Int64>>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 34 (Established) |
+| ScannedArrays | `DSAExperimentation.Mechanisms.Caches.ScanLfuCache<System.Int32, System.Int32>` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 34 (Established) |
 
 ## LowestCommonAncestorConfigurations
 
@@ -775,19 +775,19 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (1), General (4), ProblemMinimal (1) |
 | Frontier | rungs: 4 Closed (4), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 4 (TourOverSparseTable, TourOverBottomUpSegmentTree, TourOverRecursiveSegmentTree, JumpPointers) |
-| Experimental | Verified (6); benchmarked 6 of 6; baseline `PreOrderSegmentTree`; incomparable 0; measured none |
+| Experimental | Measured (6); benchmarked 6 of 6; baseline `PreOrderSegmentTree`; incomparable 0; measured TourOverSparseTable (run 32, Established; ExecutionTime, AllocatedBytes), TourOverBottomUpSegmentTree (run 32, Established; ExecutionTime, AllocatedBytes), TourOverRecursiveSegmentTree (run 32, Established; ExecutionTime, AllocatedBytes), PreOrderSegmentTree (run 32, Established; ExecutionTime, AllocatedBytes), JumpPointers (run 32, Established; ExecutionTime, AllocatedBytes), Climbing (run 32, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Ancestry.LowestCommonAncestorConfigurations`; benchmark `LowestCommonAncestorBenchmarks`, `LowestCommonAncestorUseBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| TourOverSparseTable | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors<DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Verified | - | - |
-| TourOverBottomUpSegmentTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors<DSAExperimentation.DataStructures.Sequences.Aggregates.BottomUpSegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Verified | - | - |
-| TourOverRecursiveSegmentTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Verified | - | - |
-| PreOrderSegmentTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.PreOrderLowestCommonAncestor` | Dedicated | FullySpecialized | Verified | - | - |
-| JumpPointers | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.JumpPointerAncestors` | General | Closed | Verified | - | - |
-| Climbing | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.ClimbingAncestors` | ProblemMinimal | ProblemMinimal | Verified | - | - |
+| TourOverSparseTable | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors<DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) |
+| TourOverBottomUpSegmentTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors<DSAExperimentation.DataStructures.Sequences.Aggregates.BottomUpSegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) |
+| TourOverRecursiveSegmentTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) |
+| PreOrderSegmentTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.PreOrderLowestCommonAncestor` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) |
+| JumpPointers | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.JumpPointerAncestors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) |
+| Climbing | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.ClimbingAncestors` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) |
 
 ## LruCacheConfigurations
 
@@ -798,19 +798,19 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (1), General (4), ProblemMinimal (1) |
 | Frontier | rungs: 4 Closed (4), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 4 (LinkedPolicy, StampsInAvlTree, StampsInTreap, StampsInSkipList) |
-| Experimental | Verified (6); benchmarked 6 of 6; baseline `Dedicated`; incomparable 0; measured none |
+| Experimental | Measured (6); benchmarked 6 of 6; baseline `Dedicated`; incomparable 0; measured Dedicated (run 30, Established; ExecutionTime, AllocatedBytes), LinkedPolicy (run 30, Established; ExecutionTime, AllocatedBytes), StampsInAvlTree (run 30, Established; ExecutionTime, AllocatedBytes), StampsInTreap (run 30, Established; ExecutionTime, AllocatedBytes), StampsInSkipList (run 30, Established; ExecutionTime, AllocatedBytes), ScannedArrays (run 30, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Caches.LruCacheConfigurations`; benchmark `LruCacheImplementationBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| Dedicated | `DSAExperimentation.Mechanisms.Caches.LruCache<System.Int32, System.Int32>` | Dedicated | FullySpecialized | Verified | - | - |
-| LinkedPolicy | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.LruEvictionPolicy<System.Int32>>` | General | Closed | Verified | - | - |
-| StampsInAvlTree | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.StampedLruPolicy<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree<System.Int64>>>` | General | Closed | Verified | - | - |
-| StampsInTreap | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.StampedLruPolicy<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Treap<System.Int64>>>` | General | Closed | Verified | - | - |
-| StampsInSkipList | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.StampedLruPolicy<System.Int32, DSAExperimentation.DataStructures.Sequences.Linked.SkipList<System.Int64>>>` | General | Closed | Verified | - | - |
-| ScannedArrays | `DSAExperimentation.Mechanisms.Caches.ScanLruCache<System.Int32, System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - |
+| Dedicated | `DSAExperimentation.Mechanisms.Caches.LruCache<System.Int32, System.Int32>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
+| LinkedPolicy | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.LruEvictionPolicy<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
+| StampsInAvlTree | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.StampedLruPolicy<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree<System.Int64>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
+| StampsInTreap | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.StampedLruPolicy<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Treap<System.Int64>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
+| StampsInSkipList | `DSAExperimentation.Mechanisms.Caches.PolicyCache<System.Int32, System.Int32, DSAExperimentation.Mechanisms.Caches.StampedLruPolicy<System.Int32, DSAExperimentation.DataStructures.Sequences.Linked.SkipList<System.Int64>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
+| ScannedArrays | `DSAExperimentation.Mechanisms.Caches.ScanLruCache<System.Int32, System.Int32>` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
 
 ## MaxXorSetConfigurations
 
@@ -922,19 +922,19 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: General (5), ProblemMinimal (1) |
 | Frontier | rungs: 4 Closed (5), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 5 (Automaton, PerPatternPrefixFunction, PerPatternZFunction, PerPatternRollingHash, LengthBuckets) |
-| Experimental | Verified (6); benchmarked 6 of 6; baseline `Automaton`; incomparable 0; measured none |
+| Experimental | Measured (6); benchmarked 6 of 6; baseline `Automaton`; incomparable 0; measured Automaton (run 31, Established; ExecutionTime, AllocatedBytes), PerPatternPrefixFunction (run 31, Established; ExecutionTime, AllocatedBytes), PerPatternZFunction (run 31, Established; ExecutionTime, AllocatedBytes), PerPatternRollingHash (run 31, Established; ExecutionTime, AllocatedBytes), LengthBuckets (run 31, Established; ExecutionTime, AllocatedBytes), Naive (run 31, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.PatternSets.MultiPatternMatcherConfigurations`; benchmark `MultiPatternImplementationBenchmarks`, `MultiPatternUseBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| Automaton | `DSAExperimentation.DataStructures.Graphs.Automata.AhoCorasick` | General | Closed | Verified | - | - |
-| PerPatternPrefixFunction | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.PrefixFunctionPatternSearch>` | General | Closed | Verified | - | - |
-| PerPatternZFunction | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.ZFunctionPatternSearch>` | General | Closed | Verified | - | - |
-| PerPatternRollingHash | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.RollingHashPatternSearch>` | General | Closed | Verified | - | - |
-| LengthBuckets | `DSAExperimentation.DataStructures.Sequences.Text.LengthBucketMatcher` | General | Closed | Verified | - | - |
-| Naive | `DSAExperimentation.DataStructures.Sequences.Text.NaivePatternMatcher` | ProblemMinimal | ProblemMinimal | Verified | - | - |
+| Automaton | `DSAExperimentation.DataStructures.Graphs.Automata.AhoCorasick` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| PerPatternPrefixFunction | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.PrefixFunctionPatternSearch>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| PerPatternZFunction | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.ZFunctionPatternSearch>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| PerPatternRollingHash | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.RollingHashPatternSearch>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| LengthBuckets | `DSAExperimentation.DataStructures.Sequences.Text.LengthBucketMatcher` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| Naive | `DSAExperimentation.DataStructures.Sequences.Text.NaivePatternMatcher` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
 
 ## MutableSequenceConfigurations
 
@@ -1086,21 +1086,21 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (1), General (5), ProblemMinimal (2) |
 | Frontier | rungs: 4 Closed (5), 6 FullySpecialized (1), 7 ProblemMinimal (2) |
 | Composition | general or partially bound: 5 (Buckets, CountsInMatrixFenwick, CountsInRowFenwick, CountsInSumFenwickRows, CountsInSqrtBlockRows) |
-| Experimental | Verified (8); benchmarked 7 of 8; baseline `KdTree`; incomparable 0; measured none |
+| Experimental | Verified (1), Measured (7); benchmarked 7 of 8; baseline `KdTree`; incomparable 0; measured KdTree (run 31, Established; ExecutionTime, AllocatedBytes), Buckets (run 31, Established; ExecutionTime, AllocatedBytes), CountsInMatrixFenwick (run 31, Established; ExecutionTime, AllocatedBytes), CountsInRowFenwick (run 31, Established; ExecutionTime, AllocatedBytes), CountsInSumFenwickRows (run 31, Established; ExecutionTime, AllocatedBytes), CountsInSqrtBlockRows (run 31, Established; ExecutionTime, AllocatedBytes), Listed (run 31, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Spatial.PointRectangleCountsConfigurations`; benchmark `SpatialCountImplementationBenchmarks`, `SpatialCountUseBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| KdTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Spatial.PointKdTree` | Dedicated | FullySpecialized | Verified | - | - |
-| Buckets | `DSAExperimentation.DataStructures.Associative.Spatial.GridBuckets` | General | Closed | Verified | - | - |
-| CountsInMatrixFenwick | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.MatrixFenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Verified | - | - |
-| CountsInRowFenwick | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RowFenwickTrees<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Verified | - | - |
-| CountsInSumFenwickRows | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int32>>>` | General | Closed | Verified | - | - |
-| CountsInSqrtBlockRows | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SqrtBlocks<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>>` | General | Closed | Verified | - | - |
+| KdTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Spatial.PointKdTree` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| Buckets | `DSAExperimentation.DataStructures.Associative.Spatial.GridBuckets` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| CountsInMatrixFenwick | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.MatrixFenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| CountsInRowFenwick | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RowFenwickTrees<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| CountsInSumFenwickRows | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| CountsInSqrtBlockRows | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SqrtBlocks<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
 | CountsInScan | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixScan<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | ProblemMinimal | ProblemMinimal | Verified | - | - |
-| Listed | `DSAExperimentation.DataStructures.Associative.Spatial.PointList` | ProblemMinimal | ProblemMinimal | Verified | - | - |
+| Listed | `DSAExperimentation.DataStructures.Associative.Spatial.PointList` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
 
 ## PredecessorsConfigurations
 
@@ -1111,17 +1111,17 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (1), General (2), ProblemMinimal (1) |
 | Frontier | rungs: 4 Closed (2), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 2 (Compressed, Symmetric) |
-| Experimental | Verified (4); benchmarked 4 of 4; baseline `Reversed`; incomparable 0; measured none |
+| Experimental | Measured (4); benchmarked 4 of 4; baseline `Reversed`; incomparable 0; measured Reversed (run 31, Established; ExecutionTime, AllocatedBytes), Compressed (run 31, Established; ExecutionTime, AllocatedBytes), Symmetric (run 31, Established; ExecutionTime, AllocatedBytes), Scanned (run 31, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.PredecessorsConfigurations`; benchmark `PredecessorImplementationBenchmarks`, `PredecessorUseBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| Reversed | `DSAExperimentation.DataStructures.Graphs.ReversedSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>, DSAExperimentation.DataStructures.Graphs.DenseRangeVertices>` | Dedicated | FullySpecialized | Verified | - | - |
-| Compressed | `DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedPredecessors` | General | Closed | Verified | - | - |
-| Symmetric | `DSAExperimentation.DataStructures.Graphs.SuccessorsAsPredecessors<System.Int32, DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>>` | General | Closed | Verified | - | - |
-| Scanned | `DSAExperimentation.DataStructures.Graphs.ScannedPredecessors<DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>>` | ProblemMinimal | ProblemMinimal | Verified | - | - |
+| Reversed | `DSAExperimentation.DataStructures.Graphs.ReversedSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>, DSAExperimentation.DataStructures.Graphs.DenseRangeVertices>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| Compressed | `DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedPredecessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| Symmetric | `DSAExperimentation.DataStructures.Graphs.SuccessorsAsPredecessors<System.Int32, DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| Scanned | `DSAExperimentation.DataStructures.Graphs.ScannedPredecessors<DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>>` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
 
 ## PrefixMapConfigurations
 
@@ -1272,15 +1272,15 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (2), General (1) |
 | Frontier | rungs: 4 Closed (1), 6 FullySpecialized (2) |
 | Composition | general or partially bound: 1 (SlidingWindow) |
-| Experimental | Admitted (1), Verified (2); benchmarked 3 of 3; baseline `Bucket`; incomparable 1; measured none |
+| Experimental | Admitted (1), Measured (2); benchmarked 3 of 3; baseline `Bucket`; incomparable 1; measured Bucket (run 30, Established; ExecutionTime, AllocatedBytes), Gcra (run 30, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Timed.RateLimitPolicyConfigurations`; benchmark `RateLimitPolicyBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| Bucket | `DSAExperimentation.Mechanisms.RateLimiters.TokenBucketLimiter` | Dedicated | FullySpecialized | Verified | - | - |
-| Gcra | `DSAExperimentation.Mechanisms.RateLimiters.GcraLimiter` | Dedicated | FullySpecialized | Verified | - | - |
+| Bucket | `DSAExperimentation.Mechanisms.RateLimiters.TokenBucketLimiter` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
+| Gcra | `DSAExperimentation.Mechanisms.RateLimiters.GcraLimiter` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
 | SlidingWindow | `DSAExperimentation.Mechanisms.RateLimiters.RunningTotalRingLimiter` | General | Closed | Admitted | - | - |
 
 ## RectangleQueryConfigurations
@@ -1292,23 +1292,23 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (1), General (8), ProblemMinimal (1) |
 | Frontier | rungs: 4 Closed (8), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 8 (RowPrefix, RowsOfPrefixSums, RowFenwick, RowsOfFenwickTrees, RowsOfSumFenwickTrees, RowsOfSqrtBlocks, RowsOfAccumulatingSumSegmentTrees, MatrixFenwick) |
-| Experimental | Verified (10); benchmarked 9 of 10; baseline `MatrixPrefix`; incomparable 0; measured none |
+| Experimental | Verified (1), Measured (9); benchmarked 9 of 10; baseline `MatrixPrefix`; incomparable 0; measured MatrixPrefix (run 31, Established; ExecutionTime, AllocatedBytes), RowPrefix (run 31, Established; ExecutionTime, AllocatedBytes), RowsOfPrefixSums (run 31, Established; ExecutionTime, AllocatedBytes), RowFenwick (run 31, Established; ExecutionTime, AllocatedBytes), RowsOfFenwickTrees (run 31, Established; ExecutionTime, AllocatedBytes), RowsOfSumFenwickTrees (run 31, Established; ExecutionTime, AllocatedBytes), RowsOfSqrtBlocks (run 31, Established; ExecutionTime, AllocatedBytes), MatrixFenwick (run 31, Established; ExecutionTime, AllocatedBytes), Scan (run 31, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.RangeQueries.RectangleQueryConfigurations`; benchmark `RectangleQueryImplementationBenchmarks`, `RectangleQueryUseBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| MatrixPrefix | `DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixPrefixSums<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | Dedicated | FullySpecialized | Verified | - | - |
-| RowPrefix | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPrefixSums<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | General | Closed | Verified | - | - |
-| RowsOfPrefixSums | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.PrefixSums<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Verified | - | - |
-| RowFenwick | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RowFenwickTrees<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | General | Closed | Verified | - | - |
-| RowsOfFenwickTrees | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Verified | - | - |
-| RowsOfSumFenwickTrees | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int32>>` | General | Closed | Verified | - | - |
-| RowsOfSqrtBlocks | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SqrtBlocks<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Verified | - | - |
+| MatrixPrefix | `DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixPrefixSums<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| RowPrefix | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPrefixSums<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| RowsOfPrefixSums | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.PrefixSums<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| RowFenwick | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RowFenwickTrees<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| RowsOfFenwickTrees | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| RowsOfSumFenwickTrees | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| RowsOfSqrtBlocks | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SqrtBlocks<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
 | RowsOfAccumulatingSumSegmentTrees | `DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.PointAssignAsPointAdd<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SumSegmentTree<System.Int32>>>` | General | Closed | Verified | - | - |
-| MatrixFenwick | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.MatrixFenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | General | Closed | Verified | - | - |
-| Scan | `DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixScan<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - | - |
+| MatrixFenwick | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.MatrixFenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
+| Scan | `DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixScan<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) |
 
 ## ReduceOrderConfigurations
 
@@ -1446,18 +1446,18 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (1), General (4) |
 | Frontier | rungs: 4 Closed (4), 6 FullySpecialized (1) |
 | Composition | general or partially bound: 4 (RunningTotalRing, LogInFixedArray, LogInBoundedDeque, LogInCappedLinkedQueue) |
-| Experimental | Verified (5); benchmarked 5 of 5; baseline `Ring`; incomparable 0; measured none |
+| Experimental | Measured (5); benchmarked 5 of 5; baseline `Ring`; incomparable 0; measured Ring (run 30, Established; ExecutionTime, AllocatedBytes), RunningTotalRing (run 30, Established; ExecutionTime, AllocatedBytes), LogInFixedArray (run 30, Established; ExecutionTime, AllocatedBytes), LogInBoundedDeque (run 30, Established; ExecutionTime, AllocatedBytes), LogInCappedLinkedQueue (run 30, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Timed.SlidingWindowLimiterConfigurations`; benchmark `SlidingWindowLimiterBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ring | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLimiter` | Dedicated | FullySpecialized | Verified | - | - |
-| RunningTotalRing | `DSAExperimentation.Mechanisms.RateLimiters.RunningTotalRingLimiter` | General | Closed | Verified | - | - |
-| LogInFixedArray | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter<DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedQueue<System.Int32>>` | General | Closed | Verified | - | - |
-| LogInBoundedDeque | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter<DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedDequeAsBoundedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.Int32>>>` | General | Closed | Verified | - | - |
-| LogInCappedLinkedQueue | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter<DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.LinkedQueue<System.Int32>>>` | General | Closed | Verified | - | - |
+| Ring | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLimiter` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
+| RunningTotalRing | `DSAExperimentation.Mechanisms.RateLimiters.RunningTotalRingLimiter` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
+| LogInFixedArray | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter<DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedQueue<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
+| LogInBoundedDeque | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter<DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedDequeAsBoundedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
+| LogInCappedLinkedQueue | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter<DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.LinkedQueue<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
 
 ## SmallestFreeAllocatorConfigurations
 
@@ -1468,27 +1468,27 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (2), General (11), ProblemMinimal (1) |
 | Frontier | rungs: 4 Closed (11), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 11 (QueueInHeap, QueueInIntHeap, QueueInPairingHeap, QueueInSkewHeap, QueueInBinomialHeap, QueueInLeftistHeap, OrderedInAvlTree, OrderedInTreap, OrderedInSkipList, OrderedInSortedArray, OrderedInSearchTree) |
-| Experimental | Admitted (1), Verified (13); benchmarked 8 of 14; baseline `Dedicated`; incomparable 0; measured none |
+| Experimental | Admitted (1), Verified (6), Measured (7); benchmarked 8 of 14; baseline `Dedicated`; incomparable 0; measured Dedicated (run 36, Established; ExecutionTime, AllocatedBytes), QueueInHeap (run 36, Established; ExecutionTime, AllocatedBytes), QueueInIntHeap (run 36, Established; ExecutionTime, AllocatedBytes), QueueInPairingHeap (run 36, Established; ExecutionTime, AllocatedBytes), OrderedInAvlTree (run 36, Established; ExecutionTime, AllocatedBytes), OrderedInSortedArray (run 36, Established; ExecutionTime, AllocatedBytes), Scan (run 36, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Allocation.SmallestFreeAllocatorConfigurations`; benchmark `SmallestFreeAllocatorBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| Dedicated | `DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator` | Dedicated | FullySpecialized | Verified | - | - |
+| Dedicated | `DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 36 (Established) |
 | Bounded | `DSAExperimentation.Mechanisms.Allocation.BoundedAllocator` | Dedicated | FullySpecialized | Admitted | - | - |
-| QueueInHeap | `DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>>` | General | Closed | Verified | - | - |
-| QueueInIntHeap | `DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IntMinBinaryHeap>` | General | Closed | Verified | - | - |
-| QueueInPairingHeap | `DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>>` | General | Closed | Verified | - | - |
+| QueueInHeap | `DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 36 (Established) |
+| QueueInIntHeap | `DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IntMinBinaryHeap>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 36 (Established) |
+| QueueInPairingHeap | `DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 36 (Established) |
 | QueueInSkewHeap | `DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SkewHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>>` | General | Closed | Verified | - | - |
 | QueueInBinomialHeap | `DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinomialHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>>` | General | Closed | Verified | - | - |
 | QueueInLeftistHeap | `DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.LeftistHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>>` | General | Closed | Verified | - | - |
-| OrderedInAvlTree | `DSAExperimentation.Mechanisms.Allocation.OrderedSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree<System.Int32>>` | General | Closed | Verified | - | - |
+| OrderedInAvlTree | `DSAExperimentation.Mechanisms.Allocation.OrderedSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 36 (Established) |
 | OrderedInTreap | `DSAExperimentation.Mechanisms.Allocation.OrderedSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Treap<System.Int32>>` | General | Closed | Verified | - | - |
 | OrderedInSkipList | `DSAExperimentation.Mechanisms.Allocation.OrderedSmallestFreeAllocator<DSAExperimentation.DataStructures.Sequences.Linked.SkipList<System.Int32>>` | General | Closed | Verified | - | - |
-| OrderedInSortedArray | `DSAExperimentation.Mechanisms.Allocation.OrderedSmallestFreeAllocator<DSAExperimentation.DataStructures.Sequences.Sorted.SortedArraySet<System.Int32>>` | General | Closed | Verified | - | - |
+| OrderedInSortedArray | `DSAExperimentation.Mechanisms.Allocation.OrderedSmallestFreeAllocator<DSAExperimentation.DataStructures.Sequences.Sorted.SortedArraySet<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 36 (Established) |
 | OrderedInSearchTree | `DSAExperimentation.Mechanisms.Allocation.OrderedSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.BinarySearchTree<System.Int32>>` | General | Closed | Verified | - | - |
-| Scan | `DSAExperimentation.Mechanisms.Allocation.ScanSmallestFreeAllocator` | ProblemMinimal | ProblemMinimal | Verified | - | - |
+| Scan | `DSAExperimentation.Mechanisms.Allocation.ScanSmallestFreeAllocator` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 36 (Established) |
 
 ## StackConfigurations
 
@@ -1659,18 +1659,18 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: General (5) |
 | Frontier | rungs: 4 Closed (5) |
 | Composition | general or partially bound: 5 (Nodes, ArraysPerVertex, Compressed, SortedEdges, BitMatrix) |
-| Experimental | Verified (5); benchmarked 5 of 5; baseline `ArraysPerVertex`; incomparable 0; measured none |
+| Experimental | Measured (5); benchmarked 5 of 5; baseline `ArraysPerVertex`; incomparable 0; measured Nodes (run 30, Established; ExecutionTime, AllocatedBytes), ArraysPerVertex (run 30, Established; ExecutionTime, AllocatedBytes), Compressed (run 30, Established; ExecutionTime, AllocatedBytes), SortedEdges (run 30, Established; ExecutionTime, AllocatedBytes), BitMatrix (run 30, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.UnweightedRepresentationConfigurations`; benchmark `GraphRepresentationBenchmarks`, `GraphWalkBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| Nodes | `DSAExperimentation.DataStructures.Graphs.Adjacency.NodeSuccessors` | General | Closed | Verified | - | - |
-| ArraysPerVertex | `DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyArraySuccessors` | General | Closed | Verified | - | - |
-| Compressed | `DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedSuccessors` | General | Closed | Verified | - | - |
-| SortedEdges | `DSAExperimentation.DataStructures.Graphs.Adjacency.SortedEdgeSuccessors` | General | Closed | Verified | - | - |
-| BitMatrix | `DSAExperimentation.DataStructures.Graphs.Adjacency.BitMatrixSuccessors` | General | Closed | Verified | - | - |
+| Nodes | `DSAExperimentation.DataStructures.Graphs.Adjacency.NodeSuccessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
+| ArraysPerVertex | `DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyArraySuccessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
+| Compressed | `DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedSuccessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
+| SortedEdges | `DSAExperimentation.DataStructures.Graphs.Adjacency.SortedEdgeSuccessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
+| BitMatrix | `DSAExperimentation.DataStructures.Graphs.Adjacency.BitMatrixSuccessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
 
 ## VisitGuardConfigurations
 
@@ -1740,21 +1740,21 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (1), General (6), ProblemMinimal (1) |
 | Frontier | rungs: 4 Closed (6), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 6 (TwoStacks, HeapLazy, MonotonicOverBoundedDeque, MonotonicOverCappedCircular, MonotonicOverCappedLinked, MonotonicOverCappedStackTriple) |
-| Experimental | Verified (8); benchmarked 8 of 8; baseline `Monotonic`; incomparable 0; measured none |
+| Experimental | Measured (8); benchmarked 8 of 8; baseline `Monotonic`; incomparable 0; measured Monotonic (run 35, Established; ExecutionTime, AllocatedBytes), TwoStacks (run 35, Established; ExecutionTime, AllocatedBytes), HeapLazy (run 35, Established; ExecutionTime, AllocatedBytes), Scanned (run 35, Established; ExecutionTime, AllocatedBytes), MonotonicOverBoundedDeque (run 35, Established; ExecutionTime, AllocatedBytes), MonotonicOverCappedCircular (run 35, Established; ExecutionTime, AllocatedBytes), MonotonicOverCappedLinked (run 35, Established; ExecutionTime, AllocatedBytes), MonotonicOverCappedStackTriple (run 35, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Windows.WindowAggregateConfigurations`; benchmark `WindowAggregateImplementationBenchmarks` |
 
 ### Configurations
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
-| Monotonic | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MonotonicDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>>` | Dedicated | FullySpecialized | Verified | - | - |
-| TwoStacks | `DSAExperimentation.DataStructures.Sequences.Aggregates.TwoStackWindow<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum<System.Int32>>` | General | Closed | Verified | - | - |
-| HeapLazy | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.HeapWindow<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | General | Closed | Verified | - | - |
-| Scanned | `DSAExperimentation.DataStructures.Sequences.Aggregates.ScanWindow<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - | - |
-| MonotonicOverBoundedDeque | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.ValueTuple<System.Int32, System.Int32>>>` | General | Closed | Verified | - | - |
-| MonotonicOverCappedCircular | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.ValueTuple<System.Int32, System.Int32>>>>` | General | Closed | Verified | - | - |
-| MonotonicOverCappedLinked | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.LinkedDeque<System.ValueTuple<System.Int32, System.Int32>>>>` | General | Closed | Verified | - | - |
-| MonotonicOverCappedStackTriple | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<System.ValueTuple<System.Int32, System.Int32>>>>>` | General | Closed | Verified | - | - |
+| Monotonic | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MonotonicDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) |
+| TwoStacks | `DSAExperimentation.DataStructures.Sequences.Aggregates.TwoStackWindow<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) |
+| HeapLazy | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.HeapWindow<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) |
+| Scanned | `DSAExperimentation.DataStructures.Sequences.Aggregates.ScanWindow<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum<System.Int32>>` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) |
+| MonotonicOverBoundedDeque | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.ValueTuple<System.Int32, System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) |
+| MonotonicOverCappedCircular | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.ValueTuple<System.Int32, System.Int32>>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) |
+| MonotonicOverCappedLinked | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.LinkedDeque<System.ValueTuple<System.Int32, System.Int32>>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) |
+| MonotonicOverCappedStackTriple | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<System.ValueTuple<System.Int32, System.Int32>>>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) |
 
 ## XorMultisetConfigurations
 

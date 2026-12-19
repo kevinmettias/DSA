@@ -122,7 +122,7 @@ public sealed partial class FamilyDeclarationsTests
         Assert.All(Family(family).Configurations, configuration => Assert.True(
             (configuration.Facts.Status == ConfigurationStatus.Measured)
                 == (!string.IsNullOrWhiteSpace(configuration.Facts.MeasuredRun)
-                    && configuration.Facts.MeasuredStanding is not null
+                    && configuration.Facts.MeasuredStanding != MeasurementStanding.None
                     && configuration.Facts.MeasuredMetrics != MeasurementMetric.None),
             $"{configuration.Name} is declared {configuration.Facts.Status} with run '{configuration.Facts.MeasuredRun}', standing '{configuration.Facts.MeasuredStanding}' and metric '{configuration.Facts.MeasuredMetrics}'"));
 

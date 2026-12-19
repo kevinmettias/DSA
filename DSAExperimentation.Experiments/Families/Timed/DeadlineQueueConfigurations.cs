@@ -12,37 +12,44 @@ public static class DeadlineQueueConfigurations
 {
     /// <summary>The dedicated binary heap of deadlines.</summary>
     /// <returns>An empty queue.</returns>
-    [Configuration("BinaryHeapFixed", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true, Baseline = true)]
+    [Configuration("BinaryHeapFixed", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true, Baseline = true,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static DeadlineQueue<int> BinaryHeapFixed() => new();
 
     /// <summary>The general queue over the library's binary heap of entries.</summary>
     /// <returns>An empty queue.</returns>
-    [Configuration("BinaryHeapEntries", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("BinaryHeapEntries", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static PriorityDeadlineQueue<int, Heap<DeadlineEntry<int>, DeadlineOrder<int>>> BinaryHeapEntries() => new(new());
 
     /// <summary>The general queue over the pairing heap of entries.</summary>
     /// <returns>An empty queue.</returns>
-    [Configuration("PairingHeapEntries", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("PairingHeapEntries", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static PriorityDeadlineQueue<int, PairingHeap<DeadlineEntry<int>, DeadlineOrder<int>>> PairingHeapEntries() => new(new());
 
     /// <summary>The general queue over the skew heap of entries.</summary>
     /// <returns>An empty queue.</returns>
-    [Configuration("SkewHeapEntries", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("SkewHeapEntries", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static PriorityDeadlineQueue<int, SkewHeap<DeadlineEntry<int>, DeadlineOrder<int>>> SkewHeapEntries() => new(new());
 
     /// <summary>The general queue over the binomial heap of entries.</summary>
     /// <returns>An empty queue.</returns>
-    [Configuration("BinomialHeapEntries", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("BinomialHeapEntries", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static PriorityDeadlineQueue<int, BinomialHeap<DeadlineEntry<int>, DeadlineOrder<int>>> BinomialHeapEntries() => new(new());
 
     /// <summary>The bucketed ring of deadlines.</summary>
     /// <param name="horizon">How far ahead a deadline may lie.</param>
     /// <returns>An empty queue.</returns>
-    [Configuration("Buckets", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("Buckets", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static BucketedDeadlineQueue<int> Buckets(int horizon) => new(horizon);
 
     /// <summary>The scanned list of deadlines.</summary>
     /// <returns>An empty queue.</returns>
-    [Configuration("ScannedList", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("ScannedList", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static ScanDeadlineQueue<int> ScannedList() => new();
 }

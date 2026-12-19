@@ -129,7 +129,7 @@ internal static class DeclaredConfigurations
                     configuration.Facts.Role,
                     configuration.Facts.Status,
                     configuration.Facts.MeasuredRun,
-                    configuration.Facts.MeasuredStanding,
+                    configuration.Facts.MeasuredStanding == MeasurementStanding.None ? null : configuration.Facts.MeasuredStanding,
                     configuration.Facts.MeasuredMetrics,
                     configuration.Facts.Benchmarked,
                     configuration.Facts.Baseline,

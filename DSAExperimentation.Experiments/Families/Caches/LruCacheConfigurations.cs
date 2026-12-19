@@ -15,19 +15,22 @@ public static class LruCacheConfigurations
     /// <summary>The dedicated LRU cache.</summary>
     /// <param name="capacity">How many entries it holds.</param>
     /// <returns>An empty cache.</returns>
-    [Configuration("Dedicated", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true, Baseline = true)]
+    [Configuration("Dedicated", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true, Baseline = true,
+        MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static LruCache<int, int> Dedicated(int capacity) => new(capacity);
 
     /// <summary>The policy cache over the linked LRU policy.</summary>
     /// <param name="capacity">How many entries it holds.</param>
     /// <returns>An empty cache.</returns>
-    [Configuration("LinkedPolicy", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("LinkedPolicy", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static PolicyCache<int, int, LruEvictionPolicy<int>> LinkedPolicy(int capacity) => new(capacity, new());
 
     /// <summary>The policy cache over stamps in the AVL tree.</summary>
     /// <param name="capacity">How many entries it holds.</param>
     /// <returns>An empty cache.</returns>
-    [Configuration("StampsInAvlTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("StampsInAvlTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static PolicyCache<int, int, StampedLruPolicy<int, AvlTree<long>>> StampsInAvlTree(int capacity) =>
         new(capacity, new(new AvlTree<long>()));
 
@@ -35,7 +38,8 @@ public static class LruCacheConfigurations
     /// <param name="capacity">How many entries it holds.</param>
     /// <param name="priorities">The stream the treap draws its priorities from.</param>
     /// <returns>An empty cache.</returns>
-    [Configuration("StampsInTreap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("StampsInTreap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static PolicyCache<int, int, StampedLruPolicy<int, Treap<long>>> StampsInTreap(int capacity, Random priorities) =>
         new(capacity, new(new Treap<long>(priorities)));
 
@@ -43,13 +47,15 @@ public static class LruCacheConfigurations
     /// <param name="capacity">How many entries it holds.</param>
     /// <param name="towers">The stream the skip list draws its towers from.</param>
     /// <returns>An empty cache.</returns>
-    [Configuration("StampsInSkipList", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("StampsInSkipList", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static PolicyCache<int, int, StampedLruPolicy<int, SkipList<long>>> StampsInSkipList(int capacity, Random towers) =>
         new(capacity, new(new SkipList<long>(towers)));
 
     /// <summary>The scanned arrays.</summary>
     /// <param name="capacity">How many entries it holds.</param>
     /// <returns>An empty cache.</returns>
-    [Configuration("ScannedArrays", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("ScannedArrays", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static ScanLruCache<int, int> ScannedArrays(int capacity) => new(capacity);
 }

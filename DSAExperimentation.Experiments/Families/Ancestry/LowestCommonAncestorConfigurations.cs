@@ -17,39 +17,45 @@ public static class LowestCommonAncestorConfigurations
     /// <summary>The tour's range minimum in a sparse table.</summary>
     /// <param name="tour">The pre-order tour to answer over.</param>
     /// <returns>An ancestor oracle over the tour.</returns>
-    [Configuration("TourOverSparseTable", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("TourOverSparseTable", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 32", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static TourAncestors<SparseTable<int, Minimum<int>>> TourOverSparseTable(PreOrderTour tour) =>
         new(tour, positions => new(positions));
 
     /// <summary>The tour's range minimum in a bottom-up segment tree.</summary>
     /// <param name="tour">The pre-order tour to answer over.</param>
     /// <returns>An ancestor oracle over the tour.</returns>
-    [Configuration("TourOverBottomUpSegmentTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("TourOverBottomUpSegmentTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 32", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static TourAncestors<BottomUpSegmentTree<int, Minimum<int>>> TourOverBottomUpSegmentTree(PreOrderTour tour) =>
         new(tour, positions => new(positions));
 
     /// <summary>The tour's range minimum in the recursive segment tree the hard-wired tour fixes, injected.</summary>
     /// <param name="tour">The pre-order tour to answer over.</param>
     /// <returns>An ancestor oracle over the tour.</returns>
-    [Configuration("TourOverRecursiveSegmentTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("TourOverRecursiveSegmentTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 32", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static TourAncestors<SegmentTree<int, Minimum<int>>> TourOverRecursiveSegmentTree(PreOrderTour tour) =>
         new(tour, positions => new(positions));
 
     /// <summary>The tour hard-wired to its segment tree.</summary>
     /// <param name="tour">The pre-order tour to answer over.</param>
     /// <returns>An ancestor oracle over the tour.</returns>
-    [Configuration("PreOrderSegmentTree", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true, Baseline = true)]
+    [Configuration("PreOrderSegmentTree", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true, Baseline = true,
+        MeasuredRun = "run 32", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static PreOrderLowestCommonAncestor PreOrderSegmentTree(PreOrderTour tour) => new(tour);
 
     /// <summary>Jump pointers at every power-of-two distance.</summary>
     /// <param name="tour">The pre-order tour to answer over.</param>
     /// <returns>An ancestor oracle over the tour.</returns>
-    [Configuration("JumpPointers", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("JumpPointers", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 32", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static JumpPointerAncestors JumpPointers(PreOrderTour tour) => new(tour);
 
     /// <summary>Parent links climbed from both nodes.</summary>
     /// <param name="tour">The pre-order tour to answer over.</param>
     /// <returns>An ancestor oracle over the tour.</returns>
-    [Configuration("Climbing", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("Climbing", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 32", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static ClimbingAncestors Climbing(PreOrderTour tour) => new(tour);
 }

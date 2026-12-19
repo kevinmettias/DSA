@@ -20,7 +20,8 @@ public static class SmallestFreeAllocatorConfigurations
     /// <summary>The dedicated allocator.</summary>
     /// <param name="first">The first number handed out.</param>
     /// <returns>An empty allocator.</returns>
-    [Configuration("Dedicated", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true, Baseline = true)]
+    [Configuration("Dedicated", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true, Baseline = true,
+        MeasuredRun = "run 36", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static SmallestFreeAllocator Dedicated(int first) => new(first);
 
     /// <summary>The bounded allocator.</summary>
@@ -34,19 +35,22 @@ public static class SmallestFreeAllocatorConfigurations
     /// <summary>The general allocator over the dedicated allocator's own binary heap.</summary>
     /// <param name="first">The first number handed out.</param>
     /// <returns>An empty allocator.</returns>
-    [Configuration("QueueInHeap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("QueueInHeap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 36", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static QueueSmallestFreeAllocator<Heap<int, MinHeapOrder<int>>> QueueInHeap(int first) => new(first, new());
 
     /// <summary>The general allocator over the int-specialized binary heap.</summary>
     /// <param name="first">The first number handed out.</param>
     /// <returns>An empty allocator.</returns>
-    [Configuration("QueueInIntHeap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("QueueInIntHeap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 36", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static QueueSmallestFreeAllocator<IntMinBinaryHeap> QueueInIntHeap(int first) => new(first, new());
 
     /// <summary>The general allocator over the pairing heap.</summary>
     /// <param name="first">The first number handed out.</param>
     /// <returns>An empty allocator.</returns>
-    [Configuration("QueueInPairingHeap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("QueueInPairingHeap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 36", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static QueueSmallestFreeAllocator<PairingHeap<int, MinHeapOrder<int>>> QueueInPairingHeap(int first) => new(first, new());
 
     /// <summary>The general allocator over the skew heap.</summary>
@@ -70,7 +74,8 @@ public static class SmallestFreeAllocatorConfigurations
     /// <summary>The general allocator over the AVL tree.</summary>
     /// <param name="first">The first number handed out.</param>
     /// <returns>An empty allocator.</returns>
-    [Configuration("OrderedInAvlTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("OrderedInAvlTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 36", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static OrderedSmallestFreeAllocator<AvlTree<int>> OrderedInAvlTree(int first) => new(first, new());
 
     /// <summary>The general allocator over the treap.</summary>
@@ -90,7 +95,8 @@ public static class SmallestFreeAllocatorConfigurations
     /// <summary>The general allocator over the sorted array.</summary>
     /// <param name="first">The first number handed out.</param>
     /// <returns>An empty allocator.</returns>
-    [Configuration("OrderedInSortedArray", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("OrderedInSortedArray", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 36", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static OrderedSmallestFreeAllocator<SortedArraySet<int>> OrderedInSortedArray(int first) => new(first, new());
 
     /// <summary>The general allocator over the unbalanced search tree.</summary>
@@ -102,6 +108,7 @@ public static class SmallestFreeAllocatorConfigurations
     /// <summary>The scanned flags.</summary>
     /// <param name="first">The first number handed out.</param>
     /// <returns>An empty allocator.</returns>
-    [Configuration("Scan", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("Scan", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 36", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static ScanSmallestFreeAllocator Scan(int first) => new(first);
 }

@@ -16,46 +16,53 @@ public static class RectangleQueryConfigurations
     /// <summary>The dedicated two-dimensional prefix sums.</summary>
     /// <param name="rows">The matrix rows.</param>
     /// <returns>A query structure over the matrix.</returns>
-    [Configuration("MatrixPrefix", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true, Baseline = true)]
+    [Configuration("MatrixPrefix", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true, Baseline = true,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static MatrixPrefixSums<int, Addition<int>> MatrixPrefix(int[][] rows) => new(rows);
 
     /// <summary>One prefix-sum array per row.</summary>
     /// <param name="rows">The matrix rows.</param>
     /// <returns>A query structure over the matrix.</returns>
-    [Configuration("RowPrefix", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("RowPrefix", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static RowPrefixSums<int, Addition<int>> RowPrefix(int[][] rows) => new(rows);
 
     /// <summary>The general rows, each a prefix-sum array.</summary>
     /// <param name="rows">The matrix rows.</param>
     /// <returns>A query structure over the matrix.</returns>
-    [Configuration("RowsOfPrefixSums", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("RowsOfPrefixSums", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static RowRangeQueries<int, Addition<int>, PrefixSums<int, Addition<int>>> RowsOfPrefixSums(int[][] rows) =>
         new(rows, row => new(row));
 
     /// <summary>One Fenwick tree per row.</summary>
     /// <param name="rows">The matrix rows.</param>
     /// <returns>A query structure over the matrix.</returns>
-    [Configuration("RowFenwick", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true, LawSuite = "PointAddRectangleQueryContractTests")]
+    [Configuration("RowFenwick", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true, LawSuite = "PointAddRectangleQueryContractTests",
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static RowFenwickTrees<int, Addition<int>> RowFenwick(int[][] rows) => new(rows);
 
     /// <summary>The general rows, each a Fenwick tree over the addition group.</summary>
     /// <param name="rows">The matrix rows.</param>
     /// <returns>A query structure over the matrix.</returns>
-    [Configuration("RowsOfFenwickTrees", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true, LawSuite = "PointAddRectangleQueryContractTests")]
+    [Configuration("RowsOfFenwickTrees", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true, LawSuite = "PointAddRectangleQueryContractTests",
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static RowPointAddRangeQueries<int, Addition<int>, FenwickTree<int, Addition<int>>> RowsOfFenwickTrees(int[][] rows) =>
         new(rows, row => new(row));
 
     /// <summary>The general rows, each the dedicated sum Fenwick tree.</summary>
     /// <param name="rows">The matrix rows.</param>
     /// <returns>A query structure over the matrix.</returns>
-    [Configuration("RowsOfSumFenwickTrees", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true, LawSuite = "PointAddRectangleQueryContractTests")]
+    [Configuration("RowsOfSumFenwickTrees", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true, LawSuite = "PointAddRectangleQueryContractTests",
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static RowPointAddRangeQueries<int, Addition<int>, SumFenwickTree<int>> RowsOfSumFenwickTrees(int[][] rows) =>
         new(rows, row => new(row));
 
     /// <summary>The general rows, each over square-root blocks.</summary>
     /// <param name="rows">The matrix rows.</param>
     /// <returns>A query structure over the matrix.</returns>
-    [Configuration("RowsOfSqrtBlocks", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true, LawSuite = "PointAddRectangleQueryContractTests")]
+    [Configuration("RowsOfSqrtBlocks", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true, LawSuite = "PointAddRectangleQueryContractTests",
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static RowPointAddRangeQueries<int, Addition<int>, SqrtBlocks<int, Addition<int>>> RowsOfSqrtBlocks(int[][] rows) =>
         new(rows, row => new(row));
 
@@ -69,12 +76,14 @@ public static class RectangleQueryConfigurations
     /// <summary>The two-dimensional Fenwick tree.</summary>
     /// <param name="rows">The matrix rows.</param>
     /// <returns>A query structure over the matrix.</returns>
-    [Configuration("MatrixFenwick", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true, LawSuite = "PointAddRectangleQueryContractTests")]
+    [Configuration("MatrixFenwick", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true, LawSuite = "PointAddRectangleQueryContractTests",
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static MatrixFenwickTree<int, Addition<int>> MatrixFenwick(int[][] rows) => new(rows);
 
     /// <summary>The scan of the cells.</summary>
     /// <param name="rows">The matrix rows.</param>
     /// <returns>A query structure over the matrix.</returns>
-    [Configuration("Scan", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Verified, Benchmarked = true, LawSuite = "PointAddRectangleQueryContractTests")]
+    [Configuration("Scan", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Measured, Benchmarked = true, LawSuite = "PointAddRectangleQueryContractTests",
+        MeasuredRun = "run 31", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static MatrixScan<int, Addition<int>> Scan(int[][] rows) => new(rows);
 }

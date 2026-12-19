@@ -17,14 +17,16 @@ public static class RateLimitPolicyConfigurations
     /// <param name="burst">The largest burst the limiter admits.</param>
     /// <param name="unitsPerToken">How many time units each token takes to arrive.</param>
     /// <returns>A token-bucket limiter.</returns>
-    [Configuration("Bucket", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true, Baseline = true, ArmName = "TokenBucket")]
+    [Configuration("Bucket", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true, Baseline = true, ArmName = "TokenBucket",
+        MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static TokenBucketLimiter Bucket(int burst, int unitsPerToken) => new(burst, unitsPerToken);
 
     /// <summary>GCRA, one theoretical arrival time.</summary>
     /// <param name="burst">The largest burst the limiter admits.</param>
     /// <param name="unitsPerToken">How many time units each token takes to arrive.</param>
     /// <returns>A GCRA limiter.</returns>
-    [Configuration("Gcra", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("Gcra", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static GcraLimiter Gcra(int burst, int unitsPerToken) => new(burst, unitsPerToken);
 
     /// <summary>The sliding window with a running total.</summary>

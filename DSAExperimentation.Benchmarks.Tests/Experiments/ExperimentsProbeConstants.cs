@@ -30,7 +30,8 @@ internal static class ExperimentsProbeConstants
             [Configuration("Plain", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true, Baseline = true)]
             public static Counter Plain(int first) => new(first, 1);
 
-            [Configuration("Stepped", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+            [Configuration("Stepped", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+                MeasuredRun = "run 1", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime)]
             public static Counter Stepped(int first, int step) => new(first, step);
 
             [Configuration("Benchmarked", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Admitted, Benchmarked = true, Reason = "probe")]

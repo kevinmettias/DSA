@@ -17,21 +17,24 @@ public static class SlidingWindowLimiterConfigurations
     /// <param name="limit">The most admissions a window holds.</param>
     /// <param name="windowLength">How many consecutive moments a window spans.</param>
     /// <returns>A limiter over the window.</returns>
-    [Configuration("Ring", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true, Baseline = true)]
+    [Configuration("Ring", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true, Baseline = true,
+        MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static SlidingWindowLimiter Ring(int limit, int windowLength) => new(limit, windowLength);
 
     /// <summary>The ring with its window's admissions kept as a running total.</summary>
     /// <param name="limit">The most admissions a window holds.</param>
     /// <param name="windowLength">How many consecutive moments a window spans.</param>
     /// <returns>A limiter over the window.</returns>
-    [Configuration("RunningTotalRing", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("RunningTotalRing", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static RunningTotalRingLimiter RunningTotalRing(int limit, int windowLength) => new(limit, windowLength);
 
     /// <summary>The log in the fixed-array bounded queue.</summary>
     /// <param name="limit">The most admissions a window holds.</param>
     /// <param name="windowLength">How many consecutive moments a window spans.</param>
     /// <returns>A limiter over the window.</returns>
-    [Configuration("LogInFixedArray", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("LogInFixedArray", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static SlidingWindowLogLimiter<BoundedQueue<int>> LogInFixedArray(int limit, int windowLength) =>
         new(new BoundedQueue<int>(limit), windowLength);
 
@@ -39,7 +42,8 @@ public static class SlidingWindowLimiterConfigurations
     /// <param name="limit">The most admissions a window holds.</param>
     /// <param name="windowLength">How many consecutive moments a window spans.</param>
     /// <returns>A limiter over the window.</returns>
-    [Configuration("LogInBoundedDeque", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("LogInBoundedDeque", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static SlidingWindowLogLimiter<BoundedDequeAsBoundedQueue<int, BoundedDeque<int>>> LogInBoundedDeque(int limit, int windowLength) =>
         new(new BoundedDequeAsBoundedQueue<int, BoundedDeque<int>>(new BoundedDeque<int>(limit)), windowLength);
 
@@ -47,7 +51,8 @@ public static class SlidingWindowLimiterConfigurations
     /// <param name="limit">The most admissions a window holds.</param>
     /// <param name="windowLength">How many consecutive moments a window spans.</param>
     /// <returns>A limiter over the window.</returns>
-    [Configuration("LogInCappedLinkedQueue", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    [Configuration("LogInCappedLinkedQueue", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true,
+        MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static SlidingWindowLogLimiter<CappedQueue<int, LinkedQueue<int>>> LogInCappedLinkedQueue(int limit, int windowLength) =>
         new(new CappedQueue<int, LinkedQueue<int>>(limit, new()), windowLength);
 }

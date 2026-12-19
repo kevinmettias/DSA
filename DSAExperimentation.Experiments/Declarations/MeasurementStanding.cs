@@ -5,6 +5,9 @@ namespace DSAExperimentation.Experiments.Declarations;
 /// <summary>Whether a measured configuration's run is exploratory or established.</summary>
 public enum MeasurementStanding
 {
+    /// <summary>No standing named, for a configuration whose status is not Measured.</summary>
+    None = 0,
+
     /// <summary>One exploratory reading, not reproduced under 21.5's two passes and A/A.</summary>
     Exploratory,
 

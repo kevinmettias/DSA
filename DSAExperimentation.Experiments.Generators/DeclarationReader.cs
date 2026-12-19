@@ -6,14 +6,16 @@ namespace DSAExperimentation.Experiments.Generators;
 
 // A family's declarations as the generators read them, from metadata (phase 5, P5.2 and P5.3): the family a marked
 // class names, what the family's FamilyAttribute names, and each factory's ConfigurationAttribute - its name, whether
-// its status is Verified, and its flags. Attributes are matched by full name and an enum argument by its member's name,
-// so the generators depend on neither the declarations assembly nor an ordinal.
+// its status is Verified or Measured (both run by its family's law suite), and its flags. Attributes are matched by
+// full name and an enum argument by its member's name, so the generators depend on neither the declarations assembly
+// nor an ordinal.
 internal static class DeclarationReader
 {
     private const string Declarations = "DSAExperimentation.Experiments.Declarations";
     private const string FamilyAttribute = $"{Declarations}.FamilyAttribute";
     private const string ConfigurationAttribute = $"{Declarations}.ConfigurationAttribute";
     private const string Verified = "Verified";
+    private const string Measured = "Measured";
     private const string LawSuiteArgument = "LawSuite";
     private const string LawSuiteArgumentsArgument = "LawSuiteArguments";
     private const string TemplateArgument = "Template";
@@ -47,11 +49,13 @@ internal static class DeclarationReader
             ? name
             : factory.Name;
 
-    /// <summary>Whether the configuration is declared Verified, read by the name of the enum member its status holds.</summary>
+    /// <summary>Whether the configuration is declared Verified or Measured, read by the name of the enum member its
+    /// status holds; a Measured configuration is also run by its family's law suite.</summary>
     public static bool IsVerified(AttributeData facts) =>
         facts.ConstructorArguments.Length > StatusArgument
         && facts.ConstructorArguments[StatusArgument] is { Type: INamedTypeSymbol status, Value: { } value }
-        && status.GetMembers(Verified).OfType<IFieldSymbol>().Any(field => Equals(field.ConstantValue, value));
+        && status.GetMembers().OfType<IFieldSymbol>().Any(field =>
+            (field.Name == Verified || field.Name == Measured) && Equals(field.ConstantValue, value));
 
     /// <summary>Whether a flag the configuration's attribute sets by name, such as Benchmarked or Baseline, is true.</summary>
     public static bool IsSet(AttributeData facts, string flag) =>
