@@ -3804,3 +3804,408 @@ Open items:
   with the problem's own non-generic topology recovered part of the gap. What remains is no larger
   than the spread on identical code, and its cause is not settled.
 
+## 17.13 Enrollment history
+
+The enrollment record below moved from ARCHITECTURE.md §17.13 on 2026-12-19; the active
+catalog-harness rules stay there.
+
+**Enrolled.** Every solution, 1,105 (2026-11-06): the 3 of the pilot, 593 of the 619 that every case passes
+in under 250 ms each, and 509 more:
+
+- 14 were found once the importer's first two fixes landed or their folder was matched to its slug
+  by hand (`3sum`, `01-matrix`, `132-pattern`, ...).
+- 5 were found once examples stopped being paired with inputs their statement never shows, among
+  them Check if There is a Valid Path in a Grid, whose strategies had been right all along.
+- Minimum Operations to Equalize Subarrays and Number of Possible Sets of Closing Branches took
+  their inputs in another order than LeetCode's. Their parameters now follow LeetCode's order.
+- Car Fleet had a public helper named like a strategy, which the harness ran as one, and a generated
+  case with a car already at the target. The helper is `ArrivalTimesNearestTargetFirst` now, and
+  `CarFleetPromise` states the promise that case breaks.
+- The 27 whose strategies rewrite their input, once the generator copied inputs for them.
+- GCD Sort of an Array, whose recorded outputs had been prose until the importer stopped recording
+  those. The first probe ran before that fix, and a second probe of every unenrolled solution, on
+  2026-11-04, found it passing.
+- All Elements in Two Binary Search Trees, whose collect-and-sort strategy parted from the catalog on
+  46 generated cases holding trees that are no binary search trees. Its promise drops them.
+- 20 whose failing cases each broke a constraint the statement states in prose, now stated by a
+  promise type each: an even count (Array Partition), no zero-sized asteroid, only `+`, `-` and
+  balanced parentheses (Basic Calculator), letters only (Camelcase Matching), a string as long as the
+  tree (Check if DFS Strings Are Palindromes), a search tree (Closest Nodes Queries) or a search
+  tree's preorder, at most 30 bits, circles inside the first quadrant, heights up to 100, unique
+  ratings, a rotated increasing array, one repeated value from 1 to n, edges to nodes of the graph,
+  a bit inside the string, k up to the value count, a square image, no self-loop or repeated edge
+  (Count the Number of Complete Components), one valid postfix expression, and numbers without
+  leading zeros (Add Two Numbers). Every promise keeps judged cases, at least 14 of them. Basic
+  Calculator's two strategies had parted on expressions with a parenthesis left open, where the
+  catalog records one strategy's answer. Flipping an Image flips in place, as LeetCode lets it, so
+  it also carries `[RewritesInput]`.
+- 35 more on the same footing, among them a self-loop (Longest Cycle in a Graph, Maximum Employees to
+  Be Invited to a Meeting), repeated points (Max Points on a Line, Minimum Area Rectangle), piles not
+  in threes, an unreachable end (Jump Game II), unsorted arrays (Median of Two Sorted Arrays) and
+  inconsistent observations (Loud and Rich). K Closest Points to Origin answers in any order, and
+  its promise rules out a tie at the kth distance. Three promises read the constant their solution
+  already states (Maximum Number of Coins' `GroupSize`, Minimum Moves to Spread Stones' `GridSize`,
+  Perfect Rectangle's corner indices) rather than state it again.
+- Longest Substring with At Least K Repeating Characters, once its brute force stopped answering 0
+  for k = 1. A character's first occurrence put it below k and its kth lifted it out, in an
+  `else if`, so with k = 1, where the two are one occurrence, only the first happened. The catalog's
+  16 cases with k = 1 found it, where the published examples have none.
+- Split Linked List in Parts, once a missing part was written `[]` as LeetCode writes it. It rewires
+  its list in place, so it carries `[RewritesInput]`.
+- 30 more promises, among them search trees of unique values (Range Sum of BST, Search in a Binary
+  Search Tree), square grids, balanced parentheses, a special binary string, unique answers (Top K
+  Frequent Elements, in any order; Two Sum II, counting pairs in one pass), and answers that fit 32
+  bits, checked with exact arithmetic (Product of Array Except Self, Unique Paths). Remove
+  Duplicates from Sorted List II relinks its list, so it also carries `[RewritesInput]`.
+- 5 whose statements accept an answer within 10^-5, once the judge honoured that: Angles of a
+  Triangle, Calculate Amount Paid in Taxes, Minimum Area Rectangle II, Statistics from a Large Sample
+  and Car Fleet II. Car Fleet II's promise also drops a case listing its cars backwards.
+- 3 whose answers free an inner order too, once the judge had rules for that: Group Anagrams and
+  Critical Connections in a Network (`AnyOrderThroughout`), and Find Critical and Pseudo-Critical
+  Edges in Minimum Spanning Tree (`EachInAnyOrder`). The last two promise a connected network, which
+  the generated cases did not always keep.
+- Accounts Merge, whose generated cases gave one email to accounts of different names. The statement
+  makes one person of accounts that share an email, and its promise drops the rest.
+- Print Words Vertically, once its recorded example kept the spaces of `"   T"` (§17.12).
+- 5 whose failing cases each recorded an answer past 32 bits, once the importer dropped those
+  (§17.12): Coin Change II, Combination Sum IV, Decode Ways, Baseball Game and Replace Non-Coprime
+  Numbers in Array.
+- 14 more promises, among them an acyclic graph (All Ancestors of a Node in a Directed Acyclic
+  Graph, checked by the library's topological sort), no move after a win (Find Winner on a Tic Tac
+  Toe Game, on Domain's tic-tac-toe rules), a rooted tree with one edge added (Redundant Connection
+  II), roads that never cross (Shortest Distance After Road Addition Queries II), a search tree (Find
+  Mode in Binary Search Tree, in any order), unique positions (Erect the Fence, in any order), and a
+  whole x where there is one (Solve the Equation, read term by term rather than through the
+  strategies' parse). Gas Station and 3Sum Closest promise a unique answer, which generated cases
+  broke with several stations that could start or two sums tied for closest.
+- 12 whose statements accept any of several answers, once an answer check could judge them: Longest
+  Palindromic Substring, Longest Duplicate Substring, Sort Characters By Frequency, Subarray With
+  Elements Greater Than Varying Threshold, Convert Sorted Array (and Sorted List) to Binary Search
+  Tree, Cracking the Safe, Create Grid with Exactly K Paths I, Build a Matrix With Conditions, Valid
+  Arrangement of Pairs, Smallest Sufficient Team, and Maximum Nesting Depth of Two Valid Parentheses
+  Strings. The last two also promise what their generated cases broke: a valid parentheses string,
+  and pairs that make one path.
+- 3 whose strategies call a static local function, once neither the harness nor the generator took
+  the compiled function for a strategy. It is an internal method of the class named for the strategy
+  around it (`<CountByLoop>g__Step|0_0`), so it carries that strategy's `By`; read from the solutions
+  assembly's metadata, as the generator reads it, no code can name it. Combination Sum (in any
+  order), Convert BST to Greater Tree (which rewrites its tree, so `[RewritesInput]`) and
+  Maximum Sum BST in Binary Tree.
+- 24 whose strategies take a role type for one LeetCode input, such as Find the Index of the First
+  Occurrence in a String's `Haystack` and `Needle`, once the notation reader and the generator read
+  one as the value it holds. Four also promise what generated cases broke: a lock mask as long as its
+  string (Check if a Parentheses String Can Be Valid), one index per query character (Longest
+  Substring of One Repeating Character), exactly one `*` (Substring Matching Pattern) and unique words
+  (Word Ladder). Stamping the Sequence's answer check takes any stamp sequence that spells the target.
+- Number of 1 Bits and Reverse Bits, once the reader and the generator read a `uint`. A rectangular
+  array would have let four grid solutions in too, but Number of Possible Sets of Closing Branches
+  hoists a `long[,]` overload beside its LeetCode-shaped one, which the generator could not then tell
+  apart (§17.4), so grids stayed unread. It reads each question's signature now, but the four grid
+  solutions' baselines are unmemoized recursions that would need a case limit first.
+- 12 with a hoisted overload the notation reads too, once the harness and the generator bind the one
+  LeetCode's signature shapes: Linked List in Binary Tree, Minimize Manhattan Distances,
+  Non-overlapping Intervals, Partition Equal Subset Sum, Path Existence Queries in a Graph II, Queue
+  Reconstruction by Height, Russian Doll Envelopes, Sliding Puzzle, Sorting the Sentence, Step-By-Step
+  Directions From a Binary Tree Node to Another, Two City Scheduling and Valid Square. Three also
+  promise what generated cases broke: a queue that can be reconstructed, words numbered from 1, and
+  two different values of a tree whose values are unique.
+- Collect Coins in a Tree, once its strategies took `(coins, edges)` in LeetCode's order and promised
+  a tree of one node per coin; Words Within Two Edits of Dictionary, once the trie work beside it
+  landed, with a promise that every word has one length; Power Grid Maintenance, once its grouping
+  helper stopped being named like a strategy (`ConnectedGridsOf`, as Car Fleet's was renamed); and
+  Increasing Order Search Tree, which relinks its tree, so `[RewritesInput]`.
+- 7 whose strategies take several of LeetCode's inputs as one tuple or record, once consecutive inputs
+  could be read into one: Cheapest Flights Within K Stops, Minimum Time to Reach Target with Limited
+  Power, Minimum Moves to Capture the Queen, Minimum Weighted Subgraph With the Required Paths, Maximum
+  Total Beauty of the Gardens, Path with Maximum Probability (within 10^-5, promising edges and
+  endpoints that are nodes of the graph) and Find Substring With Given Hash Value (promising lowercase
+  letters and a window that has the hash, which generated cases broke). Rectangle Area and Circle and
+  Rectangle Overlapping read now too, but their unit-grid arms take seconds over the catalog.
+- 10 answered in place, once the attribute could say so: Move Zeroes, Sort Colors, Rotate Image, Set
+  Matrix Zeroes, Game of Life, Surrounded Regions, Flatten Binary Tree to Linked List, Recover Binary
+  Search Tree, Reorder List and Wiggle Sort II, which also takes any valid wiggle through an answer
+  check. The dataset records no changed input for such a question, so each is judged on its 2 or 3
+  examples; every generated case is still timed, and holds the arms to one another.
+- 72 design questions, once call scripts could be replayed (2026-11-05). 61 bind as they are, their
+  instances answering every call by its name. 11 state a `Calls` type: LRU Cache and LFU Cache (get's -1),
+  Implement Queue using Stacks (`IsEmpty`), Implement Trie (`IPrefixSet`'s `Add`, `HasKey`,
+  `HasPrefix`), Design SQL (ins, rmv, sel, exp), Subrectangle Queries and Detect Squares (corners and
+  points as LeetCode lists them), Design Bitset (`ToBitString`), Walking Robot Simulation II, Design
+  Memory Allocator and Design Graph With Shortest Path Calculator. Longest Uploaded Prefix and Seat
+  Reservation Manager each have a strategy that needs no count, whose factory takes LeetCode's count
+  all the same. 37 of the 72 first gained factories, their strategies having been nested classes
+  only.
+- Complete Binary Tree Inserter, whose constructor takes the tree its insert calls grow, once a design
+  class could copy its inputs (`[RewritesInput]`, as for a function question). The tests replay
+  each script from inputs read fresh, but a benchmark that read its columns once would start every
+  iteration after the first from the tree the last one grew. Its class fixes an iteration at 16 calls,
+  and an `[IterationSetup]` per arm lays the scripts out 16 times, untimed, so each call spends a copy
+  of the constructor's and the calls' arguments of its own. Its `Calls` type answers get_root with the
+  inserter's `Root`.
+- Minimum Number of Moves to Make Palindrome, promising a string that can become a palindrome: at most
+  one letter appears an odd number of times. Both strategies nudge an unmatched letter inward and
+  retry, so on the 38 generated cases that break it they never finished.
+- 2 whose strategies leave out an input LeetCode lists, once each gained LeetCode's shape beside its own
+  (§17.4): Longest Common Subpath (the city count) and Delivering Boxes from Storage to Ports (the port
+  count, with a promise that every box goes to a port and fits one trip, which a generated case broke).
+- 92 whose slowest strategy runs past the time a question's cases are allowed, once a reach could leave
+  out the cases it cannot finish (2026-11-05). Every strategy ran every catalog case, smallest inputs
+  first, each on a thread of its own with a 1.5 s deadline (Release build, 1 MB stacks as a test host
+  gives). A question's reach is the bound - on one input's measure, a length, a nested array's element
+  count or a value, or on two together for 9 of them - that keeps the most cases while every kept case
+  finished in every strategy and each strategy's kept cases add up to 250 ms. A generator wrote each
+  `<Problem>Reach`, its tests and the attribute from that bound; the order rule and a tolerance it read
+  from the statement, as for the rest. The median question keeps 49% of its cases: from 3 of Manhattan
+  Distances of All Arrangements of Pieces' 89 and 2 of Cat and Mouse II's 57 to all of Count Almost
+  Equal Pairs II's and Permutation Sequence's; 34 keep under a third and 13 over nine in ten. Coin
+  Change, Super Egg Drop and Nim Game, whose recursions overflowed the stack, reach amounts up to 6,
+  150 floors and 1,000 stones.
+
+  The reached cases showed what the slow ones had hidden. Permutation Sequence (a rank past n!),
+  Probability of a Two Boxes Having The Same Number of Distinct Balls (an odd number of balls) and
+  Count Increasing Quadruplets (a value outside the permutation) gained promises; Beautiful Array an
+  answer check, since any beautiful array stands; and Select Cells in Grid With Maximum Score's helper
+  stopped being named like a strategy (`RowsHoldingEachValue`). Best Time to Buy and Sell Stock IV
+  gained LeetCode's shape, the budget k before the prices, beside its own.
+
+  Pow(x, n) took its reach by hand, since its cost follows |n| and a bound on n itself would keep the
+  most negative powers, the slowest of all: |n| up to 1,000,001 keeps 72 of its 78 cases. Its promise,
+  that xⁿ lies within 10^4 and is defined, leaves out the generated cases that run to 10^72, where two
+  correct strategies part in their fourteenth digit; within it, answers stand within 10^-5, the five
+  decimals LeetCode prints.
+
+  20 more followed the same day, from a second probe of the unenrolled solutions. 17 took the reach the
+  generator states, Number of Valid Move Combinations On Chessboard among them once the chess rework
+  beside it landed. 3 slow down with their numbers' size, not their count, so a bound on length kept
+  few of their cases, and their reach is written by hand on a measure the generator cannot state:
+  Check If It Is a Good Array's element sum up to 1,937,500,000 (113 of its 122 cases, against 11 by
+  length), Matchsticks to Square's sticks summing to at most 114 (48 of 74, against 16), and Minimum
+  Operations to Make Array Equal to Target's elements each within 999,999 of their target (97 of 105,
+  against 1). The sums are measured cuts over the catalog's cases rather than the arms' costs: two
+  numbers far apart in size cost a subtraction gcd more than their sum says.
+
+  The reached cases cost the tests time: in a Debug build the solutions' tests went from 20 s to 38 s
+  and the benchmarks' from a minute and a half to three, most of it brute-force arms whose kept cases
+  `BenchmarkArmsTests` runs again for its repeat-call checks. A smaller budget than 250 ms would trade
+  cases for that time.
+
+  L12's P0.1 replaced that question-level reach with one per strategy (2026-12-02, IMPROVEMENT-WORKLIST.md):
+  the question's reach type moved onto each strategy the probe measured over budget in the Debug tests,
+  while a strategy that finishes the excluded cases lost it, and a question no strategy needed it for
+  keeps the same cases as a comparison reach in `CatalogComparisons.cs`. The sets above still name the
+  comparison each question times.
+- 9 from the same second probe whose answers parted from the catalog's for a reason their statement
+  gives (2026-11-05). Different Ways to Add Parentheses and Frequencies of Shortest Supersequences say
+  any order stands, the second with a reach of up to 15 words. Course Schedule II, Sort Items by Groups
+  Respecting Dependencies and Matrix Cells in Distance Order let any valid order stand, so each gained
+  an answer check: every course after its prerequisites, every group in one stretch, the distance never
+  falling. Four promise what generated cases broke: lowercase words (Check If a Word Occurs As a Prefix
+  of Any Word in a Sentence, whose trie arm threw on "c++ c#"), a position within the row (K-th Symbol
+  in Grammar, which also takes a reach of rows up to 22, its row expansion doubling each row), and a
+  legal expression, checked by grammar without evaluating: Parse Lisp Expression (15 generated cases
+  leave a parenthesis open, 8 put an expression where a variable must stand) and Parsing A Boolean
+  Expression (22 give `!` several operands, read by the generator as the negated conjunction).
+- 3 grid questions, once the reader and the generator read a rectangular array (2026-11-05): Cherry
+  Pickup with a reach of grids up to 6 rows (60 of its 77 cases; an 8-row grid takes its unmemoized arm
+  452 ms), Longest Increasing Path in a Matrix up to 50 cells (80 of 84), and Number of Increasing Paths
+  in a Grid, every case of which its naive arm finishes. A `T[,]` is read from LeetCode's rows when they
+  are of one length; rows of different lengths fill no rectangle and stop `[GlobalSetup]`, as any value
+  that does not fit its type does. A grid parameter never matches a declared `integer[][]`, so a solution
+  that hoists one beside its LeetCode-shaped overload, as Number of Possible Sets of Closing Branches does
+  a `long[,]`, still binds the jagged one. The generator writes an array of a grid as `int[][,]`, since C#
+  reads rank specifiers outermost first and `int[,][]` is a grid of arrays.
+- 3 whose reach the first scan could not find, once a scan could take the cases in an order the caller
+  chooses (2026-11-05): ordered by input length, three abandoned cases ended it before the cheap ones
+  were timed. Find the Number of Possible Ways for an Event reaches 1,000,000 stage assignments,
+  stageCount^n (20 of its 91 cases; 5^10 takes its brute force 546 ms). Kth Smallest Instructions
+  promises a rank among its C(row + column, row) instructions, which 5 generated cases pass, and reaches
+  6,435 of them (50 of the 85 the promise keeps), the count its enumerate-and-sort arm builds. Find the
+  Shortest Superstring takes an answer check, any string as long as the recorded one that holds every
+  word, and reaches 9 words (57 of 88), its permutation arm trying every order.
+- Minimum Cost to Convert String I and II (2026-11-05), whose strategies take the three rule arrays as one
+  tuple, beside an overload taking the distance table built from them. Once a rectangular array was read,
+  that table's `long[,]` made a second overload a case could feed, and narrowing compared parameter
+  counts, three each, with LeetCode's five. An overload now takes the declared count when its parameters
+  take one input each, or when their widths add up to it, a tuple or record spread over as many
+  consecutive inputs as `CatalogColumns` reads into it; the harness and the generator count alike. Each
+  also promises what generated cases broke, 17 of I's and 20 of II's: a target as long as its source, a
+  cost for every rule, lowercase letters, and in II each rule's change as long as its original.
+- 3 whose unit-grid arms count every cell of the shapes' box, once the scan, ordered by that box's area
+  and reading inputs spread over records, timed them (2026-11-05): no case is beyond them, only their
+  sum. Rectangle Area reaches boxes of 4,000,000 cells (70 of 76 cases; the next three add 522 ms) and
+  Circle and Rectangle Overlapping rectangles of 36,000,000 (111 of 114). Rectangle Overlap's scan has
+  no reach: its 9,000,000-cell budget left out six of its 99 cases, and all six are refused by its
+  declared domain (a box of at most int.MaxValue unit cells with positive sides), so P1.8-W2 removed
+  the reach and the domain reports those six not applicable. Rectangle Overlap also promises rectangles
+  of non-zero area, which one generated case breaks with a rectangle of no width, where its grid arm
+  finds no overlap and the closed form one.
+- Check If There Is a Valid Parentheses String Path, once it took LeetCode's `char[][]` beside its own
+  `char[,]` (§17.4) and promised a rectangle of parentheses: 15 generated grids have rows of different
+  lengths, which no `char[,]` holds. Every case it keeps finishes in 7.8 ms, unmemoized arm included.
+- Modify Graph Edge Weights (2026-11-05), once its query tuple was read spread over LeetCode's inputs
+  and an answer check took any valid assignment: each -1 edge from 1 to 2 * 10^9, every other edge as it
+  was, the edges in any order, and the destination exactly target away. The check found the half-distance
+  arm wrong. It priced each -1 edge by the input's order of its ends, source to the first and the second
+  to destination, so on 5 generated cycle graphs, whose shortest path crossed an edge the other way, it
+  gave up on assignments that exist. It prices the shorter crossing now. Over 20,000 random graphs of up
+  to 7 nodes the old pricing answered 3,799 wrongly and the new none, judged by the check and by the rule
+  that an assignment exists exactly when the all-floor distance is at most target and the distance
+  without the -1 edges at least target.
+- Minimum Time to Transport All Individuals, once each strategy took LeetCode's shape beside its own
+  (§17.4): its counts n, k and m as one tuple read spread over LeetCode's first three inputs, of which
+  the strategies need only the boat's capacity k, since n and m are the lengths of time and mul. It
+  stands within 10^-5, the five decimals LeetCode prints, as Pow(x, n) does, and is judged on LeetCode's
+  three examples, the catalog holding no generated case for it.
+- 3 whose signature lists an input only LeetCode's judge reads, once each strategy took LeetCode's shape
+  beside its own (§17.4), the judge's part done by `LeetCodeWireFormat`: Linked List Cycle, whose judge
+  links the tail back to node `pos` (`WithCycleAt`; the cycle is built into the list read for the case,
+  so `[RewritesInput]` hands each call a list of its own); Lowest Common Ancestor of a Binary Search
+  Tree, whose judge names p and q by value (`NodeWithValue`) and prints the ancestor's value; and Delete
+  Node in a Linked List, whose judge names the node by value and reads the whole list back from its head
+  (`AnswersInPlace = true`). Each is judged on LeetCode's examples, the dataset holding none.
+- Insert into a Binary Search Tree and Delete Node in a BST, whose strategies took the values a tree is
+  built from, or the library's `BinarySearchTree<int>`, where LeetCode passes the tree. Each strategy took
+  LeetCode's shape beside its own (§17.4): the tree's values in level order, which inserted one by one
+  build the same search tree again. LeetCode lets any search tree of the right values stand, so an answer
+  check reads an answer through `LeetCodeSearchTrees.InOrderValues` and accepts it when its values in
+  order are exactly the old ones with the new value, or without the key, rising; and a promise drops the
+  generated trees that are no search tree of unique values, which rebuilt from their values come back
+  another tree.
+- Clone Graph and Copy List with Random Pointer, whose strategies copy nodes of a type the notation does
+  not read, once each took LeetCode's shape beside its own (§17.4): the graph as its adjacency list
+  (`CloneGraphAdjacency`, in its folder, since its node is that question's own) and the list as
+  `[value, random index]` pairs (`LeetCodeRandomLists`), built into nodes, copied, and read back the same
+  way. Their judges refuse a copy that shares a node with what it copies, so a copy that does reads back
+  as no graph or no list. The pairs' null index needed a value that may be absent: the reader reads a
+  `T?` as null for LeetCode's null and as a `T` otherwise, and the generator writes it as `int?`. Both
+  are judged on LeetCode's examples.
+- Flatten a Multilevel Doubly Linked List, the same way: its judge writes the list level by level, a
+  null ending each level and one more null for each node the next level does not hang from
+  (`MultilevelListNotation`, in its folder), and reads the flattened list back as its values; a node
+  that still has a child, or does not point back at the one before it, reads back as no list.
+- Construct Quad Tree and Logical OR of Two Binary Grids Represented as Quad-Trees, once the reader and
+  the answer writer took LeetCode's quad tree (`LeetCodeQuadTrees`): in level order, each node as
+  `[isLeaf, val]`, and after the root every node's four children in turn, null where there is none, as
+  a leaf's four always are. Construct Quad Tree could not take LeetCode's shape beside its own, both
+  being its grid, so the harness reads and writes `QuadTreeNode` itself, as it does a binary tree.
+  Logical OR's two materializing arms took LeetCode's two trees beside their own, which add the grid's
+  side: a tree d levels deep stands for a side of 2^d, and a coarser leaf covers whole blocks of it. Its
+  judge accepts either val on an inner node, so an answer check compares trees with the inner nodes'
+  values set aside (`IsSameTree`); the catalog records them false, and the arms keep the true an
+  input's inner node carried.
+- Word Search II, Majority Element II, Expression Add Operators, Concatenated Words, Palindrome Pairs
+  and Word Ladder II, whose statements leave the order of an answer's elements unsaid, as `AnyOrder`:
+  LeetCode's judge is known to take each answer in any order, though no reordered answer was submitted
+  to confirm it, LeetCode's session not being at hand (O11 in IMPROVEMENT-WORKLIST.md). Every strategy
+  of the six answers every case in some order. Concatenated Words and Palindrome Pairs promise unique
+  words, which generated cases with a repeated word break (`ConcatenatedWordsPromise`,
+  `PalindromePairsPromise`), and Expression Add Operators reaches digit strings of up to 8 digits, a
+  9-digit case running its depth-first arm past 250 ms.
+- Shortest Matching Substring, Maximum Product of the Length of Two Palindromic Substrings and Lowest
+  Common Ancestor of a Binary Tree, once the catalog could correct an output it imports. A correction
+  is kept by hand in `Snapshot/Corrections/<slug>.json`, which the sync never writes: it names a case
+  by its inputs, the output the case should record, and why, with what was run to know it, and
+  `LeetCodeCatalog.Cases` records that output in place of the source's (`CorrectionFiles`). A test
+  fails on a correction whose case no source holds any longer. Each correction was computed by a brute
+  force over the case's whole space: the dataset records -1 where "xyz" holds a 3-letter match for
+  "*x*z"; 25, 117 and 81 where every pair of non-overlapping odd palindromes gives 27, 117 and 81 (the
+  dataset's own reference was wrong on 3 cases); and `[]` on every generated case of Lowest Common
+  Ancestor of a Binary Tree, its reference having printed no node, where the deepest node on both root
+  paths holds the value. That question took the shape Lowest Common Ancestor of a Binary Search Tree
+  took - LeetCode names p and q by value and prints the ancestor's - and a promise of unique values,
+  without which a value names no one node, drops its 2 generated cases with a repeated value. Shortest
+  Matching Substring's strategies each take the pattern two ways, as LeetCode's string and as its
+  three parts, and both overloads matched LeetCode's declared types alike. The narrowing now breaks
+  such a tie by counting a one-value role type as that value's type, but only after the first match:
+  counted there, it would tie Burst Balloons, whose role-typed overload would match as well as its
+  plain one.
+- 22 design questions, once an answer check could judge a whole script and C's array lengths stopped
+  counting among a constructor's parameters. The harness reads a design script's arguments and answers
+  as written (`JsonNode`), and an answer check `IsAccepted(string[] calls, JsonArray arguments,
+  JsonArray answer, JsonArray recorded)` replays the script, reading `numsSize`, `matrixRowSize` and
+  `matrixColSize` nowhere (`LengthCompanions`).
+  - Twelve answer at random or let several answers stand, so each has an answer check, and each
+    strategy draws from a seeded `Random` its object owns, so a replay draws the same values: All O`one
+    Data Structure (getMaxKey and getMinKey name any key at the largest or smallest count), Insert
+    Delete GetRandom O(1) and its Duplicates Allowed form (insert and remove answer as a replayed set or
+    multiset does, getRandom a value held), Linked List Random Node, Random Pick Index, Random Pick with
+    Weight (the index of a positive weight), Random Pick with Blacklist, Random Flip Matrix (a cell not
+    flipped since the last reset), Shuffle an Array (any permutation of nums, and nums as given on
+    reset), Generate Random Point in a Circle (within the radius, to 10^-5), Random Point in
+    Non-overlapping Rectangles (a point on some rectangle) and Implement Rand10() Using Rand7(), a
+    function question whose judge passes n and takes any n values from 1 to 10. With the checks
+    stripped, 5 of the first four questions' 8 arms failed, the recorded draws differing.
+  - Ten were not shaped as an instance and its calls. Each strategy gained a factory taking LeetCode's
+    constructor and returning the object its calls go to (`IStockSpanner`, `IWordFilter`,
+    `ITreeAncestor`, ...). Fancy Sequence's segment tree now doubles when full, LeetCode's constructor
+    giving no capacity. Number of Recent Calls', Online Election's and Kth Ancestor of a Tree Node's
+    batch functions are gone, their benchmarks replaying the calls instead. Prefix and Suffix Search
+    maps `f` onto `Search` (`PrefixAndSuffixSearchCalls`). Kth Largest Element in a Stream and the two
+    Range Sum Queries bound as they were once the lengths dropped.
+
+  Where a hand-written benchmark times a strategy's one-shot algorithm (Shuffle an Array, Random Point
+  in Non-overlapping Rectangles, Linked List Random Node, Online Stock Span, Prefix and Suffix Search,
+  Range Frequency Queries, Range Sum Query - Immutable), that algorithm lives in a nested class named
+  for the strategy (`FisherYatesDynamicArray.Shuffle`, `BackwardScan.Spans`, ...), which the
+  benchmark and the strategy's object both call, and the strategy itself is its `CreateBy` factory,
+  as in every other design question: every public `By` method group is a strategy and holds exactly
+  one factory. None of the twelve has a dataset case, so each is judged on LeetCode's examples alone.
+- 12 more, once corrections could record what a source lacks, a signature correction could fix
+  LeetCode's metaData, and a JsonNode could take an input the notation reads into no type of this
+  repository's own:
+  - Evaluate Division, taking LeetCode's equations, values and every query at once beside its own one
+    query (§17.4), to within 10^-5, with a promise that no two paths between variables multiply out to
+    different ratios ("there is no contradiction"), which 15 of its 53 generated cases break: a cycle
+    a/b = 2, b/c = 3, c/d = 0.5, d/a = 0.333, where each strategy answers with whichever path its walk
+    meets first (`EvaluateDivisionPromise`).
+  - Intersection of Two Linked Lists, whose judge joins listB into listA's tail from intersectVal,
+    skipA and skipB (`IntersectionJudge`, the skips read together into one pair) and prints the node
+    returned, read as its value, 0 for none; Populating Next Right Pointers in Each Node and its II,
+    whose strategies already answered the judge's readout along the next pointers, '#' written as
+    null; and Kth Smallest Path XOR Sum, which passed as it was. Each had examples whose outputs the
+    statement states but the scrape could not read, so a correction records each one, from the
+    statement and checked by a brute force run outside the repository.
+  - Guess the Word, whose judge plays the hidden Master itself and prints a sentence, "You guessed the
+    secret word correctly.", which each strategy's LeetCode shape returns from a `SecretWordMaster`
+    built as the judge builds it, and a correction records; and Find Positive Integer Solution for a
+    Given Equation, whose judge hands over one of nine hidden functions by id, of which the statement
+    states two, x + y and x * y (`StatedCustomFunctions`), with a promise keeping the cases naming
+    those, and its pairs in any order.
+  - Serialize and Deserialize Binary Tree, Serialize and Deserialize BST and Encode and Decode TinyURL,
+    once each strategy became one round trip, as the judge runs it: encode, then decode what was
+    written, the result printed. The halves moved into a codec per strategy (`QueueCodec.Serialize`,
+    ...), out of the `By` naming that marks a strategy, where the tests and benchmarks still reach them.
+    A round trip that returned its input untouched would pass every case, where LeetCode's judge
+    passes only the string between the halves, so each question's tests check the halves themselves.
+  - Peeking Iterator, whose metaData lists a function of nums and commands though its examples are call
+    scripts on a class: a signature correction (`Snapshot/Corrections/Signatures/<slug>.json`, with its
+    reason) names the class, its constructor and its three methods, and the sync writes it into the
+    question's file in place of the metaData's, so the harness and the generator both see a design
+    question (`CorrectionFiles.WithCorrectedSignature`). A test fails when a question's file no longer
+    holds its corrected signature.
+  - Flatten Nested List Iterator, whose judge drains the iterator into a list: each strategy took that
+    shape beside its own, reading LeetCode's nested list as a `JsonArray` (`NestedInteger.ListOf`). The
+    narrowing now counts a JsonNode as the declared type when the notation reads that type into none of
+    this repository's own, LeetCode's NestedInteger being the one, in the harness and the generator
+    alike. Its factories took the name `FlattenBy`, beside their LeetCode shape.
+- Sudoku Solver, once an in-place strategy could be a Try method: it returns whether it solved the
+  board, which LeetCode's judge never reads, and leaves its answer in the board, in the harness and the
+  generator alike. Of the dataset's 19 generated boards, 11 have no solution and four more than one, so
+  a promise keeps the boards with exactly one, as LeetCode guarantees, counting each board's solutions
+  to two with the library's backtracking engine over Sudoku's rule, branching on the most constrained
+  cell (`SudokuSolverPromise`). The dataset records no board for the four it keeps, its reference
+  printing nothing for a function answered in place, so a correction records each one's solution, from
+  a brute force run outside the repository. The slow arm measured before no longer shows: both
+  strategies answer all 20 cases in 25 ms.
+- Maximum Number of Moves to Kill All Pawns, on a reach of two pawns, which keeps 4 of its 96 cases,
+  two of them LeetCode's examples, as Cat and Mouse II keeps 2 of its 57. Its composed arm runs one
+  BreadthFirstDistances search over the whole 50 x 50 board for the knight and for each pawn, so even
+  a case of one pawn costs it 6 to 45 ms, and the catalog's cases 2.9 s in all; the brute-force arm,
+  a BFS per point over an array, takes 1.3 s, most of it on the 15-pawn cases' memo of 2^15 masks.
+  Up to three pawns, 17 cases, the composed arm takes 712 ms (measured 2026-11-06, Release, on the
+  slower cores while another session's benchmark ran).
+- Linked List Cycle II, the last, as Intersection of Two Linked Lists was: its judge links the tail back
+  to the node at index pos and prints the node returned by its index, "tail connects to node index 1",
+  or "no cycle", which each strategy's LeetCode shape returns, -1 for none; its three examples state
+  their outputs in prose, so corrections record them.
+
