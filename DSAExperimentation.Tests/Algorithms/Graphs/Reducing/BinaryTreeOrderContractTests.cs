@@ -1,4 +1,5 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.Experiments.Families.Trees;
 using DSAExperimentation.Tests.Algorithms.Graphs.Reducing.Fixtures;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.Reducing;
@@ -9,16 +10,17 @@ namespace DSAExperimentation.Tests.Algorithms.Graphs.Reducing;
 // non-decreasing; and the mirror - every node's slots swapped - keeps size, height and diameter,
 // reverses in-order, and is an involution. Laws only: agreement between derivations is the tier
 // matrix's separate check.
-public abstract class BinaryTreeOrderContractTests<TVertex, TSlots, TSource>
+public abstract class BinaryTreeOrderContractTests<TSource, TVertex, TSlots, THooks>
     where TVertex : notnull
     where TSlots : struct, IBinaryChildSlots<TVertex>
     where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
+    where THooks : BinaryTreeOrderContractsConfigurations.IBinaryTreeOrderHooks<TSource, TVertex, TSlots>
 {
-    protected abstract TSource Source { get; }
+    private static TSource Source => THooks.Source;
 
-    protected abstract TVertex Root { get; }
+    private static TVertex Root => THooks.Root;
 
-    protected abstract int NodeCount { get; }
+    private static int NodeCount => THooks.NodeCount;
 
     [Fact]
     public void PreOrder_VisitsEveryNodeOnce() =>
@@ -103,5 +105,5 @@ public abstract class BinaryTreeOrderContractTests<TVertex, TSlots, TSource>
         });
     }
 
-    protected abstract int ValueOf(TVertex vertex);
+    private static int ValueOf(TVertex vertex) => THooks.ValueOf(vertex);
 }

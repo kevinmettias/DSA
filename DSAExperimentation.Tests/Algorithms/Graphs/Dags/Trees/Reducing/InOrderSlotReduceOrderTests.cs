@@ -2,13 +2,17 @@ using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 using DSAExperimentation.Tests.Algorithms.Graphs.Reducing.Fixtures;
 using DSAExperimentation.Algorithms.Graphs.Dags.Trees.Reducing;
 using DSAExperimentation.Tests.Algorithms.Graphs.Reducing;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Trees;
 
 namespace DSAExperimentation.Tests.Algorithms.Graphs.Dags.Trees.Reducing;
 
 // The binary tier's in-order over slots, on the dedicated tree's slots and on the form's: both join
 // the binary-tree order suite, and the two negative witnesses - one returning the right slot before
 // the left, one dropping each right subtree - each fail a law, so the suite is proved against the
-// defects it exists to catch.
+// defects it exists to catch. The suite's configurations are generated from
+// BinaryTreeOrderContractsConfigurations.
+[LawConfigurations(typeof(BinaryTreeOrderContractsConfigurations))]
 public sealed partial class InOrderSlotReduceOrderTests
 {
     [Fact]
@@ -40,34 +44,5 @@ public sealed partial class InOrderSlotReduceOrderTests
             dropped, form.Root);
 
         Assert.NotEmpty(BinaryOrderLaws.PermutationViolations(order, form.Count));
-    }
-
-    public sealed class OverDedicatedTree
-        : BinaryTreeOrderContractTests<BinaryTreeNode<int>, BinaryTreeSlots<int>, BinaryTreeSlotsSource<int>>
-    {
-        private readonly BinaryTreeNode<int> _root = BuildRoot();
-
-        protected override BinaryTreeSlotsSource<int> Source => default;
-
-        protected override BinaryTreeNode<int> Root => _root;
-
-        protected override int NodeCount => SearchTreeForms.SearchTreeCount;
-
-        protected override int ValueOf(BinaryTreeNode<int> vertex) => vertex.Value;
-
-        private static BinaryTreeNode<int> BuildRoot() => SearchTreeForms.SearchTree().ToBinaryTreeNode();
-    }
-
-    public sealed class OverForm : BinaryTreeOrderContractTests<int, BinaryTreeFormSlots<int>, BinaryTreeFormSlotsSource<int>>
-    {
-        private readonly BinaryTreeForm<int> _form = SearchTreeForms.SearchTree();
-
-        protected override BinaryTreeFormSlotsSource<int> Source => new(_form);
-
-        protected override int Root => _form.Root;
-
-        protected override int NodeCount => _form.Count;
-
-        protected override int ValueOf(int vertex) => _form.ValueAt(vertex);
     }
 }

@@ -71,6 +71,25 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | BinaryFoldOverSlots | `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations.BinaryFoldOverSlotsStrategy` | General | Closed | Admitted | - |
 | HandFusedProduct | `DSAExperimentation.Experiments.Families.Folding.BinaryTreeFoldFormConfigurations.HandFusedProductStrategy` | General | Closed | Admitted | - |
 
+## BinaryTreeOrderContractsConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: OverDedicatedTree, OverForm |
+| Contract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.IBinaryChildSlotsSource<TVertex, TSlots>` - law suite `BinaryTreeOrderContractTests` |
+| Dimension | roles: Dedicated (1), General (1) |
+| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 1 (OverForm) |
+| Experimental | Verified (2); benchmarked 0 of 2; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Trees.BinaryTreeOrderContractsConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| OverDedicatedTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlotsSource<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
+| OverForm | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeFormSlotsSource<System.Int32>` | General | Closed | Verified | - |
+
 ## BinaryTreeRepresentationConfigurations
 
 | Level | Coverage |

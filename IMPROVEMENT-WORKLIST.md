@@ -13357,8 +13357,8 @@ second and third are written out by hand, once per consumer:
 
 - **P5.6 Core DSA families declared — BUILT 2026-12-18** (the review's High concern: experiment coverage
   remained concentrated in the eight mechanism families; its priority 1).
-  - Built: sixty-five core DSA families and 382 configurations were added to the declaration model, taking it to
-    73 families and 438 configurations. Twenty-seven generate both law configurations and benchmark arms:
+  - Built: sixty-six core DSA families and 384 configurations were added to the declaration model, taking it to
+    74 families and 440 configurations. Twenty-seven generate both law configurations and benchmark arms:
     `WindowAggregateConfigurations` (8), `OrderStatisticSetConfigurations` (5),
     `RangeAddRangeQueryConfigurations` (7), `CommonPrefixConfigurations` (5),
     `ParetoFrontierConfigurations` (2), `PropertyMapConfigurations` (6),
@@ -13411,10 +13411,10 @@ second and third are written out by hand, once per consumer:
     `CompleteTreeHeapConfigurations` (14), `MeldablePriorityQueueConfigurations` (16),
     `IndexedPriorityQueueConfigurations` (8), `WeightedSuccessorsConfigurations` (2),
     `MutableSequenceConfigurations` (4), `SubstringIndexConfigurations` (4, with a new substring-index law suite),
-    `TrieKeyConfigurations` (6, with hook-based `TrieContractTests`) and `RightToLeftBinaryTreeContractsConfigurations`
-    (6, with hook-based `RightToLeftBinaryTreeContractTests`) generate their law configurations from hand-written
-    law files or new suites, leaving their benchmark classes hand-written where the arms are not one per
-    configuration.
+    `TrieKeyConfigurations` (6, with hook-based `TrieContractTests`), `RightToLeftBinaryTreeContractsConfigurations`
+    (6, with hook-based `RightToLeftBinaryTreeContractTests`) and `BinaryTreeOrderContractsConfigurations` (2, with
+    hook-based `BinaryTreeOrderContractTests`) generate their law configurations from hand-written law files or new
+    suites, leaving their benchmark classes hand-written where the arms are not one per configuration.
     `ConfigurationAttribute.LawSuiteArguments` supplies a multi-parameter suite's extra generic arguments after the
     factory's return type; `LawSuiteShape` and `LawConfigurationWriter` support and validate any suite arity and an
     abstract `Create` or `Build` method (through the suite's bases as well); a suite with no abstract creation
@@ -13431,14 +13431,17 @@ second and third are written out by hand, once per consumer:
     TLetter>` whose static methods draw keys and perform the trie operations, so its generated configurations
     override only `Create`; `RightToLeftBinaryTreeContractTests` closes over a hooks type implementing
     `RightToLeftBinaryTreeContractsConfigurations.IRightToLeftHooks<TTree, TVertex, TChildren, TSlots>` whose `Build`
-    and `LabelOf` build each random tree, with generated configurations empty over the declared tree types.
+    and `LabelOf` build each random tree, with generated configurations empty over the declared tree types;
+    `BinaryTreeOrderContractTests` closes over
+    `BinaryTreeOrderContractsConfigurations.IBinaryTreeOrderHooks<TSource, TVertex, TSlots>` supplying the search
+    tree's source, root, node count and vertex values.
     `ConfigurationAttribute.ArmName` overrides a benchmark arm's name where the historical
     arm name differs from the configuration's (`Dedicated` generating `ThroughTheContract`); the disjoint-sets
     benchmark now generates its direct-vs-contract arms, with `DirectOverDisjointSet` admitted as the
     outside-the-contract baseline.
     `PriorityQueueContractTests` and `IndexedPriorityQueueContractTests` close over `<TQueue, TOrder>`, and the
     indexed stamped-map configuration uses the public `DenseRangeVertices` instead of the tests' internal
-    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 438 configuration rows.
+    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 440 configuration rows.
     Core, Learning, generator/declaration, migrated harness and compatibility tests pass; no benchmark timing run
     was made and P5.3's A/A remains pending.
   - Change: extend the declaration model to the core DSA specialization experiments:
