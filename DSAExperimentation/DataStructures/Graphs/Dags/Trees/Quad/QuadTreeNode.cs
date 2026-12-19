@@ -8,7 +8,10 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Quad;
 // the shape LeetCode hands out for quadtree-over-a-binary-grid problems (used by LC
 // 427 Construct Quad Tree and LC 558 Logical Or of Two Binary Grids Represented as
 // Quad Trees), so it belongs beside its arity siblings rather than pinned to either
-// problem.
+// problem. Full-or-none - an internal node holds all four quadrants, a leaf none - is
+// its documented invariant but not enforced by this type: a hand-built node carries it
+// by the caller's precondition, QuadTreeGrid presumes it, and QuadTreeSuccessors
+// validates it per access without freezing the node (ARCHITECTURE.md §21.7).
 /// <summary>
 /// A quadtree node: a leaf holds one value for its whole square region, and an internal node holds four quadrants.
 /// </summary>

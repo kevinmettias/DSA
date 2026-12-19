@@ -49,13 +49,14 @@ public static class QuadTreeGrid
         return grid;
     }
 
-    // Presumes what QuadTreeNode's own invariant promises: a non-leaf node carries all four
-    // quadrants. Nothing in the type system enforces it - the shape is all-or-nothing, and every
-    // builder of one (ConstructQuadTreeSolution, and the merge in
+    // Presumes what QuadTreeNode's own invariant promises (the caller's precondition, not a
+    // validated guarantee): a non-leaf node carries all four quadrants. Nothing in the type system
+    // enforces it - the shape is all-or-nothing, and every builder of one
+    // (ConstructQuadTreeSolution, and the merge in
     // LogicalOrOfTwoBinaryGridsRepresentedAsQuadTreesSolution) sets IsLeaf false only in the
     // initializer that fills all four - so this walk asks for the quadrants directly, the same
-    // presumption those two make. QuadTreeSuccessors, the general engines' way in, checks it
-    // instead, refusing a malformed node when a walk reaches it.
+    // presumption those two make. QuadTreeSuccessors, the general engines' way in, validates it
+    // per access instead, refusing a malformed node when a walk reaches it without freezing it.
     private static void Fill(QuadTreeNode node, int[][] grid, Region region)
     {
         if (node.IsLeaf)
