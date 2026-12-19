@@ -4607,7 +4607,7 @@ reconciled with the next phase's specification. Phase 0 finishing does not autho
 0. Correctness and measurement integrity (§21.5): per-strategy reach and input rewriting,
    verification reporting (which also decides when the catalog's run excuses a strategy from a named
    test), baselines per comparison, benchmark scopes, and what a measurement records, each a commit
-   of its own; IMPROVEMENT-WORKLIST.md specifies them as P0.1 to P0.6.
+   of its own; IMPROVEMENT-WORKLIST-HISTORY.md specifies them as P0.1 to P0.6.
 1. The concept index and the study views (§21.4, §21.7), proved end to end on two vertical slices:
    monotone boundary search, and the graph, DAG and tree folds. It covers the relationship model,
    the derived index over the whole corpus, curated relationships with strategy roles,

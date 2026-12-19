@@ -3989,7 +3989,7 @@ in under 250 ms each, and 509 more:
   `BenchmarkArmsTests` runs again for its repeat-call checks. A smaller budget than 250 ms would trade
   cases for that time.
 
-  L12's P0.1 replaced that question-level reach with one per strategy (2026-12-02, IMPROVEMENT-WORKLIST.md):
+  L12's P0.1 replaced that question-level reach with one per strategy (2026-12-02, IMPROVEMENT-WORKLIST-HISTORY.md):
   the question's reach type moved onto each strategy the probe measured over budget in the Debug tests,
   while a strategy that finishes the excluded cases lost it, and a question no strategy needed it for
   keeps the same cases as a comparison reach in `CatalogComparisons.cs`. The sets above still name the
