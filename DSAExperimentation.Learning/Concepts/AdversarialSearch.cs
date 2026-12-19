@@ -1,3 +1,5 @@
+using DSAExperimentation.Algorithms.Search.GameSearch;
+using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Concepts;
@@ -13,6 +15,23 @@ internal sealed record AdversarialSearch : Concept
     public override string Title => "Adversarial search";
 
     public override IReadOnlyList<ConceptFamily> Families => [ConceptFamily.AdversarialSearch];
+
+    // The solved-game refinement (ARCHITECTURE 21.4): a finite, fully enumerated game graph is valued
+    // backward from the positions the rules decide, giving every position's outcome and best-play
+    // length before play begins and classifying cycles as draws. Negamax and AlphaBeta are the forward
+    // search's implementations; RetrogradeAnalysis is the refined engine, and
+    // RetrogradeAnalysisBenchmarks is its evidence.
+    public static SpecializationRecord ToRetrogradeAnalysis { get; } = new(
+        RelationshipEnd.Concept(typeof(AdversarialSearch)),
+        RelationshipEnd.Concept(typeof(RetrogradeAnalysis)),
+        new SpecializationImplementations(
+            [
+                RelationshipEnd.LibraryType(typeof(Negamax)),
+                RelationshipEnd.LibraryType(typeof(AlphaBeta)),
+            ],
+            [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Search.GameSearch.RetrogradeAnalysis))]),
+        typeof(RetrogradeAnalysisBenchmarks),
+        SpecializationKind.Refinement);
 
     // Values terminal positions by the rules alone, memoizing every position so a position reached
     // by two move orders is valued once: exact, and bounded by the game's position count.

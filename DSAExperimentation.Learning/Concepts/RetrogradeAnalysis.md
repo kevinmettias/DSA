@@ -116,3 +116,80 @@ decide the terminals, propagate wins from losses and count down the moves into w
 saturation call the rest draws. Say why the breadth-first order yields best-play lengths and why the
 undecided positions are exactly the eternal ones; those two sentences are the argument an
 interviewer is asking for.
+
+## Specialization: Adversarial search to Retrograde analysis
+
+### The guarantee added
+
+The game's position graph is finite and every position is enumerated, so the whole game can be
+valued before play: the rules' terminals are decided first, and a saturation backward from them
+classifies every position as a win, a loss or a draw and gives the best-play length from it.
+
+### The state and operations removed
+
+The forward recursion from one start position and its memo, the depth limit and static evaluation
+of a search over an unbounded game, and alpha-beta's window, move ordering, cutoff rule and
+transposition replacement all leave. The caller no longer names a start position: a reversed move
+layout, per-position remaining-move counts and a breadth-first queue replace them.
+
+### The proof obligation
+
+The game graph must be finite and every position must be reachable from the game's enumerated
+positions; the game must list the moves from each position, and its rules must decide the terminal
+positions correctly. Position identity must be total, so equal positions are one node. The engine
+never checks these preconditions.
+
+### What fails when the guarantee is false
+
+An enumeration that omits a position silently leaves it out of the table and can cut a move path so
+its predecessors never see it, misclassifying them. A terminal rule that decides nothing makes every
+position a draw, and one that decides wrongly makes the whole table wrong. A best-play length read
+for a draw reads a value the saturation never assigned.
+
+### The complexity changed
+
+Forward search can be exponential without its memo and cannot survive a cycle in the game graph;
+retrograde analysis lays out P predecessors from M moves in O(M), then decides each position and
+each predecessor once in O(P + M) time and O(P + M) space. Every later query answers in O(1),
+where the forward search pays its search cost per query.
+
+### The specialization mechanism
+
+A capability added - a finite, enumerated game graph valued backward from decided terminals - and
+an algorithm replaced: forward recursion with memoization or depth-limited pruning becomes a
+breadth-first saturation over the reversed move relation.
+
+### How each property is realized
+
+At run time for the saturation, the remaining-move counts and the length propagation; by the
+caller's game rules for the terminal decisions, through the static `IGameGraph` witness and the
+game's position type. The finite-graph and full-enumeration guarantees are the caller's
+precondition, never checked.
+
+### The abstractions eliminated
+
+The forward search's recursion and memo, the depth limit and static evaluation, the pruning window,
+move ordering, cutoff rule and transposition-table replacement machinery, and the start-position
+parameter; what remains is the game's moves and the rules' terminal decisions.
+
+### The replaced contract
+
+Adversarial search's value from one start position by a forward recursion: for a finite, fully
+enumerated game whose terminals its rules decide, retrograde analysis answers every position's
+outcome and best-play length, agreeing with the exhaustive forward value on the positions it can
+reach and classifying the cyclic draws the forward recursion cannot survive.
+
+### The dimensions bound and left open
+
+Bound: the game graph to finite and fully enumerated, the valuation to exact exhaustive outcomes,
+and the loop to backward saturation. Left open: the game's position type and move generation, the
+position identity, the outcome vocabulary and the length's scale, and the predecessor layout (flat
+arrays or a reversed-successor view). Eliminated: the forward search policy, depth limit, pruning
+window and start position.
+
+### The resource change
+
+Space O(P + M) for the outcome, remaining-count, length arrays and reversed predecessor layout,
+against O(P) memo plus the call stack of a forward search over only its reachable positions.
+Time is O(P + M) once, against exponential forward search on a cyclic or large game, and later
+queries cost O(1) instead of a search.
