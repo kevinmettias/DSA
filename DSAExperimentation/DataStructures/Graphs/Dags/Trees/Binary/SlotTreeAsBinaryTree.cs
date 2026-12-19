@@ -6,8 +6,8 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 // the source's. One generic struct covers every slots source, linked BinaryTreeNodes and the arena BinaryTreeForm
 // among them, and SlotTreeAsRightToLeftBinaryTree binds the order of the same arm to right to left. The tree
 // promise is the representation's, as SlotTreeSuccessors states (ARCHITECTURE.md §21.7): validated for a
-// BinaryTreeForm, construction-preserved for its arithmetic relatives, and the caller's precondition for
-// hand-wired mutable nodes.
+// BinaryTreeForm's slots, construction-preserved for its arithmetic relatives, and the caller's
+// precondition for BinaryTreeNode nodes, hand-wired or built by BinaryTreeForm.ToBinaryTreeNode.
 /// <summary>A binary tree reached through any slots source, its children left before right.</summary>
 /// <typeparam name="TVertex">The vertex type the source reaches.</typeparam>
 /// <typeparam name="TSlots">A vertex's two slots.</typeparam>

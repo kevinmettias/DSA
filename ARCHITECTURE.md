@@ -1385,8 +1385,8 @@ indices are identities under, each beside the structure it describes under `Grap
   internal, as the storage is. `HeapByTopology` derives `Heap`'s sift on the general walk (§13.7's
   array-tree answer), its down-sift over the successor witness; the universe numbers the same
   slots, and the walk, rooted at slot 0, never reads it.
-- `ParentArraySuccessors` and `ParentArrayVertices` carry a parent array, validated at construction,
-  and a node id is its own index.
+- `ParentArraySuccessors` validates a parent array at construction and keeps its own children
+  tables; `ParentArrayVertices` carries its ids as the dense universe, with a node id its own index.
 
 All five successor witnesses return the one children view, `OffsetChildren`, over a flat table built
 once at construction. The Fenwick tree's operations are walks over its witnesses now: `Add` and
@@ -1489,59 +1489,74 @@ The two tier contracts are laws, not labels: `TreeSuccessorsContractTests` and
 that a depth-first walk tracking its current path never re-enters a vertex on it; the tree laws add
 one incoming edge per non-root, none per root, and a walk from the roots that reaches every
 reachable vertex exactly once. A two-node cycle and a diamond that shares one node between two
-parents prove each suite reports the defect it exists to catch. Each witness keeps its promise by
-one of these mechanisms:
+parents prove each suite reports the defect it exists to catch. Each witness's promise has one of
+the three realizations §21.7 names — construction-preserved, validated, or trusted (the caller's
+precondition):
 
-- `BinaryTreeTopology` has no construction path at all: `BinaryTreeNode` is public and its
-  `Left`/`Right` are settable, so the promise is a documented caller precondition. The suite holds
-  the library's own builder (`BinarySearchTree`) and the tree fixtures to it; for a caller-built
-  tree the guarantee is the caller's. Retiring the setters is an owner-queue question (D15).
-- `RootedTreeTopology` is kept by construction: `ParentArrayTree.Build` validates its array —
-  exactly one root, every parent id in range, and every node's parent links reaching the root — and
-  throws `ArgumentException` on a second root, an out-of-range id, a cycle or an unreachable node.
-  The two dataset questions whose generated rows broke their own parent-array constraints state
-  those constraints as promises (`CountWaysToBuildRoomsInAnAntColonyPromise`,
+- `BinaryTreeTopology` has no validating construction path at all: `BinaryTreeNode` is public and
+  its `Left`/`Right` are settable, so the promise is the caller's precondition (trusted). The suite
+  holds the library's own builder (`BinarySearchTree`) and the tree fixtures to it; for a
+  caller-built tree the guarantee is the caller's. Retiring the setters is an owner-queue question
+  (D15).
+- `RootedTreeTopology`'s nodes are validated at construction, but the witness is trusted once they
+  can change: `ParentArrayTree.Build` validates its array — exactly one root, every parent id in
+  range, and every node's parent links reaching the root — and throws `ArgumentException` on a
+  second root, an out-of-range id, a cycle or an unreachable node. The two dataset questions whose
+  generated rows broke their own parent-array constraints state those constraints as promises
+  (`CountWaysToBuildRoomsInAnAntColonyPromise`,
   `LongestPathWithDifferentAdjacentCharactersPromise`), so a harness reports those rows as outside
-  the question rather than running them; the cases stay in the snapshot. The residual is named:
-  `RootedTreeNode.Children` stays freely mutable, so a caller can still add a second parent or a
-  cycle after construction.
-- `TrieTopology` and `TrieNodeTopology` are kept by construction: a node is made only by its
-  store's `GetOrAddChildFor` (the library's trie node constructors are internal) and is attached
-  under exactly the node the store walked from, so every node has one incoming edge. A test
+  the question rather than running them; the cases stay in the snapshot. `RootedTreeNode.Children`
+  stays freely mutable, so the validation lasts only until the first mutation; after it — or for a
+  tree wired by hand — the promise is the caller's precondition.
+- `TrieTopology`, `TrieNodeTopology` and `HashedTrieSuccessors` are construction-preserved for a
+  trie built through its own operations: a node is made only by its store's `GetOrAddChildFor` (the
+  library's trie node constructors are internal) and is attached under exactly the node the store
+  walked from, so every node has one incoming edge. A node's child store stays public by reference
+  (`TrieNode.Children`, `Trie.Root`), so a caller who mutates it takes over the promise. A test
   inserting keys counts each node's incoming edge as one.
-- `ParentArraySuccessors` is kept by construction: it validates the array before reading it — one
-  root, every other entry an id in range, every node reaching the root — and throws
-  `ArgumentException` on a cycle, a second root or an unreachable node, so a malformed array cannot
-  become a tree-tier vertex. `ParentArrayTree.Build` validates the same rule since P2.5-W3
-  (`7eb6e2e1`); the witness checks its own array and does not presume `Build`'s.
-- `SegmentTreeSuccessors` is kept by construction: its layout is walked by `SegmentRangeSplit`, the
-  split the tree's own folds descend by, so only the indices those folds visit are vertices, each
-  reached once from node 0.
-- `FenwickUpdateTreeSuccessors` and `FenwickQueryTreeSuccessors` are kept by construction and are
+- `ParentArraySuccessors` is validated, not construction-preserved: it validates the array before
+  reading it — one root, every other entry an id in range, every node reaching the root — and
+  throws `ArgumentException` on a cycle, a second root or an unreachable node, so a malformed array
+  cannot become a tree-tier vertex. It then builds children tables it never exposes for writing, so
+  the validation lasts for the witness's lifetime. `ParentArrayTree.Build` validates the same rule
+  since P2.5-W3 (`7eb6e2e1`); the witness checks its own array and does not presume `Build`'s.
+- `SegmentTreeSuccessors` is construction-preserved: its layout is computed from the leaf count and
+  walked by `SegmentRangeSplit`, the split the tree's own folds descend by, so only the indices
+  those folds visit are vertices, each reached once from node 0.
+- `FenwickUpdateTreeSuccessors` and `FenwickQueryTreeSuccessors` are construction-preserved and are
   forests, not trees: a position's parent step strictly increases or strictly decreases, so no
   component has a cycle, and the positions whose step leaves `1..n` — past the end for the update
   tree, at 0 for the query tree — are exactly the components' roots. Unique ancestry holds within
-  each component, and the position 0 the query loop stops at is never a vertex.
-- `HeapArraySuccessors` is kept by construction from the storage's `Count` at the moment the witness
-  is made: children 2i+1 and 2i+2 below `Count`, the complete tree `HeapArrayIndex` names, whose
-  walk from slot 0 reaches every slot once. It is internal, as `HeapArray` is. The derived sift
-  walks it: removing its `ITreeSuccessors` stops `HeapByTopology` compiling.
+  each component, and the position 0 the query loop stops at is never a vertex. The concrete
+  `FenwickUpdateTreeParent` and `FenwickQueryTreeParent` realize the same arithmetic as
+  construction-preserved parent steps, while `IParentStep` itself leaves acyclicity to the caller.
+- `HeapArraySuccessors` is construction-preserved within the storage's `Count` captured when the
+  witness is made: children 2i+1 and 2i+2 below `Count`, the complete tree `HeapArrayIndex` names,
+  whose walk from slot 0 reaches every slot once. It is internal, as `HeapArray` is. The derived
+  sift walks it: removing its `ITreeSuccessors` stops `HeapByTopology` compiling.
 - `HeapArraySlots` is the same array's child-slot view in D35's shape: its children are the same
   arithmetic, read live from the storage, and presence is `HasChildIn` beside `ChildIn`, so a leaf
   reports none where the old null-only shape would have reported two phantom children for a dense
   `int` vertex. It implements the read contract only, because an implicit array tree's slots are
   arithmetic and cannot be emptied.
 - `StaticTreeSuccessors` and `StaticDagSuccessors` hold nothing and inherit the wrapped witness's
-  mechanism, and a DAG-tier fixture proves sharing a descendant is allowed where only the DAG law
-  applies.
+  realization, and a DAG-tier fixture proves sharing a descendant is allowed where only the DAG law
+  applies. `SlotTreeSuccessors` and the binary right-to-left adapters add no check and inherit too:
+  validated for a `BinaryTreeForm`'s slots, the caller's precondition for a mutable `BinaryTreeNode`
+  (hand-wired or built by `BinaryTreeForm.ToBinaryTreeNode`).
 - `RestrictedPathSuccessors` (LC 1786) and `WaysSuccessors` (LC 1976) are the two solution
-  witnesses, kept by construction: each graph's `Build` freezes the relation once, after the one
+  witnesses, construction-preserved: each graph's `Build` freezes the relation once, after the one
   Dijkstra run that assigns every node's distance, storing each node's accepted successors by the
   node's own id. Every stored edge strictly decreases that distance — the tests assert the strict
   decrease and that ordering by decreasing distance is a topological order — so acyclicity follows
   from the build, and a consumer that later changes a node's `Dist` cannot change the relation the
   fold walks. Freezing is why these replaced the two static child topologies that filtered a
   mutable `Dist` per call.
+
+§21.7's table is the authoritative list of the remaining witnesses — `DaryHeapSuccessors`,
+`BoundedTree`, `RightToLeftBinaryTree`, `PositionalDag`, their right-to-left configurations,
+`QuadTreeSuccessors`, `QuadTreeOccurrenceSuccessors`, the parent steps and the adapters — each under
+one of the same three realizations.
 
 `LruCache`/`LfuCache` sit in `Mechanisms/Caches/` and `Mechanisms/Caches/` beside
 `Mechanisms/Caches/ICache.cs`, which both implement; §17.6b says why they are mechanisms rather than
@@ -1830,8 +1845,9 @@ mutable one because in-place rewriters set a node's children. A walker constrain
 takes either view and cannot write; `IMutableBinaryChildSlots` is the builder's capability, and
 `ChildSlotsChildren` compacts a slots view back to `IChildren` for every n-ary engine, slot 0 before
 slot 1. `SlotTreeSuccessors` carries that compaction to the tree tier and adds no check: the tree
-promise it presents is the nodes', kept by construction for a tree `BinaryTreeForm.ToBinaryTreeNode`
-built, and by the caller's precondition for a hand-wired `BinaryTreeNode` (D15). The form reaches
+promise it presents is validated for a `BinaryTreeForm`'s slots, and the caller's precondition for a
+`BinaryTreeNode`, whether hand-wired or built by `BinaryTreeForm.ToBinaryTreeNode`, since `Left` and
+`Right` stay settable (D15). The form reaches
 the same tiers through its own slots: `BinaryTreeFormSlots` reads a form node's two slots in D35's
 shape, presence beside the read, an absent slot answering `BinaryTreeForm.Absent` that no caller
 follows, and `BinaryTreeFormSuccessors`, `BinaryTreeFormDagSuccessors` and
