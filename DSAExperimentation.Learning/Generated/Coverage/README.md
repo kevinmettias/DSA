@@ -1140,6 +1140,25 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | BreadthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.BreadthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - |
 | DepthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.DepthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - |
 
+## RetrogradeAnalysisConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: HandLaidPredecessors, ReversedSuccessors |
+| Contract | `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations.IRetrogradeStrategy<TSelf>` - law suite none |
+| Dimension | roles: General (2) |
+| Frontier | rungs: 4 Closed (2) |
+| Composition | general or partially bound: 2 (HandLaidPredecessors, ReversedSuccessors) |
+| Experimental | Admitted (2); benchmarked 2 of 2; baseline `HandLaidPredecessors`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations`; benchmark `RetrogradeAnalysisBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| HandLaidPredecessors | `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations.HandLaidPredecessorsStrategy` | General | Closed | Admitted | - |
+| ReversedSuccessors | `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations.ReversedSuccessorsStrategy` | General | Closed | Admitted | - |
+
 ## ShortestPathHeuristicConfigurations
 
 | Level | Coverage |
