@@ -74,7 +74,7 @@ public static class RightToLeftBinaryTreeContractsConfigurations
 
     /// <summary>Linked binary tree nodes, reached through their slots and configured right to left.</summary>
     /// <returns>The default tree value; the suite builds each tree through its hooks.</returns>
-    [Configuration("SlotTreeOverLinkedNodes", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified,
+    [Configuration("SlotTreeOverLinkedNodes", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified,
         LawSuiteArguments = new[]
         {
             typeof(BinaryTreeNode<int>),

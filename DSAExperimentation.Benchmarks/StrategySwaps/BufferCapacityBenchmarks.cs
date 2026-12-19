@@ -14,6 +14,8 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 [ArmConfigurations(typeof(BufferCapacityConfigurations))]
 public partial class BufferCapacityBenchmarks
 {
+    private const int Headroom = 1;
+
     [Params(1_000, 100_000)]
     public int OperationCount { get; set; }
 

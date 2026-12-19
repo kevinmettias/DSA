@@ -15,7 +15,9 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 //
 // The graph tier is a depth-first reduce whose guard the representation picks: the forms carry
 // BinaryTreeFormVertices, so P2.3's dense guard over an array; the dedicated tree has no dense
-// universe, so P2.2's tracked guard over a hash set. The DAG tier is DagFold with TreeMetrics' own
+// universe, so P2.2's tracked guard over a hash set. GraphTierOverTreeFormTrackedGuard adds the same
+// tracked-guard policy over the tree form, so guard storage is a one-factor comparison against
+// GraphTierOverTreeForm and representation is one against GraphTierOverDedicatedTree. The DAG tier is DagFold with TreeMetrics' own
 // height-and-size algebra, the tree tier TreeMetrics itself, the binary tier Reduce.Binary's in-order.
 // The dedicated tree's tree-tier arm is the baseline. The phase-3 measurement judges the rows; no
 // cost is claimed here.

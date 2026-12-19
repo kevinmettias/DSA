@@ -58,6 +58,11 @@ public static class BinaryTreeRepresentationConfigurations
     [Configuration("GraphTierOverTreeForm", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
     public static GraphTierOverTreeFormStrategy GraphTierOverTreeForm() => default;
 
+    /// <summary>The graph tier over the tree form with the dedicated tree's tracked guard, isolating guard storage from representation.</summary>
+    /// <returns>The cell value.</returns>
+    [Configuration("GraphTierOverTreeFormTrackedGuard", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
+    public static GraphTierOverTreeFormTrackedGuardStrategy GraphTierOverTreeFormTrackedGuard() => default;
+
     /// <summary>The graph tier over the dedicated tree.</summary>
     /// <returns>The cell value.</returns>
     [Configuration("GraphTierOverDedicatedTree", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
@@ -129,6 +134,18 @@ public static class BinaryTreeRepresentationConfigurations
                 BinaryTreeFormTreeSuccessors<int>, BinaryTreeFormVertices<int>, int, FormChildren,
                 DepthFirstReduceOrder<int>, HeightAndSizeReduceAlgebra<int>, (int Height, int Size)>(
                 new BinaryTreeFormTreeSuccessors<int>(form), new BinaryTreeFormVertices<int>(form), form.Root);
+    }
+
+    /// <summary>The graph tier over the tree form with the dedicated tree's tracked guard strategy.</summary>
+    public readonly struct GraphTierOverTreeFormTrackedGuardStrategy : IBinaryTreeRepresentationStrategy<GraphTierOverTreeFormTrackedGuardStrategy>
+    {
+        /// <inheritdoc/>
+        public static (int Height, int Size) Measure(GraphTierOverTreeFormTrackedGuardStrategy strategy, BinaryTreeForm<int> form, BinaryTreeNode<int> dedicated) =>
+            Reduce.Graph<
+                BinaryTreeFormTreeSuccessors<int>, int, FormChildren,
+                DepthFirstReduceOrder<int>, HeightAndSizeReduceAlgebra<int>, (int Height, int Size),
+                HashVertexSet<int>>(
+                new BinaryTreeFormTreeSuccessors<int>(form), form.Root, HeightAndSizeReduceAlgebra<int>.Seed, new HashVertexSet<int>());
     }
 
     /// <summary>The graph tier over the dedicated tree strategy.</summary>

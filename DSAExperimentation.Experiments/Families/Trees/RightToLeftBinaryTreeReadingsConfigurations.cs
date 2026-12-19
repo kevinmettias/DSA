@@ -87,7 +87,7 @@ public static class RightToLeftBinaryTreeReadingsConfigurations
     /// <summary>The slot-tree configuration over linked nodes.</summary>
     /// <param name="form">The arena form whose linked nodes the strategy holds.</param>
     /// <returns>The strategy value.</returns>
-    [Configuration("SlotTreeOverLinkedNodes", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
+    [Configuration("SlotTreeOverLinkedNodes", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
     public static SlotTreeOverLinkedNodesStrategy SlotTreeOverLinkedNodes(BinaryTreeForm<int> form) => new(form);
 
     /// <summary>The problem-minimal array baseline strategy.</summary>

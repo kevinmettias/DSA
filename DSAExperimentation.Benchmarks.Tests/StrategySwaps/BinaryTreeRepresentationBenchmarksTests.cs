@@ -69,6 +69,7 @@ public sealed partial class BinaryTreeRepresentationBenchmarksTests
         harness.GraphTierOverGraphForm,
         harness.GraphTierOverDagForm,
         harness.GraphTierOverTreeForm,
+        harness.GraphTierOverTreeFormTrackedGuard,
         harness.GraphTierOverDedicatedTree,
         harness.DagTierOverDagForm,
         harness.DagTierOverTreeForm,

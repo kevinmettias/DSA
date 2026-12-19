@@ -12,7 +12,7 @@ namespace DSAExperimentation.Benchmarks.Tests;
 [Collection(HeapReadingCollection.Name)]
 public sealed partial class RetainedSizeLinesTests
 {
-    private const string ClimbingField = "_climbing";
+    private const string ClimbingField = "_declaredClimbing";
     private const string NodesParameter = "Nodes=";
     private const int ArraysPerClimb = 2;
 
@@ -25,7 +25,7 @@ public sealed partial class RetainedSizeLinesTests
     private static readonly char[] LineBreaks = ['\r', '\n'];
 
     private static readonly string[] IntervalTwinFields =
-        ["_workload", "_probes", "_merged", "_tree", "_inRangeFenwick", "_inSumRangeFenwick", "_inLazySegment", "_inDifferenceTrees", "_listed"];
+        ["_workload", "_probes", "_declaredMerged", "_declaredTree", "_declaredCoverageInRangeFenwick", "_declaredCoverageInSumRangeFenwick", "_declaredCoverageInLazySegment", "_declaredCoverageInDifferenceTrees", "_declaredListed"];
 
     // Read once for the class: every line prepares and collects five times a field.
     private static readonly Lazy<List<RetainedLine>> AncestryTwinLines = new(() =>

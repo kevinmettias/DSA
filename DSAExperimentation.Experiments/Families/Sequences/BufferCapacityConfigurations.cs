@@ -13,9 +13,6 @@ public static class BufferCapacityConfigurations
 {
     private const string NoLawSuite = "the buffer-capacity experiment has no generic law suite; its harness tests hold the arms to one another";
 
-    // The churn holds OperationCount + 1 elements at its fullest, between a step's pushes and its pop.
-    private const int Headroom = 1;
-
     /// <summary>A buffer-capacity churn strategy.</summary>
     /// <typeparam name="TSelf">The strategy type itself.</typeparam>
     public interface IBufferCapacityStrategy<TSelf>
@@ -34,9 +31,10 @@ public static class BufferCapacityConfigurations
     public static UnboundedStrategy Unbounded() => default;
 
     /// <summary>The bounded capacity with headroom above the churn's fullest size.</summary>
+    /// <param name="headroom">The extra capacity above the churn's fullest size.</param>
     /// <returns>The strategy value.</returns>
     [Configuration("Bounded", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Admitted, Benchmarked = true, Reason = NoLawSuite)]
-    public static BoundedStrategy Bounded() => default;
+    public static BoundedStrategy Bounded(int headroom) => new(headroom);
 
     /// <summary>The unbounded churn strategy.</summary>
     public readonly struct UnboundedStrategy : IBufferCapacityStrategy<UnboundedStrategy>
@@ -47,11 +45,14 @@ public static class BufferCapacityConfigurations
     }
 
     /// <summary>The bounded churn strategy.</summary>
-    public readonly struct BoundedStrategy : IBufferCapacityStrategy<BoundedStrategy>
+    /// <param name="headroom">The extra capacity above the churn's fullest size.</param>
+    public readonly struct BoundedStrategy(int headroom) : IBufferCapacityStrategy<BoundedStrategy>
     {
+        private readonly int _headroom = headroom;
+
         /// <inheritdoc/>
         public static long Churn(BoundedStrategy strategy, int operationCount) =>
-            ChurnCore(new CircularBuffer<int, BoundedCapacity>(new BoundedCapacity(operationCount + Headroom)), operationCount);
+            ChurnCore(new CircularBuffer<int, BoundedCapacity>(new BoundedCapacity(operationCount + strategy._headroom)), operationCount);
     }
 
     // Step i pops back the i it pushed there and peeks the i it pushed at the front.

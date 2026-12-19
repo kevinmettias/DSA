@@ -16,7 +16,7 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // arms pay for the arena form's own validation - the configuration over it is a struct holding the form, which
 // costs nothing more - and the linked arm then for one node per vertex. Every arm starts
 // from its own input form, made while the workload is built, and answers the root its check found. The dedicated
-// tree is the baseline. Measurement is deferred; no cost is claimed here.
+// tree is the baseline. The measured rows are recorded in the decision log (§17.10).
 // Its arms are generated from RightToLeftBinaryTreeConstructionConfigurations (phase 5): one per configuration
 // declared benchmarked, each Arm over the build strategy, the declared baseline marked so; this class keeps the
 // workload.

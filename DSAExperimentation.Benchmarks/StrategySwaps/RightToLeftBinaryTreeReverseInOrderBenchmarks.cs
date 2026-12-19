@@ -10,7 +10,7 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // scanning the vertex's edges for its position, the bounded arm indexes its positions, the dedicated arm reads a
 // field; the slot-tree arms read a form's slot arrays or a node's fields through the generic slot view. The linked
 // arm's row includes reading its answer's nodes back as labels. Every structure is built in the setup, outside the
-// timed region. Measurement is deferred; no cost is claimed here.
+// timed region. The measured rows are recorded in the decision log (§17.10).
 // Its arms are generated from RightToLeftBinaryTreeReadingsConfigurations (phase 5): one per configuration declared
 // benchmarked, each prepared by PrepareDeclaredConfigurations and read from its field by the arm, the declared
 // baseline marked so; this class keeps the workload.
