@@ -13357,8 +13357,8 @@ second and third are written out by hand, once per consumer:
 
 - **P5.6 Core DSA families declared — BUILT 2026-12-18** (the review's High concern: experiment coverage
   remained concentrated in the eight mechanism families; its priority 1).
-  - Built: fifty-six core DSA families and 343 configurations were added to the declaration model, taking it to
-    64 families and 399 configurations. Twenty-seven generate both law configurations and benchmark arms:
+  - Built: fifty-seven core DSA families and 347 configurations were added to the declaration model, taking it to
+    65 families and 403 configurations. Twenty-seven generate both law configurations and benchmark arms:
     `WindowAggregateConfigurations` (8), `OrderStatisticSetConfigurations` (5),
     `RangeAddRangeQueryConfigurations` (7), `CommonPrefixConfigurations` (5),
     `ParetoFrontierConfigurations` (2), `PropertyMapConfigurations` (6),
@@ -13397,9 +13397,10 @@ second and third are written out by hand, once per consumer:
     `HammingMutationSearchConfigurations` (2, the Hamming reference-search and value-vertex searches),
     `PointAddRangeQueryConfigurations` (7, the point-add range-query structures),
     `RetrogradeAnalysisConfigurations` (2, the retrograde solve strategies),
-    `StateSpaceWalkConfigurations` (4, the state-space map and search strategies) and
-    `PointAddRectangleQueryConfigurations` (7, the dynamic rectangle benchmark cells), their configurations
-    admitted with the reason that they have no generic law suite. `PriorityQueueConfigurations` (25),
+    `StateSpaceWalkConfigurations` (4, the state-space map and search strategies),
+    `PointAddRectangleQueryConfigurations` (7, the dynamic rectangle benchmark cells) and
+    `ConnectFourSearchConfigurations` (4, the Connect Four search strategies), their configurations admitted with the
+    reason that they have no generic law suite. `PriorityQueueConfigurations` (25),
     `CompleteTreeHeapConfigurations` (14), `MeldablePriorityQueueConfigurations` (16),
     `IndexedPriorityQueueConfigurations` (8), `WeightedSuccessorsConfigurations` (2),
     `MutableSequenceConfigurations` (4), `SubstringIndexConfigurations` (4, with a new substring-index law suite)
@@ -13426,7 +13427,7 @@ second and third are written out by hand, once per consumer:
     outside-the-contract baseline.
     `PriorityQueueContractTests` and `IndexedPriorityQueueContractTests` close over `<TQueue, TOrder>`, and the
     indexed stamped-map configuration uses the public `DenseRangeVertices` instead of the tests' internal
-    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 399 configuration rows.
+    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 403 configuration rows.
     Core, Learning, generator/declaration, migrated harness and compatibility tests pass; no benchmark timing run
     was made and P5.3's A/A remains pending.
   - Change: extend the declaration model to the core DSA specialization experiments:
@@ -13438,7 +13439,7 @@ second and third are written out by hand, once per consumer:
     maps, fold tiers, array tree walks, visit guards, binary-tree fold forms, binary-tree and weighted
     representation matrix cells, decrease-key frontier, heap-sift and meld strategies, the trie-key hooks and the
     four heap contracts; `DSAExperimentation.Experiments.Generators` writes their law configurations and the
-    forty-eight benchmark declarations' arms (twenty-seven law-and-benchmark and twenty-one benchmark-only, the
+    forty-nine benchmark declarations' arms (twenty-seven law-and-benchmark and twenty-two benchmark-only, the
     latter `ReduceOrderConfigurations`, `TreeFoldEvaluationConfigurations`, `FoldTierConfigurations`,
     `VisitGuardConfigurations`, `ArrayTreeWalkConfigurations`, `BinaryTreeRepresentationConfigurations`,
     `WeightedRepresentationConfigurations`, `BinaryTreeFoldFormConfigurations`,
@@ -13446,8 +13447,8 @@ second and third are written out by hand, once per consumer:
     `ConnectedComponentsOrderConfigurations`, `ShortestPathHeuristicConfigurations`,
     `GridShortestPathConfigurations`, `MergeSortSequenceConfigurations`, `HammingValueDistanceConfigurations`,
     `HammingMutationSearchConfigurations`, `PointAddRangeQueryConfigurations`, `RetrogradeAnalysisConfigurations`,
-    `StateSpaceWalkConfigurations` and `PointAddRectangleQueryConfigurations`); the declarations tests and
-    Learning export cover them.
+    `StateSpaceWalkConfigurations`, `PointAddRectangleQueryConfigurations` and
+    `ConnectFourSearchConfigurations`); the declarations tests and Learning export cover them.
   - Done when: the core families' law configurations and benchmark arms are produced from declarations and the
     generated-table, declaration, harness and learning checks pass. No priority-1 family area from the review
     remains open; P5.3's A/A measurement pass is the only remaining phase-5 follow-up.

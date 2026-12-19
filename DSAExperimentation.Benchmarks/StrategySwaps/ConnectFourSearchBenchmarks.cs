@@ -1,7 +1,9 @@
-using DSAExperimentation.Domain.Games.PositionalGames;
-using DSAExperimentation.Domain.Games.PositionalGames.InARow;
 using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Algorithms.Search.GameSearch.PositionalGames;
+using DSAExperimentation.Domain.Games.PositionalGames;
+using DSAExperimentation.Domain.Games.PositionalGames.InARow;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.GameSearch;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -16,7 +18,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // axes, so each arm adds one thing to the one before. The positions are columns played from the
 // empty board, three in the middle of a game and one the second player has already lost, where the
 // search can stop as soon as it finds the first player's double threat.
-public class ConnectFourSearchBenchmarks
+// Its arms are generated from ConnectFourSearchConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the search strategy, the declared baseline marked so; this class keeps the position.
+[ArmConfigurations(typeof(ConnectFourSearchConfigurations))]
+public partial class ConnectFourSearchBenchmarks
 {
     private BitboardGame<Gravity<ConnectFourBoard>> _game;
     private OpenLinesEvaluation _evaluation;
@@ -44,34 +49,9 @@ public class ConnectFourSearchBenchmarks
         _position = _game.Replay(Openings[Opening]);
     }
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int PlainNegamax() =>
-        Negamax.ValueToDepth<
-            BitboardGame<Gravity<ConnectFourBoard>>, OpenLinesEvaluation, BitboardPosition, int>(
-            _game, _evaluation, _position, Depth);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int AlphaBetaLeftToRight() =>
-        AlphaBeta.Value<
-            BitboardGame<Gravity<ConnectFourBoard>>, OpenLinesEvaluation,
-            MoveNumberOrder<BitboardPosition>, BitboardPosition, int>(
-            _game, _evaluation, default, _position, Depth);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int AlphaBetaCentreFirst() =>
-        AlphaBeta.Value<
-            BitboardGame<Gravity<ConnectFourBoard>>, OpenLinesEvaluation,
-            CentreFirstColumns<ConnectFourBoard>, BitboardPosition, int>(
-            _game, _evaluation, new(_game), _position, Depth);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int DeepeningWithTable() =>
-        AlphaBeta.BestMoveByDeepening<
-            BitboardGame<Gravity<ConnectFourBoard>>, OpenLinesEvaluation,
-            CentreFirstColumns<ConnectFourBoard>, BitboardPosition, int>(
-            _game, _evaluation, new(_game), _position, Depth).Value;
+    private int Arm<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, ConnectFourSearchConfigurations.IConnectFourStrategy<TStrategy> =>
+        TStrategy.Value(configuration, _game, _evaluation, _position, Depth);
 }

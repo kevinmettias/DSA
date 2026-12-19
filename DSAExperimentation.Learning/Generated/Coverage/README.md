@@ -197,6 +197,27 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | HeapByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | General | Closed | Verified | - |
 | IntMinBinaryHeapDedicated | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IntMinBinaryHeap` | Dedicated | FullySpecialized | Verified | - |
 
+## ConnectFourSearchConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 4 configurations: PlainNegamax, AlphaBetaLeftToRight, AlphaBetaCentreFirst, DeepeningWithTable |
+| Contract | `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations.IConnectFourStrategy<TSelf>` - law suite none |
+| Dimension | roles: General (4) |
+| Frontier | rungs: 4 Closed (4) |
+| Composition | general or partially bound: 4 (PlainNegamax, AlphaBetaLeftToRight, AlphaBetaCentreFirst, DeepeningWithTable) |
+| Experimental | Admitted (4); benchmarked 4 of 4; baseline `PlainNegamax`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations`; benchmark `ConnectFourSearchBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| PlainNegamax | `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations.PlainNegamaxStrategy` | General | Closed | Admitted | - |
+| AlphaBetaLeftToRight | `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations.AlphaBetaLeftToRightStrategy` | General | Closed | Admitted | - |
+| AlphaBetaCentreFirst | `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations.AlphaBetaCentreFirstStrategy` | General | Closed | Admitted | - |
+| DeepeningWithTable | `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations.DeepeningWithTableStrategy` | General | Closed | Admitted | - |
+
 ## ConnectedComponentsOrderConfigurations
 
 | Level | Coverage |
