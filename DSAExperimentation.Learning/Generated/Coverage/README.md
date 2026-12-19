@@ -99,6 +99,25 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | BinaryTierOverFormSlots | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.BinaryTierOverFormSlotsStrategy` | General | Closed | Admitted | - |
 | BinaryTierOverDedicatedSlots | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.BinaryTierOverDedicatedSlotsStrategy` | General | Closed | Admitted | - |
 
+## BitboardGameConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: SetMasks, Shifts |
+| Contract | `DSAExperimentation.Experiments.Families.GameSearch.BitboardGameConfigurations.IBitboardGameStrategy<TSelf>` - law suite none |
+| Dimension | roles: Dedicated (1), General (1) |
+| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 1 (Shifts) |
+| Experimental | Admitted (2); benchmarked 2 of 2; baseline `SetMasks`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.GameSearch.BitboardGameConfigurations`; benchmark `BitboardGameBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| SetMasks | `DSAExperimentation.Experiments.Families.GameSearch.BitboardGameConfigurations.SetMasksStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| Shifts | `DSAExperimentation.Experiments.Families.GameSearch.BitboardGameConfigurations.ShiftsStrategy` | General | Closed | Admitted | - |
+
 ## BoundedDequeConfigurations
 
 | Level | Coverage |
@@ -447,6 +466,25 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dense | `DSAExperimentation.Mechanisms.Allocation.Arenas.DenseGenerationalArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator>` | General | Closed | Verified | - |
 | FreeList | `DSAExperimentation.Mechanisms.Allocation.Arenas.FreeListArena<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
 | PermanentHandles | `DSAExperimentation.Mechanisms.Allocation.Arenas.PermanentHandleArena<System.Int32, DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator, DSAExperimentation.Mechanisms.Allocation.Arenas.RetiringGenerations>` | General | Closed | Verified | - |
+
+## GomokuSearchConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: IsWonByAlphaBeta, IsWonByContinuousFours |
+| Contract | `DSAExperimentation.Experiments.Families.GameSearch.GomokuSearchConfigurations.IGomokuSearchStrategy<TSelf>` - law suite none |
+| Dimension | roles: General (1), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (1), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 1 (IsWonByAlphaBeta) |
+| Experimental | Admitted (2); benchmarked 2 of 2; baseline `IsWonByAlphaBeta`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.GameSearch.GomokuSearchConfigurations`; benchmark `GomokuSearchBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| IsWonByAlphaBeta | `DSAExperimentation.Experiments.Families.GameSearch.GomokuSearchConfigurations.AlphaBetaStrategy` | General | Closed | Admitted | - |
+| IsWonByContinuousFours | `DSAExperimentation.Experiments.Families.GameSearch.GomokuSearchConfigurations.ContinuousFoursStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - |
 
 ## GridShortestPathConfigurations
 

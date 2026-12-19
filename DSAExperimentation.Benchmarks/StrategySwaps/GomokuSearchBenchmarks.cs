@@ -1,7 +1,9 @@
-using DSAExperimentation.Domain.Games.PositionalGames;
-using DSAExperimentation.Domain.Games.PositionalGames.InARow;
 using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Algorithms.Search.GameSearch.PositionalGames;
+using DSAExperimentation.Domain.Games.PositionalGames;
+using DSAExperimentation.Domain.Games.PositionalGames.InARow;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.GameSearch;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -14,7 +16,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // - a double four, won in three plies;
 // - a four whose forced block makes the defender a four, answered by a four that takes its
 //   winning cell and is open at both ends: won in five plies.
-public class GomokuSearchBenchmarks
+// Its arms are generated from GomokuSearchConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the search strategy, the declared baseline marked so; this class keeps the positions.
+[ArmConfigurations(typeof(GomokuSearchConfigurations))]
+public partial class GomokuSearchBenchmarks
 {
     private static readonly (int Row, int Column)[][] Attackers =
     [
@@ -48,17 +53,9 @@ public class GomokuSearchBenchmarks
         InARowLines<GomokuBoard, KOrMore>.MaskOf(
             [.. cells.Select(cell => MnkGame<GomokuBoard>.CellAt(cell.Row, cell.Column))]);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public bool IsWonByAlphaBeta() =>
-        AlphaBeta.Value<
-            InARowGame<GomokuBoard, KOrMore>, ShiftedOpenLinesEvaluation<GomokuBoard, KOrMore>,
-            ThreatsFirstCells<GomokuBoard, KOrMore>, Bitboard256Position, int>(
-            _game, new(_game), new(_game), _position, WinDepths[Position])
-        > InARowGame<GomokuBoard, KOrMore>.WinValue / 2;
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool IsWonByContinuousFours() =>
-        ContinuousFours.TryFindWin(_game, _position, out _);
+    private bool Arm<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, GomokuSearchConfigurations.IGomokuSearchStrategy<TStrategy> =>
+        TStrategy.IsWon(configuration, _game, _position, WinDepths[Position]);
 }

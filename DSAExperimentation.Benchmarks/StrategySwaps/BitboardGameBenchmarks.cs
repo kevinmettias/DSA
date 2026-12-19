@@ -1,7 +1,9 @@
-using DSAExperimentation.Domain.Games.PositionalGames;
-using DSAExperimentation.Domain.Games.PositionalGames.InARow;
 using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Algorithms.Search.GameSearch.PositionalGames;
+using DSAExperimentation.Domain.Games.PositionalGames;
+using DSAExperimentation.Domain.Games.PositionalGames.InARow;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.GameSearch;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -13,7 +15,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // placement (Connect Four's board, no gravity), so the trees are the same, every arm answers alike,
 // and only the game and its evaluation differ. The positions are cells claimed from the empty
 // board, the players alternating.
-public class BitboardGameBenchmarks
+// Its arms are generated from BitboardGameConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the game strategy, the declared baseline marked so; this class keeps the positions.
+[ArmConfigurations(typeof(BitboardGameConfigurations))]
+public partial class BitboardGameBenchmarks
 {
     private BitboardGame<FreePlacement> _setMasks;
     private OpenLinesEvaluation _setEvaluation;
@@ -43,19 +48,9 @@ public class BitboardGameBenchmarks
         _shiftedPosition = _shifts.Replay(Openings[Opening]);
     }
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int SetMasks() =>
-        AlphaBeta.Value<
-            BitboardGame<FreePlacement>, OpenLinesEvaluation, MoveNumberOrder<BitboardPosition>,
-            BitboardPosition, int>(_setMasks, _setEvaluation, default, _setPosition, Depth);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int Shifts() =>
-        AlphaBeta.Value<
-            InARowGame<ConnectFourBoard, KOrMore>,
-            ShiftedOpenLinesEvaluation<ConnectFourBoard, KOrMore>,
-            MoveNumberOrder<Bitboard256Position>, Bitboard256Position, int>(
-            _shifts, new(_shifts), default, _shiftedPosition, Depth);
+    private int Arm<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, BitboardGameConfigurations.IBitboardGameStrategy<TStrategy> =>
+        TStrategy.Value(configuration, _setMasks, _setEvaluation, _setPosition, _shifts, _shiftedPosition, Depth);
 }
