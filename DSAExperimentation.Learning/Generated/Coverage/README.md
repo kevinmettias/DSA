@@ -263,6 +263,28 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Buckets | `DSAExperimentation.Mechanisms.Timed.BucketedDeadlineQueue<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
 | ScannedList | `DSAExperimentation.Mechanisms.Timed.ScanDeadlineQueue<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## DecreaseKeyFrontierConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 5 configurations: BinaryIndexedHeap, TreeHeapBinary, TreeHeapFourAry, TreeHeapSixteenAry, Scan |
+| Contract | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.IDecreaseKeyFrontierStrategy<TSelf>` - law suite none |
+| Dimension | roles: Dedicated (1), General (3), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (3), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 3 (TreeHeapBinary, TreeHeapFourAry, TreeHeapSixteenAry) |
+| Experimental | Admitted (5); benchmarked 5 of 5; baseline `BinaryIndexedHeap`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations`; benchmark `DecreaseKeyFrontierBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| BinaryIndexedHeap | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.BinaryIndexedHeapStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| TreeHeapBinary | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.TreeHeapBinaryStrategy` | General | Closed | Admitted | - |
+| TreeHeapFourAry | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.TreeHeapFourAryStrategy` | General | Closed | Admitted | - |
+| TreeHeapSixteenAry | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.TreeHeapSixteenAryStrategy` | General | Closed | Admitted | - |
+| Scan | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.ScanStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - |
+
 ## DequeConfigurations
 
 | Level | Coverage |

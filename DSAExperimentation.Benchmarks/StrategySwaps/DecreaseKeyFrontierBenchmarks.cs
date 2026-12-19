@@ -1,8 +1,5 @@
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Adjacency;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.PriorityQueues;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -11,11 +8,12 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // IndexedHeap (the baseline), the general tree heap over the binary shape, so the injection's cost is a row of its
 // own, and over 4-ary and 16-ary shapes, and the scanned queue, the textbook O(V^2) frontier. The graph and the
 // algorithm are fixed; only the frontier changes.
-public class DecreaseKeyFrontierBenchmarks
+// Its arms are generated from DecreaseKeyFrontierConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the frontier strategy, the declared baseline marked so; this class keeps the graph.
+[ArmConfigurations(typeof(DecreaseKeyFrontierConfigurations))]
+public partial class DecreaseKeyFrontierBenchmarks
 {
     private const int VertexCount = 2_000;
-    private const int FourAry = 4;
-    private const int SixteenAry = 16;
 
     private FrontierGraphWorkload _workload = null!;
 
@@ -25,42 +23,9 @@ public class DecreaseKeyFrontierBenchmarks
     [GlobalSetup]
     public void Setup() => _workload = FrontierGraphWorkload.Build(VertexCount, EdgesPerVertex);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public long BinaryIndexedHeap() => DistanceTotal(new IndexedHeap<int, MinHeapOrder<int>>(VertexCount));
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long TreeHeapBinary() => DistanceTotal(new IndexedTreeHeap<int, MinHeapOrder<int>, BinaryHeapIndex>(VertexCount, default));
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long TreeHeapFourAry() => DistanceTotal(new IndexedTreeHeap<int, MinHeapOrder<int>, DaryHeapIndex>(VertexCount, new(FourAry)));
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long TreeHeapSixteenAry() => DistanceTotal(new IndexedTreeHeap<int, MinHeapOrder<int>, DaryHeapIndex>(VertexCount, new(SixteenAry)));
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public long Scan() => DistanceTotal(new ScanIndexedQueue<int, MinHeapOrder<int>>(VertexCount));
-
-    // Dijkstra from vertex 0 with the given frontier, every reached vertex's distance summed.
-    private long DistanceTotal<TFrontier>(TFrontier frontier)
-        where TFrontier : class, IIndexedPriorityQueue<int, int, MinHeapOrder<int>>
-    {
-        var distances = ShortestPath.DijkstraByDecreaseKey<CompressedWeightedSuccessors<int>, DenseRangeVertices, int, CompressedWeightedEdges<int>, int, TFrontier>(
-            new(_workload.Graph), new(VertexCount), 0, frontier);
-        var total = 0L;
-
-        for (var vertex = 0; vertex < VertexCount; vertex++)
-        {
-            if (distances.TryGetValue(vertex, out var distance))
-            {
-                total += distance;
-            }
-        }
-
-        return total;
-    }
+    private long Arm<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, DecreaseKeyFrontierConfigurations.IDecreaseKeyFrontierStrategy<TStrategy> =>
+        TStrategy.Total(configuration, _workload.Graph, _workload.VertexCount);
 }
