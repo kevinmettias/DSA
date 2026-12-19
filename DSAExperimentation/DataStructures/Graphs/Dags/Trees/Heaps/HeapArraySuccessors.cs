@@ -6,6 +6,10 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 // like HeapArray: the witness carries the storage, so it is no more public than the storage is
 // (ARCHITECTURE 21.9 and P2.3's decision that a capability witness is a struct over what it reads).
 //
+// Realization (ARCHITECTURE.md §21.7): construction-preserved - the child relation is the array's
+// index arithmetic within the count it reads, so no position below that count has two parents or
+// an ancestor cycle, and the built tables are read-only afterwards.
+//
 // The two tables are built once and never written again, so a copy shares an answer nobody changes;
 // that is why check-value-sharing's finding here is waived in suppressions.json rather than repaired
 // by an identity type, which P2.3's struct-witness decision rules out.

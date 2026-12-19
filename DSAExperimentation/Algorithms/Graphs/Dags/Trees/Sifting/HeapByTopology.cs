@@ -94,6 +94,8 @@ public sealed class HeapByTopology<Element, TOrder> : IPriorityQueue<Element, TO
     // The up path: a slot's one successor is its parent while the element there outranks the element
     // at the slot. The walk's vertex is a slot, so the successor is computed when the walk reaches it,
     // after Descend has swapped the two elements.
+    // Realization (ARCHITECTURE.md §21.7): construction-preserved - every step goes to a strictly
+    // smaller parent index, so the path cannot cycle or have two parents.
     private readonly struct SiftUpPath : ITreeSuccessors<int, OffsetChildren>
     {
         private readonly HeapArray<Element> _store;
@@ -131,6 +133,8 @@ public sealed class HeapByTopology<Element, TOrder> : IPriorityQueue<Element, TO
     // The down path: a slot's one successor is the highest-priority child while it outranks the
     // element at the slot. The child table is the witness's, read in place; the priority is read from
     // the storage live, after the previous step's swap.
+    // Realization (ARCHITECTURE.md §21.7): construction-preserved - every step goes to a strictly
+    // larger child index, so the path cannot cycle or have two parents.
     private readonly struct SiftDownPath<TSuccessors> : ITreeSuccessors<int, OffsetChildren>
         where TSuccessors : struct, ITreeSuccessors<int, OffsetChildren>
     {

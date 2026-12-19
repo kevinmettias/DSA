@@ -42,6 +42,8 @@ public readonly struct WalkSift : IHeapMaintenance
 
     // A position's one successor is its parent while the element there is outranked by the one at the
     // position; computed when the walk reaches the position, after the step into it has swapped.
+    // Realization (ARCHITECTURE.md §21.7): construction-preserved - every step goes to a strictly
+    // smaller parent index, so the path cannot cycle or have two parents.
     private readonly struct UpPath<Element, TOrder, TTree, TStorage>(TTree tree, TStorage store)
         : ITreeSuccessors<int, IndexRangeChildren>
         where TOrder : struct, IHeapOrder<Element>
@@ -65,6 +67,8 @@ public readonly struct WalkSift : IHeapMaintenance
 
     // A position's one successor is its highest-priority child, the first among equals, while it outranks
     // the element at the position; the children are the tree witness's, read live.
+    // Realization (ARCHITECTURE.md §21.7): construction-preserved - every step goes to a strictly
+    // larger child index, so the path cannot cycle or have two parents.
     private readonly struct DownPath<Element, TOrder, TTree, TStorage>(
         DaryHeapSuccessors<Element, TTree, TStorage> children, TStorage store)
         : ITreeSuccessors<int, IndexRangeChildren>

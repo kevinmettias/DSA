@@ -4,6 +4,10 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment;
 // range splits leads to the two children SegmentRange.Split names, and a leaf leads nowhere. The
 // layout is the structure's own, built once from the leaf count, so a fold over this witness walks
 // the same arena the tree's own folds visit (SegmentRangeSplit).
+//
+// Realization (ARCHITECTURE.md §21.7): construction-preserved - the arena layout is computed from
+// the leaf count, so each node's parent and children are fixed by that arithmetic and cannot form
+// a cycle or share a child.
 /// <summary>The binary tree a segment tree's arena holds, as its node indices' children.</summary>
 public readonly struct SegmentTreeSuccessors : ITreeSuccessors<int, OffsetChildren>
 {

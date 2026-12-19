@@ -4,6 +4,8 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded;
 // the arity left as the caller's witness, so a vertex's children enumerate from its last occupied position to its
 // first. It is IRightToLeftTree without the binary contract - a right-to-left tree need not be binary - and the
 // binary configuration, BoundedTreeAsRightToLeftBinaryTree, is this one at BinaryArity with the slots added.
+// Realization (ARCHITECTURE.md §21.7): validated through the wrapped BoundedTree, which validated the rooted-tree
+// shape at construction and exposes no mutation.
 /// <summary>A bounded tree whose children enumerate right to left, stating IRightToLeftTree.</summary>
 /// <typeparam name="TArity">The number of child positions per vertex.</typeparam>
 /// <param name="tree">The bounded tree.</param>
