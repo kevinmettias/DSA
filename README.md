@@ -16,7 +16,9 @@ test methods are `[Fact]` and `[Theory]` declarations; benchmarks are what Bench
 
 Textbook code welds algorithms to data structures: Dijkstra takes a `Graph`, and binary search
 takes an `int[]`. This library separates every structure along three independent axes, which
-are written up in [ARCHITECTURE.md](ARCHITECTURE.md):
+are written up in [ARCHITECTURE.md](ARCHITECTURE.md) (the rules in force); measurements and
+generated-code inspections are in [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md), and how the
+rules changed is in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md):
 
 | Axis | Question it answers | Example |
 |---|---|---|
