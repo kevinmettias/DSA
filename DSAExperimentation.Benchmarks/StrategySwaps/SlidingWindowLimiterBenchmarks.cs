@@ -1,5 +1,5 @@
-using DSAExperimentation.DataStructures.Sequences.Deques;
-using DSAExperimentation.DataStructures.Sequences.Deques.Queues;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Timed;
 using DSAExperimentation.Mechanisms.RateLimiters;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
@@ -9,7 +9,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // (the baseline, SlidingWindowLimiter), the ring keeping a running total, and the log of admission moments in the fixed-array queue, the bounded deque
 // restricted to a queue and the linked queue with a cap - at the two corners of the tradeoff their comments describe.
 // Each row builds its limiter inside the timed call.
-public class SlidingWindowLimiterBenchmarks
+// Its arms are generated from SlidingWindowLimiterConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the limiter, the declared baseline marked so; this class keeps the request stream.
+[ArmConfigurations(typeof(SlidingWindowLimiterConfigurations))]
+public partial class SlidingWindowLimiterBenchmarks
 {
     private const int Seed = 362;
     private const int Requests = 50_000;
@@ -25,6 +28,10 @@ public class SlidingWindowLimiterBenchmarks
 
     [Params(LimiterShape.ShortWindowLargeLimit, LimiterShape.LongWindowSmallLimit)]
     public LimiterShape Shape { get; set; }
+
+    private int Limit => _limit;
+
+    private int WindowLength => _window;
 
     [GlobalSetup]
     public void Setup()
@@ -58,26 +65,9 @@ public class SlidingWindowLimiterBenchmarks
         return moments;
     }
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public bool[] Ring() => RateLimitReadings.AdmittedOf(new SlidingWindowLimiter(_limit, _window), _moments);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] RunningTotalRing() => RateLimitReadings.AdmittedOf(new RunningTotalRingLimiter(_limit, _window), _moments);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] LogInFixedArray() => RateLimitReadings.AdmittedOf(new SlidingWindowLogLimiter<BoundedQueue<int>>(new BoundedQueue<int>(_limit), _window), _moments);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] LogInBoundedDeque() =>
-        RateLimitReadings.AdmittedOf(
-            new SlidingWindowLogLimiter<BoundedDequeAsBoundedQueue<int, BoundedDeque<int>>>(new(new BoundedDeque<int>(_limit)), _window), _moments);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] LogInCappedLinkedQueue() =>
-        RateLimitReadings.AdmittedOf(new SlidingWindowLogLimiter<CappedQueue<int, LinkedQueue<int>>>(new(_limit, new()), _window), _moments);
+    private bool[] Arm<TLimiter>(TLimiter configuration)
+        where TLimiter : ISlidingWindowLimiter =>
+        RateLimitReadings.AdmittedOf(configuration, _moments);
 }

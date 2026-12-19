@@ -1,3 +1,5 @@
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Timed;
 using DSAExperimentation.Mechanisms.RateLimiters;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
@@ -9,7 +11,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // later, where the bucket admits a burst and then one event per interval. The window's limit and length set the bucket's
 // burst and interval - a burst of the limit and one token per length / limit units - so the policies hold one average
 // rate and differ in how they spread it. Each row builds its limiter inside the timed call.
-public class RateLimitPolicyBenchmarks
+// Its arms are generated from RateLimitPolicyConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the limiter, the declared baseline marked so; this class keeps the request stream.
+[ArmConfigurations(typeof(RateLimitPolicyConfigurations))]
+public partial class RateLimitPolicyBenchmarks
 {
     private const int Seed = 707;
     private const int Bursts = 5_000;
@@ -26,6 +31,10 @@ public class RateLimitPolicyBenchmarks
 
     [Params(256, 4_096)]
     public int Window { get; set; }
+
+    private int Burst => Limit;
+
+    private int WindowLength => Window;
 
     [GlobalSetup]
     public void Setup() => _moments = MomentsOf(new Random(Seed));
@@ -51,15 +60,9 @@ public class RateLimitPolicyBenchmarks
         return [.. moments];
     }
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public bool[] TokenBucket() => RateLimitReadings.AdmittedOf(new TokenBucketLimiter(Limit, UnitsPerToken), _moments);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] Gcra() => RateLimitReadings.AdmittedOf(new GcraLimiter(Limit, UnitsPerToken), _moments);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public bool[] SlidingWindow() => RateLimitReadings.AdmittedOf(new RunningTotalRingLimiter(Limit, Window), _moments);
+    private bool[] Arm<TLimiter>(TLimiter configuration)
+        where TLimiter : IRateLimiter =>
+        RateLimitReadings.AdmittedOf(configuration, _moments);
 }

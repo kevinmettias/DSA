@@ -13357,8 +13357,8 @@ second and third are written out by hand, once per consumer:
 
 - **P5.6 Core DSA families declared — BUILT 2026-12-18** (the review's High concern: experiment coverage
   remained concentrated in the eight mechanism families; its priority 1).
-  - Built: fifty-one core DSA families and 318 configurations were added to the declaration model, taking it to
-    59 families and 377 configurations. Twenty-five generate both law configurations and benchmark arms:
+  - Built: fifty-three core DSA families and 329 configurations were added to the declaration model, taking it to
+    61 families and 385 configurations. Twenty-seven generate both law configurations and benchmark arms:
     `WindowAggregateConfigurations` (8), `OrderStatisticSetConfigurations` (5),
     `RangeAddRangeQueryConfigurations` (7), `CommonPrefixConfigurations` (5),
     `ParetoFrontierConfigurations` (2), `PropertyMapConfigurations` (6),
@@ -13374,9 +13374,12 @@ second and third are written out by hand, once per consumer:
     (10, the admitted direct-over-DisjointSet baseline plus nine contract arms, with `Dedicated` generating the
     `ThroughTheContract` arm through `ArmName`), `KeyedDisjointSetsConfigurations` (10, seven law configurations
     plus three admitted benchmark combinations, with `IndexedHashQuickFind` generating the `IndexedQuickFind` arm),
-    `QueueConfigurations` (11, with a direct-over-Queue baseline template) and `StackConfigurations` (10, with a
-    direct-over-Stack baseline template), replacing hand-written configuration classes and arm methods and splitting
-    the prefix-map contract from TrieTests, across twenty-five benchmark classes. Eleven benchmark-only
+    `RateLimitPolicyConfigurations` (3, the bucket and GCRA verified under `TokenBucketLimiterLawTests` and the
+    sliding window admitted as incomparable by declaration), `SlidingWindowLimiterConfigurations` (5, under
+    `SlidingWindowLimiterLawTests`), `QueueConfigurations` (11, with a direct-over-Queue baseline template) and
+    `StackConfigurations` (10, with a direct-over-Stack baseline template), replacing hand-written configuration
+    classes and arm methods and splitting the prefix-map contract from TrieTests, across twenty-seven benchmark
+    classes. Eleven benchmark-only
     experiments also generate arms: `ReduceOrderConfigurations` (2), `TreeFoldEvaluationConfigurations` (2,
     balanced and skewed via `SecondBenchmark`), `FoldTierConfigurations` (3, balanced and skewed via
     `SecondBenchmark`), `VisitGuardConfigurations` (2), `ArrayTreeWalkConfigurations` (2),
@@ -13419,7 +13422,7 @@ second and third are written out by hand, once per consumer:
     outside-the-contract baseline.
     `PriorityQueueContractTests` and `IndexedPriorityQueueContractTests` close over `<TQueue, TOrder>`, and the
     indexed stamped-map configuration uses the public `DenseRangeVertices` instead of the tests' internal
-    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 377 configuration rows.
+    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 385 configuration rows.
     Core, Learning, generator/declaration, migrated harness and compatibility tests pass; no benchmark timing run
     was made and P5.3's A/A remains pending.
   - Change: extend the declaration model to the core DSA specialization experiments:
@@ -13431,7 +13434,7 @@ second and third are written out by hand, once per consumer:
     maps, fold tiers, array tree walks, visit guards, binary-tree fold forms, binary-tree and weighted
     representation matrix cells, decrease-key frontier, heap-sift and meld strategies, the trie-key hooks and the
     four heap contracts; `DSAExperimentation.Experiments.Generators` writes their law configurations and the
-    forty-three benchmark declarations' arms (twenty-five law-and-benchmark and eighteen benchmark-only, the latter
+    forty-five benchmark declarations' arms (twenty-seven law-and-benchmark and eighteen benchmark-only, the latter
     `ReduceOrderConfigurations`, `TreeFoldEvaluationConfigurations`, `FoldTierConfigurations`,
     `VisitGuardConfigurations`, `ArrayTreeWalkConfigurations`, `BinaryTreeRepresentationConfigurations`,
     `WeightedRepresentationConfigurations`, `BinaryTreeFoldFormConfigurations`,

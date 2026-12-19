@@ -59,8 +59,6 @@ internal static class ArmAgreement
             "LeetCode accepts any valid BST without the key, and one arm rebuilds a balanced tree where the other deletes in place.",
         [typeof(InsertIntoABinarySearchTreeBenchmarks)] =
             "LeetCode accepts any valid tree, and each arm answers with the root of the different tree it builds.",
-        [typeof(RateLimitPolicyBenchmarks)] =
-            "The token bucket and the sliding window are two admission policies at one average rate, and they admit different requests from the same stream; the bucket and GCRA agree, which RateLimitPolicyBenchmarksTests holds.",
     };
 
     // Each declared family that states why its answers differ, keyed by its benchmark class.

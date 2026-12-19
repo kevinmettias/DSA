@@ -1075,6 +1075,26 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | SumRangeFenwick | `DSAExperimentation.DataStructures.Sequences.Aggregates.SumRangeFenwickTree<System.Int64>` | Dedicated | FullySpecialized | Verified | - |
 | PlainArray | `DSAExperimentation.DataStructures.Sequences.Aggregates.RangeAddArray<System.Int64>` | ProblemMinimal | ProblemMinimal | Verified | - |
 
+## RateLimitPolicyConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 3 configurations: Bucket, Gcra, SlidingWindow |
+| Contract | `DSAExperimentation.Mechanisms.RateLimiters.IRateLimiter` - law suite `TokenBucketLimiterLawTests` |
+| Dimension | roles: Dedicated (2), General (1) |
+| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (2) |
+| Composition | general or partially bound: 1 (SlidingWindow) |
+| Experimental | Admitted (1), Verified (2); benchmarked 3 of 3; baseline `Bucket`; incomparable 1; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Timed.RateLimitPolicyConfigurations`; benchmark `RateLimitPolicyBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Bucket | `DSAExperimentation.Mechanisms.RateLimiters.TokenBucketLimiter` | Dedicated | FullySpecialized | Verified | - |
+| Gcra | `DSAExperimentation.Mechanisms.RateLimiters.GcraLimiter` | Dedicated | FullySpecialized | Verified | - |
+| SlidingWindow | `DSAExperimentation.Mechanisms.RateLimiters.RunningTotalRingLimiter` | General | Closed | Admitted | - |
+
 ## RectangleQueryConfigurations
 
 | Level | Coverage |
@@ -1138,6 +1158,28 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- | --- | --- | --- | --- |
 | Dijkstra | `DSAExperimentation.Experiments.Families.Graphs.ShortestPathHeuristicConfigurations.DijkstraStrategy` | General | Closed | Admitted | - |
 | AStar | `DSAExperimentation.Experiments.Families.Graphs.ShortestPathHeuristicConfigurations.AStarStrategy` | General | Closed | Admitted | - |
+
+## SlidingWindowLimiterConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 5 configurations: Ring, RunningTotalRing, LogInFixedArray, LogInBoundedDeque, LogInCappedLinkedQueue |
+| Contract | `DSAExperimentation.Mechanisms.RateLimiters.ISlidingWindowLimiter` - law suite `SlidingWindowLimiterLawTests` |
+| Dimension | roles: Dedicated (1), General (4) |
+| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 4 (RunningTotalRing, LogInFixedArray, LogInBoundedDeque, LogInCappedLinkedQueue) |
+| Experimental | Verified (5); benchmarked 5 of 5; baseline `Ring`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Timed.SlidingWindowLimiterConfigurations`; benchmark `SlidingWindowLimiterBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Ring | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLimiter` | Dedicated | FullySpecialized | Verified | - |
+| RunningTotalRing | `DSAExperimentation.Mechanisms.RateLimiters.RunningTotalRingLimiter` | General | Closed | Verified | - |
+| LogInFixedArray | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter<DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedQueue<System.Int32>>` | General | Closed | Verified | - |
+| LogInBoundedDeque | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter<DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedDequeAsBoundedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.Int32>>>` | General | Closed | Verified | - |
+| LogInCappedLinkedQueue | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter<DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.LinkedQueue<System.Int32>>>` | General | Closed | Verified | - |
 
 ## SmallestFreeAllocatorConfigurations
 

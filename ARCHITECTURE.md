@@ -6674,8 +6674,8 @@ values unless that measures slower than making and unmaking moves. The foundatio
   configuration needing a hand-written test or arm cannot pass as admitted. No library, declaration or arm behavior
   changed; test names and benchmark cases are unchanged.
 - **Core DSA families declared (the review's priority 1; phase 5 extension).** The eight mechanism families'
-  declarations were extended to fifty-one core DSA families, taking the declared set to 59 families and 377
-  configurations. Twenty-five generated law configurations and benchmark arms:
+  declarations were extended to fifty-three core DSA families, taking the declared set to 61 families and 385
+  configurations. Twenty-seven generated law configurations and benchmark arms:
   `WindowAggregateConfigurations` (8 configurations, `WindowAggregateImplementationBenchmarks`),
   `OrderStatisticSetConfigurations` (5, `OrderStatisticImplementationBenchmarks`), `RangeAddRangeQueryConfigurations`
   (7, `RangeAddImplementationBenchmarks`), `CommonPrefixConfigurations` (5,
@@ -6699,7 +6699,10 @@ values unless that measures slower than making and unmaking moves. The foundatio
   the nine contract arms, with `Dedicated` generating the historical `ThroughTheContract` arm name),
   `KeyedDisjointSetsConfigurations` (10, `KeyedDisjointSetsBenchmarks`, seven law configurations plus three admitted
   benchmark combinations among them, with `IndexedHashQuickFind` generating the `IndexedQuickFind` arm name),
-  `QueueConfigurations` (11, `QueueImplementationBenchmarks`, adding the direct-over-Queue baseline and the
+  `RateLimitPolicyConfigurations` (3, `RateLimitPolicyBenchmarks`, the bucket and GCRA verified and the sliding
+  window admitted as incomparable by declaration) and `SlidingWindowLimiterConfigurations` (5,
+  `SlidingWindowLimiterBenchmarks`), `QueueConfigurations` (11, `QueueImplementationBenchmarks`, adding the
+  direct-over-Queue baseline and the
   two-stack, block and shifting deque compositions) and `StackConfigurations` (10, `StackImplementationBenchmarks`,
   adding the direct-over-Stack baseline and the two-stack, block and shifting deque compositions). Eighteen
   benchmark-only experiments generate benchmark arms, their configurations admitted with the reason that they have
@@ -6770,13 +6773,13 @@ values unless that measures slower than making and unmaking moves. The foundatio
     first generic argument, and the indexed stamped-map configuration uses the library's public
     `DenseRangeVertices` in place of the tests project's internal `ArrayVertices` fixture (same 0..keys-1 dense
     universe) so the declarations assembly can name it.
-  - *Generators and tests.* All 226 core benchmark configurations generate arms across the forty-three benchmark
-    declarations and their eleven second benchmark classes through arm templates (normal, named or prepared); all 245
+  - *Generators and tests.* All 234 core benchmark configurations generate arms across the forty-five benchmark
+    declarations and their eleven second benchmark classes through arm templates (normal, named or prepared); all 252
     new law configurations are generated from declarations. The new generator probes cover the suite arguments and
-    refusal; `FamilyDeclarationsTests` and `FamilyDeclarationsBenchmarkTests` cover all 59 families and both
+    refusal; `FamilyDeclarationsTests` and `FamilyDeclarationsBenchmarkTests` cover all 61 families and both
     benchmark classes of each family that names one. Core tests pass; Learning tests pass 302; the fixed and
     migrated benchmark harnesses and generator probes pass. The learning index and coverage page are regenerated
-    (377 configuration rows each). No timed benchmark run was performed for this extension; P5.3's A/A remains the
+    (385 configuration rows each). No timed benchmark run was performed for this extension; P5.3's A/A remains the
     phase measurement pass. No priority-1 experiment area from the review remains open.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
