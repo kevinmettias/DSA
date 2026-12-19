@@ -1,7 +1,9 @@
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries;
+using DSAExperimentation.DataStructures.Graphs.Positional;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees;
 
@@ -47,6 +49,18 @@ public sealed class BinaryChildSlotsContractTests
     [Fact]
     public void BinaryTrieSlots_AcceptExactlyTheTwoSlots() =>
         AssertExactlyTheTwoSlots(new BinaryTrieSlots<BitTrieNode>(new BitTrieNode()));
+
+    [Fact]
+    public void RightToLeftBinarySlots_AcceptExactlyTheTwoSlots() =>
+        AssertExactlyTheTwoSlots(new RightToLeftBinarySlots(1, 2));
+
+    [Fact]
+    public void BoundedTreeSlots_AcceptExactlyTheTwoSlots() =>
+        AssertExactlyTheTwoSlots(new BoundedTreeSlots(new BoundedTree<BinaryArity>([1, -1, -1, -1]), 0));
+
+    [Fact]
+    public void PositionalSlots_AcceptExactlyTheTwoSlots() =>
+        AssertExactlyTheTwoSlots(new PositionalSlots(new PositionalGraph(2, [(0, 1, 0)]), 0));
 
     private static void AssertExactlyTheTwoSlots<TVertex>(IBinaryChildSlots<TVertex> slots)
         where TVertex : notnull
