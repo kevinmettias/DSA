@@ -1,4 +1,4 @@
-using DSAExperimentation.Benchmarks.StrategySwaps;
+using DSAExperimentation.Experiments.Families.Trees;
 
 namespace DSAExperimentation.Benchmarks.Tests.StrategySwaps;
 

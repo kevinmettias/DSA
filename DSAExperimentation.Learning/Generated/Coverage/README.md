@@ -1308,6 +1308,30 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | SlotTreeOverForm | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeConstructionConfigurations.SlotTreeOverFormStrategy` | General | Closed | Admitted | - |
 | SlotTreeOverLinkedNodes | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeConstructionConfigurations.SlotTreeOverLinkedNodesStrategy` | General | Closed | Admitted | - |
 
+## RightToLeftBinaryTreeReadingsConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 7 configurations: HandWrittenOverArrays, Dedicated, BoundedTreeConfigured, PositionalDagConfigured, PositionalGraphConfigured, SlotTreeOverForm, SlotTreeOverLinkedNodes |
+| Contract | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations.IReadingStrategy<TSelf>` - law suite none |
+| Dimension | roles: Dedicated (2), General (4), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 4 (BoundedTreeConfigured, PositionalDagConfigured, PositionalGraphConfigured, SlotTreeOverForm) |
+| Experimental | Admitted (7); benchmarked 7 of 7; baseline `HandWrittenOverArrays`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations`; benchmark `RightToLeftBinaryTreeRightSideBenchmarks`, `RightToLeftBinaryTreeReverseInOrderBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| HandWrittenOverArrays | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations.HandWrittenOverArraysStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - |
+| Dedicated | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations.DedicatedStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| BoundedTreeConfigured | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations.BoundedTreeConfiguredStrategy` | General | Closed | Admitted | - |
+| PositionalDagConfigured | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations.PositionalDagConfiguredStrategy` | General | Closed | Admitted | - |
+| PositionalGraphConfigured | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations.PositionalGraphConfiguredStrategy` | General | Closed | Admitted | - |
+| SlotTreeOverForm | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations.SlotTreeOverFormStrategy` | General | Closed | Admitted | - |
+| SlotTreeOverLinkedNodes | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeReadingsConfigurations.SlotTreeOverLinkedNodesStrategy` | Dedicated | FullySpecialized | Admitted | - |
+
 ## ShortestPathHeuristicConfigurations
 
 | Level | Coverage |

@@ -1,4 +1,4 @@
-namespace DSAExperimentation.Benchmarks.StrategySwaps;
+namespace DSAExperimentation.Experiments.Families.Trees;
 
 // The problem-minimal right side view (program S, rung 7): written straight against two child arrays, with no
 // contract and no children view - what an interview answer writes. It runs the same level walk as

@@ -1,10 +1,6 @@
-using DSAExperimentation.Algorithms.Graphs.Dags.Trees;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.Dags.Positional;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded;
-using DSAExperimentation.DataStructures.Graphs.Positional;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Trees;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -13,23 +9,15 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // same problem-minimal baseline. The slots are where the arms differ most: the positional arms find a slot by
 // scanning the vertex's edges for its position, the bounded arm indexes its positions, the dedicated arm reads a
 // field; the slot-tree arms read a form's slot arrays or a node's fields through the generic slot view. The linked
-// arm's row includes reading its answer's nodes back as labels (LinkedNodeLabels). Every structure is built in the
-// setup, outside the timed region. Measurement is deferred; no cost is claimed here.
-public class RightToLeftBinaryTreeReverseInOrderBenchmarks
+// arm's row includes reading its answer's nodes back as labels. Every structure is built in the setup, outside the
+// timed region. Measurement is deferred; no cost is claimed here.
+// Its arms are generated from RightToLeftBinaryTreeReadingsConfigurations (phase 5): one per configuration declared
+// benchmarked, each prepared by PrepareDeclaredConfigurations and read from its field by the arm, the declared
+// baseline marked so; this class keeps the workload.
+[ArmConfigurations(typeof(RightToLeftBinaryTreeReadingsConfigurations))]
+public partial class RightToLeftBinaryTreeReverseInOrderBenchmarks
 {
     private RightToLeftBinaryTreeWorkload _workload = null!;
-
-    private RightToLeftBinaryTree _dedicated;
-
-    private BoundedTreeAsRightToLeftBinaryTree _bounded;
-
-    private PositionalDagAsRightToLeftBinaryTree _dag;
-
-    private PositionalGraphAsRightToLeftBinaryTree _graph;
-
-    private SlotTreeAsRightToLeftBinaryTree<int, BinaryTreeFormSlots<int>, BinaryTreeFormSlotsSource<int>> _overForm;
-
-    private BinaryTreeNode<int> _linkedRoot = null!;
 
     [Params(BinaryTreeShape.Balanced, BinaryTreeShape.Skewed)]
     public BinaryTreeShape Shape { get; set; }
@@ -42,47 +30,28 @@ public class RightToLeftBinaryTreeReverseInOrderBenchmarks
     public void Setup()
     {
         _workload = RightToLeftBinaryTreeWorkload.Build(Shape, NodeCount);
-        (_dedicated, _bounded, _dag, _graph, _overForm, _linkedRoot) = RightToLeftBinaryTreeArms.Build(_workload);
+        PrepareDeclaredConfigurations();
     }
 
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public List<int> HandWrittenOverArrays() => ReverseInOrderOverArrays.Of(_workload.Left, _workload.Right, _workload.Root);
+    private int[] Left => _workload.Left;
 
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> Dedicated() =>
-        RightToLeftBinaryTreeViews.ReverseInOrder<RightToLeftBinaryTree, int, RightToLeftBinaryChildren, RightToLeftBinarySlots>(_dedicated, _workload.Root);
+    private int[] Right => _workload.Right;
 
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> BoundedTreeConfigured() =>
-        RightToLeftBinaryTreeViews.ReverseInOrder<
-            BoundedTreeAsRightToLeftBinaryTree, int, ReversedChildren<int, BoundedTreeChildren<BinaryArity>>, BoundedTreeSlots>(_bounded, _workload.Root);
+    private int[] Positions => _workload.Positions;
 
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> PositionalDagConfigured() =>
-        RightToLeftBinaryTreeViews.ReverseInOrder<
-            PositionalDagAsRightToLeftBinaryTree, int, ReversedChildren<int, PositionalChildren>, PositionalSlots>(_dag, _workload.Root);
+    private int[] Values => _workload.Values;
 
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> PositionalGraphConfigured() =>
-        RightToLeftBinaryTreeViews.ReverseInOrder<
-            PositionalGraphAsRightToLeftBinaryTree, int, ReversedChildren<int, PositionalChildren>, PositionalSlots>(_graph, _workload.Root);
+    private int VertexCount => _workload.VertexCount;
 
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> SlotTreeOverForm() =>
-        RightToLeftBinaryTreeViews.ReverseInOrder<
-            SlotTreeAsRightToLeftBinaryTree<int, BinaryTreeFormSlots<int>, BinaryTreeFormSlotsSource<int>>, int,
-            ReversedChildren<int, ChildSlotsChildren<int, BinaryTreeFormSlots<int>>>, BinaryTreeFormSlots<int>>(_overForm, _workload.Root);
+    private (int From, int To, int Position)[] Edges => _workload.Edges;
 
+    private BinaryTreeForm<int> Form => _workload.Form;
+
+    private int Root => _workload.Root;
+
+    [ArmTemplate(Prepared = true)]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> SlotTreeOverLinkedNodes() =>
-        LinkedNodeLabels.Of(RightToLeftBinaryTreeViews.ReverseInOrder<
-            SlotTreeAsRightToLeftBinaryTree<BinaryTreeNode<int>, BinaryTreeSlots<int>, BinaryTreeSlotsSource<int>>, BinaryTreeNode<int>,
-            ReversedChildren<BinaryTreeNode<int>, ChildSlotsChildren<BinaryTreeNode<int>, BinaryTreeSlots<int>>>, BinaryTreeSlots<int>>(default, _linkedRoot));
+    private List<int> Arm<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, RightToLeftBinaryTreeReadingsConfigurations.IReadingStrategy<TStrategy> =>
+        TStrategy.ReverseInOrder(configuration);
 }
