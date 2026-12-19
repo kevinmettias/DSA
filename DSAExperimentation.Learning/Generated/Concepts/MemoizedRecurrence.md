@@ -153,6 +153,98 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Specialization records
 
+### Specialization: DAG fold to Memoized recurrence
+
+- from: DAG fold
+- to: Memoized recurrence
+- kind: composition
+- implementations realizing DAG fold: `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold`
+- implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
+- evidence: DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks
+
+### The guarantee added
+
+A state's result is built from its sub-states' results over the dependency graph the recurrence
+defines, which is a DAG when the recurrence is well-founded. Memoized evaluation is the DAG fold over
+that graph: every reached state is combined once from its sub-states' results and remembered, with
+the dependencies discovered from the recurrence's calls rather than from an explicit topology.
+
+### The state and operations removed
+
+The explicit DAG topology witness, its child-order enumeration and the fold algebra leave; the
+recurrence supplies its dependencies by evaluating sub-states through the run the engine hands it,
+and the cache keyed by state replaces the fold's memo over graph vertices. The engine needs no
+topology promise at compile time and no graph representation for the call's input, which a static
+witness cannot carry.
+
+### The proof obligation
+
+The recurrence's state graph must be well-founded for the states evaluated; the recurrence must be
+total over reachable states; and a state must be a complete, unchanging key for its result under the
+default equality comparer. `DenseMemoizer` additionally requires states in its declared integer
+range, and `Tabulation` checks that dependencies point to lower states. Acyclicity and key
+completeness are the caller's preconditions, never checked.
+
+### What fails when the guarantee is false
+
+A cyclic recurrence overflows the call stack, since the memo cannot value a circular dependency. A
+non-total recurrence returns its result type's default for a state it cannot decompose, silently; a
+state mutated after keying makes the cache answer for a state that no longer exists. A state outside
+`DenseMemoizer`'s range throws an out-of-range exception, and a forward dependency in `Tabulation` is
+reported rather than answered.
+
+### The complexity changed
+
+A DAG fold costs O(V + E) time over V vertices and E edges with O(V) memo and an explicit graph to
+walk. The memoized recurrence costs O(S · W) time for S distinct states reached and W work per
+state's recurrence, with O(S) dictionary cache space (or the declared range for the dense cache),
+and no edge storage; the naive recursion costs O(paths), exponential where sub-states recur.
+Tabulation removes the recursion depth, and rolling tabulation keeps only a window.
+
+### The specialization mechanism
+
+A composition: the memoized recurrence's once-per-state evaluation is the DAG fold applied over the
+recurrence's sub-state dependency graph. Each state is a node, each sub-state call an edge, and the
+cache the fold's memo; the recurrence engine generalizes the fold's static topology and child order
+into a run passed to the recurrence, at the cost of the acyclicity guarantee becoming a run-time
+precondition.
+
+### How each property is realized
+
+At run time by the cache lookup for each sub-state and the store after the recurrence returns; by
+static type parameters for the state and result types; and by the cache's representation, a
+dictionary for arbitrary states or arrays for a dense integer range, with ascending tabulation and
+rolling window as alternative evaluation orders. Acyclicity and key completeness are the caller's
+preconditions.
+
+### The abstractions eliminated
+
+The explicit DAG topology witness with its acyclicity guarantee, child-order enumeration, fold
+algebra and graph-shaped memo, plus recursion where tabulation is chosen and the full range's
+storage where a rolling window suffices; what remains is the recurrence object and the run's cache.
+
+### The replaced contract
+
+A DAG fold over an explicit topology and child order computes every node's result from its children
+under a fold algebra. The memoized recurrence answers a start state's result over the sub-state
+dependency graph its recurrence defines, agreeing with the fold where the dependency graph is
+explicit and acyclic, while supporting input-dependent states and demand-driven reach instead of a
+compile-time topology promise.
+
+### The dimensions bound and left open
+
+Bound: the computation to once-per-state evaluation of a recurrence over its sub-state dependency
+graph. Left open: the state and result types, the recurrence's shape, the cache representation
+(dictionary or dense arrays), the evaluation order (demand-driven, ascending tabulation or rolling
+window) and recursion depth. Eliminated: the explicit topology witness, child enumeration, fold
+algebra and graph-shaped memo.
+
+### The resource change
+
+O(S) cache entries allocated per run - dictionary entries for reached states or the declared range's
+arrays - with O(depth) recursion frames for the demand-driven forms, O(S · W) time, and rolling
+tabulation keeping only the window's memory; no explicit graph or edge storage is built.
+
 ### Specialization: Memoized recurrence to Adversarial search
 
 - from: Memoized recurrence
@@ -260,6 +352,7 @@ strategies whose code reaches it, or both.
 
 ## Experiments
 
+- `DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks.MemoizedRecurrence` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks.IterativeRollingTotals`: no measured row
 - `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.MemoizedRecursion` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.UnmemoizedRecursion`: no measured row
 - `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.Negamax` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.StoneGameIIIBenchmarks.UnmemoizedRecursion`: no measured row
 
