@@ -589,6 +589,31 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Scanned | `DSAExperimentation.DataStructures.Associative.Bitwise.ScanXorSet` | ProblemMinimal | ProblemMinimal | Verified | - |
 | Sorted | `DSAExperimentation.DataStructures.Associative.Bitwise.SortedXorSet` | General | Closed | Verified | - |
 
+## MeldImplementationConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 8 configurations: Pairing, Leftist, Skew, Randomized, Binomial, ArrayHeapMovingElements, PairingHeapMovingElements, ScannedList |
+| Contract | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.IMeldImplementationStrategy<TSelf>` - law suite none |
+| Dimension | roles: Dedicated (5), General (2), ProblemMinimal (1) |
+| Frontier | rungs: 4 Closed (2), 6 FullySpecialized (5), 7 ProblemMinimal (1) |
+| Composition | general or partially bound: 2 (ArrayHeapMovingElements, PairingHeapMovingElements) |
+| Experimental | Admitted (8); benchmarked 8 of 8; baseline `Pairing`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations`; benchmark `MeldImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Pairing | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.PairingStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| Leftist | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.LeftistStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| Skew | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.SkewStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| Randomized | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.RandomizedStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| Binomial | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.BinomialStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| ArrayHeapMovingElements | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.ArrayHeapMovingElementsStrategy` | General | Closed | Admitted | - |
+| PairingHeapMovingElements | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.PairingHeapMovingElementsStrategy` | General | Closed | Admitted | - |
+| ScannedList | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.ScannedListStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - |
+
 ## MeldablePriorityQueueConfigurations
 
 | Level | Coverage |

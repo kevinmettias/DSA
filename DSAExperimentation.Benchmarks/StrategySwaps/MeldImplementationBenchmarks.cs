@@ -1,6 +1,5 @@
-using DSAExperimentation.Algorithms.Sequences.Sorting;
-using DSAExperimentation.DataStructures.Capabilities.PriorityQueues;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.PriorityQueues;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -13,7 +12,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // elements by the heap alone. Each row creates its queues inside the timed
 // call, so construction is in every row. Melded stops at the one queue the tournament leaves; Merged drains it too.
 // The scanned list pops in O(n), which bounds the sizes.
-public class MeldImplementationBenchmarks
+// Its arms are generated from MeldImplementationConfigurations (phase 5): one per configuration declared benchmarked,
+// each Arm over the queue strategy, the declared baseline marked so; this class keeps the runs.
+[ArmConfigurations(typeof(MeldImplementationConfigurations))]
+public partial class MeldImplementationBenchmarks
 {
     private const int Seed = 4127;
     private const int RunLength = 8;
@@ -34,50 +36,9 @@ public class MeldImplementationBenchmarks
         _runs = [.. Enumerable.Range(0, Runs).Select(_ => (IReadOnlyList<int>)[.. Enumerable.Range(0, RunLength).Select(_ => random.Next(ValueRange)).Order()])];
     }
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int[] Pairing() => Run<PairingHeap<int, MinHeapOrder<int>>>();
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Leftist() => Run<LeftistHeap<int, MinHeapOrder<int>>>();
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Skew() => Run<SkewHeap<int, MinHeapOrder<int>>>();
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Randomized() => Run<RandomizedMeldableHeap<int, MinHeapOrder<int>>>();
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Binomial() => Run<BinomialHeap<int, MinHeapOrder<int>>>();
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] ArrayHeapMovingElements() => Run<QueueAsMeldable<int, MinHeapOrder<int>, Heap<int, MinHeapOrder<int>>>>();
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] PairingHeapMovingElements() => Run<QueueAsMeldable<int, MinHeapOrder<int>, PairingHeap<int, MinHeapOrder<int>>>>();
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] ScannedList() => Run<ScanMeldQueue<int, MinHeapOrder<int>>>();
-
-    // The tournament over one queue type: the melded queue's count and top, or every element in order.
-    private int[] Run<TQueue>()
-        where TQueue : IMeldablePriorityQueue<int, MinHeapOrder<int>, TQueue>, new()
-    {
-        if (Work == MeldWork.Merged)
-        {
-            return MeldReadings.MergedRuns<TQueue, int, MinHeapOrder<int>>(_runs);
-        }
-
-        var queue = MeldReadings.MeldedRuns<TQueue, int, MinHeapOrder<int>>(_runs);
-        queue.TryPeek(out var top);
-
-        return [queue.Count, top];
-    }
+    private int[] Arm<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, MeldImplementationConfigurations.IMeldImplementationStrategy<TStrategy> =>
+        TStrategy.Run(configuration, _runs, Work == MeldWork.Merged);
 }

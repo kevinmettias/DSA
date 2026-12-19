@@ -13357,8 +13357,8 @@ second and third are written out by hand, once per consumer:
 
 - **P5.6 Core DSA families declared — BUILT 2026-12-18** (the review's High concern: experiment coverage
   remained concentrated in the eight mechanism families; its priority 1).
-  - Built: forty-two core DSA families and 278 configurations were added to the declaration model, taking it to
-    50 families and 337 configurations. Twenty-three generate both law configurations and benchmark arms:
+  - Built: forty-three core DSA families and 286 configurations were added to the declaration model, taking it to
+    51 families and 345 configurations. Twenty-three generate both law configurations and benchmark arms:
     `WindowAggregateConfigurations` (8), `OrderStatisticSetConfigurations` (5),
     `RangeAddRangeQueryConfigurations` (7), `CommonPrefixConfigurations` (5),
     `ParetoFrontierConfigurations` (2), `PropertyMapConfigurations` (6),
@@ -13373,16 +13373,16 @@ second and third are written out by hand, once per consumer:
     and sized composed configurations law only), `PredecessorsConfigurations` (4), `QueueConfigurations` (11, with
     a direct-over-Queue baseline template) and `StackConfigurations` (10, with a direct-over-Stack baseline
     template), replacing hand-written configuration classes and arm methods and splitting the prefix-map contract
-    from TrieTests, across twenty-three benchmark classes. Ten benchmark-only
+    from TrieTests, across twenty-three benchmark classes. Eleven benchmark-only
     experiments also generate arms: `ReduceOrderConfigurations` (2), `TreeFoldEvaluationConfigurations` (2,
     balanced and skewed via `SecondBenchmark`), `FoldTierConfigurations` (3, balanced and skewed via
     `SecondBenchmark`), `VisitGuardConfigurations` (2), `ArrayTreeWalkConfigurations` (2),
     `BinaryTreeRepresentationConfigurations` (11, the binary-tree representation matrix cells),
     `WeightedRepresentationConfigurations` (4, the weighted representation matrix cells),
     `BinaryTreeFoldFormConfigurations` (6, the fold forms moved into the declarations assembly),
-    `DecreaseKeyFrontierConfigurations` (5, the decrease-key frontier strategies) and `HeapSiftConfigurations`
-    (2, the heap-sift strategies), their configurations admitted with the reason that they have no generic law
-    suite. `PriorityQueueConfigurations` (25),
+    `DecreaseKeyFrontierConfigurations` (5, the decrease-key frontier strategies), `HeapSiftConfigurations`
+    (2, the heap-sift strategies) and `MeldImplementationConfigurations` (8, the meld queue strategies), their
+    configurations admitted with the reason that they have no generic law suite. `PriorityQueueConfigurations` (25),
     `CompleteTreeHeapConfigurations` (14), `MeldablePriorityQueueConfigurations` (16),
     `IndexedPriorityQueueConfigurations` (8), `WeightedSuccessorsConfigurations` (2),
     `DisjointSetsConfigurations` (9), `KeyedDisjointSetsConfigurations` (7),
@@ -13399,7 +13399,7 @@ second and third are written out by hand, once per consumer:
     `Template` to select a named `[ArmTemplate]` (generic or non-generic) on a benchmark class declaring several.
     `PriorityQueueContractTests` and `IndexedPriorityQueueContractTests` close over `<TQueue, TOrder>`, and the
     indexed stamped-map configuration uses the public `DenseRangeVertices` instead of the tests' internal
-    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 337 configuration rows.
+    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 345 configuration rows.
     Core, Learning, generator/declaration, migrated harness and compatibility tests pass; no benchmark timing run
     was made and P5.3's A/A remains pending.
   - Change: extend the declaration model to the core DSA specialization experiments:
@@ -13409,18 +13409,17 @@ second and third are written out by hand, once per consumer:
     graph representations, predecessor relations, disjoint sets, keyed disjoint sets, deques, bounded deques,
     bounded queues, queues, stacks, cursor sequences, mutable sequences, maximum-XOR sets, XOR multisets, prefix
     maps, fold tiers, array tree walks, visit guards, binary-tree fold forms, binary-tree and weighted
-    representation matrix cells, decrease-key frontier and heap-sift strategies and the four heap contracts;
-    `DSAExperimentation.Experiments.Generators` writes their law configurations and the thirty-three benchmark
-    declarations' arms (twenty-three law-and-benchmark and ten benchmark-only, the latter
+    representation matrix cells, decrease-key frontier, heap-sift and meld strategies and the four heap contracts;
+    `DSAExperimentation.Experiments.Generators` writes their law configurations and the thirty-four benchmark
+    declarations' arms (twenty-three law-and-benchmark and eleven benchmark-only, the latter
     `ReduceOrderConfigurations`, `TreeFoldEvaluationConfigurations`, `FoldTierConfigurations`,
     `VisitGuardConfigurations`, `ArrayTreeWalkConfigurations`, `BinaryTreeRepresentationConfigurations`,
     `WeightedRepresentationConfigurations`, `BinaryTreeFoldFormConfigurations`,
-    `DecreaseKeyFrontierConfigurations` and `HeapSiftConfigurations`); the declarations tests and Learning export
-    cover them.
+    `DecreaseKeyFrontierConfigurations`, `HeapSiftConfigurations` and `MeldImplementationConfigurations`); the
+    declarations tests and Learning export cover them.
   - Done when: the core families' law configurations and benchmark arms are produced from declarations and the
     generated-table, declaration, harness and learning checks pass. Remaining priority-1 areas (the remaining
-    trie-key contracts, generated arms for the meld benchmark and use-only benchmark twins) stay open for the
-    next extension.
+    trie-key contracts and use-only benchmark twins) stay open for the next extension.
 
 Measurement: P5.3 changes the source of timed code, not its body, so its A/A is the phase's
 measurement pass; nothing else in the phase is timed.
