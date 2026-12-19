@@ -1,4 +1,5 @@
 using DSAExperimentation.Algorithms.Search.GameSearch;
+using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Model;
 
@@ -31,6 +32,23 @@ internal sealed record AdversarialSearch : Concept
             ],
             [RelationshipEnd.LibraryType(typeof(DSAExperimentation.Algorithms.Search.GameSearch.RetrogradeAnalysis))]),
         typeof(RetrogradeAnalysisBenchmarks),
+        SpecializationKind.Refinement);
+
+    // The impartial-game refinement (ARCHITECTURE 21.4): both players share their moves and normal play
+    // decides the winner, so a position's value is its Grundy number - the minimum excludant of its
+    // options' numbers - whose zero test is the win/loss verdict and whose exclusive or composes
+    // independent games. Negamax and AlphaBeta remain the general side; SpragueGrundy is the refined
+    // engine and NimGameBenchmarks exercises its arm.
+    public static SpecializationRecord ToImpartialGameValue { get; } = new(
+        RelationshipEnd.Concept(typeof(AdversarialSearch)),
+        RelationshipEnd.Concept(typeof(ImpartialGameValue)),
+        new SpecializationImplementations(
+            [
+                RelationshipEnd.LibraryType(typeof(Negamax)),
+                RelationshipEnd.LibraryType(typeof(AlphaBeta)),
+            ],
+            [RelationshipEnd.LibraryType(typeof(SpragueGrundy))]),
+        typeof(NimGameBenchmarks),
         SpecializationKind.Refinement);
 
     // Values terminal positions by the rules alone, memoizing every position so a position reached

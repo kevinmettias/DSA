@@ -128,7 +128,89 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 ## Specialization records
 
-- none
+### Specialization: Adversarial search to Impartial game value
+
+- from: Adversarial search
+- to: Impartial game value
+- kind: refinement
+- implementations realizing Adversarial search: `DSAExperimentation.Algorithms.Search.GameSearch.Negamax`, `DSAExperimentation.Algorithms.Search.GameSearch.AlphaBeta`
+- implementations realizing Impartial game value: `DSAExperimentation.Algorithms.Search.GameSearch.SpragueGrundy`
+- evidence: DSAExperimentation.Benchmarks.ProblemSolutions.NimGameBenchmarks
+
+### The guarantee added
+
+Both players share the same moves from every position and play is normal - the mover with no move
+loses. Under that restriction a position's value is a Grundy number, the minimum excludant of its
+options' numbers: it is zero exactly when the mover loses, and the exclusive or of independent
+games' numbers is the value of their sum.
+
+### The state and operations removed
+
+The partizan distinction between the mover's and opponent's moves and the score-maximizing negation
+of negamax and alpha-beta leave, together with alpha-beta's window, move ordering, cutoff rule and
+transposition replacement. The value is a nimber computed by a memoized mex recurrence over each
+position's option numbers, not a score propagated by minimax.
+
+### The proof obligation
+
+The game's rules must be impartial - the same moves from either player's viewpoint - and under
+normal play; the position graph must be acyclic for the forward recursion; move enumeration must be
+complete; and the Grundy number must fit the integer type storing it. The engine checks none of
+these; a cyclic finite impartial graph needs `RetrogradeAnalysis` instead.
+
+### What fails when the guarantee is false
+
+A game whose play can return to a position overflows the forward recursion, because the memo cannot
+value a circular dependency. A partizan game valued by mex is meaningless - the opponent's moves
+are not the mover's - and misère play changes the terminal rule so the normal-play zero test is
+silently wrong. Omitting a move makes the mex too small, turning a winning position into a losing
+one without an error.
+
+### The complexity changed
+
+With P distinct positions and O options per position, computing the Grundy numbers costs O(P · O)
+time - the mex is O(O) with its marking array - and O(P) space for the memo; the recursion's depth
+is the game's longest play. A sum of k independent games costs O(k) exclusive-or operations, where
+a forward search of the combined game would multiply the position spaces. Exhaustive negamax may
+traverse exponentially many lines of play; with its memo it visits each position once, as this does.
+
+### The specialization mechanism
+
+A capability added - impartial normal-play rules - and an algorithm replaced: minimax's score and
+negation on partizan moves become the mex recurrence over option numbers through `Memoizer`.
+
+### How each property is realized
+
+At run time for the memoized mex, the option gathering and the marking-array scan; by a static
+policy for the game type, whose moves compile into its own `SpragueGrundy` instantiation. The
+impartiality, normal-play and acyclicity conditions are the caller's preconditions, never checked,
+and the exclusive-or composition of independent games is the caller's operation on the numbers.
+
+### The abstractions eliminated
+
+The partizan two-player move distinction, the score value and its max-and-negate propagation, the
+alpha-beta window, move ordering, cutoff rule and transposition-table replacement; what remains is
+the game's option enumeration and the mex recurrence.
+
+### The replaced contract
+
+Adversarial search's value of the most the mover can force from one game: for an impartial game
+under normal play on an acyclic graph, the Grundy number's nonzero test answers the same win/loss
+outcome, and its exclusive or also answers the value of a sum of independent games, which the
+general score value does not state.
+
+### The dimensions bound and left open
+
+Bound: the game to impartial normal play, the value to a Grundy number, and the recursion to a
+memoized mex over an acyclic move relation. Left open: the game's position type and move
+enumeration, its identity, the integer type and what the caller asks of the number - a verdict, a
+sum or a winning move. Eliminated: partizan move sets, score minimax and alpha-beta pruning.
+
+### The resource change
+
+O(P) memo entries and a mex marking array bounded by the largest number, O(O) per position, with
+the small-option case gathered on the stack so the common case allocates nothing; no alpha-beta
+transposition table, depth limit or static evaluation state. A sum adds only O(k) exclusive ors.
 
 ## Implementations
 
@@ -139,7 +221,8 @@ strategies whose code reaches it, or both.
 
 ## Experiments
 
-- none
+- `DSAExperimentation.Benchmarks.ProblemSolutions.NimGameBenchmarks.CanWinByMemoizedRecursion` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.NimGameBenchmarks.CanWinByModuloFormula`: no measured row
+- `DSAExperimentation.Benchmarks.ProblemSolutions.NimGameBenchmarks.CanWinBySpragueGrundy` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.NimGameBenchmarks.CanWinByModuloFormula`: no measured row
 
 ## Problems
 
