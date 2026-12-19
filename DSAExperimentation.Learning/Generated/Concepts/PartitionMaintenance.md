@@ -227,6 +227,93 @@ O(V) visited set and O(V) worst-case frontier, and no parent, rank or keyed-id a
 E) time against O(E α(V)) union-find work, and the classes are produced in the same pass that
 discovers them.
 
+### Specialization: Equivalence partition to Strongly connected components
+
+- from: Equivalence partition
+- to: Strongly connected components
+- kind: refinement
+- implementations realizing Equivalence partition: `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.DisjointSet`, `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.KeyedDisjointSet`1`
+- implementations realizing Strongly connected components: `DSAExperimentation.Algorithms.Graphs.Connectivity.StronglyConnectedComponents`
+- evidence: DSAExperimentation.Benchmarks.ProblemSolutions.LongestCycleInAGraphBenchmarks
+
+### The guarantee added
+
+The partition is that of mutual reachability in a directed graph: two vertices share a block exactly
+when each reaches the other. Reachability alone is not symmetric, so the classes are the maximal sets
+on which the reachability preorder is an equivalence, computed in one recursive depth-first pass by
+Tarjan's discovery indices, low-links and on-stack set; the pop order is a reverse topological order
+of the condensation for free.
+
+### The state and operations removed
+
+The online merge operation, the caller's element identifiers and key map, and the parent, rank and
+path-compression forest all leave. A discovery-index map, a low-link map, an on-stack set, the
+component stack and the root list replace them; each vertex receives one index and each edge is
+folded once.
+
+### The proof obligation
+
+The roots must include a representative of every component not reachable from another listed root,
+and the adjacency must state the graph's direction - successors, not predecessors. Vertex identity
+is the default equality comparer, and recursion depth is bounded by the longest depth-first path, as
+the library offers no explicit-stack variant. None of these is checked.
+
+### What fails when the guarantee is false
+
+A root list missing a component's representative omits that component silently. A directed adjacency
+handed in reversed finds the components of the reversed graph, a different partition with no
+indication of the reversal. Recursion deeper than the call stack allows overflows. Treating a
+popped vertex's low-link as if it were still on the stack, instead of its discovery index, corrupts
+the parent's low-link - the classic Tarjan error - and the component's representative order is not
+guaranteed across runs.
+
+### The complexity changed
+
+Union-find's O(E α(V)) answer is for maintained merges and does not decide directed mutual
+reachability; Tarjan's one pass costs O(V + E) time and O(V) space for the discovery, low-link and
+on-stack maps, the stack and the components, plus O(V) worst-case recursion depth. Kosaraju's
+alternative is also O(V + E) but stores the reversed adjacency; the low-link form uses one traversal
+and needs no acyclicity promise.
+
+### The specialization mechanism
+
+An algorithm replaced - online union over a forest becomes one recursive low-link depth-first pass -
+with the directed adjacency as the representation and directed mutual reachability as the capability
+added. The components pop in reverse topological order of the condensation as a by-product.
+
+### How each property is realized
+
+At run time through the discovery-index and low-link maps, the on-stack set and real C# recursion; by
+a static policy through the successors witness and vertex type, with default equality for identity.
+Direction of adjacency and root coverage remain the caller's preconditions, never checked.
+
+### The abstractions eliminated
+
+The caller-issued union operation, the parent/rank forest and path compression, and the keyed
+identifier map; what remains is the directed adjacency and the traversal's index, low-link and stack
+bookkeeping, with no reversed adjacency as Kosaraju needs.
+
+### The replaced contract
+
+Partition maintenance maintains a partition under merges and answers whether two elements share a
+block. For a directed graph's vertices and edges given as adjacency, strongly connected components
+returns the mutual-reachability classes and their reverse topological order, the partition the
+reachability equivalence defines, without supporting incremental merges or undirected reachability.
+
+### The dimensions bound and left open
+
+Bound: the input to a fixed directed graph's adjacency, the computation to an offline one-pass
+traversal, and the output to the mutual-reachability classes. Left open: the vertex type, identity
+and topology witness, the root universe's presentation, and whether the caller reads the components
+or their pop order (the condensation). Eliminated: online union operations, the id map and the
+parent forest; no acyclicity promise is assumed.
+
+### The resource change
+
+O(V) space for discovery indices, low-links, the on-stack set, the component stack and the
+components, plus O(V) recursion depth in the worst case, and O(V + E) time; no union-find forest or
+keyed map, and no copy of the reversed adjacency.
+
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled
@@ -237,6 +324,7 @@ strategies whose code reaches it, or both.
 
 ## Experiments
 
+- `DSAExperimentation.Benchmarks.ProblemSolutions.LongestCycleInAGraphBenchmarks.TarjanScc` benchmarked against `DSAExperimentation.Benchmarks.ProblemSolutions.LongestCycleInAGraphBenchmarks.PerStartWalk`: no measured row
 - `DSAExperimentation.Benchmarks.StrategySwaps.ConnectedComponentsOrderBenchmarks.BreadthFirst` benchmarked against `DSAExperimentation.Benchmarks.StrategySwaps.ConnectedComponentsOrderBenchmarks.DepthFirst`: measured 2026-10-03 (baseline.tsv)
 
 ## Problems

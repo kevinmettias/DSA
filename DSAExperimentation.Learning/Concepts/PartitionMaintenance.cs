@@ -1,4 +1,5 @@
 using DSAExperimentation.Algorithms.Graphs.Connectivity;
+using DSAExperimentation.Benchmarks.ProblemSolutions;
 using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using DSAExperimentation.Learning.Model;
@@ -31,6 +32,23 @@ internal sealed record PartitionMaintenance : Concept
             ],
             [RelationshipEnd.LibraryType(typeof(ConnectedComponents))]),
         typeof(ConnectedComponentsOrderBenchmarks),
+        SpecializationKind.Refinement);
+
+    // The directed-mutual-reachability refinement (ARCHITECTURE 21.4): the classes are those of
+    // mutual reachability in a directed graph, found in one recursive Tarjan pass with discovery
+    // indices, low-links and an on-stack set rather than by unioning directed edges. DisjointSet and
+    // KeyedDisjointSet remain the general partition structures; StronglyConnectedComponents is the
+    // refined computation and LongestCycleInAGraphBenchmarks exercises its Tarjan arm.
+    public static SpecializationRecord ToMutualReachabilityComponents { get; } = new(
+        RelationshipEnd.Concept(typeof(PartitionMaintenance)),
+        RelationshipEnd.Concept(typeof(MutualReachabilityComponents)),
+        new SpecializationImplementations(
+            [
+                RelationshipEnd.LibraryType(typeof(DisjointSet)),
+                RelationshipEnd.LibraryType(typeof(KeyedDisjointSet<>)),
+            ],
+            [RelationshipEnd.LibraryType(typeof(StronglyConnectedComponents))]),
+        typeof(LongestCycleInAGraphBenchmarks),
         SpecializationKind.Refinement);
 
     // The elements are the dense ids the caller assigns, so the forest is an array and both the
