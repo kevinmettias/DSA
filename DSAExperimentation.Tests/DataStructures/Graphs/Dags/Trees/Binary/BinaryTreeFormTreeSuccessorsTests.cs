@@ -20,16 +20,4 @@ public sealed partial class BinaryTreeFormTreeSuccessorsTests
         Assert.Equal(1, children.Count);
         Assert.Equal(form.RightSlotOf(RightOnlyNode), children.Get(0));
     }
-
-    public sealed class FormAsTree
-        : TreeSuccessorsContractTests<int, BinaryTreeFormTreeSuccessors<int>, ChildSlotsChildren<int, BinaryTreeFormSlots<int>>>
-    {
-        private readonly BinaryTreeForm<int> _form = BuildForm();
-
-        protected override BinaryTreeFormTreeSuccessors<int> Successors => new(_form);
-
-        protected override IReadOnlyList<int> Roots => [_form.Root];
-
-        private static BinaryTreeForm<int> BuildForm() => TestBinaryTreeForms.Sample();
-    }
 }

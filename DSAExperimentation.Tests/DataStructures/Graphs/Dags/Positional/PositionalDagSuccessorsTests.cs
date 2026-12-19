@@ -25,12 +25,4 @@ public sealed partial class PositionalDagSuccessorsTests
 
         Assert.Equal([2, 1], Enumerable.Range(0, children.Count).Select(children.Get));
     }
-
-    public sealed class DiamondAsDag
-        : DagSuccessorsContractTests<int, PositionalDagSuccessors<NaturalChildOrder<int, PositionalChildren>, PositionalChildren>, PositionalChildren>
-    {
-        protected override PositionalDagSuccessors<NaturalChildOrder<int, PositionalChildren>, PositionalChildren> Successors => new(Diamond);
-
-        protected override IReadOnlyList<int> Roots => [0];
-    }
 }

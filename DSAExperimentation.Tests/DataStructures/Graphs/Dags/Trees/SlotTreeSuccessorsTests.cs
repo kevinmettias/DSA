@@ -52,22 +52,4 @@ public sealed partial class SlotTreeSuccessorsTests
         Assert.Equal(6, new SlotTreeSuccessors<BinaryTreeNode<int>, BinaryTreeSlots<int>, BinaryTreeSlotsSource<int>>(default)
             .Successors(rightOnly).Get(0).Value);
     }
-
-    // The dedicated derivation joins P2.5's tree suite: the tree a form builds, reached through
-    // SlotTreeSuccessors, keeps the tree tier's laws by construction.
-    public sealed class DedicatedTreeFromForm
-        : TreeSuccessorsContractTests<
-            BinaryTreeNode<int>,
-            SlotTreeSuccessors<BinaryTreeNode<int>, BinaryTreeSlots<int>, BinaryTreeSlotsSource<int>>,
-            ChildSlotsChildren<BinaryTreeNode<int>, BinaryTreeSlots<int>>>
-    {
-        private readonly BinaryTreeNode<int> _root = BuildRoot();
-
-        protected override SlotTreeSuccessors<BinaryTreeNode<int>, BinaryTreeSlots<int>, BinaryTreeSlotsSource<int>>
-            Successors => default;
-
-        protected override IReadOnlyList<BinaryTreeNode<int>> Roots => [_root];
-
-        private static BinaryTreeNode<int> BuildRoot() => TestBinaryTreeForms.Sample().ToBinaryTreeNode();
-    }
 }

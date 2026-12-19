@@ -19,7 +19,7 @@ public sealed partial class FamilyDeclarationsTests
         Assert.Equal(
             ["AllocatorConfigurations", "ArrayTreeWalkConfigurations", "BinaryTreeFoldFormConfigurations", "BinaryTreeOrderContractsConfigurations", "BinaryTreeRepresentationConfigurations", "BitboardGameConfigurations", "BoundedDequeConfigurations", "BoundedQueueConfigurations", "BufferCapacityConfigurations", "CommonPrefixConfigurations",
              "CompleteTreeHeapConfigurations", "ConnectFourSearchConfigurations", "ConnectedComponentsOrderConfigurations", "ContiguousAllocatorConfigurations", "CursorSequenceConfigurations",
-             "DeadlineQueueConfigurations", "DecreaseKeyFrontierConfigurations", "DequeConfigurations", "DisjointSetsConfigurations", "ExpiringSetConfigurations",
+             "DagSuccessorContractsConfigurations", "DeadlineQueueConfigurations", "DecreaseKeyFrontierConfigurations", "DequeConfigurations", "DisjointSetsConfigurations", "ExpiringSetConfigurations",
              "FoldTierConfigurations", "GenerationalArenaConfigurations", "GomokuSearchConfigurations", "GridShortestPathConfigurations", "HammingMutationSearchConfigurations", "HammingValueDistanceConfigurations", "HeapSiftConfigurations",
              "IndexedPriorityQueueConfigurations", "IntervalOverlapConfigurations", "KeyedDisjointSetsConfigurations", "KruskalPartitionConfigurations", "LfuCacheConfigurations",
              "LowestCommonAncestorConfigurations", "LruCacheConfigurations", "MaxXorSetConfigurations",
@@ -29,7 +29,7 @@ public sealed partial class FamilyDeclarationsTests
              "PrefixMapConfigurations", "PriorityQueueConfigurations",
              "PropertyMapConfigurations", "QueueConfigurations", "RangeAddRangeQueryConfigurations", "RateLimitPolicyConfigurations", "RectangleQueryConfigurations",
              "ReduceOrderConfigurations", "RetrogradeAnalysisConfigurations", "RightToLeftBinaryTreeConstructionConfigurations", "RightToLeftBinaryTreeContractsConfigurations", "RightToLeftBinaryTreeReadingsConfigurations", "ShortestPathHeuristicConfigurations", "SlidingWindowLimiterConfigurations", "SmallestFreeAllocatorConfigurations", "StackConfigurations",
-             "StateSpaceWalkConfigurations", "SubstringIndexBenchmarkConfigurations", "SubstringIndexConfigurations", "TreeFoldEvaluationConfigurations", "TrieKeyConfigurations", "UnweightedRepresentationConfigurations",
+             "StateSpaceWalkConfigurations", "SubstringIndexBenchmarkConfigurations", "SubstringIndexConfigurations", "TreeFoldEvaluationConfigurations", "TreeSuccessorContractsConfigurations", "TrieKeyConfigurations", "UnweightedRepresentationConfigurations",
              "VisitGuardConfigurations", "WeightedRepresentationConfigurations", "WeightedSuccessorsConfigurations",
              "WindowAggregateConfigurations", "XorMultisetConfigurations"],
             FamilyDeclarations.All.Select(family => family.Declaration.Name));

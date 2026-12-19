@@ -336,6 +336,26 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Indexed | `DSAExperimentation.DataStructures.Sequences.Cursors.ArrayCursorSequence<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - |
 | GapBuffer | `DSAExperimentation.DataStructures.Sequences.Cursors.GapBufferCursorSequence<System.Int32>` | Dedicated | FullySpecialized | Verified | - |
 
+## DagSuccessorContractsConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 3 configurations: SharedDiamondDag, DiamondAsDag, FormAsDag |
+| Contract | `DSAExperimentation.DataStructures.Graphs.Dags.IDagSuccessors<TVertex, TChildren>` - law suite `DagSuccessorsContractTests` |
+| Dimension | roles: General (3) |
+| Frontier | rungs: 4 Closed (3) |
+| Composition | general or partially bound: 3 (SharedDiamondDag, DiamondAsDag, FormAsDag) |
+| Experimental | Verified (3); benchmarked 0 of 3; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Trees.DagSuccessorContractsConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| SharedDiamondDag | `DSAExperimentation.DataStructures.Graphs.Dags.StaticDagSuccessors<DSAExperimentation.DataStructures.Graphs.Dags.Trees.RootedTreeTopology, DSAExperimentation.DataStructures.Graphs.Dags.Trees.RootedTreeNode, DSAExperimentation.DataStructures.Graphs.ListChildren<DSAExperimentation.DataStructures.Graphs.Dags.Trees.RootedTreeNode>>` | General | Closed | Verified | - |
+| DiamondAsDag | `DSAExperimentation.DataStructures.Graphs.Dags.Positional.PositionalDagSuccessors<DSAExperimentation.DataStructures.Graphs.NaturalChildOrder<System.Int32, DSAExperimentation.DataStructures.Graphs.Positional.PositionalChildren>, DSAExperimentation.DataStructures.Graphs.Positional.PositionalChildren>` | General | Closed | Verified | - |
+| FormAsDag | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeFormDagSuccessors<System.Int32>` | General | Closed | Verified | - |
+
 ## DeadlineQueueConfigurations
 
 | Level | Coverage |
@@ -1554,6 +1574,34 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- | --- | --- | --- | --- |
 | Recursive | `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.RecursiveFoldEvaluation<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - |
 | Iterative | `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IterativeFoldEvaluation<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - |
+
+## TreeSuccessorContractsConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 11 configurations: BinaryTree, RootedTree, BuilderBinarySearchTree, WordTrie, BitTrie, ParentArray, SegmentArena, FenwickUpdateForest, FenwickQueryForest, DedicatedTreeFromForm, FormAsTree |
+| Contract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.ITreeSuccessors<TVertex, TChildren>` - law suite `TreeSuccessorsContractTests` |
+| Dimension | roles: Dedicated (1), General (10) |
+| Frontier | rungs: 4 Closed (10), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 10 (BinaryTree, RootedTree, BuilderBinarySearchTree, WordTrie, BitTrie, ParentArray, SegmentArena, FenwickUpdateForest, FenwickQueryForest, FormAsTree) |
+| Experimental | Verified (11); benchmarked 0 of 11; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Trees.TreeSuccessorContractsConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| BinaryTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.StaticTreeSuccessors<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeTopology<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeChildren<System.Int32>>` | General | Closed | Verified | - |
+| RootedTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.StaticTreeSuccessors<DSAExperimentation.DataStructures.Graphs.Dags.Trees.RootedTreeTopology, DSAExperimentation.DataStructures.Graphs.Dags.Trees.RootedTreeNode, DSAExperimentation.DataStructures.Graphs.ListChildren<DSAExperimentation.DataStructures.Graphs.Dags.Trees.RootedTreeNode>>` | General | Closed | Verified | - |
+| BuilderBinarySearchTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.StaticTreeSuccessors<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeTopology<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeChildren<System.Int32>>` | General | Closed | Verified | - |
+| WordTrie | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.StaticTreeSuccessors<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieTopology<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout, System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNode<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout, System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieChildren<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout, System.Int32>, System.Int32>>` | General | Closed | Verified | - |
+| BitTrie | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.StaticTreeSuccessors<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNodeTopology<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieNode, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BinarySlots<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieNode>>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieNode, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TrieNodeChildren<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieNode, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BinarySlots<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieNode>>>` | General | Closed | Verified | - |
+| ParentArray | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.ParentArraySuccessors` | General | Closed | Verified | - |
+| SegmentArena | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTreeSuccessors` | General | Closed | Verified | - |
+| FenwickUpdateForest | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickUpdateTreeSuccessors` | General | Closed | Verified | - |
+| FenwickQueryForest | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickQueryTreeSuccessors` | General | Closed | Verified | - |
+| DedicatedTreeFromForm | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.SlotTreeSuccessors<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlots<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlotsSource<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| FormAsTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeFormTreeSuccessors<System.Int32>` | General | Closed | Verified | - |
 
 ## TrieKeyConfigurations
 

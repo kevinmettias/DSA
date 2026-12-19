@@ -1,17 +1,23 @@
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.Experiments.Families.Trees;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees;
 
 // The tree tier's law on top of the DAG law: one incoming edge per non-root, none per root, and a
 // walk from the roots that reaches every reachable vertex exactly once. Stated as a law, not as
 // agreement with another witness.
-public abstract class TreeSuccessorsContractTests<TVertex, TSuccessors, TChildren>
-    : DagSuccessorsContractTests<TVertex, TSuccessors, TChildren>
+public abstract class TreeSuccessorsContractTests<TSuccessors, TVertex, TChildren, THooks>
+    : DagSuccessorsContractTests<TSuccessors, TVertex, TChildren, THooks>
     where TVertex : notnull
     where TSuccessors : struct, ITreeSuccessors<TVertex, TChildren>
     where TChildren : struct, IChildren<TVertex>
+    where THooks : TreeSuccessorContractsConfigurations.ITreeSuccessorsHooks<TSuccessors, TVertex, TChildren>
 {
+    private static TSuccessors Successors => THooks.Successors;
+
+    private static IReadOnlyList<TVertex> Roots => THooks.Roots;
+
     [Fact]
     public void TreeLaw_EveryNonRootHasOneParentAndEveryVertexIsReachedOnce() =>
         Assert.Empty(SuccessorLaws.TreeViolations<TVertex, TSuccessors, TChildren>(Successors, Roots));
