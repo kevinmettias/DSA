@@ -1,8 +1,7 @@
-using DSAExperimentation.DataStructures.Sequences.Deques;
 using DSAExperimentation.DataStructures.Sequences.Deques.Queues;
-using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Sequences;
 using DsaQueue = DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<int>;
-using DsaStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -11,7 +10,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // linked deque, a queue composed from two array or two linked stacks, and the circular and linked queues - against
 // the same loop written over Queue directly, the baseline, so the contract's dispatch is a row of its own. Each
 // arm builds its structure empty, so growth is in every row.
-public class QueueImplementationBenchmarks
+// Its arms are generated from QueueConfigurations (phase 5): contract configurations through the generic Arm template
+// and the direct baseline through the non-generic Direct template, the declared baseline marked so.
+[ArmConfigurations(typeof(QueueConfigurations))]
+public partial class QueueImplementationBenchmarks
 {
     private int[] _script = null!;
 
@@ -21,43 +23,14 @@ public class QueueImplementationBenchmarks
     [GlobalSetup]
     public void Setup() => _script = InsertRemoveScript.Build(Steps);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public List<int> DirectOverQueue() => SequenceRuns.DirectOverQueue(new DsaQueue(), _script);
+    private List<int> Arm<TQueue>(TQueue configuration)
+        where TQueue : IQueue<int> =>
+        SequenceRuns.OfQueue(configuration, _script);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> Circular() => SequenceRuns.OfQueue(new DsaQueue(), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> Linked() => SequenceRuns.OfQueue(new LinkedQueue<int>(), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> DequeAsQueueOverCircular() => SequenceRuns.OfQueue(new DequeAsQueue<int, Deque<int>>(new Deque<int>()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> DequeAsQueueOverLinked() => SequenceRuns.OfQueue(new DequeAsQueue<int, LinkedDeque<int>>(new LinkedDeque<int>()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> DequeAsQueueOverTwoStacks() => SequenceRuns.OfQueue(new DequeAsQueue<int, TwoStackDeque<int>>(new TwoStackDeque<int>()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> DequeAsQueueOverBlocks() => SequenceRuns.OfQueue(new DequeAsQueue<int, BlockDeque<int>>(new BlockDeque<int>()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> DequeAsQueueOverShifting() => SequenceRuns.OfQueue(new DequeAsQueue<int, ShiftingDeque<int>>(new ShiftingDeque<int>()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> StackPairOverArrayStacks() => SequenceRuns.OfQueue(new StackPairQueue<int, DsaStack>(new DsaStack(), new DsaStack()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> StackPairOverLinkedStacks() => SequenceRuns.OfQueue(new StackPairQueue<int, LinkedStack<int>>(new LinkedStack<int>(), new LinkedStack<int>()), _script);
+    private List<int> Direct(DsaQueue configuration) =>
+        SequenceRuns.DirectOverQueue(configuration, _script);
 }

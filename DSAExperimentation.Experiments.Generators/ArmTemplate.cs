@@ -21,8 +21,12 @@ internal sealed class ArmTemplate(MethodDeclarationSyntax method)
     /// <summary>Gets the template's name.</summary>
     public string Name { get; } = method.Identifier.Text;
 
+    /// <summary>Gets how many type parameters the template declares, the configuration's closed type filling the first
+    /// when one is declared.</summary>
+    public int TypeParameterCount => method.TypeParameterList?.Parameters.Count ?? 0;
+
     /// <summary>Gets how many type parameters the template declares beyond the configuration's own type.</summary>
-    public int ExtraTypeParameterCount => (method.TypeParameterList?.Parameters.Count ?? 1) - 1;
+    public int ExtraTypeParameterCount => System.Math.Max(0, TypeParameterCount - 1);
 
     /// <summary>Gets the using directives of the template's file.</summary>
     public string Usings { get; } = method.SyntaxTree.GetRoot() is CompilationUnitSyntax unit
@@ -34,16 +38,32 @@ internal sealed class ArmTemplate(MethodDeclarationSyntax method)
         .Where(list => !list.Attributes.Any(IsTemplateMark))
         .Select(list => $"    {list}\n"));
 
-    /// <summary>The marked class's template, if it declares one of the shape a generated arm can be written from.</summary>
-    public static ArmTemplate? Find(INamedTypeSymbol holder)
+    /// <summary>The marked class's template of the given name, or its default template (the one named Arm when several
+    /// exist), if it declares one of the shape a generated arm can be written from.</summary>
+    public static ArmTemplate? Find(INamedTypeSymbol holder, string? name = null)
     {
-        var marked = holder.GetMembers().OfType<IMethodSymbol>().FirstOrDefault(
-            member => member.GetAttributes().Any(data => data.AttributeClass?.ToDisplayString() == TemplateAttribute));
-        var syntax = marked?.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() as MethodDeclarationSyntax;
+        var candidates = holder.GetMembers().OfType<IMethodSymbol>()
+            .Where(member => member.GetAttributes().Any(data => data.AttributeClass?.ToDisplayString() == TemplateAttribute))
+            .Select(member => member.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() as MethodDeclarationSyntax)
+            .Where(syntax => syntax is { ParameterList.Parameters.Count: 1, ExpressionBody: not null })
+            .OfType<MethodDeclarationSyntax>()
+            .ToList();
 
-        return syntax is { TypeParameterList.Parameters.Count: >= 1, ParameterList.Parameters.Count: 1, ExpressionBody: not null }
-            ? new ArmTemplate(syntax)
-            : null;
+        if (name is not null)
+        {
+            var named = candidates.FirstOrDefault(syntax => syntax.Identifier.Text == name);
+
+            return named is null ? null : new ArmTemplate(named);
+        }
+
+        if (candidates.Count == 1)
+        {
+            return new ArmTemplate(candidates[0]);
+        }
+
+        var defaultTemplate = candidates.FirstOrDefault(syntax => syntax.Identifier.Text == "Arm");
+
+        return defaultTemplate is null ? null : new ArmTemplate(defaultTemplate);
     }
 
     /// <summary>The arm's return type, the template's with the closed type and any extra type arguments in place.</summary>
@@ -69,10 +89,12 @@ internal sealed class ArmTemplate(MethodDeclarationSyntax method)
         string? call)
     {
         var typeParameters = method.TypeParameterList?.Parameters ?? [];
-        var types = new Dictionary<string, TypeSyntax>
+        var types = new Dictionary<string, TypeSyntax>();
+
+        if (typeParameters.Count > 0)
         {
-            [typeParameters[0].Identifier.Text] = SyntaxFactory.ParseTypeName(closed),
-        };
+            types[typeParameters[0].Identifier.Text] = SyntaxFactory.ParseTypeName(closed);
+        }
 
         for (var index = 1; index < typeParameters.Count && index - 1 < extraArguments.Count; index++)
         {

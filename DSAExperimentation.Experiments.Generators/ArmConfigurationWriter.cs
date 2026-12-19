@@ -39,28 +39,38 @@ internal static class ArmConfigurationWriter
             return ArmText.Refusal(holder, ArmGeneratorConstants.IsNested);
         }
 
-        if (ArmTemplate.Find(holder) is not { } template)
-        {
-            return ArmText.Refusal(holder, ArmGeneratorConstants.HasNoTemplate);
-        }
-
         var arms = new List<string>();
+        ArmTemplate? firstTemplate = null;
 
         foreach (var declared in DeclarationReader.ConfigurationsOf(family).Where(declared => DeclarationReader.IsSet(declared.Facts, Benchmarked)))
         {
-            var extra = DeclarationReader.LawSuiteArgumentsOf(declared.Facts);
+            var template = ArmTemplate.Find(holder, DeclarationReader.TemplateOf(declared.Facts));
 
-            if (template.ExtraTypeParameterCount != extra.Count)
+            if (template is null)
+            {
+                return ArmText.Refusal(holder, ArmGeneratorConstants.HasNoTemplate);
+            }
+
+            firstTemplate ??= template;
+            var extra = DeclarationReader.LawSuiteArgumentsOf(declared.Facts);
+            var expectedExtra = template.TypeParameterCount == 0 ? 0 : template.ExtraTypeParameterCount;
+
+            if (expectedExtra != extra.Count)
             {
                 return ArmText.Refusal(
                     holder,
-                    $"names {family.Name}, whose arm template declares {template.ExtraTypeParameterCount} extra type parameters, but {DeclarationReader.NameOf(declared.Factory, declared.Facts)} supplies {extra.Count}");
+                    $"names {family.Name}, whose arm template {template.Name} declares {template.TypeParameterCount} type parameters, but {DeclarationReader.NameOf(declared.Factory, declared.Facts)} supplies {extra.Count} extra type arguments");
             }
 
             arms.Add(ArmOf(declared.Factory, declared.Facts, template, holder, extra));
         }
 
-        return ArmText.Holder(holder, family, template, arms);
+        if (firstTemplate is null)
+        {
+            return ArmText.Refusal(holder, ArmGeneratorConstants.HasNoTemplate);
+        }
+
+        return ArmText.Holder(holder, family, firstTemplate, arms);
     }
 
     private static string ArmOf(

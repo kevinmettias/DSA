@@ -6674,8 +6674,8 @@ values unless that measures slower than making and unmaking moves. The foundatio
   configuration needing a hand-written test or arm cannot pass as admitted. No library, declaration or arm behavior
   changed; test names and benchmark cases are unchanged.
 - **Core DSA families declared (the review's priority 1; phase 5 extension).** The eight mechanism families'
-  declarations were extended to thirty-five core DSA families, taking the declared set to 43 families and 297
-  configurations. Twenty-one generated law configurations and benchmark arms:
+  declarations were extended to thirty-five core DSA families, taking the declared set to 43 families and 305
+  configurations. Twenty-three generated law configurations and benchmark arms:
   `WindowAggregateConfigurations` (8 configurations, `WindowAggregateImplementationBenchmarks`),
   `OrderStatisticSetConfigurations` (5, `OrderStatisticImplementationBenchmarks`), `RangeAddRangeQueryConfigurations`
   (7, `RangeAddImplementationBenchmarks`), `CommonPrefixConfigurations` (5,
@@ -6694,20 +6694,22 @@ values unless that measures slower than making and unmaking moves. The foundatio
   `XorMultisetBenchmarks`), `PrefixMapConfigurations` (6, `PrefixMapImplementationBenchmarks`),
   `RectangleQueryConfigurations` (9, `RectangleQueryImplementationBenchmarks`), `OrderedSetConfigurations`
   (14, `OrderedSetImplementationBenchmarks`, the law suite's red-black, order-statistic treap and sized composed
-  configurations law only) and `PredecessorsConfigurations` (4, `PredecessorImplementationBenchmarks`). Three
+  configurations law only), `PredecessorsConfigurations` (4, `PredecessorImplementationBenchmarks`),
+  `QueueConfigurations` (11, `QueueImplementationBenchmarks`, adding the direct-over-Queue baseline and the
+  two-stack, block and shifting deque compositions) and `StackConfigurations` (10, `StackImplementationBenchmarks`,
+  adding the direct-over-Stack baseline and the two-stack, block and shifting deque compositions). Three
   benchmark-only experiments generate benchmark arms, their configurations admitted with the reason that they have
   no generic law suite and their harness tests hold the arms to one another: `ReduceOrderConfigurations` (2,
   `ReduceOrderBenchmarks`), `TreeFoldEvaluationConfigurations` (2, `BalancedTreeFoldBenchmarks` and its
   `SecondBenchmark`, `SkewedTreeFoldBenchmarks`) and `FoldTierConfigurations` (3, `FoldTierBenchmarks` and its
   `SecondBenchmark`, `SkewedFoldTierBenchmarks`, whose tree, DAG and graph tiers are static strategies on the
-  configuration types). Eleven gained generated law configurations only:
-  `SubstringIndexConfigurations` (4), `PriorityQueueConfigurations` (25),
-  `CompleteTreeHeapConfigurations` (14),
+  configuration types). Nine gained generated law configurations only: `SubstringIndexConfigurations` (4),
+  `PriorityQueueConfigurations` (25), `CompleteTreeHeapConfigurations` (14),
   `MeldablePriorityQueueConfigurations` (16), `IndexedPriorityQueueConfigurations` (8),
   `WeightedSuccessorsConfigurations` (2), `DisjointSetsConfigurations` (9),
-  `KeyedDisjointSetsConfigurations` (7), `MutableSequenceConfigurations` (4), `QueueConfigurations` (7) and
-  `StackConfigurations` (6); their benchmark classes remain hand-written where the benchmark's arms are not one per
-  configuration (or, for heaps, because their consumers take no configuration factory).
+  `KeyedDisjointSetsConfigurations` (7) and `MutableSequenceConfigurations` (4); their benchmark classes remain
+  hand-written where the benchmark's arms are not one per configuration (or, for heaps, because their consumers
+  take no configuration factory).
   - *Model.* `ConfigurationAttribute` gains `LawSuiteArguments`, the generic arguments a multi-parameter law suite
     takes after the factory's return type; `LawSuiteShape` closes a suite of any arity from those arguments, accepts
     an abstract `Create` or `Build` method as the generated override's target, and `LawConfigurationWriter` refuses
@@ -6721,22 +6723,23 @@ values unless that measures slower than making and unmaking moves. The foundatio
     parameters after the configuration's own and substitutes them from those same extra arguments, so
     `UnweightedRepresentationConfigurations` generate `GraphRepresentationBenchmarks`'s
     `[Benchmark]` methods over `<TSuccessors, TChildren>`. `FamilyAttribute` gains `SecondBenchmark` for a
-    second benchmark class sharing the same configurations under another workload, and the declaration benchmark
-    tests hold both classes to the declarations. `PriorityQueueContractTests` and
+    second benchmark class sharing the same configurations under another workload, and `ConfigurationAttribute`
+    gains `Template` to select a named `[ArmTemplate]` on a class with several — including a non-generic template
+    such as the direct-over-Queue and direct-over-Stack baselines — with the declaration benchmark tests holding
+    every named class to the declarations. `PriorityQueueContractTests` and
     `IndexedPriorityQueueContractTests` close over `<TQueue, TOrder>` so the configuration's closed type is the
     first generic argument, and the indexed stamped-map configuration uses the library's public
     `DenseRangeVertices` in place of the tests project's internal `ArrayVertices` fixture (same 0..keys-1 dense
     universe) so the declarations assembly can name it.
-  - *Generators and tests.* All 132 new benchmark arms are generated from the twenty-four benchmark declarations
-    through one `ArmTemplate` per class; all 231 new law configurations are generated from declarations. The new
-    generator probes cover the suite arguments and refusal; `FamilyDeclarationsTests` and
-    `FamilyDeclarationsBenchmarkTests` cover all 43 families. Core tests pass; Learning tests pass 302; the fixed
-    and migrated benchmark harnesses and generator probes pass. The learning index and coverage page are
-    regenerated (297 configuration rows each). No timed benchmark run was performed for this extension; P5.3's A/A
-    remains the phase measurement pass. Remaining priority-1 areas are binary-tree and weighted representation
-    benchmark matrices, the remaining tree-walk and visit-guard experiments, the remaining trie-key contracts,
-    queue and stack benchmark arms, generated arms for the heap benchmark classes and the use-only benchmark
-    twins.
+  - *Generators and tests.* All 151 new benchmark arms are generated from the twenty-six benchmark declarations
+    through their arm templates (a configuration may select a named template); all 239 new law configurations are
+    generated from declarations. The new generator probes cover the suite arguments and refusal;
+    `FamilyDeclarationsTests` and `FamilyDeclarationsBenchmarkTests` cover all 43 families. Core tests pass;
+    Learning tests pass 302; the fixed and migrated benchmark harnesses and generator probes pass. The learning
+    index and coverage page are regenerated (305 configuration rows each). No timed benchmark run was performed for
+    this extension; P5.3's A/A remains the phase measurement pass. Remaining priority-1 areas are binary-tree and
+    weighted representation benchmark matrices, the remaining tree-walk and visit-guard experiments, the remaining
+    trie-key contracts, generated arms for the heap benchmark classes and the use-only benchmark twins.
 
 Deferred by the owner: generalizing beyond what is exact, such as geometry on surfaces of varying
 curvature. This waits until the architecture is stable, and then happens only if it helps.

@@ -1,7 +1,6 @@
-using DSAExperimentation.DataStructures.Sequences.Arrays;
-using DSAExperimentation.DataStructures.Sequences.Deques;
-using DSAExperimentation.DataStructures.Sequences.Deques.Queues;
 using DSAExperimentation.DataStructures.Sequences.Deques.Stacks;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Sequences;
 using DsaStack = DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<int>;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
@@ -10,7 +9,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // of IStack through one generic loop - a deque restricted to a stack over the circular and the linked deque, and
 // the array, linked and bounded stacks - against the same loop written over Stack directly, the baseline. The
 // bounded stack is given room for the whole script, so it never refuses.
-public class StackImplementationBenchmarks
+// Its arms are generated from StackConfigurations (phase 5): contract configurations through the generic Arm template
+// and the direct baseline through the non-generic Direct template, the declared baseline marked so.
+[ArmConfigurations(typeof(StackConfigurations))]
+public partial class StackImplementationBenchmarks
 {
     private int[] _script = null!;
 
@@ -20,39 +22,16 @@ public class StackImplementationBenchmarks
     [GlobalSetup]
     public void Setup() => _script = InsertRemoveScript.Build(Steps);
 
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public List<int> DirectOverStack() => SequenceRuns.DirectOverStack(new DsaStack(), _script);
+    private int RoomForAScript => _script.Length;
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> Array() => SequenceRuns.OfStack(new DsaStack(), _script);
+    private List<int> Arm<TStack>(TStack configuration)
+        where TStack : IStack<int> =>
+        SequenceRuns.OfStack(configuration, _script);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> Linked() => SequenceRuns.OfStack(new LinkedStack<int>(), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> DequeAsStackOverCircular() => SequenceRuns.OfStack(new DequeAsStack<int, Deque<int>>(new Deque<int>()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> DequeAsStackOverLinked() => SequenceRuns.OfStack(new DequeAsStack<int, LinkedDeque<int>>(new LinkedDeque<int>()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> DequeAsStackOverTwoStacks() => SequenceRuns.OfStack(new DequeAsStack<int, TwoStackDeque<int>>(new TwoStackDeque<int>()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> DequeAsStackOverBlocks() => SequenceRuns.OfStack(new DequeAsStack<int, BlockDeque<int>>(new BlockDeque<int>()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> DequeAsStackOverShifting() => SequenceRuns.OfStack(new DequeAsStack<int, ShiftingDeque<int>>(new ShiftingDeque<int>()), _script);
-
-    [BenchmarkScope(BenchmarkScope.Preparation | BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public List<int> Bounded() => SequenceRuns.OfStack(new BoundedStack<int, FixedIndexedBuffer<int>>(new(new int[_script.Length]), _script.Length), _script);
+    private List<int> Direct(DsaStack configuration) =>
+        SequenceRuns.DirectOverStack(configuration, _script);
 }
