@@ -1308,6 +1308,29 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | SlotTreeOverForm | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeConstructionConfigurations.SlotTreeOverFormStrategy` | General | Closed | Admitted | - |
 | SlotTreeOverLinkedNodes | `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeConstructionConfigurations.SlotTreeOverLinkedNodesStrategy` | General | Closed | Admitted | - |
 
+## RightToLeftBinaryTreeContractsConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 6 configurations: PositionalGraphConfigured, PositionalDagConfigured, BoundedTreeConfigured, SlotTreeOverForm, SlotTreeOverLinkedNodes, Dedicated |
+| Contract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.IRightToLeftBinaryTree<TVertex, TChildren, TSlots>` - law suite `RightToLeftBinaryTreeContractTests` |
+| Dimension | roles: Dedicated (2), General (4) |
+| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (2) |
+| Composition | general or partially bound: 4 (PositionalGraphConfigured, PositionalDagConfigured, BoundedTreeConfigured, SlotTreeOverForm) |
+| Experimental | Verified (6); benchmarked 0 of 6; baseline none; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Trees.RightToLeftBinaryTreeContractsConfigurations`; benchmark none |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| PositionalGraphConfigured | `DSAExperimentation.DataStructures.Graphs.Positional.PositionalGraphAsRightToLeftBinaryTree` | General | Closed | Verified | - |
+| PositionalDagConfigured | `DSAExperimentation.DataStructures.Graphs.Dags.Positional.PositionalDagAsRightToLeftBinaryTree` | General | Closed | Verified | - |
+| BoundedTreeConfigured | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Bounded.BoundedTreeAsRightToLeftBinaryTree` | General | Closed | Verified | - |
+| SlotTreeOverForm | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.SlotTreeAsRightToLeftBinaryTree<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeFormSlots<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeFormSlotsSource<System.Int32>>` | General | Closed | Verified | - |
+| SlotTreeOverLinkedNodes | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.SlotTreeAsRightToLeftBinaryTree<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlots<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeSlotsSource<System.Int32>>` | Dedicated | FullySpecialized | Verified | - |
+| Dedicated | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.RightToLeftBinaryTree` | Dedicated | FullySpecialized | Verified | - |
+
 ## RightToLeftBinaryTreeReadingsConfigurations
 
 | Level | Coverage |

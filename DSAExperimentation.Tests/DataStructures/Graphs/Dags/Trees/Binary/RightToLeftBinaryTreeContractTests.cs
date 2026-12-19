@@ -2,6 +2,7 @@ using DSAExperimentation.Algorithms.Graphs.Dags.Trees;
 using DSAExperimentation.DataStructures.Graphs;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
+using DSAExperimentation.Experiments.Families.Trees;
 
 namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Binary;
 
@@ -14,11 +15,12 @@ namespace DSAExperimentation.Tests.DataStructures.Graphs.Dags.Trees.Binary;
 // the left, each only when present, and the slots hold the model's left and right; a slot other than 0 or 1 is
 // refused. The one consumer written against the contract reads from each the model's right side view and
 // reverse in-order.
-public abstract class RightToLeftBinaryTreeContractTests<TTree, TVertex, TChildren, TSlots>
+public abstract class RightToLeftBinaryTreeContractTests<TTree, TVertex, TChildren, TSlots, THooks>
     where TTree : struct, IRightToLeftBinaryTree<TVertex, TChildren, TSlots>
     where TVertex : notnull
     where TChildren : struct, IChildren<TVertex>
     where TSlots : struct, IBinaryChildSlots<TVertex>
+    where THooks : RightToLeftBinaryTreeContractsConfigurations.IRightToLeftHooks<TTree, TVertex, TChildren, TSlots>
 {
     private const int Seed = 2026;
     private const int Trees = 120;
@@ -80,10 +82,10 @@ public abstract class RightToLeftBinaryTreeContractTests<TTree, TVertex, TChildr
 
     // The implementation under test, built from each label's left and right child, -1 where there is none, and
     // the vertex standing for each label in it.
-    protected abstract (TTree Tree, IReadOnlyList<TVertex> Vertices) Build(int[] left, int[] right);
+    private static (TTree Tree, IReadOnlyList<TVertex> Vertices) Build(int[] left, int[] right) => THooks.Build(left, right);
 
     // The label a vertex of the implementation stands for.
-    protected abstract int LabelOf(TVertex vertex);
+    private static int LabelOf(TVertex vertex) => THooks.LabelOf(vertex);
 
     private static IEnumerable<(int[] Left, int[] Right, int Root)> RandomTrees()
     {
