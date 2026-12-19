@@ -55,7 +55,7 @@ internal static class ArmConstructions
             offset += OperandSize(opCode, il, offset);
         }
 
-        return types;
+        return types.Distinct().ToList();
     }
 
     private static OpCode ReadOpCode(byte[] il, ref int offset)

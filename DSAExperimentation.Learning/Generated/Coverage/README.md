@@ -1405,6 +1405,27 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | ReferenceSearch | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.ReferenceSearchStrategy` | General | Closed | Admitted | - |
 | ValueSearch | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.ValueSearchStrategy` | General | Closed | Admitted | - |
 
+## SubstringIndexBenchmarkConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 4 configurations: SortedSuffixArray, CompressedSuffixTree, MinimalSuffixAutomaton, HashedText |
+| Contract | `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations.ISubstringIndexStrategy<TSelf>` - law suite none |
+| Dimension | roles: Dedicated (1), General (3) |
+| Frontier | rungs: 4 Closed (3), 6 FullySpecialized (1) |
+| Composition | general or partially bound: 3 (SortedSuffixArray, CompressedSuffixTree, HashedText) |
+| Experimental | Admitted (4); benchmarked 4 of 4; baseline `SortedSuffixArray`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations`; benchmark `SubstringIndexBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| SortedSuffixArray | `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations.SortedSuffixArrayStrategy` | General | Closed | Admitted | - |
+| CompressedSuffixTree | `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations.CompressedSuffixTreeStrategy` | General | Closed | Admitted | - |
+| MinimalSuffixAutomaton | `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations.MinimalSuffixAutomatonStrategy` | Dedicated | FullySpecialized | Admitted | - |
+| HashedText | `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations.HashedTextStrategy` | General | Closed | Admitted | - |
+
 ## SubstringIndexConfigurations
 
 | Level | Coverage |
