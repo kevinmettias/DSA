@@ -1258,6 +1258,27 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Bounded | `DSAExperimentation.DataStructures.Sequences.Deques.Stacks.BoundedStack<System.Int32, DSAExperimentation.DataStructures.Sequences.Arrays.FixedIndexedBuffer<System.Int32>>` | General | Closed | Verified | - |
 | DequeAsStackOverStackTriple | `DSAExperimentation.DataStructures.Sequences.Deques.Stacks.DequeAsStack<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.LinkedStack<System.Int32>>>` | General | Closed | Verified | - |
 
+## StateSpaceWalkConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 4 configurations: ReferenceMap, ValueMap, ReferenceSearch, ValueSearch |
+| Contract | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.IStateSpaceStrategy` - law suite none |
+| Dimension | roles: General (4) |
+| Frontier | rungs: 4 Closed (4) |
+| Composition | general or partially bound: 4 (ReferenceMap, ValueMap, ReferenceSearch, ValueSearch) |
+| Experimental | Admitted (4); benchmarked 4 of 4; baseline `ReferenceMap`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations`; benchmark `StateSpaceWalkBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| ReferenceMap | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.ReferenceMapStrategy` | General | Closed | Admitted | - |
+| ValueMap | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.ValueMapStrategy` | General | Closed | Admitted | - |
+| ReferenceSearch | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.ReferenceSearchStrategy` | General | Closed | Admitted | - |
+| ValueSearch | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.ValueSearchStrategy` | General | Closed | Admitted | - |
+
 ## SubstringIndexConfigurations
 
 | Level | Coverage |

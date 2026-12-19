@@ -1,11 +1,13 @@
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using DSAExperimentation.Benchmarks.Fixtures;
+using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.DataStructures.Graphs.States;
 using DSAExperimentation.Domain.Computing.Hashing;
 using DSAExperimentation.Domain.Devices.Locks;
 using DSAExperimentation.Domain.Mathematics.Numerals;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Graphs;
 using DSAExperimentation.LeetCode.Solutions.OpenTheLock;
-using DSAExperimentation.DataStructures.Graphs;
-using DSAExperimentation.DataStructures.Graphs.States;
-using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -18,7 +20,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // Both representations are built in setup, as the consumers' own benchmarks build theirs, so the row
 // is the searches' cost; P2.7-W2 judges it. The target is the farthest corner, twenty clicks from
 // "0000", so each walk covers most of the 10,000 combinations before the map or the target is done.
-public class StateSpaceWalkBenchmarks
+// Its arms are generated from StateSpaceWalkConfigurations (phase 5): one per configuration declared benchmarked,
+// each through its named Map or Search template, the declared baseline marked so; this class keeps the space.
+[ArmConfigurations(typeof(StateSpaceWalkConfigurations))]
+public partial class StateSpaceWalkBenchmarks
 {
     private StateNode<string> _start = null!;
 
@@ -48,31 +53,15 @@ public class StateSpaceWalkBenchmarks
     private static StateNode<string> Missing(string state) =>
         throw new InvalidOperationException($"The lock graph keeps no node for {state}.");
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int ReferenceMap() =>
-        BreadthFirstDistances.From<StateNode<string>, StateTopology<string>, ListChildren<StateNode<string>>>(_start)[_target];
+    private int Map<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, StateSpaceWalkConfigurations.IStateSpaceMapStrategy<TStrategy> =>
+        TStrategy.Map(configuration, _start, _target, _successors, _vertices, LockStart.Combination, LockScenario.FarthestTarget);
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int ValueMap() =>
-        BreadthFirstDistances.From<
-            StateSpaceSuccessors<string, LockTurns<FourDigitLock, DecimalDigits>, EveryState<string>>,
-            StateSpaceVertices<string, LockTurns<FourDigitLock, DecimalDigits>, EveryState<string>>,
-            string,
-            StateChildren<string>>(_successors, _vertices, LockStart.Combination)[LockScenario.FarthestTarget];
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int? ReferenceSearch() =>
-        BreadthFirstDistances.To<StateNode<string>, StateTopology<string>, ListChildren<StateNode<string>>>(_start, _target);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int? ValueSearch() =>
-        BreadthFirstDistances.To<
-            StateSpaceSuccessors<string, LockTurns<FourDigitLock, DecimalDigits>, EveryState<string>>,
-            StateSpaceVertices<string, LockTurns<FourDigitLock, DecimalDigits>, EveryState<string>>,
-            string,
-            StateChildren<string>>(_successors, _vertices, LockStart.Combination, LockScenario.FarthestTarget);
+    private int? Search<TStrategy>(TStrategy configuration)
+        where TStrategy : struct, StateSpaceWalkConfigurations.IStateSpaceSearchStrategy<TStrategy> =>
+        TStrategy.Search(configuration, _start, _target, _successors, _vertices, LockStart.Combination, LockScenario.FarthestTarget);
 }
