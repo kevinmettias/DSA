@@ -33,6 +33,7 @@ public static class RateLimitPolicyConfigurations
     /// <param name="limit">The most admissions a window holds.</param>
     /// <param name="windowLength">How many consecutive moments a window spans.</param>
     /// <returns>A sliding-window limiter.</returns>
-    [Configuration("SlidingWindow", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Admitted, Benchmarked = true, Comparable = false, Reason = NoLawSuite)]
+    [Configuration("SlidingWindow", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Measured, Benchmarked = true, Comparable = false, Reason = NoLawSuite,
+        MeasuredRun = "run 30", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static RunningTotalRingLimiter SlidingWindow(int limit, int windowLength) => new(limit, windowLength);
 }

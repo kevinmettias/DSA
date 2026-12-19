@@ -1272,7 +1272,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (2), General (1) |
 | Frontier | rungs: 4 Closed (1), 6 FullySpecialized (2) |
 | Composition | general or partially bound: 1 (SlidingWindow) |
-| Experimental | Admitted (1), Measured (2); benchmarked 3 of 3; baseline `Bucket`; incomparable 1; measured Bucket (run 30, Established; ExecutionTime, AllocatedBytes), Gcra (run 30, Established; ExecutionTime, AllocatedBytes) |
+| Experimental | Measured (3); benchmarked 3 of 3; baseline `Bucket`; incomparable 1; measured Bucket (run 30, Established; ExecutionTime, AllocatedBytes), Gcra (run 30, Established; ExecutionTime, AllocatedBytes), SlidingWindow (run 30, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Timed.RateLimitPolicyConfigurations`; benchmark `RateLimitPolicyBenchmarks` |
 
 ### Configurations
@@ -1281,7 +1281,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- | --- | --- | --- | --- | --- |
 | Bucket | `DSAExperimentation.Mechanisms.RateLimiters.TokenBucketLimiter` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
 | Gcra | `DSAExperimentation.Mechanisms.RateLimiters.GcraLimiter` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
-| SlidingWindow | `DSAExperimentation.Mechanisms.RateLimiters.RunningTotalRingLimiter` | General | Closed | Admitted | - | - |
+| SlidingWindow | `DSAExperimentation.Mechanisms.RateLimiters.RunningTotalRingLimiter` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) |
 
 ## RectangleQueryConfigurations
 
@@ -1468,7 +1468,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Dimension | roles: Dedicated (2), General (11), ProblemMinimal (1) |
 | Frontier | rungs: 4 Closed (11), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
 | Composition | general or partially bound: 11 (QueueInHeap, QueueInIntHeap, QueueInPairingHeap, QueueInSkewHeap, QueueInBinomialHeap, QueueInLeftistHeap, OrderedInAvlTree, OrderedInTreap, OrderedInSkipList, OrderedInSortedArray, OrderedInSearchTree) |
-| Experimental | Admitted (1), Verified (6), Measured (7); benchmarked 8 of 14; baseline `Dedicated`; incomparable 0; measured Dedicated (run 36, Established; ExecutionTime, AllocatedBytes), QueueInHeap (run 36, Established; ExecutionTime, AllocatedBytes), QueueInIntHeap (run 36, Established; ExecutionTime, AllocatedBytes), QueueInPairingHeap (run 36, Established; ExecutionTime, AllocatedBytes), OrderedInAvlTree (run 36, Established; ExecutionTime, AllocatedBytes), OrderedInSortedArray (run 36, Established; ExecutionTime, AllocatedBytes), Scan (run 36, Established; ExecutionTime, AllocatedBytes) |
+| Experimental | Verified (6), Measured (8); benchmarked 8 of 14; baseline `Dedicated`; incomparable 0; measured Dedicated (run 36, Established; ExecutionTime, AllocatedBytes), Bounded (run 36, Established; ExecutionTime, AllocatedBytes), QueueInHeap (run 36, Established; ExecutionTime, AllocatedBytes), QueueInIntHeap (run 36, Established; ExecutionTime, AllocatedBytes), QueueInPairingHeap (run 36, Established; ExecutionTime, AllocatedBytes), OrderedInAvlTree (run 36, Established; ExecutionTime, AllocatedBytes), OrderedInSortedArray (run 36, Established; ExecutionTime, AllocatedBytes), Scan (run 36, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Allocation.SmallestFreeAllocatorConfigurations`; benchmark `SmallestFreeAllocatorBenchmarks` |
 
 ### Configurations
@@ -1476,7 +1476,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement |
 | --- | --- | --- | --- | --- | --- | --- |
 | Dedicated | `DSAExperimentation.Mechanisms.Allocation.SmallestFreeAllocator` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 36 (Established) |
-| Bounded | `DSAExperimentation.Mechanisms.Allocation.BoundedAllocator` | Dedicated | FullySpecialized | Admitted | - | - |
+| Bounded | `DSAExperimentation.Mechanisms.Allocation.BoundedAllocator` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 36 (Established) |
 | QueueInHeap | `DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 36 (Established) |
 | QueueInIntHeap | `DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IntMinBinaryHeap>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 36 (Established) |
 | QueueInPairingHeap | `DSAExperimentation.Mechanisms.Allocation.QueueSmallestFreeAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MinHeapOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 36 (Established) |

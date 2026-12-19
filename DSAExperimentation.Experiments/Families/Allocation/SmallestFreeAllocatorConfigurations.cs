@@ -27,9 +27,10 @@ public static class SmallestFreeAllocatorConfigurations
     /// <summary>The bounded allocator.</summary>
     /// <param name="capacity">How many numbers it can hold.</param>
     /// <returns>An empty allocator.</returns>
-    [Configuration("Bounded", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Admitted, Benchmarked = true,
+    [Configuration("Bounded", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Measured, Benchmarked = true,
         Reason = "SmallestFreeAllocatorLawTests configures each configuration with the first number it hands out and runs it past any "
-            + "capacity; a bounded allocator has neither, so AllocatorLawTests verifies it and this family's benchmark admits it")]
+            + "capacity; a bounded allocator has neither, so AllocatorLawTests verifies it and this family's benchmark, whose run 36 measured it, admits it",
+        MeasuredRun = "run 36", MeasuredStanding = MeasurementStanding.Established, MeasuredMetrics = MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes)]
     public static BoundedAllocator Bounded(int capacity) => new(capacity);
 
     /// <summary>The general allocator over the dedicated allocator's own binary heap.</summary>
