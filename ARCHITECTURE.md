@@ -4667,10 +4667,13 @@ through five questions:
 - Are its complexity and its alternatives explained?
 - Do unfamiliar problems fall to concepts already studied?
 
-A practice log kept by the owner records these answers, and the study views summarize it. Nothing
-generates or edits the log. The log and its progress view are interim (owner, 2026-12-03): phase 1
-builds them here, and they move to Study Lab with the study order once the index's export exists
-(§21.8).
+A practice log kept by the owner records these answers, and the study views summarize it. Its columns
+record minutes to name, model correctness, whether the invariant was stated, whether the solution was
+solved unaided and how long it took, whether generality and alternatives were explained, whether
+complexity was predicted, and whether an unfamiliar application transferred a studied concept; the
+progress view states each share per concept and family. Nothing generates or edits the log. The log
+and its progress view are interim (owner, 2026-12-03): phase 1 builds them here, and they move to
+Study Lab with the study order once the index's export exists (§21.8).
 
 The workflow they serve, for each family: study the concept and its library implementation; survey
 its problems by variation and the C# implementations of their strategies; reconstruct the family's

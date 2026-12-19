@@ -8,8 +8,7 @@ namespace DSAExperimentation.Learning.Pages;
 
 // The progress page (ARCHITECTURE 21.7, P1.6): the practice log summarized per family and per concept,
 // with the attempts a model could not place reported by line. It states the medians and shares the log
-// supports and says in one line that the complexity-and-alternatives and transfer questions have no
-// column here, rather than inventing a measure; it never ranks progress by a count of problems solved.
+// supports; it never ranks progress by a count of problems solved.
 internal static class ProgressPage
 {
     internal const string FileName = "progress.md";
@@ -62,9 +61,9 @@ internal static class ProgressPage
     {
         text.Append("# Progress").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
         GeneratedNote.Append(text, refreshCommand);
-        text.Append("Complexity and alternatives, and transfer to unseen applications, have no column in `")
+        text.Append("The log `")
             .Append(logPath)
-            .Append("` and are not shown.")
+            .Append("` records model naming, invariants, unaided derivation, generality and alternatives, complexity, and transfer to unseen applications.")
             .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
     }
 
@@ -144,12 +143,18 @@ internal static class ProgressPage
         var solvedUnaided = Measure(measures.SolvedUnaidedShare, PercentScale, PercentSuffix);
         var minutesToSolve = Measure(measures.MedianMinutesToSolve, WholeScale, NoSuffix);
         var statedInvariant = Measure(measures.StatedInvariantShare, PercentScale, PercentSuffix);
+        var explainedGenerality = Measure(measures.ExplainedGeneralityShare, PercentScale, PercentSuffix);
+        var predictedComplexity = Measure(measures.PredictedComplexityShare, PercentScale, PercentSuffix);
+        var transferred = Measure(measures.TransferShare, PercentScale, PercentSuffix);
 
         text.Append("- median minutes to name the model: ").Append(minutesToName).Append(LearningConstants.LineFeed);
         text.Append("- share whose model was right: ").Append(modelCorrect).Append(LearningConstants.LineFeed);
         text.Append("- share solved unaided: ").Append(solvedUnaided).Append(LearningConstants.LineFeed);
         text.Append("- median minutes to solve: ").Append(minutesToSolve).Append(LearningConstants.LineFeed);
-        text.Append("- share that stated an invariant: ").Append(statedInvariant)
+        text.Append("- share that stated an invariant: ").Append(statedInvariant).Append(LearningConstants.LineFeed);
+        text.Append("- share that explained generality and alternatives: ").Append(explainedGenerality).Append(LearningConstants.LineFeed);
+        text.Append("- share that predicted complexity: ").Append(predictedComplexity).Append(LearningConstants.LineFeed);
+        text.Append("- share that transferred to an unseen application: ").Append(transferred)
             .Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
     }
 

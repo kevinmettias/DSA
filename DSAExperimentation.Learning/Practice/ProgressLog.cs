@@ -9,7 +9,7 @@ internal static class ProgressLog
     internal const string RelativePath = "DSAExperimentation.Learning/Practice/log.tsv";
 
     internal const string Header =
-        "date\tproblem\tminutes_to_name\tmodel\tmodel_correct\tsolved_unaided\tminutes_to_solve\tinvariant";
+        "date\tproblem\tminutes_to_name\tmodel\tmodel_correct\tsolved_unaided\tminutes_to_solve\tinvariant\texplained_generality\tpredicted_complexity\ttransfer";
 
     private const string CarriageReturnLineFeed = "\r\n";
 
@@ -33,6 +33,12 @@ internal static class ProgressLog
 
     private const int InvariantColumn = 7;
 
+    private const int ExplainedGeneralityColumn = 8;
+
+    private const int PredictedComplexityColumn = 9;
+
+    private const int TransferColumn = 10;
+
     internal static IReadOnlyList<ProgressAttempt> Parse(string text)
     {
         var normalized = text.Replace(CarriageReturnLineFeed, LineFeed, StringComparison.Ordinal);
@@ -54,6 +60,9 @@ internal static class ProgressLog
             var solvedUnaided = Field(fields, SolvedUnaidedColumn);
             var minutesToSolve = Field(fields, MinutesToSolveColumn);
             var invariant = Field(fields, InvariantColumn);
+            var explainedGenerality = Field(fields, ExplainedGeneralityColumn);
+            var predictedComplexity = Field(fields, PredictedComplexityColumn);
+            var transfer = Field(fields, TransferColumn);
 
             attempts.Add(new ProgressAttempt(
                 LineNumber: index + 1,
@@ -62,7 +71,10 @@ internal static class ProgressLog
                 ModelCorrect: IsYes(modelCorrect),
                 SolvedUnaided: IsYes(solvedUnaided),
                 MinutesToSolve: Minutes(minutesToSolve),
-                StatedInvariant: invariant.Length > 0));
+                StatedInvariant: invariant.Length > 0,
+                ExplainedGenerality: IsYes(explainedGenerality),
+                PredictedComplexity: IsYes(predictedComplexity),
+                Transfer: IsYes(transfer)));
         }
 
         return attempts;

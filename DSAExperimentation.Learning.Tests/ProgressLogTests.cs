@@ -33,6 +33,9 @@ public sealed partial class ProgressLogTests
         Assert.True(attempt.SolvedUnaided);
         Assert.True(attempt.StatedInvariant);
         Assert.Equal(20, attempt.MinutesToSolve);
+        Assert.True(attempt.ExplainedGenerality);
+        Assert.True(attempt.PredictedComplexity);
+        Assert.False(attempt.Transfer);
     }
 
     [Fact]
@@ -50,10 +53,10 @@ public sealed partial class ProgressLogTests
         string.Join('\n', new[]
         {
             ProgressLog.Header,
-            Row("2026-12-01", "koko-eating-bananas", "5", "MonotoneBoundarySearch", "yes", "yes", "20", "window stays feasible"),
-            Row("2026-12-02", "sqrtx", "7", "MonotoneBoundarySearch", "no", "no", "", ""),
-            Row("2026-12-03", "split-array-largest-sum", "3", "MonotoneBoundarySearch", "yes", "no", "", "greedy split"),
-            Row("2026-12-04", "search-insert-position", "5", "NotAConcept", "yes", "yes", "10", ""),
+            Row("2026-12-01", "koko-eating-bananas", "5", "MonotoneBoundarySearch", "yes", "yes", "20", "window stays feasible", "yes", "yes", "no"),
+            Row("2026-12-02", "sqrtx", "7", "MonotoneBoundarySearch", "no", "no", "", "", "no", "no", "no"),
+            Row("2026-12-03", "split-array-largest-sum", "3", "MonotoneBoundarySearch", "yes", "no", "", "greedy split", "yes", "no", "yes"),
+            Row("2026-12-04", "search-insert-position", "5", "NotAConcept", "yes", "yes", "10", "", "no", "yes", "yes"),
         });
 
     private static string Row(params string[] fields) => string.Join('\t', fields);

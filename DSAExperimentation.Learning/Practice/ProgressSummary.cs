@@ -64,7 +64,10 @@ internal sealed record ProgressSummary(
             Share(attempts.Count(attempt => attempt.ModelCorrect), attempts.Count),
             Share(attempts.Count(attempt => attempt.SolvedUnaided), attempts.Count),
             Median(attempts.Select(attempt => attempt.MinutesToSolve).OfType<int>()),
-            Share(attempts.Count(attempt => attempt.StatedInvariant), attempts.Count));
+            Share(attempts.Count(attempt => attempt.StatedInvariant), attempts.Count),
+            Share(attempts.Count(attempt => attempt.ExplainedGenerality), attempts.Count),
+            Share(attempts.Count(attempt => attempt.PredictedComplexity), attempts.Count),
+            Share(attempts.Count(attempt => attempt.Transfer), attempts.Count));
 
     private static double? Median(IEnumerable<int> values)
     {

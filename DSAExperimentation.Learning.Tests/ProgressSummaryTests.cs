@@ -20,6 +20,9 @@ public sealed partial class ProgressSummaryTests
         Assert.Equal(1.0 / 3.0, measures.SolvedUnaidedShare.GetValueOrDefault(), precision: 10);
         Assert.Equal(20.0, measures.MedianMinutesToSolve.GetValueOrDefault(), precision: 10);
         Assert.Equal(2.0 / 3.0, measures.StatedInvariantShare.GetValueOrDefault(), precision: 10);
+        Assert.Equal(2.0 / 3.0, measures.ExplainedGeneralityShare.GetValueOrDefault(), precision: 10);
+        Assert.Equal(1.0 / 3.0, measures.PredictedComplexityShare.GetValueOrDefault(), precision: 10);
+        Assert.Equal(1.0 / 3.0, measures.TransferShare.GetValueOrDefault(), precision: 10);
     }
 
     [Fact]
@@ -56,8 +59,8 @@ public sealed partial class ProgressSummaryTests
     {
         ProgressAttempt[] attempts =
         [
-            new(2, "MonotoneBoundarySearch", 4, ModelCorrect: true, SolvedUnaided: true, MinutesToSolve: null, StatedInvariant: false),
-            new(3, "MonotoneBoundarySearch", 8, ModelCorrect: true, SolvedUnaided: true, MinutesToSolve: null, StatedInvariant: false),
+            new(2, "MonotoneBoundarySearch", 4, ModelCorrect: true, SolvedUnaided: true, MinutesToSolve: null, StatedInvariant: false, ExplainedGenerality: false, PredictedComplexity: false, Transfer: false),
+            new(3, "MonotoneBoundarySearch", 8, ModelCorrect: true, SolvedUnaided: true, MinutesToSolve: null, StatedInvariant: false, ExplainedGenerality: false, PredictedComplexity: false, Transfer: false),
         ];
 
         Assert.Equal(6.0, ProgressSummary.MeasuresOf(attempts).MedianMinutesToName.GetValueOrDefault(), precision: 10);
@@ -75,11 +78,11 @@ public sealed partial class ProgressSummaryTests
         string.Join('\n', new[]
         {
             ProgressLog.Header,
-            Row("2026-12-01", "koko-eating-bananas", "5", "MonotoneBoundarySearch", "yes", "yes", "20", "window stays feasible"),
-            Row("2026-12-02", "sqrtx", "7", "MonotoneBoundarySearch", "no", "no", "", ""),
-            Row("2026-12-03", "split-array-largest-sum", "3", "MonotoneBoundarySearch", "yes", "no", "", "greedy split"),
-            Row("2026-12-04", "search-insert-position", "5", "NotAConcept", "yes", "yes", "10", ""),
-            Row("2026-12-05", "course-schedule", "2", "DagFold", "yes", "no", "", ""),
+            Row("2026-12-01", "koko-eating-bananas", "5", "MonotoneBoundarySearch", "yes", "yes", "20", "window stays feasible", "yes", "yes", "no"),
+            Row("2026-12-02", "sqrtx", "7", "MonotoneBoundarySearch", "no", "no", "", "", "no", "no", "no"),
+            Row("2026-12-03", "split-array-largest-sum", "3", "MonotoneBoundarySearch", "yes", "no", "", "greedy split", "yes", "no", "yes"),
+            Row("2026-12-04", "search-insert-position", "5", "NotAConcept", "yes", "yes", "10", "", "no", "yes", "yes"),
+            Row("2026-12-05", "course-schedule", "2", "DagFold", "yes", "no", "", "", "yes", "yes", "no"),
         });
 
     private static string Row(params string[] fields) => string.Join('\t', fields);

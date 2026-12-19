@@ -5,18 +5,18 @@ using DSAExperimentation.Learning.Practice;
 
 namespace DSAExperimentation.Learning.Tests;
 
-// The progress page's text (ARCHITECTURE 21.7, P1.6): it states the measures the log supports, says in
-// one line that the questions with no column are not shown, and reports an unrecognized model by
-// line, rather than inventing a measure or ranking progress by a count of problems solved.
+// The progress page's text (ARCHITECTURE 21.7, P1.6): it states the measures the log supports across
+// naming, invariants, unaided derivation, generality, complexity and transfer, and reports an
+// unrecognized model by line, rather than inventing a measure or ranking progress by a count of
+// problems solved.
 public sealed partial class ProgressPageTests
 {
     [Fact]
-    public void Render_StatesThatTheComplexityAndTransferQuestionsAreNotShown()
+    public void Render_StatesThatTheLogRecordsTheQuestionsIncludingComplexityAndTransfer()
     {
         var text = RenderWithLog(SampleLog());
 
-        Assert.Contains("Complexity and alternatives, and transfer to unseen applications, have no column", text);
-        Assert.Contains("and are not shown.", text);
+        Assert.Contains("generality and alternatives, complexity, and transfer to unseen applications", text);
     }
 
     [Fact]
@@ -30,7 +30,9 @@ public sealed partial class ProgressPageTests
         Assert.Contains("- share solved unaided: 33.3%", block);
         Assert.Contains("- median minutes to solve: 20", block);
         Assert.Contains("- share that stated an invariant: 66.7%", block);
-        Assert.DoesNotContain("complexity", block);
+        Assert.Contains("- share that explained generality and alternatives: 66.7%", block);
+        Assert.Contains("- share that predicted complexity: 33.3%", block);
+        Assert.Contains("- share that transferred to an unseen application: 33.3%", block);
     }
 
     [Fact]
@@ -114,10 +116,10 @@ public sealed partial class ProgressPageTests
         string.Join('\n', new[]
         {
             ProgressLog.Header,
-            Row("2026-12-01", "koko-eating-bananas", "5", "MonotoneBoundarySearch", "yes", "yes", "20", "window stays feasible"),
-            Row("2026-12-02", "sqrtx", "7", "MonotoneBoundarySearch", "no", "no", "", ""),
-            Row("2026-12-03", "split-array-largest-sum", "3", "MonotoneBoundarySearch", "yes", "no", "", "greedy split"),
-            Row("2026-12-04", "search-insert-position", "5", "NotAConcept", "yes", "yes", "10", ""),
+            Row("2026-12-01", "koko-eating-bananas", "5", "MonotoneBoundarySearch", "yes", "yes", "20", "window stays feasible", "yes", "yes", "no"),
+            Row("2026-12-02", "sqrtx", "7", "MonotoneBoundarySearch", "no", "no", "", "", "no", "no", "no"),
+            Row("2026-12-03", "split-array-largest-sum", "3", "MonotoneBoundarySearch", "yes", "no", "", "greedy split", "yes", "no", "yes"),
+            Row("2026-12-04", "search-insert-position", "5", "NotAConcept", "yes", "yes", "10", "", "no", "yes", "yes"),
         });
 
     private static string Row(params string[] fields) => string.Join('\t', fields);
