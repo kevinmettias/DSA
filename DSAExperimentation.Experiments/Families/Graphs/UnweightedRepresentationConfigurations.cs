@@ -6,10 +6,10 @@ using DSAExperimentation.Experiments.Declarations;
 namespace DSAExperimentation.Experiments.Families.Graphs;
 
 // The unweighted graph representations (program S; phase 5): the adjacency node graph, one array per vertex, the
-// compressed runs, the sorted edge list and the bit matrix, each running UnweightedRepresentationLawTests and
-// GraphRepresentationBenchmarks' walk.
+// compressed runs, the sorted edge list and the bit matrix, each running UnweightedRepresentationLawTests,
+// GraphRepresentationBenchmarks' build-and-walk and GraphWalkBenchmarks' walk alone.
 /// <summary>The unweighted graph representation family's configurations.</summary>
-[Family(typeof(ISuccessors<,>), LawSuite = "UnweightedRepresentationLawTests", Benchmark = "GraphRepresentationBenchmarks")]
+[Family(typeof(ISuccessors<,>), LawSuite = "UnweightedRepresentationLawTests", Benchmark = "GraphRepresentationBenchmarks", SecondBenchmark = "GraphWalkBenchmarks")]
 public static class UnweightedRepresentationConfigurations
 {
     /// <summary>The graph of adjacency nodes.</summary>

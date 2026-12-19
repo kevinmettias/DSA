@@ -1246,7 +1246,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Frontier | rungs: 4 Closed (5) |
 | Composition | general or partially bound: 5 (Nodes, ArraysPerVertex, Compressed, SortedEdges, BitMatrix) |
 | Experimental | Verified (5); benchmarked 5 of 5; baseline `ArraysPerVertex`; incomparable 0; measured none |
-| Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.UnweightedRepresentationConfigurations`; benchmark `GraphRepresentationBenchmarks` |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.UnweightedRepresentationConfigurations`; benchmark `GraphRepresentationBenchmarks`, `GraphWalkBenchmarks` |
 
 ### Configurations
 

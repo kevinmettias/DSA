@@ -13408,8 +13408,8 @@ second and third are written out by hand, once per consumer:
     `Template` to select a named `[ArmTemplate]` (generic or non-generic) on a benchmark class declaring several.
     `ArmTemplate(Prepared = true)` generates a field per configuration and a `PrepareDeclaredConfigurations` method
     building them once, with `FamilyAttribute.Preparation` naming the holder's fill method (`Filled`) that wraps
-    each construction; this converts the seven use-only twins and `MaxXorSetQueryBenchmarks` to generated arms,
-    declared as their families' `SecondBenchmark`.
+    each construction; this converts the seven use-only twins, `MaxXorSetQueryBenchmarks` and
+    `GraphWalkBenchmarks` to generated arms, declared as their families' `SecondBenchmark`.
     `TrieContractTests` closes over a hooks type implementing `TrieKeyConfigurations.ITrieKeyHooks<TTrie, TKey,
     TLetter>` whose static methods draw keys and perform the trie operations, so its generated configurations
     override only `Create`. `ConfigurationAttribute.ArmName` overrides a benchmark arm's name where the historical

@@ -1,6 +1,7 @@
 using DSAExperimentation.Algorithms.Graphs.Walking;
-using DSAExperimentation.DataStructures.Graphs.Adjacency;
-using DSAExperimentation.DataStructures.Graphs.Dags.Trees;
+using DSAExperimentation.DataStructures.Graphs;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Graphs;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -8,16 +9,16 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // each representation built once in setup and only the breadth-first walk through HopDistanceReadings timed, so a row
 // reads what reaching a vertex's successors costs apart from what building the representation cost - the arrays per
 // vertex (the baseline), the node graph, the compressed runs, the sorted edge list and the bit matrix.
-public class GraphWalkBenchmarks
+// Its arms are generated from UnweightedRepresentationConfigurations (phase 5): one per configuration declared
+// benchmarked, each prepared by PrepareDeclaredConfigurations and read from its field by the arm, the declared baseline
+// marked so; this class keeps the workload.
+[ArmConfigurations(typeof(UnweightedRepresentationConfigurations))]
+public partial class GraphWalkBenchmarks
 {
     private const int Seed = 5150;
     private const int Degree = 8;
 
-    private AdjacencyArraySuccessors _arrays;
-    private NodeSuccessors _nodes;
-    private CompressedSuccessors _compressed;
-    private SortedEdgeSuccessors _sortedEdges;
-    private BitMatrixSuccessors _bitMatrix;
+    private (int From, int To)[] _edges = [];
 
     [Params(1_000, 10_000)]
     public int Vertices { get; set; }
@@ -26,31 +27,18 @@ public class GraphWalkBenchmarks
     public void Setup()
     {
         var random = new Random(Seed);
-        (int From, int To)[] edges = [.. Enumerable.Range(0, Vertices * Degree).Select(_ => (random.Next(Vertices), random.Next(Vertices))).Distinct()];
-        _arrays = AdjacencyArraySuccessors.Of(Vertices, edges);
-        _nodes = NodeSuccessors.Of(Vertices, edges);
-        _compressed = CompressedSuccessors.Of(Vertices, edges);
-        _sortedEdges = SortedEdgeSuccessors.Of(edges);
-        _bitMatrix = BitMatrixSuccessors.Of(Vertices, edges);
+        _edges = [.. Enumerable.Range(0, Vertices * Degree).Select(_ => (random.Next(Vertices), random.Next(Vertices))).Distinct()];
+        PrepareDeclaredConfigurations();
     }
 
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int[] ArraysPerVertex() => HopDistanceReadings.DistancesFrom<AdjacencyArraySuccessors, OffsetChildren>(_arrays, Vertices, 0);
+    private int VertexCount => Vertices;
 
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Nodes() => HopDistanceReadings.DistancesFrom<NodeSuccessors, NeighborChildren>(_nodes, Vertices, 0);
+    private IReadOnlyList<(int From, int To)> Edges => _edges;
 
+    [ArmTemplate(Prepared = true)]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] Compressed() => HopDistanceReadings.DistancesFrom<CompressedSuccessors, OffsetChildren>(_compressed, Vertices, 0);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] SortedEdges() => HopDistanceReadings.DistancesFrom<SortedEdgeSuccessors, OffsetChildren>(_sortedEdges, Vertices, 0);
-
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int[] BitMatrix() => HopDistanceReadings.DistancesFrom<BitMatrixSuccessors, BitRowChildren>(_bitMatrix, Vertices, 0);
+    private int[] Arm<TSuccessors, TChildren>(TSuccessors configuration)
+        where TSuccessors : ISuccessors<int, TChildren>
+        where TChildren : struct, IChildren<int> =>
+        HopDistanceReadings.DistancesFrom<TSuccessors, TChildren>(configuration, Vertices, 0);
 }

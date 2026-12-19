@@ -6753,8 +6753,9 @@ values unless that measures slower than making and unmaking moves. The foundatio
     every named class to the declarations. `ArmTemplate(Prepared = true)` instead has the generated part declare a
     field per configuration and a `PrepareDeclaredConfigurations` method that builds them once, each arm reading its
     field, and `FamilyAttribute.Preparation` names the holder method (such as `Filled`) wrapped around each
-    constructed configuration before storage; the seven use-only twins and `MaxXorSetQueryBenchmarks` use it as
-    their family's `SecondBenchmark`, so their setup stays outside the timed call while the arms are generated.
+    constructed configuration before storage; the seven use-only twins, `MaxXorSetQueryBenchmarks` and
+    `GraphWalkBenchmarks` use it as their family's `SecondBenchmark`, so their setup stays outside the timed call
+    while the arms are generated.
     `TrieContractTests` now closes over the configuration's trie, key, letter and a hooks type implementing
     `TrieKeyConfigurations.ITrieKeyHooks<TTrie, TKey, TLetter>`, its key drawing and operations delegating to the
     hooks' static methods; the generated configurations override only `Create`, and the trie-key family's contract
@@ -6768,7 +6769,7 @@ values unless that measures slower than making and unmaking moves. The foundatio
     `DenseRangeVertices` in place of the tests project's internal `ArrayVertices` fixture (same 0..keys-1 dense
     universe) so the declarations assembly can name it.
   - *Generators and tests.* All 219 core benchmark configurations generate arms across the forty-two benchmark
-    declarations and their ten second benchmark classes through arm templates (normal, named or prepared); all 245
+    declarations and their eleven second benchmark classes through arm templates (normal, named or prepared); all 245
     new law configurations are generated from declarations. The new generator probes cover the suite arguments and
     refusal; `FamilyDeclarationsTests` and `FamilyDeclarationsBenchmarkTests` cover all 58 families and both
     benchmark classes of each family that names one. Core tests pass; Learning tests pass 302; the fixed and
