@@ -5104,8 +5104,9 @@ walked but 0.94 walked (runs 23 and 24). So:
 The review's priorities 6 and 8 - storage, ownership, locality and bounded workspaces; hardware and execution surfaces
 (§21.10's rung 8) - stay recorded objectives (IMPROVEMENT-WORKLIST, "L12 recorded objectives": Storage, Portability):
 the review asked for a consolidation round first, not another sweep. Its priority 7 - specialization records the
-index and Study Lab can read - is phase 5's P5.4: the Learning index now exports each configuration's rung, role and
-status into `relationships.tsv` and generates the per-family coverage table at
+index and Study Lab can read - is phase 5's P5.4: the Learning index now exports each configuration's rung, role,
+status and, when Measured, its run, standing and metric (execution time, allocated bytes, retained bytes or peak
+working set kept distinct, §21.14) into `relationships.tsv`, and generates the per-family coverage table at
 `DSAExperimentation.Learning/Generated/Coverage/README.md` from the declarations, while the table above remains
 the overview of the levels. P5.0's questions are answered and P5.1 declares the rung, role and status in
 `DSAExperimentation.Experiments`.

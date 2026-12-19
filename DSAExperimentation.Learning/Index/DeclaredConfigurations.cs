@@ -29,6 +29,7 @@ internal sealed record DeclaredConfigurationExport(
     ConfigurationStatus Status,
     string? MeasuredRun,
     MeasurementStanding? MeasuredStanding,
+    MeasurementMetric MeasuredMetrics,
     bool Benchmarked,
     bool Baseline,
     bool Comparable,
@@ -39,11 +40,12 @@ internal sealed record DeclaredConfigurationExport(
     {
         var measured = Status == ConfigurationStatus.Measured;
         var namesEvidence = !string.IsNullOrWhiteSpace(MeasuredRun) && MeasuredStanding is not null;
-        var anyEvidence = MeasuredRun is not null || MeasuredStanding is not null;
+        var namesMetrics = MeasuredMetrics != MeasurementMetric.None;
+        var anyEvidence = MeasuredRun is not null || MeasuredStanding is not null || namesMetrics;
 
-        if (measured && !namesEvidence)
+        if (measured && (!namesEvidence || !namesMetrics))
         {
-            throw new InvalidOperationException($"{Identity} is declared Measured without naming its run and standing.");
+            throw new InvalidOperationException($"{Identity} is declared Measured without naming its run, standing and metric.");
         }
 
         if (!measured && anyEvidence)
@@ -60,6 +62,7 @@ internal static class DeclaredConfigurations
     internal const string RoleKind = "configuration role";
     internal const string MeasuredRunKind = "configuration measured run";
     internal const string MeasurementStandingKind = "configuration measurement standing";
+    internal const string MeasuredMetricsKind = "configuration measured metrics";
 
     private const string SourcePrefix = "experiment declaration: ";
 
@@ -88,6 +91,7 @@ internal static class DeclaredConfigurations
                 {
                     rows.Add(Fact(configuration, MeasuredRunKind, configuration.MeasuredRun!, source));
                     rows.Add(Fact(configuration, MeasurementStandingKind, configuration.MeasuredStanding!.Value.ToString(), source));
+                    rows.Add(Fact(configuration, MeasuredMetricsKind, configuration.MeasuredMetrics.ToString(), source));
                 }
             }
         }
@@ -126,6 +130,7 @@ internal static class DeclaredConfigurations
                     configuration.Facts.Status,
                     configuration.Facts.MeasuredRun,
                     configuration.Facts.MeasuredStanding,
+                    configuration.Facts.MeasuredMetrics,
                     configuration.Facts.Benchmarked,
                     configuration.Facts.Baseline,
                     configuration.Facts.Comparable,

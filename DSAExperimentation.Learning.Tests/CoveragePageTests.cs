@@ -36,33 +36,48 @@ public sealed partial class CoveragePageTests
                     $"| {configuration.Name} | `{configuration.ClosedType}` | {configuration.Role} | {configuration.Rung} | {configuration.Status} |",
                     section,
                     StringComparison.Ordinal);
+                Assert.Contains("| Metric | Measurement |", section, StringComparison.Ordinal);
             }
         }
     }
 
+    private const string MeasurementMetricText = "ExecutionTime, AllocatedBytes";
+
+    private const MeasurementMetric MeasurementMetrics =
+        MeasurementMetric.ExecutionTime | MeasurementMetric.AllocatedBytes;
+
     [Fact]
-    public void Render_AcceptsAMeasuredConfiguration_OnlyWhenItNamesItsRunAndStanding()
+    public void Render_AcceptsAMeasuredConfiguration_OnlyWhenItNamesItsRunStandingAndMetric()
     {
-        var family = FamilyWith(Measured("run 30", MeasurementStanding.Established));
+        var family = FamilyWith(Measured("run 30", MeasurementStanding.Established, MeasurementMetrics));
         var content = CoveragePage.Render([family]);
 
-        Assert.Contains($"| Measured | `{MeasuredConfiguration().ClosedType}` | General | Closed | Measured | {MeasurementRun} ({MeasurementStandingText}) |", content, StringComparison.Ordinal);
-        Assert.Contains($"measured Measured ({MeasurementRun}, {MeasurementStandingText})", content, StringComparison.Ordinal);
+        Assert.Contains($"| Measured | `{MeasuredConfiguration().ClosedType}` | General | Closed | Measured | {MeasurementMetricText} | {MeasurementRun} ({MeasurementStandingText}) |", content, StringComparison.Ordinal);
+        Assert.Contains($"measured Measured ({MeasurementRun}, {MeasurementStandingText}; {MeasurementMetricText})", content, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void Render_RefusesAMeasuredConfigurationWithoutItsRunAndStanding()
+    public void Render_RefusesAMeasuredConfigurationWithoutItsRunStandingAndMetric()
     {
-        var family = FamilyWith(Measured(null, null));
+        var family = FamilyWith(Measured(null, null, MeasurementMetric.None));
 
         Assert.Throws<InvalidOperationException>(() => CoveragePage.Render([family]));
         Assert.Throws<InvalidOperationException>(() => DeclaredConfigurations.Rows([family]));
     }
 
     [Fact]
-    public void Rows_ExportTheRunAndStandingOfAMeasuredConfiguration()
+    public void Render_RefusesAMeasuredConfigurationWithoutItsMetric()
     {
-        var rows = DeclaredConfigurations.Rows([FamilyWith(Measured(MeasurementRun, MeasurementStanding.Established))]);
+        var family = FamilyWith(Measured(MeasurementRun, MeasurementStanding.Established, MeasurementMetric.None));
+
+        Assert.Throws<InvalidOperationException>(() => CoveragePage.Render([family]));
+        Assert.Throws<InvalidOperationException>(() => DeclaredConfigurations.Rows([family]));
+    }
+
+    [Fact]
+    public void Rows_ExportTheRunStandingAndMetricOfAMeasuredConfiguration()
+    {
+        var rows = DeclaredConfigurations.Rows([FamilyWith(Measured(MeasurementRun, MeasurementStanding.Established, MeasurementMetrics))]);
 
         Assert.Contains(
             rows,
@@ -70,9 +85,12 @@ public sealed partial class CoveragePageTests
         Assert.Contains(
             rows,
             row => row.FactKind == DeclaredConfigurations.MeasurementStandingKind && row.To == MeasurementStandingText);
+        Assert.Contains(
+            rows,
+            row => row.FactKind == DeclaredConfigurations.MeasuredMetricsKind && row.To == MeasurementMetricText);
     }
 
-    private static DeclaredConfigurationExport Measured(string? run, MeasurementStanding? standing) =>
+    private static DeclaredConfigurationExport Measured(string? run, MeasurementStanding? standing, MeasurementMetric metrics) =>
         new(
             "Example.FamilyConfigurations",
             "FamilyConfigurations",
@@ -84,12 +102,14 @@ public sealed partial class CoveragePageTests
             ConfigurationStatus.Measured,
             run,
             standing,
+            metrics,
             true,
             true,
             true,
             null);
 
-    private static DeclaredConfigurationExport MeasuredConfiguration() => Measured(MeasurementRun, MeasurementStanding.Established);
+    private static DeclaredConfigurationExport MeasuredConfiguration() =>
+        Measured(MeasurementRun, MeasurementStanding.Established, MeasurementMetrics);
 
     private static DeclaredFamilyExport FamilyWith(DeclaredConfigurationExport configuration) =>
         new(

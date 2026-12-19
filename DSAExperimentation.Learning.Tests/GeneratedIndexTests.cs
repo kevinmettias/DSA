@@ -118,6 +118,7 @@ public sealed partial class GeneratedIndexTests
                 {
                     AssertFact(configuration, DeclaredConfigurations.MeasuredRunKind, configuration.MeasuredRun!);
                     AssertFact(configuration, DeclaredConfigurations.MeasurementStandingKind, configuration.MeasuredStanding!.Value.ToString());
+                    AssertFact(configuration, DeclaredConfigurations.MeasuredMetricsKind, configuration.MeasuredMetrics.ToString());
                 }
             });
     }

@@ -118,11 +118,13 @@ public sealed partial class FamilyDeclarationsTests
 
     [Theory]
     [MemberData(nameof(Families))]
-    public void Measured_NamesItsRunAndStanding_ExactlyWhenStatusIsMeasured(string family) =>
+    public void Measured_NamesItsRunStandingAndMetrics_ExactlyWhenStatusIsMeasured(string family) =>
         Assert.All(Family(family).Configurations, configuration => Assert.True(
             (configuration.Facts.Status == ConfigurationStatus.Measured)
-                == (!string.IsNullOrWhiteSpace(configuration.Facts.MeasuredRun) && configuration.Facts.MeasuredStanding is not null),
-            $"{configuration.Name} is declared {configuration.Facts.Status} with run '{configuration.Facts.MeasuredRun}' and standing '{configuration.Facts.MeasuredStanding}'"));
+                == (!string.IsNullOrWhiteSpace(configuration.Facts.MeasuredRun)
+                    && configuration.Facts.MeasuredStanding is not null
+                    && configuration.Facts.MeasuredMetrics != MeasurementMetric.None),
+            $"{configuration.Name} is declared {configuration.Facts.Status} with run '{configuration.Facts.MeasuredRun}', standing '{configuration.Facts.MeasuredStanding}' and metric '{configuration.Facts.MeasuredMetrics}'"));
 
     // The harness reads a declared family's reason in place of a hand-listed entry (P5.3), so the reason and the flags
     // it explains cannot disagree.

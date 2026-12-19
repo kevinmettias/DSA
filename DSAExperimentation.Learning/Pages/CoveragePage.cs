@@ -8,9 +8,10 @@ namespace DSAExperimentation.Learning.Pages;
 
 // The per-family coverage table (ARCHITECTURE 21.15; phase 5's P5.4): generated from the experiment
 // declarations, one section per family over the review's seven levels - family, contract, dimension,
-// frontier, composition, experimental and discovery - with each configuration's rung, role, status and
-// measurement evidence. A measured configuration names its run and whether the run is exploratory or
-// established; a declaration claiming Measured without both is refused before a page is written.
+// frontier, composition, experimental and discovery - with each configuration's rung, role, status,
+// metric and measurement evidence. A measured configuration names its run, whether the run is
+// exploratory or established, and the metric it reports; a declaration claiming Measured without all
+// three is refused before a page is written.
 internal static class CoveragePage
 {
     private const string Folder = "Coverage";
@@ -122,7 +123,7 @@ internal static class CoveragePage
         var incomparable = configurations.Count(configuration => !configuration.Comparable);
         var measured = configurations
             .Where(configuration => configuration.Status == ConfigurationStatus.Measured)
-            .Select(configuration => $"{configuration.Name} ({configuration.MeasuredRun}, {configuration.MeasuredStanding})")
+            .Select(configuration => $"{configuration.Name} ({configuration.MeasuredRun}, {configuration.MeasuredStanding}; {configuration.MeasuredMetrics})")
             .ToList();
 
         return $"{statuses}; benchmarked {benchmarked} of {configurations.Count}; baseline {(baseline is null ? "none" : $"`{baseline}`")}; incomparable {incomparable}; measured {(measured.Count == 0 ? "none" : string.Join(", ", measured))}";
@@ -154,11 +155,14 @@ internal static class CoveragePage
     private static void AppendConfigurations(StringBuilder text, DeclaredFamilyExport family)
     {
         text.Append("### Configurations").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
-        text.Append("| Configuration | Closed type | Role | Rung | Status | Measurement |").Append(LearningConstants.LineFeed);
-        text.Append("| --- | --- | --- | --- | --- | --- |").Append(LearningConstants.LineFeed);
+        text.Append("| Configuration | Closed type | Role | Rung | Status | Metric | Measurement |").Append(LearningConstants.LineFeed);
+        text.Append("| --- | --- | --- | --- | --- | --- | --- |").Append(LearningConstants.LineFeed);
 
         foreach (var configuration in family.Configurations)
         {
+            var metric = configuration.Status == ConfigurationStatus.Measured
+                ? configuration.MeasuredMetrics.ToString()
+                : NoMeasurement;
             var measurement = configuration.Status == ConfigurationStatus.Measured
                 ? $"{configuration.MeasuredRun} ({configuration.MeasuredStanding})"
                 : NoMeasurement;
@@ -168,6 +172,7 @@ internal static class CoveragePage
                 .Append("` | ").Append(configuration.Role)
                 .Append(" | ").Append(configuration.Rung)
                 .Append(" | ").Append(configuration.Status)
+                .Append(" | ").Append(metric)
                 .Append(" | ").Append(measurement)
                 .Append(" |").Append(LearningConstants.LineFeed);
         }
