@@ -1,6 +1,8 @@
+using DSAExperimentation.Algorithms.Graphs.ShortestPaths;
 using DSAExperimentation.Algorithms.Search.DynamicProgramming;
 using DSAExperimentation.Algorithms.Search.GameSearch;
 using DSAExperimentation.Benchmarks.ProblemSolutions;
+using DSAExperimentation.Benchmarks.StrategySwaps;
 using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Concepts;
@@ -35,6 +37,24 @@ internal sealed record MemoizedRecurrence : Concept
             [RelationshipEnd.LibraryType(typeof(Negamax))]),
         typeof(StoneGameIIIBenchmarks),
         SpecializationKind.Composition);
+
+    // The shortest-path alternative (ARCHITECTURE 21.4): the same optimum over a state space is
+    // stated two ways - a state's result from its sub-states' results by a memoized recurrence, or
+    // the least cost from a source over weighted transitions by shortest-path relaxation. Neither
+    // builds on the other; ShortestPathHeuristicBenchmarks measures the refined engine's arms.
+    public static SpecializationRecord ToShortestPathRelaxation { get; } = new(
+        RelationshipEnd.Concept(typeof(MemoizedRecurrence)),
+        RelationshipEnd.Concept(typeof(ShortestPathRelaxation)),
+        new SpecializationImplementations(
+            [
+                RelationshipEnd.LibraryType(typeof(Memoizer)),
+                RelationshipEnd.LibraryType(typeof(DenseMemoizer)),
+                RelationshipEnd.LibraryType(typeof(Tabulation)),
+                RelationshipEnd.LibraryType(typeof(RollingTabulation)),
+            ],
+            [RelationshipEnd.LibraryType(typeof(ShortestPath))]),
+        typeof(ShortestPathHeuristicBenchmarks),
+        SpecializationKind.AlternativeImplementation);
 
     // States are an arbitrary caller type, valued on first reach, the cache a dictionary: pays per
     // state reached, which costs nothing for the states the search never visits.

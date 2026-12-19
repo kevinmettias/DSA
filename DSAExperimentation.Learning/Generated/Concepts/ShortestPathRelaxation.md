@@ -242,6 +242,98 @@ The distance map and settled set add O(V) state beyond the guard; the frontier c
 entries because relaxation re-pushes rather than decreases; each frontier operation costs O(log V)
 instead of O(1). A* can save states explored, and the predecessor map for a path adds O(V).
 
+### Specialization: Memoized recurrence to Shortest-path relaxation
+
+- from: Memoized recurrence
+- to: Shortest-path relaxation
+- kind: alternative implementation
+- implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
+- implementations realizing Shortest-path relaxation: `DSAExperimentation.Algorithms.Graphs.ShortestPaths.ShortestPath`
+- evidence: DSAExperimentation.Benchmarks.StrategySwaps.ShortestPathHeuristicBenchmarks
+
+### The guarantee added
+
+None - this is an alternative implementation, not a refinement. Both compute the same optimum
+over a state space: the least cost from a source over a weighted transition graph, or the same
+optimum as a state's result built from its sub-states' results by a recurrence. Neither concept's
+guarantee implies the other's; the caller chooses by the space's shape.
+
+### The state and operations removed
+
+Nothing common is removed: the alternatives keep different working state. The recurrence keeps a
+memo cache keyed by state and evaluates sub-states on demand through a call stack; the weighted
+search keeps a distance map, a settled set and a priority frontier and relaxes edges when a state
+settles. Neither replaces the other's machinery.
+
+### The proof obligation
+
+The recurrence needs optimal substructure, overlapping subproblems and a well-founded acyclic
+sub-state dependency graph. The weighted search needs non-negative edge weights (and a consistent
+estimate for A*), a finite reachable graph and addition without overflow across its weight type.
+The two obligations are different; satisfying one does not satisfy the other.
+
+### What fails when the guarantee is false
+
+A cyclic recurrence overflows the forward recursion, where the weighted search can settle a graph
+with cycles when its weights are non-negative. A negative edge breaks the settle-once guarantee of
+Dijkstra while an acyclic recurrence over the same optimization may still be well-founded; an
+overflowing weight type silently reorders the frontier, and a non-total recurrence returns its
+result type's default. Choosing an alternative whose precondition the space lacks gives a confident
+wrong answer or a stack overflow.
+
+### The complexity changed
+
+The recurrence costs O(S · W) time for S reached states and W work per state, with O(S) cache space
+(dictionary or dense range) and O(depth) call stack, reaching only demand-driven states. The
+weighted search with a binary heap costs O((V + E) log V) over the reachable graph's V states and E
+edges, with O(V) distance and settled state and up to O(E) frontier entries; A* explores fewer
+states with an informative consistent estimate. The recurrence pays no per-edge priority-queue cost;
+the search handles cycles and weighted edges the recurrence's dependency form does not state.
+
+### The specialization mechanism
+
+An alternative reduction of one optimization: dynamic programming over a state's sub-state
+dependencies, evaluated once per state by a memoized engine, versus best-first relaxation over
+weighted transitions from a source, settling each state once. Neither is built on the other; they
+share the state-space optimization concept and not code.
+
+### How each property is realized
+
+The recurrence realizes once-per-state by a runtime dictionary or dense array cache with static
+type parameters for state and result, its acyclicity a caller precondition; the weighted search
+realizes settle-once by the settled set and the key order of a static heap type, its
+non-negativity a caller precondition and its graph reached through a successors value with weights.
+
+### The abstractions eliminated
+
+Nothing common is eliminated because the two are alternatives; each avoids the other's machinery.
+The recurrence avoids an explicit weighted graph, priority frontier and settled set; the weighted
+search avoids a sub-state recurrence object and a memo cache keyed by state. Whichever is chosen,
+the other's auxiliary structures are absent.
+
+### The replaced contract
+
+Memoized recurrence answers a start state's result over its sub-state dependency graph; shortest
+path relaxation answers the least cost to each reachable state, or to one target, over non-negative
+weighted edges. Where one optimization can be stated both ways - a state's optimum as a recurrence
+or as the cost of the best path - the two answer the same optimum, and neither contract replaces
+the other.
+
+### The dimensions bound and left open
+
+Bound: none - the record states an alternative implementation, so all dimensions remain the
+implementations' own. Left open: how the state space is presented (sub-state recurrence or
+weighted adjacency), the state and weight types, the cache's representation, the priority queue,
+the heuristic and whether a target stops the search. Eliminated: each alternative's own machinery
+from the other.
+
+### The resource change
+
+The recurrence allocates O(S) cache entries and O(depth) recursion frames with no edge or frontier
+storage; the weighted search allocates O(V) distance and settled storage plus a frontier of up to
+O(E) entries and no memo of sub-state results. The choice trades recursion and memo for a priority
+frontier and distance map over the same optimization.
+
 ## Implementations
 
 A type's line names the curation that claims it, the derived count of enrolled
