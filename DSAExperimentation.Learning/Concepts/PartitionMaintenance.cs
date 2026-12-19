@@ -1,3 +1,6 @@
+using DSAExperimentation.Algorithms.Graphs.Connectivity;
+using DSAExperimentation.Benchmarks.StrategySwaps;
+using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests;
 using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Concepts;
@@ -12,6 +15,23 @@ internal sealed record PartitionMaintenance : Concept
     public override string Title => "Equivalence partition";
 
     public override IReadOnlyList<ConceptFamily> Families => [ConceptFamily.EquivalenceRelations];
+
+    // The undirected-reachability refinement (ARCHITECTURE 21.4): the partition is the one an
+    // undirected graph's edges generate, so it is computed offline from the adjacency by one
+    // multi-root traversal carrying a shared visited set rather than by issuing merges. DisjointSet
+    // and KeyedDisjointSet are the general partition structures; ConnectedComponents is the refined
+    // offline computation, exercised by ConnectedComponentsOrderBenchmarks.
+    public static SpecializationRecord ToReachabilityComponents { get; } = new(
+        RelationshipEnd.Concept(typeof(PartitionMaintenance)),
+        RelationshipEnd.Concept(typeof(ReachabilityComponents)),
+        new SpecializationImplementations(
+            [
+                RelationshipEnd.LibraryType(typeof(DisjointSet)),
+                RelationshipEnd.LibraryType(typeof(KeyedDisjointSet<>)),
+            ],
+            [RelationshipEnd.LibraryType(typeof(ConnectedComponents))]),
+        typeof(ConnectedComponentsOrderBenchmarks),
+        SpecializationKind.Refinement);
 
     // The elements are the dense ids the caller assigns, so the forest is an array and both the
     // parent walk and the rank read are an indexed access.
