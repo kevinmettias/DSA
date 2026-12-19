@@ -13357,8 +13357,8 @@ second and third are written out by hand, once per consumer:
 
 - **P5.6 Core DSA families declared — BUILT 2026-12-18** (the review's High concern: experiment coverage
   remained concentrated in the eight mechanism families; its priority 1).
-  - Built: forty-four core DSA families and 296 configurations were added to the declaration model, taking it to
-    52 families and 355 configurations. Twenty-five generate both law configurations and benchmark arms:
+  - Built: forty-five core DSA families and 298 configurations were added to the declaration model, taking it to
+    53 families and 357 configurations. Twenty-five generate both law configurations and benchmark arms:
     `WindowAggregateConfigurations` (8), `OrderStatisticSetConfigurations` (5),
     `RangeAddRangeQueryConfigurations` (7), `CommonPrefixConfigurations` (5),
     `ParetoFrontierConfigurations` (2), `PropertyMapConfigurations` (6),
@@ -13384,7 +13384,8 @@ second and third are written out by hand, once per consumer:
     `WeightedRepresentationConfigurations` (4, the weighted representation matrix cells),
     `BinaryTreeFoldFormConfigurations` (6, the fold forms moved into the declarations assembly),
     `DecreaseKeyFrontierConfigurations` (5, the decrease-key frontier strategies), `HeapSiftConfigurations`
-    (2, the heap-sift strategies) and `MeldImplementationConfigurations` (8, the meld queue strategies), their
+    (2, the heap-sift strategies), `MeldImplementationConfigurations` (8, the meld queue strategies) and
+    `ConnectedComponentsOrderConfigurations` (2, the connected-components traversal orders), their
     configurations admitted with the reason that they have no generic law suite. `PriorityQueueConfigurations` (25),
     `CompleteTreeHeapConfigurations` (14), `MeldablePriorityQueueConfigurations` (16),
     `IndexedPriorityQueueConfigurations` (8), `WeightedSuccessorsConfigurations` (2),
@@ -13412,7 +13413,7 @@ second and third are written out by hand, once per consumer:
     outside-the-contract baseline.
     `PriorityQueueContractTests` and `IndexedPriorityQueueContractTests` close over `<TQueue, TOrder>`, and the
     indexed stamped-map configuration uses the public `DenseRangeVertices` instead of the tests' internal
-    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 355 configuration rows.
+    `ArrayVertices` fixture. The Learning index and coverage page are regenerated with all 357 configuration rows.
     Core, Learning, generator/declaration, migrated harness and compatibility tests pass; no benchmark timing run
     was made and P5.3's A/A remains pending.
   - Change: extend the declaration model to the core DSA specialization experiments:
@@ -13424,12 +13425,12 @@ second and third are written out by hand, once per consumer:
     maps, fold tiers, array tree walks, visit guards, binary-tree fold forms, binary-tree and weighted
     representation matrix cells, decrease-key frontier, heap-sift and meld strategies, the trie-key hooks and the
     four heap contracts; `DSAExperimentation.Experiments.Generators` writes their law configurations and the
-    thirty-six benchmark declarations' arms (twenty-five law-and-benchmark and eleven benchmark-only, the latter
+    thirty-seven benchmark declarations' arms (twenty-five law-and-benchmark and twelve benchmark-only, the latter
     `ReduceOrderConfigurations`, `TreeFoldEvaluationConfigurations`, `FoldTierConfigurations`,
     `VisitGuardConfigurations`, `ArrayTreeWalkConfigurations`, `BinaryTreeRepresentationConfigurations`,
     `WeightedRepresentationConfigurations`, `BinaryTreeFoldFormConfigurations`,
-    `DecreaseKeyFrontierConfigurations`, `HeapSiftConfigurations` and `MeldImplementationConfigurations`); the
-    declarations tests and Learning export cover them.
+    `DecreaseKeyFrontierConfigurations`, `HeapSiftConfigurations`, `MeldImplementationConfigurations` and
+    `ConnectedComponentsOrderConfigurations`); the declarations tests and Learning export cover them.
   - Done when: the core families' law configurations and benchmark arms are produced from declarations and the
     generated-table, declaration, harness and learning checks pass. No priority-1 family area from the review
     remains open; P5.3's A/A measurement pass is the only remaining phase-5 follow-up.

@@ -1,6 +1,8 @@
-using DSAExperimentation.DataStructures.Graphs.Grids;
 using DSAExperimentation.Algorithms.Graphs.Connectivity;
 using DSAExperimentation.Algorithms.Graphs.Reducing;
+using DSAExperimentation.DataStructures.Graphs.Grids;
+using DSAExperimentation.Experiments.Declarations;
+using DSAExperimentation.Experiments.Families.Traversal;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
@@ -10,7 +12,10 @@ namespace DSAExperimentation.Benchmarks.StrategySwaps;
 // grid is 2x2 land islands separated by one-cell water lanes, deterministic so the workload rebuilds
 // identically; both orders count the same islands, because which component a cell belongs to does
 // not depend on the order its neighbours are visited in.
-public class ConnectedComponentsOrderBenchmarks
+// Its arms are generated from ConnectedComponentsOrderConfigurations (phase 5): one per configuration declared
+// benchmarked, each Arm over the order strategy, the declared baseline marked so; this class keeps the grid.
+[ArmConfigurations(typeof(ConnectedComponentsOrderConfigurations))]
+public partial class ConnectedComponentsOrderBenchmarks
 {
     // Two land cells, then one water cell, along both axes.
     private const int LanePeriod = 3;
@@ -61,17 +66,14 @@ public class ConnectedComponentsOrderBenchmarks
 
     private static bool IsLand(int coordinate) => coordinate % LanePeriod != WaterOffset;
 
+    [ArmTemplate]
     [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark(Baseline = true)]
-    public int DepthFirst()
-        => ConnectedComponents.Count<
-            GridNode, GridTopology<NodePerCell>, GridChildren<NodePerCell>,
-            DepthFirstReduceOrder<GridNode>>(_land);
+    private int Arm<TOrder>(TOrder configuration)
+        where TOrder : struct, IReduceOrderStrategy<GridNode> =>
+        Run(configuration);
 
-    [BenchmarkScope(BenchmarkScope.Execution | BenchmarkScope.Output)]
-    [Benchmark]
-    public int BreadthFirst()
-        => ConnectedComponents.Count<
-            GridNode, GridTopology<NodePerCell>, GridChildren<NodePerCell>,
-            BreadthFirstReduceOrder<GridNode>>(_land);
+    private int Run<TOrder>(TOrder _)
+        where TOrder : struct, IReduceOrderStrategy<GridNode> =>
+        ConnectedComponents.Count<
+            GridNode, GridTopology<NodePerCell>, GridChildren<NodePerCell>, TOrder>(_land);
 }

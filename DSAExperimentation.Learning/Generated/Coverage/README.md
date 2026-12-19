@@ -197,6 +197,25 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | HeapByMaximum | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | General | Closed | Verified | - |
 | IntMinBinaryHeapDedicated | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.IntMinBinaryHeap` | Dedicated | FullySpecialized | Verified | - |
 
+## ConnectedComponentsOrderConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: DepthFirst, BreadthFirst |
+| Contract | `DSAExperimentation.Algorithms.Graphs.Reducing.IReduceOrderStrategy<TNode>` - law suite none |
+| Dimension | roles: General (2) |
+| Frontier | rungs: 4 Closed (2) |
+| Composition | general or partially bound: 2 (DepthFirst, BreadthFirst) |
+| Experimental | Admitted (2); benchmarked 2 of 2; baseline `DepthFirst`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Traversal.ConnectedComponentsOrderConfigurations`; benchmark `ConnectedComponentsOrderBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| DepthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.DepthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Grids.GridNode>` | General | Closed | Admitted | - |
+| BreadthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.BreadthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Grids.GridNode>` | General | Closed | Admitted | - |
+
 ## ContiguousAllocatorConfigurations
 
 | Level | Coverage |
