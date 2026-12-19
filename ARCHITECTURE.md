@@ -4437,7 +4437,8 @@ values unless that measures slower than making and unmaking moves. The foundatio
   mutations were each killed: the last of equal children taken, children compared against the parent
   only, the upward walk stopping below the root, and a step writing only the child. Status: verified; the
   like-for-like comparison - the walk against the hand sifts with shape, storage and order held equal - is
-  possible as an arm of the heap-sift experiment, not admitted until item M.
+  admitted as `HeapSiftConfigurations`' four composed arms (`ComposedSwapSift`, `ComposedHoleSift`,
+  `ComposedBottomUpSift`, `ComposedWalkSift`), over `ComposedHeap<..., BinaryHeapIndex, GrowableIndexedBuffer<int>, ...>`.
 - **The memoizing folds' evaluation dimension (S10, 2026-12-08).** S5 left an iterative DAG fold: the
   tree tier has two evaluation strategies, while the DAG and graph tiers ran only `FoldRecursion`, so a DAG
   or graph deeper than the call stack could not be folded, and `CheckedFold`'s comment held that an
@@ -6737,8 +6738,8 @@ values unless that measures slower than making and unmaking moves. The foundatio
   `BinaryTreeFoldFormBenchmarks`, whose fold forms are static strategies over the dedicated tree, with the fold
   forms moved into the declarations assembly), `DecreaseKeyFrontierConfigurations` (5,
   `DecreaseKeyFrontierBenchmarks`, whose frontier strategies wrap Dijkstra around the indexed heaps and scanned
-  queue), `HeapSiftConfigurations` (2, `HeapSiftBenchmarks`, whose hand-written and general-walk strategies
-  carry the push-pop checksum workload), `MeldImplementationConfigurations` (8,
+  queue), `HeapSiftConfigurations` (6, `HeapSiftBenchmarks`, whose hand-written and general-walk strategies
+  and four composed maintenance strategies carry the push-pop checksum workload), `MeldImplementationConfigurations` (8,
   `MeldImplementationBenchmarks`, whose queue strategies run the meld tournament over the seeded runs) and
   `ConnectedComponentsOrderConfigurations` (2, `ConnectedComponentsOrderBenchmarks`, whose depth-first and
   breadth-first order strategies count the grid's islands through ConnectedComponents' multi-root entry) and
@@ -9605,11 +9606,16 @@ dotnet run -c Release --no-build --project DSAExperimentation.Benchmarks -- inli
   hot call. `BinaryTierOverFormSlots` and `BinaryTierOverDedicatedSlots` each try 36 and both decline
   `InOrderSlotsRecursion.Visit` as recursive/unprofitable; the dedicated arm's instantiation is over `__Canon`, the
   form's over `int`.
-- **Heap sift and fold tiers.** On `HeapSiftBenchmarks.Checksum`, `HandWritten` makes 98 inline attempts and
-  `GeneralWalk` 89; both decline the list growth and exception paths, and the general arm additionally declines
+- **Heap sift and fold tiers.** On `HeapSiftBenchmarks.Checksum`, `HandWritten` makes 98 inline attempts,
+  `GeneralWalk` 89, `ComposedSwapSift` 89, `ComposedHoleSift` 82, `ComposedBottomUpSift` 78 and
+  `ComposedWalkSift` 91; all decline the list growth and exception paths, and the general arm additionally declines
   `TopDownWalk.Walk` as recursive and `TopDownTraversal.Walk` and `HeapArraySuccessors.ChildCountOf` as exceeding
   the inline budget - the wrapper call and the witness constructor's helper, over the witness rebuild per pop the
-  class comment already records. On `FoldTierBenchmarks.Evaluate`, `TreeTier` makes 43 inline attempts,
+  class comment already records. The composed arms decline their hot accessors and maintenance helpers under the
+  same budget (`GrowableIndexedBuffer.Get`/`Set`, `HeapChildren.HighestPriority`, `MinHeapOrder.HasPriority`,
+  `SwapSift.Swap`, `BottomUpSift.PlaceOnPath`, `HeapArray.Set`/`RemoveLast`, `List<int>.get_Item`, and
+  `WalkSift.SiftDown`, besides the recursive `TopDownWalk.Walk`), so the like-for-like maintenance comparison is
+  admitted with its budget effects visible. On `FoldTierBenchmarks.Evaluate`, `TreeTier` makes 43 inline attempts,
   `DagTier` 67 and `GraphTier` 80; the tree tier declines only the recursive `TreeFoldRecursion.Visit` and cold
   paths, while the DAG and graph tiers additionally decline the added memo and guard work (`HashVertexMap.Set`,
   `FoldStack.PopTo`/`Since`, `SizeAlgebra.Combine`, `HashSet<__Canon>.AddIfNotPresent`, `CycleCheckedFold.Close`)

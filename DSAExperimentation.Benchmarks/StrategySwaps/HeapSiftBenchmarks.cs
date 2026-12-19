@@ -3,12 +3,13 @@ using DSAExperimentation.Experiments.Families.PriorityQueues;
 
 namespace DSAExperimentation.Benchmarks.StrategySwaps;
 
-// One push-then-pop workload run through the two sifts: Heap's hand-written SiftUp/SiftDown, and the
-// general top-down walk in HeapByTopology, which reads its child table from W1a's heap-array witness.
-// Both arms draw the same values and pop the same number, so their rolling checksums are equal by
-// construction and the row is the general walk's cost over the array's arithmetic. The derived form
-// rebuilds the witness's child table once per removal; the phase measurement records that, and the
-// A/B decides nothing about which form exists.
+// One push-then-pop workload run through Heap's hand-written SiftUp/SiftDown, the general top-down
+// walk in HeapByTopology (which reads its child table from W1a's heap-array witness), and ComposedHeap
+// over the same binary shape, growable buffer and minimum order with SwapSift, HoleSift, BottomUpSift
+// and WalkSift. The four composed arms hold shape, storage and order equal, so SwapSift against
+// WalkSift is the like-for-like maintenance comparison S9 named; the HandWritten/GeneralWalk pair
+// remains the Heap/HeapByTopology comparison whose witness rebuild is recorded. Every arm draws
+// the same values and pops the same number, so their rolling checksums are equal by construction.
 // Its arms are generated from HeapSiftConfigurations (phase 5): one per configuration declared benchmarked,
 // each Arm over the sift strategy, the declared baseline marked so; this class keeps the drawn values.
 [ArmConfigurations(typeof(HeapSiftConfigurations))]
