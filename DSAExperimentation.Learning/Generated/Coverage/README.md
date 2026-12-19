@@ -865,6 +865,30 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | ScannedList | `DSAExperimentation.DataStructures.Associative.ParetoFrontier<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Associative.MinimizeBothOrder>` | ProblemMinimal | ProblemMinimal | Verified | - |
 | Staircase | `DSAExperimentation.DataStructures.Associative.StaircaseFrontier` | Dedicated | FullySpecialized | Verified | - |
 
+## PointAddRangeQueryConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 7 configurations: Fenwick, SumFenwick, AccumulatingSegmentTree, AccumulatingSumSegmentTree, AccumulatingBottomUp, SqrtBlocks, PlainArray |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.RangeQueries.IPointAddRangeQuery<System.Int32>` - law suite none |
+| Dimension | roles: Dedicated (2), General (3), ProblemMinimal (2) |
+| Frontier | rungs: 4 Closed (3), 6 FullySpecialized (2), 7 ProblemMinimal (2) |
+| Composition | general or partially bound: 3 (AccumulatingSegmentTree, AccumulatingSumSegmentTree, AccumulatingBottomUp) |
+| Experimental | Admitted (7); benchmarked 7 of 7; baseline `Fenwick`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.RangeQueries.PointAddRangeQueryConfigurations`; benchmark `PointAddImplementationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Measurement |
+| --- | --- | --- | --- | --- | --- |
+| Fenwick | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | Dedicated | FullySpecialized | Admitted | - |
+| SumFenwick | `DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int32>` | Dedicated | FullySpecialized | Admitted | - |
+| AccumulatingSegmentTree | `DSAExperimentation.DataStructures.Sequences.Aggregates.PointAssignAsPointAdd<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Admitted | - |
+| AccumulatingSumSegmentTree | `DSAExperimentation.DataStructures.Sequences.Aggregates.PointAssignAsPointAdd<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SumSegmentTree<System.Int32>>` | General | Closed | Admitted | - |
+| AccumulatingBottomUp | `DSAExperimentation.DataStructures.Sequences.Aggregates.PointAssignAsPointAdd<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.BottomUpSegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Admitted | - |
+| SqrtBlocks | `DSAExperimentation.DataStructures.Sequences.Aggregates.SqrtBlocks<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | ProblemMinimal | ProblemMinimal | Admitted | - |
+| PlainArray | `DSAExperimentation.DataStructures.Sequences.Aggregates.PointAddArray<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | ProblemMinimal | ProblemMinimal | Admitted | - |
+
 ## PointRectangleCountsConfigurations
 
 | Level | Coverage |
