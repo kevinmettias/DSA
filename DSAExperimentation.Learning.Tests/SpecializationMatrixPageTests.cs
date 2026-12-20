@@ -33,6 +33,6 @@ public sealed class SpecializationMatrixPageTests
     {
         var content = SpecializationMatrixPage.Render();
 
-        Assert.Equal(2, content.Split("| not yet configured |", StringSplitOptions.None).Length - 1);
+        Assert.Equal(1, content.Split("| not yet configured |", StringSplitOptions.None).Length - 1);
     }
 }

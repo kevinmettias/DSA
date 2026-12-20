@@ -50,4 +50,9 @@ public static class OrderStatisticSetConfigurations
     [Configuration("ComposedUnbalanced", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
     public static ComposedOrderStatisticTree<int, NaturalOrderComparer<int>, NoBalance, SubtreeSize<int>, int> ComposedUnbalanced() =>
         new(default, default);
+
+    /// <summary>The left-leaning red-black tree augmented with subtree sizes.</summary>
+    /// <returns>An empty set.</returns>
+    [Configuration("LeftLeaningRedBlack", Rung.FullySpecialized, ConfigurationRole.Dedicated, ConfigurationStatus.Verified, Benchmarked = true)]
+    public static OrderStatisticLeftLeaningRedBlackTree<int> LeftLeaningRedBlack() => new();
 }

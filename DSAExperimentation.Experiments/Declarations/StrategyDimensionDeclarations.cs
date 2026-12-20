@@ -1508,6 +1508,18 @@ public static class StrategyDimensionDeclarations
             Bound(StrategyDimension.Access, "a key is reached by node navigation", "node navigation"),
             Open(StrategyDimension.Algebra, "the key comparer is injected", "runtime comparer", "natural-order comparer"),
             Bound(StrategyDimension.Augmentation, "each node stores its subtree size", "subtree size")),
+        Template(
+            typeof(OrderStatisticSetConfigurations),
+            "OrderStatisticLeftLeaningRedBlackTree",
+            Rung.FullySpecialized,
+            "A left-leaning red-black tree augmented with subtree sizes to answer ranks and selection.",
+            Bound(StrategyDimension.Topology, "a binary search tree ordered by key", "binary search tree"),
+            Bound(StrategyDimension.ChildOrder, "an in-order walk yields sorted keys", "in-order key order"),
+            Bound(StrategyDimension.Storage, "one linked node per key", "linked tree nodes"),
+            Bound(StrategyDimension.Balance, "left-leaning red-black colour balance", "red-black colour balance"),
+            Bound(StrategyDimension.Access, "a key is reached by node navigation", "node navigation"),
+            Bound(StrategyDimension.Algebra, "the key comparer orders the tree", "runtime comparer"),
+            Bound(StrategyDimension.Augmentation, "each node stores its subtree size", "subtree size")),
 
         // Allocator family.
         Template(
@@ -4259,6 +4271,15 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Balance, "no balance"),
             Select(StrategyDimension.Access, "node navigation"),
             Select(StrategyDimension.Algebra, "natural-order comparer"),
+            Select(StrategyDimension.Augmentation, "subtree size")),
+        Configure(
+            typeof(OrderStatisticSetConfigurations), "LeftLeaningRedBlack", "OrderStatisticLeftLeaningRedBlackTree",
+            Select(StrategyDimension.Topology, "binary search tree"),
+            Select(StrategyDimension.ChildOrder, "in-order key order"),
+            Select(StrategyDimension.Storage, "linked tree nodes"),
+            Select(StrategyDimension.Balance, "red-black colour balance"),
+            Select(StrategyDimension.Access, "node navigation"),
+            Select(StrategyDimension.Algebra, "runtime comparer"),
             Select(StrategyDimension.Augmentation, "subtree size")),
 
         // Allocator family.

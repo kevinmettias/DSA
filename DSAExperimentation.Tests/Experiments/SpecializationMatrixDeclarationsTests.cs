@@ -72,7 +72,6 @@ public sealed class SpecializationMatrixDeclarationsTests
         Assert.Equal(
             [
                 "SearchTrees:General search tree x Ordered set membership and extremes",
-                "SearchTrees:Red-black tree x Order statistics",
             ],
             unconfigured);
     }

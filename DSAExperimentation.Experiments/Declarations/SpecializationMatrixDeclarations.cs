@@ -147,7 +147,7 @@ public static class SpecializationMatrixDeclarations
                 Cell("Treap", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "Treap"),
                 Cell("Binary search tree", "Order statistics", typeof(OrderStatisticSetConfigurations), "ComposedUnbalanced"),
                 Cell("AVL tree", "Order statistics", typeof(OrderStatisticSetConfigurations), "ComposedAvl"),
-                Cell("Red-black tree", "Order statistics"),
+                Cell("Red-black tree", "Order statistics", typeof(OrderStatisticSetConfigurations), "LeftLeaningRedBlack"),
                 Cell("Treap", "Order statistics", typeof(OrderStatisticSetConfigurations), "Treap"),
             ]),
 

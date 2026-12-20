@@ -126,7 +126,7 @@ Algorithms:
 | General search tree | not yet configured | — |
 | Binary search tree | `OrderedSetConfigurations.UnbalancedTree` | `OrderStatisticSetConfigurations.ComposedUnbalanced` |
 | AVL tree | `OrderedSetConfigurations.AvlTree` | `OrderStatisticSetConfigurations.ComposedAvl` |
-| Red-black tree | `OrderedSetConfigurations.LeftLeaningRedBlackTree` | not yet configured |
+| Red-black tree | `OrderedSetConfigurations.LeftLeaningRedBlackTree` | `OrderStatisticSetConfigurations.LeftLeaningRedBlack` |
 | Treap | `OrderedSetConfigurations.Treap` | `OrderStatisticSetConfigurations.Treap` |
 
 ## Labeled transition trees, tries, radix tries and suffix trees
