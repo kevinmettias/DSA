@@ -13,8 +13,11 @@ This file states the rules in force and keeps every stable section number. The d
 measurements, run logs and generated-code inspections are in
 [ARCHITECTURE-EVIDENCE.md](ARCHITECTURE-EVIDENCE.md); how the rules changed and the migration
 decision log are in [ARCHITECTURE-HISTORY.md](ARCHITECTURE-HISTORY.md). The folder and type inventories are in
-[ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md). The companions carry the
-same section numbers, and only this file states rules.
+[ARCHITECTURE-INVENTORY.md](ARCHITECTURE-INVENTORY.md). Work tracking is outside these companions:
+the active ledger, owner queue and recorded objectives are in
+[IMPROVEMENT-WORKLIST.md](IMPROVEMENT-WORKLIST.md), and the closed phase ledgers and loop-decision
+history are in [IMPROVEMENT-WORKLIST-HISTORY.md](IMPROVEMENT-WORKLIST-HISTORY.md). The companions
+carry the same section numbers, and only this file states rules.
 
 Section numbers are stable. Source comments cite them ("ARCHITECTURE 17.9", "§17.3"), so a section
 is rewritten in place and never renumbered, and a new one takes the next free number or a letter
