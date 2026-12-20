@@ -96,9 +96,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 12 configurations: GraphTierOverGraphForm, GraphTierOverDagForm, GraphTierOverTreeForm, GraphTierOverTreeFormTrackedGuard, GraphTierOverDedicatedTree, DagTierOverDagForm, DagTierOverTreeForm, DagTierOverDedicatedTree, TreeTierOverTreeForm, TreeTierOverDedicatedTree, BinaryTierOverFormSlots, BinaryTierOverDedicatedSlots |
 | Contract | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.IBinaryTreeRepresentationStrategy<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (11), 6 FullySpecialized (1) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Open 1); Topology (Bound 1); Arity (Bound 1); ChildOrder (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Open 1); Algebra (Bound 1); Workspace (Open 1); Execution (Open 1); selections 108 |
+| Frontier | configuration rungs: 4 Closed (11), 6 FullySpecialized (1); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (BinaryTreeRepresentation); configurations with selected realizations: 12 |
 | Experimental | Admitted (12); benchmarked 12 of 12; baseline `TreeTierOverDedicatedTree`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations`; benchmark `BinaryTreeRepresentationBenchmarks` |
 
@@ -106,18 +106,18 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| GraphTierOverGraphForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverGraphFormStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| GraphTierOverDagForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverDagFormStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| GraphTierOverTreeForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverTreeFormStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| GraphTierOverTreeFormTrackedGuard | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverTreeFormTrackedGuardStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| GraphTierOverDedicatedTree | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverDedicatedTreeStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| DagTierOverDagForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.DagTierOverDagFormStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| DagTierOverTreeForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.DagTierOverTreeFormStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| DagTierOverDedicatedTree | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.DagTierOverDedicatedTreeStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| TreeTierOverTreeForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.TreeTierOverTreeFormStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| TreeTierOverDedicatedTree | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.TreeTierOverDedicatedTreeStrategy` | Dedicated | FullySpecialized | Admitted | - | - | - | - | - |
-| BinaryTierOverFormSlots | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.BinaryTierOverFormSlotsStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| BinaryTierOverDedicatedSlots | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.BinaryTierOverDedicatedSlotsStrategy` | General | Closed | Admitted | - | - | - | - | - |
+| GraphTierOverGraphForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverGraphFormStrategy` | General | Closed | Admitted | - | - | BinaryTreeRepresentation | Closed | Identity=dense form indices, Topology=binary tree, Arity=two child slots, ChildOrder=left then right, Storage=graph form, Access=graph tier successors, Algebra=height and size, Workspace=reduce visited set, Execution=graph reduction |
+| GraphTierOverDagForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverDagFormStrategy` | General | Closed | Admitted | - | - | BinaryTreeRepresentation | Closed | Identity=dense form indices, Topology=binary tree, Arity=two child slots, ChildOrder=left then right, Storage=dag form, Access=graph tier successors, Algebra=height and size, Workspace=reduce visited set, Execution=graph reduction |
+| GraphTierOverTreeForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverTreeFormStrategy` | General | Closed | Admitted | - | - | BinaryTreeRepresentation | Closed | Identity=dense form indices, Topology=binary tree, Arity=two child slots, ChildOrder=left then right, Storage=tree form, Access=graph tier successors, Algebra=height and size, Workspace=reduce visited set, Execution=graph reduction |
+| GraphTierOverTreeFormTrackedGuard | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverTreeFormTrackedGuardStrategy` | General | Closed | Admitted | - | - | BinaryTreeRepresentation | Closed | Identity=dense form indices, Topology=binary tree, Arity=two child slots, ChildOrder=left then right, Storage=tree form, Access=graph tier successors, Algebra=height and size, Workspace=hash vertex set guard, Execution=graph reduction |
+| GraphTierOverDedicatedTree | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.GraphTierOverDedicatedTreeStrategy` | General | Closed | Admitted | - | - | BinaryTreeRepresentation | Closed | Identity=dense node indices, Topology=binary tree, Arity=two child slots, ChildOrder=left then right, Storage=dedicated tree nodes, Access=graph tier successors, Algebra=height and size, Workspace=hash vertex set guard, Execution=graph reduction |
+| DagTierOverDagForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.DagTierOverDagFormStrategy` | General | Closed | Admitted | - | - | BinaryTreeRepresentation | Closed | Identity=dense form indices, Topology=binary tree, Arity=two child slots, ChildOrder=left then right, Storage=dag form, Access=DAG tier successors, Algebra=height and size, Workspace=DAG memo table, Execution=DAG fold |
+| DagTierOverTreeForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.DagTierOverTreeFormStrategy` | General | Closed | Admitted | - | - | BinaryTreeRepresentation | Closed | Identity=dense form indices, Topology=binary tree, Arity=two child slots, ChildOrder=left then right, Storage=tree form, Access=DAG tier successors, Algebra=height and size, Workspace=DAG memo table, Execution=DAG fold |
+| DagTierOverDedicatedTree | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.DagTierOverDedicatedTreeStrategy` | General | Closed | Admitted | - | - | BinaryTreeRepresentation | Closed | Identity=dense node indices, Topology=binary tree, Arity=two child slots, ChildOrder=left then right, Storage=dedicated tree nodes, Access=DAG tier successors, Algebra=height and size, Workspace=DAG memo table, Execution=DAG fold |
+| TreeTierOverTreeForm | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.TreeTierOverTreeFormStrategy` | General | Closed | Admitted | - | - | BinaryTreeRepresentation | Closed | Identity=dense form indices, Topology=binary tree, Arity=two child slots, ChildOrder=left then right, Storage=tree form, Access=tree tier successors, Algebra=height and size, Workspace=none; recursion stack, Execution=tree metrics |
+| TreeTierOverDedicatedTree | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.TreeTierOverDedicatedTreeStrategy` | Dedicated | FullySpecialized | Admitted | - | - | BinaryTreeRepresentation | Closed | Identity=dense node indices, Topology=binary tree, Arity=two child slots, ChildOrder=left then right, Storage=dedicated tree nodes, Access=tree tier successors, Algebra=height and size, Workspace=none; recursion stack, Execution=tree metrics |
+| BinaryTierOverFormSlots | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.BinaryTierOverFormSlotsStrategy` | General | Closed | Admitted | - | - | BinaryTreeRepresentation | Closed | Identity=dense form indices, Topology=binary tree, Arity=two child slots, ChildOrder=left then right, Storage=form slots, Access=binary tier slots, Algebra=height and size, Workspace=none; recursion stack, Execution=binary slot reduction |
+| BinaryTierOverDedicatedSlots | `DSAExperimentation.Experiments.Families.Trees.BinaryTreeRepresentationConfigurations.BinaryTierOverDedicatedSlotsStrategy` | General | Closed | Admitted | - | - | BinaryTreeRepresentation | Closed | Identity=dense node indices, Topology=binary tree, Arity=two child slots, ChildOrder=left then right, Storage=dedicated tree slots, Access=binary tier slots, Algebra=height and size, Workspace=none; recursion stack, Execution=binary slot reduction |
 
 ## BitboardGameConfigurations
 
@@ -320,9 +320,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 5 configurations: FirstFit, CellScan, BestFit, SizeIndexedInTreap, SizeIndexedInSortedArray |
 | Contract | `DSAExperimentation.Mechanisms.Allocation.IContiguousAllocator` - law suite `ContiguousAllocatorLawTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (2), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Open 1); Algebra (Bound 1); Workspace (Open 1); Execution (Bound 1); selections 35 |
+| Frontier | configuration rungs: 4 Closed (2), 6 FullySpecialized (2), 7 ProblemMinimal (1); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (ContiguousAllocator); configurations with selected realizations: 5 |
 | Experimental | Verified (5); benchmarked 5 of 5; baseline `FirstFit`; incomparable 3; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Allocation.ContiguousAllocatorConfigurations`; benchmark `ContiguousAllocatorBenchmarks` |
 
@@ -330,11 +330,11 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FirstFit | `DSAExperimentation.Mechanisms.Allocation.FirstFitContiguousAllocator` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
-| CellScan | `DSAExperimentation.Mechanisms.Allocation.CellScanContiguousAllocator` | ProblemMinimal | ProblemMinimal | Verified | - | - | - | - | - |
-| BestFit | `DSAExperimentation.Mechanisms.Allocation.BestFitContiguousAllocator` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
-| SizeIndexedInTreap | `DSAExperimentation.Mechanisms.Allocation.SizeIndexedBestFitAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.OrderStatisticTreap<System.Int64>>` | General | Closed | Verified | - | - | - | - | - |
-| SizeIndexedInSortedArray | `DSAExperimentation.Mechanisms.Allocation.SizeIndexedBestFitAllocator<DSAExperimentation.DataStructures.Sequences.Sorted.SortedArraySet<System.Int64>>` | General | Closed | Verified | - | - | - | - | - |
+| FirstFit | `DSAExperimentation.Mechanisms.Allocation.FirstFitContiguousAllocator` | Dedicated | FullySpecialized | Verified | - | - | ContiguousAllocator | Closed | Identity=contiguous identities, Topology=linear address space, Storage=free-list first fit, Access=first-fit scan, Algebra=free-run merging, Workspace=free list, Execution=allocate and free |
+| CellScan | `DSAExperimentation.Mechanisms.Allocation.CellScanContiguousAllocator` | ProblemMinimal | ProblemMinimal | Verified | - | - | ContiguousAllocator | Closed | Identity=contiguous identities, Topology=linear address space, Storage=cell flags, Access=cell flag scan, Algebra=free-run merging, Workspace=cell flags, Execution=allocate and free |
+| BestFit | `DSAExperimentation.Mechanisms.Allocation.BestFitContiguousAllocator` | Dedicated | FullySpecialized | Verified | - | - | ContiguousAllocator | Closed | Identity=contiguous identities, Topology=linear address space, Storage=free-list best fit, Access=best-fit scan, Algebra=free-run merging, Workspace=free list, Execution=allocate and free |
+| SizeIndexedInTreap | `DSAExperimentation.Mechanisms.Allocation.SizeIndexedBestFitAllocator<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.OrderStatisticTreap<System.Int64>>` | General | Closed | Verified | - | - | ContiguousAllocator | Closed | Identity=contiguous identities, Topology=linear address space, Storage=size-indexed free runs, Access=size-indexed lookup, Algebra=free-run merging, Workspace=size-indexed order-statistic treap, Execution=allocate and free |
+| SizeIndexedInSortedArray | `DSAExperimentation.Mechanisms.Allocation.SizeIndexedBestFitAllocator<DSAExperimentation.DataStructures.Sequences.Sorted.SortedArraySet<System.Int64>>` | General | Closed | Verified | - | - | ContiguousAllocator | Closed | Identity=contiguous identities, Topology=linear address space, Storage=size-indexed free runs, Access=size-indexed lookup, Algebra=free-run merging, Workspace=size-indexed sorted array, Execution=allocate and free |
 
 ## CursorSequenceConfigurations
 
@@ -406,9 +406,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 5 configurations: BinaryIndexedHeap, TreeHeapBinary, TreeHeapFourAry, TreeHeapSixteenAry, Scan |
 | Contract | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.IDecreaseKeyFrontierStrategy<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (3), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Arity (Open 1); Storage (Open 1); Balance (NotApplicable 1); Access (Bound 1); Algebra (Bound 1); Workspace (Open 1); Execution (Open 1); selections 40 |
+| Frontier | configuration rungs: 4 Closed (3), 6 FullySpecialized (1), 7 ProblemMinimal (1); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (DecreaseKeyFrontier); configurations with selected realizations: 5 |
 | Experimental | Admitted (5); benchmarked 5 of 5; baseline `BinaryIndexedHeap`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations`; benchmark `DecreaseKeyFrontierBenchmarks` |
 
@@ -416,11 +416,11 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| BinaryIndexedHeap | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.BinaryIndexedHeapStrategy` | Dedicated | FullySpecialized | Admitted | - | - | - | - | - |
-| TreeHeapBinary | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.TreeHeapBinaryStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| TreeHeapFourAry | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.TreeHeapFourAryStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| TreeHeapSixteenAry | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.TreeHeapSixteenAryStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| Scan | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.ScanStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - | - | - | - | - |
+| BinaryIndexedHeap | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.BinaryIndexedHeapStrategy` | Dedicated | FullySpecialized | Admitted | - | - | DecreaseKeyFrontier | Closed | Identity=integer vertices, Topology=weighted graph, Arity=binary shape, Storage=indexed binary heap, Access=frontier insert and decrease key, Algebra=Dijkstra relaxation, Workspace=heap and position index, Execution=decrease-key Dijkstra over binary heap |
+| TreeHeapBinary | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.TreeHeapBinaryStrategy` | General | Closed | Admitted | - | - | DecreaseKeyFrontier | Closed | Identity=integer vertices, Topology=weighted graph, Arity=binary shape, Storage=indexed tree heap over binary shape, Access=frontier insert and decrease key, Algebra=Dijkstra relaxation, Workspace=heap array and positions, Execution=decrease-key Dijkstra over tree heap |
+| TreeHeapFourAry | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.TreeHeapFourAryStrategy` | General | Closed | Admitted | - | - | DecreaseKeyFrontier | Closed | Identity=integer vertices, Topology=weighted graph, Arity=4-ary shape, Storage=indexed tree heap over 4-ary shape, Access=frontier insert and decrease key, Algebra=Dijkstra relaxation, Workspace=heap array and positions, Execution=decrease-key Dijkstra over 4-ary heap |
+| TreeHeapSixteenAry | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.TreeHeapSixteenAryStrategy` | General | Closed | Admitted | - | - | DecreaseKeyFrontier | Closed | Identity=integer vertices, Topology=weighted graph, Arity=16-ary shape, Storage=indexed tree heap over 16-ary shape, Access=frontier insert and decrease key, Algebra=Dijkstra relaxation, Workspace=heap array and positions, Execution=decrease-key Dijkstra over 16-ary heap |
+| Scan | `DSAExperimentation.Experiments.Families.PriorityQueues.DecreaseKeyFrontierConfigurations.ScanStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - | - | DecreaseKeyFrontier | Closed | Identity=integer vertices, Topology=weighted graph, Arity=no tree shape, Storage=scanned queue, Access=frontier insert and decrease key, Algebra=Dijkstra relaxation, Workspace=frontier scan, Execution=decrease-key Dijkstra over scan frontier |
 
 ## DequeConfigurations
 
@@ -727,9 +727,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 6 configurations: StandardDisjointSet, ForestBySizeHalved, ForestNaiveUncompressed, SignedSizes, QuickFindLabels, Reachability |
 | Contract | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.IKruskalPartitionStrategy<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (2), 6 FullySpecialized (2), 7 ProblemMinimal (2) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Open 1); Algebra (Bound 1); Workspace (Open 1); Execution (Bound 1); selections 42 |
+| Frontier | configuration rungs: 4 Closed (2), 6 FullySpecialized (2), 7 ProblemMinimal (2); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (KruskalPartition); configurations with selected realizations: 6 |
 | Experimental | Admitted (6); benchmarked 6 of 6; baseline `StandardDisjointSet`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations`; benchmark `KruskalPartitionBenchmarks` |
 
@@ -737,12 +737,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| StandardDisjointSet | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.StandardDisjointSetStrategy` | Dedicated | FullySpecialized | Admitted | - | - | - | - | - |
-| ForestBySizeHalved | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.ForestBySizeHalvedStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| ForestNaiveUncompressed | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.ForestNaiveUncompressedStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - | - | - | - | - |
-| SignedSizes | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.SignedSizesStrategy` | Dedicated | FullySpecialized | Admitted | - | - | - | - | - |
-| QuickFindLabels | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.QuickFindLabelsStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - | - | - | - | - |
-| Reachability | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.ReachabilityStrategy` | General | Closed | Admitted | - | - | - | - | - |
+| StandardDisjointSet | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.StandardDisjointSetStrategy` | Dedicated | FullySpecialized | Admitted | - | - | KruskalPartition | Closed | Identity=integer vertices, Topology=partition of vertices, Storage=disjoint set arrays, Access=find with path compression, Algebra=union of sets, Workspace=parent and rank arrays, Execution=Kruskal edge filtering |
+| ForestBySizeHalved | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.ForestBySizeHalvedStrategy` | General | Closed | Admitted | - | - | KruskalPartition | Closed | Identity=integer vertices, Topology=partition of vertices, Storage=union-find forest, Access=find with path halving, Algebra=union of sets, Workspace=parent and size arrays, Execution=Kruskal edge filtering |
+| ForestNaiveUncompressed | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.ForestNaiveUncompressedStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - | - | KruskalPartition | Closed | Identity=integer vertices, Topology=partition of vertices, Storage=union-find forest, Access=naive find, Algebra=union of sets, Workspace=parent pointers, Execution=Kruskal edge filtering |
+| SignedSizes | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.SignedSizesStrategy` | Dedicated | FullySpecialized | Admitted | - | - | KruskalPartition | Closed | Identity=integer vertices, Topology=partition of vertices, Storage=single-array signed-size forest, Access=find with path compression, Algebra=union of sets, Workspace=parent and size arrays, Execution=Kruskal edge filtering |
+| QuickFindLabels | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.QuickFindLabelsStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - | - | KruskalPartition | Closed | Identity=integer vertices, Topology=partition of vertices, Storage=label array, Access=quick-find lookup, Algebra=union of sets, Workspace=label per element, Execution=Kruskal edge filtering |
+| Reachability | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.ReachabilityStrategy` | General | Closed | Admitted | - | - | KruskalPartition | Closed | Identity=integer vertices, Topology=partition of vertices, Storage=reachability graph, Access=reachability query, Algebra=union of sets, Workspace=adjacency sets, Execution=Kruskal edge filtering |
 
 ## LfuCacheConfigurations
 
@@ -772,9 +772,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 6 configurations: TourOverSparseTable, TourOverBottomUpSegmentTree, TourOverRecursiveSegmentTree, PreOrderSegmentTree, JumpPointers, Climbing |
 | Contract | `DSAExperimentation.DataStructures.Capabilities.Ancestry.ILowestCommonAncestors` - law suite `LowestCommonAncestorsContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Bound 1); Algebra (Bound 1); Workspace (Open 1); Execution (Open 1); selections 42 |
+| Frontier | configuration rungs: 4 Closed (4), 6 FullySpecialized (1), 7 ProblemMinimal (1); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (LowestCommonAncestor); configurations with selected realizations: 6 |
 | Experimental | Measured (6); benchmarked 6 of 6; baseline `PreOrderSegmentTree`; incomparable 0; measured TourOverSparseTable (run 32, Established; ExecutionTime, AllocatedBytes), TourOverBottomUpSegmentTree (run 32, Established; ExecutionTime, AllocatedBytes), TourOverRecursiveSegmentTree (run 32, Established; ExecutionTime, AllocatedBytes), PreOrderSegmentTree (run 32, Established; ExecutionTime, AllocatedBytes), JumpPointers (run 32, Established; ExecutionTime, AllocatedBytes), Climbing (run 32, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Ancestry.LowestCommonAncestorConfigurations`; benchmark `LowestCommonAncestorBenchmarks`, `LowestCommonAncestorUseBenchmarks` |
 
@@ -782,12 +782,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| TourOverSparseTable | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors<DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) | - | - | - |
-| TourOverBottomUpSegmentTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors<DSAExperimentation.DataStructures.Sequences.Aggregates.BottomUpSegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) | - | - | - |
-| TourOverRecursiveSegmentTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) | - | - | - |
-| PreOrderSegmentTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.PreOrderLowestCommonAncestor` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) | - | - | - |
-| JumpPointers | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.JumpPointerAncestors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) | - | - | - |
-| Climbing | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.ClimbingAncestors` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) | - | - | - |
+| TourOverSparseTable | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors<DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) | LowestCommonAncestor | Closed | Identity=tour positions, Topology=rooted tree, Storage=sparse table, Access=pre-order tour range minimum or ancestor climb, Algebra=minimum depth over the pre-order tour, Workspace=tour positions and sparse table, Execution=sparse table RMQ |
+| TourOverBottomUpSegmentTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors<DSAExperimentation.DataStructures.Sequences.Aggregates.BottomUpSegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) | LowestCommonAncestor | Closed | Identity=tour positions, Topology=rooted tree, Storage=bottom-up segment tree, Access=pre-order tour range minimum or ancestor climb, Algebra=minimum depth over the pre-order tour, Workspace=position array and segment tree, Execution=segment tree RMQ |
+| TourOverRecursiveSegmentTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.TourAncestors<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) | LowestCommonAncestor | Closed | Identity=tour positions, Topology=rooted tree, Storage=recursive segment tree, Access=pre-order tour range minimum or ancestor climb, Algebra=minimum depth over the pre-order tour, Workspace=position array and segment tree, Execution=segment tree RMQ |
+| PreOrderSegmentTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.PreOrderLowestCommonAncestor` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) | LowestCommonAncestor | Closed | Identity=tour positions, Topology=rooted tree, Storage=hard-wired segment tree, Access=pre-order tour range minimum or ancestor climb, Algebra=minimum depth over the pre-order tour, Workspace=hard-wired position tree, Execution=hard-wired segment tree climb |
+| JumpPointers | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.JumpPointerAncestors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) | LowestCommonAncestor | Closed | Identity=tour positions, Topology=rooted tree, Storage=jump pointers, Access=pre-order tour range minimum or ancestor climb, Algebra=minimum depth over the pre-order tour, Workspace=jump table, Execution=power-of-two jumping |
+| Climbing | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.ClimbingAncestors` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 32 (Established) | LowestCommonAncestor | Closed | Identity=tour positions, Topology=rooted tree, Storage=parent links, Access=pre-order tour range minimum or ancestor climb, Algebra=minimum depth over the pre-order tour, Workspace=parent links only, Execution=parent climbing |
 
 ## LruCacheConfigurations
 
@@ -897,9 +897,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 5 configurations: ArrayDirect, ArraySequence, DynamicArraySequence, ListSequence, SegmentedSequence |
 | Contract | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.IMergeSortSequenceStrategy<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (3), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Open 1); Algebra (Bound 1); Workspace (Open 1); Execution (Bound 1); selections 35 |
+| Frontier | configuration rungs: 4 Closed (1), 6 FullySpecialized (3), 7 ProblemMinimal (1); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (MergeSortSequence); configurations with selected realizations: 5 |
 | Experimental | Admitted (5); benchmarked 5 of 5; baseline `ArrayDirect`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations`; benchmark `MergeSortSequenceBenchmarks` |
 
@@ -907,11 +907,11 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ArrayDirect | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.ArrayDirectStrategy` | Dedicated | FullySpecialized | Admitted | - | - | - | - | - |
-| ArraySequence | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.ArraySequenceStrategy` | Dedicated | FullySpecialized | Admitted | - | - | - | - | - |
-| DynamicArraySequence | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.DynamicArraySequenceStrategy` | Dedicated | FullySpecialized | Admitted | - | - | - | - | - |
-| ListSequence | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.ListSequenceStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| SegmentedSequence | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.SegmentedSequenceStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - | - | - | - | - |
+| ArrayDirect | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.ArrayDirectStrategy` | Dedicated | FullySpecialized | Admitted | - | - | MergeSortSequence | Closed | Identity=integer values, Topology=linear sequence, Storage=direct array overload, Access=array direct copy, Algebra=merge sort order, Workspace=array overload storage, Execution=merge sort |
+| ArraySequence | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.ArraySequenceStrategy` | Dedicated | FullySpecialized | Admitted | - | - | MergeSortSequence | Closed | Identity=integer values, Topology=linear sequence, Storage=fixed array, Access=sequence index access, Algebra=merge sort order, Workspace=sequence storage, Execution=merge sort |
+| DynamicArraySequence | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.DynamicArraySequenceStrategy` | Dedicated | FullySpecialized | Admitted | - | - | MergeSortSequence | Closed | Identity=integer values, Topology=linear sequence, Storage=dynamic array, Access=sequence index access, Algebra=merge sort order, Workspace=sequence storage, Execution=merge sort |
+| ListSequence | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.ListSequenceStrategy` | General | Closed | Admitted | - | - | MergeSortSequence | Closed | Identity=integer values, Topology=linear sequence, Storage=BCL list, Access=sequence index access, Algebra=merge sort order, Workspace=sequence storage, Execution=merge sort |
+| SegmentedSequence | `DSAExperimentation.Experiments.Families.Sequences.MergeSortSequenceConfigurations.SegmentedSequenceStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - | - | MergeSortSequence | Closed | Identity=integer values, Topology=linear sequence, Storage=segmented blocks, Access=sequence index access, Algebra=merge sort order, Workspace=sequence storage, Execution=merge sort |
 
 ## MultiPatternMatcherConfigurations
 
@@ -1083,9 +1083,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 8 configurations: KdTree, Buckets, CountsInMatrixFenwick, CountsInRowFenwick, CountsInSumFenwickRows, CountsInSqrtBlockRows, CountsInScan, Listed |
 | Contract | `DSAExperimentation.DataStructures.Capabilities.Spatial.IPointRectangleCounts` - law suite `PointRectangleCountsContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (5), 6 FullySpecialized (1), 7 ProblemMinimal (2) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Open 1); Algebra (Bound 1); Workspace (Bound 1); Execution (Bound 1); selections 56 |
+| Frontier | configuration rungs: 4 Closed (5), 6 FullySpecialized (1), 7 ProblemMinimal (2); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (PointRectangleCounts); configurations with selected realizations: 8 |
 | Experimental | Verified (1), Measured (7); benchmarked 7 of 8; baseline `KdTree`; incomparable 0; measured KdTree (run 31, Established; ExecutionTime, AllocatedBytes), Buckets (run 31, Established; ExecutionTime, AllocatedBytes), CountsInMatrixFenwick (run 31, Established; ExecutionTime, AllocatedBytes), CountsInRowFenwick (run 31, Established; ExecutionTime, AllocatedBytes), CountsInSumFenwickRows (run 31, Established; ExecutionTime, AllocatedBytes), CountsInSqrtBlockRows (run 31, Established; ExecutionTime, AllocatedBytes), Listed (run 31, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Spatial.PointRectangleCountsConfigurations`; benchmark `SpatialCountImplementationBenchmarks`, `SpatialCountUseBenchmarks` |
 
@@ -1093,14 +1093,14 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| KdTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Spatial.PointKdTree` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| Buckets | `DSAExperimentation.DataStructures.Associative.Spatial.GridBuckets` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| CountsInMatrixFenwick | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.MatrixFenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| CountsInRowFenwick | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RowFenwickTrees<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| CountsInSumFenwickRows | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| CountsInSqrtBlockRows | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SqrtBlocks<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| CountsInScan | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixScan<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | ProblemMinimal | ProblemMinimal | Verified | - | - | - | - | - |
-| Listed | `DSAExperimentation.DataStructures.Associative.Spatial.PointList` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
+| KdTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Spatial.PointKdTree` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PointRectangleCounts | Closed | Identity=grid points, Topology=two-dimensional point set, Storage=k-d tree, Access=k-d range traversal, Algebra=addition of point counts, Workspace=counts per cell or node, Execution=point insertion and rectangle count |
+| Buckets | `DSAExperimentation.DataStructures.Associative.Spatial.GridBuckets` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PointRectangleCounts | Closed | Identity=grid points, Topology=two-dimensional point set, Storage=grid buckets, Access=bucket scan, Algebra=addition of point counts, Workspace=counts per cell or node, Execution=point insertion and rectangle count |
+| CountsInMatrixFenwick | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.MatrixFenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PointRectangleCounts | Closed | Identity=grid points, Topology=two-dimensional point set, Storage=2-D Fenwick matrix, Access=Fenwick prefix query, Algebra=addition of point counts, Workspace=counts per cell or node, Execution=point insertion and rectangle count |
+| CountsInRowFenwick | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.RowFenwickTrees<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PointRectangleCounts | Closed | Identity=grid points, Topology=two-dimensional point set, Storage=fixed row Fenwick trees, Access=row prefix query, Algebra=addition of point counts, Workspace=counts per cell or node, Execution=point insertion and rectangle count |
+| CountsInSumFenwickRows | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PointRectangleCounts | Closed | Identity=grid points, Topology=two-dimensional point set, Storage=general rows over sum Fenwick trees, Access=row prefix query, Algebra=addition of point counts, Workspace=counts per cell or node, Execution=point insertion and rectangle count |
+| CountsInSqrtBlockRows | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.RowPointAddRangeQueries<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>, DSAExperimentation.DataStructures.Sequences.Aggregates.SqrtBlocks<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PointRectangleCounts | Closed | Identity=grid points, Topology=two-dimensional point set, Storage=general rows over square-root blocks, Access=square-root block query, Algebra=addition of point counts, Workspace=counts per cell or node, Execution=point insertion and rectangle count |
+| CountsInScan | `DSAExperimentation.DataStructures.Associative.Spatial.GridCounts<DSAExperimentation.DataStructures.Sequences.Aggregates.MatrixScan<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>>` | ProblemMinimal | ProblemMinimal | Verified | - | - | PointRectangleCounts | Closed | Identity=grid points, Topology=two-dimensional point set, Storage=cell scan matrix, Access=cell scan, Algebra=addition of point counts, Workspace=counts per cell or node, Execution=point insertion and rectangle count |
+| Listed | `DSAExperimentation.DataStructures.Associative.Spatial.PointList` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PointRectangleCounts | Closed | Identity=grid points, Topology=two-dimensional point set, Storage=point list, Access=point list scan, Algebra=addition of point counts, Workspace=counts per cell or node, Execution=point insertion and rectangle count |
 
 ## PredecessorsConfigurations
 
