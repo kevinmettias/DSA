@@ -21,7 +21,7 @@ public sealed partial class FamilyDeclarationsTests
              "CompleteTreeHeapConfigurations", "ConnectFourSearchConfigurations", "ConnectedComponentsOrderConfigurations", "ContiguousAllocatorConfigurations", "CursorSequenceConfigurations",
              "DagSuccessorContractsConfigurations", "DeadlineQueueConfigurations", "DecreaseKeyFrontierConfigurations", "DequeConfigurations", "DisjointSetsConfigurations", "ExpiringSetConfigurations",
              "FoldTierConfigurations", "GenerationalArenaConfigurations", "GomokuSearchConfigurations", "GridShortestPathConfigurations", "HammingMutationSearchConfigurations", "HammingValueDistanceConfigurations", "HeapSiftConfigurations",
-             "IndexedPriorityQueueConfigurations", "IntervalOverlapConfigurations", "KeyedDisjointSetsConfigurations", "KruskalPartitionConfigurations", "LfuCacheConfigurations",
+             "IndexedPriorityQueueConfigurations", "IntervalOverlapConfigurations", "KeyedDisjointSetsConfigurations", "KruskalPartitionConfigurations", "LabeledTransitionTreeConfigurations", "LfuCacheConfigurations",
              "LowestCommonAncestorConfigurations", "LruCacheConfigurations", "MaxXorSetConfigurations",
              "MeldImplementationConfigurations", "MeldablePriorityQueueConfigurations", "MergeSortSequenceConfigurations",
              "MultiPatternMatcherConfigurations", "MutableSequenceConfigurations", "OrderStatisticSetConfigurations",

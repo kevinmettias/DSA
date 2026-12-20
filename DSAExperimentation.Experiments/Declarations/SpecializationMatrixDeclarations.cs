@@ -1,3 +1,4 @@
+using DSAExperimentation.Experiments.Families.Graphs;
 using DSAExperimentation.Experiments.Families.OrderedSets;
 using DSAExperimentation.Experiments.Families.PriorityQueues;
 using DSAExperimentation.Experiments.Families.RangeQueries;
@@ -170,7 +171,8 @@ public static class SpecializationMatrixDeclarations
                 Algorithm("Substring occurrence", "count and enumerate occurrences of a pattern in one text"),
             ],
             [
-                Cell("General labeled transition tree", "Labeled transition walk"),
+                Cell("General labeled transition tree", "Labeled transition walk", typeof(LabeledTransitionTreeConfigurations), "GeneralTransitionTree"),
+                Cell("Trie", "Labeled transition walk", typeof(LabeledTransitionTreeConfigurations), "PrefixTrie"),
                 Cell("Trie", "Prefix lookup", typeof(PrefixMapConfigurations), "TrieOverDenseSlots"),
                 Cell("Radix trie", "Prefix lookup", typeof(PrefixMapConfigurations), "RadixTrie"),
                 Cell("Suffix tree", "Substring occurrence", typeof(SubstringIndexConfigurations), "CompressedSuffixTree"),

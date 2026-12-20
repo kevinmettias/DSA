@@ -744,6 +744,25 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | QuickFindLabels | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.QuickFindLabelsStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - | - | KruskalPartition | Closed | Identity=integer vertices, Topology=partition of vertices, Storage=label array, Access=quick-find lookup, Algebra=union of sets, Workspace=label per element, Execution=Kruskal edge filtering |
 | Reachability | `DSAExperimentation.Experiments.Families.Partitions.KruskalPartitionConfigurations.ReachabilityStrategy` | General | Closed | Admitted | - | - | KruskalPartition | Closed | Identity=integer vertices, Topology=partition of vertices, Storage=reachability graph, Access=reachability query, Algebra=union of sets, Workspace=adjacency sets, Execution=Kruskal edge filtering |
 
+## LabeledTransitionTreeConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 2 configurations: GeneralTransitionTree, PrefixTrie |
+| Contract | `DSAExperimentation.Experiments.Families.Graphs.LabeledTransitionTreeConfigurations.ILabeledTransitionTreeStrategy<TSelf>` - law suite none |
+| Dimension | templates 2: Identity (Bound 2); Topology (Bound 2); Storage (Bound 2); Balance (NotApplicable 2); Access (Bound 2); Workspace (Bound 2); Execution (Bound 2); selections 12 |
+| Frontier | configuration rungs: 4 Closed (2); template rungs: 4 Closed (2) |
+| Composition | composed templates: none; configurations with selected realizations: 2 |
+| Experimental | Admitted (2); benchmarked 2 of 2; baseline `GeneralTransitionTree`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.LabeledTransitionTreeConfigurations`; benchmark `LabeledTransitionTreeBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GeneralTransitionTree | `DSAExperimentation.Experiments.Families.Graphs.LabeledTransitionTreeConfigurations.GeneralTransitionTreeStrategy` | General | Closed | Admitted | - | - | GeneralTransitionTree | Closed | Identity=dense state indices, Topology=labeled transition tree, Storage=transition maps per state, Access=labeled transition lookup, Workspace=state transition maps, Execution=root-to-probe walk |
+| PrefixTrie | `DSAExperimentation.Experiments.Families.Graphs.LabeledTransitionTreeConfigurations.PrefixTrieStrategy` | General | Closed | Admitted | - | - | PrefixTrie | Closed | Identity=trie node references, Topology=prefix tree, Storage=dense slots per node, Access=labeled transition lookup, Workspace=trie nodes, Execution=root-to-probe walk |
+
 ## LfuCacheConfigurations
 
 | Level | Coverage |

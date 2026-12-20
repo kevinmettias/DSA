@@ -73,7 +73,6 @@ public sealed class SpecializationMatrixDeclarationsTests
             [
                 "SearchTrees:General search tree x Ordered set membership and extremes",
                 "SearchTrees:Red-black tree x Order statistics",
-                "PrefixTries:General labeled transition tree x Labeled transition walk",
             ],
             unconfigured);
     }

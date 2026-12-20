@@ -152,8 +152,8 @@ Algorithms:
 
 | Representation | Labeled transition walk | Prefix lookup | Substring occurrence |
 | --- | --- | --- | --- |
-| General labeled transition tree | not yet configured | — | — |
-| Trie | — | `PrefixMapConfigurations.TrieOverDenseSlots` | — |
+| General labeled transition tree | `LabeledTransitionTreeConfigurations.GeneralTransitionTree` | — | — |
+| Trie | `LabeledTransitionTreeConfigurations.PrefixTrie` | `PrefixMapConfigurations.TrieOverDenseSlots` | — |
 | Radix trie | — | `PrefixMapConfigurations.RadixTrie` | — |
 | Suffix tree | — | — | `SubstringIndexConfigurations.CompressedSuffixTree` |
 
