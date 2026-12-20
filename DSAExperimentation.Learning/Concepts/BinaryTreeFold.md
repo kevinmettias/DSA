@@ -2,11 +2,14 @@
 
 ## Definition
 
-The tree fold once each node has at most two ordered child slots, so a node combines a left result and
-a right result by name. It is the shape a hand-written `BinaryTreeNode` recursion occupies: a height is
-one plus the taller child, a verdict is the conjunction over both subtrees, and a best path either
-passes through the node or lies within one child. The library reaches it by folding with `TreeFold`
-over `BinaryTreeTopology`, which presents a node's present slots left before right.
+The tree fold once each node has at most two named child positions, so a node combines a left result
+and a right result by name. Constraining a rooted tree to that shape is a mathematical refinement of
+the general rooted tree; whether the two positions are represented by fields, array indices or labeled
+graph edges is a separate representation decision. It is the shape a hand-written `BinaryTreeNode`
+recursion occupies: a height is one plus the taller child, a verdict is the conjunction over both
+subtrees, and a best path either passes through the node or lies within one child. The library reaches
+it by folding with `TreeFold` over `BinaryTreeTopology`, which presents a node's present slots left
+before right.
 
 ## Mathematical foundations
 
@@ -77,13 +80,14 @@ type argument is a struct witness, so the closing type is its own instantiation 
 
 ## Specialization axes
 
-The axis from the tree tier is the child shape: two ordered slots in place of an arbitrary child list,
-which is a representation choice and not a new guarantee. Within the shape, the algebra is the axis
-that matters - height, balanced verdict, shortest leaf, bent-path extremum, or diameter - and each is a
-different composition of the same two reports. A third axis is whether the application is written as a
-hand-written `BinaryTreeNode` recursion or as a `TreeFold`/`TreeMetrics` call, which changes the
-machinery and not the recurrence. The page's related-concepts section records the refinement; this
-section names only what varies.
+The step from a general rooted tree to a binary tree is a mathematical refinement: at most two named
+child positions is an additional guarantee, not merely a representation choice. How those positions are
+represented - fields, array indices or labeled graph edges through a slots source - is the separate
+representation axis. Within the shape, the algebra is the axis that matters - height, balanced verdict,
+shortest leaf, bent-path product, or diameter - and each is a different composition of the same two
+reports. A third axis is whether the application is written as a hand-written `BinaryTreeNode`
+recursion or as a `TreeFold`/`TreeMetrics` call, which changes the machinery and not the recurrence.
+The page's related-concepts section records the refinement; this section names only what varies.
 
 ## Failure conditions
 
@@ -98,16 +102,32 @@ the limit case for stack space. A missing topology witness means the tier cannot
 
 ## Deviations
 
-The maximum path sum deviates from the fold in a way the shape makes unavoidable: the answer is not
-the root's report. Each node reports the best downward gain a parent may extend, `value + max(0,
-leftGain, rightGain)`, while the best path that bends through the node, `value + left + right`, is
-recorded in a running best carried beside the recursion because no parent may extend a bent path. The
-limit is mathematical - the recurrence has two parts, one compositional and one global - and the
-library adds a second limit: its catamorphism returns only the per-node value, so the global part
-travels in a `ref` parameter rather than through the algebra. Diameter is the contrasting case, where
-the pair (height, best path) is itself the folded value and so stays compositional. The two reference
-strategies deviate from the single pass: the top-down balance check and the per-node height
-recomputation derive their answers without the fold and pay a higher cost for it.
+Maximum path sum does not require a deviation from the fold. Generalizing the algebra's result type to a
+product report removes the apparent need for external mutable state:
+
+    Report:
+        BestDownwardGain
+        BestPathAnywhere
+
+    DownwardGain =
+        value + max(0, left.DownwardGain, right.DownwardGain)
+
+    BestPathAnywhere =
+        max(
+            left.BestPathAnywhere,
+            right.BestPathAnywhere,
+            value
+                + max(0, left.DownwardGain)
+                + max(0, right.DownwardGain)
+        )
+
+The empty report is `(0, int.MinValue)`, so a missing side contributes no path and no gain. The root's
+`BestPathAnywhere` is the answer, and the recurrence is a pure product fold just as diameter's
+`(height, best path)` report is. The interview strategy `MaxPathSumByGainRecursion` keeps a running
+`ref best` instead, which is an implementation choice for that loop, not a mathematical necessity; the
+library's catamorphism could carry the same product through its result type. The two reference
+strategies outside this variation deviate from the single pass: the top-down balance check and the
+per-node height recomputation derive their answers without the fold and pay a higher cost for it.
 
 ## Complexity
 
@@ -126,11 +146,12 @@ O(n log n) on a balanced tree, for `n <= 10^4`, where the fold on the tree page 
 
 Ask "what does a subtree need to report upward, and is that enough for the parent?" For height it is
 one integer; for balance it is a height plus a verdict, which can be a marker; for diameter it is a
-height plus the best path within the subtree. Write the post-order recursion returning exactly that
-report, with a missing child contributing the identity (zero height). If the answer is an extremum
-over all nodes as well - the maximum path sum is the clearest case - either fold a pair that carries
-the global part to the root, or carry a running best beside the recursion when the parent cannot
-extend it; say which and why. The minimal solution drops the generic algebra and writes the recursion
+height plus the best path within the subtree; for maximum path sum it is a product of the best
+downward gain and the best path anywhere in the subtree. Write the post-order recursion returning
+exactly that report, with a missing child contributing the identity (zero height and no path). A
+running mutable accumulator alongside the recursion is an implementation choice that avoids widening
+the result type, not a mathematical requirement: the product report carries the global part to the
+root and keeps the fold pure. The minimal solution drops the generic algebra and writes the recursion
 over `Left` and `Right` directly, but the reasoning is the same: the report is what makes one visit
 per node correct, and the shape of the report decides whether the answer is at the root or beside it.
 
@@ -165,8 +186,9 @@ Per node the span, its length test and the result-stack writes go.
 
 ### The specialization mechanism
 
-A parameter fixed - arity bound to two - and a representation chosen, positional slots in place of a
-compacted child list.
+A mathematical refinement binds arity to at most two named child positions; how those positions are
+represented through a slots source - fields, array indices or labeled graph edges - is the separate
+representation decision.
 
 ### How each property is realized
 

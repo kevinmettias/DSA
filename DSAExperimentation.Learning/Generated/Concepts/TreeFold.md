@@ -263,8 +263,9 @@ Per node the span, its length test and the result-stack writes go.
 
 ### The specialization mechanism
 
-A parameter fixed - arity bound to two - and a representation chosen, positional slots in place of a
-compacted child list.
+A mathematical refinement binds arity to at most two named child positions; how those positions are
+represented through a slots source - fields, array indices or labeled graph edges - is the separate
+representation decision.
 
 ### How each property is realized
 

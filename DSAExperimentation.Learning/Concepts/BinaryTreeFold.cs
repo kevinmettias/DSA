@@ -2,9 +2,10 @@ using DSAExperimentation.Learning.Model;
 
 namespace DSAExperimentation.Learning.Concepts;
 
-// The binary-tree fold (ARCHITECTURE 21.4): the tree fold once each node has at most two ordered child
-// slots, so a node's result combines its left and right results by name. It is the tier a hand-written
-// BinaryTreeNode recursion occupies; its variations say what the two-child algebra computes.
+// The binary-tree fold (ARCHITECTURE 21.4): the tree fold once each node has at most two named child
+// positions, a mathematical refinement of the general rooted tree rather than a representation choice;
+// how those positions are represented is a separate decision. Its variations say what the two-child
+// algebra computes, including the product reports for diameter and maximum path sum.
 internal sealed record BinaryTreeFold : Concept
 {
     public override string Title => "Binary-tree fold";
@@ -35,12 +36,13 @@ internal sealed record BinaryTreeFold : Concept
         Change = "a missing side defers to the side that is present, so a one-child node may be followed down its long side",
     };
 
-    // A side accumulator keeps the best path that bends through a node, which no parent may extend.
+    // The product report carries both the best downward gain and the best path anywhere; generalizing the
+    // result type keeps the fold pure and leaves a mutable accumulator as an implementation choice.
     public static Variation BentPathExtremum { get; } = new()
     {
         Concept = typeof(BinaryTreeFold),
         Title = "Bent path extremum",
-        Change = "each node returns the best gain a parent may extend upward while a side accumulator keeps the best path that bends through it",
+        Change = "each node returns a product report of its best downward gain and the best path anywhere in its subtree, so the fold needs no external mutable state",
     };
 
     // Each node returns the best path through it beside its height, and the root's best is the answer.
