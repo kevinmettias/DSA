@@ -32,6 +32,38 @@ public sealed partial class SpecializationSemanticsTests
         AssertNoFindings(findings);
     }
 
+    [Fact]
+    public void EveryConceptSpecializationRelationship_HasASpecializationRecord()
+    {
+        var records = Records();
+        var findings = CuratedRelationships.All
+            .Where(relationship => relationship.From.Kind == RelationshipEndKind.Concept
+                && relationship.To.Kind == RelationshipEndKind.Concept
+                && relationship.Kind is RelationshipKind.Refines or RelationshipKind.Represents
+                    or RelationshipKind.Composes or RelationshipKind.ReducesTo or RelationshipKind.AlternativeTo)
+            .Where(relationship => !records.Any(record => Matches(record, relationship)))
+            .Select(relationship => $"{relationship.From.Identity} {relationship.Kind} {relationship.To.Identity} has no specialization record.")
+            .ToList();
+
+        AssertNoFindings(findings);
+    }
+
+    private static bool Matches(SpecializationRecord record, Relationship relationship) => relationship.Kind switch
+    {
+        RelationshipKind.Refines => record.Kind == SpecializationKind.Refinement
+            && record.From.Type == relationship.To.Type && record.To.Type == relationship.From.Type,
+        RelationshipKind.Represents => record.Kind == SpecializationKind.Representation
+            && record.From.Type == relationship.To.Type && record.To.Type == relationship.From.Type,
+        RelationshipKind.Composes => record.Kind == SpecializationKind.Composition
+            && record.From.Type == relationship.To.Type && record.To.Type == relationship.From.Type,
+        RelationshipKind.ReducesTo => record.Kind == SpecializationKind.Reduction
+            && record.From.Type == relationship.From.Type && record.To.Type == relationship.To.Type,
+        RelationshipKind.AlternativeTo => record.Kind == SpecializationKind.AlternativeImplementation
+            && ((record.From.Type == relationship.From.Type && record.To.Type == relationship.To.Type)
+                || (record.From.Type == relationship.To.Type && record.To.Type == relationship.From.Type)),
+        _ => false,
+    };
+
     private static IReadOnlyList<SpecializationRecord> Records() =>
         [.. ConceptSet.TypesIn(typeof(Concept).Assembly).SelectMany(ConceptSet.SpecializationRecordsOf)];
 
