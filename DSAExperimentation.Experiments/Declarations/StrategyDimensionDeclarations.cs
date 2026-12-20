@@ -1,4 +1,6 @@
 using DSAExperimentation.Experiments.Families.Allocation;
+using DSAExperimentation.Experiments.Families.Arenas;
+using DSAExperimentation.Experiments.Families.Caches;
 using DSAExperimentation.Experiments.Families.Folding;
 using DSAExperimentation.Experiments.Families.OrderedSets;
 using DSAExperimentation.Experiments.Families.PatternSets;
@@ -1545,6 +1547,122 @@ public static class StrategyDimensionDeclarations
             Bound(StrategyDimension.Access, "the first free flag is found by scanning", "first free flag scan"),
             Bound(StrategyDimension.Workspace, "the free flags array is the storage", "free flags array"),
             Bound(StrategyDimension.Execution, "scan for the first free flag on allocate", "scan for first free")),
+
+        // Generational arena family.
+        Template(
+            typeof(GenerationalArenaConfigurations),
+            "GenerationalArena",
+            Rung.StaticallyComposed,
+            "Holds values in reusable slots over any injected slot allocator and generation rule.",
+            Open(StrategyDimension.Identity, "the generation rule decides how a spent slot's handle becomes stale", "wrapping generation rule", "retiring generation rule"),
+            Open(StrategyDimension.Storage, "values and generations live in arrays indexed by the injected slot choice", "smallest-free slots", "priority-queue slots", "scanned slots", "free-list slots"),
+            NotApplicable(StrategyDimension.Balance, "slot reuse is allocation policy; the arena keeps no shape to balance"),
+            Bound(StrategyDimension.Access, "a handle names its slot and generation", "handle slot and generation"),
+            Bound(StrategyDimension.Workspace, "value, generation and occupancy arrays plus the slot allocator", "slot arrays and allocator"),
+            Bound(StrategyDimension.Execution, "insert allocates a slot; remove advances or retires the generation", "slot allocation and release")),
+        Template(
+            typeof(GenerationalArenaConfigurations),
+            "DenseGenerationalArena",
+            Rung.Closed,
+            "Packs live values contiguously while generational handles name each value's packed position.",
+            Bound(StrategyDimension.Identity, "handles wrap as the slot arena's generations do", "wrapping generation rule"),
+            Bound(StrategyDimension.Storage, "packed value and owner arrays with the inner arena mapping handles to positions", "densely packed values array"),
+            NotApplicable(StrategyDimension.Balance, "removal swaps the last packed value into the hole; no balancing policy"),
+            Bound(StrategyDimension.Access, "a handle resolves through the inner arena to a packed position", "handle to packed position"),
+            Bound(StrategyDimension.Workspace, "packed value and owner arrays plus the inner arena", "packed arrays and inner arena"),
+            Bound(StrategyDimension.Execution, "remove moves the last packed value into the hole and repoints its handle", "swap with last and repoint")),
+        Template(
+            typeof(GenerationalArenaConfigurations),
+            "FreeListArena",
+            Rung.FullySpecialized,
+            "Fuses the free list inside the arena: slot state and generation arrays serve allocation directly.",
+            Bound(StrategyDimension.Identity, "the generation wraps on release", "wrapping generation rule"),
+            Bound(StrategyDimension.Storage, "fused free-list arrays hold slots, generations and links", "fused free-list arrays"),
+            NotApplicable(StrategyDimension.Balance, "a fused free list has no shape to balance"),
+            Bound(StrategyDimension.Access, "a handle names its slot and generation", "handle slot and generation"),
+            Bound(StrategyDimension.Workspace, "the fused arrays are the storage", "fused arrays"),
+            Bound(StrategyDimension.Execution, "free-list allocation and removal in one structure", "fused free-list operations")),
+        Template(
+            typeof(GenerationalArenaConfigurations),
+            "PermanentHandleArena",
+            Rung.Closed,
+            "A slot arena over retiring generations whose slots are never released once spent.",
+            Bound(StrategyDimension.Identity, "the generation retires the slot instead of wrapping", "retiring generation rule"),
+            Bound(StrategyDimension.Storage, "slot arrays over the smallest-free slot allocator", "slot arrays"),
+            NotApplicable(StrategyDimension.Balance, "slot reuse is allocation policy; no balancing policy"),
+            Bound(StrategyDimension.Access, "a handle names its slot and generation", "handle slot and generation"),
+            Bound(StrategyDimension.Workspace, "value, generation and occupancy arrays plus the slot allocator", "slot arrays and allocator"),
+            Bound(StrategyDimension.Execution, "permanent handle allocation through the retiring arena", "slot allocation and release")),
+
+        // LRU cache family.
+        Template(
+            typeof(LruCacheConfigurations),
+            "LruCache",
+            Rung.FullySpecialized,
+            "A hash map beside an intrusive recency list moves a used entry to the head and evicts the tail.",
+            Bound(StrategyDimension.Identity, "keys are int values", "integer keys"),
+            Bound(StrategyDimension.Storage, "a hash map holds entries linked in recency order", "hash map with intrusive recency list"),
+            NotApplicable(StrategyDimension.Balance, "eviction is recency order, not a tree balance policy"),
+            Bound(StrategyDimension.Access, "a key is found by hash map lookup", "map lookup by key"),
+            Bound(StrategyDimension.Workspace, "entries carry recency links", "entries with recency links"),
+            Bound(StrategyDimension.Execution, "move an accessed entry to the head and evict the tail", "linked recency update")),
+        Template(
+            typeof(LruCacheConfigurations),
+            "PolicyCache",
+            Rung.StaticallyComposed,
+            "Composes a hash-map cache with an injected eviction policy; the policy's ordered set is open.",
+            Bound(StrategyDimension.Identity, "keys are int values", "integer keys"),
+            Open(StrategyDimension.Storage, "the eviction policy chooses a linked policy or a stamped order over an ordered set", "linked policy map", "stamped LRU over AVL tree", "stamped LRU over treap", "stamped LRU over skip list"),
+            NotApplicable(StrategyDimension.Balance, "the eviction policy decides recency order; no balancing policy belongs to the cache contract"),
+            Bound(StrategyDimension.Access, "a key is found by hash map lookup and its use recorded in the policy", "map lookup by key and policy update"),
+            Bound(StrategyDimension.Workspace, "a hash map and the policy's order structure hold the entries", "hash map and policy structure"),
+            Bound(StrategyDimension.Execution, "select the victim through the composed eviction policy", "policy victim selection")),
+        Template(
+            typeof(LruCacheConfigurations),
+            "ScanLruCache",
+            Rung.ProblemMinimal,
+            "Parallel arrays scanned for a key's recency and for the least recent entry.",
+            Bound(StrategyDimension.Identity, "keys are int values", "integer keys"),
+            Bound(StrategyDimension.Storage, "plain key and value arrays with recency stamps", "plain arrays"),
+            NotApplicable(StrategyDimension.Balance, "parallel arrays have no shape to balance"),
+            Bound(StrategyDimension.Access, "a key is found by linear scan", "linear scan for key"),
+            Bound(StrategyDimension.Workspace, "two arrays hold keys and values", "two arrays"),
+            Bound(StrategyDimension.Execution, "scan for a use and evict the least recent", "scan for use and evict least recent")),
+
+        // LFU cache family.
+        Template(
+            typeof(LfuCacheConfigurations),
+            "LfuCache",
+            Rung.FullySpecialized,
+            "A hash map beside frequency buckets evicts the least frequently used entry.",
+            Bound(StrategyDimension.Identity, "keys are int values", "integer keys"),
+            Bound(StrategyDimension.Storage, "a hash map plus count buckets holds the entries", "hash map and count buckets"),
+            NotApplicable(StrategyDimension.Balance, "eviction is frequency order, not a tree balance policy"),
+            Bound(StrategyDimension.Access, "a key is found by hash map lookup", "map lookup by key"),
+            Bound(StrategyDimension.Workspace, "entries carry bucket membership", "entries with bucket membership"),
+            Bound(StrategyDimension.Execution, "move an accessed entry to its next frequency bucket and evict the least", "bucket frequency update")),
+        Template(
+            typeof(LfuCacheConfigurations),
+            "PolicyCache",
+            Rung.StaticallyComposed,
+            "Composes a hash-map cache with an injected LFU eviction policy over a bucket, AVL tree or skip list.",
+            Bound(StrategyDimension.Identity, "keys are int values", "integer keys"),
+            Open(StrategyDimension.Storage, "the policy keeps counts in a bucket policy or a ranked order over an ordered set", "bucket policy", "ranked LFU over AVL tree", "ranked LFU over skip list"),
+            NotApplicable(StrategyDimension.Balance, "the eviction policy decides frequency order; no balancing policy belongs to the cache contract"),
+            Bound(StrategyDimension.Access, "a key is found by hash map lookup and its use recorded in the policy", "map lookup by key and policy update"),
+            Bound(StrategyDimension.Workspace, "a hash map and the policy's order structure hold the entries", "hash map and policy structure"),
+            Bound(StrategyDimension.Execution, "select the victim through the composed eviction policy", "policy victim selection")),
+        Template(
+            typeof(LfuCacheConfigurations),
+            "ScanLfuCache",
+            Rung.ProblemMinimal,
+            "Parallel arrays scanned for a key and for the least frequently used entry.",
+            Bound(StrategyDimension.Identity, "keys are int values", "integer keys"),
+            Bound(StrategyDimension.Storage, "plain key, value and count arrays", "plain arrays"),
+            NotApplicable(StrategyDimension.Balance, "parallel arrays have no shape to balance"),
+            Bound(StrategyDimension.Access, "a key is found by linear scan", "linear scan for key"),
+            Bound(StrategyDimension.Workspace, "three arrays hold keys, values and counts", "three arrays"),
+            Bound(StrategyDimension.Execution, "scan to update a count and choose the least frequent", "scan for count and least frequent")),
     ];
 
     /// <summary>Gets every declared configuration's template and selected realizations.</summary>
@@ -3067,6 +3185,145 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Access, "first free flag scan"),
             Select(StrategyDimension.Workspace, "free flags array"),
             Select(StrategyDimension.Execution, "scan for first free")),
+
+        // Generational arena family.
+        Configure(
+            typeof(GenerationalArenaConfigurations), "SmallestFreeSlots", "GenerationalArena",
+            Select(StrategyDimension.Identity, "wrapping generation rule"),
+            Select(StrategyDimension.Storage, "smallest-free slots"),
+            Select(StrategyDimension.Access, "handle slot and generation"),
+            Select(StrategyDimension.Workspace, "slot arrays and allocator"),
+            Select(StrategyDimension.Execution, "slot allocation and release")),
+        Configure(
+            typeof(GenerationalArenaConfigurations), "QueueSlots", "GenerationalArena",
+            Select(StrategyDimension.Identity, "wrapping generation rule"),
+            Select(StrategyDimension.Storage, "priority-queue slots"),
+            Select(StrategyDimension.Access, "handle slot and generation"),
+            Select(StrategyDimension.Workspace, "slot arrays and allocator"),
+            Select(StrategyDimension.Execution, "slot allocation and release")),
+        Configure(
+            typeof(GenerationalArenaConfigurations), "ScannedSlots", "GenerationalArena",
+            Select(StrategyDimension.Identity, "wrapping generation rule"),
+            Select(StrategyDimension.Storage, "scanned slots"),
+            Select(StrategyDimension.Access, "handle slot and generation"),
+            Select(StrategyDimension.Workspace, "slot arrays and allocator"),
+            Select(StrategyDimension.Execution, "slot allocation and release")),
+        Configure(
+            typeof(GenerationalArenaConfigurations), "RetiringSmallestFreeSlots", "GenerationalArena",
+            Select(StrategyDimension.Identity, "retiring generation rule"),
+            Select(StrategyDimension.Storage, "smallest-free slots"),
+            Select(StrategyDimension.Access, "handle slot and generation"),
+            Select(StrategyDimension.Workspace, "slot arrays and allocator"),
+            Select(StrategyDimension.Execution, "slot allocation and release")),
+        Configure(
+            typeof(GenerationalArenaConfigurations), "FreeListSlots", "GenerationalArena",
+            Select(StrategyDimension.Identity, "wrapping generation rule"),
+            Select(StrategyDimension.Storage, "free-list slots"),
+            Select(StrategyDimension.Access, "handle slot and generation"),
+            Select(StrategyDimension.Workspace, "slot arrays and allocator"),
+            Select(StrategyDimension.Execution, "slot allocation and release")),
+        Configure(
+            typeof(GenerationalArenaConfigurations), "Dense", "DenseGenerationalArena",
+            Select(StrategyDimension.Identity, "wrapping generation rule"),
+            Select(StrategyDimension.Storage, "densely packed values array"),
+            Select(StrategyDimension.Access, "handle to packed position"),
+            Select(StrategyDimension.Workspace, "packed arrays and inner arena"),
+            Select(StrategyDimension.Execution, "swap with last and repoint")),
+        Configure(
+            typeof(GenerationalArenaConfigurations), "FreeList", "FreeListArena",
+            Select(StrategyDimension.Identity, "wrapping generation rule"),
+            Select(StrategyDimension.Storage, "fused free-list arrays"),
+            Select(StrategyDimension.Access, "handle slot and generation"),
+            Select(StrategyDimension.Workspace, "fused arrays"),
+            Select(StrategyDimension.Execution, "fused free-list operations")),
+        Configure(
+            typeof(GenerationalArenaConfigurations), "PermanentHandles", "PermanentHandleArena",
+            Select(StrategyDimension.Identity, "retiring generation rule"),
+            Select(StrategyDimension.Storage, "slot arrays"),
+            Select(StrategyDimension.Access, "handle slot and generation"),
+            Select(StrategyDimension.Workspace, "slot arrays and allocator"),
+            Select(StrategyDimension.Execution, "slot allocation and release")),
+
+        // LRU cache family.
+        Configure(
+            typeof(LruCacheConfigurations), "Dedicated", "LruCache",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Storage, "hash map with intrusive recency list"),
+            Select(StrategyDimension.Access, "map lookup by key"),
+            Select(StrategyDimension.Workspace, "entries with recency links"),
+            Select(StrategyDimension.Execution, "linked recency update")),
+        Configure(
+            typeof(LruCacheConfigurations), "LinkedPolicy", "PolicyCache",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Storage, "linked policy map"),
+            Select(StrategyDimension.Access, "map lookup by key and policy update"),
+            Select(StrategyDimension.Workspace, "hash map and policy structure"),
+            Select(StrategyDimension.Execution, "policy victim selection")),
+        Configure(
+            typeof(LruCacheConfigurations), "StampsInAvlTree", "PolicyCache",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Storage, "stamped LRU over AVL tree"),
+            Select(StrategyDimension.Access, "map lookup by key and policy update"),
+            Select(StrategyDimension.Workspace, "hash map and policy structure"),
+            Select(StrategyDimension.Execution, "policy victim selection")),
+        Configure(
+            typeof(LruCacheConfigurations), "StampsInTreap", "PolicyCache",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Storage, "stamped LRU over treap"),
+            Select(StrategyDimension.Access, "map lookup by key and policy update"),
+            Select(StrategyDimension.Workspace, "hash map and policy structure"),
+            Select(StrategyDimension.Execution, "policy victim selection")),
+        Configure(
+            typeof(LruCacheConfigurations), "StampsInSkipList", "PolicyCache",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Storage, "stamped LRU over skip list"),
+            Select(StrategyDimension.Access, "map lookup by key and policy update"),
+            Select(StrategyDimension.Workspace, "hash map and policy structure"),
+            Select(StrategyDimension.Execution, "policy victim selection")),
+        Configure(
+            typeof(LruCacheConfigurations), "ScannedArrays", "ScanLruCache",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Storage, "plain arrays"),
+            Select(StrategyDimension.Access, "linear scan for key"),
+            Select(StrategyDimension.Workspace, "two arrays"),
+            Select(StrategyDimension.Execution, "scan for use and evict least recent")),
+
+        // LFU cache family.
+        Configure(
+            typeof(LfuCacheConfigurations), "Dedicated", "LfuCache",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Storage, "hash map and count buckets"),
+            Select(StrategyDimension.Access, "map lookup by key"),
+            Select(StrategyDimension.Workspace, "entries with bucket membership"),
+            Select(StrategyDimension.Execution, "bucket frequency update")),
+        Configure(
+            typeof(LfuCacheConfigurations), "BucketPolicy", "PolicyCache",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Storage, "bucket policy"),
+            Select(StrategyDimension.Access, "map lookup by key and policy update"),
+            Select(StrategyDimension.Workspace, "hash map and policy structure"),
+            Select(StrategyDimension.Execution, "policy victim selection")),
+        Configure(
+            typeof(LfuCacheConfigurations), "RanksInAvlTree", "PolicyCache",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Storage, "ranked LFU over AVL tree"),
+            Select(StrategyDimension.Access, "map lookup by key and policy update"),
+            Select(StrategyDimension.Workspace, "hash map and policy structure"),
+            Select(StrategyDimension.Execution, "policy victim selection")),
+        Configure(
+            typeof(LfuCacheConfigurations), "RanksInSkipList", "PolicyCache",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Storage, "ranked LFU over skip list"),
+            Select(StrategyDimension.Access, "map lookup by key and policy update"),
+            Select(StrategyDimension.Workspace, "hash map and policy structure"),
+            Select(StrategyDimension.Execution, "policy victim selection")),
+        Configure(
+            typeof(LfuCacheConfigurations), "ScannedArrays", "ScanLfuCache",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Storage, "plain arrays"),
+            Select(StrategyDimension.Access, "linear scan for key"),
+            Select(StrategyDimension.Workspace, "three arrays"),
+            Select(StrategyDimension.Execution, "scan for count and least frequent")),
     ];
 
     /// <summary>Gets the templates declared for a family declaration class.</summary>
