@@ -50,6 +50,20 @@ public sealed class StrategyDimensionDeclarationsTests
     }
 
     [Fact]
+    public void EveryDeclaredFamily_IsModeled()
+    {
+        var modeled = StrategyDimensionDeclarations.Templates.Select(template => template.Family).ToHashSet();
+
+        foreach (var family in FamilyDeclarations.All)
+        {
+            Assert.Contains(family.Declaration, modeled);
+            Assert.Equal(
+                family.Configurations.Count,
+                StrategyDimensionDeclarations.Configurations.Count(entry => entry.Family == family.Declaration));
+        }
+    }
+
+    [Fact]
     public void EveryConfigurationOfAModeledFamily_SelectsARealizationForEachApplicableDimension()
     {
         foreach (var group in StrategyDimensionDeclarations.Templates.GroupBy(template => template.Family))

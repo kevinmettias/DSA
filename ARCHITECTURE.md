@@ -4932,7 +4932,8 @@ for phase 5's experiment infrastructure, which discovers, tests and measures the
   not equal its configuration's rung: `BinarySlotFold` is rung 5 while its closed experiment
   configuration `BinaryFoldOverSlots` is rung 4. The model lives in `StrategyDimensionDeclarations`
   in `DSAExperimentation.Experiments` and is exported by the coverage page and the relationship index;
-  no library type is made to implement common dimension interfaces, so a dedicated structure can say
+  every declared family and configuration is modeled, and a test holds the model to that completeness.
+  No library type is made to implement common dimension interfaces, so a dedicated structure can say
   that balancing is not applicable, with the reason, instead of exposing a no-op policy.
 - **An implementation satisfies its contract, not the abstractions the contract was generalized
   through (owner, 2026-12-08).** Configuration, implementation and behavioural contract are three

@@ -24,11 +24,10 @@ using DSAExperimentation.Experiments.Families.Windows;
 
 namespace DSAExperimentation.Experiments.Declarations;
 
-// The strategy-dimension declarations (ARCHITECTURE 21.10): implementation templates and the
-// realizations their configurations select. The model starts with the binary-tree derivation and
-// fold-form families the external review named and the stack and queue families (including the
-// dedicated stacks' not-applicable balancing); more families extend it without changing the
-// declaration attributes. Findings holds the structural checks the declaration tests run.
+// The strategy-dimension declarations (ARCHITECTURE §21.10): implementation templates and the
+// realizations their configurations select. Every declared family is modeled, while the
+// declaration attributes stay unchanged. Findings holds the structural checks the declaration
+// tests run.
 /// <summary>The declared implementation templates and configuration dimension selections.</summary>
 public static class StrategyDimensionDeclarations
 {
