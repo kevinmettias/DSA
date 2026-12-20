@@ -26,6 +26,42 @@ public sealed partial class GenerationalArenaTests
     }
 
     [Fact]
+    public void DenseArena_TryInsert_PerItem_AllocatesOnce()
+    {
+        var allocator = new CountingAllocator();
+        var arena = new DenseGenerationalArena<string, CountingAllocator>(allocator);
+
+        for (var item = 0; item < 20; item++)
+        {
+            var before = allocator.Counter.Snapshot();
+            Assert.True(arena.TryInsert($"v{item}", out _));
+            Assert.Equal(new Dictionary<string, int> { [nameof(IAllocator<int>.TryAllocate)] = 1 }, allocator.Counter.Since(before));
+        }
+    }
+
+    [Fact]
+    public void DenseArena_ReadsWritesAndRemove_UseTheAllocatorAsTheSlotArenaDoes()
+    {
+        var allocator = new CountingAllocator();
+        var arena = new DenseGenerationalArena<string, CountingAllocator>(allocator);
+        Assert.True(arena.TryInsert("a", out var first));
+        Assert.True(arena.TryInsert("b", out _));
+        var before = allocator.Counter.Snapshot();
+
+        Assert.True(arena.TryGet(first, out _));
+        Assert.True(arena.TrySet(first, "w"));
+        Assert.True(arena.Contains(first));
+        Assert.Empty(allocator.Counter.Since(before));
+
+        Assert.True(arena.Remove(first));
+        Assert.Equal(new Dictionary<string, int> { [nameof(IAllocator<int>.TryRelease)] = 1 }, allocator.Counter.Since(before));
+
+        var stale = allocator.Counter.Snapshot();
+        Assert.False(arena.Remove(first));
+        Assert.Empty(allocator.Counter.Since(stale));
+    }
+
+    [Fact]
     public void ReadsWritesContainmentAndRefusals_MakeNoAllocatorCall()
     {
         var allocator = new CountingAllocator();
