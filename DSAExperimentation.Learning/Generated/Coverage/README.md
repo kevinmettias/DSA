@@ -961,12 +961,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Level | Coverage |
 | --- | --- |
-| Family | 5 configurations: Treap, SortedArray, FenwickCounts, ComposedTreap, ComposedAvl |
+| Family | 6 configurations: Treap, SortedArray, FenwickCounts, ComposedTreap, ComposedAvl, ComposedUnbalanced |
 | Contract | `DSAExperimentation.DataStructures.Capabilities.OrderedSets.IOrderStatisticSet<System.Int32>` - law suite `OrderStatisticSetContractTests` |
-| Dimension | templates 4: Topology (Bound 4); ChildOrder (Bound 4); Storage (Bound 4); Balance (Open 1, Bound 1, NotApplicable 2); Access (Bound 4); Algebra (Open 1, Bound 3); Augmentation (Bound 3, Eliminated 1); selections 32 |
-| Frontier | configuration rungs: 4 Closed (4), 6 FullySpecialized (1); template rungs: 2 StaticallyComposed (1), 4 Closed (2), 6 FullySpecialized (1) |
-| Composition | composed templates: 1 (ComposedOrderStatisticTree); configurations with selected realizations: 5 |
-| Experimental | Verified (5); benchmarked 5 of 5; baseline `Treap`; incomparable 0; measured none |
+| Dimension | templates 4: Topology (Bound 4); ChildOrder (Bound 4); Storage (Bound 4); Balance (Open 1, Bound 1, NotApplicable 2); Access (Bound 4); Algebra (Open 1, Bound 3); Augmentation (Bound 3, Eliminated 1); selections 39 |
+| Frontier | configuration rungs: 4 Closed (5), 6 FullySpecialized (1); template rungs: 2 StaticallyComposed (1), 4 Closed (2), 6 FullySpecialized (1) |
+| Composition | composed templates: 1 (ComposedOrderStatisticTree); configurations with selected realizations: 6 |
+| Experimental | Verified (6); benchmarked 6 of 6; baseline `Treap`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.OrderedSets.OrderStatisticSetConfigurations`; benchmark `OrderStatisticImplementationBenchmarks` |
 
 ### Configurations
@@ -978,6 +978,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | FenwickCounts | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickOrderStatisticSet` | General | Closed | Verified | - | - | FenwickCounts | Closed | Topology=value universe ranks, ChildOrder=sorted key order, Storage=fenwick count array, Access=rank and prefix count, Algebra=comparison over compressed rank, Augmentation=prefix count over universe |
 | ComposedTreap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedOrderStatisticTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.RuntimeComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.PriorityBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize<System.Int32>, System.Int32>` | General | Closed | Verified | - | - | ComposedOrderStatisticTree | StaticallyComposed | Topology=binary search tree, ChildOrder=in-order key order, Storage=linked tree nodes, Balance=priority balance, Access=node navigation, Algebra=runtime comparer, Augmentation=subtree size |
 | ComposedAvl | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedOrderStatisticTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.NaturalOrderComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.HeightBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize<System.Int32>, System.Int32>` | General | Closed | Verified | - | - | ComposedOrderStatisticTree | StaticallyComposed | Topology=binary search tree, ChildOrder=in-order key order, Storage=linked tree nodes, Balance=height balance, Access=node navigation, Algebra=natural-order comparer, Augmentation=subtree size |
+| ComposedUnbalanced | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.ComposedOrderStatisticTree<System.Int32, DSAExperimentation.DataStructures.Capabilities.OrderedSets.NaturalOrderComparer<System.Int32>, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.NoBalance, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.Composed.SubtreeSize<System.Int32>, System.Int32>` | General | Closed | Verified | - | - | ComposedOrderStatisticTree | StaticallyComposed | Topology=binary search tree, ChildOrder=in-order key order, Storage=linked tree nodes, Balance=no balance, Access=node navigation, Algebra=natural-order comparer, Augmentation=subtree size |
 
 ## OrderedSetConfigurations
 

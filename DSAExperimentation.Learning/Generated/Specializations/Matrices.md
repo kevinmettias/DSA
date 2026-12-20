@@ -124,7 +124,7 @@ Algorithms:
 | Representation | Ordered set membership and extremes | Order statistics |
 | --- | --- | --- |
 | General search tree | not yet configured | — |
-| Binary search tree | `OrderedSetConfigurations.UnbalancedTree` | not yet configured |
+| Binary search tree | `OrderedSetConfigurations.UnbalancedTree` | `OrderStatisticSetConfigurations.ComposedUnbalanced` |
 | AVL tree | `OrderedSetConfigurations.AvlTree` | `OrderStatisticSetConfigurations.ComposedAvl` |
 | Red-black tree | `OrderedSetConfigurations.LeftLeaningRedBlackTree` | not yet configured |
 | Treap | `OrderedSetConfigurations.Treap` | `OrderStatisticSetConfigurations.Treap` |

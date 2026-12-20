@@ -44,4 +44,10 @@ public static class OrderStatisticSetConfigurations
     [Configuration("ComposedAvl", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
     public static ComposedOrderStatisticTree<int, NaturalOrderComparer<int>, HeightBalance, SubtreeSize<int>, int> ComposedAvl() =>
         new(default, default);
+
+    /// <summary>The composed tree under no balance, counting by subtree sizes.</summary>
+    /// <returns>An empty set.</returns>
+    [Configuration("ComposedUnbalanced", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    public static ComposedOrderStatisticTree<int, NaturalOrderComparer<int>, NoBalance, SubtreeSize<int>, int> ComposedUnbalanced() =>
+        new(default, default);
 }

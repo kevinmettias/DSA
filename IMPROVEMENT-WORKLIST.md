@@ -157,9 +157,11 @@ commit beside it, as the rest of this file does.
     and ran 10-30% slower at LC 1803's and LC 2935's larger sizes (§13.9). SuffixTree as a
     compressed layout — DONE (`1c4934e7`): path compression is the one trie's axis (an edge-label
     witness and a walk beside the one-letter walk, which keeps its own code), and the suffix tree
-    its configuration over a text, its queries at 1,000 letters 5-16% faster. Open for the
-    owner: a compressed word trie (a radix tree, which needs edge splits on insert), a slot store
-    for the suffix tree, and a lazy store for its leaves' empty maps;
+    its configuration over a text, its queries at 1,000 letters 5-16% faster. A compressed word
+    trie (a radix tree) — DONE (`5971189ab`): `RadixTrie<TValue>` implements `IPrefixMap` with
+    edge-label compression and edge splits on insert, declared as `PrefixMapConfigurations.RadixTrie`
+    and configured in the prefix-trie specialization matrix. Open for the owner: a slot store for
+    the suffix tree, and a lazy store for its leaves' empty maps;
   - the index-space trees: LazySegmentTree as SegmentTree with propagation a witness that
     compiles out is DONE (`dcdfa62d`, §13.10); the range Fenwick tree is the point tree over a
     product group, its two implicit trees named as step functions (`99374aaf`, §13.13). No segment

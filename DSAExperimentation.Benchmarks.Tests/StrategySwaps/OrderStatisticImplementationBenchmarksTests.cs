@@ -54,6 +54,15 @@ public sealed partial class OrderStatisticImplementationBenchmarksTests
         Assert.Equal(harness.Treap(), harness.ComposedAvl());
     }
 
+    [Theory]
+    [MemberData(nameof(Counts))]
+    public void ComposedUnbalanced_AnswersTheTreap(int count)
+    {
+        var harness = BuildHarness(count);
+
+        Assert.Equal(harness.Treap(), harness.ComposedUnbalanced());
+    }
+
     [Fact]
     public void Setup_CalledAgain_RebuildsTheSameValues()
     {
