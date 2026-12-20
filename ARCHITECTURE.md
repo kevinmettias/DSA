@@ -5069,8 +5069,8 @@ next three. Where each stands:
 | Level | Meaning | Where the library stands |
 | --- | --- | --- |
 | Family | The family has several implementations | Every family the three inventories found has two or more, most four to seven (§17.10's decision log) |
-| Contract | They share a meaningful substitution boundary | Each family's arms state one contract held by one law suite; where a suite relied on more, the refinement is named (§21.14) |
-| Dimension | Its independent dimensions are identified | Named per family, as each entry's configurations; not yet gathered across families - phase 5's contract graph is where they are declared |
+| Contract | They share a meaningful substitution boundary | Each family's arms state one contract, held by one law suite where the family has one and by harness tests where it does not (the benchmark-only families of P5.6); where a suite relied on more, the refinement is named (§21.14) |
+| Dimension | Its independent dimensions are identified | Named per family, and gathered across families as each configuration's declaration (P5.1 to P5.6) and the per-family coverage page `Generated/Coverage/README.md` |
 | Frontier | General, intermediate and dedicated realizations are explored | Audited on 2026-12-10, below |
 | Composition | Strategies are combined across families | The cross-family rows of 2026-12-08 and the general arms over other families' contracts: allocators over heaps and ordered sets, arenas over allocators, expiring sets over deadline queues, best fit over order-statistic sets, prefix queries over range minima |
 | Experimental | Important comparisons are verified and measured | Law suites verify the configurations they run and harness tests hold benchmark arms to one another; runs 30 to 36 reproduced twenty-six classes under §21.5, five of them at least twice and two of those three times, and §21.16 to §21.18 and §21.20 to §21.22 give each claim's standing; fifteen classes have a peak working set reading (§21.21); the configurations of the reproduced classes declare `Measured`, while comparisons outside them remain exploratory or unmeasured (`Generated/Coverage/README.md`) |
