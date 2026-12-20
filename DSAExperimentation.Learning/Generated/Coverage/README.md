@@ -818,9 +818,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 4 configurations: TwoFields, IndexedSlots, Scanned, Sorted |
 | Contract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.IMaxXorSet<TSelf>` - law suite `MaxXorSetContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 4: Identity (Bound 4); Topology (Bound 3, NotApplicable 1); Arity (Bound 2, NotApplicable 2); Storage (Bound 4); Balance (NotApplicable 4); Access (Bound 4); Algebra (Bound 4); Workspace (Bound 4); Execution (Bound 4); selections 29 |
+| Frontier | configuration rungs: 4 Closed (1), 6 FullySpecialized (2), 7 ProblemMinimal (1); template rungs: 4 Closed (1), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
+| Composition | composed templates: none; configurations with selected realizations: 4 |
 | Experimental | Verified (4); benchmarked 4 of 4; baseline `TwoFields`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Tries.MaxXorSetConfigurations`; benchmark `MaxXorSetInsertBenchmarks`, `MaxXorSetQueryBenchmarks` |
 
@@ -828,10 +828,10 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| TwoFields | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TwoFieldBitTrie` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
-| IndexedSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieSet` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
-| Scanned | `DSAExperimentation.DataStructures.Associative.Bitwise.ScanXorSet` | ProblemMinimal | ProblemMinimal | Verified | - | - | - | - | - |
-| Sorted | `DSAExperimentation.DataStructures.Associative.Bitwise.SortedXorSet` | General | Closed | Verified | - | - | - | - | - |
+| TwoFields | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TwoFieldBitTrie` | Dedicated | FullySpecialized | Verified | - | - | TwoFieldBitTrie | FullySpecialized | Identity=integer bit strings, Topology=binary bit trie, Arity=two bit branches, Storage=two int fields per node, Access=bitwise descent, Algebra=maximum xor, Workspace=node field arrays, Execution=bitwise walk |
+| IndexedSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrieSet` | Dedicated | FullySpecialized | Verified | - | - | BitTrieSet | FullySpecialized | Identity=integer bit strings, Topology=binary bit trie, Arity=two bit branches, Storage=indexed slots, Access=bitwise descent, Algebra=maximum xor, Workspace=indexed slot array, Execution=bitwise walk |
+| Scanned | `DSAExperimentation.DataStructures.Associative.Bitwise.ScanXorSet` | ProblemMinimal | ProblemMinimal | Verified | - | - | ScanXorSet | ProblemMinimal | Identity=integer bit strings, Storage=flat array, Access=linear scan, Algebra=maximum xor, Workspace=flat array, Execution=linear scan per query |
+| Sorted | `DSAExperimentation.DataStructures.Associative.Bitwise.SortedXorSet` | General | Closed | Verified | - | - | SortedXorSet | Closed | Identity=integer bit strings, Topology=sorted sequence, Storage=sorted array, Access=sorted array search, Algebra=maximum xor, Workspace=sorted array, Execution=sorted search per query |
 
 ## MeldImplementationConfigurations
 
@@ -1129,9 +1129,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 6 configurations: TrieOverDenseSlots, TrieOverPackedSlots, TrieOverHashedChildren, EdgeMap, SortedArray, PrefixClosure |
 | Contract | `DSAExperimentation.DataStructures.Capabilities.Prefixes.IPrefixMap<System.Int32>` - law suite `PrefixMapContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (5), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 4: Identity (Bound 4); Topology (Bound 4); ChildOrder (Open 1, Bound 1, NotApplicable 2); Storage (Open 1, Bound 3); Balance (NotApplicable 4); Access (Bound 4); Workspace (Bound 4); Execution (Bound 4); selections 40 |
+| Frontier | configuration rungs: 4 Closed (5), 7 ProblemMinimal (1); template rungs: 2 StaticallyComposed (1), 4 Closed (2), 7 ProblemMinimal (1) |
+| Composition | composed templates: 1 (Trie); configurations with selected realizations: 6 |
 | Experimental | Verified (6); benchmarked 6 of 6; baseline `TrieOverDenseSlots`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Tries.PrefixMapConfigurations`; benchmark `PrefixMapImplementationBenchmarks` |
 
@@ -1139,12 +1139,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| TrieOverDenseSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| TrieOverPackedSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| TrieOverHashedChildren | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.HashedChildren<System.Int32>, System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| EdgeMap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.EdgeMapTrie<System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| SortedArray | `DSAExperimentation.DataStructures.Associative.Prefixes.SortedPrefixMap<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - | - | - | - |
-| PrefixClosure | `DSAExperimentation.DataStructures.Associative.Prefixes.PrefixClosureMap<System.Int32>` | General | Closed | Verified | - | - | - | - | - |
+| TrieOverDenseSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - | - | Trie | StaticallyComposed | Identity=text keys, Topology=prefix tree, ChildOrder=alphabet order, Storage=dense slots, Access=root-to-key walk, Workspace=nodes and child stores, Execution=prefix walk |
+| TrieOverPackedSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - | - | Trie | StaticallyComposed | Identity=text keys, Topology=prefix tree, ChildOrder=alphabet order, Storage=packed slots, Access=root-to-key walk, Workspace=nodes and child stores, Execution=prefix walk |
+| TrieOverHashedChildren | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.HashedChildren<System.Int32>, System.Int32>` | General | Closed | Verified | - | - | Trie | StaticallyComposed | Identity=text keys, Topology=prefix tree, ChildOrder=unordered, Storage=hashed children, Access=root-to-key walk, Workspace=nodes and child stores, Execution=prefix walk |
+| EdgeMap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.EdgeMapTrie<System.Int32>` | General | Closed | Verified | - | - | EdgeMap | Closed | Identity=text keys, Topology=prefix tree, ChildOrder=unordered, Storage=edge map per node, Access=root-to-key walk, Workspace=edge map nodes, Execution=prefix walk |
+| SortedArray | `DSAExperimentation.DataStructures.Associative.Prefixes.SortedPrefixMap<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - | SortedPrefixMap | ProblemMinimal | Identity=text keys, Topology=sorted key sequence, Storage=sorted array of keys, Access=sorted array search, Workspace=sorted array, Execution=search sorted keys |
+| PrefixClosure | `DSAExperimentation.DataStructures.Associative.Prefixes.PrefixClosureMap<System.Int32>` | General | Closed | Verified | - | - | PrefixClosureMap | Closed | Identity=text keys, Topology=opened prefix closure, Storage=hash map of prefixes, Access=direct prefix lookup, Workspace=prefix map entries, Execution=hash lookup per prefix |
 
 ## PriorityQueueConfigurations
 
@@ -1762,9 +1762,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 4 configurations: PooledArrays, LinkedNodes, ScannedList, SortedArray |
 | Contract | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.IXorMultiset<TSelf>` - law suite `XorMultisetContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 4: Identity (Bound 4); Topology (Bound 3, NotApplicable 1); Arity (Bound 2, NotApplicable 2); Storage (Bound 4); Balance (NotApplicable 4); Access (Bound 4); Algebra (Bound 4); Workspace (Bound 4); Execution (Bound 4); selections 29 |
+| Frontier | configuration rungs: 4 Closed (1), 6 FullySpecialized (2), 7 ProblemMinimal (1); template rungs: 4 Closed (1), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
+| Composition | composed templates: none; configurations with selected realizations: 4 |
 | Experimental | Verified (4); benchmarked 4 of 4; baseline `PooledArrays`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Tries.XorMultisetConfigurations`; benchmark `XorMultisetBenchmarks` |
 
@@ -1772,9 +1772,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PooledArrays | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PooledCountedBitTrieMultiset` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
-| LinkedNodes | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.CountedBitTrieMultiset` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
-| ScannedList | `DSAExperimentation.DataStructures.Associative.Bitwise.ScanXorMultiset` | ProblemMinimal | ProblemMinimal | Verified | - | - | - | - | - |
-| SortedArray | `DSAExperimentation.DataStructures.Associative.Bitwise.SortedXorMultiset` | General | Closed | Verified | - | - | - | - | - |
+| PooledArrays | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PooledCountedBitTrieMultiset` | Dedicated | FullySpecialized | Verified | - | - | PooledCountedBitTrie | FullySpecialized | Identity=integer bit strings, Topology=binary bit trie, Arity=two bit branches, Storage=pooled arrays, Access=bitwise descent, Algebra=maximum xor over counts, Workspace=pooled arrays, Execution=bitwise walk |
+| LinkedNodes | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.CountedBitTrieMultiset` | Dedicated | FullySpecialized | Verified | - | - | CountedBitTrie | FullySpecialized | Identity=integer bit strings, Topology=binary bit trie, Arity=two bit branches, Storage=linked nodes, Access=bitwise descent, Algebra=maximum xor over counts, Workspace=node links, Execution=bitwise walk |
+| ScannedList | `DSAExperimentation.DataStructures.Associative.Bitwise.ScanXorMultiset` | ProblemMinimal | ProblemMinimal | Verified | - | - | ScanXorMultiset | ProblemMinimal | Identity=integer bit strings, Storage=flat list, Access=linear scan, Algebra=maximum xor over counts, Workspace=flat list, Execution=linear scan per query |
+| SortedArray | `DSAExperimentation.DataStructures.Associative.Bitwise.SortedXorMultiset` | General | Closed | Verified | - | - | SortedXorMultiset | Closed | Identity=integer bit strings, Topology=sorted sequence, Storage=sorted array, Access=sorted array search, Algebra=maximum xor over counts, Workspace=sorted array, Execution=sorted search per query |
 
 The concept index: [the concept index](../README.md).
