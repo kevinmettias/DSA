@@ -33,6 +33,9 @@ public enum StrategyDimension
     /// <summary>The algebra or rule a computation combines by.</summary>
     Algebra,
 
+    /// <summary>The per-node summary an augmented structure maintains.</summary>
+    Augmentation,
+
     /// <summary>Temporary workspace the computation allocates.</summary>
     Workspace,
 
