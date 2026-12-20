@@ -382,9 +382,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 7 configurations: BinaryHeapFixed, BinaryHeapEntries, PairingHeapEntries, SkewHeapEntries, BinomialHeapEntries, Buckets, ScannedList |
 | Contract | `DSAExperimentation.Mechanisms.Timed.IDeadlineQueue<System.Int32>` - law suite `DeadlineQueueLawTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 4: Identity (Bound 4); Topology (Bound 1); Storage (Open 1, Bound 3); Balance (NotApplicable 4); Access (Bound 4); Algebra (Bound 4); Workspace (Bound 4); Execution (Bound 4); selections 43 |
+| Frontier | configuration rungs: 4 Closed (4), 6 FullySpecialized (2), 7 ProblemMinimal (1); template rungs: 2 StaticallyComposed (1), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
+| Composition | composed templates: 1 (PriorityDeadlineQueue); configurations with selected realizations: 7 |
 | Experimental | Measured (7); benchmarked 7 of 7; baseline `BinaryHeapFixed`; incomparable 0; measured BinaryHeapFixed (run 31, Established; ExecutionTime, AllocatedBytes), BinaryHeapEntries (run 31, Established; ExecutionTime, AllocatedBytes), PairingHeapEntries (run 31, Established; ExecutionTime, AllocatedBytes), SkewHeapEntries (run 31, Established; ExecutionTime, AllocatedBytes), BinomialHeapEntries (run 31, Established; ExecutionTime, AllocatedBytes), Buckets (run 31, Established; ExecutionTime, AllocatedBytes), ScannedList (run 31, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Timed.DeadlineQueueConfigurations`; benchmark `DeadlineQueueImplementationBenchmarks` |
 
@@ -392,13 +392,13 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| BinaryHeapFixed | `DSAExperimentation.Mechanisms.Timed.DeadlineQueue<System.Int32>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| BinaryHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| PairingHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| SkewHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SkewHeap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| BinomialHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinomialHeap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| Buckets | `DSAExperimentation.Mechanisms.Timed.BucketedDeadlineQueue<System.Int32>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| ScannedList | `DSAExperimentation.Mechanisms.Timed.ScanDeadlineQueue<System.Int32>` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
+| BinaryHeapFixed | `DSAExperimentation.Mechanisms.Timed.DeadlineQueue<System.Int32>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | DeadlineQueue | FullySpecialized | Identity=integer items, Storage=binary heap array, Access=earliest deadline first, Algebra=deadline order, Workspace=heap array, Execution=binary heap push and pop |
+| BinaryHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.Heap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PriorityDeadlineQueue | StaticallyComposed | Identity=integer items, Storage=binary heap, Access=earliest deadline first, Algebra=deadline order, Workspace=priority queue storage, Execution=schedule push and due take pop |
+| PairingHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PriorityDeadlineQueue | StaticallyComposed | Identity=integer items, Storage=pairing heap, Access=earliest deadline first, Algebra=deadline order, Workspace=priority queue storage, Execution=schedule push and due take pop |
+| SkewHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.SkewHeap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PriorityDeadlineQueue | StaticallyComposed | Identity=integer items, Storage=skew heap, Access=earliest deadline first, Algebra=deadline order, Workspace=priority queue storage, Execution=schedule push and due take pop |
+| BinomialHeapEntries | `DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.BinomialHeap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PriorityDeadlineQueue | StaticallyComposed | Identity=integer items, Storage=binomial heap, Access=earliest deadline first, Algebra=deadline order, Workspace=priority queue storage, Execution=schedule push and due take pop |
+| Buckets | `DSAExperimentation.Mechanisms.Timed.BucketedDeadlineQueue<System.Int32>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | BucketedDeadlineQueue | FullySpecialized | Identity=integer items, Topology=bounded time horizon, Storage=ring of time buckets, Access=earliest due bucket, Algebra=deadline order, Workspace=bucket ring, Execution=bucket index arithmetic |
+| ScannedList | `DSAExperimentation.Mechanisms.Timed.ScanDeadlineQueue<System.Int32>` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | ScanDeadlineQueue | ProblemMinimal | Identity=integer items, Storage=unordered entry list, Access=scan all entries, Algebra=deadline order, Workspace=entry list, Execution=scan for earliest due |
 
 ## DecreaseKeyFrontierConfigurations
 
@@ -480,9 +480,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 9 configurations: Dedicated, DeadlineCacheLives, LivesInDeadlineHeap, LivesInBuckets, LivesInPairingDeadlines, LivesInScannedDeadlines, LivesInAvlTree, LivesInSkipList, ScannedList |
 | Contract | `DSAExperimentation.Mechanisms.Timed.IExpiringSet<System.Int32>` - law suite `ExpiringSetLawTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (6), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 5: Identity (Bound 5); Storage (Open 2, Bound 3); Balance (Open 1, NotApplicable 4); Access (Bound 5); Algebra (Bound 5); Workspace (Bound 5); Execution (Bound 5); selections 56 |
+| Frontier | configuration rungs: 4 Closed (6), 6 FullySpecialized (2), 7 ProblemMinimal (1); template rungs: 2 StaticallyComposed (2), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
+| Composition | composed templates: 2 (QueueExpirySet, OrderedExpirySet); configurations with selected realizations: 9 |
 | Experimental | Verified (9); benchmarked 8 of 9; baseline `Dedicated`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Timed.ExpiringSetConfigurations`; benchmark `ExpiringSetImplementationBenchmarks` |
 
@@ -490,15 +490,15 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Dedicated | `DSAExperimentation.Mechanisms.Timed.ExpiringSet<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
-| DeadlineCacheLives | `DSAExperimentation.Mechanisms.Timed.TtlSet<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
-| LivesInDeadlineHeap | `DSAExperimentation.Mechanisms.Timed.QueueExpirySet<System.Int32, DSAExperimentation.Mechanisms.Timed.DeadlineQueue<System.Int32>>` | General | Closed | Verified | - | - | - | - | - |
-| LivesInBuckets | `DSAExperimentation.Mechanisms.Timed.QueueExpirySet<System.Int32, DSAExperimentation.Mechanisms.Timed.BucketedDeadlineQueue<System.Int32>>` | General | Closed | Verified | - | - | - | - | - |
-| LivesInPairingDeadlines | `DSAExperimentation.Mechanisms.Timed.QueueExpirySet<System.Int32, DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>>` | General | Closed | Verified | - | - | - | - | - |
-| LivesInScannedDeadlines | `DSAExperimentation.Mechanisms.Timed.QueueExpirySet<System.Int32, DSAExperimentation.Mechanisms.Timed.ScanDeadlineQueue<System.Int32>>` | General | Closed | Verified | - | - | - | - | - |
-| LivesInAvlTree | `DSAExperimentation.Mechanisms.Timed.OrderedExpirySet<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree<System.ValueTuple<System.Int32, System.Int64>>>` | General | Closed | Verified | - | - | - | - | - |
-| LivesInSkipList | `DSAExperimentation.Mechanisms.Timed.OrderedExpirySet<System.Int32, DSAExperimentation.DataStructures.Sequences.Linked.SkipList<System.ValueTuple<System.Int32, System.Int64>>>` | General | Closed | Verified | - | - | - | - | - |
-| ScannedList | `DSAExperimentation.Mechanisms.Timed.ScanExpiringSet<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - | - | - | - |
+| Dedicated | `DSAExperimentation.Mechanisms.Timed.ExpiringSet<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | ExpiringSet | FullySpecialized | Identity=integer keys, Storage=hash map and FIFO life queue, Access=key lookup and FIFO expiry, Algebra=fixed ttl expiry, Workspace=map and life queue, Execution=set enqueues life and count purges |
+| DeadlineCacheLives | `DSAExperimentation.Mechanisms.Timed.TtlSet<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | TtlSet | FullySpecialized | Identity=integer keys, Storage=ttl cache map and deadline queue, Access=key lookup and deadline expiry, Algebra=fixed ttl expiry, Workspace=map and deadline queue, Execution=ttl cache expiry machinery |
+| LivesInDeadlineHeap | `DSAExperimentation.Mechanisms.Timed.QueueExpirySet<System.Int32, DSAExperimentation.Mechanisms.Timed.DeadlineQueue<System.Int32>>` | General | Closed | Verified | - | - | QueueExpirySet | StaticallyComposed | Identity=integer keys, Storage=deadline heap, Access=key lookup and deadline queue expiry, Algebra=fixed ttl expiry, Workspace=hash map and deadline queue, Execution=schedule life and purge expired |
+| LivesInBuckets | `DSAExperimentation.Mechanisms.Timed.QueueExpirySet<System.Int32, DSAExperimentation.Mechanisms.Timed.BucketedDeadlineQueue<System.Int32>>` | General | Closed | Verified | - | - | QueueExpirySet | StaticallyComposed | Identity=integer keys, Storage=time buckets, Access=key lookup and deadline queue expiry, Algebra=fixed ttl expiry, Workspace=hash map and deadline queue, Execution=schedule life and purge expired |
+| LivesInPairingDeadlines | `DSAExperimentation.Mechanisms.Timed.QueueExpirySet<System.Int32, DSAExperimentation.Mechanisms.Timed.PriorityDeadlineQueue<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.PairingHeap<DSAExperimentation.Mechanisms.Timed.DeadlineEntry<System.Int32>, DSAExperimentation.Mechanisms.Timed.DeadlineOrder<System.Int32>>>>` | General | Closed | Verified | - | - | QueueExpirySet | StaticallyComposed | Identity=integer keys, Storage=pairing-heap deadlines, Access=key lookup and deadline queue expiry, Algebra=fixed ttl expiry, Workspace=hash map and deadline queue, Execution=schedule life and purge expired |
+| LivesInScannedDeadlines | `DSAExperimentation.Mechanisms.Timed.QueueExpirySet<System.Int32, DSAExperimentation.Mechanisms.Timed.ScanDeadlineQueue<System.Int32>>` | General | Closed | Verified | - | - | QueueExpirySet | StaticallyComposed | Identity=integer keys, Storage=scanned deadlines, Access=key lookup and deadline queue expiry, Algebra=fixed ttl expiry, Workspace=hash map and deadline queue, Execution=schedule life and purge expired |
+| LivesInAvlTree | `DSAExperimentation.Mechanisms.Timed.OrderedExpirySet<System.Int32, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Search.AvlTree<System.ValueTuple<System.Int32, System.Int64>>>` | General | Closed | Verified | - | - | OrderedExpirySet | StaticallyComposed | Identity=integer keys, Storage=AVL tree of expiry entries, Balance=height balance, Access=key lookup and expiry minimum, Algebra=fixed ttl expiry, Workspace=hash map and ordered set, Execution=schedule life and purge expired |
+| LivesInSkipList | `DSAExperimentation.Mechanisms.Timed.OrderedExpirySet<System.Int32, DSAExperimentation.DataStructures.Sequences.Linked.SkipList<System.ValueTuple<System.Int32, System.Int64>>>` | General | Closed | Verified | - | - | OrderedExpirySet | StaticallyComposed | Identity=integer keys, Storage=skip list of expiry entries, Balance=randomized tower levels, Access=key lookup and expiry minimum, Algebra=fixed ttl expiry, Workspace=hash map and ordered set, Execution=schedule life and purge expired |
+| ScannedList | `DSAExperimentation.Mechanisms.Timed.ScanExpiringSet<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - | ScanExpiringSet | ProblemMinimal | Identity=integer keys, Storage=list of key expiry pairs, Access=linear scan for key and expiry, Algebra=fixed ttl expiry, Workspace=pair list, Execution=scan expired entries |
 
 ## FoldTierConfigurations
 
@@ -1269,9 +1269,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 3 configurations: Bucket, Gcra, SlidingWindow |
 | Contract | `DSAExperimentation.Mechanisms.RateLimiters.IRateLimiter` - law suite `TokenBucketLimiterLawTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (2) |
-| Composition | not yet modeled |
+| Dimension | templates 3: Identity (Bound 3); Storage (Bound 3); Balance (NotApplicable 3); Access (Bound 3); Algebra (Bound 3); Workspace (Bound 3); Execution (Bound 3); selections 18 |
+| Frontier | configuration rungs: 4 Closed (1), 6 FullySpecialized (2); template rungs: 4 Closed (1), 6 FullySpecialized (2) |
+| Composition | composed templates: none; configurations with selected realizations: 3 |
 | Experimental | Measured (3); benchmarked 3 of 3; baseline `Bucket`; incomparable 1; measured Bucket (run 30, Established; ExecutionTime, AllocatedBytes), Gcra (run 30, Established; ExecutionTime, AllocatedBytes), SlidingWindow (run 30, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Timed.RateLimitPolicyConfigurations`; benchmark `RateLimitPolicyBenchmarks` |
 
@@ -1279,9 +1279,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Bucket | `DSAExperimentation.Mechanisms.RateLimiters.TokenBucketLimiter` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | - | - | - |
-| Gcra | `DSAExperimentation.Mechanisms.RateLimiters.GcraLimiter` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | - | - | - |
-| SlidingWindow | `DSAExperimentation.Mechanisms.RateLimiters.RunningTotalRingLimiter` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | - | - | - |
+| Bucket | `DSAExperimentation.Mechanisms.RateLimiters.TokenBucketLimiter` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | TokenBucketLimiter | FullySpecialized | Identity=arrival moments, Storage=token bucket state, Access=single decision per event, Algebra=token bucket rate law, Workspace=bucket state, Execution=refill then compare |
+| Gcra | `DSAExperimentation.Mechanisms.RateLimiters.GcraLimiter` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | GcraLimiter | FullySpecialized | Identity=arrival moments, Storage=theoretical arrival time, Access=single decision per event, Algebra=gcra rate law, Workspace=arrival time state, Execution=compare then advance |
+| SlidingWindow | `DSAExperimentation.Mechanisms.RateLimiters.RunningTotalRingLimiter` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | RunningTotalRingLimiter | Closed | Identity=arrival moments, Storage=ring of per-moment counts, Access=window end, Algebra=sliding-window sum rule, Workspace=ring array, Execution=subtract expired and add new count |
 
 ## RectangleQueryConfigurations
 
@@ -1443,9 +1443,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 5 configurations: Ring, RunningTotalRing, LogInFixedArray, LogInBoundedDeque, LogInCappedLinkedQueue |
 | Contract | `DSAExperimentation.Mechanisms.RateLimiters.ISlidingWindowLimiter` - law suite `SlidingWindowLimiterLawTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (1) |
-| Composition | not yet modeled |
+| Dimension | templates 3: Identity (Bound 3); Storage (Open 1, Bound 2); Balance (NotApplicable 3); Access (Bound 3); Algebra (Bound 3); Workspace (Bound 3); Execution (Bound 3); selections 30 |
+| Frontier | configuration rungs: 4 Closed (4), 6 FullySpecialized (1); template rungs: 2 StaticallyComposed (1), 4 Closed (1), 6 FullySpecialized (1) |
+| Composition | composed templates: 1 (SlidingWindowLogLimiter); configurations with selected realizations: 5 |
 | Experimental | Measured (5); benchmarked 5 of 5; baseline `Ring`; incomparable 0; measured Ring (run 30, Established; ExecutionTime, AllocatedBytes), RunningTotalRing (run 30, Established; ExecutionTime, AllocatedBytes), LogInFixedArray (run 30, Established; ExecutionTime, AllocatedBytes), LogInBoundedDeque (run 30, Established; ExecutionTime, AllocatedBytes), LogInCappedLinkedQueue (run 30, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Timed.SlidingWindowLimiterConfigurations`; benchmark `SlidingWindowLimiterBenchmarks` |
 
@@ -1453,11 +1453,11 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Ring | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLimiter` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | - | - | - |
-| RunningTotalRing | `DSAExperimentation.Mechanisms.RateLimiters.RunningTotalRingLimiter` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | - | - | - |
-| LogInFixedArray | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter<DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedQueue<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | - | - | - |
-| LogInBoundedDeque | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter<DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedDequeAsBoundedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | - | - | - |
-| LogInCappedLinkedQueue | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter<DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.LinkedQueue<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | - | - | - |
+| Ring | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLimiter` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | SlidingWindowLimiter | FullySpecialized | Identity=arrival moments, Storage=ring of per-moment slots, Access=window end, Algebra=sliding-window sum, Workspace=ring array, Execution=expire old slots and add event |
+| RunningTotalRing | `DSAExperimentation.Mechanisms.RateLimiters.RunningTotalRingLimiter` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | RunningTotalRingLimiter | Closed | Identity=arrival moments, Storage=ring of per-moment counts, Access=window end, Algebra=sliding-window sum, Workspace=ring array, Execution=subtract expired and add new count |
+| LogInFixedArray | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter<DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedQueue<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | SlidingWindowLogLimiter | StaticallyComposed | Identity=arrival moments, Storage=bounded queue fixed array, Access=oldest admission front, Algebra=window log rule, Workspace=injected bounded queue, Execution=expire front then enqueue |
+| LogInBoundedDeque | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter<DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedDequeAsBoundedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | SlidingWindowLogLimiter | StaticallyComposed | Identity=arrival moments, Storage=bounded deque, Access=oldest admission front, Algebra=window log rule, Workspace=injected bounded queue, Execution=expire front then enqueue |
+| LogInCappedLinkedQueue | `DSAExperimentation.Mechanisms.RateLimiters.SlidingWindowLogLimiter<DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.LinkedQueue<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | SlidingWindowLogLimiter | StaticallyComposed | Identity=arrival moments, Storage=capped linked queue, Access=oldest admission front, Algebra=window log rule, Workspace=injected bounded queue, Execution=expire front then enqueue |
 
 ## SmallestFreeAllocatorConfigurations
 
