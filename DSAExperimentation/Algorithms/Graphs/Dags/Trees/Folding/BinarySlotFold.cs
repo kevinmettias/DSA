@@ -13,14 +13,22 @@ namespace DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding;
 // TreeFold.Fold over a binary topology for any algebra the two-slot form can state; binds arity to two
 // positions and eliminates the children view and the span algebra; keeps the representation (through the
 // slots source) and the algebra open; evaluation is recursive, one frame per level, so its depth is the
-// tree's height.
+// tree's height when the trusted-tree precondition below holds.
+//
+// Trusted precondition: IBinaryChildSlotsSource promises slot access, not a tree. The graph reached from
+// root must have acyclicity and unique ancestry; those are the caller's mathematical guarantees, not
+// checks this fold makes. A cyclic graph whose vertices satisfy the slot interface overflows the stack,
+// and a shared vertex is folded once per path. A validated tree capability (IBinaryTree or ITreeTopology)
+// is the stronger composite guarantee where the caller has one; this engine keeps slot access apart so
+// it can also serve as a fold over a trusted tree whose slots are the only capability named.
 /// <summary>Folds a binary tree bottom-up, combining each node with its left and right results by name.</summary>
 public static class BinarySlotFold
 {
     /// <summary>Folds the tree below a root.</summary>
-    /// <param name="source">Makes each vertex's slot view.</param>
+    /// <param name="source">Makes each vertex's slot view; the reached vertices must form a tree with unique ancestry and acyclicity.</param>
     /// <param name="root">The root vertex.</param>
     /// <returns>The root's result.</returns>
+    /// <remarks>The tree guarantee is trusted: a cyclic or shared-vertex graph over the same slots is not checked and overflows or over-counts.</remarks>
     public static TResult Fold<TSource, TVertex, TSlots, TAlgebra, TResult>(TSource source, TVertex root)
         where TSource : struct, IBinaryChildSlotsSource<TVertex, TSlots>
         where TVertex : notnull

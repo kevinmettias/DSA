@@ -4,7 +4,13 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 // (BinaryTreeSlots over one BinaryTreeNode), and a struct witness cannot construct a generic TSlots
 // from a vertex by itself. A source is a value, usually holding nothing, whose one member makes that
 // view, so SlotTreeSuccessors stays a constrained direct call with no delegate (§2's static dispatch).
-/// <summary>Makes the slot view of a vertex.</summary>
+//
+// A source promises access to two positional slots, not that the reached vertices form a tree: it
+// does not promise acyclicity or unique ancestry. A cyclic graph with two outgoing positions per
+// vertex can satisfy this interface, so any recursive fold or reduce over a source trusts the
+// caller's tree precondition; a validated tree capability (IBinaryTree or ITreeTopology) is the
+// separate mathematical guarantee where it is available.
+/// <summary>Makes the slot view of a vertex; promises slot access, not a tree guarantee.</summary>
 /// <typeparam name="TVertex">The node type whose slots these are.</typeparam>
 /// <typeparam name="TSlots">The slot witness made for one vertex.</typeparam>
 public interface IBinaryChildSlotsSource<TVertex, TSlots>

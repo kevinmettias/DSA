@@ -39,7 +39,11 @@ recursion. Termination is the tree's finiteness, with the recursion depth equal 
 ## Preconditions
 
 The topology is `ITreeTopology`, which promises unique ancestry and acyclicity; `BinaryTreeTopology`
-presents each node's non-null `Left` and `Right` through `BinaryTreeChildren`. The algebra is pure and
+presents each node's non-null `Left` and `Right` through `BinaryTreeChildren`. `BinarySlotFold.Fold`
+is written against `IBinaryChildSlotsSource`, which promises only access to two positional slots, not
+a tree: acyclicity and unique ancestry are the caller's trusted precondition, and a cyclic graph whose
+vertices satisfy the slot interface overflows the recursion (a validated `IBinaryTree` or
+`ITreeTopology` is the stronger composite guarantee where available). The algebra is pure and
 its result type is fixed before the traversal. A caller that needs to tell a lone left child from a
 lone right child cannot do so through this view: `BinaryTreeChildren` compacts missing slots, so a
 node with only a right child hands `Combine` one child result exactly as a left-only node does. An

@@ -5,6 +5,12 @@ namespace DSAExperimentation.DataStructures.Graphs.Dags.Trees;
 // child is BinaryTreeChildren's position 0, but it is this contract's slot 1 - which is what an
 // in-order walk needs to tell "before" from "after" the node.
 //
+// This contract promises access only: it says a vertex has at most two positional slots, not that
+// following them reaches a tree. Acyclicity and unique ancestry are mathematical guarantees a caller
+// supplies separately (for example through a validated ITreeTopology or IBinaryTree witness); a
+// cyclic graph whose vertices satisfy this interface is legal here and makes a recursive consumer
+// that assumes a tree overflow. Consumers that trust a tree state that trusted precondition.
+//
 // Presence is stated beside the value rather than by a null, because a dense value vertex has no
 // null to return (for TVertex = int, TVertex? is int). HasChildIn is therefore the law: it is true
 // exactly when the slot holds a child, and ChildIn's value is meaningful only when it is true. A

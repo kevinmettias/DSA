@@ -5,8 +5,10 @@ namespace DSAExperimentation.Algorithms.Graphs.Reducing;
 
 // The binary tier (P3.2): an order read by slot, so a child's position survives - what the tree tier's
 // compacted children cannot express. It takes the source of each vertex's slot view, the value
-// SlotTreeSuccessors holds, and no guard: the source must present a tree. Pre-order and post-order are
-// the tree tier's depth-first order over SlotTreeSuccessors, so they need no entry point here.
+// SlotTreeSuccessors holds, and no guard: the source promises access only, so acyclicity and unique
+// ancestry are the caller's trusted tree precondition. A cyclic graph satisfying the slot interface
+// overflows the recursive walk. Pre-order and post-order are the tree tier's depth-first order over
+// SlotTreeSuccessors, so they need no entry point here.
 public static partial class Reduce
 {
     /// <summary>Reduces a binary tree by slot, in the given binary order, from a caller-supplied state.</summary>
