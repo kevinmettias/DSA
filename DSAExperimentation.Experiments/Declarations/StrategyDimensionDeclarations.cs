@@ -2,11 +2,13 @@ using DSAExperimentation.Experiments.Families.Allocation;
 using DSAExperimentation.Experiments.Families.Arenas;
 using DSAExperimentation.Experiments.Families.Caches;
 using DSAExperimentation.Experiments.Families.Folding;
+using DSAExperimentation.Experiments.Families.Frontiers;
 using DSAExperimentation.Experiments.Families.GameSearch;
 using DSAExperimentation.Experiments.Families.Graphs;
 using DSAExperimentation.Experiments.Families.OrderedSets;
 using DSAExperimentation.Experiments.Families.PatternSets;
 using DSAExperimentation.Experiments.Families.PriorityQueues;
+using DSAExperimentation.Experiments.Families.Properties;
 using DSAExperimentation.Experiments.Families.RangeQueries;
 using DSAExperimentation.Experiments.Families.Sequences;
 using DSAExperimentation.Experiments.Families.SubstringIndexes;
@@ -1995,6 +1997,259 @@ public static class StrategyDimensionDeclarations
             Bound(StrategyDimension.Algebra, "Hamming distance measures the mutation", "Hamming distance"),
             Bound(StrategyDimension.Workspace, "the distance map is the workspace", "distance map"),
             Bound(StrategyDimension.Execution, "breadth-first walk over mutation neighbors", "breadth-first mutation walk")),
+
+        // Bitboard game family.
+        Template(
+            typeof(BitboardGameConfigurations),
+            "BitboardGame",
+            Rung.Closed,
+            "Alpha-beta over a bitboard game selected by board form, storage width and victory rule.",
+            Bound(StrategyDimension.Identity, "board positions are bitboard masks", "bitboard position"),
+            Bound(StrategyDimension.Topology, "a rectangular board grid", "rectangular board grid"),
+            Open(StrategyDimension.Storage, "board width selects the mask storage", "64-bit board mask", "256-bit board mask"),
+            NotApplicable(StrategyDimension.Balance, "a board game has no tree shape to balance"),
+            Bound(StrategyDimension.Access, "moves and lines are bit shifts and masks", "bit shifts and masks"),
+            Open(StrategyDimension.Algebra, "the victory rule shapes the game", "free placement victory rule", "k-or-more line victory rule"),
+            Bound(StrategyDimension.Workspace, "positions are held as bit masks in words", "bit masks in words"),
+            Bound(StrategyDimension.Execution, "mask placement and line shifts", "mask placement and line shifts")),
+
+        // Connect Four search family.
+        Template(
+            typeof(ConnectFourSearchConfigurations),
+            "BoardSearch",
+            Rung.Closed,
+            "A depth-limited search over a gravity board with a chosen move order, workspace and search execution.",
+            Bound(StrategyDimension.Identity, "positions are bitboard masks", "bitboard position"),
+            Bound(StrategyDimension.Topology, "a Connect Four gravity board", "Connect Four gravity board"),
+            Bound(StrategyDimension.Storage, "bitboard board and line masks", "bitboard board and line masks"),
+            Open(StrategyDimension.ChildOrder, "the search chooses how moves are ordered", "left-to-right move order", "centre-first column order"),
+            NotApplicable(StrategyDimension.Balance, "a search tree is never balanced"),
+            Bound(StrategyDimension.Access, "legal moves are column drops", "legal column moves"),
+            Bound(StrategyDimension.Algebra, "positions are valued by open lines", "open-lines evaluation"),
+            Open(StrategyDimension.Workspace, "the search keeps bounds or a table", "search bounds", "transposition table"),
+            Open(StrategyDimension.Execution, "the search algorithm prunes and deepens", "plain negamax", "alpha-beta pruning", "alpha-beta with deepening")),
+
+        // Gomoku search family.
+        Template(
+            typeof(GomokuSearchConfigurations),
+            "GomokuSearch",
+            Rung.Closed,
+            "A forced-win search over a Gomoku board through a chosen move order, evaluation and execution.",
+            Bound(StrategyDimension.Identity, "positions are 256-bit board masks", "bitboard position"),
+            Bound(StrategyDimension.Topology, "a Gomoku board grid", "Gomoku board grid"),
+            Bound(StrategyDimension.Storage, "256-bit board and line masks", "256-bit board mask"),
+            Open(StrategyDimension.ChildOrder, "search tries threats first or scans patterns directly", "threats-first cell order", "no child order"),
+            NotApplicable(StrategyDimension.Balance, "a search has no tree shape to balance"),
+            Bound(StrategyDimension.Access, "legal moves are cell placements", "legal cell moves"),
+            Open(StrategyDimension.Algebra, "the winning rule shapes the evaluation", "shifted open-lines evaluation", "continuous-four pattern rule"),
+            Bound(StrategyDimension.Execution, "the forced-win decision procedure", "alpha-beta search or continuous-four scan")),
+
+        // Retrograde analysis family.
+        Template(
+            typeof(RetrogradeAnalysisConfigurations),
+            "RetrogradeSolve",
+            Rung.Closed,
+            "Backward induction over an acyclic take-away game whose predecessors are laid out directly or read through a view.",
+            Bound(StrategyDimension.Identity, "pile size numbers each position", "pile position indices"),
+            Bound(StrategyDimension.Topology, "an acyclic take-away game graph", "acyclic take-away game graph"),
+            Open(StrategyDimension.Storage, "the predecessors are store layouts or a view", "hand-laid predecessor arrays", "reversed successors view"),
+            NotApplicable(StrategyDimension.Balance, "the game graph is given and never balanced"),
+            Open(StrategyDimension.Access, "predecessors are read from arrays or per position", "parallel predecessor range", "predecessor view per position"),
+            Bound(StrategyDimension.Algebra, "normal-play backward induction", "normal-play backward induction"),
+            Bound(StrategyDimension.Workspace, "outcome and predecessor counts", "outcome and predecessor counts"),
+            Bound(StrategyDimension.Execution, "retrograde propagation", "retrograde propagation")),
+
+        // Hamming mutation-search family.
+        Template(
+            typeof(HammingMutationSearchConfigurations),
+            "HammingMutationSearch",
+            Rung.Closed,
+            "A breadth-first mutation walk over a word graph identified by reference words or value ranks.",
+            Open(StrategyDimension.Identity, "words are reference nodes or ranked value vertices", "reference words", "value vertex ranks"),
+            Bound(StrategyDimension.Topology, "a word graph under Hamming distance", "word graph under Hamming distance"),
+            Bound(StrategyDimension.Storage, "the allowed word set holds the graph", "allowed word set"),
+            NotApplicable(StrategyDimension.Balance, "a word graph has no tree shape to balance"),
+            Bound(StrategyDimension.Access, "neighbors are one-letter mutations", "one-letter mutation neighbors"),
+            Bound(StrategyDimension.Algebra, "Hamming distance measures the mutation", "Hamming distance"),
+            Bound(StrategyDimension.Workspace, "the visited set and distance map", "visited set and distance map"),
+            Bound(StrategyDimension.Execution, "breadth-first mutation walk", "breadth-first mutation walk")),
+
+        // Predecessors family.
+        Template(
+            typeof(PredecessorsConfigurations),
+            "PredecessorRelation",
+            Rung.Closed,
+            "Predecessors of a directed graph held as derived lists, compressed runs, forward successors or an edge scan.",
+            Open(StrategyDimension.Identity, "vertices are dense range indices or plain integer vertices", "dense range vertices", "plain integer vertices"),
+            Bound(StrategyDimension.Topology, "a directed graph", "directed graph"),
+            Open(StrategyDimension.Storage, "the reverse relation storage", "reversed adjacency lists", "compressed predecessor runs", "forward successors as reverse", "scanned forward successors"),
+            NotApplicable(StrategyDimension.Balance, "a directed graph has no tree shape to balance"),
+            Open(StrategyDimension.Access, "predecessors are iterated or scanned on demand", "predecessor iteration", "edge scan per question"),
+            Bound(StrategyDimension.Algebra, "relation reversal", "relation reversal"),
+            Open(StrategyDimension.Workspace, "the derived workspace", "per-vertex predecessor lists", "compressed predecessor runs", "no derived workspace", "none; scans forward successors"),
+            Open(StrategyDimension.Execution, "when the reverse relation is built", "build lists on construction", "build compressed runs on construction", "read forward successors", "scan every edge per question")),
+
+        // State-space walk family.
+        Template(
+            typeof(StateSpaceWalkConfigurations),
+            "Map",
+            Rung.Closed,
+            "Whole-map breadth-first search over a lock state graph identified by reference nodes or value vertices.",
+            Open(StrategyDimension.Identity, "states are reference nodes or value vertices", "reference state nodes", "value vertices"),
+            Bound(StrategyDimension.Topology, "a lock state graph", "lock state graph"),
+            Bound(StrategyDimension.Storage, "a successor view over lock turns", "successor view over lock turns"),
+            NotApplicable(StrategyDimension.Balance, "a state graph has no tree shape to balance"),
+            Bound(StrategyDimension.Access, "neighbors are lock turns", "lock-turn neighbors"),
+            Bound(StrategyDimension.Algebra, "every turn has unit cost", "unit-cost turns"),
+            Bound(StrategyDimension.Workspace, "a whole distance map", "distance map"),
+            Bound(StrategyDimension.Execution, "whole-map breadth-first", "whole-map breadth-first")),
+        Template(
+            typeof(StateSpaceWalkConfigurations),
+            "Search",
+            Rung.Closed,
+            "Early-stopping breadth-first search over a lock state graph identified by reference nodes or value vertices.",
+            Open(StrategyDimension.Identity, "states are reference nodes or value vertices", "reference state nodes", "value vertices"),
+            Bound(StrategyDimension.Topology, "a lock state graph", "lock state graph"),
+            Bound(StrategyDimension.Storage, "a successor view over lock turns", "successor view over lock turns"),
+            NotApplicable(StrategyDimension.Balance, "a state graph has no tree shape to balance"),
+            Bound(StrategyDimension.Access, "neighbors are lock turns", "lock-turn neighbors"),
+            Bound(StrategyDimension.Algebra, "every turn has unit cost", "unit-cost turns"),
+            Bound(StrategyDimension.Workspace, "a frontier and distance map", "frontier and distance map"),
+            Bound(StrategyDimension.Execution, "early-stopping breadth-first", "early-stopping breadth-first")),
+
+        // Unweighted representation family.
+        Template(
+            typeof(UnweightedRepresentationConfigurations),
+            "UnweightedGraph",
+            Rung.Closed,
+            "An unweighted directed graph reached through one of several edge storage layouts.",
+            Bound(StrategyDimension.Identity, "integer vertices", "integer vertices"),
+            Bound(StrategyDimension.Topology, "a directed unweighted graph", "directed unweighted graph"),
+            Open(StrategyDimension.Storage, "the edge storage layout", "adjacency nodes", "one array of targets per vertex", "compressed target runs", "sorted edge list", "bit matrix"),
+            NotApplicable(StrategyDimension.Balance, "a graph has no tree shape to balance"),
+            Open(StrategyDimension.Access, "outgoing targets are reached through the layout", "node neighbor iteration", "array neighbor iteration", "compressed range iteration", "sorted edge range iteration", "bit-row iteration"),
+            Bound(StrategyDimension.Workspace, "the representation storage only", "representation storage only"),
+            Bound(StrategyDimension.Execution, "edge enumeration", "edge enumeration")),
+
+        // Weighted representation family.
+        Template(
+            typeof(WeightedRepresentationConfigurations),
+            "WeightedRepresentation",
+            Rung.Closed,
+            "A minimum spanning forest over a weighted graph through a storage layout and a forest algorithm.",
+            Bound(StrategyDimension.Identity, "integer vertices", "integer vertices"),
+            Bound(StrategyDimension.Topology, "a weighted undirected graph", "weighted undirected graph"),
+            Open(StrategyDimension.Storage, "the weighted edge storage layout", "adjacency array of weighted lists", "compressed weighted runs"),
+            NotApplicable(StrategyDimension.Balance, "a graph has no tree shape to balance"),
+            Open(StrategyDimension.Access, "weighted neighbors are reached through the layout", "weighted list iteration", "compressed weighted range iteration"),
+            Open(StrategyDimension.Algebra, "the forest algorithm", "Kruskal edge sorting", "Prim cut relaxation"),
+            Bound(StrategyDimension.Workspace, "the spanning forest", "minimum spanning forest"),
+            Bound(StrategyDimension.Execution, "minimum spanning forest construction", "minimum spanning forest construction")),
+
+        // Buffer capacity family.
+        Template(
+            typeof(BufferCapacityConfigurations),
+            "CircularBufferChurn",
+            Rung.Closed,
+            "A churn through a circular buffer whose capacity is unbounded or bounded with headroom.",
+            Bound(StrategyDimension.Identity, "integer churn steps", "integer churn steps"),
+            Bound(StrategyDimension.Topology, "a circular buffer ring", "circular buffer ring"),
+            Bound(StrategyDimension.Storage, "a ring of slots", "ring of slots"),
+            NotApplicable(StrategyDimension.Balance, "a buffer ring is never balanced"),
+            Bound(StrategyDimension.Access, "back and front ends", "back and front ends"),
+            NotApplicable(StrategyDimension.Algebra, "the churn applies no algebraic combination"),
+            Open(StrategyDimension.Workspace, "the capacity policy of the ring", "unbounded ring", "bounded ring"),
+            Bound(StrategyDimension.Execution, "churn push and pop", "churn push and pop")),
+
+        // Cursor sequence family.
+        Template(
+            typeof(CursorSequenceConfigurations),
+            "CursorSequence",
+            Rung.Closed,
+            "An editable linear sequence whose storage backs a cursor at a position.",
+            Bound(StrategyDimension.Identity, "integer values", "integer values"),
+            Bound(StrategyDimension.Topology, "a linear sequence with a cursor", "linear sequence with a cursor"),
+            Open(StrategyDimension.Storage, "the sequence storage", "two stacks", "indexed array store", "gap buffer"),
+            NotApplicable(StrategyDimension.Balance, "a sequence has no tree shape to balance"),
+            Bound(StrategyDimension.Access, "cursor insert and delete at position", "cursor insert and delete at position"),
+            NotApplicable(StrategyDimension.Algebra, "sequence editing combines no elements"),
+            Bound(StrategyDimension.Workspace, "cursor position and storage halves", "cursor position and storage halves"),
+            Bound(StrategyDimension.Execution, "cursor edit session", "cursor edit session")),
+
+        // Mutable sequence family.
+        Template(
+            typeof(MutableSequenceConfigurations),
+            "MutableRandomAccessSequence",
+            Rung.Closed,
+            "A mutable random-access sequence over one of several storage layouts.",
+            Bound(StrategyDimension.Identity, "integer values", "integer values"),
+            Bound(StrategyDimension.Topology, "a linear index-addressable sequence", "linear index-addressable sequence"),
+            Open(StrategyDimension.Storage, "the element storage layout", "fixed array", "dynamic array", "BCL list", "segmented blocks"),
+            NotApplicable(StrategyDimension.Balance, "a sequence has no tree shape to balance"),
+            Bound(StrategyDimension.Access, "index read and write", "index read and write"),
+            NotApplicable(StrategyDimension.Algebra, "a random-access sequence has no algebraic combination"),
+            Bound(StrategyDimension.Workspace, "element storage", "element storage"),
+            Bound(StrategyDimension.Execution, "indexed access and segment shifts", "indexed access and segment shifts")),
+
+        // Connected components order family.
+        Template(
+            typeof(ConnectedComponentsOrderConfigurations),
+            "ReduceOrderTraversal",
+            Rung.Closed,
+            "A component count over a grid graph through a depth-first or breadth-first reduce order.",
+            Bound(StrategyDimension.Identity, "grid cells", "grid cells"),
+            Bound(StrategyDimension.Topology, "a grid graph", "grid graph"),
+            Bound(StrategyDimension.Storage, "the grid and visited markers", "grid and visited markers"),
+            NotApplicable(StrategyDimension.Balance, "a grid graph has no tree shape to balance"),
+            Bound(StrategyDimension.Access, "grid neighbor enumeration", "grid neighbor enumeration"),
+            Bound(StrategyDimension.Algebra, "component count reduction", "component count reduction"),
+            Bound(StrategyDimension.Workspace, "visited markers and a frontier", "visited markers and a frontier"),
+            Open(StrategyDimension.Execution, "the reduce order of the traversal", "depth-first reduce order", "breadth-first reduce order")),
+
+        // Pareto frontier family.
+        Template(
+            typeof(ParetoFrontierConfigurations),
+            "ParetoFrontier",
+            Rung.Closed,
+            "A two-objective Pareto frontier held as a scanned list or an X-sorted staircase.",
+            Bound(StrategyDimension.Identity, "two-objective points", "two-objective points"),
+            Bound(StrategyDimension.Topology, "the minimize-both partial order", "minimize-both partial order"),
+            Open(StrategyDimension.Storage, "the frontier storage", "scanned list", "staircase sorted by X"),
+            NotApplicable(StrategyDimension.Balance, "a frontier has no tree shape to balance"),
+            Open(StrategyDimension.Access, "the frontier is scanned or searched by X", "linear scan", "binary search by X"),
+            Bound(StrategyDimension.Algebra, "dominance order", "dominance order"),
+            Bound(StrategyDimension.Workspace, "frontier points", "frontier points"),
+            Bound(StrategyDimension.Execution, "insertion and dominance pruning", "insertion and dominance pruning")),
+
+        // Trie key family.
+        Template(
+            typeof(TrieKeyConfigurations),
+            "TrieKeySet",
+            Rung.Closed,
+            "A key set stored in a prefix trie selected by key kind, alphabet and child storage.",
+            Open(StrategyDimension.Identity, "keys are text words or int bits", "text words over an alphabet", "int bits"),
+            Bound(StrategyDimension.Topology, "a prefix trie", "prefix trie"),
+            Open(StrategyDimension.Storage, "the trie child storage", "dense slots", "packed slots", "hashed children", "binary text dense slots", "inline binary store", "two-field binary store"),
+            NotApplicable(StrategyDimension.Balance, "a trie has no tree shape to balance"),
+            Bound(StrategyDimension.Access, "prefix navigation", "prefix navigation"),
+            Open(StrategyDimension.Algebra, "the key alphabet", "English lowercase alphabet", "binary text alphabet", "32-bit integer bits"),
+            Bound(StrategyDimension.Workspace, "trie nodes", "trie nodes"),
+            Bound(StrategyDimension.Execution, "key add and lookup", "key add and lookup")),
+
+        // Property map family.
+        Template(
+            typeof(PropertyMapConfigurations),
+            "PropertyMap",
+            Rung.Closed,
+            "A finite key-to-value map held in one of several table or list layouts.",
+            Bound(StrategyDimension.Identity, "integer keys", "integer keys"),
+            Bound(StrategyDimension.Topology, "a finite key-to-value map", "finite key-to-value map"),
+            Open(StrategyDimension.Storage, "the entry storage layout", "chained hash map", "BCL dictionary", "open-addressed table", "dense direct-addressed array", "sorted array", "association list"),
+            NotApplicable(StrategyDimension.Balance, "a map has no tree shape to balance"),
+            Open(StrategyDimension.Access, "the lookup path through the layout", "hash bucket scan", "hash lookup", "probe sequence", "direct index", "binary search", "linear scan"),
+            Bound(StrategyDimension.Algebra, "key-to-value assignment", "key-to-value assignment"),
+            Bound(StrategyDimension.Workspace, "key and value entries", "key and value entries"),
+            Bound(StrategyDimension.Execution, "property lookup and assignment", "property lookup and assignment")),
     ];
 
     /// <summary>Gets every declared configuration's template and selected realizations.</summary>
@@ -4002,6 +4257,514 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Algebra, "Hamming distance"),
             Select(StrategyDimension.Workspace, "distance map"),
             Select(StrategyDimension.Execution, "breadth-first mutation walk")),
+
+        // Bitboard game family.
+        Configure(
+            typeof(BitboardGameConfigurations), "SetMasks", "BitboardGame",
+            Select(StrategyDimension.Identity, "bitboard position"),
+            Select(StrategyDimension.Topology, "rectangular board grid"),
+            Select(StrategyDimension.Storage, "64-bit board mask"),
+            Select(StrategyDimension.Access, "bit shifts and masks"),
+            Select(StrategyDimension.Algebra, "free placement victory rule"),
+            Select(StrategyDimension.Workspace, "bit masks in words"),
+            Select(StrategyDimension.Execution, "mask placement and line shifts")),
+        Configure(
+            typeof(BitboardGameConfigurations), "Shifts", "BitboardGame",
+            Select(StrategyDimension.Identity, "bitboard position"),
+            Select(StrategyDimension.Topology, "rectangular board grid"),
+            Select(StrategyDimension.Storage, "256-bit board mask"),
+            Select(StrategyDimension.Access, "bit shifts and masks"),
+            Select(StrategyDimension.Algebra, "k-or-more line victory rule"),
+            Select(StrategyDimension.Workspace, "bit masks in words"),
+            Select(StrategyDimension.Execution, "mask placement and line shifts")),
+
+        // Connect Four search family.
+        Configure(
+            typeof(ConnectFourSearchConfigurations), "PlainNegamax", "BoardSearch",
+            Select(StrategyDimension.Identity, "bitboard position"),
+            Select(StrategyDimension.Topology, "Connect Four gravity board"),
+            Select(StrategyDimension.Storage, "bitboard board and line masks"),
+            Select(StrategyDimension.ChildOrder, "left-to-right move order"),
+            Select(StrategyDimension.Access, "legal column moves"),
+            Select(StrategyDimension.Algebra, "open-lines evaluation"),
+            Select(StrategyDimension.Workspace, "search bounds"),
+            Select(StrategyDimension.Execution, "plain negamax")),
+        Configure(
+            typeof(ConnectFourSearchConfigurations), "AlphaBetaLeftToRight", "BoardSearch",
+            Select(StrategyDimension.Identity, "bitboard position"),
+            Select(StrategyDimension.Topology, "Connect Four gravity board"),
+            Select(StrategyDimension.Storage, "bitboard board and line masks"),
+            Select(StrategyDimension.ChildOrder, "left-to-right move order"),
+            Select(StrategyDimension.Access, "legal column moves"),
+            Select(StrategyDimension.Algebra, "open-lines evaluation"),
+            Select(StrategyDimension.Workspace, "search bounds"),
+            Select(StrategyDimension.Execution, "alpha-beta pruning")),
+        Configure(
+            typeof(ConnectFourSearchConfigurations), "AlphaBetaCentreFirst", "BoardSearch",
+            Select(StrategyDimension.Identity, "bitboard position"),
+            Select(StrategyDimension.Topology, "Connect Four gravity board"),
+            Select(StrategyDimension.Storage, "bitboard board and line masks"),
+            Select(StrategyDimension.ChildOrder, "centre-first column order"),
+            Select(StrategyDimension.Access, "legal column moves"),
+            Select(StrategyDimension.Algebra, "open-lines evaluation"),
+            Select(StrategyDimension.Workspace, "search bounds"),
+            Select(StrategyDimension.Execution, "alpha-beta pruning")),
+        Configure(
+            typeof(ConnectFourSearchConfigurations), "DeepeningWithTable", "BoardSearch",
+            Select(StrategyDimension.Identity, "bitboard position"),
+            Select(StrategyDimension.Topology, "Connect Four gravity board"),
+            Select(StrategyDimension.Storage, "bitboard board and line masks"),
+            Select(StrategyDimension.ChildOrder, "centre-first column order"),
+            Select(StrategyDimension.Access, "legal column moves"),
+            Select(StrategyDimension.Algebra, "open-lines evaluation"),
+            Select(StrategyDimension.Workspace, "transposition table"),
+            Select(StrategyDimension.Execution, "alpha-beta with deepening")),
+
+        // Gomoku search family.
+        Configure(
+            typeof(GomokuSearchConfigurations), "IsWonByAlphaBeta", "GomokuSearch",
+            Select(StrategyDimension.Identity, "bitboard position"),
+            Select(StrategyDimension.Topology, "Gomoku board grid"),
+            Select(StrategyDimension.Storage, "256-bit board mask"),
+            Select(StrategyDimension.ChildOrder, "threats-first cell order"),
+            Select(StrategyDimension.Access, "legal cell moves"),
+            Select(StrategyDimension.Algebra, "shifted open-lines evaluation"),
+            Select(StrategyDimension.Execution, "alpha-beta search or continuous-four scan")),
+        Configure(
+            typeof(GomokuSearchConfigurations), "IsWonByContinuousFours", "GomokuSearch",
+            Select(StrategyDimension.Identity, "bitboard position"),
+            Select(StrategyDimension.Topology, "Gomoku board grid"),
+            Select(StrategyDimension.Storage, "256-bit board mask"),
+            Select(StrategyDimension.ChildOrder, "no child order"),
+            Select(StrategyDimension.Access, "legal cell moves"),
+            Select(StrategyDimension.Algebra, "continuous-four pattern rule"),
+            Select(StrategyDimension.Execution, "alpha-beta search or continuous-four scan")),
+
+        // Retrograde analysis family.
+        Configure(
+            typeof(RetrogradeAnalysisConfigurations), "HandLaidPredecessors", "RetrogradeSolve",
+            Select(StrategyDimension.Identity, "pile position indices"),
+            Select(StrategyDimension.Topology, "acyclic take-away game graph"),
+            Select(StrategyDimension.Storage, "hand-laid predecessor arrays"),
+            Select(StrategyDimension.Access, "parallel predecessor range"),
+            Select(StrategyDimension.Algebra, "normal-play backward induction"),
+            Select(StrategyDimension.Workspace, "outcome and predecessor counts"),
+            Select(StrategyDimension.Execution, "retrograde propagation")),
+        Configure(
+            typeof(RetrogradeAnalysisConfigurations), "ReversedSuccessors", "RetrogradeSolve",
+            Select(StrategyDimension.Identity, "pile position indices"),
+            Select(StrategyDimension.Topology, "acyclic take-away game graph"),
+            Select(StrategyDimension.Storage, "reversed successors view"),
+            Select(StrategyDimension.Access, "predecessor view per position"),
+            Select(StrategyDimension.Algebra, "normal-play backward induction"),
+            Select(StrategyDimension.Workspace, "outcome and predecessor counts"),
+            Select(StrategyDimension.Execution, "retrograde propagation")),
+
+        // Hamming mutation-search family.
+        Configure(
+            typeof(HammingMutationSearchConfigurations), "ReferenceSearch", "HammingMutationSearch",
+            Select(StrategyDimension.Identity, "reference words"),
+            Select(StrategyDimension.Topology, "word graph under Hamming distance"),
+            Select(StrategyDimension.Storage, "allowed word set"),
+            Select(StrategyDimension.Access, "one-letter mutation neighbors"),
+            Select(StrategyDimension.Algebra, "Hamming distance"),
+            Select(StrategyDimension.Workspace, "visited set and distance map"),
+            Select(StrategyDimension.Execution, "breadth-first mutation walk")),
+        Configure(
+            typeof(HammingMutationSearchConfigurations), "ValueVertex", "HammingMutationSearch",
+            Select(StrategyDimension.Identity, "value vertex ranks"),
+            Select(StrategyDimension.Topology, "word graph under Hamming distance"),
+            Select(StrategyDimension.Storage, "allowed word set"),
+            Select(StrategyDimension.Access, "one-letter mutation neighbors"),
+            Select(StrategyDimension.Algebra, "Hamming distance"),
+            Select(StrategyDimension.Workspace, "visited set and distance map"),
+            Select(StrategyDimension.Execution, "breadth-first mutation walk")),
+
+        // Predecessors family.
+        Configure(
+            typeof(PredecessorsConfigurations), "Reversed", "PredecessorRelation",
+            Select(StrategyDimension.Identity, "dense range vertices"),
+            Select(StrategyDimension.Topology, "directed graph"),
+            Select(StrategyDimension.Storage, "reversed adjacency lists"),
+            Select(StrategyDimension.Access, "predecessor iteration"),
+            Select(StrategyDimension.Algebra, "relation reversal"),
+            Select(StrategyDimension.Workspace, "per-vertex predecessor lists"),
+            Select(StrategyDimension.Execution, "build lists on construction")),
+        Configure(
+            typeof(PredecessorsConfigurations), "Compressed", "PredecessorRelation",
+            Select(StrategyDimension.Identity, "plain integer vertices"),
+            Select(StrategyDimension.Topology, "directed graph"),
+            Select(StrategyDimension.Storage, "compressed predecessor runs"),
+            Select(StrategyDimension.Access, "predecessor iteration"),
+            Select(StrategyDimension.Algebra, "relation reversal"),
+            Select(StrategyDimension.Workspace, "compressed predecessor runs"),
+            Select(StrategyDimension.Execution, "build compressed runs on construction")),
+        Configure(
+            typeof(PredecessorsConfigurations), "Symmetric", "PredecessorRelation",
+            Select(StrategyDimension.Identity, "plain integer vertices"),
+            Select(StrategyDimension.Topology, "directed graph"),
+            Select(StrategyDimension.Storage, "forward successors as reverse"),
+            Select(StrategyDimension.Access, "predecessor iteration"),
+            Select(StrategyDimension.Algebra, "relation reversal"),
+            Select(StrategyDimension.Workspace, "no derived workspace"),
+            Select(StrategyDimension.Execution, "read forward successors")),
+        Configure(
+            typeof(PredecessorsConfigurations), "Scanned", "PredecessorRelation",
+            Select(StrategyDimension.Identity, "plain integer vertices"),
+            Select(StrategyDimension.Topology, "directed graph"),
+            Select(StrategyDimension.Storage, "scanned forward successors"),
+            Select(StrategyDimension.Access, "edge scan per question"),
+            Select(StrategyDimension.Algebra, "relation reversal"),
+            Select(StrategyDimension.Workspace, "none; scans forward successors"),
+            Select(StrategyDimension.Execution, "scan every edge per question")),
+
+        // State-space walk family.
+        Configure(
+            typeof(StateSpaceWalkConfigurations), "ReferenceMap", "Map",
+            Select(StrategyDimension.Identity, "reference state nodes"),
+            Select(StrategyDimension.Topology, "lock state graph"),
+            Select(StrategyDimension.Storage, "successor view over lock turns"),
+            Select(StrategyDimension.Access, "lock-turn neighbors"),
+            Select(StrategyDimension.Algebra, "unit-cost turns"),
+            Select(StrategyDimension.Workspace, "distance map"),
+            Select(StrategyDimension.Execution, "whole-map breadth-first")),
+        Configure(
+            typeof(StateSpaceWalkConfigurations), "ValueMap", "Map",
+            Select(StrategyDimension.Identity, "value vertices"),
+            Select(StrategyDimension.Topology, "lock state graph"),
+            Select(StrategyDimension.Storage, "successor view over lock turns"),
+            Select(StrategyDimension.Access, "lock-turn neighbors"),
+            Select(StrategyDimension.Algebra, "unit-cost turns"),
+            Select(StrategyDimension.Workspace, "distance map"),
+            Select(StrategyDimension.Execution, "whole-map breadth-first")),
+        Configure(
+            typeof(StateSpaceWalkConfigurations), "ReferenceSearch", "Search",
+            Select(StrategyDimension.Identity, "reference state nodes"),
+            Select(StrategyDimension.Topology, "lock state graph"),
+            Select(StrategyDimension.Storage, "successor view over lock turns"),
+            Select(StrategyDimension.Access, "lock-turn neighbors"),
+            Select(StrategyDimension.Algebra, "unit-cost turns"),
+            Select(StrategyDimension.Workspace, "frontier and distance map"),
+            Select(StrategyDimension.Execution, "early-stopping breadth-first")),
+        Configure(
+            typeof(StateSpaceWalkConfigurations), "ValueSearch", "Search",
+            Select(StrategyDimension.Identity, "value vertices"),
+            Select(StrategyDimension.Topology, "lock state graph"),
+            Select(StrategyDimension.Storage, "successor view over lock turns"),
+            Select(StrategyDimension.Access, "lock-turn neighbors"),
+            Select(StrategyDimension.Algebra, "unit-cost turns"),
+            Select(StrategyDimension.Workspace, "frontier and distance map"),
+            Select(StrategyDimension.Execution, "early-stopping breadth-first")),
+
+        // Unweighted representation family.
+        Configure(
+            typeof(UnweightedRepresentationConfigurations), "Nodes", "UnweightedGraph",
+            Select(StrategyDimension.Identity, "integer vertices"),
+            Select(StrategyDimension.Topology, "directed unweighted graph"),
+            Select(StrategyDimension.Storage, "adjacency nodes"),
+            Select(StrategyDimension.Access, "node neighbor iteration"),
+            Select(StrategyDimension.Workspace, "representation storage only"),
+            Select(StrategyDimension.Execution, "edge enumeration")),
+        Configure(
+            typeof(UnweightedRepresentationConfigurations), "ArraysPerVertex", "UnweightedGraph",
+            Select(StrategyDimension.Identity, "integer vertices"),
+            Select(StrategyDimension.Topology, "directed unweighted graph"),
+            Select(StrategyDimension.Storage, "one array of targets per vertex"),
+            Select(StrategyDimension.Access, "array neighbor iteration"),
+            Select(StrategyDimension.Workspace, "representation storage only"),
+            Select(StrategyDimension.Execution, "edge enumeration")),
+        Configure(
+            typeof(UnweightedRepresentationConfigurations), "Compressed", "UnweightedGraph",
+            Select(StrategyDimension.Identity, "integer vertices"),
+            Select(StrategyDimension.Topology, "directed unweighted graph"),
+            Select(StrategyDimension.Storage, "compressed target runs"),
+            Select(StrategyDimension.Access, "compressed range iteration"),
+            Select(StrategyDimension.Workspace, "representation storage only"),
+            Select(StrategyDimension.Execution, "edge enumeration")),
+        Configure(
+            typeof(UnweightedRepresentationConfigurations), "SortedEdges", "UnweightedGraph",
+            Select(StrategyDimension.Identity, "integer vertices"),
+            Select(StrategyDimension.Topology, "directed unweighted graph"),
+            Select(StrategyDimension.Storage, "sorted edge list"),
+            Select(StrategyDimension.Access, "sorted edge range iteration"),
+            Select(StrategyDimension.Workspace, "representation storage only"),
+            Select(StrategyDimension.Execution, "edge enumeration")),
+        Configure(
+            typeof(UnweightedRepresentationConfigurations), "BitMatrix", "UnweightedGraph",
+            Select(StrategyDimension.Identity, "integer vertices"),
+            Select(StrategyDimension.Topology, "directed unweighted graph"),
+            Select(StrategyDimension.Storage, "bit matrix"),
+            Select(StrategyDimension.Access, "bit-row iteration"),
+            Select(StrategyDimension.Workspace, "representation storage only"),
+            Select(StrategyDimension.Execution, "edge enumeration")),
+
+        // Weighted representation family.
+        Configure(
+            typeof(WeightedRepresentationConfigurations), "KruskalOverAdjacencyArray", "WeightedRepresentation",
+            Select(StrategyDimension.Identity, "integer vertices"),
+            Select(StrategyDimension.Topology, "weighted undirected graph"),
+            Select(StrategyDimension.Storage, "adjacency array of weighted lists"),
+            Select(StrategyDimension.Access, "weighted list iteration"),
+            Select(StrategyDimension.Algebra, "Kruskal edge sorting"),
+            Select(StrategyDimension.Workspace, "minimum spanning forest"),
+            Select(StrategyDimension.Execution, "minimum spanning forest construction")),
+        Configure(
+            typeof(WeightedRepresentationConfigurations), "KruskalOverCompressed", "WeightedRepresentation",
+            Select(StrategyDimension.Identity, "integer vertices"),
+            Select(StrategyDimension.Topology, "weighted undirected graph"),
+            Select(StrategyDimension.Storage, "compressed weighted runs"),
+            Select(StrategyDimension.Access, "compressed weighted range iteration"),
+            Select(StrategyDimension.Algebra, "Kruskal edge sorting"),
+            Select(StrategyDimension.Workspace, "minimum spanning forest"),
+            Select(StrategyDimension.Execution, "minimum spanning forest construction")),
+        Configure(
+            typeof(WeightedRepresentationConfigurations), "PrimOverAdjacencyArray", "WeightedRepresentation",
+            Select(StrategyDimension.Identity, "integer vertices"),
+            Select(StrategyDimension.Topology, "weighted undirected graph"),
+            Select(StrategyDimension.Storage, "adjacency array of weighted lists"),
+            Select(StrategyDimension.Access, "weighted list iteration"),
+            Select(StrategyDimension.Algebra, "Prim cut relaxation"),
+            Select(StrategyDimension.Workspace, "minimum spanning forest"),
+            Select(StrategyDimension.Execution, "minimum spanning forest construction")),
+        Configure(
+            typeof(WeightedRepresentationConfigurations), "PrimOverCompressed", "WeightedRepresentation",
+            Select(StrategyDimension.Identity, "integer vertices"),
+            Select(StrategyDimension.Topology, "weighted undirected graph"),
+            Select(StrategyDimension.Storage, "compressed weighted runs"),
+            Select(StrategyDimension.Access, "compressed weighted range iteration"),
+            Select(StrategyDimension.Algebra, "Prim cut relaxation"),
+            Select(StrategyDimension.Workspace, "minimum spanning forest"),
+            Select(StrategyDimension.Execution, "minimum spanning forest construction")),
+
+        // Buffer capacity family.
+        Configure(
+            typeof(BufferCapacityConfigurations), "Unbounded", "CircularBufferChurn",
+            Select(StrategyDimension.Identity, "integer churn steps"),
+            Select(StrategyDimension.Topology, "circular buffer ring"),
+            Select(StrategyDimension.Storage, "ring of slots"),
+            Select(StrategyDimension.Access, "back and front ends"),
+            Select(StrategyDimension.Workspace, "unbounded ring"),
+            Select(StrategyDimension.Execution, "churn push and pop")),
+        Configure(
+            typeof(BufferCapacityConfigurations), "Bounded", "CircularBufferChurn",
+            Select(StrategyDimension.Identity, "integer churn steps"),
+            Select(StrategyDimension.Topology, "circular buffer ring"),
+            Select(StrategyDimension.Storage, "ring of slots"),
+            Select(StrategyDimension.Access, "back and front ends"),
+            Select(StrategyDimension.Workspace, "bounded ring"),
+            Select(StrategyDimension.Execution, "churn push and pop")),
+
+        // Cursor sequence family.
+        Configure(
+            typeof(CursorSequenceConfigurations), "TwoStacks", "CursorSequence",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Topology, "linear sequence with a cursor"),
+            Select(StrategyDimension.Storage, "two stacks"),
+            Select(StrategyDimension.Access, "cursor insert and delete at position"),
+            Select(StrategyDimension.Workspace, "cursor position and storage halves"),
+            Select(StrategyDimension.Execution, "cursor edit session")),
+        Configure(
+            typeof(CursorSequenceConfigurations), "Indexed", "CursorSequence",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Topology, "linear sequence with a cursor"),
+            Select(StrategyDimension.Storage, "indexed array store"),
+            Select(StrategyDimension.Access, "cursor insert and delete at position"),
+            Select(StrategyDimension.Workspace, "cursor position and storage halves"),
+            Select(StrategyDimension.Execution, "cursor edit session")),
+        Configure(
+            typeof(CursorSequenceConfigurations), "GapBuffer", "CursorSequence",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Topology, "linear sequence with a cursor"),
+            Select(StrategyDimension.Storage, "gap buffer"),
+            Select(StrategyDimension.Access, "cursor insert and delete at position"),
+            Select(StrategyDimension.Workspace, "cursor position and storage halves"),
+            Select(StrategyDimension.Execution, "cursor edit session")),
+
+        // Mutable sequence family.
+        Configure(
+            typeof(MutableSequenceConfigurations), "OverArray", "MutableRandomAccessSequence",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Topology, "linear index-addressable sequence"),
+            Select(StrategyDimension.Storage, "fixed array"),
+            Select(StrategyDimension.Access, "index read and write"),
+            Select(StrategyDimension.Workspace, "element storage"),
+            Select(StrategyDimension.Execution, "indexed access and segment shifts")),
+        Configure(
+            typeof(MutableSequenceConfigurations), "OverDynamicArray", "MutableRandomAccessSequence",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Topology, "linear index-addressable sequence"),
+            Select(StrategyDimension.Storage, "dynamic array"),
+            Select(StrategyDimension.Access, "index read and write"),
+            Select(StrategyDimension.Workspace, "element storage"),
+            Select(StrategyDimension.Execution, "indexed access and segment shifts")),
+        Configure(
+            typeof(MutableSequenceConfigurations), "OverList", "MutableRandomAccessSequence",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Topology, "linear index-addressable sequence"),
+            Select(StrategyDimension.Storage, "BCL list"),
+            Select(StrategyDimension.Access, "index read and write"),
+            Select(StrategyDimension.Workspace, "element storage"),
+            Select(StrategyDimension.Execution, "indexed access and segment shifts")),
+        Configure(
+            typeof(MutableSequenceConfigurations), "Segmented", "MutableRandomAccessSequence",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Topology, "linear index-addressable sequence"),
+            Select(StrategyDimension.Storage, "segmented blocks"),
+            Select(StrategyDimension.Access, "index read and write"),
+            Select(StrategyDimension.Workspace, "element storage"),
+            Select(StrategyDimension.Execution, "indexed access and segment shifts")),
+
+        // Connected components order family.
+        Configure(
+            typeof(ConnectedComponentsOrderConfigurations), "DepthFirst", "ReduceOrderTraversal",
+            Select(StrategyDimension.Identity, "grid cells"),
+            Select(StrategyDimension.Topology, "grid graph"),
+            Select(StrategyDimension.Storage, "grid and visited markers"),
+            Select(StrategyDimension.Access, "grid neighbor enumeration"),
+            Select(StrategyDimension.Algebra, "component count reduction"),
+            Select(StrategyDimension.Workspace, "visited markers and a frontier"),
+            Select(StrategyDimension.Execution, "depth-first reduce order")),
+        Configure(
+            typeof(ConnectedComponentsOrderConfigurations), "BreadthFirst", "ReduceOrderTraversal",
+            Select(StrategyDimension.Identity, "grid cells"),
+            Select(StrategyDimension.Topology, "grid graph"),
+            Select(StrategyDimension.Storage, "grid and visited markers"),
+            Select(StrategyDimension.Access, "grid neighbor enumeration"),
+            Select(StrategyDimension.Algebra, "component count reduction"),
+            Select(StrategyDimension.Workspace, "visited markers and a frontier"),
+            Select(StrategyDimension.Execution, "breadth-first reduce order")),
+
+        // Pareto frontier family.
+        Configure(
+            typeof(ParetoFrontierConfigurations), "ScannedList", "ParetoFrontier",
+            Select(StrategyDimension.Identity, "two-objective points"),
+            Select(StrategyDimension.Topology, "minimize-both partial order"),
+            Select(StrategyDimension.Storage, "scanned list"),
+            Select(StrategyDimension.Access, "linear scan"),
+            Select(StrategyDimension.Algebra, "dominance order"),
+            Select(StrategyDimension.Workspace, "frontier points"),
+            Select(StrategyDimension.Execution, "insertion and dominance pruning")),
+        Configure(
+            typeof(ParetoFrontierConfigurations), "Staircase", "ParetoFrontier",
+            Select(StrategyDimension.Identity, "two-objective points"),
+            Select(StrategyDimension.Topology, "minimize-both partial order"),
+            Select(StrategyDimension.Storage, "staircase sorted by X"),
+            Select(StrategyDimension.Access, "binary search by X"),
+            Select(StrategyDimension.Algebra, "dominance order"),
+            Select(StrategyDimension.Workspace, "frontier points"),
+            Select(StrategyDimension.Execution, "insertion and dominance pruning")),
+
+        // Trie key family.
+        Configure(
+            typeof(TrieKeyConfigurations), "OverDenseSlots", "TrieKeySet",
+            Select(StrategyDimension.Identity, "text words over an alphabet"),
+            Select(StrategyDimension.Topology, "prefix trie"),
+            Select(StrategyDimension.Storage, "dense slots"),
+            Select(StrategyDimension.Access, "prefix navigation"),
+            Select(StrategyDimension.Algebra, "English lowercase alphabet"),
+            Select(StrategyDimension.Workspace, "trie nodes"),
+            Select(StrategyDimension.Execution, "key add and lookup")),
+        Configure(
+            typeof(TrieKeyConfigurations), "OverPackedSlots", "TrieKeySet",
+            Select(StrategyDimension.Identity, "text words over an alphabet"),
+            Select(StrategyDimension.Topology, "prefix trie"),
+            Select(StrategyDimension.Storage, "packed slots"),
+            Select(StrategyDimension.Access, "prefix navigation"),
+            Select(StrategyDimension.Algebra, "English lowercase alphabet"),
+            Select(StrategyDimension.Workspace, "trie nodes"),
+            Select(StrategyDimension.Execution, "key add and lookup")),
+        Configure(
+            typeof(TrieKeyConfigurations), "OverHashedChildren", "TrieKeySet",
+            Select(StrategyDimension.Identity, "text words over an alphabet"),
+            Select(StrategyDimension.Topology, "prefix trie"),
+            Select(StrategyDimension.Storage, "hashed children"),
+            Select(StrategyDimension.Access, "prefix navigation"),
+            Select(StrategyDimension.Algebra, "English lowercase alphabet"),
+            Select(StrategyDimension.Workspace, "trie nodes"),
+            Select(StrategyDimension.Execution, "key add and lookup")),
+        Configure(
+            typeof(TrieKeyConfigurations), "OverBinaryText", "TrieKeySet",
+            Select(StrategyDimension.Identity, "text words over an alphabet"),
+            Select(StrategyDimension.Topology, "prefix trie"),
+            Select(StrategyDimension.Storage, "binary text dense slots"),
+            Select(StrategyDimension.Access, "prefix navigation"),
+            Select(StrategyDimension.Algebra, "binary text alphabet"),
+            Select(StrategyDimension.Workspace, "trie nodes"),
+            Select(StrategyDimension.Execution, "key add and lookup")),
+        Configure(
+            typeof(TrieKeyConfigurations), "OverInt32Bits", "TrieKeySet",
+            Select(StrategyDimension.Identity, "int bits"),
+            Select(StrategyDimension.Topology, "prefix trie"),
+            Select(StrategyDimension.Storage, "inline binary store"),
+            Select(StrategyDimension.Access, "prefix navigation"),
+            Select(StrategyDimension.Algebra, "32-bit integer bits"),
+            Select(StrategyDimension.Workspace, "trie nodes"),
+            Select(StrategyDimension.Execution, "key add and lookup")),
+        Configure(
+            typeof(TrieKeyConfigurations), "OverTwoFieldBits", "TrieKeySet",
+            Select(StrategyDimension.Identity, "int bits"),
+            Select(StrategyDimension.Topology, "prefix trie"),
+            Select(StrategyDimension.Storage, "two-field binary store"),
+            Select(StrategyDimension.Access, "prefix navigation"),
+            Select(StrategyDimension.Algebra, "32-bit integer bits"),
+            Select(StrategyDimension.Workspace, "trie nodes"),
+            Select(StrategyDimension.Execution, "key add and lookup")),
+
+        // Property map family.
+        Configure(
+            typeof(PropertyMapConfigurations), "ChainedHashMap", "PropertyMap",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Topology, "finite key-to-value map"),
+            Select(StrategyDimension.Storage, "chained hash map"),
+            Select(StrategyDimension.Access, "hash bucket scan"),
+            Select(StrategyDimension.Algebra, "key-to-value assignment"),
+            Select(StrategyDimension.Workspace, "key and value entries"),
+            Select(StrategyDimension.Execution, "property lookup and assignment")),
+        Configure(
+            typeof(PropertyMapConfigurations), "Dictionary", "PropertyMap",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Topology, "finite key-to-value map"),
+            Select(StrategyDimension.Storage, "BCL dictionary"),
+            Select(StrategyDimension.Access, "hash lookup"),
+            Select(StrategyDimension.Algebra, "key-to-value assignment"),
+            Select(StrategyDimension.Workspace, "key and value entries"),
+            Select(StrategyDimension.Execution, "property lookup and assignment")),
+        Configure(
+            typeof(PropertyMapConfigurations), "OpenAddressing", "PropertyMap",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Topology, "finite key-to-value map"),
+            Select(StrategyDimension.Storage, "open-addressed table"),
+            Select(StrategyDimension.Access, "probe sequence"),
+            Select(StrategyDimension.Algebra, "key-to-value assignment"),
+            Select(StrategyDimension.Workspace, "key and value entries"),
+            Select(StrategyDimension.Execution, "property lookup and assignment")),
+        Configure(
+            typeof(PropertyMapConfigurations), "DirectAddressing", "PropertyMap",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Topology, "finite key-to-value map"),
+            Select(StrategyDimension.Storage, "dense direct-addressed array"),
+            Select(StrategyDimension.Access, "direct index"),
+            Select(StrategyDimension.Algebra, "key-to-value assignment"),
+            Select(StrategyDimension.Workspace, "key and value entries"),
+            Select(StrategyDimension.Execution, "property lookup and assignment")),
+        Configure(
+            typeof(PropertyMapConfigurations), "SortedArray", "PropertyMap",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Topology, "finite key-to-value map"),
+            Select(StrategyDimension.Storage, "sorted array"),
+            Select(StrategyDimension.Access, "binary search"),
+            Select(StrategyDimension.Algebra, "key-to-value assignment"),
+            Select(StrategyDimension.Workspace, "key and value entries"),
+            Select(StrategyDimension.Execution, "property lookup and assignment")),
+        Configure(
+            typeof(PropertyMapConfigurations), "Association", "PropertyMap",
+            Select(StrategyDimension.Identity, "integer keys"),
+            Select(StrategyDimension.Topology, "finite key-to-value map"),
+            Select(StrategyDimension.Storage, "association list"),
+            Select(StrategyDimension.Access, "linear scan"),
+            Select(StrategyDimension.Algebra, "key-to-value assignment"),
+            Select(StrategyDimension.Workspace, "key and value entries"),
+            Select(StrategyDimension.Execution, "property lookup and assignment")),
     ];
 
     /// <summary>Gets the templates declared for a family declaration class.</summary>

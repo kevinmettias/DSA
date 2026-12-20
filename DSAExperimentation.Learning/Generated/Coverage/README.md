@@ -125,9 +125,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 2 configurations: SetMasks, Shifts |
 | Contract | `DSAExperimentation.Experiments.Families.GameSearch.BitboardGameConfigurations.IBitboardGameStrategy<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (1) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Bound 1); Algebra (Open 1); Workspace (Bound 1); Execution (Bound 1); selections 14 |
+| Frontier | configuration rungs: 4 Closed (1), 6 FullySpecialized (1); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (BitboardGame); configurations with selected realizations: 2 |
 | Experimental | Admitted (2); benchmarked 2 of 2; baseline `SetMasks`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.GameSearch.BitboardGameConfigurations`; benchmark `BitboardGameBenchmarks` |
 
@@ -135,8 +135,8 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SetMasks | `DSAExperimentation.Experiments.Families.GameSearch.BitboardGameConfigurations.SetMasksStrategy` | Dedicated | FullySpecialized | Admitted | - | - | - | - | - |
-| Shifts | `DSAExperimentation.Experiments.Families.GameSearch.BitboardGameConfigurations.ShiftsStrategy` | General | Closed | Admitted | - | - | - | - | - |
+| SetMasks | `DSAExperimentation.Experiments.Families.GameSearch.BitboardGameConfigurations.SetMasksStrategy` | Dedicated | FullySpecialized | Admitted | - | - | BitboardGame | Closed | Identity=bitboard position, Topology=rectangular board grid, Storage=64-bit board mask, Access=bit shifts and masks, Algebra=free placement victory rule, Workspace=bit masks in words, Execution=mask placement and line shifts |
+| Shifts | `DSAExperimentation.Experiments.Families.GameSearch.BitboardGameConfigurations.ShiftsStrategy` | General | Closed | Admitted | - | - | BitboardGame | Closed | Identity=bitboard position, Topology=rectangular board grid, Storage=256-bit board mask, Access=bit shifts and masks, Algebra=k-or-more line victory rule, Workspace=bit masks in words, Execution=mask placement and line shifts |
 
 ## BitboardGameContractsConfigurations
 
@@ -208,9 +208,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 2 configurations: Unbounded, Bounded |
 | Contract | `DSAExperimentation.Experiments.Families.Sequences.BufferCapacityConfigurations.IBufferCapacityStrategy<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (1) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Storage (Bound 1); Balance (NotApplicable 1); Access (Bound 1); Algebra (NotApplicable 1); Workspace (Open 1); Execution (Bound 1); selections 12 |
+| Frontier | configuration rungs: 4 Closed (1), 6 FullySpecialized (1); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (CircularBufferChurn); configurations with selected realizations: 2 |
 | Experimental | Admitted (2); benchmarked 2 of 2; baseline `Unbounded`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.BufferCapacityConfigurations`; benchmark `BufferCapacityBenchmarks` |
 
@@ -218,8 +218,8 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Unbounded | `DSAExperimentation.Experiments.Families.Sequences.BufferCapacityConfigurations.UnboundedStrategy` | Dedicated | FullySpecialized | Admitted | - | - | - | - | - |
-| Bounded | `DSAExperimentation.Experiments.Families.Sequences.BufferCapacityConfigurations.BoundedStrategy` | General | Closed | Admitted | - | - | - | - | - |
+| Unbounded | `DSAExperimentation.Experiments.Families.Sequences.BufferCapacityConfigurations.UnboundedStrategy` | Dedicated | FullySpecialized | Admitted | - | - | CircularBufferChurn | Closed | Identity=integer churn steps, Topology=circular buffer ring, Storage=ring of slots, Access=back and front ends, Workspace=unbounded ring, Execution=churn push and pop |
+| Bounded | `DSAExperimentation.Experiments.Families.Sequences.BufferCapacityConfigurations.BoundedStrategy` | General | Closed | Admitted | - | - | CircularBufferChurn | Closed | Identity=integer churn steps, Topology=circular buffer ring, Storage=ring of slots, Access=back and front ends, Workspace=bounded ring, Execution=churn push and pop |
 
 ## CommonPrefixConfigurations
 
@@ -280,9 +280,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 4 configurations: PlainNegamax, AlphaBetaLeftToRight, AlphaBetaCentreFirst, DeepeningWithTable |
 | Contract | `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations.IConnectFourStrategy<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (4) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); ChildOrder (Open 1); Storage (Bound 1); Balance (NotApplicable 1); Access (Bound 1); Algebra (Bound 1); Workspace (Open 1); Execution (Open 1); selections 32 |
+| Frontier | configuration rungs: 4 Closed (4); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (BoardSearch); configurations with selected realizations: 4 |
 | Experimental | Admitted (4); benchmarked 4 of 4; baseline `PlainNegamax`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations`; benchmark `ConnectFourSearchBenchmarks` |
 
@@ -290,10 +290,10 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PlainNegamax | `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations.PlainNegamaxStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| AlphaBetaLeftToRight | `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations.AlphaBetaLeftToRightStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| AlphaBetaCentreFirst | `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations.AlphaBetaCentreFirstStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| DeepeningWithTable | `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations.DeepeningWithTableStrategy` | General | Closed | Admitted | - | - | - | - | - |
+| PlainNegamax | `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations.PlainNegamaxStrategy` | General | Closed | Admitted | - | - | BoardSearch | Closed | Identity=bitboard position, Topology=Connect Four gravity board, Storage=bitboard board and line masks, ChildOrder=left-to-right move order, Access=legal column moves, Algebra=open-lines evaluation, Workspace=search bounds, Execution=plain negamax |
+| AlphaBetaLeftToRight | `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations.AlphaBetaLeftToRightStrategy` | General | Closed | Admitted | - | - | BoardSearch | Closed | Identity=bitboard position, Topology=Connect Four gravity board, Storage=bitboard board and line masks, ChildOrder=left-to-right move order, Access=legal column moves, Algebra=open-lines evaluation, Workspace=search bounds, Execution=alpha-beta pruning |
+| AlphaBetaCentreFirst | `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations.AlphaBetaCentreFirstStrategy` | General | Closed | Admitted | - | - | BoardSearch | Closed | Identity=bitboard position, Topology=Connect Four gravity board, Storage=bitboard board and line masks, ChildOrder=centre-first column order, Access=legal column moves, Algebra=open-lines evaluation, Workspace=search bounds, Execution=alpha-beta pruning |
+| DeepeningWithTable | `DSAExperimentation.Experiments.Families.GameSearch.ConnectFourSearchConfigurations.DeepeningWithTableStrategy` | General | Closed | Admitted | - | - | BoardSearch | Closed | Identity=bitboard position, Topology=Connect Four gravity board, Storage=bitboard board and line masks, ChildOrder=centre-first column order, Access=legal column moves, Algebra=open-lines evaluation, Workspace=transposition table, Execution=alpha-beta with deepening |
 
 ## ConnectedComponentsOrderConfigurations
 
@@ -301,9 +301,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 2 configurations: DepthFirst, BreadthFirst |
 | Contract | `DSAExperimentation.Algorithms.Graphs.Reducing.IReduceOrderStrategy<TNode>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (2) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Storage (Bound 1); Balance (NotApplicable 1); Access (Bound 1); Algebra (Bound 1); Workspace (Bound 1); Execution (Open 1); selections 14 |
+| Frontier | configuration rungs: 4 Closed (2); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (ReduceOrderTraversal); configurations with selected realizations: 2 |
 | Experimental | Admitted (2); benchmarked 2 of 2; baseline `DepthFirst`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Traversal.ConnectedComponentsOrderConfigurations`; benchmark `ConnectedComponentsOrderBenchmarks` |
 
@@ -311,8 +311,8 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DepthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.DepthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Grids.GridNode>` | General | Closed | Admitted | - | - | - | - | - |
-| BreadthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.BreadthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Grids.GridNode>` | General | Closed | Admitted | - | - | - | - | - |
+| DepthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.DepthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Grids.GridNode>` | General | Closed | Admitted | - | - | ReduceOrderTraversal | Closed | Identity=grid cells, Topology=grid graph, Storage=grid and visited markers, Access=grid neighbor enumeration, Algebra=component count reduction, Workspace=visited markers and a frontier, Execution=depth-first reduce order |
+| BreadthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.BreadthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Grids.GridNode>` | General | Closed | Admitted | - | - | ReduceOrderTraversal | Closed | Identity=grid cells, Topology=grid graph, Storage=grid and visited markers, Access=grid neighbor enumeration, Algebra=component count reduction, Workspace=visited markers and a frontier, Execution=breadth-first reduce order |
 
 ## ContiguousAllocatorConfigurations
 
@@ -342,9 +342,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 3 configurations: TwoStacks, Indexed, GapBuffer |
 | Contract | `DSAExperimentation.DataStructures.Sequences.Cursors.ICursorSequence<System.Int32>` - law suite `CursorSequenceLawTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 6 FullySpecialized (2), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Bound 1); Algebra (NotApplicable 1); Workspace (Bound 1); Execution (Bound 1); selections 18 |
+| Frontier | configuration rungs: 6 FullySpecialized (2), 7 ProblemMinimal (1); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (CursorSequence); configurations with selected realizations: 3 |
 | Experimental | Verified (3); benchmarked 3 of 3; baseline `TwoStacks`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.CursorSequenceConfigurations`; benchmark `CursorSequenceImplementationBenchmarks` |
 
@@ -352,9 +352,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| TwoStacks | `DSAExperimentation.DataStructures.Sequences.Cursors.CursorSequence<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
-| Indexed | `DSAExperimentation.DataStructures.Sequences.Cursors.ArrayCursorSequence<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - | - | - | - |
-| GapBuffer | `DSAExperimentation.DataStructures.Sequences.Cursors.GapBufferCursorSequence<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
+| TwoStacks | `DSAExperimentation.DataStructures.Sequences.Cursors.CursorSequence<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | CursorSequence | Closed | Identity=integer values, Topology=linear sequence with a cursor, Storage=two stacks, Access=cursor insert and delete at position, Workspace=cursor position and storage halves, Execution=cursor edit session |
+| Indexed | `DSAExperimentation.DataStructures.Sequences.Cursors.ArrayCursorSequence<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - | CursorSequence | Closed | Identity=integer values, Topology=linear sequence with a cursor, Storage=indexed array store, Access=cursor insert and delete at position, Workspace=cursor position and storage halves, Execution=cursor edit session |
+| GapBuffer | `DSAExperimentation.DataStructures.Sequences.Cursors.GapBufferCursorSequence<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | CursorSequence | Closed | Identity=integer values, Topology=linear sequence with a cursor, Storage=gap buffer, Access=cursor insert and delete at position, Workspace=cursor position and storage halves, Execution=cursor edit session |
 
 ## DagSuccessorContractsConfigurations
 
@@ -551,9 +551,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 2 configurations: IsWonByAlphaBeta, IsWonByContinuousFours |
 | Contract | `DSAExperimentation.Experiments.Families.GameSearch.GomokuSearchConfigurations.IGomokuSearchStrategy<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (1), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); ChildOrder (Open 1); Storage (Bound 1); Balance (NotApplicable 1); Access (Bound 1); Algebra (Open 1); Execution (Bound 1); selections 14 |
+| Frontier | configuration rungs: 4 Closed (1), 7 ProblemMinimal (1); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (GomokuSearch); configurations with selected realizations: 2 |
 | Experimental | Admitted (2); benchmarked 2 of 2; baseline `IsWonByAlphaBeta`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.GameSearch.GomokuSearchConfigurations`; benchmark `GomokuSearchBenchmarks` |
 
@@ -561,8 +561,8 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| IsWonByAlphaBeta | `DSAExperimentation.Experiments.Families.GameSearch.GomokuSearchConfigurations.AlphaBetaStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| IsWonByContinuousFours | `DSAExperimentation.Experiments.Families.GameSearch.GomokuSearchConfigurations.ContinuousFoursStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - | - | - | - | - |
+| IsWonByAlphaBeta | `DSAExperimentation.Experiments.Families.GameSearch.GomokuSearchConfigurations.AlphaBetaStrategy` | General | Closed | Admitted | - | - | GomokuSearch | Closed | Identity=bitboard position, Topology=Gomoku board grid, Storage=256-bit board mask, ChildOrder=threats-first cell order, Access=legal cell moves, Algebra=shifted open-lines evaluation, Execution=alpha-beta search or continuous-four scan |
+| IsWonByContinuousFours | `DSAExperimentation.Experiments.Families.GameSearch.GomokuSearchConfigurations.ContinuousFoursStrategy` | ProblemMinimal | ProblemMinimal | Admitted | - | - | GomokuSearch | Closed | Identity=bitboard position, Topology=Gomoku board grid, Storage=256-bit board mask, ChildOrder=no child order, Access=legal cell moves, Algebra=continuous-four pattern rule, Execution=alpha-beta search or continuous-four scan |
 
 ## GridShortestPathConfigurations
 
@@ -589,9 +589,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 2 configurations: ReferenceSearch, ValueVertex |
 | Contract | `DSAExperimentation.Experiments.Families.Graphs.HammingMutationSearchConfigurations.IHammingMutationSearchStrategy<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (2) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Open 1); Topology (Bound 1); Storage (Bound 1); Balance (NotApplicable 1); Access (Bound 1); Algebra (Bound 1); Workspace (Bound 1); Execution (Bound 1); selections 14 |
+| Frontier | configuration rungs: 4 Closed (2); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (HammingMutationSearch); configurations with selected realizations: 2 |
 | Experimental | Admitted (2); benchmarked 2 of 2; baseline `ReferenceSearch`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.HammingMutationSearchConfigurations`; benchmark `HammingMutationSearchBenchmarks` |
 
@@ -599,8 +599,8 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ReferenceSearch | `DSAExperimentation.Experiments.Families.Graphs.HammingMutationSearchConfigurations.ReferenceSearchStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| ValueVertex | `DSAExperimentation.Experiments.Families.Graphs.HammingMutationSearchConfigurations.ValueVertexStrategy` | General | Closed | Admitted | - | - | - | - | - |
+| ReferenceSearch | `DSAExperimentation.Experiments.Families.Graphs.HammingMutationSearchConfigurations.ReferenceSearchStrategy` | General | Closed | Admitted | - | - | HammingMutationSearch | Closed | Identity=reference words, Topology=word graph under Hamming distance, Storage=allowed word set, Access=one-letter mutation neighbors, Algebra=Hamming distance, Workspace=visited set and distance map, Execution=breadth-first mutation walk |
+| ValueVertex | `DSAExperimentation.Experiments.Families.Graphs.HammingMutationSearchConfigurations.ValueVertexStrategy` | General | Closed | Admitted | - | - | HammingMutationSearch | Closed | Identity=value vertex ranks, Topology=word graph under Hamming distance, Storage=allowed word set, Access=one-letter mutation neighbors, Algebra=Hamming distance, Workspace=visited set and distance map, Execution=breadth-first mutation walk |
 
 ## HammingValueDistanceConfigurations
 
@@ -942,9 +942,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 4 configurations: OverArray, OverDynamicArray, OverList, Segmented |
 | Contract | `DSAExperimentation.DataStructures.Sequences.IMutableRandomAccessSequence<System.Int32>` - law suite `MutableSequenceContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Bound 1); Algebra (NotApplicable 1); Workspace (Bound 1); Execution (Bound 1); selections 24 |
+| Frontier | configuration rungs: 4 Closed (1), 6 FullySpecialized (2), 7 ProblemMinimal (1); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (MutableRandomAccessSequence); configurations with selected realizations: 4 |
 | Experimental | Verified (4); benchmarked 0 of 4; baseline none; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.MutableSequenceConfigurations`; benchmark none |
 
@@ -952,10 +952,10 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| OverArray | `DSAExperimentation.DataStructures.Sequences.ArrayIndexedSequence<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
-| OverDynamicArray | `DSAExperimentation.DataStructures.Sequences.DynamicArrayIndexedSequence<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
-| OverList | `DSAExperimentation.DataStructures.Sequences.ListIndexedSequence<System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| Segmented | `DSAExperimentation.DataStructures.Sequences.SegmentedIndexedSequence<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - | - | - | - |
+| OverArray | `DSAExperimentation.DataStructures.Sequences.ArrayIndexedSequence<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | MutableRandomAccessSequence | Closed | Identity=integer values, Topology=linear index-addressable sequence, Storage=fixed array, Access=index read and write, Workspace=element storage, Execution=indexed access and segment shifts |
+| OverDynamicArray | `DSAExperimentation.DataStructures.Sequences.DynamicArrayIndexedSequence<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | MutableRandomAccessSequence | Closed | Identity=integer values, Topology=linear index-addressable sequence, Storage=dynamic array, Access=index read and write, Workspace=element storage, Execution=indexed access and segment shifts |
+| OverList | `DSAExperimentation.DataStructures.Sequences.ListIndexedSequence<System.Int32>` | General | Closed | Verified | - | - | MutableRandomAccessSequence | Closed | Identity=integer values, Topology=linear index-addressable sequence, Storage=BCL list, Access=index read and write, Workspace=element storage, Execution=indexed access and segment shifts |
+| Segmented | `DSAExperimentation.DataStructures.Sequences.SegmentedIndexedSequence<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - | MutableRandomAccessSequence | Closed | Identity=integer values, Topology=linear index-addressable sequence, Storage=segmented blocks, Access=index read and write, Workspace=element storage, Execution=indexed access and segment shifts |
 
 ## OrderStatisticSetConfigurations
 
@@ -1016,9 +1016,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 2 configurations: ScannedList, Staircase |
 | Contract | `DSAExperimentation.DataStructures.Capabilities.Frontiers.IParetoFrontier<System.ValueTuple<System.Int32, System.Int32>>` - law suite `ParetoFrontierContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 6 FullySpecialized (1), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Open 1); Algebra (Bound 1); Workspace (Bound 1); Execution (Bound 1); selections 14 |
+| Frontier | configuration rungs: 6 FullySpecialized (1), 7 ProblemMinimal (1); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (ParetoFrontier); configurations with selected realizations: 2 |
 | Experimental | Verified (2); benchmarked 2 of 2; baseline `ScannedList`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Frontiers.ParetoFrontierConfigurations`; benchmark `ParetoFrontierImplementationBenchmarks` |
 
@@ -1026,8 +1026,8 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ScannedList | `DSAExperimentation.DataStructures.Associative.ParetoFrontier<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Associative.MinimizeBothOrder>` | ProblemMinimal | ProblemMinimal | Verified | - | - | - | - | - |
-| Staircase | `DSAExperimentation.DataStructures.Associative.StaircaseFrontier` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
+| ScannedList | `DSAExperimentation.DataStructures.Associative.ParetoFrontier<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Associative.MinimizeBothOrder>` | ProblemMinimal | ProblemMinimal | Verified | - | - | ParetoFrontier | Closed | Identity=two-objective points, Topology=minimize-both partial order, Storage=scanned list, Access=linear scan, Algebra=dominance order, Workspace=frontier points, Execution=insertion and dominance pruning |
+| Staircase | `DSAExperimentation.DataStructures.Associative.StaircaseFrontier` | Dedicated | FullySpecialized | Verified | - | - | ParetoFrontier | Closed | Identity=two-objective points, Topology=minimize-both partial order, Storage=staircase sorted by X, Access=binary search by X, Algebra=dominance order, Workspace=frontier points, Execution=insertion and dominance pruning |
 
 ## PointAddRangeQueryConfigurations
 
@@ -1108,9 +1108,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 4 configurations: Reversed, Compressed, Symmetric, Scanned |
 | Contract | `DSAExperimentation.DataStructures.Graphs.IPredecessors<TVertex, TParents>` - law suite `PredecessorsContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (2), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Open 1); Topology (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Open 1); Algebra (Bound 1); Workspace (Open 1); Execution (Open 1); selections 28 |
+| Frontier | configuration rungs: 4 Closed (2), 6 FullySpecialized (1), 7 ProblemMinimal (1); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (PredecessorRelation); configurations with selected realizations: 4 |
 | Experimental | Measured (4); benchmarked 4 of 4; baseline `Reversed`; incomparable 0; measured Reversed (run 31, Established; ExecutionTime, AllocatedBytes), Compressed (run 31, Established; ExecutionTime, AllocatedBytes), Symmetric (run 31, Established; ExecutionTime, AllocatedBytes), Scanned (run 31, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.PredecessorsConfigurations`; benchmark `PredecessorImplementationBenchmarks`, `PredecessorUseBenchmarks` |
 
@@ -1118,10 +1118,10 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Reversed | `DSAExperimentation.DataStructures.Graphs.ReversedSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>, DSAExperimentation.DataStructures.Graphs.DenseRangeVertices>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| Compressed | `DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedPredecessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| Symmetric | `DSAExperimentation.DataStructures.Graphs.SuccessorsAsPredecessors<System.Int32, DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| Scanned | `DSAExperimentation.DataStructures.Graphs.ScannedPredecessors<DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>>` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
+| Reversed | `DSAExperimentation.DataStructures.Graphs.ReversedSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>, DSAExperimentation.DataStructures.Graphs.DenseRangeVertices>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PredecessorRelation | Closed | Identity=dense range vertices, Topology=directed graph, Storage=reversed adjacency lists, Access=predecessor iteration, Algebra=relation reversal, Workspace=per-vertex predecessor lists, Execution=build lists on construction |
+| Compressed | `DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedPredecessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PredecessorRelation | Closed | Identity=plain integer vertices, Topology=directed graph, Storage=compressed predecessor runs, Access=predecessor iteration, Algebra=relation reversal, Workspace=compressed predecessor runs, Execution=build compressed runs on construction |
+| Symmetric | `DSAExperimentation.DataStructures.Graphs.SuccessorsAsPredecessors<System.Int32, DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PredecessorRelation | Closed | Identity=plain integer vertices, Topology=directed graph, Storage=forward successors as reverse, Access=predecessor iteration, Algebra=relation reversal, Workspace=no derived workspace, Execution=read forward successors |
+| Scanned | `DSAExperimentation.DataStructures.Graphs.ScannedPredecessors<DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>>` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PredecessorRelation | Closed | Identity=plain integer vertices, Topology=directed graph, Storage=scanned forward successors, Access=edge scan per question, Algebra=relation reversal, Workspace=none; scans forward successors, Execution=scan every edge per question |
 
 ## PrefixMapConfigurations
 
@@ -1194,9 +1194,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 6 configurations: ChainedHashMap, Dictionary, OpenAddressing, DirectAddressing, SortedArray, Association |
 | Contract | `DSAExperimentation.DataStructures.Capabilities.Properties.IPropertyMap<System.Int32, System.Int32>` - law suite `PropertyMapContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (5), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Open 1); Algebra (Bound 1); Workspace (Bound 1); Execution (Bound 1); selections 42 |
+| Frontier | configuration rungs: 4 Closed (5), 7 ProblemMinimal (1); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (PropertyMap); configurations with selected realizations: 6 |
 | Experimental | Verified (6); benchmarked 6 of 6; baseline `ChainedHashMap`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Properties.PropertyMapConfigurations`; benchmark `PropertyMapImplementationBenchmarks` |
 
@@ -1204,12 +1204,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ChainedHashMap | `DSAExperimentation.DataStructures.Graphs.Properties.HashMapVertexMap<System.Int32, System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| Dictionary | `DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<System.Int32, System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| OpenAddressing | `DSAExperimentation.DataStructures.Graphs.Properties.ProbingVertexMap<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Properties.StructuralIdentity<System.Int32>>` | General | Closed | Verified | - | - | - | - | - |
-| DirectAddressing | `DSAExperimentation.DataStructures.Graphs.Properties.DenseVertexMap<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.DenseRangeVertices>` | General | Closed | Verified | - | - | - | - | - |
-| SortedArray | `DSAExperimentation.DataStructures.Associative.SortedArrayMap<System.Int32, System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| Association | `DSAExperimentation.DataStructures.Associative.AssociationList<System.Int32, System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - | - | - | - |
+| ChainedHashMap | `DSAExperimentation.DataStructures.Graphs.Properties.HashMapVertexMap<System.Int32, System.Int32>` | General | Closed | Verified | - | - | PropertyMap | Closed | Identity=integer keys, Topology=finite key-to-value map, Storage=chained hash map, Access=hash bucket scan, Algebra=key-to-value assignment, Workspace=key and value entries, Execution=property lookup and assignment |
+| Dictionary | `DSAExperimentation.DataStructures.Graphs.Properties.HashVertexMap<System.Int32, System.Int32>` | General | Closed | Verified | - | - | PropertyMap | Closed | Identity=integer keys, Topology=finite key-to-value map, Storage=BCL dictionary, Access=hash lookup, Algebra=key-to-value assignment, Workspace=key and value entries, Execution=property lookup and assignment |
+| OpenAddressing | `DSAExperimentation.DataStructures.Graphs.Properties.ProbingVertexMap<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Properties.StructuralIdentity<System.Int32>>` | General | Closed | Verified | - | - | PropertyMap | Closed | Identity=integer keys, Topology=finite key-to-value map, Storage=open-addressed table, Access=probe sequence, Algebra=key-to-value assignment, Workspace=key and value entries, Execution=property lookup and assignment |
+| DirectAddressing | `DSAExperimentation.DataStructures.Graphs.Properties.DenseVertexMap<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.DenseRangeVertices>` | General | Closed | Verified | - | - | PropertyMap | Closed | Identity=integer keys, Topology=finite key-to-value map, Storage=dense direct-addressed array, Access=direct index, Algebra=key-to-value assignment, Workspace=key and value entries, Execution=property lookup and assignment |
+| SortedArray | `DSAExperimentation.DataStructures.Associative.SortedArrayMap<System.Int32, System.Int32>` | General | Closed | Verified | - | - | PropertyMap | Closed | Identity=integer keys, Topology=finite key-to-value map, Storage=sorted array, Access=binary search, Algebra=key-to-value assignment, Workspace=key and value entries, Execution=property lookup and assignment |
+| Association | `DSAExperimentation.DataStructures.Associative.AssociationList<System.Int32, System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - | PropertyMap | Closed | Identity=integer keys, Topology=finite key-to-value map, Storage=association list, Access=linear scan, Algebra=key-to-value assignment, Workspace=key and value entries, Execution=property lookup and assignment |
 
 ## QueueConfigurations
 
@@ -1335,9 +1335,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 2 configurations: HandLaidPredecessors, ReversedSuccessors |
 | Contract | `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations.IRetrogradeStrategy<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (2) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Open 1); Algebra (Bound 1); Workspace (Bound 1); Execution (Bound 1); selections 14 |
+| Frontier | configuration rungs: 4 Closed (2); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (RetrogradeSolve); configurations with selected realizations: 2 |
 | Experimental | Admitted (2); benchmarked 2 of 2; baseline `HandLaidPredecessors`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations`; benchmark `RetrogradeAnalysisBenchmarks` |
 
@@ -1345,8 +1345,8 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HandLaidPredecessors | `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations.HandLaidPredecessorsStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| ReversedSuccessors | `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations.ReversedSuccessorsStrategy` | General | Closed | Admitted | - | - | - | - | - |
+| HandLaidPredecessors | `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations.HandLaidPredecessorsStrategy` | General | Closed | Admitted | - | - | RetrogradeSolve | Closed | Identity=pile position indices, Topology=acyclic take-away game graph, Storage=hand-laid predecessor arrays, Access=parallel predecessor range, Algebra=normal-play backward induction, Workspace=outcome and predecessor counts, Execution=retrograde propagation |
+| ReversedSuccessors | `DSAExperimentation.Experiments.Families.GameSearch.RetrogradeAnalysisConfigurations.ReversedSuccessorsStrategy` | General | Closed | Admitted | - | - | RetrogradeSolve | Closed | Identity=pile position indices, Topology=acyclic take-away game graph, Storage=reversed successors view, Access=predecessor view per position, Algebra=normal-play backward induction, Workspace=outcome and predecessor counts, Execution=retrograde propagation |
 
 ## RightToLeftBinaryTreeConstructionConfigurations
 
@@ -1523,9 +1523,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 4 configurations: ReferenceMap, ValueMap, ReferenceSearch, ValueSearch |
 | Contract | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.IStateSpaceStrategy` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (4) |
-| Composition | not yet modeled |
+| Dimension | templates 2: Identity (Open 2); Topology (Bound 2); Storage (Bound 2); Balance (NotApplicable 2); Access (Bound 2); Algebra (Bound 2); Workspace (Bound 2); Execution (Bound 2); selections 28 |
+| Frontier | configuration rungs: 4 Closed (4); template rungs: 4 Closed (2) |
+| Composition | composed templates: 2 (Map, Search); configurations with selected realizations: 4 |
 | Experimental | Admitted (4); benchmarked 4 of 4; baseline `ReferenceMap`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations`; benchmark `StateSpaceWalkBenchmarks` |
 
@@ -1533,10 +1533,10 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ReferenceMap | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.ReferenceMapStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| ValueMap | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.ValueMapStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| ReferenceSearch | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.ReferenceSearchStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| ValueSearch | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.ValueSearchStrategy` | General | Closed | Admitted | - | - | - | - | - |
+| ReferenceMap | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.ReferenceMapStrategy` | General | Closed | Admitted | - | - | Map | Closed | Identity=reference state nodes, Topology=lock state graph, Storage=successor view over lock turns, Access=lock-turn neighbors, Algebra=unit-cost turns, Workspace=distance map, Execution=whole-map breadth-first |
+| ValueMap | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.ValueMapStrategy` | General | Closed | Admitted | - | - | Map | Closed | Identity=value vertices, Topology=lock state graph, Storage=successor view over lock turns, Access=lock-turn neighbors, Algebra=unit-cost turns, Workspace=distance map, Execution=whole-map breadth-first |
+| ReferenceSearch | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.ReferenceSearchStrategy` | General | Closed | Admitted | - | - | Search | Closed | Identity=reference state nodes, Topology=lock state graph, Storage=successor view over lock turns, Access=lock-turn neighbors, Algebra=unit-cost turns, Workspace=frontier and distance map, Execution=early-stopping breadth-first |
+| ValueSearch | `DSAExperimentation.Experiments.Families.Graphs.StateSpaceWalkConfigurations.ValueSearchStrategy` | General | Closed | Admitted | - | - | Search | Closed | Identity=value vertices, Topology=lock state graph, Storage=successor view over lock turns, Access=lock-turn neighbors, Algebra=unit-cost turns, Workspace=frontier and distance map, Execution=early-stopping breadth-first |
 
 ## SubstringIndexBenchmarkConfigurations
 
@@ -1633,9 +1633,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 6 configurations: OverDenseSlots, OverPackedSlots, OverHashedChildren, OverBinaryText, OverInt32Bits, OverTwoFieldBits |
 | Contract | `System.Object` - law suite `TrieContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (2) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Open 1); Topology (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Bound 1); Algebra (Open 1); Workspace (Bound 1); Execution (Bound 1); selections 42 |
+| Frontier | configuration rungs: 4 Closed (4), 6 FullySpecialized (2); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (TrieKeySet); configurations with selected realizations: 6 |
 | Experimental | Verified (6); benchmarked 0 of 6; baseline none; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Tries.TrieKeyConfigurations`; benchmark none |
 
@@ -1643,12 +1643,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| OverDenseSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| OverPackedSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| OverHashedChildren | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.HashedChildren<System.Int32>, System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| OverBinaryText | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Mathematics.Numerals.BinaryDigits, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| OverInt32Bits | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrie` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
-| OverTwoFieldBits | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TwoFieldBitTrie` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
+| OverDenseSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - | - | TrieKeySet | Closed | Identity=text words over an alphabet, Topology=prefix trie, Storage=dense slots, Access=prefix navigation, Algebra=English lowercase alphabet, Workspace=trie nodes, Execution=key add and lookup |
+| OverPackedSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - | - | TrieKeySet | Closed | Identity=text words over an alphabet, Topology=prefix trie, Storage=packed slots, Access=prefix navigation, Algebra=English lowercase alphabet, Workspace=trie nodes, Execution=key add and lookup |
+| OverHashedChildren | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.HashedChildren<System.Int32>, System.Int32>` | General | Closed | Verified | - | - | TrieKeySet | Closed | Identity=text words over an alphabet, Topology=prefix trie, Storage=hashed children, Access=prefix navigation, Algebra=English lowercase alphabet, Workspace=trie nodes, Execution=key add and lookup |
+| OverBinaryText | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Mathematics.Numerals.BinaryDigits, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.DenseTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - | - | TrieKeySet | Closed | Identity=text words over an alphabet, Topology=prefix trie, Storage=binary text dense slots, Access=prefix navigation, Algebra=binary text alphabet, Workspace=trie nodes, Execution=key add and lookup |
+| OverInt32Bits | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.BitTrie` | Dedicated | FullySpecialized | Verified | - | - | TrieKeySet | Closed | Identity=int bits, Topology=prefix trie, Storage=inline binary store, Access=prefix navigation, Algebra=32-bit integer bits, Workspace=trie nodes, Execution=key add and lookup |
+| OverTwoFieldBits | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.TwoFieldBitTrie` | Dedicated | FullySpecialized | Verified | - | - | TrieKeySet | Closed | Identity=int bits, Topology=prefix trie, Storage=two-field binary store, Access=prefix navigation, Algebra=32-bit integer bits, Workspace=trie nodes, Execution=key add and lookup |
 
 ## UnweightedRepresentationConfigurations
 
@@ -1656,9 +1656,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 5 configurations: Nodes, ArraysPerVertex, Compressed, SortedEdges, BitMatrix |
 | Contract | `DSAExperimentation.DataStructures.Graphs.ISuccessors<TVertex, TChildren>` - law suite `UnweightedRepresentationLawTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (5) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Open 1); Workspace (Bound 1); Execution (Bound 1); selections 30 |
+| Frontier | configuration rungs: 4 Closed (5); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (UnweightedGraph); configurations with selected realizations: 5 |
 | Experimental | Measured (5); benchmarked 5 of 5; baseline `ArraysPerVertex`; incomparable 0; measured Nodes (run 30, Established; ExecutionTime, AllocatedBytes), ArraysPerVertex (run 30, Established; ExecutionTime, AllocatedBytes), Compressed (run 30, Established; ExecutionTime, AllocatedBytes), SortedEdges (run 30, Established; ExecutionTime, AllocatedBytes), BitMatrix (run 30, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.UnweightedRepresentationConfigurations`; benchmark `GraphRepresentationBenchmarks`, `GraphWalkBenchmarks` |
 
@@ -1666,11 +1666,11 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Nodes | `DSAExperimentation.DataStructures.Graphs.Adjacency.NodeSuccessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | - | - | - |
-| ArraysPerVertex | `DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyArraySuccessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | - | - | - |
-| Compressed | `DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedSuccessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | - | - | - |
-| SortedEdges | `DSAExperimentation.DataStructures.Graphs.Adjacency.SortedEdgeSuccessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | - | - | - |
-| BitMatrix | `DSAExperimentation.DataStructures.Graphs.Adjacency.BitMatrixSuccessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | - | - | - |
+| Nodes | `DSAExperimentation.DataStructures.Graphs.Adjacency.NodeSuccessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | UnweightedGraph | Closed | Identity=integer vertices, Topology=directed unweighted graph, Storage=adjacency nodes, Access=node neighbor iteration, Workspace=representation storage only, Execution=edge enumeration |
+| ArraysPerVertex | `DSAExperimentation.DataStructures.Graphs.Adjacency.AdjacencyArraySuccessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | UnweightedGraph | Closed | Identity=integer vertices, Topology=directed unweighted graph, Storage=one array of targets per vertex, Access=array neighbor iteration, Workspace=representation storage only, Execution=edge enumeration |
+| Compressed | `DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedSuccessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | UnweightedGraph | Closed | Identity=integer vertices, Topology=directed unweighted graph, Storage=compressed target runs, Access=compressed range iteration, Workspace=representation storage only, Execution=edge enumeration |
+| SortedEdges | `DSAExperimentation.DataStructures.Graphs.Adjacency.SortedEdgeSuccessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | UnweightedGraph | Closed | Identity=integer vertices, Topology=directed unweighted graph, Storage=sorted edge list, Access=sorted edge range iteration, Workspace=representation storage only, Execution=edge enumeration |
+| BitMatrix | `DSAExperimentation.DataStructures.Graphs.Adjacency.BitMatrixSuccessors` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 30 (Established) | UnweightedGraph | Closed | Identity=integer vertices, Topology=directed unweighted graph, Storage=bit matrix, Access=bit-row iteration, Workspace=representation storage only, Execution=edge enumeration |
 
 ## VisitGuardConfigurations
 
@@ -1697,9 +1697,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 4 configurations: KruskalOverAdjacencyArray, KruskalOverCompressed, PrimOverAdjacencyArray, PrimOverCompressed |
 | Contract | `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations.IWeightedRepresentationStrategy<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (4) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Identity (Bound 1); Topology (Bound 1); Storage (Open 1); Balance (NotApplicable 1); Access (Open 1); Algebra (Open 1); Workspace (Bound 1); Execution (Bound 1); selections 28 |
+| Frontier | configuration rungs: 4 Closed (4); template rungs: 4 Closed (1) |
+| Composition | composed templates: 1 (WeightedRepresentation); configurations with selected realizations: 4 |
 | Experimental | Admitted (4); benchmarked 4 of 4; baseline `KruskalOverAdjacencyArray`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations`; benchmark `WeightedRepresentationBenchmarks` |
 
@@ -1707,10 +1707,10 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| KruskalOverAdjacencyArray | `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations.KruskalOverAdjacencyArrayStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| KruskalOverCompressed | `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations.KruskalOverCompressedStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| PrimOverAdjacencyArray | `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations.PrimOverAdjacencyArrayStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| PrimOverCompressed | `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations.PrimOverCompressedStrategy` | General | Closed | Admitted | - | - | - | - | - |
+| KruskalOverAdjacencyArray | `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations.KruskalOverAdjacencyArrayStrategy` | General | Closed | Admitted | - | - | WeightedRepresentation | Closed | Identity=integer vertices, Topology=weighted undirected graph, Storage=adjacency array of weighted lists, Access=weighted list iteration, Algebra=Kruskal edge sorting, Workspace=minimum spanning forest, Execution=minimum spanning forest construction |
+| KruskalOverCompressed | `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations.KruskalOverCompressedStrategy` | General | Closed | Admitted | - | - | WeightedRepresentation | Closed | Identity=integer vertices, Topology=weighted undirected graph, Storage=compressed weighted runs, Access=compressed weighted range iteration, Algebra=Kruskal edge sorting, Workspace=minimum spanning forest, Execution=minimum spanning forest construction |
+| PrimOverAdjacencyArray | `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations.PrimOverAdjacencyArrayStrategy` | General | Closed | Admitted | - | - | WeightedRepresentation | Closed | Identity=integer vertices, Topology=weighted undirected graph, Storage=adjacency array of weighted lists, Access=weighted list iteration, Algebra=Prim cut relaxation, Workspace=minimum spanning forest, Execution=minimum spanning forest construction |
+| PrimOverCompressed | `DSAExperimentation.Experiments.Families.Graphs.WeightedRepresentationConfigurations.PrimOverCompressedStrategy` | General | Closed | Admitted | - | - | WeightedRepresentation | Closed | Identity=integer vertices, Topology=weighted undirected graph, Storage=compressed weighted runs, Access=compressed weighted range iteration, Algebra=Prim cut relaxation, Workspace=minimum spanning forest, Execution=minimum spanning forest construction |
 
 ## WeightedSuccessorsConfigurations
 
