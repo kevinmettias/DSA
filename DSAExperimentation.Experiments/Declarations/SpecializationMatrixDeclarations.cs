@@ -1,0 +1,420 @@
+using DSAExperimentation.Experiments.Families.OrderedSets;
+using DSAExperimentation.Experiments.Families.PriorityQueues;
+using DSAExperimentation.Experiments.Families.RangeQueries;
+using DSAExperimentation.Experiments.Families.Sequences;
+using DSAExperimentation.Experiments.Families.SubstringIndexes;
+using DSAExperimentation.Experiments.Families.Trees;
+using DSAExperimentation.Experiments.Families.Tries;
+
+namespace DSAExperimentation.Experiments.Declarations;
+
+// The representation-by-algorithm specialization matrices (ARCHITECTURE 21.10): the right-to-left
+// binary-tree experiment is the worked model, and the major families record their representation
+// tiers and algorithm tiers the same way. Each representation relation carries its kind, so a
+// representation change that adds no guarantee is not recorded as a refinement; each legal cell
+// names its experiment configuration when one exists, and a null experiment records a combination
+// the matrix admits but does not yet configure. Findings validates the structural invariants the
+// declaration tests and the learning view rely on.
+/// <summary>The declared specialization matrices and their structural checks.</summary>
+public static class SpecializationMatrixDeclarations
+{
+    /// <summary>Gets every declared specialization matrix.</summary>
+    public static IReadOnlyList<SpecializationMatrix> Matrices { get; } =
+    [
+        Matrix(
+            "BinaryTree",
+            "Binary tree",
+            [
+                Representation("General graph", "an arbitrary graph over vertices and successors"),
+                Representation("Validated DAG", "a graph with unique ancestry and acyclicity checked at construction"),
+                Representation("Validated tree", "a tree with one root and a unique parent for every other vertex"),
+                Representation("Binary tree", "a tree whose vertices have at most two ordered child slots"),
+            ],
+            [
+                Relates("General graph", "Validated DAG", SpecializationRelationKind.Refinement, "adds the acyclicity and unique-ancestry guarantee"),
+                Relates("Validated DAG", "Validated tree", SpecializationRelationKind.Refinement, "adds one root and single-parent reachability"),
+                Relates("Validated tree", "Binary tree", SpecializationRelationKind.Refinement, "binds arity to two ordered child slots"),
+            ],
+            [
+                Algorithm("Graph walk", "graph reduction over successors"),
+                Algorithm("DAG fold", "memoized fold over a valid DAG"),
+                Algorithm("Tree fold", "fold over a unique-ancestry tree"),
+                Algorithm("Binary-slot fold", "fold over two ordered child slots"),
+            ],
+            [
+                Cell("General graph", "Graph walk", typeof(BinaryTreeRepresentationConfigurations), "GraphTierOverGraphForm"),
+                Cell("Validated DAG", "Graph walk", typeof(BinaryTreeRepresentationConfigurations), "GraphTierOverDagForm"),
+                Cell("Validated DAG", "DAG fold", typeof(BinaryTreeRepresentationConfigurations), "DagTierOverDagForm"),
+                Cell("Validated tree", "Graph walk", typeof(BinaryTreeRepresentationConfigurations), "GraphTierOverTreeForm"),
+                Cell("Validated tree", "DAG fold", typeof(BinaryTreeRepresentationConfigurations), "DagTierOverTreeForm"),
+                Cell("Validated tree", "Tree fold", typeof(BinaryTreeRepresentationConfigurations), "TreeTierOverTreeForm"),
+                Cell("Binary tree", "Graph walk", typeof(BinaryTreeRepresentationConfigurations), "GraphTierOverDedicatedTree"),
+                Cell("Binary tree", "DAG fold", typeof(BinaryTreeRepresentationConfigurations), "DagTierOverDedicatedTree"),
+                Cell("Binary tree", "Tree fold", typeof(BinaryTreeRepresentationConfigurations), "TreeTierOverDedicatedTree"),
+                Cell("Binary tree", "Binary-slot fold", typeof(BinaryTreeRepresentationConfigurations), "BinaryTierOverDedicatedSlots"),
+            ]),
+
+        Matrix(
+            "Sequences",
+            "Sequences and endpoint facades",
+            [
+                Representation("General sequence", "indexed read and write over an arbitrary length"),
+                Representation("Bounded buffer", "front and back operations with an optional capacity bound"),
+                Representation("Deque", "insertion, reading and removal at either endpoint"),
+                Representation("Queue", "insertion at the back and removal at the front"),
+                Representation("Stack", "insertion, reading and removal at one end in last-in first-out order"),
+            ],
+            [
+                Relates("General sequence", "Bounded buffer", SpecializationRelationKind.Refinement, "adds the capacity bound and refuses a push that has no room"),
+                Relates("Bounded buffer", "Deque", SpecializationRelationKind.Representation, "the circular deque derives from the circular buffer and exposes both endpoints"),
+                Relates("Deque", "Queue", SpecializationRelationKind.Refinement, "restricts the deque to insertion at the back and removal at the front"),
+                Relates("Deque", "Stack", SpecializationRelationKind.Refinement, "restricts the deque to one end with last-in first-out order"),
+                Relates("Queue", "Stack", SpecializationRelationKind.AlternativeImplementation, "two one-ended facades with opposite orders; neither refines the other"),
+            ],
+            [
+                Algorithm("Indexed read/write", "read and write elements by position"),
+                Algorithm("Cursor edit", "insert and delete at a movable cursor"),
+                Algorithm("Endpoint push/pop", "insert, read and remove at either end"),
+                Algorithm("Bounded push", "push at an end with capacity refusal"),
+                Algorithm("FIFO enqueue/dequeue", "insert at the back and remove the front"),
+                Algorithm("LIFO push/pop", "insert and remove at the top"),
+            ],
+            [
+                Cell("General sequence", "Indexed read/write", typeof(MutableSequenceConfigurations), "OverArray"),
+                Cell("General sequence", "Cursor edit", typeof(CursorSequenceConfigurations), "TwoStacks"),
+                Cell("Bounded buffer", "Endpoint push/pop", typeof(BufferCapacityConfigurations), "Unbounded"),
+                Cell("Bounded buffer", "Bounded push", typeof(BufferCapacityConfigurations), "Bounded"),
+                Cell("Deque", "Endpoint push/pop", typeof(DequeConfigurations), "Circular"),
+                Cell("Deque", "FIFO enqueue/dequeue", typeof(QueueConfigurations), "DequeAsQueueOverCircular"),
+                Cell("Deque", "LIFO push/pop", typeof(StackConfigurations), "DequeAsStackOverCircular"),
+                Cell("Queue", "FIFO enqueue/dequeue", typeof(QueueConfigurations), "Circular"),
+                Cell("Stack", "LIFO push/pop", typeof(StackConfigurations), "Array"),
+            ]),
+
+        Matrix(
+            "RootedTree",
+            "Rooted trees, complete trees and binary heaps",
+            [
+                Representation("General rooted tree", "a root with arbitrary children, unique ancestry and acyclicity"),
+                Representation("Complete tree", "every level filled before the next and the last level left-filled"),
+                Representation("Binary heap", "a complete tree with heap order between every parent and child"),
+            ],
+            [
+                Relates("General rooted tree", "Complete tree", SpecializationRelationKind.Refinement, "fills levels left to right and binds the arity to two"),
+                Relates("Complete tree", "Binary heap", SpecializationRelationKind.Refinement, "adds heap order along the complete tree's parent-child edges"),
+            ],
+            [
+                Algorithm("Tree successor enumeration", "walk a rooted tree's successors"),
+                Algorithm("Top-down heap walk", "walk a complete tree from the root down"),
+                Algorithm("Heap sift", "restore heap order after a push or pop"),
+            ],
+            [
+                Cell("General rooted tree", "Tree successor enumeration", typeof(TreeSuccessorContractsConfigurations), "RootedTree"),
+                Cell("Complete tree", "Top-down heap walk", typeof(HeapSiftConfigurations), "GeneralWalk"),
+                Cell("Complete tree", "Heap sift", typeof(HeapSiftConfigurations), "ComposedHoleSift"),
+                Cell("Binary heap", "Heap sift", typeof(HeapSiftConfigurations), "HandWritten"),
+            ]),
+
+        Matrix(
+            "SearchTrees",
+            "Search trees and balanced variants",
+            [
+                Representation("General search tree", "a tree ordered for search with no shape or balance guarantee"),
+                Representation("Binary search tree", "a binary tree whose in-order sequence is sorted"),
+                Representation("AVL tree", "a binary search tree kept height-balanced by rotations"),
+                Representation("Red-black tree", "a binary search tree kept balanced by colour invariants and rotations"),
+                Representation("Treap", "a binary search tree kept balanced by random heap priorities"),
+            ],
+            [
+                Relates("General search tree", "Binary search tree", SpecializationRelationKind.Refinement, "adds the binary ordering invariant that shapes every search path"),
+                Relates("Binary search tree", "AVL tree", SpecializationRelationKind.Refinement, "adds height balance restored by rotations"),
+                Relates("Binary search tree", "Red-black tree", SpecializationRelationKind.Refinement, "adds the red-black colour invariants restored by rotations"),
+                Relates("Binary search tree", "Treap", SpecializationRelationKind.Refinement, "adds heap priorities restored by rotations"),
+                Relates("AVL tree", "Red-black tree", SpecializationRelationKind.AlternativeImplementation, "two balance schemes answering the same ordered-set capability; neither refines the other"),
+                Relates("AVL tree", "Treap", SpecializationRelationKind.AlternativeImplementation, "height balance and randomized priorities are alternative mechanisms for one guarantee"),
+                Relates("Red-black tree", "Treap", SpecializationRelationKind.AlternativeImplementation, "colour invariants and randomized priorities are alternative mechanisms for one guarantee"),
+            ],
+            [
+                Algorithm("Ordered set membership and extremes", "insert, remove, test membership and read the least and greatest"),
+                Algorithm("Order statistics", "maintain subtree sizes and answer the k-th smallest or a rank"),
+            ],
+            [
+                Cell("General search tree", "Ordered set membership and extremes"),
+                Cell("Binary search tree", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "UnbalancedTree"),
+                Cell("AVL tree", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "AvlTree"),
+                Cell("Red-black tree", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "LeftLeaningRedBlackTree"),
+                Cell("Treap", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "Treap"),
+                Cell("Binary search tree", "Order statistics", typeof(OrderedSetConfigurations), "ComposedUnbalancedSized"),
+                Cell("AVL tree", "Order statistics", typeof(OrderedSetConfigurations), "ComposedAvlSized"),
+                Cell("Red-black tree", "Order statistics"),
+                Cell("Treap", "Order statistics", typeof(OrderedSetConfigurations), "ComposedTreapSized"),
+            ]),
+
+        Matrix(
+            "PrefixTries",
+            "Prefix tries, radix tries and suffix trees",
+            [
+                Representation("General prefix trie", "one node per key letter with a child per next letter"),
+                Representation("Radix trie", "single-child paths compressed into edge labels"),
+                Representation("Suffix tree", "a radix trie over all suffixes of one fixed text"),
+            ],
+            [
+                Relates("General prefix trie", "Radix trie", SpecializationRelationKind.Representation, "compresses single-child paths into edge labels without changing the key set"),
+                Relates("Radix trie", "Suffix tree", SpecializationRelationKind.Refinement, "fixes the keys to all suffixes of one text and adds substring and common-prefix queries"),
+            ],
+            [
+                Algorithm("Prefix lookup", "set, look up and test prefix presence for string keys"),
+                Algorithm("Substring occurrence", "count and enumerate occurrences of a pattern in one text"),
+            ],
+            [
+                Cell("General prefix trie", "Prefix lookup", typeof(PrefixMapConfigurations), "TrieOverDenseSlots"),
+                Cell("Radix trie", "Prefix lookup"),
+                Cell("Suffix tree", "Substring occurrence", typeof(SubstringIndexConfigurations), "CompressedSuffixTree"),
+            ]),
+
+        Matrix(
+            "SegmentTrees",
+            "Hierarchical range aggregation and lazy segment trees",
+            [
+                Representation("General range aggregation", "combine any contiguous range by reading the sequence's elements"),
+                Representation("Segment tree", "store every node's partial aggregate over a binary halving of the sequence"),
+                Representation("Lazy segment tree", "defer range updates as pending tags composed into the tree"),
+            ],
+            [
+                Relates("General range aggregation", "Segment tree", SpecializationRelationKind.Representation, "stores the partials of a binary halving instead of scanning the range"),
+                Relates("Segment tree", "Lazy segment tree", SpecializationRelationKind.Composition, "composes the segment tree with a range-update action and pending tags"),
+            ],
+            [
+                Algorithm("Point-add range query", "add to one point and combine any range"),
+                Algorithm("Range-add range query", "add to every point of a range and combine any range"),
+            ],
+            [
+                Cell("General range aggregation", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "PlainArray"),
+                Cell("Segment tree", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "AccumulatingSegmentTree"),
+                Cell("Lazy segment tree", "Range-add range query", typeof(RangeAddRangeQueryConfigurations), "LazySegment"),
+            ]),
+
+        Matrix(
+            "FenwickTrees",
+            "Fenwick trees and dedicated sum Fenwick trees",
+            [
+                Representation("Fenwick tree", "low-bit blocks over an arbitrary abelian group"),
+                Representation("Sum Fenwick tree", "low-bit blocks storing sums directly for an addition group"),
+            ],
+            [
+                Relates("Fenwick tree", "Sum Fenwick tree", SpecializationRelationKind.Representation, "fixes the algebra to addition and stores sums directly, changing machinery without adding a guarantee"),
+            ],
+            [
+                Algorithm("Point-add range query", "add to one point and combine any range"),
+                Algorithm("Range-add range query", "add to every point of a range and combine any range"),
+            ],
+            [
+                Cell("Fenwick tree", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "Fenwick"),
+                Cell("Sum Fenwick tree", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "SumFenwick"),
+                Cell("Fenwick tree", "Range-add range query", typeof(RangeAddRangeQueryConfigurations), "RangeFenwick"),
+                Cell("Sum Fenwick tree", "Range-add range query", typeof(RangeAddRangeQueryConfigurations), "SumRangeFenwick"),
+            ]),
+    ];
+
+    /// <summary>Gets the matrix with the given name.</summary>
+    /// <param name="name">The matrix's name.</param>
+    /// <returns>The matrix.</returns>
+    public static SpecializationMatrix MatrixNamed(string name) =>
+        Matrices.Single(matrix => string.Equals(matrix.Name, name, StringComparison.Ordinal));
+
+    /// <summary>Checks the matrices against the declared families and configurations.</summary>
+    /// <param name="families">Every declared family.</param>
+    /// <returns>One finding for each structural defect; empty when the model is consistent.</returns>
+    public static IReadOnlyList<string> Findings(IReadOnlyList<DeclaredFamily> families)
+    {
+        var findings = new List<string>();
+        var familyByType = families.ToDictionary(family => family.Declaration);
+        var configurationNames = families.ToDictionary(
+            family => family.Declaration,
+            family => family.Configurations.Select(configuration => configuration.Name).ToHashSet(StringComparer.Ordinal));
+
+        foreach (var duplicate in Matrices.GroupBy(matrix => matrix.Name, StringComparer.Ordinal).Where(group => group.Count() > 1))
+        {
+            findings.Add($"specialization matrix {duplicate.Key} is declared more than once");
+        }
+
+        foreach (var matrix in Matrices)
+        {
+            CheckMatrix(matrix, familyByType, configurationNames, findings);
+        }
+
+        return findings;
+    }
+
+    private static void CheckMatrix(
+        SpecializationMatrix matrix,
+        IReadOnlyDictionary<Type, DeclaredFamily> families,
+        IReadOnlyDictionary<Type, HashSet<string>> configurationNames,
+        List<string> findings)
+    {
+        if (string.IsNullOrWhiteSpace(matrix.Title))
+        {
+            findings.Add($"specialization matrix {matrix.Name} states no title");
+        }
+
+        CheckNames(matrix, "representation", matrix.Representations.Select(tier => tier.Name), findings);
+        CheckNames(matrix, "algorithm", matrix.Algorithms.Select(tier => tier.Name), findings);
+
+        foreach (var tier in matrix.Representations.Where(tier => string.IsNullOrWhiteSpace(tier.Guarantee)))
+        {
+            findings.Add($"{matrix.Name} representation {tier.Name} states no guarantee");
+        }
+
+        foreach (var tier in matrix.Algorithms.Where(tier => string.IsNullOrWhiteSpace(tier.Operation)))
+        {
+            findings.Add($"{matrix.Name} algorithm {tier.Name} states no operation");
+        }
+
+        var representations = matrix.Representations.Select(tier => tier.Name).ToHashSet(StringComparer.Ordinal);
+        var algorithms = matrix.Algorithms.Select(tier => tier.Name).ToHashSet(StringComparer.Ordinal);
+
+        CheckRelations(matrix, representations, findings);
+        CheckCells(matrix, representations, algorithms, families, configurationNames, findings);
+    }
+
+    private static void CheckNames(
+        SpecializationMatrix matrix,
+        string kind,
+        IEnumerable<string> names,
+        List<string> findings)
+    {
+        var values = names.ToList();
+
+        if (values.Count == 0)
+        {
+            findings.Add($"{matrix.Name} declares no {kind}");
+        }
+
+        foreach (var blank in values.Where(string.IsNullOrWhiteSpace))
+        {
+            findings.Add($"{matrix.Name} declares a {kind} with no name");
+        }
+
+        foreach (var duplicate in values.GroupBy(name => name, StringComparer.Ordinal).Where(group => group.Count() > 1))
+        {
+            findings.Add($"{matrix.Name} declares {kind} {duplicate.Key} more than once");
+        }
+    }
+
+    private static void CheckRelations(
+        SpecializationMatrix matrix,
+        IReadOnlySet<string> representations,
+        List<string> findings)
+    {
+        var seen = new HashSet<(string, string)>();
+
+        foreach (var relation in matrix.Relations)
+        {
+            if (!representations.Contains(relation.From))
+            {
+                findings.Add($"{matrix.Name} relation names unknown representation {relation.From}");
+            }
+
+            if (!representations.Contains(relation.To))
+            {
+                findings.Add($"{matrix.Name} relation names unknown representation {relation.To}");
+            }
+
+            if (string.Equals(relation.From, relation.To, StringComparison.Ordinal))
+            {
+                findings.Add($"{matrix.Name} relation {relation.From} relates a representation to itself");
+            }
+
+            if (!Enum.IsDefined(relation.Kind))
+            {
+                findings.Add($"{matrix.Name} relation {relation.From} to {relation.To} has unknown kind {relation.Kind}");
+            }
+
+            if (string.IsNullOrWhiteSpace(relation.Reason))
+            {
+                findings.Add($"{matrix.Name} relation {relation.From} to {relation.To} states no reason");
+            }
+
+            if (!seen.Add((relation.From, relation.To)))
+            {
+                findings.Add($"{matrix.Name} declares relation {relation.From} to {relation.To} more than once");
+            }
+        }
+    }
+
+    private static void CheckCells(
+        SpecializationMatrix matrix,
+        IReadOnlySet<string> representations,
+        IReadOnlySet<string> algorithms,
+        IReadOnlyDictionary<Type, DeclaredFamily> families,
+        IReadOnlyDictionary<Type, HashSet<string>> configurationNames,
+        List<string> findings)
+    {
+        var seen = new HashSet<(string, string)>();
+
+        if (matrix.Cells.Count == 0)
+        {
+            findings.Add($"{matrix.Name} declares no cell");
+        }
+
+        foreach (var cell in matrix.Cells)
+        {
+            if (!representations.Contains(cell.Representation))
+            {
+                findings.Add($"{matrix.Name} cell names unknown representation {cell.Representation}");
+            }
+
+            if (!algorithms.Contains(cell.Algorithm))
+            {
+                findings.Add($"{matrix.Name} cell names unknown algorithm {cell.Algorithm}");
+            }
+
+            if (!seen.Add((cell.Representation, cell.Algorithm)))
+            {
+                findings.Add($"{matrix.Name} declares cell {cell.Representation} x {cell.Algorithm} more than once");
+            }
+
+            if (cell.Experiment is not { } experiment)
+            {
+                continue;
+            }
+
+            if (!families.ContainsKey(experiment.Family))
+            {
+                findings.Add($"{matrix.Name} cell {cell.Representation} x {cell.Algorithm} names undeclared family {experiment.Family.Name}");
+                continue;
+            }
+
+            if (!configurationNames[experiment.Family].Contains(experiment.Configuration))
+            {
+                findings.Add($"{matrix.Name} cell {cell.Representation} x {cell.Algorithm} names undeclared configuration {experiment.Family.Name}.{experiment.Configuration}");
+            }
+        }
+    }
+
+    private static SpecializationMatrix Matrix(
+        string name,
+        string title,
+        IReadOnlyList<RepresentationTier> representations,
+        IReadOnlyList<RepresentationRelation> relations,
+        IReadOnlyList<AlgorithmTier> algorithms,
+        IReadOnlyList<MatrixCell> cells) =>
+        new(name, title, representations, relations, algorithms, cells);
+
+    private static RepresentationTier Representation(string name, string guarantee) => new(name, guarantee);
+
+    private static RepresentationRelation Relates(
+        string from,
+        string to,
+        SpecializationRelationKind kind,
+        string reason) =>
+        new(from, to, kind, reason);
+
+    private static AlgorithmTier Algorithm(string name, string operation) => new(name, operation);
+
+    private static MatrixCell Cell(string representation, string algorithm, Type family, string configuration) =>
+        new(representation, algorithm, new MatrixExperiment(family, configuration));
+
+    private static MatrixCell Cell(string representation, string algorithm) =>
+        new(representation, algorithm, null);
+}

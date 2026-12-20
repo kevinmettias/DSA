@@ -4935,6 +4935,19 @@ for phase 5's experiment infrastructure, which discovers, tests and measures the
   every declared family and configuration is modeled, and a test holds the model to that completeness.
   No library type is made to implement common dimension interfaces, so a dedicated structure can say
   that balancing is not applicable, with the reason, instead of exposing a no-op policy.
+- **Representation and algorithm specialization are independent axes, recorded as matrices.** The
+  right-to-left binary-tree experiments are the worked model: representation tiers (general graph,
+  validated DAG, validated tree, binary tree) and algorithm tiers (graph walk, DAG fold, tree fold,
+  binary-slot fold) form a matrix whose cells are legal combinations, each configured by a named
+  experiment. `SpecializationMatrixDeclarations` in `DSAExperimentation.Experiments` records that
+  matrix and the major families - sequences and endpoint facades, rooted trees to binary heaps,
+  search trees and balanced variants, prefix tries to suffix trees, hierarchical aggregation to lazy
+  segment trees, and Fenwick trees to sum Fenwick trees. Each representation relation carries its
+  kind (`Refinement`, `Representation`, `Composition`, `Reduction`, `AlternativeImplementation`), so
+  representation choices and sibling balance schemes are not flattened into strict refinement; a
+  legal cell with no configuration is recorded as not yet configured, making the next experiments
+  explicit. The matrices are generated into `Generated/Specializations/Matrices.md` and checked
+  against the declared families and configurations by `SpecializationMatrixDeclarationsTests`.
 - **An implementation satisfies its contract, not the abstractions the contract was generalized
   through (owner, 2026-12-08).** Configuration, implementation and behavioural contract are three
   surfaces: the configuration need not be uniform across implementations, the contract must be. A

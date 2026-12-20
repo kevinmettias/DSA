@@ -42,6 +42,8 @@ internal static class SpecializationIndex
             AppendRecord(text, record);
         }
 
+        text.Append(LearningConstants.LineFeed).Append("The representation-by-algorithm matrices: [the specialization matrices](Matrices.md).")
+            .Append(LearningConstants.LineFeed);
         text.Append(LearningConstants.LineFeed).Append("The concept index: [the concept index](../README.md).")
             .Append(LearningConstants.LineFeed);
 

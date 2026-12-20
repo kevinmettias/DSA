@@ -59,6 +59,7 @@ internal static class ConceptPages
         pages.Add(new GeneratedPage(ReadmePath, RenderReadme(conceptTypes)));
         pages.Add(new GeneratedPage(RelationshipMap.RelativePath, RelationshipMap.Render()));
         pages.Add(new GeneratedPage(SpecializationIndex.RelativePath, SpecializationIndex.Render()));
+        pages.Add(new GeneratedPage(SpecializationMatrixPage.RelativePath, SpecializationMatrixPage.Render()));
         pages.Add(new GeneratedPage(CoveragePage.RelativePath, CoveragePage.Render()));
 
         return pages;
@@ -77,7 +78,10 @@ internal static class ConceptPages
         text.Append("Every problem and the concepts it takes: [the problem index](Problems/README.md). Every")
             .Append(LearningConstants.LineFeed);
         text.Append("specialization record and the concepts it joins: [the specialization index](")
-            .Append(SpecializationIndex.LinkFromGeneratedRoot).Append("). Per-family experiment coverage over")
+            .Append(SpecializationIndex.LinkFromGeneratedRoot).Append("). The representation-by-algorithm")
+            .Append(LearningConstants.LineFeed);
+        text.Append("matrices: [the specialization matrices](").Append(SpecializationMatrixPage.LinkFromGeneratedRoot)
+            .Append("). Per-family experiment coverage over")
             .Append(LearningConstants.LineFeed);
         text.Append("the experiment declarations: [the coverage table](").Append(CoveragePage.LinkFromGeneratedRoot)
             .Append("). The study modes, paths, practice")
