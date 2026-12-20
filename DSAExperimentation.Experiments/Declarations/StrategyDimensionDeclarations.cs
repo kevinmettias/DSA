@@ -2,6 +2,8 @@ using DSAExperimentation.Experiments.Families.Allocation;
 using DSAExperimentation.Experiments.Families.Arenas;
 using DSAExperimentation.Experiments.Families.Caches;
 using DSAExperimentation.Experiments.Families.Folding;
+using DSAExperimentation.Experiments.Families.GameSearch;
+using DSAExperimentation.Experiments.Families.Graphs;
 using DSAExperimentation.Experiments.Families.OrderedSets;
 using DSAExperimentation.Experiments.Families.PatternSets;
 using DSAExperimentation.Experiments.Families.PriorityQueues;
@@ -1853,6 +1855,146 @@ public static class StrategyDimensionDeclarations
             Bound(StrategyDimension.Algebra, "the window log rule admits while the queue has room after expiry", "window log rule"),
             Bound(StrategyDimension.Workspace, "the injected bounded queue owns the storage", "injected bounded queue"),
             Bound(StrategyDimension.Execution, "peek and dequeue expired moments, then enqueue the admission", "expire front then enqueue")),
+
+        // Binary-tree order contract family.
+        Template(
+            typeof(BinaryTreeOrderContractsConfigurations),
+            "DedicatedTreeSlots",
+            Rung.FullySpecialized,
+            "The dedicated linked-node binary tree's slot source.",
+            Bound(StrategyDimension.Identity, "the tree's nodes are dense integer indices", "dense node indices"),
+            Bound(StrategyDimension.Topology, "the slots source reads a binary tree", "tree"),
+            Bound(StrategyDimension.Arity, "each node has two child slots", "two child slots"),
+            Bound(StrategyDimension.ChildOrder, "the slots are named left and right", "left then right"),
+            Bound(StrategyDimension.Storage, "the tree is one linked node per vertex", "linked nodes"),
+            NotApplicable(StrategyDimension.Balance, "the search tree is built and given; no balancing policy is part of the contract"),
+            Bound(StrategyDimension.Access, "a node's slots are read through the slots source", "slots source lookup"),
+            Bound(StrategyDimension.Execution, "slot lookup is direct on the node", "slot source lookup")),
+        Template(
+            typeof(BinaryTreeOrderContractsConfigurations),
+            "FormSlots",
+            Rung.Closed,
+            "The arena form's slots source over validated parallel arrays.",
+            Bound(StrategyDimension.Identity, "the form's nodes are dense integer indices", "dense form indices"),
+            Bound(StrategyDimension.Topology, "the form validated a binary tree", "tree"),
+            Bound(StrategyDimension.Arity, "each form node has two child slots", "two child slots"),
+            Bound(StrategyDimension.ChildOrder, "the slots are named left and right", "left then right"),
+            Bound(StrategyDimension.Storage, "the form's parallel arrays hold values and slots", "form arrays"),
+            NotApplicable(StrategyDimension.Balance, "the search tree is built and given; no balancing policy is part of the contract"),
+            Bound(StrategyDimension.Access, "a node's slots are read through the slots source", "slots source lookup"),
+            Bound(StrategyDimension.Execution, "slot lookup reads the validated form arrays", "slot source lookup")),
+
+        // DAG successor contract family.
+        Template(
+            typeof(DagSuccessorContractsConfigurations),
+            "SharedDiamondDag",
+            Rung.Closed,
+            "A hand-built DAG whose diamond shares a descendant.",
+            Bound(StrategyDimension.Identity, "vertices are integer indices", "integer vertices"),
+            Bound(StrategyDimension.Topology, "the successors form a DAG with a shared descendant", "acyclic graph"),
+            Bound(StrategyDimension.Storage, "the successors are a hand-built adjacency list", "hand-built successors with shared descendant"),
+            NotApplicable(StrategyDimension.Balance, "a DAG has no tree shape to balance"),
+            Bound(StrategyDimension.Access, "a vertex's successors are enumerated", "successor enumeration"),
+            Bound(StrategyDimension.Execution, "successor lookup reads the hand-built graph", "successor lookup")),
+        Template(
+            typeof(DagSuccessorContractsConfigurations),
+            "DagSuccessorView",
+            Rung.Closed,
+            "A DAG successor view over a diamond or a validated form.",
+            Bound(StrategyDimension.Identity, "vertices are integer indices", "integer vertices"),
+            Bound(StrategyDimension.Topology, "the successors form an acyclic graph", "acyclic graph"),
+            Open(StrategyDimension.Storage, "the DAG is viewed from a diamond fixture or a validated form", "diamond successor view", "form dag successor view"),
+            NotApplicable(StrategyDimension.Balance, "a DAG has no tree shape to balance"),
+            Bound(StrategyDimension.Access, "a vertex's successors are enumerated", "successor enumeration"),
+            Bound(StrategyDimension.Execution, "successor lookup reads the view", "successor lookup")),
+
+        // Bitboard game contract family.
+        Template(
+            typeof(BitboardGameContractsConfigurations),
+            "BitboardGame",
+            Rung.Closed,
+            "A bitboard game stores board occupancy in masks and detects victory by mask operations.",
+            Bound(StrategyDimension.Identity, "positions are board bits", "bitboard position"),
+            Bound(StrategyDimension.Topology, "the board is a rectangular grid", "rectangular board grid"),
+            Open(StrategyDimension.Storage, "the board occupies a 64-bit or 256-bit mask", "64-bit board mask", "256-bit board mask"),
+            NotApplicable(StrategyDimension.Balance, "board occupancy has no shape to balance"),
+            Bound(StrategyDimension.Access, "cells are read and written through bit shifts and masks", "bit shifts and masks"),
+            Open(StrategyDimension.Algebra, "the victory rule is free placement or k-or-more line shifts", "free placement victory rule", "k-or-more line victory rule"),
+            Bound(StrategyDimension.Workspace, "masks live in machine words", "bit masks in words"),
+            Bound(StrategyDimension.Execution, "place and check victory through mask operations", "mask placement and line shifts")),
+
+        // Weighted representation family.
+        Template(
+            typeof(WeightedSuccessorsConfigurations),
+            "WeightedAdjacencyArray",
+            Rung.Closed,
+            "One list of weighted out-edges per vertex.",
+            Bound(StrategyDimension.Identity, "vertices are dense integer indices", "integer vertices"),
+            Bound(StrategyDimension.Topology, "the relation is a weighted graph", "weighted graph"),
+            Bound(StrategyDimension.Storage, "one growable list of weighted out-edges per vertex", "one list of weighted out-edges per vertex"),
+            NotApplicable(StrategyDimension.Balance, "graph adjacency has no shape to balance"),
+            Bound(StrategyDimension.Access, "a vertex's weighted successors are enumerated", "successor enumeration"),
+            Bound(StrategyDimension.Algebra, "edge weights are summed along a route", "weighted edge addition"),
+            Bound(StrategyDimension.Workspace, "the per-vertex lists are the storage", "per-vertex lists"),
+            Bound(StrategyDimension.Execution, "enumerate each vertex's out-edge list", "list enumeration per vertex")),
+        Template(
+            typeof(WeightedSuccessorsConfigurations),
+            "CompressedWeightedSuccessors",
+            Rung.Closed,
+            "Edges compressed into flat runs grouped by source vertex.",
+            Bound(StrategyDimension.Identity, "vertices are dense integer indices", "integer vertices"),
+            Bound(StrategyDimension.Topology, "the relation is a weighted graph", "weighted graph"),
+            Bound(StrategyDimension.Storage, "compressed runs of weighted edges hold the graph", "compressed runs of weighted edges"),
+            NotApplicable(StrategyDimension.Balance, "graph adjacency has no shape to balance"),
+            Bound(StrategyDimension.Access, "a vertex's weighted successors are enumerated", "successor enumeration"),
+            Bound(StrategyDimension.Algebra, "edge weights are summed along a route", "weighted edge addition"),
+            Bound(StrategyDimension.Workspace, "the compressed edge runs are the storage", "compressed edge runs"),
+            Bound(StrategyDimension.Execution, "scan the vertex's run of compressed edges", "range scan of compressed runs")),
+
+        // Shortest-path heuristic family.
+        Template(
+            typeof(ShortestPathHeuristicConfigurations),
+            "ShortestPath",
+            Rung.StaticallyComposed,
+            "Dijkstra and A* are one priority-frontier relaxation engine with the heuristic injected.",
+            Bound(StrategyDimension.Identity, "vertices are grid cells", "grid cell vertices"),
+            Bound(StrategyDimension.Topology, "the graph is a weighted grid", "weighted grid graph"),
+            Bound(StrategyDimension.Storage, "distances, settled states and a priority frontier hold the search", "distance map and priority frontier"),
+            NotApplicable(StrategyDimension.Balance, "a priority frontier has no tree shape to balance"),
+            Bound(StrategyDimension.Access, "the frontier pops the least key and relaxes outgoing edges", "frontier pop and edge relaxation"),
+            Open(StrategyDimension.Algebra, "the heuristic is zero for Dijkstra or Manhattan for A*", "zero heuristic", "Manhattan heuristic"),
+            Bound(StrategyDimension.Workspace, "the distance map, settled set and frontier are the workspace", "distance map and settled set"),
+            Bound(StrategyDimension.Execution, "relax with a priority frontier and skip stale entries", "priority frontier relaxation")),
+
+        // Grid shortest-path family.
+        Template(
+            typeof(GridShortestPathConfigurations),
+            "GridShortestPath",
+            Rung.Closed,
+            "Breadth-first distance walk over a grid whose vertices are reference nodes or values.",
+            Open(StrategyDimension.Identity, "grid vertices are reference nodes or value positions", "reference nodes", "value positions"),
+            Bound(StrategyDimension.Topology, "the graph is a unit-step grid", "grid graph"),
+            Bound(StrategyDimension.Storage, "the grid and distance map hold the search", "grid and distance map"),
+            NotApplicable(StrategyDimension.Balance, "a grid frontier has no tree shape to balance"),
+            Bound(StrategyDimension.Access, "neighbors are enumerated by grid steps", "neighbor enumeration"),
+            Bound(StrategyDimension.Algebra, "each step has unit cost", "unit edge costs"),
+            Bound(StrategyDimension.Workspace, "the distance map is the workspace", "distance map"),
+            Bound(StrategyDimension.Execution, "breadth-first walk over grid neighbors", "breadth-first distance walk")),
+
+        // Hamming value distance family.
+        Template(
+            typeof(HammingValueDistanceConfigurations),
+            "HammingValueDistance",
+            Rung.Closed,
+            "Breadth-first distance walk over words linked by one-letter mutations.",
+            Open(StrategyDimension.Identity, "words are reference nodes or value vertices", "reference nodes", "value vertices"),
+            Bound(StrategyDimension.Topology, "the word graph connects Hamming-neighbor words", "word graph under Hamming distance"),
+            Bound(StrategyDimension.Storage, "the word set and neighbor lists hold the graph", "word set and neighbor lists"),
+            NotApplicable(StrategyDimension.Balance, "a word graph has no tree shape to balance"),
+            Bound(StrategyDimension.Access, "neighbors are one-letter mutations", "one-letter mutation neighbors"),
+            Bound(StrategyDimension.Algebra, "Hamming distance measures the mutation", "Hamming distance"),
+            Bound(StrategyDimension.Workspace, "the distance map is the workspace", "distance map"),
+            Bound(StrategyDimension.Execution, "breadth-first walk over mutation neighbors", "breadth-first mutation walk")),
     ];
 
     /// <summary>Gets every declared configuration's template and selected realizations.</summary>
@@ -3717,6 +3859,149 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Algebra, "window log rule"),
             Select(StrategyDimension.Workspace, "injected bounded queue"),
             Select(StrategyDimension.Execution, "expire front then enqueue")),
+
+        // Binary-tree order contract family.
+        Configure(
+            typeof(BinaryTreeOrderContractsConfigurations), "OverDedicatedTree", "DedicatedTreeSlots",
+            Select(StrategyDimension.Identity, "dense node indices"),
+            Select(StrategyDimension.Topology, "tree"),
+            Select(StrategyDimension.Arity, "two child slots"),
+            Select(StrategyDimension.ChildOrder, "left then right"),
+            Select(StrategyDimension.Storage, "linked nodes"),
+            Select(StrategyDimension.Access, "slots source lookup"),
+            Select(StrategyDimension.Execution, "slot source lookup")),
+        Configure(
+            typeof(BinaryTreeOrderContractsConfigurations), "OverForm", "FormSlots",
+            Select(StrategyDimension.Identity, "dense form indices"),
+            Select(StrategyDimension.Topology, "tree"),
+            Select(StrategyDimension.Arity, "two child slots"),
+            Select(StrategyDimension.ChildOrder, "left then right"),
+            Select(StrategyDimension.Storage, "form arrays"),
+            Select(StrategyDimension.Access, "slots source lookup"),
+            Select(StrategyDimension.Execution, "slot source lookup")),
+
+        // DAG successor contract family.
+        Configure(
+            typeof(DagSuccessorContractsConfigurations), "SharedDiamondDag", "SharedDiamondDag",
+            Select(StrategyDimension.Identity, "integer vertices"),
+            Select(StrategyDimension.Topology, "acyclic graph"),
+            Select(StrategyDimension.Storage, "hand-built successors with shared descendant"),
+            Select(StrategyDimension.Access, "successor enumeration"),
+            Select(StrategyDimension.Execution, "successor lookup")),
+        Configure(
+            typeof(DagSuccessorContractsConfigurations), "DiamondAsDag", "DagSuccessorView",
+            Select(StrategyDimension.Identity, "integer vertices"),
+            Select(StrategyDimension.Topology, "acyclic graph"),
+            Select(StrategyDimension.Storage, "diamond successor view"),
+            Select(StrategyDimension.Access, "successor enumeration"),
+            Select(StrategyDimension.Execution, "successor lookup")),
+        Configure(
+            typeof(DagSuccessorContractsConfigurations), "FormAsDag", "DagSuccessorView",
+            Select(StrategyDimension.Identity, "integer vertices"),
+            Select(StrategyDimension.Topology, "acyclic graph"),
+            Select(StrategyDimension.Storage, "form dag successor view"),
+            Select(StrategyDimension.Access, "successor enumeration"),
+            Select(StrategyDimension.Execution, "successor lookup")),
+
+        // Bitboard game contract family.
+        Configure(
+            typeof(BitboardGameContractsConfigurations), "FreePlacement", "BitboardGame",
+            Select(StrategyDimension.Identity, "bitboard position"),
+            Select(StrategyDimension.Topology, "rectangular board grid"),
+            Select(StrategyDimension.Storage, "64-bit board mask"),
+            Select(StrategyDimension.Access, "bit shifts and masks"),
+            Select(StrategyDimension.Algebra, "free placement victory rule"),
+            Select(StrategyDimension.Workspace, "bit masks in words"),
+            Select(StrategyDimension.Execution, "mask placement and line shifts")),
+        Configure(
+            typeof(BitboardGameContractsConfigurations), "InARow", "BitboardGame",
+            Select(StrategyDimension.Identity, "bitboard position"),
+            Select(StrategyDimension.Topology, "rectangular board grid"),
+            Select(StrategyDimension.Storage, "256-bit board mask"),
+            Select(StrategyDimension.Access, "bit shifts and masks"),
+            Select(StrategyDimension.Algebra, "k-or-more line victory rule"),
+            Select(StrategyDimension.Workspace, "bit masks in words"),
+            Select(StrategyDimension.Execution, "mask placement and line shifts")),
+
+        // Weighted representation family.
+        Configure(
+            typeof(WeightedSuccessorsConfigurations), "AdjacencyArray", "WeightedAdjacencyArray",
+            Select(StrategyDimension.Identity, "integer vertices"),
+            Select(StrategyDimension.Topology, "weighted graph"),
+            Select(StrategyDimension.Storage, "one list of weighted out-edges per vertex"),
+            Select(StrategyDimension.Access, "successor enumeration"),
+            Select(StrategyDimension.Algebra, "weighted edge addition"),
+            Select(StrategyDimension.Workspace, "per-vertex lists"),
+            Select(StrategyDimension.Execution, "list enumeration per vertex")),
+        Configure(
+            typeof(WeightedSuccessorsConfigurations), "Compressed", "CompressedWeightedSuccessors",
+            Select(StrategyDimension.Identity, "integer vertices"),
+            Select(StrategyDimension.Topology, "weighted graph"),
+            Select(StrategyDimension.Storage, "compressed runs of weighted edges"),
+            Select(StrategyDimension.Access, "successor enumeration"),
+            Select(StrategyDimension.Algebra, "weighted edge addition"),
+            Select(StrategyDimension.Workspace, "compressed edge runs"),
+            Select(StrategyDimension.Execution, "range scan of compressed runs")),
+
+        // Shortest-path heuristic family.
+        Configure(
+            typeof(ShortestPathHeuristicConfigurations), "Dijkstra", "ShortestPath",
+            Select(StrategyDimension.Identity, "grid cell vertices"),
+            Select(StrategyDimension.Topology, "weighted grid graph"),
+            Select(StrategyDimension.Storage, "distance map and priority frontier"),
+            Select(StrategyDimension.Access, "frontier pop and edge relaxation"),
+            Select(StrategyDimension.Algebra, "zero heuristic"),
+            Select(StrategyDimension.Workspace, "distance map and settled set"),
+            Select(StrategyDimension.Execution, "priority frontier relaxation")),
+        Configure(
+            typeof(ShortestPathHeuristicConfigurations), "AStar", "ShortestPath",
+            Select(StrategyDimension.Identity, "grid cell vertices"),
+            Select(StrategyDimension.Topology, "weighted grid graph"),
+            Select(StrategyDimension.Storage, "distance map and priority frontier"),
+            Select(StrategyDimension.Access, "frontier pop and edge relaxation"),
+            Select(StrategyDimension.Algebra, "Manhattan heuristic"),
+            Select(StrategyDimension.Workspace, "distance map and settled set"),
+            Select(StrategyDimension.Execution, "priority frontier relaxation")),
+
+        // Grid shortest-path family.
+        Configure(
+            typeof(GridShortestPathConfigurations), "ReferenceNode", "GridShortestPath",
+            Select(StrategyDimension.Identity, "reference nodes"),
+            Select(StrategyDimension.Topology, "grid graph"),
+            Select(StrategyDimension.Storage, "grid and distance map"),
+            Select(StrategyDimension.Access, "neighbor enumeration"),
+            Select(StrategyDimension.Algebra, "unit edge costs"),
+            Select(StrategyDimension.Workspace, "distance map"),
+            Select(StrategyDimension.Execution, "breadth-first distance walk")),
+        Configure(
+            typeof(GridShortestPathConfigurations), "ValueVertex", "GridShortestPath",
+            Select(StrategyDimension.Identity, "value positions"),
+            Select(StrategyDimension.Topology, "grid graph"),
+            Select(StrategyDimension.Storage, "grid and distance map"),
+            Select(StrategyDimension.Access, "neighbor enumeration"),
+            Select(StrategyDimension.Algebra, "unit edge costs"),
+            Select(StrategyDimension.Workspace, "distance map"),
+            Select(StrategyDimension.Execution, "breadth-first distance walk")),
+
+        // Hamming value distance family.
+        Configure(
+            typeof(HammingValueDistanceConfigurations), "ReferenceNode", "HammingValueDistance",
+            Select(StrategyDimension.Identity, "reference nodes"),
+            Select(StrategyDimension.Topology, "word graph under Hamming distance"),
+            Select(StrategyDimension.Storage, "word set and neighbor lists"),
+            Select(StrategyDimension.Access, "one-letter mutation neighbors"),
+            Select(StrategyDimension.Algebra, "Hamming distance"),
+            Select(StrategyDimension.Workspace, "distance map"),
+            Select(StrategyDimension.Execution, "breadth-first mutation walk")),
+        Configure(
+            typeof(HammingValueDistanceConfigurations), "ValueVertex", "HammingValueDistance",
+            Select(StrategyDimension.Identity, "value vertices"),
+            Select(StrategyDimension.Topology, "word graph under Hamming distance"),
+            Select(StrategyDimension.Storage, "word set and neighbor lists"),
+            Select(StrategyDimension.Access, "one-letter mutation neighbors"),
+            Select(StrategyDimension.Algebra, "Hamming distance"),
+            Select(StrategyDimension.Workspace, "distance map"),
+            Select(StrategyDimension.Execution, "breadth-first mutation walk")),
     ];
 
     /// <summary>Gets the templates declared for a family declaration class.</summary>
