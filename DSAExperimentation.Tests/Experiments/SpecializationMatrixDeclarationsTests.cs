@@ -72,6 +72,7 @@ public sealed class SpecializationMatrixDeclarationsTests
         Assert.Equal(
             [
                 "SearchTrees:General search tree x Ordered set membership and extremes",
+                "SearchTrees:Binary search tree x Order statistics",
                 "SearchTrees:Red-black tree x Order statistics",
                 "PrefixTries:General labeled transition tree x Labeled transition walk",
                 "FenwickTrees:General prefix accumulation x Point-add range query",

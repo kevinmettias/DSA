@@ -124,10 +124,10 @@ Algorithms:
 | Representation | Ordered set membership and extremes | Order statistics |
 | --- | --- | --- |
 | General search tree | not yet configured | — |
-| Binary search tree | `OrderedSetConfigurations.UnbalancedTree` | `OrderedSetConfigurations.ComposedUnbalancedSized` |
-| AVL tree | `OrderedSetConfigurations.AvlTree` | `OrderedSetConfigurations.ComposedAvlSized` |
+| Binary search tree | `OrderedSetConfigurations.UnbalancedTree` | not yet configured |
+| AVL tree | `OrderedSetConfigurations.AvlTree` | `OrderStatisticSetConfigurations.ComposedAvl` |
 | Red-black tree | `OrderedSetConfigurations.LeftLeaningRedBlackTree` | not yet configured |
-| Treap | `OrderedSetConfigurations.Treap` | `OrderedSetConfigurations.ComposedTreapSized` |
+| Treap | `OrderedSetConfigurations.Treap` | `OrderStatisticSetConfigurations.Treap` |
 
 ## Labeled transition trees, tries, radix tries and suffix trees
 

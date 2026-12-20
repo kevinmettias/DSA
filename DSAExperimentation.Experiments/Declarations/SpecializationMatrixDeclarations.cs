@@ -144,10 +144,10 @@ public static class SpecializationMatrixDeclarations
                 Cell("AVL tree", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "AvlTree"),
                 Cell("Red-black tree", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "LeftLeaningRedBlackTree"),
                 Cell("Treap", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "Treap"),
-                Cell("Binary search tree", "Order statistics", typeof(OrderedSetConfigurations), "ComposedUnbalancedSized"),
-                Cell("AVL tree", "Order statistics", typeof(OrderedSetConfigurations), "ComposedAvlSized"),
+                Cell("Binary search tree", "Order statistics"),
+                Cell("AVL tree", "Order statistics", typeof(OrderStatisticSetConfigurations), "ComposedAvl"),
                 Cell("Red-black tree", "Order statistics"),
-                Cell("Treap", "Order statistics", typeof(OrderedSetConfigurations), "ComposedTreapSized"),
+                Cell("Treap", "Order statistics", typeof(OrderStatisticSetConfigurations), "Treap"),
             ]),
 
         Matrix(
@@ -282,6 +282,19 @@ public static class SpecializationMatrixDeclarations
 
         CheckRelations(matrix, representations, findings);
         CheckCells(matrix, representations, algorithms, families, configurationNames, findings);
+
+        var usedRepresentations = matrix.Cells.Select(cell => cell.Representation).ToHashSet(StringComparer.Ordinal);
+        var usedAlgorithms = matrix.Cells.Select(cell => cell.Algorithm).ToHashSet(StringComparer.Ordinal);
+
+        foreach (var unused in matrix.Representations.Where(tier => !usedRepresentations.Contains(tier.Name)))
+        {
+            findings.Add($"{matrix.Name} representation {unused.Name} has no cell");
+        }
+
+        foreach (var unused in matrix.Algorithms.Where(tier => !usedAlgorithms.Contains(tier.Name)))
+        {
+            findings.Add($"{matrix.Name} algorithm {unused.Name} has no cell");
+        }
     }
 
     private static void CheckNames(
