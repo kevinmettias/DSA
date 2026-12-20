@@ -1,12 +1,14 @@
 using DSAExperimentation.Experiments.Families.Folding;
+using DSAExperimentation.Experiments.Families.Sequences;
 using DSAExperimentation.Experiments.Families.Trees;
 
 namespace DSAExperimentation.Experiments.Declarations;
 
 // The strategy-dimension declarations (ARCHITECTURE 21.10): implementation templates and the
-// realizations their configurations select. The model starts with the two families whose derivation
-// paths and template rung differences the external review named; more families extend it without
-// changing the declaration attributes. Findings holds the structural checks the declaration tests run.
+// realizations their configurations select. The model starts with the binary-tree derivation and
+// fold-form families the external review named and the stack and queue families (including the
+// dedicated stacks' not-applicable balancing); more families extend it without changing the
+// declaration attributes. Findings holds the structural checks the declaration tests run.
 /// <summary>The declared implementation templates and configuration dimension selections.</summary>
 public static class StrategyDimensionDeclarations
 {
@@ -181,6 +183,98 @@ public static class StrategyDimensionDeclarations
             Bound(StrategyDimension.Algebra, "the height-and-size product is hand-fused", "hand-fused height-and-size"),
             Eliminated(StrategyDimension.Workspace, "no temporary result arrays or child views are allocated"),
             Bound(StrategyDimension.Execution, "the recursion is hand-fused for the product", "hand-fused recursion")),
+
+        // Stack family.
+        Template(
+            typeof(StackConfigurations),
+            "Stack",
+            Rung.FullySpecialized,
+            "A growable array holding the items in LIFO order.",
+            Bound(StrategyDimension.Identity, "items are int values", "integer values"),
+            Bound(StrategyDimension.Storage, "a growable array owns the items", "dynamic array"),
+            NotApplicable(StrategyDimension.Balance, "a stack has no balancing policy; its order is fixed LIFO by its contract"),
+            Bound(StrategyDimension.Access, "only the top is reachable", "top only"),
+            Bound(StrategyDimension.Workspace, "one growable array is the storage", "one growable array"),
+            Bound(StrategyDimension.Execution, "push and pop operate on the array end", "array push and pop")),
+        Template(
+            typeof(StackConfigurations),
+            "LinkedStack",
+            Rung.FullySpecialized,
+            "A singly linked list holding the items in LIFO order.",
+            Bound(StrategyDimension.Identity, "items are int values", "integer values"),
+            Bound(StrategyDimension.Storage, "one node per item links the stack", "linked nodes"),
+            NotApplicable(StrategyDimension.Balance, "a stack has no balancing policy; its order is fixed LIFO by its contract"),
+            Bound(StrategyDimension.Access, "only the top is reachable", "top only"),
+            Bound(StrategyDimension.Workspace, "node links carry the stack", "node links"),
+            Bound(StrategyDimension.Execution, "push and pop operate on the head node", "linked push and pop")),
+        Template(
+            typeof(StackConfigurations),
+            "BoundedStack",
+            Rung.Closed,
+            "A bounded stack over a fixed indexed buffer closed to its capacity.",
+            Bound(StrategyDimension.Identity, "items are int values", "integer values"),
+            Bound(StrategyDimension.Storage, "a fixed indexed buffer holds the items", "fixed indexed buffer"),
+            NotApplicable(StrategyDimension.Balance, "a stack has no balancing policy; its order is fixed LIFO by its contract"),
+            Bound(StrategyDimension.Access, "only the top is reachable", "top only"),
+            Bound(StrategyDimension.Workspace, "the fixed buffer is the storage", "fixed buffer"),
+            Bound(StrategyDimension.Execution, "push and pop operate on the buffer end", "buffer push and pop")),
+        Template(
+            typeof(StackConfigurations),
+            "DequeAsStack",
+            Rung.StaticallyComposed,
+            "Restricts any deque to its back, forwarding the stack operations and reaching no front operation.",
+            Bound(StrategyDimension.Identity, "items are int values", "integer values"),
+            Open(StrategyDimension.Storage, "any deque realization can hold the items", "circular deque", "linked deque", "two-stack deque", "block deque", "shifting deque", "three-stack deque"),
+            NotApplicable(StrategyDimension.Balance, "a stack has no balancing policy; its order is fixed LIFO by its contract"),
+            Bound(StrategyDimension.Access, "only the top is reachable through the deque's back", "top only"),
+            Bound(StrategyDimension.Workspace, "the injected deque owns all storage", "deque storage"),
+            Bound(StrategyDimension.Execution, "each stack operation forwards to the deque's back", "forward to deque back")),
+
+        // Queue family.
+        Template(
+            typeof(QueueConfigurations),
+            "Queue",
+            Rung.FullySpecialized,
+            "A circular array buffer holding the items in FIFO order.",
+            Bound(StrategyDimension.Identity, "items are int values", "integer values"),
+            Bound(StrategyDimension.Storage, "a circular array buffer owns the items", "circular array buffer"),
+            NotApplicable(StrategyDimension.Balance, "a queue has no balancing policy; its order is fixed FIFO by its contract"),
+            Bound(StrategyDimension.Access, "only the front and back are reachable", "front and back only"),
+            Bound(StrategyDimension.Workspace, "the circular buffer is the storage", "circular buffer"),
+            Bound(StrategyDimension.Execution, "enqueue and dequeue operate on the buffer ends", "array enqueue and dequeue")),
+        Template(
+            typeof(QueueConfigurations),
+            "LinkedQueue",
+            Rung.FullySpecialized,
+            "A linked list holding the items in FIFO order.",
+            Bound(StrategyDimension.Identity, "items are int values", "integer values"),
+            Bound(StrategyDimension.Storage, "one node per item links the queue", "linked nodes"),
+            NotApplicable(StrategyDimension.Balance, "a queue has no balancing policy; its order is fixed FIFO by its contract"),
+            Bound(StrategyDimension.Access, "only the front and back are reachable", "front and back only"),
+            Bound(StrategyDimension.Workspace, "head and tail links carry the queue", "node links"),
+            Bound(StrategyDimension.Execution, "enqueue and dequeue operate on the list ends", "linked enqueue and dequeue")),
+        Template(
+            typeof(QueueConfigurations),
+            "DequeAsQueue",
+            Rung.StaticallyComposed,
+            "Restricts any deque to its back for insertion and front for removal, reaching no other deque operation.",
+            Bound(StrategyDimension.Identity, "items are int values", "integer values"),
+            Open(StrategyDimension.Storage, "any deque realization can hold the items", "circular deque", "linked deque", "two-stack deque", "block deque", "shifting deque", "three-stack deque"),
+            NotApplicable(StrategyDimension.Balance, "a queue has no balancing policy; its order is fixed FIFO by its contract"),
+            Bound(StrategyDimension.Access, "only the front and back are reachable through the deque", "front and back only"),
+            Bound(StrategyDimension.Workspace, "the injected deque owns all storage", "deque storage"),
+            Bound(StrategyDimension.Execution, "enqueue forwards to the deque's back and removal to its front", "forward to deque ends")),
+        Template(
+            typeof(QueueConfigurations),
+            "StackPairQueue",
+            Rung.StaticallyComposed,
+            "Composes a queue from an inbox and an outbox stack, refilling the outbox when empty.",
+            Bound(StrategyDimension.Identity, "items are int values", "integer values"),
+            Open(StrategyDimension.Storage, "each half is an injected stack realization", "array stacks", "linked stacks"),
+            NotApplicable(StrategyDimension.Balance, "a queue has no balancing policy; its order is fixed FIFO by its contract"),
+            Bound(StrategyDimension.Access, "only the front and back are reachable", "front and back only"),
+            Bound(StrategyDimension.Workspace, "the two injected stacks own all storage", "two stacks"),
+            Bound(StrategyDimension.Execution, "enqueue pushes the inbox and dequeue refills the outbox", "inbox push and outbox refill")),
     ];
 
     /// <summary>Gets every declared configuration's template and selected realizations.</summary>
@@ -300,6 +394,157 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Access, "node fields"),
             Select(StrategyDimension.Algebra, "hand-fused height-and-size"),
             Select(StrategyDimension.Execution, "hand-fused recursion")),
+
+        // Stack family.
+        Configure(
+            typeof(StackConfigurations), "DirectOverStack", "Stack",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "dynamic array"),
+            Select(StrategyDimension.Access, "top only"),
+            Select(StrategyDimension.Workspace, "one growable array"),
+            Select(StrategyDimension.Execution, "array push and pop")),
+        Configure(
+            typeof(StackConfigurations), "DequeAsStackOverCircular", "DequeAsStack",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "circular deque"),
+            Select(StrategyDimension.Access, "top only"),
+            Select(StrategyDimension.Workspace, "deque storage"),
+            Select(StrategyDimension.Execution, "forward to deque back")),
+        Configure(
+            typeof(StackConfigurations), "DequeAsStackOverLinked", "DequeAsStack",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "linked deque"),
+            Select(StrategyDimension.Access, "top only"),
+            Select(StrategyDimension.Workspace, "deque storage"),
+            Select(StrategyDimension.Execution, "forward to deque back")),
+        Configure(
+            typeof(StackConfigurations), "DequeAsStackOverTwoStacks", "DequeAsStack",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "two-stack deque"),
+            Select(StrategyDimension.Access, "top only"),
+            Select(StrategyDimension.Workspace, "deque storage"),
+            Select(StrategyDimension.Execution, "forward to deque back")),
+        Configure(
+            typeof(StackConfigurations), "DequeAsStackOverBlocks", "DequeAsStack",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "block deque"),
+            Select(StrategyDimension.Access, "top only"),
+            Select(StrategyDimension.Workspace, "deque storage"),
+            Select(StrategyDimension.Execution, "forward to deque back")),
+        Configure(
+            typeof(StackConfigurations), "DequeAsStackOverShifting", "DequeAsStack",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "shifting deque"),
+            Select(StrategyDimension.Access, "top only"),
+            Select(StrategyDimension.Workspace, "deque storage"),
+            Select(StrategyDimension.Execution, "forward to deque back")),
+        Configure(
+            typeof(StackConfigurations), "Array", "Stack",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "dynamic array"),
+            Select(StrategyDimension.Access, "top only"),
+            Select(StrategyDimension.Workspace, "one growable array"),
+            Select(StrategyDimension.Execution, "array push and pop")),
+        Configure(
+            typeof(StackConfigurations), "Linked", "LinkedStack",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "linked nodes"),
+            Select(StrategyDimension.Access, "top only"),
+            Select(StrategyDimension.Workspace, "node links"),
+            Select(StrategyDimension.Execution, "linked push and pop")),
+        Configure(
+            typeof(StackConfigurations), "Bounded", "BoundedStack",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "fixed indexed buffer"),
+            Select(StrategyDimension.Access, "top only"),
+            Select(StrategyDimension.Workspace, "fixed buffer"),
+            Select(StrategyDimension.Execution, "buffer push and pop")),
+        Configure(
+            typeof(StackConfigurations), "DequeAsStackOverStackTriple", "DequeAsStack",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "three-stack deque"),
+            Select(StrategyDimension.Access, "top only"),
+            Select(StrategyDimension.Workspace, "deque storage"),
+            Select(StrategyDimension.Execution, "forward to deque back")),
+
+        // Queue family.
+        Configure(
+            typeof(QueueConfigurations), "DirectOverQueue", "Queue",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "circular array buffer"),
+            Select(StrategyDimension.Access, "front and back only"),
+            Select(StrategyDimension.Workspace, "circular buffer"),
+            Select(StrategyDimension.Execution, "array enqueue and dequeue")),
+        Configure(
+            typeof(QueueConfigurations), "DequeAsQueueOverCircular", "DequeAsQueue",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "circular deque"),
+            Select(StrategyDimension.Access, "front and back only"),
+            Select(StrategyDimension.Workspace, "deque storage"),
+            Select(StrategyDimension.Execution, "forward to deque ends")),
+        Configure(
+            typeof(QueueConfigurations), "DequeAsQueueOverLinked", "DequeAsQueue",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "linked deque"),
+            Select(StrategyDimension.Access, "front and back only"),
+            Select(StrategyDimension.Workspace, "deque storage"),
+            Select(StrategyDimension.Execution, "forward to deque ends")),
+        Configure(
+            typeof(QueueConfigurations), "DequeAsQueueOverTwoStacks", "DequeAsQueue",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "two-stack deque"),
+            Select(StrategyDimension.Access, "front and back only"),
+            Select(StrategyDimension.Workspace, "deque storage"),
+            Select(StrategyDimension.Execution, "forward to deque ends")),
+        Configure(
+            typeof(QueueConfigurations), "DequeAsQueueOverBlocks", "DequeAsQueue",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "block deque"),
+            Select(StrategyDimension.Access, "front and back only"),
+            Select(StrategyDimension.Workspace, "deque storage"),
+            Select(StrategyDimension.Execution, "forward to deque ends")),
+        Configure(
+            typeof(QueueConfigurations), "DequeAsQueueOverShifting", "DequeAsQueue",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "shifting deque"),
+            Select(StrategyDimension.Access, "front and back only"),
+            Select(StrategyDimension.Workspace, "deque storage"),
+            Select(StrategyDimension.Execution, "forward to deque ends")),
+        Configure(
+            typeof(QueueConfigurations), "StackPairOverArrayStacks", "StackPairQueue",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "array stacks"),
+            Select(StrategyDimension.Access, "front and back only"),
+            Select(StrategyDimension.Workspace, "two stacks"),
+            Select(StrategyDimension.Execution, "inbox push and outbox refill")),
+        Configure(
+            typeof(QueueConfigurations), "StackPairOverLinkedStacks", "StackPairQueue",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "linked stacks"),
+            Select(StrategyDimension.Access, "front and back only"),
+            Select(StrategyDimension.Workspace, "two stacks"),
+            Select(StrategyDimension.Execution, "inbox push and outbox refill")),
+        Configure(
+            typeof(QueueConfigurations), "Circular", "Queue",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "circular array buffer"),
+            Select(StrategyDimension.Access, "front and back only"),
+            Select(StrategyDimension.Workspace, "circular buffer"),
+            Select(StrategyDimension.Execution, "array enqueue and dequeue")),
+        Configure(
+            typeof(QueueConfigurations), "Linked", "LinkedQueue",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "linked nodes"),
+            Select(StrategyDimension.Access, "front and back only"),
+            Select(StrategyDimension.Workspace, "node links"),
+            Select(StrategyDimension.Execution, "linked enqueue and dequeue")),
+        Configure(
+            typeof(QueueConfigurations), "DequeAsQueueOverStackTriple", "DequeAsQueue",
+            Select(StrategyDimension.Identity, "integer values"),
+            Select(StrategyDimension.Storage, "three-stack deque"),
+            Select(StrategyDimension.Access, "front and back only"),
+            Select(StrategyDimension.Workspace, "deque storage"),
+            Select(StrategyDimension.Execution, "forward to deque ends")),
     ];
 
     /// <summary>Gets the templates declared for a family declaration class.</summary>

@@ -1,5 +1,6 @@
 using DSAExperimentation.Experiments.Declarations;
 using DSAExperimentation.Experiments.Families.Folding;
+using DSAExperimentation.Experiments.Families.Sequences;
 using DSAExperimentation.Experiments.Families.Trees;
 
 namespace DSAExperimentation.Tests.Experiments;
@@ -35,6 +36,17 @@ public sealed class StrategyDimensionDeclarationsTests
         Assert.Equal(ImplementationDimensionState.NotApplicable, balance.State);
         Assert.Empty(balance.ValidRealizations);
         Assert.False(string.IsNullOrWhiteSpace(balance.Compatibility));
+    }
+
+    [Fact]
+    public void DedicatedStack_BalanceIsNotApplicableWithItsReason()
+    {
+        var template = TemplateOf(typeof(StackConfigurations), "Stack");
+        var balance = Assert.Single(template.Dimensions, dimension => dimension.Dimension == StrategyDimension.Balance);
+
+        Assert.Equal(ImplementationDimensionState.NotApplicable, balance.State);
+        Assert.Empty(balance.ValidRealizations);
+        Assert.Contains("balancing policy", balance.Compatibility, StringComparison.Ordinal);
     }
 
     [Fact]
