@@ -531,7 +531,7 @@ This is generated-code evidence for the arms, not a timing measurement. The repr
 ## 21.24 Generated-code inspection of the right-to-left construction arms, the window storages and the composed caches (2026-12-19)
 
 The `inlining` verb (§19.8) was run on a rebuilt Release build over three groups the memory and timing readings
-single out (§7.2 of the review): the right-to-left tree construction arms, the sliding-window storages and the
+single out (the review's finding 7.2): the right-to-left tree construction arms, the sliding-window storages and the
 dedicated and composed LRU/LFU cache arms. It reads the JIT's inlining decisions, not timings:
 
 ```bash

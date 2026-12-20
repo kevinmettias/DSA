@@ -4,7 +4,7 @@ using DSAExperimentation.Tests.Mechanisms.Allocation;
 
 namespace DSAExperimentation.Tests.Mechanisms.RateLimiters;
 
-// The sliding-window log's cost in its injected bounded queue's operations (the review §7.3): each
+// The sliding-window log's cost in its injected bounded queue's operations (the review's finding 7.3): each
 // decision peeks once per expired moment plus once to stop, dequeues each expired moment once, and
 // enqueues once, whether admitted or refused - no Count or IsFull read and no other call. A mutant
 // that peeks or dequeues needlessly, or checks the capacity separately, fails here with its answers

@@ -3,7 +3,7 @@ using DSAExperimentation.Tests.Mechanisms.Allocation;
 
 namespace DSAExperimentation.Tests.Mechanisms.Timed;
 
-// The expiring set's cost in its injected deadline queue's operations (the review §7.3): each
+// The expiring set's cost in its injected deadline queue's operations (the review's finding 7.3): each
 // request purges with one TryTake per lapsed or stale life plus one to stop, schedules exactly one
 // life when a life starts, and never reads Count. A renewal of a lapsed or unknown key schedules
 // nothing. A mutant that takes or schedules needlessly fails here with its answers unchanged.

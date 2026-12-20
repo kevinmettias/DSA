@@ -5,7 +5,7 @@ using DSAExperimentation.Tests.Mechanisms.Allocation;
 
 namespace DSAExperimentation.Tests.Mechanisms.Timed;
 
-// The general schedule's cost in its injected queue's operations (the review §7.3): each request
+// The general schedule's cost in its injected queue's operations (the review's finding 7.3): each request
 // makes a bounded number of calls on the queue it composes - a schedule pushes once, a take peeks
 // once and pops only when an item is due, and an empty take peeks once - and no other call. The
 // bounds are reached, so a mutant that peeks or pops extra times, or re-inserts a taken item, fails

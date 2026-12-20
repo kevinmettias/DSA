@@ -4,7 +4,7 @@ using DSAExperimentation.Tests.Mechanisms.Allocation;
 
 namespace DSAExperimentation.Tests.Mechanisms.Allocation.Arenas;
 
-// The arena's cost in its injected slot allocator's operations (the review §7.1 and §7.3): each
+// The arena's cost in its injected slot allocator's operations (the review's findings 7.1 and 7.3): each
 // request makes a bounded number of calls on the allocator it composes - an insert allocates once,
 // a removal releases the slot once when the generation rule advances, and reads, writes,
 // containment checks and refusals make no allocator call. A mutant that allocates or releases extra

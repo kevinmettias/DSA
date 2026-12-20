@@ -3,7 +3,7 @@ using DSAExperimentation.Tests.Mechanisms.Allocation;
 
 namespace DSAExperimentation.Tests.Mechanisms.Caches;
 
-// The composed cache's cost in its injected policy's operations (the review §7.1 and §7.3): each
+// The composed cache's cost in its injected policy's operations (the review's findings 7.1 and 7.3): each
 // request makes a bounded number of calls on the policy it composes - a hit or a rewrite records
 // one access, a new insertion records one insert and asks for one victim only when full, a removal
 // records one removal - and no call on a miss. The policy's own lifecycle law is held elsewhere;
