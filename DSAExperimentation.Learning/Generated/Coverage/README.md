@@ -1124,6 +1124,27 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | Symmetric | `DSAExperimentation.DataStructures.Graphs.SuccessorsAsPredecessors<System.Int32, DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PredecessorRelation | Closed | Identity=plain integer vertices, Topology=directed graph, Storage=forward successors as reverse, Access=predecessor iteration, Algebra=relation reversal, Workspace=no derived workspace, Execution=read forward successors |
 | Scanned | `DSAExperimentation.DataStructures.Graphs.ScannedPredecessors<DSAExperimentation.DataStructures.Graphs.WeightedSuccessorsAsSuccessors<System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedSuccessors<System.Int32>, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>, System.Int32>, DSAExperimentation.DataStructures.Graphs.EdgeTargets<System.Int32, System.Int32, DSAExperimentation.DataStructures.Graphs.Adjacency.CompressedWeightedEdges<System.Int32>>>` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PredecessorRelation | Closed | Identity=plain integer vertices, Topology=directed graph, Storage=scanned forward successors, Access=edge scan per question, Algebra=relation reversal, Workspace=none; scans forward successors, Execution=scan every edge per question |
 
+## PrefixAccumulationConfigurations
+
+| Level | Coverage |
+| --- | --- |
+| Family | 4 configurations: Scan, PrefixSums, Fenwick, SumFenwick |
+| Contract | `DSAExperimentation.DataStructures.Capabilities.RangeQueries.IRangeQuery<System.Int32>` - law suite `PrefixAccumulationContractTests` |
+| Dimension | templates 2: Identity (Bound 2); Topology (Bound 2); Storage (Open 1, Bound 1); Balance (NotApplicable 2); Access (Open 1, Bound 1); Algebra (Bound 2); Workspace (Open 1, Eliminated 1); Execution (Open 1, Bound 1); selections 27 |
+| Frontier | configuration rungs: 4 Closed (1), 6 FullySpecialized (2), 7 ProblemMinimal (1); template rungs: 4 Closed (1), 7 ProblemMinimal (1) |
+| Composition | composed templates: 1 (PrefixAccumulation); configurations with selected realizations: 4 |
+| Experimental | Verified (4); benchmarked 4 of 4; baseline `Scan`; incomparable 0; measured none |
+| Discovery | declared by `DSAExperimentation.Experiments.Families.RangeQueries.PrefixAccumulationConfigurations`; benchmark `PrefixAccumulationBenchmarks` |
+
+### Configurations
+
+| Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Scan | `DSAExperimentation.DataStructures.Sequences.Aggregates.PointAddArray<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - | - | Scan | ProblemMinimal | Identity=integer values, Topology=fixed-length sequence, Storage=plain array, Access=range scan, Algebra=addition, Execution=scan range on each query |
+| PrefixSums | `DSAExperimentation.DataStructures.Sequences.Aggregates.PrefixSums<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | Dedicated | FullySpecialized | Verified | - | - | PrefixAccumulation | Closed | Identity=integer values, Topology=fixed-length sequence, Storage=prefix totals array, Access=difference of prefix totals, Algebra=addition, Workspace=prefix totals array, Execution=subtract prefix totals |
+| Fenwick | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Forests.FenwickTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Groups.Addition<System.Int32>>` | General | Closed | Verified | - | - | PrefixAccumulation | Closed | Identity=integer values, Topology=fixed-length sequence, Storage=low-bit blocks, Access=low-bit block walks, Algebra=addition, Workspace=low-bit blocks, Execution=low-bit block walks |
+| SumFenwick | `DSAExperimentation.DataStructures.Sequences.Aggregates.SumFenwickTree<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | PrefixAccumulation | Closed | Identity=integer values, Topology=fixed-length sequence, Storage=dedicated sum low-bit blocks, Access=hand-written low-bit loops, Algebra=addition, Workspace=low-bit slots, Execution=hand-written low-bit loops |
+
 ## PrefixMapConfigurations
 
 | Level | Coverage |

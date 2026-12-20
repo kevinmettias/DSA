@@ -196,13 +196,14 @@ Relationships:
 
 Algorithms:
 
+- Static range query — combine any range of a fixed sequence
 - Point-add range query — add to one point and combine any range
 - Range-add range query — add to every point of a range and combine any range
 
-| Representation | Point-add range query | Range-add range query |
-| --- | --- | --- |
-| General prefix accumulation | not yet configured | — |
-| Fenwick tree | `PointAddRangeQueryConfigurations.Fenwick` | `RangeAddRangeQueryConfigurations.RangeFenwick` |
-| Sum Fenwick tree | `PointAddRangeQueryConfigurations.SumFenwick` | `RangeAddRangeQueryConfigurations.SumRangeFenwick` |
+| Representation | Static range query | Point-add range query | Range-add range query |
+| --- | --- | --- | --- |
+| General prefix accumulation | `PrefixAccumulationConfigurations.PrefixSums` | — | — |
+| Fenwick tree | `PrefixAccumulationConfigurations.Fenwick` | `PointAddRangeQueryConfigurations.Fenwick` | `RangeAddRangeQueryConfigurations.RangeFenwick` |
+| Sum Fenwick tree | `PrefixAccumulationConfigurations.SumFenwick` | `PointAddRangeQueryConfigurations.SumFenwick` | `RangeAddRangeQueryConfigurations.SumRangeFenwick` |
 
 The specialization records: [the specialization index](README.md).

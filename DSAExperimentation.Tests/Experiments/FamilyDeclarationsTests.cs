@@ -26,7 +26,7 @@ public sealed partial class FamilyDeclarationsTests
              "MeldImplementationConfigurations", "MeldablePriorityQueueConfigurations", "MergeSortSequenceConfigurations",
              "MultiPatternMatcherConfigurations", "MutableSequenceConfigurations", "OrderStatisticSetConfigurations",
              "OrderedSetConfigurations", "ParetoFrontierConfigurations", "PointAddRangeQueryConfigurations", "PointAddRectangleQueryConfigurations", "PointRectangleCountsConfigurations", "PredecessorsConfigurations",
-             "PrefixMapConfigurations", "PriorityQueueConfigurations",
+             "PrefixAccumulationConfigurations", "PrefixMapConfigurations", "PriorityQueueConfigurations",
              "PropertyMapConfigurations", "QueueConfigurations", "RangeAddRangeQueryConfigurations", "RateLimitPolicyConfigurations", "RectangleQueryConfigurations",
              "ReduceOrderConfigurations", "RetrogradeAnalysisConfigurations", "RightToLeftBinaryTreeConstructionConfigurations", "RightToLeftBinaryTreeContractsConfigurations", "RightToLeftBinaryTreeReadingsConfigurations", "ShortestPathHeuristicConfigurations", "SlidingWindowLimiterConfigurations", "SmallestFreeAllocatorConfigurations", "StackConfigurations",
              "StateSpaceWalkConfigurations", "SubstringIndexBenchmarkConfigurations", "SubstringIndexConfigurations", "TreeFoldEvaluationConfigurations", "TreeSuccessorContractsConfigurations", "TrieKeyConfigurations", "UnweightedRepresentationConfigurations",

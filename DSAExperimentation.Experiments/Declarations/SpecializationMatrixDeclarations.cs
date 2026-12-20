@@ -211,14 +211,17 @@ public static class SpecializationMatrixDeclarations
                 Relates("Fenwick tree", "Sum Fenwick tree", SpecializationRelationKind.Representation, "fixes the algebra to addition and stores sums directly, changing machinery without adding a guarantee"),
             ],
             [
+                Algorithm("Static range query", "combine any range of a fixed sequence"),
                 Algorithm("Point-add range query", "add to one point and combine any range"),
                 Algorithm("Range-add range query", "add to every point of a range and combine any range"),
             ],
             [
-                Cell("General prefix accumulation", "Point-add range query"),
+                Cell("General prefix accumulation", "Static range query", typeof(PrefixAccumulationConfigurations), "PrefixSums"),
+                Cell("Fenwick tree", "Static range query", typeof(PrefixAccumulationConfigurations), "Fenwick"),
                 Cell("Fenwick tree", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "Fenwick"),
-                Cell("Sum Fenwick tree", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "SumFenwick"),
                 Cell("Fenwick tree", "Range-add range query", typeof(RangeAddRangeQueryConfigurations), "RangeFenwick"),
+                Cell("Sum Fenwick tree", "Static range query", typeof(PrefixAccumulationConfigurations), "SumFenwick"),
+                Cell("Sum Fenwick tree", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "SumFenwick"),
                 Cell("Sum Fenwick tree", "Range-add range query", typeof(RangeAddRangeQueryConfigurations), "SumRangeFenwick"),
             ]),
     ];
