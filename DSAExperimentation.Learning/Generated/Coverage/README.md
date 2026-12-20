@@ -227,9 +227,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 5 configurations: SuffixArrayOverSegmentTree, SuffixArrayOverBottomUpTree, SuffixArrayOverSparseTable, Hashed, Direct |
 | Contract | `DSAExperimentation.DataStructures.Capabilities.SubstringIndexes.ICommonPrefixQueries` - law suite `CommonPrefixContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (4), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 3: Identity (Bound 3); Topology (Bound 1, NotApplicable 2); Storage (Open 1, Bound 2); Balance (NotApplicable 3); Access (Bound 3); Algebra (Bound 3); Workspace (Bound 2, Eliminated 1); Execution (Bound 3); selections 32 |
+| Frontier | configuration rungs: 4 Closed (4), 7 ProblemMinimal (1); template rungs: 2 StaticallyComposed (1), 4 Closed (1), 7 ProblemMinimal (1) |
+| Composition | composed templates: 1 (LongestCommonPrefixQueries); configurations with selected realizations: 5 |
 | Experimental | Measured (5); benchmarked 5 of 5; baseline `SuffixArrayOverSegmentTree`; incomparable 0; measured SuffixArrayOverSegmentTree (run 31, Established; ExecutionTime, AllocatedBytes), SuffixArrayOverBottomUpTree (run 31, Established; ExecutionTime, AllocatedBytes), SuffixArrayOverSparseTable (run 31, Established; ExecutionTime, AllocatedBytes), Hashed (run 31, Established; ExecutionTime, AllocatedBytes), Direct (run 31, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.SubstringIndexes.CommonPrefixConfigurations`; benchmark `CommonPrefixImplementationBenchmarks`, `CommonPrefixUseBenchmarks` |
 
@@ -237,11 +237,11 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SuffixArrayOverSegmentTree | `DSAExperimentation.DataStructures.Sequences.Text.LongestCommonPrefixQueries<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| SuffixArrayOverBottomUpTree | `DSAExperimentation.DataStructures.Sequences.Text.LongestCommonPrefixQueries<DSAExperimentation.DataStructures.Sequences.Aggregates.BottomUpSegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| SuffixArrayOverSparseTable | `DSAExperimentation.DataStructures.Sequences.Text.LongestCommonPrefixQueries<DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| Hashed | `DSAExperimentation.DataStructures.Sequences.Text.HashedCommonPrefix` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| Direct | `DSAExperimentation.DataStructures.Sequences.Text.DirectCommonPrefix` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
+| SuffixArrayOverSegmentTree | `DSAExperimentation.DataStructures.Sequences.Text.LongestCommonPrefixQueries<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.Segment.SegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | LongestCommonPrefixQueries | StaticallyComposed | Identity=fixed text positions, Topology=suffix array with lcp table, Storage=segment tree, Access=suffix range between two suffixes, Algebra=range minimum over adjacent lcp, Workspace=backing range-minimum structure, Execution=suffix array search then range-minimum query |
+| SuffixArrayOverBottomUpTree | `DSAExperimentation.DataStructures.Sequences.Text.LongestCommonPrefixQueries<DSAExperimentation.DataStructures.Sequences.Aggregates.BottomUpSegmentTree<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | LongestCommonPrefixQueries | StaticallyComposed | Identity=fixed text positions, Topology=suffix array with lcp table, Storage=bottom-up segment tree, Access=suffix range between two suffixes, Algebra=range minimum over adjacent lcp, Workspace=backing range-minimum structure, Execution=suffix array search then range-minimum query |
+| SuffixArrayOverSparseTable | `DSAExperimentation.DataStructures.Sequences.Text.LongestCommonPrefixQueries<DSAExperimentation.DataStructures.Sequences.Aggregates.SparseTable<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Minimum<System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | LongestCommonPrefixQueries | StaticallyComposed | Identity=fixed text positions, Topology=suffix array with lcp table, Storage=sparse table, Access=suffix range between two suffixes, Algebra=range minimum over adjacent lcp, Workspace=backing range-minimum structure, Execution=suffix array search then range-minimum query |
+| Hashed | `DSAExperimentation.DataStructures.Sequences.Text.HashedCommonPrefix` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | HashedCommonPrefix | Closed | Identity=fixed text positions, Storage=prefix hash arrays, Access=hash equality of a prefix window, Algebra=polynomial hash equality, Workspace=prefix hash arrays, Execution=binary search on hash equality |
+| Direct | `DSAExperimentation.DataStructures.Sequences.Text.DirectCommonPrefix` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | DirectCommonPrefix | ProblemMinimal | Identity=fixed text positions, Storage=input text, Access=compare characters directly, Algebra=character equality, Execution=direct character scan |
 
 ## CompleteTreeHeapConfigurations
 
@@ -919,9 +919,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 6 configurations: Automaton, PerPatternPrefixFunction, PerPatternZFunction, PerPatternRollingHash, LengthBuckets, Naive |
 | Contract | `DSAExperimentation.DataStructures.Capabilities.PatternSets.IMultiPatternMatcher` - law suite `MultiPatternMatcherContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (5), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 4: Identity (Bound 4); Topology (Bound 3, NotApplicable 1); Storage (Bound 4); Balance (NotApplicable 4); Access (Bound 4); Algebra (Bound 4); Workspace (Bound 3, Eliminated 1); Execution (Open 1, Bound 3); selections 40 |
+| Frontier | configuration rungs: 4 Closed (5), 7 ProblemMinimal (1); template rungs: 2 StaticallyComposed (1), 4 Closed (2), 7 ProblemMinimal (1) |
+| Composition | composed templates: 1 (PerPatternMatcher); configurations with selected realizations: 6 |
 | Experimental | Measured (6); benchmarked 6 of 6; baseline `Automaton`; incomparable 0; measured Automaton (run 31, Established; ExecutionTime, AllocatedBytes), PerPatternPrefixFunction (run 31, Established; ExecutionTime, AllocatedBytes), PerPatternZFunction (run 31, Established; ExecutionTime, AllocatedBytes), PerPatternRollingHash (run 31, Established; ExecutionTime, AllocatedBytes), LengthBuckets (run 31, Established; ExecutionTime, AllocatedBytes), Naive (run 31, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.PatternSets.MultiPatternMatcherConfigurations`; benchmark `MultiPatternImplementationBenchmarks`, `MultiPatternUseBenchmarks` |
 
@@ -929,12 +929,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Automaton | `DSAExperimentation.DataStructures.Graphs.Automata.AhoCorasick` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| PerPatternPrefixFunction | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.PrefixFunctionPatternSearch>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| PerPatternZFunction | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.ZFunctionPatternSearch>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| PerPatternRollingHash | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.RollingHashPatternSearch>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| LengthBuckets | `DSAExperimentation.DataStructures.Sequences.Text.LengthBucketMatcher` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| Naive | `DSAExperimentation.DataStructures.Sequences.Text.NaivePatternMatcher` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
+| Automaton | `DSAExperimentation.DataStructures.Graphs.Automata.AhoCorasick` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | AhoCorasick | Closed | Identity=pattern strings, Topology=automaton with failure links, Storage=automaton trie with fail links, Access=single pass over text, Algebra=pattern output sets, Workspace=automaton nodes and failure links, Execution=one pass through automaton transitions |
+| PerPatternPrefixFunction | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.PrefixFunctionPatternSearch>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PerPatternMatcher | StaticallyComposed | Identity=pattern strings, Topology=per-pattern linear scan, Storage=one preprocessed pattern structure, Access=scan text per pattern, Algebra=pattern match detection, Workspace=per-pattern preprocessing, Execution=prefix function |
+| PerPatternZFunction | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.ZFunctionPatternSearch>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PerPatternMatcher | StaticallyComposed | Identity=pattern strings, Topology=per-pattern linear scan, Storage=one preprocessed pattern structure, Access=scan text per pattern, Algebra=pattern match detection, Workspace=per-pattern preprocessing, Execution=z function |
+| PerPatternRollingHash | `DSAExperimentation.Algorithms.Sequences.StringMatching.PerPatternMatcher<DSAExperimentation.Algorithms.Sequences.StringMatching.RollingHashPatternSearch>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PerPatternMatcher | StaticallyComposed | Identity=pattern strings, Topology=per-pattern linear scan, Storage=one preprocessed pattern structure, Access=scan text per pattern, Algebra=pattern match detection, Workspace=per-pattern preprocessing, Execution=rolling hash |
+| LengthBuckets | `DSAExperimentation.DataStructures.Sequences.Text.LengthBucketMatcher` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | LengthBucketMatcher | Closed | Identity=pattern strings, Topology=length-bucketed pattern lists, Storage=buckets by pattern length, Access=bucket lookup by window length, Algebra=pattern match detection, Workspace=pattern buckets, Execution=bucket lookup per text window length |
+| Naive | `DSAExperimentation.DataStructures.Sequences.Text.NaivePatternMatcher` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | NaivePatternMatcher | ProblemMinimal | Identity=pattern strings, Storage=pattern list and text, Access=scan every pattern at every position, Algebra=pattern match detection, Execution=compare each pattern at each position |
 
 ## MutableSequenceConfigurations
 
@@ -1544,9 +1544,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 4 configurations: SortedSuffixArray, CompressedSuffixTree, MinimalSuffixAutomaton, HashedText |
 | Contract | `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations.ISubstringIndexStrategy<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (3), 6 FullySpecialized (1) |
-| Composition | not yet modeled |
+| Dimension | templates 4: Identity (Bound 4); Topology (Bound 3, NotApplicable 1); Storage (Bound 4); Balance (NotApplicable 4); Access (Bound 4); Algebra (Bound 4); Workspace (Bound 4); Execution (Bound 4); selections 27 |
+| Frontier | configuration rungs: 4 Closed (3), 6 FullySpecialized (1); template rungs: 4 Closed (3), 6 FullySpecialized (1) |
+| Composition | composed templates: none; configurations with selected realizations: 4 |
 | Experimental | Admitted (4); benchmarked 4 of 4; baseline `SortedSuffixArray`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations`; benchmark `SubstringIndexBenchmarks` |
 
@@ -1554,10 +1554,10 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SortedSuffixArray | `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations.SortedSuffixArrayStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| CompressedSuffixTree | `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations.CompressedSuffixTreeStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| MinimalSuffixAutomaton | `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations.MinimalSuffixAutomatonStrategy` | Dedicated | FullySpecialized | Admitted | - | - | - | - | - |
-| HashedText | `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations.HashedTextStrategy` | General | Closed | Admitted | - | - | - | - | - |
+| SortedSuffixArray | `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations.SortedSuffixArrayStrategy` | General | Closed | Admitted | - | - | SortedSuffixArrayStrategy | Closed | Identity=fixed text positions, Topology=sorted suffix order, Storage=suffix order and lcp arrays, Access=binary search on suffix order, Algebra=substring matching over order, Workspace=order and common-prefix arrays, Execution=binary search over sorted suffixes |
+| CompressedSuffixTree | `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations.CompressedSuffixTreeStrategy` | General | Closed | Admitted | - | - | CompressedSuffixTreeStrategy | Closed | Identity=fixed text positions, Topology=compressed suffix trie, Storage=text-range edge labels, Access=edge-label walk, Algebra=substring matching over edge labels, Workspace=trie nodes and edges, Execution=walk edge labels |
+| MinimalSuffixAutomaton | `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations.MinimalSuffixAutomatonStrategy` | Dedicated | FullySpecialized | Admitted | - | - | MinimalSuffixAutomatonStrategy | FullySpecialized | Identity=text positions, Topology=minimal substring automaton, Storage=automaton states and transitions, Access=transition per character, Algebra=occurrence counts on states, Workspace=automaton states, Execution=walk transitions |
+| HashedText | `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexBenchmarkConfigurations.HashedTextStrategy` | General | Closed | Admitted | - | - | HashedTextStrategy | Closed | Identity=fixed text positions, Storage=prefix hash arrays, Access=hash window comparison, Algebra=polynomial hash equality, Workspace=prefix hash arrays, Execution=slide hash window per pattern |
 
 ## SubstringIndexConfigurations
 
@@ -1565,9 +1565,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 4 configurations: SortedSuffixArray, CompressedSuffixTree, MinimalSuffixAutomaton, HashedText |
 | Contract | `DSAExperimentation.DataStructures.Capabilities.SubstringIndexes.ICountingSubstringIndex` - law suite `SubstringIndexContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (3), 6 FullySpecialized (1) |
-| Composition | not yet modeled |
+| Dimension | templates 4: Identity (Bound 4); Topology (Bound 3, NotApplicable 1); Storage (Bound 4); Balance (NotApplicable 4); Access (Bound 4); Algebra (Bound 4); Workspace (Bound 4); Execution (Bound 4); selections 27 |
+| Frontier | configuration rungs: 4 Closed (3), 6 FullySpecialized (1); template rungs: 4 Closed (3), 6 FullySpecialized (1) |
+| Composition | composed templates: none; configurations with selected realizations: 4 |
 | Experimental | Verified (4); benchmarked 0 of 4; baseline none; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.SubstringIndexes.SubstringIndexConfigurations`; benchmark none |
 
@@ -1575,10 +1575,10 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SortedSuffixArray | `DSAExperimentation.DataStructures.Sequences.Text.SuffixArrayIndex` | General | Closed | Verified | - | - | - | - | - |
-| CompressedSuffixTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.SuffixTree` | General | Closed | Verified | - | - | - | - | - |
-| MinimalSuffixAutomaton | `DSAExperimentation.DataStructures.Graphs.Automata.SuffixAutomaton` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
-| HashedText | `DSAExperimentation.DataStructures.Sequences.Text.HashedTextIndex` | General | Closed | Verified | - | - | - | - | - |
+| SortedSuffixArray | `DSAExperimentation.DataStructures.Sequences.Text.SuffixArrayIndex` | General | Closed | Verified | - | - | SuffixArrayIndex | Closed | Identity=fixed text positions, Topology=sorted suffix order, Storage=suffix order and lcp arrays, Access=binary search on suffix order, Algebra=substring matching over order, Workspace=order and common-prefix arrays, Execution=binary search over sorted suffixes |
+| CompressedSuffixTree | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.SuffixTree` | General | Closed | Verified | - | - | SuffixTree | Closed | Identity=fixed text positions, Topology=compressed suffix trie, Storage=text-range edge labels, Access=edge-label walk, Algebra=substring matching over edge labels, Workspace=trie nodes and edges, Execution=walk edge labels |
+| MinimalSuffixAutomaton | `DSAExperimentation.DataStructures.Graphs.Automata.SuffixAutomaton` | Dedicated | FullySpecialized | Verified | - | - | SuffixAutomaton | FullySpecialized | Identity=text positions, Topology=minimal substring automaton, Storage=automaton states and transitions, Access=transition per character, Algebra=occurrence counts on states, Workspace=automaton states, Execution=walk transitions |
+| HashedText | `DSAExperimentation.DataStructures.Sequences.Text.HashedTextIndex` | General | Closed | Verified | - | - | HashedTextIndex | Closed | Identity=fixed text positions, Storage=prefix hash arrays, Access=hash window comparison, Algebra=polynomial hash equality, Workspace=prefix hash arrays, Execution=slide hash window per pattern |
 
 ## TreeFoldEvaluationConfigurations
 
