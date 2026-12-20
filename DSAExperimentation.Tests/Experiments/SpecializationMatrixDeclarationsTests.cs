@@ -61,7 +61,7 @@ public sealed class SpecializationMatrixDeclarationsTests
     }
 
     [Fact]
-    public void UnconfiguredCells_RecordTheNextExperiments()
+    public void EveryMatrixCell_IsConfigured()
     {
         var unconfigured = SpecializationMatrixDeclarations.Matrices
             .SelectMany(matrix => matrix.Cells
@@ -69,10 +69,6 @@ public sealed class SpecializationMatrixDeclarationsTests
                 .Select(cell => $"{matrix.Name}:{cell.Representation} x {cell.Algorithm}"))
             .ToList();
 
-        Assert.Equal(
-            [
-                "SearchTrees:General search tree x Ordered set membership and extremes",
-            ],
-            unconfigured);
+        Assert.Empty(unconfigured);
     }
 }

@@ -120,14 +120,14 @@ public static class SpecializationMatrixDeclarations
             "SearchTrees",
             "Search trees and balanced variants",
             [
-                Representation("General search tree", "a tree ordered for search with no shape or balance guarantee"),
+                Representation("General search tree", "a binary search tree whose order, balance and augmentation are open policies"),
                 Representation("Binary search tree", "a binary tree whose in-order sequence is sorted"),
                 Representation("AVL tree", "a binary search tree kept height-balanced by rotations"),
                 Representation("Red-black tree", "a binary search tree kept balanced by colour invariants and rotations"),
                 Representation("Treap", "a binary search tree kept balanced by random heap priorities"),
             ],
             [
-                Relates("General search tree", "Binary search tree", SpecializationRelationKind.Refinement, "adds the binary ordering invariant that shapes every search path"),
+                Relates("General search tree", "Binary search tree", SpecializationRelationKind.Representation, "the dedicated binary search tree fixes the open balance and augmentation policies to none, presenting the composed general tree as its simplest rung"),
                 Relates("Binary search tree", "AVL tree", SpecializationRelationKind.Refinement, "adds height balance restored by rotations"),
                 Relates("Binary search tree", "Red-black tree", SpecializationRelationKind.Refinement, "adds the red-black colour invariants restored by rotations"),
                 Relates("Binary search tree", "Treap", SpecializationRelationKind.Refinement, "adds heap priorities restored by rotations"),
@@ -140,7 +140,7 @@ public static class SpecializationMatrixDeclarations
                 Algorithm("Order statistics", "maintain subtree sizes and answer the k-th smallest or a rank"),
             ],
             [
-                Cell("General search tree", "Ordered set membership and extremes"),
+                Cell("General search tree", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "ComposedUnbalancedTree"),
                 Cell("Binary search tree", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "UnbalancedTree"),
                 Cell("AVL tree", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "AvlTree"),
                 Cell("Red-black tree", "Ordered set membership and extremes", typeof(OrderedSetConfigurations), "LeftLeaningRedBlackTree"),

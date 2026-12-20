@@ -23,16 +23,17 @@ public sealed class SpecializationMatrixPageTests
         Assert.Contains("Segment tree to Lazy segment tree — composition", content, StringComparison.Ordinal);
         Assert.Contains("`BinaryTreeRepresentationConfigurations.GraphTierOverGraphForm`", content, StringComparison.Ordinal);
         Assert.Contains("`OrderedSetConfigurations.UnbalancedTree`", content, StringComparison.Ordinal);
+        Assert.Contains("`OrderedSetConfigurations.ComposedUnbalancedTree`", content, StringComparison.Ordinal);
         Assert.Contains("`PrefixMapConfigurations.RadixTrie`", content, StringComparison.Ordinal);
         Assert.Contains("`PrefixAccumulationConfigurations.PrefixSums`", content, StringComparison.Ordinal);
         Assert.Contains("`RangeAddRangeQueryConfigurations.LazySegment`", content, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void Render_ShowsTheUnconfiguredCellsAsNextExperiments()
+    public void Render_ShowsEveryCellAsConfigured()
     {
         var content = SpecializationMatrixPage.Render();
 
-        Assert.Equal(1, content.Split("| not yet configured |", StringSplitOptions.None).Length - 1);
+        Assert.DoesNotContain("| not yet configured |", content, StringComparison.Ordinal);
     }
 }

@@ -100,7 +100,7 @@ Algorithms:
 
 Representations:
 
-- General search tree — a tree ordered for search with no shape or balance guarantee
+- General search tree — a binary search tree whose order, balance and augmentation are open policies
 - Binary search tree — a binary tree whose in-order sequence is sorted
 - AVL tree — a binary search tree kept height-balanced by rotations
 - Red-black tree — a binary search tree kept balanced by colour invariants and rotations
@@ -108,7 +108,7 @@ Representations:
 
 Relationships:
 
-- General search tree to Binary search tree — refinement: adds the binary ordering invariant that shapes every search path
+- General search tree to Binary search tree — representation: the dedicated binary search tree fixes the open balance and augmentation policies to none, presenting the composed general tree as its simplest rung
 - Binary search tree to AVL tree — refinement: adds height balance restored by rotations
 - Binary search tree to Red-black tree — refinement: adds the red-black colour invariants restored by rotations
 - Binary search tree to Treap — refinement: adds heap priorities restored by rotations
@@ -123,7 +123,7 @@ Algorithms:
 
 | Representation | Ordered set membership and extremes | Order statistics |
 | --- | --- | --- |
-| General search tree | not yet configured | — |
+| General search tree | `OrderedSetConfigurations.ComposedUnbalancedTree` | — |
 | Binary search tree | `OrderedSetConfigurations.UnbalancedTree` | `OrderStatisticSetConfigurations.ComposedUnbalanced` |
 | AVL tree | `OrderedSetConfigurations.AvlTree` | `OrderStatisticSetConfigurations.ComposedAvl` |
 | Red-black tree | `OrderedSetConfigurations.LeftLeaningRedBlackTree` | `OrderStatisticSetConfigurations.LeftLeaningRedBlack` |
