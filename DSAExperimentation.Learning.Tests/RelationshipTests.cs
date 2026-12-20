@@ -165,12 +165,19 @@ public sealed partial class RelationshipTests
                 && relationship.To.Type == typeof(MonotoneBoundarySearch));
 
     [Fact]
-    public void TheIndex_ViewsTheMemoizedRecurrenceAsAFoldOverItsSubproblemDag() =>
+    public void TheIndex_ViewsTheMemoizedRecurrenceAsARepresentationOfDagDependencyEvaluation()
+    {
         Assert.Contains(
+            CuratedRelationships.All,
+            relationship => relationship.Kind == RelationshipKind.Represents
+                && relationship.From.Type == typeof(MemoizedRecurrence)
+                && relationship.To.Type == typeof(DagFold));
+        Assert.DoesNotContain(
             CuratedRelationships.All,
             relationship => relationship.Kind == RelationshipKind.Composes
                 && relationship.From.Type == typeof(MemoizedRecurrence)
                 && relationship.To.Type == typeof(DagFold));
+    }
 
     [Fact]
     public void ReducesTo_GeneralAndSpecializedConcepts_StatesTheGeneralAsFrom()

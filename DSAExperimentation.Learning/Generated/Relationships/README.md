@@ -25,12 +25,12 @@ with no edge is absent.
 ## Composes
 
 - [Adversarial search](../Concepts/AdversarialSearch.md) composes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) — `DSAExperimentation/Algorithms/Search/GameSearch/Negamax.cs`
-- [Memoized recurrence](../Concepts/MemoizedRecurrence.md) composes [DAG fold](../Concepts/DagFold.md) — `DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs`
 - [Range aggregation](../Concepts/RangeAggregation.md) composes [Tree fold](../Concepts/TreeFold.md) — `DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/Segment/SegmentTree.cs` — variation: Hierarchical halving
 
 ## Representations
 
 - [Binary heap](../Concepts/BinaryHeap.md) represents [Priority queue](../Concepts/PriorityQueue.md) — `DSAExperimentation/DataStructures/Capabilities/PriorityQueues/ICompleteTreeHeap.cs`
+- [Memoized recurrence](../Concepts/MemoizedRecurrence.md) represents [DAG fold](../Concepts/DagFold.md) — `DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs`
 
 ## Reductions
 

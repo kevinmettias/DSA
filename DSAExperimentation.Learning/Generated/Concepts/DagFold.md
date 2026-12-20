@@ -135,9 +135,9 @@ which guarantee it assumes and why the input supplies it.
 - Declared: [DAG fold](DagFold.md) refines [Graph fold](GraphFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/IDagTopology.cs
 - Declared: [Tree fold](TreeFold.md) refines [DAG fold](DagFold.md) — DSAExperimentation/DataStructures/Graphs/Dags/Trees/ITreeTopology.cs
 
-### composes
+### represents
 
-- Declared: [Memoized recurrence](MemoizedRecurrence.md) composes [DAG fold](DagFold.md) — DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs
+- Declared: [Memoized recurrence](MemoizedRecurrence.md) represents [DAG fold](DagFold.md) — DSAExperimentation/Algorithms/Search/DynamicProgramming/Memoizer.cs
 
 Every edge between concepts: [the concept graph](../Relationships/README.md).
 
@@ -147,25 +147,27 @@ Every edge between concepts: [the concept graph](../Relationships/README.md).
 
 - from: DAG fold
 - to: Memoized recurrence
-- kind: composition
+- kind: representation
 - implementations realizing DAG fold: `DSAExperimentation.Algorithms.Graphs.Dags.Folding.DagFold`
 - implementations realizing Memoized recurrence: `DSAExperimentation.Algorithms.Search.DynamicProgramming.Memoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.DenseMemoizer`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.Tabulation`, `DSAExperimentation.Algorithms.Search.DynamicProgramming.RollingTabulation`
 - evidence: DSAExperimentation.Benchmarks.ProblemSolutions.ClimbingStairsBenchmarks
 
 ### The guarantee added
 
-A state's result is built from its sub-states' results over the dependency graph the recurrence
-defines, which is a DAG when the recurrence is well-founded. Memoized evaluation is the DAG fold over
-that graph: every reached state is combined once from its sub-states' results and remembered, with
-the dependencies discovered from the recurrence's calls rather than from an explicit topology.
+Mathematically, a state's result is a function of its sub-states' results over the dependency graph
+the recurrence defines, which is a DAG when the recurrence is well-founded. Memoized evaluation
+presents that DAG dependency evaluation through a recurrence interpreter and a cache: every reached
+state is combined once from its sub-states' results and remembered. The relationship is conceptual,
+not implementation composition: `Memoizer` and the other recurrence engines write their own
+interpreter and memo storage and do not reuse `DagFold`.
 
 ### The state and operations removed
 
-The explicit DAG topology witness, its child-order enumeration and the fold algebra leave; the
-recurrence supplies its dependencies by evaluating sub-states through the run the engine hands it,
-and the cache keyed by state replaces the fold's memo over graph vertices. The engine needs no
-topology promise at compile time and no graph representation for the call's input, which a static
-witness cannot carry.
+Relative to the explicit DAG fold representation, the explicit topology witness, its child-order
+enumeration and the fold algebra leave; the recurrence supplies its dependencies by evaluating
+sub-states through the run the engine hands it, and the cache keyed by state replaces the fold's memo
+over graph vertices. In the implementation, the recurrence engine keeps its own run, recursion and
+dictionary or array cache rather than calling `DagFold`.
 
 ### The proof obligation
 
@@ -193,11 +195,20 @@ Tabulation removes the recursion depth, and rolling tabulation keeps only a wind
 
 ### The specialization mechanism
 
-A composition: the memoized recurrence's once-per-state evaluation is the DAG fold applied over the
-recurrence's sub-state dependency graph. Each state is a node, each sub-state call an edge, and the
-cache the fold's memo; the recurrence engine generalizes the fold's static topology and child order
-into a run passed to the recurrence, at the cost of the acyclicity guarantee becoming a run-time
-precondition.
+A representation: the memoized recurrence presents DAG dependency evaluation through a recurrence
+and cache. Each state is a node, each sub-state call an edge, and the cache the evaluation's memo;
+the recurrence representation generalizes the fold's static topology and child order into a run
+passed to the recurrence, at the cost of the acyclicity guarantee becoming a run-time precondition.
+
+The implementation relationship is distinct from the mathematical one. `Memoizer` has its own
+recurrence interpreter and memo storage rather than composing `DagFold`; the original rationale was
+that the fold engine walked a static topology witness with no channel to the call's input, while the
+recurrence's sub-states are arbitrary caller logic. The contextual successor witnesses added later
+weaken part of that rationale, since a successor walk can now carry runtime context, so a suitable
+generalized fold engine could implement certain recurrences. Demand-driven recurrences may still
+need child dependencies that cannot be enumerated before evaluation, so the separate interpreter
+remains a deliberate implementation choice under review, not a claim that code composition is
+impossible.
 
 ### How each property is realized
 
@@ -219,7 +230,9 @@ A DAG fold over an explicit topology and child order computes every node's resul
 under a fold algebra. The memoized recurrence answers a start state's result over the sub-state
 dependency graph its recurrence defines, agreeing with the fold where the dependency graph is
 explicit and acyclic, while supporting input-dependent states and demand-driven reach instead of a
-compile-time topology promise.
+compile-time topology promise. The two are not one implementation: `Memoizer` does not call
+`DagFold`, and a generalized fold engine able to carry dynamic context could cover only the
+recurrences whose dependencies it can enumerate before evaluation.
 
 ### The dimensions bound and left open
 

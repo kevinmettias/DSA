@@ -2,15 +2,20 @@ using DSAExperimentation.DataStructures.Capabilities.Properties;
 
 namespace DSAExperimentation.Algorithms.Search.DynamicProgramming;
 
-// Not an IFoldAlgebra over DagFold, though a memoized recurrence is a fold over its
-// subproblem DAG, and not an IReduceAlgebra either: both engines walk a topology
-// witness, whose members are static-abstract - fixed by TYPE, with no channel to a
-// runtime value - while a recurrence's sub-states are arbitrary caller logic that
-// usually depends on the call's input (a Fibonacci-shaped, knapsack-shaped, or edit-
-// distance-shaped recurrence share no closed catalogue this library could
-// enumerate). An instance IFoldAlgebra can carry that input, but only into Combine,
-// after the topology has already chosen the children. So this is written directly,
-// the same "bespoke, take the varying part as an ordinary parameter" move
+// Conceptually a memoized recurrence evaluates a dependency DAG once per state, but this
+// implementation is not an IFoldAlgebra over DagFold and does not reuse its engine. The
+// conceptual relationship is a representation, not code composition: Memoizer has its own
+// recurrence interpreter and memo storage. The original rationale was that both fold engines
+// walked a static topology witness with no channel to a runtime value, while a recurrence's
+// sub-states are arbitrary caller logic that usually depends on the call's input (a Fibonacci-
+// shaped, knapsack-shaped or edit-distance-shaped recurrence shares no closed catalogue this
+// library could enumerate). The contextual successor witnesses added later give successor walks
+// a value carrying runtime context, so a suitable generalized fold engine could implement some
+// recurrences; demand-driven recurrences may still need child dependencies that cannot be
+// enumerated before evaluation, which is why the separate interpreter remains a deliberate
+// choice rather than a claim that code composition is impossible. An instance IFoldAlgebra can
+// carry input only into Combine, after the topology has chosen the children. So this is written
+// directly, the same "bespoke, take the varying part as an ordinary parameter" move
 // LCA/Dijkstra already make.
 //
 // DepthFirstSearch.cs is the closer precedent, not Fold/Reduce: it's generic over a

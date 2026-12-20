@@ -27,12 +27,13 @@ internal sealed record DagFold : Concept
         typeof(SkewedFoldTierBenchmarks),
         SpecializationKind.Refinement);
 
-    // The memoized-recurrence composition (ARCHITECTURE 21.4): a recurrence's sub-state dependency
-    // graph is a DAG, and memoized evaluation is the DAG fold over it - each reached state combined
-    // once from its sub-states' results and remembered - except that the dependencies are discovered
-    // from the recurrence's calls rather than an explicit topology witness. DagFold is the general
-    // fold; Memoizer and the other recurrence engines are the composed side, and
-    // ClimbingStairsBenchmarks exercises its MemoizedRecurrence arm.
+    // The memoized-recurrence representation (ARCHITECTURE 21.4): mathematically a recurrence's
+    // sub-state dependency graph is evaluated like a DAG's nodes, once per state, and the memoized
+    // recurrence presents that dependency evaluation through its recurrence interpreter and cache.
+    // The relationship is conceptual, not implementation composition: Memoizer writes its own
+    // recurrence walk and memo storage and does not reuse DagFold, and a generalized fold engine
+    // could implement some recurrences but demand-driven dependencies are not always enumerable
+    // before evaluation. ClimbingStairsBenchmarks exercises its MemoizedRecurrence arm.
     public static SpecializationRecord ToMemoizedRecurrence { get; } = new(
         RelationshipEnd.Concept(typeof(DagFold)),
         RelationshipEnd.Concept(typeof(MemoizedRecurrence)),
@@ -45,5 +46,5 @@ internal sealed record DagFold : Concept
                 RelationshipEnd.LibraryType(typeof(RollingTabulation)),
             ]),
         typeof(ClimbingStairsBenchmarks),
-        SpecializationKind.Composition);
+        SpecializationKind.Representation);
 }
