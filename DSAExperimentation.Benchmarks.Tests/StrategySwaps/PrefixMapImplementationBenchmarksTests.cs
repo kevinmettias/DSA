@@ -55,6 +55,16 @@ public sealed partial class PrefixMapImplementationBenchmarksTests
     [Theory]
     [InlineData(1_000)]
     [InlineData(10_000)]
+    public void RadixTrie_AnswersTheDenseTrie(int words)
+    {
+        var harness = BuildHarness(words);
+
+        Assert.Equal(harness.TrieOverDenseSlots(), harness.RadixTrie());
+    }
+
+    [Theory]
+    [InlineData(1_000)]
+    [InlineData(10_000)]
     public void SortedArray_AnswersTheDenseTrie(int words)
     {
         var harness = BuildHarness(words);

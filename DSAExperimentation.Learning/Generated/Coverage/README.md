@@ -1127,12 +1127,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Level | Coverage |
 | --- | --- |
-| Family | 6 configurations: TrieOverDenseSlots, TrieOverPackedSlots, TrieOverHashedChildren, EdgeMap, SortedArray, PrefixClosure |
+| Family | 7 configurations: TrieOverDenseSlots, TrieOverPackedSlots, TrieOverHashedChildren, EdgeMap, RadixTrie, SortedArray, PrefixClosure |
 | Contract | `DSAExperimentation.DataStructures.Capabilities.Prefixes.IPrefixMap<System.Int32>` - law suite `PrefixMapContractTests` |
-| Dimension | templates 4: Identity (Bound 4); Topology (Bound 4); ChildOrder (Open 1, Bound 1, NotApplicable 2); Storage (Open 1, Bound 3); Balance (NotApplicable 4); Access (Bound 4); Workspace (Bound 4); Execution (Bound 4); selections 40 |
-| Frontier | configuration rungs: 4 Closed (5), 7 ProblemMinimal (1); template rungs: 2 StaticallyComposed (1), 4 Closed (2), 7 ProblemMinimal (1) |
-| Composition | composed templates: 1 (Trie); configurations with selected realizations: 6 |
-| Experimental | Verified (6); benchmarked 6 of 6; baseline `TrieOverDenseSlots`; incomparable 0; measured none |
+| Dimension | templates 5: Identity (Bound 5); Topology (Bound 5); ChildOrder (Open 1, Bound 2, NotApplicable 2); Storage (Open 1, Bound 4); Balance (NotApplicable 5); Access (Bound 5); Workspace (Bound 5); Execution (Bound 5); selections 47 |
+| Frontier | configuration rungs: 4 Closed (6), 7 ProblemMinimal (1); template rungs: 2 StaticallyComposed (1), 4 Closed (3), 7 ProblemMinimal (1) |
+| Composition | composed templates: 1 (Trie); configurations with selected realizations: 7 |
+| Experimental | Verified (7); benchmarked 7 of 7; baseline `TrieOverDenseSlots`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Tries.PrefixMapConfigurations`; benchmark `PrefixMapImplementationBenchmarks` |
 
 ### Configurations
@@ -1143,6 +1143,7 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | TrieOverPackedSlots | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.AlphabetSlots<DSAExperimentation.Domain.Language.English.EnglishLowercase, DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.PackedTrieLayout, System.Int32>, System.Int32>` | General | Closed | Verified | - | - | Trie | StaticallyComposed | Identity=text keys, Topology=prefix tree, ChildOrder=alphabet order, Storage=packed slots, Access=root-to-key walk, Workspace=nodes and child stores, Execution=prefix walk |
 | TrieOverHashedChildren | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.Trie<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.HashedChildren<System.Int32>, System.Int32>` | General | Closed | Verified | - | - | Trie | StaticallyComposed | Identity=text keys, Topology=prefix tree, ChildOrder=unordered, Storage=hashed children, Access=root-to-key walk, Workspace=nodes and child stores, Execution=prefix walk |
 | EdgeMap | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.EdgeMapTrie<System.Int32>` | General | Closed | Verified | - | - | EdgeMap | Closed | Identity=text keys, Topology=prefix tree, ChildOrder=unordered, Storage=edge map per node, Access=root-to-key walk, Workspace=edge map nodes, Execution=prefix walk |
+| RadixTrie | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Tries.RadixTrie<System.Int32>` | General | Closed | Verified | - | - | RadixTrie | Closed | Identity=text keys, Topology=radix tree, ChildOrder=unordered, Storage=compressed edge labels, Access=radix walk, Workspace=compressed edge nodes, Execution=edge-label comparison and node splitting |
 | SortedArray | `DSAExperimentation.DataStructures.Associative.Prefixes.SortedPrefixMap<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - | SortedPrefixMap | ProblemMinimal | Identity=text keys, Topology=sorted key sequence, Storage=sorted array of keys, Access=sorted array search, Workspace=sorted array, Execution=search sorted keys |
 | PrefixClosure | `DSAExperimentation.DataStructures.Associative.Prefixes.PrefixClosureMap<System.Int32>` | General | Closed | Verified | - | - | PrefixClosureMap | Closed | Identity=text keys, Topology=opened prefix closure, Storage=hash map of prefixes, Access=direct prefix lookup, Workspace=prefix map entries, Execution=hash lookup per prefix |
 

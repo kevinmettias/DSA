@@ -154,7 +154,7 @@ Algorithms:
 | --- | --- | --- | --- |
 | General labeled transition tree | not yet configured | — | — |
 | Trie | — | `PrefixMapConfigurations.TrieOverDenseSlots` | — |
-| Radix trie | — | not yet configured | — |
+| Radix trie | — | `PrefixMapConfigurations.RadixTrie` | — |
 | Suffix tree | — | — | `SubstringIndexConfigurations.CompressedSuffixTree` |
 
 ## Hierarchical aggregation, segment trees and lazy segment trees

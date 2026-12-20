@@ -589,6 +589,19 @@ public static class StrategyDimensionDeclarations
             Bound(StrategyDimension.Access, "a prefix is a direct map lookup", "direct prefix lookup"),
             Bound(StrategyDimension.Workspace, "one map entry per distinct prefix", "prefix map entries"),
             Bound(StrategyDimension.Execution, "hash lookup of each stored prefix", "hash lookup per prefix")),
+        Template(
+            typeof(PrefixMapConfigurations),
+            "RadixTrie",
+            Rung.Closed,
+            "A prefix trie whose edges carry compressed runs of letters and whose nodes exist only at keys or branches.",
+            Bound(StrategyDimension.Identity, "keys are character strings walked from the root", "text keys"),
+            Bound(StrategyDimension.Topology, "a compressed prefix tree with one node per key or branch", "radix tree"),
+            Bound(StrategyDimension.ChildOrder, "the edge children are keyed by their first letter in a map", "unordered"),
+            Bound(StrategyDimension.Storage, "each edge carries the letter run it spans", "compressed edge labels"),
+            NotApplicable(StrategyDimension.Balance, "a radix trie has no balancing policy; its shape is the keys' shared prefixes"),
+            Bound(StrategyDimension.Access, "a key is reached by comparing whole edge labels", "radix walk"),
+            Bound(StrategyDimension.Workspace, "nodes and their compressed edge maps hold the prefixes", "compressed edge nodes"),
+            Bound(StrategyDimension.Execution, "compare edge labels and split on divergence", "edge-label comparison and node splitting")),
 
         // Max-XOR set family.
         Template(
@@ -3284,6 +3297,15 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Access, "root-to-key walk"),
             Select(StrategyDimension.Workspace, "edge map nodes"),
             Select(StrategyDimension.Execution, "prefix walk")),
+        Configure(
+            typeof(PrefixMapConfigurations), "RadixTrie", "RadixTrie",
+            Select(StrategyDimension.Identity, "text keys"),
+            Select(StrategyDimension.Topology, "radix tree"),
+            Select(StrategyDimension.ChildOrder, "unordered"),
+            Select(StrategyDimension.Storage, "compressed edge labels"),
+            Select(StrategyDimension.Access, "radix walk"),
+            Select(StrategyDimension.Workspace, "compressed edge nodes"),
+            Select(StrategyDimension.Execution, "edge-label comparison and node splitting")),
         Configure(
             typeof(PrefixMapConfigurations), "SortedArray", "SortedPrefixMap",
             Select(StrategyDimension.Identity, "text keys"),

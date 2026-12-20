@@ -172,7 +172,7 @@ public static class SpecializationMatrixDeclarations
             [
                 Cell("General labeled transition tree", "Labeled transition walk"),
                 Cell("Trie", "Prefix lookup", typeof(PrefixMapConfigurations), "TrieOverDenseSlots"),
-                Cell("Radix trie", "Prefix lookup"),
+                Cell("Radix trie", "Prefix lookup", typeof(PrefixMapConfigurations), "RadixTrie"),
                 Cell("Suffix tree", "Substring occurrence", typeof(SubstringIndexConfigurations), "CompressedSuffixTree"),
             ]),
 

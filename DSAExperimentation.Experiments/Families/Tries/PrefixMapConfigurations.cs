@@ -32,6 +32,11 @@ public static class PrefixMapConfigurations
     [Configuration("EdgeMap", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
     public static EdgeMapTrie<int> EdgeMap() => new();
 
+    /// <summary>The compressed radix trie.</summary>
+    /// <returns>An empty map.</returns>
+    [Configuration("RadixTrie", Rung.Closed, ConfigurationRole.General, ConfigurationStatus.Verified, Benchmarked = true)]
+    public static RadixTrie<int> RadixTrie() => new();
+
     /// <summary>The sorted array.</summary>
     /// <returns>An empty map.</returns>
     [Configuration("SortedArray", Rung.ProblemMinimal, ConfigurationRole.ProblemMinimal, ConfigurationStatus.Verified, Benchmarked = true)]
