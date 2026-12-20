@@ -131,9 +131,9 @@ product report removes the apparent need for external mutable state:
 
 The empty report is `(0, int.MinValue)`, so a missing side contributes no path and no gain. The root's
 `BestPathAnywhere` is the answer, and the recurrence is a pure product fold just as diameter's
-`(height, best path)` report is. The interview strategy `MaxPathSumByGainRecursion` keeps a running
-`ref best` instead, which is an implementation choice for that loop, not a mathematical necessity; the
-library's catamorphism could carry the same product through its result type. The two reference
+`(height, best path)` report is. The composed strategy `MaxPathSumByProductFold` runs that report
+through `TreeFold`; the interview strategy `MaxPathSumByGainRecursion` keeps a running `ref best`
+instead, which is an implementation choice for that loop, not a mathematical necessity. The two reference
 strategies outside this variation deviate from the single pass: the top-down balance check and the
 per-node height recomputation derive their answers without the fold and pay a higher cost for it.
 
@@ -248,8 +248,8 @@ strategies whose code reaches it, or both.
 
 - `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.BinarySlotFold` — reached by 0 enrolled strategies (derived)
 - `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Metrics.TreeMetrics` — named by the curated implementation relationship (DSAExperimentation/Algorithms/Graphs/Dags/Trees/Metrics/TreeMetrics.cs); reached by 2 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeChildren.cs); reached by 21 enrolled strategies (derived)
-- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs); reached by 21 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeChildren`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeChildren.cs); reached by 22 enrolled strategies (derived)
+- `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeTopology`1` — named by the curated implementation relationship (DSAExperimentation/DataStructures/Graphs/Dags/Trees/Binary/BinaryTreeTopology.cs); reached by 22 enrolled strategies (derived)
 
 ## Experiments
 
@@ -273,6 +273,7 @@ strategies whose code reaches it, or both.
 - **[Binary Tree Maximum Path Sum](../Problems/binary-tree-maximum-path-sum.md)** (`binary-tree-maximum-path-sum`)
   - constraints: The number of nodes in the tree is in the range [1, 3 * 10^4].; -1000 <= Node.val <= 1000
   - `MaxPathSumByGainRecursion` [Interview] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `MaxPathSumByProductFold` [Composed] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Diameter measure
 

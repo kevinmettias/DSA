@@ -83,6 +83,12 @@ internal static class RecursiveDecompositionRelationships
             BinaryTreeFold.BentPathExtremum,
             MaxPathSumSource),
         Relationship.ReducesTo(
+            (typeof(BinaryTreeMaximumPathSumSolution),
+                nameof(BinaryTreeMaximumPathSumSolution.MaxPathSumByProductFold)),
+            typeof(BinaryTreeFold),
+            BinaryTreeFold.BentPathExtremum,
+            MaxPathSumSource),
+        Relationship.ReducesTo(
             (typeof(DiameterOfBinaryTreeSolution),
                 nameof(DiameterOfBinaryTreeSolution.DiameterByRecomputedHeightPerNode)),
             typeof(BinaryTreeFold),

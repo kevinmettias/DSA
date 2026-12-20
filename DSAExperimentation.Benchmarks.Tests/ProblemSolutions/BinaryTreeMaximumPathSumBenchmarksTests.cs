@@ -3,12 +3,11 @@ using DSAExperimentation.Benchmarks.ProblemSolutions;
 
 namespace DSAExperimentation.Benchmarks.Tests.ProblemSolutions;
 
-// Harness coverage for BinaryTreeMaximumPathSumBenchmarks (ARCHITECTURE 17.9): the class has a
-// single arm, so there is no second strategy to reconcile it against and the assertion has to come
-// from the workload's documented construction instead - a gapless level-order array of values drawn
-// from seeded Random(124) across [-1000, 1000], turned into its complete tree. The expected sum is
-// derived here from that rebuilt array by an index-based pass that never builds a tree at all, so it
-// is not a restatement of the arm.
+// Harness coverage for BinaryTreeMaximumPathSumBenchmarks (ARCHITECTURE 17.9): both arms are checked
+// against an independent index-based pass over the workload's documented construction - a gapless
+// level-order array of values drawn from seeded Random(124) across [-1000, 1000], turned into its
+// complete tree. The expected sum is derived here without building a tree at all, so it is not a
+// restatement of either arm.
 public sealed partial class BinaryTreeMaximumPathSumBenchmarksTests
 {
     private const int SmallestNodeCount = 300;
@@ -22,6 +21,10 @@ public sealed partial class BinaryTreeMaximumPathSumBenchmarksTests
     [Fact]
     public void GainRecursion_SeededCompleteTree_ReturnsTheIndependentlyComputedSum() =>
         Assert.Equal(IndependentMaxPathSum(RebuildLevelOrder()), BuildHarness().GainRecursion());
+
+    [Fact]
+    public void ProductFold_SeededCompleteTree_ReturnsTheIndependentlyComputedSum() =>
+        Assert.Equal(IndependentMaxPathSum(RebuildLevelOrder()), BuildHarness().ProductFold());
 
     private static BinaryTreeMaximumPathSumBenchmarks BuildHarness()
     {

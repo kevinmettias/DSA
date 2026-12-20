@@ -21,4 +21,9 @@ public sealed partial class BinaryTreeMaximumPathSumSolutionTests
     [MemberData(nameof(Examples))]
     public void MaxPathSumByGainRecursion_LeetCodeExamples_ReturnsBestPathSum(int?[] values, int expected) =>
         Assert.Equal(expected, BinaryTreeMaximumPathSumSolution.MaxPathSumByGainRecursion(LeetCodeWireFormat.ToBinaryTree(values)));
+
+    [Theory]
+    [MemberData(nameof(Examples))]
+    public void MaxPathSumByProductFold_LeetCodeExamples_ReturnsBestPathSum(int?[] values, int expected) =>
+        Assert.Equal(expected, BinaryTreeMaximumPathSumSolution.MaxPathSumByProductFold(LeetCodeWireFormat.ToBinaryTree(values)));
 }

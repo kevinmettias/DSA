@@ -133,5 +133,17 @@ internal static class FoldComplexity
             [Nodes, Height],
             [BinaryTree, RecursionDepth, "node values fit an int, and so does every path sum, as the statement's bounds give"],
             [new("one post-order visit per node, updating the best bent path", "O(n)")]),
+        new(
+            typeof(BinaryTreeMaximumPathSumSolution),
+            nameof(BinaryTreeMaximumPathSumSolution.MaxPathSumByProductFold),
+            "O(n)",
+            ComplexityBound.WorstCase,
+            "O(h)",
+            [Nodes, Height],
+            [BinaryTree, ConstantCombine, RecursionDepth, "node values fit an int, and so does every path sum, as the statement's bounds give"],
+            [
+                new("TreeFold over the binary topology, one Combine per node producing the product report", "O(n)"),
+                new("FoldStack, the open nodes' child results", "O(h)"),
+            ]),
     ];
 }

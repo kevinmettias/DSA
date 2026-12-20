@@ -376,7 +376,7 @@ where a fold per query would cost O(n).
 A type's line names the curation that claims it, the derived count of enrolled
 strategies whose code reaches it, or both.
 
-- `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold` — reached by 12 enrolled strategies (derived)
+- `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.TreeFold` — reached by 13 enrolled strategies (derived)
 - `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryCutFold` — reached by 27 enrolled strategies (derived)
 
 ## Experiments

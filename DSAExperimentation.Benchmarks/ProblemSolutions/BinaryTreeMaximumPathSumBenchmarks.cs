@@ -4,16 +4,14 @@ using DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary;
 
 namespace DSAExperimentation.Benchmarks.ProblemSolutions;
 
-// Harness only: the single arm is BinaryTreeMaximumPathSumSolution's, the same
-// method BinaryTreeMaximumPathSumSolutionTests proves correct. Pre-migration this class
-// was an untested compile-smoke placeholder (`Baseline() => 1`,
-// `PrimitiveComposed() => 1`) rather than a second strategy to reconcile.
-//
-// The tree is complete - LeetCode's level-order array with no gaps - with values
-// drawn from a seeded Random across LC 124's whole [-1000, 1000], so a subtree's
-// gain is often negative and dropped, and the running best is decided at nodes
-// throughout the tree rather than only by the root's return value. NodeCount stops
-// at LC 124's 30,000-node cap.
+// Harness only: the arms are BinaryTreeMaximumPathSumSolution's, the same
+// methods BinaryTreeMaximumPathSumSolutionTests proves correct: the interview
+// gain recursion with its `ref best` accumulator and the pure product fold over
+// TreeFold. The tree is complete - LeetCode's level-order array with no gaps -
+// with values drawn from a seeded Random across LC 124's whole [-1000, 1000], so
+// a subtree's gain is often negative and dropped, and the answer is decided at
+// nodes throughout the tree rather than only by the root's return value.
+// NodeCount stops at LC 124's 30,000-node cap.
 public class BinaryTreeMaximumPathSumBenchmarks
 {
     private const int RandomSeed = 124; // LC problem number
@@ -34,4 +32,7 @@ public class BinaryTreeMaximumPathSumBenchmarks
 
     [Benchmark(Baseline = true)]
     public int GainRecursion() => BinaryTreeMaximumPathSumSolution.MaxPathSumByGainRecursion(_root);
+
+    [Benchmark]
+    public int ProductFold() => BinaryTreeMaximumPathSumSolution.MaxPathSumByProductFold(_root);
 }

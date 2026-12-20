@@ -127,9 +127,9 @@ product report removes the apparent need for external mutable state:
 
 The empty report is `(0, int.MinValue)`, so a missing side contributes no path and no gain. The root's
 `BestPathAnywhere` is the answer, and the recurrence is a pure product fold just as diameter's
-`(height, best path)` report is. The interview strategy `MaxPathSumByGainRecursion` keeps a running
-`ref best` instead, which is an implementation choice for that loop, not a mathematical necessity; the
-library's catamorphism could carry the same product through its result type. The two reference
+`(height, best path)` report is. The composed strategy `MaxPathSumByProductFold` runs that report
+through `TreeFold`; the interview strategy `MaxPathSumByGainRecursion` keeps a running `ref best`
+instead, which is an implementation choice for that loop, not a mathematical necessity. The two reference
 strategies outside this variation deviate from the single pass: the top-down balance check and the
 per-node height recomputation derive their answers without the fold and pay a higher cost for it.
 
