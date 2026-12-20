@@ -565,7 +565,9 @@ second and third are written out by hand, once per consumer:
     Measured claim that names neither. `ConfigurationAttribute` gains `MeasuredRun` and `MeasuredStanding`;
     `CoveragePage` generates `Generated/Coverage/README.md` with a per-family table over the review's seven
     levels and each configuration's closed type, role, rung, status and measurement evidence. Declaration and
-    coverage tests hold the generated table to the declarations. No configuration currently claims Measured.
+    coverage tests hold the generated table to the declarations. At this build no configuration claimed Measured;
+    the configurations of the classes runs 30 to 36 reproduced now declare it with their run, `Established` standing
+    and metric (commits `4fd3d210f`, `9b857da28`, `412a3b9e7`; ARCHITECTURE §21.15).
   - Change: the Learning index reads the declarations and writes each configuration's status, rung and
     role into `relationships.tsv` and a per-family coverage table over the review's levels (family,
     contract, dimension, frontier, composition, experimental, discovery), replacing the hand-kept
