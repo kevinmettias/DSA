@@ -164,11 +164,39 @@ public sealed partial class ConceptDocumentsTests
     {
         var path = ConceptDocuments.PathOf(record.To.Type, folder);
         var document = File.ReadAllText(path);
+        var heading = ConceptDocuments.SpecializationHeading(ConceptSet.InstanceOf(record.From.Type), ConceptSet.InstanceOf(record.To.Type));
+        var section = SectionOf(document, heading);
+
+        if (section is null)
+        {
+            return [$"{record.To.Identity} lacks the specialization section '{heading}'."];
+        }
 
         return aspectHeadings
-            .Where(heading => !document.Contains($"### {heading}", StringComparison.Ordinal))
-            .Select(heading => $"{record.To.Identity} lacks the subsection '{heading}'.")
+            .Where(aspect => !section.Any(line => string.Equals(line, $"### {aspect}", StringComparison.Ordinal)))
+            .Select(aspect => $"{record.To.Identity} lacks the subsection '{aspect}' under '{heading}'.")
             .ToList();
+    }
+
+    // The lines of one specialization section: from its level-two heading to the next level-two
+    // heading or the end of the document, trimmed so a section cannot borrow another record's aspects.
+    private static IReadOnlyList<string>? SectionOf(string document, string heading)
+    {
+        var expected = $"## {heading}";
+        var lines = document.Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n');
+        var start = Array.FindIndex(lines, line => string.Equals(line.Trim(), expected, StringComparison.Ordinal));
+        if (start < 0)
+        {
+            return null;
+        }
+
+        var section = new List<string>();
+        for (var index = start + 1; index < lines.Length && !lines[index].StartsWith("## ", StringComparison.Ordinal); index++)
+        {
+            section.Add(lines[index].Trim());
+        }
+
+        return section;
     }
 
     private static string LearningConceptsFolder() => Path.Combine(TestRepository.FolderOf("DSAExperimentation.Learning"), "Concepts");
