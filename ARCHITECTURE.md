@@ -4941,8 +4941,9 @@ for phase 5's experiment infrastructure, which discovers, tests and measures the
   binary-slot fold) form a matrix whose cells are legal combinations, each configured by a named
   experiment. `SpecializationMatrixDeclarations` in `DSAExperimentation.Experiments` records that
   matrix and the major families - sequences and endpoint facades, rooted trees to binary heaps,
-  search trees and balanced variants, prefix tries to suffix trees, hierarchical aggregation to lazy
-  segment trees, and Fenwick trees to sum Fenwick trees. Each representation relation carries its
+  search trees and balanced variants, labeled transition trees to tries, radix tries and suffix
+  trees, hierarchical aggregation to lazy segment trees, and prefix accumulation to Fenwick and sum
+  Fenwick trees. Each representation relation carries its
   kind (`Refinement`, `Representation`, `Composition`, `Reduction`, `AlternativeImplementation`), so
   representation choices and sibling balance schemes are not flattened into strict refinement; a
   legal cell with no configuration is recorded as not yet configured, making the next experiments

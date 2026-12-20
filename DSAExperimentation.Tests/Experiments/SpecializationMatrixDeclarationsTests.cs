@@ -57,7 +57,7 @@ public sealed class SpecializationMatrixDeclarationsTests
             relation => relation is { From: "Queue", To: "Stack", Kind: SpecializationRelationKind.AlternativeImplementation });
         Assert.Contains(
             SpecializationMatrixDeclarations.MatrixNamed("PrefixTries").Relations,
-            relation => relation is { From: "General prefix trie", To: "Radix trie", Kind: SpecializationRelationKind.Representation });
+            relation => relation is { From: "Trie", To: "Radix trie", Kind: SpecializationRelationKind.Representation });
     }
 
     [Fact]
@@ -73,7 +73,9 @@ public sealed class SpecializationMatrixDeclarationsTests
             [
                 "SearchTrees:General search tree x Ordered set membership and extremes",
                 "SearchTrees:Red-black tree x Order statistics",
+                "PrefixTries:General labeled transition tree x Labeled transition walk",
                 "PrefixTries:Radix trie x Prefix lookup",
+                "FenwickTrees:General prefix accumulation x Point-add range query",
             ],
             unconfigured);
     }

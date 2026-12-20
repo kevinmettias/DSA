@@ -152,36 +152,40 @@ public static class SpecializationMatrixDeclarations
 
         Matrix(
             "PrefixTries",
-            "Prefix tries, radix tries and suffix trees",
+            "Labeled transition trees, tries, radix tries and suffix trees",
             [
-                Representation("General prefix trie", "one node per key letter with a child per next letter"),
+                Representation("General labeled transition tree", "nodes reached by labeled transitions with no key or prefix contract"),
+                Representation("Trie", "keys are root-to-node paths with one edge per letter and a node per prefix"),
                 Representation("Radix trie", "single-child paths compressed into edge labels"),
                 Representation("Suffix tree", "a radix trie over all suffixes of one fixed text"),
             ],
             [
-                Relates("General prefix trie", "Radix trie", SpecializationRelationKind.Representation, "compresses single-child paths into edge labels without changing the key set"),
+                Relates("General labeled transition tree", "Trie", SpecializationRelationKind.Refinement, "fixes root-to-node paths as keys, one edge per letter and one node per prefix"),
+                Relates("Trie", "Radix trie", SpecializationRelationKind.Representation, "compresses single-child paths into edge labels without changing the key set"),
                 Relates("Radix trie", "Suffix tree", SpecializationRelationKind.Refinement, "fixes the keys to all suffixes of one text and adds substring and common-prefix queries"),
             ],
             [
+                Algorithm("Labeled transition walk", "follow labeled transitions from a start node"),
                 Algorithm("Prefix lookup", "set, look up and test prefix presence for string keys"),
                 Algorithm("Substring occurrence", "count and enumerate occurrences of a pattern in one text"),
             ],
             [
-                Cell("General prefix trie", "Prefix lookup", typeof(PrefixMapConfigurations), "TrieOverDenseSlots"),
+                Cell("General labeled transition tree", "Labeled transition walk"),
+                Cell("Trie", "Prefix lookup", typeof(PrefixMapConfigurations), "TrieOverDenseSlots"),
                 Cell("Radix trie", "Prefix lookup"),
                 Cell("Suffix tree", "Substring occurrence", typeof(SubstringIndexConfigurations), "CompressedSuffixTree"),
             ]),
 
         Matrix(
             "SegmentTrees",
-            "Hierarchical range aggregation and lazy segment trees",
+            "Hierarchical aggregation, segment trees and lazy segment trees",
             [
-                Representation("General range aggregation", "combine any contiguous range by reading the sequence's elements"),
+                Representation("General hierarchical aggregation", "combine any contiguous range by reading the sequence's elements"),
                 Representation("Segment tree", "store every node's partial aggregate over a binary halving of the sequence"),
                 Representation("Lazy segment tree", "defer range updates as pending tags composed into the tree"),
             ],
             [
-                Relates("General range aggregation", "Segment tree", SpecializationRelationKind.Representation, "stores the partials of a binary halving instead of scanning the range"),
+                Relates("General hierarchical aggregation", "Segment tree", SpecializationRelationKind.Representation, "stores the partials of a binary halving instead of scanning the range"),
                 Relates("Segment tree", "Lazy segment tree", SpecializationRelationKind.Composition, "composes the segment tree with a range-update action and pending tags"),
             ],
             [
@@ -189,19 +193,21 @@ public static class SpecializationMatrixDeclarations
                 Algorithm("Range-add range query", "add to every point of a range and combine any range"),
             ],
             [
-                Cell("General range aggregation", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "PlainArray"),
+                Cell("General hierarchical aggregation", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "PlainArray"),
                 Cell("Segment tree", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "AccumulatingSegmentTree"),
                 Cell("Lazy segment tree", "Range-add range query", typeof(RangeAddRangeQueryConfigurations), "LazySegment"),
             ]),
 
         Matrix(
             "FenwickTrees",
-            "Fenwick trees and dedicated sum Fenwick trees",
+            "Prefix accumulation, Fenwick trees and dedicated sum Fenwick trees",
             [
+                Representation("General prefix accumulation", "prefix totals over any group, scanned or stored"),
                 Representation("Fenwick tree", "low-bit blocks over an arbitrary abelian group"),
                 Representation("Sum Fenwick tree", "low-bit blocks storing sums directly for an addition group"),
             ],
             [
+                Relates("General prefix accumulation", "Fenwick tree", SpecializationRelationKind.Representation, "stores low-bit blocks so a range combines O(log n) blocks instead of scanning prefixes"),
                 Relates("Fenwick tree", "Sum Fenwick tree", SpecializationRelationKind.Representation, "fixes the algebra to addition and stores sums directly, changing machinery without adding a guarantee"),
             ],
             [
@@ -209,6 +215,7 @@ public static class SpecializationMatrixDeclarations
                 Algorithm("Range-add range query", "add to every point of a range and combine any range"),
             ],
             [
+                Cell("General prefix accumulation", "Point-add range query"),
                 Cell("Fenwick tree", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "Fenwick"),
                 Cell("Sum Fenwick tree", "Point-add range query", typeof(PointAddRangeQueryConfigurations), "SumFenwick"),
                 Cell("Fenwick tree", "Range-add range query", typeof(RangeAddRangeQueryConfigurations), "RangeFenwick"),

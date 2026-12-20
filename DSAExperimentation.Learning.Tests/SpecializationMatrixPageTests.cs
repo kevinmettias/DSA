@@ -19,7 +19,7 @@ public sealed class SpecializationMatrixPageTests
         }
 
         Assert.Contains("Queue to Stack — alternative implementation", content, StringComparison.Ordinal);
-        Assert.Contains("General prefix trie to Radix trie — representation", content, StringComparison.Ordinal);
+        Assert.Contains("Trie to Radix trie — representation", content, StringComparison.Ordinal);
         Assert.Contains("Segment tree to Lazy segment tree — composition", content, StringComparison.Ordinal);
         Assert.Contains("`BinaryTreeRepresentationConfigurations.GraphTierOverGraphForm`", content, StringComparison.Ordinal);
         Assert.Contains("`OrderedSetConfigurations.UnbalancedTree`", content, StringComparison.Ordinal);
@@ -31,6 +31,6 @@ public sealed class SpecializationMatrixPageTests
     {
         var content = SpecializationMatrixPage.Render();
 
-        Assert.Equal(3, content.Split("| not yet configured |", StringSplitOptions.None).Length - 1);
+        Assert.Equal(5, content.Split("| not yet configured |", StringSplitOptions.None).Length - 1);
     }
 }

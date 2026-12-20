@@ -129,41 +129,45 @@ Algorithms:
 | Red-black tree | `OrderedSetConfigurations.LeftLeaningRedBlackTree` | not yet configured |
 | Treap | `OrderedSetConfigurations.Treap` | `OrderedSetConfigurations.ComposedTreapSized` |
 
-## Prefix tries, radix tries and suffix trees
+## Labeled transition trees, tries, radix tries and suffix trees
 
 Representations:
 
-- General prefix trie — one node per key letter with a child per next letter
+- General labeled transition tree — nodes reached by labeled transitions with no key or prefix contract
+- Trie — keys are root-to-node paths with one edge per letter and a node per prefix
 - Radix trie — single-child paths compressed into edge labels
 - Suffix tree — a radix trie over all suffixes of one fixed text
 
 Relationships:
 
-- General prefix trie to Radix trie — representation: compresses single-child paths into edge labels without changing the key set
+- General labeled transition tree to Trie — refinement: fixes root-to-node paths as keys, one edge per letter and one node per prefix
+- Trie to Radix trie — representation: compresses single-child paths into edge labels without changing the key set
 - Radix trie to Suffix tree — refinement: fixes the keys to all suffixes of one text and adds substring and common-prefix queries
 
 Algorithms:
 
+- Labeled transition walk — follow labeled transitions from a start node
 - Prefix lookup — set, look up and test prefix presence for string keys
 - Substring occurrence — count and enumerate occurrences of a pattern in one text
 
-| Representation | Prefix lookup | Substring occurrence |
-| --- | --- | --- |
-| General prefix trie | `PrefixMapConfigurations.TrieOverDenseSlots` | — |
-| Radix trie | not yet configured | — |
-| Suffix tree | — | `SubstringIndexConfigurations.CompressedSuffixTree` |
+| Representation | Labeled transition walk | Prefix lookup | Substring occurrence |
+| --- | --- | --- | --- |
+| General labeled transition tree | not yet configured | — | — |
+| Trie | — | `PrefixMapConfigurations.TrieOverDenseSlots` | — |
+| Radix trie | — | not yet configured | — |
+| Suffix tree | — | — | `SubstringIndexConfigurations.CompressedSuffixTree` |
 
-## Hierarchical range aggregation and lazy segment trees
+## Hierarchical aggregation, segment trees and lazy segment trees
 
 Representations:
 
-- General range aggregation — combine any contiguous range by reading the sequence's elements
+- General hierarchical aggregation — combine any contiguous range by reading the sequence's elements
 - Segment tree — store every node's partial aggregate over a binary halving of the sequence
 - Lazy segment tree — defer range updates as pending tags composed into the tree
 
 Relationships:
 
-- General range aggregation to Segment tree — representation: stores the partials of a binary halving instead of scanning the range
+- General hierarchical aggregation to Segment tree — representation: stores the partials of a binary halving instead of scanning the range
 - Segment tree to Lazy segment tree — composition: composes the segment tree with a range-update action and pending tags
 
 Algorithms:
@@ -173,19 +177,21 @@ Algorithms:
 
 | Representation | Point-add range query | Range-add range query |
 | --- | --- | --- |
-| General range aggregation | `PointAddRangeQueryConfigurations.PlainArray` | — |
+| General hierarchical aggregation | `PointAddRangeQueryConfigurations.PlainArray` | — |
 | Segment tree | `PointAddRangeQueryConfigurations.AccumulatingSegmentTree` | — |
 | Lazy segment tree | — | `RangeAddRangeQueryConfigurations.LazySegment` |
 
-## Fenwick trees and dedicated sum Fenwick trees
+## Prefix accumulation, Fenwick trees and dedicated sum Fenwick trees
 
 Representations:
 
+- General prefix accumulation — prefix totals over any group, scanned or stored
 - Fenwick tree — low-bit blocks over an arbitrary abelian group
 - Sum Fenwick tree — low-bit blocks storing sums directly for an addition group
 
 Relationships:
 
+- General prefix accumulation to Fenwick tree — representation: stores low-bit blocks so a range combines O(log n) blocks instead of scanning prefixes
 - Fenwick tree to Sum Fenwick tree — representation: fixes the algebra to addition and stores sums directly, changing machinery without adding a guarantee
 
 Algorithms:
@@ -195,6 +201,7 @@ Algorithms:
 
 | Representation | Point-add range query | Range-add range query |
 | --- | --- | --- |
+| General prefix accumulation | not yet configured | — |
 | Fenwick tree | `PointAddRangeQueryConfigurations.Fenwick` | `RangeAddRangeQueryConfigurations.RangeFenwick` |
 | Sum Fenwick tree | `PointAddRangeQueryConfigurations.SumFenwick` | `RangeAddRangeQueryConfigurations.SumRangeFenwick` |
 
