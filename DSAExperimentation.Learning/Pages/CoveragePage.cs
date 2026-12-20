@@ -67,11 +67,13 @@ internal static class CoveragePage
         text.Append("## ").Append(family.Name).Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
         text.Append("| Level | Coverage |").Append(LearningConstants.LineFeed);
         text.Append("| --- | --- |").Append(LearningConstants.LineFeed);
+        var templates = TemplatesOf(family);
+
         AppendRow(text, "Family", FamilyCoverage(family));
         AppendRow(text, "Contract", ContractCoverage(family));
-        AppendRow(text, "Dimension", "roles: " + RoleCoverage(family.Configurations));
-        AppendRow(text, "Frontier", "rungs: " + FrontierCoverage(family.Configurations));
-        AppendRow(text, "Composition", CompositionCoverage(family.Configurations));
+        AppendRow(text, "Dimension", DimensionCoverage(family, templates));
+        AppendRow(text, "Frontier", FrontierCoverage(family.Configurations, templates));
+        AppendRow(text, "Composition", CompositionCoverage(family, templates));
         AppendRow(text, "Experimental", ExperimentalCoverage(family.Configurations));
         AppendRow(text, "Discovery", DiscoveryCoverage(family));
         text.Append(LearningConstants.LineFeed);
@@ -93,25 +95,67 @@ internal static class CoveragePage
         return $"`{family.Contract}` - law suite {suite}";
     }
 
-    private static string RoleCoverage(IReadOnlyList<DeclaredConfigurationExport> configurations) =>
-        Counts(configurations.Select(configuration => configuration.Role).OrderBy(role => role), role => role.ToString());
+    private static IReadOnlyList<ImplementationTemplate> TemplatesOf(DeclaredFamilyExport family) =>
+        [.. StrategyDimensionDeclarations.Templates.Where(template => template.Family.FullName == family.Declaration)];
 
-    private static string FrontierCoverage(IReadOnlyList<DeclaredConfigurationExport> configurations) =>
-        Counts(
+    private static string DimensionCoverage(DeclaredFamilyExport family, IReadOnlyList<ImplementationTemplate> templates)
+    {
+        if (templates.Count == 0)
+        {
+            return "strategy dimensions not yet modeled";
+        }
+
+        var dimensions = templates
+            .SelectMany(template => template.Dimensions)
+            .GroupBy(dimension => dimension.Dimension)
+            .OrderBy(group => group.Key)
+            .Select(group => $"{group.Key} ({string.Join(", ", group.GroupBy(dimension => dimension.State).OrderBy(state => state.Key).Select(state => $"{state.Key} {state.Count()}"))})");
+        var selections = family.Configurations.Sum(configuration => ConfigurationOf(family, configuration.Name)?.Selections.Count ?? 0);
+
+        return $"templates {templates.Count}: {string.Join("; ", dimensions)}; selections {selections}";
+    }
+
+    private static string FrontierCoverage(
+        IReadOnlyList<DeclaredConfigurationExport> configurations,
+        IReadOnlyList<ImplementationTemplate> templates)
+    {
+        var rungs = Counts(
             configurations.Select(configuration => configuration.Rung).OrderBy(rung => (int)rung),
             rung => $"{(int)rung} {rung}");
 
-    private static string CompositionCoverage(IReadOnlyList<DeclaredConfigurationExport> configurations)
-    {
-        var composed = configurations
-            .Where(configuration => configuration.Role is ConfigurationRole.General or ConfigurationRole.PartiallyBound)
-            .Select(configuration => configuration.Name)
-            .ToList();
+        if (templates.Count == 0)
+        {
+            return "rungs: " + rungs;
+        }
 
-        return composed.Count == 0
-            ? "general or partially bound: none"
-            : $"general or partially bound: {composed.Count} ({string.Join(", ", composed)})";
+        var templateRungs = Counts(
+            templates.Select(template => template.Rung).OrderBy(rung => (int)rung),
+            rung => $"{(int)rung} {rung}");
+
+        return $"configuration rungs: {rungs}; template rungs: {templateRungs}";
     }
+
+    private static string CompositionCoverage(DeclaredFamilyExport family, IReadOnlyList<ImplementationTemplate> templates)
+    {
+        if (templates.Count == 0)
+        {
+            return "not yet modeled";
+        }
+
+        var open = templates
+            .Where(template => template.Dimensions.Any(dimension => dimension.State == ImplementationDimensionState.Open))
+            .Select(template => template.Name)
+            .ToList();
+        var selections = family.Configurations.Count(configuration => (ConfigurationOf(family, configuration.Name)?.Selections.Count ?? 0) > 0);
+
+        return open.Count == 0
+            ? $"composed templates: none; configurations with selected realizations: {selections}"
+            : $"composed templates: {open.Count} ({string.Join(", ", open)}); configurations with selected realizations: {selections}";
+    }
+
+    private static ConfigurationDimensions? ConfigurationOf(DeclaredFamilyExport family, string configuration) =>
+        StrategyDimensionDeclarations.Configurations.FirstOrDefault(entry =>
+            entry.Family.FullName == family.Declaration && entry.Configuration == configuration);
 
     private static string ExperimentalCoverage(IReadOnlyList<DeclaredConfigurationExport> configurations)
     {
@@ -155,8 +199,8 @@ internal static class CoveragePage
     private static void AppendConfigurations(StringBuilder text, DeclaredFamilyExport family)
     {
         text.Append("### Configurations").Append(LearningConstants.LineFeed).Append(LearningConstants.LineFeed);
-        text.Append("| Configuration | Closed type | Role | Rung | Status | Metric | Measurement |").Append(LearningConstants.LineFeed);
-        text.Append("| --- | --- | --- | --- | --- | --- | --- |").Append(LearningConstants.LineFeed);
+        text.Append("| Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |").Append(LearningConstants.LineFeed);
+        text.Append("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |").Append(LearningConstants.LineFeed);
 
         foreach (var configuration in family.Configurations)
         {
@@ -166,6 +210,15 @@ internal static class CoveragePage
             var measurement = configuration.Status == ConfigurationStatus.Measured
                 ? $"{configuration.MeasuredRun} ({configuration.MeasuredStanding})"
                 : NoMeasurement;
+            var configured = ConfigurationOf(family, configuration.Name);
+            var template = configured is null
+                ? null
+                : StrategyDimensionDeclarations.TemplatesOf(configured.Family).Single(candidate => candidate.Name == configured.Template);
+            var templateName = template?.Name ?? NoMeasurement;
+            var templateRung = template?.Rung.ToString() ?? NoMeasurement;
+            var dimensions = configured is null
+                ? NoMeasurement
+                : string.Join(", ", configured.Selections.Select(selection => $"{selection.Dimension}={selection.Realization}"));
 
             text.Append("| ").Append(configuration.Name)
                 .Append(" | `").Append(configuration.ClosedType)
@@ -174,6 +227,9 @@ internal static class CoveragePage
                 .Append(" | ").Append(configuration.Status)
                 .Append(" | ").Append(metric)
                 .Append(" | ").Append(measurement)
+                .Append(" | ").Append(templateName)
+                .Append(" | ").Append(templateRung)
+                .Append(" | ").Append(dimensions)
                 .Append(" |").Append(LearningConstants.LineFeed);
         }
     }

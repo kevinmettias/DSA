@@ -4922,6 +4922,18 @@ for phase 5's experiment infrastructure, which discovers, tests and measures the
   machinery for it. Binding is not eliminating - `Graph<TreeTopology, BinaryArity, Order>`, a tree
   generic in arity and order, a binary tree generic in order, and a dedicated right-to-left binary tree
   are four implementations - and whether the compiler erases the difference is what is measured.
+- **Implementation templates and configurations are separate, and dimensions are structured
+  metadata.** Contract, implementation template, configuration, specialization and experiment are
+  different entities: the contract states what must be satisfied, a template declares which strategy
+  dimensions - identity, topology, arity, child order, storage, balance, access, algebra, workspace
+  and execution - it leaves open, binds, eliminates or finds not applicable, with valid realizations
+  and compatibility requirements; a closed configuration names its template and selects one
+  realization for every open or bound dimension. A template carries its own frontier rung, which need
+  not equal its configuration's rung: `BinarySlotFold` is rung 5 while its closed experiment
+  configuration `BinaryFoldOverSlots` is rung 4. The model lives in `StrategyDimensionDeclarations`
+  in `DSAExperimentation.Experiments` and is exported by the coverage page and the relationship index;
+  no library type is made to implement common dimension interfaces, so a dedicated structure can say
+  that balancing is not applicable, with the reason, instead of exposing a no-op policy.
 - **An implementation satisfies its contract, not the abstractions the contract was generalized
   through (owner, 2026-12-08).** Configuration, implementation and behavioural contract are three
   surfaces: the configuration need not be uniform across implementations, the contract must be. A

@@ -14,6 +14,43 @@ public sealed partial class CoveragePageTests
     private const string MeasurementStandingText = "Established";
 
     [Fact]
+    public void Render_ShowsModeledTemplateRungsDimensionStatesAndSelections()
+    {
+        var content = CoveragePage.Render();
+        var section = SectionOf(content, "BinaryTreeFoldFormConfigurations");
+
+        Assert.NotNull(section);
+        Assert.Contains("template rungs: 4 Closed (4), 5 PartiallySpecialized (1), 6 FullySpecialized (1)", section, StringComparison.Ordinal);
+        Assert.Contains("| Dimension | templates 6:", section, StringComparison.Ordinal);
+        Assert.Contains("Balance (NotApplicable 6)", section, StringComparison.Ordinal);
+        var row = section.Split('\n').Single(line => line.StartsWith("| BinaryFoldOverSlots |", StringComparison.Ordinal));
+        Assert.Contains("| BinarySlotFold | PartiallySpecialized |", row, StringComparison.Ordinal);
+        Assert.Contains("Arity=two named slots", row, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Render_UnmodeledFamily_DoesNotPresentRolesAsDimensions()
+    {
+        var content = CoveragePage.Render([FamilyWith(Measured("run 30", MeasurementStanding.Established, MeasurementMetrics))]);
+        var section = SectionOf(content, "FamilyConfigurations");
+
+        Assert.NotNull(section);
+        Assert.Contains("| Dimension | strategy dimensions not yet modeled |", section, StringComparison.Ordinal);
+        Assert.Contains("| Composition | not yet modeled |", section, StringComparison.Ordinal);
+        Assert.DoesNotContain("roles:", section, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Rows_ExportTheTemplateAndDimensionRealizations()
+    {
+        var rows = DeclaredConfigurations.Rows(DeclaredConfigurations.Families());
+
+        Assert.Contains(rows, row => row.FactKind == DeclaredConfigurations.TemplateKind && row.To == "BinarySlotFold");
+        Assert.Contains(rows, row => row.FactKind == DeclaredConfigurations.TemplateRungKind && row.To == "PartiallySpecialized");
+        Assert.Contains(rows, row => row.FactKind == DeclaredConfigurations.DimensionKind && row.To == "Arity=two named slots");
+    }
+
+    [Fact]
     public void Render_CoversEveryDeclaredFamilyOverEveryLevelAndConfiguration()
     {
         var content = CoveragePage.Render();

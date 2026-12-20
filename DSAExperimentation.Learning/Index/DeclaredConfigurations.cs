@@ -63,6 +63,9 @@ internal static class DeclaredConfigurations
     internal const string MeasuredRunKind = "configuration measured run";
     internal const string MeasurementStandingKind = "configuration measurement standing";
     internal const string MeasuredMetricsKind = "configuration measured metrics";
+    internal const string TemplateKind = "configuration template";
+    internal const string TemplateRungKind = "configuration template rung";
+    internal const string DimensionKind = "configuration dimension";
 
     private const string SourcePrefix = "experiment declaration: ";
 
@@ -92,6 +95,19 @@ internal static class DeclaredConfigurations
                     rows.Add(Fact(configuration, MeasuredRunKind, configuration.MeasuredRun!, source));
                     rows.Add(Fact(configuration, MeasurementStandingKind, configuration.MeasuredStanding!.Value.ToString(), source));
                     rows.Add(Fact(configuration, MeasuredMetricsKind, configuration.MeasuredMetrics.ToString(), source));
+                }
+
+                if (StrategyDimensionDeclarations.Configurations.FirstOrDefault(entry =>
+                        entry.Family.FullName == configuration.Family && entry.Configuration == configuration.Name) is { } modeled)
+                {
+                    var template = StrategyDimensionDeclarations.TemplatesOf(modeled.Family).Single(candidate => candidate.Name == modeled.Template);
+                    rows.Add(Fact(configuration, TemplateKind, template.Name, source));
+                    rows.Add(Fact(configuration, TemplateRungKind, template.Rung.ToString(), source));
+
+                    foreach (var selection in modeled.Selections)
+                    {
+                        rows.Add(Fact(configuration, DimensionKind, $"{selection.Dimension}={selection.Realization}", source));
+                    }
                 }
             }
         }
