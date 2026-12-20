@@ -1,8 +1,10 @@
 using DSAExperimentation.Experiments.Families.Folding;
 using DSAExperimentation.Experiments.Families.PriorityQueues;
 using DSAExperimentation.Experiments.Families.Sequences;
+using DSAExperimentation.Experiments.Families.Traversal;
 using DSAExperimentation.Experiments.Families.Trees;
 using DSAExperimentation.Experiments.Families.Tries;
+using DSAExperimentation.Experiments.Families.Windows;
 
 namespace DSAExperimentation.Experiments.Declarations;
 
@@ -688,6 +690,184 @@ public static class StrategyDimensionDeclarations
             Bound(StrategyDimension.Algebra, "queries maximize bitwise xor over counted values", "maximum xor over counts"),
             Bound(StrategyDimension.Workspace, "the flat list is the storage", "flat list"),
             Bound(StrategyDimension.Execution, "scan every value per query", "linear scan per query")),
+
+        // Tree-fold evaluation family.
+        Template(
+            typeof(TreeFoldEvaluationConfigurations),
+            "TreeFoldEvaluation",
+            Rung.StaticallyComposed,
+            "Evaluates a tree fold recursively or with an explicit frame stack, holding the tree and algebra fixed.",
+            Bound(StrategyDimension.Topology, "the evaluation assumes a tree supplied by the caller", "tree"),
+            Bound(StrategyDimension.Arity, "the linked node exposes two named child slots", "two child slots"),
+            Bound(StrategyDimension.Storage, "the tree is linked nodes", "linked nodes"),
+            NotApplicable(StrategyDimension.Balance, "the evaluation never restructures the given tree"),
+            Open(StrategyDimension.Workspace, "the evaluation keeps its pending work on the call stack or an explicit frame stack", "call stack", "explicit frame stack"),
+            Open(StrategyDimension.Execution, "evaluation is recursive or iterative", "recursive fold", "iterative fold"),
+            Bound(StrategyDimension.Algebra, "the configured fold algebra combines children", "configured fold algebra")),
+
+        // Fold-tier family.
+        Template(
+            typeof(FoldTierConfigurations),
+            "TreeFoldTier",
+            Rung.FullySpecialized,
+            "Tree-tier fold trusts unique ancestry and keeps no memo or guard.",
+            Bound(StrategyDimension.Topology, "the topology promise is a tree with unique ancestry", "tree"),
+            NotApplicable(StrategyDimension.Balance, "the fold never restructures the given topology"),
+            Bound(StrategyDimension.Access, "children arrive through the topology's children view", "children view"),
+            Bound(StrategyDimension.Algebra, "the configured fold algebra combines children", "configured fold algebra"),
+            Eliminated(StrategyDimension.Workspace, "no memo of completed results and no in-progress guard"),
+            Bound(StrategyDimension.Execution, "recursive fold over the given topology", "recursive fold")),
+        Template(
+            typeof(FoldTierConfigurations),
+            "DagFoldTier",
+            Rung.Closed,
+            "DAG-tier fold keeps a memo of completed results and drops cycle detection.",
+            Bound(StrategyDimension.Topology, "the topology promise is acyclic", "acyclic"),
+            NotApplicable(StrategyDimension.Balance, "the fold never restructures the given topology"),
+            Bound(StrategyDimension.Access, "children arrive through the topology's children view", "children view"),
+            Bound(StrategyDimension.Algebra, "the configured fold algebra combines children", "configured fold algebra"),
+            Bound(StrategyDimension.Workspace, "a memo holds each completed result once", "memo of completed results"),
+            Bound(StrategyDimension.Execution, "recursive memoized fold", "recursive memoized fold")),
+        Template(
+            typeof(FoldTierConfigurations),
+            "GraphFoldTier",
+            Rung.Closed,
+            "Graph-tier fold keeps both a result memo and an in-progress guard against cycles.",
+            Bound(StrategyDimension.Topology, "the topology may be any graph and may hold cycles", "general graph"),
+            NotApplicable(StrategyDimension.Balance, "the fold never restructures the given topology"),
+            Bound(StrategyDimension.Access, "children arrive through the topology's children view", "children view"),
+            Bound(StrategyDimension.Algebra, "the configured fold algebra combines children", "configured fold algebra"),
+            Bound(StrategyDimension.Workspace, "a memo holds results and an in-progress set guards cycles", "memo and in-progress cycle guard"),
+            Bound(StrategyDimension.Execution, "checked recursive fold", "checked recursive fold")),
+
+        // Array tree-walk family.
+        Template(
+            typeof(ArrayTreeWalkConfigurations),
+            "ClassNodeWalk",
+            Rung.FullySpecialized,
+            "Walks a linked-node tree through its child fields.",
+            Bound(StrategyDimension.Topology, "the walk assumes a tree supplied by the caller", "tree"),
+            Bound(StrategyDimension.Arity, "each node exposes two named slots", "two slots"),
+            Bound(StrategyDimension.Storage, "the tree is linked nodes", "linked nodes"),
+            NotApplicable(StrategyDimension.Balance, "the walk never restructures the given tree"),
+            Bound(StrategyDimension.Access, "children are the node's fields", "node fields"),
+            Bound(StrategyDimension.Algebra, "the walk counts visited nodes", "count walk"),
+            Bound(StrategyDimension.Execution, "recursive tree walk", "recursive walk")),
+        Template(
+            typeof(ArrayTreeWalkConfigurations),
+            "ArrayIndexWalk",
+            Rung.Closed,
+            "Walks the same tree through an array-indexed witness.",
+            Bound(StrategyDimension.Topology, "the walk assumes a tree supplied by the caller", "tree"),
+            Bound(StrategyDimension.Arity, "each node exposes two named slots", "two slots"),
+            Bound(StrategyDimension.Storage, "the tree is stored in arrays indexed by node", "indexed array"),
+            NotApplicable(StrategyDimension.Balance, "the walk never restructures the given tree"),
+            Bound(StrategyDimension.Access, "children are array indices", "array indices"),
+            Bound(StrategyDimension.Algebra, "the walk counts visited nodes", "count walk"),
+            Bound(StrategyDimension.Execution, "recursive tree walk", "recursive walk")),
+
+        // Visit-guard family.
+        Template(
+            typeof(VisitGuardConfigurations),
+            "UnguardedWalk",
+            Rung.FullySpecialized,
+            "Walks a tree with no visited guard, relying on unique ancestry.",
+            Bound(StrategyDimension.Topology, "the topology promise is a tree with unique ancestry", "tree"),
+            NotApplicable(StrategyDimension.Balance, "the walk never restructures the given topology"),
+            Bound(StrategyDimension.Access, "children arrive through the topology", "children view"),
+            Bound(StrategyDimension.Algebra, "the walk computes its configured reduction", "configured walk algebra"),
+            Eliminated(StrategyDimension.Workspace, "no visited guard is kept"),
+            Bound(StrategyDimension.Execution, "recursive walk", "recursive walk")),
+        Template(
+            typeof(VisitGuardConfigurations),
+            "TrackedWalk",
+            Rung.Closed,
+            "Walks any graph carrying a visited guard.",
+            Bound(StrategyDimension.Topology, "the topology may be any graph", "general graph"),
+            NotApplicable(StrategyDimension.Balance, "the walk never restructures the given topology"),
+            Bound(StrategyDimension.Access, "children arrive through the topology", "children view"),
+            Bound(StrategyDimension.Algebra, "the walk computes its configured reduction", "configured walk algebra"),
+            Bound(StrategyDimension.Workspace, "a visited guard tracks expanded vertices", "visited guard set"),
+            Bound(StrategyDimension.Execution, "guarded walk", "guarded walk")),
+
+        // Reduce-order family.
+        Template(
+            typeof(ReduceOrderConfigurations),
+            "ReduceOrder",
+            Rung.StaticallyComposed,
+            "Runs one reduce algebra over a graph under a traversal frontier order.",
+            Bound(StrategyDimension.Topology, "the reduce accepts any graph topology", "general graph"),
+            NotApplicable(StrategyDimension.Balance, "a traversal frontier has no balancing policy"),
+            Open(StrategyDimension.Access, "the frontier decides which discovered node is read next", "queue frontier", "stack frontier"),
+            Bound(StrategyDimension.Algebra, "the configured reduce algebra threads state through the walk", "configured reduce algebra"),
+            Open(StrategyDimension.Workspace, "the frontier is a queue or a stack", "queue", "stack"),
+            Open(StrategyDimension.Execution, "nodes are expanded breadth-first or depth-first", "breadth-first reduce order", "depth-first reduce order")),
+
+        // Sliding-window aggregate family.
+        Template(
+            typeof(WindowAggregateConfigurations),
+            "MonotonicDeque",
+            Rung.FullySpecialized,
+            "A monotonic deque keeps the window maximum by evicting dominated keys from its ends.",
+            Bound(StrategyDimension.Topology, "the window is a contiguous linear sequence", "linear window"),
+            NotApplicable(StrategyDimension.Arity, "a linear window has no branching arity"),
+            Bound(StrategyDimension.Storage, "an unbounded circular buffer holds the keys", "unbounded circular buffer"),
+            NotApplicable(StrategyDimension.Balance, "window order is maintained by monotonic comparison, not tree balancing"),
+            Bound(StrategyDimension.Access, "both ends of the deque are used", "both window ends"),
+            Bound(StrategyDimension.Algebra, "the maximum monoid combines window values", "maximum monoid"),
+            Bound(StrategyDimension.Execution, "compare and evict dominated keys", "monotonic comparison and eviction")),
+        Template(
+            typeof(WindowAggregateConfigurations),
+            "TwoStackWindow",
+            Rung.Closed,
+            "Two stacks of running maxima answer the maximum of the current window.",
+            Bound(StrategyDimension.Topology, "the window is a contiguous linear sequence", "linear window"),
+            NotApplicable(StrategyDimension.Arity, "a linear window has no branching arity"),
+            Bound(StrategyDimension.Storage, "two entry stacks hold the window halves", "two stacks"),
+            NotApplicable(StrategyDimension.Balance, "window order is maintained by stack transfer, not tree balancing"),
+            Bound(StrategyDimension.Access, "both ends of the window are used", "both window ends"),
+            Bound(StrategyDimension.Algebra, "the maximum monoid combines window values", "maximum monoid"),
+            Bound(StrategyDimension.Workspace, "two stacks of running maxima hold the window", "two entry stacks"),
+            Bound(StrategyDimension.Execution, "combine running maxima from two stacks", "two-stack running maximum")),
+        Template(
+            typeof(WindowAggregateConfigurations),
+            "HeapWindow",
+            Rung.Closed,
+            "A max-heap with lazy deletion answers the maximum while expired keys are skipped.",
+            Bound(StrategyDimension.Topology, "the window is a contiguous linear sequence", "linear window"),
+            NotApplicable(StrategyDimension.Arity, "a linear window has no branching arity"),
+            Bound(StrategyDimension.Storage, "a growable max-heap array holds the keys", "max-heap array"),
+            NotApplicable(StrategyDimension.Balance, "heap order is maintained by sifting, not by a balancing policy"),
+            Bound(StrategyDimension.Access, "the heap top and window frontier are read", "heap top and front pointer"),
+            Bound(StrategyDimension.Algebra, "the maximum monoid combines window values", "maximum monoid"),
+            Bound(StrategyDimension.Workspace, "the heap and position frontier hold the window", "heap and position frontier"),
+            Bound(StrategyDimension.Execution, "lazy deletion from the heap top", "lazy deletion heap")),
+        Template(
+            typeof(WindowAggregateConfigurations),
+            "ScanWindow",
+            Rung.ProblemMinimal,
+            "Scans every key currently inside the window.",
+            Bound(StrategyDimension.Topology, "the window is a contiguous linear sequence", "linear window"),
+            NotApplicable(StrategyDimension.Arity, "a linear window has no branching arity"),
+            Bound(StrategyDimension.Storage, "the input sequence window is read in place", "input sequence window"),
+            NotApplicable(StrategyDimension.Balance, "a scan keeps no structure to balance"),
+            Bound(StrategyDimension.Access, "every key in the window is visited", "every key in window"),
+            Bound(StrategyDimension.Algebra, "the maximum monoid combines window values", "maximum monoid"),
+            Eliminated(StrategyDimension.Workspace, "no auxiliary storage: the window is scanned in place"),
+            Bound(StrategyDimension.Execution, "scan every key", "scan every key")),
+        Template(
+            typeof(WindowAggregateConfigurations),
+            "BoundedMonotonicWindow",
+            Rung.StaticallyComposed,
+            "Runs compare-and-evict over an injected bounded deque storage.",
+            Bound(StrategyDimension.Topology, "the window is a contiguous linear sequence", "linear window"),
+            NotApplicable(StrategyDimension.Arity, "a linear window has no branching arity"),
+            Open(StrategyDimension.Storage, "any bounded deque realization can hold the compare-and-evict keys", "bounded deque", "capped circular deque", "capped linked deque", "capped stack-triple deque"),
+            NotApplicable(StrategyDimension.Balance, "window order is maintained by monotonic comparison, not tree balancing"),
+            Bound(StrategyDimension.Access, "both ends of the bounded storage are used", "both window ends"),
+            Bound(StrategyDimension.Algebra, "the maximum monoid combines window values", "maximum monoid"),
+            Bound(StrategyDimension.Workspace, "the injected bounded deque holds the keys", "bounded storage deque"),
+            Bound(StrategyDimension.Execution, "compare and evict over bounded storage", "compare and evict over bounded storage")),
     ];
 
     /// <summary>Gets every declared configuration's template and selected realizations.</summary>
@@ -1331,6 +1511,159 @@ public static class StrategyDimensionDeclarations
             Select(StrategyDimension.Algebra, "maximum xor over counts"),
             Select(StrategyDimension.Workspace, "sorted array"),
             Select(StrategyDimension.Execution, "sorted search per query")),
+
+        // Tree-fold evaluation family.
+        Configure(
+            typeof(TreeFoldEvaluationConfigurations), "Recursive", "TreeFoldEvaluation",
+            Select(StrategyDimension.Topology, "tree"),
+            Select(StrategyDimension.Arity, "two child slots"),
+            Select(StrategyDimension.Storage, "linked nodes"),
+            Select(StrategyDimension.Workspace, "call stack"),
+            Select(StrategyDimension.Execution, "recursive fold"),
+            Select(StrategyDimension.Algebra, "configured fold algebra")),
+        Configure(
+            typeof(TreeFoldEvaluationConfigurations), "Iterative", "TreeFoldEvaluation",
+            Select(StrategyDimension.Topology, "tree"),
+            Select(StrategyDimension.Arity, "two child slots"),
+            Select(StrategyDimension.Storage, "linked nodes"),
+            Select(StrategyDimension.Workspace, "explicit frame stack"),
+            Select(StrategyDimension.Execution, "iterative fold"),
+            Select(StrategyDimension.Algebra, "configured fold algebra")),
+
+        // Fold-tier family.
+        Configure(
+            typeof(FoldTierConfigurations), "TreeTier", "TreeFoldTier",
+            Select(StrategyDimension.Topology, "tree"),
+            Select(StrategyDimension.Access, "children view"),
+            Select(StrategyDimension.Algebra, "configured fold algebra"),
+            Select(StrategyDimension.Execution, "recursive fold")),
+        Configure(
+            typeof(FoldTierConfigurations), "DagTier", "DagFoldTier",
+            Select(StrategyDimension.Topology, "acyclic"),
+            Select(StrategyDimension.Access, "children view"),
+            Select(StrategyDimension.Algebra, "configured fold algebra"),
+            Select(StrategyDimension.Workspace, "memo of completed results"),
+            Select(StrategyDimension.Execution, "recursive memoized fold")),
+        Configure(
+            typeof(FoldTierConfigurations), "GraphTier", "GraphFoldTier",
+            Select(StrategyDimension.Topology, "general graph"),
+            Select(StrategyDimension.Access, "children view"),
+            Select(StrategyDimension.Algebra, "configured fold algebra"),
+            Select(StrategyDimension.Workspace, "memo and in-progress cycle guard"),
+            Select(StrategyDimension.Execution, "checked recursive fold")),
+
+        // Array tree-walk family.
+        Configure(
+            typeof(ArrayTreeWalkConfigurations), "ClassNodes", "ClassNodeWalk",
+            Select(StrategyDimension.Topology, "tree"),
+            Select(StrategyDimension.Arity, "two slots"),
+            Select(StrategyDimension.Storage, "linked nodes"),
+            Select(StrategyDimension.Access, "node fields"),
+            Select(StrategyDimension.Algebra, "count walk"),
+            Select(StrategyDimension.Execution, "recursive walk")),
+        Configure(
+            typeof(ArrayTreeWalkConfigurations), "ArrayIndices", "ArrayIndexWalk",
+            Select(StrategyDimension.Topology, "tree"),
+            Select(StrategyDimension.Arity, "two slots"),
+            Select(StrategyDimension.Storage, "indexed array"),
+            Select(StrategyDimension.Access, "array indices"),
+            Select(StrategyDimension.Algebra, "count walk"),
+            Select(StrategyDimension.Execution, "recursive walk")),
+
+        // Visit-guard family.
+        Configure(
+            typeof(VisitGuardConfigurations), "Unguarded", "UnguardedWalk",
+            Select(StrategyDimension.Topology, "tree"),
+            Select(StrategyDimension.Access, "children view"),
+            Select(StrategyDimension.Algebra, "configured walk algebra"),
+            Select(StrategyDimension.Execution, "recursive walk")),
+        Configure(
+            typeof(VisitGuardConfigurations), "Tracked", "TrackedWalk",
+            Select(StrategyDimension.Topology, "general graph"),
+            Select(StrategyDimension.Access, "children view"),
+            Select(StrategyDimension.Algebra, "configured walk algebra"),
+            Select(StrategyDimension.Workspace, "visited guard set"),
+            Select(StrategyDimension.Execution, "guarded walk")),
+
+        // Reduce-order family.
+        Configure(
+            typeof(ReduceOrderConfigurations), "BreadthFirst", "ReduceOrder",
+            Select(StrategyDimension.Topology, "general graph"),
+            Select(StrategyDimension.Access, "queue frontier"),
+            Select(StrategyDimension.Algebra, "configured reduce algebra"),
+            Select(StrategyDimension.Workspace, "queue"),
+            Select(StrategyDimension.Execution, "breadth-first reduce order")),
+        Configure(
+            typeof(ReduceOrderConfigurations), "DepthFirst", "ReduceOrder",
+            Select(StrategyDimension.Topology, "general graph"),
+            Select(StrategyDimension.Access, "stack frontier"),
+            Select(StrategyDimension.Algebra, "configured reduce algebra"),
+            Select(StrategyDimension.Workspace, "stack"),
+            Select(StrategyDimension.Execution, "depth-first reduce order")),
+
+        // Sliding-window aggregate family.
+        Configure(
+            typeof(WindowAggregateConfigurations), "Monotonic", "MonotonicDeque",
+            Select(StrategyDimension.Topology, "linear window"),
+            Select(StrategyDimension.Storage, "unbounded circular buffer"),
+            Select(StrategyDimension.Access, "both window ends"),
+            Select(StrategyDimension.Algebra, "maximum monoid"),
+            Select(StrategyDimension.Execution, "monotonic comparison and eviction")),
+        Configure(
+            typeof(WindowAggregateConfigurations), "TwoStacks", "TwoStackWindow",
+            Select(StrategyDimension.Topology, "linear window"),
+            Select(StrategyDimension.Storage, "two stacks"),
+            Select(StrategyDimension.Access, "both window ends"),
+            Select(StrategyDimension.Algebra, "maximum monoid"),
+            Select(StrategyDimension.Workspace, "two entry stacks"),
+            Select(StrategyDimension.Execution, "two-stack running maximum")),
+        Configure(
+            typeof(WindowAggregateConfigurations), "HeapLazy", "HeapWindow",
+            Select(StrategyDimension.Topology, "linear window"),
+            Select(StrategyDimension.Storage, "max-heap array"),
+            Select(StrategyDimension.Access, "heap top and front pointer"),
+            Select(StrategyDimension.Algebra, "maximum monoid"),
+            Select(StrategyDimension.Workspace, "heap and position frontier"),
+            Select(StrategyDimension.Execution, "lazy deletion heap")),
+        Configure(
+            typeof(WindowAggregateConfigurations), "Scanned", "ScanWindow",
+            Select(StrategyDimension.Topology, "linear window"),
+            Select(StrategyDimension.Storage, "input sequence window"),
+            Select(StrategyDimension.Access, "every key in window"),
+            Select(StrategyDimension.Algebra, "maximum monoid"),
+            Select(StrategyDimension.Execution, "scan every key")),
+        Configure(
+            typeof(WindowAggregateConfigurations), "MonotonicOverBoundedDeque", "BoundedMonotonicWindow",
+            Select(StrategyDimension.Topology, "linear window"),
+            Select(StrategyDimension.Storage, "bounded deque"),
+            Select(StrategyDimension.Access, "both window ends"),
+            Select(StrategyDimension.Algebra, "maximum monoid"),
+            Select(StrategyDimension.Workspace, "bounded storage deque"),
+            Select(StrategyDimension.Execution, "compare and evict over bounded storage")),
+        Configure(
+            typeof(WindowAggregateConfigurations), "MonotonicOverCappedCircular", "BoundedMonotonicWindow",
+            Select(StrategyDimension.Topology, "linear window"),
+            Select(StrategyDimension.Storage, "capped circular deque"),
+            Select(StrategyDimension.Access, "both window ends"),
+            Select(StrategyDimension.Algebra, "maximum monoid"),
+            Select(StrategyDimension.Workspace, "bounded storage deque"),
+            Select(StrategyDimension.Execution, "compare and evict over bounded storage")),
+        Configure(
+            typeof(WindowAggregateConfigurations), "MonotonicOverCappedLinked", "BoundedMonotonicWindow",
+            Select(StrategyDimension.Topology, "linear window"),
+            Select(StrategyDimension.Storage, "capped linked deque"),
+            Select(StrategyDimension.Access, "both window ends"),
+            Select(StrategyDimension.Algebra, "maximum monoid"),
+            Select(StrategyDimension.Workspace, "bounded storage deque"),
+            Select(StrategyDimension.Execution, "compare and evict over bounded storage")),
+        Configure(
+            typeof(WindowAggregateConfigurations), "MonotonicOverCappedStackTriple", "BoundedMonotonicWindow",
+            Select(StrategyDimension.Topology, "linear window"),
+            Select(StrategyDimension.Storage, "capped stack-triple deque"),
+            Select(StrategyDimension.Access, "both window ends"),
+            Select(StrategyDimension.Algebra, "maximum monoid"),
+            Select(StrategyDimension.Workspace, "bounded storage deque"),
+            Select(StrategyDimension.Execution, "compare and evict over bounded storage")),
     ];
 
     /// <summary>Gets the templates declared for a family declaration class.</summary>

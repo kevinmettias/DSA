@@ -35,9 +35,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 2 configurations: ClassNodes, ArrayIndices |
 | Contract | `DSAExperimentation.Experiments.Families.Traversal.ArrayTreeWalkConfigurations.IArrayTreeWalk<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (1) |
-| Composition | not yet modeled |
+| Dimension | templates 2: Topology (Bound 2); Arity (Bound 2); Storage (Bound 2); Balance (NotApplicable 2); Access (Bound 2); Algebra (Bound 2); Execution (Bound 2); selections 12 |
+| Frontier | configuration rungs: 4 Closed (1), 6 FullySpecialized (1); template rungs: 4 Closed (1), 6 FullySpecialized (1) |
+| Composition | composed templates: none; configurations with selected realizations: 2 |
 | Experimental | Admitted (2); benchmarked 2 of 2; baseline `ClassNodes`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Traversal.ArrayTreeWalkConfigurations`; benchmark `ArrayTreeWalkBenchmarks` |
 
@@ -45,8 +45,8 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ClassNodes | `DSAExperimentation.Experiments.Families.Traversal.ArrayTreeWalkConfigurations.ClassNodeWalkStrategy` | Dedicated | FullySpecialized | Admitted | - | - | - | - | - |
-| ArrayIndices | `DSAExperimentation.Experiments.Families.Traversal.ArrayTreeWalkConfigurations.ArrayIndexWalkStrategy` | General | Closed | Admitted | - | - | - | - | - |
+| ClassNodes | `DSAExperimentation.Experiments.Families.Traversal.ArrayTreeWalkConfigurations.ClassNodeWalkStrategy` | Dedicated | FullySpecialized | Admitted | - | - | ClassNodeWalk | FullySpecialized | Topology=tree, Arity=two slots, Storage=linked nodes, Access=node fields, Algebra=count walk, Execution=recursive walk |
+| ArrayIndices | `DSAExperimentation.Experiments.Families.Traversal.ArrayTreeWalkConfigurations.ArrayIndexWalkStrategy` | General | Closed | Admitted | - | - | ArrayIndexWalk | Closed | Topology=tree, Arity=two slots, Storage=indexed array, Access=array indices, Algebra=count walk, Execution=recursive walk |
 
 ## BinaryTreeFoldFormConfigurations
 
@@ -506,9 +506,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 3 configurations: TreeTier, DagTier, GraphTier |
 | Contract | `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations.IFoldTier<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (2), 6 FullySpecialized (1) |
-| Composition | not yet modeled |
+| Dimension | templates 3: Topology (Bound 3); Balance (NotApplicable 3); Access (Bound 3); Algebra (Bound 3); Workspace (Bound 2, Eliminated 1); Execution (Bound 3); selections 14 |
+| Frontier | configuration rungs: 4 Closed (2), 6 FullySpecialized (1); template rungs: 4 Closed (2), 6 FullySpecialized (1) |
+| Composition | composed templates: none; configurations with selected realizations: 3 |
 | Experimental | Admitted (3); benchmarked 3 of 3; baseline `TreeTier`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations`; benchmark `FoldTierBenchmarks`, `SkewedFoldTierBenchmarks` |
 
@@ -516,9 +516,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| TreeTier | `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations.TreeTierStrategy` | Dedicated | FullySpecialized | Admitted | - | - | - | - | - |
-| DagTier | `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations.DagTierStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| GraphTier | `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations.GraphTierStrategy` | General | Closed | Admitted | - | - | - | - | - |
+| TreeTier | `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations.TreeTierStrategy` | Dedicated | FullySpecialized | Admitted | - | - | TreeFoldTier | FullySpecialized | Topology=tree, Access=children view, Algebra=configured fold algebra, Execution=recursive fold |
+| DagTier | `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations.DagTierStrategy` | General | Closed | Admitted | - | - | DagFoldTier | Closed | Topology=acyclic, Access=children view, Algebra=configured fold algebra, Workspace=memo of completed results, Execution=recursive memoized fold |
+| GraphTier | `DSAExperimentation.Experiments.Families.Folding.FoldTierConfigurations.GraphTierStrategy` | General | Closed | Admitted | - | - | GraphFoldTier | Closed | Topology=general graph, Access=children view, Algebra=configured fold algebra, Workspace=memo and in-progress cycle guard, Execution=checked recursive fold |
 
 ## GenerationalArenaConfigurations
 
@@ -1316,9 +1316,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 2 configurations: BreadthFirst, DepthFirst |
 | Contract | `DSAExperimentation.Algorithms.Graphs.Reducing.IReduceOrderStrategy<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (2) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Topology (Bound 1); Balance (NotApplicable 1); Access (Open 1); Algebra (Bound 1); Workspace (Open 1); Execution (Open 1); selections 10 |
+| Frontier | configuration rungs: 4 Closed (2); template rungs: 2 StaticallyComposed (1) |
+| Composition | composed templates: 1 (ReduceOrder); configurations with selected realizations: 2 |
 | Experimental | Admitted (2); benchmarked 2 of 2; baseline `BreadthFirst`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Traversal.ReduceOrderConfigurations`; benchmark `ReduceOrderBenchmarks` |
 
@@ -1326,8 +1326,8 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| BreadthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.BreadthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - | - | - | - | - |
-| DepthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.DepthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - | - | - | - | - |
+| BreadthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.BreadthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - | - | ReduceOrder | StaticallyComposed | Topology=general graph, Access=queue frontier, Algebra=configured reduce algebra, Workspace=queue, Execution=breadth-first reduce order |
+| DepthFirst | `DSAExperimentation.Algorithms.Graphs.Reducing.DepthFirstReduceOrder<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - | - | ReduceOrder | StaticallyComposed | Topology=general graph, Access=stack frontier, Algebra=configured reduce algebra, Workspace=stack, Execution=depth-first reduce order |
 
 ## RetrogradeAnalysisConfigurations
 
@@ -1586,9 +1586,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 2 configurations: Recursive, Iterative |
 | Contract | `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IFoldEvaluationStrategy<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (2) |
-| Composition | not yet modeled |
+| Dimension | templates 1: Topology (Bound 1); Arity (Bound 1); Storage (Bound 1); Balance (NotApplicable 1); Algebra (Bound 1); Workspace (Open 1); Execution (Open 1); selections 12 |
+| Frontier | configuration rungs: 4 Closed (2); template rungs: 2 StaticallyComposed (1) |
+| Composition | composed templates: 1 (TreeFoldEvaluation); configurations with selected realizations: 2 |
 | Experimental | Admitted (2); benchmarked 2 of 2; baseline `Recursive`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Folding.TreeFoldEvaluationConfigurations`; benchmark `BalancedTreeFoldBenchmarks`, `SkewedTreeFoldBenchmarks` |
 
@@ -1596,8 +1596,8 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Recursive | `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.RecursiveFoldEvaluation<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - | - | - | - | - |
-| Iterative | `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IterativeFoldEvaluation<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - | - | - | - | - |
+| Recursive | `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.RecursiveFoldEvaluation<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - | - | TreeFoldEvaluation | StaticallyComposed | Topology=tree, Arity=two child slots, Storage=linked nodes, Workspace=call stack, Execution=recursive fold, Algebra=configured fold algebra |
+| Iterative | `DSAExperimentation.Algorithms.Graphs.Dags.Trees.Folding.IterativeFoldEvaluation<DSAExperimentation.DataStructures.Graphs.Dags.Trees.Binary.BinaryTreeNode<System.Int32>>` | General | Closed | Admitted | - | - | TreeFoldEvaluation | StaticallyComposed | Topology=tree, Arity=two child slots, Storage=linked nodes, Workspace=explicit frame stack, Execution=iterative fold, Algebra=configured fold algebra |
 
 ## TreeSuccessorContractsConfigurations
 
@@ -1678,9 +1678,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 2 configurations: Unguarded, Tracked |
 | Contract | `DSAExperimentation.Experiments.Families.Traversal.VisitGuardConfigurations.IVisitGuardTier<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (1), 6 FullySpecialized (1) |
-| Composition | not yet modeled |
+| Dimension | templates 2: Topology (Bound 2); Balance (NotApplicable 2); Access (Bound 2); Algebra (Bound 2); Workspace (Bound 1, Eliminated 1); Execution (Bound 2); selections 9 |
+| Frontier | configuration rungs: 4 Closed (1), 6 FullySpecialized (1); template rungs: 4 Closed (1), 6 FullySpecialized (1) |
+| Composition | composed templates: none; configurations with selected realizations: 2 |
 | Experimental | Admitted (2); benchmarked 2 of 2; baseline `Unguarded`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Traversal.VisitGuardConfigurations`; benchmark `VisitGuardBenchmarks` |
 
@@ -1688,8 +1688,8 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Unguarded | `DSAExperimentation.Experiments.Families.Traversal.VisitGuardConfigurations.UnguardedTierStrategy` | Dedicated | FullySpecialized | Admitted | - | - | - | - | - |
-| Tracked | `DSAExperimentation.Experiments.Families.Traversal.VisitGuardConfigurations.TrackedTierStrategy` | General | Closed | Admitted | - | - | - | - | - |
+| Unguarded | `DSAExperimentation.Experiments.Families.Traversal.VisitGuardConfigurations.UnguardedTierStrategy` | Dedicated | FullySpecialized | Admitted | - | - | UnguardedWalk | FullySpecialized | Topology=tree, Access=children view, Algebra=configured walk algebra, Execution=recursive walk |
+| Tracked | `DSAExperimentation.Experiments.Families.Traversal.VisitGuardConfigurations.TrackedTierStrategy` | General | Closed | Admitted | - | - | TrackedWalk | Closed | Topology=general graph, Access=children view, Algebra=configured walk algebra, Workspace=visited guard set, Execution=guarded walk |
 
 ## WeightedRepresentationConfigurations
 
@@ -1737,9 +1737,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 8 configurations: Monotonic, TwoStacks, HeapLazy, Scanned, MonotonicOverBoundedDeque, MonotonicOverCappedCircular, MonotonicOverCappedLinked, MonotonicOverCappedStackTriple |
 | Contract | `DSAExperimentation.DataStructures.Capabilities.Windows.IWindowAggregate<System.Int32>` - law suite `WindowAggregateContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (6), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 5: Topology (Bound 5); Arity (NotApplicable 5); Storage (Open 1, Bound 4); Balance (NotApplicable 5); Access (Bound 5); Algebra (Bound 5); Workspace (Bound 3, Eliminated 1); Execution (Bound 5); selections 46 |
+| Frontier | configuration rungs: 4 Closed (6), 6 FullySpecialized (1), 7 ProblemMinimal (1); template rungs: 2 StaticallyComposed (1), 4 Closed (2), 6 FullySpecialized (1), 7 ProblemMinimal (1) |
+| Composition | composed templates: 1 (BoundedMonotonicWindow); configurations with selected realizations: 8 |
 | Experimental | Measured (8); benchmarked 8 of 8; baseline `Monotonic`; incomparable 0; measured Monotonic (run 35, Established; ExecutionTime, AllocatedBytes), TwoStacks (run 35, Established; ExecutionTime, AllocatedBytes), HeapLazy (run 35, Established; ExecutionTime, AllocatedBytes), Scanned (run 35, Established; ExecutionTime, AllocatedBytes), MonotonicOverBoundedDeque (run 35, Established; ExecutionTime, AllocatedBytes), MonotonicOverCappedCircular (run 35, Established; ExecutionTime, AllocatedBytes), MonotonicOverCappedLinked (run 35, Established; ExecutionTime, AllocatedBytes), MonotonicOverCappedStackTriple (run 35, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Windows.WindowAggregateConfigurations`; benchmark `WindowAggregateImplementationBenchmarks` |
 
@@ -1747,14 +1747,14 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Monotonic | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MonotonicDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | - | - | - |
-| TwoStacks | `DSAExperimentation.DataStructures.Sequences.Aggregates.TwoStackWindow<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | - | - | - |
-| HeapLazy | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.HeapWindow<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | - | - | - |
-| Scanned | `DSAExperimentation.DataStructures.Sequences.Aggregates.ScanWindow<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum<System.Int32>>` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | - | - | - |
-| MonotonicOverBoundedDeque | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.ValueTuple<System.Int32, System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | - | - | - |
-| MonotonicOverCappedCircular | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.ValueTuple<System.Int32, System.Int32>>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | - | - | - |
-| MonotonicOverCappedLinked | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.LinkedDeque<System.ValueTuple<System.Int32, System.Int32>>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | - | - | - |
-| MonotonicOverCappedStackTriple | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<System.ValueTuple<System.Int32, System.Int32>>>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | - | - | - |
+| Monotonic | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MonotonicDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>>` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | MonotonicDeque | FullySpecialized | Topology=linear window, Storage=unbounded circular buffer, Access=both window ends, Algebra=maximum monoid, Execution=monotonic comparison and eviction |
+| TwoStacks | `DSAExperimentation.DataStructures.Sequences.Aggregates.TwoStackWindow<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | TwoStackWindow | Closed | Topology=linear window, Storage=two stacks, Access=both window ends, Algebra=maximum monoid, Workspace=two entry stacks, Execution=two-stack running maximum |
+| HeapLazy | `DSAExperimentation.DataStructures.Graphs.Dags.Trees.Heaps.HeapWindow<System.Int32, DSAExperimentation.DataStructures.Capabilities.PriorityQueues.MaxHeapOrder<System.Int32>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | HeapWindow | Closed | Topology=linear window, Storage=max-heap array, Access=heap top and front pointer, Algebra=maximum monoid, Workspace=heap and position frontier, Execution=lazy deletion heap |
+| Scanned | `DSAExperimentation.DataStructures.Sequences.Aggregates.ScanWindow<System.Int32, DSAExperimentation.Domain.Mathematics.Algebra.Monoids.Maximum<System.Int32>>` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | ScanWindow | ProblemMinimal | Topology=linear window, Storage=input sequence window, Access=every key in window, Algebra=maximum monoid, Execution=scan every key |
+| MonotonicOverBoundedDeque | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.ValueTuple<System.Int32, System.Int32>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | BoundedMonotonicWindow | StaticallyComposed | Topology=linear window, Storage=bounded deque, Access=both window ends, Algebra=maximum monoid, Workspace=bounded storage deque, Execution=compare and evict over bounded storage |
+| MonotonicOverCappedCircular | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.ValueTuple<System.Int32, System.Int32>>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | BoundedMonotonicWindow | StaticallyComposed | Topology=linear window, Storage=capped circular deque, Access=both window ends, Algebra=maximum monoid, Workspace=bounded storage deque, Execution=compare and evict over bounded storage |
+| MonotonicOverCappedLinked | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.LinkedDeque<System.ValueTuple<System.Int32, System.Int32>>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | BoundedMonotonicWindow | StaticallyComposed | Topology=linear window, Storage=capped linked deque, Access=both window ends, Algebra=maximum monoid, Workspace=bounded storage deque, Execution=compare and evict over bounded storage |
+| MonotonicOverCappedStackTriple | `DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.BoundedMonotonicWindow<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Monotonic.MaxWindowOrder<System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.ValueTuple<System.Int32, System.Int32>, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<System.ValueTuple<System.Int32, System.Int32>>>>>` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 35 (Established) | BoundedMonotonicWindow | StaticallyComposed | Topology=linear window, Storage=capped stack-triple deque, Access=both window ends, Algebra=maximum monoid, Workspace=bounded storage deque, Execution=compare and evict over bounded storage |
 
 ## XorMultisetConfigurations
 
