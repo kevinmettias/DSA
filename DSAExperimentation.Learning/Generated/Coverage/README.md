@@ -627,9 +627,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 6 configurations: HandWritten, GeneralWalk, ComposedSwapSift, ComposedHoleSift, ComposedBottomUpSift, ComposedWalkSift |
 | Contract | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.IHeapSiftStrategy<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (5), 6 FullySpecialized (1) |
-| Composition | not yet modeled |
+| Dimension | templates 3: Topology (Bound 3); Arity (Bound 3); Storage (Bound 3); Balance (NotApplicable 3); Access (Bound 3); Algebra (Bound 3); Workspace (Eliminated 3); Execution (Open 1, Bound 2); selections 36 |
+| Frontier | configuration rungs: 4 Closed (5), 6 FullySpecialized (1); template rungs: 2 StaticallyComposed (1), 4 Closed (1), 6 FullySpecialized (1) |
+| Composition | composed templates: 1 (ComposedHeapSift); configurations with selected realizations: 6 |
 | Experimental | Admitted (6); benchmarked 6 of 6; baseline `HandWritten`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations`; benchmark `HeapSiftBenchmarks` |
 
@@ -637,12 +637,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HandWritten | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.HandWrittenStrategy` | Dedicated | FullySpecialized | Admitted | - | - | - | - | - |
-| GeneralWalk | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.GeneralWalkStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| ComposedSwapSift | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.ComposedSwapSiftStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| ComposedHoleSift | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.ComposedHoleSiftStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| ComposedBottomUpSift | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.ComposedBottomUpSiftStrategy` | General | Closed | Admitted | - | - | - | - | - |
-| ComposedWalkSift | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.ComposedWalkSiftStrategy` | General | Closed | Admitted | - | - | - | - | - |
+| HandWritten | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.HandWrittenStrategy` | Dedicated | FullySpecialized | Admitted | - | - | HandWrittenSift | FullySpecialized | Topology=binary heap, Arity=two child slots, Storage=growable array buffer, Access=array indices, Algebra=min order, Execution=hand-written swap sift |
+| GeneralWalk | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.GeneralWalkStrategy` | General | Closed | Admitted | - | - | GeneralWalkSift | Closed | Topology=binary heap, Arity=two child slots, Storage=growable array buffer, Access=array indices, Algebra=min order, Execution=general top-down walk |
+| ComposedSwapSift | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.ComposedSwapSiftStrategy` | General | Closed | Admitted | - | - | ComposedHeapSift | StaticallyComposed | Topology=binary heap, Arity=two child slots, Storage=growable indexed buffer, Access=indexed buffer, Algebra=min order, Execution=swap sift |
+| ComposedHoleSift | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.ComposedHoleSiftStrategy` | General | Closed | Admitted | - | - | ComposedHeapSift | StaticallyComposed | Topology=binary heap, Arity=two child slots, Storage=growable indexed buffer, Access=indexed buffer, Algebra=min order, Execution=hole sift |
+| ComposedBottomUpSift | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.ComposedBottomUpSiftStrategy` | General | Closed | Admitted | - | - | ComposedHeapSift | StaticallyComposed | Topology=binary heap, Arity=two child slots, Storage=growable indexed buffer, Access=indexed buffer, Algebra=min order, Execution=bottom-up sift |
+| ComposedWalkSift | `DSAExperimentation.Experiments.Families.PriorityQueues.HeapSiftConfigurations.ComposedWalkSiftStrategy` | General | Closed | Admitted | - | - | ComposedHeapSift | StaticallyComposed | Topology=binary heap, Arity=two child slots, Storage=growable indexed buffer, Access=indexed buffer, Algebra=min order, Execution=general walk sift |
 
 ## IndexedPriorityQueueConfigurations
 
@@ -839,9 +839,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 8 configurations: Pairing, Leftist, Skew, Randomized, Binomial, ArrayHeapMovingElements, PairingHeapMovingElements, ScannedList |
 | Contract | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.IMeldImplementationStrategy<TSelf>` - law suite none |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (2), 6 FullySpecialized (5), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 7: Topology (Bound 7); Storage (Open 1, Bound 6); Balance (Bound 2, Eliminated 1, NotApplicable 4); Algebra (Bound 7); Workspace (Eliminated 1); Execution (Bound 7); selections 34 |
+| Frontier | configuration rungs: 4 Closed (2), 6 FullySpecialized (5), 7 ProblemMinimal (1); template rungs: 2 StaticallyComposed (1), 6 FullySpecialized (5), 7 ProblemMinimal (1) |
+| Composition | composed templates: 1 (QueueAsMeldable); configurations with selected realizations: 8 |
 | Experimental | Measured (8); benchmarked 8 of 8; baseline `Pairing`; incomparable 0; measured Pairing (run 31, Established; ExecutionTime, AllocatedBytes), Leftist (run 31, Established; ExecutionTime, AllocatedBytes), Skew (run 31, Established; ExecutionTime, AllocatedBytes), Randomized (run 31, Established; ExecutionTime, AllocatedBytes), Binomial (run 31, Established; ExecutionTime, AllocatedBytes), ArrayHeapMovingElements (run 31, Established; ExecutionTime, AllocatedBytes), PairingHeapMovingElements (run 31, Established; ExecutionTime, AllocatedBytes), ScannedList (run 31, Established; ExecutionTime, AllocatedBytes) |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations`; benchmark `MeldImplementationBenchmarks` |
 
@@ -849,14 +849,14 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Pairing | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.PairingStrategy` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| Leftist | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.LeftistStrategy` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| Skew | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.SkewStrategy` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| Randomized | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.RandomizedStrategy` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| Binomial | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.BinomialStrategy` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| ArrayHeapMovingElements | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.ArrayHeapMovingElementsStrategy` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| PairingHeapMovingElements | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.PairingHeapMovingElementsStrategy` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
-| ScannedList | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.ScannedListStrategy` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | - | - | - |
+| Pairing | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.PairingStrategy` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | PairingMeld | FullySpecialized | Topology=heap-ordered tree, Storage=linked nodes, Algebra=min order, Execution=link two roots |
+| Leftist | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.LeftistStrategy` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | LeftistMeld | FullySpecialized | Topology=heap-ordered tree, Storage=linked nodes, Balance=leftist rank, Algebra=min order, Execution=merge right spines by rank |
+| Skew | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.SkewStrategy` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | SkewMeld | FullySpecialized | Topology=heap-ordered tree, Storage=linked nodes, Algebra=min order, Execution=merge right spines with a swap |
+| Randomized | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.RandomizedStrategy` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | RandomizedMeld | FullySpecialized | Topology=heap-ordered tree, Storage=linked nodes, Algebra=min order, Execution=merge into a random child |
+| Binomial | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.BinomialStrategy` | Dedicated | FullySpecialized | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | BinomialMeld | FullySpecialized | Topology=heap-ordered tree, Storage=linked nodes, Balance=binomial rank table, Algebra=min order, Execution=binary addition |
+| ArrayHeapMovingElements | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.ArrayHeapMovingElementsStrategy` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | QueueAsMeldable | StaticallyComposed | Topology=heap-ordered priority queue, Storage=array heap, Algebra=min order, Execution=move smaller elements |
+| PairingHeapMovingElements | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.PairingHeapMovingElementsStrategy` | General | Closed | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | QueueAsMeldable | StaticallyComposed | Topology=heap-ordered priority queue, Storage=pairing heap linked nodes, Algebra=min order, Execution=move smaller elements |
+| ScannedList | `DSAExperimentation.Experiments.Families.PriorityQueues.MeldImplementationConfigurations.ScannedListStrategy` | ProblemMinimal | ProblemMinimal | Measured | ExecutionTime, AllocatedBytes | run 31 (Established) | ScanMeldQueue | ProblemMinimal | Topology=unordered list, Storage=array list, Algebra=min order, Execution=append on meld and scan for pop |
 
 ## MeldablePriorityQueueConfigurations
 
