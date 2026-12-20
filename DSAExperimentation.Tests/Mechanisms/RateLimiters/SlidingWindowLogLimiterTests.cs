@@ -7,7 +7,7 @@ namespace DSAExperimentation.Tests.Mechanisms.RateLimiters;
 // random streams of moments (repeats, gaps longer than the window, the int extremes) the two must make
 // every decision alike. The hand cases pin the rule's two edges - admission up to the limit and expiry
 // exactly one window later.
-public sealed class SlidingWindowLogLimiterTests
+public sealed partial class SlidingWindowLogLimiterTests
 {
     private const int StreamCount = 200;
     private const int EventsPerStream = 300;
