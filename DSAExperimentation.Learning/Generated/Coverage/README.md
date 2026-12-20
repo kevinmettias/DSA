@@ -163,9 +163,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 6 configurations: FixedArray, CappedCircular, CappedTwoStacks, CappedBlocks, CappedLinked, CappedShifting |
 | Contract | `DSAExperimentation.DataStructures.Sequences.Deques.IBoundedDeque<System.Int32>` - law suite `BoundedDequeContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (5), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 2: Identity (Bound 2); Storage (Open 1, Bound 1); Balance (NotApplicable 2); Access (Bound 2); Workspace (Bound 2); Execution (Bound 2); selections 30 |
+| Frontier | configuration rungs: 4 Closed (5), 7 ProblemMinimal (1); template rungs: 2 StaticallyComposed (1), 4 Closed (1) |
+| Composition | composed templates: 1 (CappedDeque); configurations with selected realizations: 6 |
 | Experimental | Verified (6); benchmarked 6 of 6; baseline `FixedArray`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.BoundedDequeConfigurations`; benchmark `BoundedDequeImplementationBenchmarks` |
 
@@ -173,12 +173,12 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FixedArray | `DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| CappedCircular | `DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.Int32>>` | General | Closed | Verified | - | - | - | - | - |
-| CappedTwoStacks | `DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.TwoStackDeque<System.Int32>>` | General | Closed | Verified | - | - | - | - | - |
-| CappedBlocks | `DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.BlockDeque<System.Int32>>` | General | Closed | Verified | - | - | - | - | - |
-| CappedLinked | `DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.LinkedDeque<System.Int32>>` | General | Closed | Verified | - | - | - | - | - |
-| CappedShifting | `DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.ShiftingDeque<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - | - | - | - | - |
+| FixedArray | `DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.Int32>` | General | Closed | Verified | - | - | BoundedDeque | Closed | Identity=integer values, Storage=fixed array of capacity, Access=both ends, Workspace=fixed array, Execution=ring arithmetic over derived capacity |
+| CappedCircular | `DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.Int32>>` | General | Closed | Verified | - | - | CappedDeque | StaticallyComposed | Identity=integer values, Storage=circular deque, Access=both ends, Workspace=wrapped deque storage, Execution=cap check then forward to wrapped deque |
+| CappedTwoStacks | `DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.TwoStackDeque<System.Int32>>` | General | Closed | Verified | - | - | CappedDeque | StaticallyComposed | Identity=integer values, Storage=two-stack deque, Access=both ends, Workspace=wrapped deque storage, Execution=cap check then forward to wrapped deque |
+| CappedBlocks | `DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.BlockDeque<System.Int32>>` | General | Closed | Verified | - | - | CappedDeque | StaticallyComposed | Identity=integer values, Storage=block deque, Access=both ends, Workspace=wrapped deque storage, Execution=cap check then forward to wrapped deque |
+| CappedLinked | `DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.LinkedDeque<System.Int32>>` | General | Closed | Verified | - | - | CappedDeque | StaticallyComposed | Identity=integer values, Storage=linked deque, Access=both ends, Workspace=wrapped deque storage, Execution=cap check then forward to wrapped deque |
+| CappedShifting | `DSAExperimentation.DataStructures.Sequences.Deques.CappedDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.ShiftingDeque<System.Int32>>` | ProblemMinimal | ProblemMinimal | Verified | - | - | CappedDeque | StaticallyComposed | Identity=integer values, Storage=shifting deque, Access=both ends, Workspace=wrapped deque storage, Execution=cap check then forward to wrapped deque |
 
 ## BoundedQueueConfigurations
 
@@ -186,9 +186,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 5 configurations: FixedArray, FixedArrayDeque, CappedCircular, CappedLinked, CappedTwoStacks |
 | Contract | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.IBoundedQueue<System.Int32>` - law suite `BoundedQueueContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (4), 6 FullySpecialized (1) |
-| Composition | not yet modeled |
+| Dimension | templates 3: Identity (Bound 3); Storage (Open 1, Bound 2); Balance (NotApplicable 3); Access (Bound 3); Workspace (Bound 3); Execution (Bound 3); selections 25 |
+| Frontier | configuration rungs: 4 Closed (4), 6 FullySpecialized (1); template rungs: 2 StaticallyComposed (1), 4 Closed (2) |
+| Composition | composed templates: 1 (CappedQueue); configurations with selected realizations: 5 |
 | Experimental | Verified (5); benchmarked 5 of 5; baseline `FixedArray`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.BoundedQueueConfigurations`; benchmark `BoundedQueueImplementationBenchmarks` |
 
@@ -196,11 +196,11 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FixedArray | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedQueue<System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| FixedArrayDeque | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedDequeAsBoundedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.Int32>>` | General | Closed | Verified | - | - | - | - | - |
-| CappedCircular | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<System.Int32>>` | General | Closed | Verified | - | - | - | - | - |
-| CappedLinked | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.LinkedQueue<System.Int32>>` | General | Closed | Verified | - | - | - | - | - |
-| CappedTwoStacks | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.DequeAsQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.TwoStackDeque<System.Int32>>>` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
+| FixedArray | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedQueue<System.Int32>` | General | Closed | Verified | - | - | BoundedQueue | Closed | Identity=integer values, Storage=fixed array of capacity, Access=front and back only, Workspace=fixed array, Execution=ring arithmetic over derived capacity |
+| FixedArrayDeque | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.BoundedDequeAsBoundedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.BoundedDeque<System.Int32>>` | General | Closed | Verified | - | - | BoundedDequeAsBoundedQueue | Closed | Identity=integer values, Storage=bounded deque fixed array, Access=front and back only, Workspace=bounded deque storage, Execution=forward to deque ends |
+| CappedCircular | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.Queue<System.Int32>>` | General | Closed | Verified | - | - | CappedQueue | StaticallyComposed | Identity=integer values, Storage=circular queue, Access=front and back only, Workspace=wrapped queue storage, Execution=cap check then forward to wrapped queue |
+| CappedLinked | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.LinkedQueue<System.Int32>>` | General | Closed | Verified | - | - | CappedQueue | StaticallyComposed | Identity=integer values, Storage=linked queue, Access=front and back only, Workspace=wrapped queue storage, Execution=cap check then forward to wrapped queue |
+| CappedTwoStacks | `DSAExperimentation.DataStructures.Sequences.Deques.Queues.CappedQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Queues.DequeAsQueue<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.TwoStackDeque<System.Int32>>>` | Dedicated | FullySpecialized | Verified | - | - | CappedQueue | StaticallyComposed | Identity=integer values, Storage=two-stack deque, Access=front and back only, Workspace=wrapped queue storage, Execution=cap check then forward to wrapped queue |
 
 ## BufferCapacityConfigurations
 
@@ -428,9 +428,9 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 | --- | --- |
 | Family | 8 configurations: Circular, Linked, TwoStacks, Blocks, Shifting, StackTriple, StackTripleOverLinkedStacks, StackTripleOverDequeStacks |
 | Contract | `DSAExperimentation.DataStructures.Sequences.Deques.IDeque<System.Int32>` - law suite `DequeContractTests` |
-| Dimension | strategy dimensions not yet modeled |
-| Frontier | rungs: 4 Closed (5), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
-| Composition | not yet modeled |
+| Dimension | templates 6: Identity (Bound 6); Storage (Open 1, Bound 5); Balance (NotApplicable 6); Access (Bound 6); Workspace (Bound 6); Execution (Bound 6); selections 40 |
+| Frontier | configuration rungs: 4 Closed (5), 6 FullySpecialized (2), 7 ProblemMinimal (1); template rungs: 2 StaticallyComposed (1), 4 Closed (2), 6 FullySpecialized (2), 7 ProblemMinimal (1) |
+| Composition | composed templates: 1 (StackTripleDeque); configurations with selected realizations: 8 |
 | Experimental | Verified (8); benchmarked 6 of 8; baseline `Circular`; incomparable 0; measured none |
 | Discovery | declared by `DSAExperimentation.Experiments.Families.Sequences.DequeConfigurations`; benchmark `DequeImplementationBenchmarks` |
 
@@ -438,14 +438,14 @@ standing is exploratory or established under ARCHITECTURE 21.5.
 
 | Configuration | Closed type | Role | Rung | Status | Metric | Measurement | Template | Template rung | Dimensions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Circular | `DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
-| Linked | `DSAExperimentation.DataStructures.Sequences.Deques.LinkedDeque<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | - | - | - |
-| TwoStacks | `DSAExperimentation.DataStructures.Sequences.Deques.TwoStackDeque<System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| Blocks | `DSAExperimentation.DataStructures.Sequences.Deques.BlockDeque<System.Int32>` | General | Closed | Verified | - | - | - | - | - |
-| Shifting | `DSAExperimentation.DataStructures.Sequences.Deques.ShiftingDeque<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - | - | - | - |
-| StackTriple | `DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<System.Int32>>` | General | Closed | Verified | - | - | - | - | - |
-| StackTripleOverLinkedStacks | `DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.LinkedStack<System.Int32>>` | General | Closed | Verified | - | - | - | - | - |
-| StackTripleOverDequeStacks | `DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.DequeAsStack<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.Int32>>>` | General | Closed | Verified | - | - | - | - | - |
+| Circular | `DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | CircularDeque | FullySpecialized | Identity=integer values, Storage=circular array buffer, Access=both ends, Workspace=circular buffer, Execution=ring buffer indexing |
+| Linked | `DSAExperimentation.DataStructures.Sequences.Deques.LinkedDeque<System.Int32>` | Dedicated | FullySpecialized | Verified | - | - | LinkedDeque | FullySpecialized | Identity=integer values, Storage=linked nodes, Access=both ends, Workspace=node links, Execution=linked end operations |
+| TwoStacks | `DSAExperimentation.DataStructures.Sequences.Deques.TwoStackDeque<System.Int32>` | General | Closed | Verified | - | - | TwoStackDeque | Closed | Identity=integer values, Storage=two array stacks, Access=both ends, Workspace=two stacks, Execution=split and move older half |
+| Blocks | `DSAExperimentation.DataStructures.Sequences.Deques.BlockDeque<System.Int32>` | General | Closed | Verified | - | - | BlockDeque | Closed | Identity=integer values, Storage=linked blocks of arrays, Access=both ends, Workspace=blocks of arrays, Execution=block index arithmetic |
+| Shifting | `DSAExperimentation.DataStructures.Sequences.Deques.ShiftingDeque<System.Int32>` | ProblemMinimal | ProblemMinimal | Verified | - | - | ShiftingDeque | ProblemMinimal | Identity=integer values, Storage=single shifting array, Access=both ends, Workspace=one array, Execution=shift elements on front changes |
+| StackTriple | `DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.Stack<System.Int32>>` | General | Closed | Verified | - | - | StackTripleDeque | StaticallyComposed | Identity=integer values, Storage=array stacks, Access=both ends, Workspace=three stacks, Execution=split and refill sides |
+| StackTripleOverLinkedStacks | `DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.LinkedStack<System.Int32>>` | General | Closed | Verified | - | - | StackTripleDeque | StaticallyComposed | Identity=integer values, Storage=linked stacks, Access=both ends, Workspace=three stacks, Execution=split and refill sides |
+| StackTripleOverDequeStacks | `DSAExperimentation.DataStructures.Sequences.Deques.StackTripleDeque<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Stacks.DequeAsStack<System.Int32, DSAExperimentation.DataStructures.Sequences.Deques.Deque<System.Int32>>>` | General | Closed | Verified | - | - | StackTripleDeque | StaticallyComposed | Identity=integer values, Storage=deque stacks, Access=both ends, Workspace=three stacks, Execution=split and refill sides |
 
 ## DisjointSetsConfigurations
 
