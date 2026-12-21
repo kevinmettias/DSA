@@ -11,6 +11,7 @@ internal static class ClimbingStairsSolution
     // The textbook arm the memoized recurrence is measured against: the identical
     // recurrence rolled forward from two running totals, so it pays neither
     // Memoizer's dictionary probe per state nor a call stack as deep as stepCount.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int CountWaysByIterativeRollingTotals(int stepCount)
     {
         var previous = 1; // ways(0)
@@ -24,6 +25,7 @@ internal static class ClimbingStairsSolution
         return current;
     }
 
+    [StrategyRoles(StrategyRole.Composed)]
     public static int CountWaysByMemoizedRecurrence(int stepCount) =>
         Memoizer.Memoize<int, int>(stepCount, new WaysFromPreviousTwoSteps());
 

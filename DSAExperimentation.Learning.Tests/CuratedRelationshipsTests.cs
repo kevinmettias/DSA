@@ -89,15 +89,15 @@ public sealed partial class CuratedRelationshipsTests
     }
 
     [Fact]
-    public void EveryCuratedStrategy_BelongsToASliceProblem()
+    public void EveryCuratedStrategy_BelongsToACuratedProblem()
     {
-        var sliceProblems = SliceProblems.All.ToHashSet();
+        var curatedProblems = CuratedProblems.All.ToHashSet();
 
         AssertNoFindings(
             CuratedRelationships.All
                 .Where(relationship => relationship.From.Kind == RelationshipEndKind.Strategy
-                    && !sliceProblems.Contains(relationship.From.Type))
-                .Select(relationship => $"{relationship.From.Identity} is curated outside the two slices.")
+                    && !curatedProblems.Contains(relationship.From.Type))
+                .Select(relationship => $"{relationship.From.Identity} is curated outside the curated problems.")
                 .ToList());
     }
 

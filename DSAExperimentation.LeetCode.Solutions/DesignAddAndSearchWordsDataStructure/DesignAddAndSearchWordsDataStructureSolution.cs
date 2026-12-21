@@ -24,8 +24,10 @@ internal static class DesignAddAndSearchWordsDataStructureSolution
 {
     // Each strategy as LeetCode's constructor makes it, so the catalog harness can make the object its call
     // scripts run on (ARCHITECTURE 17.13).
+    [StrategyRoles(StrategyRole.Reference)]
     public static IWordDictionaryStrategy CreateByLinearScan() => new WordDictionaryByLinearScan();
 
+    [StrategyRoles(StrategyRole.Composed)]
     public static IWordDictionaryStrategy CreateByTrie() => new WordDictionaryByTrie();
 
     // The shared surface both strategies implement, so the test and benchmark

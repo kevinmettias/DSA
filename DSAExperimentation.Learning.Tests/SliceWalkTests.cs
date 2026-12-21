@@ -197,7 +197,8 @@ public sealed partial class SliceWalkTests
                 ("balanced-binary-tree", BinaryTreeFold.BalancedVerdict),
                 ("minimum-depth-of-binary-tree", BinaryTreeFold.ShortestLeaf),
                 ("binary-tree-maximum-path-sum", BinaryTreeFold.BentPathExtremum),
-                ("diameter-of-binary-tree", BinaryTreeFold.DiameterMeasure)),
+                ("diameter-of-binary-tree", BinaryTreeFold.DiameterMeasure),
+                ("house-robber-iii", BinaryTreeFold.IncludeExcludeOptimum)),
             ApplicationLinesOf(typeof(BinaryTreeFold)));
         Assert.Empty(Pages.Value[typeof(DagFold)].Applications);
         Assert.Empty(Pages.Value[typeof(GraphFold)].Applications);
@@ -205,6 +206,7 @@ public sealed partial class SliceWalkTests
         var foldSlugs = new[] { typeof(GraphFold), typeof(DagFold), typeof(TreeFold), typeof(BinaryTreeFold) }
             .SelectMany(concept => Pages.Value[concept].Applications.SelectMany(group => group.Problems))
             .Select(problem => problem.TitleSlug)
+            .Where(FoldSlugs.Contains)
             .Distinct(StringComparer.Ordinal)
             .Order(StringComparer.Ordinal)
             .ToList();
@@ -271,12 +273,17 @@ public sealed partial class SliceWalkTests
             page => Assert.Contains(pairs, pair => pair.List == page.RelativePath));
         Assert.NotEmpty(EntryLines(ContentOf(StudyPages.AllBlindPagePath)));
 
+        var curatedFoldSlugs = FoldSlugs.Append("house-robber-iii").Order(StringComparer.Ordinal).ToList();
+        var curatedSlugs = CuratedProblems.All
+            .Select(SlugOfProblem)
+            .Distinct(StringComparer.Ordinal)
+            .Order(StringComparer.Ordinal)
+            .ToList();
+
         Assert.Equal(MonotoneSlugs, SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));
-        Assert.Equal(FoldSlugs, SlugsIn(StudyPages.BlindPagePath(ConceptFamily.RecursiveDecomposition)));
+        Assert.Equal(curatedFoldSlugs, SlugsIn(StudyPages.BlindPagePath(ConceptFamily.RecursiveDecomposition)));
         Assert.Empty(SlugsIn(StudyPages.BlindPagePath(ConceptFamily.DependencyEvaluation)));
-        Assert.Equal(
-            MonotoneSlugs.Union(FoldSlugs, StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList(),
-            SlugsIn(StudyPages.AllBlindPagePath));
+        Assert.Equal(curatedSlugs, SlugsIn(StudyPages.AllBlindPagePath));
     }
 
     // Each listed strategy is a curated reduction to the concept through the variation the page
@@ -289,7 +296,7 @@ public sealed partial class SliceWalkTests
             {
                 foreach (var strategy in problem.Strategies)
                 {
-                    var solution = SliceProblems.All.Single(candidate =>
+                    var solution = CuratedProblems.All.Single(candidate =>
                         StrategySet.NamesIn(candidate).Contains(strategy.Name, StringComparer.Ordinal));
 
                     Assert.Contains(

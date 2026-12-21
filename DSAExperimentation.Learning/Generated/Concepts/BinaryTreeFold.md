@@ -291,6 +291,13 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the tree is in the range [0, 10^4].; -100 <= Node.val <= 100
   - `MaxDepthByRecursion` [Reference] — judged 100, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Include/exclude optimum
+
+- **[House Robber III](../Problems/house-robber-iii.md)** (`house-robber-iii`)
+  - constraints: The number of nodes in the tree is in the range [1, 10^4].; 0 <= Node.val <= 10^4
+  - `RobByRecursivePair` [Reference] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+  - `RobByTreeFoldAlgebra` [Composed] — judged 91, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Shortest leaf
 
 - **[Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)** (`minimum-depth-of-binary-tree`)

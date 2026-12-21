@@ -20,6 +20,7 @@ internal static class CoinChangeSolution
     // The textbook bottom-up tabulation. Deliberately written without this repo's
     // primitives - it is the arm the memoized strategy has to justify itself
     // against.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int FewestCoinsByTabulation(int[] coins, int amount)
     {
         var dp = new int[amount + 1];
@@ -48,6 +49,7 @@ internal static class CoinChangeSolution
     // from.
     private static int FewestCoinsFor(int[] dp, int amount) => dp[amount];
 
+    [StrategyRoles(StrategyRole.Composed)]
     [LeetCodeReach(typeof(CoinChangeReach))]
     public static int FewestCoinsByMemoization(int[] coins, int amount)
     {

@@ -18,7 +18,10 @@ public sealed partial class SliceConceptSectionsTests
                 "DAG fold",
                 "Graph fold",
                 "Lower bound over a sorted array",
+                "Memoized recurrence",
                 "Monotone boundary search",
+                "Prefix key index",
+                "Suffix text index",
                 "Tree fold",
             ],
             SliceConcepts().Select(conceptType => ConceptSet.InstanceOf(conceptType).Title).ToList());

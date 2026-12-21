@@ -571,7 +571,35 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+### Ascending tabulation
+
+- **[Coin Change](../Problems/coin-change.md)** (`coin-change`)
+  - constraints: 1 <= coins.length <= 12; 1 <= coins[i] <= 2^31 - 1; 0 <= amount <= 10^4
+  - `FewestCoinsByTabulation` [Reference] — judged 116, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
+
+### Dictionary states
+
+- **[Best Time to Buy and Sell Stock III](../Problems/best-time-to-buy-and-sell-stock-iii.md)** (`best-time-to-buy-and-sell-stock-iii`)
+  - constraints: 1 <= prices.length <= 10^5; 0 <= prices[i] <= 10^5
+  - `MaxProfitByTransactionMemoization` [Composed] — judged 112, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Climbing Stairs](../Problems/climbing-stairs.md)** (`climbing-stairs`)
+  - constraints: 1 <= n <= 45
+  - `CountWaysByMemoizedRecurrence` [Composed] — judged 16, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Coin Change](../Problems/coin-change.md)** (`coin-change`)
+  - constraints: 1 <= coins.length <= 12; 1 <= coins[i] <= 2^31 - 1; 0 <= amount <= 10^4
+  - `FewestCoinsByMemoization` [Composed] — judged 5, differential 0, execution only 0, not applicable 0, skipped 120, failed 0
+
+- **[Extra Characters in a String](../Problems/extra-characters-in-a-string.md)** (`extra-characters-in-a-string`)
+  - constraints: 1 <= s.length <= 50; 1 <= dictionary.length <= 50; 1 <= dictionary[i].length <= 50; dictionary[i] and s consists of only lowercase English letters; dictionary contains distinct words
+  - `MinExtraCharsByTriePrunedScan` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+### Rolling window
+
+- **[Climbing Stairs](../Problems/climbing-stairs.md)** (`climbing-stairs`)
+  - constraints: 1 <= n <= 45
+  - `CountWaysByIterativeRollingTotals` [Reference] — judged 16, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ## Proposed applications
 

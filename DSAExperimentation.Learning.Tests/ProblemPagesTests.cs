@@ -28,9 +28,9 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
-    public void Render_WritesAPageForEverySliceProblemAndTheReadme()
+    public void Render_WritesAPageForEveryCuratedProblemAndTheReadme()
     {
-        Assert.Equal(SliceProblems.All.Count + 1, Pages.Value.Count);
+        Assert.Equal(CuratedProblems.All.Count + 1, Pages.Value.Count);
         Assert.Contains(Pages.Value, page => page.RelativePath == ProblemPages.ReadmePath);
     }
 
@@ -105,7 +105,7 @@ public sealed partial class ProblemPagesTests
     {
         var content = Pages.Value.Single(page => page.RelativePath == ProblemPages.ReadmePath).Content;
 
-        foreach (var problem in SliceProblems.All)
+        foreach (var problem in CuratedProblems.All)
         {
             var page = ProblemPages.RelativePathOf(problem);
 
@@ -118,7 +118,7 @@ public sealed partial class ProblemPagesTests
     {
         var content = Pages.Value.Single(page => page.RelativePath == ProblemPages.ReadmePath).Content;
 
-        foreach (var problem in SliceProblems.All)
+        foreach (var problem in CuratedProblems.All)
         {
             var concepts = ProblemReductions.Of(problem).SelectMany(reduction => reduction.Concepts).Distinct();
 

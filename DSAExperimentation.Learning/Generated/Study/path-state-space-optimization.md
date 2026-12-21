@@ -21,7 +21,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 
 ### Ascending tabulation
 
-- none
+- [Coin Change](https://leetcode.com/problems/coin-change/) · [study page](../Problems/coin-change.md)
 
 ### Dense states
 
@@ -29,11 +29,14 @@ with frontier exploration, as the architecture's overlapping families intend.
 
 ### Dictionary states
 
-- none
+- [Best Time to Buy and Sell Stock III](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/) · [study page](../Problems/best-time-to-buy-and-sell-stock-iii.md)
+- [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) · [study page](../Problems/climbing-stairs.md)
+- [Coin Change](https://leetcode.com/problems/coin-change/) · [study page](../Problems/coin-change.md)
+- [Extra Characters in a String](https://leetcode.com/problems/extra-characters-in-a-string/) · [study page](../Problems/extra-characters-in-a-string.md)
 
 ### Rolling window
 
-- none
+- [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) · [study page](../Problems/climbing-stairs.md)
 
 ## [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md)
 

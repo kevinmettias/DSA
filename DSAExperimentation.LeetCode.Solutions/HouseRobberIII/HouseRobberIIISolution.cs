@@ -18,6 +18,7 @@ internal static class HouseRobberIIISolution
     // The textbook answer: a hand-rolled post-order recursion returning the
     // (Robbed, NotRobbed) pair directly. Deliberately written without this repo's
     // fold engine - it is the arm TreeFold has to justify itself against.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int RobByRecursivePair(BinaryTreeNode<int> root)
     {
         var (robbed, notRobbed) = Gain(root);
@@ -26,6 +27,7 @@ internal static class HouseRobberIIISolution
 
     // This repo's own TreeFold engine closed over RobFoldAlgebra - the same
     // composition CountWaysToBuildRoomsInAnAntColony uses over its own algebra.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int RobByTreeFoldAlgebra(BinaryTreeNode<int> root)
     {
         var (robbed, notRobbed) = TreeFold.Fold<

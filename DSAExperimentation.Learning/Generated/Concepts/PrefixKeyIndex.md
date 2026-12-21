@@ -259,7 +259,19 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
-- none
+### Packed slots
+
+- **[Counting Words With a Given Prefix](../Problems/counting-words-with-a-given-prefix.md)** (`counting-words-with-a-given-prefix`)
+  - constraints: 1 <= words.length <= 100; 1 <= words[i].length, pref.length <= 100; words[i] and pref consist of lowercase English letters.
+  - `CountWordsWithPrefixByTriePerWord` [Composed] — judged 153, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Design Add and Search Words Data Structure](../Problems/design-add-and-search-words-data-structure.md)** (`design-add-and-search-words-data-structure`)
+  - constraints: 1 <= word.length <= 25; word in addWord consists of lowercase English letters.; word in search consist of '.' or lowercase English letters.; There will be at most 2 dots in word for search queries.; At most 10^4 calls will be made to addWord and search.
+  - `CreateByTrie` [Composed] — judged 1, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Extra Characters in a String](../Problems/extra-characters-in-a-string.md)** (`extra-characters-in-a-string`)
+  - constraints: 1 <= s.length <= 50; 1 <= dictionary.length <= 50; 1 <= dictionary[i].length <= 50; dictionary[i] and s consists of only lowercase English letters; dictionary contains distinct words
+  - `MinExtraCharsByTriePrunedScan` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ## Proposed applications
 

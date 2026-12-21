@@ -54,6 +54,10 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) · [study page](../Problems/maximum-depth-of-binary-tree.md)
 
+### Include/exclude optimum
+
+- [House Robber III](https://leetcode.com/problems/house-robber-iii/) · [study page](../Problems/house-robber-iii.md)
+
 ### Shortest leaf
 
 - [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/) · [study page](../Problems/minimum-depth-of-binary-tree.md)

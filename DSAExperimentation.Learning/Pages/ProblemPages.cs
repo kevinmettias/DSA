@@ -38,7 +38,7 @@ internal static class ProblemPages
 
     internal static IReadOnlyList<GeneratedPage> Render()
     {
-        var problems = SliceProblems.All
+        var problems = CuratedProblems.All
             .OrderBy(ConceptApplications.SlugOf, StringComparer.Ordinal)
             .ToList();
 

@@ -16,11 +16,13 @@ internal static class BestTimeToBuyAndSellStockIIISolution
 
     // Unmemoized recursion over the state machine - up to 2 branches per day,
     // genuinely exponential, the arm the memoized strategy has to beat.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int MaxProfitByBruteForce(int[] prices) =>
         BestTimeToBuyAndSellStockIVSolution.MaxProfitByBruteForce(prices, TransactionCap);
 
     // The same recurrence through Algorithms.Search.DynamicProgramming.Memoizer, so each of
     // the at-most 2 * n * 3 distinct states is solved once.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int MaxProfitByTransactionMemoization(int[] prices) =>
         BestTimeToBuyAndSellStockIVSolution.MaxProfitByTransactionMemoization(prices, TransactionCap);
 }

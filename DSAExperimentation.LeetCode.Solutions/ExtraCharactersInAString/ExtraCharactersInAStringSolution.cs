@@ -34,6 +34,7 @@ internal static class ExtraCharactersInAStringSolution
 {
     // The naive arm: hash every substring against the dictionary. Internals are
     // deliberately all BCL.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int MinExtraCharsByHashSetFullScan(string text, string[] dictionary)
     {
         var words = new HashSet<string>(dictionary);
@@ -60,6 +61,7 @@ internal static class ExtraCharactersInAStringSolution
 
     // This repo's own arm: a trie over the lowercase letters prunes the candidate scan the moment the prefix
     // leaves the dictionary, and Memoizer carries the recurrence over start indices.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int MinExtraCharsByTriePrunedScan(string text, string[] dictionary)
     {
         var words = BuildTrie(dictionary);

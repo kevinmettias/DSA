@@ -29,7 +29,9 @@ structure it uses.
 
 ### Packed slots
 
-- none
+- [Counting Words With a Given Prefix](https://leetcode.com/problems/counting-words-with-a-given-prefix/) · [study page](../Problems/counting-words-with-a-given-prefix.md)
+- [Design Add and Search Words Data Structure](https://leetcode.com/problems/design-add-and-search-words-data-structure/) · [study page](../Problems/design-add-and-search-words-data-structure.md)
+- [Extra Characters in a String](https://leetcode.com/problems/extra-characters-in-a-string/) · [study page](../Problems/extra-characters-in-a-string.md)
 
 ## [Suffix text index](../Concepts/SuffixTextIndex.md)
 

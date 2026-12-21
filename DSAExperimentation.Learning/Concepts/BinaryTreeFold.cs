@@ -52,4 +52,12 @@ internal sealed record BinaryTreeFold : Concept
         Title = "Diameter measure",
         Change = "each node returns the best path through it beside its height, and the best seen at the root is the answer",
     };
+
+    // Each node returns the best total under the include/exclude pair of mutually exclusive choices.
+    public static Variation IncludeExcludeOptimum { get; } = new()
+    {
+        Concept = typeof(BinaryTreeFold),
+        Title = "Include/exclude optimum",
+        Change = "each node returns the best total when it is chosen and when it is not, so adjacent choices stay incompatible",
+    };
 }

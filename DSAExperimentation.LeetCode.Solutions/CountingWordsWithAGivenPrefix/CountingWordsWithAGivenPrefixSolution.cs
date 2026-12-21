@@ -22,6 +22,7 @@ internal static class CountingWordsWithAGivenPrefixSolution
     // The textbook answer: string.StartsWith per word. Deliberately written with nothing
     // but the BCL - it is the arm the Trie composition below has to justify itself
     // against.
+    [StrategyRoles(StrategyRole.Reference)]
     public static int CountWordsWithPrefixByStartsWithScan(string[] words, string pref)
     {
         var count = 0;
@@ -41,6 +42,7 @@ internal static class CountingWordsWithAGivenPrefixSolution
     // "insert 'apple', then HasPrefix('app') is true" pairing (LC 208), re-run per word. A
     // fresh Trie per word is what keeps the question "does THIS word start with pref"
     // rather than "does any word so far".
+    [StrategyRoles(StrategyRole.Composed)]
     public static int CountWordsWithPrefixByTriePerWord(string[] words, string pref)
     {
         var count = 0;
