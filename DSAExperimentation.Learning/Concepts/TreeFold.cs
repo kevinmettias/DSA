@@ -195,4 +195,22 @@ internal sealed record TreeFold : Concept
         Title = "Nested-scope expansion",
         Change = "each bracketed repeat group captures its enclosing accumulator, recursively expands its interior, and appends that result the requested number of times",
     };
+
+    // Fully nested operator groups form an expression tree whose operators combine their
+    // evaluated operands as each closing delimiter collapses the innermost subtree.
+    public static Variation ExpressionScopeFold { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Expression-scope fold",
+        Change = "nested operator groups form an expression tree, so each closing delimiter folds the innermost operator over its already-evaluated operands",
+    };
+
+    // Postfix tokens are leaves and operators; each operator combines the two most recent
+    // subtree values on the stack, reducing an implicit expression tree bottom-up.
+    public static Variation PostfixStackFold { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Postfix stack fold",
+        Change = "postfix operands push subtree values and each operator combines the two most recent results, folding the implicit expression tree bottom-up",
+    };
 }

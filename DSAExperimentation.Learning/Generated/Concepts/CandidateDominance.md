@@ -367,6 +367,16 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= nums.length <= 10^5; 1 <= nums[i] <= 10^9
   - `TotalStepsByMonotonicStackSweep` [no role] — judged 114, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
+### Pair cancellation
+
+- **[Majority Element](../Problems/majority-element.md)** (`majority-element`)
+  - constraints: n == nums.length; 1 <= n <= 5 * 10^4; -10^9 <= nums[i] <= 10^9; The input is generated such that a majority element will exist in the array.
+  - `MajorityByBoyerMooreVoting` [no role] — judged 38, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
+- **[Majority Element II](../Problems/majority-element-ii.md)** (`majority-element-ii`)
+  - constraints: 1 <= nums.length <= 5 * 10^4; -10^9 <= nums[i] <= 10^9
+  - `MajorityByExtendedBoyerMooreVoting` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Paired extrema
 
 - **[Continuous Subarrays](../Problems/continuous-subarrays.md)** (`continuous-subarrays`)
@@ -396,6 +406,12 @@ strategies whose code reaches it, or both.
 - **[Maximum Elegance of a K-Length Subsequence](../Problems/maximum-elegance-of-a-k-length-subsequence.md)** (`maximum-elegance-of-a-k-length-subsequence`)
   - constraints: 1 <= items.length == n <= 10^5; items[i].length == 2; items[i][0] == profiti; items[i][1] == categoryi; 1 <= profiti <= 10^9; 1 <= categoryi <= n; 1 <= k <= n
   - `MaximumEleganceByRepoPrimitives` [no role] — judged 111, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Stack collision resolution
+
+- **[Asteroid Collision](../Problems/asteroid-collision.md)** (`asteroid-collision`)
+  - constraints: 2 <= asteroids.length <= 10^4; -1000 <= asteroids[i] <= 1000; asteroids[i] != 0
+  - `SimulateByStackPass` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
 ### Sweep extreme bound
 

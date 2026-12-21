@@ -764,6 +764,18 @@ using DSAExperimentation.LeetCode.Solutions.DecodeString;
 using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfSwapsToMakeTheStringBalanced;
 using DSAExperimentation.LeetCode.Solutions.MinimumInsertionsToBalanceAParenthesesString;
 using DSAExperimentation.LeetCode.Solutions.CountValidSequences;
+using DSAExperimentation.LeetCode.Solutions.GasStation;
+using DSAExperimentation.LeetCode.Solutions.MajorityElement;
+using DSAExperimentation.LeetCode.Solutions.MajorityElementII;
+using DSAExperimentation.LeetCode.Solutions.ParsingABooleanExpression;
+using DSAExperimentation.LeetCode.Solutions.BasicCalculator;
+using DSAExperimentation.LeetCode.Solutions.EvaluateReversePolishNotation;
+using DSAExperimentation.LeetCode.Solutions.CheckIfAParenthesesStringCanBeValid;
+using DSAExperimentation.LeetCode.Solutions.MinimumAddToMakeParenthesesValid;
+using DSAExperimentation.LeetCode.Solutions.FindTheDuplicateNumber;
+using DSAExperimentation.LeetCode.Solutions.LinkedListCycle;
+using DSAExperimentation.LeetCode.Solutions.LinkedListCycleII;
+using DSAExperimentation.LeetCode.Solutions.AsteroidCollision;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1543,5 +1555,17 @@ internal static class CuratedProblems
         typeof(MinimumNumberOfSwapsToMakeTheStringBalancedSolution),
         typeof(MinimumInsertionsToBalanceAParenthesesStringSolution),
         typeof(CountValidSequencesSolution),
+        typeof(GasStationSolution),
+        typeof(MajorityElementSolution),
+        typeof(MajorityElementIISolution),
+        typeof(ParsingABooleanExpressionSolution),
+        typeof(BasicCalculatorSolution),
+        typeof(EvaluateReversePolishNotationSolution),
+        typeof(CheckIfAParenthesesStringCanBeValidSolution),
+        typeof(MinimumAddToMakeParenthesesValidSolution),
+        typeof(FindTheDuplicateNumberSolution),
+        typeof(LinkedListCycleSolution),
+        typeof(LinkedListCycleIISolution),
+        typeof(AsteroidCollisionSolution),
     ];
 }

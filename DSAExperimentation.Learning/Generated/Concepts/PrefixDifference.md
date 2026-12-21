@@ -221,6 +221,10 @@ strategies whose code reaches it, or both.
 
 ### Balance-deficit scan
 
+- **[Minimum Add to Make Parentheses Valid](../Problems/minimum-add-to-make-parentheses-valid.md)** (`minimum-add-to-make-parentheses-valid`)
+  - constraints: 1 <= s.length <= 1000; s[i] is either '(' or ')'.
+  - `MinAddToMakeValidByRunningCounter` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
 - **[Minimum Insertions to Balance a Parentheses String](../Problems/minimum-insertions-to-balance-a-parentheses-string.md)** (`minimum-insertions-to-balance-a-parentheses-string`)
   - constraints: 1 <= s.length <= 10^5; s consists of '(' and ')' only.
   - `MinInsertionsByRunningCounter` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -284,6 +288,12 @@ strategies whose code reaches it, or both.
 - **[Vowels of All Substrings](../Problems/vowels-of-all-substrings.md)** (`vowels-of-all-substrings`)
   - constraints: 1 <= word.length <= 10^5; word consists of lowercase English letters.
   - `CountVowelsByContributionFormula` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
+
+### Surplus-reset scan
+
+- **[Gas Station](../Problems/gas-station.md)** (`gas-station`)
+  - constraints: n == gas.length == cost.length; 1 <= n <= 10^5; 0 <= gas[i], cost[i] <= 10^4; The input is generated such that the answer is unique.
+  - `CanCompleteCircuitByGreedyDebtReset` [no role] — judged 42, differential 0, execution only 0, not applicable 0, skipped 52, failed 0
 
 ## Proposed applications
 

@@ -64,4 +64,13 @@ internal sealed record FrontierExploration : Concept
         Title = "Priority order",
         Change = "the frontier is a priority queue, so the state with the least key is expanded next",
     };
+
+    // A functional successor graph is walked by two pointers at different speeds instead of a
+    // visited set; their meeting detects a cycle and a resynchronizing walk finds its entry.
+    public static Variation PointerCycleDetection { get; } = new()
+    {
+        Concept = typeof(FrontierExploration),
+        Title = "Pointer cycle detection",
+        Change = "two pointers advance a functional successor walk at different speeds, meeting inside a cycle without a visited set and resynchronizing to find the entry",
+    };
 }

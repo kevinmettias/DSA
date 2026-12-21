@@ -52,6 +52,11 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [Maximum Good Subtree Score](https://leetcode.com/problems/maximum-good-subtree-score/) · [study page](../Problems/maximum-good-subtree-score.md)
 
+### Expression-scope fold
+
+- [Basic Calculator](https://leetcode.com/problems/basic-calculator/) · [study page](../Problems/basic-calculator.md)
+- [Parsing A Boolean Expression](https://leetcode.com/problems/parsing-a-boolean-expression/) · [study page](../Problems/parsing-a-boolean-expression.md)
+
 ### Heap-parent index walk
 
 - [Cycle Length Queries in a Tree](https://leetcode.com/problems/cycle-length-queries-in-a-tree/) · [study page](../Problems/cycle-length-queries-in-a-tree.md)
@@ -81,6 +86,10 @@ problem is met twice from a recursion written by hand and a call into the librar
 ### Nested-scope expansion
 
 - [Decode String](https://leetcode.com/problems/decode-string/) · [study page](../Problems/decode-string.md)
+
+### Postfix stack fold
+
+- [Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/) · [study page](../Problems/evaluate-reverse-polish-notation.md)
 
 ### Root-path XOR projection
 

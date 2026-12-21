@@ -184,6 +184,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 
 ### Rolling window
 
+- [Check if a Parentheses String Can Be Valid](https://leetcode.com/problems/check-if-a-parentheses-string-can-be-valid/) · [study page](../Problems/check-if-a-parentheses-string-can-be-valid.md)
 - [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) · [study page](../Problems/climbing-stairs.md)
 - [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/) · [study page](../Problems/maximum-product-subarray.md)
 - [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) · [study page](../Problems/maximum-subarray.md)

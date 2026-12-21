@@ -47,4 +47,13 @@ internal sealed record PrefixDifference : Concept
         Title = "Balance-deficit scan",
         Change = "a running open-minus-close balance tracks the maximum deficit below zero, which tells how many unmatched closers must be repaired to balance the string",
     };
+
+    // A running surplus accumulates gains minus costs; whenever it dips negative no earlier
+    // position can be a valid start, so the candidate resets past the deficit and the scan resumes.
+    public static Variation SurplusResetScan { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Surplus-reset scan",
+        Change = "a running surplus accumulates gains minus costs, and a negative surplus resets the candidate start past the deficit while total surplus decides feasibility",
+    };
 }

@@ -440,6 +440,16 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= n == vals.length <= 500; 1 <= vals[i] <= 10^9; par.length == n; par[0] == -1; 0 <= par[i] < n for i in [1, n - 1]; The input is generated such that the parent array par represents a valid tree.
   - `GoodSubtreeScoreSumByBitmaskTreeFold` [no role] — judged 4, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Expression-scope fold
+
+- **[Basic Calculator](../Problems/basic-calculator.md)** (`basic-calculator`)
+  - constraints: 1 <= s.length <= 3 * 10^5; s consists of digits, '+', '-', '(', ')', and ' '.; s represents a valid expression.; '+' is not used as a unary operation (i.e., "+1" and "+(2 + 3)" is invalid).; '-' could be used as a unary operation (i.e., "-1" and "-(2 + 3)" is valid).; There will be no two consecutive operators in the input.; Every number and running calculation will fit in a signed 32-bit integer.
+  - `CalculateByStackScan` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 97, failed 0
+
+- **[Parsing A Boolean Expression](../Problems/parsing-a-boolean-expression.md)** (`parsing-a-boolean-expression`)
+  - constraints: 1 <= expression.length <= 2 * 10^4; expression[i] is one following characters: '(', ')', '&', '|', '!', 't', 'f', and ','.
+  - `IsBoolExprTrueByParserStack` [no role] — judged 104, differential 0, execution only 0, not applicable 0, skipped 26, failed 0
+
 ### Heap-parent index walk
 
 - **[Cycle Length Queries in a Tree](../Problems/cycle-length-queries-in-a-tree.md)** (`cycle-length-queries-in-a-tree`)
@@ -489,6 +499,12 @@ strategies whose code reaches it, or both.
 - **[Decode String](../Problems/decode-string.md)** (`decode-string`)
   - constraints: 1 <= s.length <= 30; s consists of lowercase English letters, digits, and square brackets '[]'.; s is guaranteed to be a valid input.; All the integers in s are in the range [1, 300].
   - `DecodeByStackScan` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
+
+### Postfix stack fold
+
+- **[Evaluate Reverse Polish Notation](../Problems/evaluate-reverse-polish-notation.md)** (`evaluate-reverse-polish-notation`)
+  - constraints: 1 <= tokens.length <= 10^4; tokens[i] is either an operator: "+", "-", "*", or "/", or an integer in the range [-200, 200].
+  - `EvaluateByOperandStack` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 16, failed 0
 
 ### Root-path XOR projection
 

@@ -130,4 +130,22 @@ internal sealed record CandidateDominance : Concept
         Title = "Sorted stride selection",
         Change = "values are sorted ascending and every stride-th entry from a fixed offset is selected, because the exchange argument pins the winning indices",
     };
+
+    // A candidate held against a running balance is raised on a match and lowered on a
+    // non-match; opposing pairs cancel, so a majority candidate beyond the survival threshold remains.
+    public static Variation PairCancellation { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Pair cancellation",
+        Change = "differing candidates cancel against a running balance, so a candidate appearing beyond the survival threshold is the one left standing",
+    };
+
+    // A stack holds surviving movers; an incoming opposing mover pops every smaller resident
+    // until it is destroyed, both annihilate equally, or it survives on top.
+    public static Variation StackCollisionResolution { get; } = new()
+    {
+        Concept = typeof(CandidateDominance),
+        Title = "Stack collision resolution",
+        Change = "a stack holds surviving movers, and an incoming opposing mover pops every smaller resident until it is stopped, annihilated equally, or survives on top",
+    };
 }

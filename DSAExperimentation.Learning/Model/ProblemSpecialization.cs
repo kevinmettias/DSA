@@ -776,6 +776,18 @@ using DSAExperimentation.LeetCode.Solutions.DecodeString;
 using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfSwapsToMakeTheStringBalanced;
 using DSAExperimentation.LeetCode.Solutions.MinimumInsertionsToBalanceAParenthesesString;
 using DSAExperimentation.LeetCode.Solutions.CountValidSequences;
+using DSAExperimentation.LeetCode.Solutions.GasStation;
+using DSAExperimentation.LeetCode.Solutions.MajorityElement;
+using DSAExperimentation.LeetCode.Solutions.MajorityElementII;
+using DSAExperimentation.LeetCode.Solutions.ParsingABooleanExpression;
+using DSAExperimentation.LeetCode.Solutions.BasicCalculator;
+using DSAExperimentation.LeetCode.Solutions.EvaluateReversePolishNotation;
+using DSAExperimentation.LeetCode.Solutions.CheckIfAParenthesesStringCanBeValid;
+using DSAExperimentation.LeetCode.Solutions.MinimumAddToMakeParenthesesValid;
+using DSAExperimentation.LeetCode.Solutions.FindTheDuplicateNumber;
+using DSAExperimentation.LeetCode.Solutions.LinkedListCycle;
+using DSAExperimentation.LeetCode.Solutions.LinkedListCycleII;
+using DSAExperimentation.LeetCode.Solutions.AsteroidCollision;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -6020,6 +6032,98 @@ internal static class ProblemSpecializations
             typeof(CountValidSequencesSolution),
             "Build factorial and inverse-factorial tables bottom-up, then subtract the all-odd stars-and-bars choose count from the total choose count modulo the modulus",
             "Count positive integer sequences summing to n with even product by tabulated binomial coefficients"),
+        PrefixEntry(
+            typeof(GasStationSolution),
+            "Track running surplus gas[i] - cost[i] and total surplus; a negative running surplus moves the candidate start past the deficit and resets the tank",
+            "Find the starting station that permits completing a circular route without running out of gas",
+            "Running total and candidate-local tank counters",
+            "O(n) time, O(1) space",
+            "If the tank goes negative at station i, every station since the last reset has an even smaller reachable surplus and cannot be the start, so resetting the candidate past i turns the route into one linear scan.",
+            "Simulating a full lap from every station is O(n^2); prefix surplus minima can also find the start but must handle the circular wrap explicitly."),
+        CandidateDominanceEntry(
+            typeof(MajorityElementSolution),
+            "Hold one candidate against a running balance, increment on a match, decrement on a non-match, and replace the candidate when the balance reaches zero",
+            "Find the element appearing more than half the time in an array",
+            "O(n) time, O(1) space",
+            "Every pair of differing values cancels, so a strict majority has nothing left to cancel it and the surviving candidate is the answer.",
+            "Counting frequencies in a hash map uses O(n) space but can return as soon as a count crosses n/2; sorting or pairwise comparison costs O(n log n) or worse.",
+            "Single candidate plus a cancellation balance",
+            "Sweep the array, replacing the candidate when balance zeroes and otherwise matching or cancelling",
+            "Frequency hash map, full sort and scan"),
+        CandidateDominanceEntry(
+            typeof(MajorityElementIISolution),
+            "Hold two candidates with two balances; a value matching neither lowers both, and surviving candidates are verified in a second pass",
+            "Find every element appearing more than one third of the time in an array",
+            "O(n) time, O(1) space",
+            "Any value above n/3 cannot be fully cancelled by the at most two thirds of other values, so at most two candidates survive extended pair cancellation and a verification pass confirms them.",
+            "A frequency hash map answers in one pass but uses O(n) space; pairwise checks cannot scale to large inputs.",
+            "Two candidate slots with paired cancellation balances",
+            "Sweep values into one of two slots or decrement both balances, then recount survivors",
+            "Frequency hash map over all distinct values"),
+        TreeVariationEntry(
+            typeof(ParsingABooleanExpressionSolution),
+            "Collapse each innermost parenthesized operator group on its closing delimiter by folding its 't'/'f' operands with '!', '&', or '|'",
+            "Evaluate a fully parenthesized boolean expression with negation, conjunction, and disjunction",
+            "O(n) time, O(n) nesting depth",
+            "Every parenthesized group is an expression subtree, so evaluating innermost groups as they close folds the expression tree bottom-up without parsing the structure separately.",
+            "Recursive descent uses the call stack to the same effect; recomputing subtrees per delimiter would be quadratic."),
+        TreeVariationEntry(
+            typeof(BasicCalculatorSolution),
+            "Maintain nested sign scopes; an opening parenthesis pushes the current accumulated result and sign, and a closing parenthesis folds the inner result back into the outer scope",
+            "Evaluate an arithmetic expression with addition, subtraction, and nested parentheses",
+            "O(n) time, O(n) nesting depth",
+            "Parentheses delimit nested scopes whose results combine by the sign in effect when opened, so a stack of scope accumulators evaluates the expression as a tree fold.",
+            "Recursive descent over parentheses is equivalent; repeatedly evaluating inner substrings is O(n^2) or worse on deep nesting."),
+        TreeVariationEntry(
+            typeof(EvaluateReversePolishNotationSolution),
+            "Push operands onto an operand stack and, for each operator, pop the two most recent values, apply the operator, and push the result back",
+            "Evaluate an arithmetic expression written in postfix notation",
+            "O(n) time, O(n) space",
+            "Postfix order lists children before their operator, so a stack holds already-evaluated subtree values and each operator reduces the two most recent subtrees into one.",
+            "Converting to infix and parsing with precedence is more machinery; recursive evaluation requires random access to subexpressions."),
+        MemoizedEntry(
+            typeof(CheckIfAParenthesesStringCanBeValidSolution),
+            "Track the set of reachable open-parenthesis counts after each position, applying locked characters literally and flexible characters either way",
+            "Decide whether unlocked positions can be assigned brackets to make the string valid"),
+        PrefixEntry(
+            typeof(MinimumAddToMakeParenthesesValidSolution),
+            "Scan with a running open count and an unmatched-closer count; a ')' with no open increments the insertion count, and leftover opens add their count",
+            "Find the minimum parentheses insertions needed to balance a string",
+            "Running open count plus unmatched-closer counter",
+            "O(n) time, O(1) space",
+            "Every unmatched closing parenthesis and every open left at the end requires exactly one inserted partner, so a single balance scan counts both.",
+            "Simulating insertions on a stack of indices uses O(n) space and gives the same count; testing all insertion positions is exponential."),
+        FrontierEntry(
+            typeof(FindTheDuplicateNumberSolution),
+            "Treat nums[i] as a pointer from index i to nums[i], then walk the implicit functional graph with Floyd's tortoise-and-hare to find the cycle entry, which is the duplicate value",
+            "Find the duplicate number in an array of n+1 values from 1..n without modifying it",
+            "O(n) time, O(1) space",
+            "Because values lie in 1..n, treating each index as an edge creates a functional graph with a cycle caused by the repeated value; its cycle entry is exactly the duplicate.",
+            "Sorting or counting frequencies uses O(n log n) or O(n) extra space; an all-pairs scan is O(n^2)."),
+        FrontierEntry(
+            typeof(LinkedListCycleSolution),
+            "Walk the linked list with two pointers at different speeds; if a cycle exists the faster pointer eventually meets the slower one inside the cycle",
+            "Decide whether a singly linked list contains a cycle",
+            "O(n) time, O(1) space",
+            "A functional successor walk with a repeated node has a cycle, and relative speed between two pointers guarantees they meet inside it without storing visited nodes.",
+            "Recording visited node references in a hash set is O(n) time and O(n) space; mutating nodes is disallowed."),
+        FrontierEntry(
+            typeof(LinkedListCycleIISolution),
+            "Use Floyd's tortoise-and-hare to find a meeting point, then advance one pointer from the head and one from the meeting point in step until they meet at the cycle entry",
+            "Find the node where a cycle begins in a singly linked list",
+            "O(n) time, O(1) space",
+            "Once the two pointer speeds meet inside the cycle, equal path distances from the head and the meeting point to the cycle entry make resynchronized single-step advances land exactly on that entry.",
+            "A hash set finds the entry in one pass with O(n) space; without the resynchronization walk, the meeting point is not the cycle start."),
+        CandidateDominanceEntry(
+            typeof(AsteroidCollisionSolution),
+            "Maintain a stack of surviving right-moving asteroids; each incoming opposite mover pops smaller residents, annihilates equal ones, and is itself destroyed by a larger one",
+            "Resolve all collisions between right-moving and left-moving asteroids and report the survivors",
+            "O(n) time, O(n) space",
+            "Only a right-moving asteroid followed by a left-moving one collides, and each resident popped by an incoming asteroid is permanently destroyed, so a stack resolves all cascades in one sweep.",
+            "Repeatedly scanning the array for the next collision is O(n^2); a queue loses the last-survivor ordering needed for cascades.",
+            "Stack of surviving right-moving asteroid magnitudes",
+            "Process each asteroid left to right, popping opposing residents while the incoming asteroid survives and pushing survivors",
+            "Rescanning the array after every individual collision"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

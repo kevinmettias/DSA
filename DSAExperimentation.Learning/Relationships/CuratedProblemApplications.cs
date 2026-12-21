@@ -764,6 +764,18 @@ using DSAExperimentation.LeetCode.Solutions.DecodeString;
 using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfSwapsToMakeTheStringBalanced;
 using DSAExperimentation.LeetCode.Solutions.MinimumInsertionsToBalanceAParenthesesString;
 using DSAExperimentation.LeetCode.Solutions.CountValidSequences;
+using DSAExperimentation.LeetCode.Solutions.GasStation;
+using DSAExperimentation.LeetCode.Solutions.MajorityElement;
+using DSAExperimentation.LeetCode.Solutions.MajorityElementII;
+using DSAExperimentation.LeetCode.Solutions.ParsingABooleanExpression;
+using DSAExperimentation.LeetCode.Solutions.BasicCalculator;
+using DSAExperimentation.LeetCode.Solutions.EvaluateReversePolishNotation;
+using DSAExperimentation.LeetCode.Solutions.CheckIfAParenthesesStringCanBeValid;
+using DSAExperimentation.LeetCode.Solutions.MinimumAddToMakeParenthesesValid;
+using DSAExperimentation.LeetCode.Solutions.FindTheDuplicateNumber;
+using DSAExperimentation.LeetCode.Solutions.LinkedListCycle;
+using DSAExperimentation.LeetCode.Solutions.LinkedListCycleII;
+using DSAExperimentation.LeetCode.Solutions.AsteroidCollision;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -2654,6 +2666,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MinimumInsertionsToBalanceAParenthesesString/MinimumInsertionsToBalanceAParenthesesStringSolution.cs";
     private const string CountValidSequencesSource =
         "DSAExperimentation.LeetCode.Solutions/CountValidSequences/CountValidSequencesSolution.cs";
+    private const string GasStationSource =
+        "DSAExperimentation.LeetCode.Solutions/GasStation/GasStationSolution.cs";
+    private const string MajorityElementSource =
+        "DSAExperimentation.LeetCode.Solutions/MajorityElement/MajorityElementSolution.cs";
+    private const string MajorityElementIISource =
+        "DSAExperimentation.LeetCode.Solutions/MajorityElementII/MajorityElementIISolution.cs";
+    private const string ParsingBooleanExpressionSource =
+        "DSAExperimentation.LeetCode.Solutions/ParsingABooleanExpression/ParsingABooleanExpressionSolution.cs";
+    private const string BasicCalculatorSource =
+        "DSAExperimentation.LeetCode.Solutions/BasicCalculator/BasicCalculatorSolution.cs";
+    private const string ReversePolishSource =
+        "DSAExperimentation.LeetCode.Solutions/EvaluateReversePolishNotation/EvaluateReversePolishNotationSolution.cs";
+    private const string CheckValidParenthesesSource =
+        "DSAExperimentation.LeetCode.Solutions/CheckIfAParenthesesStringCanBeValid/CheckIfAParenthesesStringCanBeValidSolution.cs";
+    private const string MinimumAddParenthesesSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumAddToMakeParenthesesValid/MinimumAddToMakeParenthesesValidSolution.cs";
+    private const string DuplicateNumberSource =
+        "DSAExperimentation.LeetCode.Solutions/FindTheDuplicateNumber/FindTheDuplicateNumberSolution.cs";
+    private const string LinkedListCycleSource =
+        "DSAExperimentation.LeetCode.Solutions/LinkedListCycle/LinkedListCycleSolution.cs";
+    private const string LinkedListCycleIISource =
+        "DSAExperimentation.LeetCode.Solutions/LinkedListCycleII/LinkedListCycleIISolution.cs";
+    private const string AsteroidCollisionSource =
+        "DSAExperimentation.LeetCode.Solutions/AsteroidCollision/AsteroidCollisionSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -6790,6 +6826,73 @@ internal static class CuratedProblemApplications
                 nameof(CountValidSequencesSolution.CountByPrecomputedFactorials)),
             MemoizedRecurrence.AscendingTabulation,
             CountValidSequencesSource),
+        Relationship.ReducesTo(
+            (typeof(GasStationSolution),
+                nameof(GasStationSolution.CanCompleteCircuitByGreedyDebtReset)),
+            typeof(PrefixDifference),
+            PrefixDifference.SurplusResetScan,
+            GasStationSource),
+        Relationship.ReducesTo(
+            (typeof(MajorityElementSolution), nameof(MajorityElementSolution.MajorityByBoyerMooreVoting)),
+            typeof(CandidateDominance),
+            CandidateDominance.PairCancellation,
+            MajorityElementSource),
+        Relationship.ReducesTo(
+            (typeof(MajorityElementIISolution),
+                nameof(MajorityElementIISolution.MajorityByExtendedBoyerMooreVoting)),
+            typeof(CandidateDominance),
+            CandidateDominance.PairCancellation,
+            MajorityElementIISource),
+        Relationship.ReducesTo(
+            (typeof(ParsingABooleanExpressionSolution),
+                nameof(ParsingABooleanExpressionSolution.IsBoolExprTrueByParserStack)),
+            typeof(TreeFold),
+            TreeFold.ExpressionScopeFold,
+            ParsingBooleanExpressionSource),
+        Relationship.ReducesTo(
+            (typeof(BasicCalculatorSolution), nameof(BasicCalculatorSolution.CalculateByStackScan)),
+            typeof(TreeFold),
+            TreeFold.ExpressionScopeFold,
+            BasicCalculatorSource),
+        Relationship.ReducesTo(
+            (typeof(EvaluateReversePolishNotationSolution),
+                nameof(EvaluateReversePolishNotationSolution.EvaluateByOperandStack)),
+            typeof(TreeFold),
+            TreeFold.PostfixStackFold,
+            ReversePolishSource),
+        Memoized(
+            (typeof(CheckIfAParenthesesStringCanBeValidSolution),
+                nameof(CheckIfAParenthesesStringCanBeValidSolution.CanBeValidByReachableOpenCountDp)),
+            MemoizedRecurrence.RollingWindow,
+            CheckValidParenthesesSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumAddToMakeParenthesesValidSolution),
+                nameof(MinimumAddToMakeParenthesesValidSolution.MinAddToMakeValidByRunningCounter)),
+            typeof(PrefixDifference),
+            PrefixDifference.BalanceDeficitScan,
+            MinimumAddParenthesesSource),
+        Relationship.ReducesTo(
+            (typeof(FindTheDuplicateNumberSolution),
+                nameof(FindTheDuplicateNumberSolution.FindDuplicateByCycleDetection)),
+            typeof(FrontierExploration),
+            FrontierExploration.PointerCycleDetection,
+            DuplicateNumberSource),
+        Relationship.ReducesTo(
+            (typeof(LinkedListCycleSolution), nameof(LinkedListCycleSolution.HasCycleByFloydCycleDetection)),
+            typeof(FrontierExploration),
+            FrontierExploration.PointerCycleDetection,
+            LinkedListCycleSource),
+        Relationship.ReducesTo(
+            (typeof(LinkedListCycleIISolution),
+                nameof(LinkedListCycleIISolution.DetectCycleByFloydCycleDetection)),
+            typeof(FrontierExploration),
+            FrontierExploration.PointerCycleDetection,
+            LinkedListCycleIISource),
+        Relationship.ReducesTo(
+            (typeof(AsteroidCollisionSolution), nameof(AsteroidCollisionSolution.SimulateByStackPass)),
+            typeof(CandidateDominance),
+            CandidateDominance.StackCollisionResolution,
+            AsteroidCollisionSource),
     ];
 
     private static Relationship Memoized(

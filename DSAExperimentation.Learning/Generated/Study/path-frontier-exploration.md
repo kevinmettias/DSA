@@ -93,6 +93,12 @@ it keeps.
 - [Word Ladder II](https://leetcode.com/problems/word-ladder-ii/) · [study page](../Problems/word-ladder-ii.md)
 - [Zuma Game](https://leetcode.com/problems/zuma-game/) · [study page](../Problems/zuma-game.md)
 
+### Pointer cycle detection
+
+- [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) · [study page](../Problems/find-the-duplicate-number.md)
+- [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) · [study page](../Problems/linked-list-cycle.md)
+- [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) · [study page](../Problems/linked-list-cycle-ii.md)
+
 ### Priority order
 
 - [Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/) · [study page](../Problems/cheapest-flights-within-k-stops.md)

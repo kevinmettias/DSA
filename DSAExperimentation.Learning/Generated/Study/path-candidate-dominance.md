@@ -84,6 +84,11 @@ group under the concept's variations, each named for the order it keeps.
 - [Remove Nodes From Linked List](https://leetcode.com/problems/remove-nodes-from-linked-list/) · [study page](../Problems/remove-nodes-from-linked-list.md)
 - [Steps to Make Array Non-decreasing](https://leetcode.com/problems/steps-to-make-array-non-decreasing/) · [study page](../Problems/steps-to-make-array-non-decreasing.md)
 
+### Pair cancellation
+
+- [Majority Element](https://leetcode.com/problems/majority-element/) · [study page](../Problems/majority-element.md)
+- [Majority Element II](https://leetcode.com/problems/majority-element-ii/) · [study page](../Problems/majority-element-ii.md)
+
 ### Paired extrema
 
 - [Continuous Subarrays](https://leetcode.com/problems/continuous-subarrays/) · [study page](../Problems/continuous-subarrays.md)
@@ -98,6 +103,10 @@ group under the concept's variations, each named for the order it keeps.
 ### Sorted swap selection
 
 - [Maximum Elegance of a K-Length Subsequence](https://leetcode.com/problems/maximum-elegance-of-a-k-length-subsequence/) · [study page](../Problems/maximum-elegance-of-a-k-length-subsequence.md)
+
+### Stack collision resolution
+
+- [Asteroid Collision](https://leetcode.com/problems/asteroid-collision/) · [study page](../Problems/asteroid-collision.md)
 
 ### Sweep extreme bound
 

@@ -105,6 +105,7 @@ the partials it stores.
 
 ### Balance-deficit scan
 
+- [Minimum Add to Make Parentheses Valid](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/) · [study page](../Problems/minimum-add-to-make-parentheses-valid.md)
 - [Minimum Insertions to Balance a Parentheses String](https://leetcode.com/problems/minimum-insertions-to-balance-a-parentheses-string/) · [study page](../Problems/minimum-insertions-to-balance-a-parentheses-string.md)
 - [Minimum Number of Swaps to Make the String Balanced](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/) · [study page](../Problems/minimum-number-of-swaps-to-make-the-string-balanced.md)
 
@@ -126,6 +127,10 @@ the partials it stores.
 - [Statistics from a Large Sample](https://leetcode.com/problems/statistics-from-a-large-sample/) · [study page](../Problems/statistics-from-a-large-sample.md)
 - [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) · [study page](../Problems/subarray-sum-equals-k.md)
 - [Vowels of All Substrings](https://leetcode.com/problems/vowels-of-all-substrings/) · [study page](../Problems/vowels-of-all-substrings.md)
+
+### Surplus-reset scan
+
+- [Gas Station](https://leetcode.com/problems/gas-station/) · [study page](../Problems/gas-station.md)
 
 ## Practice
 

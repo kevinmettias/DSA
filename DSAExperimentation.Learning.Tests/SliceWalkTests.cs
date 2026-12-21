@@ -258,7 +258,10 @@ public sealed partial class SliceWalkTests
                 ("find-the-k-th-character-in-string-game-i", TreeFold.ImplicitDoublingTrace),
                 ("special-binary-string", TreeFold.BalancedStringSubtreeRewrite),
                 ("score-of-parentheses", TreeFold.BalancedScopeFold),
-                ("decode-string", TreeFold.NestedScopeExpansion)),
+                ("decode-string", TreeFold.NestedScopeExpansion),
+                ("parsing-a-boolean-expression", TreeFold.ExpressionScopeFold),
+                ("basic-calculator", TreeFold.ExpressionScopeFold),
+                ("evaluate-reverse-polish-notation", TreeFold.PostfixStackFold)),
             ApplicationLinesOf(typeof(TreeFold)));
         Assert.Equal(
             LinesOf(
@@ -445,6 +448,9 @@ public sealed partial class SliceWalkTests
             .Append("special-binary-string")
             .Append("score-of-parentheses")
             .Append("decode-string")
+            .Append("parsing-a-boolean-expression")
+            .Append("basic-calculator")
+            .Append("evaluate-reverse-polish-notation")
             .Order(StringComparer.Ordinal)
             .ToList();
         var curatedSlugs = CuratedProblems.All

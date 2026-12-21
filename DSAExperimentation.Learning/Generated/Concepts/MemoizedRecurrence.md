@@ -1195,6 +1195,10 @@ strategies whose code reaches it, or both.
 
 ### Rolling window
 
+- **[Check if a Parentheses String Can Be Valid](../Problems/check-if-a-parentheses-string-can-be-valid.md)** (`check-if-a-parentheses-string-can-be-valid`)
+  - constraints: n == s.length == locked.length; 1 <= n <= 10^5; s[i] is either '(' or ')'.; locked[i] is either '0' or '1'.
+  - `CanBeValidByReachableOpenCountDp` [no role] — judged 46, differential 0, execution only 0, not applicable 0, skipped 36, failed 0
+
 - **[Climbing Stairs](../Problems/climbing-stairs.md)** (`climbing-stairs`)
   - constraints: 1 <= n <= 45
   - `CountWaysByIterativeRollingTotals` [Reference] — judged 16, differential 0, execution only 0, not applicable 0, skipped 0, failed 0

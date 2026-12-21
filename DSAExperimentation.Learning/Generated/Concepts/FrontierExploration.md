@@ -526,6 +526,20 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= board.length <= 16; 1 <= hand.length <= 5; board and hand consist of the characters 'R', 'Y', 'B', 'G', and 'W'.; The initial row of balls on the board will not have any groups of three or more consecutive balls of the same color.
   - `FindMinStepByQueueBfsDedup` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 1, failed 0
 
+### Pointer cycle detection
+
+- **[Find the Duplicate Number](../Problems/find-the-duplicate-number.md)** (`find-the-duplicate-number`)
+  - constraints: 1 <= n <= 10^5; nums.length == n + 1; 1 <= nums[i] <= n; All the integers in nums appear only once except for precisely one integer which appears two or more times.
+  - `FindDuplicateByCycleDetection` [no role] — judged 77, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
+
+- **[Linked List Cycle](../Problems/linked-list-cycle.md)** (`linked-list-cycle`)
+  - constraints: The number of the nodes in the list is in the range [0, 10^4].; -10^5 <= Node.val <= 10^5; pos is -1 or a valid index in the linked-list.
+  - `HasCycleByFloydCycleDetection` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Linked List Cycle II](../Problems/linked-list-cycle-ii.md)** (`linked-list-cycle-ii`)
+  - constraints: The number of the nodes in the list is in the range [0, 10^4].; -10^5 <= Node.val <= 10^5; pos is -1 or a valid index in the linked-list.
+  - `DetectCycleByFloydCycleDetection` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Priority order
 
 - **[Cheapest Flights Within K Stops](../Problems/cheapest-flights-within-k-stops.md)** (`cheapest-flights-within-k-stops`)
