@@ -219,6 +219,16 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= target.length <= 10^5; 1 <= target[i] <= 10^5; ​​​​​​​The input is generated such that the answer fits inside a 32 bit integer.
   - `MinNumberOperationsByRisingDiffScan` [no role] — judged 98, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
+### Balance-deficit scan
+
+- **[Minimum Insertions to Balance a Parentheses String](../Problems/minimum-insertions-to-balance-a-parentheses-string.md)** (`minimum-insertions-to-balance-a-parentheses-string`)
+  - constraints: 1 <= s.length <= 10^5; s consists of '(' and ')' only.
+  - `MinInsertionsByRunningCounter` [no role] — judged 115, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Number of Swaps to Make the String Balanced](../Problems/minimum-number-of-swaps-to-make-the-string-balanced.md)** (`minimum-number-of-swaps-to-make-the-string-balanced`)
+  - constraints: n == s.length; 2 <= n <= 10^6; n is even.; s[i] is either '[' or ']'.; The number of opening brackets '[' equals n / 2, and the number of closing brackets ']' equals n / 2.
+  - `MinSwapsByBackwardScan` [no role] — judged 31, differential 0, execution only 0, not applicable 0, skipped 60, failed 0
+
 ### Event-sweep delta totals
 
 - **[My Calendar III](../Problems/my-calendar-iii.md)** (`my-calendar-iii`)

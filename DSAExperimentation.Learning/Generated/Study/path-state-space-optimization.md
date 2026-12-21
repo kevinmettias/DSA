@@ -22,6 +22,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 ### Ascending tabulation
 
 - [Coin Change](https://leetcode.com/problems/coin-change/) · [study page](../Problems/coin-change.md)
+- [Count Valid Sequences](https://leetcode.com/problems/count-valid-sequences/) · [study page](../Problems/count-valid-sequences.md)
 - [Longest Valid Parentheses](https://leetcode.com/problems/longest-valid-parentheses/) · [study page](../Problems/longest-valid-parentheses.md)
 - [Number of Integers With Popcount-Depth Equal to K I](https://leetcode.com/problems/number-of-integers-with-popcount-depth-equal-to-k-i/) · [study page](../Problems/number-of-integers-with-popcount-depth-equal-to-k-i.md)
 
@@ -185,6 +186,7 @@ with frontier exploration, as the architecture's overlapping families intend.
 
 - [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) · [study page](../Problems/climbing-stairs.md)
 - [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/) · [study page](../Problems/maximum-product-subarray.md)
+- [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) · [study page](../Problems/maximum-subarray.md)
 - [Maximum Sum Circular Subarray](https://leetcode.com/problems/maximum-sum-circular-subarray/) · [study page](../Problems/maximum-sum-circular-subarray.md)
 - [Minimum Time to Make Array Sum At Most x](https://leetcode.com/problems/minimum-time-to-make-array-sum-at-most-x/) · [study page](../Problems/minimum-time-to-make-array-sum-at-most-x.md)
 - [Valid Parenthesis String](https://leetcode.com/problems/valid-parenthesis-string/) · [study page](../Problems/valid-parenthesis-string.md)

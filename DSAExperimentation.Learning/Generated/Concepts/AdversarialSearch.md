@@ -425,6 +425,12 @@ strategies whose code reaches it, or both.
 
 ## Problems
 
+### Candidate-pool elimination
+
+- **[Guess the Word](../Problems/guess-the-word.md)** (`guess-the-word`)
+  - constraints: 1 <= words.length <= 100; words[i].length == 6; words[i] consist of lowercase English letters.; All the strings of words are unique.; secret exists in words.; 10 <= allowedGuesses <= 30
+  - `FindSecretWordByShrinkingPool` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Exhaustive value
 
 - **[Predict the Winner](../Problems/predict-the-winner.md)** (`predict-the-winner`)

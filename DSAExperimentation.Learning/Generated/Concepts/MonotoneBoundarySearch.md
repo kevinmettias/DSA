@@ -415,6 +415,14 @@ strategies whose code reaches it, or both.
   - `SearchRangeByBinarySearchBounds` [Composed] — judged 130, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `SearchRangeByLinearScan` [Reference] — judged 130, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Find Minimum in Rotated Sorted Array](../Problems/find-minimum-in-rotated-sorted-array.md)** (`find-minimum-in-rotated-sorted-array`)
+  - constraints: n == nums.length; 1 <= n <= 5000; -5000 <= nums[i] <= 5000; All the integers of nums are unique.; nums is sorted and rotated between 1 and n times.
+  - `FindMinByPredicateSearch` [Composed] — judged 87, differential 0, execution only 0, not applicable 0, skipped 8, failed 0
+
+- **[Find Minimum in Rotated Sorted Array II](../Problems/find-minimum-in-rotated-sorted-array-ii.md)** (`find-minimum-in-rotated-sorted-array-ii`)
+  - constraints: n == nums.length; 1 <= n <= 5000; -5000 <= nums[i] <= 5000; nums is sorted and rotated between 1 and n times.
+  - `FindMinByDuplicateTolerantBinaryShrink` [Interview] — judged 120, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Find the Longest Valid Obstacle Course at Each Position](../Problems/find-the-longest-valid-obstacle-course-at-each-position.md)** (`find-the-longest-valid-obstacle-course-at-each-position`)
   - constraints: n == obstacles.length; 1 <= n <= 10^5; 1 <= obstacles[i] <= 10^7
   - `LongestObstacleCourseByPatienceSorting` [Composed] — judged 126, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -510,6 +518,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= bad <= n <= 2^31 - 1
   - `FirstBadVersionByLinearScan` [Reference] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
   - `FirstBadVersionByPredicateSearch` [Composed] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Guess Number Higher or Lower](../Problems/guess-number-higher-or-lower.md)** (`guess-number-higher-or-lower`)
+  - constraints: 1 <= n <= 2^31 - 1; 1 <= pick <= n
+  - `GuessNumberByBinarySearch` [Composed] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Sqrt(x)](../Problems/sqrtx.md)** (`sqrtx`)
   - constraints: 0 <= x <= 2^31 - 1

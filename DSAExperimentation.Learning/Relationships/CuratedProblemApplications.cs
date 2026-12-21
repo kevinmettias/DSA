@@ -752,6 +752,18 @@ using DSAExperimentation.LeetCode.Solutions.RemoveZeroSumConsecutiveNodesFromLin
 using DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDepthEqualToKI;
 using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfCoinsYouCanGet;
 using DSAExperimentation.LeetCode.Solutions.ThresholdMajorityQueries;
+using DSAExperimentation.LeetCode.Solutions.XORAfterRangeMultiplicationQueriesII;
+using DSAExperimentation.LeetCode.Solutions.GuessTheWord;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumInRotatedSortedArray;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumInRotatedSortedArrayII;
+using DSAExperimentation.LeetCode.Solutions.GuessNumberHigherOrLower;
+using DSAExperimentation.LeetCode.Solutions.MaximumSubarray;
+using DSAExperimentation.LeetCode.Solutions.SpecialBinaryString;
+using DSAExperimentation.LeetCode.Solutions.ScoreOfParentheses;
+using DSAExperimentation.LeetCode.Solutions.DecodeString;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfSwapsToMakeTheStringBalanced;
+using DSAExperimentation.LeetCode.Solutions.MinimumInsertionsToBalanceAParenthesesString;
+using DSAExperimentation.LeetCode.Solutions.CountValidSequences;
 using DSAExperimentation.Learning.Concepts;
 using DSAExperimentation.Learning.Model;
 
@@ -2618,6 +2630,30 @@ internal static class CuratedProblemApplications
         "DSAExperimentation.LeetCode.Solutions/MaximumNumberOfCoinsYouCanGet/MaximumNumberOfCoinsYouCanGetSolution.cs";
     private const string ThresholdMajoritySource =
         "DSAExperimentation.LeetCode.Solutions/ThresholdMajorityQueries/ThresholdMajorityQueriesSolution.cs";
+    private const string XorQueriesIISource =
+        "DSAExperimentation.LeetCode.Solutions/XORAfterRangeMultiplicationQueriesII/XORAfterRangeMultiplicationQueriesIISolution.cs";
+    private const string GuessTheWordSource =
+        "DSAExperimentation.LeetCode.Solutions/GuessTheWord/GuessTheWordSolution.cs";
+    private const string MinRotatedSource =
+        "DSAExperimentation.LeetCode.Solutions/FindMinimumInRotatedSortedArray/FindMinimumInRotatedSortedArraySolution.cs";
+    private const string MinRotatedIISource =
+        "DSAExperimentation.LeetCode.Solutions/FindMinimumInRotatedSortedArrayII/FindMinimumInRotatedSortedArrayIISolution.cs";
+    private const string GuessNumberSource =
+        "DSAExperimentation.LeetCode.Solutions/GuessNumberHigherOrLower/GuessNumberHigherOrLowerSolution.cs";
+    private const string MaximumSubarraySource =
+        "DSAExperimentation.LeetCode.Solutions/MaximumSubarray/MaximumSubarraySolution.cs";
+    private const string SpecialBinaryStringSource =
+        "DSAExperimentation.LeetCode.Solutions/SpecialBinaryString/SpecialBinaryStringSolution.cs";
+    private const string ScoreOfParenthesesSource =
+        "DSAExperimentation.LeetCode.Solutions/ScoreOfParentheses/ScoreOfParenthesesSolution.cs";
+    private const string DecodeStringSource =
+        "DSAExperimentation.LeetCode.Solutions/DecodeString/DecodeStringSolution.cs";
+    private const string MinSwapsBalancedSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumNumberOfSwapsToMakeTheStringBalanced/MinimumNumberOfSwapsToMakeTheStringBalancedSolution.cs";
+    private const string MinInsertionsBalancedSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumInsertionsToBalanceAParenthesesString/MinimumInsertionsToBalanceAParenthesesStringSolution.cs";
+    private const string CountValidSequencesSource =
+        "DSAExperimentation.LeetCode.Solutions/CountValidSequences/CountValidSequencesSolution.cs";
 
     internal static IReadOnlyList<Relationship> All { get; } =
     [
@@ -6687,6 +6723,73 @@ internal static class CuratedProblemApplications
             typeof(RangeAggregation),
             RangeAggregation.BlockDecomposition,
             ThresholdMajoritySource),
+        Relationship.ReducesTo(
+            (typeof(XORAfterRangeMultiplicationQueriesIISolution),
+                nameof(XORAfterRangeMultiplicationQueriesIISolution.XorAfterQueriesBySqrtDecomposition)),
+            typeof(RangeAggregation),
+            RangeAggregation.BlockDecomposition,
+            XorQueriesIISource),
+        Relationship.ReducesTo(
+            (typeof(GuessTheWordSolution), nameof(GuessTheWordSolution.FindSecretWordByShrinkingPool)),
+            typeof(AdversarialSearch),
+            AdversarialSearch.CandidatePoolElimination,
+            GuessTheWordSource),
+        Relationship.ReducesTo(
+            (typeof(FindMinimumInRotatedSortedArraySolution),
+                nameof(FindMinimumInRotatedSortedArraySolution.FindMinByPredicateSearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            MinRotatedSource),
+        Relationship.ReducesTo(
+            (typeof(FindMinimumInRotatedSortedArrayIISolution),
+                nameof(FindMinimumInRotatedSortedArrayIISolution.FindMinByDuplicateTolerantBinaryShrink)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ExplicitSortedSequence,
+            MinRotatedIISource),
+        Relationship.ReducesTo(
+            (typeof(GuessNumberHigherOrLowerSolution),
+                nameof(GuessNumberHigherOrLowerSolution.GuessNumberByBinarySearch)),
+            typeof(MonotoneBoundarySearch),
+            MonotoneBoundarySearch.ImplicitNumericRange,
+            GuessNumberSource),
+        Memoized(
+            (typeof(MaximumSubarraySolution), nameof(MaximumSubarraySolution.MaxSubArrayByKadaneScan)),
+            MemoizedRecurrence.RollingWindow,
+            MaximumSubarraySource),
+        Relationship.ReducesTo(
+            (typeof(SpecialBinaryStringSolution),
+                nameof(SpecialBinaryStringSolution.MakeLargestSpecialByMergeSort)),
+            typeof(TreeFold),
+            TreeFold.BalancedStringSubtreeRewrite,
+            SpecialBinaryStringSource),
+        Relationship.ReducesTo(
+            (typeof(ScoreOfParenthesesSolution),
+                nameof(ScoreOfParenthesesSolution.ScoreByMonotonicStackFold)),
+            typeof(TreeFold),
+            TreeFold.BalancedScopeFold,
+            ScoreOfParenthesesSource),
+        Relationship.ReducesTo(
+            (typeof(DecodeStringSolution), nameof(DecodeStringSolution.DecodeByStackScan)),
+            typeof(TreeFold),
+            TreeFold.NestedScopeExpansion,
+            DecodeStringSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumNumberOfSwapsToMakeTheStringBalancedSolution),
+                nameof(MinimumNumberOfSwapsToMakeTheStringBalancedSolution.MinSwapsByBackwardScan)),
+            typeof(PrefixDifference),
+            PrefixDifference.BalanceDeficitScan,
+            MinSwapsBalancedSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumInsertionsToBalanceAParenthesesStringSolution),
+                nameof(MinimumInsertionsToBalanceAParenthesesStringSolution.MinInsertionsByRunningCounter)),
+            typeof(PrefixDifference),
+            PrefixDifference.BalanceDeficitScan,
+            MinInsertionsBalancedSource),
+        Memoized(
+            (typeof(CountValidSequencesSolution),
+                nameof(CountValidSequencesSolution.CountByPrecomputedFactorials)),
+            MemoizedRecurrence.AscendingTabulation,
+            CountValidSequencesSource),
     ];
 
     private static Relationship Memoized(

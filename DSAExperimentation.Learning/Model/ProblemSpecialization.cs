@@ -764,6 +764,18 @@ using DSAExperimentation.LeetCode.Solutions.RemoveZeroSumConsecutiveNodesFromLin
 using DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDepthEqualToKI;
 using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfCoinsYouCanGet;
 using DSAExperimentation.LeetCode.Solutions.ThresholdMajorityQueries;
+using DSAExperimentation.LeetCode.Solutions.XORAfterRangeMultiplicationQueriesII;
+using DSAExperimentation.LeetCode.Solutions.GuessTheWord;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumInRotatedSortedArray;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumInRotatedSortedArrayII;
+using DSAExperimentation.LeetCode.Solutions.GuessNumberHigherOrLower;
+using DSAExperimentation.LeetCode.Solutions.MaximumSubarray;
+using DSAExperimentation.LeetCode.Solutions.SpecialBinaryString;
+using DSAExperimentation.LeetCode.Solutions.ScoreOfParentheses;
+using DSAExperimentation.LeetCode.Solutions.DecodeString;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfSwapsToMakeTheStringBalanced;
+using DSAExperimentation.LeetCode.Solutions.MinimumInsertionsToBalanceAParenthesesString;
+using DSAExperimentation.LeetCode.Solutions.CountValidSequences;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -5928,6 +5940,86 @@ internal static class ProblemSpecializations
             "O((n + q) sqrt n) time, O(n sqrt n) space",
             "Splitting the array into blocks means a query has only O(sqrt n) boundary candidates plus whole-block precomputed modes, and occurrence lists verify each candidate's frequency quickly.",
             "Scanning every queried range into a hash table is O(n) per query; a segment tree storing all frequencies per node is too large to merge efficiently."),
+        RangeAggregationEntry(
+            typeof(XORAfterRangeMultiplicationQueriesIISolution),
+            "Bucket small-stride queries by stride and residue into multiplicative difference arrays, walk large-stride queries directly, then sweep each bucket to combine multipliers",
+            "Apply range multiplication queries with arbitrary stride and report the final XOR of the array",
+            "O((n + q) sqrt n) time, O(n sqrt n) space",
+            "Small strides touch many indices, so grouping them by residue turns each update into two O(1) multiplicative difference marks; large strides touch at most sqrt n indices and are applied directly.",
+            "Walking every query strided is O(nq) for small strides; a segment tree does not naturally represent arithmetic-progression index subsets."),
+        AdversarialEntry(
+            typeof(GuessTheWordSolution),
+            "Keep the pool of words consistent with every reply, guess one candidate, and retain only words whose exact-position match count against the guess equals the reported count",
+            "Identify a hidden secret word using match-count replies and a limited number of guesses",
+            "O(rounds × poolSize × wordLength) time, O(poolSize × wordLength) space",
+            "Every reply partitions the candidate pool by match count, so only the partition containing the secret survives; the pool shrinks monotonically until the secret is guessed.",
+            "Brute-force enumeration of all candidates per feedback would be exponential; choosing a guess that maximizes the largest partition can reduce worst-case rounds but costs more per step."),
+        BoundaryEntry(
+            typeof(FindMinimumInRotatedSortedArraySolution),
+            "Treat nums[i] <= nums[^1] as a monotone predicate over indices and binary search for the first true index, which is the rotation pivot and minimum",
+            "Find the minimum value in a rotated sorted array with distinct elements",
+            "O(log n) time, O(1) space",
+            "Every element before the pivot exceeds the last element and every element from the pivot onward does not, so the first index satisfying the predicate is exactly the minimum.",
+            "A linear scan is O(n); comparing against the midpoint neighbor directly is possible but requires special casing an unrotated array."),
+        BoundaryEntry(
+            typeof(FindMinimumInRotatedSortedArrayIISolution),
+            "Binary shrink the search window: move low past mid when mid exceeds high, move high to mid when mid is smaller, and shrink high by one on equality",
+            "Find the minimum value in a rotated sorted array that may contain duplicates",
+            "O(log n) average time, O(n) worst case, O(1) space",
+            "Duplicates make the monotone side ambiguous when mid equals high, so discarding the high endpoint on a tie preserves the minimum while removing the ambiguity.",
+            "A linear scan is O(n) and simpler; a monotone predicate search fails directly because equal values break the strict partition between high and low sides."),
+        BoundaryEntry(
+            typeof(GuessNumberHigherOrLowerSolution),
+            "Binary search a virtual ordered sequence 1..upperBound using the comparison oracle's direction to halve the candidate interval",
+            "Find the picked number in 1..n using higher/lower guess responses",
+            "O(log n) time, O(1) space",
+            "The guess oracle gives an ordered comparison against the hidden pick, so each probe eliminates half of the still-possible numeric range.",
+            "Linear scanning uses O(n) probes; ternary search is unnecessary for a monotone comparison oracle."),
+        MemoizedEntry(
+            typeof(MaximumSubarraySolution),
+            "running = max(nums[i], running + nums[i]); best = max(best, running)",
+            "Find the maximum sum of a non-empty contiguous subarray using Kadane's rolling recurrence"),
+        TreeVariationEntry(
+            typeof(SpecialBinaryStringSolution),
+            "Split a special string at every balance-zero return into child pieces, recursively maximize each interior, then sort sibling pieces descending",
+            "Rearrange a special binary string into its lexicographically largest form",
+            "O(n log n) time, O(n) recursion depth",
+            "Balanced one-zero pairs form an implicit ordered tree whose subtrees are the maximal special substrings; rearranging siblings descending maximizes the concatenation.",
+            "Trying arbitrary swaps is combinatorial; iteratively swapping adjacent special pieces reduces to the same sibling ordering at each nesting level."),
+        TreeVariationEntry(
+            typeof(ScoreOfParenthesesSolution),
+            "Maintain a stack of enclosing scope scores; '(' opens a zero score and ')' folds its inner score into the parent as max(2 × inner, 1)",
+            "Compute the score of a balanced parenthesis string where empty pairs score one and wrapping doubles",
+            "O(n) time, O(n) space",
+            "Nested parentheses form an implicit tree where a leaf pair scores one and each parent doubles its child score, so a stack fold evaluates each scope as it closes.",
+            "Rescanning the prefix for every atomic pair to find its depth is O(n^2); recursion over matched pairs is equivalent but uses the call stack."),
+        TreeVariationEntry(
+            typeof(DecodeStringSolution),
+            "Push the current repeat count and accumulator on '[' and pop on ']', recursively expanding the inner scope and appending it repeat times to the outer accumulator",
+            "Decode a string with nested run-length-encoded bracket groups",
+            "O(output length) time, O(nesting depth + output length) space",
+            "Bracketed groups are nested scopes whose child expansion is determined before it is repeated into the enclosing buffer, so opening and closing scopes is a tree fold.",
+            "Expanding groups in place repeatedly rescans the string; recursive descent is equivalent and uses the call stack instead of an explicit scope stack."),
+        PrefixEntry(
+            typeof(MinimumNumberOfSwapsToMakeTheStringBalancedSolution),
+            "Scan the bracket string tracking running open-minus-close balance and the maximum deficit of unmatched closers; the answer is ceil(deficit / 2)",
+            "Find the minimum swaps needed to make a bracket string balanced",
+            "Running balance and maximum closer deficit over the string",
+            "O(n) time, O(1) space",
+            "Each swap can move one surplus '[' ahead of two unmatched ']' positions, so the count of unmatched closers at the deepest deficit determines the number of swaps.",
+            "Simulating swaps on a list is O(n^2); a stack matches pairs but carries more structure than a single balance counter."),
+        PrefixEntry(
+            typeof(MinimumInsertionsToBalanceAParenthesesStringSolution),
+            "Scan left to right tracking open parentheses and unmatched required closers, counting insertions whenever a ')' arrives without enough available opens",
+            "Find the minimum insertions needed to balance a parenthesis string where each '(' requires two consecutive ')'",
+            "Running counts of open parentheses and pending close requirements",
+            "O(n) time, O(1) space",
+            "The balance is a running deficit between opens and the two closes each requires, and every deficit or leftover open forces a locally minimal insertion.",
+            "Enumerating insertion positions is exponential; a stack of unmatched open positions gives the same count with extra storage."),
+        MemoizedEntry(
+            typeof(CountValidSequencesSolution),
+            "Build factorial and inverse-factorial tables bottom-up, then subtract the all-odd stars-and-bars choose count from the total choose count modulo the modulus",
+            "Count positive integer sequences summing to n with even product by tabulated binomial coefficients"),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>

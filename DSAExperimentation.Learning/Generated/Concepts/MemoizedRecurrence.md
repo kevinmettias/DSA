@@ -577,6 +577,10 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= coins.length <= 12; 1 <= coins[i] <= 2^31 - 1; 0 <= amount <= 10^4
   - `FewestCoinsByTabulation` [Reference] — judged 116, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
+- **[Count Valid Sequences](../Problems/count-valid-sequences.md)** (`count-valid-sequences`)
+  - constraints: 1 <= n <= 5 * 10^5; 1 <= k <= n
+  - `CountByPrecomputedFactorials` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Longest Valid Parentheses](../Problems/longest-valid-parentheses.md)** (`longest-valid-parentheses`)
   - constraints: 0 <= s.length <= 3 * 10^4; s[i] is '(', or ')'.
   - `LengthByDynamicProgrammingArray` [no role] — judged 133, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
@@ -1198,6 +1202,10 @@ strategies whose code reaches it, or both.
 - **[Maximum Product Subarray](../Problems/maximum-product-subarray.md)** (`maximum-product-subarray`)
   - constraints: 1 <= nums.length <= 2 * 10^4; -10 <= nums[i] <= 10; The product of any subarray of nums is guaranteed to fit in a 32-bit integer.
   - `MaxProductByMinMaxScan` [no role] — judged 70, differential 0, execution only 0, not applicable 0, skipped 11, failed 0
+
+- **[Maximum Subarray](../Problems/maximum-subarray.md)** (`maximum-subarray`)
+  - constraints: 1 <= nums.length <= 10^5; -10^4 <= nums[i] <= 10^4
+  - `MaxSubArrayByKadaneScan` [no role] — judged 94, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 - **[Maximum Sum Circular Subarray](../Problems/maximum-sum-circular-subarray.md)** (`maximum-sum-circular-subarray`)
   - constraints: n == nums.length; 1 <= n <= 3 * 10^4; -3 * 10^4 <= nums[i] <= 3 * 10^4

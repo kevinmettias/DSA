@@ -349,6 +349,10 @@ strategies whose code reaches it, or both.
   - constraints: none stated
   - `SubarrayMajorityByBlockMode` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[XOR After Range Multiplication Queries II](../Problems/xor-after-range-multiplication-queries-ii.md)** (`xor-after-range-multiplication-queries-ii`)
+  - constraints: 1 <= n == nums.length <= 10^5; 1 <= nums[i] <= 10^9; 1 <= q == queries.length <= 10^5​​​​​​​; queries[i] = [li, ri, ki, vi]; 0 <= li <= ri < n; 1 <= ki <= n; 1 <= vi <= 10^5
+  - `XorAfterQueriesBySqrtDecomposition` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 ### Compressed aggregate runs
 
 - **[Count Good Subarrays](../Problems/count-good-subarrays.md)** (`count-good-subarrays`)

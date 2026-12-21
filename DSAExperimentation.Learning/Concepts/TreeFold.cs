@@ -168,4 +168,31 @@ internal sealed record TreeFold : Concept
         Title = "Implicit mirror bisection",
         Change = "successive rows surround the previous row with a middle bit and its inverted reverse, so a position follows one ancestor path while tracking an inversion flag",
     };
+
+    // A balanced string is parsed into its nested subtrees at balance-zero splits; each child
+    // interior is folded recursively and sibling pieces are ordered to maximize the result.
+    public static Variation BalancedStringSubtreeRewrite { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Balanced-string subtree rewrite",
+        Change = "a balanced string splits into nested child pieces at balance-zero returns, each interior is folded recursively, and sibling pieces are reordered descending",
+    };
+
+    // Nested parenthesis scopes form an implicit rooted tree; closing a scope folds its
+    // child score into the enclosing scope by doubling an atomic pair or summing siblings.
+    public static Variation BalancedScopeFold { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Balanced-scope fold",
+        Change = "each parenthesis scope folds its child score into the enclosing scope, scoring an empty pair as one and doubling a nested interior",
+    };
+
+    // Bracketed repeat groups form nested scopes; pushing a group captures the enclosing
+    // accumulator, and closing the group repeats the inner expansion into that accumulator.
+    public static Variation NestedScopeExpansion { get; } = new()
+    {
+        Concept = typeof(TreeFold),
+        Title = "Nested-scope expansion",
+        Change = "each bracketed repeat group captures its enclosing accumulator, recursively expands its interior, and appends that result the requested number of times",
+    };
 }

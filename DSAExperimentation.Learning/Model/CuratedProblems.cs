@@ -752,6 +752,18 @@ using DSAExperimentation.LeetCode.Solutions.RemoveZeroSumConsecutiveNodesFromLin
 using DSAExperimentation.LeetCode.Solutions.NumberOfIntegersWithPopcountDepthEqualToKI;
 using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfCoinsYouCanGet;
 using DSAExperimentation.LeetCode.Solutions.ThresholdMajorityQueries;
+using DSAExperimentation.LeetCode.Solutions.XORAfterRangeMultiplicationQueriesII;
+using DSAExperimentation.LeetCode.Solutions.GuessTheWord;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumInRotatedSortedArray;
+using DSAExperimentation.LeetCode.Solutions.FindMinimumInRotatedSortedArrayII;
+using DSAExperimentation.LeetCode.Solutions.GuessNumberHigherOrLower;
+using DSAExperimentation.LeetCode.Solutions.MaximumSubarray;
+using DSAExperimentation.LeetCode.Solutions.SpecialBinaryString;
+using DSAExperimentation.LeetCode.Solutions.ScoreOfParentheses;
+using DSAExperimentation.LeetCode.Solutions.DecodeString;
+using DSAExperimentation.LeetCode.Solutions.MinimumNumberOfSwapsToMakeTheStringBalanced;
+using DSAExperimentation.LeetCode.Solutions.MinimumInsertionsToBalanceAParenthesesString;
+using DSAExperimentation.LeetCode.Solutions.CountValidSequences;
 
 namespace DSAExperimentation.Learning.Model;
 
@@ -1519,5 +1531,17 @@ internal static class CuratedProblems
         typeof(NumberOfIntegersWithPopcountDepthEqualToKISolution),
         typeof(MaximumNumberOfCoinsYouCanGetSolution),
         typeof(ThresholdMajorityQueriesSolution),
+        typeof(XORAfterRangeMultiplicationQueriesIISolution),
+        typeof(GuessTheWordSolution),
+        typeof(FindMinimumInRotatedSortedArraySolution),
+        typeof(FindMinimumInRotatedSortedArrayIISolution),
+        typeof(GuessNumberHigherOrLowerSolution),
+        typeof(MaximumSubarraySolution),
+        typeof(SpecialBinaryStringSolution),
+        typeof(ScoreOfParenthesesSolution),
+        typeof(DecodeStringSolution),
+        typeof(MinimumNumberOfSwapsToMakeTheStringBalancedSolution),
+        typeof(MinimumInsertionsToBalanceAParenthesesStringSolution),
+        typeof(CountValidSequencesSolution),
     ];
 }

@@ -86,4 +86,13 @@ internal sealed record AdversarialSearch : Concept
         Title = "Move-budget comparison",
         Change = "each player's possible moves depend only on their own pieces, so comparing the two move budgets decides the alternating game",
     };
+
+    // A hidden state answers queries with a similarity score; each reply eliminates every
+    // candidate inconsistent with its score against the guess, shrinking the candidate pool.
+    public static Variation CandidatePoolElimination { get; } = new()
+    {
+        Concept = typeof(AdversarialSearch),
+        Title = "Candidate-pool elimination",
+        Change = "each query reply eliminates every candidate whose score against the guess differs, shrinking the consistent pool until the hidden state is identified",
+    };
 }

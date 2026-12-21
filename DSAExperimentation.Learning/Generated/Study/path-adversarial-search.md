@@ -17,6 +17,10 @@ applications group under each concept's variations, named for the search each pa
 
 ## [Adversarial search](../Concepts/AdversarialSearch.md)
 
+### Candidate-pool elimination
+
+- [Guess the Word](https://leetcode.com/problems/guess-the-word/) · [study page](../Problems/guess-the-word.md)
+
 ### Depth-limited evaluation
 
 - none

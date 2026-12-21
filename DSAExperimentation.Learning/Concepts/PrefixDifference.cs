@@ -38,4 +38,13 @@ internal sealed record PrefixDifference : Concept
         Title = "Adjacent difference scan",
         Change = "positive rises between consecutive entries, measured from an implicit leading zero, count the subarray increments that must start at each boundary",
     };
+
+    // A running open-minus-close balance dips below zero whenever an unmatched closer appears;
+    // the accumulated deficit measures how many characters must be added or swapped to restore balance.
+    public static Variation BalanceDeficitScan { get; } = new()
+    {
+        Concept = typeof(PrefixDifference),
+        Title = "Balance-deficit scan",
+        Change = "a running open-minus-close balance tracks the maximum deficit below zero, which tells how many unmatched closers must be repaired to balance the string",
+    };
 }

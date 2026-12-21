@@ -27,6 +27,7 @@ internal static class FindMinimumInRotatedSortedArraySolution
 
     // O(log n): MonotonePredicateSearch.FirstTrue over the indices. The last index
     // always holds, so the search always lands inside the array.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int FindMinByPredicateSearch(int[] nums) =>
         nums[MonotonePredicateSearch.FirstTrue(0, nums.Length - 1, new OnLowSideOfRotation(nums))];
 

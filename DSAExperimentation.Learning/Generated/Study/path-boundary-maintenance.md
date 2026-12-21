@@ -50,6 +50,8 @@ the rule or the sweep it names.
 
 - [Count Number of Rectangles Containing Each Point](https://leetcode.com/problems/count-number-of-rectangles-containing-each-point/) · [study page](../Problems/count-number-of-rectangles-containing-each-point.md)
 - [Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) · [study page](../Problems/find-first-and-last-position-of-element-in-sorted-array.md)
+- [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) · [study page](../Problems/find-minimum-in-rotated-sorted-array.md)
+- [Find Minimum in Rotated Sorted Array II](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/) · [study page](../Problems/find-minimum-in-rotated-sorted-array-ii.md)
 - [Find the Longest Valid Obstacle Course at Each Position](https://leetcode.com/problems/find-the-longest-valid-obstacle-course-at-each-position/) · [study page](../Problems/find-the-longest-valid-obstacle-course-at-each-position.md)
 - [Longest Increasing Subsequence](https://leetcode.com/problems/longest-increasing-subsequence/) · [study page](../Problems/longest-increasing-subsequence.md)
 - [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) · [study page](../Problems/median-of-two-sorted-arrays.md)
@@ -76,6 +78,7 @@ the rule or the sweep it names.
 ### Implicit numeric range
 
 - [First Bad Version](https://leetcode.com/problems/first-bad-version/) · [study page](../Problems/first-bad-version.md)
+- [Guess Number Higher or Lower](https://leetcode.com/problems/guess-number-higher-or-lower/) · [study page](../Problems/guess-number-higher-or-lower.md)
 - [Sqrt(x)](https://leetcode.com/problems/sqrtx/) · [study page](../Problems/sqrtx.md)
 
 ### Unimodal slope

@@ -404,6 +404,18 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= pairs.length <= 10^5; 1 <= xi < yi <= 500; The elements in pairs are unique.
   - `CheckWaysByHashMapAndMergeSort` [no role] — judged 80, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+### Balanced-scope fold
+
+- **[Score of Parentheses](../Problems/score-of-parentheses.md)** (`score-of-parentheses`)
+  - constraints: 2 <= s.length <= 50; s consists of only '(' and ')'.; s is a balanced parentheses string.
+  - `ScoreByMonotonicStackFold` [no role] — judged 55, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Balanced-string subtree rewrite
+
+- **[Special Binary String](../Problems/special-binary-string.md)** (`special-binary-string`)
+  - constraints: 1 <= s.length <= 50; s[i] is either '0' or '1'.; s is a special binary string.
+  - `MakeLargestSpecialByMergeSort` [no role] — judged 92, differential 0, execution only 0, not applicable 0, skipped 35, failed 0
+
 ### Binary-lifting ancestor
 
 - **[Kth Ancestor of a Tree Node](../Problems/kth-ancestor-of-a-tree-node.md)** (`kth-ancestor-of-a-tree-node`)
@@ -471,6 +483,12 @@ strategies whose code reaches it, or both.
 - **[Minimum Depth of Binary Tree](../Problems/minimum-depth-of-binary-tree.md)** (`minimum-depth-of-binary-tree`)
   - constraints: The number of nodes in the tree is in the range [0, 10^5].; -1000 <= Node.val <= 1000
   - `MinDepthByBreadthFirstReduce` [Composed] — judged 95, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+### Nested-scope expansion
+
+- **[Decode String](../Problems/decode-string.md)** (`decode-string`)
+  - constraints: 1 <= s.length <= 30; s consists of lowercase English letters, digits, and square brackets '[]'.; s is guaranteed to be a valid input.; All the integers in s are in the range [1, 300].
+  - `DecodeByStackScan` [no role] — judged 127, differential 0, execution only 0, not applicable 0, skipped 6, failed 0
 
 ### Root-path XOR projection
 

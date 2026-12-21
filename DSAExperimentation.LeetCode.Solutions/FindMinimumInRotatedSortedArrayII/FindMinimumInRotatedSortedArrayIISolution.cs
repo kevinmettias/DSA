@@ -19,6 +19,7 @@ internal static class FindMinimumInRotatedSortedArrayIISolution
     // The textbook O(n) scan - the arm DuplicateTolerantBinaryShrink has to beat.
     public static int FindMinByLinearScan(int[] nums) => nums.Min();
 
+    [StrategyRoles(StrategyRole.Interview)]
     public static int FindMinByDuplicateTolerantBinaryShrink(int[] nums)
     {
         var low = 0;

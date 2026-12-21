@@ -34,6 +34,7 @@ internal static class GuessNumberHigherOrLowerSolution
     // 2^31 - 1 without allocating anything - routed through guess() via a custom
     // IComparer, finding pick in O(log upperBound) probes instead of an O(upperBound)
     // linear scan.
+    [StrategyRoles(StrategyRole.Composed)]
     public static int GuessNumberByBinarySearch(int upperBound, int pick)
     {
         var sequence = new NumberLineSequence(upperBound);

@@ -24,6 +24,7 @@ the partials it stores.
 ### Block decomposition
 
 - [Threshold Majority Queries](https://leetcode.com/problems/threshold-majority-queries/) · [study page](../Problems/threshold-majority-queries.md)
+- [XOR After Range Multiplication Queries II](https://leetcode.com/problems/xor-after-range-multiplication-queries-ii/) · [study page](../Problems/xor-after-range-multiplication-queries-ii.md)
 
 ### Compressed aggregate runs
 
@@ -101,6 +102,11 @@ the partials it stores.
 ### Adjacent difference scan
 
 - [Minimum Number of Increments on Subarrays to Form a Target Array](https://leetcode.com/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array/) · [study page](../Problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array.md)
+
+### Balance-deficit scan
+
+- [Minimum Insertions to Balance a Parentheses String](https://leetcode.com/problems/minimum-insertions-to-balance-a-parentheses-string/) · [study page](../Problems/minimum-insertions-to-balance-a-parentheses-string.md)
+- [Minimum Number of Swaps to Make the String Balanced](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/) · [study page](../Problems/minimum-number-of-swaps-to-make-the-string-balanced.md)
 
 ### Event-sweep delta totals
 

@@ -160,7 +160,10 @@ public sealed partial class SliceWalkTests
                 ("find-the-longest-valid-obstacle-course-at-each-position", MonotoneBoundarySearch.ExplicitSortedSequence),
                 ("count-number-of-rectangles-containing-each-point", MonotoneBoundarySearch.ExplicitSortedSequence),
                 ("maximize-spanning-tree-stability-with-upgrades", MonotoneBoundarySearch.ComputedFeasibility),
-                ("russian-doll-envelopes", MonotoneBoundarySearch.ExplicitSortedSequence)),
+                ("russian-doll-envelopes", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("find-minimum-in-rotated-sorted-array", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("find-minimum-in-rotated-sorted-array-ii", MonotoneBoundarySearch.ExplicitSortedSequence),
+                ("guess-number-higher-or-lower", MonotoneBoundarySearch.ImplicitNumericRange)),
             ApplicationLinesOf(concept));
 
         AssertPageApplicationsAgreeWithTheCuration(concept);
@@ -252,7 +255,10 @@ public sealed partial class SliceWalkTests
                 ("find-the-k-th-character-in-string-game-ii", TreeFold.ImplicitDoublingTrace),
                 ("k-th-symbol-in-grammar", TreeFold.ImplicitDoublingTrace),
                 ("find-kth-bit-in-nth-binary-string", TreeFold.ImplicitMirrorBisection),
-                ("find-the-k-th-character-in-string-game-i", TreeFold.ImplicitDoublingTrace)),
+                ("find-the-k-th-character-in-string-game-i", TreeFold.ImplicitDoublingTrace),
+                ("special-binary-string", TreeFold.BalancedStringSubtreeRewrite),
+                ("score-of-parentheses", TreeFold.BalancedScopeFold),
+                ("decode-string", TreeFold.NestedScopeExpansion)),
             ApplicationLinesOf(typeof(TreeFold)));
         Assert.Equal(
             LinesOf(
@@ -436,6 +442,9 @@ public sealed partial class SliceWalkTests
             .Append("k-th-symbol-in-grammar")
             .Append("find-kth-bit-in-nth-binary-string")
             .Append("find-the-k-th-character-in-string-game-i")
+            .Append("special-binary-string")
+            .Append("score-of-parentheses")
+            .Append("decode-string")
             .Order(StringComparer.Ordinal)
             .ToList();
         var curatedSlugs = CuratedProblems.All
@@ -526,6 +535,9 @@ public sealed partial class SliceWalkTests
                 .Append("count-subarrays-with-majority-element-i")
                 .Append("hand-of-straights")
                 .Append("russian-doll-envelopes")
+                .Append("find-minimum-in-rotated-sorted-array")
+                .Append("find-minimum-in-rotated-sorted-array-ii")
+                .Append("guess-number-higher-or-lower")
                 .Order(StringComparer.Ordinal)
                 .ToList(),
             SlugsIn(StudyPages.BlindPagePath(ConceptFamily.BoundaryMaintenance)));

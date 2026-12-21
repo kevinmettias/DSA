@@ -28,6 +28,14 @@ problem is met twice from a recursion written by hand and a call into the librar
 
 - [Number Of Ways To Reconstruct A Tree](https://leetcode.com/problems/number-of-ways-to-reconstruct-a-tree/) · [study page](../Problems/number-of-ways-to-reconstruct-a-tree.md)
 
+### Balanced-scope fold
+
+- [Score of Parentheses](https://leetcode.com/problems/score-of-parentheses/) · [study page](../Problems/score-of-parentheses.md)
+
+### Balanced-string subtree rewrite
+
+- [Special Binary String](https://leetcode.com/problems/special-binary-string/) · [study page](../Problems/special-binary-string.md)
+
 ### Binary-lifting ancestor
 
 - [Kth Ancestor of a Tree Node](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/) · [study page](../Problems/kth-ancestor-of-a-tree-node.md)
@@ -69,6 +77,10 @@ problem is met twice from a recursion written by hand and a call into the librar
 ### Level-order first leaf
 
 - [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/) · [study page](../Problems/minimum-depth-of-binary-tree.md)
+
+### Nested-scope expansion
+
+- [Decode String](https://leetcode.com/problems/decode-string/) · [study page](../Problems/decode-string.md)
 
 ### Root-path XOR projection
 
