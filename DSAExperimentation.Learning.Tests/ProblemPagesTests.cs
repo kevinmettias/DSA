@@ -117,6 +117,27 @@ public sealed partial class ProblemPagesTests
     }
 
     [Fact]
+    public void Specializations_UsingMonotoneDequeDefaults_AreOnlySlidingWindows()
+    {
+        var dequeRepresentation = "Deque of (position, key) candidates in monotone key order";
+        var expected = new[]
+        {
+            "ConstrainedSubsequenceSum", "ContinuousSubarrays", "CountPartitionsWithMaxMinDifferenceAtMostK",
+            "JumpGameVI", "LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimit",
+            "MaximumSumOfMNonOverlappingSubarraysI", "MaximumSumOfMNonOverlappingSubarraysII",
+            "MaxValueOfEquation", "ShortestSubarrayWithSumAtLeastK", "SlidingWindowMaximum",
+        };
+
+        var actual = ProblemSpecializations.All
+            .Where(entry => entry.Representation == dequeRepresentation)
+            .Select(entry => entry.Solution.Name.Replace("Solution", string.Empty, StringComparison.Ordinal))
+            .OrderBy(name => name, StringComparer.Ordinal)
+            .ToArray();
+
+        Assert.Equal(expected.OrderBy(name => name, StringComparer.Ordinal).ToArray(), actual);
+    }
+
+    [Fact]
     public void Specializations_ForTabulationAndExponentiation_UseTheirActualChains()
     {
         var byName = ProblemSpecializations.All.ToDictionary(entry => entry.Solution.Name, StringComparer.Ordinal);
