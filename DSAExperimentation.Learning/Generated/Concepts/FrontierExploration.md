@@ -264,11 +264,39 @@ strategies whose code reaches it, or both.
   - constraints: The number of nodes in the graph is in the range [0, 100].; 1 <= Node.val <= 100; Node.val is unique for each node.; There are no repeated edges and no self-loops in the graph.; The Graph is connected and all nodes can be visited starting from the given node.
   - `CloneByHashMapDfs` [no role] — judged 3, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Course Schedule](../Problems/course-schedule.md)** (`course-schedule`)
+  - constraints: 1 <= numCourses <= 2000; 0 <= prerequisites.length <= 5000; prerequisites[i].length == 2; 0 <= ai, bi < numCourses; All the pairs prerequisites[i] are unique.
+  - `CanFinishByDepthFirstColoring` [no role] — judged 79, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Find Eventual Safe States](../Problems/find-eventual-safe-states.md)** (`find-eventual-safe-states`)
+  - constraints: n == graph.length; 1 <= n <= 10^4; 0 <= graph[i].length <= n; 0 <= graph[i][j] <= n - 1; graph[i] is sorted in a strictly increasing order.; The graph may contain self-loops.; The number of edges in the graph will be in the range [1, 4 * 10^4].
+  - `EventualSafeNodesByDfsThreeColoring` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 14, failed 0
+
 - **[Max Area of Island](../Problems/max-area-of-island.md)** (`max-area-of-island`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 50; grid[i][j] is either 0 or 1.
   - `MaxAreaByDepthFirstSearch` [no role] — judged 59, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Number of Enclaves](../Problems/number-of-enclaves.md)** (`number-of-enclaves`)
+  - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 500; grid[i][j] is either 0 or 1.
+  - `CountEnclavesByDepthFirstSearch` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Reachable Nodes With Restrictions](../Problems/reachable-nodes-with-restrictions.md)** (`reachable-nodes-with-restrictions`)
+  - constraints: 2 <= n <= 10^5; edges.length == n - 1; edges[i].length == 2; 0 <= ai, bi < n; ai != bi; edges represents a valid tree.; 1 <= restricted.length < n; 1 <= restricted[i] < n; All the values of restricted are unique.
+  - `ReachableNodesByDepthFirstFloodFill` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 10, failed 0
+
 ### Level order
+
+- **[01 Matrix](../Problems/01-matrix.md)** (`01-matrix`)
+  - constraints: m == mat.length; n == mat[i].length; 1 <= m, n <= 10^4; 1 <= m * n <= 10^4; mat[i][j] is either 0 or 1.; There is at least one 0 in mat.
+  - `UpdateMatrixByMultiSourceBfs` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Minimum Genetic Mutation](../Problems/minimum-genetic-mutation.md)** (`minimum-genetic-mutation`)
+  - constraints: 0 <= bank.length <= 10; startGene.length == endGene.length == bank[i].length == 8; startGene, endGene, and bank[i] consist of only the characters ['A', 'C', 'G', 'T'].
+  - `MinMutationByReduceGraph` [no role] — judged 58, differential 0, execution only 0, not applicable 0, skipped 23, failed 0
+
+- **[Minimum Height Trees](../Problems/minimum-height-trees.md)** (`minimum-height-trees`)
+  - constraints: 1 <= n <= 2 * 10^4; edges.length == n - 1; 0 <= ai, bi < n; ai != bi; All the pairs (ai, bi) are distinct.; The given input is guaranteed to be a tree and there will be no repeated edges.
+  - `FindRootsByLeafPeeling` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 4, failed 0
 
 - **[Number of Islands](../Problems/number-of-islands.md)** (`number-of-islands`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 300; grid[i][j] is '0' or '1'.
@@ -278,13 +306,33 @@ strategies whose code reaches it, or both.
   - constraints: 1 <= deadends.length <= 500; deadends[i].length == 4; target.length == 4; target will not be in the list deadends.; target and deadends[i] consist of digits only.
   - `MinTurnsByMutationQueue` [no role] — judged 100, differential 0, execution only 0, not applicable 0, skipped 9, failed 0
 
+- **[Pacific Atlantic Water Flow](../Problems/pacific-atlantic-water-flow.md)** (`pacific-atlantic-water-flow`)
+  - constraints: m == heights.length; n == heights[r].length; 1 <= m, n <= 200; 0 <= heights[r][c] <= 10^5
+  - `FindCellsByMultiSourceFloodFill` [no role] — judged 61, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Rotting Oranges](../Problems/rotting-oranges.md)** (`rotting-oranges`)
   - constraints: m == grid.length; n == grid[i].length; 1 <= m, n <= 10; grid[i][j] is 0, 1, or 2.
   - `OrangesRottingByMultiSourceBfs` [no role] — judged 96, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
+- **[Shortest Path in Binary Matrix](../Problems/shortest-path-in-binary-matrix.md)** (`shortest-path-in-binary-matrix`)
+  - constraints: n == grid.length; n == grid[i].length; 1 <= n <= 100; grid[i][j] is 0 or 1
+  - `ShortestPathBinaryMatrixByQueueFrontier` [no role] — judged 67, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Sliding Puzzle](../Problems/sliding-puzzle.md)** (`sliding-puzzle`)
+  - constraints: board.length == 2; board[i].length == 3; 0 <= board[i][j] <= 5; Each value board[i][j] is unique.
+  - `MinMovesByReduceGraph` [no role] — judged 78, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
+
+- **[Surrounded Regions](../Problems/surrounded-regions.md)** (`surrounded-regions`)
+  - constraints: m == board.length; n == board[i].length; 1 <= m, n <= 200; board[i][j] is 'X' or 'O'.
+  - `SolveByBorderBreadthFirstSearch` [no role] — judged 2, differential 63, execution only 0, not applicable 0, skipped 0, failed 0
+
 - **[Word Ladder](../Problems/word-ladder.md)** (`word-ladder`)
   - constraints: 1 <= beginWord.length <= 10; endWord.length == beginWord.length; 1 <= wordList.length <= 5000; wordList[i].length == beginWord.length; beginWord, endWord, and wordList[i] consist of lowercase English letters.; beginWord != endWord; All the words in wordList are unique.
   - `LadderLengthByMutationQueue` [no role] — judged 6, differential 0, execution only 0, not applicable 0, skipped 7, failed 0
+
+- **[Word Ladder II](../Problems/word-ladder-ii.md)** (`word-ladder-ii`)
+  - constraints: 1 <= beginWord.length <= 5; endWord.length == beginWord.length; 1 <= wordList.length <= 500; wordList[i].length == beginWord.length; beginWord, endWord, and wordList[i] consist of lowercase English letters.; beginWord != endWord; All the words in wordList are unique.; The sum of all shortest transformation sequences does not exceed 10^5.
+  - `FindLaddersByLayeredMutation` [no role] — judged 2, differential 0, execution only 0, not applicable 0, skipped 0, failed 0
 
 ### Priority order
 

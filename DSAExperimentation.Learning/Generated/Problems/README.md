@@ -83,14 +83,26 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ### Frontier exploration over reachable states with a visited guard
 
+- [01 Matrix](01-matrix.md) — Set each cell to its distance to the nearest zero
 - [Cheapest Flights Within K Stops](cheapest-flights-within-k-stops.md) — Bound the path by maxStops by expanding each city into stop layers
 - [Clone Graph](clone-graph.md) — Clone all nodes and edges while using the visited map to terminate cycles
+- [Course Schedule](course-schedule.md) — Decide whether all courses can be finished without a prerequisite cycle
+- [Find Eventual Safe States](find-eventual-safe-states.md) — List all nodes from which no infinite path can loop
 - [Max Area of Island](max-area-of-island.md) — Measure the largest connected island's cell count
+- [Minimum Genetic Mutation](minimum-genetic-mutation.md) — Find the shortest mutation sequence from start to end gene
+- [Minimum Height Trees](minimum-height-trees.md) — Find tree roots minimizing height by peeling leaf layers
 - [Network Delay Time](network-delay-time.md) — Return the maximum shortest-path distance or unreachable when any node is missing
+- [Number of Enclaves](number-of-enclaves.md) — Count land cells that cannot reach the grid border
 - [Number of Islands](number-of-islands.md) — Count connected land components by flooding each unvisited island
 - [Open the Lock](open-the-lock.md) — Count minimum wheel turns to the target combination
+- [Pacific Atlantic Water Flow](pacific-atlantic-water-flow.md) — Find cells whose water can flow to both oceans
+- [Reachable Nodes With Restrictions](reachable-nodes-with-restrictions.md) — Count nodes reachable from 0 after restricted nodes are removed
 - [Rotting Oranges](rotting-oranges.md) — Find each fresh cell's time to rot by layer distance from all sources
+- [Shortest Path in Binary Matrix](shortest-path-in-binary-matrix.md) — Find shortest 8-directional path through open grid cells
+- [Sliding Puzzle](sliding-puzzle.md) — Count minimum moves sliding the blank to reach the goal board
+- [Surrounded Regions](surrounded-regions.md) — Capture surrounded regions by flood-filling from the border
 - [Word Ladder](word-ladder.md) — Find the shortest one-letter transformation chain
+- [Word Ladder II](word-ladder-ii.md) — Enumerate every shortest word-transformation sequence
 
 ### Graph component decomposition over reachability equivalence classes
 
@@ -396,6 +408,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 
 ## Problems
 
+- [01 Matrix](01-matrix.md) (`01-matrix`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Accounts Merge](accounts-merge.md) (`accounts-merge`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Keyed identities
 - [Airplane Seat Assignment Probability](airplane-seat-assignment-probability.md) (`airplane-seat-assignment-probability`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [All Paths From Source to Target](all-paths-from-source-to-target.md) (`all-paths-from-source-to-target`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
@@ -451,6 +464,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Count Ways to Build Rooms in an Ant Colony](count-ways-to-build-rooms-in-an-ant-colony.md) (`count-ways-to-build-rooms-in-an-ant-colony`) · takes [Tree fold](../Concepts/TreeFold.md) / Subtree ordering count
 - [Counting Bits](counting-bits.md) (`counting-bits`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Counting Words With a Given Prefix](counting-words-with-a-given-prefix.md) (`counting-words-with-a-given-prefix`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
+- [Course Schedule](course-schedule.md) (`course-schedule`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Cracking the Safe](cracking-the-safe.md) (`cracking-the-safe`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
 - [Create Sorted Array through Instructions](create-sorted-array-through-instructions.md) (`create-sorted-array-through-instructions`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Decode Ways](decode-ways.md) (`decode-ways`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -475,6 +489,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Find All Good Strings](find-all-good-strings.md) (`find-all-good-strings`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Find Consecutive Integers from a Data Stream](find-consecutive-integers-from-a-data-stream.md) (`find-consecutive-integers-from-a-data-stream`) · takes [Sliding-window maintenance](../Concepts/SlidingWindowMaintenance.md) / Fixed-size window
 - [Find Edges in Shortest Paths](find-edges-in-shortest-paths.md) (`find-edges-in-shortest-paths`) · takes [Shortest-path relaxation](../Concepts/ShortestPathRelaxation.md) / Priority relaxation
+- [Find Eventual Safe States](find-eventual-safe-states.md) (`find-eventual-safe-states`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Find First and Last Position of Element in Sorted Array](find-first-and-last-position-of-element-in-sorted-array.md) (`find-first-and-last-position-of-element-in-sorted-array`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Find if Path Exists in Graph](find-if-path-exists-in-graph.md) (`find-if-path-exists-in-graph`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Find Median from Data Stream](find-median-from-data-stream.md) (`find-median-from-data-stream`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Two-sided balance
@@ -583,6 +598,8 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Minimum Deletions to Make Alternating Substring](minimum-deletions-to-make-alternating-substring.md) (`minimum-deletions-to-make-alternating-substring`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Minimum Depth of Binary Tree](minimum-depth-of-binary-tree.md) (`minimum-depth-of-binary-tree`) · takes [Binary-tree fold](../Concepts/BinaryTreeFold.md) / Shortest leaf; [Tree fold](../Concepts/TreeFold.md) / Level-order first leaf
 - [Minimum Edge Toggles on a Tree](minimum-edge-toggles-on-a-tree.md) (`minimum-edge-toggles-on-a-tree`) · takes [Tree fold](../Concepts/TreeFold.md) / Bottom-up parity toggles
+- [Minimum Genetic Mutation](minimum-genetic-mutation.md) (`minimum-genetic-mutation`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- [Minimum Height Trees](minimum-height-trees.md) (`minimum-height-trees`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Minimum Incompatibility](minimum-incompatibility.md) (`minimum-incompatibility`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Increments for Target Multiples in an Array](minimum-increments-for-target-multiples-in-an-array.md) (`minimum-increments-for-target-multiples-in-an-array`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Minimum Inversion Count in Subarrays of Fixed Length](minimum-inversion-count-in-subarrays-of-fixed-length.md) (`minimum-inversion-count-in-subarrays-of-fixed-length`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
@@ -610,6 +627,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Nth Magical Number](nth-magical-number.md) (`nth-magical-number`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Computed feasibility
 - [Number of Beautiful Integers in the Range](number-of-beautiful-integers-in-the-range.md) (`number-of-beautiful-integers-in-the-range`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Number of Distinct Roll Sequences](number-of-distinct-roll-sequences.md) (`number-of-distinct-roll-sequences`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Number of Enclaves](number-of-enclaves.md) (`number-of-enclaves`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Number of Flowers in Full Bloom](number-of-flowers-in-full-bloom.md) (`number-of-flowers-in-full-bloom`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Number of Increasing Paths in a Grid](number-of-increasing-paths-in-a-grid.md) (`number-of-increasing-paths-in-a-grid`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Number of Islands](number-of-islands.md) (`number-of-islands`) · takes [Connected components](../Concepts/ReachabilityComponents.md) / Offline traversal; [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
@@ -627,6 +645,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Online Majority Element In Subarray](online-majority-element-in-subarray.md) (`online-majority-element-in-subarray`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Open the Lock](open-the-lock.md) (`open-the-lock`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Orderly Queue](orderly-queue.md) (`orderly-queue`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Sorted suffixes
+- [Pacific Atlantic Water Flow](pacific-atlantic-water-flow.md) (`pacific-atlantic-water-flow`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Painting a Grid With Three Different Colors](painting-a-grid-with-three-different-colors.md) (`painting-a-grid-with-three-different-colors`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Palindrome Partitioning](palindrome-partitioning.md) (`palindrome-partitioning`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / Every solution
 - [Palindrome Partitioning II](palindrome-partitioning-ii.md) (`palindrome-partitioning-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
@@ -650,6 +669,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Range Sum Query 2D - Immutable](range-sum-query-2d-immutable.md) (`range-sum-query-2d-immutable`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Prefix totals; [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Range Sum Query - Immutable](range-sum-query-immutable.md) (`range-sum-query-immutable`) · takes [Prefix difference](../Concepts/PrefixDifference.md) / Prefix totals; [Range aggregation](../Concepts/RangeAggregation.md) / Low-bit blocks
 - [Range Sum Query - Mutable](range-sum-query-mutable.md) (`range-sum-query-mutable`) · takes [Range aggregation](../Concepts/RangeAggregation.md) / Hierarchical halving
+- [Reachable Nodes With Restrictions](reachable-nodes-with-restrictions.md) (`reachable-nodes-with-restrictions`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Depth order
 - [Redundant Connection](redundant-connection.md) (`redundant-connection`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Redundant Connection II](redundant-connection-ii.md) (`redundant-connection-ii`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
 - [Regions Cut By Slashes](regions-cut-by-slashes.md) (`regions-cut-by-slashes`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
@@ -669,9 +689,11 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Selling Pieces of Wood](selling-pieces-of-wood.md) (`selling-pieces-of-wood`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Shopping Offers](shopping-offers.md) (`shopping-offers`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Short Encoding of Words](short-encoding-of-words.md) (`short-encoding-of-words`) · takes [Suffix text index](../Concepts/SuffixTextIndex.md) / Reversed word trie
+- [Shortest Path in Binary Matrix](shortest-path-in-binary-matrix.md) (`shortest-path-in-binary-matrix`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Shortest Subarray to be Removed to Make Array Sorted](shortest-subarray-to-be-removed-to-make-array-sorted.md) (`shortest-subarray-to-be-removed-to-make-array-sorted`) · takes [Monotone boundary search](../Concepts/MonotoneBoundarySearch.md) / Explicit sorted sequence
 - [Shortest Subarray with Sum at Least K](shortest-subarray-with-sum-at-least-k.md) (`shortest-subarray-with-sum-at-least-k`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window minimum
 - [Similar String Groups](similar-string-groups.md) (`similar-string-groups`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
+- [Sliding Puzzle](sliding-puzzle.md) (`sliding-puzzle`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Sliding Window Maximum](sliding-window-maximum.md) (`sliding-window-maximum`) · takes [Candidate dominance](../Concepts/CandidateDominance.md) / Window maximum
 - [Sliding Window Median](sliding-window-median.md) (`sliding-window-median`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Lazy removal
 - [Smallest String With Swaps](smallest-string-with-swaps.md) (`smallest-string-with-swaps`) · takes [Equivalence partition](../Concepts/PartitionMaintenance.md) / Dense identities
@@ -702,6 +724,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Sum Game](sum-game.md) (`sum-game`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Sum of Prefix Scores of Strings](sum-of-prefix-scores-of-strings.md) (`sum-of-prefix-scores-of-strings`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Super Egg Drop](super-egg-drop.md) (`super-egg-drop`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
+- [Surrounded Regions](surrounded-regions.md) (`surrounded-regions`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Tallest Billboard](tallest-billboard.md) (`tallest-billboard`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Target Sum](target-sum.md) (`target-sum`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states
 - [Task Scheduler](task-scheduler.md) (`task-scheduler`) · takes [Priority queue](../Concepts/PriorityQueue.md) / Delayed re-entry
@@ -722,6 +745,7 @@ Each shared computation is stated once; every problem under it changes one aspec
 - [Word Break](word-break.md) (`word-break`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Word Break II](word-break-ii.md) (`word-break-ii`) · takes [Memoized recurrence](../Concepts/MemoizedRecurrence.md) / Dictionary states; [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 - [Word Ladder](word-ladder.md) (`word-ladder`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
+- [Word Ladder II](word-ladder-ii.md) (`word-ladder-ii`) · takes [Frontier exploration](../Concepts/FrontierExploration.md) / Level order
 - [Word Search](word-search.md) (`word-search`) · takes [Backtracking search](../Concepts/BacktrackingSearch.md) / First solution
 - [Word Search II](word-search-ii.md) (`word-search-ii`) · takes [Prefix key index](../Concepts/PrefixKeyIndex.md) / Packed slots
 ## Proposed applications

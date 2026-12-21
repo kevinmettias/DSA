@@ -297,6 +297,18 @@ using DSAExperimentation.LeetCode.Solutions.DeliveringBoxesFromStorageToPorts;
 using DSAExperimentation.LeetCode.Solutions.MaximumAreaRectangleWithPointConstraintsII;
 using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfRobotsWithinBudget;
 using DSAExperimentation.LeetCode.Solutions.MaximumSubarrayMinProduct;
+using DSAExperimentation.LeetCode.Solutions.CourseSchedule;
+using DSAExperimentation.LeetCode.Solutions.FindEventualSafeStates;
+using DSAExperimentation.LeetCode.Solutions.MinimumGeneticMutation;
+using DSAExperimentation.LeetCode.Solutions.MinimumHeightTrees;
+using DSAExperimentation.LeetCode.Solutions.NumberOfEnclaves;
+using DSAExperimentation.LeetCode.Solutions.PacificAtlanticWaterFlow;
+using DSAExperimentation.LeetCode.Solutions.ReachableNodesWithRestrictions;
+using DSAExperimentation.LeetCode.Solutions.ShortestPathInBinaryMatrix;
+using DSAExperimentation.LeetCode.Solutions.SlidingPuzzle;
+using DSAExperimentation.LeetCode.Solutions.SurroundedRegions;
+using DSAExperimentation.LeetCode.Solutions.WordLadderII;
+using DSAExperimentation.LeetCode.Solutions.ZeroOneMatrix;
 using DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength;
 using DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence;
 using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
@@ -1230,6 +1242,42 @@ internal static class CuratedProblemApplications
 
     private const string MaxSubarrayMinProductSource =
         "DSAExperimentation.LeetCode.Solutions/MaximumSubarrayMinProduct/MaximumSubarrayMinProductSolution.cs";
+
+    private const string MinGeneticMutationSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumGeneticMutation/MinimumGeneticMutationSolution.cs";
+
+    private const string MinHeightTreesSource =
+        "DSAExperimentation.LeetCode.Solutions/MinimumHeightTrees/MinimumHeightTreesSolution.cs";
+
+    private const string PacificAtlanticSource =
+        "DSAExperimentation.LeetCode.Solutions/PacificAtlanticWaterFlow/PacificAtlanticWaterFlowSolution.cs";
+
+    private const string ShortestPathBinarySource =
+        "DSAExperimentation.LeetCode.Solutions/ShortestPathInBinaryMatrix/ShortestPathInBinaryMatrixSolution.cs";
+
+    private const string SlidingPuzzleSource =
+        "DSAExperimentation.LeetCode.Solutions/SlidingPuzzle/SlidingPuzzleSolution.cs";
+
+    private const string SurroundedRegionsSource =
+        "DSAExperimentation.LeetCode.Solutions/SurroundedRegions/SurroundedRegionsSolution.cs";
+
+    private const string WordLadderIISource =
+        "DSAExperimentation.LeetCode.Solutions/WordLadderII/WordLadderIISolution.cs";
+
+    private const string ZeroOneMatrixSource =
+        "DSAExperimentation.LeetCode.Solutions/ZeroOneMatrix/ZeroOneMatrixSolution.cs";
+
+    private const string NumberOfEnclavesSource =
+        "DSAExperimentation.LeetCode.Solutions/NumberOfEnclaves/NumberOfEnclavesSolution.cs";
+
+    private const string ReachableRestrictionsSource =
+        "DSAExperimentation.LeetCode.Solutions/ReachableNodesWithRestrictions/ReachableNodesWithRestrictionsSolution.cs";
+
+    private const string EventualSafeStatesSource =
+        "DSAExperimentation.LeetCode.Solutions/FindEventualSafeStates/FindEventualSafeStatesSolution.cs";
+
+    private const string CourseScheduleSource =
+        "DSAExperimentation.LeetCode.Solutions/CourseSchedule/CourseScheduleSolution.cs";
 
     private const string HouseRobberIISource =
         "DSAExperimentation.LeetCode.Solutions/HouseRobberII/HouseRobberIISolution.cs";
@@ -2887,6 +2935,68 @@ internal static class CuratedProblemApplications
             typeof(CandidateDominance),
             CandidateDominance.WindowMinimum,
             MaxSubarrayMinProductSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumGeneticMutationSolution), nameof(MinimumGeneticMutationSolution.MinMutationByReduceGraph)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            MinGeneticMutationSource),
+        Relationship.ReducesTo(
+            (typeof(MinimumHeightTreesSolution), nameof(MinimumHeightTreesSolution.FindRootsByLeafPeeling)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            MinHeightTreesSource),
+        Relationship.ReducesTo(
+            (typeof(PacificAtlanticWaterFlowSolution), nameof(PacificAtlanticWaterFlowSolution.FindCellsByMultiSourceFloodFill)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            PacificAtlanticSource),
+        Relationship.ReducesTo(
+            (typeof(ShortestPathInBinaryMatrixSolution),
+                nameof(ShortestPathInBinaryMatrixSolution.ShortestPathBinaryMatrixByQueueFrontier)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            ShortestPathBinarySource),
+        Relationship.ReducesTo(
+            (typeof(SlidingPuzzleSolution), nameof(SlidingPuzzleSolution.MinMovesByReduceGraph)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            SlidingPuzzleSource),
+        Relationship.ReducesTo(
+            (typeof(SurroundedRegionsSolution), nameof(SurroundedRegionsSolution.SolveByBorderBreadthFirstSearch)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            SurroundedRegionsSource),
+        Relationship.ReducesTo(
+            (typeof(WordLadderIISolution), nameof(WordLadderIISolution.FindLaddersByLayeredMutation)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            WordLadderIISource),
+        Relationship.ReducesTo(
+            (typeof(ZeroOneMatrixSolution), nameof(ZeroOneMatrixSolution.UpdateMatrixByMultiSourceBfs)),
+            typeof(FrontierExploration),
+            FrontierExploration.LevelOrder,
+            ZeroOneMatrixSource),
+        Relationship.ReducesTo(
+            (typeof(NumberOfEnclavesSolution), nameof(NumberOfEnclavesSolution.CountEnclavesByDepthFirstSearch)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            NumberOfEnclavesSource),
+        Relationship.ReducesTo(
+            (typeof(ReachableNodesWithRestrictionsSolution),
+                nameof(ReachableNodesWithRestrictionsSolution.ReachableNodesByDepthFirstFloodFill)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            ReachableRestrictionsSource),
+        Relationship.ReducesTo(
+            (typeof(FindEventualSafeStatesSolution), nameof(FindEventualSafeStatesSolution.EventualSafeNodesByDfsThreeColoring)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            EventualSafeStatesSource),
+        Relationship.ReducesTo(
+            (typeof(CourseScheduleSolution), nameof(CourseScheduleSolution.CanFinishByDepthFirstColoring)),
+            typeof(FrontierExploration),
+            FrontierExploration.DepthOrder,
+            CourseScheduleSource),
 
         Relationship.ReducesTo(
             (typeof(ReplaceWordsSolution), nameof(ReplaceWordsSolution.ReplaceByTrieWalk)),

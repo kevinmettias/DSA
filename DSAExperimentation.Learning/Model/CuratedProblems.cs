@@ -297,6 +297,18 @@ using DSAExperimentation.LeetCode.Solutions.DeliveringBoxesFromStorageToPorts;
 using DSAExperimentation.LeetCode.Solutions.MaximumAreaRectangleWithPointConstraintsII;
 using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfRobotsWithinBudget;
 using DSAExperimentation.LeetCode.Solutions.MaximumSubarrayMinProduct;
+using DSAExperimentation.LeetCode.Solutions.CourseSchedule;
+using DSAExperimentation.LeetCode.Solutions.FindEventualSafeStates;
+using DSAExperimentation.LeetCode.Solutions.MinimumGeneticMutation;
+using DSAExperimentation.LeetCode.Solutions.MinimumHeightTrees;
+using DSAExperimentation.LeetCode.Solutions.NumberOfEnclaves;
+using DSAExperimentation.LeetCode.Solutions.PacificAtlanticWaterFlow;
+using DSAExperimentation.LeetCode.Solutions.ReachableNodesWithRestrictions;
+using DSAExperimentation.LeetCode.Solutions.ShortestPathInBinaryMatrix;
+using DSAExperimentation.LeetCode.Solutions.SlidingPuzzle;
+using DSAExperimentation.LeetCode.Solutions.SurroundedRegions;
+using DSAExperimentation.LeetCode.Solutions.WordLadderII;
+using DSAExperimentation.LeetCode.Solutions.ZeroOneMatrix;
 using DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength;
 using DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence;
 using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
@@ -643,5 +655,17 @@ internal static class CuratedProblems
         typeof(MaximumNumberOfRobotsWithinBudgetSolution),
         typeof(CountPrimeGapBalancedSubarraysSolution),
         typeof(MaximumSubarrayMinProductSolution),
+        typeof(MinimumGeneticMutationSolution),
+        typeof(MinimumHeightTreesSolution),
+        typeof(PacificAtlanticWaterFlowSolution),
+        typeof(ShortestPathInBinaryMatrixSolution),
+        typeof(SlidingPuzzleSolution),
+        typeof(SurroundedRegionsSolution),
+        typeof(WordLadderIISolution),
+        typeof(ZeroOneMatrixSolution),
+        typeof(NumberOfEnclavesSolution),
+        typeof(ReachableNodesWithRestrictionsSolution),
+        typeof(FindEventualSafeStatesSolution),
+        typeof(CourseScheduleSolution),
     ];
 }

@@ -24,14 +24,26 @@ it keeps.
 ### Depth order
 
 - [Clone Graph](https://leetcode.com/problems/clone-graph/) · [study page](../Problems/clone-graph.md)
+- [Course Schedule](https://leetcode.com/problems/course-schedule/) · [study page](../Problems/course-schedule.md)
+- [Find Eventual Safe States](https://leetcode.com/problems/find-eventual-safe-states/) · [study page](../Problems/find-eventual-safe-states.md)
 - [Max Area of Island](https://leetcode.com/problems/max-area-of-island/) · [study page](../Problems/max-area-of-island.md)
+- [Number of Enclaves](https://leetcode.com/problems/number-of-enclaves/) · [study page](../Problems/number-of-enclaves.md)
+- [Reachable Nodes With Restrictions](https://leetcode.com/problems/reachable-nodes-with-restrictions/) · [study page](../Problems/reachable-nodes-with-restrictions.md)
 
 ### Level order
 
+- [01 Matrix](https://leetcode.com/problems/01-matrix/) · [study page](../Problems/01-matrix.md)
+- [Minimum Genetic Mutation](https://leetcode.com/problems/minimum-genetic-mutation/) · [study page](../Problems/minimum-genetic-mutation.md)
+- [Minimum Height Trees](https://leetcode.com/problems/minimum-height-trees/) · [study page](../Problems/minimum-height-trees.md)
 - [Number of Islands](https://leetcode.com/problems/number-of-islands/) · [study page](../Problems/number-of-islands.md)
 - [Open the Lock](https://leetcode.com/problems/open-the-lock/) · [study page](../Problems/open-the-lock.md)
+- [Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/) · [study page](../Problems/pacific-atlantic-water-flow.md)
 - [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) · [study page](../Problems/rotting-oranges.md)
+- [Shortest Path in Binary Matrix](https://leetcode.com/problems/shortest-path-in-binary-matrix/) · [study page](../Problems/shortest-path-in-binary-matrix.md)
+- [Sliding Puzzle](https://leetcode.com/problems/sliding-puzzle/) · [study page](../Problems/sliding-puzzle.md)
+- [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) · [study page](../Problems/surrounded-regions.md)
 - [Word Ladder](https://leetcode.com/problems/word-ladder/) · [study page](../Problems/word-ladder.md)
+- [Word Ladder II](https://leetcode.com/problems/word-ladder-ii/) · [study page](../Problems/word-ladder-ii.md)
 
 ### Priority order
 

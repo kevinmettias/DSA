@@ -323,6 +323,18 @@ using DSAExperimentation.LeetCode.Solutions.DeliveringBoxesFromStorageToPorts;
 using DSAExperimentation.LeetCode.Solutions.MaximumAreaRectangleWithPointConstraintsII;
 using DSAExperimentation.LeetCode.Solutions.MaximumNumberOfRobotsWithinBudget;
 using DSAExperimentation.LeetCode.Solutions.MaximumSubarrayMinProduct;
+using DSAExperimentation.LeetCode.Solutions.CourseSchedule;
+using DSAExperimentation.LeetCode.Solutions.FindEventualSafeStates;
+using DSAExperimentation.LeetCode.Solutions.MinimumGeneticMutation;
+using DSAExperimentation.LeetCode.Solutions.MinimumHeightTrees;
+using DSAExperimentation.LeetCode.Solutions.NumberOfEnclaves;
+using DSAExperimentation.LeetCode.Solutions.PacificAtlanticWaterFlow;
+using DSAExperimentation.LeetCode.Solutions.ReachableNodesWithRestrictions;
+using DSAExperimentation.LeetCode.Solutions.ShortestPathInBinaryMatrix;
+using DSAExperimentation.LeetCode.Solutions.SlidingPuzzle;
+using DSAExperimentation.LeetCode.Solutions.SurroundedRegions;
+using DSAExperimentation.LeetCode.Solutions.WordLadderII;
+using DSAExperimentation.LeetCode.Solutions.ZeroOneMatrix;
 using DSAExperimentation.LeetCode.Solutions.MinimumInversionCountInSubarraysOfFixedLength;
 using DSAExperimentation.LeetCode.Solutions.NumberOfLongestIncreasingSubsequence;
 using DSAExperimentation.LeetCode.Solutions.SubarraysDistinctElementSumOfSquaresII;
@@ -2349,6 +2361,90 @@ internal static class ProblemSpecializations
             "Monotonic increasing stack of indices with prefix sums",
             "Pop dominated values to find nearest smaller bounds and evaluate width times sum",
             "Enumerating every subarray's minimum and sum"),
+        FrontierEntry(
+            typeof(MinimumGeneticMutationSolution),
+            "BFS over one-character gene mutations within the bank, returning mutation count",
+            "Find the shortest mutation sequence from start to end gene",
+            "O(n × L × alphabet) time, O(n) space",
+            "Every valid mutation is a unit-weight edge and BFS layers count mutations, so the first layer reaching the end gene is minimal.",
+            "Building a Hamming graph then running BFS materializes edges; DFS cannot guarantee the minimum."),
+        FrontierEntry(
+            typeof(MinimumHeightTreesSolution),
+            "Repeatedly remove all leaves layer by layer; remaining one or two centers are roots",
+            "Find tree roots minimizing height by peeling leaf layers",
+            "O(n) time, O(n) space",
+            "A tree's centers are the nodes left after repeatedly peeling leaves, which queue layers compute without measuring height from every root.",
+            "BFS height from every node is O(n^2); taking the middle of a diameter also finds centers."),
+        FrontierEntry(
+            typeof(PacificAtlanticWaterFlowSolution),
+            "Multi-source BFS from each ocean border over non-decreasing reversed heights; intersection gives cells reaching both",
+            "Find cells whose water can flow to both oceans",
+            "O(rows × cols) time, O(rows × cols) space",
+            "Reachability to an ocean is a multi-source flood outward reversed from border cells, so two visits intersect the sets.",
+            "DFS per cell is quadratic; a single traversal carrying both reach flags is equivalent."),
+        FrontierEntry(
+            typeof(ShortestPathInBinaryMatrixSolution),
+            "BFS from top-left through open 8-adjacent cells, returning steps when bottom-right is first reached",
+            "Find shortest 8-directional path through open grid cells",
+            "O(rows × cols) time, O(rows × cols) space",
+            "Every step costs one, so BFS layers are path lengths and first arrival at the target is shortest.",
+            "A* or Dijkstra with unit edges works; DFS cannot guarantee the shortest path."),
+        FrontierEntry(
+            typeof(SlidingPuzzleSolution),
+            "BFS over board permutations from start to the solved 123450 board",
+            "Count minimum moves sliding the blank to reach the goal board",
+            "O(6!) time, O(6!) space",
+            "Each blank swap is a unit move and the board state graph is small, so BFS layers give the shortest solution.",
+            "A* with Manhattan heuristic is faster; bidirectional BFS reduces explored states."),
+        FrontierEntry(
+            typeof(SurroundedRegionsSolution),
+            "Breadth-first flood from all border 'O' cells, marking escape-connected cells before flipping enclosed ones",
+            "Capture surrounded regions by flood-filling from the border",
+            "O(rows × cols) time, O(rows × cols) space",
+            "A region survives exactly when connected to the border, so one multi-source traversal from all border cells identifies it.",
+            "DFS from the border similarly works; checking each cell's connectivity separately is quadratic."),
+        FrontierEntry(
+            typeof(WordLadderIISolution),
+            "Layered BFS builds parent lists per shortest distance; backtracking follows parents one level closer",
+            "Enumerate every shortest word-transformation sequence",
+            "O(n × L × alphabet + output paths) time, O(n + output paths) space",
+            "BFS distances classify predecessor edges, and backtracking only strictly decreasing distance edges enumerates every shortest ladder.",
+            "DFS enumerating all ladders then filtering is exponential; bidirectional BFS can reduce exploration."),
+        FrontierEntry(
+            typeof(ZeroOneMatrixSolution),
+            "Multi-source BFS seeded with all zero cells; each cell receives nearest-zero distance by layer",
+            "Set each cell to its distance to the nearest zero",
+            "O(rows × cols) time, O(rows × cols) space",
+            "All zeros are sources at distance zero, so one level-order sweep propagates shortest distances through grid edges.",
+            "BFS per cell is quadratic; dynamic programming passes work only for monotone directions."),
+        FrontierEntry(
+            typeof(NumberOfEnclavesSolution),
+            "DFS flood sinks every border-connected land component; remaining land cells are enclaves",
+            "Count land cells that cannot reach the grid border",
+            "O(rows × cols) time, O(rows × cols) space",
+            "A land cell reaches the border exactly when its component touches a border cell, so removing border-connected components leaves enclaves.",
+            "Multi-source BFS from the border also works; testing each land cell individually is quadratic."),
+        FrontierEntry(
+            typeof(ReachableNodesWithRestrictionsSolution),
+            "DFS from node 0 avoiding restricted vertices and counting visited nodes",
+            "Count nodes reachable from 0 after restricted nodes are removed",
+            "O(n) time, O(n) space",
+            "Reachability in an undirected graph is one traversal with a visited guard and a blocked set.",
+            "Union-find over allowed edges also counts the root component; BFS visits in another order."),
+        FrontierEntry(
+            typeof(FindEventualSafeStatesSolution),
+            "Three-color DFS marks nodes safe when every outgoing edge leads to a safe node",
+            "List all nodes from which no infinite path can loop",
+            "O(V + E) time, O(V) space",
+            "Three-color DFS detects cycles on active paths, and a node is safe when no descendant reaches an in-progress or unsafe node.",
+            "Reversed Kahn topological peeling is O(V + E); repeated reachability checks are slower."),
+        FrontierEntry(
+            typeof(CourseScheduleSolution),
+            "Three-color DFS over prerequisite edges; an edge to an in-progress course reveals a cycle",
+            "Decide whether all courses can be finished without a prerequisite cycle",
+            "O(V + E) time, O(V) space",
+            "A valid course order exists exactly when the prerequisite graph is acyclic, which DFS coloring detects.",
+            "Kahn topological sort also decides in O(V + E); transitive-closure checks are quadratic."),
     ];
 
     internal static ProblemSpecialization? Of(Type solutionType) =>
